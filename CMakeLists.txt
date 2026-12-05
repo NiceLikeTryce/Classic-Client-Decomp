@@ -19,6 +19,7 @@ add_library(wow_decomp STATIC
     src/sound/audio_core.cpp
     src/data/db2_casc.cpp
     src/combat/combat_core.cpp
+    src/combat/player_stats.cpp
 )
 
 target_include_directories(wow_decomp PUBLIC include)
