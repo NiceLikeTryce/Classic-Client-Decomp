@@ -12,6 +12,7 @@ add_library(wow_decomp STATIC
     src/ui/hud.cpp
     src/sound/audio_core.cpp
     src/data/db2_casc.cpp
+    src/combat/combat_core.cpp
 )
 
 target_include_directories(wow_decomp PUBLIC include)
