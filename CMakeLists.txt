@@ -9,6 +9,7 @@ add_library(wow_decomp STATIC
     src/world/coords.cpp
     src/world/camera.cpp
     src/world/lighting.cpp
+    src/world/animation.cpp
     src/math/vector3.cpp
     src/math/math_core.cpp
     src/net/packet.cpp
