@@ -22,6 +22,7 @@ add_library(wow_decomp STATIC
     src/data/db2_casc.cpp
     src/combat/combat_core.cpp
     src/combat/player_stats.cpp
+    src/combat/talents.cpp
 )
 
 target_include_directories(wow_decomp PUBLIC include)
