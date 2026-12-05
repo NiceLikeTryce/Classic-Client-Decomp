@@ -1,0 +1,19 @@
+#pragma once
+
+#include "wow/types.h"
+
+namespace wow {
+
+static constexpr f32 kDefaultMasterVolume = 1.0f;
+static constexpr f32 kDefaultMusicVolume = 0.7f;
+static constexpr f32 kDefaultAmbientVolume = 0.6f;
+static constexpr f32 kDefaultSfxVolume = 0.9f;
+static constexpr f32 kSpatialMaxRangeYds = 45.0f;
+static constexpr u32 kSoundKitUiButtonClick = 856;
+static constexpr u32 kSoundKitUiBagOpen = 862;
+static constexpr u32 kSoundKitUiQuestOpen = 875;
+static constexpr u32 kSoundKitLevelUp = 888;
+
+f32 compute_spatial_gain(f32 distance_yds, f32 max_range_yds);
+
+} // namespace wow

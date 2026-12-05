@@ -10,6 +10,8 @@ add_library(wow_decomp STATIC
     src/math/vector3.cpp
     src/net/packet.cpp
     src/ui/hud.cpp
+    src/sound/audio_core.cpp
+    src/data/db2_casc.cpp
 )
 
 target_include_directories(wow_decomp PUBLIC include)
