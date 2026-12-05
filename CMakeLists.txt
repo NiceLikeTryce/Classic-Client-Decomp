@@ -10,6 +10,7 @@ add_library(wow_decomp STATIC
     src/math/vector3.cpp
     src/net/packet.cpp
     src/ui/hud.cpp
+    src/ui/ui_core.cpp
     src/sound/audio_core.cpp
     src/data/db2_casc.cpp
     src/combat/combat_core.cpp
