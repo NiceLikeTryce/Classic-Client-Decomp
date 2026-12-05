@@ -5,6 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_library(wow_decomp STATIC
+    src/game/rtti_classes.cpp
     src/world/coords.cpp
     src/math/vector3.cpp
     src/net/packet.cpp

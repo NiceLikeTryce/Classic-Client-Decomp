@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repository integrity and byte-match checker."""
+"""Repository integrity, objdiff config, and byte-match checker."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "config" / "functions.csv"
 OWNERS_PATH = ROOT / "config" / "owners.json"
 INFO_PATH = ROOT / "config" / "binary_info.json"
+OBJDIFF_PATH = ROOT / "objdiff.json"
 
 
 def validate_repo() -> tuple[bool, list[str]]:
@@ -52,6 +53,13 @@ def validate_repo() -> tuple[bool, list[str]]:
                 f"binary_info.json count ({info.get('total_pdata_functions')}) != CSV rows ({row_count})"
             )
 
+    if OBJDIFF_PATH.is_file():
+        obj = json.loads(OBJDIFF_PATH.read_text(encoding="utf-8"))
+        for unit in obj.get("units", []):
+            src_rel = unit.get("metadata", {}).get("source_path")
+            if src_rel and not (ROOT / src_rel).is_file():
+                errors.append(f"objdiff.json references missing source file: {src_rel}")
+
     return len(errors) == 0, errors
 
 
@@ -61,7 +69,7 @@ def main() -> int:
         for e in errors:
             print(f"FAIL: {e}", file=sys.stderr)
         return 1
-    print("OK: config/functions.csv, config/owners.json, and config/binary_info.json are valid.")
+    print("OK: config/functions.csv, config/owners.json, config/binary_info.json, and objdiff.json are valid.")
     return 0
 
 
