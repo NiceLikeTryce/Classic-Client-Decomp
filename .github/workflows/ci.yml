@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ensure no forbidden binaries are tracked
+        run: |
+          if git ls-files | grep -E '\.(exe|dll|lib|pdb|iso|zip)$|^orig/'; then
+            echo "Forbidden binary file found in git!"
+            exit 1
+          fi
+      - name: Run decomp tool checks and unit tests
+        run: |
+          python tools/check.py
+          python tools/progress.py
+          python -m unittest discover -s tests -v

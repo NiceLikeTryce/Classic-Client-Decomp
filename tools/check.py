@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Repository integrity and byte-match checker."""
+
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CSV_PATH = ROOT / "config" / "functions.csv"
+OWNERS_PATH = ROOT / "config" / "owners.json"
+INFO_PATH = ROOT / "config" / "binary_info.json"
+
+
+def validate_repo() -> tuple[bool, list[str]]:
+    errors: list[str] = []
+    if not CSV_PATH.is_file():
+        errors.append("Missing config/functions.csv")
+        return False, errors
+
+    seen_rva: set[str] = set()
+    valid_statuses = {"todo", "wip", "matched", "lib"}
+    row_count = 0
+    with CSV_PATH.open("r", newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            row_count += 1
+            rva = row["rva"]
+            if rva in seen_rva:
+                errors.append(f"Duplicate RVA {rva}")
+                break
+            seen_rva.add(rva)
+            if row["status"].strip().lower() not in valid_statuses:
+                errors.append(f"Invalid status {row['status']} at {rva}")
+                break
+            if int(row["size"]) <= 0:
+                errors.append(f"Non-positive size at {rva}")
+                break
+
+    if OWNERS_PATH.is_file():
+        owners = json.loads(OWNERS_PATH.read_text(encoding="utf-8"))
+        for unit, meta in owners.items():
+            if not isinstance(meta, dict) or "owner" not in meta:
+                errors.append(f"Invalid owners.json entry for {unit}")
+
+    if INFO_PATH.is_file():
+        info = json.loads(INFO_PATH.read_text(encoding="utf-8"))
+        if info.get("total_pdata_functions") != row_count:
+            errors.append(
+                f"binary_info.json count ({info.get('total_pdata_functions')}) != CSV rows ({row_count})"
+            )
+
+    return len(errors) == 0, errors
+
+
+def main() -> int:
+    ok, errors = validate_repo()
+    if not ok:
+        for e in errors:
+            print(f"FAIL: {e}", file=sys.stderr)
+        return 1
+    print("OK: config/functions.csv, config/owners.json, and config/binary_info.json are valid.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

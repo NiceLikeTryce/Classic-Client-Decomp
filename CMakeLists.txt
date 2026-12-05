@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.20)
+project(wow_classic_1142_decomp LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_library(wow_decomp STATIC
+    src/world/coords.cpp
+    src/math/vector3.cpp
+    src/net/packet.cpp
+    src/ui/hud.cpp
+)
+
+target_include_directories(wow_decomp PUBLIC include)
+
+if(MSVC)
+    target_compile_options(wow_decomp PRIVATE /O2 /Oi /Gy /GS-)
+endif()

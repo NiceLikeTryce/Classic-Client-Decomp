@@ -1,0 +1,74 @@
+[
+  {
+    "name": ".text",
+    "va": "0x140001000",
+    "rva": 4096,
+    "virtual_size": 39643488,
+    "raw_offset": 1024,
+    "raw_size": 39643648,
+    "flags": "0x60000020"
+  },
+  {
+    "name": ".rdata",
+    "va": "0x1425D0000",
+    "rva": 39649280,
+    "virtual_size": 5928422,
+    "raw_offset": 39644672,
+    "raw_size": 5928448,
+    "flags": "0x40000040"
+  },
+  {
+    "name": ".data",
+    "va": "0x142B78000",
+    "rva": 45580288,
+    "virtual_size": 8450816,
+    "raw_offset": 45573120,
+    "raw_size": 903168,
+    "flags": "0xC0000040"
+  },
+  {
+    "name": ".pdata",
+    "va": "0x143388000",
+    "rva": 54034432,
+    "virtual_size": 2263128,
+    "raw_offset": 46476288,
+    "raw_size": 2263552,
+    "flags": "0x40000040"
+  },
+  {
+    "name": "_RDATA",
+    "va": "0x1435B1000",
+    "rva": 56299520,
+    "virtual_size": 139232,
+    "raw_offset": 48739840,
+    "raw_size": 139264,
+    "flags": "0x40000040"
+  },
+  {
+    "name": ".rodata",
+    "va": "0x1435D3000",
+    "rva": 56438784,
+    "virtual_size": 816,
+    "raw_offset": 48879104,
+    "raw_size": 1024,
+    "flags": "0x40000040"
+  },
+  {
+    "name": ".rsrc",
+    "va": "0x1435D4000",
+    "rva": 56442880,
+    "virtual_size": 347776,
+    "raw_offset": 48880128,
+    "raw_size": 348160,
+    "flags": "0x40000040"
+  },
+  {
+    "name": ".reloc",
+    "va": "0x143629000",
+    "rva": 56791040,
+    "virtual_size": 236636,
+    "raw_offset": 49228288,
+    "raw_size": 237056,
+    "flags": "0x42000040"
+  }
+]

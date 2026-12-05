@@ -1,0 +1,22 @@
+#pragma once
+
+#include "wow/types.h"
+
+namespace wow {
+
+static constexpr f32 kMapHalfSize = 17066.666f;
+static constexpr f32 kAdtTileSize = 533.3333f;
+static constexpr f32 kRunSpeedYdsPerSec = 7.0f;
+static constexpr f32 kBackpedalSpeedYdsPerSec = 4.5f;
+static constexpr f32 kWalkSpeedYdsPerSec = 2.5f;
+static constexpr f32 kSwimSpeedYdsPerSec = 4.7222f;
+
+struct Vec3 {
+    f32 x;
+    f32 y;
+    f32 z;
+};
+
+Vec3 adt_to_world_pos(f32 adt_x, f32 adt_y, f32 adt_z);
+
+} // namespace wow

@@ -1,0 +1,24 @@
+# Original game binaries, SDKs, and build outputs never enter this repository.
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.map
+*.idb
+*.i64
+*.iso
+*.zip
+*.7z
+*.rar
+/orig/
+/build/
+/extracted/
+/sdk/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+/.claude/
+/.codex/
+/*.log

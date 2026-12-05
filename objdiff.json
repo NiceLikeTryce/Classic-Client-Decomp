@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json",
+  "custom_make": "cmake",
+  "custom_args": ["--build", "build"],
+  "build_target": false,
+  "build_base": false,
+  "watch_patterns": [
+    "src/**/*.cpp",
+    "src/**/*.c",
+    "include/**/*.h"
+  ],
+  "units": [
+    {
+      "name": "world/coords",
+      "target_path": "orig/WowClassic.exe",
+      "base_path": "build/CMakeFiles/wow_decomp.dir/src/world/coords.cpp.obj",
+      "metadata": {
+        "source_path": "src/world/coords.cpp",
+        "progress_categories": ["world"]
+      }
+    }
+  ]
+}

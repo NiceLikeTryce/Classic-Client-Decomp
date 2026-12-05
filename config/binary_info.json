@@ -1,0 +1,13 @@
+{
+  "binary_name": "WowClassic.exe",
+  "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
+  "file_size_bytes": 49471888,
+  "architecture": "x86_64",
+  "image_base": "0x0000000140000000",
+  "entry_point_va": "0x00000001400B22D0",
+  "link_timestamp_unix": 1646354949,
+  "link_timestamp_utc": "2022-03-04 00:49:09 UTC",
+  "characteristics": "0x0022",
+  "total_pdata_functions": 188594,
+  "total_text_bytes": 36006187
+}
