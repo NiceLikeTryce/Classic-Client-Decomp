@@ -1,0 +1,36 @@
+# Work Split
+
+Whole program: 0x7FF743F7E610 to 0x7FF7463DBEA0
+
+The split is balanced by useful work (functions still to do), not by size.
+Each side has about 6,750 functions.
+
+## Who Owns What
+
+| Owner | Range | Notes |
+|---|---|---|
+| Helper agent (user) | 0x7FF74407E610 to 0x7FF744CD90E5 | Busy lower area, about 6,746 functions |
+| Main agent (this chat) | 0x7FF744CD90E5 to 0x7FF745350000, then 0x7FF745350000 to 0x7FF745800000 | About 6,747 functions. Works upward from 0x7FF7453A3409 first, then goes back to fill the lower part |
+| Nobody yet (claim later) | 0x7FF743F7E610 to 0x7FF74407E610 | Scrambled startup code, usually fails to decompile |
+| Nobody yet (claim later) | 0x7FF745800000 to 0x7FF746200000 | Mostly empty of useful functions |
+| Nobody yet (claim later) | 0x7FF746200000 to 0x7FF7463DBEA0 | Small, about 640 functions |
+
+Rules:
+- Stay inside your own range.
+- Before every push, run `git pull --rebase origin main`.
+- Add your finished batches to the list below in the same push.
+- To take an unowned range, write it into the table above first and push.
+
+## Finished Batches (Main agent)
+
+| Batches | Area covered |
+|---|---|
+| 05 to 21 | Labeled functions across the program, up to 0x7FF746276D43 |
+| 22 to 45 | Sequential sweep of 0x7FF745350000 up to 0x7FF7453A3409 |
+| 46 | In progress, starts after 0x7FF7453A3409 |
+
+Next for main agent: continue from 0x7FF7453A3409 upward.
+
+## Finished Batches (Helper agent)
+
+None listed yet. Add yours here.
