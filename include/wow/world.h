@@ -17,6 +17,7 @@ static constexpr u32 kAnimTrackModeCount = 4; // Verified at 0x7FF74539F680 (mod
 static constexpr u32 kMatrix4FloatCount = 16; // Verified at 0x7FF7453A39B0 (4x4 matrix inverse)
 static constexpr u32 kMatrix4Bytes = 64; // Verified at 0x7FF7453A39B0
 static constexpr u32 kM2AttachmentEntryBytes = 0x24; // Verified at 0x7FF744F4C770
+static constexpr u32 kM2CmdSetHighlight = 0x1A; // Verified at 0x7FF744F5C430
 static constexpr u32 kMapChunkBufEntryBytes = 0x30; // Verified at 0x7FF745894030
 static constexpr u32 kMapMemMaxPoolBlockBytes = 0x40000; // Verified at 0x7FF745918040
 
