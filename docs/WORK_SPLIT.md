@@ -69,3 +69,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 116 | 0x7FF7441CABC0 to 0x7FF7441DE0C0, no clear values |
 | 117 | 0x7FF7441E0B50 to 0x7FF7441F2090, no clear values |
 | 118 | 0x7FF7441F2200 to 0x7FF7442000B0, no clear values |
+| 119 | 0x7FF744203190 to 0x7FF74421AC50, no clear values |
