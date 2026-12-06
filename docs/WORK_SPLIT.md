@@ -88,8 +88,9 @@ Rules:
 | 105 | Checked 0x7FF745439640 to 0x7FF74543DE9E, no readable strings or clear constants, nothing to record |
 | 106 | Checked 0x7FF74543E4E8 to 0x7FF74544621B, no readable strings or clear constants, nothing to record |
 | 107 | Checked 0x7FF745447414 to 0x7FF7454567C0, partially scrambled and no clear constants, nothing to record |
+| 108 | Checked 0x7FF745456B80 to 0x7FF74545BC80, no readable strings or clear constants, nothing to record |
 
-Next for main agent: continue the upper part from 0x7FF7454567C0 upward to 0x7FF745800000.
+Next for main agent: continue the upper part from 0x7FF74545BC80 upward to 0x7FF745800000.
 
 Note: the area from about 0x7FF7453C4000 onward is mostly scrambled code. Expect few clear values there.
 
