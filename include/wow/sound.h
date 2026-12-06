@@ -10,6 +10,7 @@ static constexpr f32 kDefaultAmbientVolume = 0.6f;
 static constexpr f32 kDefaultSfxVolume = 0.9f;
 static constexpr f32 kSpatialMaxRangeYds = 45.0f;
 static constexpr u32 kMaxCachedSoundSizeBytes = 0x2AAAA; // Verified at 0x7FF74538C81C
+static constexpr u32 kMaxFmodErrorLogs = 200; // Verified at 0x7FF74534E930
 static constexpr u32 kSoundKitUiButtonClick = 856;
 static constexpr u32 kSoundKitUiBagOpen = 862;
 static constexpr u32 kSoundKitUiQuestOpen = 875;
