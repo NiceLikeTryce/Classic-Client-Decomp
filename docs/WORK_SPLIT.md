@@ -78,8 +78,9 @@ Rules:
 | 95 | Done, 0x7FF7453E27E0 to 0x7FF7453E8265, added sound kit ID to sound.h |
 | 96 | Checked 0x7FF7453E8BA0 to 0x7FF7453F2AB6, stubs and scrambled code, nothing clear to record |
 | 97 | Checked 0x7FF7453F351C to 0x7FF745400055, combat log formatting, nothing clear to record |
+| 98 | Checked 0x7FF745401D19 to 0x7FF74540DF82, partially scrambled, nothing clear to record |
 
-Next for main agent: continue the upper part from 0x7FF745400055 upward to 0x7FF745800000.
+Next for main agent: continue the upper part from 0x7FF74540DF82 upward to 0x7FF745800000.
 
 Note: the area from about 0x7FF7453C4000 onward is mostly scrambled code. Expect few clear values there.
 
