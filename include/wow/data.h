@@ -18,6 +18,9 @@ static constexpr u32 kDb2FieldTypeBitpackedSigned = 5; // Verified at 0x7FF74538
 static constexpr u32 kDb2ColumnMetaStrideBytes = 0x18; // Verified at 0x7FF74536D4D6
 static constexpr u32 kDb2CommonDataColStrideBytes = 0x28; // Verified at 0x7FF74536E5B0
 static constexpr u32 kDb2ColumnMetaBaseOffset = 0x20; // Verified at 0x7FF7453714E6
+static constexpr u32 kDb2HashSlotBytes = 0x18; // Verified at 0x7FF74538EDD0
+static constexpr u32 kDb2HashSlotEmptyFill = 0xDDDDDDDD; // Verified at 0x7FF74538EDD0
+static constexpr u32 kDb2HashGrowthStep = 10; // Verified at 0x7FF74538EDD0
 
 bool is_wdc3_header(u32 magic);
 
