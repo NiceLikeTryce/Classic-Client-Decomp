@@ -13,6 +13,8 @@ static constexpr u32 kNetClientFnv1aPrime = 0x01000193; // Verified at 0x7FF7440
 static constexpr u32 kAuroraPbStringBytes = 0x28; // Verified at 0x7FF745C521B0
 static constexpr u32 kAuroraPbSmallStringCap = 15; // Verified at 0x7FF745C521B0
 static constexpr u32 kAuroraVoiceDescBytes = 0x38; // Verified at 0x7FF745C86FB0
+static constexpr u32 kNetSessionObjectBytes = 0x598; // Verified at 0x7FF7459C2C40
+static constexpr u32 kAuroraPbFieldEntryBytes = 0x10; // Verified at 0x7FF745C51BC0
 
 u16 read_u16_le(const u8* buf);
 
