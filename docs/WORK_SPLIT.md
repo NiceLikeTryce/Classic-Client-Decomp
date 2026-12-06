@@ -419,3 +419,4 @@ Next for Team A: continue from 0x7FF7453A3409 upward.
 | 355 | Checked 0x7FF74406B2C8 to 0x7FF744073035 (startup area), no clear values |
 | 356 | Checked 0x7FF7440732DC to 0x7FF74407A431 (startup area), no clear values |
 | 357 | Checked 0x7FF74407A6B6 to 0x7FF74407D897 (startup area complete), no clear values |
+| 358 | Checked 0x7FF743F836D1 to 0x7FF743F9C3DB (Pass 2 startup small functions), no clear values |
