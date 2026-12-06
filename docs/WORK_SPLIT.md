@@ -482,3 +482,4 @@ Next for Team A: continue from 0x7FF7453A3409 upward.
 | 418 | Checked 0x7FF74402CD9E to 0x7FF744037C90 (Pass 2 startup small functions), no clear values |
 | 419 | Checked 0x7FF744037D38 to 0x7FF74403C090 (Pass 2 startup small functions), no clear values |
 | 420 | Checked 0x7FF74403C43E to 0x7FF744042A6C (Pass 2 startup small functions), no clear values |
+| 421 | Checked 0x7FF744042A9E to 0x7FF74404613D (Pass 2 startup small functions), no clear values |
