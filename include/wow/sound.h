@@ -30,6 +30,7 @@ static constexpr u32 kSoundZoneDefaultCategory = 18; // Verified at 0x7FF74537E2
 static constexpr u32 kSoundMaxMaterialType = 7; // Verified at 0x7FF745389AF0
 static constexpr u32 kSoundFootstepAltKitId = 0x2B8; // Verified at 0x7FF745389D00 (696)
 static constexpr u32 kSoundFootstepDefaultKitId = 0x2BD; // Verified at 0x7FF745389D00 (701)
+static constexpr u32 kSoundKitSlotCount = 0x62; // Verified at 0x7FF74538AA8C (98)
 static constexpr u32 kSoundKitUiButtonClick = 856;
 static constexpr u32 kSoundKitUiBagOpen = 862;
 static constexpr u32 kSoundKitUiQuestOpen = 875;
