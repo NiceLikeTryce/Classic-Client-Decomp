@@ -80,8 +80,9 @@ Rules:
 | 97 | Checked 0x7FF7453F351C to 0x7FF745400055, combat log formatting, nothing clear to record |
 | 98 | Checked 0x7FF745401D19 to 0x7FF74540DF82, partially scrambled, nothing clear to record |
 | 99 | Checked 0x7FF74540F03A to 0x7FF74541708C, partially scrambled and no clear constants, nothing to record |
+| 100 | Checked 0x7FF745417210 to 0x7FF74541D9C0, no readable strings or clear constants, nothing to record |
 
-Next for main agent: continue the upper part from 0x7FF74541708C upward to 0x7FF745800000.
+Next for main agent: continue the upper part from 0x7FF74541D9C0 upward to 0x7FF745800000.
 
 Note: the area from about 0x7FF7453C4000 onward is mostly scrambled code. Expect few clear values there.
 
