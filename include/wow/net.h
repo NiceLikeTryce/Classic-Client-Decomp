@@ -8,6 +8,8 @@ static constexpr u32 kMaxPacketPayloadBytes = 0x80000;
 static constexpr u16 kCmsgAuthSession = 0x3681;
 static constexpr u16 kCmsgPlayerLogin = 0x36A1;
 static constexpr u16 kSmsgUpdateObject = 0x2C54;
+static constexpr u32 kNetClientFnv1aOffsetBasis = 0x811C9DC5; // Verified at 0x7FF7440CB6B0
+static constexpr u32 kNetClientFnv1aPrime = 0x01000193; // Verified at 0x7FF7440CB6B0
 
 u16 read_u16_le(const u8* buf);
 
