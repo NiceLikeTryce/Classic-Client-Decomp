@@ -59,8 +59,9 @@ Rules:
 | 76 | Checked 0x7FF744E43F19 to 0x7FF744E4B18D (lower part of my range), scrambled or failed to decompile, nothing clear to record |
 | 77 | Checked 0x7FF744E4B669 to 0x7FF744E57744 (lower part of my range), clean code resumed, struct init only, nothing clear to record yet |
 | 78 | Done, 0x7FF744E578E4 to 0x7FF744F4A0F0, added spell power scaling constant to combat.h |
+| 79 | Done, 0x7FF744F4AD70 to 0x7FF744F5A630, added M2 attachment entry size to world.h |
 
-Next for main agent: continue the lower part from 0x7FF744F4A0F0 upward.
+Next for main agent: continue the lower part from 0x7FF744F5A630 upward.
 
 Note: the area from about 0x7FF7453C4000 onward is mostly scrambled code. Expect few clear values there.
 
