@@ -44,3 +44,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 100 | 0x7FF74407EB08 to 0x7FF7440806A0, no new values (array size already saved) |
 | 101 | 0x7FF744080940 to 0x7FF7440826C2, no new values (generic sorting code) |
 | 102 | 0x7FF744082864 to 0x7FF7440843F0, no clear values |
+| 103 | 0x7FF7440845F0 to 0x7FF744087596, no clear values (unclear table sizes skipped) |
