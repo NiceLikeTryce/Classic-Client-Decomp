@@ -1,4 +1,4 @@
-# Contributing
+# Classic Client Decomp: Contributing
 
 Thank you for helping with the Classic client decompilation!
 

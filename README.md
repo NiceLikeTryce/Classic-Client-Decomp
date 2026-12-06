@@ -1,6 +1,6 @@
-# Return Decomp Client (Work in Progress)
+# Classic Client Decomp (Work in Progress)
 
-An open community project to rebuild a **64-bit Windows game client** into clean, readable C++ code.
+An open community project to rebuild a **64-bit Windows Classic client** into clean, readable C++ code.
 
 Helpers study their own legal copy of the game program, write matching C++ code, check that it matches their local copy, and share their progress here.
 

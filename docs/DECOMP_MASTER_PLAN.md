@@ -1,4 +1,4 @@
-# Classic Client Decompilation Master Plan
+# Classic Client Decomp Master Plan
 
 **Goal**: Complete all 5 phases below until the decompilation project is 100% complete, verified, and contributor-ready.
 

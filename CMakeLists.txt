@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(wow_classic_1142_decomp LANGUAGES CXX)
+project(classic_client_decomp LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

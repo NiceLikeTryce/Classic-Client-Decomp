@@ -1,4 +1,4 @@
-# How To Use This Repo
+# Classic Client Decomp: How To Use This Repo
 
 A short guide for anyone who wants to build on this project or make their own version.
 
