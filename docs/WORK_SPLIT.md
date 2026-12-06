@@ -57,3 +57,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 108 | 0x7FF74409AC54 to 0x7FF74409C2EB, no new values (hash code, already saved) |
 | 109 | 0x7FF74409C61F to 0x7FF7440A0D31, no clear values (generic container code) |
 | 110 | 0x7FF7440A1158 to 0x7FF7440B3F64, no clear values (generic container code) |
+| 111 | 0x7FF7440B3F8E to 0x7FF7440CD2B0, no clear values |
