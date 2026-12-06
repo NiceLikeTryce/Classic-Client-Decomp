@@ -11,7 +11,7 @@ Each side has about 6,750 functions.
 |---|---|---|
 | Main agent (this chat) | 0x7FF74407E610 to 0x7FF744CD90E5 | Done (completed in batch 329) |
 | Main agent (this chat) | 0x7FF744CD90E5 to 0x7FF745800000 | Done (completed in batch 164) |
-| Main agent (this chat) | 0x7FF743F7E610 to 0x7FF74407E610 | Startup area (claimed to do last) |
+| Main agent (this chat) | 0x7FF743F7E610 to 0x7FF74407E610 | Done (completed in batch 357) |
 | Main agent (this chat) | 0x7FF745800000 to 0x7FF7463DBEA0 | Done (completed in batch 223) |
 
 Rules:
@@ -398,3 +398,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 354 | Checked 0x7FF744062CD0 to 0x7FF74406B140 (startup area), no clear values |
 | 355 | Checked 0x7FF74406B2C8 to 0x7FF744073035 (startup area), no clear values |
 | 356 | Checked 0x7FF7440732DC to 0x7FF74407A431 (startup area), no clear values |
+| 357 | Checked 0x7FF74407A6B6 to 0x7FF74407D897 (startup area complete), no clear values |
