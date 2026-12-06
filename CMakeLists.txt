@@ -17,6 +17,7 @@ add_library(wow_decomp STATIC
     src/world/lighting.cpp
     src/world/animation.cpp
     src/world/terrain.cpp
+    src/world/travel.cpp
     src/math/vector3.cpp
     src/math/math_core.cpp
     src/net/packet.cpp
