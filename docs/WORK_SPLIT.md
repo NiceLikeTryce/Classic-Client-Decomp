@@ -88,3 +88,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 133 | 0x7FF74438A992 to 0x7FF744390A8E, no clear values |
 | 134 | 0x7FF7443915EB to 0x7FF744395350, no clear values |
 | 135 | 0x7FF744395895 to 0x7FF7443983BC, no clear values |
+| 136 | 0x7FF7443985C8 to 0x7FF74439AF67, no clear values |
