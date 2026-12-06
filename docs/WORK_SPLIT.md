@@ -388,3 +388,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 344 | Checked 0x7FF74401BFB0 to 0x7FF7440272A0 (startup area), no clear values |
 | 345 | Checked 0x7FF744027330 to 0x7FF744031F96 (startup area), no clear values |
 | 346 | Checked 0x7FF744032C25 to 0x7FF7440397F8 (startup area), no clear values |
+| 347 | Checked 0x7FF7440398B4 to 0x7FF74403E110 (startup area), no clear values |
