@@ -33,4 +33,6 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 
 ## Finished Batches (Helper agent)
 
-None listed yet. Add yours here.
+| Batches | Area covered |
+|---|---|
+| 100 | 0x7FF74407EB08 to 0x7FF7440806A0, no new values (array size already saved) |
