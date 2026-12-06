@@ -81,3 +81,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 127 | 0x7FF74431F984 to 0x7FF7443398A0, no clear values |
 | 128 | 0x7FF7443469C8 to 0x7FF74434F298, no clear values |
 | 129 | 0x7FF744350CBC to 0x7FF74435D300, no clear values |
+| 130 | 0x7FF74435DB98 to 0x7FF74436D56C, no game values (standard text settings only) |
