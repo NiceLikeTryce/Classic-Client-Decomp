@@ -64,3 +64,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 113 | 0x7FF74412C5D0 to 0x7FF744175C90, no values (small forwarding stubs) |
 | 114 | 0x7FF74417AE80 to 0x7FF7441BAEC0, no clear values |
 | 115 | 0x7FF7441BAF50 to 0x7FF7441C91C0, no clear values |
+| 116 | 0x7FF7441CABC0 to 0x7FF7441DE0C0, no clear values |
