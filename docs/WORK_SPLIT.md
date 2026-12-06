@@ -74,8 +74,9 @@ Rules:
 | 91 | Checked 0x7FF7452ACD0E to 0x7FF745300C20, quad render buffer setup, nothing clear to record |
 | 92 | Checked 0x7FF745316B60 to 0x7FF74534AE00, finished lower part up to 0x7FF745350000 |
 | 93 | Checked 0x7FF7453D2CAB to 0x7FF7453DC0CE (upper part of my range), scrambled or failed to decompile, nothing clear to record |
+| 94 | Checked 0x7FF7453DC350 to 0x7FF7453E2600, clean DB2 column readers, already recorded in data.h |
 
-Next for main agent: continue the upper part from 0x7FF7453DC0CE upward to 0x7FF745800000.
+Next for main agent: continue the upper part from 0x7FF7453E2600 upward to 0x7FF745800000.
 
 Note: the area from about 0x7FF7453C4000 onward is mostly scrambled code. Expect few clear values there.
 
