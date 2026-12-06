@@ -9,16 +9,16 @@ Each side has about 6,750 functions.
 
 | Owner | Range | Notes |
 |---|---|---|
-| Main agent (this chat) | 0x7FF74407E610 to 0x7FF744CD90E5 | Done (completed in batch 329) |
-| Main agent (this chat) | 0x7FF744CD90E5 to 0x7FF745800000 | Done (completed in batch 164) |
-| Main agent (this chat) | 0x7FF743F7E610 to 0x7FF74407E610 | Done (completed in batch 357) |
-| Main agent (this chat) | 0x7FF745800000 to 0x7FF7463DBEA0 | Done (completed in batch 223) |
+| Team A (Primary) | 0x7FF74407E610 to 0x7FF744CD90E5 | Done (completed in batch 329) |
+| Team A (Primary) | 0x7FF744CD90E5 to 0x7FF745800000 | Done (completed in batch 164) |
+| Team A (Primary) | 0x7FF743F7E610 to 0x7FF74407E610 | Done (completed in batch 357) |
+| Team A (Primary) | 0x7FF745800000 to 0x7FF7463DBEA0 | Done (completed in batch 223) |
 
 ## Who Owns What (Pass 2: Small Functions < 0x80)
 
 | Owner | Range | Status |
 |---|---|---|
-| Main agent (this chat) | 0x7FF743F7E610 to 0x7FF74407E610 | Active (startup area) |
+| Team A (Primary) | 0x7FF743F7E610 to 0x7FF74407E610 | Active (startup area) |
 | Unclaimed | 0x7FF74407E610 to 0x7FF744390000 | Open for contributors |
 | Unclaimed | 0x7FF744390000 to 0x7FF7446B0000 | Open for contributors |
 | Unclaimed | 0x7FF7446B0000 to 0x7FF7449C0000 | Open for contributors |
@@ -40,7 +40,7 @@ Rules:
 - Never touch a range owned by someone else.
 - When you finish your range, mark its Status `Done (completed in batch N)`, then claim the next `Unclaimed` range and push if you want to keep going.
 
-## Finished Batches (Main agent)
+## Finished Batches (Team A)
 
 | Batches | Area covered |
 |---|---|
@@ -165,13 +165,13 @@ Rules:
 | 163 | Checked 0x7FF7457F6941 to 0x7FF7457FA853, no readable strings or clear constants, nothing to record |
 | 164 | Checked 0x7FF7457FB1A2 to 0x7FF7457FFF43, no readable strings or clear constants, nothing to record |
 
-Main agent range (0x7FF744CD90E5 to 0x7FF745800000, size >= 0x80) is 100% complete.
+Team A range (0x7FF744CD90E5 to 0x7FF745800000, size >= 0x80) is 100% complete.
 
 Note: the area from about 0x7FF7453C4000 onward is mostly scrambled code. Expect few clear values there.
 
-Next for main agent: continue from 0x7FF7453A3409 upward.
+Next for Team A: continue from 0x7FF7453A3409 upward.
 
-## Finished Batches (Helper agent)
+## Finished Batches (Team B)
 
 | Batches | Area covered |
 |---|---|
