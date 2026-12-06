@@ -13,6 +13,9 @@ static constexpr u32 kBagSlotCount = 5;
 static constexpr u32 kLoadingScreenSpellIntervalMs = 2000; // Verified at 0x7FF7440408E7
 static constexpr u32 kSimpleAnimBaseBytes = 0x50; // Verified at 0x7FF744752E6F
 static constexpr u32 kSimpleAnimScriptMaxBytes = 0xE0; // Verified at 0x7FF744766596
+static constexpr u32 kBinaryXmlBufferBytes = 0x8000; // Verified at 0x7FF744796A50
+static constexpr u32 kBinaryXmlMaxTagLen = 127; // Verified at 0x7FF744796B0E
+static constexpr u32 kMinimapTileGridCount = 4; // Verified at 0x7FF7447C0BF6
 
 f32 compute_ui_pixel_scale(f32 screen_height_px, f32 ui_scale);
 
