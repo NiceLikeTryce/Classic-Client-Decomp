@@ -18,6 +18,7 @@ add_library(wow_decomp STATIC
     src/net/packet.cpp
     src/ui/hud.cpp
     src/ui/ui_core.cpp
+    src/ui/chat.cpp
     src/sound/audio_core.cpp
     src/data/db2_casc.cpp
     src/combat/combat_core.cpp
