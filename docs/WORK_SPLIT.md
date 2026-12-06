@@ -59,3 +59,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 110 | 0x7FF7440A1158 to 0x7FF7440B3F64, no clear values (generic container code) |
 | 111 | 0x7FF7440B3F8E to 0x7FF7440CD2B0, no clear values |
 | 112 | 0x7FF7440CD952 to 0x7FF74412C5C0, no clear values |
+| 113 | 0x7FF74412C5D0 to 0x7FF744175C90, no values (small forwarding stubs) |
