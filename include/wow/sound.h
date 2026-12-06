@@ -23,6 +23,7 @@ static constexpr u32 kSoundSpatialSampleBytes = 0x14; // Verified at 0x7FF74536A
 static constexpr u32 kSoundCategoryEntryBytes = 0x2C; // Verified at 0x7FF745373824
 static constexpr u32 kSoundZoneMaxCategory = 15; // Verified at 0x7FF7453738B0
 static constexpr u32 kSoundZoneKeyBufferBytes = 0x40; // Verified at 0x7FF7453752FC
+static constexpr u32 kSoundZoneNameBufferBytes = 256; // Verified at 0x7FF745376650
 static constexpr u32 kSoundKitUiButtonClick = 856;
 static constexpr u32 kSoundKitUiBagOpen = 862;
 static constexpr u32 kSoundKitUiQuestOpen = 875;
