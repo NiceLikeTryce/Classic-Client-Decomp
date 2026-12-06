@@ -33,6 +33,7 @@ static constexpr u32 kSoundFootstepDefaultKitId = 0x2BD; // Verified at 0x7FF745
 static constexpr u32 kSoundKitSlotCount = 0x62; // Verified at 0x7FF74538AA8C (98)
 static constexpr u32 kSoundConsoleHexBase = 16; // Verified at 0x7FF74538BAD0 (0x prefix)
 static constexpr u32 kSoundConsoleDecimalBase = 10; // Verified at 0x7FF74538BAD0
+static constexpr u32 kSoundKitCombatStateAlert = 0x78; // Verified at 0x7FF7453E6B20 (120)
 static constexpr u32 kSoundKitUiButtonClick = 856;
 static constexpr u32 kSoundKitUiBagOpen = 862;
 static constexpr u32 kSoundKitUiQuestOpen = 875;

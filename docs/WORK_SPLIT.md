@@ -75,8 +75,9 @@ Rules:
 | 92 | Checked 0x7FF745316B60 to 0x7FF74534AE00, finished lower part up to 0x7FF745350000 |
 | 93 | Checked 0x7FF7453D2CAB to 0x7FF7453DC0CE (upper part of my range), scrambled or failed to decompile, nothing clear to record |
 | 94 | Checked 0x7FF7453DC350 to 0x7FF7453E2600, clean DB2 column readers, already recorded in data.h |
+| 95 | Done, 0x7FF7453E27E0 to 0x7FF7453E8265, added sound kit ID to sound.h |
 
-Next for main agent: continue the upper part from 0x7FF7453E2600 upward to 0x7FF745800000.
+Next for main agent: continue the upper part from 0x7FF7453E8265 upward to 0x7FF745800000.
 
 Note: the area from about 0x7FF7453C4000 onward is mostly scrambled code. Expect few clear values there.
 
