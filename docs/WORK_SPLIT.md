@@ -209,3 +209,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 
 | 165 | Checked 0x7FF745800E3F to 0x7FF745809D0E (upper area), no clear values |
 | 166 | Checked 0x7FF745809DD8 to 0x7FF745812B90 (upper area), no clear values |
+| 167 | Checked 0x7FF745812CE2 to 0x7FF745869BCA (upper area), no clear values |
