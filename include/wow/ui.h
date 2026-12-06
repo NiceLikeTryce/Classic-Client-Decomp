@@ -20,6 +20,8 @@ static constexpr u32 kTooltipStatePushCount = 3; // Verified at 0x7FF744D7F74C
 static constexpr u32 kIconAndTextWidgetStateCount = 4; // Verified at 0x7FF744DCF9E2
 static constexpr u32 kMinimapBlobLayerCount = 6; // Verified at 0x7FF745661E40
 static constexpr u32 kMaxTooltipSlotIndex = 10; // Verified at 0x7FF7458042F9
+static constexpr u32 kLuaMemPoolHeaderBytes = 0x40; // Verified at 0x7FF746168FA5
+static constexpr u32 kSimpleSceneLayerBytes = 0x30; // Verified at 0x7FF746261C10
 
 f32 compute_ui_pixel_scale(f32 screen_height_px, f32 ui_scale);
 
