@@ -9,11 +9,10 @@ Each side has about 6,750 functions.
 
 | Owner | Range | Notes |
 |---|---|---|
-| Helper agent (user) | 0x7FF74407E610 to 0x7FF744CD90E5 | Busy lower area, about 6,746 functions |
-| Main agent (this chat) | 0x7FF744CD90E5 to 0x7FF745350000, then 0x7FF745350000 to 0x7FF745800000 | About 6,747 functions. Works upward from 0x7FF7453A3409 first, then goes back to fill the lower part |
-| Nobody yet (claim later) | 0x7FF743F7E610 to 0x7FF74407E610 | Scrambled startup code, usually fails to decompile |
-| Main agent (this chat) | 0x7FF745800000 to 0x7FF746200000 | Upper area, about 897 functions |
-| Main agent (this chat) | 0x7FF746200000 to 0x7FF7463DBEA0 | Upper end, about 282 functions |
+| Main agent (this chat) | 0x7FF74407E610 to 0x7FF744CD90E5 | Claimed from helper agent (about 6,746 functions) |
+| Main agent (this chat) | 0x7FF744CD90E5 to 0x7FF745800000 | Done (completed in batch 164) |
+| Main agent (this chat) | 0x7FF743F7E610 to 0x7FF74407E610 | Startup area (claimed to do last) |
+| Main agent (this chat) | 0x7FF745800000 to 0x7FF7463DBEA0 | Upper area, currently in progress |
 
 Rules:
 - Stay inside your own range.
