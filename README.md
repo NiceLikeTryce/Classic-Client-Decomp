@@ -4,7 +4,7 @@ An open, community-driven reverse-engineering and decompilation project for **Wo
 
 Contributors analyze functions from their own legally obtained copy of `WowClassic.exe`, recreate readable C++ logic, verify matches against the original executable, and share progress openly.
 
-**New here? Start with [docs/START_HERE.md](docs/START_HERE.md) and [CONTRIBUTING.md](CONTRIBUTING.md).**
+**New here? Start with [docs/HOW_TO_USE.md](docs/HOW_TO_USE.md), [docs/START_HERE.md](docs/START_HERE.md) and [CONTRIBUTING.md](CONTRIBUTING.md).**
 
 ## What this repository does not contain
 
