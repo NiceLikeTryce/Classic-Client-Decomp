@@ -20,6 +20,7 @@ static constexpr u32 kSoundDefaultFallbackChannel = 22; // Verified at 0x7FF7453
 static constexpr u32 kSoundRandomPoolMode1Count = 10; // Verified at 0x7FF745363F20
 static constexpr u32 kSoundAmbienceEntryBytes = 0x1C; // Verified at 0x7FF745365D70
 static constexpr u32 kSoundSpatialSampleBytes = 0x14; // Verified at 0x7FF74536AC59
+static constexpr u32 kSoundCategoryEntryBytes = 0x2C; // Verified at 0x7FF745373824
 static constexpr u32 kSoundKitUiButtonClick = 856;
 static constexpr u32 kSoundKitUiBagOpen = 862;
 static constexpr u32 kSoundKitUiQuestOpen = 875;
