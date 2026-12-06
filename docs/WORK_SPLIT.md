@@ -69,8 +69,9 @@ Rules:
 | 86 | Checked 0x7FF7451362A0 to 0x7FF745232C20, destructor/list cleanup code, nothing clear to record |
 | 87 | Checked 0x7FF745246C40 to 0x7FF745295856, TLS init and helper code, nothing clear to record |
 | 88 | Checked 0x7FF745295A0C to 0x7FF74529D1D0, particle emitter code, nothing clear to record |
+| 89 | Checked 0x7FF74529D889 to 0x7FF7452A65B0, particle emitter quad builder, nothing clear to record |
 
-Next for main agent: continue the lower part from 0x7FF74529D1D0 upward.
+Next for main agent: continue the lower part from 0x7FF7452A65B0 upward.
 
 Note: the area from about 0x7FF7453C4000 onward is mostly scrambled code. Expect few clear values there.
 
