@@ -87,3 +87,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 132 | 0x7FF744379104 to 0x7FF74438A97E, no game values (standard file handling only). Skipped 2 slow functions: 0x7FF744381850 and 0x7FF744383510 |
 | 133 | 0x7FF74438A992 to 0x7FF744390A8E, no clear values |
 | 134 | 0x7FF7443915EB to 0x7FF744395350, no clear values |
+| 135 | 0x7FF744395895 to 0x7FF7443983BC, no clear values |
