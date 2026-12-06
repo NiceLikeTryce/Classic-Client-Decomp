@@ -13,6 +13,7 @@ static constexpr u32 kDb2RecordEntryBytes = 0x28; // Verified at 0x7FF7446761E8
 static constexpr u32 kDb2FieldTypeArrayPalette = 4; // Verified at 0x7FF74536C1D0
 static constexpr u32 kDb2ColumnMetaStrideBytes = 0x18; // Verified at 0x7FF74536D4D6
 static constexpr u32 kDb2CommonDataColStrideBytes = 0x28; // Verified at 0x7FF74536E5B0
+static constexpr u32 kDb2ColumnMetaBaseOffset = 0x20; // Verified at 0x7FF7453714E6
 
 bool is_wdc3_header(u32 magic);
 
