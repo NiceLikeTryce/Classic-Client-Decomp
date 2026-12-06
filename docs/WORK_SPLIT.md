@@ -18,8 +18,8 @@ Each side has about 6,750 functions.
 
 | Owner | Range | Status |
 |---|---|---|
-| Team A (Primary) | 0x7FF743F7E610 to 0x7FF74407E610 | Active (startup area) |
-| Unclaimed | 0x7FF74407E610 to 0x7FF744390000 | Open for contributors |
+| Team A (Primary) | 0x7FF743F7E610 to 0x7FF74407E610 | Done (completed in batch 427) |
+| Team A (Primary) | 0x7FF74407E610 to 0x7FF744390000 | Active (small functions < 0x80) |
 | Unclaimed | 0x7FF744390000 to 0x7FF7446B0000 | Open for contributors |
 | Unclaimed | 0x7FF7446B0000 to 0x7FF7449C0000 | Open for contributors |
 | Unclaimed | 0x7FF7449C0000 to 0x7FF744CD90E5 | Open for contributors |
@@ -487,3 +487,5 @@ Next for Team A: continue from 0x7FF7453A3409 upward.
 | 423 | Checked 0x7FF744048C31 to 0x7FF744057E3A (Pass 2 startup small functions), no clear values |
 | 424 | Checked 0x7FF744059608 to 0x7FF744062BD0 (Pass 2 startup small functions), no clear values |
 | 425 | Checked 0x7FF744062CA0 to 0x7FF74406BC62 (Pass 2 startup small functions), no clear values |
+| 426 | Checked 0x7FF74406CA45 to 0x7FF74407D870 (Pass 2 startup small functions), no clear values |
+| 427 | Checked 0x7FF74407E2C0 to 0x7FF74407E48F (Pass 2 startup small functions complete), no clear values |
