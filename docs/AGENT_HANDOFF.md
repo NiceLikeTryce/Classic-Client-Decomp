@@ -9,7 +9,7 @@ You need your own legal copy of the target 64-bit Windows Classic client executa
 ## Copy-and-paste prompt for your agent
 
 ```text
-Help me set up and contribute to Classic Client Decomp (GitHub: NiceLikeTryce/return-decomp-client).
+Help me set up and contribute to Classic Client Decomp (GitHub: NiceLikeTryce/Classic-Client-Decomp).
 
 1. Check what is already set up on my PC and skip anything that already works:
    - Check if Git, Python 3, Java (JDK 17+), and Ghidra are installed. Only install or ask me to install what is missing.
