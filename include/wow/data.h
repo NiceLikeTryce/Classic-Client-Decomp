@@ -9,6 +9,7 @@ static constexpr u32 kMd21Magic = 0x3132444D; // "MD21"
 static constexpr u32 kBlp2Magic = 0x32504C42; // "BLP2"
 static constexpr u32 kSpellModelExtraDataSize = 0x94; // Verified at 0x7FF743FE08B8
 static constexpr u32 kDb2LogBufferBytes = 0x800; // Verified at 0x7FF744672670
+static constexpr u32 kDb2RecordEntryBytes = 0x28; // Verified at 0x7FF7446761E8
 
 bool is_wdc3_header(u32 magic);
 

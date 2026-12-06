@@ -11,6 +11,8 @@ static constexpr u32 kPortraitTexSizePx = 128; // Verified at 0x7FF7457F6280 (0x
 static constexpr u32 kActionBarSlotsPerPage = 12;
 static constexpr u32 kBagSlotCount = 5;
 static constexpr u32 kLoadingScreenSpellIntervalMs = 2000; // Verified at 0x7FF7440408E7
+static constexpr u32 kSimpleAnimBaseBytes = 0x50; // Verified at 0x7FF744752E6F
+static constexpr u32 kSimpleAnimScriptMaxBytes = 0xE0; // Verified at 0x7FF744766596
 
 f32 compute_ui_pixel_scale(f32 screen_height_px, f32 ui_scale);
 
