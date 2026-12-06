@@ -220,3 +220,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 175 | Checked 0x7FF745BBBCF1 to 0x7FF745BD17F0 (upper area), no clear values |
 | 176 | Checked 0x7FF745BD1C27 to 0x7FF745BDB727 (upper area), no clear values |
 | 177 | Checked 0x7FF745BDBA27 to 0x7FF745BE83B5 (upper area), no clear values |
+| 178 | Checked 0x7FF745BE8506 to 0x7FF745BEDF77 (upper area), no clear values |
