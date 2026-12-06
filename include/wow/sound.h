@@ -18,6 +18,7 @@ static constexpr u32 kFmodMaxDriverSlots = 8; // Verified at 0x7FF745AE5430
 static constexpr u32 kMaxFmodChannels = 200; // Verified at 0x7FF745357189
 static constexpr u32 kSoundDefaultFallbackChannel = 22; // Verified at 0x7FF745363E40 (0x16)
 static constexpr u32 kSoundRandomPoolMode1Count = 10; // Verified at 0x7FF745363F20
+static constexpr u32 kSoundAmbienceEntryBytes = 0x1C; // Verified at 0x7FF745365D70
 static constexpr u32 kSoundKitUiButtonClick = 856;
 static constexpr u32 kSoundKitUiBagOpen = 862;
 static constexpr u32 kSoundKitUiQuestOpen = 875;
