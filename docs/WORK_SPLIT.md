@@ -9,7 +9,7 @@ Each side has about 6,750 functions.
 
 | Owner | Range | Notes |
 |---|---|---|
-| Main agent (this chat) | 0x7FF74407E610 to 0x7FF744CD90E5 | Claimed from helper agent (about 6,746 functions) |
+| Main agent (this chat) | 0x7FF74407E610 to 0x7FF744CD90E5 | Done (completed in batch 329) |
 | Main agent (this chat) | 0x7FF744CD90E5 to 0x7FF745800000 | Done (completed in batch 164) |
 | Main agent (this chat) | 0x7FF743F7E610 to 0x7FF74407E610 | Startup area (claimed to do last) |
 | Main agent (this chat) | 0x7FF745800000 to 0x7FF7463DBEA0 | Done (completed in batch 223) |
@@ -370,3 +370,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 326 | Checked 0x7FF744CAECE3 to 0x7FF744CBD1FB (lower area), no clear values |
 | 327 | Checked 0x7FF744CBE737 to 0x7FF744CC83E7 (lower area), no clear values |
 | 328 | Checked 0x7FF744CC85CF to 0x7FF744CD1A36 (lower area), no clear values |
+| 329 | Checked 0x7FF744CD1C5B to 0x7FF744CD8E89 (lower area complete), no clear values |
