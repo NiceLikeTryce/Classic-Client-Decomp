@@ -16,22 +16,29 @@ Each side has about 6,750 functions.
 
 ## Who Owns What (Pass 2: Small Functions < 0x80)
 
-| Owner | Range | Notes |
+| Owner | Range | Status |
 |---|---|---|
-| Main agent (this chat) | 0x7FF743F7E610 to 0x7FF74407E610 | Active (small functions < 0x80, startup area) |
-| Unclaimed | 0x7FF74407E610 to 0x7FF7446B0000 | Open for contributors (small functions < 0x80) |
-| Unclaimed | 0x7FF7446B0000 to 0x7FF744CD90E5 | Open for contributors (small functions < 0x80) |
-| Unclaimed | 0x7FF744CD90E5 to 0x7FF745260000 | Open for contributors (small functions < 0x80) |
-| Unclaimed | 0x7FF745260000 to 0x7FF745800000 | Open for contributors (small functions < 0x80) |
-| Unclaimed | 0x7FF745800000 to 0x7FF745DF0000 | Open for contributors (small functions < 0x80) |
-| Unclaimed | 0x7FF745DF0000 to 0x7FF7463DBEA0 | Open for contributors (small functions < 0x80) |
+| Main agent (this chat) | 0x7FF743F7E610 to 0x7FF74407E610 | Active (startup area) |
+| Unclaimed | 0x7FF74407E610 to 0x7FF744390000 | Open for contributors |
+| Unclaimed | 0x7FF744390000 to 0x7FF7446B0000 | Open for contributors |
+| Unclaimed | 0x7FF7446B0000 to 0x7FF7449C0000 | Open for contributors |
+| Unclaimed | 0x7FF7449C0000 to 0x7FF744CD90E5 | Open for contributors |
+| Unclaimed | 0x7FF744CD90E5 to 0x7FF744FA0000 | Open for contributors |
+| Unclaimed | 0x7FF744FA0000 to 0x7FF745260000 | Open for contributors |
+| Unclaimed | 0x7FF745260000 to 0x7FF745530000 | Open for contributors |
+| Unclaimed | 0x7FF745530000 to 0x7FF745800000 | Open for contributors |
+| Unclaimed | 0x7FF745800000 to 0x7FF745AF0000 | Open for contributors |
+| Unclaimed | 0x7FF745AF0000 to 0x7FF745DF0000 | Open for contributors |
+| Unclaimed | 0x7FF745DF0000 to 0x7FF7460E0000 | Open for contributors |
+| Unclaimed | 0x7FF7460E0000 to 0x7FF7463DBEA0 | Open for contributors |
 
 Rules:
-- Stay inside your own range.
+- Stay inside your own claimed range.
 - Before every push, run `git pull --rebase origin main`.
 - Add your finished batches to the list below in the same push.
-- To take an `Unclaimed` range, run `git pull --rebase origin main`, replace `Unclaimed` with your name in the table above, and push right away before starting work.
-- When you finish your range, mark it `Done` and claim the next `Unclaimed` range if you want to keep going.
+- To claim an `Unclaimed` range: run `git pull --rebase origin main`, replace `Unclaimed` with your name in the table above, and push right away before starting work.
+- Never touch a range owned by someone else.
+- When you finish your range, mark its Status `Done (completed in batch N)`, then claim the next `Unclaimed` range and push if you want to keep going.
 
 ## Finished Batches (Main agent)
 

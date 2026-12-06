@@ -1,27 +1,28 @@
 # Classic Client Decomp Master Plan
 
-**Goal**: Complete all 5 phases below until the decompilation project is 100% complete, verified, and contributor-ready.
+**Goal**: Finish decompiling the WoW Classic 1.14.2 client in clear, non-overlapping steps so both automation and contributors can work side by side without stepping on each other.
 
-## Phase 1: Label Main Game Areas
-- Scan strings, RTTI names, and import calls in the local Classic client executable under `orig/` (`tools/categorize.py`).
-- Group the 188,594 functions in `config/functions.csv` into named subsystems (`src/math/`, `src/world/`, `src/ui/`, `src/sound/`, `src/net/`, `src/combat/`, `src/data/`).
-- Update `docs/PROGRESS.md` and `progress.json`.
+## Phase 1: Large Functions Sweep (>= 0x80) [DONE]
+- Swept all functions sized `0x80` and larger across the entire client (`0x7FF743F7E610` to `0x7FF7463DBEA0`) in Batches 1 to 357.
+- Recorded discovered constants, IDs, and layouts into `include/wow/`.
 
-## Phase 2: Decompile Smallest Starter Blocks First
-- Claim the smallest unclaimed blocks via `python tools/claim.py list`.
-- Decompile small math, coordinate, timer, and string helpers into clean C++ under `src/` and `include/wow/`.
-- Update `config/functions.csv` (`name`, `status`, `unit`) as functions are completed.
+## Phase 2: Small Functions Sweep (< 0x80) [IN PROGRESS]
+- Split the remaining smaller functions (`< 0x80`) into small, non-overlapping address chunks in `docs/WORK_SPLIT.md`.
+- Automation claims one chunk at a time, logs each batch, marks it `Done` when finished, and automatically claims the next `Unclaimed` chunk and pushes immediately.
+- Contributors can claim any `Unclaimed` chunk in `docs/WORK_SPLIT.md`, push their claim, and work without overlapping anyone else.
 
-## Phase 3: Set Up Automatic Match Checking
-- Configure local MSVC / clang-cl byte-comparison in `tools/check.py` and `objdiff.json`.
-- Verify every matched function automatically on build and in CI.
+## Phase 3: Clean C++ Functions & Match Verification
+- Claim and decompile named subsystem blocks via `python tools/claim.py list`.
+- Verify compiled output against the original binary using `tools/check.py` and `objdiff.json`.
+- Update `config/functions.csv`, `docs/PROGRESS.md`, and `progress.json` as functions match.
 
-## Phase 4: Open Starter GitHub Issues for Contributors
-- Create clear, beginner-friendly GitHub Issues for unclaimed starter blocks pointing to `docs/START_HERE.md` and `CONTRIBUTING.md`.
+## Phase 4: Contributor Onboarding & GitHub Issues
+- Keep `docs/WORK_SPLIT.md`, `docs/START_HERE.md`, and `CONTRIBUTING.md` clear and up to date.
+- Open beginner-friendly GitHub Issues for unclaimed chunks and starter blocks.
 
-## Phase 5: Sync Verified Rules Back to Rust Client
-- Run `python tools/sync_rust.py` to export verified constants, layouts, and behaviors into the Rust client workspace.
-- Keep both repositories tested, committed, and pushed under `NiceLikeTryce`.
+## Phase 5: Sync Verified Values to Rust Client
+- Run `python tools/sync_rust.py` to export verified constants, structs, and behaviors into the Rust client.
+- Keep both repositories tested and pushed under `NiceLikeTryce`.
 
 ## Stop Condition
-- When all phases and functions in this plan are 100% complete and verified (`python tools/check.py` and `python -m unittest discover -s tests` pass), cancel the 15-minute recurring schedule.
+- Cancel the recurring schedule only when all chunks in `docs/WORK_SPLIT.md` are `Done`, no `Unclaimed` work remains, and `python tools/check.py` and `python -m unittest discover -s tests` pass.
