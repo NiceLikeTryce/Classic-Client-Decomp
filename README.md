@@ -1,32 +1,32 @@
-# Return Decomp Client (WIP)
+# Return Decomp Client (Work in Progress)
 
-An open, community-driven reverse-engineering and clean-room reconstruction project for a **legacy 64-bit Windows game client (x86_64)**, modeled after community matching decompilation projects.
+An open community project to rebuild a **64-bit Windows game client** into clean, readable C++ code.
 
-Contributors analyze functions from their own legally obtained local client executable, recreate readable C++ logic, verify matches against their own local binary, and share progress openly.
+Helpers study their own legal copy of the game program, write matching C++ code, check that it matches their local copy, and share their progress here.
 
-**New here? Start with [docs/HOW_TO_USE.md](docs/HOW_TO_USE.md), [docs/START_HERE.md](docs/START_HERE.md) and [CONTRIBUTING.md](CONTRIBUTING.md).**
+**New here? Check [docs/HOW_TO_USE.md](docs/HOW_TO_USE.md), [docs/START_HERE.md](docs/START_HERE.md), and [CONTRIBUTING.md](CONTRIBUTING.md).**
 
-## What this repository does not contain
+## What is NOT in this project
 
-- No game executables (`.exe`, `.dll`) or packed game assets.
-- No leaked source code, PDBs, or proprietary SDK files.
-- See [LEGAL.md](LEGAL.md) and [PROVENANCE.md](PROVENANCE.md).
+- No game files (`.exe`, `.dll`, or game data).
+- No leaked source code or private tools.
+- Read [LEGAL.md](LEGAL.md) and [PROVENANCE.md](PROVENANCE.md) for details.
 
-## Target Binary
+## Target Game File
 
-| Field | Value |
+| Item | Details |
 | --- | --- |
-| Binary | Target 64-bit Windows client (`x86_64 PE32+`) |
+| Program | 64-bit Windows client (`x86_64 PE32+`) |
 | SHA-256 | `43f407c791568c74a22aa8a0d542f92b54502057fb63a9b3f5f873f4be175f44` |
-| Linked | `2022-03-04 00:49:09 UTC` |
-| Discovered `.pdata` Functions | `188,594` (`36,006,187` bytes) |
+| Built on | `2022-03-04 00:49:09 UTC` |
+| Functions found | `188,594` (`36,006,187` bytes) |
 
 ## Quick Start
 
-1. Place your own legally obtained client executable in `orig/` (or run `.\tools\setup_orig.ps1`).
-2. Run `python tools/progress.py` and `python tools/check.py` to see current progress.
-3. Run `python tools/claim.py list` to find open unclaimed blocks to work on.
-4. Inspect any function with `python tools/disasm.py sub_140001000`.
-5. Use `objdiff` with `objdiff.json` for visual side-by-side matching.
+1. Put your own legal copy of the game file in the `orig/` folder (or run `.\tools\setup_orig.ps1`).
+2. Run `python tools/progress.py` and `python tools/check.py` to check progress and verify your setup.
+3. Run `python tools/claim.py list` to see open areas you can work on.
+4. Look at any function with `python tools/disasm.py sub_140001000`.
+5. Use `objdiff` with `objdiff.json` to compare your code side by side with the original.
 
-See [docs/PROGRESS.md](docs/PROGRESS.md) for the live breakdown.
+See [docs/PROGRESS.md](docs/PROGRESS.md) for the live progress breakdown.
