@@ -15,6 +15,7 @@ static constexpr u32 kChatTypeYell = 6;    // Verified at 0x7FF745427E80
 static constexpr u32 kChatTypeWhisper = 7; // Verified at 0x7FF745427E80
 static constexpr u32 kChatTypeEmote = 10;  // Verified at 0x7FF745427E80
 static constexpr u32 kChatFrameFormatBufferBytes = 3000; // Verified at 0x7FF745423264
+static constexpr u32 kChatFrameEntryBytes = 0x18; // Verified at 0x7FF74542909F
 
 bool is_valid_chat_length(u32 byte_len);
 

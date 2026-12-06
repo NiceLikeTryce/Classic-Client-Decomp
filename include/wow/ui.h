@@ -18,6 +18,7 @@ static constexpr u32 kBinaryXmlMaxTagLen = 127; // Verified at 0x7FF744796B0E
 static constexpr u32 kMinimapTileGridCount = 4; // Verified at 0x7FF7447C0BF6
 static constexpr u32 kTooltipStatePushCount = 3; // Verified at 0x7FF744D7F74C
 static constexpr u32 kIconAndTextWidgetStateCount = 4; // Verified at 0x7FF744DCF9E2
+static constexpr u32 kMinimapBlobLayerCount = 6; // Verified at 0x7FF745661E40
 
 f32 compute_ui_pixel_scale(f32 screen_height_px, f32 ui_scale);
 
