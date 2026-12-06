@@ -233,3 +233,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 188 | Checked 0x7FF745C89440 to 0x7FF745C8F141 (upper area), stubs, no clear values |
 | 189 | Checked 0x7FF745C8F367 to 0x7FF745C9F2E0 (upper area), no clear values |
 | 190 | Checked 0x7FF745C9F560 to 0x7FF745CB26B0 (upper area), no clear values |
+| 191 | Checked 0x7FF745CB5020 to 0x7FF745CC66D0 (upper area), no clear values |
