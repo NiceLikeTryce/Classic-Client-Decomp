@@ -50,3 +50,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 103 | 0x7FF7440845F0 to 0x7FF744087596, no clear values (unclear table sizes skipped) |
 | 104 | 0x7FF744087990 to 0x7FF74408C17E, no clear values |
 | 105 | 0x7FF74408C460 to 0x7FF74408E180, no clear values |
+| 106 | 0x7FF74408E5E0 to 0x7FF7440936B0, no new values (hash table code, sizes already saved) |
