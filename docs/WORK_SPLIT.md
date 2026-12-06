@@ -12,7 +12,7 @@ Each side has about 6,750 functions.
 | Main agent (this chat) | 0x7FF74407E610 to 0x7FF744CD90E5 | Claimed from helper agent (about 6,746 functions) |
 | Main agent (this chat) | 0x7FF744CD90E5 to 0x7FF745800000 | Done (completed in batch 164) |
 | Main agent (this chat) | 0x7FF743F7E610 to 0x7FF74407E610 | Startup area (claimed to do last) |
-| Main agent (this chat) | 0x7FF745800000 to 0x7FF7463DBEA0 | Upper area, currently in progress |
+| Main agent (this chat) | 0x7FF745800000 to 0x7FF7463DBEA0 | Done (completed in batch 223) |
 
 Rules:
 - Stay inside your own range.
@@ -264,3 +264,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 220 | Checked 0x7FF7462A5E80 to 0x7FF7462A9300 (upper area), no clear values |
 | 221 | Checked 0x7FF7462A942B to 0x7FF7462AE7D6 (upper area), no clear values |
 | 222 | Checked 0x7FF7462AE970 to 0x7FF74636084A (upper area), no clear values |
+| 223 | Checked 0x7FF746364150 to 0x7FF7463D3190 (upper area, final 19 functions), no clear values |
