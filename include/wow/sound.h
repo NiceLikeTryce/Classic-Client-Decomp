@@ -26,6 +26,7 @@ static constexpr u32 kSoundZoneKeyBufferBytes = 0x40; // Verified at 0x7FF745375
 static constexpr u32 kSoundZoneNameBufferBytes = 256; // Verified at 0x7FF745376650
 static constexpr u32 kSoundZonePriorityTierCount = 5; // Verified at 0x7FF745377D06
 static constexpr u32 kSoundZoneFadeChannelPrimary = 9; // Verified at 0x7FF745378A25
+static constexpr u32 kSoundZoneDefaultCategory = 18; // Verified at 0x7FF74537E2CA (0x12)
 static constexpr u32 kSoundKitUiButtonClick = 856;
 static constexpr u32 kSoundKitUiBagOpen = 862;
 static constexpr u32 kSoundKitUiQuestOpen = 875;
