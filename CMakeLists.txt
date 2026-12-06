@@ -9,6 +9,7 @@ add_library(wow_decomp STATIC
     src/game/inventory.cpp
     src/game/quests.cpp
     src/game/group.cpp
+    src/game/loot.cpp
     src/world/coords.cpp
     src/world/camera.cpp
     src/world/lighting.cpp
