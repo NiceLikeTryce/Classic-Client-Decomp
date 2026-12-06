@@ -67,8 +67,9 @@ Rules:
 | 84 | Checked 0x7FF7450A3120 to 0x7FF745111E30, unit display/model setup, nothing clear to record |
 | 85 | Checked 0x7FF745113F80 to 0x7FF74511EC30, unit/matrix helper code, nothing clear to record |
 | 86 | Checked 0x7FF7451362A0 to 0x7FF745232C20, destructor/list cleanup code, nothing clear to record |
+| 87 | Checked 0x7FF745246C40 to 0x7FF745295856, TLS init and helper code, nothing clear to record |
 
-Next for main agent: continue the lower part from 0x7FF745232C20 upward.
+Next for main agent: continue the lower part from 0x7FF745295856 upward.
 
 Note: the area from about 0x7FF7453C4000 onward is mostly scrambled code. Expect few clear values there.
 
