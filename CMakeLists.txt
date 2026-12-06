@@ -11,6 +11,7 @@ add_library(wow_decomp STATIC
     src/game/group.cpp
     src/game/loot.cpp
     src/game/social.cpp
+    src/game/professions.cpp
     src/world/coords.cpp
     src/world/camera.cpp
     src/world/lighting.cpp
