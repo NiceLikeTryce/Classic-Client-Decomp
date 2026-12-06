@@ -130,8 +130,9 @@ Rules:
 | 147 | Checked 0x7FF7457AE77B to 0x7FF7457B2517, scrambled/stubs, nothing clear to record |
 | 148 | Checked 0x7FF7457B25D2 to 0x7FF7457B8B54, scrambled/stubs, nothing clear to record |
 | 149 | Checked 0x7FF7457B8C5B to 0x7FF7457BE14E, scrambled/stubs, nothing clear to record |
+| 150 | Checked 0x7FF7457BE6F2 to 0x7FF7457C3F79, scrambled/stubs, nothing clear to record |
 
-Next for main agent: continue the upper part from 0x7FF7457BE14E upward to 0x7FF745800000.
+Next for main agent: continue the upper part from 0x7FF7457C3F79 upward to 0x7FF745800000.
 
 Note: the area from about 0x7FF7453C4000 onward is mostly scrambled code. Expect few clear values there.
 
