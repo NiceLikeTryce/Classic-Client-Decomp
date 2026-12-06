@@ -4,7 +4,7 @@ An open community project to rebuild a **64-bit Windows Classic client** into cl
 
 Helpers study their own legal copy of the game program, write matching C++ code, check that it matches their local copy, and share their progress here.
 
-**New here? Check [docs/HOW_TO_USE.md](docs/HOW_TO_USE.md), [docs/START_HERE.md](docs/START_HERE.md), and [CONTRIBUTING.md](CONTRIBUTING.md).**
+**New here? Check [docs/HOW_TO_USE.md](docs/HOW_TO_USE.md), [docs/START_HERE.md](docs/START_HERE.md), [docs/AGENT_HANDOFF.md](docs/AGENT_HANDOFF.md), and [CONTRIBUTING.md](CONTRIBUTING.md).**
 
 ## Legal & Safe: No Game Files Included
 

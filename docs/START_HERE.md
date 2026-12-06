@@ -24,8 +24,10 @@
 python tools/disasm.py sub_140001000
 ```
 
-## 3. Optional AI Coding Agent Prompt
+## 3. Optional AI Coding Agent Setup & Prompt
 
-You can paste this into your coding assistant to help analyze a claimed block:
+For a full setup and handoff prompt that skips anything already installed on your PC, see [docs/AGENT_HANDOFF.md](AGENT_HANDOFF.md).
+
+Or paste this short prompt into your coding assistant for an already-configured block:
 
 > Work in this repository on `<unit>`. Use `python tools/disasm.py <func>` to inspect functions in your local client executable under `orig/`, write clean C++ implementations under `src/` and headers under `include/wow/`, update `config/functions.csv` (`name`, `status`), and verify with `python tools/check.py` and `python tools/progress.py`. Never commit `orig/` or any `.exe`/`.dll` files.
