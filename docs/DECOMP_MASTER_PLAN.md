@@ -1,9 +1,9 @@
-# WoW Classic v1.14.2 Decompilation Master Plan
+# Classic Client Decompilation Master Plan
 
 **Goal**: Complete all 5 phases below until the decompilation project is 100% complete, verified, and contributor-ready.
 
 ## Phase 1: Label Main Game Areas
-- Scan strings, RTTI names, and import calls in `orig/WowClassic.exe` (`tools/categorize.py`).
+- Scan strings, RTTI names, and import calls in the local Classic client executable under `orig/` (`tools/categorize.py`).
 - Group the 188,594 functions in `config/functions.csv` into named subsystems (`src/math/`, `src/world/`, `src/ui/`, `src/sound/`, `src/net/`, `src/combat/`, `src/data/`).
 - Update `docs/PROGRESS.md` and `progress.json`.
 
@@ -20,7 +20,7 @@
 - Create clear, beginner-friendly GitHub Issues for unclaimed starter blocks pointing to `docs/START_HERE.md` and `CONTRIBUTING.md`.
 
 ## Phase 5: Sync Verified Rules Back to Rust Client
-- Run `python tools/sync_rust.py` to export verified constants, layouts, and behaviors into `G:\G Cortana\Projects\WoW-1.14.2-Rust`.
+- Run `python tools/sync_rust.py` to export verified constants, layouts, and behaviors into the Rust client workspace.
 - Keep both repositories tested, committed, and pushed under `NiceLikeTryce`.
 
 ## Stop Condition

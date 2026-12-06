@@ -3,9 +3,9 @@
 ## 1. Setup Checklist
 
 1. Clone this repository.
-2. Copy your own `WowClassic.exe` (v1.14.2) into `orig/WowClassic.exe`, or on Windows run:
+2. Copy your own Classic client executable into `orig/`, or on Windows run:
    ```powershell
-   .\tools\setup_orig.ps1 -GameDir "C:\Path\To\World of Warcraft"
+   .\tools\setup_orig.ps1 -GameDir "C:\Path\To\GameClient"
    ```
 3. Verify everything is ready:
    ```bash
@@ -28,4 +28,4 @@ python tools/disasm.py sub_140001000
 
 You can paste this into your coding assistant to help analyze a claimed block:
 
-> Work in this repository on `<unit>`. Use `python tools/disasm.py <func>` to inspect functions in `orig/WowClassic.exe`, write clean C++ implementations under `src/` and headers under `include/wow/`, update `config/functions.csv` (`name`, `status`), and verify with `python tools/check.py` and `python tools/progress.py`. Never commit `orig/` or any `.exe`/`.dll` files.
+> Work in this repository on `<unit>`. Use `python tools/disasm.py <func>` to inspect functions in your local client executable under `orig/`, write clean C++ implementations under `src/` and headers under `include/wow/`, update `config/functions.csv` (`name`, `status`), and verify with `python tools/check.py` and `python tools/progress.py`. Never commit `orig/` or any `.exe`/`.dll` files.

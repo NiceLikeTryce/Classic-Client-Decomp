@@ -12,13 +12,13 @@ A short guide for anyone who wants to build on this project or make their own ve
 
 ## What you do not get
 
-- No game files. You need your own legal copy of World of Warcraft Classic 1.14.2.
+- No game files. You need your own legal copy of the Classic client.
 - No finished game code yet. The project is still early, so most functions are not rebuilt.
 
 ## Steps
 
 1. **Download the repo.** Clone it from GitHub.
-2. **Add your game file.** Copy your own `WowClassic.exe` into the `orig` folder. On Windows you can run `tools/setup_orig.ps1 -GameDir "path to your game folder"`.
+2. **Add your game file.** Copy your own Classic client executable into the `orig` folder. On Windows you can run `tools/setup_orig.ps1 -GameDir "path to your game folder"`.
 3. **Check it matches.** Run `python tools/check.py`. It confirms your copy is the same version this project uses. A different version will not work because the addresses will not line up.
 4. **See the progress.** Run `python tools/progress.py`.
 5. **Use the confirmed values.** Open the files in `include/wow/`. They are grouped by topic: sound, data, network, interface and so on.

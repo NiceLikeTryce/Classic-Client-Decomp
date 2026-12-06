@@ -1,10 +1,10 @@
 # Contributing
 
-Thank you for helping with the World of Warcraft Classic v1.14.2 decompilation!
+Thank you for helping with the Classic client decompilation!
 
 ## Rules
 
-1. **Never commit copyrighted files** (`WowClassic.exe`, `.dll`, game data, or leaked material).
+1. **Never commit copyrighted files** (client `.exe`, `.dll`, game data, or leaked material).
 2. **Claim before you work** so two contributors do not duplicate the same block:
    ```bash
    python tools/claim.py list
