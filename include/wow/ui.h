@@ -6,6 +6,8 @@ namespace wow {
 
 static constexpr f32 kDefaultUiScale = 1.0f;
 static constexpr f32 kMinimapRadiusPx = 62.0f;
+static constexpr u32 kPortraitMaskSizePx = 64; // Verified at 0x7FF7457F6280 (0x40)
+static constexpr u32 kPortraitTexSizePx = 128; // Verified at 0x7FF7457F6280 (0x80)
 static constexpr u32 kActionBarSlotsPerPage = 12;
 static constexpr u32 kBagSlotCount = 5;
 
