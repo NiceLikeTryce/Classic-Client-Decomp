@@ -1,6 +1,6 @@
 # World of Warcraft Classic v1.14.2 Decompilation (WIP)
 
-An open, community-driven reverse-engineering and decompilation project for **World of Warcraft Classic (1.14.2, x86_64 Windows)**, modeled after community matching decompilation projects like Halo 2 Decompilation.
+An open, community-driven reverse-engineering and decompilation project for **World of Warcraft Classic (1.14.2, x86_64 Windows)**, modeled after community matching decompilation projects.
 
 Contributors analyze functions from their own legally obtained copy of `WowClassic.exe`, recreate readable C++ logic, verify matches against the original executable, and share progress openly.
 
