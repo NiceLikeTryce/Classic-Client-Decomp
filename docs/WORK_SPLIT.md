@@ -27,7 +27,10 @@ Rules:
 |---|---|
 | 05 to 21 | Labeled functions across the program, up to 0x7FF746276D43 |
 | 22 to 45 | Sequential sweep of 0x7FF745350000 up to 0x7FF7453A3409 |
-| 46 | In progress, starts after 0x7FF7453A3409 |
+| 46 | Done, ends at 0x7FF7453C429B |
+| 47 to 48 | Checked 0x7FF7453C429B to 0x7FF7453D1DD1, mostly scrambled code, nothing clear to record |
+
+Note: the area from about 0x7FF7453C4000 onward is mostly scrambled code. Expect few clear values there.
 
 Next for main agent: continue from 0x7FF7453A3409 upward.
 
