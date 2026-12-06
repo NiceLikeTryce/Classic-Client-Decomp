@@ -11,6 +11,7 @@ static constexpr f32 kBackpedalSpeedYdsPerSec = 4.5f;
 static constexpr f32 kWalkSpeedYdsPerSec = 2.5f;
 static constexpr f32 kSwimSpeedYdsPerSec = 4.7222f;
 static constexpr u32 kClientLoadMapLogBufferBytes = 0x800; // Verified at 0x7FF74403C663
+static constexpr u32 kMapPosFloorOverrideOffset = 16; // Verified at 0x7FF744CEA580
 
 struct Vec3 {
     f32 x;
