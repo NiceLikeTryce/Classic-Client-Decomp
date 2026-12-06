@@ -54,8 +54,9 @@ Rules:
 | 71 | Checked 0x7FF744E297D8 to 0x7FF744E2F2A8 (lower part of my range), scrambled or failed to decompile, nothing clear to record |
 | 72 | Checked 0x7FF744E2F78C to 0x7FF744E33F41 (lower part of my range), scrambled or failed to decompile, nothing clear to record |
 | 73 | Checked 0x7FF744E3479D to 0x7FF744E39A6F (lower part of my range), scrambled or failed to decompile, nothing clear to record |
+| 74 | Checked 0x7FF744E39E46 to 0x7FF744E3EB52 (lower part of my range), scrambled or failed to decompile, nothing clear to record |
 
-Next for main agent: continue the lower part from 0x7FF744E39A6F upward.
+Next for main agent: continue the lower part from 0x7FF744E3EB52 upward.
 
 Note: the area from about 0x7FF7453C4000 onward is mostly scrambled code. Expect few clear values there.
 
