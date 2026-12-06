@@ -12,6 +12,7 @@ static constexpr u32 kNetClientFnv1aOffsetBasis = 0x811C9DC5; // Verified at 0x7
 static constexpr u32 kNetClientFnv1aPrime = 0x01000193; // Verified at 0x7FF7440CB6B0
 static constexpr u32 kAuroraPbStringBytes = 0x28; // Verified at 0x7FF745C521B0
 static constexpr u32 kAuroraPbSmallStringCap = 15; // Verified at 0x7FF745C521B0
+static constexpr u32 kAuroraVoiceDescBytes = 0x38; // Verified at 0x7FF745C86FB0
 
 u16 read_u16_le(const u8* buf);
 
