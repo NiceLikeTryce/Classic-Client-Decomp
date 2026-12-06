@@ -6,7 +6,7 @@ Helpers study their own legal copy of the game program, write matching C++ code,
 
 **New here? Check [docs/HOW_TO_USE.md](docs/HOW_TO_USE.md), [docs/START_HERE.md](docs/START_HERE.md), and [CONTRIBUTING.md](CONTRIBUTING.md).**
 
-## Legality
+## Legal & Safe: No Game Files Included
 
 - No game files (`.exe`, `.dll`, or game data).
 - No leaked source code or private tools.
