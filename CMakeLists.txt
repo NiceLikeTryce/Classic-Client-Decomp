@@ -34,6 +34,7 @@ add_library(wow_decomp STATIC
     src/combat/player_stats.cpp
     src/combat/talents.cpp
     src/combat/auras.cpp
+    src/combat/unit.cpp
 )
 
 target_include_directories(wow_decomp PUBLIC include)
