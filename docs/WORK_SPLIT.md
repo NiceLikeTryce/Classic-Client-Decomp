@@ -276,3 +276,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 232 | Checked 0x7FF74432D3D0 to 0x7FF74435D300 (lower area), no clear values |
 | 233 | Checked 0x7FF74435DB98 to 0x7FF744383580 (lower area), no clear values |
 | 234 | Checked 0x7FF7443840BD to 0x7FF74438CCBA (lower area), no clear values |
+| 235 | Checked 0x7FF74438DD50 to 0x7FF7443934E1 (lower area), no clear values |
