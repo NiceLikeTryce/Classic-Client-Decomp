@@ -15,6 +15,7 @@ static constexpr u32 kSoundBufferStatusFiltered = 3; // Verified at 0x7FF74538A5
 static constexpr u32 kSoundBufferStatusLoading = 4; // Verified at 0x7FF74538A5E0
 static constexpr u32 kSoundBufferStatusFallback = 7; // Verified at 0x7FF74538A5E0
 static constexpr u32 kFmodMaxDriverSlots = 8; // Verified at 0x7FF745AE5430
+static constexpr u32 kMaxFmodChannels = 200; // Verified at 0x7FF745357189
 static constexpr u32 kSoundKitUiButtonClick = 856;
 static constexpr u32 kSoundKitUiBagOpen = 862;
 static constexpr u32 kSoundKitUiQuestOpen = 875;
