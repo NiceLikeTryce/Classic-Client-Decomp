@@ -61,8 +61,9 @@ Rules:
 | 78 | Done, 0x7FF744E578E4 to 0x7FF744F4A0F0, added spell power scaling constant to combat.h |
 | 79 | Done, 0x7FF744F4AD70 to 0x7FF744F5A630, added M2 attachment entry size to world.h |
 | 80 | Done, 0x7FF744F5A9F0 to 0x7FF744F7BF50, added M2 highlight command ID to world.h |
+| 81 | Checked 0x7FF744F7C1C0 to 0x7FF744FD5FD0, clean destructor/helper code, nothing clear to record |
 
-Next for main agent: continue the lower part from 0x7FF744F7BF50 upward.
+Next for main agent: continue the lower part from 0x7FF744FD5FD0 upward.
 
 Note: the area from about 0x7FF7453C4000 onward is mostly scrambled code. Expect few clear values there.
 
