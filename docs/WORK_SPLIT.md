@@ -65,8 +65,9 @@ Rules:
 | 82 | Checked 0x7FF744FD60EB to 0x7FF745006AB9, timer calibration and helper code, nothing clear to record |
 | 83 | Checked 0x7FF745007040 to 0x7FF7450971C9, memory stats and helper code, nothing clear to record |
 | 84 | Checked 0x7FF7450A3120 to 0x7FF745111E30, unit display/model setup, nothing clear to record |
+| 85 | Checked 0x7FF745113F80 to 0x7FF74511EC30, unit/matrix helper code, nothing clear to record |
 
-Next for main agent: continue the lower part from 0x7FF745111E30 upward.
+Next for main agent: continue the lower part from 0x7FF74511EC30 upward.
 
 Note: the area from about 0x7FF7453C4000 onward is mostly scrambled code. Expect few clear values there.
 
