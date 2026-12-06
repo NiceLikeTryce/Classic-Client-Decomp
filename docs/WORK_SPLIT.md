@@ -30,8 +30,9 @@ Rules:
 | 46 | Done, ends at 0x7FF7453C429B |
 | 47 to 48 | Checked 0x7FF7453C429B to 0x7FF7453D1DD1, mostly scrambled code, nothing clear to record |
 | 49 | Checked 0x7FF744CD90E5 to 0x7FF744CDB9ED (lower part of my range), only cleanup fragments, nothing clear to record |
+| 50 | Checked 0x7FF744CDC409 to 0x7FF744CEFBCD (lower part of my range), scrambled or failed to decompile, nothing clear to record |
 
-Next for main agent: continue the lower part from 0x7FF744CDB9ED upward.
+Next for main agent: continue the lower part from 0x7FF744CEFBCD upward.
 
 Note: the area from about 0x7FF7453C4000 onward is mostly scrambled code. Expect few clear values there.
 
