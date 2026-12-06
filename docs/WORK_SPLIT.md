@@ -80,3 +80,4 @@ Next for main agent: continue from 0x7FF7453A3409 upward.
 | 126 | 0x7FF7442F2020 to 0x7FF74431F788, no game values (standard program checks only) |
 | 127 | 0x7FF74431F984 to 0x7FF7443398A0, no clear values |
 | 128 | 0x7FF7443469C8 to 0x7FF74434F298, no clear values |
+| 129 | 0x7FF744350CBC to 0x7FF74435D300, no clear values |
