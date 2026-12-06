@@ -21,6 +21,9 @@ static constexpr u32 kDb2ColumnMetaBaseOffset = 0x20; // Verified at 0x7FF745371
 static constexpr u32 kDb2HashSlotBytes = 0x18; // Verified at 0x7FF74538EDD0
 static constexpr u32 kDb2HashSlotEmptyFill = 0xDDDDDDDD; // Verified at 0x7FF74538EDD0
 static constexpr u32 kDb2HashGrowthStep = 10; // Verified at 0x7FF74538EDD0
+static constexpr u32 kDb2StreamReadTimeoutMs = 300000; // Verified at 0x7FF7453919FC
+static constexpr u32 kDirectoryQueryKindCount = 4; // Verified at 0x7FF745391E80
+static constexpr u32 kDirectoryPathBufferBytes = 256; // Verified at 0x7FF745391E80
 
 bool is_wdc3_header(u32 magic);
 
