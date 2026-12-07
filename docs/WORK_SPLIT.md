@@ -23,8 +23,8 @@ Each side has about 6,750 functions.
 | Team A (Primary) | 0x7FF744390000 to 0x7FF7446B0000 | Done (completed in batch 474) |
 | Team A (Primary) | 0x7FF7446B0000 to 0x7FF7449C0000 | Done (completed in batch 519) |
 | Team A (Primary) | 0x7FF7449C0000 to 0x7FF744CD90E5 | Done (completed in batch 663) |
-| Team A (Primary) | 0x7FF744CD90E5 to 0x7FF744FA0000 | Active (small functions < 0x80) |
-| Unclaimed | 0x7FF744FA0000 to 0x7FF745260000 | Open for contributors |
+| Team A (Primary) | 0x7FF744CD90E5 to 0x7FF744FA0000 | Done (completed in batch 794) |
+| Team A (Primary) | 0x7FF744FA0000 to 0x7FF745260000 | Active (small functions < 0x80) |
 | Unclaimed | 0x7FF745260000 to 0x7FF745530000 | Open for contributors |
 | Unclaimed | 0x7FF745530000 to 0x7FF745800000 | Open for contributors |
 | Unclaimed | 0x7FF745800000 to 0x7FF745AF0000 | Open for contributors |
@@ -855,3 +855,4 @@ Next for Team A: continue from 0x7FF7453A3409 upward.
 | 791 | Checked 0x7FF744EAC250 to 0x7FF744F16CD0 (Pass 2 small functions, range 0x7FF744CD90E5-0x7FF744FA0000), no clear values |
 | 792 | Checked 0x7FF744F1C2E0 to 0x7FF744F60290 (Pass 2 small functions, range 0x7FF744CD90E5-0x7FF744FA0000), no clear values |
 | 793 | Checked 0x7FF744F60DA0 to 0x7FF744F8FB10 (Pass 2 small functions, range 0x7FF744CD90E5-0x7FF744FA0000), no clear values |
+| 794 | Checked 0x7FF744F8FE10 to 0x7FF744F9EE29 (Pass 2 small functions, range 0x7FF744CD90E5-0x7FF744FA0000, chunk complete), no clear values |
