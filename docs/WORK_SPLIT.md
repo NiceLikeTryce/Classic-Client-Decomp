@@ -21,8 +21,8 @@ Each side has about 6,750 functions.
 | Team A (Primary) | 0x7FF743F7E610 to 0x7FF74407E610 | Done (completed in batch 427) |
 | Team A (Primary) | 0x7FF74407E610 to 0x7FF744390000 | Done (completed in batch 450) |
 | Team A (Primary) | 0x7FF744390000 to 0x7FF7446B0000 | Done (completed in batch 474) |
-| Team A (Primary) | 0x7FF7446B0000 to 0x7FF7449C0000 | Active (small functions < 0x80) |
-| Unclaimed | 0x7FF7449C0000 to 0x7FF744CD90E5 | Open for contributors |
+| Team A (Primary) | 0x7FF7446B0000 to 0x7FF7449C0000 | Done (completed in batch 519) |
+| Team A (Primary) | 0x7FF7449C0000 to 0x7FF744CD90E5 | Active (small functions < 0x80) |
 | Unclaimed | 0x7FF744CD90E5 to 0x7FF744FA0000 | Open for contributors |
 | Unclaimed | 0x7FF744FA0000 to 0x7FF745260000 | Open for contributors |
 | Unclaimed | 0x7FF745260000 to 0x7FF745530000 | Open for contributors |
