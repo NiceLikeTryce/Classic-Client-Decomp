@@ -635,3 +635,4 @@ Next for Team A: continue from 0x7FF7453A3409 upward.
 | 571 | Checked 0x7FF744B976B1 to 0x7FF744B9B957 (Pass 2 small functions, range 0x7FF7449C0000-0x7FF744CD90E5), no clear values |
 | 572 | Checked 0x7FF744B9BCC8 to 0x7FF744B9D95E (Pass 2 small functions, range 0x7FF7449C0000-0x7FF744CD90E5), no clear values |
 | 573 | Checked 0x7FF744B9D9B7 to 0x7FF744B9ED27 (Pass 2 small functions, range 0x7FF7449C0000-0x7FF744CD90E5), no clear values |
+| 574 | Checked 0x7FF744B9EE0A to 0x7FF744B9FC3F (Pass 2 small functions, range 0x7FF7449C0000-0x7FF744CD90E5), no clear values |
