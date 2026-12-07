@@ -920,3 +920,4 @@ Next for Team A: continue from 0x7FF7453A3409 upward.
 | 856 | Checked 0x7FF745556A92 to 0x7FF74555BD60 (Pass 2 small functions, range 0x7FF745530000-0x7FF745800000), no clear values |
 | 857 | Checked 0x7FF74555BDCF to 0x7FF745560214 (Pass 2 small functions, range 0x7FF745530000-0x7FF745800000), no clear values |
 | 858 | Checked 0x7FF745560262 to 0x7FF745564658 (Pass 2 small functions, range 0x7FF745530000-0x7FF745800000), no clear values |
+| 859 | Checked 0x7FF7455646F5 to 0x7FF745568103 (Pass 2 small functions, range 0x7FF745530000-0x7FF745800000), no clear values |
