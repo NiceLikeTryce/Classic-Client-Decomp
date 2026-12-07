@@ -32,6 +32,22 @@ Each side has about 6,750 functions.
 | Team A (Primary) | 0x7FF745DF0000 to 0x7FF7460E0000 | Done (completed in batch 1018) |
 | Team A (Primary) | 0x7FF7460E0000 to 0x7FF7463DBEA0 | Done (completed in batch 1041) |
 
+## Who Owns What (Pass 3: C++ Implementations & Deep Constants)
+
+| Owner | Range | Status |
+|---|---|---|
+| Team A (Primary) | batch_1 to batch_100 | Active (Pass 3: C++ implementations & deep constants) |
+| Unclaimed | batch_101 to batch_200 | Open for contributors |
+| Unclaimed | batch_201 to batch_300 | Open for contributors |
+| Unclaimed | batch_301 to batch_400 | Open for contributors |
+| Unclaimed | batch_401 to batch_500 | Open for contributors |
+| Unclaimed | batch_501 to batch_600 | Open for contributors |
+| Unclaimed | batch_601 to batch_700 | Open for contributors |
+| Unclaimed | batch_701 to batch_800 | Open for contributors |
+| Unclaimed | batch_801 to batch_900 | Open for contributors |
+| Unclaimed | batch_901 to batch_1000 | Open for contributors |
+| Unclaimed | batch_1001 to batch_1041 | Open for contributors |
+
 Rules:
 - Stay inside your own claimed range.
 - Before every push, run `git pull --rebase origin main`.
@@ -1103,3 +1119,4 @@ Next for Team A: continue from 0x7FF7453A3409 upward.
 | 1039 | Checked 0x7FF7463634F6 to 0x7FF7463BBD7F (Pass 2 small functions, range 0x7FF7460E0000-0x7FF7463DBEA0), no clear values |
 | 1040 | Checked 0x7FF7463BC020 to 0x7FF7463D33A0 (Pass 2 small functions, range 0x7FF7460E0000-0x7FF7463DBEA0), no clear values |
 | 1041 | Checked 0x7FF7463D6270 to 0x7FF7463DA140 (Pass 2 small functions, range 0x7FF7460E0000-0x7FF7463DBEA0), no clear values |
+| P3-02 | Reviewed batch_02.c (Pass 3, range batch_1 to batch_100), no clear C++ functions or named values yet |
