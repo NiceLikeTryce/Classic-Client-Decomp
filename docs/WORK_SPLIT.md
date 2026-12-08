@@ -43,8 +43,8 @@ Each side has about 6,750 functions.
 | Team A (Primary) | batch_401 to batch_500 | Done |
 | Team A (Primary) | batch_501 to batch_600 | Done |
 | Team A (Primary) | batch_601 to batch_700 | Done |
-| Team A (Primary) | batch_701 to batch_800 | Active (Pass 3: C++ implementations & deep constants) |
-| Unclaimed | batch_801 to batch_900 | Open for contributors |
+| Team A (Primary) | batch_701 to batch_800 | Done |
+| Team A (Primary) | batch_801 to batch_900 | Active (Pass 3: C++ implementations & deep constants) |
 | Unclaimed | batch_901 to batch_1000 | Open for contributors |
 | Unclaimed | batch_1001 to batch_1041 | Open for contributors |
 
@@ -1917,3 +1917,4 @@ Next for Team A: continue from 0x7FF7453A3409 upward.
 | P3-797 | Reviewed batch_797.c (Pass 3, range batch_701 to batch_800), no clear C++ functions or named values yet |
 | P3-798 | Reviewed batch_798.c (Pass 3, range batch_701 to batch_800), no clear C++ functions or named values yet |
 | P3-799 | Reviewed batch_799.c (Pass 3, range batch_701 to batch_800), no clear C++ functions or named values yet |
+| P3-800 | Reviewed batch_800.c (Pass 3, range batch_701 to batch_800), no clear C++ functions or named values yet |
