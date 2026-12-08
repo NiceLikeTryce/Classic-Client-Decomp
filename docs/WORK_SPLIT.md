@@ -1270,3 +1270,4 @@ Next for Team A: continue from 0x7FF7453A3409 upward.
 | P3-150 | Reviewed batch_150.c (Pass 3, range batch_101 to batch_200), obfuscated/unclear code only, skipped |
 | P3-151 | Reviewed batch_151.c (Pass 3, range batch_101 to batch_200), obfuscated/unclear code only, skipped |
 | P3-152 | Reviewed batch_152.c (Pass 3, range batch_101 to batch_200), obfuscated/unclear code only, skipped |
+| P3-153 | Reviewed batch_153.c (Pass 3, range batch_101 to batch_200), obfuscated/unclear code only, skipped |
