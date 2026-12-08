@@ -1213,3 +1213,4 @@ Next for Team A: continue from 0x7FF7453A3409 upward.
 | P3-93 | Reviewed batch_93.c (Pass 3, range batch_1 to batch_100), obfuscated/unclear code only, skipped |
 | P3-94 | Reviewed batch_94.c (Pass 3, range batch_1 to batch_100), obfuscated/unclear code only, skipped |
 | P3-95 | Reviewed batch_95.c (Pass 3, range batch_1 to batch_100), no clear C++ functions or named values yet |
+| P3-96 | Reviewed batch_96.c (Pass 3, range batch_1 to batch_100), no clear C++ functions or named values yet |
