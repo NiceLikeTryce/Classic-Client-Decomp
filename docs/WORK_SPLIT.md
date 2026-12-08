@@ -1388,3 +1388,4 @@ Next for Team A: continue from 0x7FF7453A3409 upward.
 | P3-268 | Reviewed batch_268.c (Pass 3, range batch_201 to batch_300), no clear C++ functions or named values yet |
 | P3-269 | Reviewed batch_269.c (Pass 3, range batch_201 to batch_300), no clear C++ functions or named values yet |
 | P3-270 | Reviewed batch_270.c (Pass 3, range batch_201 to batch_300), no clear C++ functions or named values yet |
+| P3-271 | Reviewed batch_271.c (Pass 3, range batch_201 to batch_300), no clear C++ functions or named values yet |
