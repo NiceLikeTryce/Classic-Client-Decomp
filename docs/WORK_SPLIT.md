@@ -1718,3 +1718,4 @@ Next for Team A: continue from 0x7FF7453A3409 upward.
 | P3-598 | Reviewed batch_598.c (Pass 3, range batch_501 to batch_600), no clear C++ functions or named values yet |
 | P3-599 | Reviewed batch_599.c (Pass 3, range batch_501 to batch_600), no clear C++ functions or named values yet |
 | P3-600 | Reviewed batch_600.c (Pass 3, range batch_501 to batch_600), no clear C++ functions or named values yet |
+| P3-601 | Reviewed batch_601.c (Pass 3, range batch_601 to batch_700), no clear C++ functions or named values yet |
