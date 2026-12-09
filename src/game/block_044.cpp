@@ -33,4 +33,31 @@ bool sub_140B1F820(S44_16* dst, S44_16* src) {
     return true;
 }
 
+extern void dtor_member56(void* p);
+extern void free_sized56(void* p, u32 size);
+
+void* sub_140B15110(u8* self, u32 flags) {
+    dtor_member56(self + 0x20);
+    if (flags & 1) {
+        free_sized56(self, 0xb0);
+    }
+    return self;
+}
+
+void* sub_140B158A0(u8* self, u32 flags) {
+    dtor_member56(self + 0x48);
+    if (flags & 1) {
+        free_sized56(self, 0xc8);
+    }
+    return self;
+}
+
+void* sub_140B16590(u8* self, u32 flags) {
+    dtor_member56(self + 0x28);
+    if (flags & 1) {
+        free_sized56(self, 0x40);
+    }
+    return self;
+}
+
 } // namespace wow
