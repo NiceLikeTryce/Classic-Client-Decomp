@@ -41,4 +41,19 @@ void sub_1422CFB50(void* a, void* b, void* c, void* d) {
     reg_var(a, b, c, d, 0x20, 0x10, 0x1, &g_b, &g_a, 0);
 }
 
+extern u8 g_a81, g_b81;
+extern void reg_var81(void* a, void* b, void* c, void* d, u32 e, u32 f, u32 g, void* h, void* i, u32 j, u32 k);
+
+void sub_1422D71A0(void* a, void* b, void* c, void* d, u32 k) {
+    reg_var81(a, b, c, d, 0x40, 0x10, 0x2, &g_b81, &g_a81, 0x1, k);
+}
+
+void sub_1422D7200(void* a, void* b, void* c, void* d, u32 k) {
+    reg_var81(a, b, c, d, 0x40, 0x20, 0x1, &g_b81, &g_a81, 0x1, k);
+}
+
+void sub_1422D7540(void* a, void* b, void* c, void* d, u32 k) {
+    reg_var81(a, b, c, d, 0x4, 0x10, 0x1, &g_b81, &g_a81, 0x0, k);
+}
+
 } // namespace wow
