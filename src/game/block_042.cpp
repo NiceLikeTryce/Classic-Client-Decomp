@@ -73,4 +73,23 @@ bool sub_140AA3B80(void* /*unused*/, void* arg) {
     return true;
 }
 
+extern void helper_write_u32(void* arg, u32 val);
+
+bool sub_140A90850(u8* self, void* arg) {
+    helper_u32(arg, 0x31ca);
+    helper_write_u32(arg, *reinterpret_cast<u32*>(*reinterpret_cast<u8**>(self + 0x20)));
+    return true;
+}
+
+bool sub_140A94780(u8* self, void* arg) {
+    helper_u32(arg, 0x322f);
+    helper_write_u32(arg, *reinterpret_cast<u32*>(*reinterpret_cast<u8**>(self + 0x20)));
+    return true;
+}
+
+bool sub_140AA52F0(u8* self, void* arg) {
+    helper_u32(arg, 0x34fa);
+    helper_write_u32(arg, *reinterpret_cast<u32*>(*reinterpret_cast<u8**>(self + 0x20)));
+    return true;
+}
 } // namespace wow

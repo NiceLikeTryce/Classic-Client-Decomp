@@ -136,4 +136,31 @@ void sub_141DA7970(ObjAny* dst, ObjAny* src) {
     }
 }
 
+extern void* g_vtbl41[];
+extern void dtor_member41(void* p);
+extern void dtor_base41(void* p);
+
+void sub_141DA27E0(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtbl41;
+    dtor_member41(self + 0x8);
+    dtor_base41(self);
+}
+
+void sub_141DA2810(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtbl41;
+    dtor_member41(self + 0x8);
+    dtor_base41(self);
+}
+
+void sub_141DA2840(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtbl41;
+    dtor_member41(self + 0x8);
+    dtor_base41(self);
+}
+
+void sub_141DA2BE0(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtbl41;
+    dtor_member41(self + 0x8);
+    dtor_base41(self);
+}
 } // namespace wow

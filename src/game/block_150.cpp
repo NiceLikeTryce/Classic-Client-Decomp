@@ -2502,4 +2502,22 @@ void sub_1425B3A60() {
     atexit_fn(&g_dtor);
 }
 
+extern u8 g_obj52, g_str52;
+extern void init_52(void* p, u32 zero, void* s, u32 neg2, u8 one);
+extern void atexit_52(void* p);
+
+void sub_1425BAE40() {
+    init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1);
+    atexit_52(&g_obj52);
+}
+
+void sub_1425BC4A0() {
+    init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1);
+    atexit_52(&g_obj52);
+}
+
+void sub_1425BEDD0() {
+    init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1);
+    atexit_52(&g_obj52);
+}
 } // namespace wow

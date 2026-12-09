@@ -76,4 +76,11 @@ bool sub_140A76A20(void* /*unused*/, void* arg) {
     return true;
 }
 
+extern void helper_write_u32(void* arg, u32 val);
+
+bool sub_140A74C70(u8* self, void* arg) {
+    helper_u32(arg, 0x36ea);
+    helper_write_u32(arg, *reinterpret_cast<u32*>(*reinterpret_cast<u8**>(self + 0x20)));
+    return true;
+}
 } // namespace wow
