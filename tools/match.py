@@ -41,10 +41,14 @@ def find_vcvars() -> Path | None:
 
 
 def compile_obj(cpp_path: Path, out_obj: Path, vcvars: Path) -> None:
+    msvc_root = vcvars.parent.parent.parent / "Tools" / "MSVC"
+    ver_arg = ""
+    if msvc_root.is_dir() and any(p.name.startswith("14.29") for p in msvc_root.iterdir()):
+        ver_arg = " -vcvars_ver=14.29"
     bat = out_obj.with_suffix(".bat")
     bat.write_text(
         f'@echo off\n'
-        f'call "{vcvars}" >nul\n'
+        f'call "{vcvars}"{ver_arg} >nul\n'
         f'cl.exe /nologo /c /O2 /Oi /Gy /GS- /std:c++17 /I "{ROOT / "include"}" '
         f'"{cpp_path}" /Fo"{out_obj}"\n',
         encoding="utf-8",

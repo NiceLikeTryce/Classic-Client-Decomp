@@ -93,4 +93,57 @@ ObjA7ED60* sub_140A7ED60(ObjA7ED60* self) {
     return self;
 }
 
+extern void helper_36ea(void* p, u32 tag);
+extern void helper_write_u32(void* p, u32 val);
+
+bool sub_140A74C70(u8* self, void* dst) {
+    helper_36ea(dst, 0x36ea);
+    helper_write_u32(dst, **reinterpret_cast<u32**>(self + 0x20));
+    return true;
+}
+
+struct Obj53 {
+    u8 pad[0x28];
+    void* ptr;
+    u64 pad2;
+    long long flag;
+};
+extern u8 g_file53[];
+extern void free_mem53(void* p, u8* file, int line, u64 zero);
+
+void sub_140A425F0(Obj53* self) {
+    if (self->flag >= 0) {
+        free_mem53(self->ptr, g_file53, -6, 0);
+        self->ptr = nullptr;
+    }
+}
+
+struct Obj53_20 {
+    u8 pad[0x20];
+    void* ptr;
+    u64 pad2;
+    long long flag;
+};
+
+void sub_140A42630(Obj53_20* self) {
+    if (self->flag >= 0) {
+        free_mem53(self->ptr, g_file53, -6, 0);
+        self->ptr = nullptr;
+    }
+}
+
+void sub_140A42760(Obj53_20* self) {
+    if (self->flag >= 0) {
+        free_mem53(self->ptr, g_file53, -6, 0);
+        self->ptr = nullptr;
+    }
+}
+
+void sub_140A43DB0(Obj53_20* self) {
+    if (self->flag >= 0) {
+        free_mem53(self->ptr, g_file53, -6, 0);
+        self->ptr = nullptr;
+    }
+}
+
 } // namespace wow
