@@ -20,4 +20,11 @@ void sub_142476EE0(void* ctx) {
     call_145(n ? n : g_default_name, t, ctx);
 }
 
+void sub_142476E90(void* ctx) {
+    Obj145* o = get_obj145(ctx, 0);
+    void* t = o->target;
+    const char* n = o->name();
+    call_145(n ? n : g_default_name, t, ctx);
+}
+
 } // namespace wow
