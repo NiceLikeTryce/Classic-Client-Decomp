@@ -510,4 +510,15 @@ void sub_141E10700(u8* self) {
     *reinterpret_cast<void**>(self + 0x28) = alloc_b120();
 }
 
+extern void* g_vtbl45[];
+extern void base_ctor45(void* p);
+extern void init45(void* p);
+
+void* sub_141E02710(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtbl45;
+    base_ctor45(self + 8);
+    init45(self);
+    return self;
+}
+
 } // namespace wow
