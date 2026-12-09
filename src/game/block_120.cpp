@@ -548,4 +548,36 @@ void* sub_141E026C0(u8* self, void* arg) {
     return self;
 }
 
+struct Inner88 {
+    virtual void destroy(int flags);
+};
+
+struct Obj88 {
+    void* vtbl;
+    u64 base;
+    u64 pad;
+    Inner88* a;
+    u64 pad2;
+    Inner88* b;
+};
+
+extern void* g_vtbl88[];
+extern Obj88* g_singleton88;
+extern void dtor_base88(void* p);
+extern void dtor_self88(void* p);
+
+void sub_141E051D0(Obj88* self) {
+    self->vtbl = g_vtbl88;
+    if (self != g_singleton88) {
+        if (self->a) {
+            self->a->destroy(1);
+        }
+        if (self->b) {
+            self->b->destroy(1);
+        }
+    }
+    dtor_base88(&self->base);
+    dtor_self88(self);
+}
+
 } // namespace wow

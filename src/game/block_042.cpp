@@ -73,4 +73,18 @@ bool sub_140AA3B80(void* /*unused*/, void* arg) {
     return true;
 }
 
+struct Elem42 {
+    u8 data[0x128];
+};
+
+extern void dtor_elem42(Elem42* p);
+
+void sub_140AAFF90(Elem42* begin, Elem42* end) {
+    for (Elem42* p = begin; p != end; ++p) {
+        if (p) {
+            dtor_elem42(p);
+        }
+    }
+}
+
 } // namespace wow
