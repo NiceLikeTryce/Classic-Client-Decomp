@@ -1,4 +1,5 @@
 #include "wow/types.h"
+#include <cstring>
 
 namespace wow {
 
@@ -40,5 +41,48 @@ void sub_1425CF690() {
     init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1);
     atexit_52(&g_obj52);
 }
+
+struct State151_68 { void* ptr; u64 cap; u32 state; u32 pad; };
+extern State151_68 g_s151_68;
+extern u8 g_name151_68[];
+extern void free_mem151_68(void* p, u8* file, int line, u64 zero);
+
+#define DEF_FREE68_151(fn) \
+void fn() { \
+    if (g_s151_68.state == 3 && g_s151_68.ptr) { \
+        free_mem151_68(g_s151_68.ptr, g_name151_68, 0x25, 0); \
+    } \
+    std::memset(&g_s151_68, 0, sizeof(g_s151_68)); \
+}
+
+DEF_FREE68_151(sub_1425C8350)
+DEF_FREE68_151(sub_1425CD040)
+DEF_FREE68_151(sub_1425CE920)
+DEF_FREE68_151(sub_1425CEBD0)
+DEF_FREE68_151(sub_1425CEC20)
+DEF_FREE68_151(sub_1425CEC70)
+DEF_FREE68_151(sub_1425CECC0)
+DEF_FREE68_151(sub_1425CED20)
+DEF_FREE68_151(sub_1425CEDE0)
+DEF_FREE68_151(sub_1425CF000)
+DEF_FREE68_151(sub_1425CF100)
+DEF_FREE68_151(sub_1425CF6D0)
+DEF_FREE68_151(sub_1425CF720)
+DEF_FREE68_151(sub_1425CF770)
+DEF_FREE68_151(sub_1425CF7C0)
+DEF_FREE68_151(sub_1425CF870)
+
+extern void* g_p1_75;
+extern void* g_p2_75;
+
+#define DEF_FREE75_151(fn) \
+void fn() { \
+    if (g_p1_75) free_mem151_68(g_p1_75, g_name151_68, -2, 0); \
+    if (g_p2_75) free_mem151_68(g_p2_75, g_name151_68, -2, 0); \
+}
+
+DEF_FREE75_151(sub_1425C2720)
+DEF_FREE75_151(sub_1425C2770)
+DEF_FREE75_151(sub_1425C27C0)
 
 } // namespace wow

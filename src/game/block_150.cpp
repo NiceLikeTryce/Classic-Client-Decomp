@@ -1,4 +1,5 @@
 #include "wow/types.h"
+#include <cstring>
 
 namespace wow {
 
@@ -2520,4 +2521,29 @@ void sub_1425BEDD0() {
     init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1);
     atexit_52(&g_obj52);
 }
+
+struct State150_68 { void* ptr; u64 cap; u32 state; u32 pad; };
+extern State150_68 g_s150_68;
+extern u8 g_name150_68[];
+extern void free_mem150_68(void* p, u8* file, int line, u64 zero);
+
+#define DEF_FREE68_150(fn) \
+void fn() { \
+    if (g_s150_68.state == 3 && g_s150_68.ptr) { \
+        free_mem150_68(g_s150_68.ptr, g_name150_68, 0x25, 0); \
+    } \
+    std::memset(&g_s150_68, 0, sizeof(g_s150_68)); \
+}
+
+DEF_FREE68_150(sub_1425A9FA0)
+DEF_FREE68_150(sub_1425AAF80)
+DEF_FREE68_150(sub_1425B32C0)
+DEF_FREE68_150(sub_1425B7580)
+DEF_FREE68_150(sub_1425B7B30)
+DEF_FREE68_150(sub_1425B7B90)
+DEF_FREE68_150(sub_1425B7BF0)
+DEF_FREE68_150(sub_1425B9450)
+DEF_FREE68_150(sub_1425B98C0)
+DEF_FREE68_150(sub_1425B9A00)
+
 } // namespace wow
