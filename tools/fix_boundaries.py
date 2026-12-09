@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Fixes truncated/merged function sizes in config/functions.csv using exact x64 disassembly bounds."""
+
+from __future__ import annotations
+
+import csv
+from collections import Counter
+from pathlib import Path
+
+import capstone
+import pefile
+
+import match as match_mod
+
+ROOT = Path(__file__).resolve().parent.parent
+CSV_PATH = ROOT / "config" / "functions.csv"
+PROLOGUES = (b"\x48\x83\xec", b"\x40\x53\x48", b"\x48\x89\x5c", b"\x40\x55\x48", b"\x40\x57\x48", b"\x4c\x8b\xdc")
+
+
+def main() -> int:
+    exe_path = match_mod.find_unpacked_exe()
+    if not exe_path:
+        print("Unpacked exe not found.")
+        return 1
+    pe = pefile.PE(str(exe_path), fast_load=True)
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+
+    with CSV_PATH.open("r", newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        fieldnames = list(reader.fieldnames or [])
+        rows = list(reader)
+
+    fixed = 0
+    sizes_after: Counter[int] = Counter()
+    for r in rows:
+        if r["status"].strip().lower() != "todo":
+            continue
+        rva = int(r["rva"], 16)
+        va = int(r["address"], 16)
+        sz = int(r["size"])
+        if rva % 16 != 0:
+            continue
+        head = pe.get_data(rva, 4)
+        if len(head) < 3 or head[:3] not in PROLOGUES:
+            continue
+        buf = pe.get_data(rva, 512)
+        if not buf:
+            continue
+
+        max_jmp = va
+        true_sz = None
+        for ins in md.disasm(buf, va):
+            if ins.mnemonic == "int3":
+                break
+            if ins.mnemonic.startswith("j") and ins.op_str.startswith("0x"):
+                t = int(ins.op_str, 16)
+                if va <= t < va + 512 and ins.mnemonic != "jmp":
+                    if t > max_jmp:
+                        max_jmp = t
+                elif ins.mnemonic == "jmp" and max_jmp < t < va + 512 and pe.get_data(rva + (ins.address + ins.size - va), 1) != b"\xcc":
+                    max_jmp = t
+                    continue
+            end_cur = ins.address + ins.size
+            if end_cur > max_jmp and ins.mnemonic in ("ret", "jmp"):
+                nxt_b = pe.get_data(rva + (end_cur - va), 1)
+                if nxt_b == b"\xcc" or (rva + (end_cur - va)) % 16 == 0:
+                    true_sz = end_cur - va
+                    break
+
+        if true_sz and true_sz > 0 and true_sz != sz:
+            r["size"] = str(true_sz)
+            fixed += 1
+            sizes_after[true_sz] += 1
+
+    with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w.writeheader()
+        w.writerows(rows)
+
+    print(f"Fixed {fixed} function boundaries in config/functions.csv!")
+    print("Top 15 newly-repaired sizes:", sizes_after.most_common(15))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
