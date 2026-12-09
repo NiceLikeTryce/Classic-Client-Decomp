@@ -116,11 +116,20 @@ def compare_bytes(compiled: bytes, relocs: set[int], target: bytes) -> tuple[int
     return matched, total
 
 
+def extract_sub_name(mangled: str) -> str | None:
+    import re
+
+    m = re.search(r"sub_[0-9A-Fa-f]+", mangled)
+    return m.group(0).lower() if m else None
+
+
 def main() -> int:
     if len(sys.argv) < 2:
-        print("Usage: python tools/match.py <src/path/file.cpp> [target_rva_or_name]")
+        print("Usage: python tools/match.py <src/path/file.cpp> [target_rva_or_name] [--apply]")
         return 1
-    cpp_rel = sys.argv[1]
+    apply_matches = "--apply" in sys.argv[1:]
+    pos_args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    cpp_rel = pos_args[0]
     cpp_path = (ROOT / cpp_rel).resolve()
     if not cpp_path.is_file():
         print(f"Missing C++ file: {cpp_path}", file=sys.stderr)
@@ -141,32 +150,49 @@ def main() -> int:
         funcs = extract_coff_functions(obj_path)
 
     print(f"Compiled {cpp_rel} -> {len(funcs)} function(s):")
-    target_query = sys.argv[2].strip().lower() if len(sys.argv) >= 3 else None
-    pe = None
-    target_row = None
-    if target_query:
-        with CSV_PATH.open("r", newline="", encoding="utf-8") as f:
-            for row in csv.DictReader(f):
-                if (
-                    row["name"].lower() == target_query
-                    or row["rva"].lower() == target_query
-                    or row["address"].lower() == target_query
-                ):
-                    target_row = row
-                    break
-        if target_row:
-            pe = pefile.PE(str(exe_path), fast_load=True)
+    target_query = pos_args[1].strip().lower() if len(pos_args) >= 2 else None
+    pe = pefile.PE(str(exe_path), fast_load=True)
 
+    with CSV_PATH.open("r", newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        fieldnames = list(reader.fieldnames or [])
+        rows = list(reader)
+
+    by_name = {r["name"].lower(): i for i, r in enumerate(rows)}
+    by_rva = {r["rva"].lower(): i for i, r in enumerate(rows)}
+    by_addr = {r["address"].lower(): i for i, r in enumerate(rows)}
+
+    matched_now: list[str] = []
     for name, fn_bytes, relocs in funcs:
-        if pe and target_row:
-            rva = int(target_row["rva"], 16)
-            sz = int(target_row["size"])
+        row_idx = None
+        if target_query and len(funcs) == 1:
+            row_idx = by_name.get(target_query) or by_rva.get(target_query) or by_addr.get(target_query)
+        else:
+            sub_key = extract_sub_name(name)
+            if sub_key:
+                row_idx = by_name.get(sub_key)
+
+        if row_idx is not None:
+            row = rows[row_idx]
+            rva = int(row["rva"], 16)
+            sz = int(row["size"])
             orig_bytes = pe.get_data(rva, sz)
             matched, total = compare_bytes(fn_bytes, relocs, orig_bytes)
             pct = (matched / total * 100.0) if total else 0.0
-            print(f"  {name}: {len(fn_bytes)} bytes vs {target_row['name']} ({sz} bytes) -> {pct:.1f}% ({matched}/{total})")
+            print(f"  {row['name']}: {len(fn_bytes)}B vs {sz}B -> {pct:.1f}% ({matched}/{total})")
+            if apply_matches and matched == total and total > 0:
+                if rows[row_idx]["status"] != "matched":
+                    rows[row_idx]["status"] = "matched"
+                    matched_now.append(row["name"])
         else:
             print(f"  {name}: {len(fn_bytes)} bytes ({len(relocs)//4} relocs)")
+
+    if apply_matches and matched_now:
+        with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(rows)
+        print(f"Marked {len(matched_now)} function(s) as matched in config/functions.csv!")
     return 0
 
 
