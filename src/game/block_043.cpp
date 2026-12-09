@@ -49,4 +49,15 @@ Elem43_208* sub_140AC4030(Elem43_208* first, Elem43_208* last, Elem43_208* dst) 
     return dst + n;
 }
 
+struct Buf43 { void* ptr; u64 pad; long long flag; };
+struct Obj127_43 { Buf43 b0; Buf43 b1; Buf43 b2; };
+extern u8 g_file43[];
+extern void free_mem43(void* p, u8* file, int line, u64 zero);
+
+void sub_140AEDED0(Obj127_43* self) {
+    if (self->b2.flag >= 0) { free_mem43(self->b2.ptr, g_file43, -6, 0); self->b2.ptr = nullptr; }
+    if (self->b1.flag >= 0) { free_mem43(self->b1.ptr, g_file43, -6, 0); self->b1.ptr = nullptr; }
+    if (self->b0.flag >= 0) { free_mem43(self->b0.ptr, g_file43, -6, 0); self->b0.ptr = nullptr; }
+}
+
 } // namespace wow

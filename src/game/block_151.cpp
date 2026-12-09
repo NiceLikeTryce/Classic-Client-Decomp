@@ -102,4 +102,21 @@ void sub_1425CEFB0() {
     }
 }
 
+struct Obj70_151 { void* vtbl; void* ptr; u64 pad; long long flag; };
+extern Obj70_151 g_obj70_151;
+extern void* g_vtbl70_151[];
+
+#define DEF_DTOR70_151(fn) \
+void fn() { \
+    g_obj70_151.vtbl = g_vtbl70_151; \
+    if (g_obj70_151.flag >= 0) { \
+        free_mem151_68(g_obj70_151.ptr, g_name151_68, -6, 0); \
+        g_obj70_151.ptr = nullptr; \
+    } \
+}
+
+DEF_DTOR70_151(sub_1425CEE40)
+DEF_DTOR70_151(sub_1425CEE90)
+DEF_DTOR70_151(sub_1425CEEE0)
+
 } // namespace wow

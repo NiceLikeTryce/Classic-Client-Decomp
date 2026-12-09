@@ -165,4 +165,13 @@ Obj86_38* sub_140A5EFE0(Obj86_38* self, u32 flags) {
     return self;
 }
 
+struct Obj51_41 { void* ptr; u64 pad; long long flag; };
+
+void sub_140A41920(Obj51_41* self) {
+    if (self->flag >= 0) {
+        free_mem53(self->ptr, g_file53, -6, 0);
+        self->ptr = nullptr;
+    }
+}
+
 } // namespace wow
