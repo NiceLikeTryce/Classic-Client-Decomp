@@ -95,4 +95,11 @@ bool sub_140A91570(u8* self, void* arg) {
     return true;
 }
 
+extern void init_42(void* self, u32 a2, u32 a3, u32 a4, u32 a5);
+
+void* sub_140AA67D0(void* self, u32 a2, u32 a3, u32 a4) {
+    init_42(self, a2, a3, a4, 0x7fffffff);
+    return self;
+}
+
 } // namespace wow
