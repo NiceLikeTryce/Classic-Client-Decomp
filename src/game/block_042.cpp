@@ -87,4 +87,12 @@ void sub_140AAFF90(Elem42* begin, Elem42* end) {
     }
 }
 
+extern void helper_write_ptr42(void* arg, void* p);
+
+bool sub_140A91570(u8* self, void* arg) {
+    helper_u32(arg, 0x32bd);
+    helper_write_ptr42(arg, self + 0x20);
+    return true;
+}
+
 } // namespace wow
