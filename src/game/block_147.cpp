@@ -252,4 +252,25 @@ bool sub_1424C6610(u8* self, void* arg) {
     return true;
 }
 
+extern void member_copy(void* p, void* arg);
+
+void* sub_1424C3760(u8* self, void* arg) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    member_copy(self + 0x20, arg);
+    return self;
+}
+
+void* sub_1424C37E0(u8* self, void* arg) { *reinterpret_cast<void**>(self) = g_vtable; *reinterpret_cast<u32*>(self + 0x18) = 0; member_init(self + 0x20); member_copy(self + 0x20, arg); return self; }
+void* sub_1424C3860(u8* self, void* arg) { *reinterpret_cast<void**>(self) = g_vtable; *reinterpret_cast<u32*>(self + 0x18) = 0; member_init(self + 0x20); member_copy(self + 0x20, arg); return self; }
+void* sub_1424C38E0(u8* self, void* arg) { *reinterpret_cast<void**>(self) = g_vtable; *reinterpret_cast<u32*>(self + 0x18) = 0; member_init(self + 0x20); member_copy(self + 0x20, arg); return self; }
+void* sub_1424C3960(u8* self, void* arg) { *reinterpret_cast<void**>(self) = g_vtable; *reinterpret_cast<u32*>(self + 0x18) = 0; member_init(self + 0x20); member_copy(self + 0x20, arg); return self; }
+void* sub_1424C39E0(u8* self, void* arg) { *reinterpret_cast<void**>(self) = g_vtable; *reinterpret_cast<u32*>(self + 0x18) = 0; member_init(self + 0x20); member_copy(self + 0x20, arg); return self; }
+void* sub_1424C3A60(u8* self, void* arg) { *reinterpret_cast<void**>(self) = g_vtable; *reinterpret_cast<u32*>(self + 0x18) = 0; member_init(self + 0x20); member_copy(self + 0x20, arg); return self; }
+void* sub_1424C3AE0(u8* self, void* arg) { *reinterpret_cast<void**>(self) = g_vtable; *reinterpret_cast<u32*>(self + 0x18) = 0; member_init(self + 0x20); member_copy(self + 0x20, arg); return self; }
+void* sub_1424C3B60(u8* self, void* arg) { *reinterpret_cast<void**>(self) = g_vtable; *reinterpret_cast<u32*>(self + 0x18) = 0; member_init(self + 0x20); member_copy(self + 0x20, arg); return self; }
+void* sub_1424C3BE0(u8* self, void* arg) { *reinterpret_cast<void**>(self) = g_vtable; *reinterpret_cast<u32*>(self + 0x18) = 0; member_init(self + 0x20); member_copy(self + 0x20, arg); return self; }
+void* sub_1424C3C60(u8* self, void* arg) { *reinterpret_cast<void**>(self) = g_vtable; *reinterpret_cast<u32*>(self + 0x18) = 0; member_init(self + 0x20); member_copy(self + 0x20, arg); return self; }
+
 } // namespace wow
