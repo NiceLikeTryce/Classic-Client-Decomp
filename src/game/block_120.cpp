@@ -621,4 +621,32 @@ void* sub_141E07010(Obj88* self, u32 flags) {
     return self;
 }
 
+extern u8* write_varint_slow(u32 v, u8* p);
+extern u8* serialize_msg(void* msg, u8* p);
+
+#define DEF_PB127(fn) \
+u8* fn(u32 field_num, u32* msg, u8* target) { \
+    u32 tag = (field_num << 3) | 2; \
+    u8* p; \
+    if (tag < 0x80) { \
+        *target = static_cast<u8>(tag); \
+        p = target + 1; \
+    } else if (tag < 0x4000) { \
+        *target = static_cast<u8>(tag | 0x80); \
+        *(target + 1) = static_cast<u8>(tag >> 7); \
+        p = target + 2; \
+    } else { \
+        p = write_varint_slow(tag, target); \
+    } \
+    u32 sz = msg[5]; \
+    if (sz < 0x80) { \
+        *p = static_cast<u8>(sz); \
+        return serialize_msg(msg, p + 1); \
+    } \
+    return serialize_msg(msg, write_varint_slow(sz, p)); \
+}
+
+DEF_PB127(sub_141E005C0)
+DEF_PB127(sub_141E00640)
+
 } // namespace wow
