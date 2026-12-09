@@ -38,4 +38,29 @@ void sub_141ED31D0(ObjAny* dst, ObjAny* src) {
     }
 }
 
+struct Inner69 {
+    virtual void destroy(int flags);
+};
+
+struct Obj69 {
+    void* vtbl;
+    u64 base;
+    u64 pad;
+    Inner69* a;
+};
+
+extern void* g_vtbl69[];
+extern Obj69* g_singleton69;
+extern void dtor_base69(void* p);
+extern void dtor_self69(void* p);
+
+void sub_141ED0CC0(Obj69* self) {
+    self->vtbl = g_vtbl69;
+    if (self != g_singleton69 && self->a) {
+        self->a->destroy(1);
+    }
+    dtor_base69(&self->base);
+    dtor_self69(self);
+}
+
 } // namespace wow
