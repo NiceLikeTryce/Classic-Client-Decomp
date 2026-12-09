@@ -273,4 +273,24 @@ void* sub_1424C3B60(u8* self, void* arg) { *reinterpret_cast<void**>(self) = g_v
 void* sub_1424C3BE0(u8* self, void* arg) { *reinterpret_cast<void**>(self) = g_vtable; *reinterpret_cast<u32*>(self + 0x18) = 0; member_init(self + 0x20); member_copy(self + 0x20, arg); return self; }
 void* sub_1424C3C60(u8* self, void* arg) { *reinterpret_cast<void**>(self) = g_vtable; *reinterpret_cast<u32*>(self + 0x18) = 0; member_init(self + 0x20); member_copy(self + 0x20, arg); return self; }
 
+extern void wr_u16_147(void* dst, u16 v);
+extern void wr_u32_147(void* dst, u32 v);
+extern void wr_u8_147(void* dst, u8 v);
+extern void wr_ptr_147(void* dst, void* p);
+
+bool sub_1424C6DD0(u8* self, void* dst) {
+    wr_u16_147(dst, 0x39f8);
+    wr_ptr_147(dst, self + 0x20);
+    wr_u32_147(dst, *reinterpret_cast<u32*>(self + 0x30));
+    wr_u32_147(dst, *reinterpret_cast<u32*>(self + 0x34));
+    return true;
+}
+
+bool sub_1424D3F90(u8* self, void* dst) {
+    wr_ptr_147(dst, self);
+    wr_u8_147(dst, self[0x10]);
+    wr_u8_147(dst, self[0x11]);
+    return true;
+}
+
 } // namespace wow

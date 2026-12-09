@@ -222,4 +222,17 @@ bool sub_140A7B640(u8* self, void* dst) {
     return true;
 }
 
+struct Pod16_41 { u64 lo, hi; };
+extern void helper_pod16_41(void* dst, void* src);
+
+bool sub_140A686E0(u8* dst, u8* src) {
+    if (dst == src) return false;
+    *reinterpret_cast<Pod16_41*>(dst + 0x20) = *reinterpret_cast<Pod16_41*>(src + 0x20);
+    *reinterpret_cast<u32*>(dst + 0x30) = *reinterpret_cast<u32*>(src + 0x30);
+    dst[0x50] = src[0x50];
+    dst[0x51] = src[0x51];
+    helper_pod16_41(dst + 0x38, src + 0x38);
+    return true;
+}
+
 } // namespace wow

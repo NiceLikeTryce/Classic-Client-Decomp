@@ -649,4 +649,30 @@ u8* fn(u32 field_num, u32* msg, u8* target) { \
 DEF_PB127(sub_141E005C0)
 DEF_PB127(sub_141E00640)
 
+struct CheckVtbl {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual u8 check();
+};
+struct CheckObj {
+    void* pad0;
+    void* pad1;
+    u8 flags;
+    CheckVtbl* inner;
+};
+extern CheckObj* g_check_fallback;
+
+#define DEF_CHK52_120(fn) \
+bool fn(CheckObj* self) { \
+    if (self->flags & 1) { \
+        CheckVtbl* p = self->inner; \
+        if (!p) p = g_check_fallback->inner; \
+        if (!p->check()) return false; \
+    } \
+    return true; \
+}
+
+DEF_CHK52_120(sub_141E116F0)
+DEF_CHK52_120(sub_141E11A00)
+DEF_CHK52_120(sub_141E11A40)
+
 } // namespace wow
