@@ -97,4 +97,27 @@ DEF_DTOR86_44(sub_140B158E0, 0x20, 0x30, 0x38)
 DEF_DTOR86_44(sub_140B15A00, 0x30, 0x40, 0x48)
 DEF_DTOR86_44(sub_140B160B0, 0x58, 0x68, 0xf0)
 
+struct Pod16_44 { u64 lo, hi; };
+
+#define DEF_CP_U8_44(fn) bool fn(u8* d, u8* s) { d[0x20] = s[0x20]; helper_b1b860(d + 0x28, s + 0x28); return true; }
+#define DEF_CP_U32_44(fn) bool fn(u8* d, u8* s) { *reinterpret_cast<u32*>(d + 0x20) = *reinterpret_cast<u32*>(s + 0x20); helper_b1b860(d + 0x28, s + 0x28); return true; }
+#define DEF_CP_U64_44(fn) bool fn(u8* d, u8* s) { *reinterpret_cast<u64*>(d + 0x20) = *reinterpret_cast<u64*>(s + 0x20); helper_b1b860(d + 0x28, s + 0x28); return true; }
+#define DEF_CP_P16_44(fn) bool fn(u8* d, u8* s) { *reinterpret_cast<Pod16_44*>(d + 0x20) = *reinterpret_cast<Pod16_44*>(s + 0x20); helper_b1b860(d + 0x30, s + 0x30); return true; }
+
+DEF_CP_U8_44(sub_140B1AEC0)
+DEF_CP_U8_44(sub_140B20E30)
+DEF_CP_U32_44(sub_140B1B7E0)
+DEF_CP_U32_44(sub_140B1CA20)
+DEF_CP_U32_44(sub_140B1F800)
+DEF_CP_U32_44(sub_140B223E0)
+DEF_CP_U64_44(sub_140B20500)
+DEF_CP_P16_44(sub_140B1F420)
+DEF_CP_P16_44(sub_140B20DF0)
+DEF_CP_P16_44(sub_140B20E10)
+
+bool sub_140B21190(u8* d, u8* s) {
+    helper_b1b860(d + 0x20, s + 0x20);
+    return true;
+}
+
 } // namespace wow

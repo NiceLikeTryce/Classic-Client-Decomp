@@ -122,4 +122,13 @@ bool sub_140AA52F0(u8* self, void* dst) {
     return true;
 }
 
+struct Pod16_42 { u64 lo, hi; };
+extern void helper_pod16_42(void* dst, void* src);
+
+bool sub_140A884D0(u8* dst, u8* src) {
+    *reinterpret_cast<Pod16_42*>(dst + 0x38) = *reinterpret_cast<Pod16_42*>(src + 0x38);
+    helper_pod16_42(dst + 0x20, src + 0x20);
+    return true;
+}
+
 } // namespace wow
