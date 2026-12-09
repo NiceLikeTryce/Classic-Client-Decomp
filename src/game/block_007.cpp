@@ -910,4 +910,73 @@ void sub_1401D7590() {
     register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
 }
 
+extern u8 g_obj;
+extern u8 g_dtor;
+extern void init_obj(void* p);
+extern void atexit_fn(void* fn);
+
+void sub_1401DC140() {
+    init_obj(&g_obj);
+    atexit_fn(&g_dtor);
+}
+
+void sub_1401DF2C0() {
+    init_obj(&g_obj);
+    atexit_fn(&g_dtor);
+}
+
+void sub_1401DF2E0() {
+    init_obj(&g_obj);
+    atexit_fn(&g_dtor);
+}
+
+void sub_1401DF300() {
+    init_obj(&g_obj);
+    atexit_fn(&g_dtor);
+}
+
+void sub_1401DF700() {
+    init_obj(&g_obj);
+    atexit_fn(&g_dtor);
+}
+
+void sub_1401E1D30() {
+    init_obj(&g_obj);
+    atexit_fn(&g_dtor);
+}
+
+void sub_1401E1D50() {
+    init_obj(&g_obj);
+    atexit_fn(&g_dtor);
+}
+
+void sub_1401E1D70() {
+    init_obj(&g_obj);
+    atexit_fn(&g_dtor);
+}
+
+void sub_1401E2F60() {
+    init_obj(&g_obj);
+    atexit_fn(&g_dtor);
+}
+
+void sub_1401E2F80() {
+    init_obj(&g_obj);
+    atexit_fn(&g_dtor);
+}
+
+void sub_1401E2FA0() {
+    init_obj(&g_obj);
+    atexit_fn(&g_dtor);
+}
+
+void sub_1401E2FC0() {
+    init_obj(&g_obj);
+    atexit_fn(&g_dtor);
+}
+
+void sub_1401E32C0() {
+    init_obj(&g_obj);
+    atexit_fn(&g_dtor);
+}
 } // namespace wow
