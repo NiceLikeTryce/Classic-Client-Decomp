@@ -22,4 +22,31 @@ void* sub_140ADF6E0(u8* self) {
     return self;
 }
 
+struct Elem81 { u8 data[0xf8]; };
+extern void copy_elem81(Elem81* dst, Elem81* src);
+
+Elem81* sub_140AC6180(Elem81* first, Elem81* last, Elem81* dst) {
+    for (; first != last; ++dst, ++first) {
+        copy_elem81(dst, first);
+    }
+    return dst;
+}
+
+struct Elem43_11c { u8 data[0x11c]; };
+extern void copy_bytes43(void* dst, const void* src, u64 bytes);
+
+Elem43_11c* sub_140AC3F90(Elem43_11c* first, Elem43_11c* last, Elem43_11c* dst) {
+    long long n = last - first;
+    copy_bytes43(dst, first, static_cast<u64>(n) * sizeof(Elem43_11c));
+    return dst + n;
+}
+
+struct Elem43_208 { u8 data[0x208]; };
+
+Elem43_208* sub_140AC4030(Elem43_208* first, Elem43_208* last, Elem43_208* dst) {
+    long long n = last - first;
+    copy_bytes43(dst, first, static_cast<u64>(n) * sizeof(Elem43_208));
+    return dst + n;
+}
+
 } // namespace wow
