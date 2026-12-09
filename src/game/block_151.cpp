@@ -40,4 +40,5 @@ void sub_1425CF690() {
     init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1);
     atexit_52(&g_obj52);
 }
+
 } // namespace wow

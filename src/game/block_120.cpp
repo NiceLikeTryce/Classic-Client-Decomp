@@ -502,4 +502,12 @@ void* sub_141E02C10(u8* self) {
     return self;
 }
 
+extern void* alloc_a120();
+extern void* alloc_b120();
+
+void sub_141E10700(u8* self) {
+    *reinterpret_cast<void**>(self + 0x18) = alloc_a120();
+    *reinterpret_cast<void**>(self + 0x28) = alloc_b120();
+}
+
 } // namespace wow
