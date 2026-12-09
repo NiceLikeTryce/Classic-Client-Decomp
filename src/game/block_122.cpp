@@ -85,4 +85,35 @@ void* sub_141E91990(u8* self) {
     return self;
 }
 
+struct Inner122 {
+    u64 pad;
+    u64 count;
+};
+
+struct Node122 {
+    u64 vtbl;
+    Inner122* child;
+    u8 flags;
+    u8 pad11[7];
+    void* inner;
+};
+
+extern Node122* g_def122;
+extern void* transform122(int mode, void* inner, void* val);
+extern void* tail122(Inner122** pchild, void* val);
+
+void* sub_141E8F280(Node122* self, void* val) {
+    if (self->flags & 1) {
+        void* p = self->inner;
+        if (!p) {
+            p = g_def122->inner;
+        }
+        val = transform122(1, p, val);
+    }
+    if (self->child && self->child->count != 0) {
+        return tail122(&self->child, val);
+    }
+    return val;
+}
+
 } // namespace wow
