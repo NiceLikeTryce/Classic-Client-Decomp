@@ -76,4 +76,21 @@ bool sub_140A76A20(void* /*unused*/, void* arg) {
     return true;
 }
 
+struct ObjA7ED60 {
+    void* vtbl;
+    u64 pad1[2];
+    u32 f18;
+    u32 pad2;
+    void* ptr20;
+    u8 buf28[16];
+};
+extern void* g_vtbl_a7ed60[];
+
+ObjA7ED60* sub_140A7ED60(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+
 } // namespace wow

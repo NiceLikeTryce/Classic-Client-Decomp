@@ -60,4 +60,12 @@ void* sub_140B16590(u8* self, u32 flags) {
     return self;
 }
 
+extern void helper_b1b860(void* dst, void* src);
+
+bool sub_140B1B860(u8* dst, u8* src) {
+    *reinterpret_cast<u32*>(dst + 0x20) = *reinterpret_cast<u32*>(src + 0x20);
+    helper_b1b860(dst + 0x28, src + 0x28);
+    return true;
+}
+
 } // namespace wow
