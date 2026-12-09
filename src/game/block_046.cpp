@@ -1,0 +1,20 @@
+#include "wow/types.h"
+
+namespace wow {
+
+extern void write_a46(void* dst, void* p);
+extern void write_u32_46(void* dst, u32 v);
+extern void write_u16_46(void* dst, u16 v);
+
+bool sub_140BACB00(u8* self, void* dst) {
+    write_a46(dst, self);
+    write_a46(dst, self + 0x10);
+    write_u32_46(dst, *reinterpret_cast<u32*>(self + 0x20));
+    write_u32_46(dst, *reinterpret_cast<u32*>(self + 0x24));
+    write_u32_46(dst, *reinterpret_cast<u32*>(self + 0x28));
+    write_u16_46(dst, *reinterpret_cast<u16*>(self + 0x2c));
+    write_u32_46(dst, *reinterpret_cast<u32*>(self + 0x30));
+    return true;
+}
+
+} // namespace wow
