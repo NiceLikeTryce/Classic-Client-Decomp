@@ -12,6 +12,18 @@ ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "config" / "functions.csv"
 SECTIONS_PATH = ROOT / "config" / "sections.json"
 DEFAULT_EXE = ROOT / "orig" / "WowClassic.exe"
+UNPACKED_CANDIDATES = [
+    ROOT / "orig" / "wow_world_module.exe",
+    Path(r"D:\Users\Tryc3\Documents\WoW Vanilla stuff\z 1442 decompfolder\Winterspring 1142\_re\fixed\wow_world_module.exe"),
+]
+
+
+def resolve_exe(force_packed: bool = False) -> Path | None:
+    if not force_packed:
+        for p in UNPACKED_CANDIDATES:
+            if p.is_file():
+                return p
+    return DEFAULT_EXE if DEFAULT_EXE.is_file() else None
 
 
 def rva_to_raw(sections: list[dict], rva: int) -> int | None:
@@ -29,11 +41,13 @@ def main() -> int:
     if len(sys.argv) < 2:
         print("Usage: python tools/disasm.py <sub_140001000 | 0x140001000>")
         return 1
-    if not DEFAULT_EXE.is_file():
+    force_packed = "--packed" in sys.argv[1:]
+    exe_path = resolve_exe(force_packed)
+    if not exe_path:
         print(f"Missing {DEFAULT_EXE}. Run tools/setup_orig.ps1 first.", file=sys.stderr)
         return 1
 
-    query = sys.argv[1].strip().lower()
+    query = next((a for a in sys.argv[1:] if not a.startswith("--")), "").strip().lower()
     target = None
     with CSV_PATH.open("r", newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
@@ -44,17 +58,22 @@ def main() -> int:
         print(f"Function not found in config/functions.csv: {sys.argv[1]}", file=sys.stderr)
         return 1
 
-    sections = json.loads(SECTIONS_PATH.read_text(encoding="utf-8"))
     rva = int(target["rva"], 16)
     size = int(target["size"])
-    raw = rva_to_raw(sections, rva)
-    if raw is None:
-        print("Could not map RVA to raw file offset.", file=sys.stderr)
-        return 1
+    if exe_path.name.lower() == "wow_world_module.exe":
+        import pefile  # type: ignore
 
-    with DEFAULT_EXE.open("rb") as f:
-        f.seek(raw)
-        code = f.read(size)
+        pe = pefile.PE(str(exe_path), fast_load=True)
+        code = pe.get_data(rva, size)
+    else:
+        sections = json.loads(SECTIONS_PATH.read_text(encoding="utf-8"))
+        raw = rva_to_raw(sections, rva)
+        if raw is None:
+            print("Could not map RVA to raw file offset.", file=sys.stderr)
+            return 1
+        with exe_path.open("rb") as f:
+            f.seek(raw)
+            code = f.read(size)
 
     va = int(target["address"], 16)
     print(f"Function: {target['name']} | VA: {target['address']} | RVA: {target['rva']} | Size: {size} bytes | Unit: {target['unit']}")
