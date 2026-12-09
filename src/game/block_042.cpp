@@ -143,4 +143,53 @@ bool sub_140A8ECA0(u8* self, void* dst) {
     return true;
 }
 
+extern void wr_u8_42(void* dst, u8 v);
+
+bool sub_140A8F930(u8* self, void* dst) {
+    helper_u32(dst, 0x325b);
+    wr_ptr_42(dst, self + 0x20);
+    helper_write_u32_42(dst, *reinterpret_cast<u32*>(self + 0x30));
+    helper_write_u32_42(dst, *reinterpret_cast<u32*>(self + 0x34));
+    return true;
+}
+
+bool sub_140A90890(u8* self, void* dst) {
+    helper_u32(dst, 0x3206);
+    helper_write_u32_42(dst, **reinterpret_cast<u32**>(self + 0x20));
+    return true;
+}
+
+bool sub_140A92530(u8* self, void* dst) {
+    helper_u32(dst, 0x31db);
+    wr_ptr_42(dst, self + 0x20);
+    wr_f32_42(dst, *reinterpret_cast<f32*>(self + 0x30));
+    wr_f32_42(dst, *reinterpret_cast<f32*>(self + 0x34));
+    wr_f32_42(dst, *reinterpret_cast<f32*>(self + 0x38));
+    return true;
+}
+
+bool sub_140A93FA0(u8* self, void* dst) {
+    helper_u32(dst, 0x31ae);
+    wr_ptr_42(dst, self + 0x20);
+    wr_ptr_42(dst, self + 0x30);
+    helper_write_u32_42(dst, *reinterpret_cast<u32*>(self + 0x40));
+    return true;
+}
+
+bool sub_140AA3200(u8* self, void* dst) {
+    helper_u32(dst, 0x34bf);
+    wr_ptr_42(dst, self + 0x20);
+    wr_u8_42(dst, self[0x30]);
+    wr_u8_42(dst, self[0x31]);
+    return true;
+}
+
+bool sub_140AA3960(u8* self, void* dst) {
+    helper_u32(dst, 0x3537);
+    wr_ptr_42(dst, self + 0x20);
+    helper_write_u32_42(dst, *reinterpret_cast<u32*>(self + 0x30));
+    helper_write_u32_42(dst, *reinterpret_cast<u32*>(self + 0x34));
+    return true;
+}
+
 } // namespace wow

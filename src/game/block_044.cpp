@@ -120,4 +120,10 @@ bool sub_140B21190(u8* d, u8* s) {
     return true;
 }
 
+bool sub_140B23290(u8* d, u8* s) {
+    helper_b1b860(d + 0x20, s + 0x20);
+    helper_b1b860(d + 0xe8, s + 0xe8);
+    return true;
+}
+
 } // namespace wow
