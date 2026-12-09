@@ -1256,4 +1256,21 @@ void sub_14104BC80(
     }
 }
 
+extern Tmp32_65* make_122_65(Tmp32_65* out, Pod16 a2, u32 a3);
+using FnCb122_65 = void(*)(u64 hash, Pod16 a1, Tmp32_65* out);
+void sub_141066DE0(const Pod16* a1, const Pod16* a2, u32 a3) {
+    auto fn = *reinterpret_cast<FnCb122_65*>(get_ctx() + 0x12b90);
+    if (fn) {
+        Tmp32_65 tmp;
+        fn(0x11d3979e703988f9ULL, *a1, make_122_65(&tmp, *a2, a3));
+    }
+}
+void sub_141066E60(const Pod16* a1, const Pod16* a2, u32 a3) {
+    auto fn = *reinterpret_cast<FnCb122_65*>(get_ctx() + 0x12b98);
+    if (fn) {
+        Tmp32_65 tmp;
+        fn(0xba67c5f182a15668ULL, *a1, make_122_65(&tmp, *a2, a3));
+    }
+}
+
 } // namespace wow
