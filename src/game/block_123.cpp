@@ -63,4 +63,27 @@ void sub_141ED0CC0(Obj69* self) {
     dtor_self69(self);
 }
 
+struct Obj122 {
+    void* vtbl;
+    u64 base;
+    u64 pad;
+    Inner69* a;
+    Inner69* b;
+};
+extern void free_sized123(void* p, u32 sz);
+
+void* sub_141ED13A0(Obj122* self, u32 flags) {
+    self->vtbl = g_vtbl69;
+    if (self != reinterpret_cast<Obj122*>(g_singleton69)) {
+        if (self->a) self->a->destroy(1);
+        if (self->b) self->b->destroy(1);
+    }
+    dtor_base69(&self->base);
+    dtor_self69(self);
+    if (flags & 1) {
+        free_sized123(self, 0x28);
+    }
+    return self;
+}
+
 } // namespace wow
