@@ -1,0 +1,42 @@
+#include "wow/types.h"
+
+namespace wow {
+
+extern u8 g_file34[];
+extern void free_mem34(void* p, u8* file, int line, u64 zero);
+extern void* g_vtbl1_34[];
+extern void* g_vtbl2_34[];
+
+struct Buf34 {
+    void* ptr;
+    u64 pad;
+    long long flag;
+    ~Buf34() {
+        if (flag >= 0) {
+            free_mem34(ptr, g_file34, 0xff, 0);
+            ptr = nullptr;
+        }
+    }
+};
+
+struct Base34 {
+    void* vtbl;
+    u8 pad[0x78 - 8];
+    ~Base34() {
+        vtbl = g_vtbl2_34;
+    }
+};
+
+struct Obj127_34 : Base34 {
+    Buf34 b1;
+    Buf34 b2;
+    ~Obj127_34() {
+        vtbl = g_vtbl1_34;
+    }
+};
+
+void sub_1408819D0(Obj127_34* self) {
+    self->~Obj127_34();
+}
+
+} // namespace wow
