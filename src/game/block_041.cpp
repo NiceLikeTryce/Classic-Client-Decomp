@@ -146,4 +146,23 @@ void sub_140A43DB0(Obj53_20* self) {
     }
 }
 
+struct Obj86_38 {
+    u8 pad[0x38];
+    void* ptr;
+    u64 pad2;
+    long long flag;
+};
+extern void free_sized41(void* p, u32 sz);
+
+Obj86_38* sub_140A5EFE0(Obj86_38* self, u32 flags) {
+    if (self->flag >= 0) {
+        free_mem53(self->ptr, g_file53, -6, 0);
+        self->ptr = nullptr;
+    }
+    if (flags & 1) {
+        free_sized41(self, 0x58);
+    }
+    return self;
+}
+
 } // namespace wow

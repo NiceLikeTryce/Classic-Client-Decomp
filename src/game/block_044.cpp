@@ -68,4 +68,33 @@ bool sub_140B1B860(u8* dst, u8* src) {
     return true;
 }
 
+template <u32 PtrOff, u32 FlagOff, u32 FreeSz>
+struct Obj86_44 {
+    u8 pad[PtrOff];
+    void* ptr;
+    u8 pad2[FlagOff - PtrOff - 8];
+    long long flag;
+};
+extern u8 g_file44_86[];
+extern void free_mem44_86(void* p, u8* file, int line, u64 zero);
+extern void free_sized44_86(void* p, u32 sz);
+
+#define DEF_DTOR86_44(fn, PO, FO, SZ) \
+Obj86_44<PO, FO, SZ>* fn(Obj86_44<PO, FO, SZ>* self, u32 flags) { \
+    if (self->flag >= 0) { \
+        free_mem44_86(self->ptr, g_file44_86, -6, 0); \
+        self->ptr = nullptr; \
+    } \
+    if (flags & 1) { \
+        free_sized44_86(self, SZ); \
+    } \
+    return self; \
+}
+
+DEF_DTOR86_44(sub_140B15690, 0x20, 0x30, 0x38)
+DEF_DTOR86_44(sub_140B15840, 0x20, 0x30, 0x38)
+DEF_DTOR86_44(sub_140B158E0, 0x20, 0x30, 0x38)
+DEF_DTOR86_44(sub_140B15A00, 0x30, 0x40, 0x48)
+DEF_DTOR86_44(sub_140B160B0, 0x58, 0x68, 0xf0)
+
 } // namespace wow
