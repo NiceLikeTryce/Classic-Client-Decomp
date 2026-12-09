@@ -1947,3 +1947,4 @@ Next for Team A: continue from 0x7FF7453A3409 upward.
 | P3-827 | Reviewed batch_827.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
 | P3-828 | Reviewed batch_828.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
 | P3-829 | Reviewed batch_829.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-830 | Reviewed batch_830.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
