@@ -479,4 +479,27 @@ void sub_141E0DD90(ObjAny* dst, ObjAny* src) {
     }
 }
 
+extern void* g_vtbl55[];
+extern void base_ctor55(void* p);
+
+void* sub_141E00B10(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtbl55;
+    base_ctor55(self + 8);
+    *reinterpret_cast<u64*>(self + 0x10) = 0;
+    *reinterpret_cast<u64*>(self + 0x18) = 0;
+    *reinterpret_cast<u64*>(self + 0x20) = 0;
+    *reinterpret_cast<u64*>(self + 0x28) = 0;
+    return self;
+}
+
+void* sub_141E02C10(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtbl55;
+    base_ctor55(self + 8);
+    *reinterpret_cast<u64*>(self + 0x10) = 0;
+    *reinterpret_cast<u64*>(self + 0x18) = 0;
+    *reinterpret_cast<u64*>(self + 0x20) = 0;
+    *reinterpret_cast<u64*>(self + 0x28) = 0;
+    return self;
+}
+
 } // namespace wow

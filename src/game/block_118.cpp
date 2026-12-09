@@ -163,4 +163,5 @@ void sub_141DA2BE0(u8* self) {
     dtor_member41(self + 0x8);
     dtor_base41(self);
 }
+
 } // namespace wow

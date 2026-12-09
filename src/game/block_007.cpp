@@ -1060,4 +1060,23 @@ void sub_1401F6A50() {
     g_len55 = 0;
     atexit_55(&g_dtor55);
 }
+extern int g_refcount44;
+extern u8 g_dtor44;
+extern void init_ref1();
+extern void atexit_44(void* fn);
+
+void sub_1401F4790() {
+    if (++g_refcount44 == 1) {
+        init_ref1();
+    }
+    atexit_44(&g_dtor44);
+}
+
+void sub_1401F4F10() {
+    if (++g_refcount44 == 1) {
+        init_ref1();
+    }
+    atexit_44(&g_dtor44);
+}
+
 } // namespace wow
