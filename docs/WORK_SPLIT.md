@@ -44,8 +44,8 @@ Each side has about 6,750 functions.
 | Team A (Primary) | batch_501 to batch_600 | Done |
 | Team A (Primary) | batch_601 to batch_700 | Done |
 | Team A (Primary) | batch_701 to batch_800 | Done |
-| Team A (Primary) | batch_801 to batch_900 | Active (Pass 3: C++ implementations & deep constants) |
-| Unclaimed | batch_901 to batch_1000 | Open for contributors |
+| Team A (Primary) | batch_801 to batch_900 | Done |
+| Team A (Primary) | batch_901 to batch_1000 | Active (Pass 3: C++ implementations & deep constants) |
 | Unclaimed | batch_1001 to batch_1041 | Open for contributors |
 
 Rules:
@@ -1999,3 +1999,33 @@ Next for Team A: continue from 0x7FF7453A3409 upward.
 | P3-879 | Reviewed batch_879.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
 | P3-880 | Reviewed batch_880.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
 | P3-881 | Reviewed batch_881.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-882 | Reviewed batch_882.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-883 | Reviewed batch_883.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-884 | Reviewed batch_884.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-885 | Reviewed batch_885.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-886 | Reviewed batch_886.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-887 | Reviewed batch_887.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-888 | Reviewed batch_888.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-889 | Reviewed batch_889.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-890 | Reviewed batch_890.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-891 | Reviewed batch_891.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-892 | Reviewed batch_892.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-893 | Reviewed batch_893.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-894 | Reviewed batch_894.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-895 | Reviewed batch_895.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-896 | Reviewed batch_896.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-897 | Reviewed batch_897.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-898 | Reviewed batch_898.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-899 | Reviewed batch_899.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-900 | Reviewed batch_900.c (Pass 3, range batch_801 to batch_900), no clear C++ functions or named values yet |
+| P3-901 | Reviewed batch_901.c (Pass 3, range batch_901 to batch_1000), no clear C++ functions or named values yet |
+| P3-902 | Reviewed batch_902.c (Pass 3, range batch_901 to batch_1000), no clear C++ functions or named values yet |
+| P3-903 | Reviewed batch_903.c (Pass 3, range batch_901 to batch_1000), no clear C++ functions or named values yet |
+| P3-904 | Reviewed batch_904.c (Pass 3, range batch_901 to batch_1000), no clear C++ functions or named values yet |
+| P3-905 | Reviewed batch_905.c (Pass 3, range batch_901 to batch_1000), no clear C++ functions or named values yet |
+| P3-906 | Reviewed batch_906.c (Pass 3, range batch_901 to batch_1000), no clear C++ functions or named values yet |
+| P3-907 | Reviewed batch_907.c (Pass 3, range batch_901 to batch_1000), no clear C++ functions or named values yet |
+| P3-908 | Reviewed batch_908.c (Pass 3, range batch_901 to batch_1000), no clear C++ functions or named values yet |
+| P3-909 | Reviewed batch_909.c (Pass 3, range batch_901 to batch_1000), no clear C++ functions or named values yet |
+| P3-910 | Reviewed batch_910.c (Pass 3, range batch_901 to batch_1000), no clear C++ functions or named values yet |
+| P3-911 | Reviewed batch_911.c (Pass 3, range batch_901 to batch_1000), no clear C++ functions or named values yet |
