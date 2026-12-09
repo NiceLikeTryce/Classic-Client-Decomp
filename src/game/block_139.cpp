@@ -56,4 +56,8 @@ void sub_1422D7540(void* a, void* b, void* c, void* d, u32 k) {
     reg_var81(a, b, c, d, 0x4, 0x10, 0x1, &g_b81, &g_a81, 0x0, k);
 }
 
+void sub_1422CF340(void* a, void* b, void* c, void* d) {
+    reg_var(a, b, c, d, 4, 4, 0, &g_b, &g_a, 0);
+}
+
 } // namespace wow

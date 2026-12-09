@@ -521,4 +521,31 @@ void* sub_141E02710(u8* self) {
     return self;
 }
 
+extern void* g_vtbl58[];
+extern void base_ctor58(void* p);
+
+void* sub_141E02680(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtbl58;
+    base_ctor58(self + 8);
+    *reinterpret_cast<u64*>(self + 0x18) = 0;
+    *reinterpret_cast<u64*>(self + 0x20) = 0;
+    *reinterpret_cast<u32*>(self + 0x28) = 0;
+    *reinterpret_cast<u64*>(self + 0x10) = 0;
+    *reinterpret_cast<u64*>(self + 0x30) = 0;
+    return self;
+}
+
+extern void* g_vtbl68[];
+extern void base_ctor68(void* p);
+extern void init_a68(void* p);
+extern void init_b68(void* p, void* arg);
+
+void* sub_141E026C0(u8* self, void* arg) {
+    *reinterpret_cast<void**>(self) = g_vtbl68;
+    base_ctor68(self + 8);
+    init_a68(self);
+    init_b68(self, arg);
+    return self;
+}
+
 } // namespace wow
