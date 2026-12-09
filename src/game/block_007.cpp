@@ -1079,4 +1079,13 @@ void sub_1401F4F10() {
     atexit_44(&g_dtor44);
 }
 
+extern u8 g_obj45, g_str45, g_dtor45;
+extern void init_45(void* obj, void* s, u32 one);
+extern void atexit_45(void* fn);
+
+void sub_1401F5770() {
+    init_45(&g_obj45, &g_str45, 1);
+    atexit_45(&g_dtor45);
+}
+
 } // namespace wow
