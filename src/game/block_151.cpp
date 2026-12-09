@@ -119,4 +119,35 @@ DEF_DTOR70_151(sub_1425CEE40)
 DEF_DTOR70_151(sub_1425CEE90)
 DEF_DTOR70_151(sub_1425CEEE0)
 
+struct Elem139 { u8 data[0x30]; };
+struct Vec139 { Elem139* data; u64 count; };
+struct Buf139 { void* ptr; u64 pad; long long flag; };
+extern Vec139 g_vec139;
+extern Buf139 g_b1_139;
+extern Buf139 g_b2_139;
+extern void destroy_range139(Elem139* first, Elem139* last, u8 dummy);
+
+void sub_1425CF160() {
+    u8 dummy;
+    destroy_range139(g_vec139.data, g_vec139.data + g_vec139.count, dummy);
+    if (g_b1_139.flag >= 0) { free_mem151_68(g_b1_139.ptr, g_name151_68, -6, 0); g_b1_139.ptr = nullptr; }
+    if (g_b2_139.flag >= 0) { free_mem151_68(g_b2_139.ptr, g_name151_68, -6, 0); g_b2_139.ptr = nullptr; }
+}
+
+struct Elem148 { void* ptr; u64 pad; long long flag; u8 rest[0x18]; };
+struct Vec148 { Elem148* data; u64 count; u64 cap; };
+extern Vec148 g_vec148;
+
+void sub_1425CEB30() {
+    for (Elem148* p = g_vec148.data, *e = p + g_vec148.count; p != e; ++p) {
+        if (p->flag >= 0) {
+            free_mem151_68(p->ptr, g_name151_68, -6, 0);
+        }
+    }
+    if (!(g_vec148.cap & 0x8000000000000000ULL)) {
+        free_mem151_68(g_vec148.data, g_name151_68, -6, 0);
+        g_vec148.data = nullptr;
+    }
+}
+
 } // namespace wow
