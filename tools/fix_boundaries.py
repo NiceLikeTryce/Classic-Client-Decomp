@@ -14,7 +14,12 @@ import match as match_mod
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "config" / "functions.csv"
-PROLOGUES = (b"\x48\x83\xec", b"\x40\x53\x48", b"\x48\x89\x5c", b"\x40\x55\x48", b"\x40\x57\x48", b"\x4c\x8b\xdc")
+PROLOGUES = (
+    b"\x48\x83\xec", b"\x40\x53\x48", b"\x48\x89\x5c", b"\x40\x55\x48",
+    b"\x40\x57\x48", b"\x4c\x8b\xdc", b"\x48\x89\x4c", b"\x48\x89\x54",
+    b"\x40\x56\x48",
+)
+STARTS_2 = (b"\x48\x8b", b"\x48\x8d", b"\x33\xc0", b"\xb0\x01", b"\x4c\x89")
 
 
 def main() -> int:
@@ -38,10 +43,11 @@ def main() -> int:
         rva = int(r["rva"], 16)
         va = int(r["address"], 16)
         sz = int(r["size"])
-        if rva % 16 != 0:
+        prev = pe.get_data(rva - 1, 1) if rva > 0 else b"\xcc"
+        if rva % 16 != 0 and prev != b"\xcc":
             continue
         head = pe.get_data(rva, 4)
-        if len(head) < 3 or head[:3] not in PROLOGUES:
+        if len(head) < 3 or (head[:3] not in PROLOGUES and head[:2] not in STARTS_2):
             continue
         buf = pe.get_data(rva, 512)
         if not buf:
