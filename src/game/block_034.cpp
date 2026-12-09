@@ -39,4 +39,12 @@ void sub_1408819D0(Obj127_34* self) {
     self->~Obj127_34();
 }
 
+extern u8 g_obj34, g_dtor34;
+extern void init_obj34(void* p);
+extern void atexit_34(void* p);
+void sub_1408ADCF0() {
+    init_obj34(&g_obj34);
+    atexit_34(&g_dtor34);
+}
+
 } // namespace wow

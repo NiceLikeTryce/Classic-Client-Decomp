@@ -150,4 +150,7 @@ void sub_1425CEB30() {
     }
 }
 
+void sub_1425CE260() { init_obj(&g_obj); atexit_fn(&g_dtor); }
+void sub_1425CE2C0() { init_obj(&g_obj); atexit_fn(&g_dtor); }
+
 } // namespace wow

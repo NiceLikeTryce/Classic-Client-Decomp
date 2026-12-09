@@ -42,4 +42,8 @@ void sub_140196060() {
     atexit_fn(&g_dtor);
 }
 
+void sub_14018F430() { init_obj(&g_obj); atexit_fn(&g_dtor); }
+void sub_1401985E0() { init_obj(&g_obj); atexit_fn(&g_dtor); }
+void sub_1401B3B60() { init_obj(&g_obj); atexit_fn(&g_dtor); }
+
 } // namespace wow
