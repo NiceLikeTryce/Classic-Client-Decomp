@@ -131,4 +131,16 @@ bool sub_140A884D0(u8* dst, u8* src) {
     return true;
 }
 
+extern void wr_ptr_42(void* dst, void* p);
+extern void wr_f32_42(void* dst, f32 v);
+
+bool sub_140A8ECA0(u8* self, void* dst) {
+    helper_u32(dst, 0x31d3);
+    wr_ptr_42(dst, self + 0x20);
+    wr_f32_42(dst, *reinterpret_cast<f32*>(self + 0x30));
+    wr_f32_42(dst, *reinterpret_cast<f32*>(self + 0x34));
+    wr_f32_42(dst, *reinterpret_cast<f32*>(self + 0x38));
+    return true;
+}
+
 } // namespace wow
