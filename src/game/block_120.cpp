@@ -1,0 +1,482 @@
+#include "wow/types.h"
+
+namespace wow {
+
+struct ObjAny {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+};
+extern void copy_from(ObjAny* dst, ObjAny* src);
+
+void sub_141E0CD10(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0CD50(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0CD90(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0CDD0(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0CE10(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0CE50(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0CE90(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0CED0(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0CF10(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0CF50(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0CF90(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0CFD0(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D010(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D050(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D090(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D0D0(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D110(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D150(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D190(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D1D0(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D210(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D250(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D290(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D2D0(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D310(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D350(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D390(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D3D0(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D410(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D450(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D490(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D4D0(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D510(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D550(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D590(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D5D0(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D610(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D650(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D690(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D6D0(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D710(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D750(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D790(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D7D0(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D810(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D850(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D890(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D8D0(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D910(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D950(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D990(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0D9D0(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0DA10(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0DA50(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0DA90(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0DAD0(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0DB10(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0DB50(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0DB90(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0DBD0(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0DC10(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0DC50(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0DC90(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0DCD0(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0DD10(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0DD50(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+void sub_141E0DD90(ObjAny* dst, ObjAny* src) {
+    if (src != dst) {
+        dst->v3();
+        copy_from(dst, src);
+    }
+}
+
+} // namespace wow

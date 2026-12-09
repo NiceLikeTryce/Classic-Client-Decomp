@@ -1,0 +1,247 @@
+#include "wow/types.h"
+
+namespace wow {
+
+extern void free_sized(void* p, u32 size);
+extern void helper_u32(void* arg, u32 id);
+extern void helper_5(void* a1, void* a2, u32 a3, void* a4, u64 a5);
+extern void* g_vtable[];
+extern void member_init(void* p);
+
+void* sub_1424C1B40(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+
+void* sub_1424C1BD0(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+
+void* sub_1424C2250(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+
+void* sub_1424C3730(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+
+void* sub_1424C37B0(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+
+void* sub_1424C3830(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+
+void* sub_1424C38B0(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+
+void* sub_1424C3930(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+
+void* sub_1424C39B0(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+
+void* sub_1424C3A30(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+
+void* sub_1424C3AB0(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+
+void* sub_1424C3B30(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+
+void* sub_1424C3BB0(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+
+void* sub_1424C3C30(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+
+void* sub_1424C3CB0(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+
+extern u8 check_member(void* m, void* arg);
+
+bool sub_1424C5C90(u8* self, void* arg) {
+    helper_u32(arg, 0x3a21);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C5CD0(u8* self, void* arg) {
+    helper_u32(arg, 0x3a0c);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C5D10(u8* self, void* arg) {
+    helper_u32(arg, 0x3a22);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C5D50(u8* self, void* arg) {
+    helper_u32(arg, 0x3a0e);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C5D90(u8* self, void* arg) {
+    helper_u32(arg, 0x3a20);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C5DD0(u8* self, void* arg) {
+    helper_u32(arg, 0x3a34);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C5E10(u8* self, void* arg) {
+    helper_u32(arg, 0x3a35);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C5E50(u8* self, void* arg) {
+    helper_u32(arg, 0x3a0f);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C5E90(u8* self, void* arg) {
+    helper_u32(arg, 0x3a12);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C5ED0(u8* self, void* arg) {
+    helper_u32(arg, 0x3a36);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C5F10(u8* self, void* arg) {
+    helper_u32(arg, 0x3a37);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C5F50(u8* self, void* arg) {
+    helper_u32(arg, 0x39ea);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C6090(u8* self, void* arg) {
+    helper_u32(arg, 0x3a16);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C6190(u8* self, void* arg) {
+    helper_u32(arg, 0x3a43);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C6250(u8* self, void* arg) {
+    helper_u32(arg, 0x3a1d);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C6290(u8* self, void* arg) {
+    helper_u32(arg, 0x3a26);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C62D0(u8* self, void* arg) {
+    helper_u32(arg, 0x3a24);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C6490(u8* self, void* arg) {
+    helper_u32(arg, 0x3a27);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C6650(u8* self, void* arg) {
+    helper_u32(arg, 0x39f2);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C6910(u8* self, void* arg) {
+    helper_u32(arg, 0x3a28);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C6950(u8* self, void* arg) {
+    helper_u32(arg, 0x39e5);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C69D0(u8* self, void* arg) {
+    helper_u32(arg, 0x39e4);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C6A50(u8* self, void* arg) {
+    helper_u32(arg, 0x39ef);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C6D10(u8* self, void* arg) {
+    helper_u32(arg, 0x39fb);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C6D50(u8* self, void* arg) {
+    helper_u32(arg, 0x3a1f);
+    return check_member(self + 0x20, arg) != 0;
+}
+
+bool sub_1424C6D90(u8* self, void* arg) {
+    helper_u32(arg, 0x39ee);
+    return check_member(self + 0x20, arg) != 0;
+}
+} // namespace wow

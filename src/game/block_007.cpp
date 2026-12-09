@@ -1,0 +1,913 @@
+#include "wow/types.h"
+
+namespace wow {
+
+extern void* get_a();
+extern void register_fn(void* a, void* b, void* c, void* d, void* e);
+extern u8 g_1, g_2, g_3, g_4;
+
+void sub_1401D0D70() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D0DB0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D0DF0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D0E30() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D0E70() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D0EB0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D0EF0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D0F30() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D0F70() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D0FB0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D0FF0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D1030() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D1070() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D10B0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D10F0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D1130() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D1170() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D11B0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D11F0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D1230() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D1270() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D12B0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D12F0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D1330() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D1370() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D13B0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D13F0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D1430() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D1470() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D14B0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D14F0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D1530() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D1570() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D15B0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D15F0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D1630() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D1670() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D16B0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D16F0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D1730() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D1770() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D17B0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D43A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D43E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4420() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4460() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D44A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D44E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4520() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4560() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D45A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D45E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4620() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4660() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D46A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D46E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4720() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4760() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D47A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D47E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4820() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4860() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D48A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D48E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4920() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4960() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D49A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D49E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4A20() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4A60() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4AA0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4AE0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4B20() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4B60() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4BA0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4BE0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4C20() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4C60() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4CA0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4CE0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4D20() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4D60() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4DA0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4DE0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4E20() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4E60() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4EA0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4EE0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4F20() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4F60() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4FA0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D4FE0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5020() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5060() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D50A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D50E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5120() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5160() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D51A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D51E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5220() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5260() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D52A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D52E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5320() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5360() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D53A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D53E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5420() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5460() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D54A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D54E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5520() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5560() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D55A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D55E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5620() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5660() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D56A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D56E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5720() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5760() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D57A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D57E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5820() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5860() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D58A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D58E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5920() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5960() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D59A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D59E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5A20() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5A60() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5AA0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5AE0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5B20() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5B60() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5BA0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5BE0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5C20() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5C60() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5CA0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5CE0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5D20() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5D60() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5DA0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5DE0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5E20() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5E60() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5EA0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5EE0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5F20() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5F60() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5FA0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D5FE0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6020() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6060() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D60A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D60E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6120() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6160() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D61A0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D61E0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6650() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6690() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D66D0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6710() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6750() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6790() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D67D0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6810() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6850() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6890() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D68D0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6910() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6950() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6990() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D69D0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6A10() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6A50() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6A90() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6AD0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6B10() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6B50() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6B90() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6BD0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6C10() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6C50() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6C90() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6CD0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6D10() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6D50() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6D90() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6DD0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6E10() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6E50() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6E90() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6ED0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6F10() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6F50() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6F90() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D6FD0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7010() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7050() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7090() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D70D0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7110() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7150() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7190() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D71D0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7210() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7250() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7290() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D72D0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7310() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7350() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7390() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D73D0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7410() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7450() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7490() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D74D0() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7510() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7550() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+void sub_1401D7590() {
+    register_fn(&g_1, &g_2, get_a(), &g_3, &g_4);
+}
+
+} // namespace wow
