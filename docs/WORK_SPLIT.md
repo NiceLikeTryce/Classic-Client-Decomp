@@ -46,7 +46,7 @@ Each side has about 6,750 functions.
 | Team A (Primary) | batch_701 to batch_800 | Done |
 | Team A (Primary) | batch_801 to batch_900 | Done |
 | Team A (Primary) | batch_901 to batch_1000 | Done |
-| Team A (Primary) | batch_1001 to batch_1041 | Active (Pass 3: C++ implementations & deep constants) |
+| Team A (Primary) | batch_1001 to batch_1041 | Done |
 
 Rules:
 - Stay inside your own claimed range.
@@ -2149,3 +2149,13 @@ Next for Team A: continue from 0x7FF7453A3409 upward.
 | P3-1029 | Reviewed batch_1029.c (Pass 3, range batch_1001 to batch_1041), no clear C++ functions or named values yet |
 | P3-1030 | Reviewed batch_1030.c (Pass 3, range batch_1001 to batch_1041), no clear C++ functions or named values yet |
 | P3-1031 | Reviewed batch_1031.c (Pass 3, range batch_1001 to batch_1041), no clear C++ functions or named values yet |
+| P3-1032 | Reviewed batch_1032.c (Pass 3, range batch_1001 to batch_1041), no clear C++ functions or named values yet |
+| P3-1033 | Reviewed batch_1033.c (Pass 3, range batch_1001 to batch_1041), no clear C++ functions or named values yet |
+| P3-1034 | Reviewed batch_1034.c (Pass 3, range batch_1001 to batch_1041), no clear C++ functions or named values yet |
+| P3-1035 | Reviewed batch_1035.c (Pass 3, range batch_1001 to batch_1041), no clear C++ functions or named values yet |
+| P3-1036 | Reviewed batch_1036.c (Pass 3, range batch_1001 to batch_1041), no clear C++ functions or named values yet |
+| P3-1037 | Reviewed batch_1037.c (Pass 3, range batch_1001 to batch_1041), no clear C++ functions or named values yet |
+| P3-1038 | Reviewed batch_1038.c (Pass 3, range batch_1001 to batch_1041), no clear C++ functions or named values yet |
+| P3-1039 | Reviewed batch_1039.c (Pass 3, range batch_1001 to batch_1041), no clear C++ functions or named values yet |
+| P3-1040 | Reviewed batch_1040.c (Pass 3, range batch_1001 to batch_1041), no clear C++ functions or named values yet |
+| P3-1041 | Reviewed batch_1041.c (Pass 3, range batch_1001 to batch_1041), no clear C++ functions or named values yet |
