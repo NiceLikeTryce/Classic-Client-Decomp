@@ -580,4 +580,32 @@ void sub_141E051D0(Obj88* self) {
     dtor_self88(self);
 }
 
+extern void free_sized103(void* p, u32 size);
+
+void* sub_141E06A80(Obj88* self, u32 flags) {
+    self->vtbl = g_vtbl88;
+    if (self != g_singleton88 && self->a) {
+        self->a->destroy(1);
+    }
+    dtor_base88(&self->base);
+    dtor_self88(self);
+    if (flags & 1) {
+        free_sized103(self, 0x20);
+    }
+    return self;
+}
+
+void* sub_141E07010(Obj88* self, u32 flags) {
+    self->vtbl = g_vtbl88;
+    if (self != g_singleton88 && self->a) {
+        self->a->destroy(1);
+    }
+    dtor_base88(&self->base);
+    dtor_self88(self);
+    if (flags & 1) {
+        free_sized103(self, 0x20);
+    }
+    return self;
+}
+
 } // namespace wow
