@@ -73,4 +73,16 @@ void sub_141EB96F0(ObjAny* dst, ObjAny* src) {
     }
 }
 
+extern void* g_vtbl51[];
+extern void base_ctor51(void* p);
+
+void* sub_141E91990(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtbl51;
+    base_ctor51(self + 8);
+    *reinterpret_cast<u64*>(self + 0x10) = 0;
+    *reinterpret_cast<u64*>(self + 0x18) = 0;
+    *reinterpret_cast<u64*>(self + 0x20) = 0;
+    return self;
+}
+
 } // namespace wow
