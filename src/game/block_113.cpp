@@ -42,4 +42,17 @@ int sub_141C748C0(void* a1, u32 a2) {
     return r;
 }
 
+extern int try_get113_6a(void* a1, void** out);
+extern int get_u32_113(void* obj, u32* out);
+
+int sub_141C76200(void* a1, u32* out) {
+    void* obj;
+    int r = try_get113_6a(a1, &obj);
+    if (r != 0) {
+        if (out) *out = 0;
+        return r;
+    }
+    return get_u32_113(obj, out);
+}
+
 } // namespace wow
