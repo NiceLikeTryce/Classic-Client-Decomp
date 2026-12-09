@@ -26,4 +26,14 @@ void sub_141086A20(u8* ctx) { auto fn = *reinterpret_cast<FnCbTmp8_66*>(ctx + 0x
 void sub_141086A60(u8* ctx) { auto fn = *reinterpret_cast<FnCbTmp8_66*>(ctx + 0x157d8); if (fn) { Tmp8_66 tmp; fn(0x3fed181c8e282ac9ULL, make_tmp8_66(&tmp)); } }
 void sub_141086E60(u8* ctx) { auto fn = *reinterpret_cast<FnCbTmp8_66*>(ctx + 0x15860); if (fn) { Tmp8_66 tmp; fn(0xe9bb6b06b2b58f76ULL, make_tmp8_66(&tmp)); } }
 
+using FnCb51_66 = void(*)(u64 hash, Pod16 a2, u64* out);
+
+void sub_1410848A0(u8* ctx, const Pod16* a2) {
+    auto fn = *reinterpret_cast<FnCb51_66*>(ctx + 0xc9a8);
+    if (fn) {
+        u64 out;
+        fn(0xf9d798c6f3acb5f0ULL, *a2, &out);
+    }
+}
+
 } // namespace wow

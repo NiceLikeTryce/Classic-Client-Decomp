@@ -1234,4 +1234,26 @@ void sub_141073170(u8* ctx, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7, u32 
 void sub_141073270(u8* ctx, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7, u32 a8, u32 a9, u64 a10, u32 a11, u32 a12, Pod16 a13, u32 a14, u8 a15, u8 a16, u8 a17, u8 a18) { auto fn = *reinterpret_cast<FnCbBig65*>(ctx + 0xf50); if (fn) { TmpBig65 tmp; fn(0x527469552dcc9993ULL, make_big65(&tmp, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18)); } }
 void sub_141073370(u8* ctx, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7, u32 a8, u32 a9, u64 a10, u32 a11, u32 a12, Pod16 a13, u32 a14, u8 a15, u8 a16, u8 a17, u8 a18) { auto fn = *reinterpret_cast<FnCbBig65*>(ctx + 0xf58); if (fn) { TmpBig65 tmp; fn(0x5685dbad5e89c3faULL, make_big65(&tmp, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18)); } }
 
+void sub_14104BDC0(
+    u64 a2, u64 a3, u64 a4,
+    u64 a5, u64 a6, u64 a7, u32 a8, u32 a9, u64 a10,
+    u32 a11, u32 a12, Pod16 a13, u32 a14, u8 a15, u8 a16, u8 a17, u8 a18) {
+    auto fn = *reinterpret_cast<FnCbBig65*>(get_ctx() + 0xd70);
+    if (fn) {
+        TmpBig65 tmp;
+        fn(0x4b2fe7a991b07d63ULL, make_big65(&tmp, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18));
+    }
+}
+
+void sub_14104BC80(
+    u64 a2, u64 a3, u64 a4,
+    u64 a5, u64 a6, u64 a7, u32 a8, u32 a9, u64 a10,
+    u32 a11, u32 a12, Pod16 a13, u32 a14, u8 a15, u8 a16, u8 a17, u8 a18) {
+    auto fn = *reinterpret_cast<FnCbBig65*>(get_ctx() + 0xd68);
+    if (fn) {
+        TmpBig65 tmp;
+        fn(0x8e914136927b8945ULL, make_big65(&tmp, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18));
+    }
+}
+
 } // namespace wow
