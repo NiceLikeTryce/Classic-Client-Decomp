@@ -85,4 +85,21 @@ DEF_FREE75_151(sub_1425C2720)
 DEF_FREE75_151(sub_1425C2770)
 DEF_FREE75_151(sub_1425C27C0)
 
+extern u64 g_flag65_151;
+extern void* g_ptr65_151;
+
+void sub_1425C2860() {
+    if (!(g_flag65_151 & 0x8000000000000000ULL)) {
+        free_mem151_68(g_ptr65_151, g_name151_68, -6, 0);
+        g_ptr65_151 = nullptr;
+    }
+}
+
+void sub_1425CEFB0() {
+    if (!(g_flag65_151 & 0x8000000000000000ULL)) {
+        free_mem151_68(g_ptr65_151, g_name151_68, -6, 0);
+        g_ptr65_151 = nullptr;
+    }
+}
+
 } // namespace wow
