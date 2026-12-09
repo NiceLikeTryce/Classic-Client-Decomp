@@ -244,4 +244,12 @@ bool sub_1424C6D90(u8* self, void* arg) {
     helper_u32(arg, 0x39ee);
     return check_member(self + 0x20, arg) != 0;
 }
+extern void helper_write_f32(void* arg, float val);
+
+bool sub_1424C6610(u8* self, void* arg) {
+    helper_u32(arg, 0x39ff);
+    helper_write_f32(arg, *reinterpret_cast<float*>(*reinterpret_cast<u8**>(self + 0x20)));
+    return true;
+}
+
 } // namespace wow
