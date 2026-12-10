@@ -153,4 +153,26 @@ void sub_1425CEB30() {
 void sub_1425CE260() { init_obj(&g_obj); atexit_fn(&g_dtor); }
 void sub_1425CE2C0() { init_obj(&g_obj); atexit_fn(&g_dtor); }
 
+extern u8 g_dtor_thunk151;
+extern void atexit_thunk151(void* fn);
+#define DEF_THUNK12_151(fn) void fn() { atexit_thunk151(&g_dtor_thunk151); }
+DEF_THUNK12_151(sub_1425C09B0)
+DEF_THUNK12_151(sub_1425C28D0)
+DEF_THUNK12_151(sub_1425C2BC0)
+DEF_THUNK12_151(sub_1425C2DF0)
+DEF_THUNK12_151(sub_1425C3950)
+DEF_THUNK12_151(sub_1425C3E10)
+DEF_THUNK12_151(sub_1425C4530)
+DEF_THUNK12_151(sub_1425C4960)
+DEF_THUNK12_151(sub_1425C5D70)
+DEF_THUNK12_151(sub_1425C64C0)
+DEF_THUNK12_151(sub_1425C74E0)
+DEF_THUNK12_151(sub_1425CA0D0)
+DEF_THUNK12_151(sub_1425CE640)
+DEF_THUNK12_151(sub_1425CE660)
+DEF_THUNK12_151(sub_1425CE6A0)
+DEF_THUNK12_151(sub_1425CE6C0)
+DEF_THUNK12_151(sub_1425CE6E0)
+DEF_THUNK12_151(sub_1425CE700)
+
 } // namespace wow
