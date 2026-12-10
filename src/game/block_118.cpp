@@ -171,4 +171,37 @@ extern void db41_118(void* p);
 void sub_141DA2020(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
 void sub_141DA2AE0(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
 
+struct OnceTmp108 { void* vt; void* fn; u8 flag; ~OnceTmp108(); };
+struct Ret108 { u64 a, b; };
+extern volatile u64 g_state108;
+extern Ret108 g_val108;
+extern void* g_vt108[];
+extern void fn108();
+extern void call_once108(volatile u64* state, OnceTmp108* t);
+Ret108* sub_141D940C0(void* unused, Ret108* out) {
+    if (g_state108 != 2) {
+        OnceTmp108 t;
+        t.vt = g_vt108;
+        t.flag = 0;
+        t.fn = reinterpret_cast<void*>(&fn108);
+        call_once108(&g_state108, &t);
+    }
+    out->a = g_val108.a;
+    out->b = g_val108.b;
+    return out;
+}
+
+struct OnceTmp108_118 { void* vt; void* fn; u8 flag; ~OnceTmp108_118(); };
+struct Ret108_118 { u64 a, b; };
+extern volatile u64 g_state108_118;
+extern Ret108_118 g_val108_118;
+extern void* g_vt108_118[];
+extern void fn108_118();
+extern void call_once108_118(volatile u64* s, OnceTmp108_118* t);
+#define DEF_ONCE108_118(name) Ret108_118* name(void*, Ret108_118* out) { if (g_state108_118 != 2) { OnceTmp108_118 t; t.vt = g_vt108_118; t.flag = 0; t.fn = reinterpret_cast<void*>(&fn108_118); call_once108_118(&g_state108_118, &t); } out->a = g_val108_118.a; out->b = g_val108_118.b; return out; }
+DEF_ONCE108_118(sub_141D94280)
+DEF_ONCE108_118(sub_141DA79B0)
+DEF_ONCE108_118(sub_141DA7B70)
+DEF_ONCE108_118(sub_141DA7D30)
+
 } // namespace wow

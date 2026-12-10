@@ -692,4 +692,16 @@ void sub_141E03710(O69_120* s) { s->vtbl = g_vt69_120; if (s != g_single69_120 &
 void sub_141E05030(O69_120* s) { s->vtbl = g_vt69_120; if (s != g_single69_120 && s->a) s->a->destroy(1); dm69_120(s->m); db69_120(s); }
 void sub_141E3E7C0(O69_120* s) { s->vtbl = g_vt69_120; if (s != g_single69_120 && s->a) s->a->destroy(1); dm69_120(s->m); db69_120(s); }
 
+struct OnceTmp108_120 { void* vt; void* fn; u8 flag; ~OnceTmp108_120(); };
+struct Ret108_120 { u64 a, b; };
+extern volatile u64 g_state108_120;
+extern Ret108_120 g_val108_120;
+extern void* g_vt108_120[];
+extern void fn108_120();
+extern void call_once108_120(volatile u64* s, OnceTmp108_120* t);
+#define DEF_ONCE108_120(name) Ret108_120* name(void*, Ret108_120* out) { if (g_state108_120 != 2) { OnceTmp108_120 t; t.vt = g_vt108_120; t.flag = 0; t.fn = reinterpret_cast<void*>(&fn108_120); call_once108_120(&g_state108_120, &t); } out->a = g_val108_120.a; out->b = g_val108_120.b; return out; }
+DEF_ONCE108_120(sub_141E0DDD0)
+DEF_ONCE108_120(sub_141E0DF90)
+DEF_ONCE108_120(sub_141E0E150)
+
 } // namespace wow

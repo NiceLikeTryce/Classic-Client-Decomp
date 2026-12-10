@@ -30,4 +30,21 @@ extern void dm41_119(void* p);
 extern void db41_119(void* p);
 void sub_141DD7C70(D41_119* s) { s->vtbl = g_vt41_119; dm41_119(s->m); db41_119(s); }
 
+struct OnceTmp108_119 { void* vt; void* fn; u8 flag; ~OnceTmp108_119(); };
+struct Ret108_119 { u64 a, b; };
+extern volatile u64 g_state108_119;
+extern Ret108_119 g_val108_119;
+extern void* g_vt108_119[];
+extern void fn108_119();
+extern void call_once108_119(volatile u64* s, OnceTmp108_119* t);
+#define DEF_ONCE108_119(name) Ret108_119* name(void*, Ret108_119* out) { if (g_state108_119 != 2) { OnceTmp108_119 t; t.vt = g_vt108_119; t.flag = 0; t.fn = reinterpret_cast<void*>(&fn108_119); call_once108_119(&g_state108_119, &t); } out->a = g_val108_119.a; out->b = g_val108_119.b; return out; }
+DEF_ONCE108_119(sub_141DC16F0)
+DEF_ONCE108_119(sub_141DCA160)
+DEF_ONCE108_119(sub_141DCA320)
+DEF_ONCE108_119(sub_141DCA4E0)
+DEF_ONCE108_119(sub_141DDB590)
+DEF_ONCE108_119(sub_141DDB750)
+DEF_ONCE108_119(sub_141DF1E70)
+DEF_ONCE108_119(sub_141DF2030)
+
 } // namespace wow

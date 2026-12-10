@@ -26,4 +26,15 @@ void sub_141F510A0(u32 a1, void* a2, void* a3) {
     o->vt->fn5(o, 0x62da0891, 0x19, a1, a2, a3);
 }
 
+struct OnceTmp108_125 { void* vt; void* fn; u8 flag; ~OnceTmp108_125(); };
+struct Ret108_125 { u64 a, b; };
+extern volatile u64 g_state108_125;
+extern Ret108_125 g_val108_125;
+extern void* g_vt108_125[];
+extern void fn108_125();
+extern void call_once108_125(volatile u64* s, OnceTmp108_125* t);
+#define DEF_ONCE108_125(name) Ret108_125* name(void*, Ret108_125* out) { if (g_state108_125 != 2) { OnceTmp108_125 t; t.vt = g_vt108_125; t.flag = 0; t.fn = reinterpret_cast<void*>(&fn108_125); call_once108_125(&g_state108_125, &t); } out->a = g_val108_125.a; out->b = g_val108_125.b; return out; }
+DEF_ONCE108_125(sub_141F48E70)
+DEF_ONCE108_125(sub_141F4A790)
+
 } // namespace wow

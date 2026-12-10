@@ -124,4 +124,21 @@ extern void dm69_122(void* p);
 extern void db69_122(void* p);
 void sub_141EB6AA0(O69_122* s) { s->vtbl = g_vt69_122; if (s != g_single69_122 && s->a) s->a->destroy(1); dm69_122(s->m); db69_122(s); }
 
+struct OnceTmp108_122 { void* vt; void* fn; u8 flag; ~OnceTmp108_122(); };
+struct Ret108_122 { u64 a, b; };
+extern volatile u64 g_state108_122;
+extern Ret108_122 g_val108_122;
+extern void* g_vt108_122[];
+extern void fn108_122();
+extern void call_once108_122(volatile u64* s, OnceTmp108_122* t);
+#define DEF_ONCE108_122(name) Ret108_122* name(void*, Ret108_122* out) { if (g_state108_122 != 2) { OnceTmp108_122 t; t.vt = g_vt108_122; t.flag = 0; t.fn = reinterpret_cast<void*>(&fn108_122); call_once108_122(&g_state108_122, &t); } out->a = g_val108_122.a; out->b = g_val108_122.b; return out; }
+DEF_ONCE108_122(sub_141E8BC50)
+DEF_ONCE108_122(sub_141E8BE10)
+DEF_ONCE108_122(sub_141E92BD0)
+DEF_ONCE108_122(sub_141E92C40)
+DEF_ONCE108_122(sub_141EAABD0)
+DEF_ONCE108_122(sub_141EB9730)
+DEF_ONCE108_122(sub_141EB98F0)
+DEF_ONCE108_122(sub_141EB9AB0)
+
 } // namespace wow
