@@ -816,4 +816,19 @@ void* sub_142235250(u8* self) {
     return self;
 }
 
+struct LogMsg120 { u8 buf[0x40]; LogMsg120(int level, const char* file, int line); ~LogMsg120(); LogMsg120& operator<<(const char* s); };
+struct LogFin120 { int x; LogFin120() = default; void operator=(LogMsg120& m); };
+extern const char g_file121_120[];
+extern void tail121_120(void* b, void* a);
+void sub_141E128C0(void* a, void* b) { { LogFin120 fin; (b != a) ? (void)0 : (fin = LogMsg120(3, g_file121_120, 0x53cb) << "CHECK failed: a != b: "); } tail121_120(b, a); }
+void sub_141E12DF0(void* a, void* b) { { LogFin120 fin; (b != a) ? (void)0 : (fin = LogMsg120(3, g_file121_120, 0x489f) << "CHECK failed: a != b: "); } tail121_120(b, a); }
+void sub_141E13890(void* a, void* b) { { LogFin120 fin; (b != a) ? (void)0 : (fin = LogMsg120(3, g_file121_120, 0xe89) << "CHECK failed: a != b: "); } tail121_120(b, a); }
+void sub_141E14790(void* a, void* b) { { LogFin120 fin; (b != a) ? (void)0 : (fin = LogMsg120(3, g_file121_120, 0x6706) << "CHECK failed: a != b: "); } tail121_120(b, a); }
+void sub_141E148F0(void* a, void* b) { { LogFin120 fin; (b != a) ? (void)0 : (fin = LogMsg120(3, g_file121_120, 0x1192) << "CHECK failed: a != b: "); } tail121_120(b, a); }
+void sub_141E14CF0(void* a, void* b) { { LogFin120 fin; (b != a) ? (void)0 : (fin = LogMsg120(3, g_file121_120, 0x1082) << "CHECK failed: a != b: "); } tail121_120(b, a); }
+void sub_141E162E0(void* a, void* b) { { LogFin120 fin; (b != a) ? (void)0 : (fin = LogMsg120(3, g_file121_120, 0x6860) << "CHECK failed: a != b: "); } tail121_120(b, a); }
+void sub_141E18980(void* a, void* b) { { LogFin120 fin; (b != a) ? (void)0 : (fin = LogMsg120(3, g_file121_120, 0x462a) << "CHECK failed: a != b: "); } tail121_120(b, a); }
+void sub_141E3BE50(void* a, void* b) { { LogFin120 fin; (b != a) ? (void)0 : (fin = LogMsg120(3, g_file121_120, 0x163) << "CHECK failed: a != b: "); } tail121_120(b, a); }
+void sub_141E3BFB0(void* a, void* b) { { LogFin120 fin; (b != a) ? (void)0 : (fin = LogMsg120(3, g_file121_120, 0x275) << "CHECK failed: a != b: "); } tail121_120(b, a); }
+
 } // namespace wow

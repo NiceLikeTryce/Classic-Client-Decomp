@@ -47,4 +47,11 @@ DEF_ONCE108_119(sub_141DDB750)
 DEF_ONCE108_119(sub_141DF1E70)
 DEF_ONCE108_119(sub_141DF2030)
 
+struct LogMsg119 { u8 buf[0x40]; LogMsg119(int level, const char* file, int line); ~LogMsg119(); LogMsg119& operator<<(const char* s); };
+struct LogFin119 { int x; LogFin119() = default; void operator=(LogMsg119& m); };
+extern const char g_file121_119[];
+extern void tail121_119(void* b, void* a);
+void sub_141DDC150(void* a, void* b) { { LogFin119 fin; (b != a) ? (void)0 : (fin = LogMsg119(3, g_file121_119, 0x4fc) << "CHECK failed: a != b: "); } tail121_119(b, a); }
+void sub_141DF2500(void* a, void* b) { { LogFin119 fin; (b != a) ? (void)0 : (fin = LogMsg119(3, g_file121_119, 0x22d) << "CHECK failed: a != b: "); } tail121_119(b, a); }
+
 } // namespace wow

@@ -56,4 +56,11 @@ extern void call_once108_136(volatile u64* s, OnceTmp108_136* t);
 DEF_ONCE108_136(sub_14223ADA0)
 DEF_ONCE108_136(sub_14223AE80)
 
+struct LogMsg136 { u8 buf[0x40]; LogMsg136(int level, const char* file, int line); ~LogMsg136(); LogMsg136& operator<<(const char* s); };
+struct LogFin136 { int x; LogFin136() = default; void operator=(LogMsg136& m); };
+extern const char g_file121_136[];
+extern void tail121_136(void* b, void* a);
+void sub_14223C7E0(void* a, void* b) { { LogFin136 fin; (b != a) ? (void)0 : (fin = LogMsg136(3, g_file121_136, 0x1b9e) << "CHECK failed: a != b: "); } tail121_136(b, a); }
+void sub_14223DE90(void* a, void* b) { { LogFin136 fin; (b != a) ? (void)0 : (fin = LogMsg136(3, g_file121_136, 0x1dcc) << "CHECK failed: a != b: "); } tail121_136(b, a); }
+
 } // namespace wow

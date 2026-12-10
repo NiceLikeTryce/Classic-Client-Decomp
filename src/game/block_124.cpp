@@ -22,4 +22,13 @@ DEF_ONCE108_124(sub_141F3BDE0)
 struct I88_124f88 { virtual void destroy(int f); }; struct O88_124f88 { void* vt; u8 m[8]; u64 pad; I88_124f88* a; I88_124f88* b; }; extern void* g_vt88_124f88[]; extern O88_124f88* g_sg88_124f88; extern void dm88_124f88(void*); extern void db88_124f88(void*);
 void sub_141F20750(O88_124f88* s) { s->vt = g_vt88_124f88; if (s != g_sg88_124f88) { if (s->a) s->a->destroy(1); if (s->b) s->b->destroy(1); } dm88_124f88(s->m); db88_124f88(s); }
 
+struct LogMsg124 { u8 buf[0x40]; LogMsg124(int level, const char* file, int line); ~LogMsg124(); LogMsg124& operator<<(const char* s); };
+struct LogFin124 { int x; LogFin124() = default; void operator=(LogMsg124& m); };
+extern const char g_file121_124[];
+extern void tail121_124(void* b, void* a);
+void sub_141F09720(void* a, void* b) { { LogFin124 fin; (b != a) ? (void)0 : (fin = LogMsg124(3, g_file121_124, 0x439) << "CHECK failed: a != b: "); } tail121_124(b, a); }
+void sub_141F22940(void* a, void* b) { { LogFin124 fin; (b != a) ? (void)0 : (fin = LogMsg124(3, g_file121_124, 0x821) << "CHECK failed: a != b: "); } tail121_124(b, a); }
+void sub_141F230F0(void* a, void* b) { { LogFin124 fin; (b != a) ? (void)0 : (fin = LogMsg124(3, g_file121_124, 0x390) << "CHECK failed: a != b: "); } tail121_124(b, a); }
+void sub_141F3C8F0(void* a, void* b) { { LogFin124 fin; (b != a) ? (void)0 : (fin = LogMsg124(3, g_file121_124, 0x90f) << "CHECK failed: a != b: "); } tail121_124(b, a); }
+
 } // namespace wow
