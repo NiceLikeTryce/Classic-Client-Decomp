@@ -86,4 +86,13 @@ void* sub_141ED13A0(Obj122* self, u32 flags) {
     return self;
 }
 
+struct Inner69_123 { virtual void destroy(int f); };
+struct O69_123 { void* vtbl; u8 m[8]; u64 pad; Inner69_123* a; };
+extern void* g_vt69_123[];
+extern O69_123* g_single69_123;
+extern void dm69_123(void* p);
+extern void db69_123(void* p);
+void sub_141ED0D10(O69_123* s) { s->vtbl = g_vt69_123; if (s != g_single69_123 && s->a) s->a->destroy(1); dm69_123(s->m); db69_123(s); }
+void sub_141EE7E90(O69_123* s) { s->vtbl = g_vt69_123; if (s != g_single69_123 && s->a) s->a->destroy(1); dm69_123(s->m); db69_123(s); }
+
 } // namespace wow

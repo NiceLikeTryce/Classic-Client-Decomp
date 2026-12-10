@@ -1181,4 +1181,37 @@ DEF_THUNK12_007(sub_1401FD690)
 DEF_THUNK12_007(sub_1401FDC80)
 DEF_THUNK12_007(sub_1401FDD20)
 
+extern u8 g_arr_a007, g_arr_d007;
+extern void init_arr_a007(void* p, u32 a, u32 b);
+extern void atexit_a007(void* p);
+void sub_1401CE740() { init_arr_a007(&g_arr_a007, 0x28, 0x10); atexit_a007(&g_arr_d007); }
+void sub_1401CF840() { init_arr_a007(&g_arr_a007, 0x408, 0x40); atexit_a007(&g_arr_d007); }
+void sub_1401D07C0() { init_arr_a007(&g_arr_a007, 0x30, 0x10); atexit_a007(&g_arr_d007); }
+void sub_1401D1B30() { init_arr_a007(&g_arr_a007, 0x8, 0x100); atexit_a007(&g_arr_d007); }
+void sub_1401D8C40() { init_arr_a007(&g_arr_a007, 0x60, 0x20); atexit_a007(&g_arr_d007); }
+void sub_1401E2350() { init_arr_a007(&g_arr_a007, 0xe8, 0x14); atexit_a007(&g_arr_d007); }
+void sub_1401E23F0() { init_arr_a007(&g_arr_a007, 0xbd0, 0x1); atexit_a007(&g_arr_d007); }
+void sub_1401E5950() { init_arr_a007(&g_arr_a007, 0x360, 0x19); atexit_a007(&g_arr_d007); }
+void sub_1401EF000() { init_arr_a007(&g_arr_a007, 0x70, 0x8); atexit_a007(&g_arr_d007); }
+void sub_1401F1B30() { init_arr_a007(&g_arr_a007, 0x38, 0x10); atexit_a007(&g_arr_d007); }
+void sub_1401FD750() { init_arr_a007(&g_arr_a007, 0x98, 0x10); atexit_a007(&g_arr_d007); }
+
+extern int g_cnt44_7;
+extern void init44_7();
+extern u8 g_d44_7;
+extern void atexit44_7(void* p);
+void sub_1401CCD10() { if (++g_cnt44_7 == 1) init44_7(); atexit44_7(&g_d44_7); }
+void sub_1401E83C0() { if (++g_cnt44_7 == 1) init44_7(); atexit44_7(&g_d44_7); }
+void sub_1401F4FC0() { if (++g_cnt44_7 == 1) init44_7(); atexit44_7(&g_d44_7); }
+void sub_1401F5110() { if (++g_cnt44_7 == 1) init44_7(); atexit44_7(&g_d44_7); }
+void sub_1401F5340() { if (++g_cnt44_7 == 1) init44_7(); atexit44_7(&g_d44_7); }
+void sub_1401F53F0() { if (++g_cnt44_7 == 1) init44_7(); atexit44_7(&g_d44_7); }
+void sub_1401F56C0() { if (++g_cnt44_7 == 1) init44_7(); atexit44_7(&g_d44_7); }
+
+extern void init45b(void* o, void* s, u32 n);
+void sub_1401F4F40() { init45b(&g_obj45, &g_str45, 2); atexit_45(&g_dtor45); }
+void sub_1401F52C0() { init45b(&g_obj45, &g_str45, 2); atexit_45(&g_dtor45); }
+void sub_1401F5370() { init45b(&g_obj45, &g_str45, 2); atexit_45(&g_dtor45); }
+void sub_1401F5740() { init45b(&g_obj45, &g_str45, 2); atexit_45(&g_dtor45); }
+
 } // namespace wow

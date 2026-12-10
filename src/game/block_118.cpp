@@ -164,4 +164,11 @@ void sub_141DA2BE0(u8* self) {
     dtor_base41(self);
 }
 
+struct D41_118 { void* vtbl; u8 m[8]; };
+extern void* g_vt41_118[];
+extern void dm41_118(void* p);
+extern void db41_118(void* p);
+void sub_141DA2020(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
+void sub_141DA2AE0(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
+
 } // namespace wow

@@ -73,4 +73,20 @@ void sub_141E7BE40(ObjAny* dst, ObjAny* src) {
     }
 }
 
+struct D41_121 { void* vtbl; u8 m[8]; };
+extern void* g_vt41_121[];
+extern void dm41_121(void* p);
+extern void db41_121(void* p);
+void sub_141E566B0(D41_121* s) { s->vtbl = g_vt41_121; dm41_121(s->m); db41_121(s); }
+void sub_141E6DA00(D41_121* s) { s->vtbl = g_vt41_121; dm41_121(s->m); db41_121(s); }
+
+struct Inner69_121 { virtual void destroy(int f); };
+struct O69_121 { void* vtbl; u8 m[8]; u64 pad; Inner69_121* a; };
+extern void* g_vt69_121[];
+extern O69_121* g_single69_121;
+extern void dm69_121(void* p);
+extern void db69_121(void* p);
+void sub_141E565D0(O69_121* s) { s->vtbl = g_vt69_121; if (s != g_single69_121 && s->a) s->a->destroy(1); dm69_121(s->m); db69_121(s); }
+void sub_141E792D0(O69_121* s) { s->vtbl = g_vt69_121; if (s != g_single69_121 && s->a) s->a->destroy(1); dm69_121(s->m); db69_121(s); }
+
 } // namespace wow

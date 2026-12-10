@@ -24,4 +24,10 @@ void sub_141DCA120(ObjAny* dst, ObjAny* src) {
     }
 }
 
+struct D41_119 { void* vtbl; u8 m[8]; };
+extern void* g_vt41_119[];
+extern void dm41_119(void* p);
+extern void db41_119(void* p);
+void sub_141DD7C70(D41_119* s) { s->vtbl = g_vt41_119; dm41_119(s->m); db41_119(s); }
+
 } // namespace wow

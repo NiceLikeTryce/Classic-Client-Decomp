@@ -675,4 +675,21 @@ DEF_CHK52_120(sub_141E116F0)
 DEF_CHK52_120(sub_141E11A00)
 DEF_CHK52_120(sub_141E11A40)
 
+struct D41_120 { void* vtbl; u8 m[8]; };
+extern void* g_vt41_120[];
+extern void dm41_120(void* p);
+extern void db41_120(void* p);
+void sub_141E03970(D41_120* s) { s->vtbl = g_vt41_120; dm41_120(s->m); db41_120(s); }
+void sub_141E03A00(D41_120* s) { s->vtbl = g_vt41_120; dm41_120(s->m); db41_120(s); }
+
+struct Inner69_120 { virtual void destroy(int f); };
+struct O69_120 { void* vtbl; u8 m[8]; u64 pad; Inner69_120* a; };
+extern void* g_vt69_120[];
+extern O69_120* g_single69_120;
+extern void dm69_120(void* p);
+extern void db69_120(void* p);
+void sub_141E03710(O69_120* s) { s->vtbl = g_vt69_120; if (s != g_single69_120 && s->a) s->a->destroy(1); dm69_120(s->m); db69_120(s); }
+void sub_141E05030(O69_120* s) { s->vtbl = g_vt69_120; if (s != g_single69_120 && s->a) s->a->destroy(1); dm69_120(s->m); db69_120(s); }
+void sub_141E3E7C0(O69_120* s) { s->vtbl = g_vt69_120; if (s != g_single69_120 && s->a) s->a->destroy(1); dm69_120(s->m); db69_120(s); }
+
 } // namespace wow

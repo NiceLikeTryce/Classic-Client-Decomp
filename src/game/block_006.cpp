@@ -55,4 +55,15 @@ DEF_THUNK12_006(sub_1401934E0)
 DEF_THUNK12_006(sub_140195B20)
 DEF_THUNK12_006(sub_140198A80)
 
+extern u8 g_arr_a006, g_arr_d006;
+extern void init_arr_a006(void* p, u32 a, u32 b);
+extern void atexit_a006(void* p);
+void sub_1401ADAD0() { init_arr_a006(&g_arr_a006, 0x3a0, 0x8d3); atexit_a006(&g_arr_d006); }
+
+extern int g_cnt44_6;
+extern void init44_6();
+extern u8 g_d44_6;
+extern void atexit44_6(void* p);
+void sub_1401ACB00() { if (++g_cnt44_6 == 1) init44_6(); atexit44_6(&g_d44_6); }
+
 } // namespace wow

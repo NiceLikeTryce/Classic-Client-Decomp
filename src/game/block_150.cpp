@@ -2587,4 +2587,10 @@ DEF_THUNK12_150(sub_1425BE880)
 DEF_THUNK12_150(sub_1425BED90)
 DEF_THUNK12_150(sub_1425BF900)
 
+void sub_1425BA250() { init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1); atexit_52(&g_obj52); }
+void sub_1425BA790() { init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1); atexit_52(&g_obj52); }
+void sub_1425BAEC0() { init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1); atexit_52(&g_obj52); }
+void sub_1425BBA90() { init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1); atexit_52(&g_obj52); }
+void sub_1425BC790() { init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1); atexit_52(&g_obj52); }
+
 } // namespace wow

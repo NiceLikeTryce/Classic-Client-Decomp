@@ -175,4 +175,6 @@ DEF_THUNK12_151(sub_1425CE6C0)
 DEF_THUNK12_151(sub_1425CE6E0)
 DEF_THUNK12_151(sub_1425CE700)
 
+void sub_1425CA950() { init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1); atexit_52(&g_obj52); }
+
 } // namespace wow
