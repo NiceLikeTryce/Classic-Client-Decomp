@@ -14,4 +14,13 @@ void* sub_141A55AA0(void* self, void* arg) {
     return self;
 }
 
+void* sub_141A55BF0(void* self, void* arg) {
+    init105(arg, self);
+    return self;
+}
+void* sub_141A55DC0(void* self, void* arg) {
+    init105(arg, self);
+    return self;
+}
+
 } // namespace wow

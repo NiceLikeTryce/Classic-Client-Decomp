@@ -106,4 +106,12 @@ bool sub_141C247A0(HashTable112* t) {
     return false;
 }
 
+bool sub_1414FCEB0(HashTable112* t) {
+    if (static_cast<float>(t->count) / static_cast<float>(t->cap) > t->load_factor) {
+        rehash(t, t->cap * 2);
+        return true;
+    }
+    return false;
+}
+
 } // namespace wow

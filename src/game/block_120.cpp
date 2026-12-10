@@ -707,4 +707,113 @@ DEF_ONCE108_120(sub_141E0E150)
 struct I88_120f88 { virtual void destroy(int f); }; struct O88_120f88 { void* vt; u8 m[8]; u64 pad; I88_120f88* a; I88_120f88* b; }; extern void* g_vt88_120f88[]; extern O88_120f88* g_sg88_120f88; extern void dm88_120f88(void*); extern void db88_120f88(void*);
 void sub_141E04030(O88_120f88* s) { s->vt = g_vt88_120f88; if (s != g_sg88_120f88) { if (s->a) s->a->destroy(1); if (s->b) s->b->destroy(1); } dm88_120f88(s->m); db88_120f88(s); }
 
+void* sub_141D912E0(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtbl45;
+    base_ctor45(self + 8);
+    init45(self);
+    return self;
+}
+DEF_PB127(sub_141DC5F80)
+void* sub_141E02310(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtbl45;
+    base_ctor45(self + 8);
+    init45(self);
+    return self;
+}
+void* sub_141E02B90(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtbl45;
+    base_ctor45(self + 8);
+    init45(self);
+    return self;
+}
+void sub_141E05230(Obj88* self) {
+    self->vtbl = g_vtbl88;
+    if (self != g_singleton88) {
+        if (self->a) {
+            self->a->destroy(1);
+        }
+        if (self->b) {
+            self->b->destroy(1);
+        }
+    }
+    dtor_base88(&self->base);
+    dtor_self88(self);
+}
+void* sub_141E3D8B0(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtbl45;
+    base_ctor45(self + 8);
+    init45(self);
+    return self;
+}
+void sub_141E78A30(Obj88* self) {
+    self->vtbl = g_vtbl88;
+    if (self != g_singleton88) {
+        if (self->a) {
+            self->a->destroy(1);
+        }
+        if (self->b) {
+            self->b->destroy(1);
+        }
+    }
+    dtor_base88(&self->base);
+    dtor_self88(self);
+}
+void sub_141EB6220(Obj88* self) {
+    self->vtbl = g_vtbl88;
+    if (self != g_singleton88) {
+        if (self->a) {
+            self->a->destroy(1);
+        }
+        if (self->b) {
+            self->b->destroy(1);
+        }
+    }
+    dtor_base88(&self->base);
+    dtor_self88(self);
+}
+void sub_141EB63C0(Obj88* self) {
+    self->vtbl = g_vtbl88;
+    if (self != g_singleton88) {
+        if (self->a) {
+            self->a->destroy(1);
+        }
+        if (self->b) {
+            self->b->destroy(1);
+        }
+    }
+    dtor_base88(&self->base);
+    dtor_self88(self);
+}
+void sub_141ED07F0(Obj88* self) {
+    self->vtbl = g_vtbl88;
+    if (self != g_singleton88) {
+        if (self->a) {
+            self->a->destroy(1);
+        }
+        if (self->b) {
+            self->b->destroy(1);
+        }
+    }
+    dtor_base88(&self->base);
+    dtor_self88(self);
+}
+void* sub_141EE2400(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtbl45;
+    base_ctor45(self + 8);
+    init45(self);
+    return self;
+}
+void* sub_141F069F0(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtbl45;
+    base_ctor45(self + 8);
+    init45(self);
+    return self;
+}
+void* sub_142235250(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtbl45;
+    base_ctor45(self + 8);
+    init45(self);
+    return self;
+}
+
 } // namespace wow

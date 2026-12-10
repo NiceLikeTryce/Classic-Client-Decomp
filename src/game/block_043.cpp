@@ -60,4 +60,11 @@ void sub_140AEDED0(Obj127_43* self) {
     if (self->b0.flag >= 0) { free_mem43(self->b0.ptr, g_file43, -6, 0); self->b0.ptr = nullptr; }
 }
 
+void* sub_140AD7520(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x30);
+    return self;
+}
+
 } // namespace wow

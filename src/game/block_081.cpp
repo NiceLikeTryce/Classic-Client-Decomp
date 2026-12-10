@@ -56,4 +56,9 @@ DEF_TLS125_81(sub_141471A60)
 DEF_TLS125_81(sub_141471AE0)
 DEF_TLS125_81(sub_141471B60)
 
+TlsObj81* sub_1413B4860() {
+    static TlsObj81 obj(g_arg81_a, g_arg81_b);
+    return &obj;
+}
+
 } // namespace wow

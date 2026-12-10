@@ -47,4 +47,11 @@ void sub_1408ADCF0() {
     atexit_34(&g_dtor34);
 }
 
+void sub_140881650(Obj127_34* self) {
+    self->~Obj127_34();
+}
+void sub_140881850(Obj127_34* self) {
+    self->~Obj127_34();
+}
+
 } // namespace wow

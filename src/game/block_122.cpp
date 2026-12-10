@@ -147,4 +147,5 @@ void sub_141E8A830(O88_122f88* s) { s->vt = g_vt88_122f88; if (s != g_sg88_122f8
 void sub_141E8A930(O88_122f88* s) { s->vt = g_vt88_122f88; if (s != g_sg88_122f88) { if (s->a) s->a->destroy(1); if (s->b) s->b->destroy(1); } dm88_122f88(s->m); db88_122f88(s); }
 void sub_141E91A30(O88_122f88* s) { s->vt = g_vt88_122f88; if (s != g_sg88_122f88) { if (s->a) s->a->destroy(1); if (s->b) s->b->destroy(1); } dm88_122f88(s->m); db88_122f88(s); }
 
+
 } // namespace wow

@@ -1234,4 +1234,17 @@ void sub_1401F6750() { t19_007f19(&g_g19_007f19, &g_s19_007f19); }
 void sub_1401F6890() { t19_007f19(&g_g19_007f19, &g_s19_007f19); }
 void sub_1401F6930() { t19_007f19(&g_g19_007f19, &g_s19_007f19); }
 
+void sub_1401F4800() {
+    reserve_55(&g_ptr55, 0);
+    *g_ptr55 = 0;
+    g_len55 = 0;
+    atexit_55(&g_dtor55);
+}
+void sub_1401F4D10() {
+    reserve_55(&g_ptr55, 0);
+    *g_ptr55 = 0;
+    g_len55 = 0;
+    atexit_55(&g_dtor55);
+}
+
 } // namespace wow

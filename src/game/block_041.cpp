@@ -235,4 +235,95 @@ bool sub_140A686E0(u8* dst, u8* src) {
     return true;
 }
 
+ObjA7ED60* sub_140A3C890(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A54410(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A59950(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A7EF30(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A80180(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A823F0(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A82450(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A82870(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A98970(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A9A7B0(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A9A810(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A9AF70(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_1424C27A0(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_1424C2BC0(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_1424C2E40(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+
 } // namespace wow
