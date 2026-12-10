@@ -11,4 +11,10 @@ int sub_1418DC5A0(void* L) {
     return 1;
 }
 
+int sub_14244F7B0(void* L) {
+    u8* obj = get_obj99(L, 0);
+    lua_pushnum99(L, *reinterpret_cast<float*>(obj + 0x3e0));
+    return 1;
+}
+
 } // namespace wow

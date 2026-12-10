@@ -61,4 +61,15 @@ TlsObj81* sub_1413B4860() {
     return &obj;
 }
 
+void sub_141478120(void* L, u8* obj) {
+    push_str62(L, g_key62);
+    push_int62(L, *reinterpret_cast<u32*>(obj + 0x38));
+    set_table62(L, -3);
+}
+void sub_1414781A0(void* L, u8* obj) {
+    push_str62(L, g_key62);
+    push_int62(L, *reinterpret_cast<u32*>(obj + 0xc));
+    set_table62(L, -3);
+}
+
 } // namespace wow
