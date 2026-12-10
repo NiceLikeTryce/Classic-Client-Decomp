@@ -78,6 +78,8 @@ def main() -> int:
         tpath = ROOT / t["unit"]
         body = extract(tpath.read_text(encoding="utf-8"), t["name"])
         if body and "#define" not in body:
+            decls = [ln for ln in tpath.read_text(encoding="utf-8").splitlines() if ln.startswith("extern") and t["name"] in ln]
+            adds[t["unit"]].extend(d.replace(t["name"], r["name"]) for d in decls)
             adds[t["unit"]].append(body.replace(t["name"], r["name"]))
             moved[r["name"]] = t["unit"]
 
