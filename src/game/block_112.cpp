@@ -123,4 +123,7 @@ void sub_141C38EF0(u8* p) { T_sub_141C38EF0(p + (48)); }
 extern void T_sub_141C3F160();
 void sub_141C3F160() { T_sub_141C3F160(); }
 
+
+void sub_141C37960(void* p) { (*reinterpret_cast<void(***)(void*)>(p))[28](p); }
+
 } // namespace wow

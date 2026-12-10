@@ -243,4 +243,19 @@ void sub_141D8D590(void* a) { T_sub_141D8D590(a, 1); }
 extern void T_sub_141D8D650(void*, u32);
 void sub_141D8D650(void* a) { T_sub_141D8D650(a, 1); }
 
+
+struct LogMsg118b { u8 buf[0x40]; LogMsg118b(int level, const char* file, int line); ~LogMsg118b(); LogMsg118b& operator<<(const char* s); };
+struct LogFin118b { int x; LogFin118b() = default; void operator=(LogMsg118b& m); };
+extern const char g_file121b_118[];
+extern void tail121b_118(void* b, void* a);
+void sub_141D94E20(void* a, void* b) { { LogFin118b fin; (b != a) ? (void)0 : (fin = LogMsg118b(3, g_file121b_118, 0x480) << "CHECK failed: a != b: "); } tail121b_118(b, a); }
+void sub_141D95D20(void* a, void* b) { { LogFin118b fin; (b != a) ? (void)0 : (fin = LogMsg118b(3, g_file121b_118, 0x6c6) << "CHECK failed: a != b: "); } tail121b_118(b, a); }
+void sub_141DA9A20(void* a, void* b) { { LogFin118b fin; (b != a) ? (void)0 : (fin = LogMsg118b(3, g_file121b_118, 0x183f) << "CHECK failed: a != b: "); } tail121b_118(b, a); }
+void sub_141DA9B50(void* a, void* b) { { LogFin118b fin; (b != a) ? (void)0 : (fin = LogMsg118b(3, g_file121b_118, 0x66a) << "CHECK failed: a != b: "); } tail121b_118(b, a); }
+void sub_141DAA100(void* a, void* b) { { LogFin118b fin; (b != a) ? (void)0 : (fin = LogMsg118b(3, g_file121b_118, 0x2e43) << "CHECK failed: a != b: "); } tail121b_118(b, a); }
+void sub_141DAA770(void* a, void* b) { { LogFin118b fin; (b != a) ? (void)0 : (fin = LogMsg118b(3, g_file121b_118, 0x1322) << "CHECK failed: a != b: "); } tail121b_118(b, a); }
+void sub_141DAB820(void* a, void* b) { { LogFin118b fin; (b != a) ? (void)0 : (fin = LogMsg118b(3, g_file121b_118, 0x2399) << "CHECK failed: a != b: "); } tail121b_118(b, a); }
+void sub_141DAC370(void* a, void* b) { { LogFin118b fin; (b != a) ? (void)0 : (fin = LogMsg118b(3, g_file121b_118, 0x1bff) << "CHECK failed: a != b: "); } tail121b_118(b, a); }
+void sub_141DC0260(void* a, void* b) { { LogFin118b fin; (b != a) ? (void)0 : (fin = LogMsg118b(3, g_file121b_118, 0x156) << "CHECK failed: a != b: "); } tail121b_118(b, a); }
+
 } // namespace wow

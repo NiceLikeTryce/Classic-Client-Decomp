@@ -17,4 +17,7 @@ void sub_141C955E0(void* a) { T_sub_141C955E0(a, 0x5f); }
 extern void T_sub_141C970E0();
 void sub_141C970E0() { T_sub_141C970E0(); }
 
+
+void sub_141CA6F30(void* p) { (*reinterpret_cast<void(***)(void*)>(p))[23](p); }
+
 } // namespace wow

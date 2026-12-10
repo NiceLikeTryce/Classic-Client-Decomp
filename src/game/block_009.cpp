@@ -20,4 +20,9 @@ bool sub_140249740(void* /*a*/, void* /*b*/, void* c) {
     return true;
 }
 
+extern void* g_sub_14024BFE0;
+void sub_14024BFE0(void* a) { void* o = g_sub_14024BFE0; (*reinterpret_cast<void(***)(void*, void*)>(o))[46](o, a); }
+extern void T_sub_1402753C0(void*, u32, void*);
+void sub_1402753C0(void* a, void* b) { T_sub_1402753C0(a, 0x100, b); }
+
 } // namespace wow

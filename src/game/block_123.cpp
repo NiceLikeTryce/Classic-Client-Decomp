@@ -129,4 +129,19 @@ void sub_141EF1CD0(void* a, void* b) { { LogFin123 fin; (b != a) ? (void)0 : (fi
 void sub_141EF8410(void* a, void* b) { { LogFin123 fin; (b != a) ? (void)0 : (fin = LogMsg123(3, g_file121_123, 0x947) << "CHECK failed: a != b: "); } tail121_123(b, a); }
 void sub_141EF8610(void* a, void* b) { { LogFin123 fin; (b != a) ? (void)0 : (fin = LogMsg123(3, g_file121_123, 0x82d) << "CHECK failed: a != b: "); } tail121_123(b, a); }
 
+
+struct LogMsg123b { u8 buf[0x40]; LogMsg123b(int level, const char* file, int line); ~LogMsg123b(); LogMsg123b& operator<<(const char* s); };
+struct LogFin123b { int x; LogFin123b() = default; void operator=(LogMsg123b& m); };
+extern const char g_file121b_123[];
+extern void tail121b_123(void* b, void* a);
+void sub_141ECE0A0(void* a, void* b) { { LogFin123b fin; (b != a) ? (void)0 : (fin = LogMsg123b(3, g_file121b_123, 0x3ef) << "CHECK failed: a != b: "); } tail121b_123(b, a); }
+void sub_141ED5BD0(void* a, void* b) { { LogFin123b fin; (b != a) ? (void)0 : (fin = LogMsg123b(3, g_file121b_123, 0xf82) << "CHECK failed: a != b: "); } tail121b_123(b, a); }
+void sub_141ED5EF0(void* a, void* b) { { LogFin123b fin; (b != a) ? (void)0 : (fin = LogMsg123b(3, g_file121b_123, 0xe53) << "CHECK failed: a != b: "); } tail121b_123(b, a); }
+void sub_141EE3D30(void* a, void* b) { { LogFin123b fin; (b != a) ? (void)0 : (fin = LogMsg123b(3, g_file121b_123, 0x642) << "CHECK failed: a != b: "); } tail121b_123(b, a); }
+void sub_141EE3F40(void* a, void* b) { { LogFin123b fin; (b != a) ? (void)0 : (fin = LogMsg123b(3, g_file121b_123, 0x404) << "CHECK failed: a != b: "); } tail121b_123(b, a); }
+void sub_141EE42A0(void* a, void* b) { { LogFin123b fin; (b != a) ? (void)0 : (fin = LogMsg123b(3, g_file121b_123, 0x2ce) << "CHECK failed: a != b: "); } tail121b_123(b, a); }
+void sub_141EEA400(void* a, void* b) { { LogFin123b fin; (b != a) ? (void)0 : (fin = LogMsg123b(3, g_file121b_123, 0xd63) << "CHECK failed: a != b: "); } tail121b_123(b, a); }
+void sub_141EF00A0(void* a, void* b) { { LogFin123b fin; (b != a) ? (void)0 : (fin = LogMsg123b(3, g_file121b_123, 0x1de) << "CHECK failed: a != b: "); } tail121b_123(b, a); }
+void sub_141EF8210(void* a, void* b) { { LogFin123b fin; (b != a) ? (void)0 : (fin = LogMsg123b(3, g_file121b_123, 0x713) << "CHECK failed: a != b: "); } tail121b_123(b, a); }
+
 } // namespace wow

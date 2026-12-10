@@ -105,4 +105,14 @@ void sub_141A575A0(u8* p) { T_sub_141A575A0(*reinterpret_cast<void**>(p + 0x50))
 extern void T_sub_14256E380(void*);
 void sub_14256E380(u8* p) { T_sub_14256E380(*reinterpret_cast<void**>(p + 0x18)); }
 
+
+
+void sub_141A554A0(void* p) { (*reinterpret_cast<void(***)(void*)>(p))[21](p); }
+
+void sub_141A55500(void* p) { (*reinterpret_cast<void(***)(void*)>(p))[11](p); }
+
+void sub_141A55510(void* p) { (*reinterpret_cast<void(***)(void*)>(p))[27](p); }
+
+void sub_141A55E50(void* p) { (*reinterpret_cast<void(***)(void*)>(p))[50](p); }
+
 } // namespace wow

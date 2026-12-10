@@ -37,4 +37,11 @@ void sub_1415AD310() { T_sub_1415AD310(); }
 extern void T_sub_1415AD320();
 void sub_1415AD320() { T_sub_1415AD320(); }
 
+
+struct LogMsg086b { u8 buf[0x40]; LogMsg086b(int level, const char* file, int line); ~LogMsg086b(); LogMsg086b& operator<<(const char* s); };
+struct LogFin086b { int x; LogFin086b() = default; void operator=(LogMsg086b& m); };
+extern const char g_file121b_086[];
+extern void tail121b_086(void* b, void* a);
+void sub_141585260(void* a, void* b) { { LogFin086b fin; (b != a) ? (void)0 : (fin = LogMsg086b(3, g_file121b_086, 0x1a0) << "CHECK failed: a != b: "); } tail121b_086(b, a); }
+
 } // namespace wow

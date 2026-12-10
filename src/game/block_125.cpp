@@ -56,4 +56,12 @@ void sub_141F6FDD0() { T_sub_141F6FDD0(); }
 extern void T_sub_141F750E0();
 void sub_141F750E0() { T_sub_141F750E0(); }
 
+
+struct LogMsg125b { u8 buf[0x40]; LogMsg125b(int level, const char* file, int line); ~LogMsg125b(); LogMsg125b& operator<<(const char* s); };
+struct LogFin125b { int x; LogFin125b() = default; void operator=(LogMsg125b& m); };
+extern const char g_file121b_125[];
+extern void tail121b_125(void* b, void* a);
+void sub_141F528D0(void* a, void* b) { { LogFin125b fin; (b != a) ? (void)0 : (fin = LogMsg125b(3, g_file121b_125, 0x2b7) << "CHECK failed: a != b: "); } tail121b_125(b, a); }
+void sub_141F5DD10(void* a, void* b) { { LogFin125b fin; (b != a) ? (void)0 : (fin = LogMsg125b(3, g_file121b_125, 0x741) << "CHECK failed: a != b: "); } tail121b_125(b, a); }
+
 } // namespace wow

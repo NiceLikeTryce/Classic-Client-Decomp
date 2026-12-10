@@ -20,4 +20,9 @@ int sub_14244F7B0(void* L) {
 extern void T_sub_1418FC0D0();
 void sub_1418FC0D0() { T_sub_1418FC0D0(); }
 
+extern void* A_sub_1418FC8C0(); extern void T_sub_1418FC8C0(void*);
+void sub_1418FC8C0() { T_sub_1418FC8C0(A_sub_1418FC8C0()); }
+extern void* A_sub_1418FC8F0(); extern void T_sub_1418FC8F0(void*);
+void sub_1418FC8F0() { T_sub_1418FC8F0(A_sub_1418FC8F0()); }
+
 } // namespace wow

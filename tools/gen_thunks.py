@@ -48,6 +48,33 @@ def gen(name: str, L, s: str) -> tuple[str, str] | None:
     m = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", sig[0]) if len(sig) == 2 else None
     if m and sig[1] == "jmp T":
         return f"extern void {t}(void*, u32);", f"void {name}(void* a) {{ {t}(a, {m.group(1)}); }}"
+
+    if len(sig) == 2 and sig[0] == "add r8, 8" and sig[1] == "jmp T":
+        return f"extern void {t}(void*, void*, void*);", f"void {name}(void* a, void* b, u8* c) {{ {t}(a, b, c + 8); }}"
+    if sig == ["sub rsp, 0x28", "call T", "mov rcx, rax", "add rsp, 0x28", "jmp T"]:
+        return f"extern void* A_{name}(); extern void {t}(void*);", f"void {name}() {{ {t}(A_{name}()); }}"
+    m = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", sig[1]) if len(sig) == 3 and sig[0] == "mov r8, rdx" and sig[2] == "jmp T" else None
+    if m:
+        return f"extern void {t}(void*, u32, void*);", f"void {name}(void* a, void* b) {{ {t}(a, {m.group(1)}, b); }}"
+    if len(sig) == 3 and sig[0] == "mov rcx, qword ptr [rcx + 0x10]" and sig[1] == "mov rax, qword ptr [rcx]":
+        m = re.fullmatch(r"jmp qword ptr \[rax \+ (0x[0-9a-f]+)\]", sig[2])
+        if m:
+            return "", f"void {name}(u8* p) {{ void* o = *reinterpret_cast<void**>(p + 0x10); (*reinterpret_cast<void(***)(void*)>(o))[{int(m.group(1),16)//8}](o); }}"
+    if len(sig) == 2 and sig[0] == "mov rax, qword ptr [rcx]":
+        m = re.fullmatch(r"jmp qword ptr \[rax \+ (0x[0-9a-f]+)\]", sig[1])
+        if m:
+            return "", f"void {name}(void* p) {{ (*reinterpret_cast<void(***)(void*)>(p))[{int(m.group(1),16)//8}](p); }}"
+    if len(sig) == 2 and sig[0] == "mov rcx, qword ptr [rip]" and sig[1] == "jmp T":
+        return f"extern void* g_{name}; extern void {t}(void*);", f"void {name}() {{ {t}(g_{name}); }}"
+    if len(sig) == 4 and sig[0] == "mov rdx, rcx" and sig[1] == "mov rcx, qword ptr [rip]" and sig[2] == "mov rax, qword ptr [rcx]":
+        m = re.fullmatch(r"jmp qword ptr \[rax \+ (0x[0-9a-f]+)\]", sig[3])
+        if m:
+            return f"extern void* g_{name};", f"void {name}(void* a) {{ void* o = g_{name}; (*reinterpret_cast<void(***)(void*, void*)>(o))[{int(m.group(1),16)//8}](o, a); }}"
+    if sig == ["mov rax, r8", "mov r10, rdx", "mov r8, rcx", "mov rdx, rax", "mov rcx, r10", "jmp T"]:
+        return f"extern void {t}(void*, void*, void*);", f"void {name}(void* a, void* b, void* c) {{ {t}(b, c, a); }}"
+    m1 = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", sig[1]) if len(sig) == 9 else None
+    if m1 and sig[0] == "sub rsp, 0x28" and sig[2] == "lea rcx, [rip]" and sig[3].startswith("mov r8d, ") and sig[4] == "call T" and sig[5] == "lea rcx, [rip]" and sig[6:] == ["add rsp, 0x28", "jmp T"]:
+        return f"extern u8 ga_{name}, gd_{name}; extern void {t}(void*, u32, u32); extern void at_{name}(void*);", f"void {name}() {{ {t}(&ga_{name}, {m1.group(1)}, {sig[3].split(', ')[1]}); at_{name}(&gd_{name}); }}"
     if len(sig) == 10 and sig[0] == "sub rsp, 0x28" and sig[1].startswith("call") and sig[2].startswith("mov r8, qword ptr [rax +") and sig[3:6] == ["test r8, r8", "je T", "lea rdx, [rsp + 0x30]"] and sig[6].startswith("movabs rcx, ") and sig[7:] == ["call r8", "add rsp, 0x28", "ret"]:
         off = re.search(r"\+ (0x[0-9a-f]+)\]", sig[2]).group(1)
         h = sig[6].split(", ")[1]

@@ -190,4 +190,31 @@ void sub_14043FC60(u8* p) { T_sub_14043FC60(p + (-7496)); }
 extern void T_sub_140429190(void*);
 void sub_140429190(u8* p) { T_sub_140429190(p + (-4040)); }
 
+extern void* g_sub_14040B8E0; extern void T_sub_14040B8E0(void*);
+void sub_14040B8E0() { T_sub_14040B8E0(g_sub_14040B8E0); }
+extern void* g_sub_14040B8F0; extern void T_sub_14040B8F0(void*);
+void sub_14040B8F0() { T_sub_14040B8F0(g_sub_14040B8F0); }
+extern void* g_sub_14040B900; extern void T_sub_14040B900(void*);
+void sub_14040B900() { T_sub_14040B900(g_sub_14040B900); }
+extern void* g_sub_14040B910; extern void T_sub_14040B910(void*);
+void sub_14040B910() { T_sub_14040B910(g_sub_14040B910); }
+extern void* g_sub_14040B920; extern void T_sub_14040B920(void*);
+void sub_14040B920() { T_sub_14040B920(g_sub_14040B920); }
+extern void* g_sub_14040B930; extern void T_sub_14040B930(void*);
+void sub_14040B930() { T_sub_14040B930(g_sub_14040B930); }
+extern void* g_sub_14040B940; extern void T_sub_14040B940(void*);
+void sub_14040B940() { T_sub_14040B940(g_sub_14040B940); }
+extern void* g_sub_14040B950; extern void T_sub_14040B950(void*);
+void sub_14040B950() { T_sub_14040B950(g_sub_14040B950); }
+extern void* g_sub_14040B960; extern void T_sub_14040B960(void*);
+void sub_14040B960() { T_sub_14040B960(g_sub_14040B960); }
+extern void* g_sub_14040B970; extern void T_sub_14040B970(void*);
+void sub_14040B970() { T_sub_14040B970(g_sub_14040B970); }
+extern void* g_sub_14040B980; extern void T_sub_14040B980(void*);
+void sub_14040B980() { T_sub_14040B980(g_sub_14040B980); }
+extern void* g_sub_14040B990; extern void T_sub_14040B990(void*);
+void sub_14040B990() { T_sub_14040B990(g_sub_14040B990); }
+extern void* g_sub_14040B9A0; extern void T_sub_14040B9A0(void*);
+void sub_14040B9A0() { T_sub_14040B9A0(g_sub_14040B9A0); }
+
 } // namespace wow

@@ -64,4 +64,7 @@ void sub_1404BCBA0() { T_sub_1404BCBA0(); }
 extern void T_sub_1404BE8E0();
 void sub_1404BE8E0() { T_sub_1404BE8E0(); }
 
+
+void sub_1404BC1A0(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x10); (*reinterpret_cast<void(***)(void*)>(o))[23](o); }
+
 } // namespace wow

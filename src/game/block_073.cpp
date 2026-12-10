@@ -7,4 +7,11 @@ void sub_141260A00() { T_sub_141260A00(); }
 extern void T_sub_1412700F0();
 void sub_1412700F0() { T_sub_1412700F0(); }
 
+
+void sub_14124C020(void* p) { (*reinterpret_cast<void(***)(void*)>(p))[64](p); }
+
+void sub_14124C030(void* p) { (*reinterpret_cast<void(***)(void*)>(p))[63](p); }
+
+void sub_14125F7E0(void* p) { (*reinterpret_cast<void(***)(void*)>(p))[58](p); }
+
 } // namespace wow

@@ -67,4 +67,7 @@ void sub_1411F2800() { T_sub_1411F2800(); }
 extern void T_sub_1411F4CB0();
 void sub_1411F4CB0() { T_sub_1411F4CB0(); }
 
+extern void* A_sub_1411CDFD0(); extern void T_sub_1411CDFD0(void*);
+void sub_1411CDFD0() { T_sub_1411CDFD0(A_sub_1411CDFD0()); }
+
 } // namespace wow

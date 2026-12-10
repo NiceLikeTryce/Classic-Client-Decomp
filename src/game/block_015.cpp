@@ -42,4 +42,30 @@ void sub_1403F6700(u8* p) { T_sub_1403F6700(p + (-2840)); }
 extern void T_sub_1403F66F0(void*);
 void sub_1403F66F0(u8* p) { T_sub_1403F66F0(p + (-2832)); }
 
+extern void* g_sub_1403E1C20;
+void sub_1403E1C20(void* a) { void* o = g_sub_1403E1C20; (*reinterpret_cast<void(***)(void*, void*)>(o))[32](o, a); }
+extern void* g_sub_1403E1D50;
+void sub_1403E1D50(void* a) { void* o = g_sub_1403E1D50; (*reinterpret_cast<void(***)(void*, void*)>(o))[48](o, a); }
+extern void* g_sub_1403E29F0;
+void sub_1403E29F0(void* a) { void* o = g_sub_1403E29F0; (*reinterpret_cast<void(***)(void*, void*)>(o))[20](o, a); }
+extern void* g_sub_1403E2A60;
+void sub_1403E2A60(void* a) { void* o = g_sub_1403E2A60; (*reinterpret_cast<void(***)(void*, void*)>(o))[18](o, a); }
+extern void* g_sub_1403E2A80;
+void sub_1403E2A80(void* a) { void* o = g_sub_1403E2A80; (*reinterpret_cast<void(***)(void*, void*)>(o))[22](o, a); }
+extern void* g_sub_1403E2AA0;
+void sub_1403E2AA0(void* a) { void* o = g_sub_1403E2AA0; (*reinterpret_cast<void(***)(void*, void*)>(o))[23](o, a); }
+extern void* g_sub_1403E31A0;
+void sub_1403E31A0(void* a) { void* o = g_sub_1403E31A0; (*reinterpret_cast<void(***)(void*, void*)>(o))[26](o, a); }
+extern void* g_sub_1403E41F0;
+void sub_1403E41F0(void* a) { void* o = g_sub_1403E41F0; (*reinterpret_cast<void(***)(void*, void*)>(o))[42](o, a); }
+extern void* g_sub_1403E49F0;
+void sub_1403E49F0(void* a) { void* o = g_sub_1403E49F0; (*reinterpret_cast<void(***)(void*, void*)>(o))[55](o, a); }
+extern void* g_sub_1403E50D0;
+void sub_1403E50D0(void* a) { void* o = g_sub_1403E50D0; (*reinterpret_cast<void(***)(void*, void*)>(o))[29](o, a); }
+extern void* g_sub_1403E5140;
+void sub_1403E5140(void* a) { void* o = g_sub_1403E5140; (*reinterpret_cast<void(***)(void*, void*)>(o))[35](o, a); }
+extern void* g_sub_1403E5160;
+void sub_1403E5160(void* a) { void* o = g_sub_1403E5160; (*reinterpret_cast<void(***)(void*, void*)>(o))[33](o, a); }
+
+
 } // namespace wow

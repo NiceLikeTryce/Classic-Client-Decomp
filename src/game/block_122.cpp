@@ -166,4 +166,27 @@ void sub_141EBAAB0(void* a, void* b) { { LogFin122 fin; (b != a) ? (void)0 : (fi
 extern void T_sub_141EB3AC0();
 void sub_141EB3AC0() { T_sub_141EB3AC0(); }
 
+
+struct LogMsg122b { u8 buf[0x40]; LogMsg122b(int level, const char* file, int line); ~LogMsg122b(); LogMsg122b& operator<<(const char* s); };
+struct LogFin122b { int x; LogFin122b() = default; void operator=(LogMsg122b& m); };
+extern const char g_file121b_122[];
+extern void tail121b_122(void* b, void* a);
+void sub_141E8CC50(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0x260) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+void sub_141E9FE00(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0x639) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+void sub_141E9FF30(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0x80b) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+void sub_141EABBD0(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0x4b2) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+void sub_141EABF10(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0x6ad) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+void sub_141EAC140(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0x991) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+void sub_141EBAE20(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0x1d55) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+void sub_141EBAF80(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0x1e69) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+void sub_141EBB110(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0x1c18) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+void sub_141EBB2D0(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0x995) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+void sub_141EBB970(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0x1670) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+void sub_141EBC250(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0x149c) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+void sub_141EBC380(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0x158d) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+void sub_141EBC6E0(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0x1198) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+void sub_141EBC810(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0xb9f) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+void sub_141EBC9E0(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0xc8b) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+void sub_141EBCE70(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (fin = LogMsg122b(3, g_file121b_122, 0x810) << "CHECK failed: a != b: "); } tail121b_122(b, a); }
+
 } // namespace wow
