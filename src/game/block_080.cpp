@@ -128,4 +128,15 @@ void sub_14143E350() { T_sub_14143E350(A_sub_14143E350()); }
 extern void* A_sub_14143E530(); extern void T_sub_14143E530(void*);
 void sub_14143E530() { T_sub_14143E530(A_sub_14143E530()); }
 
+extern void T_sub_14143C7F0(void*, void*, void*);
+void sub_14143C7F0(void* a, void* b, u8* c) { T_sub_14143C7F0(a, b, c + 0xc); }
+extern void T_sub_14143C800(void*, void*, void*);
+void sub_14143C800(void* a, void* b, u8* c) { T_sub_14143C800(a, b, c + 0x18); }
+extern void T_sub_14143C810(void*, void*, void*);
+void sub_14143C810(void* a, void* b, u8* c) { T_sub_14143C810(a, b, c + 0x1c); }
+extern void T_sub_14143C820(void*, void*, void*);
+void sub_14143C820(void* a, void* b, u8* c) { T_sub_14143C820(a, b, c + 2); }
+extern void T_sub_14143C830(void*, void*, void*);
+void sub_14143C830(void* a, void* b, u8* c) { T_sub_14143C830(a, b, c + 4); }
+
 } // namespace wow

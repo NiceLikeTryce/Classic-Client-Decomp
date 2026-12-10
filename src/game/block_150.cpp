@@ -2636,4 +2636,7 @@ void sub_142581870(u8* p) { T_sub_142581870(*reinterpret_cast<void**>(p + 0x10))
 extern void* g_sub_1425A8EB0; extern void T_sub_1425A8EB0(void*);
 void sub_1425A8EB0() { T_sub_1425A8EB0(g_sub_1425A8EB0); }
 
+
+void sub_142581080(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x18); (*reinterpret_cast<void(***)(void*)>(o))[4](o); }
+
 } // namespace wow
