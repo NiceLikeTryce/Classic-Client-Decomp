@@ -139,4 +139,7 @@ void sub_14143C820(void* a, void* b, u8* c) { T_sub_14143C820(a, b, c + 2); }
 extern void T_sub_14143C830(void*, void*, void*);
 void sub_14143C830(void* a, void* b, u8* c) { T_sub_14143C830(a, b, c + 4); }
 
+extern void T_sub_1413B4D60(void*, void*, void*);
+void sub_1413B4D60(void* a, void* b, u8* c) { T_sub_1413B4D60(a, b, c + 0xc); }
+
 } // namespace wow
