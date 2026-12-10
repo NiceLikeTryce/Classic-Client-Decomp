@@ -204,4 +204,7 @@ DEF_ONCE108_118(sub_141DA79B0)
 DEF_ONCE108_118(sub_141DA7B70)
 DEF_ONCE108_118(sub_141DA7D30)
 
+struct I88_118f88 { virtual void destroy(int f); }; struct O88_118f88 { void* vt; u8 m[8]; u64 pad; I88_118f88* a; I88_118f88* b; }; extern void* g_vt88_118f88[]; extern O88_118f88* g_sg88_118f88; extern void dm88_118f88(void*); extern void db88_118f88(void*);
+void sub_141DA2870(O88_118f88* s) { s->vt = g_vt88_118f88; if (s != g_sg88_118f88) { if (s->a) s->a->destroy(1); if (s->b) s->b->destroy(1); } dm88_118f88(s->m); db88_118f88(s); }
+
 } // namespace wow

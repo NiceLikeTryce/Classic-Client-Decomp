@@ -177,4 +177,8 @@ DEF_THUNK12_151(sub_1425CE700)
 
 void sub_1425CA950() { init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1); atexit_52(&g_obj52); }
 
+extern void* g_p32_151f32; extern u8 g_n32_151f32[]; extern void fm32_151f32(void*, u8*, int, u64);
+void sub_1425C5190() { if (g_p32_151f32) fm32_151f32(g_p32_151f32, g_n32_151f32, -2, 0); }
+void sub_1425C79A0() { if (g_p32_151f32) fm32_151f32(g_p32_151f32, g_n32_151f32, -2, 0); }
+
 } // namespace wow

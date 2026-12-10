@@ -66,4 +66,12 @@ extern u8 g_d44_6;
 extern void atexit44_6(void* p);
 void sub_1401ACB00() { if (++g_cnt44_6 == 1) init44_6(); atexit44_6(&g_d44_6); }
 
+extern u64 g_v30_006f30; extern u8 g_d30_006f30, g_x30_006f30; extern void at30_006f30(void*);
+void sub_140198A00() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_140198AA0() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+
+extern u8 g_g19_006f19, g_s19_006f19; extern void t19_006f19(void*, void*);
+void sub_140195970() { t19_006f19(&g_g19_006f19, &g_s19_006f19); }
+void sub_140195A30() { t19_006f19(&g_g19_006f19, &g_s19_006f19); }
+
 } // namespace wow

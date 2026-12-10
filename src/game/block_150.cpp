@@ -2593,4 +2593,10 @@ void sub_1425BAEC0() { init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1); atexit_52(
 void sub_1425BBA90() { init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1); atexit_52(&g_obj52); }
 void sub_1425BC790() { init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1); atexit_52(&g_obj52); }
 
+extern void* g_p32_150f32; extern u8 g_n32_150f32[]; extern void fm32_150f32(void*, u8*, int, u64);
+void sub_1425B6500() { if (g_p32_150f32) fm32_150f32(g_p32_150f32, g_n32_150f32, -2, 0); }
+void sub_1425B9400() { if (g_p32_150f32) fm32_150f32(g_p32_150f32, g_n32_150f32, -2, 0); }
+void sub_1425BA850() { if (g_p32_150f32) fm32_150f32(g_p32_150f32, g_n32_150f32, -2, 0); }
+void sub_1425BC5C0() { if (g_p32_150f32) fm32_150f32(g_p32_150f32, g_n32_150f32, -2, 0); }
+
 } // namespace wow
