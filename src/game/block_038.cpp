@@ -1,0 +1,22 @@
+#include "wow/types.h"
+
+namespace wow {
+
+struct Out038 { u64 pad; void* p; };
+extern void tail038(u8* self, Out038* out);
+void sub_140983310(u8* self, Out038* out) { u8* p = self + 0x158; *reinterpret_cast<u32*>(self + 0x98) = 0x58; out->p = p; *reinterpret_cast<u32*>(self + 0x70) = static_cast<u32>(p - self); tail038(self, out); }
+void sub_140984750(u8* self, Out038* out) { u8* p = self + 0x160; *reinterpret_cast<u32*>(self + 0x128) = 0x76; out->p = p; *reinterpret_cast<u32*>(self + 0x70) = static_cast<u32>(p - self); tail038(self, out); }
+void sub_1409848F0(u8* self, Out038* out) { u8* p = self + 0xe8; *reinterpret_cast<u32*>(self + 0x98) = 0xc5; out->p = p; *reinterpret_cast<u32*>(self + 0x70) = static_cast<u32>(p - self); tail038(self, out); }
+void sub_140984D50(u8* self, Out038* out) { u8* p = self + 0xe8; *reinterpret_cast<u32*>(self + 0x98) = 0x43; out->p = p; *reinterpret_cast<u32*>(self + 0x70) = static_cast<u32>(p - self); tail038(self, out); }
+void sub_140985050(u8* self, Out038* out) { u8* p = self + 0xe8; *reinterpret_cast<u32*>(self + 0x98) = 0xcd; out->p = p; *reinterpret_cast<u32*>(self + 0x70) = static_cast<u32>(p - self); tail038(self, out); }
+void sub_140985090(u8* self, Out038* out) { u8* p = self + 0xe8; *reinterpret_cast<u32*>(self + 0x98) = 3; out->p = p; *reinterpret_cast<u32*>(self + 0x70) = static_cast<u32>(p - self); tail038(self, out); }
+void sub_1409850D0(u8* self, Out038* out) { u8* p = self + 0xe8; *reinterpret_cast<u32*>(self + 0x98) = 0xd7; out->p = p; *reinterpret_cast<u32*>(self + 0x70) = static_cast<u32>(p - self); tail038(self, out); }
+void sub_1409851D0(u8* self, Out038* out) { u8* p = self + 0xe8; *reinterpret_cast<u32*>(self + 0x98) = 0x12; out->p = p; *reinterpret_cast<u32*>(self + 0x70) = static_cast<u32>(p - self); tail038(self, out); }
+void sub_140985210(u8* self, Out038* out) { u8* p = self + 0xe8; *reinterpret_cast<u32*>(self + 0x98) = 9; out->p = p; *reinterpret_cast<u32*>(self + 0x70) = static_cast<u32>(p - self); tail038(self, out); }
+void sub_140985250(u8* self, Out038* out) { u8* p = self + 0xe8; *reinterpret_cast<u32*>(self + 0x98) = 7; out->p = p; *reinterpret_cast<u32*>(self + 0x70) = static_cast<u32>(p - self); tail038(self, out); }
+void sub_140985330(u8* self, Out038* out) { u8* p = self + 0xe8; *reinterpret_cast<u32*>(self + 0x98) = 0xd9; out->p = p; *reinterpret_cast<u32*>(self + 0x70) = static_cast<u32>(p - self); tail038(self, out); }
+void sub_140985370(u8* self, Out038* out) { u8* p = self + 0xe8; *reinterpret_cast<u32*>(self + 0x98) = 0x9f; out->p = p; *reinterpret_cast<u32*>(self + 0x70) = static_cast<u32>(p - self); tail038(self, out); }
+void sub_140983730(u8* self, Out038* out) { u8* p = self + 0x168; *reinterpret_cast<u32*>(self + 0x128) = 0x68; out->p = p; tail038(self, out); }
+void sub_1409846E0(u8* self, Out038* out) { u8* p = self + 0xe8; *reinterpret_cast<u32*>(self + 0x98) = 0x71; out->p = p; tail038(self, out); }
+
+} // namespace wow
