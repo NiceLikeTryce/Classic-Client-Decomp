@@ -831,4 +831,12 @@ void sub_141E18980(void* a, void* b) { { LogFin120 fin; (b != a) ? (void)0 : (fi
 void sub_141E3BE50(void* a, void* b) { { LogFin120 fin; (b != a) ? (void)0 : (fin = LogMsg120(3, g_file121_120, 0x163) << "CHECK failed: a != b: "); } tail121_120(b, a); }
 void sub_141E3BFB0(void* a, void* b) { { LogFin120 fin; (b != a) ? (void)0 : (fin = LogMsg120(3, g_file121_120, 0x275) << "CHECK failed: a != b: "); } tail121_120(b, a); }
 
+void sub_141DC7460(O69_120* s) { s->vtbl = g_vt69_120; if (s != g_single69_120 && s->a) s->a->destroy(1); dm69_120(s->m); db69_120(s); }
+void sub_141E04100(O69_120* s) { s->vtbl = g_vt69_120; if (s != g_single69_120 && s->a) s->a->destroy(1); dm69_120(s->m); db69_120(s); }
+void sub_141E04E30(O69_120* s) { s->vtbl = g_vt69_120; if (s != g_single69_120 && s->a) s->a->destroy(1); dm69_120(s->m); db69_120(s); }
+void sub_141E04FE0(O69_120* s) { s->vtbl = g_vt69_120; if (s != g_single69_120 && s->a) s->a->destroy(1); dm69_120(s->m); db69_120(s); }
+void sub_141E3E660(O69_120* s) { s->vtbl = g_vt69_120; if (s != g_single69_120 && s->a) s->a->destroy(1); dm69_120(s->m); db69_120(s); }
+void sub_141EB67D0(O69_120* s) { s->vtbl = g_vt69_120; if (s != g_single69_120 && s->a) s->a->destroy(1); dm69_120(s->m); db69_120(s); }
+void sub_141ED0A40(O69_120* s) { s->vtbl = g_vt69_120; if (s != g_single69_120 && s->a) s->a->destroy(1); dm69_120(s->m); db69_120(s); }
+
 } // namespace wow

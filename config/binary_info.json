@@ -9,5 +9,6 @@
   "link_timestamp_utc": "2022-03-04 00:49:09 UTC",
   "characteristics": "0x0022",
   "total_pdata_functions": 188594,
-  "total_text_bytes": 36006187
+  "total_text_bytes": 36006187,
+  "split_extra_entries": 23197
 }

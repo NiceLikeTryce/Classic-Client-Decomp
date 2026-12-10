@@ -15,4 +15,9 @@ bool sub_140249B60(void* /*a*/, void* /*b*/, void* c) {
     return true;
 }
 
+bool sub_140249740(void* /*a*/, void* /*b*/, void* c) {
+    set9(check9(c) != 0);
+    return true;
+}
+
 } // namespace wow

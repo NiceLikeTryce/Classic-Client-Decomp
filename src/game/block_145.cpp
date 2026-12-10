@@ -40,4 +40,35 @@ void sub_142476C20(void* ctx) {
     call_145(n ? n : g_default_name, t, ctx);
 }
 
+void sub_1424768A0(void* ctx) {
+    Obj145* o = get_obj145(ctx, 0);
+    void* t = o->target;
+    const char* n = o->name();
+    call_145(n ? n : g_default_name, t, ctx);
+}
+void sub_1424769A0(void* ctx) {
+    Obj145* o = get_obj145(ctx, 0);
+    void* t = o->target;
+    const char* n = o->name();
+    call_145(n ? n : g_default_name, t, ctx);
+}
+void sub_1424769F0(void* ctx) {
+    Obj145* o = get_obj145(ctx, 0);
+    void* t = o->target;
+    const char* n = o->name();
+    call_145(n ? n : g_default_name, t, ctx);
+}
+void sub_142476A90(void* ctx) {
+    Obj145* o = get_obj145(ctx, 0);
+    void* t = o->target;
+    const char* n = o->name();
+    call_145(n ? n : g_default_name, t, ctx);
+}
+void sub_142476AE0(void* ctx) {
+    Obj145* o = get_obj145(ctx, 0);
+    void* t = o->target;
+    const char* n = o->name();
+    call_145(n ? n : g_default_name, t, ctx);
+}
+
 } // namespace wow

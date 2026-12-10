@@ -72,4 +72,33 @@ void sub_1414781A0(void* L, u8* obj) {
     set_table62(L, -3);
 }
 
+TlsObj81* sub_14143BCC0() {
+    static TlsObj81 obj(g_arg81_a, g_arg81_b);
+    return &obj;
+}
+TlsObj81* sub_14143BD40() {
+    static TlsObj81 obj(g_arg81_a, g_arg81_b);
+    return &obj;
+}
+TlsObj81* sub_14143BDC0() {
+    static TlsObj81 obj(g_arg81_a, g_arg81_b);
+    return &obj;
+}
+TlsObj81* sub_141470EE0() {
+    static TlsObj81 obj(g_arg81_a, g_arg81_b);
+    return &obj;
+}
+TlsObj81* sub_141470F60() {
+    static TlsObj81 obj(g_arg81_a, g_arg81_b);
+    return &obj;
+}
+TlsObj81* sub_141471060() {
+    static TlsObj81 obj(g_arg81_a, g_arg81_b);
+    return &obj;
+}
+TlsObj81* sub_141471160() {
+    static TlsObj81 obj(g_arg81_a, g_arg81_b);
+    return &obj;
+}
+
 } // namespace wow

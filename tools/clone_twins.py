@@ -37,6 +37,9 @@ def extract(text: str, name: str) -> str | None:
     return None
 
 
+SKIP = set((ROOT / "config" / "clone_skip.txt").read_text().split()) if (ROOT / "config" / "clone_skip.txt").is_file() else set()
+
+
 def main() -> int:
     pe = pefile.PE(str(match_mod.find_unpacked_exe()), fast_load=True)
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
@@ -69,7 +72,7 @@ def main() -> int:
         if pe.get_data(rva - 1, 1) != b"\xcc" and rva % 16 != 0:
             continue
         k = (sz, sig(rva, sz, int(r["address"], 16)))
-        if k not in twins:
+        if k not in twins or r["name"] in SKIP:
             continue
         t = twins[k][0]
         tpath = ROOT / t["unit"]

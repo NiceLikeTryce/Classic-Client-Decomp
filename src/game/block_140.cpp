@@ -46,4 +46,14 @@ void sub_142335BF0(void* a1, void* a2, void* a3, u64 a4) {
     helper_5(a1, a2, 0x10, a3, a4);
 }
 
+void sub_1423352E0(void* a1, void* a2, void* a3, u64 a4) {
+    helper_5(a1, a2, 0x10, a3, a4);
+}
+void sub_142335300(void* a1, void* a2, void* a3, u64 a4) {
+    helper_5(a1, a2, 0x20, a3, a4);
+}
+void sub_1423357D0(void* a1, void* a2, void* a3, u64 a4) {
+    helper_5(a1, a2, 0x20, a3, a4);
+}
+
 } // namespace wow

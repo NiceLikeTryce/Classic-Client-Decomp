@@ -326,4 +326,113 @@ ObjA7ED60* sub_1424C2E40(ObjA7ED60* self) {
     return self;
 }
 
+ObjA7ED60* sub_140A3C800(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A52F20(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A52F40(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A52F60(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A53C30(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A53D10(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A53D30(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A59420(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A59440(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A802C0(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A82AB0(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A988F0(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A98910(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_140A98930(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_1424C0FD0(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_1424C1030(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_1424DA2F0(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+ObjA7ED60* sub_1424DA550(ObjA7ED60* self) {
+    self->f18 = 0;
+    self->vtbl = g_vtbl_a7ed60;
+    self->ptr20 = self->buf28;
+    return self;
+}
+
 } // namespace wow

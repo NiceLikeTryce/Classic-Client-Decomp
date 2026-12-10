@@ -1247,4 +1247,25 @@ void sub_1401F4D10() {
     atexit_55(&g_dtor55);
 }
 
+void sub_1401CF2B0() { init_arr_a007(&g_arr_a007, 0x8, 0x100); atexit_a007(&g_arr_d007); }
+void sub_1401D8CA0() { init_arr_a007(&g_arr_a007, 0x28, 0x10); atexit_a007(&g_arr_d007); }
+void sub_1401F4340() {
+    reserve_55(&g_ptr55, 0);
+    *g_ptr55 = 0;
+    g_len55 = 0;
+    atexit_55(&g_dtor55);
+}
+void sub_1401F49C0() {
+    reserve_55(&g_ptr55, 0);
+    *g_ptr55 = 0;
+    g_len55 = 0;
+    atexit_55(&g_dtor55);
+}
+void sub_1401F6350() {
+    reserve_55(&g_ptr55, 0);
+    *g_ptr55 = 0;
+    g_len55 = 0;
+    atexit_55(&g_dtor55);
+}
+
 } // namespace wow

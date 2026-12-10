@@ -128,4 +128,9 @@ bool sub_140B23290(u8* d, u8* s) {
 
 DEF_CP_U8_44(sub_140C38570)
 
+bool sub_140B23000(u8* d, u8* s) {
+    helper_b1b860(d + 0x20, s + 0x20);
+    return true;
+}
+
 } // namespace wow

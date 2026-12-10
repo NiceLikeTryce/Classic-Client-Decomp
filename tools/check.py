@@ -48,9 +48,9 @@ def validate_repo() -> tuple[bool, list[str]]:
 
     if INFO_PATH.is_file():
         info = json.loads(INFO_PATH.read_text(encoding="utf-8"))
-        if info.get("total_pdata_functions") != row_count:
+        if info.get("total_pdata_functions", 0) + info.get("split_extra_entries", 0) != row_count:
             errors.append(
-                f"binary_info.json count ({info.get('total_pdata_functions')}) != CSV rows ({row_count})"
+                f"binary_info.json count ({info.get('total_pdata_functions')}+{info.get('split_extra_entries', 0)}) != CSV rows ({row_count})"
             )
 
     if OBJDIFF_PATH.is_file():

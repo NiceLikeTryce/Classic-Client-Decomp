@@ -222,4 +222,20 @@ void sub_141D95860(void* a, void* b) { { LogFin118 fin; (b != a) ? (void)0 : (fi
 void sub_141DAB560(void* a, void* b) { { LogFin118 fin; (b != a) ? (void)0 : (fin = LogMsg118(3, g_file121_118, 0x288d) << "CHECK failed: a != b: "); } tail121_118(b, a); }
 void sub_141DAC7F0(void* a, void* b) { { LogFin118 fin; (b != a) ? (void)0 : (fin = LogMsg118(3, g_file121_118, 0xb9a) << "CHECK failed: a != b: "); } tail121_118(b, a); }
 
+void sub_141583370(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
+void sub_141D91AD0(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
+void sub_141DA1E40(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
+void sub_141DA22D0(O88_118f88* s) { s->vt = g_vt88_118f88; if (s != g_sg88_118f88) { if (s->a) s->a->destroy(1); if (s->b) s->b->destroy(1); } dm88_118f88(s->m); db88_118f88(s); }
+void sub_141DC3D70(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
+void sub_141DCBCC0(void* a, void* b) { { LogFin118 fin; (b != a) ? (void)0 : (fin = LogMsg118(3, g_file121_118, 0x1401) << "CHECK failed: a != b: "); } tail121_118(b, a); }
+void sub_141DE84B0(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
+void sub_141E3B8C0(O88_118f88* s) { s->vt = g_vt88_118f88; if (s != g_sg88_118f88) { if (s->a) s->a->destroy(1); if (s->b) s->b->destroy(1); } dm88_118f88(s->m); db88_118f88(s); }
+void sub_141E3E3C0(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
+void sub_141E3E6B0(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
+void sub_141E565A0(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
+void sub_141EFE5B0(O88_118f88* s) { s->vt = g_vt88_118f88; if (s != g_sg88_118f88) { if (s->a) s->a->destroy(1); if (s->b) s->b->destroy(1); } dm88_118f88(s->m); db88_118f88(s); }
+void sub_141F07430(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
+void sub_141F4E720(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
+void sub_141F4E750(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
+
 } // namespace wow

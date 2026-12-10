@@ -2610,4 +2610,12 @@ void sub_1425C6380() { if (g_p32_150f32) fm32_150f32(g_p32_150f32, g_n32_150f32,
 void sub_1425C6620() { if (g_p32_150f32) fm32_150f32(g_p32_150f32, g_n32_150f32, -2, 0); }
 void sub_1425CA7F0() { if (g_p32_150f32) fm32_150f32(g_p32_150f32, g_n32_150f32, -2, 0); }
 
+void sub_1425B5280() { init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1); atexit_52(&g_obj52); }
+DEF_FREE68_150(sub_1425B7350)
+void sub_1425BA0E0() { init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1); atexit_52(&g_obj52); }
+void sub_1425BAF40() { init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1); atexit_52(&g_obj52); }
+void sub_1425BEE90() { init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1); atexit_52(&g_obj52); }
+void sub_1425BEED0() { init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1); atexit_52(&g_obj52); }
+void sub_1425C92A0() { init_52(&g_obj52, 0, &g_str52, 0xfffffffe, 1); atexit_52(&g_obj52); }
+
 } // namespace wow
