@@ -115,4 +115,6 @@ void sub_141A55510(void* p) { (*reinterpret_cast<void(***)(void*)>(p))[27](p); }
 
 void sub_141A55E50(void* p) { (*reinterpret_cast<void(***)(void*)>(p))[50](p); }
 
+
+
 } // namespace wow

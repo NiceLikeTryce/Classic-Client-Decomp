@@ -93,9 +93,10 @@ def main() -> int:
         rows = list(csv.DictReader(f))
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
+    skip = set((ROOT / "config" / "gen_skip.txt").read_text().split()) if (ROOT / "config" / "gen_skip.txt").is_file() else set()
     by: dict[str, list[tuple[str, str, str]]] = defaultdict(list)
     for r in rows:
-        if r["status"] != "todo":
+        if r["status"] != "todo" or r["name"] in skip:
             continue
         sz, rva = int(r["size"]), int(r["rva"], 16)
         if not 4 <= sz <= 60 or pe.get_data(rva - 1, 1) != b"\xcc":

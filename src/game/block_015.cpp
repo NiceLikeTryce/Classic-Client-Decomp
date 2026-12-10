@@ -68,4 +68,6 @@ extern void* g_sub_1403E5160;
 void sub_1403E5160(void* a) { void* o = g_sub_1403E5160; (*reinterpret_cast<void(***)(void*, void*)>(o))[33](o, a); }
 
 
+
+
 } // namespace wow
