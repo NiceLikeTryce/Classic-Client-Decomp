@@ -435,4 +435,7 @@ ObjA7ED60* sub_1424DA550(ObjA7ED60* self) {
     return self;
 }
 
+extern void T_sub_140A62590();
+void sub_140A62590() { T_sub_140A62590(); }
+
 } // namespace wow

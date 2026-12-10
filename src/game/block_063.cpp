@@ -1,0 +1,70 @@
+#include "wow/types.h"
+
+namespace wow {
+
+extern void T_sub_140FF3960(void*, void*, void*);
+void sub_140FF3960(void* a, void* b) { T_sub_140FF3960(0, a, b); }
+extern void T_sub_140FF3970(void*, void*, void*);
+void sub_140FF3970(void* a, void* b) { T_sub_140FF3970(0, a, b); }
+extern void T_sub_140FF3980(void*, void*, void*);
+void sub_140FF3980(void* a, void* b) { T_sub_140FF3980(0, a, b); }
+extern void T_sub_140FF3990(void*, void*, void*);
+void sub_140FF3990(void* a, void* b) { T_sub_140FF3990(0, a, b); }
+extern void T_sub_140FF39A0(void*, void*, void*);
+void sub_140FF39A0(void* a, void* b) { T_sub_140FF39A0(0, a, b); }
+extern void T_sub_140FF39B0(void*, void*, void*);
+void sub_140FF39B0(void* a, void* b) { T_sub_140FF39B0(0, a, b); }
+extern void T_sub_140FF39C0(void*, void*, void*);
+void sub_140FF39C0(void* a, void* b) { T_sub_140FF39C0(0, a, b); }
+extern void T_sub_140FF39D0(void*, void*, void*);
+void sub_140FF39D0(void* a, void* b) { T_sub_140FF39D0(0, a, b); }
+extern void T_sub_140FF39E0(void*, void*, void*);
+void sub_140FF39E0(void* a, void* b) { T_sub_140FF39E0(0, a, b); }
+extern void T_sub_140FF39F0(void*, void*, void*);
+void sub_140FF39F0(void* a, void* b) { T_sub_140FF39F0(0, a, b); }
+extern void T_sub_140FF3A10(void*, void*, void*);
+void sub_140FF3A10(void* a, void* b) { T_sub_140FF3A10(0, a, b); }
+extern void T_sub_140FF3A20(void*, void*, void*);
+void sub_140FF3A20(void* a, void* b) { T_sub_140FF3A20(0, a, b); }
+extern void T_sub_140FF3A30(void*, void*, void*);
+void sub_140FF3A30(void* a, void* b) { T_sub_140FF3A30(0, a, b); }
+extern void T_sub_140FF3A40(void*, void*, void*);
+void sub_140FF3A40(void* a, void* b) { T_sub_140FF3A40(0, a, b); }
+extern void T_sub_140FF3A50(void*, void*, void*);
+void sub_140FF3A50(void* a, void* b) { T_sub_140FF3A50(0, a, b); }
+extern void T_sub_140FF3A60(void*, void*, void*);
+void sub_140FF3A60(void* a, void* b) { T_sub_140FF3A60(0, a, b); }
+extern void T_sub_140FF3A70(void*, void*, void*);
+void sub_140FF3A70(void* a, void* b) { T_sub_140FF3A70(0, a, b); }
+extern void T_sub_140FF3A80(void*, void*, void*);
+void sub_140FF3A80(void* a, void* b) { T_sub_140FF3A80(0, a, b); }
+extern void T_sub_140FF3A90(void*, void*, void*);
+void sub_140FF3A90(void* a, void* b) { T_sub_140FF3A90(0, a, b); }
+extern void T_sub_140FF3AA0(void*, void*, void*);
+void sub_140FF3AA0(void* a, void* b) { T_sub_140FF3AA0(0, a, b); }
+extern void T_sub_140FF3AB0(void*, void*, void*);
+void sub_140FF3AB0(void* a, void* b) { T_sub_140FF3AB0(0, a, b); }
+extern void T_sub_140FF3AC0(void*, void*, void*);
+void sub_140FF3AC0(void* a, void* b) { T_sub_140FF3AC0(0, a, b); }
+extern void T_sub_140FF3AD0(void*, void*, void*);
+void sub_140FF3AD0(void* a, void* b) { T_sub_140FF3AD0(0, a, b); }
+extern void T_sub_140FF3AE0(void*, void*, void*);
+void sub_140FF3AE0(void* a, void* b) { T_sub_140FF3AE0(0, a, b); }
+extern void T_sub_140FF3AF0(void*, void*, void*);
+void sub_140FF3AF0(void* a, void* b) { T_sub_140FF3AF0(0, a, b); }
+extern void T_sub_140FF3B00(void*, void*, void*);
+void sub_140FF3B00(void* a, void* b) { T_sub_140FF3B00(0, a, b); }
+extern void T_sub_140FF3B10(void*, void*, void*);
+void sub_140FF3B10(void* a, void* b) { T_sub_140FF3B10(0, a, b); }
+extern void T_sub_140FF3B20(void*, void*, void*);
+void sub_140FF3B20(void* a, void* b) { T_sub_140FF3B20(0, a, b); }
+extern void T_sub_140FF3B40(void*, void*, void*);
+void sub_140FF3B40(void* a, void* b) { T_sub_140FF3B40(0, a, b); }
+extern void T_sub_140FF3B50(void*, void*, void*);
+void sub_140FF3B50(void* a, void* b) { T_sub_140FF3B50(0, a, b); }
+extern void T_sub_140FF3B60(void*, void*, void*);
+void sub_140FF3B60(void* a, void* b) { T_sub_140FF3B60(0, a, b); }
+extern void T_sub_140FFEBC0();
+void sub_140FFEBC0() { T_sub_140FFEBC0(); }
+
+} // namespace wow

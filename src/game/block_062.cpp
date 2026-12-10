@@ -11,4 +11,47 @@ void sub_140FA4400() {
     atexit_62(&g_dtor62);
 }
 
+extern void T_sub_140F8A0C0(void*, void*, void*);
+void sub_140F8A0C0(void* a, void* b) { T_sub_140F8A0C0(0, a, b); }
+extern void T_sub_140F92C70(void*, void*, void*);
+void sub_140F92C70(void* a, void* b) { T_sub_140F92C70(0, a, b); }
+extern void T_sub_140F92C80(void*, void*, void*);
+void sub_140F92C80(void* a, void* b) { T_sub_140F92C80(0, a, b); }
+extern void T_sub_140FA1820();
+void sub_140FA1820() { T_sub_140FA1820(); }
+extern void T_sub_140FA1830();
+void sub_140FA1830() { T_sub_140FA1830(); }
+extern void T_sub_140FA1840();
+void sub_140FA1840() { T_sub_140FA1840(); }
+extern void T_sub_140FA4D30(void*, void*, void*);
+void sub_140FA4D30(void* a, void* b) { T_sub_140FA4D30(0, a, b); }
+extern void T_sub_140FA4D40(void*, void*, void*);
+void sub_140FA4D40(void* a, void* b) { T_sub_140FA4D40(0, a, b); }
+extern void T_sub_140FAF9E0(void*, void*, void*);
+void sub_140FAF9E0(void* a, void* b) { T_sub_140FAF9E0(0, a, b); }
+extern void T_sub_140FAF9F0(void*, void*, void*);
+void sub_140FAF9F0(void* a, void* b) { T_sub_140FAF9F0(0, a, b); }
+extern void T_sub_140FAFA00(void*, void*, void*);
+void sub_140FAFA00(void* a, void* b) { T_sub_140FAFA00(0, a, b); }
+extern void T_sub_140FAFA10(void*, void*, void*);
+void sub_140FAFA10(void* a, void* b) { T_sub_140FAFA10(0, a, b); }
+extern void T_sub_140FAFA20(void*, void*, void*);
+void sub_140FAFA20(void* a, void* b) { T_sub_140FAFA20(0, a, b); }
+extern void T_sub_140FAFA30(void*, void*, void*);
+void sub_140FAFA30(void* a, void* b) { T_sub_140FAFA30(0, a, b); }
+extern void T_sub_140FAFA40(void*, void*, void*);
+void sub_140FAFA40(void* a, void* b) { T_sub_140FAFA40(0, a, b); }
+extern void T_sub_140FAFA60(void*, void*, void*);
+void sub_140FAFA60(void* a, void* b) { T_sub_140FAFA60(0, a, b); }
+extern void T_sub_140FAFA70(void*, void*, void*);
+void sub_140FAFA70(void* a, void* b) { T_sub_140FAFA70(0, a, b); }
+extern void T_sub_140FAFA80(void*, void*, void*);
+void sub_140FAFA80(void* a, void* b) { T_sub_140FAFA80(0, a, b); }
+extern void T_sub_140FAFA90(void*, void*, void*);
+void sub_140FAFA90(void* a, void* b) { T_sub_140FAFA90(0, a, b); }
+extern void T_sub_140FAFAA0(void*, void*, void*);
+void sub_140FAFAA0(void* a, void* b) { T_sub_140FAFAA0(0, a, b); }
+extern void T_sub_140FAFAB0(void*, void*, void*);
+void sub_140FAFAB0(void* a, void* b) { T_sub_140FAFAB0(0, a, b); }
+
 } // namespace wow

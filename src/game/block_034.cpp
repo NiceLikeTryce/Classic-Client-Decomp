@@ -54,4 +54,11 @@ void sub_140881850(Obj127_34* self) {
     self->~Obj127_34();
 }
 
+extern void T_sub_1408B97E0();
+void sub_1408B97E0() { T_sub_1408B97E0(); }
+extern void T_sub_1408B9900();
+void sub_1408B9900() { T_sub_1408B9900(); }
+extern void T_sub_1408BA720();
+void sub_1408BA720() { T_sub_1408BA720(); }
+
 } // namespace wow

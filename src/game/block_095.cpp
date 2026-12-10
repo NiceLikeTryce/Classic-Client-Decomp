@@ -15,4 +15,9 @@ u8* sub_1417EC930(u8* out) {
     return out;
 }
 
+extern void T_sub_1417C31B0();
+void sub_1417C31B0() { T_sub_1417C31B0(); }
+extern void T_sub_1417DD570(void*);
+void sub_1417DD570(u8* p) { T_sub_1417DD570(p + (24)); }
+
 } // namespace wow

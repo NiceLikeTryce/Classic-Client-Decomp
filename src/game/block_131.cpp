@@ -1,0 +1,16 @@
+#include "wow/types.h"
+
+namespace wow {
+
+extern void T_sub_1420DB7E0();
+void sub_1420DB7E0() { T_sub_1420DB7E0(); }
+extern void T_sub_1420DBBA0();
+void sub_1420DBBA0() { T_sub_1420DBBA0(); }
+extern void T_sub_1420F8550();
+void sub_1420F8550() { T_sub_1420F8550(); }
+extern void T_sub_1420F8560();
+void sub_1420F8560() { T_sub_1420F8560(); }
+extern void T_sub_1420F9350();
+void sub_1420F9350() { T_sub_1420F9350(); }
+
+} // namespace wow

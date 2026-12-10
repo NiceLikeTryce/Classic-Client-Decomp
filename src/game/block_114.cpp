@@ -12,4 +12,9 @@ void sub_141C96C40(void* ctx, void* arg) {
     }
 }
 
+extern void T_sub_141C955E0(void*, u32);
+void sub_141C955E0(void* a) { T_sub_141C955E0(a, 0x5f); }
+extern void T_sub_141C970E0();
+void sub_141C970E0() { T_sub_141C970E0(); }
+
 } // namespace wow

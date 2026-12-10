@@ -348,4 +348,9 @@ void* sub_1424D5FC0(u8* self) {
     return self;
 }
 
+extern void T_sub_1424E9E60(void*);
+void sub_1424E9E60(u8* p) { T_sub_1424E9E60(p + (32)); }
+extern void T_sub_1424FBA30(void*);
+void sub_1424FBA30(u8* p) { T_sub_1424FBA30(p + (32)); }
+
 } // namespace wow

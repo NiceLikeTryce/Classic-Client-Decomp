@@ -17,4 +17,7 @@ int sub_14244F7B0(void* L) {
     return 1;
 }
 
+extern void T_sub_1418FC0D0();
+void sub_1418FC0D0() { T_sub_1418FC0D0(); }
+
 } // namespace wow

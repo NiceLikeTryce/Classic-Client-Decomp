@@ -10,4 +10,15 @@ DEF_THUNK12_027(sub_1406DEB20)
 DEF_THUNK12_027(sub_1406DEB50)
 DEF_THUNK12_027(sub_1406DEB80)
 
+extern void T_sub_1406DEBC0(void*);
+void sub_1406DEBC0(u8* p) { T_sub_1406DEBC0(p + (-72)); }
+extern void T_sub_1406DEBD0(void*);
+void sub_1406DEBD0(u8* p) { T_sub_1406DEBD0(p + (-72)); }
+extern void T_sub_1406DEBE0(void*);
+void sub_1406DEBE0(u8* p) { T_sub_1406DEBE0(p + (-72)); }
+extern void T_sub_1406EC6D0();
+void sub_1406EC6D0() { T_sub_1406EC6D0(); }
+extern void T_sub_1406EFB60(void*);
+void sub_1406EFB60(u8* p) { T_sub_1406EFB60(p + (8)); }
+
 } // namespace wow

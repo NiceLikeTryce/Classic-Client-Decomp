@@ -1,0 +1,38 @@
+#include "wow/types.h"
+
+namespace wow {
+
+extern void T_sub_140F04A70();
+void sub_140F04A70() { T_sub_140F04A70(); }
+extern void T_sub_140F04A80();
+void sub_140F04A80() { T_sub_140F04A80(); }
+extern void T_sub_140F04A90();
+void sub_140F04A90() { T_sub_140F04A90(); }
+extern void T_sub_140F04AA0();
+void sub_140F04AA0() { T_sub_140F04AA0(); }
+extern void T_sub_140F0AB20(void*, void*, void*);
+void sub_140F0AB20(void* a, void* b) { T_sub_140F0AB20(0, a, b); }
+extern void T_sub_140F0AB30(void*, void*, void*);
+void sub_140F0AB30(void* a, void* b) { T_sub_140F0AB30(0, a, b); }
+extern void T_sub_140F0AB40(void*, void*, void*);
+void sub_140F0AB40(void* a, void* b) { T_sub_140F0AB40(0, a, b); }
+extern void T_sub_140F0AB50(void*, void*, void*);
+void sub_140F0AB50(void* a, void* b) { T_sub_140F0AB50(0, a, b); }
+extern void T_sub_140F17550();
+void sub_140F17550() { T_sub_140F17550(); }
+extern void T_sub_140F1E160();
+void sub_140F1E160() { T_sub_140F1E160(); }
+extern void T_sub_140F20160(void*, void*, void*);
+void sub_140F20160(void* a, void* b) { T_sub_140F20160(0, a, b); }
+extern void T_sub_140F28E70();
+void sub_140F28E70() { T_sub_140F28E70(); }
+extern void T_sub_140F2A740(void*, void*, void*);
+void sub_140F2A740(void* a, void* b) { T_sub_140F2A740(0, a, b); }
+extern void T_sub_140F31FE0(void*, void*, void*);
+void sub_140F31FE0(void* a, void* b) { T_sub_140F31FE0(0, a, b); }
+extern void T_sub_140F31FF0(void*, void*, void*);
+void sub_140F31FF0(void* a, void* b) { T_sub_140F31FF0(0, a, b); }
+extern void T_sub_140F3D450(void*, void*, void*);
+void sub_140F3D450(void* a, void* b) { T_sub_140F3D450(0, a, b); }
+
+} // namespace wow

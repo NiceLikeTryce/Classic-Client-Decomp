@@ -7,4 +7,11 @@ void sub_14112B420(u8* p) {
     *reinterpret_cast<u64*>(p + 0x28) = 0x3f800000ULL;
 }
 
+extern void T_sub_1411123D0(void*);
+void sub_1411123D0(u8* p) { T_sub_1411123D0(p + (8)); }
+extern void T_sub_141115760(void*);
+void sub_141115760(u8* p) { T_sub_141115760(p + (184)); }
+extern void T_sub_141115780(void*);
+void sub_141115780(u8* p) { T_sub_141115780(p + (184)); }
+
 } // namespace wow

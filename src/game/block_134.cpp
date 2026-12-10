@@ -1,0 +1,30 @@
+#include "wow/types.h"
+
+namespace wow {
+
+extern void T_sub_1421A88E0(void*);
+void sub_1421A88E0(u8* p) { T_sub_1421A88E0(p + (16)); }
+extern void T_sub_1421A89F0(void*);
+void sub_1421A89F0(u8* p) { T_sub_1421A89F0(p + (16)); }
+extern void T_sub_1421B23D0();
+void sub_1421B23D0() { T_sub_1421B23D0(); }
+extern void T_sub_1421B5740(void*);
+void sub_1421B5740(u8* p) { T_sub_1421B5740(p + (16)); }
+extern void T_sub_1421B5780(void*);
+void sub_1421B5780(u8* p) { T_sub_1421B5780(p + (16)); }
+extern void T_sub_1421B5790(void*);
+void sub_1421B5790(u8* p) { T_sub_1421B5790(p + (16)); }
+extern void T_sub_1421B57A0(void*);
+void sub_1421B57A0(u8* p) { T_sub_1421B57A0(p + (16)); }
+extern void T_sub_1421B57B0(void*);
+void sub_1421B57B0(u8* p) { T_sub_1421B57B0(p + (16)); }
+extern void T_sub_1421B57C0(void*);
+void sub_1421B57C0(u8* p) { T_sub_1421B57C0(p + (16)); }
+extern void T_sub_1421B57D0(void*);
+void sub_1421B57D0(u8* p) { T_sub_1421B57D0(p + (16)); }
+extern void T_sub_1421B57E0(void*);
+void sub_1421B57E0(u8* p) { T_sub_1421B57E0(p + (16)); }
+extern void T_sub_1421B57F0(void*);
+void sub_1421B57F0(u8* p) { T_sub_1421B57F0(p + (16)); }
+
+} // namespace wow

@@ -13,4 +13,7 @@ bool sub_1424B45D0(u8* dst, u8* src) {
     return true;
 }
 
+extern void (*pf_sub_142491620)();
+void sub_142491620() { pf_sub_142491620(); }
+
 } // namespace wow

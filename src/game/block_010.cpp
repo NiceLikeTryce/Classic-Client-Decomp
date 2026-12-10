@@ -1,0 +1,40 @@
+#include "wow/types.h"
+
+namespace wow {
+
+extern void T_sub_140295580();
+void sub_140295580() { T_sub_140295580(); }
+extern void T_sub_1402A1400();
+void sub_1402A1400() { T_sub_1402A1400(); }
+extern void T_sub_1402A8610();
+void sub_1402A8610() { T_sub_1402A8610(); }
+extern void T_sub_1402A9900();
+void sub_1402A9900() { T_sub_1402A9900(); }
+extern void T_sub_1402A9910();
+void sub_1402A9910() { T_sub_1402A9910(); }
+extern void T_sub_1402A9920();
+void sub_1402A9920() { T_sub_1402A9920(); }
+extern void T_sub_1402A9930();
+void sub_1402A9930() { T_sub_1402A9930(); }
+extern void T_sub_1402A9940();
+void sub_1402A9940() { T_sub_1402A9940(); }
+extern void T_sub_1402A9950();
+void sub_1402A9950() { T_sub_1402A9950(); }
+extern void T_sub_1402A9960();
+void sub_1402A9960() { T_sub_1402A9960(); }
+extern void T_sub_1402A9970();
+void sub_1402A9970() { T_sub_1402A9970(); }
+extern void T_sub_1402A9980();
+void sub_1402A9980() { T_sub_1402A9980(); }
+extern void T_sub_1402A9990();
+void sub_1402A9990() { T_sub_1402A9990(); }
+extern void T_sub_1402AA9C0();
+void sub_1402AA9C0() { T_sub_1402AA9C0(); }
+extern void T_sub_1402AB1A0();
+void sub_1402AB1A0() { T_sub_1402AB1A0(); }
+extern void T_sub_1402B5080(void*, u32);
+void sub_1402B5080(void* a) { T_sub_1402B5080(a, 0x80); }
+extern void T_sub_1402BBC60();
+void sub_1402BBC60() { T_sub_1402BBC60(); }
+
+} // namespace wow

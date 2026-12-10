@@ -30,4 +30,11 @@ DEF_ONCE108_086(sub_141F5D250)
 DEF_ONCE108_086(sub_141F5D2C0)
 DEF_ONCE108_086(sub_1421E5E10)
 
+extern void T_sub_1415AB760();
+void sub_1415AB760() { T_sub_1415AB760(); }
+extern void T_sub_1415AD310();
+void sub_1415AD310() { T_sub_1415AD310(); }
+extern void T_sub_1415AD320();
+void sub_1415AD320() { T_sub_1415AD320(); }
+
 } // namespace wow

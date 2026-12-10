@@ -32,4 +32,11 @@ int sub_14094B0E0(void* L) {
     return 1;
 }
 
+extern void T_sub_14095A540();
+void sub_14095A540() { T_sub_14095A540(); }
+extern void T_sub_140964B40();
+void sub_140964B40() { T_sub_140964B40(); }
+extern void T_sub_1409652C0();
+void sub_1409652C0() { T_sub_1409652C0(); }
+
 } // namespace wow

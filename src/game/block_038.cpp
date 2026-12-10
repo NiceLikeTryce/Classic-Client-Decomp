@@ -19,4 +19,11 @@ void sub_140985370(u8* self, Out038* out) { u8* p = self + 0xe8; *reinterpret_ca
 void sub_140983730(u8* self, Out038* out) { u8* p = self + 0x168; *reinterpret_cast<u32*>(self + 0x128) = 0x68; out->p = p; tail038(self, out); }
 void sub_1409846E0(u8* self, Out038* out) { u8* p = self + 0xe8; *reinterpret_cast<u32*>(self + 0x98) = 0x71; out->p = p; tail038(self, out); }
 
+extern void T_sub_14099B4C0();
+void sub_14099B4C0() { T_sub_14099B4C0(); }
+extern void T_sub_14099B700();
+void sub_14099B700() { T_sub_14099B700(); }
+extern void T_sub_1409BD2F0(void*);
+void sub_1409BD2F0(u8* p) { T_sub_1409BD2F0(p + (8)); }
+
 } // namespace wow

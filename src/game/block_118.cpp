@@ -238,4 +238,9 @@ void sub_141F07430(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(
 void sub_141F4E720(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
 void sub_141F4E750(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
 
+extern void T_sub_141D8D590(void*, u32);
+void sub_141D8D590(void* a) { T_sub_141D8D590(a, 1); }
+extern void T_sub_141D8D650(void*, u32);
+void sub_141D8D650(void* a) { T_sub_141D8D650(a, 1); }
+
 } // namespace wow

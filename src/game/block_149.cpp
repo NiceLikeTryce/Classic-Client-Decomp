@@ -1,0 +1,40 @@
+#include "wow/types.h"
+
+namespace wow {
+
+extern void T_sub_142546920(void*);
+void sub_142546920(u8* p) { T_sub_142546920(*reinterpret_cast<void**>(p + 0x20)); }
+extern void T_sub_142547320(void*);
+void sub_142547320(u8* p) { T_sub_142547320(*reinterpret_cast<void**>(p + 0x20)); }
+extern void T_sub_142547330(void*);
+void sub_142547330(u8* p) { T_sub_142547330(*reinterpret_cast<void**>(p + 0x20)); }
+extern void T_sub_142547340(void*);
+void sub_142547340(u8* p) { T_sub_142547340(*reinterpret_cast<void**>(p + 0x20)); }
+extern void T_sub_142547350(void*);
+void sub_142547350(u8* p) { T_sub_142547350(*reinterpret_cast<void**>(p + 0x20)); }
+extern void T_sub_142547360(void*);
+void sub_142547360(u8* p) { T_sub_142547360(*reinterpret_cast<void**>(p + 0x20)); }
+extern void T_sub_142547370(void*);
+void sub_142547370(u8* p) { T_sub_142547370(*reinterpret_cast<void**>(p + 0x20)); }
+extern void T_sub_142548BF0();
+void sub_142548BF0() { T_sub_142548BF0(); }
+extern void T_sub_14255D050(void*);
+void sub_14255D050(u8* p) { T_sub_14255D050(*reinterpret_cast<void**>(p + 0x18)); }
+extern void T_sub_14255D060(void*);
+void sub_14255D060(u8* p) { T_sub_14255D060(*reinterpret_cast<void**>(p + 0x18)); }
+extern void T_sub_14256ADB0();
+void sub_14256ADB0() { T_sub_14256ADB0(); }
+extern void T_sub_14256BD60(void*);
+void sub_14256BD60(u8* p) { T_sub_14256BD60(*reinterpret_cast<void**>(p + 0x18)); }
+extern void T_sub_14256FA50(void*);
+void sub_14256FA50(u8* p) { T_sub_14256FA50(*reinterpret_cast<void**>(p + 0x18)); }
+extern void T_sub_14256FA60(void*);
+void sub_14256FA60(u8* p) { T_sub_14256FA60(*reinterpret_cast<void**>(p + 0x18)); }
+extern void T_sub_14256FA70(void*);
+void sub_14256FA70(u8* p) { T_sub_14256FA70(*reinterpret_cast<void**>(p + 0x18)); }
+extern void T_sub_14256FD90(void*);
+void sub_14256FD90(u8* p) { T_sub_14256FD90(*reinterpret_cast<void**>(p + 0x18)); }
+extern void T_sub_142570400(void*);
+void sub_142570400(u8* p) { T_sub_142570400(*reinterpret_cast<void**>(p + 0x18)); }
+
+} // namespace wow

@@ -37,4 +37,23 @@ extern void call_once108_125(volatile u64* s, OnceTmp108_125* t);
 DEF_ONCE108_125(sub_141F48E70)
 DEF_ONCE108_125(sub_141F4A790)
 
+extern void T_sub_141F565E0(void*);
+void sub_141F565E0(u8* p) { T_sub_141F565E0(p + (24)); }
+extern void T_sub_141F57BE0(void*);
+void sub_141F57BE0(u8* p) { T_sub_141F57BE0(p + (40)); }
+extern void T_sub_141F58E30();
+void sub_141F58E30() { T_sub_141F58E30(); }
+extern void T_sub_141F610C0(void*);
+void sub_141F610C0(u8* p) { T_sub_141F610C0(p + (32)); }
+extern void T_sub_141F64DB0();
+void sub_141F64DB0() { T_sub_141F64DB0(); }
+extern void T_sub_141F6C110(void*);
+void sub_141F6C110(u8* p) { T_sub_141F6C110(*reinterpret_cast<void**>(p + 0x80)); }
+extern void T_sub_141F6FDA0();
+void sub_141F6FDA0() { T_sub_141F6FDA0(); }
+extern void T_sub_141F6FDD0();
+void sub_141F6FDD0() { T_sub_141F6FDD0(); }
+extern void T_sub_141F750E0();
+void sub_141F750E0() { T_sub_141F750E0(); }
+
 } // namespace wow

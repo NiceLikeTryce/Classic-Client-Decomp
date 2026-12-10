@@ -114,4 +114,13 @@ bool sub_1414FCEB0(HashTable112* t) {
     return false;
 }
 
+extern void T_sub_141C0D1A0(void*);
+void sub_141C0D1A0(u8* p) { T_sub_141C0D1A0(*reinterpret_cast<void**>(p + 0x40)); }
+extern void T_sub_141C31420(void*);
+void sub_141C31420(u8* p) { T_sub_141C31420(p + (16)); }
+extern void T_sub_141C38EF0(void*);
+void sub_141C38EF0(u8* p) { T_sub_141C38EF0(p + (48)); }
+extern void T_sub_141C3F160();
+void sub_141C3F160() { T_sub_141C3F160(); }
+
 } // namespace wow

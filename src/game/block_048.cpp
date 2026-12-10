@@ -15,4 +15,7 @@ void* sub_140C213D0(void* self, u8 flags) {
     return self;
 }
 
+extern void T_sub_140C21DF0();
+void sub_140C21DF0() { T_sub_140C21DF0(); }
+
 } // namespace wow

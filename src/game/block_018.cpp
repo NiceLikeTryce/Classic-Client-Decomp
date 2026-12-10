@@ -45,4 +45,23 @@ void sub_1404B0B70(Self18* self, Item18* item) {
     self->child->on_event(item);
 }
 
+extern void T_sub_1404A59A0();
+void sub_1404A59A0() { T_sub_1404A59A0(); }
+extern void T_sub_1404A59B0();
+void sub_1404A59B0() { T_sub_1404A59B0(); }
+extern void T_sub_1404A59C0(void*);
+void sub_1404A59C0(u8* p) { T_sub_1404A59C0(p + (-32)); }
+extern void T_sub_1404A59D0(void*);
+void sub_1404A59D0(u8* p) { T_sub_1404A59D0(p + (-32)); }
+extern void T_sub_1404A59E0(void*);
+void sub_1404A59E0(u8* p) { T_sub_1404A59E0(p + (-32)); }
+extern void T_sub_1404A59F0(void*);
+void sub_1404A59F0(u8* p) { T_sub_1404A59F0(p + (-32)); }
+extern void T_sub_1404A5A00(void*);
+void sub_1404A5A00(u8* p) { T_sub_1404A5A00(p + (-32)); }
+extern void T_sub_1404BCBA0();
+void sub_1404BCBA0() { T_sub_1404BCBA0(); }
+extern void T_sub_1404BE8E0();
+void sub_1404BE8E0() { T_sub_1404BE8E0(); }
+
 } // namespace wow

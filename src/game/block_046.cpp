@@ -17,4 +17,7 @@ bool sub_140BACB00(u8* self, void* dst) {
     return true;
 }
 
+extern void T_sub_140B932B0();
+void sub_140B932B0() { T_sub_140B932B0(); }
+
 } // namespace wow

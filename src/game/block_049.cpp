@@ -8,4 +8,9 @@ bool sub_140C5FFF0() {
     return check49() != 0;
 }
 
+extern void T_sub_140C4A730();
+void sub_140C4A730() { T_sub_140C4A730(); }
+extern void T_sub_140C5B580();
+void sub_140C5B580() { T_sub_140C5B580(); }
+
 } // namespace wow
