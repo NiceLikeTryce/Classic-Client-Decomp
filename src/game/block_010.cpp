@@ -70,4 +70,7 @@ void sub_1402BB3A0(void* a, void* b) { A_sub_1402BB3A0(&g_sub_1402BB3A0); B_sub_
 extern void T_sub_1402A7F80(void*, u32);
 void sub_1402A7F80(void* a, u8* b) { T_sub_1402A7F80(*reinterpret_cast<void**>(*reinterpret_cast<u8**>(b + 0x18) + 0x10), 0); }
 
+extern void A_sub_1402A3C40(void*); extern void B_sub_1402A3C40(void*, u32);
+void sub_1402A3C40(void** p) { void* o = *p; if (o) { A_sub_1402A3C40(o); B_sub_1402A3C40(o, 0x508); } }
+
 } // namespace wow

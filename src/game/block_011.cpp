@@ -30,4 +30,7 @@ void* sub_140AA7EB0(void** p) { *p = &vt_sub_140AA7EB0; return p; }
 extern u8 vt_sub_142227430;
 void* sub_142227430(void** p) { *p = &vt_sub_142227430; return p; }
 
+extern void A_sub_1402EA120(void*); extern void B_sub_1402EA120(void*);
+void sub_1402EA120(u8* p) { if (*(*reinterpret_cast<u8**>(p + 0x18) + 0x3be)) A_sub_1402EA120(p); else B_sub_1402EA120(p); }
+
 } // namespace wow

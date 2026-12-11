@@ -87,4 +87,13 @@ long long sub_1404F3FE0(TS_sub_1404F3FE0* t) { return t->s * 1000000000LL + t->n
 extern void T_sub_1404F36E0(void*);
 void sub_1404F36E0(u8* p) { *p = 0; T_sub_1404F36E0(p); }
 
+extern const char* tb_sub_1404D0820[]; extern const char fb_sub_1404D0820[];
+const char* sub_1404D0820(u8 c) { return c < 0x88 ? tb_sub_1404D0820[c] : fb_sub_1404D0820; }
+
+extern const char* tb_sub_1404D0880[]; extern const char fb_sub_1404D0880[];
+const char* sub_1404D0880(u8 c) { return c < 3 ? tb_sub_1404D0880[c] : fb_sub_1404D0880; }
+
+extern const char* tb_sub_1404D0940[]; extern const char fb_sub_1404D0940[];
+const char* sub_1404D0940(u8 c) { return c < 8 ? tb_sub_1404D0940[c] : fb_sub_1404D0940; }
+
 } // namespace wow
