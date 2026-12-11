@@ -81,4 +81,12 @@ void sub_141F73690() { T_sub_141F73690(); }
 extern void T_sub_141F798A0();
 void sub_141F798A0() { T_sub_141F798A0(); }
 
+void sub_141F67B50(u8* a) { void* o = *reinterpret_cast<void**>(a + 8); (*reinterpret_cast<void (***)(void*, void*)>(o))[0xf](o, *reinterpret_cast<void**>(a + 0x18)); }
+
+extern void T_sub_141F701E0(void*, void*, void*, void*);
+void sub_141F701E0(void* a, void* b, void* c, void* d, void* e) { T_sub_141F701E0(b, c, d, e); }
+
+extern void T_sub_141F70210(void*, void*, void*, void*);
+void sub_141F70210(void* a, void* b, void* c, void* d, void* e) { T_sub_141F70210(b, c, d, e); }
+
 } // namespace wow

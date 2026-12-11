@@ -51,4 +51,8 @@ void sub_141F239C0(void* a, void* b) { { LogFin124b fin; (b != a) ? (void)0 : (f
 void sub_141F3CF60(void* a, void* b) { { LogFin124b fin; (b != a) ? (void)0 : (fin = LogMsg124b(3, g_file121b_124, 0xa1f) << "CHECK failed: a != b: "); } tail121b_124(b, a); }
 void sub_141F3D420(void* a, void* b) { { LogFin124b fin; (b != a) ? (void)0 : (fin = LogMsg124b(3, g_file121b_124, 0xde0) << "CHECK failed: a != b: "); } tail121b_124(b, a); }
 
+void sub_141F2C410(u8* a, void* b) { reinterpret_cast<void (*)(void*, void*, u32)>(*reinterpret_cast<void**>(a + 8))(*reinterpret_cast<void**>(a + 0x18), b, *reinterpret_cast<u32*>(a + 0x10)); }
+
+void sub_141F191C0(u8* p) { u64 z = 0; *reinterpret_cast<u64*>(p + 0x10) = z; p[0x18] = (u8)z; *reinterpret_cast<u32*>(p + 0x1c) = (u32)z; }
+
 } // namespace wow

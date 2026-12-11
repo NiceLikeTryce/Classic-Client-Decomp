@@ -192,4 +192,7 @@ void sub_141EBCE70(void* a, void* b) { { LogFin122b fin; (b != a) ? (void)0 : (f
 extern void* A_sub_141E9F700();
 void sub_141E9F700(u8* p) { *reinterpret_cast<void**>(p + 0x18) = A_sub_141E9F700(); *reinterpret_cast<void**>(p + 0x20) = A_sub_141E9F700(); }
 
+extern void A_sub_141E98E00(void*); extern void B_sub_141E98E00(void*); extern void C_sub_141E98E00(void*); extern void D_sub_141E98E00(void*);
+void sub_141E98E00(u8* p) { A_sub_141E98E00(p); B_sub_141E98E00(p + 0x40); C_sub_141E98E00(p + 0x20); D_sub_141E98E00(p); }
+
 } // namespace wow

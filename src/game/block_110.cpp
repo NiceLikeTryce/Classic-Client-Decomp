@@ -34,4 +34,10 @@ struct G_sub_141BB1C60 { u8 p[0x28]; void* x; };
 extern G_sub_141BB1C60* g_sub_141BB1C60; extern void T_sub_141BB1C60(void*, u32);
 void sub_141BB1C60(u32 a) { G_sub_141BB1C60* o = g_sub_141BB1C60; T_sub_141BB1C60(o->x, a); }
 
+extern void A_sub_141B90A50(void*, void*); extern void T_sub_141B90A50(void*, void*, u8);
+void sub_141B90A50(void* a, void* b, u8 c) { A_sub_141B90A50(a, b); T_sub_141B90A50(a, b, c); }
+
+extern void A_sub_141B60870(void*, void*); extern void T_sub_141B60870(void*, void*, u8);
+void sub_141B60870(void* a, void* b, u8 c) { A_sub_141B60870(a, b); T_sub_141B60870(a, b, c); }
+
 } // namespace wow

@@ -324,4 +324,7 @@ void sub_140414C30(u8* a, void** b) { T_sub_140414C30(*reinterpret_cast<void**>(
 extern void A_sub_140410160(void*, void*); extern void B_sub_140410160(void*, u32);
 void sub_140410160(u8* a, u8* b) { A_sub_140410160(a + 0x3518, *reinterpret_cast<void**>(b + 8)); *reinterpret_cast<u64*>(b + 8) = 0; B_sub_140410160(b, 0x28); }
 
+extern void A_sub_14041C180(void*, void*); extern void B_sub_14041C180(void*, u32);
+void sub_14041C180(u8* a, u8* b) { A_sub_14041C180(a + 0x32b8, *reinterpret_cast<void**>(b + 0x10)); B_sub_14041C180(b, 0x20); }
+
 } // namespace wow

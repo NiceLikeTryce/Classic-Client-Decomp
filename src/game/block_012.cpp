@@ -142,4 +142,7 @@ void sub_1403261A0(u32 a) { T_sub_1403261A0(2, 1, a); }
 
 u16 sub_14030D450(u8* p) { return (u16)((p[0] << 8) | p[1]); }
 
+extern u8 A_sub_14032A310(u32, i32);
+bool sub_14032A310() { return A_sub_14032A310(0x303, -1) == 1; }
+
 } // namespace wow

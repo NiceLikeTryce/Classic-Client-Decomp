@@ -127,4 +127,8 @@ bool sub_141A56550(u8* a, u8* b) { return *reinterpret_cast<u64*>(a + 0x18) == *
 extern void* g_sub_141A798D0; extern u8* A_sub_141A798D0(void*);
 void sub_141A798D0(void* a) { u8* r = A_sub_141A798D0(g_sub_141A798D0); *reinterpret_cast<void**>(r + 8) = a; }
 
+void sub_141A46230(void** p) { (*reinterpret_cast<void (***)(void*)>(p))[0x13](p); }
+
+u8 sub_141A562F0(u8* p) { return (*reinterpret_cast<u32*>(p + 0x3a8) >> 0xf) & 1; }
+
 } // namespace wow
