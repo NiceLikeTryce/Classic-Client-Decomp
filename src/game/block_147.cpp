@@ -353,4 +353,38 @@ void sub_1424E9E60(u8* p) { T_sub_1424E9E60(p + (32)); }
 extern void T_sub_1424FBA30(void*);
 void sub_1424FBA30(u8* p) { T_sub_1424FBA30(p + (32)); }
 
+void* sub_1424C1310(u8* self, void* arg) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    member_copy(self + 0x20, arg);
+    return self;
+}
+void* sub_1424C1360(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+void* sub_1424C2D90(u8* self, void* arg) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    member_copy(self + 0x20, arg);
+    return self;
+}
+void* sub_1424C3560(u8* self, void* arg) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    member_copy(self + 0x20, arg);
+    return self;
+}
+void* sub_1424D5C60(u8* self) {
+    *reinterpret_cast<void**>(self) = g_vtable;
+    *reinterpret_cast<u32*>(self + 0x18) = 0;
+    member_init(self + 0x20);
+    return self;
+}
+
 } // namespace wow

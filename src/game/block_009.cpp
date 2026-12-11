@@ -25,4 +25,9 @@ void sub_14024BFE0(void* a) { void* o = g_sub_14024BFE0; (*reinterpret_cast<void
 extern void T_sub_1402753C0(void*, u32, void*);
 void sub_1402753C0(void* a, void* b) { T_sub_1402753C0(a, 0x100, b); }
 
+bool sub_140274400(void* /*a*/, void* /*b*/, void* c) {
+    set9(check9(c) != 0);
+    return true;
+}
+
 } // namespace wow

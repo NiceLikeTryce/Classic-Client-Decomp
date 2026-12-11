@@ -2639,4 +2639,6 @@ void sub_1425A8EB0() { T_sub_1425A8EB0(g_sub_1425A8EB0); }
 
 void sub_142581080(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x18); (*reinterpret_cast<void(***)(void*)>(o))[4](o); }
 
+DEF_FREE68_150(sub_1425B73B0)
+
 } // namespace wow

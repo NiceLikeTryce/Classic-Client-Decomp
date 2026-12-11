@@ -1597,4 +1597,77 @@ void sub_14018F3B0() { T_sub_14018F3B0(&g2_sub_14018F3B0, 0); }
 extern u8 g2_sub_140198B40; extern void T_sub_140198B40(void*, u32);
 void sub_140198B40() { T_sub_140198B40(&g2_sub_140198B40, 0); }
 
+extern u8 g2_sub_14018DBD0; extern void T_sub_14018DBD0(void*, u32);
+void sub_14018DBD0() { T_sub_14018DBD0(&g2_sub_14018DBD0, 0); }
+DEF_THUNK12_006(sub_14018EF20)
+DEF_THUNK12_006(sub_14018EF80)
+DEF_THUNK12_006(sub_140198A60)
+extern u8 D_sub_1401AC9A0, G1_sub_1401AC9A0, Dt_sub_1401AC9A0; extern u64 ga_sub_1401AC9A0, gp1_sub_1401AC9A0, gp2_sub_1401AC9A0; extern u32 gi_sub_1401AC9A0, gm1_sub_1401AC9A0, gm2_sub_1401AC9A0; extern void init1_sub_1401AC9A0(void*); extern void at1_sub_1401AC9A0(void*);
+void sub_1401AC9A0() { u64 v = reinterpret_cast<u64>(&D_sub_1401AC9A0) | 1; ga_sub_1401AC9A0 = v; init1_sub_1401AC9A0(&G1_sub_1401AC9A0); gi_sub_1401AC9A0 = 0x10; gp1_sub_1401AC9A0 = reinterpret_cast<u64>(&D_sub_1401AC9A0); gp2_sub_1401AC9A0 = v; gm1_sub_1401AC9A0 = 0xffffffff; gm2_sub_1401AC9A0 = 0x80000000; at1_sub_1401AC9A0(&Dt_sub_1401AC9A0); }
+void sub_1401ACA50() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401AD260() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401AD2B0() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+extern u8 D_sub_1401AD2D0, G1_sub_1401AD2D0, Dt_sub_1401AD2D0; extern u64 ga_sub_1401AD2D0, gp1_sub_1401AD2D0, gp2_sub_1401AD2D0; extern u32 gi_sub_1401AD2D0, gm1_sub_1401AD2D0, gm2_sub_1401AD2D0; extern void init1_sub_1401AD2D0(void*); extern void at1_sub_1401AD2D0(void*);
+void sub_1401AD2D0() { u64 v = reinterpret_cast<u64>(&D_sub_1401AD2D0) | 1; ga_sub_1401AD2D0 = v; init1_sub_1401AD2D0(&G1_sub_1401AD2D0); gi_sub_1401AD2D0 = 0x10; gp1_sub_1401AD2D0 = reinterpret_cast<u64>(&D_sub_1401AD2D0); gp2_sub_1401AD2D0 = v; gm1_sub_1401AD2D0 = 0xffffffff; gm2_sub_1401AD2D0 = 0x80000000; at1_sub_1401AD2D0(&Dt_sub_1401AD2D0); }
+extern u8 D_sub_1401AF7A0, G1_sub_1401AF7A0, Dt_sub_1401AF7A0; extern u64 ga_sub_1401AF7A0, gp1_sub_1401AF7A0, gp2_sub_1401AF7A0; extern u32 gi_sub_1401AF7A0, gm1_sub_1401AF7A0, gm2_sub_1401AF7A0; extern void init1_sub_1401AF7A0(void*); extern void at1_sub_1401AF7A0(void*);
+void sub_1401AF7A0() { u64 v = reinterpret_cast<u64>(&D_sub_1401AF7A0) | 1; ga_sub_1401AF7A0 = v; init1_sub_1401AF7A0(&G1_sub_1401AF7A0); gi_sub_1401AF7A0 = 0x10; gp1_sub_1401AF7A0 = reinterpret_cast<u64>(&D_sub_1401AF7A0); gp2_sub_1401AF7A0 = v; gm1_sub_1401AF7A0 = 0xffffffff; gm2_sub_1401AF7A0 = 0x80000000; at1_sub_1401AF7A0(&Dt_sub_1401AF7A0); }
+void sub_1401CCC70() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401CCC90() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401CCCB0() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+DEF_THUNK12_006(sub_1401CCCD0)
+void sub_1401CE420() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401CE440() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401CE4A0() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+DEF_THUNK12_006(sub_1401CE730)
+void sub_1401CF4B0() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401CF4D0() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401CF520() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401CF540() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401CF590() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401CFAA0() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401D1A00() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+DEF_THUNK12_006(sub_1401DCA20)
+void sub_1401DCAA0() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+DEF_THUNK12_006(sub_1401DCD20)
+void sub_1401DCDB0() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401DED70() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401DED90() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401DEDB0() { t19_006f19(&g_g19_006f19, &g_s19_006f19); }
+void sub_1401E0D80() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+DEF_THUNK12_006(sub_1401E0DA0)
+void sub_1401E10D0() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401E28B0() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+void sub_1401E2A50() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+DEF_THUNK12_006(sub_1401E2A70)
+void sub_1401E4910() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+DEF_THUNK12_006(sub_1401E4930)
+void sub_1401E4940() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+DEF_THUNK12_006(sub_1401E4960)
+DEF_THUNK12_006(sub_1401E83B0)
+void sub_1401EDC40() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+extern u8 D_sub_1401EDC60, G1_sub_1401EDC60, Dt_sub_1401EDC60; extern u64 ga_sub_1401EDC60, gp1_sub_1401EDC60, gp2_sub_1401EDC60; extern u32 gi_sub_1401EDC60, gm1_sub_1401EDC60, gm2_sub_1401EDC60; extern void init1_sub_1401EDC60(void*); extern void at1_sub_1401EDC60(void*);
+void sub_1401EDC60() { u64 v = reinterpret_cast<u64>(&D_sub_1401EDC60) | 1; ga_sub_1401EDC60 = v; init1_sub_1401EDC60(&G1_sub_1401EDC60); gi_sub_1401EDC60 = 0x10; gp1_sub_1401EDC60 = reinterpret_cast<u64>(&D_sub_1401EDC60); gp2_sub_1401EDC60 = v; gm1_sub_1401EDC60 = 0xffffffff; gm2_sub_1401EDC60 = 0x80000000; at1_sub_1401EDC60(&Dt_sub_1401EDC60); }
+void sub_1401F2FA0() { g_v30_006f30 = reinterpret_cast<u64>(&g_x30_006f30) | 1; at30_006f30(&g_d30_006f30); }
+DEF_THUNK12_006(sub_1401F2FC0)
+DEF_THUNK12_006(sub_1401F55D0)
+DEF_THUNK12_006(sub_1401FB270)
+DEF_THUNK12_006(sub_1401FDCF0)
+extern void T_sub_1403402E0();
+void sub_1403402E0() { T_sub_1403402E0(); }
+DEF_THUNK12_006(sub_1406C7370)
+DEF_THUNK12_006(sub_140F441E0)
+DEF_THUNK12_006(sub_140FA3D50)
+DEF_THUNK12_006(sub_1415143D0)
+DEF_THUNK12_006(sub_1425AC410)
+DEF_THUNK12_006(sub_1425B7CB0)
+DEF_THUNK12_006(sub_1425B94B0)
+DEF_THUNK12_006(sub_1425BCDB0)
+DEF_THUNK12_006(sub_1425C2DD0)
+DEF_THUNK12_006(sub_1425C6540)
+DEF_THUNK12_006(sub_1425C7B90)
+DEF_THUNK12_006(sub_1425C8CE0)
+DEF_THUNK12_006(sub_1425CBEC0)
+DEF_THUNK12_006(sub_1425CD330)
+DEF_THUNK12_006(sub_1425CD630)
+
 } // namespace wow
