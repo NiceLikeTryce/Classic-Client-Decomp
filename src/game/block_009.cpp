@@ -35,4 +35,15 @@ u32 sub_14027ADF0(void* a) { T_sub_14027ADF0(a, (double)(i32)gi_sub_14027ADF0); 
 
 void sub_14024EF40(u8* a, void** b, u32* c) { reinterpret_cast<void (*)(void*, u32)>(*reinterpret_cast<void**>(a + 8))(*b, *c); }
 
+extern u32 gi_sub_1402779E0; extern void T_sub_1402779E0(void*, double);
+u32 sub_1402779E0(void* a) { T_sub_1402779E0(a, (double)(i32)gi_sub_1402779E0); return 1; }
+extern u32 gi_sub_1416CF0E0; extern void T_sub_1416CF0E0(void*, double);
+u32 sub_1416CF0E0(void* a) { T_sub_1416CF0E0(a, (double)(i32)gi_sub_1416CF0E0); return 1; }
+extern u32 gi_sub_1416CF100; extern void T_sub_1416CF100(void*, double);
+u32 sub_1416CF100(void* a) { T_sub_1416CF100(a, (double)(i32)gi_sub_1416CF100); return 1; }
+extern u32 gi_sub_1418656A0; extern void T_sub_1418656A0(void*, double);
+u32 sub_1418656A0(void* a) { T_sub_1418656A0(a, (double)(i32)gi_sub_1418656A0); return 1; }
+extern u32 gi_sub_141866600; extern void T_sub_141866600(void*, double);
+u32 sub_141866600(void* a) { T_sub_141866600(a, (double)(i32)gi_sub_141866600); return 1; }
+
 } // namespace wow

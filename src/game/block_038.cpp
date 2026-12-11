@@ -39,4 +39,8 @@ void sub_140986180(u8* a, u8* b) { u8* e = a + 0x170; *reinterpret_cast<u32*>(a 
 struct B64_sub_1409A1B70 { u8 b[64]; };
 B64_sub_1409A1B70* sub_1409A1B70(u8* a, B64_sub_1409A1B70* d) { *d = *reinterpret_cast<B64_sub_1409A1B70*>(a + 0x480); return d; }
 
+struct S_sub_1409AA010 { u32 n; u8 f; u8 pad[3]; void* e[1]; };
+extern u32 T_sub_1409AA010(void*);
+u32 sub_1409AA010(S_sub_1409AA010* s, u32 i) { if (s->f == 0 && i < s->n) { void* o = s->e[i]; if (o) return (u16)T_sub_1409AA010(o); } return 0; }
+
 } // namespace wow
