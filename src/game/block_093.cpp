@@ -16,4 +16,6 @@ void sub_141768000() { T_sub_141768000(); }
 extern void T_sub_1417467C0();
 void sub_1417467C0() { T_sub_1417467C0(); }
 
+void sub_141742D40(u8* a, u64* b) { *reinterpret_cast<u64*>(*reinterpret_cast<u8**>(a + 8) + 0xb90) = *b; }
+
 } // namespace wow

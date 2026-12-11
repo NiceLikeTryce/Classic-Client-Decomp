@@ -120,4 +120,11 @@ void sub_141A55E50(void* p) { (*reinterpret_cast<void(***)(void*)>(p))[50](p); }
 extern void T_sub_141A555D0(void*);
 void sub_141A555D0(u8* p) { T_sub_141A555D0(*reinterpret_cast<void**>(p + 0x18)); }
 
+void sub_141A46AA0(u8* a) { reinterpret_cast<void (*)(void*)>(*reinterpret_cast<void**>(a + 0x20))(*reinterpret_cast<void**>(a + 0x18)); }
+
+bool sub_141A56550(u8* a, u8* b) { return *reinterpret_cast<u64*>(a + 0x18) == *reinterpret_cast<u64*>(b + 0x18); }
+
+extern void* g_sub_141A798D0; extern u8* A_sub_141A798D0(void*);
+void sub_141A798D0(void* a) { u8* r = A_sub_141A798D0(g_sub_141A798D0); *reinterpret_cast<void**>(r + 8) = a; }
+
 } // namespace wow

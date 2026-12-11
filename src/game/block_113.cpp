@@ -55,4 +55,6 @@ int sub_141C76200(void* a1, u32* out) {
     return get_u32_113(obj, out);
 }
 
+bool sub_141C4C620(u8* a, void* b, u64* c) { *c = (u64)(*a != 0); return true; }
+
 } // namespace wow

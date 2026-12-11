@@ -39,4 +39,14 @@ void sub_1418D3DB0(void* a) { A_sub_1418D3DB0(a); B_sub_1418D3DB0(a, &g_sub_1418
 extern u8 g_sub_1418DCBE0; extern void A_sub_1418DCBE0(void*); extern void B_sub_1418DCBE0(void*, void*, u32);
 void sub_1418DCBE0(void* a) { A_sub_1418DCBE0(a); B_sub_1418DCBE0(a, &g_sub_1418DCBE0, 0x2b); }
 
+extern void T_sub_1418DF240(u32, u32, u8);
+void sub_1418DF240(void* a, void* b, u8* c) { T_sub_1418DF240(*reinterpret_cast<u32*>(c), *reinterpret_cast<u32*>(c + 4), c[8] != 0); }
+
+extern void T_sub_1418DF5B0(u32, u32, void*, void*);
+void sub_1418DF5B0(void* a, u32 b, u32 c, void* d, void* e) { T_sub_1418DF5B0(b, c, d, e); }
+
+void sub_1418E10E0(u8* a, u8* b) { void* o = *reinterpret_cast<void**>(*reinterpret_cast<u8**>(a + 8) + 0x18); (*reinterpret_cast<void (***)(void*, u8)>(o))[0x17](o, *b != 0); }
+
+void sub_1418E1120(u8* a, u32* b) { void* o = *reinterpret_cast<void**>(*reinterpret_cast<u8**>(a + 8) + 0x18); (*reinterpret_cast<void (***)(void*, u32)>(o))[0x1b](o, *b); }
+
 } // namespace wow

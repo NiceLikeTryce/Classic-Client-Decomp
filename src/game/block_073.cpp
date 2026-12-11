@@ -54,4 +54,6 @@ u8 sub_1412492D0(u8* p) { return *(*reinterpret_cast<u8**>(p + 8) + 0x1de) & 1; 
 
 u8 sub_141249D90(u8* p) { return *(*reinterpret_cast<u8**>(p + 8) + 0x167) & 1; }
 
+u8 sub_141249D00(u8* p) { return (*reinterpret_cast<u32*>(*reinterpret_cast<u8**>(p + 0) + 0x30) >> 9) & 1; }
+
 } // namespace wow

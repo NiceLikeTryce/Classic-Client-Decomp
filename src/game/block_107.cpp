@@ -84,4 +84,6 @@ void sub_141AFDA60() { T_sub_141AFDA60(); }
 extern void T_sub_141AEB650(void*);
 void sub_141AEB650(u8* p) { T_sub_141AEB650(*reinterpret_cast<void**>(p + 0xc8)); }
 
+u8* sub_141AEBD60(u8* p) { return *reinterpret_cast<u8**>(p + 0xc8) + 0x10228; }
+
 } // namespace wow

@@ -159,4 +159,7 @@ u32 sub_141420190(u8* p) { return (*reinterpret_cast<u32*>(p + 0x1968) >> 0x12) 
 extern void T_sub_141420E40(void*, u32);
 void sub_141420E40(u8* a, u32 b) { T_sub_141420E40(a - 0x1a0, b == 0); }
 
+extern void A_sub_14143E850(void*); extern void B_sub_14143E850(void*, void*); extern void T_sub_14143E850(void*, i32);
+void sub_14143E850(void* a, void* b, void* c) { A_sub_14143E850(a); B_sub_14143E850(a, c); T_sub_14143E850(a, -3); }
+
 } // namespace wow
