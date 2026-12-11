@@ -43,6 +43,8 @@ def gen(name: str, L, s: str) -> tuple[str, str] | None:
         return f"extern void {t}(void*);", f"void {name}(u8* p) {{ {t}(*reinterpret_cast<void**>(p + {m.group(1)})); }}"
     if sig == ["lea r8, [rip]", "lea rdx, [rip]", "jmp T"]:
         return f"extern u8 g1_{name}; extern void {t}(void*, void*, void*);", f"void {name}(void* a) {{ {t}(a, &g1_{name}, reinterpret_cast<void*>(&{t})); }}"
+    if sig == ["mov rax, qword ptr [rip]", "test rax, rax", "je T", "jmp rax", "ret"]:
+        return f"extern void (*pf_{name})();", f"void {name}() {{ if (pf_{name}) pf_{name}(); }}"
     if sig == ["jmp qword ptr [rip]"]:
         return f"extern void (*pf_{name})();", f"void {name}() {{ pf_{name}(); }}"
     m = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", sig[0]) if len(sig) == 2 else None

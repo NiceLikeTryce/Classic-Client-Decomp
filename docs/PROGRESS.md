@@ -1,8 +1,8 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions**: 5314 / 211791 (2.51%)
-- **Matched bytes**: 164068 / 36048906 (0.46%)
+- **Matched functions**: 5360 / 211791 (2.53%)
+- **Matched bytes**: 174119 / 36048906 (0.48%)
 - **Work in progress**: 0 functions (0 bytes)
 
 ## Top Modules / Blocks

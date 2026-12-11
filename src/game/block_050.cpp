@@ -2,8 +2,96 @@
 
 namespace wow {
 
+struct Guard_sub_140CAD220 { u8 b[0x20]; };
+struct Node_sub_140CAD220 { Node_sub_140CAD220* next; u64 key; };
+struct Guard_sub_140CB6350 { u8 b[0x20]; };
+struct Node_sub_140CB6350 { Node_sub_140CB6350* next; u64 key; };
+struct Guard_sub_140CBCCD0 { u8 b[0x20]; };
+struct Node_sub_140CBCCD0 { Node_sub_140CBCCD0* next; u64 key; };
+struct Guard_sub_140CC5BA0 { u8 b[0x20]; };
+struct Node_sub_140CC5BA0 { Node_sub_140CC5BA0* next; u64 key; };
+struct Guard_sub_140D26A30 { u8 b[0x20]; };
+struct Node_sub_140D26A30 { Node_sub_140D26A30* next; u64 key; };
+struct Guard_sub_140DF6760 { u8 b[0x20]; };
+struct Node_sub_140DF6760 { Node_sub_140DF6760* next; u64 key; };
+struct Guard_sub_140E0A030 { u8 b[0x20]; };
+struct Node_sub_140E0A030 { Node_sub_140E0A030* next; u64 key; };
+struct Guard_sub_140E14340 { u8 b[0x20]; };
+struct Node_sub_140E14340 { Node_sub_140E14340* next; u64 key; };
+struct Guard_sub_140E1FC20 { u8 b[0x20]; };
+struct Node_sub_140E1FC20 { Node_sub_140E1FC20* next; u64 key; };
+struct Guard_sub_140E2A3A0 { u8 b[0x20]; };
+struct Node_sub_140E2A3A0 { Node_sub_140E2A3A0* next; u64 key; };
+struct Guard_sub_140E46340 { u8 b[0x20]; };
+struct Node_sub_140E46340 { Node_sub_140E46340* next; u64 key; };
+struct Guard_sub_140E5B5E0 { u8 b[0x20]; };
+struct Node_sub_140E5B5E0 { Node_sub_140E5B5E0* next; u64 key; };
+struct Guard_sub_140E755B0 { u8 b[0x20]; };
+struct Node_sub_140E755B0 { Node_sub_140E755B0* next; u64 key; };
+struct Guard_sub_140E7AFA0 { u8 b[0x20]; };
+struct Node_sub_140E7AFA0 { Node_sub_140E7AFA0* next; u64 key; };
+struct Guard_sub_140E7E3E0 { u8 b[0x20]; };
+struct Node_sub_140E7E3E0 { Node_sub_140E7E3E0* next; u64 key; };
+struct Guard_sub_140E8AF00 { u8 b[0x20]; };
+struct Node_sub_140E8AF00 { Node_sub_140E8AF00* next; u64 key; };
+struct Guard_sub_140EA1510 { u8 b[0x20]; };
+struct Node_sub_140EA1510 { Node_sub_140EA1510* next; u64 key; };
+struct Guard_sub_140EA36C0 { u8 b[0x20]; };
+struct Node_sub_140EA36C0 { Node_sub_140EA36C0* next; u64 key; };
+struct Guard_sub_140EA4A40 { u8 b[0x20]; };
+struct Node_sub_140EA4A40 { Node_sub_140EA4A40* next; u64 key; };
+struct Guard_sub_140EA81B0 { u8 b[0x20]; };
+struct Node_sub_140EA81B0 { Node_sub_140EA81B0* next; u64 key; };
+struct Guard_sub_140EB73B0 { u8 b[0x20]; };
+struct Node_sub_140EB73B0 { Node_sub_140EB73B0* next; u64 key; };
+struct Guard_sub_140EC5500 { u8 b[0x20]; };
+struct Node_sub_140EC5500 { Node_sub_140EC5500* next; u64 key; };
+struct Guard_sub_140ECA120 { u8 b[0x20]; };
+struct Node_sub_140ECA120 { Node_sub_140ECA120* next; u64 key; };
+struct Guard_sub_140ECD5A0 { u8 b[0x20]; };
+struct Node_sub_140ECD5A0 { Node_sub_140ECD5A0* next; u64 key; };
+struct Guard_sub_140ED3DD0 { u8 b[0x20]; };
+struct Node_sub_140ED3DD0 { Node_sub_140ED3DD0* next; u64 key; };
+struct Guard_sub_140ED6210 { u8 b[0x20]; };
+struct Node_sub_140ED6210 { Node_sub_140ED6210* next; u64 key; };
+struct Guard_sub_140EEF960 { u8 b[0x20]; };
+struct Node_sub_140EEF960 { Node_sub_140EEF960* next; u64 key; };
+struct Guard_sub_140EF7AD0 { u8 b[0x20]; };
+struct Node_sub_140EF7AD0 { Node_sub_140EF7AD0* next; u64 key; };
+struct Guard_sub_140F09D60 { u8 b[0x20]; };
+struct Node_sub_140F09D60 { Node_sub_140F09D60* next; u64 key; };
+struct Guard_sub_140F21FE0 { u8 b[0x20]; };
+struct Node_sub_140F21FE0 { Node_sub_140F21FE0* next; u64 key; };
+struct Guard_sub_140F28B50 { u8 b[0x20]; };
+struct Node_sub_140F28B50 { Node_sub_140F28B50* next; u64 key; };
+struct Guard_sub_140F43D90 { u8 b[0x20]; };
+struct Node_sub_140F43D90 { Node_sub_140F43D90* next; u64 key; };
+struct Guard_sub_140F517F0 { u8 b[0x20]; };
+struct Node_sub_140F517F0 { Node_sub_140F517F0* next; u64 key; };
+struct Guard_sub_140F53240 { u8 b[0x20]; };
+struct Node_sub_140F53240 { Node_sub_140F53240* next; u64 key; };
+struct Guard_sub_140F91890 { u8 b[0x20]; };
+struct Node_sub_140F91890 { Node_sub_140F91890* next; u64 key; };
+struct Guard_sub_140F9D300 { u8 b[0x20]; };
+struct Node_sub_140F9D300 { Node_sub_140F9D300* next; u64 key; };
+struct Guard_sub_140F9FC00 { u8 b[0x20]; };
+struct Node_sub_140F9FC00 { Node_sub_140F9FC00* next; u64 key; };
+struct Guard_sub_140FA1500 { u8 b[0x20]; };
+struct Node_sub_140FA1500 { Node_sub_140FA1500* next; u64 key; };
+struct Guard_sub_140FDC550 { u8 b[0x20]; };
+struct Node_sub_140FDC550 { Node_sub_140FDC550* next; u64 key; };
+struct Guard_sub_140FEE8E0 { u8 b[0x20]; };
+struct Node_sub_140FEE8E0 { Node_sub_140FEE8E0* next; u64 key; };
+struct Guard_sub_140FF06B0 { u8 b[0x20]; };
+struct Node_sub_140FF06B0 { Node_sub_140FF06B0* next; u64 key; };
+struct Guard_sub_140FFB5F0 { u8 b[0x20]; };
+struct Node_sub_140FFB5F0 { Node_sub_140FFB5F0* next; u64 key; };
+struct Guard_sub_14103C390 { u8 b[0x20]; };
+struct Node_sub_14103C390 { Node_sub_14103C390* next; u64 key; };
 struct Node_sub_140CA1C40 { Node_sub_140CA1C40* next; u64 key; };
 struct Guard_sub_140CA1C40 { u8 b[0x20]; };
+struct Guard_sub_140CABAE0 { u8 b[0x20]; };
+struct Node_sub_140CABAE0 { Node_sub_140CABAE0* next; u64 key; };
 extern void gctor_sub_140CA1C40(Guard_sub_140CA1C40* g, u64 key);
 extern void gdtor_sub_140CA1C40(Guard_sub_140CA1C40* g);
 extern void visit_sub_140CA1C40(void* node, void* arg);
@@ -1760,5 +1848,8 @@ last:
 done:
     gdtor_sub_14103C390(&g);
 }
+
+extern void (*pf_sub_140C81450)();
+void sub_140C81450() { if (pf_sub_140C81450) pf_sub_140C81450(); }
 
 } // namespace wow
