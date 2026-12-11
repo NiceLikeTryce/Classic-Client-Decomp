@@ -62,4 +62,6 @@ void sub_140455EC0(u8* p) { A_sub_140455EC0(p + 0x440); B_sub_140455EC0(*reinter
 extern void T_sub_140460FC0(void*, void*, u32);
 void sub_140460FC0(void* a, u8* b, void* c, u32 d) { T_sub_140460FC0(c, b - 0x1d50, d); }
 
+u8* sub_14047FE60(void* a, u8* d) { u64 z = 0; *reinterpret_cast<u64*>(d) = z; *reinterpret_cast<u64*>(d + 8) = z; *reinterpret_cast<u64*>(d + 0x10) = z; *reinterpret_cast<u64*>(d + 0x18) = z; *reinterpret_cast<u64*>(d + 0x20) = z; *reinterpret_cast<u64*>(d + 0x28) = z; *reinterpret_cast<u32*>(d + 0x30) = (u32)z; return d; }
+
 } // namespace wow

@@ -1728,4 +1728,7 @@ void sub_141038DF0() { A_sub_141038DF0(&g1_sub_141038DF0); B_sub_141038DF0(&g2_s
 extern u8 g1_sub_141A7FF60, g2_sub_141A7FF60, g3_sub_141A7FF60; extern void A_sub_141A7FF60(void*); extern void B_sub_141A7FF60(void*); extern void C_sub_141A7FF60(void*);
 void sub_141A7FF60() { A_sub_141A7FF60(&g1_sub_141A7FF60); B_sub_141A7FF60(&g2_sub_141A7FF60); C_sub_141A7FF60(&g3_sub_141A7FF60); }
 
+extern u64 g_sub_140196D70; extern u32 o_sub_140196D70;
+void sub_140196D70() { o_sub_140196D70 = (u32)(0x538a05ee6a15963dULL + g_sub_140196D70 * 2); }
+
 } // namespace wow

@@ -55,4 +55,7 @@ void sub_1405B4840(u8* a, i32 i) { T_sub_1405B4840(a + 0x18 + (long long)i * 16)
 extern void T_sub_1405AA430(void*);
 void sub_1405AA430(u8* a, i32 i) { T_sub_1405AA430(a + 0x18 + (long long)i * 16); }
 
+extern void T_sub_1405B3AF0(void*, u64, u32, void*, void*);
+void sub_1405B3AF0(void* a, u64 b, void* c, void* d) { T_sub_1405B3AF0(a, b + 1, 0x10, c, d); }
+
 } // namespace wow

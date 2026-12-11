@@ -41,4 +41,6 @@ void sub_1402034E0(void* a) { A_sub_1402034E0(&g1_sub_1402034E0); g2_sub_1402034
 
 void sub_1402246F0(u8* a, void** b) { reinterpret_cast<void (*)(void*)>(*reinterpret_cast<void**>(a + 8))(*b); }
 
+u32 sub_140211670(u32** p) { **p = 0; return 1; }
+
 } // namespace wow

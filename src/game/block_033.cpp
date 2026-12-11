@@ -11,4 +11,6 @@ void sub_140873500(void* p) { (*reinterpret_cast<void(***)(void*)>(p))[16](p); }
 extern void T_sub_14087F820(void*, void*, long long, u32);
 void sub_14087F820(u8* a, u8* b, u8 c) { long long n = (b - a) >> 1; T_sub_14087F820(a, b, n, c); }
 
+void sub_140875130(u8* a, u32 i, u8 c) { *(*reinterpret_cast<u8**>(a + 0x78) + (u32)(i - *reinterpret_cast<u32*>(a + 0x38))) = c; }
+
 } // namespace wow
