@@ -140,4 +140,6 @@ void sub_1423FE670(void* a, void* b) { T_sub_1423FE670(b, a); }
 extern void A_sub_1411C4AB0(void*); extern void B_sub_1411C4AB0(void*); extern void C_sub_1411C4AB0(void*);
 void sub_1411C4AB0(u8* p) { A_sub_1411C4AB0(p); u8* r = p + 0x70; B_sub_1411C4AB0(r); B_sub_1411C4AB0(r); C_sub_1411C4AB0(r); C_sub_1411C4AB0(r); }
 
+u32 sub_1411EB040(u8* p, u32 i) { return *reinterpret_cast<u32*>(*reinterpret_cast<u8**>(*reinterpret_cast<u8**>(p + 0x10) + 0x18) + (u64)i * 8 + 4); }
+
 } // namespace wow

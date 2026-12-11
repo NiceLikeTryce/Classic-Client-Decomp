@@ -18,4 +18,6 @@ u32 sub_1413EA370(u8* p) { return *reinterpret_cast<u32*>(p + 0x1d0) & 0x1000000
 
 u8 sub_1413EA070(u8* p) { return (*reinterpret_cast<u32*>(p + 0x1d0) >> 0x1e) & 1; }
 
+bool sub_1413E9F50(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x200); return (*reinterpret_cast<void* (***)(void*)>(o))[7](o) != 0; }
+
 } // namespace wow
