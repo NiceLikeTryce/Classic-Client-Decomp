@@ -78,4 +78,10 @@ void sub_1404F9D10(u8* a, u8* b, u8* c) { u64 d = b - a; T_sub_1404F9D10(c - d, 
 extern void T_sub_1423D0870(void*, void*, u64);
 void sub_1423D0870(u8* a, u8* b, u8* c) { u64 d = b - a; T_sub_1423D0870(c - d, a, d); }
 
+extern void* T_sub_1404D09A0(); extern u8 fb_sub_1404D09A0;
+void* sub_1404D09A0() { void* r = T_sub_1404D09A0(); return r ? r : &fb_sub_1404D09A0; }
+
+struct TS_sub_1404F3FE0 { long long s; i32 ns; };
+long long sub_1404F3FE0(TS_sub_1404F3FE0* t) { return t->s * 1000000000LL + t->ns; }
+
 } // namespace wow

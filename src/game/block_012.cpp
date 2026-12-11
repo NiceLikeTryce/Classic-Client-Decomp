@@ -140,4 +140,6 @@ void sub_14031E2F0() { T_sub_14031E2F0(6, 1, 0); }
 extern void T_sub_1403261A0(u8, u8, u32);
 void sub_1403261A0(u32 a) { T_sub_1403261A0(2, 1, a); }
 
+u16 sub_14030D450(u8* p) { return (u16)((p[0] << 8) | p[1]); }
+
 } // namespace wow

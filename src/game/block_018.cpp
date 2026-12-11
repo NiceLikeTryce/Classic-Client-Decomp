@@ -80,4 +80,7 @@ void sub_14049B020(void** a, void* b) { if (b) (*reinterpret_cast<void (***)(voi
 
 void sub_1404BD990(u8* a, void** b) { void* o = *reinterpret_cast<void**>(a + 0x78); (*reinterpret_cast<void (***)(void*, void*)>(o))[0x4b](o, *b); }
 
+extern void T_sub_1404928C0(void*);
+void sub_1404928C0(u8* p) { T_sub_1404928C0(*reinterpret_cast<void**>(*reinterpret_cast<u8**>(p + 0x20) + 0x28)); }
+
 } // namespace wow

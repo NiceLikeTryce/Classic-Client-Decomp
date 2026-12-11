@@ -91,4 +91,7 @@ void sub_1408B9680() { g_sub_1408B9680 = 0xffffffff; T_sub_1408B9680(); }
 extern void* g_sub_1408AD010; extern void T_sub_1408AD010(void*, u32, void*);
 void sub_1408AD010(u32 a, void* b) { T_sub_1408AD010(g_sub_1408AD010, a, b); }
 
+extern void T_sub_1408BAEB0(u32, u32);
+void sub_1408BAEB0(void* a, u8 b, u8 c) { T_sub_1408BAEB0(b, c); }
+
 } // namespace wow

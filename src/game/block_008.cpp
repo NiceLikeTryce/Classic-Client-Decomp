@@ -57,4 +57,9 @@ void sub_1402132D0(u8 c) { g_sub_1402132D0 = c; T_sub_1402132D0(c); }
 extern u8 g_sub_1409F6B40; extern void T_sub_1409F6B40(u8);
 void sub_1409F6B40(u8 c) { g_sub_1409F6B40 = c; T_sub_1409F6B40(c); }
 
+extern "C" unsigned long long __readgsqword(unsigned long);
+#pragma intrinsic(__readgsqword)
+extern u32 ti_sub_1402034C0;
+u32 sub_1402034C0() { u8* base = reinterpret_cast<u8**>(__readgsqword(0x58))[ti_sub_1402034C0]; return *reinterpret_cast<u32*>(base + 0x44); }
+
 } // namespace wow

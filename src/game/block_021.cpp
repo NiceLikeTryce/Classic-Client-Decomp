@@ -22,4 +22,7 @@ void sub_1405489F0(u64* a, u64* b, u64* c) { T_sub_1405489F0(*a, *b, *c); }
 extern void T_sub_140548A00(u64, u64, u64);
 void sub_140548A00(u64* a, u64* b, u64* c) { T_sub_140548A00(*a, *b, *c); }
 
+extern void T_sub_1405680D0(void*, u32, u32, u32);
+void sub_1405680D0(u32 a, void* b) { T_sub_1405680D0(b, a, 0x157, 3); }
+
 } // namespace wow

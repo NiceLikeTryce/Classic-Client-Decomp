@@ -15,4 +15,6 @@ void sub_140875130(u8* a, u32 i, u8 c) { *(*reinterpret_cast<u8**>(a + 0x78) + (
 
 void sub_140861ED0(u8* a, void** b) { reinterpret_cast<void (*)(void*, void*)>(*reinterpret_cast<void**>(a + 8))(*reinterpret_cast<void**>(a + 0x18), *b); }
 
+void sub_140875610(u8* a, u32 i, u16 c) { *reinterpret_cast<u16*>(*reinterpret_cast<u8**>(a + 0x78) + (u64)(u32)(i - *reinterpret_cast<u32*>(a + 0x38)) * 2) = c; }
+
 } // namespace wow

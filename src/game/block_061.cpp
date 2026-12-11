@@ -61,4 +61,14 @@ void sub_140F43EA0() { A_sub_140F43EA0(0); B_sub_140F43EA0(0); C_sub_140F43EA0(0
 extern void A_sub_141038E20(u32); extern void B_sub_141038E20(u32); extern void C_sub_141038E20(u32);
 void sub_141038E20() { A_sub_141038E20(0); B_sub_141038E20(0); C_sub_141038E20(0); }
 
+extern void A_sub_140F4D6C0(u32); extern void B_sub_140F4D6C0(u32); extern void C_sub_140F4D6C0(u32); extern void D_sub_140F4D6C0(u32);
+void sub_140F4D6C0() { A_sub_140F4D6C0(0); B_sub_140F4D6C0(0); C_sub_140F4D6C0(0); D_sub_140F4D6C0(0); }
+
+extern void A_sub_140E28830(u32); extern void B_sub_140E28830(u32); extern void C_sub_140E28830(u32); extern void D_sub_140E28830(u32);
+void sub_140E28830() { A_sub_140E28830(0); B_sub_140E28830(0); C_sub_140E28830(0); D_sub_140E28830(0); }
+extern void A_sub_140F3D040(u32); extern void B_sub_140F3D040(u32); extern void C_sub_140F3D040(u32); extern void D_sub_140F3D040(u32);
+void sub_140F3D040() { A_sub_140F3D040(0); B_sub_140F3D040(0); C_sub_140F3D040(0); D_sub_140F3D040(0); }
+extern void A_sub_140F45280(u32); extern void B_sub_140F45280(u32); extern void C_sub_140F45280(u32); extern void D_sub_140F45280(u32);
+void sub_140F45280() { A_sub_140F45280(0); B_sub_140F45280(0); C_sub_140F45280(0); D_sub_140F45280(0); }
+
 } // namespace wow

@@ -11,4 +11,7 @@ bool sub_14083B490(void** a, void** b) { void* d = *a; void* e = *b; u32 x = T_s
 extern u32 T_sub_14082DA50(void*);
 bool sub_14082DA50(void** a, void** b) { void* d = *a; void* e = *b; u32 x = T_sub_14082DA50(e); return T_sub_14082DA50(d) < x; }
 
+extern u32 T_sub_1408284C0(void*);
+bool sub_1408284C0(void** a, void** b) { void* d = *a; void* e = *b; u32 x = T_sub_1408284C0(d); u32 y = T_sub_1408284C0(e); return x < y; }
+
 } // namespace wow

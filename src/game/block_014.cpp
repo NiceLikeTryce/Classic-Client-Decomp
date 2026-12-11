@@ -67,4 +67,6 @@ void sub_1403B37D0(u8* a, void* b) { T_sub_1403B37D0(b, *reinterpret_cast<void**
 extern void A_sub_140388190(void*); extern u8 B_sub_140388190(void*); extern void C_sub_140388190(void*);
 u8 sub_140388190(u8* p) { A_sub_140388190(p + 0x28); u8 r = B_sub_140388190(*reinterpret_cast<void**>(p + 0xe0)); C_sub_140388190(p + 0x28); return r; }
 
+void sub_14039D670(void (*f)(void*), void** b) { f(*b); }
+
 } // namespace wow

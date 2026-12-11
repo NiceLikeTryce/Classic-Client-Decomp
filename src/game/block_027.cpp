@@ -49,4 +49,7 @@ void sub_1409DD1E0() { g_sub_1409DD1E0 = 0; }
 
 u8 sub_1406C2F10(u8* p) { return (p[0x168] >> 2) & 1; }
 
+extern u8 g_sub_1406D21C0; extern void T_sub_1406D21C0(void*, u32, u32, u32);
+void sub_1406D21C0(void* a) { g_sub_1406D21C0 = 1; T_sub_1406D21C0(a, 0, 0, 0); }
+
 } // namespace wow
