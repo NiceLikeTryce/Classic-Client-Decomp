@@ -562,4 +562,9 @@ ObjA7ED60* sub_1424DA370(ObjA7ED60* self) {
     return self;
 }
 
+extern u8 vt_sub_140A53C70;
+u8* sub_140A53C70(u8* p) { *reinterpret_cast<void**>(p) = &vt_sub_140A53C70; *reinterpret_cast<u32*>(p + 0x18) = 0; return p; }
+
+bool sub_140A63F80(u32* d, u32* s) { if (d == s) return false; *d = *s; return true; }
+
 } // namespace wow

@@ -33,4 +33,10 @@ u32 sub_1409AA060(S_sub_1409AA060* s, u32 i) { if (s->f == 0 && i < s->n) { void
 extern void T_sub_140990CC0(void*, u32, u64);
 void sub_140990CC0(u8* a, u8* b) { long long n = (b - a) >> 1; T_sub_140990CC0(a, 0, n * 2); }
 
+extern void T_sub_140986180(void*, void*);
+void sub_140986180(u8* a, u8* b) { u8* e = a + 0x170; *reinterpret_cast<u32*>(a + 0x128) = 0x82; *reinterpret_cast<void**>(b + 8) = e; T_sub_140986180(a, b); }
+
+struct B64_sub_1409A1B70 { u8 b[64]; };
+B64_sub_1409A1B70* sub_1409A1B70(u8* a, B64_sub_1409A1B70* d) { *d = *reinterpret_cast<B64_sub_1409A1B70*>(a + 0x480); return d; }
+
 } // namespace wow

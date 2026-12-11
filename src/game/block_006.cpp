@@ -1674,4 +1674,7 @@ struct B16_sub_140195460 { u8 b[16]; };
 extern B16_sub_140195460 s_sub_140195460; extern B16_sub_140195460 d_sub_140195460;
 void sub_140195460() { d_sub_140195460 = s_sub_140195460; }
 
+extern u8 arr_sub_1401AF610[]; extern void A_sub_1401AF610(void*); extern u8 g_sub_1401AF610; extern void B_sub_1401AF610(void*);
+void sub_1401AF610() { u8* p = arr_sub_1401AF610; for (int i = 0; i < 12; i++) { A_sub_1401AF610(p); p += 0x78; } B_sub_1401AF610(&g_sub_1401AF610); }
+
 } // namespace wow

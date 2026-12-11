@@ -1989,4 +1989,7 @@ void sub_1401DCD10() { T_sub_1401DCD10(&g2_sub_1401DCD10, 0); }
 extern u8 g2_sub_1401F1D70; extern void T_sub_1401F1D70(void*, u32);
 void sub_1401F1D70() { T_sub_1401F1D70(&g2_sub_1401F1D70, 0); }
 
+extern u8 arr_sub_1401E5A50[]; extern void A_sub_1401E5A50(void*); extern u8 g_sub_1401E5A50; extern void B_sub_1401E5A50(void*);
+void sub_1401E5A50() { u8* p = arr_sub_1401E5A50; for (int i = 0; i < 2; i++) { A_sub_1401E5A50(p); p += 0x78; } B_sub_1401E5A50(&g_sub_1401E5A50); }
+
 } // namespace wow

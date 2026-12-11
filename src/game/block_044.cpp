@@ -166,4 +166,7 @@ void sub_140B39DF0(u8* p) { T_sub_140B39DF0(p + (32)); }
 DEF_CP_U32_44(sub_140C21D30)
 DEF_CP_U32_44(sub_140C39790)
 
+extern void T_sub_140B31BF0(void*, void*);
+void sub_140B31BF0(u8* p, void* q) { u8 v = 0; T_sub_140B31BF0(q, &v); *reinterpret_cast<u32*>(p + 0x20) = v >> 5; }
+
 } // namespace wow

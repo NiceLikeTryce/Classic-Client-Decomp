@@ -38,4 +38,7 @@ void sub_140388E00(u8* p) { void* o = *reinterpret_cast<void**>(p + 0xb0); (*rei
 extern void T_sub_1403BD3B0();
 void sub_1403BD3B0() { T_sub_1403BD3B0(); }
 
+extern void T_sub_14039D680(void*);
+void sub_14039D680(void** p) { T_sub_14039D680(*p); }
+
 } // namespace wow

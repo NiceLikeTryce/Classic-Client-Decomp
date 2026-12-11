@@ -16,4 +16,10 @@ void sub_140C5B580() { T_sub_140C5B580(); }
 extern void T_sub_140C5B2E0();
 void sub_140C5B2E0() { T_sub_140C5B2E0(); }
 
+extern u8 vt_sub_140C7D940;
+u8* sub_140C7D940(u8* p) { *reinterpret_cast<void**>(p) = &vt_sub_140C7D940; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<u64*>(p + 0x20) = 0; *reinterpret_cast<u64*>(p + 0x28) = 0; *reinterpret_cast<u64*>(p + 0x30) = 0; return p; }
+
+extern short T_sub_140C49C70(double);
+bool sub_140C49C70(float* p) { return T_sub_140C49C70((double)p[1]) <= 0; }
+
 } // namespace wow

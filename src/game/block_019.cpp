@@ -50,4 +50,13 @@ void sub_1404C31B0(u8* p) { A_sub_1404C31B0(p + 0x2e0); B_sub_1404C31B0(p); }
 extern void T_sub_1404E8C80(void*, u32, i32);
 void sub_1404E8C80(void* a, void* b) { T_sub_1404E8C80(b, 0, -6); }
 
+extern const char* tb_sub_1404D0760[]; extern const char fb_sub_1404D0760[];
+const char* sub_1404D0760(u8 c) { return c < 9 ? tb_sub_1404D0760[c] : fb_sub_1404D0760; }
+
+extern const char* tb_sub_1404D08E0[]; extern const char fb_sub_1404D08E0[];
+const char* sub_1404D08E0(u8 c) { return c < 0x31 ? tb_sub_1404D08E0[c] : fb_sub_1404D08E0; }
+
+extern void T_sub_1404F4C10(void*, void*, long long, u32);
+void sub_1404F4C10(void** a, void** b, u8 c) { T_sub_1404F4C10(a, b, b - a, c); }
+
 } // namespace wow

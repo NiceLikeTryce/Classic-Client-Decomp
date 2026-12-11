@@ -33,4 +33,6 @@ bool sub_140274400(void* /*a*/, void* /*b*/, void* c) {
 extern u32 gi_sub_14027ADF0; extern void T_sub_14027ADF0(void*, double);
 u32 sub_14027ADF0(void* a) { T_sub_14027ADF0(a, (double)(i32)gi_sub_14027ADF0); return 1; }
 
+void sub_14024EF40(u8* a, void** b, u32* c) { reinterpret_cast<void (*)(void*, u32)>(*reinterpret_cast<void**>(a + 8))(*b, *c); }
+
 } // namespace wow
