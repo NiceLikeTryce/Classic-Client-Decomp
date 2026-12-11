@@ -41,4 +41,7 @@ void sub_1404CDC20(u8* p) { T_sub_1404CDC20(*reinterpret_cast<void**>(p + 0x20))
 extern void T_sub_1404E0FD0(void*, u32, void*);
 void sub_1404E0FD0(void* a, void* b) { T_sub_1404E0FD0(a, 0x110, b); }
 
+extern const char* tb_sub_1404D0920[]; extern const char fb_sub_1404D0920[];
+const char* sub_1404D0920(u8 c) { return c < 6 ? tb_sub_1404D0920[c] : fb_sub_1404D0920; }
+
 } // namespace wow

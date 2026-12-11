@@ -30,4 +30,7 @@ bool sub_140274400(void* /*a*/, void* /*b*/, void* c) {
     return true;
 }
 
+extern u32 gi_sub_14027ADF0; extern void T_sub_14027ADF0(void*, double);
+u32 sub_14027ADF0(void* a) { T_sub_14027ADF0(a, (double)(i32)gi_sub_14027ADF0); return 1; }
+
 } // namespace wow

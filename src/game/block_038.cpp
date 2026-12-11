@@ -26,4 +26,8 @@ void sub_14099B700() { T_sub_14099B700(); }
 extern void T_sub_1409BD2F0(void*);
 void sub_1409BD2F0(u8* p) { T_sub_1409BD2F0(p + (8)); }
 
+struct S_sub_1409AA060 { u32 n; u8 f; u8 pad[3]; void* e[1]; };
+extern u32 T_sub_1409AA060(void*);
+u32 sub_1409AA060(S_sub_1409AA060* s, u32 i) { if (s->f == 0 && i < s->n) { void* o = s->e[i]; if (o) return (u16)T_sub_1409AA060(o); } return 0; }
+
 } // namespace wow
