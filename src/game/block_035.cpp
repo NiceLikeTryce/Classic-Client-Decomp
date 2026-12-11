@@ -24,4 +24,7 @@ void sub_1408C7E40(void* a) { A_sub_1408C7E40(a); B_sub_1408C7E40(a, 0); }
 extern void T_sub_1408DF8B0(void*, void*, u32);
 void sub_1408DF8B0(u8* a, void* b) { T_sub_1408DF8B0(b, a - 0x218, *reinterpret_cast<u16*>(a + 0x18)); }
 
+extern void A_sub_1408E41F0(void*);
+u64 sub_1408E41F0(u8* p) { A_sub_1408E41F0(p); *reinterpret_cast<u64*>(p + 0x270) = 0; return 0; }
+
 } // namespace wow

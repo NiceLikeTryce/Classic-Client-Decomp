@@ -158,4 +158,24 @@ bool sub_1403EF550() { return g_sub_1403EF550 != 0; }
 extern void* g_sub_1418FC8E0;
 bool sub_1418FC8E0() { return g_sub_1418FC8E0 != 0; }
 
+extern void A_sub_1403D1610(void*, u32); extern void B_sub_1403D1610(void*, void*);
+void sub_1403D1610(u32 a, void* b, void* c) { A_sub_1403D1610(c, a * 8); B_sub_1403D1610(c, b); }
+
+struct V_sub_1403E3880 { void (**vt)(void*); };
+extern V_sub_1403E3880* g_sub_1403E3880;
+void sub_1403E3880() { g_sub_1403E3880->vt[0x29](g_sub_1403E3880); }
+
+extern void* g_sub_1403E5CE0; extern void T_sub_1403E5CE0(void*, void*);
+void sub_1403E5CE0(void* a) { T_sub_1403E5CE0(g_sub_1403E5CE0, a); }
+
+extern void T_sub_1403F58B0(void*, u8, u32, u32);
+void sub_1403F58B0(u8* a, u32 b, u32 c) { T_sub_1403F58B0(a - 0xb10, 3, b, c); }
+
+extern void* g_sub_1403E5650; extern void T_sub_1403E5650(void*, void*);
+void sub_1403E5650(void* a) { T_sub_1403E5650(g_sub_1403E5650, a); }
+extern void* g_sub_1405AEF20; extern void T_sub_1405AEF20(void*, void*);
+void sub_1405AEF20(void* a) { T_sub_1405AEF20(g_sub_1405AEF20, a); }
+extern void* g_sub_1408FD070; extern void T_sub_1408FD070(void*, void*);
+void sub_1408FD070(void* a) { T_sub_1408FD070(g_sub_1408FD070, a); }
+
 } // namespace wow

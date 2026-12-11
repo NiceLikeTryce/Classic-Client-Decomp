@@ -58,4 +58,7 @@ void sub_14238B800(void** p) { T_sub_14238B800(*p); }
 extern void T_sub_14255A1D0(void*);
 void sub_14255A1D0(void** p) { T_sub_14255A1D0(*p); }
 
+extern u8 T_sub_14039CDD0(void*);
+void sub_14039CDD0(u8* p, u32 d) { u8* o = *reinterpret_cast<u8**>(p + 0x140); o[0x58] = 0; *reinterpret_cast<u32*>(*reinterpret_cast<u8**>(p + 0x140) + 0x60) = d; u8 r = T_sub_14039CDD0(*reinterpret_cast<u8**>(p + 0x140) + 0x60); (*reinterpret_cast<u8**>(p + 0x140))[0x59] = r; }
+
 } // namespace wow

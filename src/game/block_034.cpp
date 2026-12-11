@@ -79,4 +79,10 @@ void sub_1408B49E0() { A_sub_1408B49E0(&g1_sub_1408B49E0); B_sub_1408B49E0(&g2_s
 extern void* g_sub_1408AD030; extern void T_sub_1408AD030(void*, u32);
 void sub_1408AD030(u32 a) { T_sub_1408AD030(g_sub_1408AD030, a); }
 
+extern void T_sub_1408A50F0(u32);
+void sub_1408A50F0(u32* p) { T_sub_1408A50F0((*p & 0xdfdfffff) | 0x2020); }
+
+extern void A_sub_1408BA5F0(void*); extern void B_sub_1408BA5F0(u8);
+void sub_1408BA5F0(void* a) { A_sub_1408BA5F0(a); B_sub_1408BA5F0(1); }
+
 } // namespace wow

@@ -43,4 +43,12 @@ void sub_1402246F0(u8* a, void** b) { reinterpret_cast<void (*)(void*)>(*reinter
 
 u32 sub_140211670(u32** p) { **p = 0; return 1; }
 
+extern void (*pf_sub_140210780)(void*);
+void sub_140210780(void** p) { pf_sub_140210780(*p); }
+
+extern void (*pf_sub_141FC35A0)(void*);
+void sub_141FC35A0(void** p) { pf_sub_141FC35A0(*p); }
+extern void (*pf_sub_142546200)(void*);
+void sub_142546200(void** p) { pf_sub_142546200(*p); }
+
 } // namespace wow

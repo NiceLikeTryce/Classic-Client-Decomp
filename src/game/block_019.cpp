@@ -67,4 +67,7 @@ const char* sub_1404D0980(u8 c) { return c < 9 ? tb_sub_1404D0980[c] : fb_sub_14
 extern void T_sub_1404F4C10(void*, void*, long long, u32);
 void sub_1404F4C10(u8* a, u8* b, u8 c) { long long n = (b - a) >> 3; T_sub_1404F4C10(a, b, n, c); }
 
+extern void T_sub_1404CC410(void*, u32, u32, u32, u32);
+void sub_1404CC410(void* a, void* b, u32 c, u32 d, u32 e) { T_sub_1404CC410(b, e, c, d, 0x10); }
+
 } // namespace wow

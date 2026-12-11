@@ -76,4 +76,6 @@ void sub_1404BD9B0(u8* a, void** b) { void* o = *reinterpret_cast<void**>(a + 0x
 
 void sub_1404BEB10(u8* a, u8 b) { void* o = *reinterpret_cast<void**>(a + 0x10); (*reinterpret_cast<void (***)(void*, u32)>(o))[0x18](o, b); }
 
+void sub_14049B020(void** a, void* b) { if (b) (*reinterpret_cast<void (***)(void*, void*)>(a))[6](a, b); }
+
 } // namespace wow

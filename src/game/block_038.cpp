@@ -52,4 +52,13 @@ void sub_140983950(u8* a, u8* b) { u8* e = a + 0xf0; *reinterpret_cast<u32*>(a +
 extern void T_sub_140985800(void*, void*);
 void sub_140985800(u8* a, u8* b) { u8* e = a + 0x130; *reinterpret_cast<u32*>(a + 0x98) = 0xb9; *reinterpret_cast<void**>(b + 8) = e; T_sub_140985800(a, b); }
 
+extern void T_sub_140984110(void*, void*);
+void sub_140984110(u8* a, u8* b) { u8* e = a + 0x178; *reinterpret_cast<u32*>(a + 0x98) = 0xd2; *reinterpret_cast<void**>(b + 8) = e; T_sub_140984110(a, b); }
+
+extern void T_sub_140986260(void*, void*);
+void sub_140986260(u8* a, u8* b) { u8* e = a + 0x170; *reinterpret_cast<u32*>(a + 0x98) = 0xa3; *reinterpret_cast<void**>(b + 8) = e; *reinterpret_cast<u32*>(a + 0x70) = (u32)(u64)e - (u32)(u64)a; T_sub_140986260(a, b); }
+
+extern void T_sub_140983590(void*, void*);
+void sub_140983590(u8* a, u8* b) { u8* e = a + 0x170; *reinterpret_cast<u32*>(a + 0x98) = 0x87; *reinterpret_cast<void**>(b + 8) = e; *reinterpret_cast<u32*>(a + 0x70) = (u32)(u64)e - (u32)(u64)a; T_sub_140983590(a, b); }
+
 } // namespace wow
