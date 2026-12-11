@@ -86,4 +86,8 @@ struct E_sub_1409B9FE0 { void (*f)(void*); void* a; };
 extern E_sub_1409B9FE0* tbl_sub_1409B9FE0; extern u64 cnt_sub_1409B9FE0; extern u64 z_sub_1409B9FE0; extern u8 zb_sub_1409B9FE0;
 void sub_1409B9FE0() { E_sub_1409B9FE0* e = tbl_sub_1409B9FE0; E_sub_1409B9FE0* end = e + cnt_sub_1409B9FE0; z_sub_1409B9FE0 = 0; zb_sub_1409B9FE0 = 0; for (; e != end; e++) e->f(e->a); }
 
+struct S_sub_1409A9FE0 { u32 n; u8 f; u8 pad[3]; void* e[1]; };
+extern short T_sub_1409A9FE0(void*);
+i32 sub_1409A9FE0(S_sub_1409A9FE0* s, u32 i) { if (s->f == 0 && i < s->n) { void* o = s->e[i]; if (o) return T_sub_1409A9FE0(o); } return 0; }
+
 } // namespace wow

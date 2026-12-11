@@ -109,4 +109,7 @@ const char* sub_1404D0840(u8 c) { return c < 5 ? tb_sub_1404D0840[c] : fb_sub_14
 extern const char* tb_sub_1404D0860[]; extern const char fb_sub_1404D0860[];
 const char* sub_1404D0860(u8 c) { return c < 0xd ? tb_sub_1404D0860[c] : fb_sub_1404D0860; }
 
+extern const char* tb_sub_1404D0900[]; extern const char fb_sub_1404D0900[];
+const char* sub_1404D0900(u8 c) { return c < 0xb ? tb_sub_1404D0900[c] : fb_sub_1404D0900; }
+
 } // namespace wow

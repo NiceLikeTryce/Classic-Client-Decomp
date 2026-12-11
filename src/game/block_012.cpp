@@ -149,6 +149,6 @@ extern void* tb_sub_140314BA0[];
 void* sub_140314BA0(i32 c) { if ((u32)c > 5) return 0; return tb_sub_140314BA0[c]; }
 
 extern u8 g_sub_140339680; extern i32 A_sub_140339680(void*, void*);
-u32 sub_140339680(void* a, i32 b) { if (A_sub_140339680(a, &g_sub_140339680)) return b == 5; return 0; }
+u32 sub_140339680(void* a, i32 b) { u32 r = A_sub_140339680(a, &g_sub_140339680); if (!r) return r; return b == 5; }
 
 } // namespace wow

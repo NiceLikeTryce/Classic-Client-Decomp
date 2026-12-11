@@ -84,7 +84,7 @@ void sub_140455E40(u8* p) { A_sub_140455E40(p + 0x440); B_sub_140455E40(*reinter
 extern void T_sub_140461020(void*, void*);
 void sub_140461020(void* a, u8* b) { T_sub_140461020(a, b - 0xfc8); }
 
-void sub_14045D1E0(u8* a, u8* b) { if (*reinterpret_cast<u8**>(a + 0x828) == b || !b) return; *reinterpret_cast<u8**>(a + 0x828) = b; a[0x830] = 1; if (a[0x2958] != b[0x49]) a[0x74] = 1; }
+void sub_14045D1E0(u8* a, u8* b) { if (b == *reinterpret_cast<u8**>(a + 0x828) || !b) return; *reinterpret_cast<u8**>(a + 0x828) = b; a[0x830] = 1; if (a[0x2958] != b[0x49]) a[0x74] = 1; }
 
 extern void T_sub_140454B50(void*, void*, void*);
 void sub_140454B50(u8* a, u8* b, u8* c) { void* x = b ? **reinterpret_cast<void***>(b + 0x20) : 0; void* y = c ? **reinterpret_cast<void***>(c + 0x20) : 0; T_sub_140454B50(*reinterpret_cast<u8**>(a + 0x4c0) + 0x20, x, y); }
