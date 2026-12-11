@@ -30,4 +30,7 @@ u64 sub_1408E41F0(u8* p) { A_sub_1408E41F0(p); *reinterpret_cast<u64*>(p + 0x270
 extern u8* g_sub_1408E9F70;
 void sub_1408E9F70() { g_sub_1408E9F70[0xeba] = 0; }
 
+extern u8* g_sub_1408EE410; extern void T_sub_1408EE410(void*, u32, u32);
+void sub_1408EE410(void* a) { if (!g_sub_1408EE410[0xebb]) T_sub_1408EE410(a, 0x15, 0); }
+
 } // namespace wow

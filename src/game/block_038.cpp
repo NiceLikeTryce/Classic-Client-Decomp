@@ -64,4 +64,7 @@ void sub_140983590(u8* a, u8* b) { u8* e = a + 0x170; *reinterpret_cast<u32*>(a 
 extern void T_sub_140983AF0(void*, void*);
 void sub_140983AF0(u8* a, u8* b) { u8* e = a + 0x158; *reinterpret_cast<u32*>(a + 0x98) = 0x6b; *reinterpret_cast<void**>(b + 8) = e; T_sub_140983AF0(a, b); }
 
+extern void T_sub_1409863A0(void*, void*);
+void sub_1409863A0(u8* a, u8* b) { u8* e = a + 0x160; *reinterpret_cast<u32*>(a + 0x128) = 0x84; *reinterpret_cast<void**>(b + 8) = e; *reinterpret_cast<u32*>(a + 0x70) = (u32)(u64)e - (u32)(u64)a; T_sub_1409863A0(a, b); }
+
 } // namespace wow

@@ -29,4 +29,6 @@ void sub_1418C1C50() { g_sub_1418C1C50 = 1; T_sub_1418C1C50(); }
 
 void sub_140A30620(void** p) { u8* o = *reinterpret_cast<u8**>(p); (*reinterpret_cast<void (***)(void*)>(o))[5](o); }
 
+void sub_140A30650(void** p) { u8* o = *reinterpret_cast<u8**>(p); (*reinterpret_cast<void (***)(void*)>(o))[10](o); }
+
 } // namespace wow

@@ -189,4 +189,11 @@ struct V_sub_1403E5D50 { void (**vt)(void*, void*, void*, void*); };
 extern V_sub_1403E5D50* g_sub_1403E5D50;
 void sub_1403E5D50(void* a, void* b, void* c) { g_sub_1403E5D50->vt[0x42](g_sub_1403E5D50, a, b, c); }
 
+extern void T_sub_1403F58D0(void*, u8, u32);
+void sub_1403F58D0(u8* a, u32 b) { T_sub_1403F58D0(a - 0xb10, 3, b); }
+
+struct V_sub_1403E50F0 { void (**vt)(void*, void*); };
+extern V_sub_1403E50F0* g_sub_1403E50F0;
+void sub_1403E50F0(void** p) { if (*p) { g_sub_1403E50F0->vt[0x1e](g_sub_1403E50F0, *p); *p = 0; } }
+
 } // namespace wow

@@ -137,4 +137,7 @@ u32 sub_14031E2D0(void* a, void* b) { return T_sub_14031E2D0(a, b, 0x10) == 0; }
 extern void T_sub_14031E2F0(u32, u32, u32);
 void sub_14031E2F0() { T_sub_14031E2F0(6, 1, 0); }
 
+extern void T_sub_1403261A0(u8, u8, u32);
+void sub_1403261A0(u32 a) { T_sub_1403261A0(2, 1, a); }
+
 } // namespace wow

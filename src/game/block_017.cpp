@@ -69,4 +69,7 @@ void sub_140458630(u8* a, u8 i, u8 s) { u8* d = a + (u64)i * 8; u32 m = 1u << (s
 extern void T_sub_140461000(void*, void*, u32);
 void sub_140461000(void* a, u8* b, void* c, u32 d) { T_sub_140461000(c, b - 0xfc8, d); }
 
+extern void A_sub_140460F70(void*); extern void B_sub_140460F70(void*); extern void C_sub_140460F70(void*);
+void sub_140460F70(u8* p, void* b) { u8* r = p + 0x220; A_sub_140460F70(r); B_sub_140460F70(b); C_sub_140460F70(r); }
+
 } // namespace wow
