@@ -145,4 +145,10 @@ u16 sub_14030D450(u8* p) { return (u16)((p[0] << 8) | p[1]); }
 extern u8 A_sub_14032A310(u32, i32);
 bool sub_14032A310() { return A_sub_14032A310(0x303, -1) == 1; }
 
+extern void* tb_sub_140314BA0[];
+void* sub_140314BA0(i32 c) { if ((u32)c > 5) return 0; return tb_sub_140314BA0[c]; }
+
+extern u8 g_sub_140339680; extern i32 A_sub_140339680(void*, void*);
+u32 sub_140339680(void* a, i32 b) { if (A_sub_140339680(a, &g_sub_140339680)) return b == 5; return 0; }
+
 } // namespace wow

@@ -46,4 +46,6 @@ u32 sub_1418656A0(void* a) { T_sub_1418656A0(a, (double)(i32)gi_sub_1418656A0); 
 extern u32 gi_sub_141866600; extern void T_sub_141866600(void*, double);
 u32 sub_141866600(void* a) { T_sub_141866600(a, (double)(i32)gi_sub_141866600); return 1; }
 
+u8* sub_140253E40(u8* p, i32 i) { u8* b = *reinterpret_cast<u8**>(p + 0x20); if (!b || (u32)i > 0x1c) return 0; return b - (long long)i + 0x1c; }
+
 } // namespace wow

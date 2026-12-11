@@ -96,4 +96,17 @@ const char* sub_1404D0880(u8 c) { return c < 3 ? tb_sub_1404D0880[c] : fb_sub_14
 extern const char* tb_sub_1404D0940[]; extern const char fb_sub_1404D0940[];
 const char* sub_1404D0940(u8 c) { return c < 8 ? tb_sub_1404D0940[c] : fb_sub_1404D0940; }
 
+extern const char* tb_sub_1404D07C0[]; extern const char fb_sub_1404D07C0[];
+const char* sub_1404D07C0(u8 c) { return c < 5 ? tb_sub_1404D07C0[c] : fb_sub_1404D07C0; }
+
+extern const char* tb_sub_1404D0800[]; extern const char fb_sub_1404D0800[];
+const char* sub_1404D0800(u8 c) { return c < 0xd ? tb_sub_1404D0800[c] : fb_sub_1404D0800; }
+
+extern const char* tb_sub_1404D07A0[]; extern const char fb_sub_1404D07A0[];
+const char* sub_1404D07A0(u8 c) { return c < 0xd ? tb_sub_1404D07A0[c] : fb_sub_1404D07A0; }
+extern const char* tb_sub_1404D0840[]; extern const char fb_sub_1404D0840[];
+const char* sub_1404D0840(u8 c) { return c < 5 ? tb_sub_1404D0840[c] : fb_sub_1404D0840; }
+extern const char* tb_sub_1404D0860[]; extern const char fb_sub_1404D0860[];
+const char* sub_1404D0860(u8 c) { return c < 0xd ? tb_sub_1404D0860[c] : fb_sub_1404D0860; }
+
 } // namespace wow

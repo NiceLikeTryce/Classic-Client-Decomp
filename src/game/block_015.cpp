@@ -212,4 +212,11 @@ void sub_1403E5D70(void* a, void* b, void* c) { g_sub_1403E5D70->vt[0x41](g_sub_
 extern void A_sub_1403D1460(void*, u32); extern void B_sub_1403D1460(void*, u32);
 void sub_1403D1460(u32 a, u32 b, void* c) { A_sub_1403D1460(c, (a * 8) | 5); B_sub_1403D1460(c, b); }
 
+extern const char* tb_sub_1403E1CD0[]; extern const char fb_sub_1403E1CD0[];
+const char* sub_1403E1CD0(u8 c) { return c < 4 ? tb_sub_1403E1CD0[c] : fb_sub_1403E1CD0; }
+
+struct V_sub_1403E55B0 { u64 (**vt)(void*, void*, u32); };
+extern V_sub_1403E55B0* g_sub_1403E55B0;
+u64 sub_1403E55B0(void* a, u32 b) { if (!a) return 0; return g_sub_1403E55B0->vt[0x46](g_sub_1403E55B0, a, b); }
+
 } // namespace wow
