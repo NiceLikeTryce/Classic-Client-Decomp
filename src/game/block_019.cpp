@@ -56,8 +56,6 @@ const char* sub_1404D0760(u8 c) { return c < 9 ? tb_sub_1404D0760[c] : fb_sub_14
 extern const char* tb_sub_1404D08E0[]; extern const char fb_sub_1404D08E0[];
 const char* sub_1404D08E0(u8 c) { return c < 0x31 ? tb_sub_1404D08E0[c] : fb_sub_1404D08E0; }
 
-extern void T_sub_1404F4C10(void*, void*, long long, u32);
-void sub_1404F4C10(void** a, void** b, u8 c) { T_sub_1404F4C10(a, b, b - a, c); }
 
 extern const char* tb_sub_1404D0780[]; extern const char fb_sub_1404D0780[];
 const char* sub_1404D0780(u8 c) { return c < 9 ? tb_sub_1404D0780[c] : fb_sub_1404D0780; }
@@ -65,5 +63,8 @@ extern const char* tb_sub_1404D08A0[]; extern const char fb_sub_1404D08A0[];
 const char* sub_1404D08A0(u8 c) { return c < 9 ? tb_sub_1404D08A0[c] : fb_sub_1404D08A0; }
 extern const char* tb_sub_1404D0980[]; extern const char fb_sub_1404D0980[];
 const char* sub_1404D0980(u8 c) { return c < 9 ? tb_sub_1404D0980[c] : fb_sub_1404D0980; }
+
+extern void T_sub_1404F4C10(void*, void*, long long, u32);
+void sub_1404F4C10(u8* a, u8* b, u8 c) { long long n = (b - a) >> 3; T_sub_1404F4C10(a, b, n, c); }
 
 } // namespace wow

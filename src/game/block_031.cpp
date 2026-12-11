@@ -2,7 +2,11 @@
 
 namespace wow {
 
+
 extern i32 T_sub_1407EDD70(void*);
-bool sub_1407EDD70(void** a, void** b) { i32 x = T_sub_1407EDD70(*a); i32 y = T_sub_1407EDD70(*b); return x < y; }
+bool sub_1407EDD70(void** a, void** b) { void* d = *a; void* e = *b; i32 x = T_sub_1407EDD70(d); i32 y = T_sub_1407EDD70(e); return x < y; }
+
+extern i32 T_sub_1407AD390(void*);
+bool sub_1407AD390(void** a, void** b) { void* d = *a; void* e = *b; i32 x = T_sub_1407AD390(d); i32 y = T_sub_1407AD390(e); return x < y; }
 
 } // namespace wow
