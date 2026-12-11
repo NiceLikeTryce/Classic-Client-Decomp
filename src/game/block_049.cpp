@@ -23,4 +23,6 @@ bool sub_140C49C70(float* p) { return T_sub_140C49C70((double)p[1]) <= 0; }
 extern u8 vt_sub_140C7D940;
 u8* sub_140C7D940(u8* p) { u64 z = 0; *reinterpret_cast<void**>(p) = &vt_sub_140C7D940; *reinterpret_cast<u32*>(p + 0x18) = (u32)z; *reinterpret_cast<u64*>(p + 0x20) = z; *reinterpret_cast<u64*>(p + 0x28) = z; *reinterpret_cast<u64*>(p + 0x30) = z; return p; }
 
+u8* sub_140C4DE50(u8* p) { u64 z = 0; p[0x38] = 0xff; *reinterpret_cast<u64*>(p + 0x20) = z; *reinterpret_cast<u64*>(p + 0x28) = z; *reinterpret_cast<u64*>(p + 0x30) = z; *reinterpret_cast<u32*>(p + 0x14) = (u32)z; *reinterpret_cast<u16*>(p + 0x18) = (u16)z; return p; }
+
 } // namespace wow

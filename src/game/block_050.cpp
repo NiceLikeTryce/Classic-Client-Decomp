@@ -2120,4 +2120,12 @@ void sub_1424FA500() { if (pf_sub_1424FA500) pf_sub_1424FA500(); }
 extern void (*pf_sub_1424FA560)();
 void sub_1424FA560() { if (pf_sub_1424FA560) pf_sub_1424FA560(); }
 
+extern u8 g_sub_140C99580; extern void T_sub_140C99580(void*, void*, void*, void*);
+void sub_140C99580(void* a, void* b, void* c) { T_sub_140C99580(a, &g_sub_140C99580, b, c); }
+
+extern u8 g_sub_140C99560; extern void T_sub_140C99560(void*, void*, void*, void*);
+void sub_140C99560(void* a, void* b, void* c) { T_sub_140C99560(a, &g_sub_140C99560, b, c); }
+extern u8 g_sub_140C995A0; extern void T_sub_140C995A0(void*, void*, void*, void*);
+void sub_140C995A0(void* a, void* b, void* c) { T_sub_140C995A0(a, &g_sub_140C995A0, b, c); }
+
 } // namespace wow

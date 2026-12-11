@@ -16,4 +16,10 @@ void sub_14054CB30(u8* p) { T_sub_14054CB30(*reinterpret_cast<u32*>(p + 0x18), *
 extern void T_sub_140567FAC(void*, u32, u32, u32);
 void sub_140567FAC(u32 a, void* b) { T_sub_140567FAC(b, a, 0, 1); }
 
+extern void T_sub_1405489F0(u64, u64, u64);
+void sub_1405489F0(u64* a, u64* b, u64* c) { T_sub_1405489F0(*a, *b, *c); }
+
+extern void T_sub_140548A00(u64, u64, u64);
+void sub_140548A00(u64* a, u64* b, u64* c) { T_sub_140548A00(*a, *b, *c); }
+
 } // namespace wow

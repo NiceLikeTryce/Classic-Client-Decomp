@@ -26,4 +26,6 @@ bool sub_140B92910(u8* a, u8* b) { *reinterpret_cast<u32*>(a) = *reinterpret_cas
 extern void T_sub_140B917B0(void*, void*);
 bool sub_140B917B0(u8* a, u8* b) { *reinterpret_cast<u32*>(a) = *reinterpret_cast<u32*>(b); T_sub_140B917B0(a + 8, b + 8); return true; }
 
+bool sub_140BB5820(u8* p) { return (u8)(*reinterpret_cast<u64*>(p + 0x10) >> 0x3a) == 3; }
+
 } // namespace wow

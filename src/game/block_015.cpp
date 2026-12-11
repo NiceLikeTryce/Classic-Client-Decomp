@@ -178,4 +178,15 @@ void sub_1405AEF20(void* a) { T_sub_1405AEF20(g_sub_1405AEF20, a); }
 extern void* g_sub_1408FD070; extern void T_sub_1408FD070(void*, void*);
 void sub_1408FD070(void* a) { T_sub_1408FD070(g_sub_1408FD070, a); }
 
+extern void T_sub_1403D0630(void*, void*, long long);
+u8* sub_1403D0630(void* a, i32 n, u8* d) { long long k = n; T_sub_1403D0630(d, a, k); return d + k; }
+
+struct V_sub_1403E1750 { void (**vt)(void*); };
+extern V_sub_1403E1750* g_sub_1403E1750;
+void sub_1403E1750() { g_sub_1403E1750->vt[0x4a](g_sub_1403E1750); }
+
+struct V_sub_1403E5D50 { void (**vt)(void*, void*, void*, void*); };
+extern V_sub_1403E5D50* g_sub_1403E5D50;
+void sub_1403E5D50(void* a, void* b, void* c) { g_sub_1403E5D50->vt[0x42](g_sub_1403E5D50, a, b, c); }
+
 } // namespace wow

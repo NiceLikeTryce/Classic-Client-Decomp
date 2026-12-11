@@ -27,4 +27,6 @@ u32 sub_14171AA70(void* a) { T_sub_14171AA70(a, g_sub_14171AA70 == 2); return 1;
 extern u8 g_sub_1418C1C50; extern void T_sub_1418C1C50();
 void sub_1418C1C50() { g_sub_1418C1C50 = 1; T_sub_1418C1C50(); }
 
+void sub_140A30620(void** p) { u8* o = *reinterpret_cast<u8**>(p); (*reinterpret_cast<void (***)(void*)>(o))[5](o); }
+
 } // namespace wow

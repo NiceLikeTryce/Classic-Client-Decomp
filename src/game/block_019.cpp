@@ -70,4 +70,12 @@ void sub_1404F4C10(u8* a, u8* b, u8 c) { long long n = (b - a) >> 3; T_sub_1404F
 extern void T_sub_1404CC410(void*, u32, u32, u32, u32);
 void sub_1404CC410(void* a, void* b, u32 c, u32 d, u32 e) { T_sub_1404CC410(b, e, c, d, 0x10); }
 
+void sub_1404C4420(u8* p) { *reinterpret_cast<u64*>(p + 0x290) = 0; }
+
+extern void T_sub_1404F9D10(void*, void*, u64);
+void sub_1404F9D10(u8* a, u8* b, u8* c) { u64 d = b - a; T_sub_1404F9D10(c - d, a, d); }
+
+extern void T_sub_1423D0870(void*, void*, u64);
+void sub_1423D0870(u8* a, u8* b, u8* c) { u64 d = b - a; T_sub_1423D0870(c - d, a, d); }
+
 } // namespace wow

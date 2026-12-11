@@ -1734,4 +1734,7 @@ void sub_140196D70() { o_sub_140196D70 = (u32)(0x538a05ee6a15963dULL + g_sub_140
 extern u8 g1_sub_1401ACA10, g2_sub_1401ACA10; extern void A_sub_1401ACA10(void*, u32, u32); extern void B_sub_1401ACA10(void*);
 void sub_1401ACA10() { A_sub_1401ACA10(&g1_sub_1401ACA10, 0x58, 0x64); B_sub_1401ACA10(&g2_sub_1401ACA10); }
 
+extern u8 g1_sub_1401AC760, g2_sub_1401AC760; extern void A_sub_1401AC760(void*, u32, u32); extern void B_sub_1401AC760(void*);
+void sub_1401AC760() { A_sub_1401AC760(&g1_sub_1401AC760, 0, 0); B_sub_1401AC760(&g2_sub_1401AC760); }
+
 } // namespace wow

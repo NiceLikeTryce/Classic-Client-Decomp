@@ -134,4 +134,7 @@ void sub_140327CE0() { u8* o = g_sub_140327CE0; if (o && *reinterpret_cast<u32*>
 extern i32 T_sub_14031E2D0(void*, void*, u32);
 u32 sub_14031E2D0(void* a, void* b) { return T_sub_14031E2D0(a, b, 0x10) == 0; }
 
+extern void T_sub_14031E2F0(u32, u32, u32);
+void sub_14031E2F0() { T_sub_14031E2F0(6, 1, 0); }
+
 } // namespace wow

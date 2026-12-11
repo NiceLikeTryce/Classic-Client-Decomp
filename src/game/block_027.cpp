@@ -47,4 +47,6 @@ void sub_14070F1C0() { g_sub_14070F1C0 = 0; }
 extern u64 g_sub_1409DD1E0;
 void sub_1409DD1E0() { g_sub_1409DD1E0 = 0; }
 
+u8 sub_1406C2F10(u8* p) { return (p[0x168] >> 2) & 1; }
+
 } // namespace wow
