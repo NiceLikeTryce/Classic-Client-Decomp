@@ -1720,4 +1720,12 @@ struct B16_sub_1401F55C0 { u8 b[16]; };
 extern B16_sub_1401F55C0 s_sub_1401F55C0; extern B16_sub_1401F55C0 d_sub_1401F55C0;
 void sub_1401F55C0() { d_sub_1401F55C0 = s_sub_1401F55C0; }
 
+extern u8 g1_sub_1401AF4D0, g2_sub_1401AF4D0, g3_sub_1401AF4D0; extern void A_sub_1401AF4D0(void*); extern void B_sub_1401AF4D0(void*); extern void C_sub_1401AF4D0(void*);
+void sub_1401AF4D0() { A_sub_1401AF4D0(&g1_sub_1401AF4D0); B_sub_1401AF4D0(&g2_sub_1401AF4D0); C_sub_1401AF4D0(&g3_sub_1401AF4D0); }
+
+extern u8 g1_sub_141038DF0, g2_sub_141038DF0, g3_sub_141038DF0; extern void A_sub_141038DF0(void*); extern void B_sub_141038DF0(void*); extern void C_sub_141038DF0(void*);
+void sub_141038DF0() { A_sub_141038DF0(&g1_sub_141038DF0); B_sub_141038DF0(&g2_sub_141038DF0); C_sub_141038DF0(&g3_sub_141038DF0); }
+extern u8 g1_sub_141A7FF60, g2_sub_141A7FF60, g3_sub_141A7FF60; extern void A_sub_141A7FF60(void*); extern void B_sub_141A7FF60(void*); extern void C_sub_141A7FF60(void*);
+void sub_141A7FF60() { A_sub_141A7FF60(&g1_sub_141A7FF60); B_sub_141A7FF60(&g2_sub_141A7FF60); C_sub_141A7FF60(&g3_sub_141A7FF60); }
+
 } // namespace wow

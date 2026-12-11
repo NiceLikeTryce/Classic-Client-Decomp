@@ -10,4 +10,7 @@ void sub_1409E8BF0() { T_sub_1409E8BF0(); }
 extern void* g_sub_1409F5EE0; extern void T_sub_1409F5EE0(void*);
 void sub_1409F5EE0() { T_sub_1409F5EE0(g_sub_1409F5EE0); }
 
+extern void A_sub_1409DD720(); extern void B_sub_1409DD720(); extern void C_sub_1409DD720(u32); extern void D_sub_1409DD720();
+void sub_1409DD720() { A_sub_1409DD720(); B_sub_1409DD720(); C_sub_1409DD720(1); D_sub_1409DD720(); }
+
 } // namespace wow

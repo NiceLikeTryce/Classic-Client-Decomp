@@ -20,4 +20,10 @@ bool sub_140BACB00(u8* self, void* dst) {
 extern void T_sub_140B932B0();
 void sub_140B932B0() { T_sub_140B932B0(); }
 
+extern void T_sub_140B92910(void*, void*);
+bool sub_140B92910(u8* a, u8* b) { *reinterpret_cast<u32*>(a) = *reinterpret_cast<u32*>(b); T_sub_140B92910(a + 8, b + 8); return true; }
+
+extern void T_sub_140B917B0(void*, void*);
+bool sub_140B917B0(u8* a, u8* b) { *reinterpret_cast<u32*>(a) = *reinterpret_cast<u32*>(b); T_sub_140B917B0(a + 8, b + 8); return true; }
+
 } // namespace wow

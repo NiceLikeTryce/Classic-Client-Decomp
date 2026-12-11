@@ -184,6 +184,12 @@ def main() -> int:
             matched, total = compare_bytes(fn_bytes, relocs, orig_bytes)
             pct = (matched / total * 100.0) if total else 0.0
             print(f"  {row['name']}: {len(fn_bytes)}B vs {sz}B -> {pct:.1f}% ({matched}/{total})")
+            if any(a == "--dump=" + row["name"] for a in sys.argv[1:]):
+                import capstone
+                for ins in capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64).disasm(fn_bytes, 0):
+                    print(f"      mine: {ins.mnemonic} {ins.op_str}")
+                for ins in capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64).disasm(orig_bytes, 0):
+                    print(f"      orig: {ins.mnemonic} {ins.op_str}")
             if apply_matches and matched == total and total > 0:
                 if rows[row_idx]["status"] != "matched":
                     rows[row_idx]["status"] = "matched"

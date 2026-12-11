@@ -169,4 +169,7 @@ DEF_CP_U32_44(sub_140C39790)
 extern void T_sub_140B31BF0(void*, void*);
 void sub_140B31BF0(u8* p, void* q) { u8 v = 0; T_sub_140B31BF0(q, &v); *reinterpret_cast<u32*>(p + 0x20) = v >> 5; }
 
+extern void T_sub_140B1A620(void*);
+void sub_140B1A620(u8* p) { *reinterpret_cast<u64*>(p) = 0; *reinterpret_cast<u32*>(p + 8) = 0; *reinterpret_cast<u16*>(p + 0xc) = 0; p[0xe] = 0; T_sub_140B1A620(p + 0x10); }
+
 } // namespace wow

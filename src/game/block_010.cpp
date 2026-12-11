@@ -40,4 +40,10 @@ void sub_1402BBC60() { T_sub_1402BBC60(); }
 extern void T_sub_1402A7FB0(void*, u32, u32);
 void sub_1402A7FB0(u8* a, u8* b) { T_sub_1402A7FB0(*reinterpret_cast<void**>(a + 0x10), 6, *reinterpret_cast<u32*>(b + 0x20)); }
 
+extern void T_sub_1402A1410(u32);
+void sub_1402A1410() { T_sub_1402A1410(1); }
+
+extern void T_sub_141FE6130(u32);
+void sub_141FE6130() { T_sub_141FE6130(1); }
+
 } // namespace wow

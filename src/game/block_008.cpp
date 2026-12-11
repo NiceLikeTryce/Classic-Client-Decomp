@@ -39,4 +39,6 @@ bool sub_14023B160(void* a, void* b, void* c) { u32 n = A_sub_14023B160(c); if (
 extern u8 g1_sub_1402034E0, g3_sub_1402034E0; extern void* g2_sub_1402034E0; extern void A_sub_1402034E0(void*); extern void B_sub_1402034E0(void*);
 void sub_1402034E0(void* a) { A_sub_1402034E0(&g1_sub_1402034E0); g2_sub_1402034E0 = a; B_sub_1402034E0(&g3_sub_1402034E0); }
 
+void sub_1402246F0(u8* a, void** b) { reinterpret_cast<void (*)(void*)>(*reinterpret_cast<void**>(a + 8))(*b); }
+
 } // namespace wow

@@ -43,4 +43,7 @@ struct S_sub_1409AA010 { u32 n; u8 f; u8 pad[3]; void* e[1]; };
 extern u32 T_sub_1409AA010(void*);
 u32 sub_1409AA010(S_sub_1409AA010* s, u32 i) { if (s->f == 0 && i < s->n) { void* o = s->e[i]; if (o) return (u16)T_sub_1409AA010(o); } return 0; }
 
+extern void T_sub_140984580(void*, void*);
+void sub_140984580(u8* a, u8* b) { u8* e = a + 0x180; *reinterpret_cast<u32*>(a + 0x128) = 0x6f; *reinterpret_cast<void**>(b + 8) = e; T_sub_140984580(a, b); }
+
 } // namespace wow
