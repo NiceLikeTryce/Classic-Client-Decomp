@@ -69,4 +69,6 @@ u8 sub_140388190(u8* p) { A_sub_140388190(p + 0x28); u8 r = B_sub_140388190(*rei
 
 void sub_14039D670(void (*f)(void*), void** b) { f(*b); }
 
+void* sub_140387B50(u8* p) { return *reinterpret_cast<void**>(*reinterpret_cast<u8**>(p + 0x18) + 0x1e8); }
+
 } // namespace wow

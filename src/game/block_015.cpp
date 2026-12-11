@@ -202,4 +202,7 @@ void sub_1403D1930(u32 a, u32 b, void* c) { T_sub_1403D1930(c, a * 8); T_sub_140
 extern u8 g_sub_1403E0640; extern void T_sub_1403E0640(void*, void*, u32);
 void sub_1403E0640(void* a, void* b) { T_sub_1403E0640(b, &g_sub_1403E0640, 0x221); }
 
+extern void T_sub_1403D8CA0(void*, void*, long long);
+void sub_1403D8CA0(void* a, void* b, i32 c) { T_sub_1403D8CA0(a, b, (long long)c); }
+
 } // namespace wow

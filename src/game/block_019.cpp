@@ -84,4 +84,7 @@ void* sub_1404D09A0() { void* r = T_sub_1404D09A0(); return r ? r : &fb_sub_1404
 struct TS_sub_1404F3FE0 { long long s; i32 ns; };
 long long sub_1404F3FE0(TS_sub_1404F3FE0* t) { return t->s * 1000000000LL + t->ns; }
 
+extern void T_sub_1404F36E0(void*);
+void sub_1404F36E0(u8* p) { *p = 0; T_sub_1404F36E0(p); }
+
 } // namespace wow

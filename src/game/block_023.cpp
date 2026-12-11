@@ -26,4 +26,6 @@ void sub_14200CF30(void* a, u64 b) { T_sub_14200CF30(a, b, 0); }
 extern void T_sub_14225AB80(void*, u64, u32);
 void sub_14225AB80(void* a, u64 b) { T_sub_14225AB80(a, b, 0); }
 
+void sub_1405E7030(u8* p, i32 i) { *reinterpret_cast<u32*>(p + (long long)i * 4 + 0xdb0) = 0; }
+
 } // namespace wow

@@ -34,4 +34,7 @@ void sub_140A30650(void** p) { u8* o = *reinterpret_cast<u8**>(p); (*reinterpret
 extern void T_sub_140A29C50(u32, u32);
 void sub_140A29C50() { T_sub_140A29C50(0, 0); }
 
+extern u8 a1_sub_140A08F00, b1_sub_140A08F00, a2_sub_140A08F00, b2_sub_140A08F00; extern void T_sub_140A08F00(void*, void*);
+void sub_140A08F00() { T_sub_140A08F00(&a1_sub_140A08F00, &b1_sub_140A08F00); T_sub_140A08F00(&a2_sub_140A08F00, &b2_sub_140A08F00); }
+
 } // namespace wow

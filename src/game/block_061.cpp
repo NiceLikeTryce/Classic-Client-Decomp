@@ -71,4 +71,6 @@ void sub_140F3D040() { A_sub_140F3D040(0); B_sub_140F3D040(0); C_sub_140F3D040(0
 extern void A_sub_140F45280(u32); extern void B_sub_140F45280(u32); extern void C_sub_140F45280(u32); extern void D_sub_140F45280(u32);
 void sub_140F45280() { A_sub_140F45280(0); B_sub_140F45280(0); C_sub_140F45280(0); D_sub_140F45280(0); }
 
+bool sub_140F6B3F0(u16 c) { return (u16)(c | 0x7ff) == 0x7ff; }
+
 } // namespace wow

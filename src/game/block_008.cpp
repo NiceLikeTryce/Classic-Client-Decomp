@@ -62,4 +62,10 @@ extern "C" unsigned long long __readgsqword(unsigned long);
 extern u32 ti_sub_1402034C0;
 u32 sub_1402034C0() { u8* base = reinterpret_cast<u8**>(__readgsqword(0x58))[ti_sub_1402034C0]; return *reinterpret_cast<u32*>(base + 0x44); }
 
+extern void (*pf_sub_1402037D0)(u32);
+void sub_1402037D0() { pf_sub_1402037D0(0); }
+
+extern void (*pf_sub_140210680)(void*);
+void sub_140210680(u8* p) { pf_sub_140210680(p + 8); }
+
 } // namespace wow

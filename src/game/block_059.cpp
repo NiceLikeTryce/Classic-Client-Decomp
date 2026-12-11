@@ -44,4 +44,6 @@ void sub_140EFBAF0(void* a, void* b) { T_sub_140EFBAF0(0, a, b); }
 extern void T_sub_140EFBB00(void*, void*, void*);
 void sub_140EFBB00(void* a, void* b) { T_sub_140EFBB00(0, a, b); }
 
+bool sub_140EDA850(u16 c) { return (u16)(c | 0x1fff) == 0x1fff; }
+
 } // namespace wow

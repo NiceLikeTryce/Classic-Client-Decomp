@@ -182,4 +182,7 @@ bool sub_140B218F0(u8* d, u8* s) { *reinterpret_cast<u32*>(d + 0x20) = *reinterp
 extern void T_sub_140B22960(void*, void*);
 bool sub_140B22960(u32* d, u32* s) { d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3]; T_sub_140B22960(d + 4, s + 4); return true; }
 
+extern void A_sub_140B22660(void*, void*); extern void B_sub_140B22660(void*, void*);
+bool sub_140B22660(u8* a, u8* b) { A_sub_140B22660(a, b); B_sub_140B22660(a + 0x18, b + 0x18); return true; }
+
 } // namespace wow
