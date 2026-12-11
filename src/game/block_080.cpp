@@ -147,4 +147,11 @@ void sub_141420570(u8* p) { T_sub_141420570(p + (-416)); }
 extern void T_sub_141420E90(void*);
 void sub_141420E90(u8* p) { T_sub_141420E90(p + (-416)); }
 
+u32 sub_141420920(u8* p) { return (*reinterpret_cast<u32*>(*reinterpret_cast<u8**>(p - 8) + 0x58) >> 0x14) & 1; }
+
+u8 sub_141420E20(u8* p) { return (*reinterpret_cast<u32*>(p + 0x17d0) >> 0xe) & 1; }
+
+extern void T_sub_141420EE0(void*, u8);
+void sub_141420EE0(u8* a, u32 b) { T_sub_141420EE0(a - 0x1a0, b != 0); }
+
 } // namespace wow

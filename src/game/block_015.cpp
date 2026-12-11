@@ -205,4 +205,8 @@ void sub_1403E0640(void* a, void* b) { T_sub_1403E0640(b, &g_sub_1403E0640, 0x22
 extern void T_sub_1403D8CA0(void*, void*, long long);
 void sub_1403D8CA0(void* a, void* b, i32 c) { T_sub_1403D8CA0(a, b, (long long)c); }
 
+struct V_sub_1403E5D70 { void (**vt)(void*, void*, void*, void*); };
+extern V_sub_1403E5D70* g_sub_1403E5D70;
+void sub_1403E5D70(void* a, void* b, void* c) { g_sub_1403E5D70->vt[0x41](g_sub_1403E5D70, a, b, c); }
+
 } // namespace wow

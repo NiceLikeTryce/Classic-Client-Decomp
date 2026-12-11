@@ -251,4 +251,7 @@ void sub_1414728F0(void* a, void* b, u8* c) { T_sub_1414728F0(a, b, c + 0x38); }
 extern void T_sub_141472900(void*, void*, void*);
 void sub_141472900(void* a, void* b, u8* c) { T_sub_141472900(a, b, c + 0x20); }
 
+extern void T_sub_141448990(void*, i32);
+void sub_141448990(void* a, signed char* b) { T_sub_141448990(a, (i32)*b); }
+
 } // namespace wow

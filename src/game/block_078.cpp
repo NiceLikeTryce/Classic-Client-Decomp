@@ -107,4 +107,22 @@ void sub_1413B4DD0(void* a, void* b, u8* c) { T_sub_1413B4DD0(a, b, c + 0x28); }
 extern void* A_sub_1413A0C40(); extern void T_sub_1413A0C40(void*);
 void sub_1413A0C40() { T_sub_1413A0C40(A_sub_1413A0C40()); }
 
+extern void* A_sub_1413A0D00(void*); extern void B_sub_1413A0D00(void*);
+void sub_1413A0D00(void** p) { B_sub_1413A0D00(A_sub_1413A0D00(*p)); }
+
+extern void* A_sub_1413A0D60(void*); extern void B_sub_1413A0D60(void*);
+void sub_1413A0D60(void** p) { B_sub_1413A0D60(A_sub_1413A0D60(*p)); }
+
+extern void T_sub_1413A0F60(void*, void*);
+void sub_1413A0F60(void* a, void** b) { T_sub_1413A0F60(a, *b); }
+
+void sub_1413A7750(void (*f)(void*, void*, u8), void** b, void** c, u8* d) { f(*b, *c, *d); }
+
+void sub_1413B2C80(u8* a, void** b) { reinterpret_cast<void (*)(void*, void*, u8)>(*reinterpret_cast<void**>(a + 8))(*reinterpret_cast<void**>(a + 0x18), *b, a[0x10]); }
+
+extern void* A_sub_1413A0D20(void*); extern void B_sub_1413A0D20(void*);
+void sub_1413A0D20(void** p) { B_sub_1413A0D20(A_sub_1413A0D20(*p)); }
+extern void T_sub_1413A0F70(void*, void*);
+void sub_1413A0F70(void* a, void** b) { T_sub_1413A0F70(a, *b); }
+
 } // namespace wow

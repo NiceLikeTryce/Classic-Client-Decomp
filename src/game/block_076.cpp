@@ -10,4 +10,7 @@ void sub_141321420(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x878); (*re
 extern void T_sub_141330C10();
 void sub_141330C10() { T_sub_141330C10(); }
 
+extern void T_sub_141321EB0(u32, u32, u32);
+void sub_141321EB0(u8* a, u32 b) { T_sub_141321EB0(b, *reinterpret_cast<u32*>(a + 0x818), 0x12c); }
+
 } // namespace wow

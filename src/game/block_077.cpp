@@ -19,4 +19,7 @@ void sub_14135E7D0() { T_sub_14135E7D0(); }
 
 void sub_141361580(void* p) { (*reinterpret_cast<void(***)(void*)>(p))[57](p); }
 
+extern void T_sub_141361A50(void*);
+void sub_141361A50(u8* p) { p[0x54] &= 0xfe; *reinterpret_cast<u32*>(p + 0x58) = 0xffffffff; T_sub_141361A50(p); }
+
 } // namespace wow
