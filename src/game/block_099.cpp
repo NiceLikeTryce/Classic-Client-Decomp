@@ -30,4 +30,13 @@ void sub_1418FBF50() { T_sub_1418FBF50(); }
 extern void* A_sub_1418FC8A0(); extern void T_sub_1418FC8A0(void*);
 void sub_1418FC8A0() { T_sub_1418FC8A0(A_sub_1418FC8A0()); }
 
+extern void T_sub_1418DF780(u32, u8);
+void sub_1418DF780() { T_sub_1418DF780(0, 0xd); }
+
+extern u8 g_sub_1418D3DB0; extern void A_sub_1418D3DB0(void*); extern void B_sub_1418D3DB0(void*, void*, u32);
+void sub_1418D3DB0(void* a) { A_sub_1418D3DB0(a); B_sub_1418D3DB0(a, &g_sub_1418D3DB0, 0xe); }
+
+extern u8 g_sub_1418DCBE0; extern void A_sub_1418DCBE0(void*); extern void B_sub_1418DCBE0(void*, void*, u32);
+void sub_1418DCBE0(void* a) { A_sub_1418DCBE0(a); B_sub_1418DCBE0(a, &g_sub_1418DCBE0, 0x2b); }
+
 } // namespace wow

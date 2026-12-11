@@ -154,4 +154,9 @@ u8 sub_141420E20(u8* p) { return (*reinterpret_cast<u32*>(p + 0x17d0) >> 0xe) & 
 extern void T_sub_141420EE0(void*, u8);
 void sub_141420EE0(u8* a, u32 b) { T_sub_141420EE0(a - 0x1a0, b != 0); }
 
+u32 sub_141420190(u8* p) { return (*reinterpret_cast<u32*>(p + 0x1968) >> 0x12) & 1; }
+
+extern void T_sub_141420E40(void*, u32);
+void sub_141420E40(u8* a, u32 b) { T_sub_141420E40(a - 0x1a0, b == 0); }
+
 } // namespace wow

@@ -50,4 +50,8 @@ u8 sub_14124A2B0(u8* p) { return (*reinterpret_cast<u32*>(*reinterpret_cast<u8**
 extern void T_sub_14127E500(void*, void*);
 u32 sub_14127E500(u8* a, void* b) { T_sub_14127E500(b, *reinterpret_cast<void**>(a + 8)); return 1; }
 
+u8 sub_1412492D0(u8* p) { return *(*reinterpret_cast<u8**>(p + 8) + 0x1de) & 1; }
+
+u8 sub_141249D90(u8* p) { return *(*reinterpret_cast<u8**>(p + 8) + 0x167) & 1; }
+
 } // namespace wow
