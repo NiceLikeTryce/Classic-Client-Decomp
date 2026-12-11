@@ -1661,4 +1661,15 @@ void sub_141067860() { auto fn = *reinterpret_cast<void(**)(u64, u64*)>(get_ctx_
 extern u8* get_ctx_065();
 void sub_1410678F0() { auto fn = *reinterpret_cast<void(**)(u64, u64*)>(get_ctx_065() + 0x8f90); if (fn) { u64 out; fn(0x4d8713e5e2f727a6ULL, &out); } }
 
+extern void T_sub_141041D10();
+void sub_141041D10() { T_sub_141041D10(); }
+extern u8* get_ctx_065();
+void sub_14105C930() { auto fn = *reinterpret_cast<void(**)(u64, u64*)>(get_ctx_065() + 0x7110); if (fn) { u64 out; fn(0x6b9f4435d866fc0bULL, &out); } }
+extern u8* get_ctx_065();
+void sub_1410650D0() { auto fn = *reinterpret_cast<void(**)(u64, u64*)>(get_ctx_065() + 0x71d0); if (fn) { u64 out; fn(0xe2e2b0d180087c63ULL, &out); } }
+extern u8* get_ctx_065();
+void sub_141065B80() { auto fn = *reinterpret_cast<void(**)(u64, u64*)>(get_ctx_065() + 0xc940); if (fn) { u64 out; fn(0xde8ec06fb3d6a54dULL, &out); } }
+extern u8* get_ctx_065();
+void sub_141067180() { auto fn = *reinterpret_cast<void(**)(u64, u64*)>(get_ctx_065() + 0x15170); if (fn) { u64 out; fn(0xaf13ec0b98346a0ULL, &out); } }
+
 } // namespace wow

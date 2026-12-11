@@ -68,4 +68,7 @@ void sub_1422CDDD0(void* a, void* b, void* c, void* d) {
     reg_var(a, b, c, d, 0x20, 0x10, 1, &g_b, &g_a, 1);
 }
 
+extern void T_sub_1422FDF40();
+void sub_1422FDF40() { T_sub_1422FDF40(); }
+
 } // namespace wow

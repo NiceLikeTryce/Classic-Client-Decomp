@@ -13,4 +13,7 @@ void sub_1420F8560() { T_sub_1420F8560(); }
 extern void T_sub_1420F9350();
 void sub_1420F9350() { T_sub_1420F9350(); }
 
+extern void T_sub_1420F9860();
+void sub_1420F9860() { T_sub_1420F9860(); }
+
 } // namespace wow

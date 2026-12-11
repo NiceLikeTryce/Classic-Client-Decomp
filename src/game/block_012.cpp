@@ -103,4 +103,11 @@ void sub_140325390() { T_sub_140325390(); }
 extern void T_sub_1403253A0();
 void sub_1403253A0() { T_sub_1403253A0(); }
 
+extern void T_sub_14031D3B0();
+void sub_14031D3B0() { T_sub_14031D3B0(); }
+extern void (*pf_sub_14031E2C0)();
+void sub_14031E2C0() { pf_sub_14031E2C0(); }
+extern void T_sub_1403250E0();
+void sub_1403250E0() { T_sub_1403250E0(); }
+
 } // namespace wow

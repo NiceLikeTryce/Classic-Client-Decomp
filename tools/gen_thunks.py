@@ -45,6 +45,8 @@ def gen(name: str, L, s: str) -> tuple[str, str] | None:
         return f"extern u8 g1_{name}; extern void {t}(void*, void*, void*);", f"void {name}(void* a) {{ {t}(a, &g1_{name}, reinterpret_cast<void*>(&{t})); }}"
     if sig == ["mov rax, qword ptr [rip]", "test rax, rax", "je T", "jmp rax", "ret"]:
         return f"extern void (*pf_{name})();", f"void {name}() {{ if (pf_{name}) pf_{name}(); }}"
+    if sig == ["xor edx, edx", "lea rcx, [rip]", "jmp T"]:
+        return f"extern u8 g2_{name}; extern void {t}(void*, u32);", f"void {name}() {{ {t}(&g2_{name}, 0); }}"
     if sig == ["jmp qword ptr [rip]"]:
         return f"extern void (*pf_{name})();", f"void {name}() {{ pf_{name}(); }}"
     m = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", sig[0]) if len(sig) == 2 else None
@@ -77,7 +79,7 @@ def gen(name: str, L, s: str) -> tuple[str, str] | None:
     if sig == ["mov rax, r8", "mov r10, rdx", "mov r8, rcx", "mov rdx, rax", "mov rcx, r10", "jmp T"]:
         return f"extern void {t}(void*, void*, void*);", f"void {name}(void* a, void* b, void* c) {{ {t}(b, c, a); }}"
     m1 = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", sig[1]) if len(sig) == 8 else None
-    if m1 and sig[0] == "sub rsp, 0x28" and sig[2] == "lea rcx, [rip]" and sig[3].startswith("mov r8d, ") and sig[4] == "call T" and sig[5] == "lea rcx, [rip]" and sig[6:] == ["add rsp, 0x28", "jmp T"]:
+    if m1 and sig[0] == "sub rsp, 0x28" and sig[2] == "lea rcx, [rip]" and re.fullmatch(r"mov r8d, (0x[0-9a-f]+|\d+)", sig[3]) and sig[4] == "call T" and sig[5] == "lea rcx, [rip]" and sig[6:] == ["add rsp, 0x28", "jmp T"]:
         return f"extern u8 ga_{name}, gd_{name}; extern void {t}(void*, u32, u32); extern void at_{name}(void*);", f"void {name}() {{ {t}(&ga_{name}, {m1.group(1)}, {sig[3].split(', ')[1]}); at_{name}(&gd_{name}); }}"
     if len(sig) == 10 and sig[0] == "sub rsp, 0x28" and sig[1].startswith("call") and sig[2].startswith("mov r8, qword ptr [rax +") and sig[3:6] == ["test r8, r8", "je T", "lea rdx, [rsp + 0x30]"] and sig[6].startswith("movabs rcx, ") and sig[7:] == ["call r8", "add rsp, 0x28", "ret"]:
         off = re.search(r"\+ (0x[0-9a-f]+)\]", sig[2]).group(1)

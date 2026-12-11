@@ -15,4 +15,10 @@ void sub_142105100(u8* p) { T_sub_142105100(p + (432)); }
 
 
 
+extern void T_sub_142113170(void*, void*, void*);
+void sub_142113170(void* a, void* b, void* c) { T_sub_142113170(b, c, a); }
+extern void T_sub_14213D690();
+void sub_14213D690() { T_sub_14213D690(); }
+
+
 } // namespace wow

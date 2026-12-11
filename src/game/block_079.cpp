@@ -9,4 +9,9 @@ void sub_1413EA0E0(u8* p) { T_sub_1413EA0E0(p + (632)); }
 extern void T_sub_1413F4390();
 void sub_1413F4390() { T_sub_1413F4390(); }
 
+
+void sub_1413E7290(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x200); (*reinterpret_cast<void(***)(void*)>(o))[8](o); }
+
+void sub_1413E72A0(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x200); (*reinterpret_cast<void(***)(void*)>(o))[7](o); }
+
 } // namespace wow

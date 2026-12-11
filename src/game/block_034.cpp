@@ -61,4 +61,9 @@ void sub_1408B9900() { T_sub_1408B9900(); }
 extern void T_sub_1408BA720();
 void sub_1408BA720() { T_sub_1408BA720(); }
 
+extern void T_sub_1408BA710();
+void sub_1408BA710() { T_sub_1408BA710(); }
+extern void T_sub_1408BAE70();
+void sub_1408BAE70() { T_sub_1408BAE70(); }
+
 } // namespace wow

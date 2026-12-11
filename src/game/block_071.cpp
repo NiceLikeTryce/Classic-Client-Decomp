@@ -70,4 +70,11 @@ void sub_1411F4CB0() { T_sub_1411F4CB0(); }
 extern void* A_sub_1411CDFD0(); extern void T_sub_1411CDFD0(void*);
 void sub_1411CDFD0() { T_sub_1411CDFD0(A_sub_1411CDFD0()); }
 
+extern void (*pf_sub_1411CD020)();
+void sub_1411CD020() { pf_sub_1411CD020(); }
+extern void (*pf_sub_1411E4F80)();
+void sub_1411E4F80() { pf_sub_1411E4F80(); }
+extern void T_sub_1411EE2A0();
+void sub_1411EE2A0() { T_sub_1411EE2A0(); }
+
 } // namespace wow

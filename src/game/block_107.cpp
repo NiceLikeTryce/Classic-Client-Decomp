@@ -81,4 +81,7 @@ void sub_141AFB6B0(void* a) { T_sub_141AFB6B0(a, 0xf); }
 extern void T_sub_141AFDA60();
 void sub_141AFDA60() { T_sub_141AFDA60(); }
 
+extern void T_sub_141AEB650(void*);
+void sub_141AEB650(u8* p) { T_sub_141AEB650(*reinterpret_cast<void**>(p + 0xc8)); }
+
 } // namespace wow

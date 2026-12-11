@@ -72,4 +72,7 @@ void sub_141DF2B00(void* a, void* b) { { LogFin119b fin; (b != a) ? (void)0 : (f
 void sub_141DFA780(void* a, void* b) { { LogFin119b fin; (b != a) ? (void)0 : (fin = LogMsg119b(3, g_file121b_119, 0x7d5) << "CHECK failed: a != b: "); } tail121b_119(b, a); }
 void sub_141DFA930(void* a, void* b) { { LogFin119b fin; (b != a) ? (void)0 : (fin = LogMsg119b(3, g_file121b_119, 0xa20) << "CHECK failed: a != b: "); } tail121b_119(b, a); }
 
+extern void T_sub_141DC5CD0();
+void sub_141DC5CD0() { T_sub_141DC5CD0(); }
+
 } // namespace wow

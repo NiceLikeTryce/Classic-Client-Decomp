@@ -158,4 +158,9 @@ void sub_140B38B10(u8* p) { T_sub_140B38B10(p + (32)); }
 extern void T_sub_140B38B20(void*);
 void sub_140B38B20(u8* p) { T_sub_140B38B20(p + (32)); }
 
+extern void T_sub_140B26630(void*);
+void sub_140B26630(u8* p) { T_sub_140B26630(p + (32)); }
+extern void T_sub_140B39DF0(void*);
+void sub_140B39DF0(u8* p) { T_sub_140B39DF0(p + (32)); }
+
 } // namespace wow

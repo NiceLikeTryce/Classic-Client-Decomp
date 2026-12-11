@@ -23,4 +23,7 @@ void sub_141B641D0() { T_sub_141B641D0(); }
 extern void T_sub_141B70990();
 void sub_141B70990() { T_sub_141B70990(); }
 
+extern void T_sub_141B689C0();
+void sub_141B689C0() { T_sub_141B689C0(); }
+
 } // namespace wow

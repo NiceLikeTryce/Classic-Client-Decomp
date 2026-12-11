@@ -13,4 +13,7 @@ void sub_142179CE0(u8* p) { T_sub_142179CE0(*reinterpret_cast<void**>(p + 0x10))
 extern void T_sub_142179CF0(void*);
 void sub_142179CF0(u8* p) { T_sub_142179CF0(*reinterpret_cast<void**>(p + 0x10)); }
 
+extern void T_sub_142179D40(void*);
+void sub_142179D40(u8* p) { T_sub_142179D40(*reinterpret_cast<void**>(p + 0x10)); }
+
 } // namespace wow

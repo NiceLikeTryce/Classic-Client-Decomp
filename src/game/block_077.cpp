@@ -12,4 +12,11 @@ void sub_14135A730(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x470); (*re
 
 void sub_14135E070(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x470); (*reinterpret_cast<void(***)(void*)>(o))[28](o); }
 
+extern void T_sub_1413472F0();
+void sub_1413472F0() { T_sub_1413472F0(); }
+extern void T_sub_14135E7D0();
+void sub_14135E7D0() { T_sub_14135E7D0(); }
+
+void sub_141361580(void* p) { (*reinterpret_cast<void(***)(void*)>(p))[57](p); }
+
 } // namespace wow

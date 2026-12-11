@@ -67,4 +67,7 @@ void sub_140FF3B60(void* a, void* b) { T_sub_140FF3B60(0, a, b); }
 extern void T_sub_140FFEBC0();
 void sub_140FFEBC0() { T_sub_140FFEBC0(); }
 
+extern void T_sub_140FEF520(void*, void*, void*);
+void sub_140FEF520(void* a, void* b) { T_sub_140FEF520(0, a, b); }
+
 } // namespace wow

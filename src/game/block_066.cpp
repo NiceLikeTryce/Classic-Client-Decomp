@@ -481,4 +481,9 @@ void sub_14109BE90() { T_sub_14109BE90(); }
 extern void T_sub_14109BEA0();
 void sub_14109BEA0() { T_sub_14109BEA0(); }
 
+extern void T_sub_141098760();
+void sub_141098760() { T_sub_141098760(); }
+extern void T_sub_141099570();
+void sub_141099570() { T_sub_141099570(); }
+
 } // namespace wow

@@ -1571,4 +1571,30 @@ void sub_1401E16D0() { u64 v = reinterpret_cast<u64>(&D_sub_1401E16D0) | 1; ga_s
 extern u8 D_sub_1401F1F60, G1_sub_1401F1F60, Dt_sub_1401F1F60; extern u64 ga_sub_1401F1F60, gp1_sub_1401F1F60, gp2_sub_1401F1F60; extern u32 gi_sub_1401F1F60, gm1_sub_1401F1F60, gm2_sub_1401F1F60; extern void init1_sub_1401F1F60(void*); extern void at1_sub_1401F1F60(void*);
 void sub_1401F1F60() { u64 v = reinterpret_cast<u64>(&D_sub_1401F1F60) | 1; ga_sub_1401F1F60 = v; init1_sub_1401F1F60(&G1_sub_1401F1F60); gi_sub_1401F1F60 = 0x10; gp1_sub_1401F1F60 = reinterpret_cast<u64>(&D_sub_1401F1F60); gp2_sub_1401F1F60 = v; gm1_sub_1401F1F60 = 0xffffffff; gm2_sub_1401F1F60 = 0x80000000; at1_sub_1401F1F60(&Dt_sub_1401F1F60); }
 
+extern u32 g1_sub_14018DC00; extern u8 g2_sub_14018DC00; extern void T_sub_14018DC00(void*, u32);
+void sub_14018DC00() { T_sub_14018DC00(&g2_sub_14018DC00, g1_sub_14018DC00); }
+
+extern u8 g2_sub_14018DB30; extern void T_sub_14018DB30(void*, u32);
+void sub_14018DB30() { T_sub_14018DB30(&g2_sub_14018DB30, 0); }
+extern u8 g2_sub_14018DB40; extern void T_sub_14018DB40(void*, u32);
+void sub_14018DB40() { T_sub_14018DB40(&g2_sub_14018DB40, 0); }
+extern u8 g2_sub_14018DBE0; extern void T_sub_14018DBE0(void*, u32);
+void sub_14018DBE0() { T_sub_14018DBE0(&g2_sub_14018DBE0, 0); }
+extern u8 g2_sub_14018DBF0; extern void T_sub_14018DBF0(void*, u32);
+void sub_14018DBF0() { T_sub_14018DBF0(&g2_sub_14018DBF0, 0); }
+extern u8 g2_sub_14018EDB0; extern void T_sub_14018EDB0(void*, u32);
+void sub_14018EDB0() { T_sub_14018EDB0(&g2_sub_14018EDB0, 0); }
+extern u8 g2_sub_14018EF10; extern void T_sub_14018EF10(void*, u32);
+void sub_14018EF10() { T_sub_14018EF10(&g2_sub_14018EF10, 0); }
+extern u8 g2_sub_14018EFA0; extern void T_sub_14018EFA0(void*, u32);
+void sub_14018EFA0() { T_sub_14018EFA0(&g2_sub_14018EFA0, 0); }
+extern u8 g2_sub_14018F1E0; extern void T_sub_14018F1E0(void*, u32);
+void sub_14018F1E0() { T_sub_14018F1E0(&g2_sub_14018F1E0, 0); }
+extern u8 g2_sub_14018F1F0; extern void T_sub_14018F1F0(void*, u32);
+void sub_14018F1F0() { T_sub_14018F1F0(&g2_sub_14018F1F0, 0); }
+extern u8 g2_sub_14018F3B0; extern void T_sub_14018F3B0(void*, u32);
+void sub_14018F3B0() { T_sub_14018F3B0(&g2_sub_14018F3B0, 0); }
+extern u8 g2_sub_140198B40; extern void T_sub_140198B40(void*, u32);
+void sub_140198B40() { T_sub_140198B40(&g2_sub_140198B40, 0); }
+
 } // namespace wow

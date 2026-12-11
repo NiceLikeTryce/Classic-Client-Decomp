@@ -13,4 +13,7 @@ void sub_1417658F0() { T_sub_1417658F0(); }
 extern void T_sub_141768000();
 void sub_141768000() { T_sub_141768000(); }
 
+extern void T_sub_1417467C0();
+void sub_1417467C0() { T_sub_1417467C0(); }
+
 } // namespace wow

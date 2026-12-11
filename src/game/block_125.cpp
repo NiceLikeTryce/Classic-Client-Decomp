@@ -64,4 +64,21 @@ extern void tail121b_125(void* b, void* a);
 void sub_141F528D0(void* a, void* b) { { LogFin125b fin; (b != a) ? (void)0 : (fin = LogMsg125b(3, g_file121b_125, 0x2b7) << "CHECK failed: a != b: "); } tail121b_125(b, a); }
 void sub_141F5DD10(void* a, void* b) { { LogFin125b fin; (b != a) ? (void)0 : (fin = LogMsg125b(3, g_file121b_125, 0x741) << "CHECK failed: a != b: "); } tail121b_125(b, a); }
 
+extern void T_sub_141F4D3C0();
+void sub_141F4D3C0() { T_sub_141F4D3C0(); }
+
+void sub_141F57A40(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x108); (*reinterpret_cast<void(***)(void*)>(o))[5](o); }
+
+void sub_141F57BF0(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x108); (*reinterpret_cast<void(***)(void*)>(o))[6](o); }
+
+void sub_141F57C00(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x108); (*reinterpret_cast<void(***)(void*)>(o))[4](o); }
+
+void sub_141F57C10(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x108); (*reinterpret_cast<void(***)(void*)>(o))[9](o); }
+
+void sub_141F57CC0(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x108); (*reinterpret_cast<void(***)(void*)>(o))[8](o); }
+extern void T_sub_141F73690();
+void sub_141F73690() { T_sub_141F73690(); }
+extern void T_sub_141F798A0();
+void sub_141F798A0() { T_sub_141F798A0(); }
+
 } // namespace wow

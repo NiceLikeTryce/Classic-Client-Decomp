@@ -21,4 +21,9 @@ void sub_1406EC6D0() { T_sub_1406EC6D0(); }
 extern void T_sub_1406EFB60(void*);
 void sub_1406EFB60(u8* p) { T_sub_1406EFB60(p + (8)); }
 
+extern void T_sub_1406EE950(void*);
+void sub_1406EE950(u8* p) { T_sub_1406EE950(p + (8)); }
+extern void T_sub_1406F9C50(void*);
+void sub_1406F9C50(u8* p) { T_sub_1406F9C50(p + (8)); }
+
 } // namespace wow

@@ -87,4 +87,7 @@ void sub_142525820() { T_sub_142525820(); }
 extern void T_sub_1425366E0();
 void sub_1425366E0() { T_sub_1425366E0(); }
 
+extern void T_sub_1425361E0(void*);
+void sub_1425361E0(u8* p) { T_sub_1425361E0(p + (80)); }
+
 } // namespace wow

@@ -67,4 +67,9 @@ void sub_1404BE8E0() { T_sub_1404BE8E0(); }
 
 void sub_1404BC1A0(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x10); (*reinterpret_cast<void(***)(void*)>(o))[23](o); }
 
+
+void sub_1404B3C00(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x10); (*reinterpret_cast<void(***)(void*)>(o))[58](o); }
+
+void sub_1404BCCB0(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x40); (*reinterpret_cast<void(***)(void*)>(o))[62](o); }
+
 } // namespace wow

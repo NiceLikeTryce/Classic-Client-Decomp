@@ -16,4 +16,9 @@ extern const char g_file121b_135[];
 extern void tail121b_135(void* b, void* a);
 void sub_1421E6490(void* a, void* b) { { LogFin135b fin; (b != a) ? (void)0 : (fin = LogMsg135b(3, g_file121b_135, 0x1c2) << "CHECK failed: a != b: "); } tail121b_135(b, a); }
 
+extern void T_sub_1421D9730();
+void sub_1421D9730() { T_sub_1421D9730(); }
+extern void T_sub_1421E9C60(void*, u32);
+void sub_1421E9C60(void* a) { T_sub_1421E9C60(a, 0xa0); }
+
 } // namespace wow

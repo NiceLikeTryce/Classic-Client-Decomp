@@ -32,4 +32,23 @@ void sub_141F8A2E0(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x48); (*rei
 
 void sub_141F8A2F0(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x48); (*reinterpret_cast<void(***)(void*)>(o))[4](o); }
 
+
+void sub_141F8A260(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x48); (*reinterpret_cast<void(***)(void*)>(o))[16](o); }
+
+void sub_141F8A270(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x48); (*reinterpret_cast<void(***)(void*)>(o))[15](o); }
+extern void T_sub_141F8A870(void*);
+void sub_141F8A870(u8* p) { T_sub_141F8A870(p + (288)); }
+
+void sub_141F90980(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x1f8); (*reinterpret_cast<void(***)(void*)>(o))[15](o); }
+
+void sub_141F90990(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x1f8); (*reinterpret_cast<void(***)(void*)>(o))[14](o); }
+
+void sub_141F90B50(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x1f8); (*reinterpret_cast<void(***)(void*)>(o))[11](o); }
+
+void sub_141F90B60(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x1f8); (*reinterpret_cast<void(***)(void*)>(o))[12](o); }
+
+void sub_141F90B70(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x1f8); (*reinterpret_cast<void(***)(void*)>(o))[13](o); }
+
+void sub_141F90C30(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x1f8); (*reinterpret_cast<void(***)(void*)>(o))[6](o); }
+
 } // namespace wow

@@ -15,4 +15,7 @@ void sub_1405AF6E0(void* a) { T_sub_1405AF6E0(a, 1); }
 extern void T_sub_1405B73C0();
 void sub_1405B73C0() { T_sub_1405B73C0(); }
 
+extern void T_sub_1405A9CB0();
+void sub_1405A9CB0() { T_sub_1405A9CB0(); }
+
 } // namespace wow
