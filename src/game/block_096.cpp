@@ -12,4 +12,7 @@ void sub_1418292F0() { T_sub_1418292F0(); }
 extern void T_sub_14181DF70();
 void sub_14181DF70() { T_sub_14181DF70(); }
 
+extern void A_sub_1418187E0(void*); extern void B_sub_1418187E0(void*);
+void sub_1418187E0() { u8 buf[0x38]; A_sub_1418187E0(buf); B_sub_1418187E0(buf); }
+
 } // namespace wow

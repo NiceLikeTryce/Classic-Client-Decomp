@@ -12,4 +12,6 @@ void sub_14178E0E0() { T_sub_14178E0E0(1, &g_sub_14178E0E0); }
 
 i32 sub_1417AAA10(u8* p) { return *reinterpret_cast<signed char*>(*reinterpret_cast<u8**>(p + 0x10) + 0x160); }
 
+u32 sub_1417AAA20(u8* p) { return *reinterpret_cast<u16*>(*reinterpret_cast<u8**>(p + 0x10) + 0x142); }
+
 } // namespace wow

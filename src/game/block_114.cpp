@@ -26,4 +26,7 @@ void sub_141CA6410(u8* p) { void* o = *reinterpret_cast<void**>(p + 0xc8); (*rei
 extern void T_sub_141C970F0(void*, u32, u32);
 void sub_141C970F0(void* a, void* b, u32 c, u32 d) { T_sub_141C970F0(a, c, d); }
 
+extern void T_sub_141CA0400(void*, long long);
+void sub_141CA0400(void* a, i32 b) { T_sub_141CA0400(a, (long long)b); }
+
 } // namespace wow

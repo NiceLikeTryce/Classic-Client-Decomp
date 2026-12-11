@@ -249,8 +249,14 @@ bool sub_14250A320(HashTable112* t) {
 extern void T_sub_141C028C0(void*);
 void sub_141C028C0(u8* p) { p[0x178] = 1; T_sub_141C028C0(p); }
 
-void sub_141C18060(u8* a, void** b, u64 c, u64 d) { reinterpret_cast<void (*)(void*, u64, u64)>(*reinterpret_cast<void**>(a + 8))(*b, c, d); }
 
 u8* sub_141C38EE0(u8* p, long long i) { return *reinterpret_cast<u8**>(p + 0x70) + i * 40; }
+
+void sub_141C18060(u8* a, void** b, u64 c, u64 d) { void (*f)(void*, u64, u64) = *reinterpret_cast<void (**)(void*, u64, u64)>(a + 8); f(*b, c, d); }
+
+void sub_141C13530(void (*f)(void*, u8), void** b, u8* c) { f(*b, *c); }
+
+extern void T_sub_141C39750(void*, void*, void*);
+void sub_141C39750(void* a, void** b) { T_sub_141C39750(a, b[0], b[1]); }
 
 } // namespace wow

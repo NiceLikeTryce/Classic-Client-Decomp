@@ -26,4 +26,7 @@ void sub_141A32660() { T_sub_141A32660(g_sub_141A32660); }
 extern u8 g_sub_141A2EEB0; extern void T_sub_141A2EEB0(void*, u32);
 void sub_141A2EEB0(u32* p) { T_sub_141A2EEB0(&g_sub_141A2EEB0, *p); }
 
+extern u32 A_sub_141A32230(); extern void T_sub_141A32230(u32, u32);
+void sub_141A32230() { u32 x = A_sub_141A32230(); T_sub_141A32230(x, 2); }
+
 } // namespace wow

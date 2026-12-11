@@ -263,4 +263,8 @@ void sub_141DC7020(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(
 void sub_141E3E630(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
 void sub_141F4A240(D41_118* s) { s->vtbl = g_vt41_118; dm41_118(s->m); db41_118(s); }
 
+struct V_sub_141D83F00 { void (**vt)(void*); };
+extern V_sub_141D83F00* g_sub_141D83F00;
+void sub_141D83F00() { g_sub_141D83F00->vt[2](g_sub_141D83F00); }
+
 } // namespace wow

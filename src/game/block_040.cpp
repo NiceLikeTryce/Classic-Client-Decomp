@@ -37,4 +37,7 @@ void sub_140A29C50() { T_sub_140A29C50(0, 0); }
 extern u8 a1_sub_140A08F00, b1_sub_140A08F00, a2_sub_140A08F00, b2_sub_140A08F00; extern void T_sub_140A08F00(void*, void*);
 void sub_140A08F00() { T_sub_140A08F00(&a1_sub_140A08F00, &b1_sub_140A08F00); T_sub_140A08F00(&a2_sub_140A08F00, &b2_sub_140A08F00); }
 
+extern void A_sub_140A08C20(void*); extern void B_sub_140A08C20(void*);
+void sub_140A08C20() { u8 buf[0x38]; A_sub_140A08C20(buf); B_sub_140A08C20(buf); }
+
 } // namespace wow

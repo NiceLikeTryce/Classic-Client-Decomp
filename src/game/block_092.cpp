@@ -35,4 +35,7 @@ void sub_142430AB0(void* a, void* b) { T_sub_142430AB0(b); }
 extern void T_sub_141728440(void*, u32); extern u8 A_sub_141728440();
 u32 sub_141728440(void* a) { T_sub_141728440(a, 1); u8 r = A_sub_141728440(); T_sub_141728440(a, r); return 2; }
 
+extern void A_sub_141718740(void*); extern void B_sub_141718740(void*, void*);
+void sub_141718740(void* a, void* b) { A_sub_141718740(a); B_sub_141718740(a, b); }
+
 } // namespace wow
