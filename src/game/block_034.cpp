@@ -73,4 +73,7 @@ void sub_140881750(Obj127_34* self) {
 extern void* ga_sub_1408AD8F0; extern void* gb_sub_1408AD8F0; extern void* gc_sub_1408AD8F0; extern void T_sub_1408AD8F0(void*);
 void sub_1408AD8F0() { T_sub_1408AD8F0(ga_sub_1408AD8F0); T_sub_1408AD8F0(gb_sub_1408AD8F0); T_sub_1408AD8F0(gc_sub_1408AD8F0); }
 
+extern u8 g1_sub_1408B49E0, g2_sub_1408B49E0, g3_sub_1408B49E0; extern void A_sub_1408B49E0(void*); extern void B_sub_1408B49E0(void*, u8); extern void C_sub_1408B49E0(void*);
+void sub_1408B49E0() { A_sub_1408B49E0(&g1_sub_1408B49E0); B_sub_1408B49E0(&g2_sub_1408B49E0, 1); C_sub_1408B49E0(&g3_sub_1408B49E0); }
+
 } // namespace wow

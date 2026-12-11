@@ -44,4 +44,10 @@ void sub_1404E0FD0(void* a, void* b) { T_sub_1404E0FD0(a, 0x110, b); }
 extern const char* tb_sub_1404D0920[]; extern const char fb_sub_1404D0920[];
 const char* sub_1404D0920(u8 c) { return c < 6 ? tb_sub_1404D0920[c] : fb_sub_1404D0920; }
 
+extern void A_sub_1404C31B0(void*); extern void B_sub_1404C31B0(void*);
+void sub_1404C31B0(u8* p) { A_sub_1404C31B0(p + 0x2e0); B_sub_1404C31B0(p); }
+
+extern void T_sub_1404E8C80(void*, u32, i32);
+void sub_1404E8C80(void* a, void* b) { T_sub_1404E8C80(b, 0, -6); }
+
 } // namespace wow

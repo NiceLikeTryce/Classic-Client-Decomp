@@ -1670,4 +1670,8 @@ DEF_THUNK12_006(sub_1425CBEC0)
 DEF_THUNK12_006(sub_1425CD330)
 DEF_THUNK12_006(sub_1425CD630)
 
+struct B16_sub_140195460 { u8 b[16]; };
+extern B16_sub_140195460 s_sub_140195460; extern B16_sub_140195460 d_sub_140195460;
+void sub_140195460() { d_sub_140195460 = s_sub_140195460; }
+
 } // namespace wow

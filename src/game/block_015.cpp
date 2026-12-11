@@ -80,4 +80,7 @@ void sub_1403E5120(void* a) { void* o = g_sub_1403E5120; (*reinterpret_cast<void
 extern void T_sub_1403F4860(void*, void*);
 void sub_1403F4860(u8* p, u8* q) { u8** t = reinterpret_cast<u8**>(p - 0xb18); t[q[4]] = q; T_sub_1403F4860(t, q); }
 
+extern u8 g_sub_1403FBD50; extern void T_sub_1403FBD50(void*, u32);
+void sub_1403FBD50(u8 c) { T_sub_1403FBD50(&g_sub_1403FBD50, c); }
+
 } // namespace wow

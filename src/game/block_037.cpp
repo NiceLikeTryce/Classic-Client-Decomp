@@ -39,4 +39,7 @@ void sub_140964B40() { T_sub_140964B40(); }
 extern void T_sub_1409652C0();
 void sub_1409652C0() { T_sub_1409652C0(); }
 
+extern i32 ga_sub_14097A6F0; extern i32 gb_sub_14097A6F0;
+i32 sub_14097A6F0() { return ga_sub_14097A6F0 - gb_sub_14097A6F0; }
+
 } // namespace wow

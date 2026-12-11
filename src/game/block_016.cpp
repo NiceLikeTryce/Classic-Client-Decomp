@@ -222,4 +222,7 @@ void sub_1406D22D0() { T_sub_1406D22D0(g_sub_1406D22D0); }
 extern void* g_sub_141933BA0; extern void T_sub_141933BA0(void*);
 void sub_141933BA0() { T_sub_141933BA0(g_sub_141933BA0); }
 
+extern void T_sub_14041CB40(void*);
+void sub_14041CB40(u8* p) { T_sub_14041CB40(p + 0x590); T_sub_14041CB40(p + 0x510); T_sub_14041CB40(p + 0x458); }
+
 } // namespace wow

@@ -33,4 +33,7 @@ void sub_140209E60() { T_sub_140209E60(); }
 extern void T_sub_14020C960();
 void sub_14020C960() { T_sub_14020C960(); }
 
+extern u32 A_sub_14023B160(void*); extern u8 g_sub_14023B160; extern void T_sub_14023B160(void*, u32);
+bool sub_14023B160(void* a, void* b, void* c) { u32 n = A_sub_14023B160(c); if (n > 0x12c) return false; T_sub_14023B160(&g_sub_14023B160, n); return true; }
+
 } // namespace wow
