@@ -31,4 +31,6 @@ void sub_141A92F10(u64* p) { A_sub_141A92F10(reinterpret_cast<u8*>(p) + 0x30030)
 extern i32 g1_sub_141A939B0; extern u8 g2_sub_141A939B0; extern void A_sub_141A939B0(u32, void*); extern void B_sub_141A939B0(u32, void*); extern void C_sub_141A939B0(u32, void*); extern void D_sub_141A939B0(void*); extern void E_sub_141A939B0(void*, u8); extern void F_sub_141A939B0(void*); extern void T_sub_141A939B0(void*);
 void sub_141A939B0(u8* p) { if (--g1_sub_141A939B0 == 0) { A_sub_141A939B0(0, (void*)&sub_141A939B0); B_sub_141A939B0(0, (void*)&sub_141A939B0); C_sub_141A939B0(0, (void*)&sub_141A939B0); D_sub_141A939B0(&g2_sub_141A939B0); E_sub_141A939B0(p + 0x28, 1); F_sub_141A939B0(p + 0xc0); T_sub_141A939B0(p + 0x50); } }
 
+extern void A_sub_141A92EB0(void*); void sub_141A92EB0(u8* p) { A_sub_141A92EB0(p + 0x36030); u8* r8 = *reinterpret_cast<u8**>(p); if (r8) { u64 rdx = *reinterpret_cast<u64*>(p + 8); u64 rcx = (rdx & 1) || !rdx ? (rdx & ~1ULL) : (u64)(long long)(i32)((u32)(u64)p - *reinterpret_cast<u32*>(r8 + 8)) + rdx; *reinterpret_cast<void**>(rcx) = r8; *reinterpret_cast<u64*>(*reinterpret_cast<u8**>(p) + 8) = *reinterpret_cast<u64*>(p + 8); *reinterpret_cast<u64*>(p) = 0; *reinterpret_cast<u64*>(p + 8) = 0; } }
+
 } // namespace wow

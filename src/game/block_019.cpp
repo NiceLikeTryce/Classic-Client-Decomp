@@ -130,4 +130,6 @@ void sub_1404CED50(u8* p) { void* o = *reinterpret_cast<void**>(p + 8); if (o) T
 extern void T_sub_1414DF960(void*);
 void sub_1414DF960(u8* p) { void* o = *reinterpret_cast<void**>(p + 8); if (o) T_sub_1414DF960(o); }
 
+extern void A_sub_1404DD0D0(void*); extern void B_sub_1404DD0D0(void*, void*); extern void T_sub_1404DD0D0(void*); void sub_1404DD0D0(u8* p) { A_sub_1404DD0D0(p); u32 r8 = *reinterpret_cast<u32*>(p + 0x18); while ((r8 & 0x7fffffff) != 0x7fffffff && !(r8 >> 31)) { B_sub_1404DD0D0(p + 8, p); r8 = *reinterpret_cast<u32*>(p + 0x18); } *reinterpret_cast<u32*>(p + 0x18) = ((r8 & 0x7fffffff) + 1) | (r8 & 0x80000000); T_sub_1404DD0D0(p); }
+
 } // namespace wow

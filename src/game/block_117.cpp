@@ -26,4 +26,6 @@ i32 sub_141D58C20(void* p) { if (!p) return -1; return T_sub_141D58C20(p); }
 extern i32 T_sub_140A149A0(void*);
 i32 sub_140A149A0(void* p) { if (!p) return -1; return T_sub_140A149A0(p); }
 
+u32 sub_141D47D50(u8* p, u32 d, u32 r8, void** r9, void** a5, u32* a6, u32* a7) { u32 r11 = *reinterpret_cast<u32*>(p + 0x40c); u32 rem = d % r11; *r9 = *reinterpret_cast<u8**>(p + 0x3c8) + rem; if (rem + r8 > r11) { *a5 = *reinterpret_cast<void**>(p + 0x3c8); *a6 = *reinterpret_cast<u32*>(p + 0x40c) - rem; *a7 = rem - *reinterpret_cast<u32*>(p + 0x40c) + r8; return 0; } *a5 = nullptr; *a6 = r8; *a7 = 0; return 0; }
+
 } // namespace wow

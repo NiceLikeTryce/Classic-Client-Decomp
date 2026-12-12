@@ -64,4 +64,6 @@ void sub_1406DE9C0() { A_sub_1406DE9C0(&g1_sub_1406DE9C0); (*reinterpret_cast<vo
 extern u8 g1_sub_1406DE9F0, g2_sub_1406DE9F0; extern void A_sub_1406DE9F0(void*);
 void sub_1406DE9F0() { A_sub_1406DE9F0(&g1_sub_1406DE9F0); (*reinterpret_cast<void(**)(void*)>(*reinterpret_cast<void**>(&g1_sub_1406DE9F0)))(&g1_sub_1406DE9F0); g2_sub_1406DE9F0 = 0; }
 
+struct E_sub_1406DAE10 { u64 pad0; E_sub_1406DAE10* prev; u64 pad2[2]; u64 k; void (*fn)(void*, void*, void*, u32); void* ctx; }; extern void A_sub_1406DAE10(void*); extern void B_sub_1406DAE10(void*); extern void T_sub_1406DAE10(void*); void sub_1406DAE10(u8* p) { E_sub_1406DAE10* rdi = reinterpret_cast<E_sub_1406DAE10*>(p + 0x2f60); for (E_sub_1406DAE10* rbx = rdi->prev; rbx != rdi; rbx = rbx->prev) { if (rbx->fn) rbx->fn(p + 0x2f58, &rbx->k, rbx->ctx, 4); } A_sub_1406DAE10(rdi); B_sub_1406DAE10(p + 0x2f78); A_sub_1406DAE10(rdi); T_sub_1406DAE10(p); }
+
 } // namespace wow

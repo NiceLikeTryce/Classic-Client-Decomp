@@ -29,4 +29,6 @@ u8 sub_1418AFA70(void* a, u16 b) { if (b != 0x4b) return T_sub_1418AFA70(a, b); 
 extern void T1_sub_1418B1C40(void*); extern void T2_sub_1418B1C40(void*);
 void sub_1418B1C40(u8* p) { if (*reinterpret_cast<signed char*>(p + 0x308) < 0) T1_sub_1418B1C40(p); else T2_sub_1418B1C40(p); }
 
+extern void A_sub_1418B1CF0(void*); extern void T_sub_1418B1CF0(void*); void sub_1418B1CF0(u8* p) { *reinterpret_cast<u64*>(p + 0x300) = 0; if (p[0x308] & 0x20) { p[0x308] &= 0xdf; A_sub_1418B1CF0(p + 0x28); } if (p[0x308] & 1) { p[0x308] &= 0xfe; A_sub_1418B1CF0(p + 0x28); } p[0x308] &= 0x7f; *reinterpret_cast<u32*>(p + 0x310) = 0x3f800000; T_sub_1418B1CF0(p); }
+
 } // namespace wow
