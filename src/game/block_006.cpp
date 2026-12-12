@@ -1759,4 +1759,6 @@ void sub_1401AC960() { A_sub_1401AC960(&g_sub_1401AC960); T_sub_1401AC960(&d_sub
 
 extern u64 g1_sub_140196D70; extern u32 g2_sub_140196D70; void sub_140196D70() { g2_sub_140196D70 = (u32)(0x538a05ee6a15963dULL + g1_sub_140196D70 * 2); }
 
+struct S_sub_140192D30 { u64 a, b, c; u32 d, pad; }; extern S_sub_140192D30 arr_sub_140192D30[4]; extern u8 d_sub_140192D30; extern void T_sub_140192D30(void*); void sub_140192D30() { for (u64 i = 0; i < 4; ++i) { arr_sub_140192D30[i].a = 8; arr_sub_140192D30[i].c = 0; arr_sub_140192D30[i].b = 0; arr_sub_140192D30[i].d = 0x3f800000; } T_sub_140192D30(&d_sub_140192D30); }
+
 } // namespace wow
