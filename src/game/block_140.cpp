@@ -60,4 +60,7 @@ void sub_1423352C0(void* a1, void* a2, void* a3, u64 a4) {
     helper_5(a1, a2, 0x8, a3, a4);
 }
 
+extern void A_sub_14233BC60(void*, void*, void*, void*, u32*);
+u32 sub_14233BC60(void* a, void* b, void* c, void* d, u32* e) { A_sub_14233BC60(a, b, c, d, e); return *e; }
+
 } // namespace wow

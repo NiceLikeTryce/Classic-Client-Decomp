@@ -106,4 +106,7 @@ void sub_14250C4B0(u8* p, void* b) { A_sub_14250C4B0(p + 0x30, 6); T_sub_14250C4
 extern void A_sub_14250CE00(void*, u32); extern void T_sub_14250CE00(void*, void*);
 void sub_14250CE00(u8* p, void* b) { A_sub_14250CE00(p + 0x30, 6); T_sub_14250CE00(p + 0x30, b); }
 
+extern void A_sub_14250C330(void*, u32); extern void T_sub_14250C330(void*, u32);
+void sub_14250C330(u8* p, u32 d) { A_sub_14250C330(p + 0x30, 6); T_sub_14250C330(p + 0x30, d); }
+
 } // namespace wow

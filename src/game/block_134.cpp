@@ -34,4 +34,6 @@ void sub_142199C10(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x10); (*rei
 extern void T_sub_1421A89E0(void*);
 void sub_1421A89E0(u8* p) { T_sub_1421A89E0(p + (16)); }
 
+void* sub_1421B2A40(u8* p) { if (*p) return p; void* o = *reinterpret_cast<void**>(p + 0x98); return (*reinterpret_cast<void*(***)(void*)>(o))[0x11](o); }
+
 } // namespace wow

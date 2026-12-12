@@ -93,4 +93,7 @@ i32 sub_1409A9FE0(S_sub_1409A9FE0* s, u32 i) { if (s->f == 0 && i < s->n) { void
 extern void T_sub_140990820(void*, u32);
 void sub_140990820(char** p) { if (p[1] && *p[0] == '@') { T_sub_140990820(p[0] + 1, 0); return; } T_sub_140990820(p[0], 0); }
 
+extern signed char A_sub_1409AA0B0(void*);
+i32 sub_1409AA0B0(u8* p, u32 d) { if (p[4] != 0 || d >= *reinterpret_cast<u32*>(p)) return 0; void* o = *reinterpret_cast<void**>(p + d * 8 + 8); if (!o) return 0; return A_sub_1409AA0B0(o); }
+
 } // namespace wow
