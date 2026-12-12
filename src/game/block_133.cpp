@@ -22,4 +22,7 @@ void sub_142167B60(void* a, void* b, void* c) { void* x = A_sub_142167B60(b, 1);
 extern void A_sub_142174690(void*, void*, void*, void*, u32, u64, u64);
 void sub_142174690(u8* p) { u8* d = *reinterpret_cast<u8**>(p + 0x10); A_sub_142174690(d + 0x50, p, d + 0x10, d + 0x28, 0, *reinterpret_cast<u64*>(d + 0x40), *reinterpret_cast<u64*>(d + 0x48)); }
 
+extern u32 T_sub_142150AF0(const char*, u8);
+u32 sub_142150AF0(const char* s, u8 d) { if (!s || !*s) return 0xc; if (d & 0x10) return 0; return T_sub_142150AF0(s, d); }
+
 } // namespace wow

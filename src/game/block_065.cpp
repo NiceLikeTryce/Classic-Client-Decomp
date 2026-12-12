@@ -1674,4 +1674,7 @@ void sub_141067180() { auto fn = *reinterpret_cast<void(**)(u64, u64*)>(get_ctx_
 
 u8* sub_141040CC0(u8* p, u8 a, u32 b) { *p = a; *reinterpret_cast<u32*>(p + 4) = b; return p; }
 
+extern u8* A_sub_141057530();
+void sub_141057530() { void (*fn)(u64, void*) = *reinterpret_cast<void(**)(u64, void*)>(A_sub_141057530() + 0x42b0); if (fn) { u64 x; fn(0xcca0cae88b139663ULL, &x); } }
+
 } // namespace wow

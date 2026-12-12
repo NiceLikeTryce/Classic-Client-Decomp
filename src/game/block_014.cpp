@@ -71,4 +71,7 @@ void sub_14039D670(void (*f)(void*), void** b) { f(*b); }
 
 void* sub_140387B50(u8* p) { return *reinterpret_cast<void**>(*reinterpret_cast<u8**>(p + 0x18) + 0x1e8); }
 
+extern u8 vt_sub_1403AB180, g_sub_1403AB180; extern void A_sub_1403AB180(void*, void*, i32, u32); extern void T_sub_1403AB180(void*);
+void sub_1403AB180(u8* p) { *reinterpret_cast<void**>(p) = &vt_sub_1403AB180; if (*reinterpret_cast<long long*>(p + 0x18) >= 0) A_sub_1403AB180(*reinterpret_cast<void**>(p + 8), &g_sub_1403AB180, -6, 0); T_sub_1403AB180(p); }
+
 } // namespace wow

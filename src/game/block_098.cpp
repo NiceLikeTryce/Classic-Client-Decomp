@@ -20,4 +20,7 @@ void sub_141674E60(void* a) { A_sub_141674E60(a); B_sub_141674E60(a); }
 extern void A_sub_142431250(void*); extern void B_sub_142431250(void*);
 void sub_142431250(void* a) { A_sub_142431250(a); B_sub_142431250(a); }
 
+extern void T_sub_1418B5130(void*);
+void sub_1418B5130(u8* p) { T_sub_1418B5130(p - 0x1d8); }
+
 } // namespace wow
