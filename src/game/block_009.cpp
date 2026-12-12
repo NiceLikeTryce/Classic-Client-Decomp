@@ -88,4 +88,8 @@ extern void* g_sub_140252710; extern void A_sub_140252710(void*); extern void B_
 
 long long sub_140253C20(volatile long long* p) { return _InterlockedIncrement64(p); }
 
+void* sub_1402754D0(u8* p) { *reinterpret_cast<u64*>(p + 0x94) = 0; return p; }
+
+extern u8 g1_sub_1402754E0, g2_sub_1402754E0; extern void A_sub_1402754E0(void*, void*, i32, u32); void sub_1402754E0(u8* p) { if (*reinterpret_cast<long long*>(p + 0x260) >= 0) A_sub_1402754E0(*reinterpret_cast<void**>(p + 0x250), &g1_sub_1402754E0, -6, 0); *reinterpret_cast<u64*>(p + 0x250) = 0; if (*reinterpret_cast<long long*>(p + 0x198) >= 0) A_sub_1402754E0(*reinterpret_cast<void**>(p + 0x188), &g2_sub_1402754E0, -6, 0); *reinterpret_cast<u64*>(p + 0x188) = 0; }
+
 } // namespace wow
