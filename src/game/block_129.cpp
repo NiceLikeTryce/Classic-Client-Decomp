@@ -16,4 +16,7 @@ void sub_14206A3C0(u8* p) { u8* a = *reinterpret_cast<u8**>(p); u8* r8 = *reinte
 extern void A_sub_14204BA80(void*, void*, u32);
 void sub_14204BA80(u8* p, u8* b) { *reinterpret_cast<u32*>(p + 0x20) = *reinterpret_cast<u32*>(b + 0x18); *reinterpret_cast<u64*>(p + 8) = *reinterpret_cast<u64*>(b); *reinterpret_cast<u32*>(p + 0x24) = *reinterpret_cast<u32*>(b + 0x1c); A_sub_14204BA80(p, b, 0); A_sub_14204BA80(p, b, 1); }
 
+extern void A_sub_1420661D0(void*, void*);
+void sub_1420661D0(void* a, u8* b) { A_sub_1420661D0(a, *reinterpret_cast<void**>(b + 0x30)); *reinterpret_cast<u64*>(b + 0x30) = 0; *reinterpret_cast<u32*>(b + 0x38) = 0; A_sub_1420661D0(a, *reinterpret_cast<void**>(b + 0x20)); *reinterpret_cast<u64*>(b + 0x20) = 0; *reinterpret_cast<u32*>(b + 0x28) = 0; A_sub_1420661D0(a, b); }
+
 } // namespace wow

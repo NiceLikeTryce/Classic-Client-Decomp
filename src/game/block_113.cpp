@@ -74,4 +74,7 @@ u8 sub_141C4D900(void* p) { u8 buf[0x90]; B_sub_141C4D900(A_sub_141C4D900(buf), 
 extern u8 g_sub_141C43A10; extern void A_sub_141C43A10(void*, void*, u32); extern void B_sub_141C43A10(void*, void*, u32, u32);
 void sub_141C43A10(u8* p, u64* b, u32* c) { struct { u64 a; void* b; u32 c; u64 d; } s = {*b, 0, *c, 0}; A_sub_141C43A10(*reinterpret_cast<void**>(p + 8), &s, 1); B_sub_141C43A10(s.b, &g_sub_141C43A10, 0x22, 0); }
 
+extern u32 T_sub_141C771D0(void*);
+u32 sub_141C771D0(void* p) { if (!p) return 0x25; return T_sub_141C771D0(p); }
+
 } // namespace wow

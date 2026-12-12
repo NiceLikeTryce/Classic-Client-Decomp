@@ -220,4 +220,7 @@ void sub_1425CD600() { if (!(g1_sub_1425CD600 & 0x8000000000000000ULL)) T_sub_14
 
 
 
+extern u8 g1_sub_1425CB7E0, g2_sub_1425CB7E0, g3_sub_1425CB7E0, g4_sub_1425CB7E0; extern void A_sub_1425CB7E0(void*);
+void sub_1425CB7E0() { A_sub_1425CB7E0(&g1_sub_1425CB7E0); A_sub_1425CB7E0(&g2_sub_1425CB7E0); A_sub_1425CB7E0(&g3_sub_1425CB7E0); A_sub_1425CB7E0(&g4_sub_1425CB7E0); }
+
 } // namespace wow

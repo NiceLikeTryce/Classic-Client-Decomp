@@ -22,4 +22,6 @@ void sub_1420F91C0(void* a, void* b, void* c) { T_sub_1420F91C0(b, c, a); }
 extern u8 g1_sub_1420F8070, g2_sub_1420F8070;
 void sub_1420F8070(void (*fn)(u32, void*, void*), void* b) { fn(0, &g1_sub_1420F8070, b); fn(1, &g2_sub_1420F8070, b); }
 
+u32 sub_1420F8DF0(u8* p) { if (!p[0x88]) return 6; void* o = *reinterpret_cast<void**>(p + 0x80); return (*reinterpret_cast<u32(***)(void*)>(o))[3](o); }
+
 } // namespace wow

@@ -273,4 +273,7 @@ void sub_141C07A90(u8* p) { A_sub_141C07A90(p); T_sub_141C07A90(p + 0x20); }
 extern void A_sub_141C06620(void*); extern u8 B_sub_141C06620(void*, void*); extern void C_sub_141C06620(void*);
 u32 sub_141C06620(u32* a, void* b) { struct { u8 pad[0x10]; u32 f; u32 pad2; u32 v; } s; A_sub_141C06620(&s); s.f |= 1; s.v = *a; u8 r = B_sub_141C06620(&s, b); C_sub_141C06620(&s); return r; }
 
+extern u8* (*g_sub_141C36FF0)(); extern void A_sub_141C36FF0(void*, u64, u32);
+u8 sub_141C36FF0(void* a, u8* b) { if (!g_sub_141C36FF0) return 0; u8* x = g_sub_141C36FF0(); A_sub_141C36FF0(b, *reinterpret_cast<u64*>(x), *reinterpret_cast<u32*>(x + 8)); (*reinterpret_cast<void(***)(void*)>(b))[7](b); return 1; }
+
 } // namespace wow
