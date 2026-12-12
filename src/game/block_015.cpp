@@ -234,4 +234,7 @@ void sub_1403CBB50(u8* p) { u32 f = *reinterpret_cast<u32*>(p + 0x30); if (f & 3
 extern void A_sub_1403F8780(void*, void*);
 void sub_1403F8780(u8* p, u8* b) { struct { void* b; u64 x; } q = {b, *reinterpret_cast<u64*>(b + 0x458) - 1}; A_sub_1403F8780(p + 0x600, &q); }
 
+extern u8 vt_sub_1403CB920; extern void A_sub_1403CB920(void*);
+u8* sub_1403CB920(u8* p) { *reinterpret_cast<u64*>(p + 0x10) = 0; *reinterpret_cast<void**>(p) = &vt_sub_1403CB920; *reinterpret_cast<u8**>(p + 8) = p + 0x20; *reinterpret_cast<u64*>(p + 0x18) = 0x800000000000000fULL; p[0x20] = 0; A_sub_1403CB920(p); return p; }
+
 } // namespace wow

@@ -175,4 +175,7 @@ void sub_1411C1A40() { void** rbx = g1_sub_1411C1A40; void** rdi = rbx + g2_sub_
 extern void** g1_sub_1411C0D70; extern u32 g2_sub_1411C0D70;
 void sub_1411C0D70() { void** rbx = g1_sub_1411C0D70; void** rdi = rbx + g2_sub_1411C0D70; while (rbx != rdi) { void* o = *rbx; (*reinterpret_cast<void(***)(void*)>(o))[0xf](o); rbx++; } }
 
+extern void A_sub_1411D65D0(void*);
+void sub_1411D65D0(u8* p) { A_sub_1411D65D0(*reinterpret_cast<u8**>(p + 0xb0) + 0x38); (*reinterpret_cast<void(***)(void*)>(p))[4](p); }
+
 } // namespace wow

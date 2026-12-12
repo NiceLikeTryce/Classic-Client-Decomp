@@ -86,4 +86,6 @@ void sub_1418DEFE0(void* a, void* b, u32* c) { T_sub_1418DEFE0(A_sub_1418DEFE0(a
 extern void A_sub_1418DF2E0(u32, u32, u32); extern void B_sub_1418DF2E0(u32, u32); extern void T_sub_1418DF2E0(u32, u32);
 void sub_1418DF2E0(void* a, u32 b, u32 c) { A_sub_1418DF2E0(b, c, 0); B_sub_1418DF2E0(b, c); T_sub_1418DF2E0(b, c); }
 
+void sub_1418E1100(u8* p, u8* b) { void* o = *reinterpret_cast<void**>(*reinterpret_cast<u8**>(p + 8) + 0x18); (*reinterpret_cast<void(***)(void*, u8)>(o))[0x18](o, *b != 0); }
+
 } // namespace wow

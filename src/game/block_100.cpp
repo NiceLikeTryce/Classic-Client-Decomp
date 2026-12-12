@@ -55,4 +55,6 @@ u8 sub_1419389D0(u32* p) { if (!*p) return 0; u32 x; A_sub_1419389D0(&x); return
 extern i32 g1_sub_141917B80, g2_sub_141917B80;
 void sub_141917B80(i32 c) { if (c >= 0 && c < g1_sub_141917B80) { g2_sub_141917B80 = c; return; } g2_sub_141917B80 = -1; }
 
+void sub_141930610(u64** p, i32 b, i32 c) { u64* a = *p; u64 tmp = a[b]; a[b] = a[c]; a[c] = tmp; }
+
 } // namespace wow
