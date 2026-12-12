@@ -29,4 +29,6 @@ void sub_141C970F0(void* a, void* b, u32 c, u32 d) { T_sub_141C970F0(a, c, d); }
 extern void T_sub_141CA0400(void*, long long);
 void sub_141CA0400(void* a, i32 b) { T_sub_141CA0400(a, (long long)b); }
 
+u32 sub_141C90B20(u8* a, void* b) { if (!b) return 0x25; void* o = *reinterpret_cast<void**>(a + 0x90); if (!o) return 0x24; return (*reinterpret_cast<u32 (***)(void*, void*)>(o))[0x27](o, b); }
+
 } // namespace wow

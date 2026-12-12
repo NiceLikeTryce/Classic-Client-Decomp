@@ -49,4 +49,6 @@ void sub_140CDE260(void* a, void* b) { T_sub_140CDE260(0, a, b); }
 extern void T_sub_140CFDBD0(void*, void*, void*);
 void sub_140CFDBD0(void* a, void* b) { T_sub_140CFDBD0(0, a, b); }
 
+bool sub_140CE5140(i32 c) { switch (c) { case 0: case 1: case 2: case 3: case 6: return true; default: return false; } }
+
 } // namespace wow
