@@ -1698,4 +1698,10 @@ void sub_14105BA60(void* p) { *reinterpret_cast<void**>(A_sub_14105BA60() + 0x6a
 extern u8* A_sub_141052450(); extern void B_sub_141052450(void*, void*, void*);
 void sub_141052450(void* a, void* b) { B_sub_141052450(A_sub_141052450() + 0x2888, &a, &b); }
 
+extern void T_sub_141041D00(void*, void*, void*, void*, u8);
+void sub_141041D00(void* a, void* b, void* c, void* d, u8 e) { T_sub_141041D00(a, b, c, d, e); }
+
+extern void T_sub_141637B40(void*, void*, void*, void*, u8);
+void sub_141637B40(void* a, void* b, void* c, void* d, u8 e) { T_sub_141637B40(a, b, c, d, e); }
+
 } // namespace wow

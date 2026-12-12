@@ -93,4 +93,10 @@ i32 sub_1404B0E70(u8* p, u32 b, u32 c, u32 d) { u32 x = b; u32 y = c; u32 z = d;
 extern u32 g_sub_1404B3C40[256];
 void sub_1404B3C40(u8* p, u8* b, u8 c) { void* o = *reinterpret_cast<void**>(p + 0x10); (*reinterpret_cast<void(***)(void*, void*, u32)>(o))[0x35](o, *reinterpret_cast<void**>(b + 8), g_sub_1404B3C40[c]); }
 
+extern void A_sub_1404B13A0(void*); extern void B_sub_1404B13A0(void*, void*);
+void sub_1404B13A0(u8* p, u32 b, u32 c, u32 d) { if (*reinterpret_cast<u64*>(p + 0x40)) A_sub_1404B13A0(p); B_sub_1404B13A0(p + 0x178, p); void* o = *reinterpret_cast<void**>(p + 0x30); (*reinterpret_cast<void(***)(void*, u32, u32, u32)>(o))[0xe](o, b, c, d); }
+
+extern void A_sub_1404B1330(void*); extern void B_sub_1404B1330(void*, void*);
+void sub_1404B1330(u8* p, u32 b, u32 c, u32 d) { if (*reinterpret_cast<u64*>(p + 0x40)) A_sub_1404B1330(p); B_sub_1404B1330(p + 0x178, p); void* o = *reinterpret_cast<void**>(p + 0x30); (*reinterpret_cast<void(***)(void*, u32, u32, u32)>(o))[0xe](o, b, c, d); }
+
 } // namespace wow

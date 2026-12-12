@@ -109,4 +109,7 @@ void sub_140D37D50(void* a, void* b) { T_sub_140D37D50(0, a, b); }
 extern void T_sub_140D15EB0(void*, void*, void*);
 void sub_140D15EB0(void* a, void* b) { T_sub_140D15EB0(0, a, b); }
 
+extern u8 g1_sub_140D17140, g2_sub_140D17140, g3_sub_140D17140; extern void A_sub_140D17140(void*, void*, void*, void*);
+void sub_140D17140(void* p) { A_sub_140D17140(&p, &g1_sub_140D17140, &g2_sub_140D17140, &g3_sub_140D17140); }
+
 } // namespace wow

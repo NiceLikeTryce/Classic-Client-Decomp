@@ -103,4 +103,7 @@ void* sub_1414EF2B0(u32 i) { return tb_sub_1414EF2B0[i]; }
 extern u8 g1_sub_1408ACFD0; extern void* g2_sub_1408ACFD0[256];
 void sub_1408ACFD0(void* a, void* b, void* c) { void* o = g2_sub_1408ACFD0[g1_sub_1408ACFD0]; if (o) (*reinterpret_cast<void(***)(void*, void*, void*, void*)>(o))[2](o, a, b, c); }
 
+struct E_sub_1408847A0 { E_sub_1408847A0* next; void* pad; void* pad2; void* x; }; extern void A_sub_1408847A0(void*); extern void B_sub_1408847A0(); extern void C_sub_1408847A0(); extern void T_sub_1408847A0(void*);
+void sub_1408847A0(u8* p) { E_sub_1408847A0* rdi = reinterpret_cast<E_sub_1408847A0*>(p + 0x1c8); for (E_sub_1408847A0* rbx = rdi->next; rbx != rdi; ) { void* x = rbx->x; rbx = rbx->next; A_sub_1408847A0(x); } while (rdi->next != rdi) { B_sub_1408847A0(); C_sub_1408847A0(); } T_sub_1408847A0(p); }
+
 } // namespace wow

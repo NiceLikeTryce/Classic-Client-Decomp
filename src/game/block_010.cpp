@@ -90,4 +90,7 @@ void sub_1402B8890(void* a, char* b) { if (b && *b) { struct { void* p; u8 f; } 
 extern void* g1_sub_1402BB7D0; extern u8 g2_sub_1402BB7D0; extern void A_sub_1402BB7D0(void*, void*, u32); extern void T_sub_1402BB7D0(u8, u8);
 void sub_1402BB7D0(u32 a, u32 b, u32 c) { A_sub_1402BB7D0(g1_sub_1402BB7D0, &g2_sub_1402BB7D0, b); T_sub_1402BB7D0(b == 0, c != 0); }
 
+extern void* g1_sub_1402BB440; extern u8 g2_sub_1402BB440; extern void* g3_sub_1402BB440[64]; extern void A_sub_1402BB440(void*, void*, u32);
+void sub_1402BB440(u8* p, u8 d) { A_sub_1402BB440(g1_sub_1402BB440, &g2_sub_1402BB440, d); void* o = *reinterpret_cast<void**>(p + 0x778); (*reinterpret_cast<void(***)(void*, void*)>(o))[6](o, d == 0x35 ? 0 : g3_sub_1402BB440[d]); }
+
 } // namespace wow
