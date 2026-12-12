@@ -124,4 +124,10 @@ u8 sub_1404DD1A0(u8* p) { A_sub_1404DD1A0(p); i32 v = *reinterpret_cast<i32*>(p 
 extern const char* tb_sub_1404D0960[]; extern const char fb_sub_1404D0960[];
 const char* sub_1404D0960(u8 c) { return c < 0x11 ? tb_sub_1404D0960[c] : fb_sub_1404D0960; }
 
+extern void T_sub_1404CED50(void*);
+void sub_1404CED50(u8* p) { void* o = *reinterpret_cast<void**>(p + 8); if (o) T_sub_1404CED50(o); }
+
+extern void T_sub_1414DF960(void*);
+void sub_1414DF960(u8* p) { void* o = *reinterpret_cast<void**>(p + 8); if (o) T_sub_1414DF960(o); }
+
 } // namespace wow

@@ -20,4 +20,10 @@ void sub_14235A090(void* p) { A_sub_14235A090(p, 1); if (!B_sub_14235A090(p, 1))
 struct E_sub_142373100 { u32 a; u64 b; };
 void sub_142373100(E_sub_142373100* a, E_sub_142373100* b) { while (a != b) { if (a) { a->a = 0; a->b = 0; } a++; } }
 
+extern i32 g_sub_1423449D0; extern void T1_sub_1423449D0(); extern void T2_sub_1423449D0();
+void sub_1423449D0() { if (g_sub_1423449D0 >= 2) T1_sub_1423449D0(); else T2_sub_1423449D0(); }
+
+extern i32 g_sub_142344A00; extern void T1_sub_142344A00(); extern void T2_sub_142344A00();
+void sub_142344A00() { if (g_sub_142344A00 >= 2) T1_sub_142344A00(); else T2_sub_142344A00(); }
+
 } // namespace wow

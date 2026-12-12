@@ -23,4 +23,6 @@ u8* sub_142271E50(u8* p, u8 d) { if (*reinterpret_cast<long long*>(p + 0x20) >= 
 
 void sub_14225C590(u8* p) { void* o = p + 0x18; (*reinterpret_cast<void(***)(void*)>(o))[2](o); }
 
+void sub_14225C930(u8* p) { void* o = p + 0x18; (*reinterpret_cast<void(***)(void*)>(o))[1](o); }
+
 } // namespace wow

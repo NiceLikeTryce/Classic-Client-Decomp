@@ -39,4 +39,6 @@ void sub_142167F60(void* a, void* b) { void* x = A_sub_142167F60(b, 1); T_sub_14
 
 void sub_14214B920(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x18); (*reinterpret_cast<void(***)(void*)>(o))[6](o); }
 
+u8* sub_142156970(u8* p) { *reinterpret_cast<u64*>(p) = 0; p[8] = 0; return p; }
+
 } // namespace wow

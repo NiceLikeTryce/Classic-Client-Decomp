@@ -18,4 +18,6 @@ u32 sub_141D6F110(u32 c) { u32 a = 0; while (c) { a++; c >>= 1; } return a; }
 extern void T_sub_141D66B80(u32, u32);
 void sub_141D66B80() { T_sub_141D66B80(1, 0x70); }
 
+u32 sub_141D67C70(u64 c) { u32 a = 0; while (c >>= 1) a++; return a; }
+
 } // namespace wow

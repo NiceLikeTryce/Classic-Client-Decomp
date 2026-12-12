@@ -44,4 +44,7 @@ void sub_1402F5C80(u8* a, void* b, void* c) { A_sub_1402F5C80(&a, &g_sub_1402F5C
 
 u32 sub_1402EA160(void* a, void* b, void* c, u64* d, long long e) { *d = 0; if (e < 0) return 0xfffffffe; return 0; }
 
+extern u32 A_sub_1402DB520(u32); extern void* g_sub_1402DB520;
+u32 sub_1402DB520(void* a, void* b, u32 c) { if (A_sub_1402DB520(0)) return 2; return (*reinterpret_cast<u32(***)(void*, void*, u32)>(g_sub_1402DB520))[0xc](a, b, c); }
+
 } // namespace wow

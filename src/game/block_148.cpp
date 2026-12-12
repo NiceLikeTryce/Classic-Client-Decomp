@@ -127,4 +127,7 @@ u64* sub_142525BC0(u64* p, u64 b) { *p = (b + 3) & ~3ULL; return p; }
 
 void sub_142529780(u8* p, void* b, void* c, u32 d) { *reinterpret_cast<u32*>(p + 0x10) = d; *reinterpret_cast<void**>(p) = b; *reinterpret_cast<void**>(p + 8) = c; p[0x14] = 1; }
 
+extern void A_sub_14250CD00(void*, u32); extern void B_sub_14250CD00(void*, const char*, u32); extern void T_sub_14250CD00(void*);
+void sub_14250CD00(u8* p, const char* s) { if (s) { u64 len = 0; while (s[len]) len++; A_sub_14250CD00(p + 0x30, 5); B_sub_14250CD00(p + 0x30, s, (u32)len); return; } A_sub_14250CD00(p + 0x30, 5); T_sub_14250CD00(p + 0x30); }
+
 } // namespace wow
