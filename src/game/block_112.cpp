@@ -282,4 +282,7 @@ void sub_141C028B0(u8* p) { p[0x178] = 0; T_sub_141C028B0(p); }
 extern void A_sub_141C0B840(void*); extern void B_sub_141C0B840(void*); extern void C_sub_141C0B840(void*); extern void D_sub_141C0B840(void*); extern void E_sub_141C0B840(void*, u32); extern void T_sub_141C0B840(void*);
 void sub_141C0B840(u8* p) { A_sub_141C0B840(p + 0x88); B_sub_141C0B840(p + 0x68); C_sub_141C0B840(p + 0x48); void* o = *reinterpret_cast<void**>(p + 0x40); if (o) { D_sub_141C0B840(o); E_sub_141C0B840(o, 0x70); } T_sub_141C0B840(p); }
 
+extern u32 g1_sub_141C07EC0; extern u8* g2_sub_141C07EC0; extern u8* A_sub_141C07EC0(void*, u32, u32, u32, u32);
+u8 sub_141C07EC0(void* p) { u8* a = A_sub_141C07EC0(p, g1_sub_141C07EC0, 2, 0xc, 0); if (a) { u8* rdx = *reinterpret_cast<u8**>(a + 0x20); if (!rdx) rdx = *reinterpret_cast<u8**>(g2_sub_141C07EC0 + 0x20); if (rdx[0x58]) { u8* rax = *reinterpret_cast<u8**>(a + 0x20); if (!rax) rax = *reinterpret_cast<u8**>(g2_sub_141C07EC0 + 0x20); return rax[0x58]; } } return 0; }
+
 } // namespace wow

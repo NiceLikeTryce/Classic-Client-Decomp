@@ -53,4 +53,10 @@ void sub_1421EA490(void* a, void* b, void** c) { A_sub_1421EA490(a, c[1], c[1], 
 extern void T_sub_1421E9C80(void*, u32);
 void sub_1421E9C80(void* a, u32 b) { T_sub_1421E9C80(a, b * 8); }
 
+extern void A_sub_1421C0380(void*); extern void T_sub_1421C0380(void*);
+void sub_1421C0380(u8* p) { A_sub_1421C0380(p + 0x160); *reinterpret_cast<u64*>(p + 0x150) = 0; *reinterpret_cast<u64*>(p + 0x158) = 0; T_sub_1421C0380(p + 0x160); }
+
+extern void A_sub_1421ECD30(void*); extern void B_sub_1421ECD30(void*, u32); extern void C_sub_1421ECD30(void*); extern void D_sub_1421ECD30(void*);
+void sub_1421ECD30(u8* p) { void* o = *reinterpret_cast<void**>(p); if (o) { A_sub_1421ECD30(o); B_sub_1421ECD30(o, 8); } C_sub_1421ECD30(p + 0x30); o = *reinterpret_cast<void**>(p + 0x20); if (o) { D_sub_1421ECD30(o); B_sub_1421ECD30(o, 0x1a0); } }
+
 } // namespace wow

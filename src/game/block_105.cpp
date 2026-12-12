@@ -156,4 +156,12 @@ u32 sub_141A51190(void* p) { if (!p) return 0; return T_sub_141A51190(p); }
 extern void T_sub_141A79E90(void*);
 void sub_141A79E90(u8* p) { if (**reinterpret_cast<u64**>(p + 0x28)) T_sub_141A79E90(p); }
 
+extern void T_sub_141A54C20(void*);
+void sub_141A54C20(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x58); if (o) T_sub_141A54C20(o); }
+
+void sub_141A7A9D0(u32* a, u32* b) { *a = 0x428c0000; *b = 0x43fa0000; }
+
+extern void T_sub_141A4CC00(void*);
+void sub_141A4CC00(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x58); if (o) T_sub_141A4CC00(o); }
+
 } // namespace wow

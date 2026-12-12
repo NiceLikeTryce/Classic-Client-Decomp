@@ -16,4 +16,7 @@ void sub_141FF84E0() { (*reinterpret_cast<u8**>(g_sub_141FF84E0 + 0x1d18))[0xd1]
 
 u64* sub_141FC5EC0(u8* p, u64* b) { u64 r9 = *reinterpret_cast<u64*>(p + 0xb0); u64 rax = *reinterpret_cast<u64*>(p + 0xa8); u64 r8 = *reinterpret_cast<u64*>(p + 0x90); b[1] = rax - r9; b[0] = r8 + r9; u64 r9b = *reinterpret_cast<u64*>(p + 0x80); u64 raxb = *reinterpret_cast<u64*>(p + 0x70); b[3] = raxb - r9b; b[2] = *reinterpret_cast<u64*>(p + 0x68) + r9b; b[4] = 0; b[5] = 0; return b; }
 
+extern void T_sub_141FEB020(void*, i32, u64);
+void sub_141FEB020(u8* a, u8* b, signed char c) { T_sub_141FEB020(a, c, (u64)(b - a)); }
+
 } // namespace wow

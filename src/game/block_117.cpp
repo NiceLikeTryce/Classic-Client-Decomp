@@ -20,4 +20,10 @@ void sub_141D66B80() { T_sub_141D66B80(1, 0x70); }
 
 u32 sub_141D67C70(u64 c) { u32 a = 0; while (c >>= 1) a++; return a; }
 
+extern i32 T_sub_141D58C20(void*);
+i32 sub_141D58C20(void* p) { if (!p) return -1; return T_sub_141D58C20(p); }
+
+extern i32 T_sub_140A149A0(void*);
+i32 sub_140A149A0(void* p) { if (!p) return -1; return T_sub_140A149A0(p); }
+
 } // namespace wow
