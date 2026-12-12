@@ -28,4 +28,7 @@ void sub_14225AB80(void* a, u64 b) { T_sub_14225AB80(a, b, 0); }
 
 void sub_1405E7030(u8* p, i32 i) { *reinterpret_cast<u32*>(p + (long long)i * 4 + 0xdb0) = 0; }
 
+extern void A_sub_1405EC760(void*); extern void B_sub_1405EC760(void*); extern void T_sub_1405EC760(void*, u32);
+void sub_1405EC760(u8* p) { u8 a = p[0x20]; if (a & 0x20) { p[0x20] = (a & 0xdf) | 2; A_sub_1405EC760(p); B_sub_1405EC760(p); T_sub_1405EC760(p, 0x3b); } }
+
 } // namespace wow

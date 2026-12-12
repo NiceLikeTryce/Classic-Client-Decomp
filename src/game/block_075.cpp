@@ -34,4 +34,7 @@ u32 sub_1412D35F0(void* p) { u8* a = A_sub_1412D35F0(p, 8, &g_sub_1412D35F0, 0x7
 
 void sub_1412D3A30(u8* a, signed char* b) { *reinterpret_cast<i32*>(a + 0xe870) = b ? (i32)b[0xcc] : 0; }
 
+extern u32 g_sub_1412CA350[256]; extern void T_sub_1412CA350(void*, u32, u32, u32);
+void sub_1412CA350(u8* p, void* b, u32 c) { u8 x; if ((g_sub_1412CA350[p[0x20]] >> 5) & 1) x = (*reinterpret_cast<u8**>(p + 0xe9a0))[0x46]; else x = (*reinterpret_cast<u8**>(p + 0x188))[0xb7]; T_sub_1412CA350(b, c, (x == 1) ? 3 : 2, 0); }
+
 } // namespace wow

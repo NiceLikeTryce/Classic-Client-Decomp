@@ -58,4 +58,7 @@ void sub_141F191C0(u8* p) { u64 z = 0; *reinterpret_cast<u64*>(p + 0x10) = z; p[
 extern void* A_sub_141F28CD0();
 void sub_141F28CD0(u32 a, void* b, void* c) { void* o = A_sub_141F28CD0(); (*reinterpret_cast<void(***)(void*, u32, u32, u32, void*, void*)>(o))[3](o, 0x65446991, 3, a, b, c); }
 
+extern u8 vt_sub_141F13DB0; extern void* g_sub_141F13DB0; extern void A_sub_141F13DB0(void*); extern void B_sub_141F13DB0(void*); extern void T_sub_141F13DB0(void*);
+void sub_141F13DB0(u8* p) { *reinterpret_cast<void**>(p) = &vt_sub_141F13DB0; if (p != g_sub_141F13DB0) { void* o = *reinterpret_cast<void**>(p + 0x18); if (o) (*reinterpret_cast<void(***)(void*, u32)>(o))[0](o, 1); } A_sub_141F13DB0(*reinterpret_cast<void**>(p + 0x20)); B_sub_141F13DB0(p + 8); T_sub_141F13DB0(p); }
+
 } // namespace wow
