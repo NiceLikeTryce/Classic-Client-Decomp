@@ -65,4 +65,7 @@ u32 sub_140A13C50(void* a, u32 b, u8* c) { if (!a || b < 0xb) return 0; A_sub_14
 extern void A_sub_140A33A80(u32);
 u32 sub_140A33A80(u8* p) { if (!*reinterpret_cast<void**>(p + 8)) A_sub_140A33A80(0xf720007f); return 0; }
 
+extern u8 A_sub_140A0A490(void*);
+u32 sub_140A0A490(void* p) { if (!A_sub_140A0A490(p)) return 0; return 1; }
+
 } // namespace wow

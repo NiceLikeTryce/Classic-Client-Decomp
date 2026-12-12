@@ -30,4 +30,6 @@ u8 sub_141355CE0(u8* p) { u8* r10 = *reinterpret_cast<u8**>(*reinterpret_cast<u8
 
 u32 sub_141358FC0(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x470); if (o) return (*reinterpret_cast<u32(***)(void*)>(o))[0x30](o); return 5; }
 
+u32 sub_141359AA0(u8* p, u32 d) { u32* o = *reinterpret_cast<u32**>(p + 0x478); if (o && d < 0x23) return o[d + 8]; return 0; }
+
 } // namespace wow

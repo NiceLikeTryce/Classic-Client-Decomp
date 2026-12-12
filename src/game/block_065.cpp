@@ -1677,4 +1677,10 @@ u8* sub_141040CC0(u8* p, u8 a, u32 b) { *p = a; *reinterpret_cast<u32*>(p + 4) =
 extern u8* A_sub_141057530();
 void sub_141057530() { void (*fn)(u64, void*) = *reinterpret_cast<void(**)(u64, void*)>(A_sub_141057530() + 0x42b0); if (fn) { u64 x; fn(0xcca0cae88b139663ULL, &x); } }
 
+extern u8* A_sub_141056580();
+void sub_141056580() { void (*fn)(u64, void*) = *reinterpret_cast<void(**)(u64, void*)>(A_sub_141056580() + 0xc40); if (fn) { u64 x; fn(0xcccb613deeee0f4cULL, &x); } }
+
+extern u8* A_sub_141062380(); extern void* B_sub_141062380(void*, u32);
+void sub_141062380(u32 a) { void (*fn)(u64, void*) = *reinterpret_cast<void(**)(u64, void*)>(A_sub_141062380() + 0xac38); if (fn) { u64 x; fn(0x5dcb25ea29aec4f3ULL, B_sub_141062380(&x, a)); } }
+
 } // namespace wow

@@ -79,4 +79,7 @@ void sub_1425117A0() { A_sub_1425117A0(); B_sub_1425117A0(); C_sub_1425117A0(); 
 extern void* A_sub_140210560(void*, void*, void*, u32, u64, u32);
 bool sub_140210560(void* a, void* b, void** c, void* d, u32 e) { void* r = A_sub_140210560(a, b, &c, 0, 0, e); *c = r; return r != 0; }
 
+extern void T_sub_14020A620(u32, u32, u32, void*, u32, u32);
+void sub_14020A620(u32 a, u32 b, u32 c, u32 d, void* e, u32 f, u32 g) { T_sub_14020A620(c, d, b, e, g, f); }
+
 } // namespace wow

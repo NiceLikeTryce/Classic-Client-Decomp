@@ -42,4 +42,6 @@ void sub_1402F5BE0(void* a, void* b) { B_sub_1402F5BE0(A_sub_1402F5BE0(1), &g_su
 extern u8 g_sub_1402F5C80; extern void A_sub_1402F5C80(void*, void*, void*, void*);
 void sub_1402F5C80(u8* a, void* b, void* c) { A_sub_1402F5C80(&a, &g_sub_1402F5C80, b, c); *a = 0; }
 
+u32 sub_1402EA160(void* a, void* b, void* c, u64* d, long long e) { *d = 0; if (e < 0) return 0xfffffffe; return 0; }
+
 } // namespace wow

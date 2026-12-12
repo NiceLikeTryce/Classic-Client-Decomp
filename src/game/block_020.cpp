@@ -12,4 +12,7 @@ void* sub_14050DFC8() { return g_sub_14050DFC8; }
 
 bool sub_140538B40(u8** p) { return (*reinterpret_cast<u32*>(*p + 0x14) & 0x4c0) != 0; }
 
+extern void A_sub_14051FA00(void*, void*);
+void sub_14051FA00(void* a, void* b) { struct { void* p; u8 f; } q = {b, 0}; A_sub_14051FA00(a, &q); }
+
 } // namespace wow

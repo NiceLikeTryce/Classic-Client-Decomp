@@ -33,4 +33,10 @@ bool sub_14119DF50(u8* p) { return *reinterpret_cast<void**>(p + 0xd8) && !A_sub
 extern void A_sub_14118D280(void*); extern void B_sub_14118D280(void*); extern void T_sub_14118D280(void*);
 void sub_14118D280(u8* p) { A_sub_14118D280(p + 0x3c0); B_sub_14118D280(p + 0x3d0); B_sub_14118D280(p + 0x3c8); T_sub_14118D280(p + 0x3f0); }
 
+extern u8 g_sub_14118E420; extern void A_sub_14118E420(void*, void*, void*, void*, void*, u32); extern void T_sub_14118E420(void*, void*);
+void sub_14118E420(u8* p, void* b, void* c) { A_sub_14118E420(p + 0x10, b, c, *reinterpret_cast<void**>(p + 0x38), &g_sub_14118E420, 0xc5); T_sub_14118E420(p, b); }
+
+extern void A_sub_1411BD140(void*); extern void B_sub_1411BD140(void*);
+void sub_1411BD140(u32 a, u32 b) { struct { u8 pad[0x20]; u32* p; } s; A_sub_1411BD140(&s); s.p[0] = a; s.p[1] = b; B_sub_1411BD140(&s); }
+
 } // namespace wow
