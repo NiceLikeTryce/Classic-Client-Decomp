@@ -83,4 +83,14 @@ extern void A_sub_1406D3FC0(); extern u8 g_sub_1406D3FC0; extern void B_sub_1406
 
 u8 sub_1406D78B0(signed char c) { return c == 0 || c == 1 || c == 2 || c == 3; }
 
+extern void** g_sub_1406EBCA0; extern u64 n_sub_1406EBCA0; void sub_1406EBCA0() { void** b = g_sub_1406EBCA0; void** e = b + n_sub_1406EBCA0; for (; b != e; ++b) { u8* c = reinterpret_cast<u8*>(*b); (*reinterpret_cast<void(***)(void*)>(c))[4](c); } }
+
+extern void** g_sub_1406EBCE0; extern u64 n_sub_1406EBCE0; void sub_1406EBCE0() { void** b = g_sub_1406EBCE0; void** e = b + n_sub_1406EBCE0; for (; b != e; ++b) { u8* c = reinterpret_cast<u8*>(*b); (*reinterpret_cast<void(***)(void*)>(c))[5](c); } }
+
+struct L_sub_1406F06C0 { u64 pad; L_sub_1406F06C0* next; u8 pad2[0x10]; u8 data[0x18]; void (*fn)(void*, void*, void*, u32); void* ctx; }; extern void T_sub_1406F06C0(void*); void sub_1406F06C0(u64, void* d, u8* e, u8 f) { L_sub_1406F06C0* rdi = reinterpret_cast<L_sub_1406F06C0*>(e + 0x180); u32 flag = (u32)(f ^ 1); for (L_sub_1406F06C0* rbx = rdi->next; rbx != rdi; rbx = rbx->next) { rbx->fn(d, rbx->data, rbx->ctx, flag); } T_sub_1406F06C0(rdi); }
+
+struct L_sub_1406F4140 { u64 pad; L_sub_1406F4140* next; u8 pad2[0x10]; u8 data[0x18]; void (*fn)(void*, void*, void*, u32); void* ctx; }; extern void T_sub_1406F4140(void*); void sub_1406F4140(u64, void* d, u8* e, u8 f) { L_sub_1406F4140* rdi = reinterpret_cast<L_sub_1406F4140*>(e + 0x2f60); u32 flag = (u32)(f ^ 1); for (L_sub_1406F4140* rbx = rdi->next; rbx != rdi; rbx = rbx->next) { rbx->fn(d, rbx->data, rbx->ctx, flag); } T_sub_1406F4140(rdi); }
+
+struct L_sub_1406F62A0 { u64 pad; L_sub_1406F62A0* next; u8 pad2[0x10]; u8 data[0x18]; void (*fn)(void*, void*, void*, u32); void* ctx; }; extern void T_sub_1406F62A0(void*); void sub_1406F62A0(u64, void* d, u8* e, u8 f) { L_sub_1406F62A0* rdi = reinterpret_cast<L_sub_1406F62A0*>(e + 0x1358); u32 flag = (u32)(f ^ 1); for (L_sub_1406F62A0* rbx = rdi->next; rbx != rdi; rbx = rbx->next) { rbx->fn(d, rbx->data, rbx->ctx, flag); } T_sub_1406F62A0(rdi); }
+
 } // namespace wow
