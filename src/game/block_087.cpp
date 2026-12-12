@@ -11,4 +11,7 @@ void sub_1415D7410(u8* p) { u32 v = **reinterpret_cast<u32**>(p + 0x20); g_sub_1
 extern void T_sub_1415D7440(u32);
 void sub_1415D7440(u8* p) { if (p[0x20] || p[0x21]) T_sub_1415D7440(1); }
 
+extern u8 g_sub_1415F0A90; extern void T_sub_1415F0A90();
+void sub_1415F0A90(u8 c, u8 d) { u32 v = g_sub_1415F0A90; if (d) v |= (1u << c); else v &= ~(1u << c); g_sub_1415F0A90 = (u8)v; T_sub_1415F0A90(); }
+
 } // namespace wow

@@ -56,4 +56,6 @@ void* sub_141FA1850(u8* a, void* b) { void* o = *reinterpret_cast<void**>(a + 0x
 extern u8 vt_sub_141F8C380; extern void A_sub_141F8C380(void*); extern void B_sub_141F8C380(void*, void*);
 void sub_141F8C380(u8* p) { *reinterpret_cast<void**>(p) = &vt_sub_141F8C380; A_sub_141F8C380(p + 0x38); B_sub_141F8C380(p + 0x10, *reinterpret_cast<void**>(p + 0x10)); }
 
+u64 sub_141F8EB00(u8* p, void* a, void* b, u32 c) { void* o = *reinterpret_cast<void**>(p + 0x280); void* x = (*reinterpret_cast<void*(***)(void*)>(o))[0x22](o); return (*reinterpret_cast<u64(***)(void*, void*, void*, u32)>(x))[7](x, a, b, c); }
+
 } // namespace wow

@@ -90,4 +90,7 @@ void sub_1425366E0() { T_sub_1425366E0(); }
 extern void T_sub_1425361E0(void*);
 void sub_1425361E0(u8* p) { T_sub_1425361E0(p + (80)); }
 
+extern void T_sub_142537F50(void*, u32);
+void sub_142537F50(void* a, i32 d) { switch (d) { case 1: T_sub_142537F50(a, 0); return; case 7: T_sub_142537F50(a, 4); return; case 13: T_sub_142537F50(a, 2); return; case 15: T_sub_142537F50(a, 3); return; default: T_sub_142537F50(a, 1); return; } }
+
 } // namespace wow

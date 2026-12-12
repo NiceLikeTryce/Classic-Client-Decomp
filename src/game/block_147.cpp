@@ -387,4 +387,7 @@ void* sub_1424D5C60(u8* self) {
     return self;
 }
 
+extern u8 A_sub_1424D4130(void*); extern void B_sub_1424D4130(void*, u8);
+u8 sub_1424D4130(u8* a, void* b) { u8 r = A_sub_1424D4130(a + 0x20) != 0; B_sub_1424D4130(b, a[0x38]); B_sub_1424D4130(b, a[0x39]); return r; }
+
 } // namespace wow

@@ -181,4 +181,7 @@ extern void* g_p32_151f32; extern u8 g_n32_151f32[]; extern void fm32_151f32(voi
 void sub_1425C5190() { if (g_p32_151f32) fm32_151f32(g_p32_151f32, g_n32_151f32, -2, 0); }
 void sub_1425C79A0() { if (g_p32_151f32) fm32_151f32(g_p32_151f32, g_n32_151f32, -2, 0); }
 
+extern long long g1_sub_1425CD4A0; extern void* g2_sub_1425CD4A0; extern u8 g3_sub_1425CD4A0; extern void T_sub_1425CD4A0(void*, void*, i32, u32);
+void sub_1425CD4A0() { if (g1_sub_1425CD4A0 >= 0) T_sub_1425CD4A0(g2_sub_1425CD4A0, &g3_sub_1425CD4A0, -6, 0); }
+
 } // namespace wow
