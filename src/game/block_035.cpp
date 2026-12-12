@@ -53,4 +53,7 @@ bool sub_1408EA390(u8* a, void* b, u32* c, u64* d) { u8* r = A_sub_1408EA390(a +
 extern u8 g_sub_1408D4E70; extern void T_sub_1408D4E70(void*, u32, u32, void*);
 void sub_1408D4E70(u32* p) { void* x; T_sub_1408D4E70(&g_sub_1408D4E70, *p, 0, &x); }
 
+extern void A_sub_1408CCFA0(void*, void*, i32, u32); extern void* T_sub_1408CCFA0(void*, void*);
+void* sub_1408CCFA0(u64* p, u64* b) { if (b == p) return p; if (*p & 1) { void* o = reinterpret_cast<void*>(*p & ~1ULL); if (o) (*reinterpret_cast<void(***)(void*, u32)>(o))[0](o, 0); if (*p & 1) A_sub_1408CCFA0(reinterpret_cast<void*>(*p & ~1ULL), 0, -6, 0); } *p = 1; return T_sub_1408CCFA0(p, b); }
+
 } // namespace wow

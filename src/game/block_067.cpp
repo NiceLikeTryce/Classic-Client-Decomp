@@ -23,4 +23,7 @@ void sub_1410DB2F0(u32 c) { void* p = (c < 0xf) ? g1_sub_1410DB2F0[c] : &g2_sub_
 extern void T1_sub_1410E9730(void*); extern void T2_sub_1410E9730(void*);
 void sub_1410E9730(u8* p) { if (p[0x250] & 4) T1_sub_1410E9730(p); else T2_sub_1410E9730(p); }
 
+extern void* A_sub_1410C34A0(void*); extern u8 B_sub_1410C34A0(void*); extern u32 C_sub_1410C34A0(void*, u64);
+u8 sub_1410C34A0(void* a, u32 b, u32* c) { void* rsi = A_sub_1410C34A0(a); if (rsi && B_sub_1410C34A0(rsi) == b && c) { for (u32 i = 0; i < 4; i++) { if (C_sub_1410C34A0(rsi, i) & c[i]) return 1; } } return 0; }
+
 } // namespace wow

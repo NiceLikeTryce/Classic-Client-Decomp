@@ -70,4 +70,7 @@ void sub_140FFEBC0() { T_sub_140FFEBC0(); }
 extern void T_sub_140FEF520(void*, void*, void*);
 void sub_140FEF520(void* a, void* b) { T_sub_140FEF520(0, a, b); }
 
+extern u8 g1_sub_140FF22D0, g2_sub_140FF22D0; extern void A_sub_140FF22D0(void*, void*, void*, void*); extern void F1_sub_140FF22D0(u32), F2_sub_140FF22D0(u32), F3_sub_140FF22D0(u32), F4_sub_140FF22D0(u32), F5_sub_140FF22D0(u32), F6_sub_140FF22D0(u32), F7_sub_140FF22D0(u32);
+void sub_140FF22D0(void* p) { A_sub_140FF22D0(&p, &g1_sub_140FF22D0, &g2_sub_140FF22D0, (void*)&sub_140FF22D0); F1_sub_140FF22D0(0); F2_sub_140FF22D0(0); F3_sub_140FF22D0(0); F4_sub_140FF22D0(0); F5_sub_140FF22D0(0); F6_sub_140FF22D0(0); F7_sub_140FF22D0(0); }
+
 } // namespace wow

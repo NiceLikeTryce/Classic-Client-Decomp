@@ -47,4 +47,9 @@ u32 sub_1402EA160(void* a, void* b, void* c, u64* d, long long e) { *d = 0; if (
 extern u32 A_sub_1402DB520(u32); extern void* g_sub_1402DB520;
 u32 sub_1402DB520(void* a, void* b, u32 c) { if (A_sub_1402DB520(0)) return 2; return (*reinterpret_cast<u32(***)(void*, void*, u32)>(g_sub_1402DB520))[0xc](a, b, c); }
 
+u8* sub_1402C3AB0(u8* p, u64* b, u64* c) { u8* r9 = p + 0xe118; u8* r10 = r9 + 0xe10; while (r9 != r10) { if (b[0] == *reinterpret_cast<u64*>(r9 + 8) && b[1] == *reinterpret_cast<u64*>(r9 + 0x10)) return r9; if (c[0] || c[1]) { if (c[0] == *reinterpret_cast<u64*>(r9 + 0x18) && c[1] == *reinterpret_cast<u64*>(r9 + 0x20)) return r9; } r9 += 0x48; } return 0; }
+
+extern i32 A_sub_1402F5C20(void*, void*);
+i32 sub_1402F5C20(u8* p, u64 b) { struct { u8* p; u64 c; u64 m; } s = {p, 0, b}; i32 r = A_sub_1402F5C20(&s, (void*)&sub_1402F5C20); if (r != -1 && s.m) { if (s.m == s.c) *(s.p - 1) = 0; else *s.p = 0; } return r; }
+
 } // namespace wow

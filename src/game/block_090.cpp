@@ -56,4 +56,7 @@ void sub_1416B58F0() { u8* p = A_sub_1416B58F0(&g_sub_1416B58F0); if (p) { struc
 extern u32 A_sub_141699CE0(void*, u32);
 void sub_141699CE0(u8* p, void* b, u32 c) { u32 r = A_sub_141699CE0(b, c); p[0x96] = (p[0x96] & 0x7f) | (r ? 0x80 : 0); }
 
+struct E_sub_141686580 { u64 a; E_sub_141686580* l; E_sub_141686580* r; u64 b; i32 k; };
+u8 sub_141686580(u8* p, i32 d) { E_sub_141686580* r9 = reinterpret_cast<E_sub_141686580*>(p + 0x190); E_sub_141686580* r8 = r9; E_sub_141686580* rax = r9->a ? reinterpret_cast<E_sub_141686580*>(r9->a) : 0; while (rax) { if (rax->k >= d) { r8 = rax; rax = rax->l; } else rax = rax->r; } if (r8 == r9 || d < r8->k) return 0; E_sub_141686580* r8b = reinterpret_cast<E_sub_141686580*>(p + 0x1e0); E_sub_141686580* rcx = r8b; rax = r8b->a ? reinterpret_cast<E_sub_141686580*>(r8b->a) : 0; while (rax) { if (rax->k >= d) { rcx = rax; rax = rax->l; } else rax = rax->r; } if (rcx != r8b && d >= rcx->k) return 0; return 1; }
+
 } // namespace wow

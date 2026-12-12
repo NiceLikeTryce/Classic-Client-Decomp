@@ -64,4 +64,6 @@ void sub_1414F9E40(u64* p, void* b) { (*reinterpret_cast<void(***)(void*, u32, u
 extern void A_sub_1414EFA80(u32, void*); extern void B_sub_1414EFA80(u32, void*); extern void T_sub_1414EFA80(u32);
 void sub_1414EFA80() { A_sub_1414EFA80(0, (void*)&sub_1414EFA80); B_sub_1414EFA80(0, (void*)&sub_1414EFA80); T_sub_1414EFA80(0); }
 
+void sub_1414FCA30(void* p, u8 d) { (*reinterpret_cast<void(***)(void*, u8, u32, u32)>(p))[0xe](p, d, 0, 0); (*reinterpret_cast<void(***)(void*, u8, u32, u32)>(p))[0xe](p, d, 1, 0); (*reinterpret_cast<void(***)(void*, u8, u32, u32)>(p))[0xe](p, d, 4, 0); (*reinterpret_cast<void(***)(void*, u8, u32, u32)>(p))[0xe](p, d, 2, 0); (*reinterpret_cast<void(***)(void*, u8, u32, u32)>(p))[0xe](p, d, 3, 0); }
+
 } // namespace wow
