@@ -60,4 +60,6 @@ u64 sub_141F8EB00(u8* p, void* a, void* b, u32 c) { void* o = *reinterpret_cast<
 
 void sub_141FB3C50(u8* p) { u64* o = reinterpret_cast<u64*>(p + 0x3f0); if (*o & 1) { void* q = reinterpret_cast<void*>(*o & ~1ULL); (*reinterpret_cast<void(***)(void*)>(q))[1](q); } }
 
+void sub_141F8D810(u8* p) { u8* a = *reinterpret_cast<u8**>(p + 8); u32 d = *reinterpret_cast<u32*>(a + 0x278); if (d == 0) { a[0x27c] = 0; void* o = *reinterpret_cast<void**>(a + 0x1f8); (*reinterpret_cast<void(***)(void*)>(o))[2](o); } else if (d == 1) { a[0x27d] = 0; void* o = *reinterpret_cast<void**>(a + 0x1f8); (*reinterpret_cast<void(***)(void*)>(o))[2](o); } }
+
 } // namespace wow

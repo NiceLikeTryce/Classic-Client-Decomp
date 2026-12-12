@@ -32,4 +32,7 @@ void sub_142113190(void* a, void* b, void* c) { T_sub_142113190(b, c, a); }
 extern void T_sub_142113250(void*, void*, void*);
 void sub_142113250(void* a, void* b, void* c) { T_sub_142113250(b, c, a); }
 
+extern void T_sub_1421131B0(void*, void*, void*);
+void sub_1421131B0(void* a, void* b, void* c) { T_sub_1421131B0(b, c, a); }
+
 } // namespace wow

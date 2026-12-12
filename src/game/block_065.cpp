@@ -1683,4 +1683,7 @@ void sub_141056580() { void (*fn)(u64, void*) = *reinterpret_cast<void(**)(u64, 
 extern u8* A_sub_141062380(); extern void* B_sub_141062380(void*, u32);
 void sub_141062380(u32 a) { void (*fn)(u64, void*) = *reinterpret_cast<void(**)(u64, void*)>(A_sub_141062380() + 0xac38); if (fn) { u64 x; fn(0x5dcb25ea29aec4f3ULL, B_sub_141062380(&x, a)); } }
 
+extern u8* A_sub_14105F6B0();
+void sub_14105F6B0(void* p) { *reinterpret_cast<void**>(A_sub_14105F6B0() + 0x9148) = p; }
+
 } // namespace wow

@@ -19,4 +19,7 @@ void sub_1420F9860() { T_sub_1420F9860(); }
 extern void T_sub_1420F91C0(void*, void*, void*);
 void sub_1420F91C0(void* a, void* b, void* c) { T_sub_1420F91C0(b, c, a); }
 
+extern u8 g1_sub_1420F8070, g2_sub_1420F8070;
+void sub_1420F8070(void (*fn)(u32, void*, void*), void* b) { fn(0, &g1_sub_1420F8070, b); fn(1, &g2_sub_1420F8070, b); }
+
 } // namespace wow

@@ -33,4 +33,7 @@ u8* sub_1421FDD20(u8* p, void** b) { struct { u8* a; void* b; } q = {p, *b}; u8*
 struct E_sub_1421C3540 { u64 a, b, c; }; extern void T_sub_1421C3540(E_sub_1421C3540*);
 void sub_1421C3540(E_sub_1421C3540** p) { T_sub_1421C3540(&p[0][reinterpret_cast<u64>(p[2])]); }
 
+extern void A_sub_1421FC490(void*, u32, void*);
+void* sub_1421FC490(void* a, u8* b) { *reinterpret_cast<u64*>(b + 8) = 0; *reinterpret_cast<u8**>(b) = b + 0x18; *reinterpret_cast<u64*>(b + 0x10) = 0x800000000000000fULL; b[0x18] = 0; A_sub_1421FC490(a, 0, b); return b; }
+
 } // namespace wow

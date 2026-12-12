@@ -92,4 +92,6 @@ void sub_141AF39C0(void* a, void* b) { g1_sub_141AF39C0 = a; g2_sub_141AF39C0 = 
 extern void* g1_sub_141A52400; extern void* g2_sub_141A52400;
 void sub_141A52400(void* a, void* b) { g1_sub_141A52400 = a; g2_sub_141A52400 = b; }
 
+void sub_141AC0940(u8* p, i32 d) { p[8] = (d != 0); }
+
 } // namespace wow

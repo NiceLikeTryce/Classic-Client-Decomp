@@ -34,4 +34,7 @@ void sub_141A2F010(u8 c) { if (g_sub_141A2F010 != c) { g_sub_141A2F010 = c; A_su
 
 void sub_141A182C0(u8* p, u8* b) { *reinterpret_cast<u32*>(p + 0x238) |= 0x10u; for (int k = 0; k < 3; k++) { u8 a = b[0x148 + k]; if (a) (*reinterpret_cast<u32*>(p + 0x1b4 + a * 4))++; } }
 
+extern void A_sub_141A3E140(void*, u32*);
+void* sub_141A3E140(void* a, u32* b) { u32 x; A_sub_141A3E140(a, &x); *b = x; return a; }
+
 } // namespace wow
