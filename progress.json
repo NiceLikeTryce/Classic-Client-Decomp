@@ -2,13 +2,13 @@
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
   "total_functions": 221397,
-  "matched_functions": 6954,
+  "matched_functions": 6980,
   "wip_functions": 0,
   "total_bytes": 36034494,
-  "matched_bytes": 224299,
+  "matched_bytes": 225573,
   "wip_bytes": 0,
-  "matched_percent_bytes": 0.6225,
-  "matched_percent_functions": 3.141,
+  "matched_percent_bytes": 0.626,
+  "matched_percent_functions": 3.1527,
   "units": {
     "src/game/block_000.cpp": {
       "total_f": 102,
@@ -109,22 +109,22 @@
       "wip_f": 0
     },
     "src/game/block_015.cpp": {
-      "total_f": 1760,
-      "total_b": 236438,
-      "matched_f": 87,
-      "matched_b": 1586,
+      "total_f": 1759,
+      "total_b": 236339,
+      "matched_f": 97,
+      "matched_b": 1830,
       "wip_f": 0
     },
     "src/game/block_016.cpp": {
-      "total_f": 1839,
-      "total_b": 244425,
-      "matched_f": 149,
-      "matched_b": 2336,
+      "total_f": 1846,
+      "total_b": 245118,
+      "matched_f": 165,
+      "matched_b": 3366,
       "wip_f": 0
     },
     "src/game/block_017.cpp": {
-      "total_f": 2014,
-      "total_b": 246796,
+      "total_f": 2011,
+      "total_b": 246499,
       "matched_f": 45,
       "matched_b": 1193,
       "wip_f": 0
@@ -697,8 +697,8 @@
       "wip_f": 0
     },
     "src/game/block_099.cpp": {
-      "total_f": 1793,
-      "total_b": 245199,
+      "total_f": 1792,
+      "total_b": 245100,
       "matched_f": 22,
       "matched_b": 675,
       "wip_f": 0
@@ -879,8 +879,8 @@
       "wip_f": 0
     },
     "src/game/block_125.cpp": {
-      "total_f": 1905,
-      "total_b": 234109,
+      "total_f": 1904,
+      "total_b": 234010,
       "matched_f": 27,
       "matched_b": 861,
       "wip_f": 0
@@ -1047,8 +1047,8 @@
       "wip_f": 0
     },
     "src/game/block_149.cpp": {
-      "total_f": 1714,
-      "total_b": 249532,
+      "total_f": 1713,
+      "total_b": 249433,
       "matched_f": 24,
       "matched_b": 536,
       "wip_f": 0
