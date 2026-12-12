@@ -118,4 +118,7 @@ const char* sub_1404D08C0(u8 c) { return c < 0xa ? tb_sub_1404D08C0[c] : fb_sub_
 extern const char* tb_sub_1404D07E0[]; extern const char fb_sub_1404D07E0[];
 const char* sub_1404D07E0(u8 c) { return c < 0xa ? tb_sub_1404D07E0[c] : fb_sub_1404D07E0; }
 
+extern void A_sub_1404DD1A0(void*); extern void B_sub_1404DD1A0(void*);
+u8 sub_1404DD1A0(u8* p) { A_sub_1404DD1A0(p); i32 v = *reinterpret_cast<i32*>(p + 0x18); u32 c = v & 0x7fffffff; u8 ok; if (v >= 0 && c != 0x7fffffff) { *reinterpret_cast<u32*>(p + 0x18) = c + 1; ok = 1; } else ok = 0; B_sub_1404DD1A0(p); return ok; }
+
 } // namespace wow

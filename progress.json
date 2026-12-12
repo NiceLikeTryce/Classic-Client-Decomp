@@ -2,13 +2,13 @@
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
   "total_functions": 221397,
-  "matched_functions": 6391,
+  "matched_functions": 6398,
   "wip_functions": 0,
   "total_bytes": 36034494,
-  "matched_bytes": 200656,
+  "matched_bytes": 201039,
   "wip_bytes": 0,
-  "matched_percent_bytes": 0.5568,
-  "matched_percent_functions": 2.8867,
+  "matched_percent_bytes": 0.5579,
+  "matched_percent_functions": 2.8898,
   "units": {
     "src/game/block_000.cpp": {
       "total_f": 102,
@@ -118,15 +118,15 @@
     "src/game/block_016.cpp": {
       "total_f": 1839,
       "total_b": 244425,
-      "matched_f": 148,
-      "matched_b": 2258,
+      "matched_f": 149,
+      "matched_b": 2336,
       "wip_f": 0
     },
     "src/game/block_017.cpp": {
       "total_f": 2014,
       "total_b": 246796,
-      "matched_f": 38,
-      "matched_b": 755,
+      "matched_f": 40,
+      "matched_b": 862,
       "wip_f": 0
     },
     "src/game/block_018.cpp": {
@@ -139,8 +139,8 @@
     "src/game/block_019.cpp": {
       "total_f": 1600,
       "total_b": 227634,
-      "matched_f": 44,
-      "matched_b": 793,
+      "matched_f": 45,
+      "matched_b": 869,
       "wip_f": 0
     },
     "src/game/block_020.cpp": {
@@ -279,8 +279,8 @@
     "src/game/block_039.cpp": {
       "total_f": 1457,
       "total_b": 250024,
-      "matched_f": 6,
-      "matched_b": 177,
+      "matched_f": 7,
+      "matched_b": 206,
       "wip_f": 0
     },
     "src/game/block_040.cpp": {
@@ -307,8 +307,8 @@
     "src/game/block_043.cpp": {
       "total_f": 2209,
       "total_b": 225946,
-      "matched_f": 9,
-      "matched_b": 669,
+      "matched_f": 10,
+      "matched_b": 731,
       "wip_f": 0
     },
     "src/game/block_044.cpp": {
@@ -328,8 +328,8 @@
     "src/game/block_046.cpp": {
       "total_f": 1493,
       "total_b": 227834,
-      "matched_f": 7,
-      "matched_b": 275,
+      "matched_f": 8,
+      "matched_b": 306,
       "wip_f": 0
     },
     "src/game/block_047.cpp": {

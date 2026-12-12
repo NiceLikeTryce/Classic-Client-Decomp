@@ -185,4 +185,7 @@ bool sub_140B22960(u32* d, u32* s) { d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3]
 extern void A_sub_140B22660(void*, void*); extern void B_sub_140B22660(void*, void*);
 bool sub_140B22660(u8* a, u8* b) { A_sub_140B22660(a, b); B_sub_140B22660(a + 0x18, b + 0x18); return true; }
 
+extern void A_sub_140B370A0(void*, void*); extern void B_sub_140B370A0(void*, void*, u32);
+void sub_140B370A0(u8* a, void* b, u8 c) { A_sub_140B370A0(b, a + 0x20); B_sub_140B370A0(a + 0x30, b, c); }
+
 } // namespace wow

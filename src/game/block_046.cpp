@@ -36,4 +36,6 @@ bool sub_140BB4A70(void* p) { return A_sub_140BB4A70(p) && B_sub_140BB4A70(p); }
 extern u8 A_sub_140C5FCA0(void*); extern u8 B_sub_140C5FCA0(void*);
 bool sub_140C5FCA0(void* p) { return A_sub_140C5FCA0(p) && B_sub_140C5FCA0(p); }
 
+bool sub_140BA0CF0(u8* d, u8* s) { if (d == s) return false; *reinterpret_cast<u32*>(d + 0x10) = *reinterpret_cast<u32*>(s + 0x10); *reinterpret_cast<u64*>(d) = *reinterpret_cast<u64*>(s); *reinterpret_cast<u64*>(d + 8) = *reinterpret_cast<u64*>(s + 8); return true; }
+
 } // namespace wow

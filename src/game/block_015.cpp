@@ -219,4 +219,7 @@ const char* sub_1403E1CD0(u8 c) { return c < 4 ? tb_sub_1403E1CD0[c] : fb_sub_14
 extern void* g_sub_1403E55B0;
 u64 sub_1403E55B0(void* a, u32 b) { if (!a) return 0; return (*reinterpret_cast<u64 (***)(void*, void*, u32)>(g_sub_1403E55B0))[0x46](g_sub_1403E55B0, a, b); }
 
+extern void* g_sub_1403E47A0;
+bool sub_1403E47A0(void* a, u8 b, void* c) { if (!a) return false; return (*reinterpret_cast<bool (***)(void*, void*, u8, void*)>(g_sub_1403E47A0))[0x4d](g_sub_1403E47A0, a, b, c); }
+
 } // namespace wow
