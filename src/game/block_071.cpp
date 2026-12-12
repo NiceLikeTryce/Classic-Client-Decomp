@@ -169,4 +169,10 @@ void sub_1411E4940(u32 a) { A_sub_1411E4940(&g1_sub_1411E4940); B_sub_1411E4940(
 extern u8 g1_sub_1411E4980, g2_sub_1411E4980, g3_sub_1411E4980; extern void A_sub_1411E4980(void*); extern void B_sub_1411E4980(void*, u32*); extern void T_sub_1411E4980(void*);
 void sub_1411E4980(u32 a) { A_sub_1411E4980(&g1_sub_1411E4980); B_sub_1411E4980(&g2_sub_1411E4980, &a); T_sub_1411E4980(&g3_sub_1411E4980); }
 
+extern void** g1_sub_1411C1A40; extern u32 g2_sub_1411C1A40;
+void sub_1411C1A40() { void** rbx = g1_sub_1411C1A40; void** rdi = rbx + g2_sub_1411C1A40; while (rbx != rdi) { void* o = *rbx; (*reinterpret_cast<void(***)(void*)>(o))[0xf](o); rbx++; } }
+
+extern void** g1_sub_1411C0D70; extern u32 g2_sub_1411C0D70;
+void sub_1411C0D70() { void** rbx = g1_sub_1411C0D70; void** rdi = rbx + g2_sub_1411C0D70; while (rbx != rdi) { void* o = *rbx; (*reinterpret_cast<void(***)(void*)>(o))[0xf](o); rbx++; } }
+
 } // namespace wow

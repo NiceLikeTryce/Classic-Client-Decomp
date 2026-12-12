@@ -59,4 +59,7 @@ void* sub_141B5CDD0(u32 a, u32 b, u32* c, u32* d) { *c = (a != 0); *d = b * 2 + 
 extern void T_sub_141B79240(void*, u32, void*);
 void sub_141B79240(u8* p, void* b) { T_sub_141B79240(p + 0x628, 1, b); }
 
+extern void T_sub_141B671B0(void*);
+void sub_141B671B0(u8* p) { if ((p[0x10264] & 0x40) && *reinterpret_cast<u32*>(p + 0x10268) > 0) T_sub_141B671B0(*reinterpret_cast<void**>(p + 0x10510)); }
+
 } // namespace wow
