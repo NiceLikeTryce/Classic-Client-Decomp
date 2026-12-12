@@ -75,4 +75,7 @@ void sub_141DFA930(void* a, void* b) { { LogFin119b fin; (b != a) ? (void)0 : (f
 extern void T_sub_141DC5CD0();
 void sub_141DC5CD0() { T_sub_141DC5CD0(); }
 
+extern u8 vt_sub_141DC70F0; extern void* g_sub_141DC70F0; extern void A_sub_141DC70F0(void*); extern void T_sub_141DC70F0(void*);
+void sub_141DC70F0(u8* p) { *reinterpret_cast<void**>(p) = &vt_sub_141DC70F0; if (p != g_sub_141DC70F0) { void* o = *reinterpret_cast<void**>(p + 0x28); if (o) (*reinterpret_cast<void(***)(void*, u32)>(o))[0](o, 1); } A_sub_141DC70F0(p + 8); T_sub_141DC70F0(p); }
+
 } // namespace wow

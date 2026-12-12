@@ -49,4 +49,7 @@ void sub_14190BC10(void* a, u8* b) { void* o = *reinterpret_cast<void**>(b + 0x4
 extern void A_sub_141933B60(u8); extern void T_sub_141933B60();
 void sub_141933B60() { A_sub_141933B60(1); T_sub_141933B60(); }
 
+extern void A_sub_1419389D0(u32*);
+u8 sub_1419389D0(u32* p) { if (!*p) return 0; u32 x; A_sub_1419389D0(&x); return x == *p; }
+
 } // namespace wow

@@ -27,4 +27,6 @@ u8 sub_1413EA080(u8* p) { if (!(*reinterpret_cast<u32*>(p + 0x1d0) & 0x40000000)
 extern void A_sub_1413FFC70(void*);
 void sub_1413FFC70(void* a, u8*** b) { u8** p = *b; if (p) { u8* q = *p; if (q) { A_sub_1413FFC70(a); *reinterpret_cast<u64*>(q + 0x1998) = 0; } } }
 
+u8 sub_1413EA050(u8* p) { u8* o = *reinterpret_cast<u8**>(p + 0x248); if (o && ((*reinterpret_cast<u32*>(o + 0x20) >> 0xa) & 1)) return 1; return 0; }
+
 } // namespace wow
