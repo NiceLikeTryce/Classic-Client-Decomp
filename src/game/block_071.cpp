@@ -147,4 +147,7 @@ void sub_1411C2150(void** p) { if (p) T_sub_1411C2150(p[-1], &g_sub_1411C2150, 0
 
 bool sub_1411E1160(u16* s, u64 n) { if (!n) return false; if (*s == '0' && n != 1) return false; while (n--) { if ((u16)(*s - '0') > 9) return false; s++; } return true; }
 
+extern u8 v1_sub_1411E9170, v2_sub_1411E9170, v3_sub_1411E9170; extern void A_sub_1411E9170(void*, u32);
+u32 sub_1411E9170(u8* p) { u32 c = --*reinterpret_cast<u32*>(p + 0x18); if (!c) { *reinterpret_cast<void**>(p) = &v1_sub_1411E9170; *reinterpret_cast<void**>(p + 8) = &v2_sub_1411E9170; *reinterpret_cast<void**>(p + 0x10) = &v3_sub_1411E9170; A_sub_1411E9170(p, 0x20); } return c; }
+
 } // namespace wow

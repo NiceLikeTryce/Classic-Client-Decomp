@@ -38,4 +38,6 @@ u32 sub_141728440(void* a) { T_sub_141728440(a, 1); u8 r = A_sub_141728440(); T_
 extern void A_sub_141718740(void*); extern void B_sub_141718740(void*, void*);
 void sub_141718740(void* a, void* b) { A_sub_141718740(a); B_sub_141718740(a, b); }
 
+void sub_141720850(u8* p) { u8 f = p[0x94]; if (f & 0x20) *reinterpret_cast<u32*>(p + 0x5c) = *reinterpret_cast<u32*>(p + 0x6c); if (f & 0x10) *reinterpret_cast<u32*>(p + 0x58) = *reinterpret_cast<u32*>(p + 0x70); }
+
 } // namespace wow

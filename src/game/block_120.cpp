@@ -871,4 +871,10 @@ DEF_PB127(sub_141E004C0)
 void sub_141E6D5B0(O69_120* s) { s->vtbl = g_vt69_120; if (s != g_single69_120 && s->a) s->a->destroy(1); dm69_120(s->m); db69_120(s); }
 DEF_PB127(sub_1422344F0)
 
+extern u8 vt_sub_141E006C0; extern void A_sub_141E006C0(void*); extern void B_sub_141E006C0(void*, void*);
+u8* sub_141E006C0(u8* p, void* b) { *reinterpret_cast<void**>(p) = &vt_sub_141E006C0; A_sub_141E006C0(p + 8); u64 z = 0; *reinterpret_cast<u64*>(p + 0x10) = z; *reinterpret_cast<u64*>(p + 0x18) = z; *reinterpret_cast<u64*>(p + 0x20) = z; *reinterpret_cast<u64*>(p + 0x28) = z; B_sub_141E006C0(p, b); return p; }
+
+extern u8 vt_sub_141E3D7D0; extern void A_sub_141E3D7D0(void*); extern void B_sub_141E3D7D0(void*, void*);
+u8* sub_141E3D7D0(u8* p, void* b) { *reinterpret_cast<void**>(p) = &vt_sub_141E3D7D0; A_sub_141E3D7D0(p + 8); u64 z = 0; *reinterpret_cast<u64*>(p + 0x10) = z; *reinterpret_cast<u32*>(p + 0x28) = (u32)z; *reinterpret_cast<u64*>(p + 0x18) = z; *reinterpret_cast<u64*>(p + 0x20) = z; B_sub_141E3D7D0(p, b); return p; }
+
 } // namespace wow

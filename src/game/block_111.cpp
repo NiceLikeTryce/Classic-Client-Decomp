@@ -20,4 +20,7 @@ void sub_141BFA300(u8* p) { T_sub_141BFA300(p + (432)); }
 extern void T_sub_141BD7780(void*, u64, u64, u32);
 void sub_141BD7780(u8* a, u64 b, u64 c, u32* d) { T_sub_141BD7780(a + 8, b, c, *d); }
 
+extern void A_sub_141BD8830(void*, u32, i32, u32);
+void sub_141BD8830(u64* p) { if (*p & 1) { A_sub_141BD8830(reinterpret_cast<void*>(*p & ~1ULL), 0, -6, 0); } *p = 1; }
+
 } // namespace wow

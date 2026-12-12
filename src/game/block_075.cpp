@@ -32,4 +32,6 @@ u8 sub_1412D35E0(u8* p) { return (p[0xe7a7] >> 4) & 1; }
 extern u8* A_sub_1412D35F0(void*, u32, void*, u32); extern u8 g_sub_1412D35F0;
 u32 sub_1412D35F0(void* p) { u8* a = A_sub_1412D35F0(p, 8, &g_sub_1412D35F0, 0x775); if (a) *reinterpret_cast<u32*>(a + 0x16ac) = *reinterpret_cast<u32*>(*reinterpret_cast<u8**>(a + 0x188) + 0x2f4); return 1; }
 
+void sub_1412D3A30(u8* a, signed char* b) { *reinterpret_cast<i32*>(a + 0xe870) = b ? (i32)b[0xcc] : 0; }
+
 } // namespace wow

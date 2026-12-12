@@ -57,4 +57,6 @@ int sub_141C76200(void* a1, u32* out) {
 
 bool sub_141C4C620(u8* a, void* b, u64* c) { *c = (u64)(*a != 0); return true; }
 
+i32 sub_141C45E80(u8* a, u8* b) { i32 x = *reinterpret_cast<i32*>(a + 0x14); i32 y = *reinterpret_cast<i32*>(b + 0x14); if (x > y) return 1; return x >= y ? 0 : -1; }
+
 } // namespace wow

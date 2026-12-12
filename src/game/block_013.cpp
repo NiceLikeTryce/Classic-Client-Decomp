@@ -66,4 +66,7 @@ i32 sub_14034B9F0(u8* a, u8* b, u8* c, u8* d) { if (!a) return -1; if (b) *b = *
 extern u8 g_sub_140365570; extern void A_sub_140365570(void*); extern void B_sub_140365570(void*);
 void sub_140365570(u8* p) { void* o = *reinterpret_cast<void**>(p + 8); if (o) B_sub_140365570(o); else A_sub_140365570(&g_sub_140365570); }
 
+extern u8* A_sub_140348190(u32, u32); extern void B_sub_140348190(u32);
+u32 sub_140348190() { u8* p = A_sub_140348190(1, 0x80); if (!p) { B_sub_140348190(0); return 0; } *reinterpret_cast<u32*>(p + 0x70) = 0xffffffff; return (u32)(u64)p; }
+
 } // namespace wow
