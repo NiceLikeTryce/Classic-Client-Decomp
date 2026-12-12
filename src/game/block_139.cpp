@@ -80,4 +80,7 @@ void sub_1422C3B50(void* a, void* b, void* c, u32 d, u32 e) { u32 r = A_sub_1422
 extern void A_sub_1422C3C50(void*, void*, u32, u32, u32);
 void sub_1422C3C50(void* a, void* b, void* c, u32 d, u32 e) { A_sub_1422C3C50(a, b, d, e, 0x80); }
 
+extern u32 A_sub_1422C3BB0(void*, u32); extern void T_sub_1422C3BB0(void*, void*, u32, u32, u32);
+void sub_1422C3BB0(void* a, void* b, void* c, u32 d, u32 e) { u32 r = A_sub_1422C3BB0(c, e); T_sub_1422C3BB0(a, b, d, e, r); }
+
 } // namespace wow

@@ -10,4 +10,7 @@ u32 sub_141D46C50(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x528); if (o
 
 u32 sub_141D648A0(void* a, u8* b, void* c, void* d, u32 e, u32 f) { void* o = *reinterpret_cast<void**>(*reinterpret_cast<u8**>(b + 0x70) + 8); (*reinterpret_cast<void(***)(void*, void*, u32, u32)>(o))[0xb](o, c, e, f); return 0; }
 
+extern u32 A_sub_141D40B70(void*);
+void sub_141D40B70(u8* p) { if (A_sub_141D40B70(p) == 0x39) p[0x24c] = 1; }
+
 } // namespace wow

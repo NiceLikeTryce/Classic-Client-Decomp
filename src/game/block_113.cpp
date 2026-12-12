@@ -77,4 +77,6 @@ void sub_141C43A10(u8* p, u64* b, u32* c) { struct { u64 a; void* b; u32 c; u64 
 extern u32 T_sub_141C771D0(void*);
 u32 sub_141C771D0(void* p) { if (!p) return 0x25; return T_sub_141C771D0(p); }
 
+i32 sub_141C45E60(i32* a, i32* b) { i32 x = a[2]; i32 y = b[2]; if (x > y) return 1; return (x >= y) ? 0 : -1; }
+
 } // namespace wow

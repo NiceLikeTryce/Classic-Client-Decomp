@@ -26,4 +26,7 @@ u32 sub_14110B240(u8* p, u32 b, u32 c) { u32 mask = (1u << c) | (1u << b); if (*
 extern u32 A_sub_1411298B0(void*); extern u32 B_sub_1411298B0(void*); extern void T_sub_1411298B0(void*);
 void sub_1411298B0(u8* p) { if (A_sub_1411298B0(p) && !B_sub_1411298B0(p)) *reinterpret_cast<u32*>(*reinterpret_cast<u8**>(p + 0x408) + 0x10) |= 0x40u; u64 v = *reinterpret_cast<u64*>(p + 0x1c0); if ((v & 1) || !v) T_sub_1411298B0(p); }
 
+extern u32 g_sub_141111640[38];
+u8 sub_141111640(u32 a, u32 b, u64 c, u32 d) { if (c - 1 > (u64)-3) return 1; u64 bit = 0; if (a && a <= 0x25 && g_sub_141111640[a] < 0x40) bit = 1ULL << g_sub_141111640[a]; if (!(c & bit)) return 0; if (d && !((d >> (u8)(b - 1)) & 1)) return 0; return 1; }
+
 } // namespace wow

@@ -396,4 +396,7 @@ u8* sub_1424C1B70(u8* p, u8* b) { *reinterpret_cast<u32*>(p + 0x18) = 0; *reinte
 extern u8 vt_sub_1424E45D0;
 u8* sub_1424E45D0(u8* p, u8 b, u16 c) { *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<void**>(p) = &vt_sub_1424E45D0; *reinterpret_cast<u16*>(p + 0x20) = c; p[0x22] = b; return p; }
 
+extern u8 vt_sub_1424DA590;
+u8* sub_1424DA590(u8* p) { *reinterpret_cast<void**>(p) = &vt_sub_1424DA590; u32* a = reinterpret_cast<u32*>(p + 0x28); *reinterpret_cast<u32**>(p + 0x20) = a; *reinterpret_cast<u32*>(p + 0x18) = 0; *a = 0; return p; }
+
 } // namespace wow
