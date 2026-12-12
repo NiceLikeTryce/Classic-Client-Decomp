@@ -21,4 +21,7 @@ void sub_1421D9730() { T_sub_1421D9730(); }
 extern void T_sub_1421E9C60(void*, u32);
 void sub_1421E9C60(void* a) { T_sub_1421E9C60(a, 0xa0); }
 
+extern void A_sub_1421DA5F0(void*, void*, void*, void*, void*);
+void sub_1421DA5F0(u8* p, u8* b, void* c, u8* d) { u64 r10 = **reinterpret_cast<u64**>(p + 8); *reinterpret_cast<u32*>(b + r10) = *reinterpret_cast<u32*>(d + 0x10); u64 x = 0; A_sub_1421DA5F0(p, b, c, d, &x); }
+
 } // namespace wow

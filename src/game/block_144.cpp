@@ -12,4 +12,7 @@ void sub_14243E730(u8* p) { T_sub_14243E730(*reinterpret_cast<void**>(p + 0x3a8)
 extern void T_sub_14242DE90(void*);
 void sub_14242DE90(u8* p) { T_sub_14242DE90(p + (8)); }
 
+extern void T_sub_1424358D0(u8*, void*);
+void sub_1424358D0(u8* p, void* b) { if (b == *reinterpret_cast<void**>(p + 0x370)) *reinterpret_cast<void**>(p + 0x370) = 0; if (b == *reinterpret_cast<void**>(p + 0x378)) *reinterpret_cast<void**>(p + 0x378) = 0; T_sub_1424358D0(p, b); }
+
 } // namespace wow

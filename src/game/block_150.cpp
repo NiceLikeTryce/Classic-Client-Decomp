@@ -2641,4 +2641,6 @@ void sub_142581080(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x18); (*rei
 
 DEF_FREE68_150(sub_1425B73B0)
 
+u32 sub_1425A02E0(u32** a, u8* b) { u32 c = **a; u32 (*fn)(u32, u32**) = *reinterpret_cast<u32(**)(u32, u32**)>(b + 0x50); if (fn) return fn(c, a); return 1; }
+
 } // namespace wow

@@ -19,4 +19,7 @@ void sub_142491620() { pf_sub_142491620(); }
 extern void T_sub_14248D890(void*);
 void sub_14248D890(u8* p) { T_sub_14248D890(p + (8)); }
 
+extern void* A_sub_1424962B0(u32); extern void T_sub_1424962B0(void*);
+void sub_1424962B0() { T_sub_1424962B0(A_sub_1424962B0(0)); }
+
 } // namespace wow
