@@ -34,4 +34,7 @@ void sub_140540240(void* a, void* b, void* c, void* d, void* e) { A_sub_14054024
 extern u8* A_sub_140557ED8(); extern void B_sub_140557ED8(void*, void*);
 u32 sub_140557ED8() { u8* a = A_sub_140557ED8(); void* x = *reinterpret_cast<void**>(a + 0x90); B_sub_140557ED8(a, &x); return *reinterpret_cast<u32*>(reinterpret_cast<u8*>(x) + 0xc); }
 
+extern void A_sub_14056C1F0(long long, void*, void*, u32, u8);
+void sub_14056C1F0(long long a, void* b, void* c, u32 d) { A_sub_14056C1F0(a, b, c, d, (d == 0xa && a < 0)); }
+
 } // namespace wow

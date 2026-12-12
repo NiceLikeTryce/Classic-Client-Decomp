@@ -133,4 +133,7 @@ u8 sub_141A562F0(u8* p) { return (*reinterpret_cast<u32*>(p + 0x3a8) >> 0xf) & 1
 
 void sub_141A554D0(u8* p) { while (*reinterpret_cast<void**>(p + 0x40)) { void* o = *reinterpret_cast<void**>(p + 0x40); (*reinterpret_cast<void(***)(void*, u8)>(o))[0x1b](o, 1); } }
 
+extern void T1_sub_141A4F780(void*); extern void T2_sub_141A4F780(void*);
+void sub_141A4F780(u8* p) { if (p[8] & 0x10) { (*reinterpret_cast<u16*>(p + 0xc))--; T1_sub_141A4F780(p); } else T2_sub_141A4F780(p); }
+
 } // namespace wow

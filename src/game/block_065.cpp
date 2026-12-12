@@ -1686,4 +1686,7 @@ void sub_141062380(u32 a) { void (*fn)(u64, void*) = *reinterpret_cast<void(**)(
 extern u8* A_sub_14105F6B0();
 void sub_14105F6B0(void* p) { *reinterpret_cast<void**>(A_sub_14105F6B0() + 0x9148) = p; }
 
+extern u8* A_sub_1410678C0();
+void sub_1410678C0() { void (*fn)(u64, void*) = *reinterpret_cast<void(**)(u64, void*)>(A_sub_1410678C0() + 0x8f88); if (fn) { u64 x; fn(0xce776de659cc0983ULL, &x); } }
+
 } // namespace wow

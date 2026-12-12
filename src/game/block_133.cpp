@@ -28,4 +28,7 @@ u32 sub_142150AF0(const char* s, u8 d) { if (!s || !*s) return 0xc; if (d & 0x10
 extern u8 g_sub_142145340; extern void A_sub_142145340(void*, void*, void*); extern u8 B_sub_142145340(void*, void*);
 u8 sub_142145340(u8* p, void* b) { if (!b || !*reinterpret_cast<u64*>(p + 0x110)) return 0; u8 buf[0x100]; A_sub_142145340(buf, b, &g_sub_142145340); return B_sub_142145340(p, buf); }
 
+extern u32 T1_sub_142150B10(void*, const char*, u8); extern u32 T2_sub_142150B10(void*, const char*, u8);
+u32 sub_142150B10(void* a, const char* s, u8 c) { if (!s || !*s) return 0xc; if (c & 0x10) return T1_sub_142150B10(a, s, c); return T2_sub_142150B10(a, s, c); }
+
 } // namespace wow

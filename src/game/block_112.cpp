@@ -270,4 +270,7 @@ void sub_141C01350(void* a, void* b, u32 c) { A_sub_141C01350(a, 5); T_sub_141C0
 extern void A_sub_141C07A90(void*); extern void T_sub_141C07A90(void*);
 void sub_141C07A90(u8* p) { A_sub_141C07A90(p); T_sub_141C07A90(p + 0x20); }
 
+extern void A_sub_141C06620(void*); extern u8 B_sub_141C06620(void*, void*); extern void C_sub_141C06620(void*);
+u32 sub_141C06620(u32* a, void* b) { struct { u8 pad[0x10]; u32 f; u32 pad2; u32 v; } s; A_sub_141C06620(&s); s.f |= 1; s.v = *a; u8 r = B_sub_141C06620(&s, b); C_sub_141C06620(&s); return r; }
+
 } // namespace wow

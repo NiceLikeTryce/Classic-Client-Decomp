@@ -172,4 +172,7 @@ extern void A_sub_1424F1B70(void*, void*); extern void T_sub_1424F1B70(void*, vo
 extern void A_sub_140B29620(void*, u8*); extern void T_sub_140B29620(void*, void*);
 void sub_140B29620(u8* p, void* b) { u8 f = 0; A_sub_140B29620(b, &f); p[0x20] = f; T_sub_140B29620(b, p + 0x28); }
 
+extern void A_sub_140B3D560(void*, void*); extern void B_sub_140B3D560(void*, u32*);
+void sub_140B3D560(u8* p, void* b) { A_sub_140B3D560(p, b); u32 x = 0; B_sub_140B3D560(b, &x); *reinterpret_cast<u32*>(p + 0x78) = x; }
+
 } // namespace wow
