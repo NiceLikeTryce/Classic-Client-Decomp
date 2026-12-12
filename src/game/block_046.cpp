@@ -30,4 +30,10 @@ bool sub_140BB5820(u8* p) { return (u8)(*reinterpret_cast<u64*>(p + 0x10) >> 0x3
 
 u8* sub_140B854C0(u8* p) { *reinterpret_cast<u16*>(p + 0x4a) = 0; p[0x4c] = 0; return p; }
 
+extern u8 A_sub_140BB4A70(void*); extern u8 B_sub_140BB4A70(void*);
+bool sub_140BB4A70(void* p) { return A_sub_140BB4A70(p) && B_sub_140BB4A70(p); }
+
+extern u8 A_sub_140C5FCA0(void*); extern u8 B_sub_140C5FCA0(void*);
+bool sub_140C5FCA0(void* p) { return A_sub_140C5FCA0(p) && B_sub_140C5FCA0(p); }
+
 } // namespace wow

@@ -62,7 +62,8 @@ void sub_14026F540(u8* p, u32 d) { if (d) { if (p[4] & 3) return; *reinterpret_c
 extern "C" __declspec(dllimport) u32 pf_sub_140251000(u16);
 u32 sub_140251000(u16* p) { if (*p == 2 || *p == 0x17) return pf_sub_140251000(p[1]); return 0; }
 
+
 extern void A_sub_140252710(void*); extern void* g_sub_140252710; extern void B_sub_140252710(void*, void*, u32); extern void C_sub_140252710(void*);
-void sub_140252710(u8* p, u8 b) { A_sub_140252710(p + 0x1e8); void* g = g_sub_140252710; p[0x24c] = b; B_sub_140252710(g, p, *reinterpret_cast<u32*>(p + 0xd4)); C_sub_140252710(p + 0x1e8); }
+void sub_140252710(u8* p, u8 b) { A_sub_140252710(p + 0x1e8); u32 x = *reinterpret_cast<u32*>(p + 0xd4); void* g = g_sub_140252710; p[0x24c] = b; B_sub_140252710(g, p, x); C_sub_140252710(p + 0x1e8); }
 
 } // namespace wow

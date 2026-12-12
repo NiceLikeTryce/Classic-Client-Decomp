@@ -112,4 +112,10 @@ const char* sub_1404D0860(u8 c) { return c < 0xd ? tb_sub_1404D0860[c] : fb_sub_
 extern const char* tb_sub_1404D0900[]; extern const char fb_sub_1404D0900[];
 const char* sub_1404D0900(u8 c) { return c < 0xb ? tb_sub_1404D0900[c] : fb_sub_1404D0900; }
 
+extern const char* tb_sub_1404D08C0[]; extern const char fb_sub_1404D08C0[];
+const char* sub_1404D08C0(u8 c) { return c < 0xa ? tb_sub_1404D08C0[c] : fb_sub_1404D08C0; }
+
+extern const char* tb_sub_1404D07E0[]; extern const char fb_sub_1404D07E0[];
+const char* sub_1404D07E0(u8 c) { return c < 0xa ? tb_sub_1404D07E0[c] : fb_sub_1404D07E0; }
+
 } // namespace wow

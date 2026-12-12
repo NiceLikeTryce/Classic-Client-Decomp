@@ -56,4 +56,7 @@ void sub_1419064C0() { u8 buf[0x30]; A_sub_1419064C0(buf); B_sub_1419064C0(buf);
 extern void A_sub_140A13130(void*);
 u32 sub_140A13130(void* a) { if (!a) return 0; A_sub_140A13130(a); return 1; }
 
+extern void* g_sub_140A14680; extern u64 T_sub_140A14680(void*, void*, void*, u32);
+u64 sub_140A14680(void* a, void* b, u32 c) { void* d = g_sub_140A14680; if (!d) return 0; return T_sub_140A14680(a, d, b, c); }
+
 } // namespace wow
