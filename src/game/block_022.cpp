@@ -109,6 +109,6 @@ extern "C" long _InterlockedExchange(long volatile*, long);
 #pragma intrinsic(_InterlockedExchange)
 void* sub_1405B73D0(volatile long* p, long* d) { *p = 0; _InterlockedExchange(p, *d); return (void*)p; }
 
-extern u8 g_sub_1405BD9A0; extern void A_sub_1405BD9A0(void*); void* sub_1405BD9A0(void* a, u8* b) { b[8] = 1; *reinterpret_cast<void**>(b) = &g_sub_1405BD9A0; A_sub_1405BD9A0(a); return b; }
+extern u8 g_sub_1405BD9A0; extern void A_sub_1405BD9A0(void*); void* sub_1405BD9A0(void* a, u8* b) { *reinterpret_cast<void**>(b) = &g_sub_1405BD9A0; b[8] = 1; A_sub_1405BD9A0(a); return b; }
 
 } // namespace wow

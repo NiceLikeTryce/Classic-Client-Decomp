@@ -76,4 +76,22 @@ extern void A_sub_140A08B00(u8*, u32); extern u8 g_sub_140A08B00; extern void B_
 
 extern i32 A_sub_140A06CD0(void*, u32); extern u8 g1_sub_140A06CD0; extern void B_sub_140A06CD0(void*, void*); extern i32 C_sub_140A06CD0(void*, u32); extern void* g2_sub_140A06CD0; extern void D_sub_140A06CD0(void*, i32, u8, u32, u8, u8); u32 sub_140A06CD0(void* p) { if (!A_sub_140A06CD0(p, 1)) { B_sub_140A06CD0(p, &g1_sub_140A06CD0); return 0; } D_sub_140A06CD0(g2_sub_140A06CD0, C_sub_140A06CD0(p, 1), 1, 0, 0, 1); return 0; }
 
+extern void A_sub_140A11660(void**, u32); void sub_140A11660(void* p) { A_sub_140A11660(&p, 1); }
+
+extern void A_sub_140A13BC0(void*); extern void B_sub_140A13BC0(void*, u32); void sub_140A13BC0(void** p) { void* rbx = *p; if (rbx) { A_sub_140A13BC0(rbx); B_sub_140A13BC0(rbx, 0x160); *p = nullptr; } }
+
+u32 sub_140A13CD0(u8* p) { return p ? *reinterpret_cast<u32*>(p + 0x1c8) : 0; }
+
+extern u8 A_sub_140A1A4A0(u16); extern u8 B_sub_140A1A4A0(u16); extern u8 C_sub_140A1A4A0(u16); extern u8 D_sub_140A1A4A0(u16); u32 sub_140A1A4A0(u16 x) { if (A_sub_140A1A4A0(x)) return 0; if (B_sub_140A1A4A0(x)) return 1; if (C_sub_140A1A4A0(x)) return 2; return D_sub_140A1A4A0(x) ? 3 : 4; }
+
+extern u8 g_sub_140A24190; extern void A_sub_140A24190(void*, void*, u32, u32); void sub_140A24190(void** p) { A_sub_140A24190(*p, &g_sub_140A24190, 0xe, 0); *p = nullptr; }
+
+extern void* A_sub_140A2A3C0(); extern u8 g_sub_140A2A3C0; extern void T_sub_140A2A3C0(void*, void*, u32); void sub_140A2A3C0() { T_sub_140A2A3C0(A_sub_140A2A3C0(), &g_sub_140A2A3C0, 0); }
+
+extern void A_sub_140A2A3E0(u32, u32, u8); extern void T_sub_140A2A3E0(); void sub_140A2A3E0() { A_sub_140A2A3E0(1, 0, 1); T_sub_140A2A3E0(); }
+
+extern void* A_sub_140A2DFC0(void*); extern void* B_sub_140A2DFC0(); extern void T_sub_140A2DFC0(void*, u32); void sub_140A2DFC0(void* p) { void* a = p ? A_sub_140A2DFC0(p) : nullptr; if (!a) a = A_sub_140A2DFC0(B_sub_140A2DFC0()); T_sub_140A2DFC0(a, 0); }
+
+extern void (**A_sub_140A32FD0(void*))(void*, void*, void*); void sub_140A32FD0(void* a, void* b, void* c) { void (**r)(void*, void*, void*) = A_sub_140A32FD0(a); r[0](b, c, r[1]); }
+
 } // namespace wow
