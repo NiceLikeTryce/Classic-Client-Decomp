@@ -127,4 +127,6 @@ extern u32 arr_sub_1408AADB0[]; u32 sub_1408AADB0(u32 i) { return arr_sub_1408AA
 
 extern u32 arr_sub_141B4EA80[]; u32 sub_141B4EA80(u32 i) { return arr_sub_141B4EA80[i]; }
 
+extern u8 g1_sub_1408B8650, g2_sub_1408B8650; extern void A_sub_1408B8650(void*, u8); extern void T_sub_1408B8650(void*, u8); void sub_1408B8650() { A_sub_1408B8650(&g1_sub_1408B8650, 1); T_sub_1408B8650(&g2_sub_1408B8650, 1); }
+
 } // namespace wow
