@@ -18,4 +18,7 @@ void sub_1418187E0() { u8 buf[0x30]; A_sub_1418187E0(buf); B_sub_1418187E0(buf);
 extern i32 g1_sub_14180CFA0, g2_sub_14180CFA0; extern i32** g3_sub_14180CFA0;
 void sub_14180CFA0(i32 c) { g1_sub_14180CFA0 = -1; if (c >= 0 && c < g2_sub_14180CFA0) g1_sub_14180CFA0 = *g3_sub_14180CFA0[c]; }
 
+extern u8* A_sub_141825590(void*); extern void B_sub_141825590(void*, u32);
+u32 sub_141825590(void* a, u32 b, void* c) { if (c) { u8* p = A_sub_141825590(a); if (p) B_sub_141825590(p + 0x11eb0, b); } return 1; }
+
 } // namespace wow

@@ -35,4 +35,7 @@ u8 sub_140C72F20(void* a, void* b) { if (a == b) return 0; A_sub_140C72F20(a, b)
 extern void A_sub_140C499B0(void*, void*);
 u8 sub_140C499B0(void* a, void* b) { if (a == b) return 0; A_sub_140C499B0(a, b); return 1; }
 
+struct S_sub_140C4E1C0 { u32 a; u16 b, c; u8 d, e; };
+u8 sub_140C4E1C0(S_sub_140C4E1C0* a, S_sub_140C4E1C0* b) { return a->a == b->a && a->b == b->b && a->c == b->c && a->d == b->d && a->e == b->e; }
+
 } // namespace wow

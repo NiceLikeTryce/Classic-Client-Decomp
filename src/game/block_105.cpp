@@ -131,4 +131,6 @@ void sub_141A46230(void** p) { (*reinterpret_cast<void (***)(void*)>(p))[0x13](p
 
 u8 sub_141A562F0(u8* p) { return (*reinterpret_cast<u32*>(p + 0x3a8) >> 0xf) & 1; }
 
+void sub_141A554D0(u8* p) { while (*reinterpret_cast<void**>(p + 0x40)) { void* o = *reinterpret_cast<void**>(p + 0x40); (*reinterpret_cast<void(***)(void*, u8)>(o))[0x1b](o, 1); } }
+
 } // namespace wow
