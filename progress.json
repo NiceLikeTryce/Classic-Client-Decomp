@@ -2,13 +2,13 @@
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
   "total_functions": 221397,
-  "matched_functions": 6377,
+  "matched_functions": 6381,
   "wip_functions": 0,
   "total_bytes": 36034494,
-  "matched_bytes": 199891,
+  "matched_bytes": 200145,
   "wip_bytes": 0,
-  "matched_percent_bytes": 0.5547,
-  "matched_percent_functions": 2.8803,
+  "matched_percent_bytes": 0.5554,
+  "matched_percent_functions": 2.8822,
   "units": {
     "src/game/block_000.cpp": {
       "total_f": 102,
@@ -69,8 +69,8 @@
     "src/game/block_009.cpp": {
       "total_f": 1217,
       "total_b": 236573,
-      "matched_f": 14,
-      "matched_b": 439,
+      "matched_f": 15,
+      "matched_b": 468,
       "wip_f": 0
     },
     "src/game/block_010.cpp": {
@@ -132,8 +132,8 @@
     "src/game/block_018.cpp": {
       "total_f": 1359,
       "total_b": 251001,
-      "matched_f": 20,
-      "matched_b": 345,
+      "matched_f": 21,
+      "matched_b": 422,
       "wip_f": 0
     },
     "src/game/block_019.cpp": {
@@ -153,8 +153,8 @@
     "src/game/block_021.cpp": {
       "total_f": 897,
       "total_b": 248805,
-      "matched_f": 8,
-      "matched_b": 104,
+      "matched_f": 9,
+      "matched_b": 170,
       "wip_f": 0
     },
     "src/game/block_022.cpp": {
@@ -293,8 +293,8 @@
     "src/game/block_041.cpp": {
       "total_f": 1804,
       "total_b": 209701,
-      "matched_f": 83,
-      "matched_b": 2830,
+      "matched_f": 84,
+      "matched_b": 2912,
       "wip_f": 0
     },
     "src/game/block_042.cpp": {

@@ -90,4 +90,7 @@ struct S_sub_1409A9FE0 { u32 n; u8 f; u8 pad[3]; void* e[1]; };
 extern short T_sub_1409A9FE0(void*);
 i32 sub_1409A9FE0(S_sub_1409A9FE0* s, u32 i) { if (s->f == 0 && i < s->n) { void* o = s->e[i]; if (o) return T_sub_1409A9FE0(o); } return 0; }
 
+extern void T_sub_140990820(void*, u32);
+void sub_140990820(char** p) { if (p[1] && *p[0] == '@') { T_sub_140990820(p[0] + 1, 0); return; } T_sub_140990820(p[0], 0); }
+
 } // namespace wow

@@ -25,4 +25,7 @@ void sub_140548A00(u64* a, u64* b, u64* c) { T_sub_140548A00(*a, *b, *c); }
 extern void T_sub_1405680D0(void*, u32, u32, u32);
 void sub_1405680D0(u32 a, void* b) { T_sub_1405680D0(b, a, 0x157, 3); }
 
+extern void* A_sub_140555D60(u32, void*, void*, void*); extern "C" __declspec(dllimport) void pf_sub_140555D60(void*); extern u8 g1_sub_140555D60, g2_sub_140555D60, g3_sub_140555D60;
+void sub_140555D60(void* a) { if (A_sub_140555D60(0x20, &g1_sub_140555D60, &g2_sub_140555D60, &g3_sub_140555D60)) pf_sub_140555D60(a); }
+
 } // namespace wow
