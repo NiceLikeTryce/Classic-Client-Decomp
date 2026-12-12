@@ -44,4 +44,7 @@ extern const char g_file121b_086[];
 extern void tail121b_086(void* b, void* a);
 void sub_141585260(void* a, void* b) { { LogFin086b fin; (b != a) ? (void)0 : (fin = LogMsg086b(3, g_file121b_086, 0x1a0) << "CHECK failed: a != b: "); } tail121b_086(b, a); }
 
+extern void* g_sub_1415883B0; extern void A_sub_1415883B0(void*); extern void T_sub_1415883B0(void*);
+void sub_1415883B0(u8* p) { u32 f = *reinterpret_cast<u32*>(p + 0x10); if (f & 7) { *reinterpret_cast<u32*>(p + 0x28) = 0; if ((f >> 1) & 1) { u8* d = *reinterpret_cast<u8**>(p + 0x18); if (d != g_sub_1415883B0) { **reinterpret_cast<u8**>(d) = 0; *reinterpret_cast<u64*>(d + 8) = 0; } } if ((*reinterpret_cast<u32*>(p + 0x10) >> 2) & 1) { void* o = *reinterpret_cast<void**>(p + 0x20); if (o) A_sub_1415883B0(o); } } *reinterpret_cast<u32*>(p + 0x10) = 0; if (*reinterpret_cast<u64*>(p + 8)) T_sub_1415883B0(p + 8); }
+
 } // namespace wow

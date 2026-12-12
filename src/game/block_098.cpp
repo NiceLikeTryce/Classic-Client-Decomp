@@ -23,4 +23,7 @@ void sub_142431250(void* a) { A_sub_142431250(a); B_sub_142431250(a); }
 extern void T_sub_1418B5130(void*);
 void sub_1418B5130(u8* p) { T_sub_1418B5130(p - 0x1d8); }
 
+extern u8 T_sub_1418AFA70(void*, u16);
+u8 sub_1418AFA70(void* a, u16 b) { if (b != 0x4b) return T_sub_1418AFA70(a, b); return 1; }
+
 } // namespace wow

@@ -29,4 +29,7 @@ void sub_1411298B0(u8* p) { if (A_sub_1411298B0(p) && !B_sub_1411298B0(p)) *rein
 extern u32 g_sub_141111640[38];
 u8 sub_141111640(u32 a, u32 b, u64 c, u32 d) { if (c - 1 > (u64)-3) return 1; u64 bit = 0; if (a && a <= 0x25 && g_sub_141111640[a] < 0x40) bit = 1ULL << g_sub_141111640[a]; if (!(c & bit)) return 0; if (d && !((d >> (u8)(b - 1)) & 1)) return 0; return 1; }
 
+extern u32 T_sub_1411298A0(void*, void*, void*);
+u32 sub_1411298A0(void* a, void* b, void* c) { if (!c) return 0; return T_sub_1411298A0(a, b, c); }
+
 } // namespace wow

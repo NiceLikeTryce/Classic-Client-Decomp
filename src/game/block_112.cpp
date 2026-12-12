@@ -276,4 +276,7 @@ u32 sub_141C06620(u32* a, void* b) { struct { u8 pad[0x10]; u32 f; u32 pad2; u32
 extern u8* (*g_sub_141C36FF0)(); extern void A_sub_141C36FF0(void*, u64, u32);
 u8 sub_141C36FF0(void* a, u8* b) { if (!g_sub_141C36FF0) return 0; u8* x = g_sub_141C36FF0(); A_sub_141C36FF0(b, *reinterpret_cast<u64*>(x), *reinterpret_cast<u32*>(x + 8)); (*reinterpret_cast<void(***)(void*)>(b))[7](b); return 1; }
 
+extern void T_sub_141C028B0(void*);
+void sub_141C028B0(u8* p) { p[0x178] = 0; T_sub_141C028B0(p); }
+
 } // namespace wow

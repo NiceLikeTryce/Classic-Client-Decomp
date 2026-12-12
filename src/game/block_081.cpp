@@ -307,4 +307,19 @@ void sub_141478320(void* a, u8* b) { u8 fl = (*reinterpret_cast<u32*>(b + 0xb0) 
 extern u8 g_sub_1413B8E60; extern void A_sub_1413B8E60(void*, void*); extern void B_sub_1413B8E60(void*, u32); extern void T_sub_1413B8E60(void*, i32);
 void sub_1413B8E60(void* a, u8* b) { A_sub_1413B8E60(a, &g_sub_1413B8E60); B_sub_1413B8E60(a, *reinterpret_cast<u32*>(b + 4)); T_sub_1413B8E60(a, -3); }
 
+extern signed char A_sub_14144D240(void*); extern u8 g_sub_14144D240; extern void* B_sub_14144D240(void*, i32, void*, u32); extern void C_sub_14144D240(void*, u8, u32, u32);
+void sub_14144D240(u8* p, u8 b, u32 c) { signed char r = A_sub_14144D240(p); void* x = B_sub_14144D240(p + 0x10, r, &g_sub_14144D240, 0x72b); if (x) C_sub_14144D240(x, b, c, 0); }
+
+extern void T_sub_141479610(void*);
+void sub_141479610(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x70); if (o) T_sub_141479610(o); }
+
+extern void T_sub_141470200(void*);
+void sub_141470200(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x70); if (o) T_sub_141470200(o); }
+extern void T_sub_141479340(void*);
+void sub_141479340(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x70); if (o) T_sub_141479340(o); }
+extern void T_sub_141479620(void*);
+void sub_141479620(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x70); if (o) T_sub_141479620(o); }
+extern void T_sub_141479C50(void*);
+void sub_141479C50(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x70); if (o) T_sub_141479C50(o); }
+
 } // namespace wow

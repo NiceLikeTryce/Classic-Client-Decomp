@@ -22,4 +22,7 @@ void sub_1413020E0(u8* p) { *reinterpret_cast<void**>(p + 8) = &vt_sub_1413020E0
 extern void T_sub_1413108A0(void*, u32);
 void sub_1413108A0(u8* p, i32 d) { u32 v = *reinterpret_cast<u32*>(p); v = (v & ~0x80u) | 0x40u; if (d != -1) { v |= 0x20u; *reinterpret_cast<i32*>(p + 0x390) = d; } *reinterpret_cast<u32*>(p) = v | 0x100u; T_sub_1413108A0(p, 4); }
 
+extern void A_sub_141321390(void*, void*);
+void sub_141321390(void* a, u32 b) { A_sub_141321390((void*)&sub_141321390, &b); }
+
 } // namespace wow
