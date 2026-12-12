@@ -260,4 +260,19 @@ void sub_1414774C0(void* a, u8* b) { A_sub_1414774C0(a, &g_sub_1414774C0); B_sub
 extern u8 g_sub_1414780A0; extern void A_sub_1414780A0(void*, void*); extern void B_sub_1414780A0(void*, u8); extern void T_sub_1414780A0(void*, i32);
 void sub_1414780A0(void* a, u8* b) { A_sub_1414780A0(a, &g_sub_1414780A0); B_sub_1414780A0(a, b[0x11]); T_sub_1414780A0(a, -3); }
 
+extern u8* A_sub_1414488B0(void*); extern void B_sub_1414488B0(void*, void*); extern void C_sub_1414488B0(void*, void*, void*);
+void sub_1414488B0(void* a, void* b) { u8* o = A_sub_1414488B0(a); B_sub_1414488B0(a, *reinterpret_cast<void**>(o + 8)); C_sub_1414488B0(o, a, b); }
+
+extern u8 g_sub_1414785A0; extern void A_sub_1414785A0(void*, void*); extern void B_sub_1414785A0(void*, u32); extern void T_sub_1414785A0(void*, i32);
+void sub_1414785A0(void* a, u8* b) { u8 v = *b & 1; A_sub_1414785A0(a, &g_sub_1414785A0); B_sub_1414785A0(a, v); T_sub_1414785A0(a, -3); }
+
+extern u8* A_sub_141448720(void*); extern void B_sub_141448720(void*, void*); extern void C_sub_141448720(void*, void*, void*);
+void sub_141448720(void* a, void* b) { u8* o = A_sub_141448720(a); B_sub_141448720(a, *reinterpret_cast<void**>(o + 8)); C_sub_141448720(o, a, b); }
+extern u8* A_sub_141448770(void*); extern void B_sub_141448770(void*, void*); extern void C_sub_141448770(void*, void*, void*);
+void sub_141448770(void* a, void* b) { u8* o = A_sub_141448770(a); B_sub_141448770(a, *reinterpret_cast<void**>(o + 8)); C_sub_141448770(o, a, b); }
+extern u8* A_sub_141448810(void*); extern void B_sub_141448810(void*, void*); extern void C_sub_141448810(void*, void*, void*);
+void sub_141448810(void* a, void* b) { u8* o = A_sub_141448810(a); B_sub_141448810(a, *reinterpret_cast<void**>(o + 8)); C_sub_141448810(o, a, b); }
+extern u8* A_sub_141448860(void*); extern void B_sub_141448860(void*, void*); extern void C_sub_141448860(void*, void*, void*);
+void sub_141448860(void* a, void* b) { u8* o = A_sub_141448860(a); B_sub_141448860(a, *reinterpret_cast<void**>(o + 8)); C_sub_141448860(o, a, b); }
+
 } // namespace wow

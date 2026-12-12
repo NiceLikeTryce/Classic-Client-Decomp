@@ -45,4 +45,7 @@ void sub_1414E1BC0(u8* a) { T_sub_1414E1BC0(a, a + 0x10, a + 0x20, a + 0x30); }
 extern u32 tb_sub_1414C3BE0[];
 u32 sub_1414C3BE0(u8 i) { return tb_sub_1414C3BE0[i]; }
 
+extern u8* g_sub_1414C6E60;
+u32 sub_1414C6E60() { u8* o = g_sub_1414C6E60; return o && *reinterpret_cast<u32*>(o + 0x120) == 0; }
+
 } // namespace wow

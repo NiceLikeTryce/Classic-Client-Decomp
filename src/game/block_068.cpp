@@ -18,4 +18,7 @@ u8 sub_14113D610(u8* p) { return (*reinterpret_cast<u8**>(p + 0x3d0))[0x1b]; }
 
 void sub_1411123C0(u8* a, void* b) { reinterpret_cast<void (*)(void*)>(*reinterpret_cast<void**>(a + 8))(b); }
 
+extern void A_sub_141125BF0(void*);
+void* sub_141125BF0(u8* p, void* a, u32 i) { u8* q = p + (u64)i * 0x48; if (!*reinterpret_cast<void**>(q + 0x2a0)) A_sub_141125BF0(q); return *reinterpret_cast<void**>(q + 0x2a0); }
+
 } // namespace wow

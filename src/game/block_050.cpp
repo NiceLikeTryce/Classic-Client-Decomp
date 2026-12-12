@@ -2181,4 +2181,7 @@ void sub_140CBE800() { T_sub_140CBE800(); }
 extern void T_sub_140CAD550(void*, void*, void*);
 void sub_140CAD550(void* a, void* b) { T_sub_140CAD550(0, a, b); }
 
+extern u8 A_sub_140C89A80(void*, void*, void*);
+void sub_140C89A80(u8* p) { if (*reinterpret_cast<u32*>(p + 0x70) != 2) { *reinterpret_cast<u32*>(p + 0x70) = 1; return; } if (!A_sub_140C89A80(p + 0x10, p + 0x58, p)) *reinterpret_cast<u32*>(p + 0x70) = 1; }
+
 } // namespace wow
