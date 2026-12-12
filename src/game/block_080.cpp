@@ -200,4 +200,7 @@ void sub_1414379E0(void* a, void* b) { A_sub_1414379E0(a, 1); if (!b) T1_sub_141
 extern void A_sub_141437A30(void*, u32); extern void T1_sub_141437A30(void*, void*); extern void T2_sub_141437A30(void*);
 void sub_141437A30(void* a, void* b) { A_sub_141437A30(a, 1); if (b) T1_sub_141437A30(a, b); else T2_sub_141437A30(a); }
 
+extern u8 g_sub_14140C570; extern void* A_sub_14140C570(void*, u32, u32, void*); extern void B_sub_14140C570(void*, u32, u16);
+void sub_14140C570(u8* p) { void* x; i32 v = *reinterpret_cast<i32*>(p); i32 a = v < 0 ? -v : v; void* r = A_sub_14140C570(&g_sub_14140C570, a, 0, &x); if (r) { i32 v2 = *reinterpret_cast<i32*>(p); B_sub_14140C570(r, v2 < 0 ? -v2 : v2, *reinterpret_cast<u16*>(p + 4)); } }
+
 } // namespace wow

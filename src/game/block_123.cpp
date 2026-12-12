@@ -147,4 +147,7 @@ void sub_141EF8210(void* a, void* b) { { LogFin123b fin; (b != a) ? (void)0 : (f
 extern u8 vt_sub_141EF2830; extern void A_sub_141EF2830(void*); extern void B_sub_141EF2830(void*, void*);
 u8* sub_141EF2830(u8* p, void* b) { *reinterpret_cast<void**>(p) = &vt_sub_141EF2830; A_sub_141EF2830(p + 8); *reinterpret_cast<u64*>(p + 0x18) = 0; *reinterpret_cast<u64*>(p + 0x20) = 0; *reinterpret_cast<u32*>(p + 0x28) = 0; *reinterpret_cast<u64*>(p + 0x10) = 0; B_sub_141EF2830(p, b); return p; }
 
+extern u8 vt_sub_141ECFF80; extern void A_sub_141ECFF80(void*); extern void B_sub_141ECFF80(void*, void*);
+u8* sub_141ECFF80(u8* p, void* b) { *reinterpret_cast<void**>(p) = &vt_sub_141ECFF80; A_sub_141ECFF80(p + 8); *reinterpret_cast<u64*>(p + 0x18) = 0; *reinterpret_cast<u64*>(p + 0x20) = 0; *reinterpret_cast<u32*>(p + 0x28) = 0; *reinterpret_cast<u64*>(p + 0x10) = 0; B_sub_141ECFF80(p, b); return p; }
+
 } // namespace wow

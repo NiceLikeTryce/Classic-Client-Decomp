@@ -31,4 +31,7 @@ void sub_141CA0400(void* a, i32 b) { T_sub_141CA0400(a, (long long)b); }
 
 u32 sub_141C90B20(u8* a, void* b) { if (!b) return 0x25; void* o = *reinterpret_cast<void**>(a + 0x90); if (!o) return 0x24; return (*reinterpret_cast<u32 (***)(void*, void*)>(o))[0x27](o, b); }
 
+extern u8 g1_sub_141CABA10; extern u64 g2_sub_141CABA10; extern u32 A_sub_141CABA10(u32); extern u32 B_sub_141CABA10(); extern void T_sub_141CABA10(u32);
+void sub_141CABA10() { g2_sub_141CABA10 = reinterpret_cast<u64>(&g1_sub_141CABA10) & ~0xfULL; if (!A_sub_141CABA10(1) && !B_sub_141CABA10()) T_sub_141CABA10(0x20); }
+
 } // namespace wow

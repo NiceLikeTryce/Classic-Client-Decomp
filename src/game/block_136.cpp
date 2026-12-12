@@ -81,4 +81,7 @@ void sub_14223EDD0(void* a, void* b) { { LogFin136b fin; (b != a) ? (void)0 : (f
 extern void A_sub_14222DB00(void*, void*);
 void* sub_14222DB00(void* a, void* b, void* c) { A_sub_14222DB00(b, c); return b; }
 
+extern void T_sub_14220EC10(void*, u32, void*);
+void sub_14220EC10(void* p, void* b) { u32 x = (*reinterpret_cast<u32(***)(void*)>(p))[0xb](p); T_sub_14220EC10(p, x, b); }
+
 } // namespace wow

@@ -112,4 +112,6 @@ void sub_14250C330(u8* p, u32 d) { A_sub_14250C330(p + 0x30, 6); T_sub_14250C330
 extern u8 g_sub_14250C210; extern void A_sub_14250C210(void*, u32); extern void T_sub_14250C210(void*, void*, u32);
 void sub_14250C210(u8* p, u8* b) { void* rbx = *reinterpret_cast<void**>(b); u32 edi; if (rbx) edi = *reinterpret_cast<u32*>(b + 8); else { rbx = &g_sub_14250C210; edi = 0; } A_sub_14250C210(p + 0x30, 5); T_sub_14250C210(p + 0x30, rbx, edi); }
 
+u8 sub_14250DC10(const char* a, const char* b) { signed long long d = b - a; while (1) { u32 r8 = (u8)*a; u32 al = (u8)a[d]; r8 -= al; if (r8) return r8 == 0; a++; if (!al) return r8 == 0; } }
+
 } // namespace wow

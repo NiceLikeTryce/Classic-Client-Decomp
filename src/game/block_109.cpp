@@ -56,4 +56,7 @@ void sub_1425111C0(u8* p) { void* o = *reinterpret_cast<void**>(p + 8); if (o) T
 extern void* g_sub_141B5CDD0;
 void* sub_141B5CDD0(u32 a, u32 b, u32* c, u32* d) { *c = (a != 0); *d = b * 2 + 1; return g_sub_141B5CDD0; }
 
+extern void T_sub_141B79240(void*, u32, void*);
+void sub_141B79240(u8* p, void* b) { T_sub_141B79240(p + 0x628, 1, b); }
+
 } // namespace wow
