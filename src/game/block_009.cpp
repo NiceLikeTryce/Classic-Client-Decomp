@@ -56,7 +56,6 @@ extern u8 vt_sub_140253CE0; extern void A_sub_140253CE0(void*); extern void B_su
 void* sub_140253CE0(void** p, u8 f) { *p = &vt_sub_140253CE0; A_sub_140253CE0(p); if (f & 1) B_sub_140253CE0(p, 0x28); return p; }
 
 extern void* g_sub_14026F540; extern void T_sub_14026F540(void*);
-void sub_14026F540(u8* p, u32 d) { if (d) { if (p[4] & 3) return; *reinterpret_cast<u32*>(p + 0x14) = d; if (d) T_sub_14026F540(g_sub_14026F540); } }
 
 extern "C" __declspec(dllimport) u32 pf_sub_140251000(u16);
 u32 sub_140251000(u16* p) { if (*p == 2 || *p == 0x17) return pf_sub_140251000(p[1]); return 0; }
@@ -91,5 +90,7 @@ long long sub_140253C20(volatile long long* p) { return _InterlockedIncrement64(
 void* sub_1402754D0(u8* p) { *reinterpret_cast<u64*>(p + 0x94) = 0; return p; }
 
 extern u8 g1_sub_1402754E0, g2_sub_1402754E0; extern void A_sub_1402754E0(void*, void*, i32, u32); void sub_1402754E0(u8* p) { if (*reinterpret_cast<long long*>(p + 0x260) >= 0) A_sub_1402754E0(*reinterpret_cast<void**>(p + 0x250), &g1_sub_1402754E0, -6, 0); *reinterpret_cast<u64*>(p + 0x250) = 0; if (*reinterpret_cast<long long*>(p + 0x198) >= 0) A_sub_1402754E0(*reinterpret_cast<void**>(p + 0x188), &g2_sub_1402754E0, -6, 0); *reinterpret_cast<u64*>(p + 0x188) = 0; }
+
+extern void* g_sub_14026F540; extern void T_sub_14026F540(void*); void sub_14026F540(u8* p, u32 d) { if (d) { if (p[4] & 3) return; *reinterpret_cast<u32*>(p + 0x14) = d; } if (d) T_sub_14026F540(g_sub_14026F540); }
 
 } // namespace wow

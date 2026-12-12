@@ -104,7 +104,6 @@ extern void T_sub_1402A7F90(void*, u32, u32); void sub_1402A7F90(u8* p, u8* d) {
 
 extern void A_sub_1402AA790(void*, u32); extern void B_sub_1402AA790(void*, void*, u64); void* sub_1402AA790(u8* p, u64* b) { u32 x = *reinterpret_cast<u32*>(p + 0x18); A_sub_1402AA790(p, 0); u32 y = *reinterpret_cast<u32*>(p + 0x18); A_sub_1402AA790(p, 0); B_sub_1402AA790(p, &x, b[0]); B_sub_1402AA790(p, &y, b[1]); return p; }
 
-u8 sub_1402AA7F0(u8* p, u32 d) { return (u32)(*reinterpret_cast<u64*>(p + 8) >> 0x3a) == d; }
 
 extern u8 vt_sub_1402AFFD0, g_sub_1402AFFD0; extern void A_sub_1402AFFD0(void*, void*, i32, u32); extern void T_sub_1402AFFD0(void*); void sub_1402AFFD0(u8* p) { *reinterpret_cast<void**>(p) = &vt_sub_1402AFFD0; if (*reinterpret_cast<long long*>(p + 0x248) >= 0) A_sub_1402AFFD0(*reinterpret_cast<void**>(p + 0x238), &g_sub_1402AFFD0, -6, 0); T_sub_1402AFFD0(p); }
 
@@ -123,6 +122,9 @@ extern void* g_sub_1402BCA50; u8 sub_1402BCA50(void* p) { return p == g_sub_1402
 struct S_sub_1402BD140 { u64 a; u8 pad[0x58]; }; extern S_sub_1402BD140 arr_sub_1402BD140[0xd]; extern u64 g1_sub_1402BD140, g2_sub_1402BD140; void sub_1402BD140() { for (u64 i = 0; i < 0xd; ++i) arr_sub_1402BD140[i].a = 0; g1_sub_1402BD140 = 0; g2_sub_1402BD140 = 0; }
 
 extern u8 g_sub_1417767C0; extern void T_sub_1417767C0(); void sub_1417767C0() { g_sub_1417767C0 = 0; T_sub_1417767C0(); }
-extern u8 g_sub_1417767C0; extern void T_sub_1417767C0(); void sub_1417767C0() { g_sub_1417767C0 = 0; T_sub_1417767C0(); }
+
+u8 sub_1402AA7F0(u8* p, u64 d) { return (*reinterpret_cast<u64*>(p + 8) >> 0x3a) == d; }
+
+extern void* g1_sub_1402BB3D0; extern u8 g2_sub_1402BB3D0; extern void* g3_sub_1402BB3D0[]; extern void A_sub_1402BB3D0(void*, u8*, u32); void sub_1402BB3D0(u8* p, u8 d, void* e) { A_sub_1402BB3D0(g1_sub_1402BB3D0, &g2_sub_1402BB3D0, d); u8* c = *reinterpret_cast<u8**>(p + 0x778); (*reinterpret_cast<void(***)(void*, void*, void*)>(c))[5](c, d == 0x18 ? nullptr : g3_sub_1402BB3D0[d], e); }
 
 } // namespace wow
