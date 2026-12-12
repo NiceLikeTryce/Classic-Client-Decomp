@@ -225,4 +225,7 @@ bool sub_1403E47A0(void* a, u8 b, void* c) { if (!a) return false; return (*rein
 extern u8 g_sub_1403FCC10;
 void sub_1403FCC10(u8* p, u8* b, u32 c) { if (!g_sub_1403FCC10) return; void* o = *reinterpret_cast<void**>(p + 0x440); void* d = *reinterpret_cast<void**>(b + 0x20); u32 r[4] = {c, c, c, c}; (*reinterpret_cast<void(***)(void*, void*, u32*)>(o))[0x33](o, d, r); }
 
+extern void A_sub_1403D1650(void*, u32);
+void sub_1403D1650(u32 a, void* b, void* c) { A_sub_1403D1650(c, (a << 3) | 2); A_sub_1403D1650(c, (*reinterpret_cast<u32(***)(void*)>(b))[0xb](b)); (*reinterpret_cast<void(***)(void*, void*)>(b))[9](b, c); }
+
 } // namespace wow

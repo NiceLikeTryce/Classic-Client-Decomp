@@ -16,4 +16,7 @@ void sub_141AADDB0(u8* p) { T_sub_141AADDB0(*reinterpret_cast<void**>(*reinterpr
 extern void A_sub_141A83920(u32, u32, u32, u32, u8);
 void sub_141A83920(u32 a, u8 b) { A_sub_141A83920(0, 0, 0, a, b); }
 
+extern void A_sub_141AA4740(void*, void*); extern void B_sub_141AA4740(void*, void*);
+void sub_141AA4740(u8* p) { void* d = *reinterpret_cast<void**>(p + 0x90); *reinterpret_cast<void**>(p + 0x90) = 0; if (d) A_sub_141AA4740(p + 0x90, d); d = *reinterpret_cast<void**>(p + 0x98); *reinterpret_cast<void**>(p + 0x98) = 0; if (d) B_sub_141AA4740(p + 0x98, d); *reinterpret_cast<u64*>(p + 0xa0) = 0; }
+
 } // namespace wow

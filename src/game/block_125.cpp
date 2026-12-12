@@ -92,4 +92,7 @@ void sub_141F70210(void* a, void* b, void* c, void* d, void* e) { T_sub_141F7021
 extern u8 A_sub_141F73670(); extern void B_sub_141F73670();
 u8 sub_141F73670() { if (!A_sub_141F73670()) return 0; B_sub_141F73670(); return 1; }
 
+extern void* A_sub_141F502A0();
+void sub_141F502A0(u32 a, void* b, void* c) { void* o = A_sub_141F502A0(); (*reinterpret_cast<void(***)(void*, u32, u32, u32, void*, void*)>(o))[3](o, 0xdecfc01, 7, a, b, c); }
+
 } // namespace wow

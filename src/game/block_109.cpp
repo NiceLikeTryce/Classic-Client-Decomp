@@ -53,4 +53,7 @@ void sub_14250DC50(u8* p) { void* o = *reinterpret_cast<void**>(p + 8); if (o) T
 extern u8 g_sub_1425111C0; extern void T_sub_1425111C0(void*, void*, i32, u32);
 void sub_1425111C0(u8* p) { void* o = *reinterpret_cast<void**>(p + 8); if (o) T_sub_1425111C0(o, &g_sub_1425111C0, -2, 0); }
 
+extern void* g_sub_141B5CDD0;
+void* sub_141B5CDD0(u32 a, u32 b, u32* c, u32* d) { *c = (a != 0); *d = b * 2 + 1; return g_sub_141B5CDD0; }
+
 } // namespace wow

@@ -32,4 +32,6 @@ void sub_141A32230() { u32 x = A_sub_141A32230(); T_sub_141A32230(x, 2); }
 extern u8 g_sub_141A2F010; extern void A_sub_141A2F010(u8); extern void B_sub_141A2F010(u8);
 void sub_141A2F010(u8 c) { if (g_sub_141A2F010 != c) { g_sub_141A2F010 = c; A_sub_141A2F010(c); } else B_sub_141A2F010(c); }
 
+void sub_141A182C0(u8* p, u8* b) { *reinterpret_cast<u32*>(p + 0x238) |= 0x10u; for (int k = 0; k < 3; k++) { u8 a = b[0x148 + k]; if (a) (*reinterpret_cast<u32*>(p + 0x1b4 + a * 4))++; } }
+
 } // namespace wow

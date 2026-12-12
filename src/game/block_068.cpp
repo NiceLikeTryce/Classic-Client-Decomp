@@ -21,4 +21,6 @@ void sub_1411123C0(u8* a, void* b) { reinterpret_cast<void (*)(void*)>(*reinterp
 extern void A_sub_141125BF0(void*);
 void* sub_141125BF0(u8* p, void* a, u32 i) { u8* q = p + (u64)i * 0x48; if (!*reinterpret_cast<void**>(q + 0x2a0)) A_sub_141125BF0(q); return *reinterpret_cast<void**>(q + 0x2a0); }
 
+u32 sub_14110B240(u8* p, u32 b, u32 c) { u32 mask = (1u << c) | (1u << b); if (*reinterpret_cast<u32*>(p + 0x10) & mask) { u32 cnt = p[0x14]; for (u32 i = 0; i < cnt; i++) { if (*reinterpret_cast<u32*>(p + 8 + i * 4) & mask) return *reinterpret_cast<u32*>(p + i * 4); } } return 0; }
+
 } // namespace wow

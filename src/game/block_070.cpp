@@ -39,4 +39,7 @@ void sub_14118E420(u8* p, void* b, void* c) { A_sub_14118E420(p + 0x10, b, c, *r
 extern void A_sub_1411BD140(void*); extern void B_sub_1411BD140(void*);
 void sub_1411BD140(u32 a, u32 b) { struct { u8 pad[0x20]; u32* p; } s; A_sub_1411BD140(&s); s.p[0] = a; s.p[1] = b; B_sub_1411BD140(&s); }
 
+extern void A_sub_14119B640(void*); extern void B_sub_14119B640(void*); extern void C_sub_14119B640(void*);
+void sub_14119B640(u8* p) { A_sub_14119B640(p); B_sub_14119B640(p + 0x190); void* o = *reinterpret_cast<void**>(p + 0xe0); if (o) { C_sub_14119B640(o); *reinterpret_cast<void**>(p + 0xe0) = 0; } }
+
 } // namespace wow

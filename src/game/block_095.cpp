@@ -32,4 +32,7 @@ void sub_1417EB7F0(u32 c) { void* p = g1_sub_1417EB7F0; if (p && g2_sub_1417EB7F
 extern u8 g_sub_1417DC0B0; extern u64 T_sub_1417DC0B0(void*, const char*);
 u64 sub_1417DC0B0(const char* s) { if (!s || !*s) return 0; return T_sub_1417DC0B0(&g_sub_1417DC0B0, s); }
 
+extern void A_sub_1417E6050(void*, void*, u8, void*);
+void* sub_1417E6050(void* a, void* b, u32 c) { A_sub_1417E6050(a, b, 5, &c); return a; }
+
 } // namespace wow

@@ -100,4 +100,7 @@ void* sub_1408AADA0(u32 i) { return tb_sub_1408AADA0[i]; }
 extern void* tb_sub_1414EF2B0[];
 void* sub_1414EF2B0(u32 i) { return tb_sub_1414EF2B0[i]; }
 
+extern u8 g1_sub_1408ACFD0; extern void* g2_sub_1408ACFD0[256];
+void sub_1408ACFD0(void* a, void* b, void* c) { void* o = g2_sub_1408ACFD0[g1_sub_1408ACFD0]; if (o) (*reinterpret_cast<void(***)(void*, void*, void*, void*)>(o))[2](o, a, b, c); }
+
 } // namespace wow

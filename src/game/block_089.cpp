@@ -18,4 +18,7 @@ void sub_141651520(void* a) { T_sub_141651520(a, 0, 1); }
 extern u32 T_sub_141651530(u32, u32, u8);
 u32 sub_141651530(u8* p) { if (!p || (p[0x14] & 4)) return 0; return T_sub_141651530(*reinterpret_cast<u32*>(p + 4), 0, 1); }
 
+extern u64 T_sub_14164B860(u32, void*);
+u64 sub_14164B860(u8* p) { if (!p) return 0; return T_sub_14164B860(*reinterpret_cast<u32*>(p + 0x88), p + 0x68); }
+
 } // namespace wow

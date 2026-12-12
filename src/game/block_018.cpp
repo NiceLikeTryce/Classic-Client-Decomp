@@ -90,4 +90,7 @@ void sub_1404BDC60(u8* a, void* b, u8* c, u32 d) { if (!c) return; void* o = *re
 extern void A_sub_1404B0E70(void*);
 i32 sub_1404B0E70(u8* p, u32 b, u32 c, u32 d) { u32 x = b; u32 y = c; u32 z = d; A_sub_1404B0E70(p); void* o = *reinterpret_cast<void**>(p + 0x30); (*reinterpret_cast<void (***)(void*, u32, u32, u32)>(o))[0xe](o, x, y, z); return -1; }
 
+extern u32 g_sub_1404B3C40[256];
+void sub_1404B3C40(u8* p, u8* b, u8 c) { void* o = *reinterpret_cast<void**>(p + 0x10); (*reinterpret_cast<void(***)(void*, void*, u32)>(o))[0x35](o, *reinterpret_cast<void**>(b + 8), g_sub_1404B3C40[c]); }
+
 } // namespace wow
