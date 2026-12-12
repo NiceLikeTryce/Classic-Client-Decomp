@@ -43,4 +43,7 @@ void sub_141720850(u8* p) { u8 f = p[0x94]; if (f & 0x20) *reinterpret_cast<u32*
 extern void T_sub_141703D70(u32, u32);
 void sub_141703D70(i32 c) { switch (c) { case 0: case 1: case 2: case 10: T_sub_141703D70(3, 0); return; case 3: T_sub_141703D70(2, 0); return; default: T_sub_141703D70(5, 0); return; } }
 
+extern void* g1_sub_141703DB0[11]; extern u8 g2_sub_141703DB0;
+void* sub_141703DB0(u32 c) { if (c <= 0xa) return g1_sub_141703DB0[c]; return &g2_sub_141703DB0; }
+
 } // namespace wow

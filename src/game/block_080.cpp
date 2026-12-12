@@ -188,4 +188,7 @@ void sub_14143E550(void* a, void* b, void* c) { A_sub_14143E550(a); B_sub_14143E
 extern void A_sub_141437AC0(void*, u32); extern void T_sub_141437AC0(void*, u32);
 void sub_141437AC0(void* a, u8 b) { A_sub_141437AC0(a, 1); T_sub_141437AC0(a, b); }
 
+extern void* g1_sub_141431DB0; extern u32 g2_sub_141431DB0;
+void sub_141431DB0() { void* o = g1_sub_141431DB0; if (o) (*reinterpret_cast<void(***)(void*, u32)>(o))[0](o, 1); g1_sub_141431DB0 = 0; g2_sub_141431DB0 = 0; }
+
 } // namespace wow

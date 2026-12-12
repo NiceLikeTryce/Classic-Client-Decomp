@@ -181,8 +181,6 @@ extern void* g_p32_151f32; extern u8 g_n32_151f32[]; extern void fm32_151f32(voi
 void sub_1425C5190() { if (g_p32_151f32) fm32_151f32(g_p32_151f32, g_n32_151f32, -2, 0); }
 void sub_1425C79A0() { if (g_p32_151f32) fm32_151f32(g_p32_151f32, g_n32_151f32, -2, 0); }
 
-extern long long g1_sub_1425CD4A0; extern void* g2_sub_1425CD4A0; extern u8 g3_sub_1425CD4A0; extern void T_sub_1425CD4A0(void*, void*, i32, u32);
-void sub_1425CD4A0() { if (g1_sub_1425CD4A0 >= 0) T_sub_1425CD4A0(g2_sub_1425CD4A0, &g3_sub_1425CD4A0, -6, 0); }
 
 extern u64 g1_sub_1425CCE00; extern void* g2_sub_1425CCE00; extern u8 g3_sub_1425CCE00; extern void T_sub_1425CCE00(void*, void*, i32, u32);
 void sub_1425CCE00() { if (!(g1_sub_1425CCE00 & 0x8000000000000000ULL)) T_sub_1425CCE00(g2_sub_1425CCE00, &g3_sub_1425CCE00, -6, 0); }
@@ -220,70 +218,6 @@ void sub_1425CD590() { if (!(g1_sub_1425CD590 & 0x8000000000000000ULL)) T_sub_14
 extern u64 g1_sub_1425CD600; extern void* g2_sub_1425CD600; extern u8 g3_sub_1425CD600; extern void T_sub_1425CD600(void*, void*, i32, u32);
 void sub_1425CD600() { if (!(g1_sub_1425CD600 & 0x8000000000000000ULL)) T_sub_1425CD600(g2_sub_1425CD600, &g3_sub_1425CD600, -6, 0); }
 
-extern u64 g1_sub_1425A8E20; extern void* g2_sub_1425A8E20; extern u8 g3_sub_1425A8E20; extern void T_sub_1425A8E20(void*, void*, i32, u32);
-void sub_1425A8E20() { if (!(g1_sub_1425A8E20 & 0x8000000000000000ULL)) T_sub_1425A8E20(g2_sub_1425A8E20, &g3_sub_1425A8E20, -6, 0); }
-extern u64 g1_sub_1425B4460; extern void* g2_sub_1425B4460; extern u8 g3_sub_1425B4460; extern void T_sub_1425B4460(void*, void*, i32, u32);
-void sub_1425B4460() { if (!(g1_sub_1425B4460 & 0x8000000000000000ULL)) T_sub_1425B4460(g2_sub_1425B4460, &g3_sub_1425B4460, -6, 0); }
-extern u64 g1_sub_1425C2620; extern void* g2_sub_1425C2620; extern u8 g3_sub_1425C2620; extern void T_sub_1425C2620(void*, void*, i32, u32);
-void sub_1425C2620() { if (!(g1_sub_1425C2620 & 0x8000000000000000ULL)) T_sub_1425C2620(g2_sub_1425C2620, &g3_sub_1425C2620, -6, 0); }
-extern u64 g1_sub_1425C4A20; extern void* g2_sub_1425C4A20; extern u8 g3_sub_1425C4A20; extern void T_sub_1425C4A20(void*, void*, i32, u32);
-void sub_1425C4A20() { if (!(g1_sub_1425C4A20 & 0x8000000000000000ULL)) T_sub_1425C4A20(g2_sub_1425C4A20, &g3_sub_1425C4A20, -6, 0); }
-extern u64 g1_sub_1425C5BE0; extern void* g2_sub_1425C5BE0; extern u8 g3_sub_1425C5BE0; extern void T_sub_1425C5BE0(void*, void*, i32, u32);
-void sub_1425C5BE0() { if (!(g1_sub_1425C5BE0 & 0x8000000000000000ULL)) T_sub_1425C5BE0(g2_sub_1425C5BE0, &g3_sub_1425C5BE0, -6, 0); }
-extern u64 g1_sub_1425C93F0; extern void* g2_sub_1425C93F0; extern u8 g3_sub_1425C93F0; extern void T_sub_1425C93F0(void*, void*, i32, u32);
-void sub_1425C93F0() { if (!(g1_sub_1425C93F0 & 0x8000000000000000ULL)) T_sub_1425C93F0(g2_sub_1425C93F0, &g3_sub_1425C93F0, -6, 0); }
-extern u64 g1_sub_1425CBA70; extern void* g2_sub_1425CBA70; extern u8 g3_sub_1425CBA70; extern void T_sub_1425CBA70(void*, void*, i32, u32);
-void sub_1425CBA70() { if (!(g1_sub_1425CBA70 & 0x8000000000000000ULL)) T_sub_1425CBA70(g2_sub_1425CBA70, &g3_sub_1425CBA70, -6, 0); }
-extern u64 g1_sub_1425CC180; extern void* g2_sub_1425CC180; extern u8 g3_sub_1425CC180; extern void T_sub_1425CC180(void*, void*, i32, u32);
-void sub_1425CC180() { if (!(g1_sub_1425CC180 & 0x8000000000000000ULL)) T_sub_1425CC180(g2_sub_1425CC180, &g3_sub_1425CC180, -6, 0); }
-extern u64 g1_sub_1425CC270; extern void* g2_sub_1425CC270; extern u8 g3_sub_1425CC270; extern void T_sub_1425CC270(void*, void*, i32, u32);
-void sub_1425CC270() { if (!(g1_sub_1425CC270 & 0x8000000000000000ULL)) T_sub_1425CC270(g2_sub_1425CC270, &g3_sub_1425CC270, -6, 0); }
-extern u64 g1_sub_1425CCAC0; extern void* g2_sub_1425CCAC0; extern u8 g3_sub_1425CCAC0; extern void T_sub_1425CCAC0(void*, void*, i32, u32);
-void sub_1425CCAC0() { if (!(g1_sub_1425CCAC0 & 0x8000000000000000ULL)) T_sub_1425CCAC0(g2_sub_1425CCAC0, &g3_sub_1425CCAC0, -6, 0); }
-extern u64 g1_sub_1425CCB60; extern void* g2_sub_1425CCB60; extern u8 g3_sub_1425CCB60; extern void T_sub_1425CCB60(void*, void*, i32, u32);
-void sub_1425CCB60() { if (!(g1_sub_1425CCB60 & 0x8000000000000000ULL)) T_sub_1425CCB60(g2_sub_1425CCB60, &g3_sub_1425CCB60, -6, 0); }
-extern u64 g1_sub_1425CD440; extern void* g2_sub_1425CD440; extern u8 g3_sub_1425CD440; extern void T_sub_1425CD440(void*, void*, i32, u32);
-void sub_1425CD440() { if (!(g1_sub_1425CD440 & 0x8000000000000000ULL)) T_sub_1425CD440(g2_sub_1425CD440, &g3_sub_1425CD440, -6, 0); }
-extern u64 g1_sub_1425CD4A0; extern void* g2_sub_1425CD4A0; extern u8 g3_sub_1425CD4A0; extern void T_sub_1425CD4A0(void*, void*, i32, u32);
-void sub_1425CD4A0() { if (!(g1_sub_1425CD4A0 & 0x8000000000000000ULL)) T_sub_1425CD4A0(g2_sub_1425CD4A0, &g3_sub_1425CD4A0, -6, 0); }
-extern u64 g1_sub_1425CD530; extern void* g2_sub_1425CD530; extern u8 g3_sub_1425CD530; extern void T_sub_1425CD530(void*, void*, i32, u32);
-void sub_1425CD530() { if (!(g1_sub_1425CD530 & 0x8000000000000000ULL)) T_sub_1425CD530(g2_sub_1425CD530, &g3_sub_1425CD530, -6, 0); }
-extern u64 g1_sub_1425CD590; extern void* g2_sub_1425CD590; extern u8 g3_sub_1425CD590; extern void T_sub_1425CD590(void*, void*, i32, u32);
-void sub_1425CD590() { if (!(g1_sub_1425CD590 & 0x8000000000000000ULL)) T_sub_1425CD590(g2_sub_1425CD590, &g3_sub_1425CD590, -6, 0); }
-extern u64 g1_sub_1425CD600; extern void* g2_sub_1425CD600; extern u8 g3_sub_1425CD600; extern void T_sub_1425CD600(void*, void*, i32, u32);
-void sub_1425CD600() { if (!(g1_sub_1425CD600 & 0x8000000000000000ULL)) T_sub_1425CD600(g2_sub_1425CD600, &g3_sub_1425CD600, -6, 0); }
 
-extern u64 g1_sub_1425A8E20; extern void* g2_sub_1425A8E20; extern u8 g3_sub_1425A8E20; extern void T_sub_1425A8E20(void*, void*, i32, u32);
-void sub_1425A8E20() { if (!(g1_sub_1425A8E20 & 0x8000000000000000ULL)) T_sub_1425A8E20(g2_sub_1425A8E20, &g3_sub_1425A8E20, -6, 0); }
-extern u64 g1_sub_1425B4460; extern void* g2_sub_1425B4460; extern u8 g3_sub_1425B4460; extern void T_sub_1425B4460(void*, void*, i32, u32);
-void sub_1425B4460() { if (!(g1_sub_1425B4460 & 0x8000000000000000ULL)) T_sub_1425B4460(g2_sub_1425B4460, &g3_sub_1425B4460, -6, 0); }
-extern u64 g1_sub_1425C2620; extern void* g2_sub_1425C2620; extern u8 g3_sub_1425C2620; extern void T_sub_1425C2620(void*, void*, i32, u32);
-void sub_1425C2620() { if (!(g1_sub_1425C2620 & 0x8000000000000000ULL)) T_sub_1425C2620(g2_sub_1425C2620, &g3_sub_1425C2620, -6, 0); }
-extern u64 g1_sub_1425C4A20; extern void* g2_sub_1425C4A20; extern u8 g3_sub_1425C4A20; extern void T_sub_1425C4A20(void*, void*, i32, u32);
-void sub_1425C4A20() { if (!(g1_sub_1425C4A20 & 0x8000000000000000ULL)) T_sub_1425C4A20(g2_sub_1425C4A20, &g3_sub_1425C4A20, -6, 0); }
-extern u64 g1_sub_1425C5BE0; extern void* g2_sub_1425C5BE0; extern u8 g3_sub_1425C5BE0; extern void T_sub_1425C5BE0(void*, void*, i32, u32);
-void sub_1425C5BE0() { if (!(g1_sub_1425C5BE0 & 0x8000000000000000ULL)) T_sub_1425C5BE0(g2_sub_1425C5BE0, &g3_sub_1425C5BE0, -6, 0); }
-extern u64 g1_sub_1425C93F0; extern void* g2_sub_1425C93F0; extern u8 g3_sub_1425C93F0; extern void T_sub_1425C93F0(void*, void*, i32, u32);
-void sub_1425C93F0() { if (!(g1_sub_1425C93F0 & 0x8000000000000000ULL)) T_sub_1425C93F0(g2_sub_1425C93F0, &g3_sub_1425C93F0, -6, 0); }
-extern u64 g1_sub_1425CBA70; extern void* g2_sub_1425CBA70; extern u8 g3_sub_1425CBA70; extern void T_sub_1425CBA70(void*, void*, i32, u32);
-void sub_1425CBA70() { if (!(g1_sub_1425CBA70 & 0x8000000000000000ULL)) T_sub_1425CBA70(g2_sub_1425CBA70, &g3_sub_1425CBA70, -6, 0); }
-extern u64 g1_sub_1425CC180; extern void* g2_sub_1425CC180; extern u8 g3_sub_1425CC180; extern void T_sub_1425CC180(void*, void*, i32, u32);
-void sub_1425CC180() { if (!(g1_sub_1425CC180 & 0x8000000000000000ULL)) T_sub_1425CC180(g2_sub_1425CC180, &g3_sub_1425CC180, -6, 0); }
-extern u64 g1_sub_1425CC270; extern void* g2_sub_1425CC270; extern u8 g3_sub_1425CC270; extern void T_sub_1425CC270(void*, void*, i32, u32);
-void sub_1425CC270() { if (!(g1_sub_1425CC270 & 0x8000000000000000ULL)) T_sub_1425CC270(g2_sub_1425CC270, &g3_sub_1425CC270, -6, 0); }
-extern u64 g1_sub_1425CCAC0; extern void* g2_sub_1425CCAC0; extern u8 g3_sub_1425CCAC0; extern void T_sub_1425CCAC0(void*, void*, i32, u32);
-void sub_1425CCAC0() { if (!(g1_sub_1425CCAC0 & 0x8000000000000000ULL)) T_sub_1425CCAC0(g2_sub_1425CCAC0, &g3_sub_1425CCAC0, -6, 0); }
-extern u64 g1_sub_1425CCB60; extern void* g2_sub_1425CCB60; extern u8 g3_sub_1425CCB60; extern void T_sub_1425CCB60(void*, void*, i32, u32);
-void sub_1425CCB60() { if (!(g1_sub_1425CCB60 & 0x8000000000000000ULL)) T_sub_1425CCB60(g2_sub_1425CCB60, &g3_sub_1425CCB60, -6, 0); }
-extern u64 g1_sub_1425CD440; extern void* g2_sub_1425CD440; extern u8 g3_sub_1425CD440; extern void T_sub_1425CD440(void*, void*, i32, u32);
-void sub_1425CD440() { if (!(g1_sub_1425CD440 & 0x8000000000000000ULL)) T_sub_1425CD440(g2_sub_1425CD440, &g3_sub_1425CD440, -6, 0); }
-extern u64 g1_sub_1425CD4A0; extern void* g2_sub_1425CD4A0; extern u8 g3_sub_1425CD4A0; extern void T_sub_1425CD4A0(void*, void*, i32, u32);
-void sub_1425CD4A0() { if (!(g1_sub_1425CD4A0 & 0x8000000000000000ULL)) T_sub_1425CD4A0(g2_sub_1425CD4A0, &g3_sub_1425CD4A0, -6, 0); }
-extern u64 g1_sub_1425CD530; extern void* g2_sub_1425CD530; extern u8 g3_sub_1425CD530; extern void T_sub_1425CD530(void*, void*, i32, u32);
-void sub_1425CD530() { if (!(g1_sub_1425CD530 & 0x8000000000000000ULL)) T_sub_1425CD530(g2_sub_1425CD530, &g3_sub_1425CD530, -6, 0); }
-extern u64 g1_sub_1425CD590; extern void* g2_sub_1425CD590; extern u8 g3_sub_1425CD590; extern void T_sub_1425CD590(void*, void*, i32, u32);
-void sub_1425CD590() { if (!(g1_sub_1425CD590 & 0x8000000000000000ULL)) T_sub_1425CD590(g2_sub_1425CD590, &g3_sub_1425CD590, -6, 0); }
-extern u64 g1_sub_1425CD600; extern void* g2_sub_1425CD600; extern u8 g3_sub_1425CD600; extern void T_sub_1425CD600(void*, void*, i32, u32);
-void sub_1425CD600() { if (!(g1_sub_1425CD600 & 0x8000000000000000ULL)) T_sub_1425CD600(g2_sub_1425CD600, &g3_sub_1425CD600, -6, 0); }
 
 } // namespace wow

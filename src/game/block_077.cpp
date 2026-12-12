@@ -28,4 +28,6 @@ void sub_141361590(u8* a, void* b) { u8 c = *(*reinterpret_cast<u8**>(a + 0x180)
 extern u8 T_sub_141355CE0(void*);
 u8 sub_141355CE0(u8* p) { u8* r10 = *reinterpret_cast<u8**>(*reinterpret_cast<u8**>(p + 8) + 0x10); if ((*reinterpret_cast<u32*>(r10 + 0x14) >> 4) & 1) return 0; return T_sub_141355CE0(p); }
 
+u32 sub_141358FC0(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x470); if (o) return (*reinterpret_cast<u32(***)(void*)>(o))[0x30](o); return 5; }
+
 } // namespace wow

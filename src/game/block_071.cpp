@@ -154,4 +154,7 @@ u32 sub_1411E9170(u8* p) { u32 c = (*reinterpret_cast<u32*>(p + 0x18) -= 1); if 
 extern void* A_sub_1411E5080(u32); extern u64 B_sub_1411E5080(void*);
 void sub_1411E5080(u32* a, u32* b) { u64 v = B_sub_1411E5080(A_sub_1411E5080(0)); if (a) *a = (u32)v; if (b) *b = (u32)(v >> 0x20); }
 
+extern void* g_sub_1411DC400; extern void A_sub_1411DC400(void*, u32, u16, void*, void*, void*, u32);
+void sub_1411DC400(u32 a, u16 b, void* c, void* d, void* e, u32 f) { if (g_sub_1411DC400) A_sub_1411DC400(g_sub_1411DC400, a, b, c, d, e, f); }
+
 } // namespace wow
