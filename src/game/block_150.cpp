@@ -2643,4 +2643,7 @@ DEF_FREE68_150(sub_1425B73B0)
 
 u32 sub_1425A02E0(u32** a, u8* b) { u32 c = **a; u32 (*fn)(u32, u32**) = *reinterpret_cast<u32(**)(u32, u32**)>(b + 0x50); if (fn) return fn(c, a); return 1; }
 
+extern void* g1_sub_1425BB8C0; extern u8 g2_sub_1425BB8C0; extern void T_sub_1425BB8C0(void*, void*, i32, u32);
+void sub_1425BB8C0() { T_sub_1425BB8C0(g1_sub_1425BB8C0, &g2_sub_1425BB8C0, -6, 0); }
+
 } // namespace wow

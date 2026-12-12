@@ -11,4 +11,9 @@ struct E_sub_14239EB80 { i32 next; u8 pad[0x38]; u8 flag; u8 p2[3]; };
 struct S_sub_14239EB80 { u8 p[0xa0]; E_sub_14239EB80* arr; };
 void sub_14239EB80(S_sub_14239EB80* s, i32 i) { s->arr[i].flag = 1; while (i != -1) { s->arr[i].flag = 1; i = s->arr[i].next; } }
 
+struct E_sub_14238B190 { u64 a, b, c; };
+struct S_sub_14238B190 { u8 p[0x112 * 24]; E_sub_14238B190 arr[1]; };
+extern void T_sub_14238B190(E_sub_14238B190*, void*, i32);
+void sub_14238B190(S_sub_14238B190* s, void* b, i32 c) { T_sub_14238B190(&s->arr[c], b, c); }
+
 } // namespace wow

@@ -21,4 +21,6 @@ void sub_1422AD1B0() { T_sub_1422AD1B0(); }
 extern void T_sub_1422AD1C0();
 void sub_1422AD1C0() { T_sub_1422AD1C0(); }
 
+void sub_1422BCCC0(u8* p, u8* b, u64 c) { *reinterpret_cast<u8**>(p + 0x20) = b; *reinterpret_cast<u8**>(p + 0x28) = b + c; *reinterpret_cast<u32*>(p + 0x10) = 0; *reinterpret_cast<u64*>(p + 8) = 0; *reinterpret_cast<u64*>(p) = 0; *reinterpret_cast<u8**>(p + 0x18) = b; }
+
 } // namespace wow

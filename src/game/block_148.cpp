@@ -96,4 +96,14 @@ void sub_142537F50(void* a, i32 d) { switch (d) { case 1: T_sub_142537F50(a, 0);
 extern void A_sub_14250C4F0(void*, u32); extern void T_sub_14250C4F0(void*, u32);
 void sub_14250C4F0(u8* p, u8 d) { A_sub_14250C4F0(p + 0x30, d + 1); T_sub_14250C4F0(p + 0x30, d); }
 
+extern void A_sub_14250CDC0(void*, u32); extern void T_sub_14250CDC0(void*, void*);
+void sub_14250CDC0(u8* p, void* b) { A_sub_14250CDC0(p + 0x30, 6); T_sub_14250CDC0(p + 0x30, b); }
+
+extern void A_sub_14250C470(void*, u32); extern void T_sub_14250C470(void*, void*);
+void sub_14250C470(u8* p, void* b) { A_sub_14250C470(p + 0x30, 6); T_sub_14250C470(p + 0x30, b); }
+extern void A_sub_14250C4B0(void*, u32); extern void T_sub_14250C4B0(void*, void*);
+void sub_14250C4B0(u8* p, void* b) { A_sub_14250C4B0(p + 0x30, 6); T_sub_14250C4B0(p + 0x30, b); }
+extern void A_sub_14250CE00(void*, u32); extern void T_sub_14250CE00(void*, void*);
+void sub_14250CE00(u8* p, void* b) { A_sub_14250CE00(p + 0x30, 6); T_sub_14250CE00(p + 0x30, b); }
+
 } // namespace wow
