@@ -89,4 +89,7 @@ void sub_141F701E0(void* a, void* b, void* c, void* d, void* e) { T_sub_141F701E
 extern void T_sub_141F70210(void*, void*, void*, void*);
 void sub_141F70210(void* a, void* b, void* c, void* d, void* e) { T_sub_141F70210(b, c, d, e); }
 
+extern u8 A_sub_141F73670(); extern void B_sub_141F73670();
+u8 sub_141F73670() { if (!A_sub_141F73670()) return 0; B_sub_141F73670(); return 1; }
+
 } // namespace wow

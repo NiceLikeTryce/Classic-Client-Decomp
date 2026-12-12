@@ -29,4 +29,7 @@ u8 sub_1417ED170() { void* p = g1_sub_1417ED170; if (p && g2_sub_1417ED170) { A_
 extern void* g1_sub_1417EB7F0; extern u8 g2_sub_1417EB7F0; extern void T_sub_1417EB7F0(void*, u32);
 void sub_1417EB7F0(u32 c) { void* p = g1_sub_1417EB7F0; if (p && g2_sub_1417EB7F0) T_sub_1417EB7F0(p, c); }
 
+extern u8 g_sub_1417DC0B0; extern u64 T_sub_1417DC0B0(void*, const char*);
+u64 sub_1417DC0B0(const char* s) { if (!s || !*s) return 0; return T_sub_1417DC0B0(&g_sub_1417DC0B0, s); }
+
 } // namespace wow

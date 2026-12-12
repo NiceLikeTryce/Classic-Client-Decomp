@@ -55,4 +55,7 @@ void sub_1418E5620(void* a, void* b, u8 c) { u8* r = A_sub_1418E5620(a, b); if (
 extern void A_sub_1418DF200(u32, void*, u32); extern void B_sub_1418DF200(u32, u32); extern void T_sub_1418DF200(u32, u32, u8);
 void sub_1418DF200(void* a, u32 b, void* c, u32 d) { A_sub_1418DF200(b, c, d); B_sub_1418DF200(b, d); T_sub_1418DF200(b, d, 1); }
 
+extern u32 A_sub_1418D2FB0(void*);
+u8 sub_1418D2FB0(u8* p) { u32 v = *reinterpret_cast<u32*>(p + 0x300); if (v && A_sub_1418D2FB0(p) >= v) return 0; return 1; }
+
 } // namespace wow
