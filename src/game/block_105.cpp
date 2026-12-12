@@ -153,4 +153,7 @@ u32 sub_141A51130(void* p) { if (!p) return 0; return T_sub_141A51130(p); }
 extern u32 T_sub_141A51190(void*);
 u32 sub_141A51190(void* p) { if (!p) return 0; return T_sub_141A51190(p); }
 
+extern void T_sub_141A79E90(void*);
+void sub_141A79E90(u8* p) { if (**reinterpret_cast<u64**>(p + 0x28)) T_sub_141A79E90(p); }
+
 } // namespace wow

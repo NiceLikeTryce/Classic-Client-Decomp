@@ -55,4 +55,7 @@ void sub_141BB2C90(u32 c) { T_sub_141BB2C90(*reinterpret_cast<void**>(g_sub_141B
 extern u8* g_sub_141BB3610; extern void T_sub_141BB3610(void*, u32, void*);
 void sub_141BB3610(u32 c, void* b) { T_sub_141BB3610(*reinterpret_cast<void**>(g_sub_141BB3610 + 8), c, b); }
 
+extern u8* g_sub_141BB2C50; extern void T_sub_141BB2C50(void*, void*);
+void sub_141BB2C50(void* p) { T_sub_141BB2C50(*reinterpret_cast<void**>(g_sub_141BB2C50 + 8), p); }
+
 } // namespace wow

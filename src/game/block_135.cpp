@@ -44,4 +44,7 @@ void sub_1421DDF80(u8* p, i32* b, u8* c) { if (*reinterpret_cast<u32*>(c + 0x28)
 extern void A_sub_1421FDD60(void*, void*, void*, void*, u32);
 u8* sub_1421FDD60(u8* p, void* b) { u32 err; u8* x; A_sub_1421FDD60(*reinterpret_cast<void**>(*reinterpret_cast<u8**>(p + 0x10) + 0x90), &err, p, b, 2); if (err && !x[0x34]) return x; return 0; }
 
+extern void T_sub_1421E9C70(void*, u32);
+void sub_1421E9C70(void* a, u32 b) { T_sub_1421E9C70(a, b * 4); }
+
 } // namespace wow

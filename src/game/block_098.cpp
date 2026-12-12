@@ -26,4 +26,7 @@ void sub_1418B5130(u8* p) { T_sub_1418B5130(p - 0x1d8); }
 extern u8 T_sub_1418AFA70(void*, u16);
 u8 sub_1418AFA70(void* a, u16 b) { if (b != 0x4b) return T_sub_1418AFA70(a, b); return 1; }
 
+extern void T1_sub_1418B1C40(void*); extern void T2_sub_1418B1C40(void*);
+void sub_1418B1C40(u8* p) { if (*reinterpret_cast<signed char*>(p + 0x308) < 0) T1_sub_1418B1C40(p); else T2_sub_1418B1C40(p); }
+
 } // namespace wow

@@ -584,4 +584,10 @@ u8* sub_140A7EE00(u8* p, void* a, void* b, u32 c, void* d, u32 e) { *reinterpret
 extern u8 vt_sub_140A55BC0;
 u8* sub_140A55BC0(u8* p) { *reinterpret_cast<void**>(p) = &vt_sub_140A55BC0; *reinterpret_cast<u8**>(p + 0x28) = p + 0x40; *reinterpret_cast<u64*>(p + 0x38) = 0x8000000000000020ULL; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<u64*>(p + 0x30) = 0; return p; }
 
+extern u8 vt_sub_140A52EE0;
+u8* sub_140A52EE0(u8* p) { *reinterpret_cast<void**>(p) = &vt_sub_140A52EE0; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<u64*>(p + 0x20) = 0; *reinterpret_cast<u64*>(p + 0x28) = 0; return p; }
+
+extern u8 vt_sub_140A58E70;
+u8* sub_140A58E70(u8* p) { *reinterpret_cast<void**>(p) = &vt_sub_140A58E70; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<u64*>(p + 0x20) = 0; *reinterpret_cast<u64*>(p + 0x28) = 0; return p; }
+
 } // namespace wow

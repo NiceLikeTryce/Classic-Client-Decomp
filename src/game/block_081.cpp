@@ -322,4 +322,7 @@ void sub_141479620(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x70); if (o
 extern void T_sub_141479C50(void*);
 void sub_141479C50(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x70); if (o) T_sub_141479C50(o); }
 
+extern void* T_sub_141470610(void*);
+void* sub_141470610(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x10); if (o) return T_sub_141470610(o); return 0; }
+
 } // namespace wow

@@ -15,4 +15,7 @@ void sub_141D40B70(u8* p) { if (A_sub_141D40B70(p) == 0x39) p[0x24c] = 1; }
 
 u32 sub_141D6F110(u32 c) { u32 a = 0; while (c) { a++; c >>= 1; } return a; }
 
+extern void T_sub_141D66B80(u32, u32);
+void sub_141D66B80() { T_sub_141D66B80(1, 0x70); }
+
 } // namespace wow

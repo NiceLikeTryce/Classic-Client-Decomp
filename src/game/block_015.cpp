@@ -240,4 +240,7 @@ u8* sub_1403CB920(u8* p) { *reinterpret_cast<u64*>(p + 0x10) = 0; *reinterpret_c
 extern u8 g_sub_1403F2E00; extern void T_sub_1403F2E00(void*, void*, i32, u32);
 void sub_1403F2E00(u8* p) { u64 n = *reinterpret_cast<u64*>(p); for (u64 i = 0; i < n; i++) { u8* a = *reinterpret_cast<u8**>(p + 8) + i * 0x10; if (*reinterpret_cast<u32*>(a)) { void* o = *reinterpret_cast<void**>(a + 8); if (o) { *reinterpret_cast<void**>(a + 8) = 0; (*reinterpret_cast<void(***)(void*)>(o))[2](o); } } } T_sub_1403F2E00(*reinterpret_cast<void**>(p + 8), &g_sub_1403F2E00, -6, 0); }
 
+extern u8 vt_sub_1403C5E60; extern void A_sub_1403C5E60(void*); extern void B_sub_1403C5E60(void*, void*);
+u8* sub_1403C5E60(u8* p, void* b) { *reinterpret_cast<u64*>(p + 0x10) = 0; *reinterpret_cast<void**>(p) = &vt_sub_1403C5E60; *reinterpret_cast<u8**>(p + 8) = p + 0x20; *reinterpret_cast<u64*>(p + 0x18) = 0x800000000000000fULL; p[0x20] = 0; A_sub_1403C5E60(p); B_sub_1403C5E60(p, b); return p; }
+
 } // namespace wow

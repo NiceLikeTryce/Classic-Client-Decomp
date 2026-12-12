@@ -17,4 +17,7 @@ void sub_1415F0A90(u8 c, u8 d) { u32 v = g_sub_1415F0A90; if (d) v |= (1u << c);
 extern void T_sub_1415E5210(u32, void*, u32);
 void sub_1415E5210(u32 a, void* b, u32 c) { if (a && !c) T_sub_1415E5210(a, b, 0); }
 
+extern void T1_sub_1415D7470(u32); extern void T2_sub_1415D7470(u32);
+void sub_1415D7470(u32** p) { u32 c = **p; if ((i32)c > 0) T1_sub_1415D7470(c); else T2_sub_1415D7470(c); }
+
 } // namespace wow

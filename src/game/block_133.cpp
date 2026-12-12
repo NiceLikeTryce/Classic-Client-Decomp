@@ -37,4 +37,6 @@ u32 sub_142179D00(u8* p, void* b, u64* c) { *c = 0; void* x; u32 r = A_sub_14217
 extern void* A_sub_142167F60(void*, u8); extern void* B_sub_142167F60(); extern void T_sub_142167F60(void*, void*);
 void sub_142167F60(void* a, void* b) { void* x = A_sub_142167F60(b, 1); T_sub_142167F60(B_sub_142167F60(), x); }
 
+void sub_14214B920(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x18); (*reinterpret_cast<void(***)(void*)>(o))[6](o); }
+
 } // namespace wow
