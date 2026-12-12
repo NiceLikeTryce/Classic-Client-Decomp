@@ -2659,4 +2659,6 @@ void sub_1425C6850() { for (u64 i = 0; i < g1_sub_1425C6850; i++) A_sub_1425C685
 extern void T_sub_142589ED0(void*);
 void sub_142589ED0(void* a, void* b) { if (b) T_sub_142589ED0(b); }
 
+extern u8 g1_sub_1425AD710, g2_sub_1425AD710, g3_sub_1425AD710; extern u8 flag_sub_1425AD710; extern void* ptr_sub_1425AD710; extern void A_sub_1425AD710(void*); extern void B_sub_1425AD710(void*); extern void T_sub_1425AD710(void*); void sub_1425AD710() { ptr_sub_1425AD710 = &g1_sub_1425AD710; if (flag_sub_1425AD710) { A_sub_1425AD710(&g2_sub_1425AD710); void (*fn)(void*) = *reinterpret_cast<void(**)(void*)>(ptr_sub_1425AD710); if (fn == B_sub_1425AD710) B_sub_1425AD710(&g2_sub_1425AD710); else fn(&g2_sub_1425AD710); flag_sub_1425AD710 = 0; } T_sub_1425AD710(&g3_sub_1425AD710); }
+
 } // namespace wow

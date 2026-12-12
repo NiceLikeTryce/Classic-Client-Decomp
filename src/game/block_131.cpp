@@ -34,4 +34,6 @@ void sub_1420F98A0(void* a, void* b, u32 c) { T_sub_1420F98A0(b, c, a); }
 
 void sub_1420EB650(u8* p, void* b) { if (p) *reinterpret_cast<void**>(p + 0x448) = b; }
 
+void sub_1420DCE90(u8* p, u32 d) { if (p) *reinterpret_cast<u32*>(p + 0x1e8) = d; }
+
 } // namespace wow

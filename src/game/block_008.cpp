@@ -80,6 +80,11 @@ extern void* A_sub_140210560(void*, void*, void*, u32, u64, u32);
 bool sub_140210560(void* a, void* b, void** c, void* d, u32 e) { void* r = A_sub_140210560(a, b, &c, 0, 0, e); *c = r; return r != 0; }
 
 extern void T_sub_14020A620(u32, u32, u32, void*, u32, u32);
-void sub_14020A620(u32 a, u32 b, u32 c, u32 d, void* e, u32 f, u32 g) { T_sub_14020A620(c, d, b, e, g, f); }
+
+extern void T_sub_14020A620(u32, u32, void*, u32, u32, u32); void sub_14020A620(u64, u32 b, u32 c, u32 d, void* e, u32 f, u32 g) { T_sub_14020A620(c, d, e, g, f, b); }
+
+extern u32 g_sub_14020E0B0; u8 sub_14020E0B0() { return g_sub_14020E0B0 != 0; }
+
+extern void A_sub_140210280(void*); void* sub_140210280(u64* p) { *p = 0; A_sub_140210280(p); return p; }
 
 } // namespace wow

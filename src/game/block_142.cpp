@@ -22,4 +22,6 @@ void sub_14238B170(E_sub_14238B170** p, void* b, i32 c) { T_sub_14238B170(&p[0][
 extern void T_sub_14238B3E0(void*, void*, void*, void*, u8);
 void sub_14238B3E0(void** p, void* b, void* c, void* d, u8 e) { T_sub_14238B3E0(*p, b, c, d, e); }
 
+extern void T_sub_14238B530(u8*); void sub_14238B530(u8** p) { T_sub_14238B530(*p + 0x17f8); }
+
 } // namespace wow

@@ -78,4 +78,6 @@ void sub_141F9DB90(u8* p) { u8* rbx = *reinterpret_cast<u8**>(p + 8); struct { v
 extern void T_sub_141F9CDB0(void*, u32);
 void sub_141F9CDB0(u8* p, u32* b) { T_sub_141F9CDB0(*reinterpret_cast<u8**>(p + 8) + 0xea8, *b); }
 
+extern u8 vt_sub_141FA3FD0; extern void A_sub_141FA3FD0(void*); extern void B_sub_141FA3FD0(void*, void*); extern void C_sub_141FA3FD0(void*); extern void D_sub_141FA3FD0(void*, u32, i32, u32); void sub_141FA3FD0(u8* p) { struct L { void* vt; void* self; } l = { &vt_sub_141FA3FD0, p }; A_sub_141FA3FD0(p + 0xed8); B_sub_141FA3FD0(p + 0xee0, &l); C_sub_141FA3FD0(p + 0xed8); if (((u64)l.vt & 1) == 0) { (*reinterpret_cast<void(***)(void*, u32)>(l.vt))[0](&l, 0); } if ((u64)l.vt & 1) { void* q = reinterpret_cast<void*>((u64)l.vt & ~1ULL); if (q) D_sub_141FA3FD0(q, 0, -6, 0); } }
+
 } // namespace wow
