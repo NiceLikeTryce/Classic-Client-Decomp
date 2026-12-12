@@ -29,4 +29,7 @@ void sub_1420D5340(void* p) { if (p) g_sub_1420D5340(p); }
 
 void* sub_1420F8570(u8* p) { *reinterpret_cast<u16*>(p + 0x4cd) = 0xffff; return p; }
 
+extern void T_sub_1420F98A0(void*, u32, void*);
+void sub_1420F98A0(void* a, void* b, u32 c) { T_sub_1420F98A0(b, c, a); }
+
 } // namespace wow

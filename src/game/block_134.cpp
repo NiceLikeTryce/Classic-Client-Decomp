@@ -41,4 +41,6 @@ u8* sub_14218A0A0(u8* p) { u64 r8 = *reinterpret_cast<u64*>(p + 0x28); u64 sz = 
 extern void A_sub_14218A060(void*); extern void B_sub_14218A060(void*); extern void T_sub_14218A060(void*);
 void sub_14218A060(u8* p) { A_sub_14218A060(p + 0x30); if (!p[0x40]) { p[0x40] = 1; B_sub_14218A060(p + 0x38); } T_sub_14218A060(p + 0x30); }
 
+void* sub_1421B59C0(u8* p) { *reinterpret_cast<u64*>(p + 0x138) = 0; return p; }
+
 } // namespace wow

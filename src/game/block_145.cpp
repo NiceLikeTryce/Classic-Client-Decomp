@@ -92,4 +92,10 @@ u32 sub_1424558C0(void* p) { void* x = A_sub_1424558C0(p, 0); C_sub_1424558C0(x,
 extern void* A_sub_142448700(); extern void B_sub_142448700(void*, i32, u32); extern u32 g1_sub_142448700; extern i32 g2_sub_142448700;
 void sub_142448700() { B_sub_142448700(A_sub_142448700(), -10000, g1_sub_142448700); g2_sub_142448700 = -2; }
 
+extern u8 g_sub_142455A50; extern void T_sub_142455A50(void*, u32, void*);
+void sub_142455A50(void* p) { T_sub_142455A50(p, 0, &g_sub_142455A50); }
+
+extern u8 g_sub_141FE7B80; extern void T_sub_141FE7B80(void*, u32, void*);
+void sub_141FE7B80(void* p) { T_sub_141FE7B80(p, 0, &g_sub_141FE7B80); }
+
 } // namespace wow

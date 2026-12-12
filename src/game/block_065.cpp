@@ -1704,4 +1704,7 @@ void sub_141041D00(void* a, void* b, void* c, void* d, u8 e) { T_sub_141041D00(a
 extern void T_sub_141637B40(void*, void*, void*, void*, u8);
 void sub_141637B40(void* a, void* b, void* c, void* d, u8 e) { T_sub_141637B40(a, b, c, d, e); }
 
+extern void* A_sub_14107D7A0(void*, u32, u32, u8, u8);
+void sub_14107D7A0(u8* p, void* b, void* c, void* d, u32 e, u32 f, u8 g, u8 h) { void (*fn)(u64, void*) = *reinterpret_cast<void(**)(u64, void*)>(p + 0x9120); if (fn) { u64 x; fn(0xf367e7ba420b5733ULL, A_sub_14107D7A0(&x, e, f, g, h)); } }
+
 } // namespace wow

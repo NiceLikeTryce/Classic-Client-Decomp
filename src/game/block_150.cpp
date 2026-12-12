@@ -2656,4 +2656,7 @@ void sub_1425AB890() { for (u64 i = 0; i < g1_sub_1425AB890; i++) A_sub_1425AB89
 extern u64 g1_sub_1425C6850; extern void** g2_sub_1425C6850; extern void* g3_sub_1425C6850; extern u8 g4_sub_1425C6850, g5_sub_1425C6850; extern void A_sub_1425C6850(void*, void*, i32, u32);
 void sub_1425C6850() { for (u64 i = 0; i < g1_sub_1425C6850; i++) A_sub_1425C6850(g2_sub_1425C6850[i], &g4_sub_1425C6850, -6, 0); A_sub_1425C6850(g3_sub_1425C6850, &g5_sub_1425C6850, -6, 0); }
 
+extern void T_sub_142589ED0(void*);
+void sub_142589ED0(void* a, void* b) { if (b) T_sub_142589ED0(b); }
+
 } // namespace wow

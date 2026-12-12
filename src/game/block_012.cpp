@@ -160,4 +160,6 @@ void sub_140336A80(u8* p) { A_sub_140336A80(&g1_sub_140336A80, &g2_sub_140336A80
 extern u32 g_sub_140330180; extern void A_sub_140330180(u32, void*);
 void sub_140330180(u32 c) { A_sub_140330180(c, (void*)&sub_140330180); if (c == 2 || c == 0xf) g_sub_140330180 = 1; }
 
+void* sub_1403149F0(void** p) { return p ? *p : 0; }
+
 } // namespace wow

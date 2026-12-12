@@ -19,4 +19,7 @@ void sub_14238B190(S_sub_14238B190* s, void* b, i32 c) { T_sub_14238B190(&s->arr
 struct E_sub_14238B170 { u64 a, b, c; }; extern void T_sub_14238B170(E_sub_14238B170*, void*, i32);
 void sub_14238B170(E_sub_14238B170** p, void* b, i32 c) { T_sub_14238B170(&p[0][c + 0x112], b, c); }
 
+extern void T_sub_14238B3E0(void*, void*, void*, void*, u8);
+void sub_14238B3E0(void** p, void* b, void* c, void* d, u8 e) { T_sub_14238B3E0(*p, b, c, d, e); }
+
 } // namespace wow
