@@ -258,4 +258,7 @@ u8* sub_140AA7D50(u8* p, u32 a, u8 b) { *reinterpret_cast<void**>(p) = &vt_sub_1
 
 bool sub_140A9D2C0(u8* d, u8* s) { d[0x20] = s[0x20]; d[0x21] = s[0x21]; d[0x22] = s[0x22]; d[0x23] = s[0x23]; return true; }
 
+extern u8 vt_sub_140A9B010;
+u8* sub_140A9B010(u8* p, u32 b, u8 c) { *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<void**>(p) = &vt_sub_140A9B010; *reinterpret_cast<u32*>(p + 0x20) = b; p[0x24] = c; return p; }
+
 } // namespace wow

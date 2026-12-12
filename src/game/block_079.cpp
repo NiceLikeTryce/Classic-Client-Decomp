@@ -22,4 +22,6 @@ bool sub_1413E9F50(u8* p) { void* o = *reinterpret_cast<void**>(p + 0x200); retu
 
 bool sub_1413EA030(u8* p) { u8* o = *reinterpret_cast<u8**>(p + 0x248); return o && ((*reinterpret_cast<u32*>(o + 0x20) >> 8) & 1); }
 
+u8 sub_1413EA080(u8* p) { if (!(*reinterpret_cast<u32*>(p + 0x1d0) & 0x40000000)) return 0; u32 a = *reinterpret_cast<u32*>(p + 0x23c); if (a == 2) return 0; if (a == 1) { u8* o = *reinterpret_cast<u8**>(p + 0x248); if (o && (o[0x20] & 1)) return 0; } u8* o = *reinterpret_cast<u8**>(p + 0x248); if (o && ((*reinterpret_cast<u32*>(o + 0x20) >> 2) & 1)) return 0; return 1; }
+
 } // namespace wow

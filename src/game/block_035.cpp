@@ -50,4 +50,7 @@ bool sub_1408E6090(void* a, void* b) { return T_sub_1408E6090(b, &g_sub_1408E609
 extern u8* A_sub_1408EA390(void*, void*);
 bool sub_1408EA390(u8* a, void* b, u32* c, u64* d) { u8* r = A_sub_1408EA390(a + 0x248, b); if (r) { u32 v = *reinterpret_cast<u32*>(r + 0x38); if (v != 0xffffffff) { *c = v; *d = *reinterpret_cast<u64*>(r + 0x40); return true; } } return false; }
 
+extern u8 g_sub_1408D4E70; extern void T_sub_1408D4E70(void*, u32, u32, void*);
+void sub_1408D4E70(u32* p) { void* x; T_sub_1408D4E70(&g_sub_1408D4E70, *p, 0, &x); }
+
 } // namespace wow

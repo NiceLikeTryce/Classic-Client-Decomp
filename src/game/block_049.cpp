@@ -29,4 +29,10 @@ bool sub_140C760A0(u8* p) { return *reinterpret_cast<u64*>(p + 0x10) <= 0xffff; 
 
 bool sub_140C50D10(u8* d, u8* s) { if (d == s) return false; *reinterpret_cast<u32*>(d) = *reinterpret_cast<u32*>(s); *reinterpret_cast<u16*>(d + 4) = *reinterpret_cast<u16*>(s + 4); *reinterpret_cast<u16*>(d + 6) = *reinterpret_cast<u16*>(s + 6); d[8] = s[8]; d[9] = s[9]; return true; }
 
+extern void A_sub_140C72F20(void*, void*);
+u8 sub_140C72F20(void* a, void* b) { if (a == b) return 0; A_sub_140C72F20(a, b); return 1; }
+
+extern void A_sub_140C499B0(void*, void*);
+u8 sub_140C499B0(void* a, void* b) { if (a == b) return 0; A_sub_140C499B0(a, b); return 1; }
+
 } // namespace wow

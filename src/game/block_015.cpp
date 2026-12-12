@@ -222,4 +222,7 @@ u64 sub_1403E55B0(void* a, u32 b) { if (!a) return 0; return (*reinterpret_cast<
 extern void* g_sub_1403E47A0;
 bool sub_1403E47A0(void* a, u8 b, void* c) { if (!a) return false; return (*reinterpret_cast<bool (***)(void*, void*, u8, void*)>(g_sub_1403E47A0))[0x4d](g_sub_1403E47A0, a, b, c); }
 
+extern u8 g_sub_1403FCC10;
+void sub_1403FCC10(u8* p, u8* b, u32 c) { if (!g_sub_1403FCC10) return; void* o = *reinterpret_cast<void**>(p + 0x440); void* d = *reinterpret_cast<void**>(b + 0x20); u32 r[4] = {c, c, c, c}; (*reinterpret_cast<void(***)(void*, void*, u32*)>(o))[0x33](o, d, r); }
+
 } // namespace wow
