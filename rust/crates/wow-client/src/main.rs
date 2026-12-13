@@ -3010,10 +3010,30 @@ impl ApplicationHandler for ClientApp {
                                                 return;
                                             }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /yell, /dance, /cheer, /wave, /sit, /who, /played, /stuck, /camp, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /goto <place>, /yell, /dance, /cheer, /wave, /sit, /who, /played, /stuck, /camp, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
-                                                if let Some(yell_msg) = msg.strip_prefix("/yell ").or_else(|| msg.strip_prefix("/y ")) {
+                                                if let Some(dest) = msg.strip_prefix("/goto ").map(|s| s.trim().to_ascii_lowercase()) {
+                                                    let coords = match dest.as_str() {
+                                                        "goldshire" => Some(("Azeroth", -9460.0f32, 65.0f32, "Goldshire")),
+                                                        "northshire" => Some(("Azeroth", -8920.0f32, -135.0f32, "Northshire Abbey")),
+                                                        "stormwind" => Some(("Azeroth", -8913.0f32, 554.0f32, "Stormwind City")),
+                                                        "ironforge" => Some(("Azeroth", -5032.0f32, -819.0f32, "Ironforge")),
+                                                        "westfall" => Some(("Azeroth", -10520.0f32, 1050.0f32, "Westfall")),
+                                                        "orgrimmar" => Some(("Kalimdor", 1360.0f32, -4373.0f32, "Orgrimmar")),
+                                                        _ => None,
+                                                    };
+                                                    if let Some((map, tx, ty, label)) = coords {
+                                                        if let Some(w) = gpu.world.as_mut() {
+                                                            w.teleport_to(&gpu.device, &gpu.queue, &self.casc, map, tx, ty);
+                                                            gpu.last_area_id = None;
+                                                            gpu.update_minimap(&self.casc);
+                                                        }
+                                                        gpu.push_chat(format!("Teleported to {label}."), [0.45, 0.95, 0.55, 1.0]);
+                                                    } else {
+                                                        gpu.push_chat("Places: goldshire, northshire, stormwind, ironforge, westfall, orgrimmar", [0.75, 0.88, 1.0, 1.0]);
+                                                    }
+                                                } else if let Some(yell_msg) = msg.strip_prefix("/yell ").or_else(|| msg.strip_prefix("/y ")) {
                                                     gpu.push_chat(format!("[Yell] You yell: {}", yell_msg.trim()), [1.0, 0.25, 0.25, 1.0]);
                                                 } else {
                                                     gpu.push_chat(format!("[Say] You say: {msg}"), [1.0, 1.0, 1.0, 1.0]);
