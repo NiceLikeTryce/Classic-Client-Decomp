@@ -646,6 +646,7 @@ pub struct NameplateInfo {
     pub hp: i32,
     pub max_hp: i32,
     pub is_friendly: bool,
+    pub is_selected: bool,
 }
 
 struct WorldCreature {
@@ -2538,7 +2539,7 @@ impl WorldRenderer {
             return Vec::new();
         };
         let mut out = Vec::new();
-        for c in &self.creatures {
+        for (i, c) in self.creatures.iter().enumerate() {
             if !c.alive || (c.pos - p.pos).length() > 42.0 {
                 continue;
             }
@@ -2552,6 +2553,7 @@ impl WorldRenderer {
                     hp: c.hp,
                     max_hp: c.max_hp,
                     is_friendly: c.is_friendly,
+                    is_selected: self.selected_target == Some(i),
                 });
             }
         }

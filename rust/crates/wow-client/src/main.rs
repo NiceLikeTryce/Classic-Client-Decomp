@@ -1304,6 +1304,19 @@ impl GpuState {
                         tex_coords: TexCoords::full(),
                         color: [1.0, 0.45, 0.45, 1.0],
                     });
+                } else if p_rested > 0 {
+                    lay.texts.push(DrawText {
+                        frame_name: "PlayerRestedZzz".into(),
+                        rect: Rect {
+                            left: 18.0,
+                            bottom: 688.0,
+                            right: 48.0,
+                            top: 706.0,
+                        },
+                        text: "Zzz".into(),
+                        color: [0.35, 0.72, 1.0, 1.0],
+                        font_size: 12.0,
+                    });
                 }
                 lay.texts.push(DrawText {
                     frame_name: "PlayerHpText".into(),
@@ -1651,7 +1664,8 @@ impl GpuState {
                             top: 723.0,
                         },
                         text: if ti.hp > 0 {
-                            format!("{}/{}", ti.hp, ti.max_hp)
+                            let pct = ((ti.hp as f32 / ti.max_hp.max(1) as f32) * 100.0).round() as i32;
+                            format!("{}/{} ({pct}%)", ti.hp, ti.max_hp)
                         } else {
                             "Dead".into()
                         },
@@ -2060,14 +2074,18 @@ impl GpuState {
                     let bg_q = DrawQuad {
                         frame_name: "NameplateBg".into(),
                         rect: Rect {
-                            left: left - 1.0,
-                            bottom: np.uy - 1.0,
-                            right: left + bar_w + 1.0,
-                            top: np.uy + 7.0,
+                            left: left - if np.is_selected { 2.0 } else { 1.0 },
+                            bottom: np.uy - if np.is_selected { 2.0 } else { 1.0 },
+                            right: left + bar_w + if np.is_selected { 2.0 } else { 1.0 },
+                            top: np.uy + if np.is_selected { 8.0 } else { 7.0 },
                         },
                         texture_path: None,
                         tex_coords: TexCoords::full(),
-                        color: [0.05, 0.05, 0.05, 0.78],
+                        color: if np.is_selected {
+                            [1.0, 0.85, 0.15, 0.95]
+                        } else {
+                            [0.05, 0.05, 0.05, 0.78]
+                        },
                     };
                     if let Some(gq) = self.build_gpu_quad(&bg_q, ui_w, ui_h, casc) {
                         combat_quads.push(gq);
