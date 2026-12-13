@@ -35,4 +35,6 @@ extern u8* A_sub_1418504E0(); extern u8 g_sub_1418504E0[]; u32 sub_1418504E0() {
 
 u8 sub_1418715B0(u8* p, u8* q) { if (*reinterpret_cast<u32*>(q + 4)) return 0; u64 n = *reinterpret_cast<u64*>(p + 0x20); if (*reinterpret_cast<u64*>(q + 0x10) != n) return 0; u32* a = *reinterpret_cast<u32**>(p + 0x18); u32* b = *reinterpret_cast<u32**>(q + 8); for (u32 i = 0; i < n; ++i) if (a[i] != b[i]) return 0; return 1; }
 
+extern void A_sub_141870960(u8*, u8*, u8*); void sub_141870960(u32* p, u8* q) { struct { u32 a; u8 b; } s = { p[0xa], 1 }; u32 d = 0; A_sub_141870960(q, reinterpret_cast<u8*>(&s), reinterpret_cast<u8*>(&d)); }
+
 } // namespace wow
