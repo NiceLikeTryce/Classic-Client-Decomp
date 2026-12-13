@@ -1505,6 +1505,24 @@ impl WorldRenderer {
                     reward_copper: 50,
                     completed: false,
                 },
+                QuestEntry {
+                    title: "Timber Wolf Hunt",
+                    match_keyword: "Timber",
+                    progress: 0,
+                    required: 3,
+                    reward_xp: 280,
+                    reward_copper: 90,
+                    completed: false,
+                },
+                QuestEntry {
+                    title: "Grizzlepaw Bounty",
+                    match_keyword: "Grizzlepaw",
+                    progress: 0,
+                    required: 1,
+                    reward_xp: 500,
+                    reward_copper: 200,
+                    completed: false,
+                },
             ],
             backpack: vec![
                 BagItem {

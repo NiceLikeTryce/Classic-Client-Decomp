@@ -920,12 +920,12 @@ impl GpuState {
                 }
                 if self.show_quest_log {
                     let qx = ui_w_cur - 340.0;
-                    let qy = 540.0;
+                    let qy = 580.0;
                     lay.quads.push(DrawQuad {
                         frame_name: "QuestLogBg".into(),
                         rect: Rect {
                             left: qx,
-                            bottom: qy - 252.0,
+                            bottom: qy - 364.0,
                             right: qx + 320.0,
                             top: qy,
                         },
@@ -941,7 +941,7 @@ impl GpuState {
                             right: qx + 304.0,
                             top: qy - 10.0,
                         },
-                        text: "Quest Log (Elwynn Forest)".into(),
+                        text: format!("Quest Log ({})", self.current_zone_name),
                         color: [1.0, 0.85, 0.15, 1.0],
                         font_size: 15.0,
                     });
@@ -988,9 +988,9 @@ impl GpuState {
                                 frame_name: "QuestTurnInHint".into(),
                                 rect: Rect {
                                     left: qx + 16.0,
-                                    bottom: qy - 246.0,
+                                    bottom: qy - 358.0,
                                     right: qx + 304.0,
-                                    top: qy - 226.0,
+                                    top: qy - 338.0,
                                 },
                                 text: "Talk to a Town Guard for +50c & fresh bounties!".into(),
                                 color: [0.35, 1.0, 0.45, 1.0],
