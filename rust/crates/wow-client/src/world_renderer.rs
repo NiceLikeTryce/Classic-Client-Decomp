@@ -1179,6 +1179,7 @@ pub struct WorldRenderer {
     proj_fire_bg: wgpu::BindGroup,
     proj_arcane_bg: wgpu::BindGroup,
     pub selected_target: Option<usize>,
+    last_target_range_bucket: Option<(bool, bool)>,
     last_view_proj: Mat4,
     elapsed_sec: f32,
     fog_color: [f32; 4],
@@ -1463,6 +1464,7 @@ impl WorldRenderer {
             proj_fire_bg,
             proj_arcane_bg,
             selected_target: None,
+            last_target_range_bucket: None,
             last_view_proj: Mat4::IDENTITY,
             elapsed_sec: 0.0,
             fog_color: [0.50, 0.67, 0.86, 1.0],
@@ -3119,6 +3121,16 @@ impl WorldRenderer {
             fog_color: self.fog_color,
         };
         queue.write_buffer(&self.camera_buffer, 0, bytemuck::bytes_of(&u));
+        let range_bucket = self.selected_target.and_then(|ti| {
+            let c = self.creatures.get(ti)?;
+            let p = self.player.as_ref()?;
+            let d = (c.pos - p.pos).length();
+            Some((d <= 8.0, d <= 35.0))
+        });
+        if range_bucket != self.last_target_range_bucket {
+            self.last_target_range_bucket = range_bucket;
+            events.hud_dirty = true;
+        }
         events
     }
 

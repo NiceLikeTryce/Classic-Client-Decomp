@@ -1473,7 +1473,7 @@ impl GpuState {
                         text: if ti.is_friendly {
                             format!("{} (Press F)", ti.name)
                         } else {
-                            format!("{} (Lv.{})", ti.name, ti.level)
+                            format!("{} (Lv.{}, {} yd)", ti.name, ti.level, ti.distance.round() as i32)
                         },
                         color: name_col,
                         font_size: 12.0,
@@ -2574,11 +2574,21 @@ impl ApplicationHandler for ClientApp {
                                                     [1.0, 0.90, 0.25, 1.0],
                                                 );
                                             }
+                                            "/stuck" => {
+                                                if let Some(w) = gpu.world.as_mut() {
+                                                    let msg = w.cast_hearthstone(&gpu.device, &gpu.queue, &self.casc);
+                                                    gpu.push_chat(msg, [0.45, 0.95, 0.55, 1.0]);
+                                                }
+                                            }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /dance, /cheer, /wave, /who, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /yell, /dance, /cheer, /wave, /who, /stuck, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
-                                                gpu.push_chat(format!("[Say] You say: {msg}"), [1.0, 1.0, 1.0, 1.0]);
+                                                if let Some(yell_msg) = msg.strip_prefix("/yell ").or_else(|| msg.strip_prefix("/y ")) {
+                                                    gpu.push_chat(format!("[Yell] You yell: {}", yell_msg.trim()), [1.0, 0.25, 0.25, 1.0]);
+                                                } else {
+                                                    gpu.push_chat(format!("[Say] You say: {msg}"), [1.0, 1.0, 1.0, 1.0]);
+                                                }
                                             }
                                         }
                                     } else if code == KeyCode::Escape {
