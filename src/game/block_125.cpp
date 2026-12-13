@@ -184,4 +184,9 @@ void sub_141F70200(u64 c, u64 d, u32 r8) {
     F1_sub_141F70200(d, r8);
 }
 
+long long F1_sub_141F795E0();
+long long sub_141F795E0() { return F1_sub_141F795E0() / 1000000000LL; }
+
+u64* sub_141F79890(u64* c, u64* d) { *c = *d * 0x3e8; return c; }
+
 } // namespace wow

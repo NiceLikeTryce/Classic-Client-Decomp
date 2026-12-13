@@ -76,4 +76,10 @@ extern u8 a_sub_142166E10; extern void A_sub_142166E10(u8*); extern u64* b_sub_1
 
 void sub_14214B920(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 0x18); (*reinterpret_cast<void (*const**)(u8*)>(q))[6](q); }
 
+bool F1_sub_1421453F0(u64);
+u32 sub_1421453F0(u64 c, u64 d) { return F1_sub_1421453F0(d) ? 0 : 0xf; }
+
+struct E_sub_14214B940 { u8 p[36]; };
+long long sub_14214B940(E_sub_14214B940* c, E_sub_14214B940* d) { return d - c; }
+
 } // namespace wow
