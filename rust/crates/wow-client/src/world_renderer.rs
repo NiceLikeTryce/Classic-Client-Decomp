@@ -2063,15 +2063,26 @@ impl WorldRenderer {
         self.projectiles.clear();
         let (cx, cy) = center_xy;
         let base_z = self.sample_height(cx, cy).unwrap_or(60.0);
-        let wildlife_specs = [
-            ("Marshal Dughan", 20u8, 450, true, "Character\\Human\\Male\\HumanMale.m2", "Character\\Human\\Male\\HumanMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
-            ("Innkeeper Farley", 15u8, 300, true, "Character\\Human\\Male\\HumanMale.m2", "Character\\Human\\Male\\HumanMaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
-            ("Timber Wolf", 2u8, 65, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
-            ("Young Wolf", 1u8, 45, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx - 18.0, cy + 23.0, 7.5, 2.1, 0.85),
-            ("Young Forest Bear", 8u8, 160, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
-            ("Grizzlepaw Bear", 10u8, 240, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 38.0, cy + 32.0, 6.0, 1.5, 1.25),
-            ("Deer", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
-        ];
+        let wildlife_specs = if self.map_name == "Kalimdor" {
+            vec![
+                ("Orgrimmar Grunt", 20u8, 450, true, "Character\\Orc\\Male\\OrcMale.m2", "Character\\Orc\\Male\\OrcMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
+                ("Innkeeper Gryshka", 15u8, 300, true, "Character\\Orc\\Female\\OrcFemale.m2", "Character\\Orc\\Female\\OrcFemaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
+                ("Durotar Wolf", 2u8, 65, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
+                ("Prairie Wolf", 1u8, 45, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx - 18.0, cy + 23.0, 7.5, 2.1, 0.85),
+                ("Barrens Bear", 8u8, 160, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
+                ("Durotar Gazelle", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
+            ]
+        } else {
+            vec![
+                ("Marshal Dughan", 20u8, 450, true, "Character\\Human\\Male\\HumanMale.m2", "Character\\Human\\Male\\HumanMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
+                ("Innkeeper Farley", 15u8, 300, true, "Character\\Human\\Male\\HumanMale.m2", "Character\\Human\\Male\\HumanMaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
+                ("Timber Wolf", 2u8, 65, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
+                ("Young Wolf", 1u8, 45, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx - 18.0, cy + 23.0, 7.5, 2.1, 0.85),
+                ("Young Forest Bear", 8u8, 160, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
+                ("Grizzlepaw Bear", 10u8, 240, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 38.0, cy + 32.0, 6.0, 1.5, 1.25),
+                ("Deer", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
+            ]
+        };
         for (name, lvl, hp, friendly, m2p, texp, x, y, rad, phase, scale) in wildlife_specs {
             let z = self.sample_height(x, y).unwrap_or(base_z);
             if let Some(mut c) = WorldCreature::load(
