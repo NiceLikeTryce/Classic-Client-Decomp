@@ -3,10 +3,10 @@
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
   "total_functions": 221397,
   "matched_functions": 8055,
-  "wip_functions": 0,
+  "wip_functions": 75,
   "total_bytes": 36034494,
   "matched_bytes": 269272,
-  "wip_bytes": 0,
+  "wip_bytes": 2565,
   "matched_percent_bytes": 0.7473,
   "matched_percent_functions": 3.6383,
   "units": {
@@ -50,7 +50,7 @@
       "total_b": 173309,
       "matched_f": 1164,
       "matched_b": 18289,
-      "wip_f": 0
+      "wip_f": 75
     },
     "src/game/block_007.cpp": {
       "total_f": 1969,
