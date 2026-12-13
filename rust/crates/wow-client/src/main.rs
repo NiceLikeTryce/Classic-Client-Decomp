@@ -3433,11 +3433,56 @@ impl ApplicationHandler for ClientApp {
                                                     gpu.push_chat(m, [1.0, 0.88, 0.25, 1.0]);
                                                 }
                                             }
+                                            "/mount" => {
+                                                let race = gpu.selected_race;
+                                                if let Some(w) = gpu.world.as_mut() {
+                                                    match w.toggle_mount(&gpu.device, &gpu.queue, &self.casc, race) {
+                                                        Ok(true) => gpu.push_chat("Summoned mount (+60% speed).", [0.85, 0.90, 1.0, 1.0]),
+                                                        Ok(false) => gpu.push_chat("Dismounted.", [0.85, 0.90, 1.0, 1.0]),
+                                                        Err(msg) => gpu.push_chat(msg, [1.0, 0.35, 0.35, 1.0]),
+                                                    }
+                                                }
+                                            }
+                                            "/hearth" => {
+                                                if let Some(w) = gpu.world.as_mut() {
+                                                    let msg = w.cast_hearthstone(&gpu.device, &gpu.queue, &self.casc);
+                                                    gpu.push_chat(msg, [0.45, 0.95, 0.55, 1.0]);
+                                                    gpu.last_area_id = None;
+                                                    gpu.update_minimap(&self.casc);
+                                                }
+                                            }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /keys, /tar, /goto, /sell, /roll, /flip, /afk, /stats, /yell, /dance, /cheer, /wave, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /cast, /tar, /goto, /sell, /mount, /hearth, /roll, /flip, /afk, /stats, /yell, /dance, /cheer, /wave, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
-                                                if msg == "/afk" || msg.starts_with("/afk ") {
+                                                if let Some(sp) = msg.strip_prefix("/cast ").map(|s| s.trim().to_ascii_lowercase()) {
+                                                    let slot = match sp.as_str() {
+                                                        "heroic strike" => Some(1),
+                                                        "fireball" => Some(2),
+                                                        "arcane explosion" => Some(3),
+                                                        "holy light" => Some(5),
+                                                        _ => None,
+                                                    };
+                                                    if sp == "hearthstone" {
+                                                        if let Some(w) = gpu.world.as_mut() {
+                                                            let m = w.cast_hearthstone(&gpu.device, &gpu.queue, &self.casc);
+                                                            gpu.push_chat(m, [0.45, 0.95, 0.55, 1.0]);
+                                                            gpu.last_area_id = None;
+                                                            gpu.update_minimap(&self.casc);
+                                                        }
+                                                    } else if let Some(s) = slot {
+                                                        if let Some(w) = gpu.world.as_mut() {
+                                                            let hits = w.perform_action(s);
+                                                            if !hits.is_empty() {
+                                                                gpu.handle_combat_hits(hits, &self.casc, self.font.as_ref());
+                                                            } else if let Some(err) = w.take_action_error() {
+                                                                gpu.push_chat(err, [1.0, 0.30, 0.30, 1.0]);
+                                                            }
+                                                        }
+                                                    } else {
+                                                        gpu.push_chat(format!("Unknown spell '{sp}'."), [1.0, 0.55, 0.35, 1.0]);
+                                                    }
+                                                } else if msg == "/afk" || msg.starts_with("/afk ") {
                                                     if gpu.afk_note.is_some() {
                                                         gpu.afk_note = None;
                                                         gpu.push_chat("You are no longer AFK.", [1.0, 0.90, 0.25, 1.0]);
