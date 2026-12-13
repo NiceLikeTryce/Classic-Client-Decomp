@@ -106,7 +106,7 @@ struct GpuState {
     minimap_zone_quad: Option<GpuQuad>,
     minimap_tile_cache: HashMap<(String, i32, i32), Option<BlpImage>>,
     minimap_zoom_yards: f32,
-    last_minimap_key: (String, i32, i32, i32),
+    last_minimap_key: (String, i32, i32, i32, i32),
     show_world_map: bool,
     show_game_menu: bool,
     show_character_frame: bool,
@@ -320,7 +320,7 @@ impl GpuState {
             minimap_zone_quad: None,
             minimap_tile_cache: HashMap::new(),
             minimap_zoom_yards: 240.0,
-            last_minimap_key: (String::new(), i32::MIN, i32::MIN, 0),
+            last_minimap_key: (String::new(), i32::MIN, i32::MIN, 0, 0),
             show_world_map: false,
             show_game_menu: false,
             show_character_frame: false,
@@ -461,7 +461,7 @@ impl GpuState {
             self.world = wr;
         }
         self.screen = ClientScreen::World;
-        self.last_minimap_key = (String::new(), i32::MIN, i32::MIN, 0);
+        self.last_minimap_key = (String::new(), i32::MIN, i32::MIN, 0, 0);
         if let Some(a) = self.audio.as_mut() {
             a.play_elwynn_theme(casc);
         }
@@ -535,7 +535,7 @@ impl GpuState {
         }
         self.rebuild_ui(casc, glue_env, frame_env, strings, font);
         if self.screen == ClientScreen::World {
-            self.last_minimap_key = (String::new(), i32::MIN, i32::MIN, 0);
+            self.last_minimap_key = (String::new(), i32::MIN, i32::MIN, 0, 0);
             self.update_minimap(casc);
         }
     }
@@ -1494,6 +1494,25 @@ impl GpuState {
                         font_size: 10.0,
                     });
                 }
+                if let Some(wr) = self.world.as_ref() {
+                    if let Some(p) = wr.player.as_ref() {
+                        let (loc_l, loc_r, loc_t, loc_b) = Self::world_map_bounds(&wr.map_name);
+                        let cx = ((loc_l - p.pos.y) / (loc_l - loc_r) * 100.0).clamp(0.0, 99.9);
+                        let cy = ((loc_t - p.pos.x) / (loc_t - loc_b) * 100.0).clamp(0.0, 99.9);
+                        lay.texts.push(DrawText {
+                            frame_name: "MinimapCoordsText".into(),
+                            rect: Rect {
+                                left: ui_w_cur - 135.0,
+                                bottom: 576.0,
+                                right: ui_w_cur - 10.0,
+                                top: 594.0,
+                            },
+                            text: format!("Coords: {cx:.1}, {cy:.1}"),
+                            color: [1.0, 0.90, 0.35, 1.0],
+                            font_size: 11.0,
+                        });
+                    }
+                }
                 if !self.show_quest_log {
                     if let Some(wr) = self.world.as_ref() {
                         let qx = ui_w_cur - 216.0;
@@ -2255,11 +2274,13 @@ impl GpuState {
         };
         let map_name = world.map_name.clone();
         let zoom_yards = self.minimap_zoom_yards;
+        let yaw_step = world.player.as_ref().map(|p| (p.yaw * 12.0).round() as i32).unwrap_or(0);
         let key = (
             map_name.clone(),
             (focus.x / 3.0).round() as i32,
             (focus.y / 3.0).round() as i32,
             zoom_yards.round() as i32,
+            yaw_step,
         );
         if key == self.last_minimap_key {
             return;
