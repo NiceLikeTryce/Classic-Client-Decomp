@@ -110,6 +110,30 @@ SIG_88 = [
 ]
 
 
+SIG_110 = [
+    "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20", "mov rbx, qword ptr [rcx + 0x18]",
+    "lea rax, [rip]", "mov qword ptr [rcx], rax", "mov rdi, rcx", "cmp rbx, qword ptr [rip]",
+    "je T", "test rbx, rbx", "je T", "cmp qword ptr [rbx + 0x10], 0", "jl T",
+    "mov rcx, qword ptr [rbx]", "lea rdx, [rip]", "xor r9d, r9d", "lea r8d, [r9 - 6]", "call T",
+    "mov edx, 0x28", "mov rcx, rbx", "call T", "lea rcx, [rdi + 8]", "call T",
+    "mov rcx, rdi", "mov rbx, qword ptr [rsp + 0x30]", "add rsp, 0x20", "pop rdi", "jmp T",
+]
+
+
+def gen_110(name: str) -> tuple[str, str]:
+    decls = (
+        f"extern u8 gv_{name}, gt_{name}; extern S110* ge_{name}; "
+        f"extern void wf_{name}(void*, u8*, i32, u64); extern void wfs_{name}(S110*, u32); "
+        f"extern void ca_{name}(u64*); extern void cb_{name}(O110*);"
+    )
+    code = (
+        f"void {name}(O110* self) {{ S110* s = self->s; self->vtbl = &gv_{name}; "
+        f"if (s != ge_{name} && s) {{ if (s->cap >= 0) {{ wf_{name}(s->data, &gt_{name}, -6, 0); }} "
+        f"wfs_{name}(s, 0x28); }} ca_{name}(&self->f8); cb_{name}(self); }}"
+    )
+    return decls, code
+
+
 def match_n_child_dtor(ins_list: list) -> list[int] | None:
     if len(ins_list) < 19 or ins_list[-1].mnemonic != "jmp":
         return None
@@ -267,6 +291,12 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_59:
                 d, c = gen_59(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 110:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_110:
+                d, c = gen_110(row["name"])
+                cands.append((row, b, d, c))
         if 69 <= sz <= 260:
             b = pe.get_data(rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -288,6 +318,8 @@ def main() -> int:
         "struct N457 { N457* next; u64 key; u8 val[1]; };\nstruct L457 { u64 pad[4]; };\nstruct F457 { u64 a; u64 b; };\n"
         "struct O59 { void* vtbl; u64 f8; u64 f10; O59* child; };\n"
         "struct O88 { void* vtbl; u64 f8; u64 f10; O88* c1; O88* c2; };\n"
+        "struct S110 { void* data; u64 len; std::int64_t cap; };\n"
+        "struct O110 { void* vtbl; u64 f8; u64 f10; S110* s; };\n"
         "struct N86 { N86* next; i32 key; };"
     )
     matched_names: dict[str, tuple[str, str]] = {}
@@ -321,7 +353,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_06.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_07.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -332,7 +364,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_06.cpp"
+            row["unit"] = "src/game/sweep_templates_07.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -341,7 +373,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_06.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_07.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
