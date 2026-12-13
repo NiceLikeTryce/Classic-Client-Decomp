@@ -2596,6 +2596,30 @@ impl WorldRenderer {
         (ticks.wrapping_add(seed * 37) % 100) < 15
     }
 
+    fn process_kills(
+        &mut self,
+        killed_names: &[String],
+    ) -> (u32, u32, Option<(&'static str, u32, u32)>) {
+        let mut bonus_xp = 0u32;
+        let mut bonus_copper = 0u32;
+        let mut completed_q = None;
+        for name in killed_names {
+            self.grant_loot_for_kill(name);
+            for q in &mut self.quests {
+                if !q.completed && name.contains(q.match_keyword) {
+                    q.progress = (q.progress + 1).min(q.required);
+                    if q.progress >= q.required {
+                        q.completed = true;
+                        bonus_xp += q.reward_xp;
+                        bonus_copper += q.reward_copper;
+                        completed_q = Some((q.title, q.reward_xp, q.reward_copper));
+                    }
+                }
+            }
+        }
+        (bonus_xp, bonus_copper, completed_q)
+    }
+
     pub fn perform_action(&mut self, slot: u8) -> Vec<CombatHit> {
         let mut hits = Vec::new();
         let melee_crit = Self::roll_crit_at(self.elapsed_sec, self.selected_target.unwrap_or(0));
@@ -2729,21 +2753,11 @@ impl WorldRenderer {
                 }
             }
         }
-        let mut completed_q = None;
-        for name in &killed_names {
-            self.grant_loot_for_kill(name);
-            for q in &mut self.quests {
-                if !q.completed && name.contains(q.match_keyword) {
-                    q.progress = (q.progress + 1).min(q.required);
-                    if q.progress >= q.required {
-                        q.completed = true;
-                        total_xp += q.reward_xp;
-                        if let Some(pl) = self.player.as_mut() {
-                            pl.gold_copper += q.reward_copper;
-                        }
-                        completed_q = Some((q.title, q.reward_xp, q.reward_copper));
-                    }
-                }
+        let (q_xp, q_copper, completed_q) = self.process_kills(&killed_names);
+        total_xp += q_xp;
+        if q_copper > 0 {
+            if let Some(pl) = self.player.as_mut() {
+                pl.gold_copper += q_copper;
             }
         }
         if total_xp > 0 {
@@ -3002,21 +3016,9 @@ impl WorldRenderer {
                 i += 1;
             }
         }
-        let mut proj_quest = None;
-        for name in &proj_killed {
-            self.grant_loot_for_kill(name);
-            for q in &mut self.quests {
-                if !q.completed && name.contains(q.match_keyword) {
-                    q.progress = (q.progress + 1).min(q.required);
-                    if q.progress >= q.required {
-                        q.completed = true;
-                        proj_xp += q.reward_xp;
-                        proj_coins += q.reward_copper;
-                        proj_quest = Some((q.title, q.reward_xp, q.reward_copper));
-                    }
-                }
-            }
-        }
+        let (q_xp, q_copper, proj_quest) = self.process_kills(&proj_killed);
+        proj_xp += q_xp;
+        proj_coins += q_copper;
         if proj_xp > 0 || proj_coins > 0 {
             if let Some(p) = self.player.as_mut() {
                 p.gold_copper += proj_coins;

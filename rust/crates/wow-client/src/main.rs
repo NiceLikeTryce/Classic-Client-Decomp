@@ -1426,6 +1426,60 @@ impl GpuState {
                         font_size: 10.0,
                     });
                 }
+                if !self.show_quest_log {
+                    if let Some(wr) = self.world.as_ref() {
+                        let qx = ui_w_cur - 216.0;
+                        let qtop = 560.0;
+                        lay.quads.push(DrawQuad {
+                            frame_name: "QuestTrackerBg".into(),
+                            rect: Rect {
+                                left: qx,
+                                bottom: qtop - 88.0,
+                                right: ui_w_cur - 10.0,
+                                top: qtop,
+                            },
+                            texture_path: None,
+                            tex_coords: TexCoords::full(),
+                            color: [0.02, 0.02, 0.04, 0.42],
+                        });
+                        lay.texts.push(DrawText {
+                            frame_name: "QuestTrackerTitle".into(),
+                            rect: Rect {
+                                left: qx + 8.0,
+                                bottom: qtop - 20.0,
+                                right: ui_w_cur - 14.0,
+                                top: qtop - 4.0,
+                            },
+                            text: "Quest Tracker".into(),
+                            color: [1.0, 0.85, 0.15, 1.0],
+                            font_size: 12.0,
+                        });
+                        for (qi, q) in wr.quests.iter().enumerate() {
+                            let ry = qtop - 40.0 - (qi as f32) * 20.0;
+                            let line = if q.completed {
+                                format!("[Done] {}", q.title)
+                            } else {
+                                format!("{}: {}/{}", q.title, q.progress, q.required)
+                            };
+                            lay.texts.push(DrawText {
+                                frame_name: format!("QuestWatch{qi}"),
+                                rect: Rect {
+                                    left: qx + 8.0,
+                                    bottom: ry,
+                                    right: ui_w_cur - 14.0,
+                                    top: ry + 16.0,
+                                },
+                                text: line,
+                                color: if q.completed {
+                                    [0.35, 0.95, 0.45, 1.0]
+                                } else {
+                                    [0.92, 0.92, 0.92, 1.0]
+                                },
+                                font_size: 11.0,
+                            });
+                        }
+                    }
+                }
                 if let Some(ti) = target_info {
                     let frac = (ti.hp as f32 / ti.max_hp.max(1) as f32).clamp(0.0, 1.0);
                     let bar_left = 256.0;
