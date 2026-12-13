@@ -743,7 +743,7 @@ impl GpuState {
                         frame_name: "CharPanelBg".into(),
                         rect: Rect {
                             left: cx,
-                            bottom: cy - 260.0,
+                            bottom: cy - 286.0,
                             right: cx + 280.0,
                             top: cy,
                         },
@@ -768,6 +768,13 @@ impl GpuState {
                         } else {
                             "Weapon: Worn Shortsword".into()
                         },
+                        format!(
+                            "Home:   {}",
+                            self.world
+                                .as_ref()
+                                .map(|wr| wr.hearth_zone.as_str())
+                                .unwrap_or("Goldshire Inn")
+                        ),
                     ];
                     for (si, line) in stats.iter().enumerate() {
                         let y = cy - 36.0 - (si as f32) * 28.0;

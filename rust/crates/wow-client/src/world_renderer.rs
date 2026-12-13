@@ -1216,6 +1216,10 @@ pub struct WorldRenderer {
     elapsed_sec: f32,
     fog_color: [f32; 4],
     pub map_name: String,
+    pub hearth_map: String,
+    pub hearth_x: f32,
+    pub hearth_y: f32,
+    pub hearth_zone: String,
     center_tile: (i32, i32),
     pub player: Option<PlayerCharacter>,
     mount: Option<PlayerMount>,
@@ -1529,6 +1533,10 @@ impl WorldRenderer {
             elapsed_sec: 0.0,
             fog_color: [0.50, 0.67, 0.86, 1.0],
             map_name: "Azeroth".to_string(),
+            hearth_map: "Azeroth".to_string(),
+            hearth_x: -9460.0,
+            hearth_y: 65.0,
+            hearth_zone: "Goldshire Inn".to_string(),
             center_tile: (i32::MIN, i32::MIN),
             player: None,
             mount: None,
@@ -2081,6 +2089,13 @@ impl WorldRenderer {
                 ("Ice Claw Bear", 8u8, 160, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
                 ("Dun Morogh Stag", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
             ]
+        } else if cx > -9100.0 && cy > 300.0 {
+            vec![
+                ("Stormwind Guard", 20u8, 450, true, "Character\\Human\\Male\\HumanMale.m2", "Character\\Human\\Male\\HumanMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
+                ("Innkeeper Allison", 15u8, 300, true, "Character\\Human\\Female\\HumanFemale.m2", "Character\\Human\\Female\\HumanFemaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
+                ("Timber Wolf", 2u8, 65, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
+                ("Young Forest Bear", 8u8, 160, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
+            ]
         } else {
             vec![
                 ("Marshal Dughan", 20u8, 450, true, "Character\\Human\\Male\\HumanMale.m2", "Character\\Human\\Male\\HumanMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
@@ -2407,8 +2422,14 @@ impl WorldRenderer {
         queue: &wgpu::Queue,
         casc: &CascArchive,
     ) -> String {
-        self.teleport_to(device, queue, casc, "Azeroth", -9460.0, 65.0);
-        "You cast Hearthstone and return to Goldshire.".into()
+        let (hm, hx, hy, hz) = (
+            self.hearth_map.clone(),
+            self.hearth_x,
+            self.hearth_y,
+            self.hearth_zone.clone(),
+        );
+        self.teleport_to(device, queue, casc, &hm, hx, hy);
+        format!("You cast Hearthstone and return to {hz}.")
     }
 
     pub fn use_bag_slot(
@@ -2517,11 +2538,17 @@ impl WorldRenderer {
                 "Orgrimmar Inn"
             } else if p.pos.x > -6500.0 {
                 "Ironforge Inn"
+            } else if p.pos.x > -9100.0 && p.pos.y > 300.0 {
+                "Stormwind Inn"
             } else {
                 "Goldshire Inn"
             };
+            self.hearth_map = self.map_name.clone();
+            self.hearth_x = p.pos.x;
+            self.hearth_y = p.pos.y;
+            self.hearth_zone = inn_name.to_string();
             return Some(format!(
-                "{c_name} welcomes you to {inn_name}! Rested: +{} XP (2x kills).",
+                "{c_name} binds your Hearthstone to {inn_name}! Rested: +{} XP (2x kills).",
                 p.rested_xp
             ));
         }
