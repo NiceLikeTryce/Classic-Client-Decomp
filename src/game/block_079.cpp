@@ -9146,21 +9146,9 @@ u64 sub_1413EFE20(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
-u64 sub_1413F0C00(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0;
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    r8 = (u64)(u32)(*(u16*)(rcx + 0x1d4));
-    rax = (u64)(u32)((u32)(r8));
-    rax = (u64)(u32)((((u32)(rax)) & (0xfffffffeULL)));
-    zf = ((u32)((((u32)(rax)) & (0xfffffffeULL))) == 0); sf = ((u32)((((u32)(rax)) & (0xfffffffeULL))) >> (31)) & 1; cf = 0; of = 0;
-    r8 = (u64)(u32)((((u32)(r8)) | (1ULL)));
-    zf = ((u32)((((u32)(r8)) | (1ULL))) == 0); sf = ((u32)((((u32)(r8)) | (1ULL))) >> (31)) & 1; cf = 0; of = 0;
-    { u32 _r = (u32)((u32)(rdx)) & (u32)((u32)(rdx)); zf = (_r == 0); sf = (_r >> 31) & 1; cf = 0; of = 0; }
-    if (zf) { r8 = (u64)(u32)((u32)(rax)); }
-    *(u16*)(rcx + 0x1d4) = (u16)((u32)(r8));
-    return rax;
-    return rax;
+void sub_1413F0C00(u8* c, i32 d) {
+    u32 v = *(u32*)(c + 0x1d4);
+    *(u32*)(c + 0x1d4) = d ? (v | 1) : (v & ~1u);
 }
 
 u64 sub_1413F2660(u64 a1, u64 a2, u64 a3, u64 a4) {

@@ -2323,22 +2323,10 @@ u64 sub_141194DC0(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
-u64 sub_141195560(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0;
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    r8 = (u64)(u32)(*(u16*)(rcx + 0x58));
-    rax = (u64)(u32)((u32)(r8));
-    cf = ((u32)((u32)(rax)) >> ((0x1aULL) & 31)) & 1;
-    rax = (u64)(u32)((((u32)(rax)) & ~(1ULL << ((0x1aULL) & 31))));
-    cf = ((u32)((u32)(r8)) >> ((0x1aULL) & 31)) & 1;
-    r8 = (u64)(u32)((((u32)(r8)) | (1ULL << ((0x1aULL) & 31))));
-    { u8 _r = (u8)((u8)(rdx)) & (u8)((u8)(rdx)); zf = (_r == 0); sf = (_r >> 7) & 1; cf = 0; of = 0; }
-    if (zf) { r8 = (u64)(u32)((u32)(rax)); }
-    rax = (u64)(u32)((u8)(rdx));
-    *(u16*)(rcx + 0x58) = (u16)((u32)(r8));
-    return rax;
-    return rax;
+u8 sub_141195560(u8* c, u8 d) {
+    u32 v = *(u32*)(c + 0x58);
+    *(u32*)(c + 0x58) = d ? (v | (1u << 0x1a)) : (v & ~(1u << 0x1a));
+    return d;
 }
 
 u64 sub_1411955D0(u64 a1, u64 a2, u64 a3, u64 a4) {
