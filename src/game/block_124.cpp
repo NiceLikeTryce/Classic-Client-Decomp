@@ -70,10 +70,11 @@ extern void A_sub_141F14C70(u8*); extern void T_sub_141F14C70(u8*); void sub_141
 
 extern u8 g_sub_141F328B0; extern void A_sub_141F328B0(u8*); extern void B_sub_141F328B0(u8*); extern void T_sub_141F328B0(u8*); void sub_141F328B0(u8* p) { *reinterpret_cast<void**>(p) = &g_sub_141F328B0; A_sub_141F328B0(p + 0xa8); B_sub_141F328B0(p + 0x80); B_sub_141F328B0(p + 0x58); A_sub_141F328B0(p + 0x30); T_sub_141F328B0(p + 8); }
 
-extern u8* g_sub_141F3C120; u8 sub_141F3C120(u8* p) { u32 v = *reinterpret_cast<u32*>(p + 0x10); if (!(v & 0x40)) return 0; if ((v >> 6) & 1) { u8* q = *reinterpret_cast<u8**>(p + 0x30); if (!q) q = *reinterpret_cast<u8**>(g_sub_141F3C120 + 0x30); auto vt = *reinterpret_cast<u8 (*const**)(u8*)>(q); if (!vt[4](q)) return 0; } return 1; }
 
 extern u8* g_sub_141F22720; u8 sub_141F22720(u8* p) { if (p[0x10] & 1) { u8* a = *reinterpret_cast<u8**>(p + 0x18); if (!a) a = *reinterpret_cast<u8**>(g_sub_141F22720 + 0x18); auto vt = *reinterpret_cast<u8 (*const**)(u8*)>(a); if (!vt[4](a)) return 0; } if ((*reinterpret_cast<u32*>(p + 0x10) >> 1) & 1) { u8* b = *reinterpret_cast<u8**>(p + 0x20); if (!b) b = *reinterpret_cast<u8**>(g_sub_141F22720 + 0x20); auto vt = *reinterpret_cast<u8 (*const**)(u8*)>(b); if (!vt[4](b)) return 0; } return 1; }
 
 extern u8 g_sub_141F397F0; extern void A_sub_141F397F0(u8*); extern void B_sub_141F397F0(u8*, u8*); u8* sub_141F397F0(u8* p, u8* q) { *reinterpret_cast<void**>(p) = &g_sub_141F397F0; A_sub_141F397F0(p + 8); *reinterpret_cast<u64*>(p + 0x18) = 0; *reinterpret_cast<u64*>(p + 0x20) = 0; *reinterpret_cast<u32*>(p + 0x28) = 0; *reinterpret_cast<u64*>(p + 0x30) = 0; *reinterpret_cast<u64*>(p + 0x38) = 0; *reinterpret_cast<u64*>(p + 0x10) = 0; *reinterpret_cast<u64*>(p + 0x48) = 0; *reinterpret_cast<u64*>(p + 0x50) = 0; B_sub_141F397F0(p, q); return p; }
+
+extern u8* g_sub_141F3C120; u8 sub_141F3C120(u8* p) { u32 f = *reinterpret_cast<u32*>(p + 0x10); if (!(f & 0x40)) return 0; if ((f >> 6) & 1) { u8* a = *reinterpret_cast<u8**>(p + 0x30); if (!a) a = *reinterpret_cast<u8**>(g_sub_141F3C120 + 0x30); auto vt = *reinterpret_cast<u8 (*const**)(u8*)>(a); if (!vt[4](a)) return 0; } return 1; }
 
 } // namespace wow

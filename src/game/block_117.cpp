@@ -71,4 +71,6 @@ extern u32 A_sub_141D46C50(u8*); u32 sub_141D46C50(u8* p) { u8* q = *reinterpret
 
 void sub_141D667A0(u8* p, u16* q) { u32 n = *reinterpret_cast<u32*>(p + 8); for (u32 i = 0; i < n; ++i) *q++ = (*reinterpret_cast<u16**>(p))[i]; }
 
+extern u32 g_sub_141D64C30; void sub_141D64C30(u16** p, u16 d) { u16* a = *p; *a += d; if (*a >= d) return; for (u32 i = 1; i < *reinterpret_cast<u32*>(p + 1); ++i) { if (++(*p)[i] != 0) return; } g_sub_141D64C30 = 0x21; }
+
 } // namespace wow
