@@ -3476,6 +3476,22 @@ impl ApplicationHandler for ClientApp {
                                                     gpu.push_chat(m, [1.0, 0.88, 0.25, 1.0]);
                                                 }
                                             }
+                                            "/loc" | "/pos" => {
+                                                if let Some(wr) = gpu.world.as_ref() {
+                                                    if let Some(p) = wr.player.as_ref() {
+                                                        let (loc_l, loc_r, loc_t, loc_b) = GpuState::world_map_bounds(&wr.map_name);
+                                                        let cx = ((loc_l - p.pos.y) / (loc_l - loc_r) * 100.0).clamp(0.0, 99.9);
+                                                        let cy = ((loc_t - p.pos.x) / (loc_t - loc_b) * 100.0).clamp(0.0, 99.9);
+                                                        gpu.push_chat(
+                                                            format!(
+                                                                "{}: ({cx:.1}, {cy:.1}) | World: ({:.1}, {:.1}, {:.1})",
+                                                                gpu.current_zone_name, p.pos.x, p.pos.y, p.pos.z
+                                                            ),
+                                                            [1.0, 0.90, 0.25, 1.0],
+                                                        );
+                                                    }
+                                                }
+                                            }
                                             "/mount" => {
                                                 let race = gpu.selected_race;
                                                 if let Some(w) = gpu.world.as_mut() {
@@ -3495,7 +3511,7 @@ impl ApplicationHandler for ClientApp {
                                                 }
                                             }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /cast, /use, /tar, /goto, /sell, /mount, /hearth, /roll, /flip, /afk, /dnd, /stats, /money, /time, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /cast, /use, /tar, /goto, /loc, /sell, /mount, /hearth, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if let Some(sp) = msg.strip_prefix("/cast ").map(|s| s.trim().to_ascii_lowercase()) {
@@ -3640,6 +3656,20 @@ impl ApplicationHandler for ClientApp {
                                                         gpu.push_chat(format!("Teleported to {label}."), [0.45, 0.95, 0.55, 1.0]);
                                                     } else {
                                                         gpu.push_chat("Places: goldshire, northshire, stormwind, ironforge, westfall, orgrimmar", [0.75, 0.88, 1.0, 1.0]);
+                                                    }
+                                                } else if let Some(emote_txt) = msg.strip_prefix("/e ").or_else(|| msg.strip_prefix("/me ")).or_else(|| msg.strip_prefix("/emote ")) {
+                                                    let txt = emote_txt.trim();
+                                                    if !txt.is_empty() {
+                                                        gpu.push_chat(format!("{} {txt}", gpu.selected_race.display_name()), [1.0, 0.55, 0.25, 1.0]);
+                                                    }
+                                                } else if let Some(rest) = msg.strip_prefix("/w ").or_else(|| msg.strip_prefix("/whisper ")) {
+                                                    if let Some((who, wmsg)) = rest.trim().split_once(' ') {
+                                                        let wmsg = wmsg.trim();
+                                                        if !wmsg.is_empty() {
+                                                            gpu.push_chat(format!("To [{who}]: {wmsg}"), [1.0, 0.50, 1.0, 1.0]);
+                                                        }
+                                                    } else {
+                                                        gpu.push_chat("Usage: /w <name> <message>", [1.0, 0.55, 0.35, 1.0]);
                                                     }
                                                 } else if let Some(yell_msg) = msg.strip_prefix("/yell ").or_else(|| msg.strip_prefix("/y ")) {
                                                     gpu.push_chat(format!("[Yell] You yell: {}", yell_msg.trim()), [1.0, 0.25, 0.25, 1.0]);
