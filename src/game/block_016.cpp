@@ -401,4 +401,6 @@ extern void A_sub_14041A6D0(u8*, u64*, u8*); void sub_14041A6D0(u8* p, u8* q) { 
 
 void sub_14042B020(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 0x4c0); auto vt = *reinterpret_cast<void (*const**)(u8*)>(q); vt[0xd8 / 8](q); }
 
+extern u8 a_sub_1404016C0, b_sub_1404016C0; extern void A_sub_1404016C0(u64, u8*, u32, u32); void sub_1404016C0(u64* p) { u64* a = reinterpret_cast<u64*>(p[0]); u64* end = a + p[1]; for (; a != end; ++a) { if (*a) A_sub_1404016C0(*a, &a_sub_1404016C0, 0xa8, 0); } if (static_cast<long long>(p[2]) >= 0) { A_sub_1404016C0(p[0], &b_sub_1404016C0, (u32)-6, 0); p[0] = 0; } }
+
 } // namespace wow
