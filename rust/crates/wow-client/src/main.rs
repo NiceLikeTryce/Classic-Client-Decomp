@@ -683,7 +683,7 @@ impl GpuState {
                             p.gold_copper,
                             p.rested_xp,
                             p.talent_ranks[0] as i32 * 5 + p.weapon_bonus + bless_atk,
-                            p.talent_ranks[1] as i32 * 6,
+                            p.talent_ranks[1] as i32 * 6 + p.spell_bonus,
                             p.mounted,
                             p.blessing_sec,
                             p.cooldown_sec,
@@ -875,7 +875,7 @@ impl GpuState {
                                 top: row_y + 36.0,
                             },
                             text: title.into(),
-                            color: if bi == 2 {
+                            color: if bi >= 2 {
                                 [0.12, 1.0, 0.12, 1.0]
                             } else {
                                 [1.0, 0.90, 0.35, 1.0]
@@ -1164,7 +1164,7 @@ impl GpuState {
                         frame_name: "MerchantBg".into(),
                         rect: Rect {
                             left: mx,
-                            bottom: my - 260.0,
+                            bottom: my - 310.0,
                             right: mx + 310.0,
                             top: my,
                         },
@@ -1188,6 +1188,7 @@ impl GpuState {
                         ("Interface\\Icons\\INV_Potion_54", "Minor Healing Potion", "25c (+45 HP)"),
                         ("Interface\\Icons\\INV_Misc_Food_14", "Stringy Wolf Meat", "12c (+20 HP)"),
                         ("Interface\\Icons\\INV_Sword_04", "Iron Broadsword", "150c (+10 Melee)"),
+                        ("Interface\\Icons\\INV_Wand_04", "Apprentice Wand", "180c (+10 Spell)"),
                     ]
                     .into_iter()
                     .enumerate()
@@ -1224,7 +1225,7 @@ impl GpuState {
                                 top: row_y + 36.0,
                             },
                             text: title.into(),
-                            color: if bi == 2 {
+                            color: if bi >= 2 {
                                 [0.12, 1.0, 0.12, 1.0]
                             } else {
                                 [1.0, 0.90, 0.35, 1.0]
@@ -1246,9 +1247,9 @@ impl GpuState {
                     }
                     let sell_rect = Rect {
                         left: mx + 70.0,
-                        bottom: my - 244.0,
+                        bottom: my - 294.0,
                         right: mx + 240.0,
-                        top: my - 216.0,
+                        top: my - 266.0,
                     };
                     lay.buttons.push(ButtonHitbox {
                         frame_name: "selljunk".into(),

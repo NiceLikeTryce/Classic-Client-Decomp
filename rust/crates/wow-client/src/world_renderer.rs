@@ -314,6 +314,7 @@ pub struct PlayerCharacter {
     pub talent_points: u8,
     pub talent_ranks: [u8; 3],
     pub weapon_bonus: i32,
+    pub spell_bonus: i32,
     pub rested_xp: u32,
     pub blessing_sec: f32,
     pub in_combat: bool,
@@ -510,6 +511,7 @@ impl PlayerCharacter {
             talent_points: 1,
             talent_ranks: [0, 0, 0],
             weapon_bonus: 0,
+            spell_bonus: 0,
             rested_xp: 0,
             blessing_sec: 0.0,
             in_combat: false,
@@ -2224,6 +2226,7 @@ impl WorldRenderer {
             talent_points: p.talent_points,
             talent_ranks: p.talent_ranks,
             weapon_bonus: p.weapon_bonus,
+            spell_bonus: p.spell_bonus,
             rested_xp: p.rested_xp,
             hearth_map: self.hearth_map.clone(),
             hearth_x: self.hearth_x,
@@ -2258,6 +2261,7 @@ impl WorldRenderer {
             p.talent_points = save.talent_points;
             p.talent_ranks = save.talent_ranks;
             p.weapon_bonus = save.weapon_bonus;
+            p.spell_bonus = save.spell_bonus;
             p.rested_xp = save.rested_xp.min(p.xp_to_next / 2);
         }
         self.hearth_map = save.hearth_map.clone();
@@ -2713,7 +2717,7 @@ impl WorldRenderer {
                 }
                 Some("Bought Stringy Wolf Meat (-12c).".into())
             }
-            _ => {
+            2 => {
                 if p.weapon_bonus >= 10 {
                     return Some("You already wield the Iron Broadsword!".into());
                 }
@@ -2723,6 +2727,17 @@ impl WorldRenderer {
                 p.gold_copper -= 150;
                 p.weapon_bonus = 10;
                 Some("Equipped Iron Broadsword (+10 Melee Damage)!".into())
+            }
+            _ => {
+                if p.spell_bonus >= 10 {
+                    return Some("You already wield the Apprentice Wand!".into());
+                }
+                if p.gold_copper < 180 {
+                    return Some("Need 180c for Apprentice Wand (+10 Spell Power).".into());
+                }
+                p.gold_copper -= 180;
+                p.spell_bonus = 10;
+                Some("Equipped Apprentice Wand (+10 Spell Power)!".into())
             }
         }
     }
@@ -3006,7 +3021,7 @@ impl WorldRenderer {
         let p_lvl = p.level as i32;
         let bless_atk = if p.blessing_sec > 0.0 { 5 } else { 0 };
         let melee_bonus = p.talent_ranks[0] as i32 * 5 + p.weapon_bonus + bless_atk;
-        let spell_bonus = p.talent_ranks[1] as i32 * 6;
+        let spell_bonus = p.talent_ranks[1] as i32 * 6 + p.spell_bonus;
         let mut total_xp = 0u32;
         let mut killed_names: Vec<String> = Vec::new();
         match slot {
@@ -4059,6 +4074,7 @@ mod tests {
             talent_points: 2,
             talent_ranks: [1, 1, 0],
             weapon_bonus: 10,
+            spell_bonus: 10,
             rested_xp: 60,
             hearth_map: "Kalimdor".into(),
             hearth_x: 1360.0,
@@ -4096,6 +4112,7 @@ pub struct HeroSave {
     pub talent_points: u8,
     pub talent_ranks: [u8; 3],
     pub weapon_bonus: i32,
+    pub spell_bonus: i32,
     pub rested_xp: u32,
     pub hearth_map: String,
     pub hearth_x: f32,
@@ -4108,7 +4125,7 @@ impl HeroSave {
     pub fn to_text(&self) -> String {
         let qstr: Vec<String> = self.quest_prog.iter().map(|v| v.to_string()).collect();
         format!(
-            "race={}\nfemale={}\nmap={}\nx={:.2}\ny={:.2}\nlevel={}\nxp={}\nmax_hp={}\nmax_mana={}\ncoins={}\ntalent_points={}\ntalents={},{},{}\nweapon_bonus={}\nrested_xp={}\nhearth_map={}\nhearth_x={:.2}\nhearth_y={:.2}\nhearth_zone={}\nquests={}\n",
+            "race={}\nfemale={}\nmap={}\nx={:.2}\ny={:.2}\nlevel={}\nxp={}\nmax_hp={}\nmax_mana={}\ncoins={}\ntalent_points={}\ntalents={},{},{}\nweapon_bonus={}\nspell_bonus={}\nrested_xp={}\nhearth_map={}\nhearth_x={:.2}\nhearth_y={:.2}\nhearth_zone={}\nquests={}\n",
             self.race_idx,
             self.is_female,
             self.map_name,
@@ -4124,6 +4141,7 @@ impl HeroSave {
             self.talent_ranks[1],
             self.talent_ranks[2],
             self.weapon_bonus,
+            self.spell_bonus,
             self.rested_xp,
             self.hearth_map,
             self.hearth_x,
@@ -4148,6 +4166,7 @@ impl HeroSave {
             talent_points: 1,
             talent_ranks: [0, 0, 0],
             weapon_bonus: 0,
+            spell_bonus: 0,
             rested_xp: 0,
             hearth_map: "Azeroth".into(),
             hearth_x: -9460.0,
@@ -4179,6 +4198,7 @@ impl HeroSave {
                     s.quest_prog = v.split(',').filter_map(|x| x.trim().parse().ok()).collect();
                 }
                 "weapon_bonus" => s.weapon_bonus = v.trim().parse().unwrap_or(0),
+                "spell_bonus" => s.spell_bonus = v.trim().parse().unwrap_or(0),
                 "rested_xp" => s.rested_xp = v.trim().parse().unwrap_or(0),
                 "hearth_map" => s.hearth_map = v.trim().to_string(),
                 "hearth_x" => s.hearth_x = v.trim().parse().unwrap_or(-9460.0),
