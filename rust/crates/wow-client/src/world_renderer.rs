@@ -2921,6 +2921,7 @@ impl WorldRenderer {
             self.camera.yaw += turn_input * std::f32::consts::PI * dt;
         }
         let mut look_target = None;
+        let mut fall_dmg = 0i32;
         if !self.camera.free_fly {
             let cur_pos = self.player.as_ref().map(|p| p.pos);
             let water_z = cur_pos.and_then(|pos| self.sample_water_height(pos.x, pos.y));
@@ -3007,6 +3008,9 @@ impl WorldRenderer {
 
                     if let Some(gz) = ground_z {
                         if p.pos.z <= gz {
+                            if !in_deep_water && p.vel_z < -17.0 {
+                                fall_dmg = ((-p.vel_z - 17.0) * 4.5).round() as i32;
+                            }
                             p.pos.z = gz;
                             p.vel_z = 0.0;
                             p.grounded = true;
@@ -3204,10 +3208,11 @@ impl WorldRenderer {
             if p.blessing_sec > 0.0 {
                 p.blessing_sec = (p.blessing_sec - dt).max(0.0);
             }
-            if dmg_taken_total > 0 {
-                p.hp = (p.hp - dmg_taken_total).max(0);
+            if dmg_taken_total + fall_dmg > 0 {
+                let total_hurt = dmg_taken_total + fall_dmg;
+                p.hp = (p.hp - total_hurt).max(0);
                 events.player_damage_taken =
-                    Some((p.pos + Vec3::new(0.0, 0.0, 2.0), dmg_taken_total));
+                    Some((p.pos + Vec3::new(0.0, 0.0, 2.0), total_hurt));
                 events.hud_dirty = true;
                 if p.hp == 0 {
                     // Spirit Healer / Goldshire respawn with full health & mana

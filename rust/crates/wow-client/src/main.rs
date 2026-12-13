@@ -648,6 +648,7 @@ impl GpuState {
                     p_in_combat,
                     p_breath,
                     p_submerged,
+                    p_sitting,
                 ) = self
                     .world
                     .as_ref()
@@ -672,9 +673,10 @@ impl GpuState {
                             p.in_combat,
                             p.breath_sec,
                             p.submerged,
+                            p.is_sitting,
                         )
                     })
-                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0, 0.0, false, 60.0, false));
+                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0, 0.0, false, 60.0, false, false));
                 if p_submerged || p_breath < 59.5 {
                     let bx = (ui_w_cur - 200.0) * 0.5;
                     let by = 648.0;
@@ -1550,6 +1552,9 @@ impl GpuState {
                         "Interface\\Icons\\Spell_Holy_GreaterBlessingofKings",
                         format!("{}s", p_bless_sec.ceil() as i32),
                     ));
+                }
+                if p_sitting {
+                    active_buffs.push(("Interface\\Icons\\INV_Misc_Food_14", "Sit 2x".into()));
                 }
                 for (bfi, (b_icon, b_lbl)) in active_buffs.into_iter().enumerate() {
                     let bx = ui_w_cur - 224.0 - (bfi as f32) * 36.0;
