@@ -59,4 +59,8 @@ u32* sub_14085F410(u32* a, u32* b, u32* c) { for (; a != b; ++a, ++c) { u32 t = 
 
 extern u8 a_sub_14086AB80, b_sub_14086AB80; extern void A_sub_14086AB80(u8*); extern void B_sub_14086AB80(u8*, u8*, u8*); extern void C_sub_14086AB80(u8*); void sub_14086AB80(u8* p) { A_sub_14086AB80(&a_sub_14086AB80); u8 buf[0x28]; B_sub_14086AB80(&b_sub_14086AB80, buf, reinterpret_cast<u8*>(&p)); C_sub_14086AB80(&a_sub_14086AB80); }
 
+struct E_sub_14087F800 { u64 a, b; };
+void F1_sub_14087F800(E_sub_14087F800*, E_sub_14087F800*, long long, u64);
+void sub_14087F800(E_sub_14087F800* c, E_sub_14087F800* d, u64 r8) { F1_sub_14087F800(c, d, d - c, r8); }
+
 } // namespace wow

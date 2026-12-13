@@ -671,4 +671,16 @@ extern u8 g_sub_140A7EE00; u8* sub_140A7EE00(u8* p, u64 a, u64 b, u32 c, u64 d, 
 
 void sub_140A5F350(u8* p) { *reinterpret_cast<u64*>(p) = 0; *reinterpret_cast<u64*>(p + 8) = 0; p[0x10] = 0; }
 
+struct E_sub_140A51C30 { u8 p[1088]; };
+long long sub_140A51C30(E_sub_140A51C30* c, E_sub_140A51C30* d) { return d - c; }
+
+struct E_sub_140A51C50 { u8 p[68]; };
+long long sub_140A51C50(E_sub_140A51C50* c, E_sub_140A51C50* d) { return d - c; }
+
+struct E_sub_140A51C70 { u8 p[132]; };
+long long sub_140A51C70(E_sub_140A51C70* c, E_sub_140A51C70* d) { return d - c; }
+
+struct E_sub_140A7E740 { u8 p[166]; };
+long long sub_140A7E740(E_sub_140A7E740* c, E_sub_140A7E740* d) { return d - c; }
+
 } // namespace wow

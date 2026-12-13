@@ -283,4 +283,19 @@ u8 sub_140AABB90(u8* p) { if (*p) return 1; p += 0x10; for (u32 i = 0; i < 0x101
 
 extern u8 g_sub_140A80A20; u8* sub_140A80A20(u8* p) { u32* a = reinterpret_cast<u32*>(p + 0x28); *reinterpret_cast<u32**>(p + 0x20) = a; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<void**>(p) = &g_sub_140A80A20; *a = 0; return p; }
 
+struct E_sub_140AB1740 { u8 p[148]; };
+long long sub_140AB1740(E_sub_140AB1740* c, E_sub_140AB1740* d) { return d - c; }
+
+struct E_sub_140AB1760 { u8 p[52]; };
+long long sub_140AB1760(E_sub_140AB1760* c, E_sub_140AB1760* d) { return d - c; }
+
+struct E_sub_140AB1780 { u8 p[648]; };
+long long sub_140AB1780(E_sub_140AB1780* c, E_sub_140AB1780* d) { return d - c; }
+
+struct E_sub_140AB17A0 { u8 p[2280]; };
+long long sub_140AB17A0(E_sub_140AB17A0* c, E_sub_140AB17A0* d) { return d - c; }
+
+struct E_sub_140AB1810 { u8 p[1120]; };
+long long sub_140AB1810(E_sub_140AB1810* c, E_sub_140AB1810* d) { return d - c; }
+
 } // namespace wow
