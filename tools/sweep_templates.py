@@ -29,6 +29,22 @@ SIG_268 = [
 ]
 
 
+SIG_457 = [
+    "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x40", "mov rdi, rdx", "mov rbx, rcx",
+    "mov rdx, rcx", "lea rcx, [rsp + 0x20]", "call T", "mov r8, qword ptr [rip]", "test r8, r8",
+    "je T", "movabs rcx, 0xff51afd7ed558ccd", "mov rax, rbx", "shr rax, 0x21", "xor rax, rbx",
+    "imul rax, rcx", "mov rdx, rax", "shr rdx, 0x21", "xor rdx, rax", "movabs rax, 0xc4ceb9fe1a85ec53",
+    "imul rdx, rax", "mov rax, qword ptr [rip]", "mov rcx, rdx", "shr rcx, 0x21", "xor rcx, rdx",
+    "dec rax", "and rcx, rax", "mov rax, qword ptr [r8 + rcx*8]", "lea rdx, [r8 + rcx*8]",
+    "test rax, rax", "je T", "nop dword ptr [rax]", "cmp rbx, qword ptr [rax + 8]", "je T",
+    "mov rdx, rax", "mov rax, qword ptr [rax]", "test rax, rax", "jne T", "mov rcx, qword ptr [rdx]",
+    "test rcx, rcx", "je T", "add rcx, 0x10", "mov rdx, rdi", "call T", "jmp T",
+    "cmp qword ptr [rip], 0", "jne T", "cmp qword ptr [rip], 0", "je T", "mov rdx, rdi",
+    "lea rcx, [rip]", "call T", "lea rcx, [rsp + 0x20]", "call T", "mov rbx, qword ptr [rsp + 0x50]",
+    "add rsp, 0x40", "pop rdi", "ret",
+]
+
+
 def norm(i) -> str:
     op = re.sub(r"\[rip [+-] 0x[0-9a-f]+\]", "[rip]", i.op_str)
     if i.mnemonic in ("call", "jmp") or i.mnemonic.startswith("j"):
@@ -53,6 +69,23 @@ def gen_268(name: str) -> tuple[str, str]:
     return decls, code
 
 
+def gen_457(name: str) -> tuple[str, str]:
+    decls = (
+        f"extern N457** gb_{name}; extern u64 gbc_{name}; extern F457 gfb_{name}; "
+        f"extern void la_{name}(L457*, u64); extern void lr_{name}(L457*); extern void disp_{name}(void*, void*);"
+    )
+    code = (
+        f"void {name}(u64 key, void* out) {{ L457 lk; la_{name}(&lk, key); "
+        f"if (gb_{name}) {{ u64 h = key; h ^= h >> 0x21; h *= 0xff51afd7ed558ccdULL; h ^= h >> 0x21; "
+        f"h *= 0xc4ceb9fe1a85ec53ULL; h ^= h >> 0x21; N457** p = &gb_{name}[h & (gbc_{name} - 1)]; "
+        f"for (N457* n = *p; n; p = &n->next, n = *p) {{ if (key == n->key) break; }} "
+        f"if (*p) {{ disp_{name}((*p)->val, out); goto call_fb; }} }} "
+        f"if (gfb_{name}.a != 0 || gfb_{name}.b != 0) {{ call_fb: disp_{name}(&gfb_{name}, out); }} "
+        f"lr_{name}(&lk); }}"
+    )
+    return decls, code
+
+
 def main() -> int:
     exe = match_mod.find_unpacked_exe()
     vcvars = match_mod.find_vcvars()
@@ -69,16 +102,24 @@ def main() -> int:
         if row["status"] == "matched":
             continue
         sz, rva = int(row["size"]), int(row["rva"], 16)
-        if sz != 108:
-            continue
-        b = pe.get_data(rva, sz)
-        ins = list(md.disasm(b, int(row["address"], 16)))
-        if [norm(x) for x in ins] == SIG_268:
-            d, c = gen_268(row["name"])
-            cands.append((row, b, d, c))
+        if sz == 108:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_268:
+                d, c = gen_268(row["name"])
+                cands.append((row, b, d, c))
+        elif sz == 223:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_457:
+                d, c = gen_457(row["name"])
+                cands.append((row, b, d, c))
 
-    print(f"Found {len(cands)} copies of 268-family (108B)!")
-    header = "struct R268 { u64 a; u64 b; };\nstruct H268 { void* vtbl; void* fn; u8 flag; };"
+    print(f"Found {len(cands)} template copies!")
+    header = (
+        "struct R268 { u64 a; u64 b; };\nstruct H268 { void* vtbl; void* fn; u8 flag; };\n"
+        "struct N457 { N457* next; u64 key; u8 val[1]; };\nstruct L457 { u64 pad[4]; };\nstruct F457 { u64 a; u64 b; };"
+    )
     matched_names: dict[str, tuple[str, str]] = {}
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -106,11 +147,11 @@ def main() -> int:
                     if tb > 0 and mb == tb:
                         matched_names[row["name"]] = (d, c)
 
-    print(f"100% byte-matched: {len(matched_names)} ({len(matched_names) * 108} bytes)")
+    print(f"100% byte-matched: {len(matched_names)} ({sum(len(t) for r, t, _, _ in cands if r['name'] in matched_names)} bytes)")
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_01.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_02.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -121,7 +162,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_01.cpp"
+            row["unit"] = "src/game/sweep_templates_02.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -130,7 +171,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_01.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_02.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
