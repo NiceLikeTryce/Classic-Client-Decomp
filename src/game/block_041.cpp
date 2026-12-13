@@ -581,22 +581,16 @@ void sub_140A44FD0(u8* p) { A_sub_140A44FD0(p + 0xd8); if (*reinterpret_cast<lon
 extern u8 vt_sub_140A7EE00;
 
 extern u8 vt_sub_140A55BC0;
-u8* sub_140A55BC0(u8* p) { *reinterpret_cast<void**>(p) = &vt_sub_140A55BC0; *reinterpret_cast<u8**>(p + 0x28) = p + 0x40; *reinterpret_cast<u64*>(p + 0x38) = 0x8000000000000020ULL; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<u64*>(p + 0x30) = 0; return p; }
 
 extern u8 vt_sub_140A52EE0;
-u8* sub_140A52EE0(u8* p) { *reinterpret_cast<void**>(p) = &vt_sub_140A52EE0; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<u64*>(p + 0x20) = 0; *reinterpret_cast<u64*>(p + 0x28) = 0; return p; }
 
 extern u8 vt_sub_140A58E70;
-u8* sub_140A58E70(u8* p) { *reinterpret_cast<void**>(p) = &vt_sub_140A58E70; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<u64*>(p + 0x20) = 0; *reinterpret_cast<u64*>(p + 0x28) = 0; return p; }
 
 extern u8 vt_sub_140A53DE0;
-u8* sub_140A53DE0(u8* p) { *reinterpret_cast<void**>(p) = &vt_sub_140A53DE0; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<u64*>(p + 0x20) = 0; *reinterpret_cast<u64*>(p + 0x28) = 0; *reinterpret_cast<u64*>(p + 0x30) = 0; return p; }
 
-extern u8 vt_sub_140A52FF0; u8* sub_140A52FF0(u8* p) { *reinterpret_cast<void**>(p) = &vt_sub_140A52FF0; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<u32*>(p + 0x2c) = 0; *reinterpret_cast<u64*>(p + 0x30) = 0; *reinterpret_cast<u64*>(p + 0x38) = 0; return p; }
 
 u8* sub_140A52A60(u8* p) { *reinterpret_cast<u64*>(p + 0x68) = 0; *reinterpret_cast<u64*>(p + 0x70) = 0; return p; }
 
-void sub_140A5F350(u8* p) { *reinterpret_cast<u64*>(p) = 0; *reinterpret_cast<u64*>(p + 8) = 0; p[0x10] = 0; }
 
 extern void A_sub_140A63C00(void*, u8*); void sub_140A63C00(u8* p, void* d) { u8 b = 0; A_sub_140A63C00(d, &b); *p = b >> 7; }
 
@@ -609,5 +603,23 @@ u8 sub_140A7C5D0(u8* p) { u8 f = 0; u8* q = p + 0x20; for (u32 i = 0; i < 0x801;
 u8 sub_140A7C600(u8* p) { u8 f = 0; u8* q = p + 0x20; for (u32 i = 0; i < 0x101; ++i, ++q) { f |= (*q == 0); if (f) return 1; } return 0; }
 
 extern u8 vt_sub_140A7EE00; struct S_sub_140A7EE00 { void* a; void* b; void* c; u32 d; u32 e; }; u8* sub_140A7EE00(u8* p, void* b, void* c, u32 d, void* e, u32 f) { *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<void**>(p) = &vt_sub_140A7EE00; S_sub_140A7EE00* s = reinterpret_cast<S_sub_140A7EE00*>(p + 0x28); *reinterpret_cast<S_sub_140A7EE00**>(p + 0x20) = s; s->a = b; s->b = c; (*reinterpret_cast<S_sub_140A7EE00**>(p + 0x20))->c = e; (*reinterpret_cast<S_sub_140A7EE00**>(p + 0x20))->d = d; (*reinterpret_cast<S_sub_140A7EE00**>(p + 0x20))->e = f; return p; }
+
+extern u8 g_sub_140A52EE0; u8* sub_140A52EE0(u8* p) { *reinterpret_cast<void**>(p) = &g_sub_140A52EE0; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<u64*>(p + 0x20) = 0; *reinterpret_cast<u64*>(p + 0x28) = 0; return p; }
+
+extern u8 g_sub_140A52F80; u8* sub_140A52F80(u8* p, u64 d) { *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<void**>(p) = &g_sub_140A52F80; *reinterpret_cast<u8**>(p + 0x20) = p + 0x28; *reinterpret_cast<u64*>(p + 0x28) = d; return p; }
+
+extern u8 g_sub_140A52FF0; u8* sub_140A52FF0(u8* p) { *reinterpret_cast<void**>(p) = &g_sub_140A52FF0; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<u32*>(p + 0x2c) = 0; *reinterpret_cast<u64*>(p + 0x30) = 0; *reinterpret_cast<u64*>(p + 0x38) = 0; return p; }
+
+extern u8 g_sub_140A53DE0; u8* sub_140A53DE0(u8* p) { *reinterpret_cast<void**>(p) = &g_sub_140A53DE0; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<u64*>(p + 0x20) = 0; *reinterpret_cast<u64*>(p + 0x28) = 0; *reinterpret_cast<u64*>(p + 0x30) = 0; return p; }
+
+extern u8 g_sub_140A55BC0; u8* sub_140A55BC0(u8* p) { *reinterpret_cast<void**>(p) = &g_sub_140A55BC0; *reinterpret_cast<u8**>(p + 0x28) = p + 0x40; *reinterpret_cast<u64*>(p + 0x38) = 0x8000000000000020ULL; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<u64*>(p + 0x30) = 0; return p; }
+
+extern u8 g_sub_140A588E0; u8* sub_140A588E0(u8* p) { *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<void**>(p) = &g_sub_140A588E0; *reinterpret_cast<u8**>(p + 0x20) = p + 0x28; p[0x28] = 0xff; return p; }
+
+extern u8 g_sub_140A58E70; u8* sub_140A58E70(u8* p) { *reinterpret_cast<void**>(p) = &g_sub_140A58E70; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<u64*>(p + 0x20) = 0; *reinterpret_cast<u64*>(p + 0x28) = 0; return p; }
+
+extern u8 g_sub_140A5AA30; u8* sub_140A5AA30(u8* p, u32 a, u32 b) { *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<void**>(p) = &g_sub_140A5AA30; *reinterpret_cast<u32*>(p + 0x20) = a; *reinterpret_cast<u32*>(p + 0x24) = b; return p; }
+
+void sub_140A5F350(u8* p) { *reinterpret_cast<u64*>(p) = 0; *reinterpret_cast<u64*>(p + 8) = 0; p[0x10] = 0; }
 
 } // namespace wow
