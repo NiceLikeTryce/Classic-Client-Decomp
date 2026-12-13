@@ -39,7 +39,6 @@ extern void T_sub_1409F42B0(u64, u64, u32, u32); void sub_1409F42B0(u64 a, u64 b
 extern u8 g_sub_1409D1D00; extern void A_sub_1409D1D00(u32, void*, u32, i32, u32, u32); void sub_1409D1D00(u32 a, signed char b, u32 c, u32 d) { A_sub_1409D1D00(3, &g_sub_1409D1D00, a, b, c, d); }
 
 
-u8 sub_1409D93E0(u8* p, u64* d, u32* r) { u32 n = *reinterpret_cast<u32*>(p + 8); if (!n) return 0; u64* arr = *reinterpret_cast<u64**>(p + 0x10); u64 k0 = d[0]; for (u32 i = 0; i < n; ++i) { if (k0 == arr[i * 5] && d[1] == arr[i * 5 + 1]) { *r = i; return 1; } } return 0; }
 
 extern u8 g_sub_1409DD2C0; extern void A_sub_1409DD2C0(u32, void*, u32); extern void B_sub_1409DD2C0(u8, void*); extern u8 a_sub_1409DD2C0; extern u8 b_sub_1409DD2C0; extern void T_sub_1409DD2C0(); void sub_1409DD2C0(u8* p) { A_sub_1409DD2C0(0, &g_sub_1409DD2C0, *reinterpret_cast<u32*>(p + 0x24)); struct { u32 a; u8 b; } s = { *reinterpret_cast<u32*>(p + 0x24), 1 }; B_sub_1409DD2C0(p[0x20], &s); if (!a_sub_1409DD2C0 && b_sub_1409DD2C0 && p[0x20]) T_sub_1409DD2C0(); }
 
@@ -53,5 +52,7 @@ extern u64 A_sub_1409D7090(u8*, u32, u8*, u32); extern u8 g_sub_1409D7090; exter
 extern u32 g_sub_1409E7CF0; extern u8* A_sub_1409E7CF0(u32); u8* sub_1409E7CF0(u8* p) { u8* q = A_sub_1409E7CF0(g_sub_1409E7CF0); if (q) { p[4] = 1; *reinterpret_cast<u32*>(p) = q[0x3b0]; return p; } p[4] = 0; return p; }
 
 extern u8 g_sub_1409E98A0; extern u8 h_sub_1409E98A0; extern u8* A_sub_1409E98A0(u8*, i32, u32, u32*); extern u8 B_sub_1409E98A0(u8*); u8 sub_1409E98A0(i32 k) { u32 d; u8* a = A_sub_1409E98A0(&g_sub_1409E98A0, k, 0, &d); if (!a) return 0; u8* b = A_sub_1409E98A0(&h_sub_1409E98A0, *reinterpret_cast<short*>(a + 0xc4), 0, &d); if (!b) return 0; return (B_sub_1409E98A0(b) & 1) && !(B_sub_1409E98A0(b) & 6); }
+
+u8 sub_1409D93E0(u8* p, u64* q, u32* out) { u32 n = *reinterpret_cast<u32*>(p + 8); if (!n) return 0; u64* arr = *reinterpret_cast<u64**>(p + 0x10); u64 k0 = q[0]; for (u32 i = 0; i < n; ++i) { if (arr[i * 5] == k0 && arr[i * 5 + 1] == q[1]) { *out = i; return 1; } } return 0; }
 
 } // namespace wow

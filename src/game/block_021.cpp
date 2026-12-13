@@ -1,4 +1,5 @@
 #include "wow/types.h"
+#include <intrin.h>
 
 namespace wow {
 
@@ -48,7 +49,6 @@ extern void A_sub_140540240(u64, u64, u64, u64, u64, u64); void sub_140540240(u6
 
 extern void A_sub_140548A70(u64, u64, u64, u32, u64, u32); void sub_140548A70(u64 a, u64 b, u64 c) { A_sub_140548A70(a, b, c, 1, 0, 0); }
 
-extern "C" long _InterlockedDecrement(long volatile*); extern void A_sub_140551D70(long volatile*); extern long a_sub_140551D70; void sub_140551D70(u64, long volatile** q) { if (_InterlockedDecrement(*q) == 0 && *q != &a_sub_140551D70) A_sub_140551D70(*q); *q = &a_sub_140551D70; }
 
 u8 sub_14055FB60(u32* p, u8* q) { if (*q) return 0; *q = 1; u32 a = p[0]; if (a & 2) return 0; p[0] = (a & ~1u) | 2; p[1] = (p[1] & ~3u) | 4; return 1; }
 
@@ -58,6 +58,8 @@ extern void A_sub_14056C1F0(u64, u64, u64, u32, u8); void sub_14056C1F0(long lon
 
 extern "C" unsigned int _mm_getcsr(); u16 sub_14056C680() { return (u16)(_mm_getcsr() & 0xffc0); }
 
-extern i32* A_sub_14054BFA4(); extern void B_sub_14054BFA4(); u32 sub_14054BFA4(u32 c) { u32 d = c & 3; if (d == 0) return 0x80000000u; if (d == 1) return 0x40000000u; if (d == 2) return ((c & 0x70000) && (c & 8)) ? 0xc0000000u : 0x40000000u; *A_sub_14054BFA4() = 0x16; B_sub_14054BFA4(); return 0xffffffffu; }
+extern u32* A_sub_14054BFA4(); extern void B_sub_14054BFA4(); u32 sub_14054BFA4(u32 c) { switch (c & 3) { case 0: return 0x80000000u; case 1: return 0x40000000u; case 2: return ((c & 0x70000) && (c & 8)) ? 0xc0000000u : 0x40000000u; default: *A_sub_14054BFA4() = 0x16; B_sub_14054BFA4(); return 0xffffffffu; } }
+
+extern u8 g_sub_140551D70; extern void A_sub_140551D70(u8*); void sub_140551D70(u64, u8** p) { u8* q = *p; if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(q), -1) == 1 && *p != &g_sub_140551D70) A_sub_140551D70(*p); *p = &g_sub_140551D70; }
 
 } // namespace wow
