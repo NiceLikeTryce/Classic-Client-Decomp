@@ -104,4 +104,10 @@ extern void A_sub_1418DF600(u8); extern void T_sub_1418DF600(u8); void sub_1418D
 
 extern void A_sub_1418DF720(u8); extern void T_sub_1418DF720(u8); void sub_1418DF720(u64, u64, u8* p) { u8 f = (p[0] != 0); A_sub_1418DF720(f); T_sub_1418DF720(f); }
 
+void* sub_1418E02E0(void* a, void (*fn)(void*, void*, u32, u32, u32), void* b, u32* c, u32* d, u32* e) { fn(b, a, *c, *d, *e); return a; }
+
+extern void* g1_sub_1418E7790; extern void* g2_sub_1418E7790; void* sub_1418E7790(u64, u16 d) { if (d == 1) return g1_sub_1418E7790; if (d == 4) return g2_sub_1418E7790; return nullptr; }
+
+extern u8 g_sub_1418F7750; extern void T_sub_1418F7750(void*, void*, i32, u32); void sub_1418F7750(u64* p) { if ((long long)p[3] >= 0) T_sub_1418F7750(reinterpret_cast<void*>(p[1]), &g_sub_1418F7750, -6, 0); }
+
 } // namespace wow
