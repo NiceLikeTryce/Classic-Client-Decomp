@@ -2830,6 +2830,19 @@ impl WorldRenderer {
         Some(format!("Targeted {name} ({} yd).", dist.round() as i32))
     }
 
+    pub fn target_nearest_by_attitude(&mut self, friendly: bool) -> Option<String> {
+        let p_pos = self.player.as_ref()?.pos;
+        let (idx, name, dist) = self
+            .creatures
+            .iter()
+            .enumerate()
+            .filter(|(_, c)| c.alive && c.is_friendly == friendly)
+            .map(|(i, c)| (i, c.name.clone(), (c.pos - p_pos).length()))
+            .min_by(|a, b| a.2.total_cmp(&b.2))?;
+        self.selected_target = Some(idx);
+        Some(format!("Targeted {name} ({} yd).", dist.round() as i32))
+    }
+
     pub fn cycle_target(&mut self) -> bool {
         if self.creatures.is_empty() {
             return false;

@@ -119,6 +119,7 @@ struct GpuState {
     chat_typing: bool,
     chat_history: Vec<String>,
     chat_history_idx: Option<usize>,
+    last_whisper_target: Option<String>,
     chat_draft: String,
     worldmap_quads: Vec<GpuQuad>,
     worldmap_rect: Rect,
@@ -348,6 +349,7 @@ impl GpuState {
             chat_typing: false,
             chat_history: Vec::new(),
             chat_history_idx: None,
+            last_whisper_target: None,
             chat_draft: String::new(),
             worldmap_quads: Vec::new(),
             worldmap_rect: Rect::default(),
@@ -3445,6 +3447,26 @@ impl ApplicationHandler for ClientApp {
                                                     }
                                                 }
                                             }
+                                            "/targetenemy" => {
+                                                if let Some(res) = gpu.world.as_mut().and_then(|w| w.target_nearest_by_attitude(false)) {
+                                                    gpu.push_chat(res, [0.45, 0.95, 0.55, 1.0]);
+                                                    if let Some(a) = gpu.audio.as_ref() {
+                                                        a.play_select_target(&self.casc);
+                                                    }
+                                                } else {
+                                                    gpu.push_chat("No nearby enemy target.", [1.0, 0.55, 0.35, 1.0]);
+                                                }
+                                            }
+                                            "/targetfriend" => {
+                                                if let Some(res) = gpu.world.as_mut().and_then(|w| w.target_nearest_by_attitude(true)) {
+                                                    gpu.push_chat(res, [0.45, 0.95, 0.55, 1.0]);
+                                                    if let Some(a) = gpu.audio.as_ref() {
+                                                        a.play_select_target(&self.casc);
+                                                    }
+                                                } else {
+                                                    gpu.push_chat("No nearby friendly target.", [1.0, 0.55, 0.35, 1.0]);
+                                                }
+                                            }
                                             "/bag" | "/bags" => {
                                                 gpu.show_backpack = !gpu.show_backpack;
                                                 if let Some(a) = gpu.audio.as_ref() {
@@ -3611,7 +3633,7 @@ impl ApplicationHandler for ClientApp {
                                                 }
                                             }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /cast, /use, /tar, /cleartarget, /goto, /loc, /sell, /mount, /hearth, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /sit, /who, /played, /home, /stuck, /bag, /map, /quests, /spells, /talents, /char, /fps, /music, /sound, /save, /camp, /quit, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /cast, /use, /tar, /targetenemy, /targetfriend, /cleartarget, /goto, /loc, /sell, /mount, /hearth, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /r, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /sit, /who, /played, /home, /stuck, /bag, /map, /quests, /spells, /talents, /char, /fps, /music, /sound, /save, /camp, /quit, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if let Some(sp) = msg.strip_prefix("/cast ").map(|s| s.trim().to_ascii_lowercase()) {
@@ -3766,10 +3788,20 @@ impl ApplicationHandler for ClientApp {
                                                     if let Some((who, wmsg)) = rest.trim().split_once(' ') {
                                                         let wmsg = wmsg.trim();
                                                         if !wmsg.is_empty() {
+                                                            gpu.last_whisper_target = Some(who.to_string());
                                                             gpu.push_chat(format!("To [{who}]: {wmsg}"), [1.0, 0.50, 1.0, 1.0]);
                                                         }
                                                     } else {
                                                         gpu.push_chat("Usage: /w <name> <message>", [1.0, 0.55, 0.35, 1.0]);
+                                                    }
+                                                } else if let Some(rmsg) = msg.strip_prefix("/r ").or_else(|| msg.strip_prefix("/reply ")) {
+                                                    let rmsg = rmsg.trim();
+                                                    if rmsg.is_empty() {
+                                                        gpu.push_chat("Usage: /r <message>", [1.0, 0.55, 0.35, 1.0]);
+                                                    } else if let Some(who) = gpu.last_whisper_target.clone() {
+                                                        gpu.push_chat(format!("To [{who}]: {rmsg}"), [1.0, 0.50, 1.0, 1.0]);
+                                                    } else {
+                                                        gpu.push_chat("No one to reply to yet. Use /w <name> <message> first.", [1.0, 0.55, 0.35, 1.0]);
                                                     }
                                                 } else if let Some(yell_msg) = msg.strip_prefix("/yell ").or_else(|| msg.strip_prefix("/y ")) {
                                                     gpu.push_chat(format!("[Yell] You yell: {}", yell_msg.trim()), [1.0, 0.25, 0.25, 1.0]);
