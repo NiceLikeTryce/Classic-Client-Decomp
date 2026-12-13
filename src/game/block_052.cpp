@@ -110,6 +110,9 @@ extern void T_sub_140D15EB0(void*, void*, void*);
 void sub_140D15EB0(void* a, void* b) { T_sub_140D15EB0(0, a, b); }
 
 extern u8 g1_sub_140D17140, g2_sub_140D17140, g3_sub_140D17140; extern void A_sub_140D17140(void*, void*, void*, void*);
-void sub_140D17140(void* p) { A_sub_140D17140(&p, &g1_sub_140D17140, &g2_sub_140D17140, &g3_sub_140D17140); }
+
+extern u8 a_sub_140D16650; extern u8 b_sub_140D16650; extern void f_sub_140D16650(); extern void A_sub_140D16650(void**, void*, void*, void*); void sub_140D16650(void* p) { void* x = p; A_sub_140D16650(&x, &a_sub_140D16650, &b_sub_140D16650, reinterpret_cast<void*>(f_sub_140D16650)); }
+
+extern u8 a_sub_140D17140; extern u8 b_sub_140D17140; extern void f_sub_140D17140(); extern void A_sub_140D17140(void**, void*, void*, void*); void sub_140D17140(void* p) { void* x = p; A_sub_140D17140(&x, &a_sub_140D17140, &b_sub_140D17140, reinterpret_cast<void*>(f_sub_140D17140)); }
 
 } // namespace wow

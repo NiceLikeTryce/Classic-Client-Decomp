@@ -61,6 +61,7 @@ extern void F1_sub_140CB7230(u32), F2_sub_140CB7230(u32), F3_sub_140CB7230(u32),
 void sub_140CB7230() { F1_sub_140CB7230(0); F2_sub_140CB7230(0); F3_sub_140CB7230(0); F4_sub_140CB7230(0); F5_sub_140CB7230(0); F6_sub_140CB7230(0); F7_sub_140CB7230(0); F8_sub_140CB7230(0); F9_sub_140CB7230(0); F10_sub_140CB7230(0); F11_sub_140CB7230(0); }
 
 extern u8 g1_sub_140F99850, g2_sub_140F99850, g3_sub_140F99850; extern void A_sub_140F99850(void*, void*, void*, void*);
-void sub_140F99850(void* p) { A_sub_140F99850(&p, &g1_sub_140F99850, &g2_sub_140F99850, &g3_sub_140F99850); }
+
+extern u8 a_sub_140F99850; extern u8 b_sub_140F99850; extern void f_sub_140F99850(); extern void A_sub_140F99850(void**, void*, void*, void*); void sub_140F99850(void* p) { void* x = p; A_sub_140F99850(&x, &a_sub_140F99850, &b_sub_140F99850, reinterpret_cast<void*>(f_sub_140F99850)); }
 
 } // namespace wow
