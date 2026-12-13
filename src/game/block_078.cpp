@@ -242,7 +242,7 @@ extern void A_sub_1413B5740(u64, u64, u32, u32, u8, u64); void sub_1413B5740(u64
 
 u64* sub_1413979E0(u64* p, u64* q) { *p = reinterpret_cast<u64>(q); u64 a = q[1] + q[0] * 0x28; p[1] = a; p[2] = a; return p; }
 
-void sub_1413B2C50(u8* p, u64, u32* q) { (*reinterpret_cast<void (**)(u64, u64, u32)>(p + 8))(*reinterpret_cast<u64*>(p + 0x18), 0, *q); }
+u64 sub_1413B2C50(u64 a1, u64 a2, const u32* a3, u64 a4) { return (*(u64(**)(u64, u64, u32, u64))(a1 + 8))(*(u64*)(a1 + 24), a2, *a3, a4); }
 
 i32 F1_sub_1413BDC00(u8*);
 u32 sub_1413BDC00(u8* c, u8 d) {
