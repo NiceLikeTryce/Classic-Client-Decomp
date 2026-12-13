@@ -51,4 +51,6 @@ void sub_140CFDBD0(void* a, void* b) { T_sub_140CFDBD0(0, a, b); }
 
 bool sub_140CE5140(i32 c) { switch (c) { case 0: case 1: case 2: case 3: case 6: return true; default: return false; } }
 
+extern u8 g1_sub_140CC5220, g2_sub_140CC5220, g3_sub_140CC5220, g4_sub_140CC5220, g5_sub_140CC5220, g6_sub_140CC5220, g7_sub_140CC5220; extern void A_sub_140CC5220(void*); extern void B_sub_140CC5220(void*); extern void C_sub_140CC5220(void*); extern void D_sub_140CC5220(void*); extern void E_sub_140CC5220(void*); extern void F_sub_140CC5220(void*); extern void T_sub_140CC5220(void*); void sub_140CC5220() { A_sub_140CC5220(&g1_sub_140CC5220); B_sub_140CC5220(&g2_sub_140CC5220); C_sub_140CC5220(&g3_sub_140CC5220); D_sub_140CC5220(&g4_sub_140CC5220); E_sub_140CC5220(&g5_sub_140CC5220); F_sub_140CC5220(&g6_sub_140CC5220); T_sub_140CC5220(&g7_sub_140CC5220); }
+
 } // namespace wow
