@@ -9,6 +9,8 @@ pub struct AudioPlayer {
     handle: OutputStreamHandle,
     sink: Sink,
     current_track: String,
+    music_muted: bool,
+    sfx_muted: bool,
 }
 
 impl AudioPlayer {
@@ -21,10 +23,26 @@ impl AudioPlayer {
             handle,
             sink,
             current_track: String::new(),
+            music_muted: false,
+            sfx_muted: false,
         })
     }
 
+    pub fn toggle_music(&mut self) -> bool {
+        self.music_muted = !self.music_muted;
+        self.sink.set_volume(if self.music_muted { 0.0 } else { 0.32 });
+        !self.music_muted
+    }
+
+    pub fn toggle_sfx(&mut self) -> bool {
+        self.sfx_muted = !self.sfx_muted;
+        !self.sfx_muted
+    }
+
     pub fn play_sfx(&self, casc: &CascArchive, paths: &[&str]) {
+        if self.sfx_muted {
+            return;
+        }
         for p in paths {
             if let Ok(bytes) = casc.read_by_path(p) {
                 if let Ok(source) = Decoder::new(Cursor::new(bytes)) {

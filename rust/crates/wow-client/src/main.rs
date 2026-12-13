@@ -3425,6 +3425,28 @@ impl ApplicationHandler for ClientApp {
                                             }
                                             hud_dirty = true;
                                         }
+                                    } else if code == KeyCode::KeyM
+                                        && (gpu.keys_down.contains(&KeyCode::ControlLeft)
+                                            || gpu.keys_down.contains(&KeyCode::ControlRight))
+                                    {
+                                        if let Some(on) = gpu.audio.as_mut().map(|a| a.toggle_music()) {
+                                            gpu.push_chat(
+                                                if on { "Music enabled." } else { "Music muted." },
+                                                [0.80, 0.90, 1.0, 1.0],
+                                            );
+                                            hud_dirty = true;
+                                        }
+                                    } else if code == KeyCode::KeyS
+                                        && (gpu.keys_down.contains(&KeyCode::ControlLeft)
+                                            || gpu.keys_down.contains(&KeyCode::ControlRight))
+                                    {
+                                        if let Some(on) = gpu.audio.as_mut().map(|a| a.toggle_sfx()) {
+                                            gpu.push_chat(
+                                                if on { "Sound effects enabled." } else { "Sound effects muted." },
+                                                [0.80, 0.90, 1.0, 1.0],
+                                            );
+                                            hud_dirty = true;
+                                        }
                                     } else if code == KeyCode::KeyM {
                                         gpu.show_world_map = !gpu.show_world_map;
                                         if gpu.show_world_map {
