@@ -45,6 +45,14 @@ SIG_457 = [
 ]
 
 
+SIG_59 = [
+    "push rbx", "sub rsp, 0x20", "lea rax, [rip]", "mov rbx, rcx", "mov qword ptr [rcx], rax",
+    "cmp rcx, qword ptr [rip]", "je T", "mov rcx, qword ptr [rcx + 0x18]", "test rcx, rcx", "je T",
+    "mov rax, qword ptr [rcx]", "mov edx, 1", "call qword ptr [rax]", "lea rcx, [rbx + 8]",
+    "call T", "mov rcx, rbx", "add rsp, 0x20", "pop rbx", "jmp T",
+]
+
+
 def norm(i) -> str:
     op = re.sub(r"\[rip [+-] 0x[0-9a-f]+\]", "[rip]", i.op_str)
     if i.mnemonic in ("call", "jmp") or i.mnemonic.startswith("j"):
@@ -86,6 +94,19 @@ def gen_457(name: str) -> tuple[str, str]:
     return decls, code
 
 
+def gen_59(name: str) -> tuple[str, str]:
+    decls = (
+        f"extern u8 gv_{name}; extern O59* gs_{name}; "
+        f"extern void ca_{name}(u64*); extern void cb_{name}(O59*);"
+    )
+    code = (
+        f"void {name}(O59* self) {{ self->vtbl = &gv_{name}; "
+        f"if (self != gs_{name} && self->child) {{ (*reinterpret_cast<void(***)(O59*, u32)>(self->child))[0](self->child, 1); }} "
+        f"ca_{name}(&self->f8); cb_{name}(self); }}"
+    )
+    return decls, code
+
+
 def main() -> int:
     exe = match_mod.find_unpacked_exe()
     vcvars = match_mod.find_vcvars()
@@ -115,10 +136,18 @@ def main() -> int:
                 d, c = gen_457(row["name"])
                 cands.append((row, b, d, c))
 
+        elif sz == 69:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_59:
+                d, c = gen_59(row["name"])
+                cands.append((row, b, d, c))
+
     print(f"Found {len(cands)} template copies!")
     header = (
         "struct R268 { u64 a; u64 b; };\nstruct H268 { void* vtbl; void* fn; u8 flag; };\n"
-        "struct N457 { N457* next; u64 key; u8 val[1]; };\nstruct L457 { u64 pad[4]; };\nstruct F457 { u64 a; u64 b; };"
+        "struct N457 { N457* next; u64 key; u8 val[1]; };\nstruct L457 { u64 pad[4]; };\nstruct F457 { u64 a; u64 b; };\n"
+        "struct O59 { void* vtbl; u64 f8; u64 f10; O59* child; };"
     )
     matched_names: dict[str, tuple[str, str]] = {}
 
@@ -151,7 +180,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_02.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_03.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -162,7 +191,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_02.cpp"
+            row["unit"] = "src/game/sweep_templates_03.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -171,7 +200,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_02.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_03.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
