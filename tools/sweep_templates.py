@@ -134,6 +134,30 @@ def gen_110(name: str) -> tuple[str, str]:
     return decls, code
 
 
+SIG_PB_READ = [
+    "mov qword ptr [rsp + 0x10], rbx", "mov qword ptr [rsp + 0x18], rsi", "push rdi", "sub rsp, 0x20",
+    "mov rax, qword ptr [rcx + 8]", "mov rsi, rdx", "mov rbx, rcx", "cmp rax, qword ptr [rcx + 0x10]",
+    "jae T", "movzx ecx, byte ptr [rax]",
+]
+
+
+def gen_pb_read(name: str) -> tuple[str, str]:
+    decls = (
+        f"extern bool rvs_{name}(CI175*, u32*); extern i32 pl_{name}(CI175*, i32); "
+        f"extern bool mp_{name}(void*, CI175*); extern void ppl_{name}(CI175*, i32);"
+    )
+    code = (
+        f"bool {name}(CI175* in, void* msg) {{ u32 len; u8* p = in->cur; "
+        f"if (p < in->end && *p < 0x80) {{ len = *p; in->cur = p + 1; }} "
+        f"else if (!rvs_{name}(in, &len)) {{ return false; }} "
+        f"if (++in->depth > in->max_depth) return false; "
+        f"i32 old_lim = pl_{name}(in, (i32)len); "
+        f"if (!mp_{name}(msg, in) || !in->legit) return false; "
+        f"ppl_{name}(in, old_lim); if (in->depth > 0) --in->depth; return true; }}"
+    )
+    return decls, code
+
+
 def match_pb_write_msg(ins_list: list) -> int | None:
     if not 30 <= len(ins_list) <= 38 or ins_list[-1].mnemonic != "jmp":
         return None
@@ -324,6 +348,12 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_110:
                 d, c = gen_110(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 175:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if len(ins) >= 10 and [norm(x) for x in ins[:10]] == SIG_PB_READ:
+                d, c = gen_pb_read(row["name"])
+                cands.append((row, b, d, c))
         if 120 <= sz <= 136:
             b = pe.get_data(rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -355,6 +385,7 @@ def main() -> int:
         "struct S110 { void* data; u64 len; std::int64_t cap; };\n"
         "struct O110 { void* vtbl; u64 f8; u64 f10; S110* s; };\n"
         "struct N86 { N86* next; i32 key; };\n"
+        "struct CI175 { u8* vtbl; u8* cur; u8* end; u8 p[0x0c]; u8 legit; u8 p2[0x13]; i32 depth; i32 max_depth; };\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
         "if (tag < 0x4000) { out[0] = (u8)(tag | 0x80); out[1] = (u8)(tag >> 7); return out + 2; } "
@@ -391,7 +422,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_08.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_09.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -402,7 +433,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_08.cpp"
+            row["unit"] = "src/game/sweep_templates_09.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -411,7 +442,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_08.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_09.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
