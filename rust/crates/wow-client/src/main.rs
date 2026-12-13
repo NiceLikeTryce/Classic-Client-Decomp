@@ -2831,7 +2831,7 @@ impl GpuState {
         }
     }
 
-    fn rebuild_world_map(&mut self, casc: &CascArchive) {
+    fn rebuild_world_map(&mut self, casc: &CascArchive, font: Option<&FontRasterizer>) {
         let map_name = self
             .world
             .as_ref()
@@ -2893,6 +2893,46 @@ impl GpuState {
                     color: [1.0, 1.0, 1.0, 1.0],
                 };
                 if let Some(gq) = self.build_gpu_quad(&q, ui_w, ui_h, casc) {
+                    self.worldmap_quads.push(gq);
+                }
+            }
+        }
+        let landmarks: &[(&str, f32, f32)] = if map_name == "Kalimdor" {
+            &[("Orgrimmar", 1360.0, -4373.0)]
+        } else {
+            &[
+                ("Goldshire", -9460.0, 65.0),
+                ("Stormwind", -8913.0, 554.0),
+                ("Ironforge", -5032.0, -819.0),
+                ("Westfall", -10520.0, 1050.0),
+            ]
+        };
+        let (loc_l, loc_r, loc_t, loc_b) = Self::world_map_bounds(&map_name);
+        for &(label, wx, wy) in landmarks {
+            let u = ((loc_l - wy) / (loc_l - loc_r)).clamp(0.0, 1.0);
+            let v = ((loc_t - wx) / (loc_t - loc_b)).clamp(0.0, 1.0);
+            let cx = left + u * map_w;
+            let cy = bottom + map_h - v * map_h;
+            let dot = DrawQuad {
+                frame_name: format!("MapMark_{label}"),
+                rect: Rect { left: cx - 3.0, bottom: cy - 3.0, right: cx + 3.0, top: cy + 3.0 },
+                texture_path: None,
+                tex_coords: TexCoords::full(),
+                color: [0.25, 0.90, 1.0, 0.95],
+            };
+            if let Some(gq) = self.build_gpu_quad(&dot, ui_w, ui_h, casc) {
+                self.worldmap_quads.push(gq);
+            }
+            if let Some(f) = font {
+                let px_scale = h / ui_h;
+                let lbl = DrawText {
+                    frame_name: format!("MapLbl_{label}"),
+                    rect: Rect { left: cx - 44.0, bottom: cy + 4.0, right: cx + 44.0, top: cy + 18.0 },
+                    text: label.into(),
+                    color: [1.0, 0.92, 0.45, 1.0],
+                    font_size: 11.0,
+                };
+                if let Some(gq) = self.build_text_quad(&lbl, ui_w, ui_h, px_scale, f) {
                     self.worldmap_quads.push(gq);
                 }
             }
@@ -3332,14 +3372,14 @@ impl ApplicationHandler for ClientApp {
                                             gpu.last_area_id = None;
                                             gpu.update_minimap(&self.casc);
                                             if gpu.show_world_map && gpu.worldmap_map != map {
-                                                gpu.rebuild_world_map(&self.casc);
+                                                gpu.rebuild_world_map(&self.casc, self.font.as_ref());
                                             }
                                             hud_dirty = true;
                                         }
                                     } else if code == KeyCode::KeyM {
                                         gpu.show_world_map = !gpu.show_world_map;
                                         if gpu.show_world_map {
-                                            gpu.rebuild_world_map(&self.casc);
+                                            gpu.rebuild_world_map(&self.casc, self.font.as_ref());
                                         }
                                         if let Some(a) = gpu.audio.as_ref() {
                                             a.play_button_click(&self.casc);
@@ -3722,7 +3762,7 @@ impl ApplicationHandler for ClientApp {
                                             "map" => {
                                                 gpu.show_world_map = !gpu.show_world_map;
                                                 if gpu.show_world_map {
-                                                    gpu.rebuild_world_map(&self.casc);
+                                                    gpu.rebuild_world_map(&self.casc, self.font.as_ref());
                                                 }
                                             }
                                             "bag" => gpu.show_backpack = !gpu.show_backpack,
