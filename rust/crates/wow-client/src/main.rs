@@ -2131,6 +2131,7 @@ impl GpuState {
                         leveled_up_to: None,
                         quest_completed: None,
                         quest_progress: None,
+                        boss_defeated: None,
                         loot_item: None,
                     },
                     spawned: now,
@@ -2549,12 +2550,16 @@ impl GpuState {
         let now = Instant::now();
         let mut dinged_level = None;
         let mut quest_done = None;
+        let mut boss_done = None;
         for h in hits {
             if let Some(lvl) = h.leveled_up_to {
                 dinged_level = Some(lvl);
             }
             if let Some(qc) = h.quest_completed {
                 quest_done = Some(qc);
+            }
+            if let Some(b) = h.boss_defeated {
+                boss_done = Some(b);
             }
             if let Some((qt, qp, qr)) = h.quest_progress {
                 self.push_chat(
@@ -2593,6 +2598,18 @@ impl GpuState {
                 spawned: now,
                 is_player_hurt: false,
             });
+        }
+        if let Some(bname) = boss_done {
+            self.push_chat(
+                format!("Victory! You have slain {bname}! (+1 Silver bounty)"),
+                [1.0, 0.85, 0.15, 1.0],
+            );
+            if dinged_level.is_none() && quest_done.is_none() {
+                if let Some(a) = self.audio.as_ref() {
+                    a.play_level_up(casc);
+                }
+                self.show_banner(&format!("{bname} Defeated!"), font);
+            }
         }
         if let Some((qtitle, qxp, qcopper)) = quest_done {
             self.push_chat(
