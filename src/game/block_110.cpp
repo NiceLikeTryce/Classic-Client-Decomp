@@ -137,7 +137,7 @@ struct E_sub_141B918E0 { u8 p[40]; };
 void F1_sub_141B918E0(E_sub_141B918E0*, E_sub_141B918E0*, long long, u8);
 void sub_141B918E0(E_sub_141B918E0* c, E_sub_141B918E0* d, u8 r8) { F1_sub_141B918E0(c, d, d - c, r8); }
 
-u64 sub_141BAE7E0(u64* c, u32* d) { return (*(u64(__fastcall**)(u32))*c)(*d); }
+void sub_141BAE7E0(u64 a1, u64 a2, u64 a3, u64 a4) {  (*(void(**)(u64,u64,u64,u64))(((u64)(a1))))(*(u32*)((u64)(a2)), a2, a3, a4); }
 
 u64 F_1404FF610_sub_141B88500(u64, u64, u64, u64);
 u64 F_141B8D0B0_sub_141B8B940(u64, u64, u64, u64);

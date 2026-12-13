@@ -1004,15 +1004,7 @@ u64 sub_14030E630(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
-u64 sub_14030E8A0(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[512] = {}; u64 rsp = (u64)(stk + 384);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0;
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    rdx = (u64)(u32)(0); zf = 1; sf = 0; cf = 0; of = 0;
-    r8 = (u64)(u32)(rdx + 1);
-    return (*(u64(__fastcall*)(u64,u64,u64,u64))(*(u16*)(rcx + 8)))(rcx, rdx, r8, r9);
-    return rax;
-}
+void sub_14030E8A0(u64 a1, u64 a2, u64 a3, u64 a4) {  (*(void(**)(u64,u64,u64,u64))((((u64)(a1) + 8))))(a1, 0, ((u64)(0) + 1), a4); }
 
 u64 sub_14030E950(u64 a1, u64 a2, u64 a3, u64 a4) {
     u8 stk[512] = {}; u64 rsp = (u64)(stk + 384);

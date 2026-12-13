@@ -2,13 +2,13 @@
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
   "total_functions": 221397,
-  "matched_functions": 8186,
-  "wip_functions": 174469,
+  "matched_functions": 8191,
+  "wip_functions": 174464,
   "total_bytes": 36034494,
-  "matched_bytes": 271317,
-  "wip_bytes": 27139549,
-  "matched_percent_bytes": 0.7529,
-  "matched_percent_functions": 3.6974,
+  "matched_bytes": 271380,
+  "wip_bytes": 27139486,
+  "matched_percent_bytes": 0.7531,
+  "matched_percent_functions": 3.6997,
   "units": {
     "src/game/block_000.cpp": {
       "total_f": 102,
@@ -83,16 +83,16 @@
     "src/game/block_011.cpp": {
       "total_f": 1337,
       "total_b": 247052,
-      "matched_f": 29,
-      "matched_b": 777,
-      "wip_f": 1111
+      "matched_f": 30,
+      "matched_b": 788,
+      "wip_f": 1110
     },
     "src/game/block_012.cpp": {
       "total_f": 1827,
       "total_b": 240215,
-      "matched_f": 103,
-      "matched_b": 2000,
-      "wip_f": 1410
+      "matched_f": 104,
+      "matched_b": 2010,
+      "wip_f": 1409
     },
     "src/game/block_013.cpp": {
       "total_f": 1762,
@@ -776,9 +776,9 @@
     "src/game/block_110.cpp": {
       "total_f": 1490,
       "total_b": 249318,
-      "matched_f": 25,
-      "matched_b": 899,
-      "wip_f": 1202
+      "matched_f": 26,
+      "matched_b": 907,
+      "wip_f": 1201
     },
     "src/game/block_111.cpp": {
       "total_f": 1689,
@@ -860,9 +860,9 @@
     "src/game/block_122.cpp": {
       "total_f": 2299,
       "total_b": 247165,
-      "matched_f": 55,
-      "matched_b": 5181,
-      "wip_f": 1855
+      "matched_f": 56,
+      "matched_b": 5194,
+      "wip_f": 1854
     },
     "src/game/block_123.cpp": {
       "total_f": 2403,
@@ -909,9 +909,9 @@
     "src/game/block_129.cpp": {
       "total_f": 1517,
       "total_b": 248438,
-      "matched_f": 18,
-      "matched_b": 458,
-      "wip_f": 1232
+      "matched_f": 19,
+      "matched_b": 479,
+      "wip_f": 1231
     },
     "src/game/block_130.cpp": {
       "total_f": 1208,

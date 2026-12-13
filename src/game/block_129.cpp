@@ -50,7 +50,7 @@ u64 sub_14206C530(u8* p, u32 d) { if (d == 0xffff) return 0; if (d <= 0x186) { u
 
 u64 sub_14206D3B0(u8* p, u32 d) { u8* a = *reinterpret_cast<u8**>(p + 0x3a8); u32 c = (*reinterpret_cast<u16**>(a + 0x4d8))[d]; if (c == 0xffff) return 0; if (c <= 0x186) { u8* b = *reinterpret_cast<u8**>(a + 0x10e0); if (!b) return 0; return (*reinterpret_cast<u64 (**)(u32)>(b + 0x28))(c); } u32 idx = c - 0x187; if (idx < *reinterpret_cast<u32*>(a + 0x5c0)) return (*reinterpret_cast<u64**>(a + 0x5c8))[idx]; return 0; }
 
-void sub_14206A3C0(u8** p) { u8* q = *reinterpret_cast<u8**>(*p + 0x3a8); (*reinterpret_cast<void (**)(u8**)>(*reinterpret_cast<u8**>(q + 0x10e0) + 0x18))(p); }
+void sub_14206A3C0(u64 a1, u64 a2, u64 a3, u64 a4) {  (*(void(**)(u64,u64,u64,u64))((((u64)(*(u64*)(((u64)(*(u64*)(((u64)(*(u64*)((u64)(a1))) + 936))) + 4320))) + 24))))(a1, a2, *(u64*)(((u64)(*(u64*)((u64)(a1))) + 936)), a4); }
 
 void sub_142079C60(u8** p) { (*reinterpret_cast<void (**)(u8**)>(*reinterpret_cast<u8**>(*p + 0x298) + 0x10))(p); }
 
