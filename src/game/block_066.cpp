@@ -725,4 +725,6 @@ void sub_14108E220(u64* a, u64* b) {
     }
 }
 
+extern void* A_sub_1410AC690(); extern void T_sub_1410AC690(void*, u32, u32); void sub_1410AC690(u64, u32 a2) { T_sub_1410AC690(A_sub_1410AC690(), 9, a2); }
+
 } // namespace wow
