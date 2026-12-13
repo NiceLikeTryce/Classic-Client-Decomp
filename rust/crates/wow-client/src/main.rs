@@ -3359,6 +3359,31 @@ impl ApplicationHandler for ClientApp {
                                             "/thank" | "/thanks" | "/ty" => {
                                                 gpu.push_chat("You thank everyone around you.", [1.0, 0.55, 0.25, 1.0]);
                                             }
+                                            "/train" => {
+                                                gpu.push_chat("Choo choo! You make train noises.", [1.0, 0.55, 0.25, 1.0]);
+                                            }
+                                            "/oom" => {
+                                                gpu.push_chat("You announce that you have low mana!", [0.40, 0.70, 1.0, 1.0]);
+                                            }
+                                            "/joke" | "/silly" => {
+                                                let line = match gpu.selected_race {
+                                                    PlayableRace::Human => "Why does everyone keep asking me to fetch their lost kobold candles?",
+                                                    PlayableRace::Dwarf => "I don't have a drinking problem. I drink, I get drunk, I fall down. No problem!",
+                                                    PlayableRace::NightElf => "I'm a night person. Actually, I'm a 10,000-year-old night person.",
+                                                    PlayableRace::Gnome => "Stand back! I'm about to try science!",
+                                                    PlayableRace::Orc => "It's not easy being green.",
+                                                    PlayableRace::Scourge => "I'm dead, and I'm still paying repair bills.",
+                                                    PlayableRace::Tauren => "Moo. Are you happy now?",
+                                                    PlayableRace::Troll => "Stay away from da voodoo!",
+                                                };
+                                                gpu.push_chat(format!("[Say] You say: {line}"), [1.0, 1.0, 1.0, 1.0]);
+                                            }
+                                            "/hideui" | "/hud" => {
+                                                gpu.show_hud = !gpu.show_hud;
+                                                if gpu.show_hud {
+                                                    gpu.push_chat("HUD shown.", [0.80, 0.90, 1.0, 1.0]);
+                                                }
+                                            }
                                             "/sit" => {
                                                 let sat = gpu
                                                     .world
@@ -3664,7 +3689,7 @@ impl ApplicationHandler for ClientApp {
                                                 }
                                             }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /cast, /use, /tar, /targetenemy, /targetfriend, /cleartarget, /interact, /goto, /loc, /sell, /mount, /hearth, /autorun, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /r, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /sit, /stand, /who, /played, /home, /stuck, /bag, /map, /quests, /spells, /talents, /char, /fps, /music, /sound, /save, /camp, /quit, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /cast, /use, /tar, /targetenemy, /targetfriend, /cleartarget, /interact, /goto, /loc, /sell, /mount, /hearth, /autorun, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /r, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /train, /oom, /joke, /sit, /stand, /who, /played, /home, /stuck, /bag, /map, /quests, /spells, /talents, /char, /hideui, /fps, /music, /sound, /save, /camp, /quit, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if let Some(sp) = msg.strip_prefix("/cast ").map(|s| s.trim().to_ascii_lowercase()) {
