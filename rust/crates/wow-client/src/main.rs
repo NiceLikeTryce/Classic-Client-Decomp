@@ -3324,6 +3324,24 @@ impl ApplicationHandler for ClientApp {
                                             "/roar" => {
                                                 gpu.push_chat("You roar with bestial vigor! RAWR!", [1.0, 0.55, 0.25, 1.0]);
                                             }
+                                            "/bow" => {
+                                                gpu.push_chat("You bow down graciously.", [1.0, 0.55, 0.25, 1.0]);
+                                            }
+                                            "/clap" => {
+                                                gpu.push_chat("You clap excitedly.", [1.0, 0.55, 0.25, 1.0]);
+                                            }
+                                            "/cry" => {
+                                                gpu.push_chat("You burst into tears.", [1.0, 0.55, 0.25, 1.0]);
+                                            }
+                                            "/flex" => {
+                                                gpu.push_chat("You flex your muscles. Oooooh so strong!", [1.0, 0.55, 0.25, 1.0]);
+                                            }
+                                            "/point" => {
+                                                gpu.push_chat("You point over yonder.", [1.0, 0.55, 0.25, 1.0]);
+                                            }
+                                            "/thank" | "/thanks" | "/ty" => {
+                                                gpu.push_chat("You thank everyone around you.", [1.0, 0.55, 0.25, 1.0]);
+                                            }
                                             "/sit" => {
                                                 let sat = gpu
                                                     .world
@@ -3452,7 +3470,7 @@ impl ApplicationHandler for ClientApp {
                                                 }
                                             }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /cast, /tar, /goto, /sell, /mount, /hearth, /roll, /flip, /afk, /stats, /yell, /dance, /cheer, /wave, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /cast, /use, /tar, /goto, /sell, /mount, /hearth, /roll, /flip, /afk, /stats, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if let Some(sp) = msg.strip_prefix("/cast ").map(|s| s.trim().to_ascii_lowercase()) {
@@ -3481,6 +3499,41 @@ impl ApplicationHandler for ClientApp {
                                                         }
                                                     } else {
                                                         gpu.push_chat(format!("Unknown spell '{sp}'."), [1.0, 0.55, 0.35, 1.0]);
+                                                    }
+                                                } else if let Some(item) = msg.strip_prefix("/use ").map(|s| s.trim().to_ascii_lowercase()) {
+                                                    match item.as_str() {
+                                                        "potion" | "healing potion" | "minor healing potion" | "bread" | "tough hunk of bread" | "apple" | "red apple" => {
+                                                            if let Some(w) = gpu.world.as_mut() {
+                                                                let m = w.use_best_healing_item(&gpu.device, &gpu.queue, &self.casc);
+                                                                let popup = w.take_heal_popup();
+                                                                gpu.push_chat(m, [0.45, 0.95, 0.55, 1.0]);
+                                                                if let Some((wpos, gain)) = popup {
+                                                                    gpu.spawn_heal_popup(wpos, gain);
+                                                                }
+                                                                if let Some(a) = gpu.audio.as_ref() {
+                                                                    a.play_button_click(&self.casc);
+                                                                }
+                                                            }
+                                                        }
+                                                        "hearthstone" => {
+                                                            if let Some(w) = gpu.world.as_mut() {
+                                                                let m = w.cast_hearthstone(&gpu.device, &gpu.queue, &self.casc);
+                                                                gpu.push_chat(m, [0.45, 0.95, 0.55, 1.0]);
+                                                                gpu.last_area_id = None;
+                                                                gpu.update_minimap(&self.casc);
+                                                            }
+                                                        }
+                                                        "mount" => {
+                                                            let race = gpu.selected_race;
+                                                            if let Some(w) = gpu.world.as_mut() {
+                                                                match w.toggle_mount(&gpu.device, &gpu.queue, &self.casc, race) {
+                                                                    Ok(true) => gpu.push_chat("Summoned mount (+60% speed).", [0.85, 0.90, 1.0, 1.0]),
+                                                                    Ok(false) => gpu.push_chat("Dismounted.", [0.85, 0.90, 1.0, 1.0]),
+                                                                    Err(m) => gpu.push_chat(m, [1.0, 0.35, 0.35, 1.0]),
+                                                                }
+                                                            }
+                                                        }
+                                                        _ => gpu.push_chat(format!("You do not have '{item}'."), [1.0, 0.55, 0.35, 1.0]),
                                                     }
                                                 } else if msg == "/afk" || msg.starts_with("/afk ") {
                                                     if gpu.afk_note.is_some() {
