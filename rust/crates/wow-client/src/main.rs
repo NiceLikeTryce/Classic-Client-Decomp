@@ -108,6 +108,8 @@ struct GpuState {
     minimap_zoom_yards: f32,
     last_minimap_key: (String, i32, i32, i32),
     show_world_map: bool,
+    show_game_menu: bool,
+    chat_lines: Vec<(String, [f32; 4])>,
     worldmap_quads: Vec<GpuQuad>,
     worldmap_rect: Rect,
     worldmap_map: String,
@@ -302,6 +304,11 @@ impl GpuState {
             minimap_zoom_yards: 240.0,
             last_minimap_key: (String::new(), i32::MIN, i32::MIN, 0),
             show_world_map: false,
+            show_game_menu: false,
+            chat_lines: vec![
+                ("Welcome to World of Warcraft Classic!".into(), [1.0, 0.85, 0.15, 1.0]),
+                ("WASD move, M world map, Tab target, 1/2/3 combat.".into(), [0.75, 0.88, 1.0, 1.0]),
+            ],
             worldmap_quads: Vec::new(),
             worldmap_rect: Rect::default(),
             worldmap_map: String::new(),
@@ -542,6 +549,9 @@ impl GpuState {
                     );
                     frames.push("TargetFrame");
                 }
+                if self.show_game_menu {
+                    frames.push("GameMenuFrame");
+                }
                 let mut lay = fenv.layout_frames_with_overrides(
                     &frames,
                     w,
@@ -549,6 +559,36 @@ impl GpuState {
                     Some(strings),
                     Some(&overrides),
                 );
+                // Classic ChatFrame1 combat/zone log above the left gryphon
+                if !self.chat_lines.is_empty() {
+                    lay.quads.push(DrawQuad {
+                        frame_name: "ChatFrame1Bg".into(),
+                        rect: Rect {
+                            left: 14.0,
+                            bottom: 132.0,
+                            right: 360.0,
+                            top: 242.0,
+                        },
+                        texture_path: None,
+                        tex_coords: TexCoords::full(),
+                        color: [0.02, 0.02, 0.04, 0.45],
+                    });
+                    for (ci, (line, col)) in self.chat_lines.iter().enumerate() {
+                        let y = 222.0 - (ci as f32) * 16.0;
+                        lay.texts.push(DrawText {
+                            frame_name: format!("ChatLine{ci}"),
+                            rect: Rect {
+                                left: 22.0,
+                                bottom: y,
+                                right: 352.0,
+                                top: y + 15.0,
+                            },
+                            text: line.clone(),
+                            color: *col,
+                            font_size: 12.0,
+                        });
+                    }
+                }
                 let ui_h_cur = 768.0f32;
                 let ui_w_cur = ui_h_cur * (w / h.max(1.0));
                 let (p_lvl, p_xp, p_xpn, p_hp, p_mhp, p_mp, p_mmp, p_coins) = self
@@ -909,6 +949,8 @@ impl GpuState {
         if self.screen == ClientScreen::World {
             let mut changed_area: Option<u32> = None;
             let mut hud_dirty = false;
+            let mut hurt_ev: Option<(glam::Vec3, i32)> = None;
+            let mut pending_spell_hits = Vec::new();
             if let Some(world) = self.world.as_mut() {
                 let sprint = self.keys_down.contains(&KeyCode::ShiftLeft);
                 let both_mouse = self.lmb_down && self.rmb_down;
@@ -950,7 +992,6 @@ impl GpuState {
                         sprint,
                     },
                 );
-                let mut pending_spell_hits = Vec::new();
                 if step_ev.hud_dirty {
                     hud_dirty = true;
                 }
@@ -958,20 +999,7 @@ impl GpuState {
                     pending_spell_hits = step_ev.spell_hits;
                     hud_dirty = true;
                 }
-                if let Some((wpos, dmg)) = step_ev.player_damage_taken {
-                    self.floating_hits.push(FloatingHit {
-                        hit: CombatHit {
-                            world_pos: wpos,
-                            amount: dmg,
-                            is_spell: false,
-                            xp_gained: 0,
-                            coins_gained: 0,
-                            leveled_up_to: None,
-                        },
-                        spawned: now,
-                        is_player_hurt: true,
-                    });
-                }
+                hurt_ev = step_ev.player_damage_taken;
                 world.stream_tiles_if_needed(&self.device, &self.queue, casc);
                 if let Some(aid) = world.current_area_id() {
                     if self.last_area_id != Some(aid) {
@@ -979,10 +1007,24 @@ impl GpuState {
                         changed_area = Some(aid);
                     }
                 }
-                if !pending_spell_hits.is_empty() {
-                    let _ = world;
-                    self.handle_combat_hits(pending_spell_hits, casc, font);
-                }
+            }
+            if let Some((wpos, dmg)) = hurt_ev {
+                self.push_chat(format!("Creature hits you for {dmg}."), [1.0, 0.35, 0.35, 1.0]);
+                self.floating_hits.push(FloatingHit {
+                    hit: CombatHit {
+                        world_pos: wpos,
+                        amount: dmg,
+                        is_spell: false,
+                        xp_gained: 0,
+                        coins_gained: 0,
+                        leveled_up_to: None,
+                    },
+                    spawned: now,
+                    is_player_hurt: true,
+                });
+            }
+            if !pending_spell_hits.is_empty() {
+                self.handle_combat_hits(pending_spell_hits, casc, font);
             }
             if hud_dirty {
                 self.rebuild_ui(casc, glue_env, frame_env, strings, font);
@@ -1003,6 +1045,8 @@ impl GpuState {
                     }
                     self.window
                         .set_title(&format!("World of Warcraft Classic 1.14.2 - {name}"));
+                    self.push_chat(format!("Discovered {name}."), [1.0, 0.88, 0.3, 1.0]);
+                    self.rebuild_ui(casc, glue_env, frame_env, strings, font);
                     if let Some(f) = font {
                         let w = self.config.width as f32;
                         let h = self.config.height as f32;
@@ -1236,6 +1280,14 @@ impl GpuState {
         frame.present();
     }
 
+    fn push_chat(&mut self, msg: impl Into<String>, color: [f32; 4]) {
+        self.chat_lines.push((msg.into(), color));
+        if self.chat_lines.len() > 6 {
+            let excess = self.chat_lines.len() - 6;
+            self.chat_lines.drain(..excess);
+        }
+    }
+
     fn show_banner(&mut self, text: &str, font: Option<&FontRasterizer>) {
         let Some(f) = font else {
             return;
@@ -1274,6 +1326,18 @@ impl GpuState {
             if let Some(lvl) = h.leveled_up_to {
                 dinged_level = Some(lvl);
             }
+            let kind = if h.is_spell { "Spell" } else { "Swing" };
+            if h.xp_gained > 0 {
+                self.push_chat(
+                    format!("{kind} hits for {} (+{} XP, +{}c)", h.amount, h.xp_gained, h.coins_gained),
+                    [1.0, 0.85, 0.25, 1.0],
+                );
+            } else {
+                self.push_chat(
+                    format!("{kind} hits target for {}.", h.amount),
+                    [1.0, 0.95, 0.70, 1.0],
+                );
+            }
             self.floating_hits.push(FloatingHit {
                 hit: h,
                 spawned: now,
@@ -1281,6 +1345,7 @@ impl GpuState {
             });
         }
         if let Some(lvl) = dinged_level {
+            self.push_chat(format!("Congratulations, you have reached Level {lvl}!"), [1.0, 0.9, 0.1, 1.0]);
             if let Some(a) = self.audio.as_ref() {
                 a.play_level_up(casc);
             }
@@ -1763,13 +1828,23 @@ impl ApplicationHandler for ClientApp {
                                             if let Some(a) = gpu.audio.as_ref() {
                                                 a.play_clear_target(&self.casc);
                                             }
-                                        } else if let Some(w) = gpu.world.as_mut() {
-                                            if w.clear_target() {
-                                                if let Some(a) = gpu.audio.as_ref() {
-                                                    a.play_clear_target(&self.casc);
-                                                }
-                                                hud_dirty = true;
+                                        } else if gpu.show_game_menu {
+                                            gpu.show_game_menu = false;
+                                            if let Some(a) = gpu.audio.as_ref() {
+                                                a.play_clear_target(&self.casc);
                                             }
+                                            hud_dirty = true;
+                                        } else if gpu.world.as_mut().is_some_and(|w| w.clear_target()) {
+                                            if let Some(a) = gpu.audio.as_ref() {
+                                                a.play_clear_target(&self.casc);
+                                            }
+                                            hud_dirty = true;
+                                        } else {
+                                            gpu.show_game_menu = true;
+                                            if let Some(a) = gpu.audio.as_ref() {
+                                                a.play_button_click(&self.casc);
+                                            }
+                                            hud_dirty = true;
                                         }
                                     } else {
                                         let slot = match code {
@@ -1861,7 +1936,35 @@ impl ApplicationHandler for ClientApp {
                             if !handled_hud && gpu.show_hud {
                                 if let Some(btn_name) = gpu.hit_test_button(px, py) {
                                     let lower = btn_name.to_ascii_lowercase();
-                                    if lower.contains("minimapzoomin") {
+                                    if lower.contains("gamemenubuttonquit") {
+                                        event_loop.exit();
+                                        return;
+                                    } else if lower.contains("gamemenubuttonlogout") {
+                                        gpu.show_game_menu = false;
+                                        gpu.enter_char_select(
+                                            &self.casc,
+                                            &self.ui_env,
+                                            &self.strings,
+                                            self.font.as_ref(),
+                                        );
+                                        if let Some(a) = gpu.audio.as_ref() {
+                                            a.play_button_click(&self.casc);
+                                        }
+                                        handled_hud = true;
+                                    } else if lower.contains("gamemenubuttoncontinue") {
+                                        gpu.show_game_menu = false;
+                                        gpu.rebuild_ui(
+                                            &self.casc,
+                                            &self.ui_env,
+                                            self.frame_env.as_ref(),
+                                            &self.strings,
+                                            self.font.as_ref(),
+                                        );
+                                        if let Some(a) = gpu.audio.as_ref() {
+                                            a.play_clear_target(&self.casc);
+                                        }
+                                        handled_hud = true;
+                                    } else if lower.contains("minimapzoomin") {
                                         gpu.minimap_zoom_yards =
                                             (gpu.minimap_zoom_yards - 50.0).clamp(120.0, 420.0);
                                         gpu.update_minimap(&self.casc);
