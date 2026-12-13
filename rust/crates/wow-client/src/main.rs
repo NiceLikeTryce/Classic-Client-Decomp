@@ -749,7 +749,7 @@ impl GpuState {
                         frame_name: "CharPanelBg".into(),
                         rect: Rect {
                             left: cx,
-                            bottom: cy - 314.0,
+                            bottom: cy - 342.0,
                             right: cx + 280.0,
                             top: cy,
                         },
@@ -782,6 +782,7 @@ impl GpuState {
                                 .unwrap_or("Goldshire Inn")
                         ),
                         format!("Zone:   {}", self.current_zone_name),
+                        format!("Crit: 15%   Speed: {}%", if p_mounted { 160 } else { 100 }),
                     ];
                     for (si, line) in stats.iter().enumerate() {
                         let y = cy - 36.0 - (si as f32) * 28.0;
@@ -3296,8 +3297,30 @@ impl ApplicationHandler for ClientApp {
                                             "/clear" => {
                                                 gpu.chat_lines.clear();
                                             }
+                                            "/stats" => {
+                                                if let Some(wr) = gpu.world.as_ref() {
+                                                    if let Some(p) = wr.player.as_ref() {
+                                                        let bless = if p.blessing_sec > 0.0 { 5 } else { 0 };
+                                                        let ap = 22 + (p.level as i32 - 1) * 6 + p.talent_ranks[0] as i32 * 5 + p.weapon_bonus + bless;
+                                                        let qdone = wr.quests.iter().filter(|q| q.completed).count();
+                                                        gpu.push_chat(
+                                                            format!(
+                                                                "Lv.{} {} | HP {}/{} | AP {} | Quests {}/{}",
+                                                                p.level,
+                                                                gpu.selected_race.display_name(),
+                                                                p.hp,
+                                                                p.max_hp,
+                                                                ap,
+                                                                qdone,
+                                                                wr.quests.len()
+                                                            ),
+                                                            [1.0, 0.90, 0.25, 1.0],
+                                                        );
+                                                    }
+                                                }
+                                            }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /tar, /goto, /roll, /flip, /afk, /yell, /dance, /cheer, /wave, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /tar, /goto, /roll, /flip, /afk, /stats, /yell, /dance, /cheer, /wave, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if msg == "/afk" || msg.starts_with("/afk ") {
