@@ -1621,6 +1621,7 @@ impl GpuState {
                 } else {
                     "Interface\\Icons\\Ability_Mount_RidingHorse"
                 };
+                let heal_count = self.world.as_ref().map(|wr| wr.healing_item_count()).unwrap_or(0);
                 for (i, (icon_path, key_label)) in [
                     ("Interface\\Icons\\INV_Sword_04", "1"),
                     ("Interface\\Icons\\Spell_Fire_FireBolt02", "2"),
@@ -1628,6 +1629,7 @@ impl GpuState {
                     (mount_icon, "4"),
                     ("Interface\\Icons\\Spell_Holy_HolyBolt", "5"),
                     ("Interface\\Icons\\INV_Misc_Rune_01", "6"),
+                    ("Interface\\Icons\\INV_Potion_54", "7"),
                 ]
                 .into_iter()
                 .enumerate()
@@ -1644,18 +1646,35 @@ impl GpuState {
                         frame_name: slot_name.clone(),
                         rect: slot_rect,
                     });
-                    let on_gcd = p_cd > 0.0 && i != 3 && i != 5;
+                    let on_gcd = p_cd > 0.0 && i != 3 && i != 5 && i != 6;
+                    let empty_potion = i == 6 && heal_count == 0;
                     lay.quads.push(DrawQuad {
                         frame_name: slot_name,
                         rect: slot_rect,
                         texture_path: Some(icon_path.into()),
                         tex_coords: TexCoords::full(),
-                        color: if on_gcd {
+                        color: if empty_potion {
+                            [0.42, 0.42, 0.42, 1.0]
+                        } else if on_gcd {
                             [0.55, 0.55, 0.65, 1.0]
                         } else {
                             [1.0, 1.0, 1.0, 1.0]
                         },
                     });
+                    if i == 6 && heal_count > 0 {
+                        lay.texts.push(DrawText {
+                            frame_name: "ActionButton7Count".into(),
+                            rect: Rect {
+                                left: sl + 16.0,
+                                bottom: 4.0,
+                                right: sl + 35.0,
+                                top: 18.0,
+                            },
+                            text: heal_count.to_string(),
+                            color: [1.0, 1.0, 1.0, 1.0],
+                            font_size: 11.0,
+                        });
+                    }
                     let hotkey_col = if let Some(ref ti) = target_info {
                         if !ti.is_friendly
                             && ti.hp > 0
@@ -3616,6 +3635,15 @@ impl ApplicationHandler for ClientApp {
                                             }
                                             hud_dirty = true;
                                         }
+                                    } else if code == KeyCode::Digit7 {
+                                        if let Some(w) = gpu.world.as_mut() {
+                                            let msg = w.use_best_healing_item(&gpu.device, &gpu.queue, &self.casc);
+                                            gpu.push_chat(msg, [0.45, 0.95, 0.55, 1.0]);
+                                            if let Some(a) = gpu.audio.as_ref() {
+                                                a.play_button_click(&self.casc);
+                                            }
+                                            hud_dirty = true;
+                                        }
                                     } else if code == KeyCode::Escape {
                                         if gpu.show_world_map {
                                             gpu.show_world_map = false;
@@ -3988,6 +4016,19 @@ impl ApplicationHandler for ClientApp {
                                             } else if slot == 6 {
                                                 if let Some(wr) = gpu.world.as_mut() {
                                                     let msg = wr.cast_hearthstone(
+                                                        &gpu.device,
+                                                        &gpu.queue,
+                                                        &self.casc,
+                                                    );
+                                                    gpu.push_chat(msg, [0.45, 0.95, 0.55, 1.0]);
+                                                }
+                                                if let Some(a) = gpu.audio.as_ref() {
+                                                    a.play_button_click(&self.casc);
+                                                }
+                                                handled_hud = true;
+                                            } else if slot == 7 {
+                                                if let Some(wr) = gpu.world.as_mut() {
+                                                    let msg = wr.use_best_healing_item(
                                                         &gpu.device,
                                                         &gpu.queue,
                                                         &self.casc,

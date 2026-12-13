@@ -2463,6 +2463,35 @@ impl WorldRenderer {
         format!("You cast Hearthstone and return to {hz}.")
     }
 
+    pub fn healing_item_count(&self) -> u32 {
+        self.backpack
+            .iter()
+            .filter(|it| it.heal_hp > 0)
+            .map(|it| it.count as u32)
+            .sum()
+    }
+
+    pub fn use_best_healing_item(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        casc: &CascArchive,
+    ) -> String {
+        let best_idx = self
+            .backpack
+            .iter()
+            .enumerate()
+            .filter(|(_, it)| it.heal_hp > 0)
+            .max_by_key(|(_, it)| it.heal_hp)
+            .map(|(i, _)| i);
+        match best_idx {
+            Some(idx) => self
+                .use_bag_slot(idx, device, queue, casc)
+                .unwrap_or_else(|| "No healing items available.".into()),
+            None => "No healing potions or food in backpack.".into(),
+        }
+    }
+
     pub fn use_bag_slot(
         &mut self,
         slot: usize,
