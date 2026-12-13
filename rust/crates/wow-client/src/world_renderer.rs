@@ -2122,6 +2122,14 @@ impl WorldRenderer {
                 ("Tirisfal Bear", 6u8, 130, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
                 ("Tirisfal Doe", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
             ]
+        } else if cx > -6500.0 && cy <= -1500.0 {
+            vec![
+                ("Mountaineer Guard", 20u8, 450, true, "Character\\Dwarf\\Male\\DwarfMale.m2", "Character\\Dwarf\\Male\\DwarfMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
+                ("Innkeeper Hearthstove", 15u8, 300, true, "Character\\Dwarf\\Male\\DwarfMale.m2", "Character\\Dwarf\\Male\\DwarfMaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
+                ("Loch Modan Wolf", 12u8, 175, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
+                ("Loch Modan Bear", 14u8, 230, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
+                ("Loch Modan Deer", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
+            ]
         } else if cx > -6500.0 {
             vec![
                 ("Ironforge Guard", 20u8, 450, true, "Character\\Dwarf\\Male\\DwarfMale.m2", "Character\\Dwarf\\Male\\DwarfMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
@@ -2131,12 +2139,35 @@ impl WorldRenderer {
                 ("Ice Claw Bear", 8u8, 160, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
                 ("Dun Morogh Stag", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
             ]
+        } else if cx > -9800.0 && cy < -1500.0 {
+            vec![
+                ("Lakeshire Guard", 20u8, 450, true, "Character\\Human\\Male\\HumanMale.m2", "Character\\Human\\Male\\HumanMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
+                ("Innkeeper Brianna", 15u8, 300, true, "Character\\Human\\Female\\HumanFemale.m2", "Character\\Human\\Female\\HumanFemaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
+                ("Redridge Wolf", 15u8, 220, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
+                ("Blackrock Bear", 17u8, 280, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 1.0),
+                ("Redridge Deer", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
+            ]
         } else if cx > -9100.0 && cy > 300.0 {
             vec![
                 ("Stormwind Guard", 20u8, 450, true, "Character\\Human\\Male\\HumanMale.m2", "Character\\Human\\Male\\HumanMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
                 ("Innkeeper Allison", 15u8, 300, true, "Character\\Human\\Female\\HumanFemale.m2", "Character\\Human\\Female\\HumanFemaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
                 ("Timber Wolf", 2u8, 65, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
                 ("Young Forest Bear", 8u8, 160, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
+            ]
+        } else if cx < -13000.0 {
+            vec![
+                ("Booty Bay Bruiser", 35u8, 900, true, "Character\\Orc\\Male\\OrcMale.m2", "Character\\Orc\\Male\\OrcMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
+                ("Innkeeper Skindle", 15u8, 300, true, "Character\\Gnome\\Male\\GnomeMale.m2", "Character\\Gnome\\Male\\GnomeMaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
+                ("Stranglethorn Wolf", 30u8, 520, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.95),
+                ("Jungle Bear", 32u8, 600, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 1.05),
+            ]
+        } else if cx < -9900.0 && cy < -500.0 {
+            vec![
+                ("Darkshire Watcher", 25u8, 550, true, "Character\\Human\\Male\\HumanMale.m2", "Character\\Human\\Male\\HumanMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
+                ("Innkeeper Trelayne", 15u8, 300, true, "Character\\Human\\Female\\HumanFemale.m2", "Character\\Human\\Female\\HumanFemaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
+                ("Rabid Dire Wolf", 21u8, 340, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.95),
+                ("Duskwood Bear", 22u8, 390, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 1.0),
+                ("Duskwood Deer", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
             ]
         } else if cx < -9900.0 {
             vec![
@@ -2686,8 +2717,16 @@ impl WorldRenderer {
                 }
             } else if p.pos.x > 0.0 {
                 "Undercity Inn"
+            } else if p.pos.x > -6500.0 && p.pos.y <= -1500.0 {
+                "Stoutlager Inn"
             } else if p.pos.x > -6500.0 {
                 "Ironforge Inn"
+            } else if p.pos.x > -9800.0 && p.pos.y < -1500.0 {
+                "Lakeshire Inn"
+            } else if p.pos.x < -13000.0 {
+                "Salty Sailor Tavern"
+            } else if p.pos.x < -9900.0 && p.pos.y < -500.0 {
+                "Scarlet Raven Tavern"
             } else if p.pos.x < -9900.0 {
                 "Sentinel Hill Inn"
             } else if p.pos.x > -9100.0 && p.pos.y < 0.0 {

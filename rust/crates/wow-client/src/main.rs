@@ -3841,7 +3841,11 @@ impl ApplicationHandler for ClientApp {
                                                         "northshire" => Some(("Azeroth", -8920.0f32, -135.0f32, "Northshire Abbey")),
                                                         "stormwind" => Some(("Azeroth", -8913.0f32, 554.0f32, "Stormwind City")),
                                                         "ironforge" => Some(("Azeroth", -5032.0f32, -819.0f32, "Ironforge")),
+                                                        "thelsamar" => Some(("Azeroth", -5400.0f32, -2920.0f32, "Thelsamar")),
+                                                        "lakeshire" => Some(("Azeroth", -9220.0f32, -2150.0f32, "Lakeshire")),
+                                                        "darkshire" => Some(("Azeroth", -10530.0f32, -1180.0f32, "Darkshire")),
                                                         "westfall" => Some(("Azeroth", -10520.0f32, 1050.0f32, "Westfall")),
+                                                        "bootybay" => Some(("Azeroth", -14400.0f32, 490.0f32, "Booty Bay")),
                                                         "undercity" => Some(("Azeroth", 1585.0f32, 240.0f32, "Undercity")),
                                                         "orgrimmar" => Some(("Kalimdor", 1360.0f32, -4373.0f32, "Orgrimmar")),
                                                         "darnassus" => Some(("Kalimdor", 9950.0f32, 2280.0f32, "Darnassus")),
@@ -3857,7 +3861,7 @@ impl ApplicationHandler for ClientApp {
                                                         }
                                                         gpu.push_chat(format!("Teleported to {label}."), [0.45, 0.95, 0.55, 1.0]);
                                                     } else {
-                                                        gpu.push_chat("Places: goldshire, northshire, stormwind, ironforge, westfall, undercity, orgrimmar, darnassus, thunderbluff, crossroads", [0.75, 0.88, 1.0, 1.0]);
+                                                        gpu.push_chat("Places: goldshire, northshire, stormwind, ironforge, thelsamar, lakeshire, darkshire, westfall, bootybay, undercity, orgrimmar, darnassus, thunderbluff, crossroads", [0.75, 0.88, 1.0, 1.0]);
                                                     }
                                                 } else if let Some(emote_txt) = msg.strip_prefix("/e ").or_else(|| msg.strip_prefix("/me ")).or_else(|| msg.strip_prefix("/emote ")) {
                                                     let txt = emote_txt.trim();
