@@ -87,4 +87,9 @@ extern void A_sub_14173DF90(u32, u32); void sub_14173DF90(u8* p) { u32 v = *rein
 
 extern u8* g_sub_141703DB0[]; extern u8 h_sub_141703DB0; u8* sub_141703DB0(u32 c) { return c <= 0xa ? g_sub_141703DB0[c] : &h_sub_141703DB0; }
 
+void F1_sub_141704120(u32, void*);
+void sub_141704120(void* c) {
+    F1_sub_141704120(0, c);
+}
+
 } // namespace wow

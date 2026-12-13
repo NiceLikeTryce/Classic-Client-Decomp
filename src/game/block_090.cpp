@@ -90,6 +90,11 @@ extern u32 a_sub_1416A4650, b_sub_1416A4650; extern u8 A_sub_1416A4650(u32); voi
 
 extern i32 A_sub_141696DF0(u8*, u8*); i32 sub_141696DF0(u8** a, u8** b) { return A_sub_141696DF0(*a + 0x38, *b + 0x38); }
 
-extern u8* A_sub_1416A6B20(); u8 sub_1416A6B20() { u8* p = A_sub_1416A6B20(); return p ? p[0x38] : 0; }
+u8* F1_sub_1416A6B20();
+u8 sub_1416A6B20() {
+    u8* p = F1_sub_1416A6B20();
+    if (!p) return 0;
+    return p[0x38];
+}
 
 } // namespace wow

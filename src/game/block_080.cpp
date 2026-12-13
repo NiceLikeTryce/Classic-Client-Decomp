@@ -241,4 +241,9 @@ extern void A_sub_141411940(u32, u32); void sub_141411940(u8* p, u32 d) { auto v
 
 extern u8* g_sub_141431DB0; extern u32 a_sub_141431DB0; void sub_141431DB0() { u8* p = g_sub_141431DB0; if (p) (*reinterpret_cast<void (*const**)(u8*, u32)>(p))[0](p, 1); g_sub_141431DB0 = nullptr; a_sub_141431DB0 = 0; }
 
+void F1_sub_141411090(u32);
+void sub_141411090(u8* c) {
+    F1_sub_141411090(*(u32*)(c + 0x1b8));
+}
+
 } // namespace wow

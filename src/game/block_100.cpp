@@ -99,4 +99,36 @@ void sub_141930610(u64** p, i32 a, i32 b) { u64* arr = *p; u64* pa = arr + a; u6
 
 extern u8* A_sub_141930630(); extern void B_sub_141930630(u8*, u8); void sub_141930630(u64, u8 b) { B_sub_141930630(A_sub_141930630(), b); }
 
+void F1_sub_1419244E0(u32);
+void sub_1419244E0() {
+    F1_sub_1419244E0(4);
+}
+
+void F1_sub_14192CC10(u64, u64);
+void sub_14192CC10(u64 c, u64 d, u64 r8) {
+    F1_sub_14192CC10(d, r8);
+}
+
+void F1_sub_14192CC20(u64, u64);
+void sub_14192CC20(u64 c, u64 d, u64 r8) {
+    F1_sub_14192CC20(d, r8);
+}
+
+void F1_sub_142145410(u64, u64);
+void sub_142145410(u64 c, u64 d, u64 r8) {
+    F1_sub_142145410(d, r8);
+}
+void F1_sub_1421B6FA0(u64, u64);
+void sub_1421B6FA0(u64 c, u64 d, u64 r8) {
+    F1_sub_1421B6FA0(d, r8);
+}
+void F1_sub_1421B6FB0(u64, u64);
+void sub_1421B6FB0(u64 c, u64 d, u64 r8) {
+    F1_sub_1421B6FB0(d, r8);
+}
+void F1_sub_1421B6FC0(u64, u64);
+void sub_1421B6FC0(u64 c, u64 d, u64 r8) {
+    F1_sub_1421B6FC0(d, r8);
+}
+
 } // namespace wow

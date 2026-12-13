@@ -124,4 +124,9 @@ extern u8* g_sub_141BB3E50; extern void A_sub_141BB3E50(u8*, u64); void sub_141B
 
 extern u8* g_sub_141BB4310; extern u8 h_sub_141BB4310; extern void A_sub_141BB4310(u8*, u8*); void sub_141BB4310() { A_sub_141BB4310(*reinterpret_cast<u8**>(g_sub_141BB4310 + 0xf8), &h_sub_141BB4310); }
 
+void F1_sub_141BBEE30(u32);
+void sub_141BBEE30() {
+    F1_sub_141BBEE30(0x20);
+}
+
 } // namespace wow

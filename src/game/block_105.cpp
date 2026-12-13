@@ -209,4 +209,9 @@ void sub_141A58E40(u8* p, u64 a) { (*reinterpret_cast<void (**)(u64, u64)>(p + 8
 
 extern u8 g_sub_141A76BA0; u8 sub_141A76BA0() { return g_sub_141A76BA0 == 0; }
 
+void sub_141A47030(u8* c) {
+    u8* p = *(u8**)(c + 0x18);
+    (*(void(**)(u8*))(*(u8**)p + 8))(p);
+}
+
 } // namespace wow
