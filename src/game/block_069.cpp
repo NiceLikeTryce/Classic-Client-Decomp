@@ -37,4 +37,8 @@ extern u8 g_sub_14117E730, h_sub_14117E730; extern void A_sub_14117E730(u8*, u32
 
 u8 sub_14116B360(u8* p) { u32 f = *reinterpret_cast<u32*>(p + 8); if (!(f & 1)) return 0; if ((f >> 8) & 1) return 1; return (*reinterpret_cast<u8 (*const**)(u8*)>(p))[3](p); }
 
+i32 sub_141151080(i32 c, i32 d, i32 r8, u8 r9, u8 s5, i32 s6, u8 s7, i32 s8, u8 s9) {
+    return (((c * r8 + d) * s5 + r9) * s7 + s6) * s9 + s8;
+}
+
 } // namespace wow

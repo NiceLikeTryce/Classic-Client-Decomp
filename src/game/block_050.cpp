@@ -2201,4 +2201,11 @@ extern u8 a_sub_140C9A690; extern u8 b_sub_140C9A690; extern void f1_sub_140C9A6
 
 extern u8 A_sub_140C89A80(u8*, u8*, u8*); void sub_140C89A80(u8* p) { if (*reinterpret_cast<u32*>(p + 0x70) == 2 && A_sub_140C89A80(p + 0x10, p + 0x58, p)) return; *reinterpret_cast<u32*>(p + 0x70) = 1; }
 
+i32 sub_140C89F80(u8* c) {
+    i32 d = *(i32*)(c + 0x70);
+    if (d >= 2 && d <= 6) return *(u16*)(c + 0xe) & 7;
+    if (d == 9) return 4;
+    return (d == 7) ? 3 : -1;
+}
+
 } // namespace wow

@@ -68,4 +68,7 @@ u8 sub_140C423C0(u8* p) { u8 f = 0; for (u32 i = 0; i < 0x61 && !f; ++i) f |= p[
 
 u8* sub_140C4DCA0(u8* p) { *reinterpret_cast<u64*>(p + 4) = 0; *reinterpret_cast<u32*>(p + 0xc) = 0; u8* q = p + 0x14; for (u64 i = 2; i; --i, q += 0xc) { *reinterpret_cast<u64*>(q) = 0; *reinterpret_cast<u32*>(q + 8) = 0; } *reinterpret_cast<u32*>(p) = 0xffffffffu; *reinterpret_cast<u32*>(p + 0x10) = 0; return p; }
 
+struct E_sub_140C7B9D0 { u8 p[616]; };
+long long sub_140C7B9D0(E_sub_140C7B9D0* c, E_sub_140C7B9D0* d) { return d - c; }
+
 } // namespace wow

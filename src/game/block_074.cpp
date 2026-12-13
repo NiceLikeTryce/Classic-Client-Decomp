@@ -33,4 +33,13 @@ extern u32 A_sub_141285340(u32); extern u8 g_sub_141285340; extern void B_sub_14
 
 u8 sub_141295FD0(u8* p, u32 d) { if (!d) return 0; for (u8* a = *reinterpret_cast<u8**>(p + 0xb0); a; a = *reinterpret_cast<u8**>(a + 0x200)) { if (*reinterpret_cast<u32*>(a + 0x38) == d) { u32 f = *reinterpret_cast<u32*>(a + 0x64); if (!((f >> 8) & 1) && (f & 0x40)) return 1; } } return 0; }
 
+void F1_sub_14129D820(u8*, i32);
+void sub_14129D820(u8* c, i32 d) {
+    u32 r8 = *(u32*)(c + 0x28);
+    u32 eax = r8 & ~0x1000u;
+    r8 |= 0x1000u;
+    *(u32*)(c + 0x28) = d ? eax : r8;
+    F1_sub_14129D820(c, d);
+}
+
 } // namespace wow

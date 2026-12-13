@@ -39,4 +39,7 @@ extern void A_sub_140C16E20(u8*, u8*); u8 sub_140C16E20(u8* p, u8* q) { A_sub_14
 
 extern u8 A_sub_140C1A110(u8*); u8 sub_140C1A110(u8* p) { if (*reinterpret_cast<u32*>(p + 0x38) != 0 && *reinterpret_cast<u32*>(p + 0x38) != 1) return 0; i32 n = *reinterpret_cast<i32*>(p + 8); for (i32 i = 0; i < n; ++i) if (!A_sub_140C1A110(*reinterpret_cast<u8**>(p) + ((long long)i << 7))) return 0; return 1; }
 
+struct E_sub_140C2D7F0 { u8 p[1200]; };
+long long sub_140C2D7F0(E_sub_140C2D7F0* c, E_sub_140C2D7F0* d) { return d - c; }
+
 } // namespace wow
