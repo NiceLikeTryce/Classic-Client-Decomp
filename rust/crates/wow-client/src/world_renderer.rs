@@ -1203,6 +1203,11 @@ pub struct WorldRenderer {
     proj_index_count: u32,
     proj_fire_bg: wgpu::BindGroup,
     proj_arcane_bg: wgpu::BindGroup,
+    target_ring_vb: wgpu::Buffer,
+    target_ring_ib: wgpu::Buffer,
+    target_ring_index_count: u32,
+    ring_hostile_bg: wgpu::BindGroup,
+    ring_friendly_bg: wgpu::BindGroup,
     pub selected_target: Option<usize>,
     last_target_range_bucket: Option<(bool, bool)>,
     last_view_proj: Mat4,
@@ -1417,6 +1422,29 @@ impl WorldRenderer {
         let proj_fire_bg = upload_tex(device, queue, &tex_bgl, &sampler, 1, 1, &[255, 130, 25, 255]);
         let proj_arcane_bg = upload_tex(device, queue, &tex_bgl, &sampler, 1, 1, &[120, 175, 255, 255]);
         let (proj_vb, proj_ib, proj_index_count) = create_octahedron_buffers(device);
+        let ring_hostile_bg = upload_tex(device, queue, &tex_bgl, &sampler, 1, 1, &[235, 45, 35, 255]);
+        let ring_friendly_bg = upload_tex(device, queue, &tex_bgl, &sampler, 1, 1, &[45, 225, 65, 255]);
+        const RING_SEGS: usize = 24;
+        let ring_vb = device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("target-ring-vb"),
+            size: (RING_SEGS * 2 * std::mem::size_of::<WorldVertex>()) as u64,
+            usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+        let mut ring_idx: Vec<u32> = Vec::with_capacity(RING_SEGS * 6);
+        for s in 0..RING_SEGS {
+            let i0 = (s * 2) as u32;
+            let i1 = i0 + 1;
+            let i2 = (((s + 1) % RING_SEGS) * 2) as u32;
+            let i3 = i2 + 1;
+            ring_idx.extend_from_slice(&[i0, i1, i2, i1, i3, i2]);
+        }
+        let target_ring_index_count = ring_idx.len() as u32;
+        let target_ring_ib = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            label: Some("target-ring-ib"),
+            contents: bytemuck::cast_slice(&ring_idx),
+            usage: wgpu::BufferUsages::INDEX,
+        });
 
         let mut world = Self {
             pipeline,
@@ -1488,6 +1516,11 @@ impl WorldRenderer {
             proj_index_count,
             proj_fire_bg,
             proj_arcane_bg,
+            target_ring_vb: ring_vb,
+            target_ring_ib,
+            target_ring_index_count,
+            ring_hostile_bg,
+            ring_friendly_bg,
             selected_target: None,
             last_target_range_bucket: None,
             last_view_proj: Mat4::IDENTITY,
@@ -3287,6 +3320,29 @@ impl WorldRenderer {
             queue.write_buffer(&self.proj_vb, 0, bytemuck::cast_slice(&pverts));
         }
 
+        if let Some(c) = self.selected_target.and_then(|ti| self.creatures.get(ti)).filter(|c| c.alive) {
+            const RING_SEGS: usize = 24;
+            let r_in = 0.78 * c.scale;
+            let r_out = 0.96 * c.scale;
+            let z = c.pos.z + 0.08;
+            let mut rverts = Vec::with_capacity(RING_SEGS * 2);
+            for s in 0..RING_SEGS {
+                let a = (s as f32 / RING_SEGS as f32) * std::f32::consts::TAU;
+                let (sn, cs) = a.sin_cos();
+                rverts.push(WorldVertex {
+                    pos: [c.pos.x + cs * r_in, c.pos.y + sn * r_in, z],
+                    normal: [0.0, 0.0, 1.0],
+                    uv: [0.5, 0.5],
+                });
+                rverts.push(WorldVertex {
+                    pos: [c.pos.x + cs * r_out, c.pos.y + sn * r_out, z],
+                    normal: [0.0, 0.0, 1.0],
+                    uv: [0.5, 0.5],
+                });
+            }
+            queue.write_buffer(&self.target_ring_vb, 0, bytemuck::cast_slice(&rverts));
+        }
+
         let aspect = width.max(1) as f32 / height.max(1) as f32;
         let vp = self.camera.view_proj(aspect, look_target);
         self.last_view_proj = vp;
@@ -3365,6 +3421,17 @@ impl WorldRenderer {
                     pass.draw_indexed(0..m.index_count, 0, 0..1);
                 }
             }
+        }
+        if let Some(c) = self.selected_target.and_then(|ti| self.creatures.get(ti)).filter(|c| c.alive) {
+            let rbg = if c.is_friendly {
+                &self.ring_friendly_bg
+            } else {
+                &self.ring_hostile_bg
+            };
+            pass.set_bind_group(1, rbg, &[]);
+            pass.set_vertex_buffer(0, self.target_ring_vb.slice(..));
+            pass.set_index_buffer(self.target_ring_ib.slice(..), wgpu::IndexFormat::Uint32);
+            pass.draw_indexed(0..self.target_ring_index_count, 0, 0..1);
         }
         for c in &self.creatures {
             pass.set_bind_group(1, &c.bind_group, &[]);
