@@ -217,4 +217,6 @@ extern i32 A_sub_140331EC0(u8*); extern i32 B_sub_140331EC0(u8*); i32 sub_140331
 
 extern u64* A_sub_14031D120(); extern void B_sub_14031D120(u64, u64, u64, u64, u64, u64); void sub_14031D120(u64 a, u64 b, u64 c) { u64* p = A_sub_14031D120(); B_sub_14031D120(*p, a, (u64)-1, b, 0, c); }
 
+extern i32 A_sub_140331390(); extern u8* g_sub_140331390; extern void B_sub_140331390(u8*, i32); extern u8 a_sub_140331390; u32 sub_140331390(i32 c) { if (c < 0 || c >= A_sub_140331390()) { B_sub_140331390(&a_sub_140331390, A_sub_140331390()); return 0; } for (u8* p = g_sub_140331390; p; p = *reinterpret_cast<u8**>(p + 0x78)) if (*p == (u8)c) return 1; return 0; }
+
 } // namespace wow

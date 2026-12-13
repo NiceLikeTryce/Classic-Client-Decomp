@@ -85,7 +85,6 @@ i32 sub_14024E0A0(volatile long* p) { return _InterlockedIncrement(p); }
 long long sub_140253C20(volatile long long* p) { return _InterlockedIncrement64(p); }
 
 
-extern u8 g1_sub_1402754E0, g2_sub_1402754E0; extern void A_sub_1402754E0(void*, void*, i32, u32); void sub_1402754E0(u8* p) { if (*reinterpret_cast<long long*>(p + 0x260) >= 0) A_sub_1402754E0(*reinterpret_cast<void**>(p + 0x250), &g1_sub_1402754E0, -6, 0); *reinterpret_cast<u64*>(p + 0x250) = 0; if (*reinterpret_cast<long long*>(p + 0x198) >= 0) A_sub_1402754E0(*reinterpret_cast<void**>(p + 0x188), &g2_sub_1402754E0, -6, 0); *reinterpret_cast<u64*>(p + 0x188) = 0; }
 
 
 void sub_14024EF40(u8* p, u64* q, u32* r) { auto fn = *reinterpret_cast<void (**)(u64, u32)>(p + 8); fn(*q, *r); }
@@ -101,5 +100,7 @@ extern void* g_sub_14026F540; extern void T_sub_14026F540(void*, u32); void sub_
 u8* sub_1402754D0(u8* p) { *reinterpret_cast<u64*>(p + 0x94) = 0; return p; }
 
 extern void A_sub_140252710(u8*); extern u8* g_sub_140252710; extern void B_sub_140252710(u8*, u8*, u32); extern void T_sub_140252710(u8*); void sub_140252710(u8* p, u8 d) { A_sub_140252710(p + 0x1e8); p[0x24c] = d; B_sub_140252710(g_sub_140252710, p, *reinterpret_cast<u32*>(p + 0xd4)); T_sub_140252710(p + 0x1e8); }
+
+extern u8 a_sub_1402754E0; extern u8 b_sub_1402754E0; extern void A_sub_1402754E0(u64, u8*, u32, u32); void sub_1402754E0(u8* p) { if (*reinterpret_cast<long long*>(p + 0x260) >= 0) { A_sub_1402754E0(*reinterpret_cast<u64*>(p + 0x250), &a_sub_1402754E0, (u32)-6, 0); *reinterpret_cast<u64*>(p + 0x250) = 0; } if (*reinterpret_cast<long long*>(p + 0x198) >= 0) { A_sub_1402754E0(*reinterpret_cast<u64*>(p + 0x188), &b_sub_1402754E0, (u32)-6, 0); *reinterpret_cast<u64*>(p + 0x188) = 0; } }
 
 } // namespace wow

@@ -99,7 +99,6 @@ extern "C" long _InterlockedExchangeAdd(long volatile*, long);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
 
-extern u64 A_sub_1405B4860(void*); u64 sub_1405B4860(void* a, u8* b, u64 c, u32 d) { if (d == 0) { *reinterpret_cast<u64*>(b + 0x20) = c; return c; } if (d == 1) { *reinterpret_cast<u64*>(b + 0x20) += c; return *reinterpret_cast<u64*>(b + 0x20); } if (d == 2) { u64 r = A_sub_1405B4860(a) + c; *reinterpret_cast<u64*>(b + 0x20) = r; return r; } *reinterpret_cast<u64*>(b + 0x20) += c; return *reinterpret_cast<u64*>(b + 0x20); }
 
 extern "C" long _InterlockedExchange(long volatile*, long);
 #pragma intrinsic(_InterlockedExchange)
@@ -115,5 +114,7 @@ extern u8 g_sub_1405AA0F0; extern void A_sub_1405AA0F0(u8*); extern void B_sub_1
 extern "C" long _InterlockedDecrement(long volatile*); extern void A_sub_1405AA2D0(u8*, u32); u8* sub_1405AA2D0(u8* p, u32 d) { u8* q = *reinterpret_cast<u8**>(p + 0x10); if (q && _InterlockedDecrement(reinterpret_cast<long volatile*>(q + 0xc)) == 0) { auto vt = *reinterpret_cast<void (*const**)(u8*)>(q); vt[3](q); } if (d & 1) A_sub_1405AA2D0(p, 0x18); return p; }
 
 extern u8 g_sub_1405AA320; extern void A_sub_1405AA320(u8*); extern void B_sub_1405AA320(u8*); extern void C_sub_1405AA320(u8*, u32); u8* sub_1405AA320(u8* p, u32 d) { *reinterpret_cast<void**>(p) = &g_sub_1405AA320; A_sub_1405AA320(p + 0x100); B_sub_1405AA320(p + 8); if (d & 1) C_sub_1405AA320(p, 0x120); return p; }
+
+extern u64 A_sub_1405B4860(u8*); u64 sub_1405B4860(u8* p, u64* q, u64 r, i32 s) { if (s == 0) { q[4] = r; return r; } if (s == 1) { q[4] += r; return q[4]; } if (s == 2) q[4] = A_sub_1405B4860(p) + r; return q[4]; }
 
 } // namespace wow
