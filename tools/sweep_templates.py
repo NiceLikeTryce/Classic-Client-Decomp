@@ -134,6 +134,27 @@ def gen_110(name: str) -> tuple[str, str]:
     return decls, code
 
 
+SIG_16_RET1 = ["sub rsp, 0x28", "call T", "mov al, 1", "add rsp, 0x28", "ret"]
+
+
+def match_14_lea(ins_list: list) -> str | None:
+    if len(ins_list) != 5:
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:2] != ["test rcx, rcx", "jne T"] or n[3:] != ["ret", "jmp T"]:
+        return None
+    m = re.fullmatch(r"lea eax, \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[2])
+    return m.group(1) if m else None
+
+
+def gen_16_ret1(name: str) -> tuple[str, str]:
+    return f"extern void f16_{name}();", f"bool {name}() {{ f16_{name}(); return true; }}"
+
+
+def gen_14_lea(name: str, k: str) -> tuple[str, str]:
+    return f"extern u32 t14_{name}(void*);", f"u32 {name}(void* p) {{ if (!p) return {k}; return t14_{name}(p); }}"
+
+
 def match_78_fwd(ins_list: list) -> tuple[str, str] | None:
     if len(ins_list) != 15 or ins_list[-1].mnemonic != "ret":
         return None
@@ -503,6 +524,19 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_99:
                 d, c = gen_99(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 16:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_16_RET1:
+                d, c = gen_16_ret1(row["name"])
+                cands.append((row, b, d, c))
+        if 12 <= sz <= 20:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            k14 = match_14_lea(ins)
+            if k14:
+                d, c = gen_14_lea(row["name"], k14)
+                cands.append((row, b, d, c))
         if sz == 78:
             b = pe.get_data(rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -638,7 +672,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_14.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_15.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -649,7 +683,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_14.cpp"
+            row["unit"] = "src/game/sweep_templates_15.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -658,7 +692,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_14.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_15.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
