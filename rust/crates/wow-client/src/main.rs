@@ -660,6 +660,7 @@ impl GpuState {
                     p_submerged,
                     p_sitting,
                     p_cast_name,
+                    p_weapon_bonus,
                 ) = self
                     .world
                     .as_ref()
@@ -686,9 +687,10 @@ impl GpuState {
                             p.submerged,
                             p.is_sitting,
                             p.last_cast_name,
+                            p.weapon_bonus,
                         )
                     })
-                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0, 0.0, false, 60.0, false, false, ""));
+                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0, 0.0, false, 60.0, false, false, "", 0));
                 if p_submerged || p_breath < 59.5 {
                     let bx = (ui_w_cur - 200.0) * 0.5;
                     let by = 648.0;
@@ -761,6 +763,11 @@ impl GpuState {
                         format!("Rested: +{p_rested} XP (2x)"),
                         format!("Attack Power: {}", 22 + (p_lvl as i32 - 1) * 6 + p_atk_bonus),
                         format!("Spell Power:  {}", 32 + (p_lvl as i32 - 1) * 6 + p_spl_bonus),
+                        if p_weapon_bonus >= 10 {
+                            format!("Weapon: Iron Broadsword (+{p_weapon_bonus})")
+                        } else {
+                            "Weapon: Worn Shortsword".into()
+                        },
                     ];
                     for (si, line) in stats.iter().enumerate() {
                         let y = cy - 36.0 - (si as f32) * 28.0;
@@ -775,6 +782,8 @@ impl GpuState {
                             text: line.clone(),
                             color: if si == 0 {
                                 [1.0, 0.85, 0.15, 1.0]
+                            } else if si == 7 && p_weapon_bonus >= 10 {
+                                [0.12, 1.0, 0.12, 1.0]
                             } else {
                                 [0.95, 0.95, 0.95, 1.0]
                             },
@@ -3290,6 +3299,11 @@ impl ApplicationHandler for ClientApp {
                                         if let Some(w) = gpu.world.as_mut() {
                                             w.camera.orbit_dist = 9.0;
                                             w.camera.pitch = -0.22;
+                                        }
+                                    } else if code == KeyCode::PageUp || code == KeyCode::PageDown {
+                                        if let Some(w) = gpu.world.as_mut() {
+                                            let delta = if code == KeyCode::PageUp { -2.0 } else { 2.0 };
+                                            w.camera.orbit_dist = (w.camera.orbit_dist + delta).clamp(0.0, 28.0);
                                         }
                                     } else if code == KeyCode::KeyV {
                                         gpu.show_nameplates = !gpu.show_nameplates;
