@@ -97,4 +97,10 @@ extern void A_sub_1421C3540(u8*); void sub_1421C3540(u64* p) { A_sub_1421C3540(r
 
 void sub_1421CC850(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 0x18); (*reinterpret_cast<void (*const**)(u8*)>(q))[4](q); }
 
+void F1_sub_1421DF7D0(u64, i32);
+void sub_1421DF7D0(u64 c, i32 d) { F1_sub_1421DF7D0(c, (d * 2) ^ (d >> 31)); }
+
+void F1_sub_1421E9C90(u64, u32);
+void sub_1421E9C90(u64 c, u32 d) { F1_sub_1421E9C90(c, d * 0x88); }
+
 } // namespace wow

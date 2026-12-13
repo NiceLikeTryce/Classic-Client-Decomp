@@ -83,4 +83,13 @@ extern void A_sub_142321EB0(u8*, u8*, u8*); extern void B_sub_142321EB0(u8*); vo
 
 void sub_142312B10(u64* p) { p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0; p[4] = 0; p[5] = 0; *reinterpret_cast<u32*>(p + 1) = 0; }
 
+long long sub_1423159C0(i32 c, i32* d) { return ((long long)*d * c) >> 0xe; }
+
+void F1_sub_1423212B0(u8*, i32);
+void sub_1423212B0(u8* c) {
+    i32 d = *(i32*)(c + 0x68);
+    if (d > 0x60) d = 0x60;
+    F1_sub_1423212B0(c, d);
+}
+
 } // namespace wow

@@ -38,4 +38,14 @@ extern void T_sub_1423BDBD0(void*, u32, u32, void*); void sub_1423BDBD0(u64* p) 
 
 extern void A_sub_14238B170(u8*); void sub_14238B170(u8** p, u64, i32 idx) { A_sub_14238B170(*p + ((long long)idx + 0x112) * 0x18); }
 
+void F1_sub_1423BF860(u8*);
+void sub_1423BF860(u8* c) {
+    *(u64*)(c + 0x188) = 0;
+    *(u32*)(c + 0x140) = 0;
+    *(u32*)(c + 0x138) = 0;
+    *(u32*)(c + 0x130) = 0;
+    *(u32*)(c + 0x128) = 0;
+    F1_sub_1423BF860(c + 0x520);
+}
+
 } // namespace wow

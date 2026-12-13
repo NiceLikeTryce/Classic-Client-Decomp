@@ -48,4 +48,13 @@ extern u8 g_sub_14241BB60; extern u8* A_sub_14241BB60(u32, u32, u8*); extern voi
 
 extern void A_sub_1424361E0(u8*); void sub_1424361E0(u8* p) { *reinterpret_cast<u16*>(p + 0x300) = 0; A_sub_1424361E0(p); }
 
+void F1_sub_14243ED60(u8*, u8);
+void sub_14243ED60(u8* c, i32 d) {
+    i32 a = (d >= 0) ? d : 0;
+    if (a != *(i32*)(c + 0x368)) {
+        *(i32*)(c + 0x368) = a;
+        F1_sub_14243ED60(c, 1);
+    }
+}
+
 } // namespace wow

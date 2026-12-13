@@ -119,4 +119,13 @@ extern u32 A_sub_1422C3CD0(u8*, u32); extern u32 B_sub_1422C3CD0(u8*, u8*, u32, 
 
 extern u32 A_sub_1422C5C00(u8*, u32); extern u32 B_sub_1422C5C00(u8*, u8*, u32, u32); u32 sub_1422C5C00(u8* p, u8* q, u8* r, u32 a, u32 b) { return B_sub_1422C5C00(p, q, a, A_sub_1422C5C00(r, b)); }
 
+void F1_sub_1422CC400(u64, u64, long long, long long);
+void sub_1422CC400(u64 c, u64 d, long long r8, long long r9) { F1_sub_1422CC400(c, d, r8 + r9 * 0x1e, -r9); }
+
+void F1_sub_1422CC440(u64, u64, long long, long long);
+void sub_1422CC440(u64 c, u64 d, long long r8, long long r9) { F1_sub_1422CC440(c, d, r8 + r9 * 0xe, -r9); }
+
+void F1_sub_1422D5400(u64, u64, long long, long long);
+void sub_1422D5400(u64 c, u64 d, long long r8, long long r9) { F1_sub_1422D5400(c, d, r8 + r9 * 0x1c, -r9); }
+
 } // namespace wow
