@@ -1,4 +1,5 @@
 #include "wow/types.h"
+#include <intrin.h>
 
 namespace wow {
 
@@ -4966,16 +4967,7 @@ u64 sub_140709B6C(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
-u64 sub_14070DCC0(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    rax = (u64)((long long)(i32)((u32)(rdx)));
-    xmm[2] = (u64)(([&](){ u32 _ua = (u32)(xmm[2]), _ub = (u32)(*(u16*)(rcx + rax*4 + 0x6c)); float _fa = *(float*)&_ua, _fb = *(float*)&_ub, _fr = _fa * _fb; return *(u32*)&_fr; })());
-    rax = (u64)(u32)(([&](){ u32 _ub = (u32)(xmm[2]); return (long long)(*(float*)&_ub); })());
-    return rax;
-    return rax;
-}
+int sub_14070DCC0(u64 a1, int a2, float a3) { return (int)_mm_cvtss_si32(_mm_set_ss(a3 * *(float*)(a1 + (long long)a2 * 4 + 0x6C))); }
 
 u64 sub_14070DFE0(u64 a1, u64 a2, u64 a3, u64 a4) {
     u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);

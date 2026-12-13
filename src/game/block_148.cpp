@@ -1,6 +1,7 @@
 #include "wow/types.h"
 
 namespace wow {
+struct S16 { u64 a, b; };
 
 extern void T_sub_14250A920(void*);
 void sub_14250A920(u8* p) { T_sub_14250A920(p + (48)); }
@@ -5365,17 +5366,7 @@ u64 sub_142525830(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
-u64 sub_142525BB0(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    xmm[0] = (u64)(*(u16*)(rdx));
-    *(u16*)(rcx + 0x64) = (u16)(((*(u16*)(rcx + 0x64)) | (2ULL)));
-    zf = ((u16)(((*(u16*)(rcx + 0x64)) | (2ULL))) == 0); sf = ((u16)(((*(u16*)(rcx + 0x64)) | (2ULL))) >> (15)) & 1; cf = 0; of = 0;
-    *(u16*)(rcx + 0x68) = (u16)(xmm[0]);
-    return rax;
-    return rax;
-}
+void sub_142525BB0(u64 a1, const S16* a2) { S16 v = *a2; *(u32*)(a1 + 0x64) |= 2; *(S16*)(a1 + 0x68) = v; }
 
 u64 sub_142527240(u64 a1, u64 a2, u64 a3, u64 a4) {
     u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);

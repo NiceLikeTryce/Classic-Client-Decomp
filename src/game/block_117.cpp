@@ -75,7 +75,7 @@ extern u8* g_sub_141D63330; u32 sub_141D63330(u64 a) { u8* p = g_sub_141D63330; 
 
 extern u8* g_sub_141D63470; u32 sub_141D63470(u32 a) { u8* p = g_sub_141D63470; if (!p) return 0xfffffc18u; return (*reinterpret_cast<u32 (*const**)(u8*, u32)>(p))[0x80 / 8](p, a); }
 
-u8 sub_141D66B70(u8* p) { return (p[0x18] & 7) == 0; }
+u64 sub_141D66B70(u64 a1, u64 a2, u64 a3, u64 a4) { return (*(u8*)(a1 + 0x18) & 7) == 0; }
 
 void F1_sub_141D42490(u64, u64, u32);
 void sub_141D42490(u64 c, u64 d, u64 r8, u32 r9) {
