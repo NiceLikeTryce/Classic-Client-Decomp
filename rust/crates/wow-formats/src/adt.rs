@@ -30,6 +30,15 @@ impl std::fmt::Display for AdtError {
 impl std::error::Error for AdtError {}
 
 #[derive(Debug, Clone)]
+pub struct TerrainLayer {
+    pub texture_id: u32,
+    pub flags: u32,
+    pub mcal_offset: u32,
+    /// Optional 64x64 8-bit alpha mask (layers 1..=3).
+    pub alpha_64x64: Option<Vec<u8>>,
+}
+
+#[derive(Debug, Clone)]
 pub struct TerrainChunk {
     pub index_x: u32,
     pub index_y: u32,
@@ -40,8 +49,10 @@ pub struct TerrainChunk {
     pub normals: [Vec3; 145],
     /// 16-bit hole bitmask (low-res 4x4 holes per chunk).
     pub holes: u16,
-    /// Texture layer indices into `AdtTile::textures`.
+    /// Texture layer indices into `AdtTile::textures` / `AdtTile::texture_fdids`.
     pub texture_ids: Vec<u32>,
+    /// Detailed texture layers with decoded 64x64 MCAL alpha splat maps.
+    pub layers: Vec<TerrainLayer>,
 }
 
 #[derive(Debug, Clone)]
@@ -206,7 +217,50 @@ fn parse_mcnk_root(data: &[u8]) -> Result<TerrainChunk, AdtError> {
         normals,
         holes,
         texture_ids: Vec::new(),
+        layers: Vec::new(),
     })
+}
+
+fn decode_mcal_layer(mcal: &[u8], offset: usize, flags: u32, next_offset: usize) -> Vec<u8> {
+    const FLAG_COMPRESSED: u32 = 0x200;
+    let slice = if offset < mcal.len() { &mcal[offset..] } else { &[] };
+    if (flags & FLAG_COMPRESSED) != 0 {
+        let mut out = Vec::with_capacity(4096);
+        let mut pos = 0usize;
+        while out.len() < 4096 && pos < slice.len() {
+            let cmd = slice[pos];
+            pos += 1;
+            let fill = (cmd & 0x80) != 0;
+            let count = (cmd & 0x7F) as usize;
+            if fill {
+                let val = slice.get(pos).copied().unwrap_or(0);
+                pos += 1;
+                let n = count.min(4096 - out.len());
+                out.resize(out.len() + n, val);
+            } else {
+                let n = count.min(4096 - out.len()).min(slice.len().saturating_sub(pos));
+                out.extend_from_slice(&slice[pos..pos + n]);
+                pos += n;
+            }
+        }
+        out.resize(4096, 0);
+        return out;
+    }
+
+    let avail = next_offset.saturating_sub(offset).min(slice.len());
+    if avail >= 4096 {
+        slice[..4096].to_vec()
+    } else if avail >= 2048 {
+        // 4-bit packed alpha (2048 bytes -> 4096 pixels)
+        let mut out = Vec::with_capacity(4096);
+        for &b in &slice[..2048] {
+            out.push((b & 0x0F) * 17);
+            out.push((b >> 4) * 17);
+        }
+        out
+    } else {
+        vec![0u8; 4096]
+    }
 }
 
 fn parse_adt_tex0(data: &[u8], tile: &mut AdtTile) -> Result<(), AdtError> {
@@ -234,21 +288,46 @@ fn parse_adt_tex0(data: &[u8], tile: &mut AdtTile) -> Result<(), AdtError> {
         } else if tag == b"KNCM" {
             // MCNK inside tex0 has NO 128-byte header — starts directly with subchunks (MCLY, MCAL)
             let mut sp = 0usize;
+            let mut layers_tmp: Vec<TerrainLayer> = Vec::new();
+            let mut mcal_slice: &[u8] = &[];
             while sp + 8 <= sub.len() {
                 let stag = &sub[sp..sp + 4];
                 let ssize = read_u32(sub, sp + 4)? as usize;
                 let sstart = sp + 8;
                 let send = (sstart + ssize).min(sub.len());
                 if stag == b"YLCM" {
-                    // MCLY: 16 bytes per layer, first u32 is texture_id
-                    if let Some(ch) = tile.chunks.get_mut(chunk_idx) {
-                        for layer in sub[sstart..send].as_chunks::<16>().0 {
-                            let tid = u32::from_le_bytes(layer[0..4].try_into().unwrap());
-                            ch.texture_ids.push(tid);
-                        }
+                    for layer in sub[sstart..send].as_chunks::<16>().0 {
+                        let tid = u32::from_le_bytes(layer[0..4].try_into().unwrap());
+                        let flags = u32::from_le_bytes(layer[4..8].try_into().unwrap());
+                        let mcal_offset = u32::from_le_bytes(layer[8..12].try_into().unwrap());
+                        layers_tmp.push(TerrainLayer {
+                            texture_id: tid,
+                            flags,
+                            mcal_offset,
+                            alpha_64x64: None,
+                        });
                     }
+                } else if stag == b"LACM" {
+                    mcal_slice = &sub[sstart..send];
                 }
                 sp = sstart + ssize;
+            }
+            // Decode MCAL 64x64 alpha splat maps for overlay layers (1..N)
+            const FLAG_USE_ALPHA: u32 = 0x100;
+            for i in 1..layers_tmp.len() {
+                if (layers_tmp[i].flags & FLAG_USE_ALPHA) != 0 && !mcal_slice.is_empty() {
+                    let off = layers_tmp[i].mcal_offset as usize;
+                    let next_off = layers_tmp
+                        .get(i + 1)
+                        .map(|n| n.mcal_offset as usize)
+                        .unwrap_or(mcal_slice.len());
+                    layers_tmp[i].alpha_64x64 =
+                        Some(decode_mcal_layer(mcal_slice, off, layers_tmp[i].flags, next_off));
+                }
+            }
+            if let Some(ch) = tile.chunks.get_mut(chunk_idx) {
+                ch.texture_ids = layers_tmp.iter().map(|l| l.texture_id).collect();
+                ch.layers = layers_tmp;
             }
             chunk_idx += 1;
         }

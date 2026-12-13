@@ -1,10 +1,12 @@
 //! Clean, zero-guessing WoW Classic 1.14.2 Rust client.
 //! Renders the real animated 3D Dark Portal M2 scene + authentic Blizzard GlueXML UI + Friz Quadrata text.
 
+mod audio;
 mod m2_renderer;
 mod text_renderer;
 mod world_renderer;
 
+use audio::AudioPlayer;
 use bytemuck::{Pod, Zeroable};
 use m2_renderer::M2SceneRenderer;
 use std::collections::{HashMap, HashSet};
@@ -21,12 +23,13 @@ use winit::keyboard::{KeyCode, PhysicalKey};
 use winit::window::{Window, WindowId};
 use world_renderer::WorldRenderer;
 use wow_casc::CascArchive;
-use wow_ui::scene::{load_ui_texture, DrawQuad, DrawText, UiEnvironment};
+use wow_ui::scene::{load_ui_texture, ButtonHitbox, DrawQuad, DrawText, UiEnvironment};
 use wow_ui::strings::StringTable;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum ClientScreen {
     Login,
+    CharSelect,
     World,
 }
 
@@ -87,12 +90,16 @@ struct GpuState {
     white_bind_group: wgpu::BindGroup,
     tex_cache: HashMap<String, wgpu::BindGroup>,
     quads: Vec<GpuQuad>,
-    m2_bg: Option<M2SceneRenderer>,
+    buttons: Vec<ButtonHitbox>,
+    m2_login: Option<M2SceneRenderer>,
+    m2_charselect: Option<M2SceneRenderer>,
     world: Option<WorldRenderer>,
+    audio: Option<AudioPlayer>,
     screen: ClientScreen,
     keys_down: HashSet<KeyCode>,
     rmb_down: bool,
     last_cursor: Option<(f64, f64)>,
+    cursor_pos: (f64, f64),
     start_time: Instant,
     last_frame: Instant,
 }
@@ -234,7 +241,7 @@ impl GpuState {
             &[255, 255, 255, 255],
         );
 
-        let m2_bg = M2SceneRenderer::load(
+        let m2_login = M2SceneRenderer::load(
             &device,
             &queue,
             format,
@@ -243,6 +250,11 @@ impl GpuState {
             "Interface\\GLUES\\MODELS\\UI_MainMenu\\UI_MainMenu.m2",
             "Interface\\GLUES\\MODELS\\UI_MainMenu\\UI_MainMenu00.skin",
         );
+
+        let mut audio = AudioPlayer::new();
+        if let Some(a) = audio.as_mut() {
+            a.play_login_theme(casc);
+        }
 
         let mut state = Self {
             window,
@@ -256,17 +268,46 @@ impl GpuState {
             white_bind_group,
             tex_cache: HashMap::new(),
             quads: Vec::new(),
-            m2_bg,
+            buttons: Vec::new(),
+            m2_login,
+            m2_charselect: None,
             world: None,
+            audio,
             screen: ClientScreen::Login,
             keys_down: HashSet::new(),
             rmb_down: false,
             last_cursor: None,
+            cursor_pos: (0.0, 0.0),
             start_time: Instant::now(),
             last_frame: Instant::now(),
         };
         state.rebuild_ui(casc, env, strings, font);
         state
+    }
+
+    fn enter_char_select(
+        &mut self,
+        casc: &CascArchive,
+        env: &UiEnvironment,
+        strings: &StringTable,
+        font: Option<&FontRasterizer>,
+    ) {
+        if self.m2_charselect.is_none() {
+            self.m2_charselect = M2SceneRenderer::load(
+                &self.device,
+                &self.queue,
+                self.config.format,
+                (self.config.width, self.config.height),
+                casc,
+                "Interface\\GLUES\\MODELS\\UI_Human\\UI_Human.m2",
+                "Interface\\GLUES\\MODELS\\UI_Human\\UI_Human00.skin",
+            );
+        }
+        self.screen = ClientScreen::CharSelect;
+        if let Some(a) = self.audio.as_mut() {
+            a.play_login_theme(casc);
+        }
+        self.rebuild_ui(casc, env, strings, font);
     }
 
     fn enter_world(&mut self, casc: &CascArchive) {
@@ -280,10 +321,39 @@ impl GpuState {
             );
         }
         self.screen = ClientScreen::World;
+        if let Some(a) = self.audio.as_mut() {
+            a.play_elwynn_theme(casc);
+        }
     }
 
-    fn enter_login(&mut self) {
+    fn enter_login(
+        &mut self,
+        casc: &CascArchive,
+        env: &UiEnvironment,
+        strings: &StringTable,
+        font: Option<&FontRasterizer>,
+    ) {
         self.screen = ClientScreen::Login;
+        if let Some(a) = self.audio.as_mut() {
+            a.play_login_theme(casc);
+        }
+        self.rebuild_ui(casc, env, strings, font);
+    }
+
+    fn hit_test_button(&self, px: f64, py: f64) -> Option<String> {
+        let w = self.config.width.max(1) as f32;
+        let h = self.config.height.max(1) as f32;
+        let ui_h = 768.0f32;
+        let ui_w = ui_h * (w / h);
+        let ux = (px as f32 / w) * ui_w;
+        // Convert top-down window Y into Blizzard bottom-up UI Y
+        let uy = ui_h - (py as f32 / h) * ui_h;
+        for b in self.buttons.iter().rev() {
+            if ux >= b.rect.left && ux <= b.rect.right && uy >= b.rect.bottom && uy <= b.rect.top {
+                return Some(b.frame_name.clone());
+            }
+        }
+        None
     }
 
     fn resize(
@@ -301,7 +371,10 @@ impl GpuState {
         self.config.width = width;
         self.config.height = height;
         self.surface.configure(&self.device, &self.config);
-        if let Some(m2) = self.m2_bg.as_mut() {
+        if let Some(m2) = self.m2_login.as_mut() {
+            m2.resize(&self.device, &self.queue, width, height);
+        }
+        if let Some(m2) = self.m2_charselect.as_mut() {
             m2.resize(&self.device, &self.queue, width, height);
         }
         if let Some(world) = self.world.as_mut() {
@@ -319,12 +392,18 @@ impl GpuState {
     ) {
         let w = self.config.width as f32;
         let h = self.config.height as f32;
-        let layout = env.layout_screen_full("AccountLogin", w, h, Some(strings));
+        let root_name = match self.screen {
+            ClientScreen::Login => "AccountLogin",
+            ClientScreen::CharSelect => "CharacterSelect",
+            ClientScreen::World => return,
+        };
+        let layout = env.layout_screen_full(root_name, w, h, Some(strings));
         let ui_h = 768.0f32;
         let ui_w = ui_h * (w / h.max(1.0));
         let px_scale = h / ui_h;
 
         self.quads.clear();
+        self.buttons = layout.buttons;
         for q in layout.quads {
             if let Some(gq) = self.build_gpu_quad(&q, ui_w, ui_h, casc) {
                 self.quads.push(gq);
@@ -490,8 +569,18 @@ impl GpuState {
             }
         } else {
             let elapsed_ms = self.start_time.elapsed().as_millis() as u32;
-            if let Some(m2) = self.m2_bg.as_mut() {
-                m2.update_animation(&self.queue, elapsed_ms);
+            match self.screen {
+                ClientScreen::Login => {
+                    if let Some(m2) = self.m2_login.as_mut() {
+                        m2.update_animation(&self.queue, elapsed_ms);
+                    }
+                }
+                ClientScreen::CharSelect => {
+                    if let Some(m2) = self.m2_charselect.as_mut() {
+                        m2.update_animation(&self.queue, elapsed_ms);
+                    }
+                }
+                ClientScreen::World => {}
             }
         }
 
@@ -516,8 +605,13 @@ impl GpuState {
             return;
         }
 
-        let has_bg = self.m2_bg.is_some();
-        if let Some(m2) = self.m2_bg.as_ref() {
+        let active_m2 = match self.screen {
+            ClientScreen::Login => self.m2_login.as_ref(),
+            ClientScreen::CharSelect => self.m2_charselect.as_ref(),
+            ClientScreen::World => None,
+        };
+        let has_bg = active_m2.is_some();
+        if let Some(m2) = active_m2 {
             m2.render(&mut encoder, &view);
         }
 
@@ -649,13 +743,25 @@ impl ApplicationHandler for ClientApp {
                             ElementState::Pressed => {
                                 gpu.keys_down.insert(code);
                                 if code == KeyCode::F1 {
-                                    gpu.enter_login();
+                                    gpu.enter_login(
+                                        &self.casc,
+                                        &self.ui_env,
+                                        &self.strings,
+                                        self.font.as_ref(),
+                                    );
                                 } else if code == KeyCode::F2 {
                                     gpu.enter_world(&self.casc);
                                 } else if code == KeyCode::F3 {
                                     if let Some(w) = gpu.world.as_mut() {
                                         w.camera.free_fly = !w.camera.free_fly;
                                     }
+                                } else if code == KeyCode::F4 {
+                                    gpu.enter_char_select(
+                                        &self.casc,
+                                        &self.ui_env,
+                                        &self.strings,
+                                        self.font.as_ref(),
+                                    );
                                 }
                             }
                             ElementState::Released => {
@@ -673,10 +779,39 @@ impl ApplicationHandler for ClientApp {
                             gpu.last_cursor = None;
                         }
                     }
+                } else if button == MouseButton::Left && state == ElementState::Pressed {
+                    if let Some(gpu) = self.gpu.as_mut() {
+                        if gpu.screen != ClientScreen::World {
+                            let (px, py) = gpu.cursor_pos;
+                            if let Some(btn_name) = gpu.hit_test_button(px, py) {
+                                let lower = btn_name.to_ascii_lowercase();
+                                if lower.contains("exit") || lower.contains("quit") {
+                                    event_loop.exit();
+                                } else if lower.contains("enterworld") {
+                                    gpu.enter_world(&self.casc);
+                                } else if lower.contains("back") {
+                                    gpu.enter_login(
+                                        &self.casc,
+                                        &self.ui_env,
+                                        &self.strings,
+                                        self.font.as_ref(),
+                                    );
+                                } else if lower.contains("login") || lower.contains("reconnect") {
+                                    gpu.enter_char_select(
+                                        &self.casc,
+                                        &self.ui_env,
+                                        &self.strings,
+                                        self.font.as_ref(),
+                                    );
+                                }
+                            }
+                        }
+                    }
                 }
             }
             WindowEvent::CursorMoved { position, .. } => {
                 if let Some(gpu) = self.gpu.as_mut() {
+                    gpu.cursor_pos = (position.x, position.y);
                     if gpu.rmb_down && gpu.screen == ClientScreen::World {
                         if let Some((lx, ly)) = gpu.last_cursor {
                             let dx = (position.x - lx) as f32;

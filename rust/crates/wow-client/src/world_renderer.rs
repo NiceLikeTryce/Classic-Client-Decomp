@@ -386,9 +386,11 @@ impl WorldRenderer {
         let fallback_grass =
             upload_tex(device, queue, &tex_bgl, &sampler, 1, 1, &[78, 118, 62, 255]);
         let mut fdid_tex_cache: HashMap<u32, wgpu::BindGroup> = HashMap::new();
+        let mut fdid_img_cache: HashMap<u32, Option<wow_formats::blp::BlpImage>> = HashMap::new();
         let mut path_tex_cache: HashMap<String, wgpu::BindGroup> = HashMap::new();
 
         let mut terrain_buckets: HashMap<u32, (Vec<WorldVertex>, Vec<u32>)> = HashMap::new();
+        let mut blended_chunks: Vec<(Vec<WorldVertex>, Vec<u32>, Vec<u8>)> = Vec::new();
         let mut terrain_chunks: Vec<TerrainChunk> = Vec::new();
         let mut seen_wmos: HashSet<u32> = HashSet::new();
         let mut seen_doodads: HashSet<u32> = HashSet::new();
@@ -410,23 +412,91 @@ impl WorldRenderer {
 
             for ch in &tile.chunks {
                 let (positions, normals, uvs, indices) = ch.build_mesh();
-                let base_tid = ch.texture_ids.first().copied().unwrap_or(0);
-                let fdid = tile
-                    .texture_fdids
-                    .get(base_tid as usize)
-                    .copied()
-                    .unwrap_or(0);
-                let (vb_v, ib_v) = terrain_buckets.entry(fdid).or_default();
-                let base_v = vb_v.len() as u32;
-                for i in 0..positions.len() {
-                    vb_v.push(WorldVertex {
-                        pos: positions[i],
-                        normal: normals[i],
-                        uv: [uvs[i][0] * 4.0, uvs[i][1] * 4.0],
-                    });
-                }
-                for idx in indices {
-                    ib_v.push(base_v + idx);
+                let has_splat = ch.layers.len() > 1
+                    && ch.layers[1..].iter().any(|l| l.alpha_64x64.is_some());
+                if has_splat {
+                    // Composite Blizzard's exact MCAL multi-layer splat map (grass/dirt/cobblestone)
+                    let mut rgba = vec![0u8; 64 * 64 * 4];
+                    for (li, layer) in ch.layers.iter().enumerate() {
+                        let fdid = tile
+                            .texture_fdids
+                            .get(layer.texture_id as usize)
+                            .copied()
+                            .unwrap_or(0);
+                        let img_opt = fdid_img_cache.entry(fdid).or_insert_with(|| {
+                            casc.read_by_fdid(fdid)
+                                .ok()
+                                .and_then(|raw| decode_blp2(&raw).ok())
+                        });
+                        let Some(img) = img_opt.as_ref() else {
+                            continue;
+                        };
+                        let iw = img.width.max(1) as usize;
+                        let ih = img.height.max(1) as usize;
+                        for y in 0..64usize {
+                            for x in 0..64usize {
+                                let a = if li == 0 {
+                                    255u8
+                                } else {
+                                    layer
+                                        .alpha_64x64
+                                        .as_ref()
+                                        .and_then(|m| m.get(y * 64 + x).copied())
+                                        .unwrap_or(0)
+                                };
+                                if a == 0 {
+                                    continue;
+                                }
+                                // Tile texture 4x across the chunk just like Blizzard's terrain shader
+                                let tx = ((x * 4) * iw / 64) % iw;
+                                let ty = ((y * 4) * ih / 64) % ih;
+                                let s = (ty * iw + tx) * 4;
+                                let d = (y * 64 + x) * 4;
+                                if li == 0 || a == 255 {
+                                    rgba[d] = img.rgba[s];
+                                    rgba[d + 1] = img.rgba[s + 1];
+                                    rgba[d + 2] = img.rgba[s + 2];
+                                    rgba[d + 3] = 255;
+                                } else {
+                                    let af = a as f32 / 255.0;
+                                    let inv = 1.0 - af;
+                                    rgba[d] = (img.rgba[s] as f32 * af + rgba[d] as f32 * inv) as u8;
+                                    rgba[d + 1] =
+                                        (img.rgba[s + 1] as f32 * af + rgba[d + 1] as f32 * inv) as u8;
+                                    rgba[d + 2] =
+                                        (img.rgba[s + 2] as f32 * af + rgba[d + 2] as f32 * inv) as u8;
+                                    rgba[d + 3] = 255;
+                                }
+                            }
+                        }
+                    }
+                    let verts: Vec<WorldVertex> = (0..positions.len())
+                        .map(|i| WorldVertex {
+                            pos: positions[i],
+                            normal: normals[i],
+                            uv: uvs[i],
+                        })
+                        .collect();
+                    blended_chunks.push((verts, indices, rgba));
+                } else {
+                    let base_tid = ch.texture_ids.first().copied().unwrap_or(0);
+                    let fdid = tile
+                        .texture_fdids
+                        .get(base_tid as usize)
+                        .copied()
+                        .unwrap_or(0);
+                    let (vb_v, ib_v) = terrain_buckets.entry(fdid).or_default();
+                    let base_v = vb_v.len() as u32;
+                    for i in 0..positions.len() {
+                        vb_v.push(WorldVertex {
+                            pos: positions[i],
+                            normal: normals[i],
+                            uv: [uvs[i][0] * 4.0, uvs[i][1] * 4.0],
+                        });
+                    }
+                    for idx in indices {
+                        ib_v.push(base_v + idx);
+                    }
                 }
             }
             terrain_chunks.extend(tile.chunks);
@@ -462,6 +532,22 @@ impl WorldRenderer {
                 &sampler,
                 &fallback_grass,
             );
+            meshes.push(create_draw_mesh(device, &verts, &indices, bg));
+        }
+
+        let clamped_sampler = device.create_sampler(&wgpu::SamplerDescriptor {
+            label: Some("world-splat-sampler"),
+            address_mode_u: wgpu::AddressMode::ClampToEdge,
+            address_mode_v: wgpu::AddressMode::ClampToEdge,
+            mag_filter: wgpu::FilterMode::Linear,
+            min_filter: wgpu::FilterMode::Linear,
+            ..Default::default()
+        });
+        for (verts, indices, rgba) in blended_chunks {
+            if indices.is_empty() {
+                continue;
+            }
+            let bg = upload_tex(device, queue, &tex_bgl, &clamped_sampler, 64, 64, &rgba);
             meshes.push(create_draw_mesh(device, &verts, &indices, bg));
         }
 

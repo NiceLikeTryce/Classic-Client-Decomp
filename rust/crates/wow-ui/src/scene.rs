@@ -56,10 +56,17 @@ pub struct DrawText {
     pub font_size: f32,
 }
 
+#[derive(Debug, Clone)]
+pub struct ButtonHitbox {
+    pub frame_name: String,
+    pub rect: Rect,
+}
+
 #[derive(Debug, Clone, Default)]
 pub struct ScreenLayout {
     pub quads: Vec<DrawQuad>,
     pub texts: Vec<DrawText>,
+    pub buttons: Vec<ButtonHitbox>,
 }
 
 pub struct UiEnvironment {
@@ -315,6 +322,13 @@ impl UiEnvironment {
         }
         if !key_id.is_empty() {
             rects.insert(key_id, rect);
+        }
+
+        if def.tag == "Button" && !my_id.is_empty() && rect.width() > 2.0 && rect.height() > 2.0 {
+            out.buttons.push(ButtonHitbox {
+                frame_name: my_id.clone(),
+                rect,
+            });
         }
 
         // Emit authentic <Backdrop> background fill if defined
