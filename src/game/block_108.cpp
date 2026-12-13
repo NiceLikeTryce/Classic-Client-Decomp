@@ -75,4 +75,9 @@ extern "C" long long _InterlockedExchangeAdd64(long long volatile*, long long); 
 
 extern "C" long long _InterlockedExchangeAdd64(long long volatile*, long long); extern u8* g_sub_141B07780; extern void A_sub_141B07780(u32, u32); void sub_141B07780(u8* p) { u8* q = g_sub_141B07780; _InterlockedExchangeAdd64(reinterpret_cast<long long volatile*>(q + 0x10), -1); A_sub_141B07780(*reinterpret_cast<u32*>(q + 0x28), *reinterpret_cast<u32*>(p + *reinterpret_cast<u32*>(q + 8) - 4)); }
 
+u16* sub_141B3A9D0(u8* c, i32 d, i32 r8, i32 r9) {
+    i32 idx = ((r8 - *(i32*)(c + 0xe4)) * *(i32*)(c + 0xd8) - *(i32*)(c + 0xe0) + d) * 16 + r9;
+    return *(u16**)(c + 0xc0) + idx;
+}
+
 } // namespace wow

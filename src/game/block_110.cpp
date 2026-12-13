@@ -129,4 +129,12 @@ void sub_141BBEE30() {
     F1_sub_141BBEE30(0x20);
 }
 
+struct E_sub_141B918A0 { u8 p[40]; };
+void F1_sub_141B918A0(E_sub_141B918A0*, E_sub_141B918A0*, long long, u8);
+void sub_141B918A0(E_sub_141B918A0* c, E_sub_141B918A0* d, u8 r8) { F1_sub_141B918A0(c, d, d - c, r8); }
+
+struct E_sub_141B918E0 { u8 p[40]; };
+void F1_sub_141B918E0(E_sub_141B918E0*, E_sub_141B918E0*, long long, u8);
+void sub_141B918E0(E_sub_141B918E0* c, E_sub_141B918E0* d, u8 r8) { F1_sub_141B918E0(c, d, d - c, r8); }
+
 } // namespace wow

@@ -120,4 +120,10 @@ void sub_141D46530(u8* c, u64 d) { F1_sub_141D46530(c ? (c - 0x38) : 0, d); }
 void F1_sub_141D46C30(u8*);
 void sub_141D46C30(u8* c) { F1_sub_141D46C30(c ? (c - 0x38) : 0); }
 
+u32 sub_141C822D0(u8* c, i32 d, u8** r8) {
+    if (!r8 || d < 0 || d >= *(i32*)(c + 0x93a8)) return 0x25;
+    *r8 = c + 0x9178 + (long long)d * 0x70;
+    return 0;
+}
+
 } // namespace wow

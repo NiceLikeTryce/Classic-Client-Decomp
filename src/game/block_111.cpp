@@ -57,4 +57,14 @@ void sub_141BFA2B0(u8* c, u8* d) {
     F2_sub_141BFA2B0(c + 0x1d8, d);
 }
 
+struct E_sub_141BF0030 { u64 a, b; u8 p[0xc8]; };
+E_sub_141BF0030* sub_141BF0030(u8* c, u64 d) {
+    E_sub_141BF0030* a = *(E_sub_141BF0030**)c;
+    E_sub_141BF0030* e = a + *(u64*)(c + 8);
+    for (; a != e; ++a) {
+        if (d == a->b) break;
+    }
+    return (a == e) ? 0 : a;
+}
+
 } // namespace wow
