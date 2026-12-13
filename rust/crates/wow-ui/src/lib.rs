@@ -131,6 +131,8 @@ mod tests {
             .root_frames
             .iter()
             .any(|f| f.name.as_deref() == Some("TargetFrame")));
+        assert!(casc.has_path("Interface\\WorldMap\\Azeroth\\Azeroth1.blp"));
+        assert!(casc.has_path("Interface\\WorldMap\\Kalimdor\\Kalimdor1.blp"));
         assert!(env.loaded_xml_count > 50);
         assert!(!hud.quads.is_empty());
         assert!(decoded_ok > 0);

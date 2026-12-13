@@ -107,6 +107,10 @@ struct GpuState {
     minimap_tile_cache: HashMap<(String, i32, i32), Option<BlpImage>>,
     minimap_zoom_yards: f32,
     last_minimap_key: (String, i32, i32, i32),
+    show_world_map: bool,
+    worldmap_quads: Vec<GpuQuad>,
+    worldmap_rect: Rect,
+    worldmap_map: String,
     zone_banner: Option<(GpuQuad, Instant)>,
     floating_hits: Vec<FloatingHit>,
     last_area_id: Option<u32>,
@@ -297,6 +301,10 @@ impl GpuState {
             minimap_tile_cache: HashMap::new(),
             minimap_zoom_yards: 240.0,
             last_minimap_key: (String::new(), i32::MIN, i32::MIN, 0),
+            show_world_map: false,
+            worldmap_quads: Vec::new(),
+            worldmap_rect: Rect::default(),
+            worldmap_map: String::new(),
             zone_banner: None,
             floating_hits: Vec::new(),
             last_area_id: None,
@@ -1210,6 +1218,18 @@ impl GpuState {
                     pass.set_vertex_buffer(0, cq.vertex_buffer.slice(..));
                     pass.draw(0..6, 0..1);
                 }
+                if self.show_world_map {
+                    for wq in &self.worldmap_quads {
+                        pass.set_bind_group(0, &wq.bind_group, &[]);
+                        pass.set_vertex_buffer(0, wq.vertex_buffer.slice(..));
+                        pass.draw(0..6, 0..1);
+                    }
+                    if let Some(pin) = self.build_worldmap_pin_quad() {
+                        pass.set_bind_group(0, &pin.bind_group, &[]);
+                        pass.set_vertex_buffer(0, pin.vertex_buffer.slice(..));
+                        pass.draw(0..6, 0..1);
+                    }
+                }
             }
         }
         self.queue.submit(std::iter::once(encoder.finish()));
@@ -1400,6 +1420,126 @@ impl GpuState {
             bind_group: bg,
         });
     }
+
+    fn world_map_bounds(map_name: &str) -> (f32, f32, f32, f32) {
+        // Authentic Blizzard WorldMapContinent.db2 bounds: (left_y, right_y, top_x, bottom_x)
+        if map_name == "Kalimdor" {
+            (13000.0, -13500.0, 12800.0, -13700.0)
+        } else {
+            (10666.0, -13970.0, 7666.0, -16870.0)
+        }
+    }
+
+    fn rebuild_world_map(&mut self, casc: &CascArchive) {
+        let map_name = self
+            .world
+            .as_ref()
+            .map(|w| w.map_name.clone())
+            .unwrap_or_else(|| "Azeroth".into());
+        let w = self.config.width as f32;
+        let h = self.config.height as f32;
+        let ui_h = 768.0f32;
+        let ui_w = ui_h * (w / h.max(1.0));
+        let map_w = 920.0f32;
+        let map_h = 614.0f32;
+        let left = (ui_w - map_w) * 0.5;
+        let bottom = (ui_h - map_h) * 0.5;
+        self.worldmap_rect = Rect {
+            left,
+            bottom,
+            right: left + map_w,
+            top: bottom + map_h,
+        };
+        self.worldmap_map = map_name.clone();
+        self.worldmap_quads.clear();
+
+        // Dark backdrop frame
+        let bg_q = DrawQuad {
+            frame_name: "WorldMapFrameBg".into(),
+            rect: Rect {
+                left: left - 8.0,
+                bottom: bottom - 8.0,
+                right: left + map_w + 8.0,
+                top: bottom + map_h + 8.0,
+            },
+            texture_path: None,
+            tex_coords: TexCoords::full(),
+            color: [0.06, 0.05, 0.04, 0.92],
+        };
+        if let Some(gq) = self.build_gpu_quad(&bg_q, ui_w, ui_h, casc) {
+            self.worldmap_quads.push(gq);
+        }
+
+        // Authentic 4x3 Blizzard WorldMap BLP tiles (1..=12)
+        let tile_w = map_w / 4.0;
+        let tile_h = map_h / 3.0;
+        for row in 0..3 {
+            for col in 0..4 {
+                let idx = row * 4 + col + 1;
+                let tx_path = format!("Interface\\WorldMap\\{map_name}\\{map_name}{idx}");
+                let tl_x = left + (col as f32) * tile_w;
+                let top_y = bottom + map_h - (row as f32) * tile_h;
+                let q = DrawQuad {
+                    frame_name: format!("WorldMapTile{idx}"),
+                    rect: Rect {
+                        left: tl_x,
+                        bottom: top_y - tile_h,
+                        right: tl_x + tile_w,
+                        top: top_y,
+                    },
+                    texture_path: Some(tx_path),
+                    tex_coords: TexCoords::full(),
+                    color: [1.0, 1.0, 1.0, 1.0],
+                };
+                if let Some(gq) = self.build_gpu_quad(&q, ui_w, ui_h, casc) {
+                    self.worldmap_quads.push(gq);
+                }
+            }
+        }
+    }
+
+    fn build_worldmap_pin_quad(&self) -> Option<GpuQuad> {
+        let world = self.world.as_ref()?;
+        let ppos = world
+            .player
+            .as_ref()
+            .map(|p| p.pos)
+            .unwrap_or(world.camera.pos);
+        let (loc_l, loc_r, loc_t, loc_b) = Self::world_map_bounds(&self.worldmap_map);
+        let u = ((loc_l - ppos.y) / (loc_l - loc_r)).clamp(0.0, 1.0);
+        let v = ((loc_t - ppos.x) / (loc_t - loc_b)).clamp(0.0, 1.0);
+        let cx = self.worldmap_rect.left + u * self.worldmap_rect.width();
+        let cy = self.worldmap_rect.top - v * self.worldmap_rect.height();
+        let w = self.config.width as f32;
+        let h = self.config.height as f32;
+        let ui_h = 768.0f32;
+        let ui_w = ui_h * (w / h.max(1.0));
+        let sz = 6.0f32;
+        let x0 = ((cx - sz) / ui_w) * 2.0 - 1.0;
+        let x1 = ((cx + sz) / ui_w) * 2.0 - 1.0;
+        let y0 = ((cy - sz) / ui_h) * 2.0 - 1.0;
+        let y1 = ((cy + sz) / ui_h) * 2.0 - 1.0;
+        let c = [1.0, 0.90, 0.15, 1.0];
+        let verts = [
+            UiVertex { pos: [x0, y0], uv: [0.0, 1.0], color: c },
+            UiVertex { pos: [x1, y0], uv: [1.0, 1.0], color: c },
+            UiVertex { pos: [x1, y1], uv: [1.0, 0.0], color: c },
+            UiVertex { pos: [x0, y0], uv: [0.0, 1.0], color: c },
+            UiVertex { pos: [x1, y1], uv: [1.0, 0.0], color: c },
+            UiVertex { pos: [x0, y1], uv: [0.0, 0.0], color: c },
+        ];
+        let vertex_buffer = self
+            .device
+            .create_buffer_init(&wgpu::util::BufferInitDescriptor {
+                label: Some("ui-worldmap-pin"),
+                contents: bytemuck::cast_slice(&verts),
+                usage: wgpu::BufferUsages::VERTEX,
+            });
+        Some(GpuQuad {
+            vertex_buffer,
+            bind_group: self.white_bind_group.clone(),
+        })
+    }
 }
 
 fn upload_rgba_texture(
@@ -1589,7 +1729,18 @@ impl ApplicationHandler for ClientApp {
                                             w.teleport_to(&gpu.device, &gpu.queue, &self.casc, map, tx, ty);
                                             gpu.last_area_id = None;
                                             gpu.update_minimap(&self.casc);
+                                            if gpu.show_world_map && gpu.worldmap_map != map {
+                                                gpu.rebuild_world_map(&self.casc);
+                                            }
                                             hud_dirty = true;
+                                        }
+                                    } else if code == KeyCode::KeyM {
+                                        gpu.show_world_map = !gpu.show_world_map;
+                                        if gpu.show_world_map {
+                                            gpu.rebuild_world_map(&self.casc);
+                                        }
+                                        if let Some(a) = gpu.audio.as_ref() {
+                                            a.play_button_click(&self.casc);
                                         }
                                     } else if code == KeyCode::Tab {
                                         if let Some(w) = gpu.world.as_mut() {
@@ -1607,7 +1758,12 @@ impl ApplicationHandler for ClientApp {
                                             }
                                         }
                                     } else if code == KeyCode::Escape {
-                                        if let Some(w) = gpu.world.as_mut() {
+                                        if gpu.show_world_map {
+                                            gpu.show_world_map = false;
+                                            if let Some(a) = gpu.audio.as_ref() {
+                                                a.play_clear_target(&self.casc);
+                                            }
+                                        } else if let Some(w) = gpu.world.as_mut() {
                                             if w.clear_target() {
                                                 if let Some(a) = gpu.audio.as_ref() {
                                                     a.play_clear_target(&self.casc);
@@ -1630,8 +1786,8 @@ impl ApplicationHandler for ClientApp {
                                                     &self.casc,
                                                     self.font.as_ref(),
                                                 );
-                                                hud_dirty = true;
                                             }
+                                            hud_dirty = true;
                                         }
                                     }
                                     if hud_dirty {
@@ -1669,7 +1825,40 @@ impl ApplicationHandler for ClientApp {
                         let (px, py) = gpu.cursor_pos;
                         if gpu.screen == ClientScreen::World {
                             let mut handled_hud = false;
-                            if gpu.show_hud {
+                            if gpu.show_world_map {
+                                let w = gpu.config.width.max(1) as f32;
+                                let h = gpu.config.height.max(1) as f32;
+                                let ui_h = 768.0f32;
+                                let ui_w = ui_h * (w / h);
+                                let ux = (px as f32 / w) * ui_w;
+                                let uy = ui_h - (py as f32 / h) * ui_h;
+                                let mr = gpu.worldmap_rect;
+                                if ux >= mr.left && ux <= mr.right && uy >= mr.bottom && uy <= mr.top {
+                                    let u = ((ux - mr.left) / mr.width()).clamp(0.0, 1.0);
+                                    let v = ((mr.top - uy) / mr.height()).clamp(0.0, 1.0);
+                                    let map = gpu.worldmap_map.clone();
+                                    let (loc_l, loc_r, loc_t, loc_b) = GpuState::world_map_bounds(&map);
+                                    let wy = loc_l - u * (loc_l - loc_r);
+                                    let wx = loc_t - v * (loc_t - loc_b);
+                                    if let Some(wr) = gpu.world.as_mut() {
+                                        wr.teleport_to(&gpu.device, &gpu.queue, &self.casc, &map, wx, wy);
+                                        gpu.last_area_id = None;
+                                        gpu.update_minimap(&self.casc);
+                                        gpu.rebuild_ui(
+                                            &self.casc,
+                                            &self.ui_env,
+                                            self.frame_env.as_ref(),
+                                            &self.strings,
+                                            self.font.as_ref(),
+                                        );
+                                    }
+                                    if let Some(a) = gpu.audio.as_ref() {
+                                        a.play_button_click(&self.casc);
+                                    }
+                                }
+                                handled_hud = true;
+                            }
+                            if !handled_hud && gpu.show_hud {
                                 if let Some(btn_name) = gpu.hit_test_button(px, py) {
                                     let lower = btn_name.to_ascii_lowercase();
                                     if lower.contains("minimapzoomin") {
