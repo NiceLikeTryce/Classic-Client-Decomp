@@ -55,7 +55,7 @@ def main() -> int:
         head = pe.get_data(rva, 4)
         if len(head) < 3 or (head[:3] not in PROLOGUES and head[:2] not in STARTS_2 and head[:1] not in STARTS_1):
             continue
-        buf = pe.get_data(rva, 512)
+        buf = pe.get_data(rva, 4096)
         if not buf:
             continue
 
@@ -66,10 +66,10 @@ def main() -> int:
                 break
             if ins.mnemonic.startswith("j") and ins.op_str.startswith("0x"):
                 t = int(ins.op_str, 16)
-                if va <= t < va + 512 and ins.mnemonic != "jmp":
+                if va <= t < va + 4096 and ins.mnemonic != "jmp":
                     if t > max_jmp:
                         max_jmp = t
-                elif ins.mnemonic == "jmp" and max_jmp < t < va + 512 and pe.get_data(rva + (ins.address + ins.size - va), 1) != b"\xcc":
+                elif ins.mnemonic == "jmp" and max_jmp < t < va + 4096 and pe.get_data(rva + (ins.address + ins.size - va), 1) != b"\xcc":
                     max_jmp = t
                     continue
             end_cur = ins.address + ins.size

@@ -65484,4 +65484,7 @@ u64 sub_14033FE38(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
+extern void T_sub_140315C80(void*);
+void sub_140315C80(void** p) { if (!p) { T_sub_140315C80(p); return; } T_sub_140315C80(*p); }
+
 } // namespace wow

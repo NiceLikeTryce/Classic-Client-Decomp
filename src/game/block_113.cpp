@@ -63772,4 +63772,9 @@ u64 sub_141C7E2E3(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
+extern u32 T_sub_141C77160(void*);
+u32 sub_141C77160(void* p) { if (!p) return 0x25; return T_sub_141C77160(p); }
+extern u32 T_sub_141C77470(void*);
+u32 sub_141C77470(void* p) { if (!p) return 0x25; return T_sub_141C77470(p); }
+
 } // namespace wow
