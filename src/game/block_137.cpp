@@ -34,9 +34,7 @@ extern void A_sub_14226BB60(u8*); extern void T_sub_14226BB60(u8*); void sub_142
 
 extern u8 g_sub_142271E50; extern void A_sub_142271E50(void*, void*, i32, u32); extern void B_sub_142271E50(u8*, u32); u8* sub_142271E50(u8* p, u32 d) { if (*reinterpret_cast<long long*>(p + 0x20) >= 0) A_sub_142271E50(*reinterpret_cast<void**>(p + 0x10), &g_sub_142271E50, -6, 0); if (d & 1) B_sub_142271E50(p, 0x78); return p; }
 
-void sub_142247A20(u8* p) { *reinterpret_cast<u64*>(p + 0x38) = 0; *reinterpret_cast<u16*>(p + 0x58) = 0; }
 
-u64 sub_14225EB10(u8* p, u64 d) { auto vt = *reinterpret_cast<u64 (*const**)(u8*, u64)>(p); return vt[2](p, d + 2) + d + 2; }
 
 
 u8 sub_142250910(u8* p, u64 a, u64 b) { for (i32 i = 0; (u64)i < *reinterpret_cast<u64*>(p + 0x10); ++i) { u8* q = (*reinterpret_cast<u8***>(p + 8))[i]; auto vt = *reinterpret_cast<u8 (*const**)(u8*, u64, u64)>(q); if (vt[1](q, a, b)) return 1; } return 0; }
@@ -44,5 +42,9 @@ u8 sub_142250910(u8* p, u64 a, u64 b) { for (i32 i = 0; (u64)i < *reinterpret_ca
 extern void A_sub_1422570F0(u8*); void sub_1422570F0(u8* p) { u8 ch = p[0x90]; i32 col; if (ch == 0xa) { ++*reinterpret_cast<i32*>(p + 0xac); col = 0; } else { col = *reinterpret_cast<i32*>(p + 0xb0); if (ch == 9) col = col - (col % 8) + 8; else ++col; } *reinterpret_cast<i32*>(p + 0xb0) = col; i32 idx = *reinterpret_cast<i32*>(p + 0xa4); *reinterpret_cast<i32*>(p + 0xa4) = idx + 1; if (idx + 1 < *reinterpret_cast<i32*>(p + 0xa0)) p[0x90] = (*reinterpret_cast<u8**>(p + 0x98))[idx + 1]; else A_sub_1422570F0(p); }
 
 extern i32 A_sub_14225F860(u8*, u8*, u64); u8 sub_14225F860(u8* p, u8* q) { u64 n = 0; if (*q) { n = (u64)-1; do ++n; while (q[n]); } if (*reinterpret_cast<u64*>(p + 8) != n) return 0; return A_sub_14225F860(*reinterpret_cast<u8**>(p), q, n) == 0; }
+
+void sub_142247A20(u8* p) { *reinterpret_cast<u64*>(p + 0x38) = 0; *reinterpret_cast<u16*>(p + 0x58) = 0; }
+
+u64 sub_14225EB10(u8* p, u64 d) { u64 n = d + 2; return (*reinterpret_cast<u64 (*const**)(u8*, u64)>(p))[2](p, n) + n; }
 
 } // namespace wow
