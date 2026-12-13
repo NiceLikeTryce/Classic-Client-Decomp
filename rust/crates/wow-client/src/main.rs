@@ -3422,6 +3422,54 @@ impl ApplicationHandler for ClientApp {
                                                 );
                                                 return;
                                             }
+                                            "/quit" | "/exit" => {
+                                                gpu.save_progress();
+                                                event_loop.exit();
+                                                return;
+                                            }
+                                            "/cleartarget" => {
+                                                if gpu.world.as_mut().is_some_and(|w| w.clear_target()) {
+                                                    if let Some(a) = gpu.audio.as_ref() {
+                                                        a.play_clear_target(&self.casc);
+                                                    }
+                                                }
+                                            }
+                                            "/bag" | "/bags" => {
+                                                gpu.show_backpack = !gpu.show_backpack;
+                                                if let Some(a) = gpu.audio.as_ref() {
+                                                    a.play_button_click(&self.casc);
+                                                }
+                                            }
+                                            "/map" => {
+                                                gpu.show_world_map = !gpu.show_world_map;
+                                                if let Some(a) = gpu.audio.as_ref() {
+                                                    a.play_button_click(&self.casc);
+                                                }
+                                            }
+                                            "/quests" | "/questlog" => {
+                                                gpu.show_quest_log = !gpu.show_quest_log;
+                                                if let Some(a) = gpu.audio.as_ref() {
+                                                    a.play_button_click(&self.casc);
+                                                }
+                                            }
+                                            "/spells" | "/spellbook" => {
+                                                gpu.show_spellbook = !gpu.show_spellbook;
+                                                if let Some(a) = gpu.audio.as_ref() {
+                                                    a.play_button_click(&self.casc);
+                                                }
+                                            }
+                                            "/talents" => {
+                                                gpu.show_talents = !gpu.show_talents;
+                                                if let Some(a) = gpu.audio.as_ref() {
+                                                    a.play_button_click(&self.casc);
+                                                }
+                                            }
+                                            "/char" => {
+                                                gpu.show_character_frame = !gpu.show_character_frame;
+                                                if let Some(a) = gpu.audio.as_ref() {
+                                                    a.play_button_click(&self.casc);
+                                                }
+                                            }
                                             "/home" | "/bind" => {
                                                 let hz = gpu
                                                     .world
@@ -3511,7 +3559,7 @@ impl ApplicationHandler for ClientApp {
                                                 }
                                             }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /cast, /use, /tar, /goto, /loc, /sell, /mount, /hearth, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /cast, /use, /tar, /cleartarget, /goto, /loc, /sell, /mount, /hearth, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /sit, /who, /played, /home, /stuck, /bag, /map, /quests, /spells, /talents, /char, /camp, /quit, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if let Some(sp) = msg.strip_prefix("/cast ").map(|s| s.trim().to_ascii_lowercase()) {
