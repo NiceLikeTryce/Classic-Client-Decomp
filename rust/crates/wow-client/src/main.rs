@@ -1865,6 +1865,7 @@ impl GpuState {
                         coins_gained: 0,
                         leveled_up_to: None,
                         quest_completed: None,
+                        loot_item: None,
                     },
                     spawned: now,
                     is_player_hurt: true,
@@ -2208,6 +2209,12 @@ impl GpuState {
             }
             if let Some(qc) = h.quest_completed {
                 quest_done = Some(qc);
+            }
+            if let Some(item_name) = h.loot_item {
+                self.push_chat(
+                    format!("You receive loot: [{item_name}]."),
+                    [0.12, 1.0, 0.12, 1.0],
+                );
             }
             let crit_tag = if h.is_crit { " (Critical!)" } else { "" };
             if h.amount < 0 {

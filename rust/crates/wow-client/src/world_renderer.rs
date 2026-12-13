@@ -256,6 +256,7 @@ pub struct CombatHit {
     pub coins_gained: u32,
     pub leveled_up_to: Option<u8>,
     pub quest_completed: Option<(&'static str, u32, u32)>,
+    pub loot_item: Option<&'static str>,
 }
 
 struct SpellProjectile {
@@ -2287,8 +2288,15 @@ pub struct MoveInput {
     pub sprint: bool,
 }
 
+struct KillSummary {
+    bonus_xp: u32,
+    bonus_copper: u32,
+    completed_quest: Option<(&'static str, u32, u32)>,
+    loot_item: Option<&'static str>,
+}
+
 impl WorldRenderer {
-    pub fn grant_loot_for_kill(&mut self, creature_name: &str) {
+    pub fn grant_loot_for_kill(&mut self, creature_name: &str) -> Option<&'static str> {
         let (name, icon_path, heal_hp) = if creature_name.contains("Bear") {
             ("Minor Healing Potion", "Interface\\Icons\\INV_Potion_54", 45)
         } else if creature_name.contains("Wolf") {
@@ -2298,6 +2306,7 @@ impl WorldRenderer {
         };
         if let Some(existing) = self.backpack.iter_mut().find(|it| it.name == name && it.count < 20) {
             existing.count += 1;
+            Some(name)
         } else if self.backpack.len() < 16 {
             self.backpack.push(BagItem {
                 name,
@@ -2306,6 +2315,9 @@ impl WorldRenderer {
                 heal_hp,
                 is_hearthstone: false,
             });
+            Some(name)
+        } else {
+            None
         }
     }
 
@@ -2616,15 +2628,15 @@ impl WorldRenderer {
         (ticks.wrapping_add(seed * 37) % 100) < 15
     }
 
-    fn process_kills(
-        &mut self,
-        killed_names: &[String],
-    ) -> (u32, u32, Option<(&'static str, u32, u32)>) {
+    fn process_kills(&mut self, killed_names: &[String]) -> KillSummary {
         let mut bonus_xp = 0u32;
         let mut bonus_copper = 0u32;
-        let mut completed_q = None;
+        let mut completed_quest = None;
+        let mut loot_item = None;
         for name in killed_names {
-            self.grant_loot_for_kill(name);
+            if let Some(item) = self.grant_loot_for_kill(name) {
+                loot_item = Some(item);
+            }
             for q in &mut self.quests {
                 if !q.completed && name.contains(q.match_keyword) {
                     q.progress = (q.progress + 1).min(q.required);
@@ -2632,12 +2644,17 @@ impl WorldRenderer {
                         q.completed = true;
                         bonus_xp += q.reward_xp;
                         bonus_copper += q.reward_copper;
-                        completed_q = Some((q.title, q.reward_xp, q.reward_copper));
+                        completed_quest = Some((q.title, q.reward_xp, q.reward_copper));
                     }
                 }
             }
         }
-        (bonus_xp, bonus_copper, completed_q)
+        KillSummary {
+            bonus_xp,
+            bonus_copper,
+            completed_quest,
+            loot_item,
+        }
     }
 
     pub fn perform_action(&mut self, slot: u8) -> Vec<CombatHit> {
@@ -2719,6 +2736,7 @@ impl WorldRenderer {
                                 coins_gained: coins,
                                 leveled_up_to: None,
                                 quest_completed: None,
+                                loot_item: None,
                             });
                         }
                     }
@@ -2758,6 +2776,7 @@ impl WorldRenderer {
                     coins_gained: 0,
                     leveled_up_to: None,
                     quest_completed: None,
+                    loot_item: None,
                 });
             }
             _ => {
@@ -2791,12 +2810,18 @@ impl WorldRenderer {
                             coins_gained: coins,
                             leveled_up_to: None,
                             quest_completed: None,
+                            loot_item: None,
                         });
                     }
                 }
             }
         }
-        let (q_xp, q_copper, completed_q) = self.process_kills(&killed_names);
+        let KillSummary {
+            bonus_xp: q_xp,
+            bonus_copper: q_copper,
+            completed_quest: completed_q,
+            loot_item,
+        } = self.process_kills(&killed_names);
         total_xp += q_xp;
         if q_copper > 0 {
             if let Some(pl) = self.player.as_mut() {
@@ -2812,10 +2837,16 @@ impl WorldRenderer {
                     }
                     last.leveled_up_to = dinged;
                     last.quest_completed = completed_q;
+                    last.loot_item = loot_item;
                 }
             }
-        } else if let (Some(cq), Some(last)) = (completed_q, hits.last_mut()) {
-            last.quest_completed = Some(cq);
+        } else if let Some(last) = hits.last_mut() {
+            if completed_q.is_some() {
+                last.quest_completed = completed_q;
+            }
+            if loot_item.is_some() {
+                last.loot_item = loot_item;
+            }
         }
         hits
     }
@@ -3050,6 +3081,7 @@ impl WorldRenderer {
                         coins_gained: coins,
                         leveled_up_to: None,
                         quest_completed: None,
+                        loot_item: None,
                     });
                     events.hud_dirty = true;
                 }
@@ -3059,7 +3091,12 @@ impl WorldRenderer {
                 i += 1;
             }
         }
-        let (q_xp, q_copper, proj_quest) = self.process_kills(&proj_killed);
+        let KillSummary {
+            bonus_xp: q_xp,
+            bonus_copper: q_copper,
+            completed_quest: proj_quest,
+            loot_item: proj_loot,
+        } = self.process_kills(&proj_killed);
         proj_xp += q_xp;
         proj_coins += q_copper;
         if proj_xp > 0 || proj_coins > 0 {
@@ -3072,6 +3109,7 @@ impl WorldRenderer {
                     }
                     last.leveled_up_to = dinged;
                     last.quest_completed = proj_quest;
+                    last.loot_item = proj_loot;
                 }
             }
         }
