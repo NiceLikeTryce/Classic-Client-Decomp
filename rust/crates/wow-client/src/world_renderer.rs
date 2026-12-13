@@ -161,6 +161,10 @@ impl PlayableRace {
         }
     }
 
+    pub fn is_horde(self) -> bool {
+        matches!(self, Self::Orc | Self::Scourge | Self::Tauren | Self::Troll)
+    }
+
     pub fn dir_name(self) -> &'static str {
         match self {
             Self::Human => "Human",
@@ -293,6 +297,7 @@ pub struct PlayerCharacter {
     pub vel_z: f32,
     pub grounded: bool,
     pub walk_mode: bool,
+    pub mounted: bool,
     pub level: u8,
     pub xp: u32,
     pub xp_to_next: u32,
@@ -312,6 +317,7 @@ pub struct PlayerCharacter {
     pub jump_seq: usize,
     pub swim_idle_seq: usize,
     pub swim_seq: usize,
+    pub mount_seq: usize,
     pub attack_seq: usize,
     pub cast_dir_seq: usize,
     pub cast_omni_seq: usize,
@@ -365,6 +371,11 @@ impl PlayerCharacter {
             .iter()
             .position(|s| s.id == 42)
             .unwrap_or(swim_idle_seq);
+        let mount_seq = model
+            .sequences
+            .iter()
+            .position(|s| s.id == 91)
+            .unwrap_or(stand_seq);
         let attack_seq = model
             .sequences
             .iter()
@@ -389,6 +400,7 @@ impl PlayerCharacter {
             jump_seq,
             swim_idle_seq,
             swim_seq,
+            mount_seq,
             attack_seq,
             cast_dir_seq,
             cast_omni_seq,
@@ -472,6 +484,7 @@ impl PlayerCharacter {
             vel_z: 0.0,
             grounded: true,
             walk_mode: false,
+            mounted: false,
             level: 1,
             xp: 0,
             xp_to_next: classic_xp_to_next(1),
@@ -491,6 +504,7 @@ impl PlayerCharacter {
             jump_seq,
             swim_idle_seq,
             swim_seq,
+            mount_seq,
             attack_seq,
             cast_dir_seq,
             cast_omni_seq,
@@ -521,7 +535,8 @@ impl PlayerCharacter {
         let mats = self
             .model
             .compute_bone_matrices(self.active_seq, self.anim_time_ms as u32);
-        let world_xform = Mat4::from_translation(self.pos) * Mat4::from_rotation_z(self.yaw);
+        let ride_offset = if self.mounted { Vec3::new(0.0, 0.0, 1.15) } else { Vec3::ZERO };
+        let world_xform = Mat4::from_translation(self.pos + ride_offset) * Mat4::from_rotation_z(self.yaw);
 
         for (dst, v) in self.cpu_verts.iter_mut().zip(self.model.vertices.iter()) {
             let mut local_pos = Vec3::ZERO;
@@ -980,6 +995,129 @@ struct LoadedTile {
     doodad_ids: Vec<u32>,
 }
 
+struct PlayerMount {
+    model: M2Model,
+    vb: wgpu::Buffer,
+    ib: wgpu::Buffer,
+    index_count: u32,
+    bind_group: wgpu::BindGroup,
+    cpu_verts: Vec<WorldVertex>,
+    stand_seq: usize,
+    run_seq: usize,
+    anim_time_ms: f32,
+}
+
+impl PlayerMount {
+    fn load(
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        tex_bgl: &wgpu::BindGroupLayout,
+        sampler: &wgpu::Sampler,
+        casc: &CascArchive,
+        race: PlayableRace,
+    ) -> Option<Self> {
+        let (m2_path, tex_path) = if race.is_horde() {
+            (
+                "Creature\\DireWolf\\DireWolf.m2",
+                "Creature\\DireWolf\\DireWolfSkinBrown.blp",
+            )
+        } else {
+            (
+                "Creature\\RidingHorse\\RidingHorse.m2",
+                "Creature\\RidingHorse\\RidingHorseSkinBrown.blp",
+            )
+        };
+        let m2_raw = casc.read_by_path(m2_path).ok()?;
+        let mut model = parse_m2(&m2_raw).ok()?;
+        let skin_raw = model
+            .skin_fdids
+            .first()
+            .and_then(|&id| casc.read_by_fdid(id).ok())?;
+        let skin = parse_skin(&skin_raw).ok()?;
+        let stand_seq = model.sequences.iter().position(|s| s.id == 0).unwrap_or(0);
+        let run_seq = model.sequences.iter().position(|s| s.id == 5).unwrap_or(stand_seq);
+        for seq_i in [stand_seq, run_seq] {
+            if let Some(afid) = model.external_anim_fdid(seq_i) {
+                if let Ok(anim_raw) = casc.read_by_fdid(afid) {
+                    model.apply_external_anim(seq_i, &anim_raw);
+                }
+            }
+        }
+        let bind_group = casc
+            .read_by_path(tex_path)
+            .ok()
+            .and_then(|raw| decode_blp2(&raw).ok())
+            .map(|img| upload_tex(device, queue, tex_bgl, sampler, img.width, img.height, &img.rgba))
+            .unwrap_or_else(|| upload_tex(device, queue, tex_bgl, sampler, 1, 1, &[120, 85, 55, 255]));
+        let cpu_verts: Vec<WorldVertex> = model
+            .vertices
+            .iter()
+            .map(|v| WorldVertex {
+                pos: v.pos.to_array(),
+                normal: v.normal.to_array(),
+                uv: v.uv0.to_array(),
+            })
+            .collect();
+        let indices = skin.indices;
+        if indices.is_empty() {
+            return None;
+        }
+        let vb = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            label: Some("mount-vb"),
+            contents: bytemuck::cast_slice(&cpu_verts),
+            usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
+        });
+        let ib = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            label: Some("mount-ib"),
+            contents: bytemuck::cast_slice(&indices),
+            usage: wgpu::BufferUsages::INDEX,
+        });
+        Some(Self {
+            model,
+            vb,
+            ib,
+            index_count: indices.len() as u32,
+            bind_group,
+            cpu_verts,
+            stand_seq,
+            run_seq,
+            anim_time_ms: 0.0,
+        })
+    }
+
+    fn update(&mut self, queue: &wgpu::Queue, pos: Vec3, yaw: f32, moving: bool, dt: f32) {
+        self.anim_time_ms += dt * 1000.0;
+        let seq = if moving { self.run_seq } else { self.stand_seq };
+        let mats = self.model.compute_bone_matrices(seq, self.anim_time_ms as u32);
+        let world_xform = Mat4::from_translation(pos) * Mat4::from_rotation_z(yaw);
+        for (dst, v) in self.cpu_verts.iter_mut().zip(self.model.vertices.iter()) {
+            let mut local_pos = Vec3::ZERO;
+            let mut local_norm = Vec3::ZERO;
+            let mut total_w = 0.0f32;
+            for k in 0..4 {
+                let w = v.bone_weights[k] as f32 / 255.0;
+                if w <= 0.0 {
+                    continue;
+                }
+                if let Some(m) = mats.get(v.bone_indices[k] as usize) {
+                    local_pos += m.transform_point3(v.pos) * w;
+                    local_norm += m.transform_vector3(v.normal) * w;
+                    total_w += w;
+                }
+            }
+            let p = if total_w > 0.001 { local_pos } else { v.pos };
+            let n = if total_w > 0.001 {
+                local_norm.normalize_or(Vec3::Z)
+            } else {
+                v.normal
+            };
+            dst.pos = world_xform.transform_point3(p).to_array();
+            dst.normal = world_xform.transform_vector3(n).normalize_or(Vec3::Z).to_array();
+        }
+        queue.write_buffer(&self.vb, 0, bytemuck::cast_slice(&self.cpu_verts));
+    }
+}
+
 pub struct WorldRenderer {
     pipeline: wgpu::RenderPipeline,
     water_pipeline: wgpu::RenderPipeline,
@@ -1013,6 +1151,7 @@ pub struct WorldRenderer {
     pub map_name: String,
     center_tile: (i32, i32),
     pub player: Option<PlayerCharacter>,
+    mount: Option<PlayerMount>,
     pub camera: WorldCamera,
 }
 
@@ -1295,6 +1434,7 @@ impl WorldRenderer {
             map_name: "Azeroth".to_string(),
             center_tile: (i32::MIN, i32::MIN),
             player: None,
+            mount: None,
             camera,
         };
 
@@ -2164,6 +2304,30 @@ impl WorldRenderer {
         Some(format!("Learned {name} (Rank {rank}/5)!"))
     }
 
+    pub fn toggle_mount(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        casc: &CascArchive,
+        race: PlayableRace,
+    ) -> bool {
+        let Some(p) = self.player.as_mut() else {
+            return false;
+        };
+        p.mounted = !p.mounted;
+        if p.mounted {
+            let pos = p.pos;
+            let yaw = p.yaw;
+            if self.mount.is_none() {
+                self.mount = PlayerMount::load(device, queue, &self.tex_bgl, &self.sampler, casc, race);
+            }
+            if let Some(m) = self.mount.as_mut() {
+                m.update(queue, pos, yaw, false, 0.0);
+            }
+        }
+        p.mounted
+    }
+
     pub fn interact_with_target(&mut self) -> Option<String> {
         let idx = self.selected_target?;
         let (c_name, c_pos, friendly) = {
@@ -2479,7 +2643,7 @@ impl WorldRenderer {
                     WOW_BACK_SPEED
                 } else if p.walk_mode {
                     WOW_WALK_SPEED
-                } else if sprint {
+                } else if p.mounted || sprint {
                     WOW_RUN_SPEED * 1.6
                 } else {
                     WOW_RUN_SPEED
@@ -2522,6 +2686,7 @@ impl WorldRenderer {
                     }
 
                     if in_deep_water {
+                        p.mounted = false;
                         let surface_z = water_z.unwrap_or(p.pos.z) - 1.15;
                         if jump_pressed {
                             p.pos.z = (p.pos.z + WOW_SWIM_SPEED * dt).min(surface_z + 0.1);
@@ -2559,6 +2724,8 @@ impl WorldRenderer {
                     if p.action_override.is_none() {
                         p.active_seq = if in_deep_water {
                             if moving { p.swim_seq } else { p.swim_idle_seq }
+                        } else if p.mounted {
+                            p.mount_seq
                         } else if !p.grounded {
                             p.jump_seq
                         } else if backpedaling {
@@ -2570,12 +2737,20 @@ impl WorldRenderer {
                         };
                     }
                     p.update_mesh(queue, dt);
+                    let p_pos_m = p.pos;
+                    let p_yaw_m = p.yaw;
+                    let p_mounted = p.mounted;
 
-                    let head = p.pos + Vec3::new(0.0, 0.0, 1.5);
+                    let head = p.pos + Vec3::new(0.0, 0.0, if p.mounted { 2.4 } else { 1.5 });
                     let back = -self.camera.forward();
                     let cam_pos = head + back * self.camera.orbit_dist;
                     self.camera.pos = cam_pos;
                     look_target = Some(head);
+                    if p_mounted {
+                        if let Some(m) = self.mount.as_mut() {
+                            m.update(queue, p_pos_m, p_yaw_m, moving, dt);
+                        }
+                    }
                 }
                 // Prevent 3rd-person camera from clipping underneath terrain
                 if let Some(cam_gz) = self.sample_height(self.camera.pos.x, self.camera.pos.y) {
@@ -2816,6 +2991,14 @@ impl WorldRenderer {
             pass.set_vertex_buffer(0, p.vb.slice(..));
             pass.set_index_buffer(p.ib.slice(..), wgpu::IndexFormat::Uint32);
             pass.draw_indexed(0..p.index_count, 0, 0..1);
+            if p.mounted {
+                if let Some(m) = &self.mount {
+                    pass.set_bind_group(1, &m.bind_group, &[]);
+                    pass.set_vertex_buffer(0, m.vb.slice(..));
+                    pass.set_index_buffer(m.ib.slice(..), wgpu::IndexFormat::Uint32);
+                    pass.draw_indexed(0..m.index_count, 0, 0..1);
+                }
+            }
         }
         for c in &self.creatures {
             pass.set_bind_group(1, &c.bind_group, &[]);

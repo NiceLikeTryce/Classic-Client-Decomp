@@ -146,6 +146,10 @@ mod tests {
             "Character\\Orc\\Female\\OrcFemale.m2",
             "Character\\NightElf\\Female\\NightElfFemale.m2",
             "Sound\\Interface\\LevelUp.ogg",
+            "Creature\\RidingHorse\\RidingHorse.m2",
+            "Creature\\DireWolf\\DireWolf.m2",
+            "Interface\\Icons\\Ability_Mount_RidingHorse.blp",
+            "Interface\\Icons\\Ability_Mount_BlackDireWolf.blp",
         ] {
             assert!(casc.has_path(p), "expected real classic asset {p}");
         }

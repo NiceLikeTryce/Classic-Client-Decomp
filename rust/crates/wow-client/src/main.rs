@@ -1140,11 +1140,17 @@ impl GpuState {
                     color: [1.0, 0.88, 0.35, 1.0],
                     font_size: 12.0,
                 });
-                // Authentic MainMenuBar action slots 1, 2, 3 with real Blizzard spell icons
+                // Authentic MainMenuBar action slots 1..4 with real Blizzard spell & mount icons
+                let mount_icon = if self.selected_race.is_horde() {
+                    "Interface\\Icons\\Ability_Mount_BlackDireWolf"
+                } else {
+                    "Interface\\Icons\\Ability_Mount_RidingHorse"
+                };
                 for (i, (icon_path, key_label)) in [
                     ("Interface\\Icons\\INV_Sword_04", "1"),
                     ("Interface\\Icons\\Spell_Fire_FireBolt02", "2"),
                     ("Interface\\Icons\\Spell_Nature_WispSplode", "3"),
+                    (mount_icon, "4"),
                 ]
                 .into_iter()
                 .enumerate()
@@ -2305,6 +2311,22 @@ impl ApplicationHandler for ClientApp {
                                             }
                                             hud_dirty = true;
                                         }
+                                    } else if code == KeyCode::KeyH || code == KeyCode::Digit4 {
+                                        let race = gpu.selected_race;
+                                        if let Some(w) = gpu.world.as_mut() {
+                                            let mounted = w.toggle_mount(&gpu.device, &gpu.queue, &self.casc, race);
+                                            gpu.push_chat(
+                                                if mounted {
+                                                    "Summoned mount (+60% speed)."
+                                                } else {
+                                                    "Dismounted."
+                                                },
+                                                [0.85, 0.90, 1.0, 1.0],
+                                            );
+                                            if let Some(a) = gpu.audio.as_ref() {
+                                                a.play_button_click(&self.casc);
+                                            }
+                                        }
                                     } else if code == KeyCode::Tab {
                                         if let Some(w) = gpu.world.as_mut() {
                                             if w.cycle_target() {
@@ -2545,28 +2567,52 @@ impl ApplicationHandler for ClientApp {
                                         }
                                     } else if let Some(slot_str) = lower.strip_prefix("actionbutton") {
                                         if let Ok(slot) = slot_str.parse::<u8>() {
-                                            let hits = gpu
-                                                .world
-                                                .as_mut()
-                                                .map(|wr| wr.perform_action(slot))
-                                                .unwrap_or_default();
-                                            if !hits.is_empty() {
-                                                gpu.handle_combat_hits(
-                                                    hits,
-                                                    &self.casc,
-                                                    self.font.as_ref(),
-                                                );
-                                                gpu.rebuild_ui(
-                                                    &self.casc,
-                                                    &self.ui_env,
-                                                    self.frame_env.as_ref(),
-                                                    &self.strings,
-                                                    self.font.as_ref(),
-                                                );
-                                            } else if let Some(a) = gpu.audio.as_ref() {
-                                                a.play_button_click(&self.casc);
+                                            if slot == 4 {
+                                                let race = gpu.selected_race;
+                                                if let Some(wr) = gpu.world.as_mut() {
+                                                    let mounted = wr.toggle_mount(
+                                                        &gpu.device,
+                                                        &gpu.queue,
+                                                        &self.casc,
+                                                        race,
+                                                    );
+                                                    gpu.push_chat(
+                                                        if mounted {
+                                                            "Summoned mount (+60% speed)."
+                                                        } else {
+                                                            "Dismounted."
+                                                        },
+                                                        [0.85, 0.90, 1.0, 1.0],
+                                                    );
+                                                }
+                                                if let Some(a) = gpu.audio.as_ref() {
+                                                    a.play_button_click(&self.casc);
+                                                }
+                                                handled_hud = true;
+                                            } else {
+                                                let hits = gpu
+                                                    .world
+                                                    .as_mut()
+                                                    .map(|wr| wr.perform_action(slot))
+                                                    .unwrap_or_default();
+                                                if !hits.is_empty() {
+                                                    gpu.handle_combat_hits(
+                                                        hits,
+                                                        &self.casc,
+                                                        self.font.as_ref(),
+                                                    );
+                                                    gpu.rebuild_ui(
+                                                        &self.casc,
+                                                        &self.ui_env,
+                                                        self.frame_env.as_ref(),
+                                                        &self.strings,
+                                                        self.font.as_ref(),
+                                                    );
+                                                } else if let Some(a) = gpu.audio.as_ref() {
+                                                    a.play_button_click(&self.casc);
+                                                }
+                                                handled_hud = true;
                                             }
-                                            handled_hud = true;
                                         }
                                     }
                                 }
