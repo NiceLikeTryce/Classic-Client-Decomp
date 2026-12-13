@@ -114,6 +114,7 @@ struct GpuState {
     show_quest_log: bool,
     show_backpack: bool,
     show_talents: bool,
+    show_merchant: bool,
     chat_lines: Vec<(String, [f32; 4])>,
     worldmap_quads: Vec<GpuQuad>,
     worldmap_rect: Rect,
@@ -325,6 +326,7 @@ impl GpuState {
             show_quest_log: false,
             show_backpack: false,
             show_talents: false,
+            show_merchant: false,
             chat_lines: vec![
                 ("Welcome to World of Warcraft Classic!".into(), [1.0, 0.85, 0.15, 1.0]),
                 ("WASD move, M map, C stats, P spells, L quests, B bag, N talents.".into(), [0.75, 0.88, 1.0, 1.0]),
@@ -1007,6 +1009,114 @@ impl GpuState {
                             font_size: 11.0,
                         });
                     }
+                }
+                if self.show_merchant {
+                    let mx = 24.0;
+                    let my = 560.0;
+                    lay.quads.push(DrawQuad {
+                        frame_name: "MerchantBg".into(),
+                        rect: Rect {
+                            left: mx,
+                            bottom: my - 260.0,
+                            right: mx + 310.0,
+                            top: my,
+                        },
+                        texture_path: None,
+                        tex_coords: TexCoords::full(),
+                        color: [0.08, 0.06, 0.04, 0.92],
+                    });
+                    lay.texts.push(DrawText {
+                        frame_name: "MerchantTitle".into(),
+                        rect: Rect {
+                            left: mx + 16.0,
+                            bottom: my - 32.0,
+                            right: mx + 294.0,
+                            top: my - 10.0,
+                        },
+                        text: "Goldshire Merchant (Click to Buy)".into(),
+                        color: [1.0, 0.85, 0.15, 1.0],
+                        font_size: 14.0,
+                    });
+                    for (bi, (icon_p, title, price)) in [
+                        ("Interface\\Icons\\INV_Potion_54", "Minor Healing Potion", "25c (+45 HP)"),
+                        ("Interface\\Icons\\INV_Misc_Food_14", "Stringy Wolf Meat", "12c (+20 HP)"),
+                        ("Interface\\Icons\\INV_Sword_04", "Iron Broadsword", "150c (+10 Melee)"),
+                    ]
+                    .into_iter()
+                    .enumerate()
+                    {
+                        let row_y = my - 86.0 - (bi as f32) * 50.0;
+                        let bname = format!("buy:{bi}");
+                        lay.buttons.push(ButtonHitbox {
+                            frame_name: bname.clone(),
+                            rect: Rect {
+                                left: mx + 16.0,
+                                bottom: row_y,
+                                right: mx + 294.0,
+                                top: row_y + 38.0,
+                            },
+                        });
+                        lay.quads.push(DrawQuad {
+                            frame_name: bname,
+                            rect: Rect {
+                                left: mx + 18.0,
+                                bottom: row_y,
+                                right: mx + 54.0,
+                                top: row_y + 36.0,
+                            },
+                            texture_path: Some(icon_p.into()),
+                            tex_coords: TexCoords::full(),
+                            color: [1.0, 1.0, 1.0, 1.0],
+                        });
+                        lay.texts.push(DrawText {
+                            frame_name: format!("BuyName{bi}"),
+                            rect: Rect {
+                                left: mx + 64.0,
+                                bottom: row_y + 18.0,
+                                right: mx + 294.0,
+                                top: row_y + 36.0,
+                            },
+                            text: title.into(),
+                            color: [1.0, 0.90, 0.35, 1.0],
+                            font_size: 13.0,
+                        });
+                        lay.texts.push(DrawText {
+                            frame_name: format!("BuyPrice{bi}"),
+                            rect: Rect {
+                                left: mx + 64.0,
+                                bottom: row_y,
+                                right: mx + 294.0,
+                                top: row_y + 18.0,
+                            },
+                            text: price.into(),
+                            color: [0.80, 0.90, 1.0, 1.0],
+                            font_size: 11.0,
+                        });
+                    }
+                    let sell_rect = Rect {
+                        left: mx + 70.0,
+                        bottom: my - 244.0,
+                        right: mx + 240.0,
+                        top: my - 216.0,
+                    };
+                    lay.buttons.push(ButtonHitbox {
+                        frame_name: "selljunk".into(),
+                        rect: sell_rect,
+                    });
+                    lay.quads.push(DrawQuad {
+                        frame_name: "SellJunkBg".into(),
+                        rect: sell_rect,
+                        texture_path: None,
+                        tex_coords: TexCoords::full(),
+                        color: [0.45, 0.14, 0.10, 0.95],
+                    });
+                    lay.texts.push(DrawText {
+                        frame_name: "SellJunkLabel".into(),
+                        rect: sell_rect,
+                        text: "Sell All Junk".into(),
+                        color: [1.0, 0.90, 0.35, 1.0],
+                        font_size: 13.0,
+                    });
                 }
                 // Classic ChatFrame1 combat/zone log above the left gryphon
                 if !self.chat_lines.is_empty() {
@@ -2305,6 +2415,7 @@ impl ApplicationHandler for ClientApp {
                                         if let Some(msg) =
                                             gpu.world.as_mut().and_then(|w| w.interact_with_target())
                                         {
+                                            gpu.show_merchant = !gpu.show_merchant;
                                             gpu.push_chat(msg, [0.45, 0.95, 0.55, 1.0]);
                                             if let Some(a) = gpu.audio.as_ref() {
                                                 a.play_button_click(&self.casc);
@@ -2353,12 +2464,14 @@ impl ApplicationHandler for ClientApp {
                                             || gpu.show_quest_log
                                             || gpu.show_backpack
                                             || gpu.show_talents
+                                            || gpu.show_merchant
                                         {
                                             gpu.show_character_frame = false;
                                             gpu.show_spellbook = false;
                                             gpu.show_quest_log = false;
                                             gpu.show_backpack = false;
                                             gpu.show_talents = false;
+                                            gpu.show_merchant = false;
                                             if let Some(a) = gpu.audio.as_ref() {
                                                 a.play_clear_target(&self.casc);
                                             }
@@ -2513,6 +2626,42 @@ impl ApplicationHandler for ClientApp {
                                         gpu.minimap_zoom_yards =
                                             (gpu.minimap_zoom_yards + 50.0).clamp(120.0, 420.0);
                                         gpu.update_minimap(&self.casc);
+                                        if let Some(a) = gpu.audio.as_ref() {
+                                            a.play_button_click(&self.casc);
+                                        }
+                                        handled_hud = true;
+                                    } else if let Some(b_str) = lower.strip_prefix("buy:") {
+                                        if let Ok(bi) = b_str.parse::<usize>() {
+                                            if let Some(m) =
+                                                gpu.world.as_mut().and_then(|wr| wr.buy_merchant_item(bi))
+                                            {
+                                                gpu.push_chat(m, [1.0, 0.88, 0.25, 1.0]);
+                                                gpu.rebuild_ui(
+                                                    &self.casc,
+                                                    &self.ui_env,
+                                                    self.frame_env.as_ref(),
+                                                    &self.strings,
+                                                    self.font.as_ref(),
+                                                );
+                                            }
+                                            if let Some(a) = gpu.audio.as_ref() {
+                                                a.play_button_click(&self.casc);
+                                            }
+                                            handled_hud = true;
+                                        }
+                                    } else if lower == "selljunk" {
+                                        if let Some(m) =
+                                            gpu.world.as_mut().and_then(|wr| wr.sell_all_junk())
+                                        {
+                                            gpu.push_chat(m, [0.45, 0.95, 0.55, 1.0]);
+                                            gpu.rebuild_ui(
+                                                &self.casc,
+                                                &self.ui_env,
+                                                self.frame_env.as_ref(),
+                                                &self.strings,
+                                                self.font.as_ref(),
+                                            );
+                                        }
                                         if let Some(a) = gpu.audio.as_ref() {
                                             a.play_button_click(&self.casc);
                                         }

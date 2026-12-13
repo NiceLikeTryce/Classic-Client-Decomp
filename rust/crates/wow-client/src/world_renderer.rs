@@ -308,6 +308,7 @@ pub struct PlayerCharacter {
     pub gold_copper: u32,
     pub talent_points: u8,
     pub talent_ranks: [u8; 3],
+    pub weapon_bonus: i32,
     pub cooldown_sec: f32,
     pub regen_accum: f32,
     pub stand_seq: usize,
@@ -495,6 +496,7 @@ impl PlayerCharacter {
             gold_copper: 0,
             talent_points: 1,
             talent_ranks: [0, 0, 0],
+            weapon_bonus: 0,
             cooldown_sec: 0.0,
             regen_accum: 0.0,
             stand_seq,
@@ -2360,6 +2362,75 @@ impl WorldRenderer {
         Some(format!("{c_name} says: Light bless you, adventurer! (Press F to sell loot)"))
     }
 
+    pub fn buy_merchant_item(&mut self, idx: usize) -> Option<String> {
+        let p = self.player.as_mut()?;
+        match idx {
+            0 => {
+                if p.gold_copper < 25 {
+                    return Some("Need 25c for Minor Healing Potion.".into());
+                }
+                p.gold_copper -= 25;
+                if let Some(ex) = self.backpack.iter_mut().find(|it| it.name == "Minor Healing Potion" && it.count < 20) {
+                    ex.count += 1;
+                } else if self.backpack.len() < 16 {
+                    self.backpack.push(BagItem {
+                        name: "Minor Healing Potion",
+                        icon_path: "Interface\\Icons\\INV_Potion_54",
+                        count: 1,
+                        heal_hp: 45,
+                        is_hearthstone: false,
+                    });
+                }
+                Some("Bought Minor Healing Potion (-25c).".into())
+            }
+            1 => {
+                if p.gold_copper < 12 {
+                    return Some("Need 12c for Stringy Wolf Meat.".into());
+                }
+                p.gold_copper -= 12;
+                if let Some(ex) = self.backpack.iter_mut().find(|it| it.name == "Stringy Wolf Meat" && it.count < 20) {
+                    ex.count += 1;
+                } else if self.backpack.len() < 16 {
+                    self.backpack.push(BagItem {
+                        name: "Stringy Wolf Meat",
+                        icon_path: "Interface\\Icons\\INV_Misc_Food_14",
+                        count: 1,
+                        heal_hp: 20,
+                        is_hearthstone: false,
+                    });
+                }
+                Some("Bought Stringy Wolf Meat (-12c).".into())
+            }
+            _ => {
+                if p.weapon_bonus >= 10 {
+                    return Some("You already wield the Iron Broadsword!".into());
+                }
+                if p.gold_copper < 150 {
+                    return Some("Need 150c for Iron Broadsword (+10 Damage).".into());
+                }
+                p.gold_copper -= 150;
+                p.weapon_bonus = 10;
+                Some("Equipped Iron Broadsword (+10 Melee Damage)!".into())
+            }
+        }
+    }
+
+    pub fn sell_all_junk(&mut self) -> Option<String> {
+        let p = self.player.as_mut()?;
+        let mut sold = 0u32;
+        for it in &self.backpack {
+            if it.name == "Ruined Pelt" {
+                sold += it.count as u32 * 15;
+            }
+        }
+        if sold == 0 {
+            return Some("No junk items to sell.".into());
+        }
+        self.backpack.retain(|it| it.name != "Ruined Pelt");
+        p.gold_copper += sold;
+        Some(format!("Sold Ruined Pelts for +{sold}c!"))
+    }
+
     pub fn target_info(&self) -> Option<TargetInfo> {
         let idx = self.selected_target?;
         let c = self.creatures.get(idx)?;
@@ -2467,7 +2538,7 @@ impl WorldRenderer {
         p.trigger_action(slot);
         let p_pos = p.pos;
         let p_lvl = p.level as i32;
-        let melee_bonus = p.talent_ranks[0] as i32 * 5;
+        let melee_bonus = p.talent_ranks[0] as i32 * 5 + p.weapon_bonus;
         let spell_bonus = p.talent_ranks[1] as i32 * 6;
         let mut total_xp = 0u32;
         let mut killed_names: Vec<String> = Vec::new();
