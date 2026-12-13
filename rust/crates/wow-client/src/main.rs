@@ -21,7 +21,7 @@ use winit::event::{ElementState, MouseButton, WindowEvent};
 use winit::event_loop::{ActiveEventLoop, EventLoop};
 use winit::keyboard::{KeyCode, PhysicalKey};
 use winit::window::{Window, WindowId};
-use world_renderer::WorldRenderer;
+use world_renderer::{PlayableRace, WorldRenderer};
 use wow_casc::CascArchive;
 use wow_formats::adt::{world_pos_to_tile, MAP_HALF, TILE_SIZE};
 use wow_formats::blp::{decode_blp2, BlpImage};
@@ -108,6 +108,7 @@ struct GpuState {
     world: Option<WorldRenderer>,
     audio: Option<AudioPlayer>,
     screen: ClientScreen,
+    selected_race: PlayableRace,
     show_hud: bool,
     keys_down: HashSet<KeyCode>,
     lmb_down: bool,
@@ -295,6 +296,7 @@ impl GpuState {
             world: None,
             audio,
             screen: ClientScreen::Login,
+            selected_race: PlayableRace::Human,
             show_hud: true,
             keys_down: HashSet::new(),
             lmb_down: false,
@@ -316,21 +318,44 @@ impl GpuState {
         font: Option<&FontRasterizer>,
     ) {
         if self.m2_charselect.is_none() {
-            self.m2_charselect = M2SceneRenderer::load(
-                &self.device,
-                &self.queue,
-                self.config.format,
-                (self.config.width, self.config.height),
-                casc,
-                "Interface\\GLUES\\MODELS\\UI_Human\\UI_Human.m2",
-                "Interface\\GLUES\\MODELS\\UI_Human\\UI_Human00.skin",
-            );
+            self.load_char_select_backdrop(casc);
         }
         self.screen = ClientScreen::CharSelect;
         if let Some(a) = self.audio.as_mut() {
             a.play_login_theme(casc);
         }
         self.rebuild_ui(casc, env, None, strings, font);
+    }
+
+    fn load_char_select_backdrop(&mut self, casc: &CascArchive) {
+        let (m2p, skinp) = self.selected_race.char_select_backdrop();
+        self.m2_charselect = M2SceneRenderer::load(
+            &self.device,
+            &self.queue,
+            self.config.format,
+            (self.config.width, self.config.height),
+            casc,
+            m2p,
+            skinp,
+        );
+        self.window.set_title(&format!(
+            "World of Warcraft Classic 1.14.2 - Character Select ({})",
+            self.selected_race.display_name()
+        ));
+    }
+
+    fn cycle_race(&mut self, casc: &CascArchive, forward: bool) {
+        self.selected_race = if forward {
+            self.selected_race.next()
+        } else {
+            self.selected_race.prev()
+        };
+        if self.screen == ClientScreen::CharSelect {
+            self.load_char_select_backdrop(casc);
+        }
+        if let Some(w) = self.world.as_mut() {
+            w.set_player_race(&self.device, &self.queue, casc, self.selected_race);
+        }
     }
 
     fn enter_world(
@@ -348,6 +373,7 @@ impl GpuState {
                 self.config.format,
                 (self.config.width, self.config.height),
                 casc,
+                self.selected_race,
             );
         }
         self.screen = ClientScreen::World;
@@ -512,7 +538,7 @@ impl GpuState {
                         right: 206.0,
                         top: 742.0,
                     },
-                    text: "Hero".into(),
+                    text: self.selected_race.display_name().into(),
                     color: [1.0, 0.85, 0.1, 1.0],
                     font_size: 12.0,
                 });
@@ -815,6 +841,17 @@ impl GpuState {
             self.update_minimap(casc);
             if let Some(aid) = changed_area {
                 if let Some(name) = area_names.get(&aid) {
+                    let map_name = self
+                        .world
+                        .as_ref()
+                        .map(|w| w.map_name.clone())
+                        .unwrap_or_else(|| "Azeroth".into());
+                    if let Some(w) = self.world.as_mut() {
+                        w.set_zone_atmosphere(name);
+                    }
+                    if let Some(a) = self.audio.as_mut() {
+                        a.play_zone_music(casc, name, &map_name);
+                    }
                     self.window
                         .set_title(&format!("World of Warcraft Classic 1.14.2 - {name}"));
                     if let Some(f) = font {
@@ -1236,6 +1273,24 @@ impl ApplicationHandler for ClientApp {
                                         &self.strings,
                                         self.font.as_ref(),
                                     );
+                                } else if code == KeyCode::F9 {
+                                    gpu.cycle_race(&self.casc, true);
+                                    if gpu.screen == ClientScreen::World {
+                                        gpu.rebuild_ui(
+                                            &self.casc,
+                                            &self.ui_env,
+                                            self.frame_env.as_ref(),
+                                            &self.strings,
+                                            self.font.as_ref(),
+                                        );
+                                    }
+                                } else if gpu.screen == ClientScreen::CharSelect
+                                    && (code == KeyCode::ArrowLeft || code == KeyCode::ArrowRight)
+                                {
+                                    gpu.cycle_race(&self.casc, code == KeyCode::ArrowRight);
+                                    if let Some(a) = gpu.audio.as_ref() {
+                                        a.play_button_click(&self.casc);
+                                    }
                                 } else if gpu.screen == ClientScreen::World {
                                     let mut hud_dirty = false;
                                     let teleport_dest = match code {

@@ -20,6 +20,7 @@ const WORLD_SHADER_WGSL: &str = r#"
 struct CameraUniform {
     view_proj: mat4x4<f32>,
     cam_pos_time: vec4<f32>,
+    fog_color: vec4<f32>,
 };
 
 @group(0) @binding(0) var<uniform> cam: CameraUniform;
@@ -61,8 +62,7 @@ fn fs_main(in: VertexOut) -> @location(0) vec4<f32> {
     let lit = texel.rgb * shade;
     let dist = distance(in.world_pos, cam.cam_pos_time.xyz);
     let fog_t = clamp((dist - 160.0) / 380.0, 0.0, 1.0);
-    let fog_col = vec3<f32>(0.50, 0.67, 0.86);
-    return vec4<f32>(mix(lit, fog_col, fog_t), 1.0);
+    return vec4<f32>(mix(lit, cam.fog_color.rgb, fog_t), 1.0);
 }
 
 @fragment
@@ -72,8 +72,7 @@ fn fs_water(in: VertexOut) -> @location(0) vec4<f32> {
     let base_col = vec3<f32>(0.11, 0.36, 0.48) + vec3<f32>(wave);
     let dist = distance(in.world_pos, cam.cam_pos_time.xyz);
     let fog_t = clamp((dist - 160.0) / 380.0, 0.0, 1.0);
-    let fog_col = vec3<f32>(0.50, 0.67, 0.86);
-    return vec4<f32>(mix(base_col, fog_col, fog_t), 0.72);
+    return vec4<f32>(mix(base_col, cam.fog_color.rgb, fog_t), 0.72);
 }
 "#;
 
@@ -90,6 +89,101 @@ struct WorldVertex {
 struct CameraUniform {
     view_proj: [[f32; 4]; 4],
     cam_pos_time: [f32; 4],
+    fog_color: [f32; 4],
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PlayableRace {
+    Human,
+    Orc,
+    Dwarf,
+    NightElf,
+    Scourge,
+}
+
+impl PlayableRace {
+    pub const ALL: [Self; 5] = [
+        Self::Human,
+        Self::Orc,
+        Self::Dwarf,
+        Self::NightElf,
+        Self::Scourge,
+    ];
+
+    pub fn next(self) -> Self {
+        let i = Self::ALL.iter().position(|&r| r == self).unwrap_or(0);
+        Self::ALL[(i + 1) % Self::ALL.len()]
+    }
+
+    pub fn prev(self) -> Self {
+        let i = Self::ALL.iter().position(|&r| r == self).unwrap_or(0);
+        Self::ALL[(i + Self::ALL.len() - 1) % Self::ALL.len()]
+    }
+
+    pub fn display_name(self) -> &'static str {
+        match self {
+            Self::Human => "Human",
+            Self::Orc => "Orc",
+            Self::Dwarf => "Dwarf",
+            Self::NightElf => "Night Elf",
+            Self::Scourge => "Undead",
+        }
+    }
+
+    pub fn model_paths(self) -> (&'static str, &'static str, &'static str) {
+        match self {
+            Self::Human => (
+                "Character\\Human\\Male\\HumanMale.m2",
+                "Character\\Human\\Male\\HumanMale00.skin",
+                "Character\\Human\\Male\\HumanMaleSkin00_00.blp",
+            ),
+            Self::Orc => (
+                "Character\\Orc\\Male\\OrcMale.m2",
+                "Character\\Orc\\Male\\OrcMale00.skin",
+                "Character\\Orc\\Male\\OrcMaleSkin00_00.blp",
+            ),
+            Self::Dwarf => (
+                "Character\\Dwarf\\Male\\DwarfMale.m2",
+                "Character\\Dwarf\\Male\\DwarfMale00.skin",
+                "Character\\Dwarf\\Male\\DwarfMaleSkin00_00.blp",
+            ),
+            Self::NightElf => (
+                "Character\\NightElf\\Male\\NightElfMale.m2",
+                "Character\\NightElf\\Male\\NightElfMale00.skin",
+                "Character\\NightElf\\Male\\NightElfMaleSkin00_00.blp",
+            ),
+            Self::Scourge => (
+                "Character\\Scourge\\Male\\ScourgeMale.m2",
+                "Character\\Scourge\\Male\\ScourgeMale00.skin",
+                "Character\\Scourge\\Male\\ScourgeMaleSkin00_00.blp",
+            ),
+        }
+    }
+
+    pub fn char_select_backdrop(self) -> (&'static str, &'static str) {
+        match self {
+            Self::Human => (
+                "Interface\\GLUES\\MODELS\\UI_Human\\UI_Human.m2",
+                "Interface\\GLUES\\MODELS\\UI_Human\\UI_Human00.skin",
+            ),
+            Self::Orc => (
+                "Interface\\GLUES\\MODELS\\UI_Orc\\UI_Orc.m2",
+                "Interface\\GLUES\\MODELS\\UI_Orc\\UI_Orc00.skin",
+            ),
+            Self::Dwarf => (
+                "Interface\\GLUES\\MODELS\\UI_Dwarf\\UI_Dwarf.m2",
+                "Interface\\GLUES\\MODELS\\UI_Dwarf\\UI_Dwarf00.skin",
+            ),
+            Self::NightElf => (
+                "Interface\\GLUES\\MODELS\\UI_NightElf\\UI_NightElf.m2",
+                "Interface\\GLUES\\MODELS\\UI_NightElf\\UI_NightElf00.skin",
+            ),
+            Self::Scourge => (
+                "Interface\\GLUES\\MODELS\\UI_Scourge\\UI_Scourge.m2",
+                "Interface\\GLUES\\MODELS\\UI_Scourge\\UI_Scourge00.skin",
+            ),
+        }
+    }
 }
 
 struct DrawMesh {
@@ -133,18 +227,17 @@ impl PlayerCharacter {
         tex_bgl: &wgpu::BindGroupLayout,
         sampler: &wgpu::Sampler,
         casc: &CascArchive,
+        race: PlayableRace,
         spawn_pos: Vec3,
     ) -> Option<Self> {
-        let m2_raw = casc.read_by_path("Character\\Human\\Male\\HumanMale.m2").ok()?;
+        let (m2_path, skin_path, tex_path) = race.model_paths();
+        let m2_raw = casc.read_by_path(m2_path).ok()?;
         let mut model = parse_m2(&m2_raw).ok()?;
         let skin_raw = model
             .skin_fdids
             .first()
             .and_then(|&id| casc.read_by_fdid(id).ok())
-            .or_else(|| {
-                casc.read_by_path("Character\\Human\\Male\\HumanMale00.skin")
-                    .ok()
-            })?;
+            .or_else(|| casc.read_by_path(skin_path).ok())?;
         let skin = parse_skin(&skin_raw).ok()?;
 
         let stand_seq = model.sequences.iter().position(|s| s.id == 0).unwrap_or(0);
@@ -206,7 +299,7 @@ impl PlayerCharacter {
         }
 
         let skin_tex = casc
-            .read_by_path("Character\\Human\\Male\\HumanMaleSkin00_00.blp")
+            .read_by_path(tex_path)
             .ok()
             .and_then(|raw| decode_blp2(&raw).ok());
         let bind_group = if let Some(img) = skin_tex {
@@ -678,6 +771,7 @@ pub struct WorldRenderer {
     pub selected_target: Option<usize>,
     last_view_proj: Mat4,
     elapsed_sec: f32,
+    fog_color: [f32; 4],
     pub map_name: String,
     center_tile: (i32, i32),
     pub player: Option<PlayerCharacter>,
@@ -693,6 +787,7 @@ impl WorldRenderer {
         surface_format: wgpu::TextureFormat,
         size: (u32, u32),
         casc: &CascArchive,
+        race: PlayableRace,
     ) -> Option<Self> {
         let (width, height) = size;
 
@@ -864,6 +959,7 @@ impl WorldRenderer {
         let cam_uniform = CameraUniform {
             view_proj: camera.view_proj(aspect, None).to_cols_array_2d(),
             cam_pos_time: [camera.pos.x, camera.pos.y, camera.pos.z, 0.0],
+            fog_color: [0.50, 0.67, 0.86, 1.0],
         };
         let camera_buffer = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
             label: Some("world-cam-ub"),
@@ -901,6 +997,7 @@ impl WorldRenderer {
             selected_target: None,
             last_view_proj: Mat4::IDENTITY,
             elapsed_sec: 0.0,
+            fog_color: [0.50, 0.67, 0.86, 1.0],
             map_name: "Azeroth".to_string(),
             center_tile: (i32::MIN, i32::MIN),
             player: None,
@@ -924,6 +1021,7 @@ impl WorldRenderer {
             &world.tex_bgl,
             &world.sampler,
             casc,
+            race,
             spawn_pos,
         );
         if let Some(p) = player.as_mut() {
@@ -1450,6 +1548,45 @@ impl WorldRenderer {
         self.camera.pos = dest + Vec3::new(-8.0, -4.0, 4.5);
     }
 
+    pub fn set_player_race(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        casc: &CascArchive,
+        race: PlayableRace,
+    ) {
+        let pos = self
+            .player
+            .as_ref()
+            .map(|p| p.pos)
+            .unwrap_or(self.camera.pos);
+        let yaw = self.player.as_ref().map(|p| p.yaw).unwrap_or(0.8);
+        if let Some(mut p) =
+            PlayerCharacter::load(device, queue, &self.tex_bgl, &self.sampler, casc, race, pos)
+        {
+            p.yaw = yaw;
+            p.update_mesh(queue, 0.0);
+            self.player = Some(p);
+        }
+    }
+
+    pub fn set_zone_atmosphere(&mut self, area_name: &str) {
+        let lower = area_name.to_ascii_lowercase();
+        self.fog_color = if lower.contains("dun morogh")
+            || lower.contains("ironforge")
+            || lower.contains("kharanos")
+        {
+            [0.68, 0.77, 0.88, 1.0] // Alpine snowy sky
+        } else if lower.contains("durotar")
+            || lower.contains("orgrimmar")
+            || self.map_name == "Kalimdor"
+        {
+            [0.78, 0.63, 0.46, 1.0] // Sun-baked desert horizon
+        } else {
+            [0.50, 0.67, 0.86, 1.0] // Classic Elwynn daylight sky
+        };
+    }
+
     pub fn sample_height(&self, x: f32, y: f32) -> Option<f32> {
         let coord = world_pos_to_tile(x, y);
         if let Some(t) = self.tiles.get(&coord) {
@@ -1841,6 +1978,7 @@ impl WorldRenderer {
                 self.camera.pos.z,
                 self.elapsed_sec,
             ],
+            fog_color: self.fog_color,
         };
         queue.write_buffer(&self.camera_buffer, 0, bytemuck::bytes_of(&u));
     }
@@ -1853,9 +1991,9 @@ impl WorldRenderer {
                 resolve_target: None,
                 ops: wgpu::Operations {
                     load: wgpu::LoadOp::Clear(wgpu::Color {
-                        r: 0.36,
-                        g: 0.56,
-                        b: 0.82,
+                        r: self.fog_color[0] as f64 * 0.78,
+                        g: self.fog_color[1] as f64 * 0.84,
+                        b: self.fog_color[2] as f64 * 0.94,
                         a: 1.0,
                     }),
                     store: wgpu::StoreOp::Store,

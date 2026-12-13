@@ -76,6 +76,45 @@ impl AudioPlayer {
         );
     }
 
+    pub fn play_zone_music(&mut self, casc: &CascArchive, area_name: &str, map_name: &str) {
+        let lower = area_name.to_ascii_lowercase();
+        if lower.contains("stormwind") {
+            self.play_first(
+                casc,
+                "stormwind",
+                &[
+                    "Sound\\Music\\CityMusic\\Stormwind\\stormwind_intro-moment.mp3",
+                    "Sound\\Music\\ZoneMusic\\Forest\\DayForest01.mp3",
+                ],
+                &[53186],
+            );
+        } else if lower.contains("ironforge") || lower.contains("dun morogh") || lower.contains("kharanos") {
+            self.play_first(
+                casc,
+                "ironforge",
+                &[
+                    "Sound\\Music\\CityMusic\\Ironforge\\IronForge Intro.mp3",
+                    "Sound\\Music\\CityMusic\\Ironforge\\IronForge Walking 01.mp3",
+                    "Sound\\Music\\ZoneMusic\\Mountain\\DayMountain01.mp3",
+                ],
+                &[53186],
+            );
+        } else if lower.contains("orgrimmar") || lower.contains("durotar") || map_name == "Kalimdor" {
+            self.play_first(
+                casc,
+                "orgrimmar",
+                &[
+                    "Sound\\Music\\CityMusic\\Orgrimmar\\orgrimmar_intro-moment.mp3",
+                    "Sound\\Music\\CityMusic\\Orgrimmar\\orgrimmar01-zone.mp3",
+                    "Sound\\Music\\ZoneMusic\\BarrenDry\\DayBarrenDry01.mp3",
+                ],
+                &[53186],
+            );
+        } else {
+            self.play_elwynn_theme(casc);
+        }
+    }
+
     fn play_first(&mut self, casc: &CascArchive, tag: &str, paths: &[&str], fallback_fdids: &[u32]) {
         if self.current_track == tag {
             return;

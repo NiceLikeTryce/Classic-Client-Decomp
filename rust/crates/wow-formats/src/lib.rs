@@ -135,8 +135,12 @@ mod tests {
             "World\\Maps\\Azeroth\\Azeroth_33_41.adt",
             "World\\Maps\\Kalimdor\\Kalimdor_40_29.adt",
             "World\\Minimaps\\Kalimdor\\map40_29.blp",
+            "Character\\Orc\\Male\\OrcMale.m2",
+            "Character\\Dwarf\\Male\\DwarfMale.m2",
+            "Character\\NightElf\\Male\\NightElfMale.m2",
+            "Character\\Scourge\\Male\\ScourgeMale.m2",
         ] {
-            assert!(casc.has_path(p), "expected real classic map file {p}");
+            assert!(casc.has_path(p), "expected real classic asset {p}");
         }
     }
 
