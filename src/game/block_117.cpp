@@ -108,4 +108,12 @@ void sub_141D48BB0(u8* c, u64 d, u64 r8, i32 r9) { F1_sub_141D48BB0(c ? (c - 0x3
 
 u32 sub_141D5E5C0(u32 c) { return c * 0x19660d + 0x3c6ef35f; }
 
+i32 sub_141D5A8A0(u64* c, u8* d) {
+    if (!c || !*c || !*(u64*)(*c + 0x20)) return -1;
+    u8* rdx = *(u8**)(*c + 0x20);
+    c[3] = -1; c[6] = -1; c[7] = -1; c[8] = -1;
+    *((i32*)c + 9) = 0; *((i32*)c + 8) = *(i32*)(rdx + 4) >> 1;
+    return 0;
+}
+
 } // namespace wow
