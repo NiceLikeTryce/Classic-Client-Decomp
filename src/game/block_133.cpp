@@ -82,4 +82,10 @@ u32 sub_1421453F0(u64 c, u64 d) { return F1_sub_1421453F0(d) ? 0 : 0xf; }
 struct E_sub_14214B940 { u8 p[36]; };
 long long sub_14214B940(E_sub_14214B940* c, E_sub_14214B940* d) { return d - c; }
 
+void F1_sub_142154610(long long*);
+long long sub_142154610(long long c) {
+    if (!c) F1_sub_142154610(&c);
+    return c / 60;
+}
+
 } // namespace wow
