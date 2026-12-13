@@ -139,6 +139,7 @@ struct GpuState {
     fps_value: u32,
     keys_down: HashSet<KeyCode>,
     auto_run: bool,
+    afk_note: Option<String>,
     lmb_down: bool,
     rmb_down: bool,
     rmb_press_pos: Option<(f64, f64)>,
@@ -363,6 +364,7 @@ impl GpuState {
             fps_value: 60,
             keys_down: HashSet::new(),
             auto_run: false,
+            afk_note: None,
             lmb_down: false,
             rmb_down: false,
             rmb_press_pos: None,
@@ -1465,7 +1467,11 @@ impl GpuState {
                         right: 206.0,
                         top: 742.0,
                     },
-                    text: format!("{} (Lv.{})", self.selected_race.display_name(), p_lvl),
+                    text: if self.afk_note.is_some() {
+                        format!("<AFK> {} (Lv.{})", self.selected_race.display_name(), p_lvl)
+                    } else {
+                        format!("{} (Lv.{})", self.selected_race.display_name(), p_lvl)
+                    },
                     color: if p_in_combat {
                         [1.0, 0.25, 0.25, 1.0]
                     } else {
@@ -2050,6 +2056,7 @@ impl GpuState {
             let mut hud_dirty = fps_dirty;
             let mut hurt_ev: Option<(glam::Vec3, i32)> = None;
             let mut died_ev = false;
+            let mut cleared_afk = false;
             let mut pending_spell_hits = Vec::new();
             if let Some(world) = self.world.as_mut() {
                 let (move_fwd, move_right, turn, jump, sprint) = if self.chat_typing {
@@ -2084,6 +2091,11 @@ impl GpuState {
                     if self.keys_down.contains(&KeyCode::ControlLeft) {
                         world.camera.pos.z -= speed * dt;
                     }
+                }
+                if self.afk_note.is_some() && (move_fwd.abs() > 0.05 || move_right.abs() > 0.05 || jump) {
+                    self.afk_note = None;
+                    cleared_afk = true;
+                    hud_dirty = true;
                 }
                 let step_ev = world.step_player_and_camera(
                     &self.queue,
@@ -2147,6 +2159,9 @@ impl GpuState {
                     [0.75, 0.90, 1.0, 1.0],
                 );
                 self.show_banner("Spirit Healer", font);
+            }
+            if cleared_afk {
+                self.push_chat("You are no longer AFK.", [1.0, 0.90, 0.25, 1.0]);
             }
             if !pending_spell_hits.is_empty() {
                 self.handle_combat_hits(pending_spell_hits, casc, font);
@@ -3193,10 +3208,20 @@ impl ApplicationHandler for ClientApp {
                                                 gpu.chat_lines.clear();
                                             }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /tar <name>, /goto <place>, /roll, /flip, /yell, /dance, /cheer, /wave, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /tar, /goto, /roll, /flip, /afk, /yell, /dance, /cheer, /wave, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
-                                                if msg == "/roll" || msg == "/random" || msg.starts_with("/roll ") || msg.starts_with("/random ") {
+                                                if msg == "/afk" || msg.starts_with("/afk ") {
+                                                    if gpu.afk_note.is_some() {
+                                                        gpu.afk_note = None;
+                                                        gpu.push_chat("You are no longer AFK.", [1.0, 0.90, 0.25, 1.0]);
+                                                    } else {
+                                                        let reason = msg.strip_prefix("/afk").map(|s| s.trim()).unwrap_or("");
+                                                        let note = if reason.is_empty() { "Away from Keyboard".to_string() } else { reason.to_string() };
+                                                        gpu.push_chat(format!("You are now AFK: {note}"), [1.0, 0.90, 0.25, 1.0]);
+                                                        gpu.afk_note = Some(note);
+                                                    }
+                                                } else if msg == "/roll" || msg == "/random" || msg.starts_with("/roll ") || msg.starts_with("/random ") {
                                                     let arg = msg.split_once(' ').map(|(_, r)| r.trim()).unwrap_or("");
                                                     let (lo, hi) = if let Some((a, b)) = arg.split_once('-') {
                                                         let lo = a.trim().parse::<u32>().unwrap_or(1).max(1);
