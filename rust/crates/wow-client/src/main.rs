@@ -1839,6 +1839,22 @@ impl GpuState {
                         color: [1.0, 1.0, 1.0, 1.0],
                         font_size: 11.0,
                     });
+                    if ti.is_aggro {
+                        lay.quads.push(DrawQuad {
+                            frame_name: "TargetOfTargetBg".into(),
+                            rect: Rect { left: 266.0, bottom: 678.0, right: 368.0, top: 696.0 },
+                            texture_path: None,
+                            tex_coords: TexCoords::full(),
+                            color: [0.35, 0.06, 0.06, 0.88],
+                        });
+                        lay.texts.push(DrawText {
+                            frame_name: "TargetOfTargetText".into(),
+                            rect: Rect { left: 268.0, bottom: 678.0, right: 366.0, top: 696.0 },
+                            text: "Target: You".into(),
+                            color: [1.0, 0.85, 0.25, 1.0],
+                            font_size: 11.0,
+                        });
+                    }
                 }
                 lay
             }

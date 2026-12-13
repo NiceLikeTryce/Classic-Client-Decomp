@@ -645,6 +645,7 @@ pub struct TargetInfo {
     pub hp: i32,
     pub max_hp: i32,
     pub is_friendly: bool,
+    pub is_aggro: bool,
     pub distance: f32,
 }
 
@@ -2592,6 +2593,7 @@ impl WorldRenderer {
             hp: c.hp,
             max_hp: c.max_hp,
             is_friendly: c.is_friendly,
+            is_aggro: c.alive && c.aggro,
             distance,
         })
     }
