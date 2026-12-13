@@ -134,6 +134,35 @@ def gen_110(name: str) -> tuple[str, str]:
     return decls, code
 
 
+def match_78_fwd(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 15 or ins_list[-1].mnemonic != "ret":
+        return None
+    if [norm(x) for x in ins_list[:10]] != [
+        "sub rsp, 0x68", "mov eax, dword ptr [rsp + 0x90]", "xor r10d, r10d",
+        "mov dword ptr [rsp + 0x50], eax", "lea rax, [rip]", "mov dword ptr [rsp + 0x48], r10d",
+        "mov qword ptr [rsp + 0x40], rax", "lea rax, [rip]", "mov qword ptr [rsp + 0x38], rax",
+        "mov dword ptr [rsp + 0x30], r10d",
+    ]:
+        return None
+    m2 = re.fullmatch(r"mov dword ptr \[rsp \+ 0x28\], (0x[0-9a-f]+|\d+)", f"{ins_list[10].mnemonic} {ins_list[10].op_str}")
+    m1 = re.fullmatch(r"mov dword ptr \[rsp \+ 0x20\], (0x[0-9a-f]+|\d+)", f"{ins_list[11].mnemonic} {ins_list[11].op_str}")
+    if not m1 or not m2 or ins_list[12].mnemonic != "call":
+        return None
+    return m1.group(1), m2.group(1)
+
+
+def gen_78_fwd(name: str, k1: str, k2: str) -> tuple[str, str]:
+    d = (
+        f"extern void fa_{name}(); extern void fb_{name}(); "
+        f"extern void c78_{name}(u64, u64, u64, u64, u32, u32, u32, void*, void*, u32, u32);"
+    )
+    c = (
+        f"void {name}(u64 a1, u64 a2, u64 a3, u64 a4, u32 a5) {{ "
+        f"c78_{name}(a1, a2, a3, a4, {k1}, {k2}, 0, (void*)&fb_{name}, (void*)&fa_{name}, 0, a5); }}"
+    )
+    return d, c
+
+
 SIG_99 = [
     "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20", "xor ebx, ebx", "mov rdi, rcx",
     "cmp qword ptr [rcx + 8], rbx", "jbe T", "nop word ptr [rax + rax]", "mov rcx, qword ptr [rdi]",
@@ -480,6 +509,11 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_78B:
                 d, c = gen_78b(row["name"])
                 cands.append((row, b, d, c))
+            else:
+                fw = match_78_fwd(ins)
+                if fw:
+                    d, c = gen_78_fwd(row["name"], fw[0], fw[1])
+                    cands.append((row, b, d, c))
         if sz == 93:
             b = pe.get_data(rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -604,7 +638,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_13.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_14.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -615,7 +649,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_13.cpp"
+            row["unit"] = "src/game/sweep_templates_14.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -624,7 +658,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_13.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_14.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
