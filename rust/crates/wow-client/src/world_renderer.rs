@@ -632,6 +632,7 @@ pub struct TargetInfo {
     pub hp: i32,
     pub max_hp: i32,
     pub is_friendly: bool,
+    pub distance: f32,
 }
 
 struct WorldCreature {
@@ -2499,12 +2500,18 @@ impl WorldRenderer {
     pub fn target_info(&self) -> Option<TargetInfo> {
         let idx = self.selected_target?;
         let c = self.creatures.get(idx)?;
+        let distance = self
+            .player
+            .as_ref()
+            .map(|p| (c.pos - p.pos).length())
+            .unwrap_or(0.0);
         Some(TargetInfo {
             name: c.name.clone(),
             level: c.level,
             hp: c.hp,
             max_hp: c.max_hp,
             is_friendly: c.is_friendly,
+            distance,
         })
     }
 

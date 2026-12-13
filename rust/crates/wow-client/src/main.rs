@@ -1349,6 +1349,28 @@ impl GpuState {
                             [1.0, 1.0, 1.0, 1.0]
                         },
                     });
+                    let hotkey_col = if let Some(ref ti) = target_info {
+                        if !ti.is_friendly
+                            && ti.hp > 0
+                            && ((i == 0 && ti.distance > 8.0) || (i == 1 && ti.distance > 35.0))
+                        {
+                            [1.0, 0.22, 0.22, 1.0]
+                        } else if (i == 1 && p_mp < 15)
+                            || (i == 2 && p_mp < 25)
+                            || (i == 4 && p_mp < 20)
+                        {
+                            [0.35, 0.55, 1.0, 1.0]
+                        } else {
+                            [0.95, 0.95, 0.95, 1.0]
+                        }
+                    } else if (i == 1 && p_mp < 15)
+                        || (i == 2 && p_mp < 25)
+                        || (i == 4 && p_mp < 20)
+                    {
+                        [0.35, 0.55, 1.0, 1.0]
+                    } else {
+                        [0.95, 0.95, 0.95, 1.0]
+                    };
                     lay.texts.push(DrawText {
                         frame_name: format!("ActionButton{}HotKey", i + 1),
                         rect: Rect {
@@ -1358,7 +1380,7 @@ impl GpuState {
                             top: 39.0,
                         },
                         text: key_label.into(),
-                        color: [0.95, 0.95, 0.95, 1.0],
+                        color: hotkey_col,
                         font_size: 11.0,
                     });
                 }
@@ -1419,9 +1441,27 @@ impl GpuState {
                             },
                             texture_path: Some("Interface\\TargetingFrame\\UI-StatusBar".into()),
                             tex_coords: TexCoords::full(),
-                            color: [0.05, 0.78, 0.08, 1.0],
+                            color: if ti.is_friendly {
+                                [0.05, 0.78, 0.08, 1.0]
+                            } else {
+                                [0.82, 0.14, 0.12, 1.0]
+                            },
                         });
                     }
+                    let diff = ti.level as i16 - p_lvl as i16;
+                    let name_col = if ti.is_friendly {
+                        [0.25, 0.95, 0.35, 1.0]
+                    } else if diff >= 3 {
+                        [1.0, 0.20, 0.20, 1.0]
+                    } else if diff >= 1 {
+                        [1.0, 0.55, 0.15, 1.0]
+                    } else if diff >= -1 {
+                        [1.0, 0.90, 0.15, 1.0]
+                    } else if diff >= -4 {
+                        [0.25, 0.90, 0.35, 1.0]
+                    } else {
+                        [0.65, 0.65, 0.65, 1.0]
+                    };
                     lay.texts.push(DrawText {
                         frame_name: "TargetFrameName".into(),
                         rect: Rect {
@@ -1435,11 +1475,7 @@ impl GpuState {
                         } else {
                             format!("{} (Lv.{})", ti.name, ti.level)
                         },
-                        color: if ti.is_friendly {
-                            [0.25, 0.95, 0.35, 1.0]
-                        } else {
-                            [1.0, 0.85, 0.1, 1.0]
-                        },
+                        color: name_col,
                         font_size: 12.0,
                     });
                     lay.texts.push(DrawText {
