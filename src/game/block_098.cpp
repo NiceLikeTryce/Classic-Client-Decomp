@@ -36,10 +36,11 @@ extern u8 g1_sub_141895810, g2_sub_141895810; extern void A_sub_141895810(void*,
 extern u8 A_sub_14189EDD0(u8*); extern u8 g_sub_14189EDD0; extern void T_sub_14189EDD0(u8*, i32, void*, u32); void sub_14189EDD0(u8* p) { i32 d = (signed char)A_sub_14189EDD0(p); T_sub_14189EDD0(p + 0x300, d, &g_sub_14189EDD0, 0x12f); }
 
 
-extern void T_sub_1418844A0(u8*, u64, u64, u64); void sub_1418844A0(u8* a, u8* b, u64 c) { T_sub_1418844A0(a, (u64)b, (u64)(b - a), c); }
 
 extern void T_sub_1418B5130(u8*); void sub_1418B5130(u8* p) { T_sub_1418B5130(p - 0x1d8); }
 
 extern void* A_sub_1418BE400(); extern void f_sub_1418BE400(); extern void B_sub_1418BE400(void*, u32, u8, void*, u64); void sub_1418BE400() { B_sub_1418BE400(A_sub_1418BE400(), 0x60, 5, reinterpret_cast<void*>(f_sub_1418BE400), 0); }
+
+extern void T_sub_1418844A0(u8*, u8*, u64, u64); void sub_1418844A0(u8* a, u8* b, u64 c) { T_sub_1418844A0(a, b, (u64)(b - a), c); }
 
 } // namespace wow
