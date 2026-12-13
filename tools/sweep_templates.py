@@ -655,11 +655,21 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_105:
                 d, c = gen_105(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 126:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_126_HT:
+                d, c = gen_126_ht(row["name"])
+                cands.append((row, b, d, c))
         if sz == 125:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
-            if [norm(x) for x in ins] == SIG_125:
+            n_ins = [norm(x) for x in ins]
+            if n_ins == SIG_125:
                 d, c = gen_125(row["name"])
+                cands.append((row, b, d, c))
+            elif n_ins == SIG_125_STAT:
+                d, c = gen_125_stat(row["name"])
                 cands.append((row, b, d, c))
         if sz == 98:
             b = match_mod.read_rva(pe, rva, sz)
@@ -925,6 +935,7 @@ def main() -> int:
         "struct alignas(16) F16 { f32 x, y, z, w; };\n"
         "struct Out16 { u64 a, b; };\n"
         "struct O140 { virtual void dtor(i32) = 0; };\n"
+        "struct HT126 { u64 cap; u64 f8; u64 count; f32 max_load; };\n"
         "static __forceinline void reg140_helper(u8* tbl, u64* raw, u64 id, u64(*fn)(u8*, u64*, u64*)) { fn(tbl, raw, &id); }\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
@@ -962,7 +973,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_33.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_34.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -973,7 +984,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_33.cpp"
+            row["unit"] = "src/game/sweep_templates_34.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -982,7 +993,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_33.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_34.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -1450,6 +1461,44 @@ SIG_55C = [
 def gen_55c(name: str) -> tuple[str, str]:
     d = f"extern u8* gp55c_{name}; extern u64 gl55c_{name}; extern u8 gd55c_{name}; extern void fi55c_{name}(u8**, u64); extern i32 fa55c_{name}(void*);"
     c = f"i32 {name}() {{ fi55c_{name}(&gp55c_{name}, 0); *gp55c_{name} = 0; gl55c_{name} = 0; return fa55c_{name}(&gd55c_{name}); }}"
+    return d, c
+
+
+SIG_126_HT = [
+    "sub rsp, 0x28", "mov rdx, qword ptr [rcx + 0x10]", "mov r9, rcx", "mov r8, qword ptr [rcx]",
+    "xorps xmm0, xmm0", "test rdx, rdx", "js T", "cvtsi2ss xmm0, rdx", "jmp T",
+    "mov rax, rdx", "and edx, 1", "shr rax, 1", "or rax, rdx", "cvtsi2ss xmm0, rax",
+    "addss xmm0, xmm0", "xorps xmm1, xmm1", "test r8, r8", "js T", "cvtsi2ss xmm1, r8", "jmp T",
+    "mov rax, r8", "mov rcx, r8", "shr rcx, 1", "and eax, 1", "or rcx, rax",
+    "cvtsi2ss xmm1, rcx", "addss xmm1, xmm1", "divss xmm0, xmm1", "comiss xmm0, dword ptr [r9 + 0x18]",
+    "jbe T", "lea rdx, [r8 + r8]", "mov rcx, r9", "call T", "mov al, 1", "add rsp, 0x28", "ret",
+    "xor al, al", "add rsp, 0x28", "ret",
+]
+
+
+def gen_126_ht(name: str) -> tuple[str, str]:
+    d = f"extern void fr126_{name}(HT126*, u64);"
+    c = (
+        f"bool {name}(HT126* ht) {{ "
+        f"if (static_cast<f32>(ht->count) / static_cast<f32>(ht->cap) > ht->max_load) {{ "
+        f"fr126_{name}(ht, ht->cap * 2); return true; }} return false; }}"
+    )
+    return d, c
+
+
+SIG_125_STAT = [
+    "push rbx", "sub rsp, 0x20", "mov rax, qword ptr gs:[0x58]", "mov ecx, dword ptr [rip]",
+    "mov edx, 0x110", "mov rcx, qword ptr [rax + rcx*8]", "mov eax, dword ptr [rdx + rcx]",
+    "cmp dword ptr [rip], eax", "jg T", "lea rax, [rip]", "add rsp, 0x20", "pop rbx", "ret",
+    "lea rcx, [rip]", "call T", "cmp dword ptr [rip], -1", "jne T", "lea rbx, [rip]",
+    "mov rcx, rbx", "lea r8, [rip]", "lea rdx, [rip]", "call T", "lea rcx, [rip]",
+    "call T", "mov rax, rbx", "add rsp, 0x20", "pop rbx", "ret",
+]
+
+
+def gen_125_stat(name: str) -> tuple[str, str]:
+    d = f"struct S125_{name} {{ u8 p[0x10]; S125_{name}(void* a, void* b); }}; extern void *ga125_{name}, *gb125_{name};"
+    c = f"S125_{name}* {name}() {{ static S125_{name} s(&ga125_{name}, &gb125_{name}); return &s; }}"
     return d, c
 
 
