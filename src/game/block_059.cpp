@@ -46,4 +46,6 @@ void sub_140EFBB00(void* a, void* b) { T_sub_140EFBB00(0, a, b); }
 
 bool sub_140EDA850(u16 c) { return (u16)(c | 0x1fff) == 0x1fff; }
 
+extern i32 A_sub_140EF2390(void*, u32); extern u8 g_sub_140EF2390; extern void B_sub_140EF2390(void*, void*); extern u32 T_sub_140EF2390(void*, void*); u32 sub_140EF2390(void* p, void** d) { if (!A_sub_140EF2390(p, 1)) { B_sub_140EF2390(p, &g_sub_140EF2390); return 0; } return T_sub_140EF2390(p, *d); }
+
 } // namespace wow

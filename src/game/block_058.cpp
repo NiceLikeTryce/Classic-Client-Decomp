@@ -64,4 +64,6 @@ void sub_140F28E40() { A_sub_140F28E40(0); B_sub_140F28E40(0); C_sub_140F28E40(0
 extern void A_sub_140FA17F0(u32); extern void B_sub_140FA17F0(u32); extern void C_sub_140FA17F0(u32); extern void D_sub_140FA17F0(u32); extern void E_sub_140FA17F0(u32);
 void sub_140FA17F0() { A_sub_140FA17F0(0); B_sub_140FA17F0(0); C_sub_140FA17F0(0); D_sub_140FA17F0(0); E_sub_140FA17F0(0); }
 
+extern u8 g1_sub_140EA86F0, g2_sub_140EA86F0, g3_sub_140EA86F0, g4_sub_140EA86F0, g5_sub_140EA86F0, g6_sub_140EA86F0, g7_sub_140EA86F0, g8_sub_140EA86F0; extern void A_sub_140EA86F0(void*); extern void B_sub_140EA86F0(void*); extern void C_sub_140EA86F0(void*); extern void D_sub_140EA86F0(void*); extern void E_sub_140EA86F0(void*); extern void F_sub_140EA86F0(void*); extern void G_sub_140EA86F0(void*); extern void T_sub_140EA86F0(void*); void sub_140EA86F0() { A_sub_140EA86F0(&g1_sub_140EA86F0); B_sub_140EA86F0(&g2_sub_140EA86F0); C_sub_140EA86F0(&g3_sub_140EA86F0); D_sub_140EA86F0(&g4_sub_140EA86F0); E_sub_140EA86F0(&g5_sub_140EA86F0); F_sub_140EA86F0(&g6_sub_140EA86F0); G_sub_140EA86F0(&g7_sub_140EA86F0); T_sub_140EA86F0(&g8_sub_140EA86F0); }
+
 } // namespace wow

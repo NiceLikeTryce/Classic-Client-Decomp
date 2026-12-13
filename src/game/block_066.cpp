@@ -494,4 +494,235 @@ extern void T_sub_141637E60(u64, u64, u64, u64, u64, u8, u8); void sub_141637E60
 
 extern void T_sub_14109A880(u64, u64, u64, u64, u64, u8, u8); void sub_14109A880(u64 a, u64 b, u64 c, u64 d, u64 e, u8 f, u8 g) { T_sub_14109A880(a, b, c, d, e, f, g); }
 
+void sub_141089610(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_141089870(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_141089AD0(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_141089D30(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_141089F90(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_14108A1F0(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_14108A450(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_14108B180(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_14108B3E0(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_14108B640(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_14108B8A0(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_14108BB00(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_14108BD60(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_14108BFC0(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_14108CE90(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_14108D0F0(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_14108D350(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_14108D5B0(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_14108D810(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_14108DA70(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
+void sub_14108E220(u64* a, u64* b) {
+    if ((long long)a[2] >= 0 && (long long)b[2] >= 0) {
+        u64 t0 = a[0]; a[0] = b[0]; b[0] = t0;
+        u64 t1 = a[1]; a[1] = b[1]; b[1] = t1;
+        u64 mask = 0x7fffffffffffffffULL;
+        u64 c2 = a[2];
+        a[2] = (c2 & ~mask) | (b[2] & mask);
+        b[2] = (b[2] & ~mask) | (c2 & mask);
+    }
+}
+
 } // namespace wow

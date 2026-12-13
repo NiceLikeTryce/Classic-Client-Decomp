@@ -54,4 +54,6 @@ void sub_140E1B280(void* a, void* b) { T_sub_140E1B280(0, a, b); }
 extern void T_sub_140E2ADE0(void*, void*, void*);
 void sub_140E2ADE0(void* a, void* b) { T_sub_140E2ADE0(0, a, b); }
 
+void sub_140E2BEE0(u8* a, u8* b) { for (; a != b; a += 2) a[1] = 0; }
+
 } // namespace wow
