@@ -630,6 +630,7 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_59:
                 d, c = gen_59(row["name"])
                 cands.append((row, b, d, c))
+                continue
         if sz == 110:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -737,8 +738,12 @@ def main() -> int:
         if sz == 52:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
-            if [norm(x) for x in ins] == SIG_52:
+            n_ins = [norm(x) for x in ins]
+            if n_ins == SIG_52:
                 d, c = gen_52(row["name"])
+                cands.append((row, b, d, c))
+            elif n_ins == SIG_52C:
+                d, c = gen_52c(row["name"])
                 cands.append((row, b, d, c))
         if sz == 32:
             b = match_mod.read_rva(pe, rva, sz)
@@ -957,7 +962,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_32.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_33.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -968,7 +973,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_32.cpp"
+            row["unit"] = "src/game/sweep_templates_33.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -977,7 +982,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_32.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_33.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -1419,6 +1424,32 @@ SIG_44_IOS = [
 def gen_44_ios(name: str) -> tuple[str, str]:
     d = f"extern u32 gc44_{name}; extern void fi44_{name}(); extern u8 gd44_{name}; extern i32 fa44_{name}(void*);"
     c = f"i32 {name}() {{ if (++gc44_{name} == 1) {{ fi44_{name}(); }} return fa44_{name}(&gd44_{name}); }}"
+    return d, c
+
+
+SIG_52C = [
+    "sub rsp, 0x38", "mov r9d, 0xfffffffe", "mov byte ptr [rsp + 0x20], 1",
+    "lea r8, [rip]", "xor edx, edx", "lea rcx, [rip]", "call T",
+    "lea rcx, [rip]", "add rsp, 0x38", "jmp T",
+]
+
+
+def gen_52c(name: str) -> tuple[str, str]:
+    d = f"extern u8 ga52c_{name}, gb52c_{name}; extern void f152c_{name}(void*, void*, void*, i32, u8); extern void f252c_{name}(void*);"
+    c = f"void {name}() {{ f152c_{name}(&ga52c_{name}, nullptr, &gb52c_{name}, -2, 1); f252c_{name}(&ga52c_{name}); }}"
+    return d, c
+
+
+SIG_55C = [
+    "sub rsp, 0x28", "xor edx, edx", "lea rcx, [rip]", "call T",
+    "mov rax, qword ptr [rip]", "lea rcx, [rip]", "mov byte ptr [rax], 0",
+    "mov qword ptr [rip], 0", "add rsp, 0x28", "jmp T",
+]
+
+
+def gen_55c(name: str) -> tuple[str, str]:
+    d = f"extern u8* gp55c_{name}; extern u64 gl55c_{name}; extern u8 gd55c_{name}; extern void fi55c_{name}(u8**, u64); extern i32 fa55c_{name}(void*);"
+    c = f"i32 {name}() {{ fi55c_{name}(&gp55c_{name}, 0); *gp55c_{name} = 0; gl55c_{name} = 0; return fa55c_{name}(&gd55c_{name}); }}"
     return d, c
 
 
