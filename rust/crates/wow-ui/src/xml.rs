@@ -63,6 +63,7 @@ pub struct TextureDef {
     pub anchors: Vec<Anchor>,
     pub tex_coords: TexCoords,
     pub color: [f32; 4],
+    pub has_color: bool,
     pub hidden: bool,
 }
 
@@ -332,6 +333,7 @@ fn handle_open(
                 anchors: Vec::new(),
                 tex_coords: TexCoords::full(),
                 color: [1.0, 1.0, 1.0, 1.0],
+                has_color: false,
                 hidden: attr_bool(e, "hidden")
                     || tag == "PushedTexture"
                     || tag == "HighlightTexture"
@@ -397,7 +399,7 @@ fn handle_open(
                 *cur_anchor = Some(a);
             }
         }
-        "AbsDimension" if cur_anchor.is_some() => {
+        "AbsDimension" | "Offset" if cur_anchor.is_some() => {
             if let Some(a) = cur_anchor.as_mut() {
                 if let Some(x) = attr_f32(e, "x") {
                     a.x = x;
@@ -426,6 +428,7 @@ fn handle_open(
             ];
             if let Some(t) = cur_tex.as_mut() {
                 t.color = col;
+                t.has_color = true;
             } else if let Some(fs) = cur_fs.as_mut() {
                 fs.color = col;
             }

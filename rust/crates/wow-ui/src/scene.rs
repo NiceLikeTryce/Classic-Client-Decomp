@@ -171,6 +171,10 @@ impl UiEnvironment {
                     if out.anchors.is_empty() {
                         out.anchors = base.anchors;
                     }
+                    if !out.has_color && base.has_color {
+                        out.color = base.color;
+                        out.has_color = true;
+                    }
                     if out.tex_coords.left == 0.0
                         && out.tex_coords.right == 1.0
                         && out.tex_coords.top == 0.0
@@ -248,6 +252,27 @@ impl UiEnvironment {
         screen_h: f32,
         strings: Option<&crate::strings::StringTable>,
     ) -> ScreenLayout {
+        self.layout_frames_full(&[root_name], screen_w, screen_h, strings)
+    }
+
+    pub fn layout_frames_full(
+        &self,
+        root_names: &[&str],
+        screen_w: f32,
+        screen_h: f32,
+        strings: Option<&crate::strings::StringTable>,
+    ) -> ScreenLayout {
+        self.layout_frames_with_overrides(root_names, screen_w, screen_h, strings, None)
+    }
+
+    pub fn layout_frames_with_overrides(
+        &self,
+        root_names: &[&str],
+        screen_w: f32,
+        screen_h: f32,
+        strings: Option<&crate::strings::StringTable>,
+        anchor_overrides: Option<&HashMap<&str, Vec<Anchor>>>,
+    ) -> ScreenLayout {
         let ui_h = 768.0f32;
         let ui_w = ui_h * (screen_w / screen_h.max(1.0));
         let screen_rect = Rect {
@@ -262,12 +287,22 @@ impl UiEnvironment {
         rects.insert("UIParent".into(), screen_rect);
 
         let mut out = ScreenLayout::default();
-        if let Some(root) = self
-            .root_frames
-            .iter()
-            .find(|f| f.name.as_deref() == Some(root_name))
-        {
-            self.emit_frame(root, "", screen_rect, true, strings, &mut rects, &mut out);
+        for &root_name in root_names {
+            if let Some(root) = self
+                .root_frames
+                .iter()
+                .find(|f| f.name.as_deref() == Some(root_name))
+            {
+                let mut cloned;
+                let root_ref = if let Some(ovr) = anchor_overrides.and_then(|m| m.get(root_name)) {
+                    cloned = root.clone();
+                    cloned.anchors = ovr.clone();
+                    &cloned
+                } else {
+                    root
+                };
+                self.emit_frame(root_ref, "", screen_rect, true, strings, &mut rects, &mut out);
+            }
         }
         out
     }
@@ -374,7 +409,7 @@ impl UiEnvironment {
             if trect.width() <= 0.5 || trect.height() <= 0.5 {
                 continue;
             }
-            if t.file.is_none() && t.color[3] <= 0.01 {
+            if t.file.is_none() && (!t.has_color || t.color[3] <= 0.01) {
                 continue;
             }
             out.quads.push(DrawQuad {

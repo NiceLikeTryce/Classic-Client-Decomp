@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/wow-casc",
     "crates/wow-formats",
+    "crates/wow-net",
     "crates/wow-ui",
     "crates/wow-client",
 ]

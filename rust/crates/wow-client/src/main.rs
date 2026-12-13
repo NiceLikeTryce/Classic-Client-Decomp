@@ -23,6 +23,7 @@ use winit::keyboard::{KeyCode, PhysicalKey};
 use winit::window::{Window, WindowId};
 use world_renderer::WorldRenderer;
 use wow_casc::CascArchive;
+use wow_ui::layout::{Anchor, AnchorPoint};
 use wow_ui::scene::{load_ui_texture, ButtonHitbox, DrawQuad, DrawText, UiEnvironment};
 use wow_ui::strings::StringTable;
 
@@ -96,6 +97,7 @@ struct GpuState {
     world: Option<WorldRenderer>,
     audio: Option<AudioPlayer>,
     screen: ClientScreen,
+    show_hud: bool,
     keys_down: HashSet<KeyCode>,
     rmb_down: bool,
     last_cursor: Option<(f64, f64)>,
@@ -274,6 +276,7 @@ impl GpuState {
             world: None,
             audio,
             screen: ClientScreen::Login,
+            show_hud: true,
             keys_down: HashSet::new(),
             rmb_down: false,
             last_cursor: None,
@@ -281,7 +284,7 @@ impl GpuState {
             start_time: Instant::now(),
             last_frame: Instant::now(),
         };
-        state.rebuild_ui(casc, env, strings, font);
+        state.rebuild_ui(casc, env, None, strings, font);
         state
     }
 
@@ -307,10 +310,17 @@ impl GpuState {
         if let Some(a) = self.audio.as_mut() {
             a.play_login_theme(casc);
         }
-        self.rebuild_ui(casc, env, strings, font);
+        self.rebuild_ui(casc, env, None, strings, font);
     }
 
-    fn enter_world(&mut self, casc: &CascArchive) {
+    fn enter_world(
+        &mut self,
+        casc: &CascArchive,
+        glue_env: &UiEnvironment,
+        frame_env: Option<&UiEnvironment>,
+        strings: &StringTable,
+        font: Option<&FontRasterizer>,
+    ) {
         if self.world.is_none() {
             self.world = WorldRenderer::load_elwynn(
                 &self.device,
@@ -324,6 +334,7 @@ impl GpuState {
         if let Some(a) = self.audio.as_mut() {
             a.play_elwynn_theme(casc);
         }
+        self.rebuild_ui(casc, glue_env, frame_env, strings, font);
     }
 
     fn enter_login(
@@ -337,7 +348,7 @@ impl GpuState {
         if let Some(a) = self.audio.as_mut() {
             a.play_login_theme(casc);
         }
-        self.rebuild_ui(casc, env, strings, font);
+        self.rebuild_ui(casc, env, None, strings, font);
     }
 
     fn hit_test_button(&self, px: f64, py: f64) -> Option<String> {
@@ -356,12 +367,14 @@ impl GpuState {
         None
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn resize(
         &mut self,
         width: u32,
         height: u32,
         casc: &CascArchive,
-        env: &UiEnvironment,
+        glue_env: &UiEnvironment,
+        frame_env: Option<&UiEnvironment>,
         strings: &StringTable,
         font: Option<&FontRasterizer>,
     ) {
@@ -380,24 +393,51 @@ impl GpuState {
         if let Some(world) = self.world.as_mut() {
             world.resize(&self.device, width, height);
         }
-        self.rebuild_ui(casc, env, strings, font);
+        self.rebuild_ui(casc, glue_env, frame_env, strings, font);
     }
 
     fn rebuild_ui(
         &mut self,
         casc: &CascArchive,
-        env: &UiEnvironment,
+        glue_env: &UiEnvironment,
+        frame_env: Option<&UiEnvironment>,
         strings: &StringTable,
         font: Option<&FontRasterizer>,
     ) {
         let w = self.config.width as f32;
         let h = self.config.height as f32;
-        let root_name = match self.screen {
-            ClientScreen::Login => "AccountLogin",
-            ClientScreen::CharSelect => "CharacterSelect",
-            ClientScreen::World => return,
+        let layout = match self.screen {
+            ClientScreen::Login => glue_env.layout_screen_full("AccountLogin", w, h, Some(strings)),
+            ClientScreen::CharSelect => {
+                glue_env.layout_screen_full("CharacterSelect", w, h, Some(strings))
+            }
+            ClientScreen::World => {
+                let Some(fenv) = frame_env else {
+                    self.quads.clear();
+                    self.buttons.clear();
+                    return;
+                };
+                // Authentic Blizzard PlayerFrame_ResetPosition() anchor from PlayerFrame.lua
+                let mut overrides = HashMap::new();
+                overrides.insert(
+                    "PlayerFrame",
+                    vec![Anchor {
+                        point: AnchorPoint::TopLeft,
+                        relative_to: Some("UIParent".into()),
+                        relative_point: AnchorPoint::TopLeft,
+                        x: -19.0,
+                        y: -4.0,
+                    }],
+                );
+                fenv.layout_frames_with_overrides(
+                    &["MainMenuBar", "PlayerFrame", "MinimapCluster"],
+                    w,
+                    h,
+                    Some(strings),
+                    Some(&overrides),
+                )
+            }
         };
-        let layout = env.layout_screen_full(root_name, w, h, Some(strings));
         let ui_h = 768.0f32;
         let ui_w = ui_h * (w / h.max(1.0));
         let px_scale = h / ui_h;
@@ -596,26 +636,29 @@ impl GpuState {
                 label: Some("main-encoder"),
             });
 
-        if self.screen == ClientScreen::World {
+        let has_bg = if self.screen == ClientScreen::World {
             if let Some(world) = self.world.as_ref() {
                 world.render(&mut encoder, &view);
+                true
+            } else {
+                false
             }
-            self.queue.submit(std::iter::once(encoder.finish()));
-            frame.present();
-            return;
-        }
-
-        let active_m2 = match self.screen {
-            ClientScreen::Login => self.m2_login.as_ref(),
-            ClientScreen::CharSelect => self.m2_charselect.as_ref(),
-            ClientScreen::World => None,
+        } else {
+            let active_m2 = match self.screen {
+                ClientScreen::Login => self.m2_login.as_ref(),
+                ClientScreen::CharSelect => self.m2_charselect.as_ref(),
+                ClientScreen::World => None,
+            };
+            if let Some(m2) = active_m2 {
+                m2.render(&mut encoder, &view);
+                true
+            } else {
+                false
+            }
         };
-        let has_bg = active_m2.is_some();
-        if let Some(m2) = active_m2 {
-            m2.render(&mut encoder, &view);
-        }
 
-        {
+        let draw_ui = self.screen != ClientScreen::World || self.show_hud;
+        if draw_ui {
             let load_op = if has_bg {
                 wgpu::LoadOp::Load
             } else {
@@ -711,9 +754,21 @@ fn upload_rgba_texture(
 struct ClientApp {
     casc: CascArchive,
     ui_env: UiEnvironment,
+    frame_env: Option<UiEnvironment>,
     strings: StringTable,
     font: Option<FontRasterizer>,
     gpu: Option<GpuState>,
+}
+
+impl ClientApp {
+    fn ensure_frame_env(&mut self) -> Option<&UiEnvironment> {
+        if self.frame_env.is_none() {
+            self.frame_env =
+                UiEnvironment::load_toc(&self.casc, "Interface\\FrameXML\\FrameXML_Vanilla.toc")
+                    .ok();
+        }
+        self.frame_env.as_ref()
+    }
 }
 
 impl ApplicationHandler for ClientApp {
@@ -750,7 +805,22 @@ impl ApplicationHandler for ClientApp {
                                         self.font.as_ref(),
                                     );
                                 } else if code == KeyCode::F2 {
-                                    gpu.enter_world(&self.casc);
+                                    let _ = gpu;
+                                    self.ensure_frame_env();
+                                    if let Some(gpu) = self.gpu.as_mut() {
+                                        gpu.enter_world(
+                                            &self.casc,
+                                            &self.ui_env,
+                                            self.frame_env.as_ref(),
+                                            &self.strings,
+                                            self.font.as_ref(),
+                                        );
+                                    }
+                                } else if code == KeyCode::KeyZ
+                                    && (gpu.keys_down.contains(&KeyCode::AltLeft)
+                                        || gpu.keys_down.contains(&KeyCode::AltRight))
+                                {
+                                    gpu.show_hud = !gpu.show_hud;
                                 } else if code == KeyCode::F3 {
                                     if let Some(w) = gpu.world.as_mut() {
                                         w.camera.free_fly = !w.camera.free_fly;
@@ -788,7 +858,17 @@ impl ApplicationHandler for ClientApp {
                                 if lower.contains("exit") || lower.contains("quit") {
                                     event_loop.exit();
                                 } else if lower.contains("enterworld") {
-                                    gpu.enter_world(&self.casc);
+                                    let _ = gpu;
+                                    self.ensure_frame_env();
+                                    if let Some(gpu) = self.gpu.as_mut() {
+                                        gpu.enter_world(
+                                            &self.casc,
+                                            &self.ui_env,
+                                            self.frame_env.as_ref(),
+                                            &self.strings,
+                                            self.font.as_ref(),
+                                        );
+                                    }
                                 } else if lower.contains("back") {
                                     gpu.enter_login(
                                         &self.casc,
@@ -844,6 +924,7 @@ impl ApplicationHandler for ClientApp {
                         new_size.height,
                         &self.casc,
                         &self.ui_env,
+                        self.frame_env.as_ref(),
                         &self.strings,
                         self.font.as_ref(),
                     );
@@ -894,6 +975,7 @@ fn main() {
     let mut app = ClientApp {
         casc,
         ui_env,
+        frame_env: None,
         strings,
         font,
         gpu: None,

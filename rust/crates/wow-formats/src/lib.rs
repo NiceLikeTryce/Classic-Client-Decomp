@@ -3,6 +3,7 @@
 pub mod adt;
 pub mod blp;
 pub mod m2;
+pub mod wdc3;
 pub mod wmo;
 
 #[cfg(test)]
@@ -113,6 +114,33 @@ mod tests {
         );
         assert!(!grp.positions.is_empty());
         assert!(!grp.indices.is_empty());
+    }
+
+    #[test]
+    fn test_decode_real_wdc3_db2_tables() {
+        let game_dir = Path::new(r"G:\G Cortana\Projects\WoW-1.14.2-Rust\game-client-v1142");
+        if !game_dir.exists() {
+            return;
+        }
+        let casc = CascArchive::open(game_dir).expect("open CASC");
+        for path in [
+            "DBFilesClient\\Map.db2",
+            "DBFilesClient\\AreaTable.db2",
+            "DBFilesClient\\SpellName.db2",
+        ] {
+            if let Ok(raw) = casc.read_by_path(path) {
+                let tbl = crate::wdc3::parse_wdc3(&raw).expect("parse WDC3");
+                let strs = tbl.all_strings();
+                println!(
+                    "{path}: {} records, {} fields, {} strings (sample={:?})",
+                    tbl.header.record_count,
+                    tbl.header.field_count,
+                    strs.len(),
+                    &strs[..strs.len().min(6)]
+                );
+                assert!(tbl.header.record_count > 0);
+            }
+        }
     }
 
     #[test]
