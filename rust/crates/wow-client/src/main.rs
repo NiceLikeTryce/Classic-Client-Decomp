@@ -2222,6 +2222,9 @@ impl GpuState {
                 [0.35, 1.0, 0.45, 1.0],
             );
             if dinged_level.is_none() {
+                if let Some(a) = self.audio.as_ref() {
+                    a.play_level_up(casc);
+                }
                 self.show_banner("Quest Complete!", font);
             }
         }

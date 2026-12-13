@@ -2634,6 +2634,29 @@ impl WorldRenderer {
 
     pub fn perform_action(&mut self, slot: u8) -> Vec<CombatHit> {
         let mut hits = Vec::new();
+        if slot == 1 || slot == 2 {
+            let needs_target = match self.selected_target.and_then(|ti| self.creatures.get(ti)) {
+                Some(c) => !c.alive || c.is_friendly,
+                None => true,
+            };
+            if needs_target {
+                if let Some(p) = self.player.as_ref() {
+                    let max_range = if slot == 1 { 8.0 } else { 35.0 };
+                    let best = self
+                        .creatures
+                        .iter()
+                        .enumerate()
+                        .filter(|(_, c)| c.alive && !c.is_friendly)
+                        .map(|(i, c)| (i, (c.pos - p.pos).length()))
+                        .filter(|&(_, d)| d <= max_range)
+                        .min_by(|a, b| a.1.total_cmp(&b.1))
+                        .map(|(i, _)| i);
+                    if best.is_some() {
+                        self.selected_target = best;
+                    }
+                }
+            }
+        }
         let melee_crit = Self::roll_crit_at(self.elapsed_sec, self.selected_target.unwrap_or(0));
         let spell_crit = Self::roll_crit_at(self.elapsed_sec, slot as usize + 13);
         let Some(p) = self.player.as_mut() else {
