@@ -42,4 +42,12 @@ extern u8 A_sub_140C1A110(u8*); u8 sub_140C1A110(u8* p) { if (*reinterpret_cast<
 struct E_sub_140C2D7F0 { u8 p[1200]; };
 long long sub_140C2D7F0(E_sub_140C2D7F0* c, E_sub_140C2D7F0* d) { return d - c; }
 
+struct E_sub_140C30110 { u8 p[0x4b0]; };
+void F1_sub_140C30110(E_sub_140C30110*, E_sub_140C30110*, long long);
+E_sub_140C30110* sub_140C30110(E_sub_140C30110* c, E_sub_140C30110* d, E_sub_140C30110* r8) {
+    long long sz = (d - c) * sizeof(E_sub_140C30110);
+    F1_sub_140C30110(r8, c, sz);
+    return (E_sub_140C30110*)((u8*)r8 + sz);
+}
+
 } // namespace wow

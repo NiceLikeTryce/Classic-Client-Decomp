@@ -683,4 +683,12 @@ long long sub_140A51C70(E_sub_140A51C70* c, E_sub_140A51C70* d) { return d - c; 
 struct E_sub_140A7E740 { u8 p[166]; };
 long long sub_140A7E740(E_sub_140A7E740* c, E_sub_140A7E740* d) { return d - c; }
 
+struct E_sub_140A52780 { u8 p[0x84]; };
+void F1_sub_140A52780(E_sub_140A52780*, E_sub_140A52780*, long long);
+E_sub_140A52780* sub_140A52780(E_sub_140A52780* c, E_sub_140A52780* d, E_sub_140A52780* r8) {
+    long long sz = (d - c) * sizeof(E_sub_140A52780);
+    F1_sub_140A52780(r8, c, sz);
+    return (E_sub_140A52780*)((u8*)r8 + sz);
+}
+
 } // namespace wow

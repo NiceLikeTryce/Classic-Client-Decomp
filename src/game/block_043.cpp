@@ -171,4 +171,20 @@ extern u8 g_sub_140ADCA80; u8* sub_140ADCA80(u8* p, u32 a, u32 b, u32 c, u32 d, 
 
 u8* sub_140AE9620(u8* p, u32 a, u32 b, u8 c) { *reinterpret_cast<u32*>(p) = a; *reinterpret_cast<u32*>(p + 4) = b; p[8] = c; return p; }
 
+struct E_sub_140AC3930 { u8 p[0x38]; };
+void F1_sub_140AC3930(E_sub_140AC3930*, E_sub_140AC3930*, long long);
+E_sub_140AC3930* sub_140AC3930(E_sub_140AC3930* c, E_sub_140AC3930* d, E_sub_140AC3930* r8) {
+    long long sz = (d - c) * sizeof(E_sub_140AC3930);
+    F1_sub_140AC3930(r8, c, sz);
+    return (E_sub_140AC3930*)((u8*)r8 + sz);
+}
+
+struct E_sub_140AC3FE0 { u8 p[0x518]; };
+void F1_sub_140AC3FE0(E_sub_140AC3FE0*, E_sub_140AC3FE0*, long long);
+E_sub_140AC3FE0* sub_140AC3FE0(E_sub_140AC3FE0* c, E_sub_140AC3FE0* d, E_sub_140AC3FE0* r8) {
+    long long sz = (d - c) * sizeof(E_sub_140AC3FE0);
+    F1_sub_140AC3FE0(r8, c, sz);
+    return (E_sub_140AC3FE0*)((u8*)r8 + sz);
+}
+
 } // namespace wow
