@@ -69,4 +69,8 @@ extern u32 a_sub_14180A080, b_sub_14180A080, c_sub_14180A080; extern u8* g_sub_1
 
 extern u32 a_sub_14181F170, b_sub_14181F170, c_sub_14181F170; extern u8* g_sub_14181F170; void sub_14181F170(u32 i) { if (i < a_sub_14181F170) { i32 v = *reinterpret_cast<i32*>(g_sub_14181F170 + ((long long)(i32)i << 5)); b_sub_14181F170 = v; if (v <= 0) c_sub_14181F170 = 0; } }
 
+struct E_sub_14181D7A0 { u64 a[4]; };
+void F1_sub_14181D7A0(E_sub_14181D7A0*, E_sub_14181D7A0*, long long, u64);
+void sub_14181D7A0(E_sub_14181D7A0* c, E_sub_14181D7A0* d, u64 r8) { F1_sub_14181D7A0(c, d, d - c, r8); }
+
 } // namespace wow

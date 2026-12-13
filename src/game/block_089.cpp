@@ -77,4 +77,7 @@ void sub_14166B8D0(u8* c, u64 d) {
     (*(void(**)(u8*, u64, u8*))(*(u8**)c + 8))(c, d, r8 + 0x38);
 }
 
+struct E_sub_14167AA90 { u8 p[432]; };
+long long sub_14167AA90(E_sub_14167AA90* c, E_sub_14167AA90* d) { return d - c; }
+
 } // namespace wow

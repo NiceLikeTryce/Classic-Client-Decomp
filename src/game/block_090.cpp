@@ -97,4 +97,7 @@ u8 sub_1416A6B20() {
     return p[0x38];
 }
 
+struct E_sub_1416A12D0 { u8 p[0x518]; };
+E_sub_1416A12D0* sub_1416A12D0(u8* c) { return *(E_sub_1416A12D0**)c + *(u64*)(c + 8); }
+
 } // namespace wow
