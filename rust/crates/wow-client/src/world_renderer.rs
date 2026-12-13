@@ -3408,17 +3408,19 @@ impl WorldRenderer {
                 pass.draw_indexed(0..m.index_count, 0, 0..1);
             }
         }
-        if let Some(p) = &self.player {
-            pass.set_bind_group(1, &p.bind_group, &[]);
-            pass.set_vertex_buffer(0, p.vb.slice(..));
-            pass.set_index_buffer(p.ib.slice(..), wgpu::IndexFormat::Uint32);
-            pass.draw_indexed(0..p.index_count, 0, 0..1);
-            if p.mounted {
-                if let Some(m) = &self.mount {
-                    pass.set_bind_group(1, &m.bind_group, &[]);
-                    pass.set_vertex_buffer(0, m.vb.slice(..));
-                    pass.set_index_buffer(m.ib.slice(..), wgpu::IndexFormat::Uint32);
-                    pass.draw_indexed(0..m.index_count, 0, 0..1);
+        if self.camera.free_fly || self.camera.orbit_dist >= 0.8 {
+            if let Some(p) = &self.player {
+                pass.set_bind_group(1, &p.bind_group, &[]);
+                pass.set_vertex_buffer(0, p.vb.slice(..));
+                pass.set_index_buffer(p.ib.slice(..), wgpu::IndexFormat::Uint32);
+                pass.draw_indexed(0..p.index_count, 0, 0..1);
+                if p.mounted {
+                    if let Some(m) = &self.mount {
+                        pass.set_bind_group(1, &m.bind_group, &[]);
+                        pass.set_vertex_buffer(0, m.vb.slice(..));
+                        pass.set_index_buffer(m.ib.slice(..), wgpu::IndexFormat::Uint32);
+                        pass.draw_indexed(0..m.index_count, 0, 0..1);
+                    }
                 }
             }
         }

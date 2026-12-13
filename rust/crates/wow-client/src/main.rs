@@ -3286,6 +3286,11 @@ impl ApplicationHandler for ClientApp {
                                             );
                                             hud_dirty = true;
                                         }
+                                    } else if code == KeyCode::Home {
+                                        if let Some(w) = gpu.world.as_mut() {
+                                            w.camera.orbit_dist = 9.0;
+                                            w.camera.pitch = -0.22;
+                                        }
                                     } else if code == KeyCode::KeyV {
                                         gpu.show_nameplates = !gpu.show_nameplates;
                                         gpu.push_chat(
@@ -3825,7 +3830,7 @@ impl ApplicationHandler for ClientApp {
                             winit::event::MouseScrollDelta::LineDelta(_, y) => y,
                             winit::event::MouseScrollDelta::PixelDelta(p) => (p.y / 40.0) as f32,
                         };
-                        w.camera.orbit_dist = (w.camera.orbit_dist - dy * 1.2).clamp(3.0, 28.0);
+                        w.camera.orbit_dist = (w.camera.orbit_dist - dy * 1.2).clamp(0.0, 28.0);
                     }
                 }
             }
