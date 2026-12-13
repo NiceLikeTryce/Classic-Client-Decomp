@@ -73,7 +73,6 @@ u32 sub_140346E40(u8* p, u8* d) { return (*reinterpret_cast<u32*>(d) == 0x200 &&
 
 void sub_14034C7B0(u8* p) { u32 a = *reinterpret_cast<u32*>(p + 0x30); if (a) *reinterpret_cast<u32*>(p + 0x30) = a - 1; }
 
-extern u8 vt_sub_140351450, g_sub_140351450; extern void A_sub_140351450(void*); extern void B_sub_140351450(void*); u64 sub_140351450(u8* p) { if (p && *reinterpret_cast<void**>(p) == &vt_sub_140351450) { if (*reinterpret_cast<void**>(p + 0xc0)) { A_sub_140351450(p); return (*reinterpret_cast<u64(**)(void*)>(p + 0xc0))(p); } } B_sub_140351450(&g_sub_140351450); return 0; }
 
 extern void A_sub_140356590(u64, u8*); extern void B_sub_140356590(u64, u8*); void sub_140356590(u64 a, u8* d) { if (*reinterpret_cast<u32*>(*reinterpret_cast<u8**>(d + 0xb8) + 0xc68)) A_sub_140356590(a, d); else B_sub_140356590(a, d); }
 
@@ -85,18 +84,22 @@ extern u8 g_sub_1403647C0; void sub_1403647C0(void(*fn)(u32, void*, void*), void
 
 extern "C" long _InterlockedExchangeAdd(long volatile*, long);
 #pragma intrinsic(_InterlockedExchangeAdd)
-extern void A_sub_14036D880(void*, u32); void* sub_14036D880(u8* p, u8 d) { u8* c = *reinterpret_cast<u8**>(p + 0x10); if (c && _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(c + 0xc), -1) == 1) (*reinterpret_cast<void(***)(void*)>(c))[3](c); if (d & 1) A_sub_14036D880(p, 0x20); return p; }
 
 void sub_1403710A0(u8* p) { (*reinterpret_cast<void(***)(void*, u32)>(p + 0x10))[0](p + 0x10, 0); }
 
 extern void A_sub_1403791D0(void*, u32); extern void T_sub_1403791D0(void*, u32); void sub_1403791D0(u8* p) { A_sub_1403791D0(*reinterpret_cast<void**>(p + 0x18), 0); T_sub_1403791D0(*reinterpret_cast<void**>(p + 0x18), 0); }
 
-extern void A_sub_14037F110(void*, u32); void* sub_14037F110(u8* p, u8 d) { u8* c = *reinterpret_cast<u8**>(p + 0x18); if (c && _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(c + 0xc), -1) == 1) (*reinterpret_cast<void(***)(void*)>(c))[3](c); if (d & 1) A_sub_14037F110(p, 0x20); return p; }
 
 extern u32 (*T_sub_140347B80)(u32); u32 sub_140347B80(u8* p) { return T_sub_140347B80(*reinterpret_cast<u32*>(p + 0x294) ? 0x80000002u : 0x80000000u); }
 
 extern u8 g_sub_140365570; extern u64 A_sub_140365570(u8*); extern u64 T_sub_140365570(u8*); u64 sub_140365570(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 8); if (!q) return A_sub_140365570(&g_sub_140365570); return T_sub_140365570(q); }
 
 extern u8 g_sub_140365610; extern u64 A_sub_140365610(u8*); extern u64 T_sub_140365610(u8*); u64 sub_140365610(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 8); if (!q) return A_sub_140365610(&g_sub_140365610); return T_sub_140365610(q); }
+
+extern u8 g_sub_140351450; extern void A_sub_140351450(u8*); extern u8 a_sub_140351450; extern void B_sub_140351450(u8*); u64 sub_140351450(u8* p) { if (p && *reinterpret_cast<void**>(p) == &g_sub_140351450 && *reinterpret_cast<u64*>(p + 0xc0)) { A_sub_140351450(p); return (*reinterpret_cast<u64 (**)(u8*)>(p + 0xc0))(p); } B_sub_140351450(&a_sub_140351450); return 0; }
+
+extern "C" long _InterlockedDecrement(long volatile*); extern void A_sub_14036D880(u8*, u32); u8* sub_14036D880(u8* p, u32 d) { u8* q = *reinterpret_cast<u8**>(p + 0x10); if (q && _InterlockedDecrement(reinterpret_cast<long volatile*>(q + 0xc)) == 0) { auto vt = *reinterpret_cast<void (*const**)(u8*)>(q); vt[3](q); } if (d & 1) A_sub_14036D880(p, 0x20); return p; }
+
+extern "C" long _InterlockedDecrement(long volatile*); extern void A_sub_14037F110(u8*, u32); u8* sub_14037F110(u8* p, u32 d) { u8* q = *reinterpret_cast<u8**>(p + 0x18); if (q && _InterlockedDecrement(reinterpret_cast<long volatile*>(q + 0xc)) == 0) { auto vt = *reinterpret_cast<void (*const**)(u8*)>(q); vt[3](q); } if (d & 1) A_sub_14037F110(p, 0x20); return p; }
 
 } // namespace wow

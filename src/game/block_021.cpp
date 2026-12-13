@@ -58,4 +58,6 @@ extern void A_sub_14056C1F0(u64, u64, u64, u32, u8); void sub_14056C1F0(long lon
 
 extern "C" unsigned int _mm_getcsr(); u16 sub_14056C680() { return (u16)(_mm_getcsr() & 0xffc0); }
 
+extern i32* A_sub_14054BFA4(); extern void B_sub_14054BFA4(); u32 sub_14054BFA4(u32 c) { u32 d = c & 3; if (d == 0) return 0x80000000u; if (d == 1) return 0x40000000u; if (d == 2) return ((c & 0x70000) && (c & 8)) ? 0xc0000000u : 0x40000000u; *A_sub_14054BFA4() = 0x16; B_sub_14054BFA4(); return 0xffffffffu; }
+
 } // namespace wow

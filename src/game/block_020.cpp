@@ -31,4 +31,6 @@ u8 sub_140538B40(u8* p) { return (*reinterpret_cast<u32*>(*reinterpret_cast<u8**
 
 extern void A_sub_14053D2C0(u32, u32, u32, u32, u64, u32); void sub_14053D2C0(u32, u32 b, u32 c, u64 d, u32 e) { A_sub_14053D2C0(b, 9, c, (u32)-1, d, e); }
 
+struct S_sub_1405386E0 { u8* p; u16** q; u8 pad[8]; u8 f; }; extern void A_sub_1405386E0(S_sub_1405386E0*, u32); u32 sub_1405386E0(i32 c) { S_sub_1405386E0 s; A_sub_1405386E0(&s, 0); u32 r = ((u32)(c + 1) <= 0x100) ? ((*s.q)[c] & 0x8000) : 0; if (s.f) *reinterpret_cast<u32*>(s.p + 0x3a8) &= ~2u; return r; }
+
 } // namespace wow
