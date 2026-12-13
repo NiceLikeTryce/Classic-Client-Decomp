@@ -98,8 +98,9 @@ struct GpuState {
     buttons: Vec<ButtonHitbox>,
     minimap_quad: Option<GpuQuad>,
     minimap_zone_quad: Option<GpuQuad>,
-    minimap_tile_cache: HashMap<(i32, i32), Option<BlpImage>>,
-    last_minimap_key: (i32, i32),
+    minimap_tile_cache: HashMap<(String, i32, i32), Option<BlpImage>>,
+    minimap_zoom_yards: f32,
+    last_minimap_key: (String, i32, i32, i32),
     zone_banner: Option<(GpuQuad, Instant)>,
     last_area_id: Option<u32>,
     m2_login: Option<M2SceneRenderer>,
@@ -285,7 +286,8 @@ impl GpuState {
             minimap_quad: None,
             minimap_zone_quad: None,
             minimap_tile_cache: HashMap::new(),
-            last_minimap_key: (i32::MIN, i32::MIN),
+            minimap_zoom_yards: 240.0,
+            last_minimap_key: (String::new(), i32::MIN, i32::MIN, 0),
             zone_banner: None,
             last_area_id: None,
             m2_login,
@@ -349,7 +351,7 @@ impl GpuState {
             );
         }
         self.screen = ClientScreen::World;
-        self.last_minimap_key = (i32::MIN, i32::MIN);
+        self.last_minimap_key = (String::new(), i32::MIN, i32::MIN, 0);
         if let Some(a) = self.audio.as_mut() {
             a.play_elwynn_theme(casc);
         }
@@ -415,7 +417,7 @@ impl GpuState {
         }
         self.rebuild_ui(casc, glue_env, frame_env, strings, font);
         if self.screen == ClientScreen::World {
-            self.last_minimap_key = (i32::MIN, i32::MIN);
+            self.last_minimap_key = (String::new(), i32::MIN, i32::MIN, 0);
             self.update_minimap(casc);
         }
     }
@@ -537,14 +539,20 @@ impl GpuState {
                 .enumerate()
                 {
                     let sl = bar_left + 8.0 + (i as f32) * 42.0;
+                    let slot_rect = Rect {
+                        left: sl,
+                        bottom: 4.0,
+                        right: sl + 36.0,
+                        top: 40.0,
+                    };
+                    let slot_name = format!("ActionButton{}", i + 1);
+                    lay.buttons.push(ButtonHitbox {
+                        frame_name: slot_name.clone(),
+                        rect: slot_rect,
+                    });
                     lay.quads.push(DrawQuad {
-                        frame_name: format!("ActionButton{}", i + 1),
-                        rect: Rect {
-                            left: sl,
-                            bottom: 4.0,
-                            right: sl + 36.0,
-                            top: 40.0,
-                        },
+                        frame_name: slot_name,
+                        rect: slot_rect,
                         texture_path: Some(icon_path.into()),
                         tex_coords: TexCoords::full(),
                         color: [1.0, 1.0, 1.0, 1.0],
@@ -971,26 +979,32 @@ impl GpuState {
                 .map(|p| p.pos)
                 .unwrap_or(world.camera.pos)
         };
-        let key = ((focus.x / 3.0).round() as i32, (focus.y / 3.0).round() as i32);
+        let map_name = world.map_name.clone();
+        let zoom_yards = self.minimap_zoom_yards;
+        let key = (
+            map_name.clone(),
+            (focus.x / 3.0).round() as i32,
+            (focus.y / 3.0).round() as i32,
+            zoom_yards.round() as i32,
+        );
         if key == self.last_minimap_key {
             return;
         }
         self.last_minimap_key = key;
 
         // Render a smooth 140x140 circular Blizzard minimap centered on player (x, y)
-        // sampling authentic World\Minimaps\Azeroth\map{tx}_{ty}.blp tiles across borders.
+        // sampling authentic World\Minimaps\{map}\map{tx}_{ty}.blp tiles across borders.
         const SZ: usize = 140;
         const HALF: f32 = SZ as f32 * 0.5;
-        const VIEW_YARDS: f32 = 240.0;
-        let yards_per_px = VIEW_YARDS / SZ as f32;
+        let yards_per_px = zoom_yards / SZ as f32;
 
         // Pre-warm surrounding tiles in cache
         let (ctx, cty) = world_pos_to_tile(focus.x, focus.y);
         for dy in -1..=1 {
             for dx in -1..=1 {
-                let tc = (ctx + dx, cty + dy);
-                self.minimap_tile_cache.entry(tc).or_insert_with(|| {
-                    let p = format!("World\\Minimaps\\Azeroth\\map{}_{}.blp", tc.0, tc.1);
+                let tc = (map_name.clone(), ctx + dx, cty + dy);
+                self.minimap_tile_cache.entry(tc.clone()).or_insert_with(|| {
+                    let p = format!("World\\Minimaps\\{}\\map{}_{}.blp", tc.0, tc.1, tc.2);
                     casc.read_by_path(&p).ok().and_then(|b| decode_blp2(&b).ok())
                 });
             }
@@ -1018,10 +1032,10 @@ impl GpuState {
                 // Screen +X = East = WoW -Y; Screen -Y (up) = North = WoW +X
                 let wx = focus.x - dy * yards_per_px;
                 let wy = focus.y - dx * yards_per_px;
-                let tc = world_pos_to_tile(wx, wy);
-                if let Some(Some(img)) = self.minimap_tile_cache.get(&tc) {
-                    let u = ((MAP_HALF - wy) / TILE_SIZE - tc.0 as f32).clamp(0.0, 0.999);
-                    let v = ((MAP_HALF - wx) / TILE_SIZE - tc.1 as f32).clamp(0.0, 0.999);
+                let (tx, ty) = world_pos_to_tile(wx, wy);
+                if let Some(Some(img)) = self.minimap_tile_cache.get(&(map_name.clone(), tx, ty)) {
+                    let u = ((MAP_HALF - wy) / TILE_SIZE - tx as f32).clamp(0.0, 0.999);
+                    let v = ((MAP_HALF - wx) / TILE_SIZE - ty as f32).clamp(0.0, 0.999);
                     let ix = (u * img.width as f32) as usize;
                     let iy = (v * img.height as f32) as usize;
                     let si = (iy.min(img.height as usize - 1) * img.width as usize
@@ -1224,7 +1238,21 @@ impl ApplicationHandler for ClientApp {
                                     );
                                 } else if gpu.screen == ClientScreen::World {
                                     let mut hud_dirty = false;
-                                    if code == KeyCode::Tab {
+                                    let teleport_dest = match code {
+                                        KeyCode::F5 => Some(("Azeroth", -9460.0f32, 65.0f32)),
+                                        KeyCode::F6 => Some(("Azeroth", -8913.0f32, 554.0f32)),
+                                        KeyCode::F7 => Some(("Azeroth", -5032.0f32, -819.0f32)),
+                                        KeyCode::F8 => Some(("Kalimdor", 1360.0f32, -4373.0f32)),
+                                        _ => None,
+                                    };
+                                    if let Some((map, tx, ty)) = teleport_dest {
+                                        if let Some(w) = gpu.world.as_mut() {
+                                            w.teleport_to(&gpu.device, &gpu.queue, &self.casc, map, tx, ty);
+                                            gpu.last_area_id = None;
+                                            gpu.update_minimap(&self.casc);
+                                            hud_dirty = true;
+                                        }
+                                    } else if code == KeyCode::Tab {
                                         if let Some(w) = gpu.world.as_mut() {
                                             if w.cycle_target() {
                                                 if let Some(a) = gpu.audio.as_ref() {
@@ -1298,23 +1326,67 @@ impl ApplicationHandler for ClientApp {
                         if let Some(gpu) = self.gpu.as_mut() {
                         let (px, py) = gpu.cursor_pos;
                         if gpu.screen == ClientScreen::World {
-                            let w = gpu.config.width;
-                            let h = gpu.config.height;
-                            let picked = gpu
-                                .world
-                                .as_mut()
-                                .is_some_and(|wr| wr.pick_target_at_screen(px as f32, py as f32, w, h));
-                            if picked {
-                                if let Some(a) = gpu.audio.as_ref() {
-                                    a.play_select_target(&self.casc);
+                            let mut handled_hud = false;
+                            if gpu.show_hud {
+                                if let Some(btn_name) = gpu.hit_test_button(px, py) {
+                                    let lower = btn_name.to_ascii_lowercase();
+                                    if lower.contains("minimapzoomin") {
+                                        gpu.minimap_zoom_yards =
+                                            (gpu.minimap_zoom_yards - 50.0).clamp(120.0, 420.0);
+                                        gpu.update_minimap(&self.casc);
+                                        if let Some(a) = gpu.audio.as_ref() {
+                                            a.play_button_click(&self.casc);
+                                        }
+                                        handled_hud = true;
+                                    } else if lower.contains("minimapzoomout") {
+                                        gpu.minimap_zoom_yards =
+                                            (gpu.minimap_zoom_yards + 50.0).clamp(120.0, 420.0);
+                                        gpu.update_minimap(&self.casc);
+                                        if let Some(a) = gpu.audio.as_ref() {
+                                            a.play_button_click(&self.casc);
+                                        }
+                                        handled_hud = true;
+                                    } else if let Some(slot_str) = lower.strip_prefix("actionbutton") {
+                                        if let Ok(slot) = slot_str.parse::<u8>() {
+                                            let hit = gpu
+                                                .world
+                                                .as_mut()
+                                                .is_some_and(|wr| wr.perform_action(slot));
+                                            if let Some(a) = gpu.audio.as_ref() {
+                                                a.play_button_click(&self.casc);
+                                            }
+                                            if hit {
+                                                gpu.rebuild_ui(
+                                                    &self.casc,
+                                                    &self.ui_env,
+                                                    self.frame_env.as_ref(),
+                                                    &self.strings,
+                                                    self.font.as_ref(),
+                                                );
+                                            }
+                                            handled_hud = true;
+                                        }
+                                    }
                                 }
-                                gpu.rebuild_ui(
-                                    &self.casc,
-                                    &self.ui_env,
-                                    self.frame_env.as_ref(),
-                                    &self.strings,
-                                    self.font.as_ref(),
-                                );
+                            }
+                            if !handled_hud {
+                                let w = gpu.config.width;
+                                let h = gpu.config.height;
+                                let picked = gpu.world.as_mut().is_some_and(|wr| {
+                                    wr.pick_target_at_screen(px as f32, py as f32, w, h)
+                                });
+                                if picked {
+                                    if let Some(a) = gpu.audio.as_ref() {
+                                        a.play_select_target(&self.casc);
+                                    }
+                                    gpu.rebuild_ui(
+                                        &self.casc,
+                                        &self.ui_env,
+                                        self.frame_env.as_ref(),
+                                        &self.strings,
+                                        self.font.as_ref(),
+                                    );
+                                }
                             }
                         } else if let Some(btn_name) = gpu.hit_test_button(px, py) {
                             if let Some(a) = gpu.audio.as_ref() {

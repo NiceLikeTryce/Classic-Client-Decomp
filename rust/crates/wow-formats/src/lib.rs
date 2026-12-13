@@ -128,6 +128,16 @@ mod tests {
         );
         assert!(!grp.positions.is_empty());
         assert!(!grp.indices.is_empty());
+
+        // Verify iconic Classic continent tiles exist in CASC (Stormwind, Ironforge, Orgrimmar)
+        for p in [
+            "World\\Maps\\Azeroth\\Azeroth_30_48.adt",
+            "World\\Maps\\Azeroth\\Azeroth_33_41.adt",
+            "World\\Maps\\Kalimdor\\Kalimdor_40_29.adt",
+            "World\\Minimaps\\Kalimdor\\map40_29.blp",
+        ] {
+            assert!(casc.has_path(p), "expected real classic map file {p}");
+        }
     }
 
     #[test]

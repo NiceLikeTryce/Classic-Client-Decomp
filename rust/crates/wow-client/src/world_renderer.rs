@@ -600,7 +600,13 @@ impl WorldCreature {
     }
 }
 
-type CachedM2 = (M2Model, Vec<u32>, Vec<(u32, u32, u32)>);
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+enum DoodadTexKey {
+    Fdid(u32),
+    Path(String),
+}
+
+type CachedM2 = (M2Model, Vec<u32>, Vec<(u32, u32, DoodadTexKey)>);
 
 #[derive(Clone, Copy)]
 struct WmoCollisionTri {
@@ -672,6 +678,7 @@ pub struct WorldRenderer {
     pub selected_target: Option<usize>,
     last_view_proj: Mat4,
     elapsed_sec: f32,
+    pub map_name: String,
     center_tile: (i32, i32),
     pub player: Option<PlayerCharacter>,
     pub camera: WorldCamera,
@@ -894,6 +901,7 @@ impl WorldRenderer {
             selected_target: None,
             last_view_proj: Mat4::IDENTITY,
             elapsed_sec: 0.0,
+            map_name: "Azeroth".to_string(),
             center_tile: (i32::MIN, i32::MIN),
             player: None,
             camera,
@@ -975,9 +983,10 @@ impl WorldRenderer {
             return;
         }
         let (tx, ty) = coord;
-        let root_p = format!("World\\Maps\\Azeroth\\Azeroth_{tx}_{ty}.adt");
-        let tex0_p = format!("World\\Maps\\Azeroth\\Azeroth_{tx}_{ty}_tex0.adt");
-        let obj0_p = format!("World\\Maps\\Azeroth\\Azeroth_{tx}_{ty}_obj0.adt");
+        let map = &self.map_name;
+        let root_p = format!("World\\Maps\\{map}\\{map}_{tx}_{ty}.adt");
+        let tex0_p = format!("World\\Maps\\{map}\\{map}_{tx}_{ty}_tex0.adt");
+        let obj0_p = format!("World\\Maps\\{map}\\{map}_{tx}_{ty}_obj0.adt");
         let Ok(root_raw) = casc.read_by_path(&root_p) else {
             return;
         };
@@ -1213,7 +1222,8 @@ impl WorldRenderer {
             }
         }
 
-        let mut doodad_buckets: HashMap<u32, (Vec<WorldVertex>, Vec<u32>)> = HashMap::new();
+        let mut doodad_buckets: HashMap<DoodadTexKey, (Vec<WorldVertex>, Vec<u32>)> =
+            HashMap::new();
         let mut doodad_ids = Vec::new();
         for dp in tile.doodads.iter().take(650) {
             if !self.seen_doodads.insert(dp.unique_id) {
@@ -1248,12 +1258,20 @@ impl WorldRenderer {
                         .get(b.texture_index as usize)
                         .copied()
                         .unwrap_or(0) as usize;
-                    let tex_fdid = model
+                    let tex_key = model
                         .textures
                         .get(tidx)
-                        .and_then(|t| t.file_data_id)
-                        .unwrap_or(0);
-                    batches.push((b.index_start, b.index_count, tex_fdid));
+                        .map(|t| {
+                            if let Some(id) = t.file_data_id {
+                                DoodadTexKey::Fdid(id)
+                            } else if !t.filename.is_empty() {
+                                DoodadTexKey::Path(t.filename.clone())
+                            } else {
+                                DoodadTexKey::Fdid(0)
+                            }
+                        })
+                        .unwrap_or(DoodadTexKey::Fdid(0));
+                    batches.push((b.index_start, b.index_count, tex_key));
                 }
                 Some((model, skin.indices, batches))
             });
@@ -1262,13 +1280,13 @@ impl WorldRenderer {
                 continue;
             };
             let world_mat = placement_world_matrix(dp.world_pos, dp.rotation_deg, dp.scale);
-            for &(istart, icount, tex_fdid) in batches {
-                let s = istart as usize;
-                let e = (s + icount as usize).min(indices.len());
+            for (istart, icount, tex_key) in batches {
+                let s = *istart as usize;
+                let e = (s + *icount as usize).min(indices.len());
                 if s >= e {
                     continue;
                 }
-                let (vb_v, ib_v) = doodad_buckets.entry(tex_fdid).or_default();
+                let (vb_v, ib_v) = doodad_buckets.entry(tex_key.clone()).or_default();
                 for &vi in &indices[s..e] {
                     let Some(v) = model.vertices.get(vi as usize) else {
                         continue;
@@ -1286,20 +1304,32 @@ impl WorldRenderer {
             }
         }
 
-        for (tex_fdid, (verts, indices)) in doodad_buckets {
+        for (tex_key, (verts, indices)) in doodad_buckets {
             if indices.is_empty() {
                 continue;
             }
-            let bg = resolve_fdid_tex(
-                tex_fdid,
-                &mut self.fdid_tex_cache,
-                casc,
-                device,
-                queue,
-                &self.tex_bgl,
-                &self.sampler,
-                &self.fallback_grass,
-            );
+            let bg = match tex_key {
+                DoodadTexKey::Fdid(fdid) => resolve_fdid_tex(
+                    fdid,
+                    &mut self.fdid_tex_cache,
+                    casc,
+                    device,
+                    queue,
+                    &self.tex_bgl,
+                    &self.sampler,
+                    &self.fallback_grass,
+                ),
+                DoodadTexKey::Path(p) => resolve_path_tex(
+                    &p,
+                    &mut self.path_tex_cache,
+                    casc,
+                    device,
+                    queue,
+                    &self.tex_bgl,
+                    &self.sampler,
+                    &self.fallback_grass,
+                ),
+            };
             meshes.push(create_draw_mesh(device, &verts, &indices, bg));
         }
 
@@ -1378,6 +1408,46 @@ impl WorldRenderer {
                 self.load_tile(device, queue, casc, (tile.0 + dx, tile.1 + dy));
             }
         }
+    }
+
+    /// Teleport player cleanly to any coordinate on Eastern Kingdoms (`"Azeroth"`) or `"Kalimdor"`,
+    /// streaming surrounding ADT tiles and planting feet on exact terrain/building height.
+    pub fn teleport_to(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        casc: &CascArchive,
+        map_name: &str,
+        x: f32,
+        y: f32,
+    ) {
+        if self.map_name != map_name {
+            self.tiles.clear();
+            self.seen_wmos.clear();
+            self.seen_doodads.clear();
+            self.map_name = map_name.to_string();
+        }
+        self.selected_target = None;
+        let tile = world_pos_to_tile(x, y);
+        self.center_tile = (i32::MIN, i32::MIN);
+        for dy in -1..=1 {
+            for dx in -1..=1 {
+                self.load_tile(device, queue, casc, (tile.0 + dx, tile.1 + dy));
+            }
+        }
+        self.center_tile = tile;
+        let z = self
+            .sample_height(x, y)
+            .map(|tz| self.sample_surface_height(x, y, tz + 10.0).unwrap_or(tz))
+            .unwrap_or(60.0);
+        let dest = Vec3::new(x, y, z);
+        if let Some(p) = self.player.as_mut() {
+            p.pos = dest;
+            p.vel_z = 0.0;
+            p.grounded = true;
+            p.update_mesh(queue, 0.0);
+        }
+        self.camera.pos = dest + Vec3::new(-8.0, -4.0, 4.5);
     }
 
     pub fn sample_height(&self, x: f32, y: f32) -> Option<f32> {
