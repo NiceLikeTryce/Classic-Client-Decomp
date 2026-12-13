@@ -9,7 +9,8 @@ use std::collections::{HashMap, HashSet};
 use wgpu::util::DeviceExt;
 use wow_casc::CascArchive;
 use wow_formats::adt::{
-    parse_adt, placement_world_matrix, AssetRef, TerrainChunk, CHUNK_SIZE, UNIT_SIZE,
+    parse_adt, placement_world_matrix, world_pos_to_tile, AssetRef, TerrainChunk, CHUNK_SIZE,
+    UNIT_SIZE,
 };
 use wow_formats::blp::decode_blp2;
 use wow_formats::m2::{parse_m2, parse_skin, M2Model};
@@ -93,6 +94,10 @@ pub struct PlayerCharacter {
     pub stand_seq: usize,
     pub run_seq: usize,
     pub jump_seq: usize,
+    pub attack_seq: usize,
+    pub cast_dir_seq: usize,
+    pub cast_omni_seq: usize,
+    pub action_override: Option<(usize, f32)>,
     pub active_seq: usize,
     pub anim_time_ms: f32,
 }
@@ -125,8 +130,30 @@ impl PlayerCharacter {
             .iter()
             .position(|s| s.id == 37 || s.id == 38)
             .unwrap_or(stand_seq);
+        let attack_seq = model
+            .sequences
+            .iter()
+            .position(|s| s.id == 17 || s.id == 16)
+            .unwrap_or(stand_seq);
+        let cast_dir_seq = model
+            .sequences
+            .iter()
+            .position(|s| s.id == 53 || s.id == 51)
+            .unwrap_or(attack_seq);
+        let cast_omni_seq = model
+            .sequences
+            .iter()
+            .position(|s| s.id == 54 || s.id == 52)
+            .unwrap_or(cast_dir_seq);
 
-        for seq_i in [stand_seq, run_seq, jump_seq] {
+        for seq_i in [
+            stand_seq,
+            run_seq,
+            jump_seq,
+            attack_seq,
+            cast_dir_seq,
+            cast_omni_seq,
+        ] {
             if let Some(afid) = model.external_anim_fdid(seq_i) {
                 if let Ok(anim_raw) = casc.read_by_fdid(afid) {
                     model.apply_external_anim(seq_i, &anim_raw);
@@ -192,9 +219,29 @@ impl PlayerCharacter {
             stand_seq,
             run_seq,
             jump_seq,
+            attack_seq,
+            cast_dir_seq,
+            cast_omni_seq,
+            action_override: None,
             active_seq: stand_seq,
             anim_time_ms: 0.0,
         })
+    }
+
+    pub fn trigger_action(&mut self, slot: u8) {
+        let seq = match slot {
+            1 => self.attack_seq,
+            2 => self.cast_dir_seq,
+            _ => self.cast_omni_seq,
+        };
+        let dur_ms = self
+            .model
+            .sequences
+            .get(seq)
+            .map(|s| s.duration.max(450) as f32)
+            .unwrap_or(850.0);
+        self.action_override = Some((seq, dur_ms));
+        self.anim_time_ms = 0.0;
     }
 
     fn update_mesh(&mut self, queue: &wgpu::Queue, dt: f32) {
@@ -259,21 +306,39 @@ impl WorldCamera {
     }
 }
 
+type CachedM2 = (M2Model, Vec<u32>, Vec<(u32, u32, u32)>);
+
+struct LoadedTile {
+    meshes: Vec<DrawMesh>,
+    chunks: Vec<TerrainChunk>,
+    wmo_ids: Vec<u32>,
+    doodad_ids: Vec<u32>,
+}
+
 pub struct WorldRenderer {
     pipeline: wgpu::RenderPipeline,
+    tex_bgl: wgpu::BindGroupLayout,
+    sampler: wgpu::Sampler,
+    clamped_sampler: wgpu::Sampler,
+    fallback_grass: wgpu::BindGroup,
     camera_buffer: wgpu::Buffer,
     camera_bind_group: wgpu::BindGroup,
     depth_view: wgpu::TextureView,
-    meshes: Vec<DrawMesh>,
-    terrain_chunks: Vec<TerrainChunk>,
+    fdid_tex_cache: HashMap<u32, wgpu::BindGroup>,
+    fdid_img_cache: HashMap<u32, Option<wow_formats::blp::BlpImage>>,
+    path_tex_cache: HashMap<String, wgpu::BindGroup>,
+    m2_cache: HashMap<String, Option<CachedM2>>,
+    seen_wmos: HashSet<u32>,
+    seen_doodads: HashSet<u32>,
+    tiles: HashMap<(i32, i32), LoadedTile>,
+    center_tile: (i32, i32),
     pub player: Option<PlayerCharacter>,
     pub camera: WorldCamera,
 }
 
 impl WorldRenderer {
-    /// Load 4 seamless Elwynn Forest tiles (`31_49`, `32_49`, `31_48`, `32_48`: Goldshire,
-    /// Northshire Valley, Stormwind gates) with real terrain, buildings, placed M2 trees/props,
-    /// and a live bone-animated playable Human character.
+    /// Load Elwynn Forest and dynamically stream surrounding 3x3 Eastern Kingdoms tiles
+    /// as the player explores (Goldshire, Northshire Valley, Stormwind, Westfall, etc.).
     pub fn load_elwynn(
         device: &wgpu::Device,
         queue: &wgpu::Queue,
@@ -282,7 +347,6 @@ impl WorldRenderer {
         casc: &CascArchive,
     ) -> Option<Self> {
         let (width, height) = size;
-        let tile_coords = [(31, 49), (32, 49), (31, 48), (32, 48)];
 
         let cam_bgl = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
             label: Some("world-cam-bgl"),
@@ -324,6 +388,15 @@ impl WorldRenderer {
             label: Some("world-sampler"),
             address_mode_u: wgpu::AddressMode::Repeat,
             address_mode_v: wgpu::AddressMode::Repeat,
+            mag_filter: wgpu::FilterMode::Linear,
+            min_filter: wgpu::FilterMode::Linear,
+            ..Default::default()
+        });
+
+        let clamped_sampler = device.create_sampler(&wgpu::SamplerDescriptor {
+            label: Some("world-splat-sampler"),
+            address_mode_u: wgpu::AddressMode::ClampToEdge,
+            address_mode_v: wgpu::AddressMode::ClampToEdge,
             mag_filter: wgpu::FilterMode::Linear,
             min_filter: wgpu::FilterMode::Linear,
             ..Default::default()
@@ -385,136 +458,203 @@ impl WorldRenderer {
 
         let fallback_grass =
             upload_tex(device, queue, &tex_bgl, &sampler, 1, 1, &[78, 118, 62, 255]);
-        let mut fdid_tex_cache: HashMap<u32, wgpu::BindGroup> = HashMap::new();
-        let mut fdid_img_cache: HashMap<u32, Option<wow_formats::blp::BlpImage>> = HashMap::new();
-        let mut path_tex_cache: HashMap<String, wgpu::BindGroup> = HashMap::new();
+
+        let spawn_xy = (-9460.0f32, 65.0f32);
+        let init_tile = world_pos_to_tile(spawn_xy.0, spawn_xy.1);
+
+        let camera = WorldCamera {
+            pos: Vec3::new(spawn_xy.0 - 8.0, spawn_xy.1 - 4.0, 64.5),
+            yaw: 0.8,
+            pitch: -0.22,
+            free_fly: false,
+            orbit_dist: 9.0,
+        };
+        let aspect = width.max(1) as f32 / height.max(1) as f32;
+        let cam_uniform = CameraUniform {
+            view_proj: camera.view_proj(aspect, None).to_cols_array_2d(),
+        };
+        let camera_buffer = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            label: Some("world-cam-ub"),
+            contents: bytemuck::bytes_of(&cam_uniform),
+            usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
+        });
+        let camera_bind_group = device.create_bind_group(&wgpu::BindGroupDescriptor {
+            label: Some("world-cam-bg"),
+            layout: &cam_bgl,
+            entries: &[wgpu::BindGroupEntry {
+                binding: 0,
+                resource: camera_buffer.as_entire_binding(),
+            }],
+        });
+
+        let depth_view = create_depth(device, width, height);
+        let mut world = Self {
+            pipeline,
+            tex_bgl,
+            sampler,
+            clamped_sampler,
+            fallback_grass,
+            camera_buffer,
+            camera_bind_group,
+            depth_view,
+            fdid_tex_cache: HashMap::new(),
+            fdid_img_cache: HashMap::new(),
+            path_tex_cache: HashMap::new(),
+            m2_cache: HashMap::new(),
+            seen_wmos: HashSet::new(),
+            seen_doodads: HashSet::new(),
+            tiles: HashMap::new(),
+            center_tile: (i32::MIN, i32::MIN),
+            player: None,
+            camera,
+        };
+
+        // Load initial 2x2 around Goldshire / Stormwind gates immediately, then stream 3x3 as player moves
+        for coord in [(31, 49), (32, 49), (31, 48), (32, 48)] {
+            world.load_tile(device, queue, casc, coord);
+        }
+        world.center_tile = init_tile;
+        if world.tiles.is_empty() {
+            return None;
+        }
+
+        let spawn_z = world.sample_height(spawn_xy.0, spawn_xy.1).unwrap_or(60.0);
+        let spawn_pos = Vec3::new(spawn_xy.0, spawn_xy.1, spawn_z);
+        let mut player = PlayerCharacter::load(
+            device,
+            queue,
+            &world.tex_bgl,
+            &world.sampler,
+            casc,
+            spawn_pos,
+        );
+        if let Some(p) = player.as_mut() {
+            p.update_mesh(queue, 0.0);
+        }
+        world.player = player;
+        world.camera.pos = spawn_pos + Vec3::new(-8.0, -4.0, 4.5);
+
+        println!(
+            "Loaded streaming Eastern Kingdoms world at tile {:?} ({} tiles loaded, player={})",
+            init_tile,
+            world.tiles.len(),
+            world.player.is_some()
+        );
+        Some(world)
+    }
+
+    fn load_tile(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        casc: &CascArchive,
+        coord: (i32, i32),
+    ) {
+        if self.tiles.contains_key(&coord) || coord.0 < 0 || coord.1 < 0 || coord.0 > 63 || coord.1 > 63 {
+            return;
+        }
+        let (tx, ty) = coord;
+        let root_p = format!("World\\Maps\\Azeroth\\Azeroth_{tx}_{ty}.adt");
+        let tex0_p = format!("World\\Maps\\Azeroth\\Azeroth_{tx}_{ty}_tex0.adt");
+        let obj0_p = format!("World\\Maps\\Azeroth\\Azeroth_{tx}_{ty}_obj0.adt");
+        let Ok(root_raw) = casc.read_by_path(&root_p) else {
+            return;
+        };
+        let tex0_raw = casc.read_by_path(&tex0_p).ok();
+        let obj0_raw = casc.read_by_path(&obj0_p).ok();
+        let Ok(tile) = parse_adt(&root_raw, tex0_raw.as_deref(), obj0_raw.as_deref()) else {
+            return;
+        };
 
         let mut terrain_buckets: HashMap<u32, (Vec<WorldVertex>, Vec<u32>)> = HashMap::new();
         let mut blended_chunks: Vec<(Vec<WorldVertex>, Vec<u32>, Vec<u8>)> = Vec::new();
-        let mut terrain_chunks: Vec<TerrainChunk> = Vec::new();
-        let mut seen_wmos: HashSet<u32> = HashSet::new();
-        let mut seen_doodads: HashSet<u32> = HashSet::new();
-        let mut wmo_list = Vec::new();
-        let mut doodad_list = Vec::new();
 
-        for (tx, ty) in tile_coords {
-            let root_p = format!("World\\Maps\\Azeroth\\Azeroth_{tx}_{ty}.adt");
-            let tex0_p = format!("World\\Maps\\Azeroth\\Azeroth_{tx}_{ty}_tex0.adt");
-            let obj0_p = format!("World\\Maps\\Azeroth\\Azeroth_{tx}_{ty}_obj0.adt");
-            let Ok(root_raw) = casc.read_by_path(&root_p) else {
-                continue;
-            };
-            let tex0_raw = casc.read_by_path(&tex0_p).ok();
-            let obj0_raw = casc.read_by_path(&obj0_p).ok();
-            let Ok(tile) = parse_adt(&root_raw, tex0_raw.as_deref(), obj0_raw.as_deref()) else {
-                continue;
-            };
-
-            for ch in &tile.chunks {
-                let (positions, normals, uvs, indices) = ch.build_mesh();
-                let has_splat = ch.layers.len() > 1
-                    && ch.layers[1..].iter().any(|l| l.alpha_64x64.is_some());
-                if has_splat {
-                    // Composite Blizzard's exact MCAL multi-layer splat map (grass/dirt/cobblestone)
-                    let mut rgba = vec![0u8; 64 * 64 * 4];
-                    for (li, layer) in ch.layers.iter().enumerate() {
-                        let fdid = tile
-                            .texture_fdids
-                            .get(layer.texture_id as usize)
-                            .copied()
-                            .unwrap_or(0);
-                        let img_opt = fdid_img_cache.entry(fdid).or_insert_with(|| {
-                            casc.read_by_fdid(fdid)
-                                .ok()
-                                .and_then(|raw| decode_blp2(&raw).ok())
-                        });
-                        let Some(img) = img_opt.as_ref() else {
-                            continue;
-                        };
-                        let iw = img.width.max(1) as usize;
-                        let ih = img.height.max(1) as usize;
-                        for y in 0..64usize {
-                            for x in 0..64usize {
-                                let a = if li == 0 {
-                                    255u8
-                                } else {
-                                    layer
-                                        .alpha_64x64
-                                        .as_ref()
-                                        .and_then(|m| m.get(y * 64 + x).copied())
-                                        .unwrap_or(0)
-                                };
-                                if a == 0 {
-                                    continue;
-                                }
-                                // Tile texture 4x across the chunk just like Blizzard's terrain shader
-                                let tx = ((x * 4) * iw / 64) % iw;
-                                let ty = ((y * 4) * ih / 64) % ih;
-                                let s = (ty * iw + tx) * 4;
-                                let d = (y * 64 + x) * 4;
-                                if li == 0 || a == 255 {
-                                    rgba[d] = img.rgba[s];
-                                    rgba[d + 1] = img.rgba[s + 1];
-                                    rgba[d + 2] = img.rgba[s + 2];
-                                    rgba[d + 3] = 255;
-                                } else {
-                                    let af = a as f32 / 255.0;
-                                    let inv = 1.0 - af;
-                                    rgba[d] = (img.rgba[s] as f32 * af + rgba[d] as f32 * inv) as u8;
-                                    rgba[d + 1] =
-                                        (img.rgba[s + 1] as f32 * af + rgba[d + 1] as f32 * inv) as u8;
-                                    rgba[d + 2] =
-                                        (img.rgba[s + 2] as f32 * af + rgba[d + 2] as f32 * inv) as u8;
-                                    rgba[d + 3] = 255;
-                                }
+        for ch in &tile.chunks {
+            let (positions, normals, uvs, indices) = ch.build_mesh();
+            let has_splat =
+                ch.layers.len() > 1 && ch.layers[1..].iter().any(|l| l.alpha_64x64.is_some());
+            if has_splat {
+                let mut rgba = vec![0u8; 64 * 64 * 4];
+                for (li, layer) in ch.layers.iter().enumerate() {
+                    let fdid = tile
+                        .texture_fdids
+                        .get(layer.texture_id as usize)
+                        .copied()
+                        .unwrap_or(0);
+                    let img_opt = self.fdid_img_cache.entry(fdid).or_insert_with(|| {
+                        casc.read_by_fdid(fdid)
+                            .ok()
+                            .and_then(|raw| decode_blp2(&raw).ok())
+                    });
+                    let Some(img) = img_opt.as_ref() else {
+                        continue;
+                    };
+                    let iw = img.width.max(1) as usize;
+                    let ih = img.height.max(1) as usize;
+                    for y in 0..64usize {
+                        for x in 0..64usize {
+                            let a = if li == 0 {
+                                255u8
+                            } else {
+                                layer
+                                    .alpha_64x64
+                                    .as_ref()
+                                    .and_then(|m| m.get(y * 64 + x).copied())
+                                    .unwrap_or(0)
+                            };
+                            if a == 0 {
+                                continue;
+                            }
+                            let sx = ((x * 4) * iw / 64) % iw;
+                            let sy = ((y * 4) * ih / 64) % ih;
+                            let s = (sy * iw + sx) * 4;
+                            let d = (y * 64 + x) * 4;
+                            if li == 0 || a == 255 {
+                                rgba[d] = img.rgba[s];
+                                rgba[d + 1] = img.rgba[s + 1];
+                                rgba[d + 2] = img.rgba[s + 2];
+                                rgba[d + 3] = 255;
+                            } else {
+                                let af = a as f32 / 255.0;
+                                let inv = 1.0 - af;
+                                rgba[d] = (img.rgba[s] as f32 * af + rgba[d] as f32 * inv) as u8;
+                                rgba[d + 1] =
+                                    (img.rgba[s + 1] as f32 * af + rgba[d + 1] as f32 * inv) as u8;
+                                rgba[d + 2] =
+                                    (img.rgba[s + 2] as f32 * af + rgba[d + 2] as f32 * inv) as u8;
+                                rgba[d + 3] = 255;
                             }
                         }
                     }
-                    let verts: Vec<WorldVertex> = (0..positions.len())
-                        .map(|i| WorldVertex {
-                            pos: positions[i],
-                            normal: normals[i],
-                            uv: uvs[i],
-                        })
-                        .collect();
-                    blended_chunks.push((verts, indices, rgba));
-                } else {
-                    let base_tid = ch.texture_ids.first().copied().unwrap_or(0);
-                    let fdid = tile
-                        .texture_fdids
-                        .get(base_tid as usize)
-                        .copied()
-                        .unwrap_or(0);
-                    let (vb_v, ib_v) = terrain_buckets.entry(fdid).or_default();
-                    let base_v = vb_v.len() as u32;
-                    for i in 0..positions.len() {
-                        vb_v.push(WorldVertex {
-                            pos: positions[i],
-                            normal: normals[i],
-                            uv: [uvs[i][0] * 4.0, uvs[i][1] * 4.0],
-                        });
-                    }
-                    for idx in indices {
-                        ib_v.push(base_v + idx);
-                    }
+                }
+                let verts: Vec<WorldVertex> = (0..positions.len())
+                    .map(|i| WorldVertex {
+                        pos: positions[i],
+                        normal: normals[i],
+                        uv: uvs[i],
+                    })
+                    .collect();
+                blended_chunks.push((verts, indices, rgba));
+            } else {
+                let base_tid = ch.texture_ids.first().copied().unwrap_or(0);
+                let fdid = tile
+                    .texture_fdids
+                    .get(base_tid as usize)
+                    .copied()
+                    .unwrap_or(0);
+                let (vb_v, ib_v) = terrain_buckets.entry(fdid).or_default();
+                let base_v = vb_v.len() as u32;
+                for i in 0..positions.len() {
+                    vb_v.push(WorldVertex {
+                        pos: positions[i],
+                        normal: normals[i],
+                        uv: [uvs[i][0] * 4.0, uvs[i][1] * 4.0],
+                    });
+                }
+                for idx in indices {
+                    ib_v.push(base_v + idx);
                 }
             }
-            terrain_chunks.extend(tile.chunks);
-
-            for w in tile.wmos {
-                if seen_wmos.insert(w.unique_id) {
-                    wmo_list.push(w);
-                }
-            }
-            for d in tile.doodads {
-                if seen_doodads.insert(d.unique_id) {
-                    doodad_list.push(d);
-                }
-            }
-        }
-
-        if terrain_chunks.is_empty() {
-            return None;
         }
 
         let mut meshes = Vec::new();
@@ -524,35 +664,31 @@ impl WorldRenderer {
             }
             let bg = resolve_fdid_tex(
                 fdid,
-                &mut fdid_tex_cache,
+                &mut self.fdid_tex_cache,
                 casc,
                 device,
                 queue,
-                &tex_bgl,
-                &sampler,
-                &fallback_grass,
+                &self.tex_bgl,
+                &self.sampler,
+                &self.fallback_grass,
             );
             meshes.push(create_draw_mesh(device, &verts, &indices, bg));
         }
 
-        let clamped_sampler = device.create_sampler(&wgpu::SamplerDescriptor {
-            label: Some("world-splat-sampler"),
-            address_mode_u: wgpu::AddressMode::ClampToEdge,
-            address_mode_v: wgpu::AddressMode::ClampToEdge,
-            mag_filter: wgpu::FilterMode::Linear,
-            min_filter: wgpu::FilterMode::Linear,
-            ..Default::default()
-        });
         for (verts, indices, rgba) in blended_chunks {
             if indices.is_empty() {
                 continue;
             }
-            let bg = upload_tex(device, queue, &tex_bgl, &clamped_sampler, 64, 64, &rgba);
+            let bg = upload_tex(device, queue, &self.tex_bgl, &self.clamped_sampler, 64, 64, &rgba);
             meshes.push(create_draw_mesh(device, &verts, &indices, bg));
         }
 
-        // Load real WMO buildings
-        for wp in &wmo_list {
+        let mut wmo_ids = Vec::new();
+        for wp in &tile.wmos {
+            if !self.seen_wmos.insert(wp.unique_id) {
+                continue;
+            }
+            wmo_ids.push(wp.unique_id);
             let wmo_raw = match &wp.name_or_fdid {
                 AssetRef::Path(p) => casc.read_by_path(p).ok(),
                 AssetRef::FileDataId(id) => casc.read_by_fdid(*id).ok(),
@@ -621,46 +757,49 @@ impl WorldRenderer {
                 let bg = match root.material_texture(mat_id as usize) {
                     Some(WmoTexRef::FileDataId(id)) => resolve_fdid_tex(
                         id,
-                        &mut fdid_tex_cache,
+                        &mut self.fdid_tex_cache,
                         casc,
                         device,
                         queue,
-                        &tex_bgl,
-                        &sampler,
-                        &fallback_grass,
+                        &self.tex_bgl,
+                        &self.sampler,
+                        &self.fallback_grass,
                     ),
                     Some(WmoTexRef::Path(p)) => resolve_path_tex(
                         &p,
-                        &mut path_tex_cache,
+                        &mut self.path_tex_cache,
                         casc,
                         device,
                         queue,
-                        &tex_bgl,
-                        &sampler,
-                        &fallback_grass,
+                        &self.tex_bgl,
+                        &self.sampler,
+                        &self.fallback_grass,
                     ),
-                    None => fallback_grass.clone(),
+                    None => self.fallback_grass.clone(),
                 };
                 meshes.push(create_draw_mesh(device, &verts, &indices, bg));
             }
         }
 
-        // Load real placed M2 doodads (trees, bushes, rocks, fences), caching each unique M2 once
-        type CachedM2 = (M2Model, Vec<u32>, Vec<(u32, u32, u32)>);
-        let mut m2_cache: HashMap<String, Option<CachedM2>> = HashMap::new();
         let mut doodad_buckets: HashMap<u32, (Vec<WorldVertex>, Vec<u32>)> = HashMap::new();
-        let mut placed_doodads = 0usize;
-
-        for dp in doodad_list.iter().take(1800) {
+        let mut doodad_ids = Vec::new();
+        for dp in tile.doodads.iter().take(650) {
+            if !self.seen_doodads.insert(dp.unique_id) {
+                continue;
+            }
+            doodad_ids.push(dp.unique_id);
             let key = match &dp.name_or_fdid {
                 AssetRef::FileDataId(id) => format!("fdid:{id}"),
                 AssetRef::Path(p) => p.to_ascii_uppercase(),
             };
-            let entry = m2_cache.entry(key).or_insert_with(|| {
+            let entry = self.m2_cache.entry(key).or_insert_with(|| {
                 let raw = match &dp.name_or_fdid {
                     AssetRef::FileDataId(id) => casc.read_by_fdid(*id).ok()?,
                     AssetRef::Path(p) => {
-                        let m2p = p.replace(".mdx", ".m2").replace(".MDX", ".m2").replace(".mdl", ".m2");
+                        let m2p = p
+                            .replace(".mdx", ".m2")
+                            .replace(".MDX", ".m2")
+                            .replace(".mdl", ".m2");
                         casc.read_by_path(&m2p).ok()?
                     }
                 };
@@ -713,7 +852,6 @@ impl WorldRenderer {
                     ib_v.push(out_idx);
                 }
             }
-            placed_doodads += 1;
         }
 
         for (tex_fdid, (verts, indices)) in doodad_buckets {
@@ -722,73 +860,104 @@ impl WorldRenderer {
             }
             let bg = resolve_fdid_tex(
                 tex_fdid,
-                &mut fdid_tex_cache,
+                &mut self.fdid_tex_cache,
                 casc,
                 device,
                 queue,
-                &tex_bgl,
-                &sampler,
-                &fallback_grass,
+                &self.tex_bgl,
+                &self.sampler,
+                &self.fallback_grass,
             );
             meshes.push(create_draw_mesh(device, &verts, &indices, bg));
         }
 
-        // Spawn player cleanly planted on Elwynn Forest ground near Goldshire!
-        let spawn_xy = (-9460.0f32, 65.0f32);
-        let spawn_z = sample_height_chunks(&terrain_chunks, spawn_xy.0, spawn_xy.1).unwrap_or(60.0);
-        let spawn_pos = Vec3::new(spawn_xy.0, spawn_xy.1, spawn_z);
+        self.tiles.insert(
+            coord,
+            LoadedTile {
+                meshes,
+                chunks: tile.chunks,
+                wmo_ids,
+                doodad_ids,
+            },
+        );
+    }
 
-        let mut player = PlayerCharacter::load(device, queue, &tex_bgl, &sampler, casc, spawn_pos);
-        if let Some(p) = player.as_mut() {
-            p.update_mesh(queue, 0.0);
+    /// Dynamically stream in adjacent Eastern Kingdoms ADT tiles as the player or camera moves
+    /// and evict distant tiles (> 2 tiles away).
+    pub fn stream_tiles_if_needed(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        casc: &CascArchive,
+    ) {
+        let focus = if self.camera.free_fly {
+            self.camera.pos
+        } else {
+            self.player.as_ref().map(|p| p.pos).unwrap_or(self.camera.pos)
+        };
+        let tile = world_pos_to_tile(focus.x, focus.y);
+        if tile == self.center_tile {
+            return;
+        }
+        self.center_tile = tile;
+
+        let evict: Vec<(i32, i32)> = self
+            .tiles
+            .keys()
+            .copied()
+            .filter(|&(tx, ty)| (tx - tile.0).abs() > 2 || (ty - tile.1).abs() > 2)
+            .collect();
+        for k in evict {
+            if let Some(old) = self.tiles.remove(&k) {
+                for id in old.wmo_ids {
+                    self.seen_wmos.remove(&id);
+                }
+                for id in old.doodad_ids {
+                    self.seen_doodads.remove(&id);
+                }
+            }
         }
 
-        let camera = WorldCamera {
-            pos: spawn_pos + Vec3::new(-8.0, -4.0, 4.5),
-            yaw: 0.8,
-            pitch: -0.22,
-            free_fly: false,
-            orbit_dist: 9.0,
-        };
-        let aspect = width.max(1) as f32 / height.max(1) as f32;
-        let cam_uniform = CameraUniform {
-            view_proj: camera
-                .view_proj(aspect, Some(spawn_pos + Vec3::new(0.0, 0.0, 1.4)))
-                .to_cols_array_2d(),
-        };
-        let camera_buffer = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-            label: Some("world-cam-ub"),
-            contents: bytemuck::bytes_of(&cam_uniform),
-            usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
-        });
-        let camera_bind_group = device.create_bind_group(&wgpu::BindGroupDescriptor {
-            label: Some("world-cam-bg"),
-            layout: &cam_bgl,
-            entries: &[wgpu::BindGroupEntry {
-                binding: 0,
-                resource: camera_buffer.as_entire_binding(),
-            }],
-        });
+        for dy in -1..=1 {
+            for dx in -1..=1 {
+                self.load_tile(device, queue, casc, (tile.0 + dx, tile.1 + dy));
+            }
+        }
+    }
 
-        let depth_view = create_depth(device, width, height);
-        println!(
-            "Loaded 4-tile Elwynn Forest: {} chunks, {} WMOs, {} placed M2 trees/props, player={}",
-            terrain_chunks.len(),
-            wmo_list.len(),
-            placed_doodads,
-            player.is_some()
-        );
+    pub fn sample_height(&self, x: f32, y: f32) -> Option<f32> {
+        let coord = world_pos_to_tile(x, y);
+        if let Some(t) = self.tiles.get(&coord) {
+            if let Some(h) = sample_height_chunks(&t.chunks, x, y) {
+                return Some(h);
+            }
+        }
+        for t in self.tiles.values() {
+            if let Some(h) = sample_height_chunks(&t.chunks, x, y) {
+                return Some(h);
+            }
+        }
+        None
+    }
 
-        Some(Self {
-            pipeline,
-            camera_buffer,
-            camera_bind_group,
-            depth_view,
-            meshes,
-            terrain_chunks,
-            player,
-            camera,
-        })
+    pub fn current_area_id(&self) -> Option<u32> {
+        let focus = if self.camera.free_fly {
+            self.camera.pos
+        } else {
+            self.player.as_ref().map(|p| p.pos).unwrap_or(self.camera.pos)
+        };
+        let coord = world_pos_to_tile(focus.x, focus.y);
+        if let Some(t) = self.tiles.get(&coord) {
+            if let Some(id) = sample_area_chunks(&t.chunks, focus.x, focus.y) {
+                return Some(id);
+            }
+        }
+        for t in self.tiles.values() {
+            if let Some(id) = sample_area_chunks(&t.chunks, focus.x, focus.y) {
+                return Some(id);
+            }
+        }
+        None
     }
 }
 
@@ -822,7 +991,8 @@ impl WorldRenderer {
         } = input;
         let mut look_target = None;
         if !self.camera.free_fly {
-            let ground_fn_chunks = &self.terrain_chunks;
+            let cur_pos = self.player.as_ref().map(|p| p.pos);
+            let ground_z = cur_pos.and_then(|pos| self.sample_height(pos.x, pos.y));
             if let Some(p) = self.player.as_mut() {
                 let speed = if sprint { 14.0 } else { 7.0 };
                 let fwd = Vec3::new(self.camera.yaw.cos(), self.camera.yaw.sin(), 0.0);
@@ -842,7 +1012,7 @@ impl WorldRenderer {
                 p.vel_z -= 21.0 * dt;
                 p.pos.z += p.vel_z * dt;
 
-                if let Some(gz) = sample_height_chunks(ground_fn_chunks, p.pos.x, p.pos.y) {
+                if let Some(gz) = ground_z {
                     if p.pos.z <= gz {
                         p.pos.z = gz;
                         p.vel_z = 0.0;
@@ -850,13 +1020,24 @@ impl WorldRenderer {
                     }
                 }
 
-                p.active_seq = if !p.grounded {
-                    p.jump_seq
-                } else if moving {
-                    p.run_seq
-                } else {
-                    p.stand_seq
-                };
+                if let Some((seq, rem_ms)) = p.action_override {
+                    let next_rem = rem_ms - dt * 1000.0;
+                    if next_rem <= 0.0 {
+                        p.action_override = None;
+                    } else {
+                        p.action_override = Some((seq, next_rem));
+                        p.active_seq = seq;
+                    }
+                }
+                if p.action_override.is_none() {
+                    p.active_seq = if !p.grounded {
+                        p.jump_seq
+                    } else if moving {
+                        p.run_seq
+                    } else {
+                        p.stand_seq
+                    };
+                }
                 p.update_mesh(queue, dt);
 
                 let head = p.pos + Vec3::new(0.0, 0.0, 1.5);
@@ -903,11 +1084,13 @@ impl WorldRenderer {
 
         pass.set_pipeline(&self.pipeline);
         pass.set_bind_group(0, &self.camera_bind_group, &[]);
-        for m in &self.meshes {
-            pass.set_bind_group(1, &m.bind_group, &[]);
-            pass.set_vertex_buffer(0, m.vb.slice(..));
-            pass.set_index_buffer(m.ib.slice(..), wgpu::IndexFormat::Uint32);
-            pass.draw_indexed(0..m.index_count, 0, 0..1);
+        for tile in self.tiles.values() {
+            for m in &tile.meshes {
+                pass.set_bind_group(1, &m.bind_group, &[]);
+                pass.set_vertex_buffer(0, m.vb.slice(..));
+                pass.set_index_buffer(m.ib.slice(..), wgpu::IndexFormat::Uint32);
+                pass.draw_indexed(0..m.index_count, 0, 0..1);
+            }
         }
         if let Some(p) = &self.player {
             pass.set_bind_group(1, &p.bind_group, &[]);
@@ -944,6 +1127,17 @@ fn sample_height_chunks(chunks: &[TerrainChunk], x: f32, y: f32) -> Option<f32> 
             let center_w = (1.0 - ((u - 0.5).abs() + (v - 0.5).abs())).max(0.0);
             let h = bilin * (1.0 - center_w * 0.5) + mid * (center_w * 0.5);
             return Some(ch.base_pos.z + h);
+        }
+    }
+    None
+}
+
+fn sample_area_chunks(chunks: &[TerrainChunk], x: f32, y: f32) -> Option<u32> {
+    for ch in chunks {
+        let dx = ch.base_pos.x - x;
+        let dy = ch.base_pos.y - y;
+        if (0.0..=CHUNK_SIZE).contains(&dx) && (0.0..=CHUNK_SIZE).contains(&dy) {
+            return Some(ch.area_id);
         }
     }
     None

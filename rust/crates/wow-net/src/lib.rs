@@ -136,6 +136,162 @@ impl WorldSession {
     }
 }
 
+/// Blizzard login-server command IDs (SRP6 auth + realm list).
+#[repr(u8)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AuthCmd {
+    LogonChallenge = 0x00,
+    LogonProof = 0x01,
+    RealmList = 0x10,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AuthChallengeResponse {
+    pub status: u8,
+    pub server_pub_b: [u8; 32],
+    pub generator: Vec<u8>,
+    pub modulus_n: Vec<u8>,
+    pub salt: [u8; 32],
+    pub version_challenge: [u8; 16],
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RealmInfo {
+    pub realm_type: u8,
+    pub locked: bool,
+    pub flags: u8,
+    pub name: String,
+    pub address: String,
+    pub population_bits: u32,
+    pub char_count: u8,
+    pub timezone: u8,
+    pub realm_id: u8,
+}
+
+/// Build an authentic `CMD_AUTH_LOGON_CHALLENGE` packet for WoW Classic `1.14.2.42597`.
+pub fn build_auth_logon_challenge(account: &str, client_ip: [u8; 4]) -> Vec<u8> {
+    let upper = account.trim().to_ascii_uppercase();
+    let acc_bytes = upper.as_bytes();
+    let body_size = (30 + acc_bytes.len()) as u16;
+
+    let mut out = Vec::with_capacity(4 + body_size as usize);
+    out.push(AuthCmd::LogonChallenge as u8);
+    out.push(8); // SRP6 protocol version 8
+    out.extend_from_slice(&body_size.to_le_bytes());
+    out.extend_from_slice(b"WoW\0"); // game name
+    out.push(1); // major
+    out.push(14); // minor
+    out.push(2); // patch
+    out.extend_from_slice(&42597u16.to_le_bytes()); // build 42597
+    out.extend_from_slice(b"64x\0"); // x86_64 reversed
+    out.extend_from_slice(b"niW\0"); // Win reversed
+    out.extend_from_slice(b"SUne"); // enUS reversed
+    out.extend_from_slice(&0u32.to_le_bytes()); // timezone bias
+    out.extend_from_slice(&client_ip);
+    out.push(acc_bytes.len().min(255) as u8);
+    out.extend_from_slice(&acc_bytes[..acc_bytes.len().min(255)]);
+    out
+}
+
+/// Parse server's `CMD_AUTH_LOGON_CHALLENGE` response containing SRP6 `(B, g, N, salt)`.
+pub fn parse_auth_logon_challenge_resp(data: &[u8]) -> Option<AuthChallengeResponse> {
+    if data.len() < 3 || data[0] != AuthCmd::LogonChallenge as u8 {
+        return None;
+    }
+    let status = data[2];
+    if status != 0 {
+        return Some(AuthChallengeResponse {
+            status,
+            server_pub_b: [0; 32],
+            generator: Vec::new(),
+            modulus_n: Vec::new(),
+            salt: [0; 32],
+            version_challenge: [0; 16],
+        });
+    }
+    let mut pos = 3usize;
+    let server_pub_b: [u8; 32] = data.get(pos..pos + 32)?.try_into().ok()?;
+    pos += 32;
+    let g_len = *data.get(pos)? as usize;
+    pos += 1;
+    let generator = data.get(pos..pos + g_len)?.to_vec();
+    pos += g_len;
+    let n_len = *data.get(pos)? as usize;
+    pos += 1;
+    let modulus_n = data.get(pos..pos + n_len)?.to_vec();
+    pos += n_len;
+    let salt: [u8; 32] = data.get(pos..pos + 32)?.try_into().ok()?;
+    pos += 32;
+    let version_challenge: [u8; 16] = data.get(pos..pos + 16)?.try_into().ok()?;
+    Some(AuthChallengeResponse {
+        status,
+        server_pub_b,
+        generator,
+        modulus_n,
+        salt,
+        version_challenge,
+    })
+}
+
+/// Build an authentic `CMD_AUTH_LOGON_PROOF` packet carrying SRP6 client public key `A` and proof `M1`.
+pub fn build_auth_logon_proof(client_pub_a: [u8; 32], client_m1: [u8; 20], crc_hash: [u8; 20]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(75);
+    out.push(AuthCmd::LogonProof as u8);
+    out.extend_from_slice(&client_pub_a);
+    out.extend_from_slice(&client_m1);
+    out.extend_from_slice(&crc_hash);
+    out.push(0); // number of keys
+    out.push(0); // security flags
+    out
+}
+
+/// Build a `CMD_REALM_LIST` request (5 bytes).
+pub fn build_realm_list_request() -> [u8; 5] {
+    [AuthCmd::RealmList as u8, 0, 0, 0, 0]
+}
+
+fn read_cstr(data: &[u8], pos: &mut usize) -> Option<String> {
+    let start = *pos;
+    let rel = data.get(start..)?.iter().position(|&b| b == 0)?;
+    *pos = start + rel + 1;
+    Some(String::from_utf8_lossy(&data[start..start + rel]).into_owned())
+}
+
+/// Parse a `CMD_REALM_LIST` server response into authentic `RealmInfo` entries.
+pub fn parse_realm_list_response(data: &[u8]) -> Option<Vec<RealmInfo>> {
+    if data.len() < 9 || data[0] != AuthCmd::RealmList as u8 {
+        return None;
+    }
+    let count = u16::from_le_bytes(data[7..9].try_into().ok()?) as usize;
+    let mut pos = 9usize;
+    let mut realms = Vec::with_capacity(count);
+    for _ in 0..count {
+        let realm_type = *data.get(pos)?;
+        let locked = *data.get(pos + 1)? != 0;
+        let flags = *data.get(pos + 2)?;
+        pos += 3;
+        let name = read_cstr(data, &mut pos)?;
+        let address = read_cstr(data, &mut pos)?;
+        let population_bits = u32::from_le_bytes(data.get(pos..pos + 4)?.try_into().ok()?);
+        let char_count = *data.get(pos + 4)?;
+        let timezone = *data.get(pos + 5)?;
+        let realm_id = *data.get(pos + 6)?;
+        pos += 7;
+        realms.push(RealmInfo {
+            realm_type,
+            locked,
+            flags,
+            name,
+            address,
+            population_bits,
+            char_count,
+            timezone,
+            realm_id,
+        });
+    }
+    Some(realms)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -153,5 +309,31 @@ mod tests {
         let (mv_dec, mv_used) = WorldPacket::decode_frame(&mv_frame).expect("decode movement");
         assert_eq!(mv_used, mv_frame.len());
         assert_eq!(mv_dec, mv);
+    }
+
+    #[test]
+    fn test_auth_challenge_and_realm_list() {
+        let ch = build_auth_logon_challenge("arthas", [127, 0, 0, 1]);
+        assert_eq!(ch[0], AuthCmd::LogonChallenge as u8);
+        assert_eq!(&ch[4..8], b"WoW\0");
+        assert_eq!(ch[8..11], [1, 14, 2]);
+        assert_eq!(u16::from_le_bytes([ch[11], ch[12]]), 42597);
+        assert_eq!(&ch[34..], b"ARTHAS");
+
+        let proof = build_auth_logon_proof([0xAA; 32], [0xBB; 20], [0xCC; 20]);
+        assert_eq!(proof.len(), 75);
+        assert_eq!(proof[0], AuthCmd::LogonProof as u8);
+
+        let mut rl = vec![AuthCmd::RealmList as u8, 0, 0, 0, 0, 0, 0, 1, 0];
+        rl.extend_from_slice(&[0, 0, 0]); // PvE, unlocked, flags=0
+        rl.extend_from_slice(b"Elwynn Classic\0");
+        rl.extend_from_slice(b"127.0.0.1:8085\0");
+        rl.extend_from_slice(&0.5f32.to_le_bytes());
+        rl.extend_from_slice(&[2, 1, 1]); // 2 chars, tz=1, id=1
+        let parsed = parse_realm_list_response(&rl).expect("parse realm list");
+        assert_eq!(parsed.len(), 1);
+        assert_eq!(parsed[0].name, "Elwynn Classic");
+        assert_eq!(parsed[0].address, "127.0.0.1:8085");
+        assert_eq!(parsed[0].char_count, 2);
     }
 }

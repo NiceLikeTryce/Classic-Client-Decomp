@@ -56,6 +56,8 @@ pub struct Wdc3Table {
     pub records: Vec<(u32, Vec<u8>)>,
     /// Combined string table bytes for string-offset lookups.
     pub string_block: Vec<u8>,
+    /// Per-record `(sec_rec_idx, sec_rec_count, str_block_base)` for exact WDC3 relative string lookup.
+    rec_meta: Vec<(usize, usize, usize)>,
 }
 
 #[inline]
@@ -115,6 +117,7 @@ pub fn parse_wdc3(data: &[u8]) -> Result<Wdc3Table, Wdc3Error> {
 
     let mut records = Vec::new();
     let mut string_block = Vec::new();
+    let mut rec_meta = Vec::new();
     let is_offset_map = (header.flags & 0x01) != 0;
     let rec_sz = header.record_size as usize;
 
@@ -128,6 +131,7 @@ pub fn parse_wdc3(data: &[u8]) -> Result<Wdc3Table, Wdc3Error> {
             if start + rec_bytes > data.len() {
                 continue;
             }
+            let str_block_base = string_block.len();
             let str_start = start + rec_bytes;
             let str_end = (str_start + sec.string_table_size as usize).min(data.len());
             if str_end > str_start {
@@ -146,6 +150,7 @@ pub fn parse_wdc3(data: &[u8]) -> Result<Wdc3Table, Wdc3Error> {
                     header.min_id + i as u32
                 };
                 records.push((id, rec));
+                rec_meta.push((i, sec.record_count as usize, str_block_base));
             }
             let _ = id_end;
         }
@@ -156,6 +161,7 @@ pub fn parse_wdc3(data: &[u8]) -> Result<Wdc3Table, Wdc3Error> {
         sections,
         records,
         string_block,
+        rec_meta,
     })
 }
 
@@ -171,6 +177,39 @@ impl Wdc3Table {
             .map(|i| offset + i)
             .unwrap_or(self.string_block.len());
         std::str::from_utf8(&self.string_block[offset..end]).unwrap_or("")
+    }
+
+    /// Resolve a WDC3 inline relative string offset field at `field_byte_offset` inside record `rec_idx`.
+    pub fn read_record_string(&self, rec_idx: usize, field_byte_offset: usize) -> Option<&str> {
+        let (_, rec) = self.records.get(rec_idx)?;
+        let &(sec_i, sec_n, str_base) = self.rec_meta.get(rec_idx)?;
+        let raw_off = u32_le(rec, field_byte_offset).ok()? as usize;
+        let rec_sz = self.header.record_size as usize;
+        let field_pos = sec_i * rec_sz + field_byte_offset;
+        let str_table_start = sec_n * rec_sz;
+        let target = field_pos.checked_add(raw_off)?;
+        if target < str_table_start {
+            return None;
+        }
+        let local_off = target - str_table_start;
+        let s = self.read_string(str_base + local_off);
+        if s.is_empty() {
+            None
+        } else {
+            Some(s)
+        }
+    }
+
+    /// Build an `id -> name` map for tables whose localized display name is at `field_byte_offset`
+    /// (e.g. `AreaTable.db2` offset 4 = `AreaName_lang`, `SpellName.db2` offset 0 = `Name_lang`).
+    pub fn build_id_string_map(&self, field_byte_offset: usize) -> std::collections::HashMap<u32, String> {
+        let mut out = std::collections::HashMap::with_capacity(self.records.len());
+        for (idx, (id, _)) in self.records.iter().enumerate() {
+            if let Some(s) = self.read_record_string(idx, field_byte_offset) {
+                out.insert(*id, s.to_string());
+            }
+        }
+        out
     }
 
     /// Extract all non-empty UTF-8 strings in the table's string block.

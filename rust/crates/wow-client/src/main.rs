@@ -23,7 +23,8 @@ use winit::keyboard::{KeyCode, PhysicalKey};
 use winit::window::{Window, WindowId};
 use world_renderer::WorldRenderer;
 use wow_casc::CascArchive;
-use wow_ui::layout::{Anchor, AnchorPoint};
+use wow_formats::wdc3::parse_wdc3;
+use wow_ui::layout::{Anchor, AnchorPoint, Rect};
 use wow_ui::scene::{load_ui_texture, ButtonHitbox, DrawQuad, DrawText, UiEnvironment};
 use wow_ui::strings::StringTable;
 
@@ -92,6 +93,8 @@ struct GpuState {
     tex_cache: HashMap<String, wgpu::BindGroup>,
     quads: Vec<GpuQuad>,
     buttons: Vec<ButtonHitbox>,
+    zone_banner: Option<(GpuQuad, Instant)>,
+    last_area_id: Option<u32>,
     m2_login: Option<M2SceneRenderer>,
     m2_charselect: Option<M2SceneRenderer>,
     world: Option<WorldRenderer>,
@@ -271,6 +274,8 @@ impl GpuState {
             tex_cache: HashMap::new(),
             quads: Vec::new(),
             buttons: Vec::new(),
+            zone_banner: None,
+            last_area_id: None,
             m2_login,
             m2_charselect: None,
             world: None,
@@ -569,12 +574,18 @@ impl GpuState {
         })
     }
 
-    fn render(&mut self) {
+    fn render(
+        &mut self,
+        casc: &CascArchive,
+        area_names: &HashMap<u32, String>,
+        font: Option<&FontRasterizer>,
+    ) {
         let now = Instant::now();
         let dt = (now - self.last_frame).as_secs_f32().min(0.1);
         self.last_frame = now;
 
         if self.screen == ClientScreen::World {
+            let mut changed_area: Option<u32> = None;
             if let Some(world) = self.world.as_mut() {
                 let sprint = self.keys_down.contains(&KeyCode::ShiftLeft);
                 let move_fwd = (if self.keys_down.contains(&KeyCode::KeyW) { 1.0 } else { 0.0 })
@@ -606,6 +617,46 @@ impl GpuState {
                         sprint,
                     },
                 );
+                world.stream_tiles_if_needed(&self.device, &self.queue, casc);
+                if let Some(aid) = world.current_area_id() {
+                    if self.last_area_id != Some(aid) {
+                        self.last_area_id = Some(aid);
+                        changed_area = Some(aid);
+                    }
+                }
+            }
+            if let Some(aid) = changed_area {
+                if let Some(name) = area_names.get(&aid) {
+                    self.window
+                        .set_title(&format!("World of Warcraft Classic 1.14.2 - {name}"));
+                    if let Some(f) = font {
+                        let w = self.config.width as f32;
+                        let h = self.config.height as f32;
+                        let ui_h = 768.0f32;
+                        let ui_w = ui_h * (w / h.max(1.0));
+                        let px_scale = h / ui_h;
+                        let dt_label = DrawText {
+                            frame_name: "ZoneTextFrame".into(),
+                            rect: Rect {
+                                left: 0.0,
+                                right: ui_w,
+                                bottom: ui_h * 0.72,
+                                top: ui_h * 0.80,
+                            },
+                            text: name.clone(),
+                            color: [1.0, 0.85, 0.15, 1.0],
+                            font_size: 32.0,
+                        };
+                        if let Some(gq) = self.build_text_quad(&dt_label, ui_w, ui_h, px_scale, f) {
+                            self.zone_banner = Some((gq, now));
+                        }
+                    }
+                }
+            }
+            if let Some((_, ts)) = &self.zone_banner {
+                if now.duration_since(*ts).as_secs_f32() > 3.5 {
+                    self.zone_banner = None;
+                }
             }
         } else {
             let elapsed_ms = self.start_time.elapsed().as_millis() as u32;
@@ -689,6 +740,13 @@ impl GpuState {
                 pass.set_vertex_buffer(0, q.vertex_buffer.slice(..));
                 pass.draw(0..6, 0..1);
             }
+            if self.screen == ClientScreen::World {
+                if let Some((zb, _)) = &self.zone_banner {
+                    pass.set_bind_group(0, &zb.bind_group, &[]);
+                    pass.set_vertex_buffer(0, zb.vertex_buffer.slice(..));
+                    pass.draw(0..6, 0..1);
+                }
+            }
         }
         self.queue.submit(std::iter::once(encoder.finish()));
         frame.present();
@@ -755,6 +813,7 @@ struct ClientApp {
     casc: CascArchive,
     ui_env: UiEnvironment,
     frame_env: Option<UiEnvironment>,
+    area_names: HashMap<u32, String>,
     strings: StringTable,
     font: Option<FontRasterizer>,
     gpu: Option<GpuState>,
@@ -832,6 +891,18 @@ impl ApplicationHandler for ClientApp {
                                         &self.strings,
                                         self.font.as_ref(),
                                     );
+                                } else if gpu.screen == ClientScreen::World {
+                                    let slot = match code {
+                                        KeyCode::Digit1 => Some(1),
+                                        KeyCode::Digit2 => Some(2),
+                                        KeyCode::Digit3 => Some(3),
+                                        _ => None,
+                                    };
+                                    if let (Some(s), Some(w)) = (slot, gpu.world.as_mut()) {
+                                        if let Some(p) = w.player.as_mut() {
+                                            p.trigger_action(s);
+                                        }
+                                    }
                                 }
                             }
                             ElementState::Released => {
@@ -933,7 +1004,7 @@ impl ApplicationHandler for ClientApp {
             }
             WindowEvent::RedrawRequested => {
                 if let Some(gpu) = self.gpu.as_mut() {
-                    gpu.render();
+                    gpu.render(&self.casc, &self.area_names, self.font.as_ref());
                     gpu.window.request_redraw();
                 }
             }
@@ -961,13 +1032,20 @@ fn main() {
         .read_by_path("Fonts\\FRIZQT__.TTF")
         .ok()
         .and_then(|bytes| FontRasterizer::from_ttf(&bytes));
+    let area_names = casc
+        .read_by_path("DBFilesClient\\AreaTable.db2")
+        .ok()
+        .and_then(|raw| parse_wdc3(&raw).ok())
+        .map(|tbl| tbl.build_id_string_map(4))
+        .unwrap_or_default();
 
     println!(
-        "Loaded WoW {} ({} CASC files, {} GlueXML files, {} templates, font={})",
+        "Loaded WoW {} ({} CASC files, {} GlueXML files, {} templates, {} areas, font={})",
         casc.version,
         casc.file_count(),
         ui_env.loaded_xml_count,
         ui_env.templates.len(),
+        area_names.len(),
         font.is_some()
     );
 
@@ -976,6 +1054,7 @@ fn main() {
         casc,
         ui_env,
         frame_env: None,
+        area_names,
         strings,
         font,
         gpu: None,

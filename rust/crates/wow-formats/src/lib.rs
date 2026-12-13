@@ -139,6 +139,27 @@ mod tests {
                     &strs[..strs.len().min(6)]
                 );
                 assert!(tbl.header.record_count > 0);
+                if path.ends_with("AreaTable.db2") {
+                    let areas = tbl.build_id_string_map(4);
+                    println!(
+                        "  AreaTable ID->Name sample: 12={:?}, 87={:?}, 1519={:?} (total={})",
+                        areas.get(&12),
+                        areas.get(&87),
+                        areas.get(&1519),
+                        areas.len()
+                    );
+                    assert_eq!(areas.get(&12).map(String::as_str), Some("Elwynn Forest"));
+                    assert_eq!(areas.get(&87).map(String::as_str), Some("Goldshire"));
+                } else if path.ends_with("SpellName.db2") {
+                    let spells = tbl.build_id_string_map(0);
+                    println!(
+                        "  SpellName ID->Name sample: 133={:?}, 78={:?} (total={})",
+                        spells.get(&133),
+                        spells.get(&78),
+                        spells.len()
+                    );
+                    assert_eq!(spells.get(&133).map(String::as_str), Some("Fireball"));
+                }
             }
         }
     }

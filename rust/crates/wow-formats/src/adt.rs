@@ -42,6 +42,7 @@ pub struct TerrainLayer {
 pub struct TerrainChunk {
     pub index_x: u32,
     pub index_y: u32,
+    pub area_id: u32,
     pub base_pos: Vec3,
     /// 145 height offsets (9x9 outer + 8x8 inner interleaved).
     pub heights: [f32; 145],
@@ -89,6 +90,14 @@ pub struct AdtTile {
     pub texture_fdids: Vec<u32>,
     pub doodads: Vec<DoodadPlacement>,
     pub wmos: Vec<WmoPlacement>,
+}
+
+/// Convert WoW Z-up world `(x, y)` coordinates into the containing ADT tile `(tile_x, tile_y)`.
+#[inline]
+pub fn world_pos_to_tile(x: f32, y: f32) -> (i32, i32) {
+    let tx = ((MAP_HALF - y) / TILE_SIZE).floor() as i32;
+    let ty = ((MAP_HALF - x) / TILE_SIZE).floor() as i32;
+    (tx, ty)
 }
 
 /// Convert Blizzard MDDF/MODF corner-relative coordinates `[px, py, pz]`
@@ -175,6 +184,7 @@ fn parse_mcnk_root(data: &[u8]) -> Result<TerrainChunk, AdtError> {
     }
     let index_x = read_u32(data, 0x04)?;
     let index_y = read_u32(data, 0x08)?;
+    let area_id = read_u32(data, 0x34)?;
     let holes = read_u16(data, 0x3C)?;
     let px = read_f32(data, 0x68)?;
     let py = read_f32(data, 0x6C)?;
@@ -212,6 +222,7 @@ fn parse_mcnk_root(data: &[u8]) -> Result<TerrainChunk, AdtError> {
     Ok(TerrainChunk {
         index_x,
         index_y,
+        area_id,
         base_pos: Vec3::new(px, py, pz),
         heights,
         normals,
