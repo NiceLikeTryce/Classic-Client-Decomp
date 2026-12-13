@@ -249,7 +249,6 @@ u8 sub_141C40830(u8* p) { return !*reinterpret_cast<u32*>(p + 0x480) && !*reinte
 
 
 
-extern u32 A_sub_141C74F20(u8*, u8**); u32 sub_141C74F20(u8* p, void* b, u32 c) { u8* q; if (A_sub_141C74F20(p, &q)) return 0x36; u32 t = *reinterpret_cast<u32*>(q + 0x1b8); if (t != 0 && t != 7) return 0x36; u32 (*const* vt)(u8*, void*, u32) = *reinterpret_cast<u32 (*const**)(u8*, void*, u32)>(q); return vt[0x16](q, b, c); }
 
 extern u32 A_sub_141C75CB0(u8*, u8**); extern u32 T_sub_141C75CB0(u8*, u32*, u32*, u32*); u32 sub_141C75CB0(u8* p, u32* b, u32* c, u32* d) { u8* q; u32 r = A_sub_141C75CB0(p, &q); if (r) { if (b) *b = 0; if (c) *c = 0; if (d) *d = 0; return r; } return T_sub_141C75CB0(q, b, c, d); }
 
@@ -278,5 +277,9 @@ extern u8* A_sub_141C4D900(u8*); extern void B_sub_141C4D900(u8*, u8*, u32); ext
 extern u64 A_sub_141C51960(u8*, u32); u8 sub_141C51960(u8* p, u8* q) { auto vq = *reinterpret_cast<void (*const**)(u8*)>(q); auto vp = *reinterpret_cast<u64 (*const**)(u8*)>(p); vq[6](q); u32 r = (u32)vp[8](p); u64 s = A_sub_141C51960(q, r); (*reinterpret_cast<void (*const**)(u8*, u64)>(p))[0xa](p, s); vq[7](q); return 1; }
 
 extern u32 A_sub_141C74ED0(u8*, u8**); u32 sub_141C74ED0(u8* p, u8* q) { u8* a; u32 r = A_sub_141C74ED0(p, &a); if (r) return r; u32 t = *reinterpret_cast<u32*>(a + 0x1b8); if (t > 7 || !((0xa1u >> t) & 1)) return 0x36; auto vt = *reinterpret_cast<u32 (*const**)(u8*, u8*)>(a); return vt[0x188 / 8](a, q); }
+
+extern void A_sub_141C51810(u8*, u64*, u32); extern u8 B_sub_141C51810(u8*, u64, u32); u8 sub_141C51810(u8* p, u8* q) { u32 n = *reinterpret_cast<u32*>(p + 0x18); u64 v = 0; A_sub_141C51810(p, &v, n); if (*reinterpret_cast<u32*>(p + 0x1c) <= *reinterpret_cast<u32*>(p + 0x18) && v) return B_sub_141C51810(q, v, n); return 0; }
+
+extern u32 A_sub_141C74F20(u8*, u8**); u32 sub_141C74F20(u8* p, u8* q, u32 r) { u8* a; if (A_sub_141C74F20(p, &a)) return 0; u32 s = *reinterpret_cast<u32*>(a + 0x1b8); if (s != 0 && s != 7) return 0x36; auto vt = *reinterpret_cast<u32 (*const**)(u8*, u8*, u32)>(a); return vt[0xb0 / 8](a, q, r); }
 
 } // namespace wow

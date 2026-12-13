@@ -128,4 +128,6 @@ extern "C" char _InterlockedExchange8(char volatile*, char); void sub_1418F81A0(
 
 extern u8* A_sub_1418DEE00(u8*, u32, u32); extern void B_sub_1418DEE00(u8*, u32, u8); extern void T_sub_1418DEE00(u32, u8); void sub_1418DEE00(u8* p, u32, u8* r) { u32 a = *reinterpret_cast<u32*>(r); u8 b = r[4] != 0; B_sub_1418DEE00(A_sub_1418DEE00(p, a, b), a, b); T_sub_1418DEE00(a, b); }
 
+extern u32 A_sub_1418C1EE0(); extern void B_sub_1418C1EE0(u64*, u8*, u32, u32, u8, u8); extern void C_sub_1418C1EE0(u8*, u64); extern u8* D_sub_1418C1EE0(); extern void E_sub_1418C1EE0(u64, u8*); u32 sub_1418C1EE0(u8* p) { u64 v = 0; B_sub_1418C1EE0(&v, p, A_sub_1418C1EE0(), 1, 0, 0); if (v) C_sub_1418C1EE0(p, v); u8* a = D_sub_1418C1EE0(); if (a) E_sub_1418C1EE0(v, a); return 0; }
+
 } // namespace wow
