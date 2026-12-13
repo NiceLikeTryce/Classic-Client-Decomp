@@ -25,4 +25,6 @@ extern u8* F_sub_14093FEA0(); extern u32 g_sub_14093FEA0; extern void B_sub_1409
 
 extern u8* F_sub_14093FED0(); extern u32 g_sub_14093FED0; extern void B_sub_14093FED0(u8*, u32, u32); void sub_14093FED0() { B_sub_14093FED0(F_sub_14093FED0(), 0xffffd8f0u, g_sub_14093FED0); g_sub_14093FED0 = 0xfffffffeu; }
 
+extern u8 a_sub_14093A4C0; extern u8 b_sub_14093A4C0; extern u8 c_sub_14093A4C0; extern void f1_sub_14093A4C0(); extern void f2_sub_14093A4C0(); extern void f3_sub_14093A4C0(); extern void A_sub_14093A4C0(u8*, void*, u32); void sub_14093A4C0(u8* p) { struct E { void* s; void* f; } arr[3] = { {&a_sub_14093A4C0, reinterpret_cast<void*>(f1_sub_14093A4C0)}, {&b_sub_14093A4C0, reinterpret_cast<void*>(f2_sub_14093A4C0)}, {&c_sub_14093A4C0, reinterpret_cast<void*>(f3_sub_14093A4C0)} }; A_sub_14093A4C0(p, arr, 3); }
+
 } // namespace wow

@@ -614,7 +614,6 @@ extern u8 g_sub_140A588E0; u8* sub_140A588E0(u8* p) { *reinterpret_cast<u32*>(p 
 extern u8 g_sub_140A5AA30; u8* sub_140A5AA30(u8* p, u32 a, u32 b) { *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<void**>(p) = &g_sub_140A5AA30; *reinterpret_cast<u32*>(p + 0x20) = a; *reinterpret_cast<u32*>(p + 0x24) = b; return p; }
 
 
-extern void A_sub_140A7B570(u8*, u32); extern void B_sub_140A7B570(u8*, u32, u8); extern void C_sub_140A7B570(u8*); extern void D_sub_140A7B570(u8*, u8*); u8 sub_140A7B570(u8* p, u8* q) { A_sub_140A7B570(q, 0x3717); struct { u8* a; u16 b; } s = { q, 0 }; u32 c = *reinterpret_cast<u64*>(p + 0x20) ? *reinterpret_cast<u32*>(p + 0x28) + 1 : 0; B_sub_140A7B570(reinterpret_cast<u8*>(&s), c, 0); C_sub_140A7B570(reinterpret_cast<u8*>(&s)); D_sub_140A7B570(p + 0x20, q); return 1; }
 
 
 
@@ -666,5 +665,7 @@ extern u8 vt_sub_140C7D1F0;
 extern u8 vt_sub_140C7D940;
 extern u8 vt_sub_1424D30F0;
 extern u8 vt_sub_1424F71B0;
+
+extern void A_sub_140A7B570(u8*, u32); extern void B_sub_140A7B570(u8*, u32, u8); extern void C_sub_140A7B570(u8*); extern void D_sub_140A7B570(u8*, u8*); u8 sub_140A7B570(u8* p, u8* q, u8 f) { A_sub_140A7B570(q, 0x3717); u8 buf[0x10]; *reinterpret_cast<u8**>(buf) = q; *reinterpret_cast<u16*>(buf + 8) = 0; u32 n = *reinterpret_cast<u64*>(p + 0x20) ? *reinterpret_cast<u32*>(p + 0x28) + 1 : 0; B_sub_140A7B570(buf, n, f); C_sub_140A7B570(buf); D_sub_140A7B570(p + 0x20, q); return 1; }
 
 } // namespace wow
