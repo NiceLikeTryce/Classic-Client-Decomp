@@ -7896,22 +7896,9 @@ u64 sub_1408D4792(u64 a1, u64 a2, u64 a3, u64 a4) {
 }
 
 u64 sub_1408D9240(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    xmm[0] = (u64)(0);
-    rax = (u64)(rcx);
-    *(u16*)(rcx) = (u16)(xmm[0]);
-    *(u16*)(rcx + 0x10) = (u16)(xmm[0]);
-    *(u16*)(rcx + 0x20) = (u16)(xmm[0]);
-    *(u16*)(rcx + 0x30) = (u16)(xmm[0]);
-    *(u16*)(rcx + 0x40) = (u16)(xmm[0]);
-    *(u16*)(rcx + 0x50) = (u16)(xmm[0]);
-    *(u16*)(rcx + 0x60) = (u16)(xmm[0]);
-    *(u16*)(rcx + 0x70) = (u16)(xmm[0]);
-    *(u16*)(rcx + 0x80) = (u16)(xmm[0]);
-    return rax;
-    return rax;
+    struct S90 { u64 d[18]; };
+    *(S90*)a1 = {};
+    return a1;
 }
 
 u64 sub_1408D93F0(u64 a1, u64 a2, u64 a3, u64 a4) {

@@ -120,7 +120,7 @@ extern u64* A_sub_140A2DFF0(u32); extern u64 B_sub_140A2DFF0(u8*); void sub_140A
 
 extern u8 g_sub_140A0F0C0; extern void f_sub_140A0F0C0(); extern void A_sub_140A0F0C0(u8*, void*, u32, u32, u64); extern void B_sub_140A0F0C0(); void sub_140A0F0C0() { A_sub_140A0F0C0(&g_sub_140A0F0C0, reinterpret_cast<void*>(f_sub_140A0F0C0), 5, 0, 0); B_sub_140A0F0C0(); }
 
-extern void A_sub_140A33A80(u32); u32 sub_140A33A80(u8* p) { if (!*reinterpret_cast<u64*>(p + 8)) A_sub_140A33A80(0xf720007f); return 0; }
+extern void A_sub_140A33A80(u32); u64 sub_140A33A80(u8* p) { u64 r = *reinterpret_cast<u64*>(p + 8); if (!r) { A_sub_140A33A80(0xf720007f); return 0; } return r; }
 
 void F1_sub_140A08B60(u32);
 void sub_140A08B60(u8* c) {

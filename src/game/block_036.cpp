@@ -1518,54 +1518,26 @@ u64 sub_14093F333(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
-u64 sub_14093F3E0(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    rsp = (u64)(((rsp) - (0x28ULL)));
-    zf = ((u64)(rsp) == (u64)(0x28ULL)); cf = ((u64)(rsp) < (u64)(0x28ULL)); sf = ((u64)(((rsp) - (0x28ULL))) >> (63)) & 1; of = 0;
-    r8 = (u64)(*(u16*)(rcx + 0x48));
-    { u64 _r = (u64)(r8) & (u64)(r8); zf = (_r == 0); sf = (_r >> 63) & 1; cf = 0; of = 0; }
-    if (zf) goto L_14093F41A;
-    rax = (u64)(*(u16*)(r8));
-    rdx = (u64)(rsp + 0x30);
-    xmm[0] = (u64)(xmm[1]);
-    xmm[1] = (u64)(([&](){ u32 _ua = (u32)(xmm[1]), _ub = (u32)(*(u16*)(rcx + 0xa4)); float _fa = *(float*)&_ua, _fb = *(float*)&_ub, _fr = _fa * _fb; return *(u32*)&_fr; })());
-    xmm[0] = (u64)(([&](){ u32 _ua = (u32)(xmm[0]), _ub = (u32)(*(u16*)(rcx + 0xa0)); float _fa = *(float*)&_ua, _fb = *(float*)&_ub, _fr = _fa * _fb; return *(u32*)&_fr; })());
-    rcx = (u64)(r8);
-    *(u16*)(rsp + 0x34) = (u16)(xmm[1]);
-    *(u16*)(rsp + 0x30) = (u16)(xmm[0]);
-    rax = (*(u64(__fastcall*)(u64,u64,u64,u64))(*(u16*)(rax + 0x50)))(rcx, rdx, r8, r9);
-    L_14093F41A:;
-    rsp = (u64)(((rsp) + (0x28ULL)));
-    zf = ((u64)(((rsp) + (0x28ULL))) == 0); sf = ((u64)(((rsp) + (0x28ULL))) >> (63)) & 1; cf = 0; of = 0;
-    return rax;
-    return rax;
+void sub_14093F3E0(u64 a1, float s) {
+    struct Vec2 { float x, y; };
+    u64* p = *(u64**)(a1 + 0x48);
+    if (p) {
+        Vec2 v;
+        v.x = s * *(float*)(a1 + 0xA0);
+        v.y = s * *(float*)(a1 + 0xA4);
+        (*(void(**)(void*, Vec2*))(*p + 0x50))(p, &v);
+    }
 }
 
-u64 sub_14093F420(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    rsp = (u64)(((rsp) - (0x28ULL)));
-    zf = ((u64)(rsp) == (u64)(0x28ULL)); cf = ((u64)(rsp) < (u64)(0x28ULL)); sf = ((u64)(((rsp) - (0x28ULL))) >> (63)) & 1; of = 0;
-    r8 = (u64)(*(u16*)(rcx + 0x48));
-    { u64 _r = (u64)(r8) & (u64)(r8); zf = (_r == 0); sf = (_r >> 63) & 1; cf = 0; of = 0; }
-    if (zf) goto L_14093F45A;
-    rax = (u64)(*(u16*)(r8));
-    rdx = (u64)(rsp + 0x30);
-    xmm[0] = (u64)(xmm[1]);
-    xmm[1] = (u64)(([&](){ u32 _ua = (u32)(xmm[1]), _ub = (u32)(*(u16*)(rcx + 0xa4)); float _fa = *(float*)&_ua, _fb = *(float*)&_ub, _fr = _fa * _fb; return *(u32*)&_fr; })());
-    xmm[0] = (u64)(([&](){ u32 _ua = (u32)(xmm[0]), _ub = (u32)(*(u16*)(rcx + 0xa0)); float _fa = *(float*)&_ua, _fb = *(float*)&_ub, _fr = _fa * _fb; return *(u32*)&_fr; })());
-    rcx = (u64)(r8);
-    *(u16*)(rsp + 0x34) = (u16)(xmm[1]);
-    *(u16*)(rsp + 0x30) = (u16)(xmm[0]);
-    rax = (*(u64(__fastcall*)(u64,u64,u64,u64))(*(u16*)(rax + 0x40)))(rcx, rdx, r8, r9);
-    L_14093F45A:;
-    rsp = (u64)(((rsp) + (0x28ULL)));
-    zf = ((u64)(((rsp) + (0x28ULL))) == 0); sf = ((u64)(((rsp) + (0x28ULL))) >> (63)) & 1; cf = 0; of = 0;
-    return rax;
-    return rax;
+void sub_14093F420(u64 a1, float s) {
+    struct Vec2 { float x, y; };
+    u64* p = *(u64**)(a1 + 0x48);
+    if (p) {
+        Vec2 v;
+        v.x = s * *(float*)(a1 + 0xA0);
+        v.y = s * *(float*)(a1 + 0xA4);
+        (*(void(**)(void*, Vec2*))(*p + 0x40))(p, &v);
+    }
 }
 
 u64 F_14093A2E0_sub_1409205D0(u64, u64, u64, u64);
