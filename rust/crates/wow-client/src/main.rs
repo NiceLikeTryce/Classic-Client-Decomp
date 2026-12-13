@@ -3378,6 +3378,19 @@ impl ApplicationHandler for ClientApp {
                                                 };
                                                 gpu.push_chat(format!("[Say] You say: {line}"), [1.0, 1.0, 1.0, 1.0]);
                                             }
+                                            "/flirt" => {
+                                                let line = match gpu.selected_race {
+                                                    PlayableRace::Human => "If I said you had a great set of epics, would you group with me?",
+                                                    PlayableRace::Dwarf => "Are you from Ironforge? Because you're a real gem!",
+                                                    PlayableRace::NightElf => "Want to see what 10,000 years of charm looks like?",
+                                                    PlayableRace::Gnome => "You're taller than me, and I really look up to you!",
+                                                    PlayableRace::Orc => "Zug zug. That means I like your style.",
+                                                    PlayableRace::Scourge => "I've got my eye on you... literally, let me put it back in.",
+                                                    PlayableRace::Tauren => "Are we in Mulgore? Because you're looking udderly amazing!",
+                                                    PlayableRace::Troll => "Hey mon, you got some serious mojo.",
+                                                };
+                                                gpu.push_chat(format!("[Say] You say: {line}"), [1.0, 1.0, 1.0, 1.0]);
+                                            }
                                             "/hideui" | "/hud" => {
                                                 gpu.show_hud = !gpu.show_hud;
                                                 if gpu.show_hud {
@@ -3521,6 +3534,13 @@ impl ApplicationHandler for ClientApp {
                                                     }
                                                 } else {
                                                     gpu.push_chat("No nearby friendly target.", [1.0, 0.55, 0.35, 1.0]);
+                                                }
+                                            }
+                                            "/face" => {
+                                                if let Some(res) = gpu.world.as_mut().and_then(|w| w.face_target()) {
+                                                    gpu.push_chat(res, [0.45, 0.95, 0.55, 1.0]);
+                                                } else {
+                                                    gpu.push_chat("Target someone first.", [1.0, 0.55, 0.35, 1.0]);
                                                 }
                                             }
                                             "/bag" | "/bags" => {
@@ -3689,7 +3709,7 @@ impl ApplicationHandler for ClientApp {
                                                 }
                                             }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /cast, /use, /tar, /targetenemy, /targetfriend, /cleartarget, /interact, /goto, /loc, /sell, /mount, /hearth, /autorun, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /r, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /train, /oom, /joke, /sit, /stand, /who, /played, /home, /stuck, /bag, /map, /quests, /spells, /talents, /char, /hideui, /fps, /music, /sound, /save, /camp, /quit, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /cast, /use, /tar, /targetenemy, /targetfriend, /face, /cleartarget, /interact, /goto, /loc, /sell, /mount, /hearth, /autorun, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /r, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /train, /oom, /joke, /flirt, /sit, /stand, /who, /played, /home, /stuck, /bag, /map, /quests, /spells, /talents, /char, /hideui, /fps, /music, /sound, /save, /camp, /quit, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if let Some(sp) = msg.strip_prefix("/cast ").map(|s| s.trim().to_ascii_lowercase()) {

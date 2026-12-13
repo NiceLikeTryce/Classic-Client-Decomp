@@ -2843,6 +2843,20 @@ impl WorldRenderer {
         Some(format!("Targeted {name} ({} yd).", dist.round() as i32))
     }
 
+    pub fn face_target(&mut self) -> Option<String> {
+        let idx = self.selected_target?;
+        let c = self.creatures.get(idx)?;
+        if !c.alive {
+            return None;
+        }
+        let p = self.player.as_mut()?;
+        let delta = Vec2::new(c.pos.x - p.pos.x, c.pos.y - p.pos.y);
+        if delta.length_squared() > 1e-4 {
+            p.yaw = delta.y.atan2(delta.x);
+        }
+        Some(format!("Facing {}.", c.name))
+    }
+
     pub fn cycle_target(&mut self) -> bool {
         if self.creatures.is_empty() {
             return false;
