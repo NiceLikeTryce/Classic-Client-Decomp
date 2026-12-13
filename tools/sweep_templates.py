@@ -739,6 +739,27 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_32:
                 d, c = gen_32(row["name"])
                 cands.append((row, b, d, c))
+        if 80 <= sz <= 94:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            s86 = match_86_sdd(ins)
+            if s86 is not None:
+                d, c = gen_86_sdd(row["name"], *s86)
+                cands.append((row, b, d, c))
+        if 44 <= sz <= 52:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            cb49b = match_49b_cb(ins)
+            if cb49b is not None:
+                d, c = gen_49b_cb(row["name"], *cb49b)
+                cands.append((row, b, d, c))
+        if 48 <= sz <= 60:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            k52 = match_52_sdd(ins)
+            if k52 is not None:
+                d, c = gen_52_sdd(row["name"], k52)
+                cands.append((row, b, d, c))
         if 52 <= sz <= 62:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -884,6 +905,7 @@ def main() -> int:
         "struct CI175 { u8* vtbl; u8* cur; u8* end; u8 p[0x0c]; u8 legit; u8 p2[0x13]; i32 depth; i32 max_depth; };\n"
         "struct S85 { const void* a; const void* b; u8 c; };\n"
         "struct alignas(16) F16 { f32 x, y, z, w; };\n"
+        "struct Out16 { u64 a, b; };\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
         "if (tag < 0x4000) { out[0] = (u8)(tag | 0x80); out[1] = (u8)(tag >> 7); return out + 2; } "
@@ -920,7 +942,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_24.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_25.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -931,7 +953,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_24.cpp"
+            row["unit"] = "src/game/sweep_templates_25.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -940,7 +962,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_24.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_25.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -1241,6 +1263,77 @@ def gen_81_fwd(name: str, k1: str, k2: str, k3: str, k4: str) -> tuple[str, str]
         f"void {name}(u64 a1, u64 a2, u64 a3, u64 a4, u32 a5) {{ "
         f"c81_{name}(a1, a2, a3, a4, {k1}, {k2}, {k3}, (void*)&fb81_{name}, (void*)&fa81_{name}, {k4}, a5); }}"
     )
+    return d, c
+
+
+def match_52_sdd(ins_list: list) -> str | None:
+    if len(ins_list) != 16:
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:8] != [
+        "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20",
+        "mov ebx, edx", "mov rdi, rcx", "call T", "test bl, 1", "je T",
+    ] or n[9:] != [
+        "mov rcx, rdi", "call T", "mov rbx, qword ptr [rsp + 0x30]",
+        "mov rax, rdi", "add rsp, 0x20", "pop rdi", "ret",
+    ]:
+        return None
+    m = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", n[8])
+    return m.group(1) if m else None
+
+
+def gen_52_sdd(name: str, sz_k: str) -> tuple[str, str]:
+    d = f"extern void fd52_{name}(void*); extern void ff52_{name}(void*, u64);"
+    c = f"void* {name}(void* p, u32 f) {{ fd52_{name}(p); if (f & 1) {{ ff52_{name}(p, {sz_k}); }} return p; }}"
+    return d, c
+
+
+def match_86_sdd(ins_list: list) -> tuple[str, str, str] | None:
+    if len(ins_list) != 21:
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:3] != ["mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20"] or n[4:7] != [
+        "mov edi, edx", "mov rbx, rcx", "jl T",
+    ] or n[8:12] != ["lea rdx, [rip]", "xor r9d, r9d", "lea r8d, [r9 - 6]", "call T"] or n[13:15] != [
+        "test dil, 1", "je T",
+    ] or n[16:] != ["mov rcx, rbx", "call T", "mov rax, rbx", "mov rbx, qword ptr [rsp + 0x30]", "add rsp, 0x20", "pop rdi", "ret"]:
+        return None
+    m1 = re.fullmatch(r"cmp qword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\], 0", n[3])
+    m2 = re.fullmatch(r"mov rcx, qword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[7])
+    m3 = re.fullmatch(r"mov qword ptr \[rbx \+ (0x[0-9a-f]+|\d+)\], 0", n[12])
+    m4 = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", n[15])
+    if not (m1 and m2 and m3 and m4) or m2.group(1) != m3.group(1):
+        return None
+    return m1.group(1), m2.group(1), m4.group(1)
+
+
+def gen_86_sdd(name: str, foff: str, poff: str, sz_k: str) -> tuple[str, str]:
+    d = f"extern u8 gt86_{name}; extern void ff86_{name}(void*, u8*, i32, u64); extern void fd86_{name}(void*, u64);"
+    c = (
+        f"void* {name}(u8* p, u32 f) {{ if (*reinterpret_cast<std::int64_t*>(p + {foff}) >= 0) {{ "
+        f"ff86_{name}(*reinterpret_cast<void**>(p + {poff}), &gt86_{name}, -6, 0); "
+        f"*reinterpret_cast<void**>(p + {poff}) = nullptr; }} "
+        f"if (f & 1) {{ fd86_{name}(p, {sz_k}); }} return p; }}"
+    )
+    return d, c
+
+
+def match_49b_cb(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 13:
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:2] != ["push rbx", "sub rsp, 0x30"] or n[3:7] != [
+        "test rbx, rbx", "je T", "lea rcx, [rsp + 0x20]", "call T",
+    ] or n[7] != "mov rdx, rax" or n[9:] != ["call rbx", "add rsp, 0x30", "pop rbx", "ret"]:
+        return None
+    m1 = re.fullmatch(r"mov rbx, qword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[2])
+    m2 = re.fullmatch(r"movabs rcx, (0x[0-9a-f]+|\d+)", n[8])
+    return (m1.group(1), m2.group(1)) if (m1 and m2) else None
+
+
+def gen_49b_cb(name: str, off: str, h: str) -> tuple[str, str]:
+    d = f"using F49b_{name} = void(*)(u64, void*); extern void* fa49b_{name}(Out16*);"
+    c = f"void {name}(u8* p) {{ auto f = *reinterpret_cast<F49b_{name}*>(p + {off}); if (f) {{ Out16 out; f({h}ULL, fa49b_{name}(&out)); }} }}"
     return d, c
 
 
