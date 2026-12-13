@@ -49797,4 +49797,7 @@ u64 sub_140A7FB00(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
+extern u8 vt_sub_140A59460;
+u8* sub_140A59460(u8* p, u8 c) { *reinterpret_cast<void**>(p) = &vt_sub_140A59460; *reinterpret_cast<u32*>(p + 0x18) = 0; u8* b = p + 0x28; *reinterpret_cast<u8**>(p + 0x20) = b; *b = c; return p; }
+
 } // namespace wow

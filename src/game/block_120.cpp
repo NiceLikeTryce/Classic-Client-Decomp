@@ -74112,4 +74112,7 @@ u64 sub_141E3F7C6(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
+extern u8 vt_sub_142236360, g_sub_142236360; extern void* g2_sub_142236360; extern void A_sub_142236360(void*, void*, i32, u32); extern void B_sub_142236360(void*, u32); extern void C_sub_142236360(void*); extern void T_sub_142236360(void*);
+void sub_142236360(u8* p) { u8* b = *reinterpret_cast<u8**>(p + 0x18); *reinterpret_cast<void**>(p) = &vt_sub_142236360; if (b != g2_sub_142236360 && b) { if (*reinterpret_cast<long long*>(b + 0x10) >= 0) A_sub_142236360(*reinterpret_cast<void**>(b), &g_sub_142236360, -6, 0); B_sub_142236360(b, 0x28); } C_sub_142236360(p + 8); T_sub_142236360(p); }
+
 } // namespace wow

@@ -63433,4 +63433,7 @@ u64 sub_1411F7D80(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
+extern void T_sub_14103E960(void*, void*);
+void sub_14103E960(void* a, void* b) { T_sub_14103E960(b, a); }
+
 } // namespace wow

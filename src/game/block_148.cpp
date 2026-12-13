@@ -53125,4 +53125,7 @@ u64 sub_14253FFF9(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
+extern void A_sub_14250B9E0(void*, u32); extern void T_sub_14250B9E0(void*);
+void sub_14250B9E0(u8* p) { A_sub_14250B9E0(p + 0x30, 0); T_sub_14250B9E0(p + 0x30); }
+
 } // namespace wow

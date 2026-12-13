@@ -43477,4 +43477,46 @@ u64 sub_140CBECA0(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
+struct Node_sub_140F9A8F0 { Node_sub_140F9A8F0* next; u64 key; };
+struct Guard_sub_140F9A8F0 { u8 b[0x20]; };
+extern void gctor_sub_140F9A8F0(Guard_sub_140F9A8F0* g, u64 key);
+extern void gdtor_sub_140F9A8F0(Guard_sub_140F9A8F0* g);
+extern void visit_sub_140F9A8F0(void* node, void* arg);
+extern void visitb_sub_140F9A8F0(void* node, void* arg);
+extern Node_sub_140F9A8F0** tbl_sub_140F9A8F0;
+extern u64 cap_sub_140F9A8F0;
+extern u64 ga_sub_140F9A8F0, gb_sub_140F9A8F0;
+extern u8 gc_sub_140F9A8F0;
+void sub_140F9A8F0(u64 key, void* arg) {
+    Guard_sub_140F9A8F0 g;
+    gctor_sub_140F9A8F0(&g, key);
+    Node_sub_140F9A8F0** tbl = tbl_sub_140F9A8F0;
+    if (tbl) {
+        u64 h = key;
+        h = (h ^ (h >> 33)) * 0xff51afd7ed558ccdULL;
+        h = (h ^ (h >> 33)) * 0xc4ceb9fe1a85ec53ULL;
+        u64 idx = (h ^ (h >> 33)) & (cap_sub_140F9A8F0 - 1);
+        Node_sub_140F9A8F0* prev = reinterpret_cast<Node_sub_140F9A8F0*>(&tbl[idx]);
+        Node_sub_140F9A8F0* p = tbl[idx];
+        if (p) {
+            do {
+                if (key == p->key) break;
+                prev = p;
+                p = p->next;
+            } while (p);
+        }
+        Node_sub_140F9A8F0* n = *reinterpret_cast<Node_sub_140F9A8F0* volatile*>(prev);
+        if (n) {
+            visit_sub_140F9A8F0(reinterpret_cast<u8*>(n) + 0x10, arg);
+            goto last;
+        }
+    }
+    if (ga_sub_140F9A8F0) goto last;
+    if (!gb_sub_140F9A8F0) goto done;
+last:
+    visitb_sub_140F9A8F0(&gc_sub_140F9A8F0, arg);
+done:
+    gdtor_sub_140F9A8F0(&g);
+}
+
 } // namespace wow
