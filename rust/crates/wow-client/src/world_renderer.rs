@@ -2202,6 +2202,10 @@ impl WorldRenderer {
             talent_ranks: p.talent_ranks,
             weapon_bonus: p.weapon_bonus,
             rested_xp: p.rested_xp,
+            hearth_map: self.hearth_map.clone(),
+            hearth_x: self.hearth_x,
+            hearth_y: self.hearth_y,
+            hearth_zone: self.hearth_zone.clone(),
             quest_prog: self.quests.iter().map(|q| q.progress).collect(),
         })
     }
@@ -2233,6 +2237,10 @@ impl WorldRenderer {
             p.weapon_bonus = save.weapon_bonus;
             p.rested_xp = save.rested_xp.min(p.xp_to_next / 2);
         }
+        self.hearth_map = save.hearth_map.clone();
+        self.hearth_x = save.hearth_x;
+        self.hearth_y = save.hearth_y;
+        self.hearth_zone = save.hearth_zone.clone();
         for (q, &prog) in self.quests.iter_mut().zip(save.quest_prog.iter()) {
             q.progress = prog.min(q.required);
             q.completed = q.progress >= q.required;
@@ -3865,6 +3873,10 @@ mod tests {
             talent_ranks: [1, 1, 0],
             weapon_bonus: 10,
             rested_xp: 60,
+            hearth_map: "Kalimdor".into(),
+            hearth_x: 1360.0,
+            hearth_y: -4373.0,
+            hearth_zone: "Orgrimmar Inn".into(),
             quest_prog: vec![4, 1, 0],
         };
         let encoded = save.to_text();
@@ -3877,6 +3889,7 @@ mod tests {
         assert_eq!(decoded.talent_ranks, [1, 1, 0]);
         assert_eq!(decoded.weapon_bonus, 10);
         assert_eq!(decoded.rested_xp, 60);
+        assert_eq!(decoded.hearth_zone, "Orgrimmar Inn");
         assert_eq!(decoded.quest_prog, vec![4, 1, 0]);
     }
 }
@@ -3897,6 +3910,10 @@ pub struct HeroSave {
     pub talent_ranks: [u8; 3],
     pub weapon_bonus: i32,
     pub rested_xp: u32,
+    pub hearth_map: String,
+    pub hearth_x: f32,
+    pub hearth_y: f32,
+    pub hearth_zone: String,
     pub quest_prog: Vec<u8>,
 }
 
@@ -3904,7 +3921,7 @@ impl HeroSave {
     pub fn to_text(&self) -> String {
         let qstr: Vec<String> = self.quest_prog.iter().map(|v| v.to_string()).collect();
         format!(
-            "race={}\nfemale={}\nmap={}\nx={:.2}\ny={:.2}\nlevel={}\nxp={}\nmax_hp={}\nmax_mana={}\ncoins={}\ntalent_points={}\ntalents={},{},{}\nweapon_bonus={}\nrested_xp={}\nquests={}\n",
+            "race={}\nfemale={}\nmap={}\nx={:.2}\ny={:.2}\nlevel={}\nxp={}\nmax_hp={}\nmax_mana={}\ncoins={}\ntalent_points={}\ntalents={},{},{}\nweapon_bonus={}\nrested_xp={}\nhearth_map={}\nhearth_x={:.2}\nhearth_y={:.2}\nhearth_zone={}\nquests={}\n",
             self.race_idx,
             self.is_female,
             self.map_name,
@@ -3921,6 +3938,10 @@ impl HeroSave {
             self.talent_ranks[2],
             self.weapon_bonus,
             self.rested_xp,
+            self.hearth_map,
+            self.hearth_x,
+            self.hearth_y,
+            self.hearth_zone,
             qstr.join(",")
         )
     }
@@ -3941,6 +3962,10 @@ impl HeroSave {
             talent_ranks: [0, 0, 0],
             weapon_bonus: 0,
             rested_xp: 0,
+            hearth_map: "Azeroth".into(),
+            hearth_x: -9460.0,
+            hearth_y: 65.0,
+            hearth_zone: "Goldshire Inn".into(),
             quest_prog: vec![0, 0, 0],
         };
         for line in src.lines() {
@@ -3968,6 +3993,10 @@ impl HeroSave {
                 }
                 "weapon_bonus" => s.weapon_bonus = v.trim().parse().unwrap_or(0),
                 "rested_xp" => s.rested_xp = v.trim().parse().unwrap_or(0),
+                "hearth_map" => s.hearth_map = v.trim().to_string(),
+                "hearth_x" => s.hearth_x = v.trim().parse().unwrap_or(-9460.0),
+                "hearth_y" => s.hearth_y = v.trim().parse().unwrap_or(65.0),
+                "hearth_zone" => s.hearth_zone = v.trim().to_string(),
                 _ => {}
             }
         }

@@ -3136,6 +3136,17 @@ impl ApplicationHandler for ClientApp {
                                                 );
                                                 return;
                                             }
+                                            "/home" | "/bind" => {
+                                                let hz = gpu
+                                                    .world
+                                                    .as_ref()
+                                                    .map(|w| w.hearth_zone.as_str())
+                                                    .unwrap_or("Goldshire Inn");
+                                                gpu.push_chat(
+                                                    format!("Hearthstone is bound to {hz}."),
+                                                    [1.0, 0.90, 0.25, 1.0],
+                                                );
+                                            }
                                             "/clear" => {
                                                 gpu.chat_lines.clear();
                                             }
