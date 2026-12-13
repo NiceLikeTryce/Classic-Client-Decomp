@@ -28,4 +28,8 @@ extern void A_sub_141548C10(u8); extern void B_sub_141548C10(u32); extern void C
 
 extern void A_sub_141547E40(u8); extern void B_sub_141547E40(u8); extern u8* g_sub_141547E40; void sub_141547E40(u8 f) { u8 b = f ? 1 : (g_sub_141547E40 && *reinterpret_cast<u32*>(g_sub_141547E40 + 0x5c) ? 1 : 0); A_sub_141547E40(b); B_sub_141547E40(b); }
 
+struct E_sub_141554C00 { u8 p[20]; };
+void F1_sub_141554C00(E_sub_141554C00*, E_sub_141554C00*, long long, u8);
+void sub_141554C00(E_sub_141554C00* c, E_sub_141554C00* d, u8 r8) { F1_sub_141554C00(c, d, d - c, r8); }
+
 } // namespace wow

@@ -57,4 +57,8 @@ extern u8* X_sub_1417BAE40(); extern void B_sub_1417BAE40(u8*, u32, u32, u64); v
 
 struct S_sub_1417969B0 { u32 a; u32 b; }; extern S_sub_1417969B0 a_sub_1417969B0[]; extern S_sub_1417969B0 b_sub_1417969B0[]; extern void A_sub_1417969B0(u32); void sub_1417969B0(u32 c) { if (c == 0x41) { A_sub_1417969B0(0x3e6); return; } for (S_sub_1417969B0* p = a_sub_1417969B0; p != b_sub_1417969B0; ++p) if (p->a == c) { A_sub_1417969B0(p->b); return; } }
 
+struct E_sub_1417B5140 { u8 p[12]; };
+void F1_sub_1417B5140(E_sub_1417B5140*, E_sub_1417B5140*, long long, u64);
+void sub_1417B5140(E_sub_1417B5140* c, E_sub_1417B5140* d, u64 r8) { F1_sub_1417B5140(c, d, d - c, r8); }
+
 } // namespace wow

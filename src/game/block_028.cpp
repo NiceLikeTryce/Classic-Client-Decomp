@@ -25,4 +25,8 @@ extern void A_sub_14070EE10(u8*); void sub_14070EE10(u64, u8* a, u8* b, u8 f) { 
 
 extern u8* A_sub_14070DE50(u32); extern i32 B_sub_14070DE50(u8*); u8 sub_14070DE50(u64, u32 d) { u8* p = A_sub_14070DE50(d); if (!p) return 0; return B_sub_14070DE50(p + 4) != 0; }
 
+struct E_sub_140704510 { u8 p[56]; };
+void F1_sub_140704510(E_sub_140704510*, E_sub_140704510*, long long, u64);
+void sub_140704510(E_sub_140704510* c, E_sub_140704510* d, u64 r8) { F1_sub_140704510(c, d, d - c, r8); }
+
 } // namespace wow
