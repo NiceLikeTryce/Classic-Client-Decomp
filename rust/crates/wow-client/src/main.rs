@@ -1874,6 +1874,8 @@ impl GpuState {
                         },
                         text: if ti.is_friendly {
                             format!("{} (Press F)", ti.name)
+                        } else if ti.level >= p_lvl.saturating_add(10) {
+                            format!("{} (Lv.??, {} yd)", ti.name, ti.distance.round() as i32)
                         } else {
                             let elite = if ti.is_elite { "+" } else { "" };
                             format!("{} (Lv.{}{elite}, {} yd)", ti.name, ti.level, ti.distance.round() as i32)
@@ -2331,6 +2333,12 @@ impl GpuState {
             let ui_h = 768.0f32;
             let ui_w = ui_h * (w / h.max(1.0));
             let px_scale = h / ui_h;
+            let p_lvl_np = self
+                .world
+                .as_ref()
+                .and_then(|wr| wr.player.as_ref())
+                .map(|p| p.level)
+                .unwrap_or(1);
             let nameplates = if self.show_nameplates {
                 self.world
                     .as_ref()
@@ -2392,6 +2400,8 @@ impl GpuState {
                         },
                         text: if np.is_friendly {
                             np.name
+                        } else if np.level >= p_lvl_np.saturating_add(10) {
+                            format!("{} (??)", np.name)
                         } else {
                             let elite = if np.is_elite { "+" } else { "" };
                             format!("{} ({}{elite})", np.name, np.level)
@@ -3308,7 +3318,7 @@ impl ApplicationHandler for ClientApp {
                                                     [1.0, 0.90, 0.25, 1.0],
                                                 );
                                             }
-                                            "/stuck" => {
+                                            "/stuck" | "/unstuck" => {
                                                 if let Some(w) = gpu.world.as_mut() {
                                                     let msg = w.cast_hearthstone(&gpu.device, &gpu.queue, &self.casc);
                                                     gpu.push_chat(msg, [0.45, 0.95, 0.55, 1.0]);
@@ -3353,14 +3363,15 @@ impl ApplicationHandler for ClientApp {
                                                         let qdone = wr.quests.iter().filter(|q| q.completed).count();
                                                         gpu.push_chat(
                                                             format!(
-                                                                "Lv.{} {} | HP {}/{} | AP {} | Quests {}/{}",
+                                                                "Lv.{} {} | HP {}/{} | AP {} | Quests {}/{} | Areas {}",
                                                                 p.level,
                                                                 gpu.selected_race.display_name(),
                                                                 p.hp,
                                                                 p.max_hp,
                                                                 ap,
                                                                 qdone,
-                                                                wr.quests.len()
+                                                                wr.quests.len(),
+                                                                wr.discovered_count()
                                                             ),
                                                             [1.0, 0.90, 0.25, 1.0],
                                                         );

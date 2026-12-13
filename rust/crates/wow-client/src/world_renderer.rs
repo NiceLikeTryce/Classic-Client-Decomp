@@ -2365,6 +2365,10 @@ impl WorldRenderer {
         None
     }
 
+    pub fn discovered_count(&self) -> usize {
+        self.discovered_areas.len()
+    }
+
     pub fn discover_area(&mut self, area_id: u32) -> Option<(u32, Option<u8>)> {
         if !self.discovered_areas.insert(area_id) {
             return None;
