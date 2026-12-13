@@ -63,4 +63,6 @@ extern u32 g_sub_1416722E0; u8 sub_1416722E0(u32 c) { return (g_sub_1416722E0 >>
 
 extern u32 g_sub_1416794C0[]; void sub_1416794C0(u32 c) { u32 v = c + 1; for (i32 i = 0; i < 0x33; ++i) { u32 d = g_sub_1416794C0[i]; if (d == v) return; if (!d) { g_sub_1416794C0[i] = v; return; } } }
 
+extern u8 g_sub_14164DFE0[]; i32 sub_14164DFE0(u32 c, i32 d) { if (!c) return -1; u8* q = g_sub_14164DFE0 + (long long)d * 0x20; i32 n = *reinterpret_cast<i32*>(q); if (!n) return -1; u32* p = *reinterpret_cast<u32**>(q + 8); for (i32 i = n - 1; i >= 0; --i) if (p[i] == c) return i; return -1; }
+
 } // namespace wow

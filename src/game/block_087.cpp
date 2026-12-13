@@ -49,13 +49,15 @@ extern void T_sub_1415D7470(i32); extern void U_sub_1415D7470(i32); void sub_141
 
 extern void* g_sub_1415D9FB0; extern void T_sub_1415D9FB0(void*, void*, void*, void*); void sub_1415D9FB0(void* a, void* b, void* c) { if (g_sub_1415D9FB0) T_sub_1415D9FB0(g_sub_1415D9FB0, a, b, c); }
 
-extern u8* A_sub_1415DC450(u32); extern u32 g_sub_1415DC450[]; u32 sub_1415DC450(u32 c) { u8* p = A_sub_1415DC450(c); if (p && (*reinterpret_cast<u32*>(p + 0x190) & 2)) return *reinterpret_cast<u32*>(p + (long long)c * 4 + 0x19c); return g_sub_1415DC450[c]; }
 
 
 extern u8 a_sub_1415E53B0; extern u8 b_sub_1415E53B0; extern u8 c_sub_1415E53B0; extern u8 d_sub_1415E53B0; void* sub_1415E53B0(u32 k) { switch (k) { case 0: return &a_sub_1415E53B0; case 1: return &b_sub_1415E53B0; case 2: return &c_sub_1415E53B0; default: return &d_sub_1415E53B0; } }
 
-extern void* g_sub_1415E7340; extern void A_sub_1415E7340(void*); extern void* h_sub_1415E7340; extern void B_sub_1415E7340(void*, void*); extern void C_sub_1415E7340(u32); extern void T_sub_1415E7340(u32); void sub_1415E7340() { A_sub_1415E7340(g_sub_1415E7340); B_sub_1415E7340(h_sub_1415E7340, g_sub_1415E7340); C_sub_1415E7340(0); T_sub_1415E7340(1); }
 
 extern i32 a_sub_1415DC9B0; extern i32 A_sub_1415DC9B0(); extern i32 b_sub_1415DC9B0; i32 sub_1415DC9B0() { if (!a_sub_1415DC9B0) return 0; i32 r = b_sub_1415DC9B0 - A_sub_1415DC9B0(); return r > 0 ? r : 0; }
+
+extern u8* A_sub_1415DC450(); extern u32 g_sub_1415DC450[]; u32 sub_1415DC450(u32 c) { u8* p = A_sub_1415DC450(); if (p && ((*reinterpret_cast<u32*>(p + 0x190) >> 1) & 1)) return *reinterpret_cast<u32*>(p + (long long)(i32)c * 4 + 0x19c); return g_sub_1415DC450[(i32)c]; }
+
+extern void* a_sub_1415E7340; extern void A_sub_1415E7340(void*); extern void* b_sub_1415E7340; extern void B_sub_1415E7340(void*, void*); extern void C_sub_1415E7340(u32); extern void T_sub_1415E7340(u32); void sub_1415E7340() { void* p = a_sub_1415E7340; A_sub_1415E7340(p); B_sub_1415E7340(b_sub_1415E7340, p); C_sub_1415E7340(0); T_sub_1415E7340(1); }
 
 } // namespace wow
