@@ -343,4 +343,26 @@ extern u8 g_sub_141478460; extern void A_sub_141478460(u8*, void*); extern void 
 
 void sub_14147B880(u8* p, u64 a, u64 b) { u32 n = *reinterpret_cast<u32*>(p + 0x20); if (!n) return; u8** arr = *reinterpret_cast<u8***>(p + 0x28); for (u32 i = 0; i < n; ++i) { u8* q = arr[i]; if (q && *reinterpret_cast<u64*>(q + 0x18) == a) { *reinterpret_cast<u64*>(q + 0x10) = b; return; } } }
 
+i32 F1_sub_141472990(u8*, u8*, bool*);
+bool sub_141472990(u8* c, u8* d, u8* r8) {
+    bool b = false;
+    if (F1_sub_141472990(c, d, &b)) {
+        u32 x = *(u32*)(r8 + 0xb0);
+        *(u32*)(r8 + 0xb0) = b ? (x | 0x400) : (x & ~0x400u);
+        return true;
+    }
+    return false;
+}
+
+i32 F1_sub_1414729E0(u8*, u8*, bool*);
+bool sub_1414729E0(u8* c, u8* d, u8* r8) {
+    bool b = false;
+    if (F1_sub_1414729E0(c, d, &b)) {
+        u32 x = *(u32*)(r8 + 0xb0);
+        *(u32*)(r8 + 0xb0) = b ? (x | 0x2000) : (x & ~0x2000u);
+        return true;
+    }
+    return false;
+}
+
 } // namespace wow

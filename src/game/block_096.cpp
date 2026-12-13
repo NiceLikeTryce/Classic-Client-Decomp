@@ -73,4 +73,15 @@ struct E_sub_14181D7A0 { u64 a[4]; };
 void F1_sub_14181D7A0(E_sub_14181D7A0*, E_sub_14181D7A0*, long long, u64);
 void sub_14181D7A0(E_sub_14181D7A0* c, E_sub_14181D7A0* d, u64 r8) { F1_sub_14181D7A0(c, d, d - c, r8); }
 
+u32 F1_sub_141818AA0(i32, i32);
+u32 sub_141818AA0(i32 c, i32 d) {
+    switch (c) {
+    case 4: return d ? 0xe4 : 0xe3;
+    case 0x11: return d ? 0xe6 : 0xe5;
+    case 0x1c: return d ? 0x41a : 0xf7;
+    case 0x55: return d ? 0x2ba : 0x2b9;
+    default: return F1_sub_141818AA0(c, d);
+    }
+}
+
 } // namespace wow
