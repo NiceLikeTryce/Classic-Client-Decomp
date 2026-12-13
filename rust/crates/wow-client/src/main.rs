@@ -994,9 +994,9 @@ impl GpuState {
                             right: bx + 180.0,
                             top: by - 6.0,
                         },
-                        text: format!("Backpack ({bag_used}/16)"),
+                        text: format!("Backpack ({bag_used}/16)  {}", Self::format_coins(p_coins)),
                         color: [1.0, 0.85, 0.15, 1.0],
-                        font_size: 12.0,
+                        font_size: 11.0,
                     });
                     if let Some(wr) = self.world.as_ref() {
                         for slot_i in 0..16 {
@@ -1187,7 +1187,7 @@ impl GpuState {
                             right: mx + 294.0,
                             top: my - 10.0,
                         },
-                        text: "Town Merchant (Click to Buy)".into(),
+                        text: format!("Town Merchant  ({})", Self::format_coins(p_coins)),
                         color: [1.0, 0.85, 0.15, 1.0],
                         font_size: 14.0,
                     });
@@ -1550,16 +1550,7 @@ impl GpuState {
                     color: [1.0, 1.0, 1.0, 1.0],
                     font_size: 11.0,
                 });
-                let g = p_coins / 10000;
-                let s = (p_coins % 10000) / 100;
-                let c = p_coins % 100;
-                let coin_str = if g > 0 {
-                    format!("{g}g {s}s {c}c")
-                } else if s > 0 {
-                    format!("{s}s {c}c")
-                } else {
-                    format!("{c}c")
-                };
+                let coin_str = Self::format_coins(p_coins);
                 lay.texts.push(DrawText {
                     frame_name: "PlayerMoneyText".into(),
                     rect: Rect {
@@ -2570,6 +2561,19 @@ impl GpuState {
         }
         self.queue.submit(std::iter::once(encoder.finish()));
         frame.present();
+    }
+
+    fn format_coins(coins: u32) -> String {
+        let g = coins / 10000;
+        let s = (coins % 10000) / 100;
+        let c = coins % 100;
+        if g > 0 {
+            format!("{g}g {s}s {c}c")
+        } else if s > 0 {
+            format!("{s}s {c}c")
+        } else {
+            format!("{c}c")
+        }
     }
 
     fn push_chat(&mut self, msg: impl Into<String>, color: [f32; 4]) {
