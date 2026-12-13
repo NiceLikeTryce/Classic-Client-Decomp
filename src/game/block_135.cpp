@@ -95,7 +95,7 @@ extern void A_sub_1421FDD60(u8*, u32*, u8*, u8*, u32); u8* sub_1421FDD60(u8* p, 
 
 extern void A_sub_1421C3540(u8*); void sub_1421C3540(u64* p) { A_sub_1421C3540(reinterpret_cast<u8*>(p[0] + p[2] * 0x18)); }
 
-void sub_1421CC850(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 0x18); (*reinterpret_cast<void (*const**)(u8*)>(q))[4](q); }
+u64 sub_1421CC850(u64 a1, u64 a2, u64 a3, u64 a4) { u64* p = *(u64**)(a1 + 24); return (*(u64(**)(void*, u64, u64, u64))(*p + 32))(p, a2, a3, a4); }
 
 void F1_sub_1421DF7D0(u64, i32);
 void sub_1421DF7D0(u64 c, i32 d) { F1_sub_1421DF7D0(c, (d * 2) ^ (d >> 31)); }

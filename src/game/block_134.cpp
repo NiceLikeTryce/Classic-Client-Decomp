@@ -111,9 +111,9 @@ u32 sub_142198530(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 0x168); if (!q) r
 
 u8* sub_1421B2A40(u8* p) { if (*p) return p; u8* q = *reinterpret_cast<u8**>(p + 0x98); return (*reinterpret_cast<u8* (*const**)(u8*)>(q))[0x88 / 8](q); }
 
-void sub_1421BB900(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 0x20); (*reinterpret_cast<void (*const**)(u8*)>(q))[4](q); }
+u64 sub_1421BB900(u64 a1, u64 a2, u64 a3, u64 a4) { u64* p = *(u64**)(a1 + 32); return (*(u64(**)(void*, u64, u64, u64))(*p + 32))(p, a2, a3, a4); }
 
-void sub_1421BB920(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 0x20); (*reinterpret_cast<void (*const**)(u8*)>(q))[6](q); }
+u64 sub_1421BB920(u64 a1, u64 a2, u64 a3, u64 a4) { u64* p = *(u64**)(a1 + 32); return (*(u64(**)(void*, u64, u64, u64))(*p + 48))(p, a2, a3, a4); }
 
 u64 F_14020A000_sub_142180250(u64, u64, u64, u64);
 u64 F_142193BF0_sub_142180250(u64, u64, u64, u64);
