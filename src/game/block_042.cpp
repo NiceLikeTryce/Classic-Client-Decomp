@@ -1,6 +1,7 @@
 #include "wow/types.h"
 
 namespace wow {
+struct S16 { u64 a, b; };
 
 extern void free_sized(void* p, u32 size);
 extern void helper_u32(void* arg, u32 id);
@@ -6707,19 +6708,7 @@ u64 F_140B663C0_sub_140ABE3C9(u64, u64, u64, u64);
 u64 F_1423635C0_sub_140ABF255(u64, u64, u64, u64);
 u64 F_140AF05D0_sub_140ABFFD0(u64, u64, u64, u64);
 
-u64 sub_140A81C50(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    rax = (u64)((u64)(&g_rip_1427879A8));
-    *(u16*)(rcx + 0x18) = (u16)(0ULL);
-    *(u16*)(rcx) = (u16)(rax);
-    rax = (u64)(rcx);
-    xmm[0] = (u64)(*(u16*)(rdx));
-    *(u16*)(rcx + 0x20) = (u16)(xmm[0]);
-    return rax;
-    return rax;
-}
+u64 sub_140A81C50(u64 a1, const S16* a2) { *(u32*)(a1 + 24) = 0; *(u64*)a1 = (u64)&g_rip_1427879A8; *(S16*)(a1 + 32) = *a2; return a1; }
 
 u64 sub_140A82650(u64 a1, u64 a2, u64 a3, u64 a4) {
     u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
@@ -7272,19 +7261,7 @@ u64 sub_140A98090(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
-u64 sub_140A985A0(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    rax = (u64)((u64)(&g_rip_14278AE60));
-    *(u16*)(rcx + 0x18) = (u16)(0ULL);
-    *(u16*)(rcx) = (u16)(rax);
-    rax = (u64)(rcx);
-    xmm[0] = (u64)(*(u16*)(rdx));
-    *(u16*)(rcx + 0x20) = (u16)(xmm[0]);
-    return rax;
-    return rax;
-}
+u64 sub_140A985A0(u64 a1, const S16* a2) { *(u32*)(a1 + 24) = 0; *(u64*)a1 = (u64)&g_rip_14278AE60; *(S16*)(a1 + 32) = *a2; return a1; }
 
 u64 sub_140A98670(u64 a1, u64 a2, u64 a3, u64 a4) {
     u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
