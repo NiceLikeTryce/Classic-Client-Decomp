@@ -2106,6 +2106,10 @@ impl GpuState {
                 }
                 hurt_ev = step_ev.player_damage_taken;
                 died_ev = step_ev.player_died;
+                if self.show_merchant && !world.merchant_in_range() {
+                    self.show_merchant = false;
+                    hud_dirty = true;
+                }
                 world.stream_tiles_if_needed(&self.device, &self.queue, casc);
                 if let Some(aid) = world.current_area_id() {
                     if self.last_area_id != Some(aid) {

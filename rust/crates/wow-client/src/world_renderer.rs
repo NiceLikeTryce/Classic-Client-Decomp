@@ -2519,6 +2519,19 @@ impl WorldRenderer {
         p.mounted
     }
 
+    pub fn merchant_in_range(&self) -> bool {
+        let Some(idx) = self.selected_target else {
+            return false;
+        };
+        let Some(c) = self.creatures.get(idx) else {
+            return false;
+        };
+        let Some(p) = self.player.as_ref() else {
+            return false;
+        };
+        c.alive && c.is_friendly && (c.pos - p.pos).length() <= 18.0
+    }
+
     pub fn interact_with_target(&mut self) -> Option<String> {
         let idx = self.selected_target?;
         let (c_name, c_pos, friendly) = {
