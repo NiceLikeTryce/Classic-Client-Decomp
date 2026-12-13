@@ -3193,10 +3193,40 @@ impl ApplicationHandler for ClientApp {
                                                 gpu.chat_lines.clear();
                                             }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /tar <name>, /goto <place>, /yell, /dance, /cheer, /wave, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /tar <name>, /goto <place>, /roll, /flip, /yell, /dance, /cheer, /wave, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
-                                                if let Some(tq) = msg.strip_prefix("/target ").or_else(|| msg.strip_prefix("/tar ")) {
+                                                if msg == "/roll" || msg == "/random" || msg.starts_with("/roll ") || msg.starts_with("/random ") {
+                                                    let arg = msg.split_once(' ').map(|(_, r)| r.trim()).unwrap_or("");
+                                                    let (lo, hi) = if let Some((a, b)) = arg.split_once('-') {
+                                                        let lo = a.trim().parse::<u32>().unwrap_or(1).max(1);
+                                                        let hi = b.trim().parse::<u32>().unwrap_or(100).max(lo);
+                                                        (lo, hi)
+                                                    } else if let Ok(max_v) = arg.parse::<u32>() {
+                                                        (1, max_v.max(1))
+                                                    } else {
+                                                        (1, 100)
+                                                    };
+                                                    let nanos = std::time::SystemTime::now()
+                                                        .duration_since(std::time::UNIX_EPOCH)
+                                                        .map(|d| d.subsec_nanos())
+                                                        .unwrap_or(42);
+                                                    let roll = lo + (nanos % (hi - lo + 1));
+                                                    gpu.push_chat(
+                                                        format!("{} rolls {roll} ({lo}-{hi})", gpu.selected_race.display_name()),
+                                                        [1.0, 0.90, 0.25, 1.0],
+                                                    );
+                                                } else if msg == "/flip" {
+                                                    let nanos = std::time::SystemTime::now()
+                                                        .duration_since(std::time::UNIX_EPOCH)
+                                                        .map(|d| d.subsec_nanos())
+                                                        .unwrap_or(0);
+                                                    let side = if nanos.is_multiple_of(2) { "Heads" } else { "Tails" };
+                                                    gpu.push_chat(
+                                                        format!("You flip a copper coin. It lands on {side}!"),
+                                                        [1.0, 0.90, 0.25, 1.0],
+                                                    );
+                                                } else if let Some(tq) = msg.strip_prefix("/target ").or_else(|| msg.strip_prefix("/tar ")) {
                                                     if let Some(res) = gpu.world.as_mut().and_then(|w| w.target_by_name(tq)) {
                                                         gpu.push_chat(res, [0.45, 0.95, 0.55, 1.0]);
                                                         if let Some(a) = gpu.audio.as_ref() {
