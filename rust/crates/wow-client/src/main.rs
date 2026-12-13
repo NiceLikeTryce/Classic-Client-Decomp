@@ -543,12 +543,23 @@ impl GpuState {
                 );
                 let ui_h_cur = 768.0f32;
                 let ui_w_cur = ui_h_cur * (w / h.max(1.0));
-                let (p_lvl, p_xp, p_xpn, p_hp, p_mhp, p_mp, p_mmp) = self
+                let (p_lvl, p_xp, p_xpn, p_hp, p_mhp, p_mp, p_mmp, p_coins) = self
                     .world
                     .as_ref()
                     .and_then(|wr| wr.player.as_ref())
-                    .map(|p| (p.level, p.xp, p.xp_to_next, p.hp, p.max_hp, p.mana, p.max_mana))
-                    .unwrap_or((1, 0, 400, 100, 100, 100, 100));
+                    .map(|p| {
+                        (
+                            p.level,
+                            p.xp,
+                            p.xp_to_next,
+                            p.hp,
+                            p.max_hp,
+                            p.mana,
+                            p.max_mana,
+                            p.gold_copper,
+                        )
+                    })
+                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0));
                 let bar_left = (ui_w_cur - 1024.0) * 0.5;
                 // Authentic purple MainMenuExpBar fill right inside MainMenuBar
                 let xp_frac = (p_xp as f32 / p_xpn.max(1) as f32).clamp(0.0, 1.0);
@@ -628,6 +639,28 @@ impl GpuState {
                     text: format!("{p_mp}/{p_mmp}"),
                     color: [1.0, 1.0, 1.0, 1.0],
                     font_size: 11.0,
+                });
+                let g = p_coins / 10000;
+                let s = (p_coins % 10000) / 100;
+                let c = p_coins % 100;
+                let coin_str = if g > 0 {
+                    format!("{g}g {s}s {c}c")
+                } else if s > 0 {
+                    format!("{s}s {c}c")
+                } else {
+                    format!("{c}c")
+                };
+                lay.texts.push(DrawText {
+                    frame_name: "PlayerMoneyText".into(),
+                    rect: Rect {
+                        left: bar_left + 840.0,
+                        bottom: 10.0,
+                        right: bar_left + 960.0,
+                        top: 30.0,
+                    },
+                    text: coin_str,
+                    color: [1.0, 0.88, 0.35, 1.0],
+                    font_size: 12.0,
                 });
                 // Authentic MainMenuBar action slots 1, 2, 3 with real Blizzard spell icons
                 for (i, (icon_path, key_label)) in [
@@ -909,7 +942,12 @@ impl GpuState {
                         sprint,
                     },
                 );
+                let mut pending_spell_hits = Vec::new();
                 if step_ev.hud_dirty {
+                    hud_dirty = true;
+                }
+                if !step_ev.spell_hits.is_empty() {
+                    pending_spell_hits = step_ev.spell_hits;
                     hud_dirty = true;
                 }
                 if let Some((wpos, dmg)) = step_ev.player_damage_taken {
@@ -919,6 +957,7 @@ impl GpuState {
                             amount: dmg,
                             is_spell: false,
                             xp_gained: 0,
+                            coins_gained: 0,
                             leveled_up_to: None,
                         },
                         spawned: now,
@@ -931,6 +970,10 @@ impl GpuState {
                         self.last_area_id = Some(aid);
                         changed_area = Some(aid);
                     }
+                }
+                if !pending_spell_hits.is_empty() {
+                    let _ = world;
+                    self.handle_combat_hits(pending_spell_hits, casc, font);
                 }
             }
             if hud_dirty {
@@ -1084,15 +1127,20 @@ impl GpuState {
                                 combat_quads.push(gq);
                             }
                             if fh.hit.xp_gained > 0 {
+                                let loot_str = if fh.hit.coins_gained > 0 {
+                                    format!("+{} XP  (+{}c)", fh.hit.xp_gained, fh.hit.coins_gained)
+                                } else {
+                                    format!("+{} XP", fh.hit.xp_gained)
+                                };
                                 let xp_label = DrawText {
                                     frame_name: "XpText".into(),
                                     rect: Rect {
-                                        left: ux - 50.0,
-                                        right: ux + 50.0,
+                                        left: ux - 80.0,
+                                        right: ux + 80.0,
                                         bottom: uy + 14.0,
                                         top: uy + 34.0,
                                     },
-                                    text: format!("+{} XP", fh.hit.xp_gained),
+                                    text: loot_str,
                                     color: [0.85, 0.45, 1.0, (1.0 - age).clamp(0.0, 1.0)],
                                     font_size: 15.0,
                                 };

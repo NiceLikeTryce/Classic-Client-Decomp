@@ -228,7 +228,17 @@ pub struct CombatHit {
     pub amount: i32,
     pub is_spell: bool,
     pub xp_gained: u32,
+    pub coins_gained: u32,
     pub leveled_up_to: Option<u8>,
+}
+
+struct SpellProjectile {
+    pos: Vec3,
+    target_idx: usize,
+    dmg: i32,
+    speed: f32,
+    is_arcane: bool,
+    ttl: f32,
 }
 
 /// Authentic WoW Classic 1.14.2 XP needed to advance from `level` to `level + 1`.
@@ -269,6 +279,7 @@ pub struct PlayerCharacter {
     pub max_hp: i32,
     pub mana: i32,
     pub max_mana: i32,
+    pub gold_copper: u32,
     pub cooldown_sec: f32,
     pub regen_accum: f32,
     pub stand_seq: usize,
@@ -445,6 +456,7 @@ impl PlayerCharacter {
             max_hp: 100,
             mana: 100,
             max_mana: 100,
+            gold_copper: 0,
             cooldown_sec: 0.0,
             regen_accum: 0.0,
             stand_seq,
@@ -932,6 +944,12 @@ pub struct WorldRenderer {
     seen_doodads: HashSet<u32>,
     tiles: HashMap<(i32, i32), LoadedTile>,
     creatures: Vec<WorldCreature>,
+    projectiles: Vec<SpellProjectile>,
+    proj_vb: wgpu::Buffer,
+    proj_ib: wgpu::Buffer,
+    proj_index_count: u32,
+    proj_fire_bg: wgpu::BindGroup,
+    proj_arcane_bg: wgpu::BindGroup,
     pub selected_target: Option<usize>,
     last_view_proj: Mat4,
     elapsed_sec: f32,
@@ -1141,6 +1159,10 @@ impl WorldRenderer {
         });
 
         let depth_view = create_depth(device, width, height);
+        let proj_fire_bg = upload_tex(device, queue, &tex_bgl, &sampler, 1, 1, &[255, 130, 25, 255]);
+        let proj_arcane_bg = upload_tex(device, queue, &tex_bgl, &sampler, 1, 1, &[120, 175, 255, 255]);
+        let (proj_vb, proj_ib, proj_index_count) = create_octahedron_buffers(device);
+
         let mut world = Self {
             pipeline,
             water_pipeline,
@@ -1159,6 +1181,12 @@ impl WorldRenderer {
             seen_doodads: HashSet::new(),
             tiles: HashMap::new(),
             creatures: Vec::new(),
+            projectiles: Vec::new(),
+            proj_vb,
+            proj_ib,
+            proj_index_count,
+            proj_fire_bg,
+            proj_arcane_bg,
             selected_target: None,
             last_view_proj: Mat4::IDENTITY,
             elapsed_sec: 0.0,
@@ -1195,36 +1223,7 @@ impl WorldRenderer {
         }
         world.player = player;
         world.camera.pos = spawn_pos + Vec3::new(-8.0, -4.0, 4.5);
-
-        // Spawn authentic bone-animated Elwynn wildlife patrolling near Goldshire
-        let wildlife_specs = [
-            ("Timber Wolf", 2u8, 65, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", -9444.0, 80.0, 6.0, 0.0, 0.9),
-            ("Young Wolf", 1u8, 45, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", -9478.0, 88.0, 7.5, 2.1, 0.85),
-            ("Young Forest Bear", 8u8, 160, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", -9432.0, 44.0, 5.5, 1.0, 0.95),
-            ("Deer", 1u8, 30, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", -9488.0, 50.0, 8.0, 3.8, 0.9),
-        ];
-        for (name, lvl, hp, m2p, texp, x, y, rad, phase, scale) in wildlife_specs {
-            let z = world.sample_height(x, y).unwrap_or(spawn_z);
-            if let Some(mut c) = WorldCreature::load(
-                device,
-                queue,
-                &world.tex_bgl,
-                &world.sampler,
-                casc,
-                name,
-                lvl,
-                hp,
-                m2p,
-                texp,
-                Vec3::new(x, y, z),
-                rad,
-                phase,
-                scale,
-            ) {
-                c.update(queue, 0.0, Some(z), None);
-                world.creatures.push(c);
-            }
-        }
+        world.spawn_local_wildlife(device, queue, casc, spawn_xy);
 
         println!(
             "Loaded streaming Eastern Kingdoms world at tile {:?} ({} tiles, {} wildlife, player={})",
@@ -1712,6 +1711,48 @@ impl WorldRenderer {
             p.update_mesh(queue, 0.0);
         }
         self.camera.pos = dest + Vec3::new(-8.0, -4.0, 4.5);
+        self.spawn_local_wildlife(device, queue, casc, (x, y));
+    }
+
+    fn spawn_local_wildlife(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        casc: &CascArchive,
+        center_xy: (f32, f32),
+    ) {
+        self.creatures.clear();
+        self.projectiles.clear();
+        let (cx, cy) = center_xy;
+        let base_z = self.sample_height(cx, cy).unwrap_or(60.0);
+        let wildlife_specs = [
+            ("Timber Wolf", 2u8, 65, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
+            ("Young Wolf", 1u8, 45, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx - 18.0, cy + 23.0, 7.5, 2.1, 0.85),
+            ("Young Forest Bear", 8u8, 160, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
+            ("Deer", 1u8, 30, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
+        ];
+        for (name, lvl, hp, m2p, texp, x, y, rad, phase, scale) in wildlife_specs {
+            let z = self.sample_height(x, y).unwrap_or(base_z);
+            if let Some(mut c) = WorldCreature::load(
+                device,
+                queue,
+                &self.tex_bgl,
+                &self.sampler,
+                casc,
+                name,
+                lvl,
+                hp,
+                m2p,
+                texp,
+                Vec3::new(x, y, z),
+                rad,
+                phase,
+                scale,
+            ) {
+                c.update(queue, 0.0, Some(z), None);
+                self.creatures.push(c);
+            }
+        }
     }
 
     pub fn set_player_appearance(
@@ -1871,6 +1912,7 @@ impl WorldRenderer {
 #[derive(Default)]
 pub struct StepEvents {
     pub player_damage_taken: Option<(Vec3, i32)>,
+    pub spell_hits: Vec<CombatHit>,
     pub hud_dirty: bool,
 }
 
@@ -1993,40 +2035,78 @@ impl WorldRenderer {
         let p_lvl = p.level as i32;
         let mut total_xp = 0u32;
         match slot {
-            1 | 2 => {
+            1 => {
                 if let Some(ti) = self.selected_target {
                     if let Some(c) = self.creatures.get_mut(ti) {
-                        let range = if slot == 1 { 8.0 } else { 35.0 };
                         let delta = c.pos - p_pos;
-                        if c.alive && delta.length() <= range {
+                        if c.alive && delta.length() <= 8.0 {
                             p.yaw = delta.y.atan2(delta.x);
-                            let dmg = (if slot == 1 { 22 } else { 32 }) + (p_lvl - 1) * 6;
+                            let dmg = 22 + (p_lvl - 1) * 6;
                             c.take_damage(dmg);
-                            let xp = if !c.alive { 85 + c.level as u32 * 25 } else { 0 };
+                            let (xp, coins) = if !c.alive {
+                                (85 + c.level as u32 * 25, 12 + c.level as u32 * 7)
+                            } else {
+                                (0, 0)
+                            };
                             total_xp += xp;
+                            p.gold_copper += coins;
                             hits.push(CombatHit {
                                 world_pos: c.pos + Vec3::new(0.0, 0.0, 2.0 * c.scale),
                                 amount: dmg,
-                                is_spell: slot == 2,
+                                is_spell: false,
                                 xp_gained: xp,
+                                coins_gained: coins,
                                 leveled_up_to: None,
                             });
                         }
                     }
                 }
             }
+            2 => {
+                if let Some(ti) = self.selected_target {
+                    if let Some(c) = self.creatures.get(ti) {
+                        let delta = c.pos - p_pos;
+                        if c.alive && delta.length() <= 35.0 {
+                            p.yaw = delta.y.atan2(delta.x);
+                            let dmg = 32 + (p_lvl - 1) * 6;
+                            self.projectiles.push(SpellProjectile {
+                                pos: p_pos + Vec3::new(0.0, 0.0, 1.3),
+                                target_idx: ti,
+                                dmg,
+                                speed: 28.0,
+                                is_arcane: false,
+                                ttl: 3.0,
+                            });
+                        }
+                    }
+                }
+            }
             _ => {
-                for c in &mut self.creatures {
+                for (ti, c) in self.creatures.iter_mut().enumerate() {
                     if c.alive && (c.pos - p_pos).length() <= 14.0 {
                         let dmg = 18 + (p_lvl - 1) * 4;
                         c.take_damage(dmg);
-                        let xp = if !c.alive { 85 + c.level as u32 * 25 } else { 0 };
+                        let (xp, coins) = if !c.alive {
+                            (85 + c.level as u32 * 25, 12 + c.level as u32 * 7)
+                        } else {
+                            (0, 0)
+                        };
                         total_xp += xp;
+                        p.gold_copper += coins;
+                        self.projectiles.push(SpellProjectile {
+                            pos: c.pos + Vec3::new(0.0, 0.0, 1.2 * c.scale),
+                            target_idx: ti,
+                            dmg: 0,
+                            speed: 0.0,
+                            is_arcane: true,
+                            ttl: 0.35,
+                        });
                         hits.push(CombatHit {
                             world_pos: c.pos + Vec3::new(0.0, 0.0, 2.0 * c.scale),
                             amount: dmg,
                             is_spell: true,
                             xp_gained: xp,
+                            coins_gained: coins,
                             leveled_up_to: None,
                         });
                     }
@@ -2227,6 +2307,77 @@ impl WorldRenderer {
                 any_aggro = true;
             }
         }
+        // Advance flying 3D spell projectiles and resolve impacts
+        let mut proj_xp = 0u32;
+        let mut proj_coins = 0u32;
+        let mut i = 0usize;
+        while i < self.projectiles.len() {
+            self.projectiles[i].ttl -= dt;
+            if self.projectiles[i].ttl <= 0.0 {
+                self.projectiles.swap_remove(i);
+                continue;
+            }
+            if self.projectiles[i].dmg == 0 {
+                i += 1;
+                continue;
+            }
+            let tidx = self.projectiles[i].target_idx;
+            let Some(c) = self.creatures.get_mut(tidx) else {
+                self.projectiles.swap_remove(i);
+                continue;
+            };
+            let target_p = c.pos + Vec3::new(0.0, 0.0, 1.1 * c.scale);
+            let delta = target_p - self.projectiles[i].pos;
+            let dist = delta.length();
+            let step = self.projectiles[i].speed * dt;
+            if dist <= step + 0.65 {
+                let dmg = self.projectiles[i].dmg;
+                if c.alive {
+                    c.take_damage(dmg);
+                    let (xp, coins) = if !c.alive {
+                        (85 + c.level as u32 * 25, 12 + c.level as u32 * 7)
+                    } else {
+                        (0, 0)
+                    };
+                    proj_xp += xp;
+                    proj_coins += coins;
+                    events.spell_hits.push(CombatHit {
+                        world_pos: c.pos + Vec3::new(0.0, 0.0, 2.0 * c.scale),
+                        amount: dmg,
+                        is_spell: true,
+                        xp_gained: xp,
+                        coins_gained: coins,
+                        leveled_up_to: None,
+                    });
+                    events.hud_dirty = true;
+                }
+                self.projectiles.swap_remove(i);
+            } else {
+                self.projectiles[i].pos += delta / dist * step;
+                i += 1;
+            }
+        }
+        if proj_xp > 0 || proj_coins > 0 {
+            if let Some(p) = self.player.as_mut() {
+                p.gold_copper += proj_coins;
+                p.xp += proj_xp;
+                let mut dinged = None;
+                while p.xp >= p.xp_to_next && p.level < 60 {
+                    p.xp -= p.xp_to_next;
+                    p.level += 1;
+                    p.xp_to_next = classic_xp_to_next(p.level);
+                    p.max_hp += 25;
+                    p.hp = p.max_hp;
+                    p.max_mana += 20;
+                    p.mana = p.max_mana;
+                    dinged = Some(p.level);
+                }
+                if let Some(last) = events.spell_hits.last_mut() {
+                    last.leveled_up_to = dinged;
+                }
+            }
+        }
+
         if let Some(p) = self.player.as_mut() {
             p.cooldown_sec = (p.cooldown_sec - dt).max(0.0);
             if dmg_taken_total > 0 {
@@ -2251,6 +2402,38 @@ impl WorldRenderer {
                     events.hud_dirty = true;
                 }
             }
+        }
+
+        if !self.projectiles.is_empty() {
+            let mut pverts = Vec::with_capacity(self.projectiles.len().min(32) * 6);
+            for sp in self.projectiles.iter().take(32) {
+                let r = if sp.is_arcane { 0.85 } else { 0.42 };
+                let c = sp.pos;
+                let pts = [
+                    [c.x + r, c.y, c.z],
+                    [c.x - r, c.y, c.z],
+                    [c.x, c.y + r, c.z],
+                    [c.x, c.y - r, c.z],
+                    [c.x, c.y, c.z + r],
+                    [c.x, c.y, c.z - r],
+                ];
+                let norms = [
+                    [1.0, 0.0, 0.0],
+                    [-1.0, 0.0, 0.0],
+                    [0.0, 1.0, 0.0],
+                    [0.0, -1.0, 0.0],
+                    [0.0, 0.0, 1.0],
+                    [0.0, 0.0, -1.0],
+                ];
+                for k in 0..6 {
+                    pverts.push(WorldVertex {
+                        pos: pts[k],
+                        normal: norms[k],
+                        uv: [0.5, 0.5],
+                    });
+                }
+            }
+            queue.write_buffer(&self.proj_vb, 0, bytemuck::cast_slice(&pverts));
         }
 
         let aspect = width.max(1) as f32 / height.max(1) as f32;
@@ -2319,6 +2502,20 @@ impl WorldRenderer {
             pass.set_vertex_buffer(0, c.vb.slice(..));
             pass.set_index_buffer(c.ib.slice(..), wgpu::IndexFormat::Uint32);
             pass.draw_indexed(0..c.index_count, 0, 0..1);
+        }
+
+        // Flying 3D spell projectiles (fireballs & arcane bursts)
+        for (pi, sp) in self.projectiles.iter().take(32).enumerate() {
+            let bg = if sp.is_arcane {
+                &self.proj_arcane_bg
+            } else {
+                &self.proj_fire_bg
+            };
+            pass.set_bind_group(1, bg, &[]);
+            pass.set_vertex_buffer(0, self.proj_vb.slice(..));
+            pass.set_index_buffer(self.proj_ib.slice(..), wgpu::IndexFormat::Uint32);
+            let start = (pi as u32) * self.proj_index_count;
+            pass.draw_indexed(start..start + self.proj_index_count, 0, 0..1);
         }
 
         // Translucent MH2O water surfaces (lakes, ponds, rivers)
@@ -2577,6 +2774,42 @@ fn upload_tex(
             },
         ],
     })
+}
+
+fn create_octahedron_buffers(device: &wgpu::Device) -> (wgpu::Buffer, wgpu::Buffer, u32) {
+    let init_verts = vec![
+        WorldVertex {
+            pos: [0.0, 0.0, 0.0],
+            normal: [0.0, 0.0, 1.0],
+            uv: [0.5, 0.5],
+        };
+        32 * 6
+    ];
+    let mut indices = Vec::with_capacity(32 * 24);
+    for slot in 0..32u32 {
+        let b = slot * 6;
+        indices.extend_from_slice(&[
+            b, b + 2, b + 4,
+            b + 2, b + 1, b + 4,
+            b + 1, b + 3, b + 4,
+            b + 3, b, b + 4,
+            b + 2, b, b + 5,
+            b + 1, b + 2, b + 5,
+            b + 3, b + 1, b + 5,
+            b, b + 3, b + 5,
+        ]);
+    }
+    let vb = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+        label: Some("proj-vb"),
+        contents: bytemuck::cast_slice(&init_verts),
+        usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
+    });
+    let ib = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+        label: Some("proj-ib"),
+        contents: bytemuck::cast_slice(&indices),
+        usage: wgpu::BufferUsages::INDEX,
+    });
+    (vb, ib, 24)
 }
 
 #[cfg(test)]
