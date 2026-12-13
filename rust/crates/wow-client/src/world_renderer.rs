@@ -1164,6 +1164,7 @@ pub struct WorldRenderer {
     m2_cache: HashMap<String, Option<CachedM2>>,
     seen_wmos: HashSet<u32>,
     seen_doodads: HashSet<u32>,
+    discovered_areas: HashSet<u32>,
     tiles: HashMap<(i32, i32), LoadedTile>,
     creatures: Vec<WorldCreature>,
     pub quests: Vec<QuestEntry>,
@@ -1404,6 +1405,7 @@ impl WorldRenderer {
             m2_cache: HashMap::new(),
             seen_wmos: HashSet::new(),
             seen_doodads: HashSet::new(),
+            discovered_areas: HashSet::new(),
             tiles: HashMap::new(),
             creatures: Vec::new(),
             quests: vec![
@@ -2231,6 +2233,14 @@ impl WorldRenderer {
         None
     }
 
+    pub fn discover_area(&mut self, area_id: u32) -> Option<(u32, Option<u8>)> {
+        if !self.discovered_areas.insert(area_id) {
+            return None;
+        }
+        let p = self.player.as_mut()?;
+        Some(p.grant_xp(45))
+    }
+
     pub fn current_area_id(&self) -> Option<u32> {
         let focus = if self.camera.free_fly {
             self.camera.pos
@@ -2994,7 +3004,12 @@ impl WorldRenderer {
         }
 
         if let Some(p) = self.player.as_mut() {
-            p.cooldown_sec = (p.cooldown_sec - dt).max(0.0);
+            if p.cooldown_sec > 0.0 {
+                p.cooldown_sec = (p.cooldown_sec - dt).max(0.0);
+                if p.cooldown_sec == 0.0 {
+                    events.hud_dirty = true;
+                }
+            }
             if p.blessing_sec > 0.0 {
                 p.blessing_sec = (p.blessing_sec - dt).max(0.0);
             }

@@ -1677,7 +1677,25 @@ impl GpuState {
                     }
                     self.window
                         .set_title(&format!("World of Warcraft Classic 1.14.2 - {name}"));
-                    self.push_chat(format!("Discovered {name}."), [1.0, 0.88, 0.3, 1.0]);
+                    let discovery = self.world.as_mut().and_then(|w| w.discover_area(aid));
+                    if let Some((xp, ding)) = discovery {
+                        self.push_chat(
+                            format!("Discovered {name}: +{xp} experience gained!"),
+                            [1.0, 0.88, 0.3, 1.0],
+                        );
+                        if let Some(lvl) = ding {
+                            self.push_chat(
+                                format!("Congratulations, you have reached Level {lvl}!"),
+                                [1.0, 0.9, 0.1, 1.0],
+                            );
+                            if let Some(a) = self.audio.as_ref() {
+                                a.play_level_up(casc);
+                            }
+                            self.show_banner(&format!("Level {lvl}!"), font);
+                        }
+                    } else {
+                        self.push_chat(format!("Entered {name}."), [0.85, 0.85, 0.95, 1.0]);
+                    }
                     self.rebuild_ui(casc, glue_env, frame_env, strings, font);
                     if let Some(f) = font {
                         let w = self.config.width as f32;
