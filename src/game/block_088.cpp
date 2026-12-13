@@ -68,4 +68,6 @@ extern u8 g_sub_141637C50; extern void* T_sub_141637C50(void*, u32, void*, u32);
 
 extern u8 g_sub_141726A90; extern void T_sub_141726A90(void*, u32); void sub_141726A90(u32 a) { T_sub_141726A90(&g_sub_141726A90, a); }
 
+extern void A_sub_14162A370(u8*); u8* sub_14162A370(u8* p) { *reinterpret_cast<u64*>(p + 0x14) = 0; *reinterpret_cast<u32*>(p + 0x1c) = 0; A_sub_14162A370(p); return p; }
+
 } // namespace wow
