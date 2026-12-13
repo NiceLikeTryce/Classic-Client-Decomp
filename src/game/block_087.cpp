@@ -6663,20 +6663,7 @@ u64 sub_1415DCE70(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
-u64 sub_1415DD940(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    rax = (u64)(*(u16*)(&g_rip_1431705D0));
-    { u64 _r = (u64)(rax) & (u64)(rax); zf = (_r == 0); sf = (_r >> 63) & 1; cf = 0; of = 0; }
-    if (zf) goto L_1415DD955;
-    xmm[0] = (u64)(*(u16*)(rax + 0x1c0));
-    return rax;
-    L_1415DD955:;
-    xmm[0] = (u64)(*(u16*)(&g_rip_1425E4458));
-    return rax;
-    return rax;
-}
+float sub_1415DD940(u64 a1, u64 a2, u64 a3, u64 a4) { u64 p = *(u64*)&g_rip_1431705D0; return p ? *(float*)(p + 448) : *(float*)&g_rip_1425E4458; }
 
 u64 sub_1415DE1F0(u64 a1, u64 a2, u64 a3, u64 a4) {
     u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
