@@ -41,7 +41,7 @@ extern void A_sub_140BFB070(u8*, u32); u8 sub_140BFB070(u8* p, u8* q) { A_sub_14
 
 u8 sub_140BFF170(u8* p) { long long n = *reinterpret_cast<i32*>(p + 8); if (n > 0) { u8* a = *reinterpret_cast<u8**>(p); for (long long i = 0; i < n; ++i, a += 0xc) { u32 v = *reinterpret_cast<u32*>(a); if (v != 0 && v != 1) return 0; } } return 1; }
 
-void sub_140BE2170(u8* p) { *reinterpret_cast<u64*>(p) = 0; *reinterpret_cast<u64*>(p + 8) = 0; p[0x88] = 0; }
+void sub_140BE2170(u64 a1) { *(u64*)((u64)(a1)) = (u64)(0); *(u64*)(((u64)(a1) + 8)) = (u64)(0); *(u8*)(((u64)(a1) + 136)) = (u8)(0); }
 
 u64 F_1405B8080_sub_140BC02D0(u64, u64, u64, u64);
 u64 F_1405B8120_sub_140BC02D0(u64, u64, u64, u64);

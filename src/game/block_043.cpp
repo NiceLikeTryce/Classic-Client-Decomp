@@ -169,7 +169,7 @@ extern u8 g_sub_140AD4FC0; extern void A_sub_140AD4FC0(u8*); u8* sub_140AD4FC0(u
 
 extern u8 g_sub_140ADCA80; u8* sub_140ADCA80(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) { *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<void**>(p) = &g_sub_140ADCA80; u32* x = reinterpret_cast<u32*>(p + 0x28); *reinterpret_cast<u32**>(p + 0x20) = x; x[0] = a; x[1] = b; (*reinterpret_cast<u32**>(p + 0x20))[2] = c; (*reinterpret_cast<u32**>(p + 0x20))[3] = d; (*reinterpret_cast<u32**>(p + 0x20))[4] = e; (*reinterpret_cast<u32**>(p + 0x20))[5] = f; return p; }
 
-u8* sub_140AE9620(u8* p, u32 a, u32 b, u8 c) { *reinterpret_cast<u32*>(p) = a; *reinterpret_cast<u32*>(p + 4) = b; p[8] = c; return p; }
+u64 sub_140AE9620(u64 a1, u64 a2, u64 a3, u64 a4) { *(u32*)((u64)(a1)) = (u32)(a2); *(u32*)(((u64)(a1) + 4)) = (u32)(a3); *(u8*)(((u64)(a1) + 8)) = (u8)(a4); return (u64)(a1); }
 
 struct E_sub_140AC3930 { u8 p[0x38]; };
 void F1_sub_140AC3930(E_sub_140AC3930*, E_sub_140AC3930*, long long);
