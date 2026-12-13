@@ -141,4 +141,10 @@ extern void A_sub_14211A3E0(u8*, u64, u8*, u32*); void sub_14211A3E0(u8* a, u8* 
 void F1_sub_1421311B0(u8*);
 void sub_1421311B0(u8* c) { F1_sub_1421311B0(c - 0x10); }
 
+void F1_sub_142102970(u8*, u8*);
+void sub_142102970(u8* c, u8* d) { F1_sub_142102970(c, d + 0x10); }
+
+void F1_sub_142102980(u8*, u8*);
+void sub_142102980(u8* c, u8* d) { F1_sub_142102980(c, d + 0x10); }
+
 } // namespace wow

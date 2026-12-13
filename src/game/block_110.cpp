@@ -137,4 +137,6 @@ struct E_sub_141B918E0 { u8 p[40]; };
 void F1_sub_141B918E0(E_sub_141B918E0*, E_sub_141B918E0*, long long, u8);
 void sub_141B918E0(E_sub_141B918E0* c, E_sub_141B918E0* d, u8 r8) { F1_sub_141B918E0(c, d, d - c, r8); }
 
+u64 sub_141BAE7E0(u64* c, u32* d) { return (*(u64(__fastcall**)(u32))*c)(*d); }
+
 } // namespace wow

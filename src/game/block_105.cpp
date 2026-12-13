@@ -220,4 +220,7 @@ void sub_141A56630(u8* c) { F1_sub_141A56630(c, 1); }
 void F1_sub_141A775E0(u8*, u32);
 void sub_141A775E0(u8* c) { F1_sub_141A775E0(c, 0); }
 
+u64 F1_sub_141A56F50(u8*, u32);
+u64 sub_141A56F50(u8* c, u8 d) { return F1_sub_141A56F50(c, d); }
+
 } // namespace wow
