@@ -3522,18 +3522,15 @@ impl ApplicationHandler for ClientApp {
                                     } else if code == KeyCode::KeyH || code == KeyCode::Digit4 {
                                         let race = gpu.selected_race;
                                         if let Some(w) = gpu.world.as_mut() {
-                                            let mounted = w.toggle_mount(&gpu.device, &gpu.queue, &self.casc, race);
-                                            gpu.push_chat(
-                                                if mounted {
-                                                    "Summoned mount (+60% speed)."
-                                                } else {
-                                                    "Dismounted."
-                                                },
-                                                [0.85, 0.90, 1.0, 1.0],
-                                            );
+                                            match w.toggle_mount(&gpu.device, &gpu.queue, &self.casc, race) {
+                                                Ok(true) => gpu.push_chat("Summoned mount (+60% speed).", [0.85, 0.90, 1.0, 1.0]),
+                                                Ok(false) => gpu.push_chat("Dismounted.", [0.85, 0.90, 1.0, 1.0]),
+                                                Err(msg) => gpu.push_chat(msg, [1.0, 0.35, 0.35, 1.0]),
+                                            }
                                             if let Some(a) = gpu.audio.as_ref() {
                                                 a.play_button_click(&self.casc);
                                             }
+                                            hud_dirty = true;
                                         }
                                     } else if code == KeyCode::KeyX {
                                         let sat = gpu
@@ -3976,20 +3973,11 @@ impl ApplicationHandler for ClientApp {
                                             if slot == 4 {
                                                 let race = gpu.selected_race;
                                                 if let Some(wr) = gpu.world.as_mut() {
-                                                    let mounted = wr.toggle_mount(
-                                                        &gpu.device,
-                                                        &gpu.queue,
-                                                        &self.casc,
-                                                        race,
-                                                    );
-                                                    gpu.push_chat(
-                                                        if mounted {
-                                                            "Summoned mount (+60% speed)."
-                                                        } else {
-                                                            "Dismounted."
-                                                        },
-                                                        [0.85, 0.90, 1.0, 1.0],
-                                                    );
+                                                    match wr.toggle_mount(&gpu.device, &gpu.queue, &self.casc, race) {
+                                                        Ok(true) => gpu.push_chat("Summoned mount (+60% speed).", [0.85, 0.90, 1.0, 1.0]),
+                                                        Ok(false) => gpu.push_chat("Dismounted.", [0.85, 0.90, 1.0, 1.0]),
+                                                        Err(msg) => gpu.push_chat(msg, [1.0, 0.35, 0.35, 1.0]),
+                                                    }
                                                 }
                                                 if let Some(a) = gpu.audio.as_ref() {
                                                     a.play_button_click(&self.casc);

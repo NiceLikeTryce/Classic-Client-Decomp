@@ -2503,10 +2503,19 @@ impl WorldRenderer {
         queue: &wgpu::Queue,
         casc: &CascArchive,
         race: PlayableRace,
-    ) -> bool {
+    ) -> Result<bool, &'static str> {
         let Some(p) = self.player.as_mut() else {
-            return false;
+            return Ok(false);
         };
+        if !p.mounted {
+            if p.in_combat {
+                return Err("You cannot mount while in combat!");
+            }
+            if p.submerged {
+                return Err("You cannot mount while underwater!");
+            }
+            p.is_sitting = false;
+        }
         p.mounted = !p.mounted;
         if p.mounted {
             let pos = p.pos;
@@ -2518,7 +2527,7 @@ impl WorldRenderer {
                 m.update(queue, pos, yaw, false, 0.0);
             }
         }
-        p.mounted
+        Ok(p.mounted)
     }
 
     pub fn merchant_in_range(&self) -> bool {
