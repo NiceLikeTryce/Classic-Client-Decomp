@@ -136,4 +136,7 @@ extern u64 g_sub_1402BCA50; u8 sub_1402BCA50(u64 p) { return p == g_sub_1402BCA5
 
 extern u8 g_sub_1402BD140[]; extern u64 a_sub_1402BD140; extern u64 b_sub_1402BD140; void sub_1402BD140() { u8* p = g_sub_1402BD140; for (u64 i = 0xd; i; --i) { *reinterpret_cast<u64*>(p) = 0; p += 0x60; } a_sub_1402BD140 = 0; b_sub_1402BD140 = 0; }
 
+void F1_sub_140297DA0(u32);
+void sub_140297DA0() { F1_sub_140297DA0(0); }
+
 } // namespace wow

@@ -57,4 +57,7 @@ void sub_14243ED60(u8* c, i32 d) {
     }
 }
 
+void F1_sub_142437A70(u8*);
+void sub_142437A70(u8* c) { F1_sub_142437A70(c - 0x20); }
+
 } // namespace wow

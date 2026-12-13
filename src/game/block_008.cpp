@@ -99,4 +99,10 @@ extern u32 g_sub_14020E0B0; u8 sub_14020E0B0() { return g_sub_14020E0B0 != 0; }
 
 extern u8* A_sub_140210560(u64, u64, u64*, u64, u64, u32); u8 sub_140210560(u64 a, u64 b, u8** c, u64 d, u64, u32 f) { u8* r = A_sub_140210560(a, b, &d, 0, 0, f); *c = r; return r != 0; }
 
+void F1_sub_1402037E0(u32);
+void sub_1402037E0() { F1_sub_1402037E0(0); }
+
+void F1_sub_140226440(u32);
+void sub_140226440() { F1_sub_140226440(0); }
+
 } // namespace wow

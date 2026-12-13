@@ -51,4 +51,7 @@ extern u8 a_sub_140F3AED0; extern u8 b_sub_140F3AED0; extern void f_sub_140F3AED
 
 u64* sub_140F17560(u64* a, u64* b, u64* c) { for (; a != b; ++a, ++c) { u64 t = *a; *a = *c; *c = t; } return c; }
 
+void F1_sub_140F3D440(u32);
+void sub_140F3D440() { F1_sub_140F3D440(0); }
+
 } // namespace wow

@@ -68,4 +68,7 @@ extern u32 a_sub_1415E3DF0; extern u32 b_sub_1415E3DF0; extern u8 g_sub_1415E3DF
 
 extern u8* A_sub_1415DC450(); extern u32 g_sub_1415DC450[]; u32 sub_1415DC450(i32 c) { u8* p = A_sub_1415DC450(); if (p && ((*reinterpret_cast<u32*>(p + 0x190) >> 1) & 1)) return *reinterpret_cast<u32*>(p + (long long)c * 4 + 0x19c); return g_sub_1415DC450[c]; }
 
+void F1_sub_1415F6AE0(u8*, u8);
+void sub_1415F6AE0(u8* c) { F1_sub_1415F6AE0(c, 1); }
+
 } // namespace wow

@@ -64,4 +64,7 @@ extern u8 g1_sub_140F99850, g2_sub_140F99850, g3_sub_140F99850; extern void A_su
 
 extern u8 a_sub_140F99850; extern u8 b_sub_140F99850; extern void f_sub_140F99850(); extern void A_sub_140F99850(void**, void*, void*, void*); void sub_140F99850(void* p) { void* x = p; A_sub_140F99850(&x, &a_sub_140F99850, &b_sub_140F99850, reinterpret_cast<void*>(f_sub_140F99850)); }
 
+void F1_sub_140FA3D60(u32);
+void sub_140FA3D60() { F1_sub_140FA3D60(0); }
+
 } // namespace wow

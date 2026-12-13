@@ -52,4 +52,7 @@ void sub_1422726F0(u8* c, u32* d) {
     F1_sub_1422726F0(*(u8**)(c + 8), *d);
 }
 
+void F1_sub_142271E40(u8*);
+void sub_142271E40(u8* c) { F1_sub_142271E40(c - 8); }
+
 } // namespace wow

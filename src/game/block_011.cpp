@@ -110,4 +110,7 @@ void sub_1402C9240(u8* c) {
     (*(void(**)(u8*))(*(u8**)p + 8))(p);
 }
 
+void F1_sub_1402CE520(u8*, u8);
+void sub_1402CE520(u8* c) { F1_sub_1402CE520(c, 1); }
+
 } // namespace wow

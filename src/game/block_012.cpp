@@ -234,4 +234,24 @@ void sub_140333F40(u64 c, u64 d) {
     F1_sub_140333F40(c, d, 0x112);
 }
 
+u64 sub_14033F560(u64* c) { return (*(u64(__fastcall**)(u64))(*(u64*)c[1] + 0x58))(c[0]); }
+
+u64 sub_14033F5D0(u64* c) { return (*(u64(__fastcall**)(u64))(*(u64*)c[1] + 0x50))(c[0]); }
+
+u64 sub_14033F5E0(u64* c) { return (*(u64(__fastcall**)(u64))(*(u64*)c[1] + 0x38))(c[0]); }
+
+u64 sub_14033F5F0(u64* c) { return (*(u64(__fastcall**)(u64))(*(u64*)c[1] + 0x40))(c[0]); }
+
+u64 sub_14033F600(u64* c) { return (*(u64(__fastcall**)(u64))(*(u64*)c[1] + 0x48))(c[0]); }
+
+u64 sub_14033F7E0(u64* c) { return (*(u64(__fastcall**)(u64))(*(u64*)c[1] + 0x10))(c[0]); }
+
+u64 sub_14033F7F0(u64* c) { return (*(u64(__fastcall**)(u64))(*(u64*)c[1] + 8))(c[0]); }
+
+u64 sub_14033F800(u64* c) { return (*(u64(__fastcall**)(u64))(*(u64*)c[1] + 0x20))(c[0]); }
+
+u64 sub_14033F810(u64* c) { return (*(u64(__fastcall**)(u64))(*(u64*)c[1] + 0x18))(c[0]); }
+
+u64 sub_14033F820(u64* c) { return (*(u64(__fastcall**)(u64))(*(u64*)c[1] + 0))(c[0]); }
+
 } // namespace wow

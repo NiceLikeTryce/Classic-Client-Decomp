@@ -244,4 +244,10 @@ u8 sub_1411EEF10(u8* p) { u8* a = *reinterpret_cast<u8**>(p + 8); for (u64 i = 0
 
 u8 sub_1411EEF40(u8* p) { u8* a = *reinterpret_cast<u8**>(p + 8); for (u64 i = 0; i < 6; ++i) if (a[0x21c4 + i * 4] & 0x1e) return 1; return 0; }
 
+void F1_sub_1411E36C0(u32);
+void sub_1411E36C0() { F1_sub_1411E36C0(0); }
+
+void F1_sub_1411E7060(u8*);
+void sub_1411E7060(u8* c) { F1_sub_1411E7060(c - 0x10); }
+
 } // namespace wow
