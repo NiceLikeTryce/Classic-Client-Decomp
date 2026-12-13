@@ -16618,4 +16618,52 @@ u64 sub_140E3AEF0(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
+u64 F_140E21CD0_sub_140E21D90(u64, u64, u64, u64);
+u64 F_140E21E12_sub_140E21D90(u64, u64, u64, u64);
+u64 F_140E3DBEE_sub_140E21D90(u64, u64, u64, u64);
+
+u64 sub_140E21D90(u64 a1, u64 a2, u64 a3, u64 a4) {
+    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
+    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
+    bool zf = 0, sf = 0, cf = 0, of = 0;
+    rax = (u64)(*(u16*)(rbp + 0x38));
+    *(u16*)(rbp + 0x38) = (u16)(rax);
+    *(u16*)(rbp - 0x20) = (u16)(0xfffffffffffffb5eULL);
+    rax = (u64)(*(u16*)(rbp - 0x20));
+    rax = (u64)(((rax) ^ (0x6dcULL)));
+    zf = ((u64)(((rax) ^ (0x6dcULL))) == 0); sf = ((u64)(((rax) ^ (0x6dcULL))) >> (63)) & 1; cf = 0; of = 0;
+    *(u16*)(rbp - 0x20) = (u16)(rax);
+    rax = (u64)(*(u16*)(rbp - 0x20));
+    *(u16*)(rbp - 0x20) = (u16)(rax);
+    rax = (u64)(*(u16*)(rbp - 0x20));
+    rax = (u64)(((rax) + (0x27eULL)));
+    zf = ((u64)(((rax) + (0x27eULL))) == 0); sf = ((u64)(((rax) + (0x27eULL))) >> (63)) & 1; cf = 0; of = 0;
+    *(u16*)(rbp - 0x20) = (u16)(rax);
+    rdi = (u64)(((rdi) + (8ULL)));
+    zf = ((u64)(((rdi) + (8ULL))) == 0); sf = ((u64)(((rdi) + (8ULL))) >> (63)) & 1; cf = 0; of = 0;
+    rax = (u64)(*(u16*)(rbp - 0x20));
+    *(u16*)(rbp - 0x20) = (u16)(rax);
+    rax = (u64)(*(u16*)(rbp + 0x38));
+    rcx = (u64)((long long)(i32)((u32)(rax)));
+    rax = (u64)(*(u16*)(rbp - 0x20));
+    while (rcx--) { *(u8*)rdi = (u8)rax; ++rdi; }
+    return F_140E21CD0_sub_140E21D90(rcx, rdx, r8, r9);
+    rcx = (u64)(((rcx) + (rdi)));
+    zf = ((u64)(((rcx) + (rdi))) == 0); sf = ((u64)(((rcx) + (rdi))) >> (63)) & 1; cf = 0; of = 0;
+    cf = 0;
+    { u64 _xt = (u64)((u8)(rbx)); rbx = (rbx & ~0xFFULL) | (u8)((u8)(rbx)); rbx = (rbx & ~0xFFULL) | (u8)(_xt); }
+    if (!cf) return F_140E21E12_sub_140E21D90(rcx, rdx, r8, r9);
+    rbx = (rbx & ~0xFFULL) | (u8)((((u8)(rbx)) - (0xcbULL)));
+    zf = ((u8)((u8)(rbx)) == (u8)(0xcbULL)); cf = ((u8)((u8)(rbx)) < (u8)(0xcbULL)); sf = ((u8)((((u8)(rbx)) - (0xcbULL))) >> (7)) & 1; of = 0;
+    rax = (u64)(u32)((((u32)(rax)) - (0x1bcedc61ULL)));
+    zf = ((u32)((u32)(rax)) == (u32)(0x1bcedc61ULL)); cf = ((u32)((u32)(rax)) < (u32)(0x1bcedc61ULL)); sf = ((u32)((((u32)(rax)) - (0x1bcedc61ULL))) >> (31)) & 1; of = 0;
+    rsi = (u64)(u32)((((u32)(rsi)) - (0x4b7ffb3cULL)));
+    zf = ((u32)((u32)(rsi)) == (u32)(0x4b7ffb3cULL)); cf = ((u32)((u32)(rsi)) < (u32)(0x4b7ffb3cULL)); sf = ((u32)((((u32)(rsi)) - (0x4b7ffb3cULL))) >> (31)) & 1; of = 0;
+    if ((!cf && !zf)) return F_140E3DBEE_sub_140E21D90(rcx, rdx, r8, r9);
+    rsi = (u64)(*(u64*)rsp); rsp += 8;
+    rax = (u64)(u32)((((u32)(rax)) + ((u64)(long long)(-0x18LL))));
+    zf = ((u32)((((u32)(rax)) + ((u64)(long long)(-0x18LL)))) == 0); sf = ((u32)((((u32)(rax)) + ((u64)(long long)(-0x18LL)))) >> (31)) & 1; cf = 0; of = 0;
+    return rax;
+}
+
 } // namespace wow

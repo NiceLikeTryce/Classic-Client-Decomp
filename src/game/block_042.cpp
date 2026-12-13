@@ -33385,4 +33385,33 @@ u64 sub_140AC0050(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
+extern u8 g_rip_142850230;
+
+u64 sub_140AA9BDC(u64 a1, u64 a2, u64 a3, u64 a4) {
+    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
+    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
+    bool zf = 0, sf = 0, cf = 0, of = 0;
+    rdx = (rdx & ~0xFFULL) | (u8)(0x52ULL);
+    rax = (u64)(u32)(i32)(short)rax;
+    rax = (rax & ~0xFFULL) | (u8)(0x48ULL);
+    rax = (u64)(u32)((u64)(&g_rip_142850230));
+    *(u16*)(rdx) = (u16)(rax);
+    rax = (u64)(rcx + 8);
+    *(u16*)(rdx + 8) = (u16)(rax);
+    return rax;
+}
+
+u64 sub_140ABAF00(u64 a1, u64 a2, u64 a3, u64 a4) {
+    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
+    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
+    bool zf = 0, sf = 0, cf = 0, of = 0;
+    rax = (u64)(u32)(i32)(short)rax;
+    xmm[1] = (u64)(*(u16*)(rsi + 0x48));
+    *(u16*)(rdi - 0x58) = (u16)(xmm[1]);
+    xmm[0] = (u64)(*(u16*)(rsi + 0x58));
+    *(u16*)(rdi - 0x48) = (u16)(xmm[0]);
+    xmm[1] = (u64)(*(u16*)(rsi + 0x68));
+    return rax;
+}
+
 } // namespace wow
