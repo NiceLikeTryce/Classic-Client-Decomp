@@ -55,4 +55,17 @@ extern void A_sub_1410C5F20(u64, u64, u32); void sub_1410C5F20(u64 a, u64 b, u32
 
 extern u64 A_sub_1410E6470(); extern void B_sub_1410E6470(u64, u8*); void sub_1410E6470(u8* p) { B_sub_1410E6470(A_sub_1410E6470(), p); }
 
+i32 F1_sub_1410F9900();
+bool sub_1410F9900(u8* c, i32 d, i32 r8) {
+    i32 a = F1_sub_1410F9900();
+    i32 r9 = *(i32*)(c + (long long)d * 4 + 0x3dc);
+    i32 edx = r9 + r8;
+    if (r9 && (a - edx) >= 0) return true;
+    if (r8) {
+        i32 e = *(i32*)(c + 0x458);
+        if (!e || (e - edx) >= 0) *(i32*)(c + 0x458) = edx;
+    }
+    return false;
+}
+
 } // namespace wow
