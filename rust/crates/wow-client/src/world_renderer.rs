@@ -320,6 +320,7 @@ pub struct PlayerCharacter {
     pub submerged: bool,
     drown_accum: f32,
     pub cooldown_sec: f32,
+    pub last_cast_name: &'static str,
     pub regen_accum: f32,
     pub stand_seq: usize,
     pub walk_seq: usize,
@@ -515,6 +516,7 @@ impl PlayerCharacter {
             submerged: false,
             drown_accum: 0.0,
             cooldown_sec: 0.0,
+            last_cast_name: "",
             regen_accum: 0.0,
             stand_seq,
             walk_seq,
@@ -2748,6 +2750,12 @@ impl WorldRenderer {
         p.mounted = false;
         p.is_sitting = false;
         p.cooldown_sec = 1.0;
+        p.last_cast_name = match slot {
+            1 => "Heroic Strike",
+            2 => "Fireball",
+            5 => "Holy Light",
+            _ => "Arcane Explosion",
+        };
         p.trigger_action(slot);
         let p_pos = p.pos;
         let p_lvl = p.level as i32;
@@ -3203,9 +3211,7 @@ impl WorldRenderer {
             }
             if p.cooldown_sec > 0.0 {
                 p.cooldown_sec = (p.cooldown_sec - dt).max(0.0);
-                if p.cooldown_sec == 0.0 {
-                    events.hud_dirty = true;
-                }
+                events.hud_dirty = true;
             }
             if p.blessing_sec > 0.0 {
                 p.blessing_sec = (p.blessing_sec - dt).max(0.0);

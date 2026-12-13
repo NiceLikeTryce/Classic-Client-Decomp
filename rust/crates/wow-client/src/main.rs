@@ -659,6 +659,7 @@ impl GpuState {
                     p_breath,
                     p_submerged,
                     p_sitting,
+                    p_cast_name,
                 ) = self
                     .world
                     .as_ref()
@@ -684,9 +685,10 @@ impl GpuState {
                             p.breath_sec,
                             p.submerged,
                             p.is_sitting,
+                            p.last_cast_name,
                         )
                     })
-                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0, 0.0, false, 60.0, false, false));
+                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0, 0.0, false, 60.0, false, false, ""));
                 if p_submerged || p_breath < 59.5 {
                     let bx = (ui_w_cur - 200.0) * 0.5;
                     let by = 648.0;
@@ -1350,6 +1352,37 @@ impl GpuState {
                         text: format!("{} fps", self.fps_value),
                         color: [1.0, 0.92, 0.30, 1.0],
                         font_size: 12.0,
+                    });
+                }
+                if p_cd > 0.0 && !p_cast_name.is_empty() {
+                    let cx = (ui_w_cur - 196.0) * 0.5;
+                    let cy = 96.0;
+                    lay.quads.push(DrawQuad {
+                        frame_name: "CastingBarBg".into(),
+                        rect: Rect { left: cx, bottom: cy, right: cx + 196.0, top: cy + 16.0 },
+                        texture_path: None,
+                        tex_coords: TexCoords::full(),
+                        color: [0.05, 0.04, 0.03, 0.85],
+                    });
+                    let frac = (1.0 - p_cd).clamp(0.0, 1.0);
+                    lay.quads.push(DrawQuad {
+                        frame_name: "CastingBarFill".into(),
+                        rect: Rect {
+                            left: cx + 2.0,
+                            bottom: cy + 2.0,
+                            right: cx + 2.0 + 192.0 * frac,
+                            top: cy + 14.0,
+                        },
+                        texture_path: Some("Interface\\TargetingFrame\\UI-StatusBar".into()),
+                        tex_coords: TexCoords::full(),
+                        color: [0.95, 0.72, 0.12, 0.95],
+                    });
+                    lay.texts.push(DrawText {
+                        frame_name: "CastingBarText".into(),
+                        rect: Rect { left: cx, bottom: cy, right: cx + 196.0, top: cy + 16.0 },
+                        text: p_cast_name.into(),
+                        color: [1.0, 1.0, 1.0, 1.0],
+                        font_size: 10.0,
                     });
                 }
                 // Authentic PlayerFrame health & mana bars using Blizzard UI-StatusBar.blp
