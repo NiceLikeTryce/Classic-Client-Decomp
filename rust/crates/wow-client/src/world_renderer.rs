@@ -584,6 +584,7 @@ pub struct TargetInfo {
     pub level: u8,
     pub hp: i32,
     pub max_hp: i32,
+    pub is_friendly: bool,
 }
 
 struct WorldCreature {
@@ -591,6 +592,7 @@ struct WorldCreature {
     level: u8,
     hp: i32,
     max_hp: i32,
+    is_friendly: bool,
     alive: bool,
     aggro: bool,
     attack_timer: f32,
@@ -629,6 +631,7 @@ impl WorldCreature {
         name: &str,
         level: u8,
         max_hp: i32,
+        is_friendly: bool,
         m2_path: &str,
         tex_path: &str,
         home: Vec3,
@@ -644,12 +647,16 @@ impl WorldCreature {
             .and_then(|&id| casc.read_by_fdid(id).ok())?;
         let skin = parse_skin(&skin_raw).ok()?;
 
-        let walk_seq = model
-            .sequences
-            .iter()
-            .position(|s| s.id == 4)
-            .or_else(|| model.sequences.iter().position(|s| s.id == 0))
-            .unwrap_or(0);
+        let walk_seq = if patrol_radius <= 0.01 {
+            model.sequences.iter().position(|s| s.id == 0).unwrap_or(0)
+        } else {
+            model
+                .sequences
+                .iter()
+                .position(|s| s.id == 4)
+                .or_else(|| model.sequences.iter().position(|s| s.id == 0))
+                .unwrap_or(0)
+        };
         let run_seq = model
             .sequences
             .iter()
@@ -696,7 +703,28 @@ impl WorldCreature {
                 uv: v.uv0.to_array(),
             })
             .collect();
-        let indices = skin.indices;
+        let indices = if m2_path.starts_with("Character\\") {
+            let mut filtered = Vec::new();
+            for b in &skin.batches {
+                if matches!(
+                    b.submesh_id,
+                    0 | 1 | 101 | 201 | 301 | 401 | 501 | 701 | 801 | 901 | 1001 | 1101 | 1301
+                ) {
+                    let s = b.index_start as usize;
+                    let e = (s + b.index_count as usize).min(skin.indices.len());
+                    if s < e {
+                        filtered.extend_from_slice(&skin.indices[s..e]);
+                    }
+                }
+            }
+            if filtered.is_empty() {
+                skin.indices
+            } else {
+                filtered
+            }
+        } else {
+            skin.indices
+        };
         if indices.is_empty() {
             return None;
         }
@@ -716,6 +744,7 @@ impl WorldCreature {
             level,
             hp: max_hp,
             max_hp,
+            is_friendly,
             alive: true,
             aggro: false,
             attack_timer: 0.0,
@@ -1798,12 +1827,14 @@ impl WorldRenderer {
         let (cx, cy) = center_xy;
         let base_z = self.sample_height(cx, cy).unwrap_or(60.0);
         let wildlife_specs = [
-            ("Timber Wolf", 2u8, 65, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
-            ("Young Wolf", 1u8, 45, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx - 18.0, cy + 23.0, 7.5, 2.1, 0.85),
-            ("Young Forest Bear", 8u8, 160, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
-            ("Deer", 1u8, 30, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
+            ("Marshal Dughan", 20u8, 450, true, "Character\\Human\\Male\\HumanMale.m2", "Character\\Human\\Male\\HumanMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
+            ("Innkeeper Farley", 15u8, 300, true, "Character\\Human\\Male\\HumanMale.m2", "Character\\Human\\Male\\HumanMaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
+            ("Timber Wolf", 2u8, 65, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
+            ("Young Wolf", 1u8, 45, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx - 18.0, cy + 23.0, 7.5, 2.1, 0.85),
+            ("Young Forest Bear", 8u8, 160, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
+            ("Deer", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
         ];
-        for (name, lvl, hp, m2p, texp, x, y, rad, phase, scale) in wildlife_specs {
+        for (name, lvl, hp, friendly, m2p, texp, x, y, rad, phase, scale) in wildlife_specs {
             let z = self.sample_height(x, y).unwrap_or(base_z);
             if let Some(mut c) = WorldCreature::load(
                 device,
@@ -1814,6 +1845,7 @@ impl WorldRenderer {
                 name,
                 lvl,
                 hp,
+                friendly,
                 m2p,
                 texp,
                 Vec3::new(x, y, z),
@@ -2132,6 +2164,38 @@ impl WorldRenderer {
         Some(format!("Learned {name} (Rank {rank}/5)!"))
     }
 
+    pub fn interact_with_target(&mut self) -> Option<String> {
+        let idx = self.selected_target?;
+        let (c_name, c_pos, friendly) = {
+            let c = self.creatures.get(idx)?;
+            (c.name.clone(), c.pos, c.is_friendly)
+        };
+        if !friendly {
+            return None;
+        }
+        let p = self.player.as_mut()?;
+        if (c_pos - p.pos).length() > 14.0 {
+            return Some(format!("Move closer to talk to {c_name}."));
+        }
+        let mut sold_copper = 0u32;
+        for item in &self.backpack {
+            if item.name == "Ruined Pelt" {
+                sold_copper += item.count as u32 * 15;
+            }
+        }
+        if sold_copper > 0 {
+            self.backpack.retain(|it| it.name != "Ruined Pelt");
+            p.gold_copper += sold_copper;
+            return Some(format!("{c_name} bought your Ruined Pelts for +{sold_copper}c!"));
+        }
+        if p.hp < p.max_hp || p.mana < p.max_mana {
+            p.hp = p.max_hp;
+            p.mana = p.max_mana;
+            return Some(format!("{c_name} restores your health and mana!"));
+        }
+        Some(format!("{c_name} says: Light bless you, adventurer! (Press F to sell loot)"))
+    }
+
     pub fn target_info(&self) -> Option<TargetInfo> {
         let idx = self.selected_target?;
         let c = self.creatures.get(idx)?;
@@ -2140,6 +2204,7 @@ impl WorldRenderer {
             level: c.level,
             hp: c.hp,
             max_hp: c.max_hp,
+            is_friendly: c.is_friendly,
         })
     }
 
@@ -2247,7 +2312,7 @@ impl WorldRenderer {
                 if let Some(ti) = self.selected_target {
                     if let Some(c) = self.creatures.get_mut(ti) {
                         let delta = c.pos - p_pos;
-                        if c.alive && delta.length() <= 8.0 {
+                        if c.alive && !c.is_friendly && delta.length() <= 8.0 {
                             p.yaw = delta.y.atan2(delta.x);
                             let dmg = 22 + (p_lvl - 1) * 6 + melee_bonus;
                             c.take_damage(dmg);
@@ -2276,7 +2341,7 @@ impl WorldRenderer {
                 if let Some(ti) = self.selected_target {
                     if let Some(c) = self.creatures.get(ti) {
                         let delta = c.pos - p_pos;
-                        if c.alive && delta.length() <= 35.0 {
+                        if c.alive && !c.is_friendly && delta.length() <= 35.0 {
                             p.yaw = delta.y.atan2(delta.x);
                             let dmg = 32 + (p_lvl - 1) * 6 + spell_bonus;
                             self.projectiles.push(SpellProjectile {
@@ -2293,7 +2358,7 @@ impl WorldRenderer {
             }
             _ => {
                 for (ti, c) in self.creatures.iter_mut().enumerate() {
-                    if c.alive && (c.pos - p_pos).length() <= 14.0 {
+                    if c.alive && !c.is_friendly && (c.pos - p_pos).length() <= 14.0 {
                         let dmg = 18 + (p_lvl - 1) * 4;
                         c.take_damage(dmg);
                         let (xp, coins) = if !c.alive {

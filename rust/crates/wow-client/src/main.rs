@@ -1207,8 +1207,16 @@ impl GpuState {
                             right: 375.0,
                             top: 742.0,
                         },
-                        text: format!("{} (Lv.{})", ti.name, ti.level),
-                        color: [1.0, 0.85, 0.1, 1.0],
+                        text: if ti.is_friendly {
+                            format!("{} (Press F)", ti.name)
+                        } else {
+                            format!("{} (Lv.{})", ti.name, ti.level)
+                        },
+                        color: if ti.is_friendly {
+                            [0.25, 0.95, 0.35, 1.0]
+                        } else {
+                            [1.0, 0.85, 0.1, 1.0]
+                        },
                         font_size: 12.0,
                     });
                     lay.texts.push(DrawText {
@@ -2287,6 +2295,16 @@ impl ApplicationHandler for ClientApp {
                                             a.play_button_click(&self.casc);
                                         }
                                         hud_dirty = true;
+                                    } else if code == KeyCode::KeyF {
+                                        if let Some(msg) =
+                                            gpu.world.as_mut().and_then(|w| w.interact_with_target())
+                                        {
+                                            gpu.push_chat(msg, [0.45, 0.95, 0.55, 1.0]);
+                                            if let Some(a) = gpu.audio.as_ref() {
+                                                a.play_button_click(&self.casc);
+                                            }
+                                            hud_dirty = true;
+                                        }
                                     } else if code == KeyCode::Tab {
                                         if let Some(w) = gpu.world.as_mut() {
                                             if w.cycle_target() {
