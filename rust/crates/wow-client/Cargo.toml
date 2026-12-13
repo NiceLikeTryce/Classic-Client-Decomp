@@ -13,4 +13,5 @@ fontdue.workspace = true
 rodio.workspace = true
 wow-casc = { path = "../wow-casc" }
 wow-formats = { path = "../wow-formats" }
+wow-net = { path = "../wow-net" }
 wow-ui = { path = "../wow-ui" }

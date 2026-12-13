@@ -2788,7 +2788,7 @@ impl WorldRenderer {
             }
             p.gold_copper += 50;
             return Some(format!(
-                "{c_name} rewards your service (+50c) and posts fresh Elwynn bounties!"
+                "{c_name} rewards your service (+50c) and posts fresh local bounties!"
             ));
         }
         p.blessing_sec = 180.0;

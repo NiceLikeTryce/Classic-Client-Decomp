@@ -120,6 +120,9 @@ struct GpuState {
     chat_history: Vec<String>,
     chat_history_idx: Option<usize>,
     last_whisper_target: Option<String>,
+    world_session: Option<wow_net::WorldSession>,
+    net_sync_timer: f32,
+    net_ping_seq: u32,
     chat_draft: String,
     worldmap_quads: Vec<GpuQuad>,
     worldmap_rect: Rect,
@@ -350,6 +353,9 @@ impl GpuState {
             chat_history: Vec::new(),
             chat_history_idx: None,
             last_whisper_target: None,
+            world_session: None,
+            net_sync_timer: 0.0,
+            net_ping_seq: 0,
             chat_draft: String::new(),
             worldmap_quads: Vec::new(),
             worldmap_rect: Rect::default(),
@@ -2272,6 +2278,27 @@ impl GpuState {
             if !pending_spell_hits.is_empty() {
                 self.handle_combat_hits(pending_spell_hits, casc, font);
             }
+            if let Some(sess) = self.world_session.as_mut() {
+                self.net_sync_timer += dt;
+                if self.net_sync_timer >= 0.25 {
+                    self.net_sync_timer = 0.0;
+                    if let Some(p) = self.world.as_ref().and_then(|wr| wr.player.as_ref()) {
+                        let time_ms = self.start_time.elapsed().as_millis() as u32;
+                        let hb = wow_net::build_movement_heartbeat(
+                            time_ms,
+                            [p.pos.x, p.pos.y, p.pos.z],
+                            p.yaw,
+                        );
+                        let _ = sess.send(&hb);
+                        self.net_ping_seq = self.net_ping_seq.wrapping_add(1);
+                        if self.net_ping_seq.is_multiple_of(20) {
+                            let ping = wow_net::build_ping_packet(self.net_ping_seq, 0);
+                            let _ = sess.send(&ping);
+                        }
+                    }
+                }
+                let _pkts = sess.poll_packets();
+            }
             if hud_dirty {
                 self.rebuild_ui(casc, glue_env, frame_env, strings, font);
             }
@@ -3681,6 +3708,13 @@ impl ApplicationHandler for ClientApp {
                                                 gpu.save_progress();
                                                 gpu.push_chat("Progress saved.", [0.45, 0.95, 0.55, 1.0]);
                                             }
+                                            "/disconnect" => {
+                                                if gpu.world_session.take().is_some() {
+                                                    gpu.push_chat("Disconnected from realm.", [1.0, 0.88, 0.25, 1.0]);
+                                                } else {
+                                                    gpu.push_chat("Not connected to a realm.", [1.0, 0.55, 0.35, 1.0]);
+                                                }
+                                            }
                                             "/home" | "/bind" => {
                                                 let hz = gpu
                                                     .world
@@ -3770,7 +3804,7 @@ impl ApplicationHandler for ClientApp {
                                                 }
                                             }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /cast, /use, /tar, /targetenemy, /targetfriend, /face, /cleartarget, /interact, /goto, /loc, /sell, /mount, /hearth, /autorun, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /r, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /train, /oom, /joke, /flirt, /sit, /stand, /who, /played, /home, /stuck, /bag, /map, /quests, /spells, /talents, /respec, /char, /hideui, /fps, /music, /sound, /save, /camp, /quit, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /cast, /use, /tar, /targetenemy, /targetfriend, /face, /cleartarget, /interact, /goto, /loc, /sell, /mount, /hearth, /autorun, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /r, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /train, /oom, /joke, /flirt, /sit, /stand, /who, /played, /home, /stuck, /bag, /map, /quests, /spells, /talents, /respec, /char, /hideui, /fps, /music, /sound, /save, /connect, /disconnect, /camp, /quit, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if let Some(sp) = msg.strip_prefix("/cast ").map(|s| s.trim().to_ascii_lowercase()) {
@@ -3836,6 +3870,18 @@ impl ApplicationHandler for ClientApp {
                                                             }
                                                         }
                                                         _ => gpu.push_chat(format!("You do not have '{item}'."), [1.0, 0.55, 0.35, 1.0]),
+                                                    }
+                                                } else if msg == "/connect" || msg.starts_with("/connect ") {
+                                                    let addr = msg.strip_prefix("/connect").map(|s| s.trim()).filter(|s| !s.is_empty()).unwrap_or("127.0.0.1:8085");
+                                                    match wow_net::WorldSession::connect(addr) {
+                                                        Ok(sess) => {
+                                                            gpu.world_session = Some(sess);
+                                                            gpu.net_sync_timer = 0.0;
+                                                            gpu.push_chat(format!("Connected to world server at {addr}."), [0.45, 0.95, 0.55, 1.0]);
+                                                        }
+                                                        Err(e) => {
+                                                            gpu.push_chat(format!("Could not connect to {addr}: {e}"), [1.0, 0.35, 0.35, 1.0]);
+                                                        }
                                                     }
                                                 } else if msg == "/afk" || msg.starts_with("/afk ") {
                                                     if gpu.afk_note.is_some() {
