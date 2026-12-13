@@ -1,0 +1,468 @@
+//! Clean, zero-guessing WoW Classic 1.14.2 Rust client.
+//! Renders UI strictly from Blizzard's real GlueXML/FrameXML and BLP2 textures in CASC.
+
+use bytemuck::{Pod, Zeroable};
+use std::collections::HashMap;
+use std::path::PathBuf;
+use std::sync::Arc;
+use wgpu::util::DeviceExt;
+use winit::application::ApplicationHandler;
+use winit::dpi::LogicalSize;
+use winit::event::WindowEvent;
+use winit::event_loop::{ActiveEventLoop, EventLoop};
+use winit::window::{Window, WindowId};
+use wow_casc::CascArchive;
+use wow_ui::scene::{load_ui_texture, DrawQuad, UiEnvironment};
+
+const SHADER_WGSL: &str = r#"
+struct VertexIn {
+    @location(0) pos: vec2<f32>,
+    @location(1) uv: vec2<f32>,
+    @location(2) color: vec4<f32>,
+};
+
+struct VertexOut {
+    @builtin(position) clip_pos: vec4<f32>,
+    @location(0) uv: vec2<f32>,
+    @location(1) color: vec4<f32>,
+};
+
+@vertex
+fn vs_main(in: VertexIn) -> VertexOut {
+    var out: VertexOut;
+    out.clip_pos = vec4<f32>(in.pos, 0.0, 1.0);
+    out.uv = in.uv;
+    out.color = in.color;
+    return out;
+}
+
+@group(0) @binding(0) var t_tex: texture_2d<f32>;
+@group(0) @binding(1) var s_tex: sampler;
+
+@fragment
+fn fs_main(in: VertexOut) -> @location(0) vec4<f32> {
+    let texel = textureSample(t_tex, s_tex, in.uv);
+    return texel * in.color;
+}
+"#;
+
+#[repr(C)]
+#[derive(Clone, Copy, Pod, Zeroable)]
+struct UiVertex {
+    pos: [f32; 2],
+    uv: [f32; 2],
+    color: [f32; 4],
+}
+
+struct GpuQuad {
+    vertex_buffer: wgpu::Buffer,
+    bind_group: wgpu::BindGroup,
+}
+
+struct GpuState {
+    window: Arc<Window>,
+    surface: wgpu::Surface<'static>,
+    device: wgpu::Device,
+    queue: wgpu::Queue,
+    config: wgpu::SurfaceConfiguration,
+    pipeline: wgpu::RenderPipeline,
+    bind_group_layout: wgpu::BindGroupLayout,
+    sampler: wgpu::Sampler,
+    white_bind_group: wgpu::BindGroup,
+    tex_cache: HashMap<String, wgpu::BindGroup>,
+    quads: Vec<GpuQuad>,
+}
+
+impl GpuState {
+    fn new(window: Arc<Window>, casc: &CascArchive, env: &UiEnvironment) -> Self {
+        let size = window.inner_size();
+        let instance = wgpu::Instance::default();
+        let surface = instance
+            .create_surface(window.clone())
+            .expect("create surface");
+        let adapter = pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions {
+            power_preference: wgpu::PowerPreference::HighPerformance,
+            compatible_surface: Some(&surface),
+            force_fallback_adapter: false,
+        }))
+        .expect("find GPU adapter");
+
+        let (device, queue) = pollster::block_on(adapter.request_device(
+            &wgpu::DeviceDescriptor {
+                label: Some("wow-client-device"),
+                required_features: wgpu::Features::empty(),
+                required_limits: wgpu::Limits::default(),
+                memory_hints: Default::default(),
+            },
+            None,
+        ))
+        .expect("create GPU device");
+
+        let caps = surface.get_capabilities(&adapter);
+        let format = caps
+            .formats
+            .iter()
+            .copied()
+            .find(|f| f.is_srgb())
+            .unwrap_or(caps.formats[0]);
+
+        let config = wgpu::SurfaceConfiguration {
+            usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
+            format,
+            width: size.width.max(1),
+            height: size.height.max(1),
+            present_mode: wgpu::PresentMode::Fifo,
+            alpha_mode: caps.alpha_modes[0],
+            view_formats: vec![],
+            desired_maximum_frame_latency: 2,
+        };
+        surface.configure(&device, &config);
+
+        let bind_group_layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
+            label: Some("ui-tex-layout"),
+            entries: &[
+                wgpu::BindGroupLayoutEntry {
+                    binding: 0,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Texture {
+                        multisampled: false,
+                        view_dimension: wgpu::TextureViewDimension::D2,
+                        sample_type: wgpu::TextureSampleType::Float { filterable: true },
+                    },
+                    count: None,
+                },
+                wgpu::BindGroupLayoutEntry {
+                    binding: 1,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Filtering),
+                    count: None,
+                },
+            ],
+        });
+
+        let sampler = device.create_sampler(&wgpu::SamplerDescriptor {
+            label: Some("ui-sampler"),
+            address_mode_u: wgpu::AddressMode::ClampToEdge,
+            address_mode_v: wgpu::AddressMode::ClampToEdge,
+            mag_filter: wgpu::FilterMode::Linear,
+            min_filter: wgpu::FilterMode::Linear,
+            ..Default::default()
+        });
+
+        let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
+            label: Some("ui-shader"),
+            source: wgpu::ShaderSource::Wgsl(SHADER_WGSL.into()),
+        });
+
+        let pipeline_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+            label: Some("ui-pipeline-layout"),
+            bind_group_layouts: &[&bind_group_layout],
+            push_constant_ranges: &[],
+        });
+
+        let pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+            label: Some("ui-pipeline"),
+            layout: Some(&pipeline_layout),
+            vertex: wgpu::VertexState {
+                module: &shader,
+                entry_point: Some("vs_main"),
+                buffers: &[wgpu::VertexBufferLayout {
+                    array_stride: std::mem::size_of::<UiVertex>() as wgpu::BufferAddress,
+                    step_mode: wgpu::VertexStepMode::Vertex,
+                    attributes: &wgpu::vertex_attr_array![
+                        0 => Float32x2,
+                        1 => Float32x2,
+                        2 => Float32x4
+                    ],
+                }],
+                compilation_options: Default::default(),
+            },
+            fragment: Some(wgpu::FragmentState {
+                module: &shader,
+                entry_point: Some("fs_main"),
+                targets: &[Some(wgpu::ColorTargetState {
+                    format,
+                    blend: Some(wgpu::BlendState::ALPHA_BLENDING),
+                    write_mask: wgpu::ColorWrites::ALL,
+                })],
+                compilation_options: Default::default(),
+            }),
+            primitive: wgpu::PrimitiveState::default(),
+            depth_stencil: None,
+            multisample: wgpu::MultisampleState::default(),
+            multiview: None,
+            cache: None,
+        });
+
+        let white_bind_group =
+            upload_rgba_texture(&device, &queue, &bind_group_layout, &sampler, 1, 1, &[255, 255, 255, 255]);
+
+        let mut state = Self {
+            window,
+            surface,
+            device,
+            queue,
+            config,
+            pipeline,
+            bind_group_layout,
+            sampler,
+            white_bind_group,
+            tex_cache: HashMap::new(),
+            quads: Vec::new(),
+        };
+        state.rebuild_ui(casc, env);
+        state
+    }
+
+    fn resize(&mut self, width: u32, height: u32, casc: &CascArchive, env: &UiEnvironment) {
+        if width == 0 || height == 0 {
+            return;
+        }
+        self.config.width = width;
+        self.config.height = height;
+        self.surface.configure(&self.device, &self.config);
+        self.rebuild_ui(casc, env);
+    }
+
+    fn rebuild_ui(&mut self, casc: &CascArchive, env: &UiEnvironment) {
+        let w = self.config.width as f32;
+        let h = self.config.height as f32;
+        let draw_quads = env.layout_screen("AccountLogin", w, h);
+        let ui_h = 768.0f32;
+        let ui_w = ui_h * (w / h.max(1.0));
+
+        self.quads.clear();
+        for q in draw_quads {
+            if let Some(gq) = self.build_gpu_quad(&q, ui_w, ui_h, casc) {
+                self.quads.push(gq);
+            }
+        }
+    }
+
+    fn build_gpu_quad(
+        &mut self,
+        q: &DrawQuad,
+        ui_w: f32,
+        ui_h: f32,
+        casc: &CascArchive,
+    ) -> Option<GpuQuad> {
+        let bind_group = if let Some(tp) = &q.texture_path {
+            let key = tp.to_ascii_uppercase();
+            if !self.tex_cache.contains_key(&key) {
+                let img = load_ui_texture(casc, tp)?;
+                let bg = upload_rgba_texture(
+                    &self.device,
+                    &self.queue,
+                    &self.bind_group_layout,
+                    &self.sampler,
+                    img.width,
+                    img.height,
+                    &img.rgba,
+                );
+                self.tex_cache.insert(key.clone(), bg);
+            }
+            self.tex_cache.get(&key)?.clone()
+        } else {
+            self.white_bind_group.clone()
+        };
+
+        let x0 = (q.rect.left / ui_w) * 2.0 - 1.0;
+        let x1 = (q.rect.right / ui_w) * 2.0 - 1.0;
+        let y0 = (q.rect.bottom / ui_h) * 2.0 - 1.0;
+        let y1 = (q.rect.top / ui_h) * 2.0 - 1.0;
+
+        let u0 = q.tex_coords.left;
+        let u1 = q.tex_coords.right;
+        let v_top = q.tex_coords.top;
+        let v_bot = q.tex_coords.bottom;
+        let c = q.color;
+
+        let verts = [
+            UiVertex { pos: [x0, y0], uv: [u0, v_bot], color: c },
+            UiVertex { pos: [x1, y0], uv: [u1, v_bot], color: c },
+            UiVertex { pos: [x1, y1], uv: [u1, v_top], color: c },
+            UiVertex { pos: [x0, y0], uv: [u0, v_bot], color: c },
+            UiVertex { pos: [x1, y1], uv: [u1, v_top], color: c },
+            UiVertex { pos: [x0, y1], uv: [u0, v_top], color: c },
+        ];
+        let vertex_buffer = self
+            .device
+            .create_buffer_init(&wgpu::util::BufferInitDescriptor {
+                label: Some("ui-quad-vb"),
+                contents: bytemuck::cast_slice(&verts),
+                usage: wgpu::BufferUsages::VERTEX,
+            });
+
+        Some(GpuQuad {
+            vertex_buffer,
+            bind_group,
+        })
+    }
+
+    fn render(&self) {
+        let Ok(frame) = self.surface.get_current_texture() else {
+            return;
+        };
+        let view = frame
+            .texture
+            .create_view(&wgpu::TextureViewDescriptor::default());
+        let mut encoder = self
+            .device
+            .create_command_encoder(&wgpu::CommandEncoderDescriptor {
+                label: Some("ui-encoder"),
+            });
+        {
+            let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                label: Some("ui-pass"),
+                color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                    view: &view,
+                    resolve_target: None,
+                    ops: wgpu::Operations {
+                        load: wgpu::LoadOp::Clear(wgpu::Color {
+                            r: 0.03,
+                            g: 0.04,
+                            b: 0.07,
+                            a: 1.0,
+                        }),
+                        store: wgpu::StoreOp::Store,
+                    },
+                })],
+                depth_stencil_attachment: None,
+                timestamp_writes: None,
+                occlusion_query_set: None,
+            });
+            pass.set_pipeline(&self.pipeline);
+            for q in &self.quads {
+                pass.set_bind_group(0, &q.bind_group, &[]);
+                pass.set_vertex_buffer(0, q.vertex_buffer.slice(..));
+                pass.draw(0..6, 0..1);
+            }
+        }
+        self.queue.submit(std::iter::once(encoder.finish()));
+        frame.present();
+    }
+}
+
+fn upload_rgba_texture(
+    device: &wgpu::Device,
+    queue: &wgpu::Queue,
+    layout: &wgpu::BindGroupLayout,
+    sampler: &wgpu::Sampler,
+    width: u32,
+    height: u32,
+    rgba: &[u8],
+) -> wgpu::BindGroup {
+    let size = wgpu::Extent3d {
+        width: width.max(1),
+        height: height.max(1),
+        depth_or_array_layers: 1,
+    };
+    let tex = device.create_texture(&wgpu::TextureDescriptor {
+        label: Some("blp-tex"),
+        size,
+        mip_level_count: 1,
+        sample_count: 1,
+        dimension: wgpu::TextureDimension::D2,
+        format: wgpu::TextureFormat::Rgba8UnormSrgb,
+        usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
+        view_formats: &[],
+    });
+    queue.write_texture(
+        wgpu::TexelCopyTextureInfo {
+            texture: &tex,
+            mip_level: 0,
+            origin: wgpu::Origin3d::ZERO,
+            aspect: wgpu::TextureAspect::All,
+        },
+        rgba,
+        wgpu::TexelCopyBufferLayout {
+            offset: 0,
+            bytes_per_row: Some(4 * size.width),
+            rows_per_image: Some(size.height),
+        },
+        size,
+    );
+    let view = tex.create_view(&wgpu::TextureViewDescriptor::default());
+    device.create_bind_group(&wgpu::BindGroupDescriptor {
+        label: Some("blp-bg"),
+        layout,
+        entries: &[
+            wgpu::BindGroupEntry {
+                binding: 0,
+                resource: wgpu::BindingResource::TextureView(&view),
+            },
+            wgpu::BindGroupEntry {
+                binding: 1,
+                resource: wgpu::BindingResource::Sampler(sampler),
+            },
+        ],
+    })
+}
+
+struct ClientApp {
+    casc: CascArchive,
+    ui_env: UiEnvironment,
+    gpu: Option<GpuState>,
+}
+
+impl ApplicationHandler for ClientApp {
+    fn resumed(&mut self, event_loop: &ActiveEventLoop) {
+        if self.gpu.is_none() {
+            let attrs = Window::default_attributes()
+                .with_title("World of Warcraft Classic 1.14.2 (Rust)")
+                .with_inner_size(LogicalSize::new(1280.0, 720.0));
+            let win = Arc::new(event_loop.create_window(attrs).expect("create window"));
+            self.gpu = Some(GpuState::new(win, &self.casc, &self.ui_env));
+        }
+    }
+
+    fn window_event(&mut self, event_loop: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {
+        match event {
+            WindowEvent::CloseRequested => event_loop.exit(),
+            WindowEvent::Resized(new_size) => {
+                if let Some(gpu) = self.gpu.as_mut() {
+                    gpu.resize(new_size.width, new_size.height, &self.casc, &self.ui_env);
+                    gpu.window.request_redraw();
+                }
+            }
+            WindowEvent::RedrawRequested => {
+                if let Some(gpu) = self.gpu.as_ref() {
+                    gpu.render();
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
+fn find_game_dir() -> PathBuf {
+    if let Some(arg) = std::env::args().nth(1) {
+        return PathBuf::from(arg);
+    }
+    PathBuf::from(r"G:\G Cortana\Projects\WoW-1.14.2-Rust\game-client-v1142")
+}
+
+fn main() {
+    let game_dir = find_game_dir();
+    let casc = CascArchive::open(&game_dir).unwrap_or_else(|e| {
+        panic!("Failed to open WoW 1.14.2 CASC archive at {}: {e}", game_dir.display())
+    });
+    let ui_env = UiEnvironment::load_toc(&casc, "Interface\\GlueXML\\GlueXML_Vanilla.toc")
+        .expect("Failed to load GlueXML_Vanilla.toc");
+
+    println!(
+        "Loaded WoW {} ({} CASC files, {} GlueXML files, {} templates)",
+        casc.version,
+        casc.file_count(),
+        ui_env.loaded_xml_count,
+        ui_env.templates.len()
+    );
+
+    let event_loop = EventLoop::new().expect("create event loop");
+    let mut app = ClientApp {
+        casc,
+        ui_env,
+        gpu: None,
+    };
+    event_loop.run_app(&mut app).expect("run event loop");
+}

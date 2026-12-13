@@ -1,0 +1,6 @@
+[package]
+name = "wow-formats"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]

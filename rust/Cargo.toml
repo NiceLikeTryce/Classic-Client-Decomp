@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/wow-casc",
+    "crates/wow-formats",
+    "crates/wow-ui",
+    "crates/wow-client",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+flate2 = "1"
+quick-xml = "0.37"
+winit = "0.30"
+wgpu = "24"
+pollster = "0.4"
+bytemuck = { version = "1", features = ["derive"] }
+glam = "0.29"

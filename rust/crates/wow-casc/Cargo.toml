@@ -1,0 +1,7 @@
+[package]
+name = "wow-casc"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+flate2.workspace = true

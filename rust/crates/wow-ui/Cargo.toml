@@ -1,0 +1,9 @@
+[package]
+name = "wow-ui"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+quick-xml.workspace = true
+wow-casc = { path = "../wow-casc" }
+wow-formats = { path = "../wow-formats" }
