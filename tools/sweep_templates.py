@@ -608,88 +608,88 @@ def main() -> int:
             continue
         sz, rva = int(row["size"]), int(row["rva"], 16)
         if sz == 108:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_268:
                 d, c = gen_268(row["name"])
                 cands.append((row, b, d, c))
         if sz == 223:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_457:
                 d, c = gen_457(row["name"])
                 cands.append((row, b, d, c))
                 continue
         if sz == 69:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_59:
                 d, c = gen_59(row["name"])
                 cands.append((row, b, d, c))
         if sz == 110:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_110:
                 d, c = gen_110(row["name"])
                 cands.append((row, b, d, c))
         if sz == 99:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_99:
                 d, c = gen_99(row["name"])
                 cands.append((row, b, d, c))
         if sz == 44:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_44C:
                 d, c = gen_44c(row["name"])
                 cands.append((row, b, d, c))
         if sz == 105:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_105:
                 d, c = gen_105(row["name"])
                 cands.append((row, b, d, c))
         if sz == 125:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_125:
                 d, c = gen_125(row["name"])
                 cands.append((row, b, d, c))
         if sz == 98:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_98:
                 d, c = gen_98(row["name"])
                 cands.append((row, b, d, c))
         if sz == 184:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_184:
                 d, c = gen_184(row["name"])
                 cands.append((row, b, d, c))
         if 100 <= sz <= 116:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             k109 = match_109_sso(ins)
             if k109:
                 d, c = gen_109_sso(row["name"], k109)
                 cands.append((row, b, d, c))
         if sz == 16:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_16_RET1:
                 d, c = gen_16_ret1(row["name"])
                 cands.append((row, b, d, c))
         if 12 <= sz <= 20:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             k14 = match_14_lea(ins)
             if k14:
                 d, c = gen_14_lea(row["name"], k14)
                 cands.append((row, b, d, c))
         if sz == 78:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_78B:
                 d, c = gen_78b(row["name"])
@@ -700,19 +700,19 @@ def main() -> int:
                     d, c = gen_78_fwd(row["name"], fw[0], fw[1])
                     cands.append((row, b, d, c))
         if sz == 93:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_93:
                 d, c = gen_93(row["name"])
                 cands.append((row, b, d, c))
         if sz == 46:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_46:
                 d, c = gen_46(row["name"])
                 cands.append((row, b, d, c))
         if sz == 44:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             n_ins = [norm(x) for x in ins]
             if n_ins == SIG_44A:
@@ -722,51 +722,64 @@ def main() -> int:
                 d, c = gen_44b(row["name"])
                 cands.append((row, b, d, c))
         if sz == 55:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_55:
                 d, c = gen_55(row["name"])
                 cands.append((row, b, d, c))
         if sz == 52:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_52:
                 d, c = gen_52(row["name"])
                 cands.append((row, b, d, c))
         if sz == 32:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_32:
                 d, c = gen_32(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 96:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            k96 = match_96_cvar(ins)
+            if k96 is not None:
+                d, c = gen_96_cvar(row["name"], k96)
+                cands.append((row, b, d, c))
+        if sz == 85:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_85:
+                d, c = gen_85(row["name"])
+                cands.append((row, b, d, c))
         if sz == 41:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_41:
                 d, c = gen_41(row["name"])
                 cands.append((row, b, d, c))
         if sz == 175:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if len(ins) >= 10 and [norm(x) for x in ins[:10]] == SIG_PB_READ:
                 d, c = gen_pb_read(row["name"])
                 cands.append((row, b, d, c))
         if 120 <= sz <= 136:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             pb_off = match_pb_write_msg(ins)
             if pb_off is not None:
                 d, c = gen_pb_write_msg(row["name"], pb_off)
                 cands.append((row, b, d, c))
         if 69 <= sz <= 260:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             offs = match_n_child_dtor(ins)
             if offs:
                 d, c = gen_n_child_dtor(row["name"], offs)
                 cands.append((row, b, d, c))
         if 200 <= sz <= 250:
-            b = pe.get_data(rva, sz)
+            b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             er = match_erase_i32(ins)
             if er:
@@ -789,6 +802,7 @@ def main() -> int:
         "struct V99 { void** arr; u64 count; };\n"
         "struct N86 { N86* next; i32 key; };\n"
         "struct CI175 { u8* vtbl; u8* cur; u8* end; u8 p[0x0c]; u8 legit; u8 p2[0x13]; i32 depth; i32 max_depth; };\n"
+        "struct S85 { const void* a; const void* b; u8 c; };\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
         "if (tag < 0x4000) { out[0] = (u8)(tag | 0x80); out[1] = (u8)(tag >> 7); return out + 2; } "
@@ -825,7 +839,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_19.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_20.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -836,7 +850,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_19.cpp"
+            row["unit"] = "src/game/sweep_templates_20.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -845,9 +859,60 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_19.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_20.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
+
+
+def match_96_cvar(ins_list: list) -> str | None:
+    if len(ins_list) != 15:
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:12] != [
+        "sub rsp, 0x28", "lea rdx, [rip]", "lea rcx, [rip]", "call T",
+        "movss xmm0, dword ptr [rip]", "lea rax, [rip]", "mov qword ptr [rip], rax",
+        "lea rcx, [rip]", "xor eax, eax", "movss dword ptr [rip], xmm0",
+        "mov qword ptr [rip], rax", "mov qword ptr [rip], rax",
+    ] or n[13:] != ["add rsp, 0x28", "jmp T"]:
+        return None
+    m = re.fullmatch(r"mov qword ptr \[rip\], (-?0x[0-9a-f]+|-?\d+)", n[12])
+    return m.group(1) if m else None
+
+
+def gen_96_cvar(name: str, k: str) -> tuple[str, str]:
+    d = (
+        f"extern void* go_{name}; extern const void* gn_{name}; extern void* gv_{name}; "
+        f"extern const f32 gfv_{name}; extern f32 gf_{name}; "
+        f"extern u64 ga_{name}, gb_{name}, gc_{name}; extern const void* gat_{name}; "
+        f"extern void fi_{name}(void*, const void*); extern i32 fat_{name}(const void*);"
+    )
+    c = (
+        f"i32 {name}() {{ fi_{name}(&go_{name}, &gn_{name}); go_{name} = (void*)(&gv_{name}); "
+        f"gf_{name} = gfv_{name}; ga_{name} = 0; gb_{name} = 0; gc_{name} = {k}; "
+        f"return fat_{name}(&gat_{name}); }}"
+    )
+    return d, c
+
+
+SIG_85 = [
+    "sub rsp, 0x48", "mov rax, qword ptr [rip]", "cmp rax, 2", "je T",
+    "lea rax, [rip]", "mov byte ptr [rsp + 0x30], 0", "mov qword ptr [rsp + 0x20], rax",
+    "lea rdx, [rsp + 0x20]", "lea rax, [rip]", "lea rcx, [rip]",
+    "mov qword ptr [rsp + 0x28], rax", "call T", "lea rcx, [rsp + 0x20]", "call T",
+    "mov rax, qword ptr [rip]", "add rsp, 0x48", "ret",
+]
+
+
+def gen_85(name: str) -> tuple[str, str]:
+    d = (
+        f"extern volatile u64 gs_{name}; extern const void* ga_{name}; extern void gcb_{name}(); "
+        f"extern void fr_{name}(volatile u64*, S85*); extern void fd_{name}(S85*); extern u64 gr_{name};"
+    )
+    c = (
+        f"u64 {name}() {{ if (gs_{name} != 2) {{ S85 s; s.a = &ga_{name}; s.b = (const void*)(&gcb_{name}); "
+        f"s.c = 0; fr_{name}(&gs_{name}, &s); fd_{name}(&s); }} return gr_{name}; }}"
+    )
+    return d, c
 
 
 if __name__ == "__main__":

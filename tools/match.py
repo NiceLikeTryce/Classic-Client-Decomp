@@ -107,6 +107,15 @@ def extract_coff_functions(obj_path: Path) -> list[tuple[str, bytes, set[int]]]:
     return funcs
 
 
+def read_rva(pe: pefile.PE, rva: int, sz: int) -> bytes:
+    for s in pe.sections:
+        vsz = max(s.Misc_VirtualSize, s.SizeOfRawData)
+        if s.VirtualAddress <= rva < s.VirtualAddress + vsz:
+            off = s.PointerToRawData + (rva - s.VirtualAddress)
+            return pe.__data__[off : off + sz]
+    return pe.get_data(rva, sz)
+
+
 def compare_bytes(compiled: bytes, relocs: set[int], target: bytes) -> tuple[int, int]:
     """Returns (matched_bytes, total_bytes) masking 4-byte COFF relocation slots."""
     total = max(len(compiled), len(target))
@@ -180,7 +189,7 @@ def main() -> int:
             row = rows[row_idx]
             rva = int(row["rva"], 16)
             sz = int(row["size"])
-            orig_bytes = pe.get_data(rva, sz)
+            orig_bytes = read_rva(pe, rva, sz)
             matched, total = compare_bytes(fn_bytes, relocs, orig_bytes)
             pct = (matched / total * 100.0) if total else 0.0
             print(f"  {row['name']}: {len(fn_bytes)}B vs {sz}B -> {pct:.1f}% ({matched}/{total})")
