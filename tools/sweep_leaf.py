@@ -36,9 +36,11 @@ def lift_simple(name: str, ins_list: list) -> tuple[str, str] | None:
 
     decls: list[str] = []
     body: list[str] = []
-    env = {"rcx": "a1", "rdx": "a2", "r8": "a3", "r9": "a4", "rax": "0"}
+    env = {"rcx": "a1", "rdx": "a2", "r8": "a3", "r9": "a4", "rax": "0", "xmm0": "0.0f", "xmm1": "0.0f"}
     used_args = set()
     used_ret = False
+    float_ret = False
+    last_cmp_pair: tuple[str, str] | None = None
     g_idx = 0
     c_idx = 0
     has_frame = False
@@ -92,6 +94,9 @@ def lift_simple(name: str, ins_list: list) -> tuple[str, str] | None:
         mn, op_str = ins.mnemonic, ins.op_str.strip()
         parts = [p.strip() for p in op_str.split(",")] if op_str else []
 
+        if mn == "nop":
+            i += 1
+            continue
         if i == 0 and mn == "sub" and op_str == "rsp, 0x28":
             has_frame = True
             i += 1
@@ -101,7 +106,9 @@ def lift_simple(name: str, ins_list: list) -> tuple[str, str] | None:
             continue
 
         if mn == "ret":
-            if used_ret:
+            if float_ret:
+                body.append(f"return {env['xmm0']};")
+            elif used_ret:
                 body.append(f"return {env['rax']};")
             break
         if mn == "xor" and len(parts) == 2 and parts[0] == parts[1]:
@@ -127,6 +134,17 @@ def lift_simple(name: str, ins_list: list) -> tuple[str, str] | None:
                 if not set_reg(dst, f"*reinterpret_cast<{ty}*>((u8*)({base_e}){off})"):
                     return None
             elif "[" in dst:
+                if "[rip" in dst:
+                    sv = expr(src)
+                    if not sv:
+                        return None
+                    g_idx += 1
+                    gn = f"g{g_idx}_{name}"
+                    ty = "u64" if src in REG64 else ("u32" if src in REG32 else "u8")
+                    decls.append(f"extern {ty} {gn};")
+                    body.append(f"{gn} = ({ty})({sv});")
+                    i += 1
+                    continue
                 pm = parse_mem(dst)
                 sv = expr(src)
                 if not pm or not sv:
@@ -138,6 +156,49 @@ def lift_simple(name: str, ins_list: list) -> tuple[str, str] | None:
                 sv = expr(src)
                 if not sv or not set_reg(dst, sv):
                     return None
+        elif mn == "movss" and len(parts) == 2:
+            dst, src = parts
+            if dst == "xmm0" and "[" in src:
+                if "[rip" in src:
+                    g_idx += 1
+                    gn = f"gf{g_idx}_{name}"
+                    decls.append(f"extern float {gn};")
+                    env["xmm0"] = gn
+                else:
+                    pm = parse_mem(src)
+                    if not pm:
+                        return None
+                    env["xmm0"] = f"*reinterpret_cast<float*>((u8*)({pm[0]}){pm[1]})"
+                float_ret = True
+            elif dst == "xmm0" and src == "xmm1":
+                env["xmm0"] = env["xmm1"]
+                float_ret = True
+            elif src in ("xmm0", "xmm1", "xmm2", "xmm3") and "[" in dst:
+                pm = parse_mem(dst)
+                if not pm:
+                    return None
+                arg_i = {"xmm0": 1, "xmm1": 2, "xmm2": 3, "xmm3": 4}[src]
+                body.append(f"*reinterpret_cast<float*>((u8*)({pm[0]}){pm[1]}) = *(float*)&a{arg_i};")
+                used_args.add(("rcx", "rdx", "r8", "r9")[arg_i - 1])
+            else:
+                return None
+        elif mn == "cmp" and len(parts) == 2:
+            a, b = expr(parts[0]), expr(parts[1])
+            if not a or not b:
+                return None
+            last_cmp = f"({a}) - ({b})"
+            last_cmp_pair = (a, b)
+        elif mn == "test" and len(parts) == 2:
+            a, b = expr(parts[0]), expr(parts[1])
+            if not a or not b:
+                return None
+            last_cmp_pair = (f"({a} & {b})", "0")
+        elif mn in ("sete", "setne", "setl", "setle", "setg", "setge", "setb", "seta") and len(parts) == 1:
+            if not last_cmp_pair:
+                return None
+            op_map = {"sete": "==", "setne": "!=", "setl": "<", "setle": "<=", "setg": ">", "setge": ">=", "setb": "<", "seta": ">"}
+            if not set_reg(parts[0], f"(({last_cmp_pair[0]}) {op_map[mn]} ({last_cmp_pair[1]}) ? 1 : 0)"):
+                return None
         elif mn == "lea" and len(parts) == 2:
             dst, src = parts
             if "[rip" in src:
@@ -181,10 +242,22 @@ def lift_simple(name: str, ins_list: list) -> tuple[str, str] | None:
                 val = f"({dv} {op_sym} {sv})"
             if not set_reg(parts[0], val):
                 return None
-        elif mn in ("inc", "dec") and len(parts) == 1:
+        elif mn in ("inc", "dec", "neg", "not") and len(parts) == 1:
             dv = expr(parts[0])
-            if not dv or not set_reg(parts[0], f"({dv} {'+' if mn == 'inc' else '-'} 1)"):
+            if not dv:
                 return None
+            val = {"inc": f"({dv} + 1)", "dec": f"({dv} - 1)", "neg": f"(-{dv})", "not": f"(~{dv})"}[mn]
+            if not set_reg(parts[0], val):
+                return None
+        elif mn == "imul" and len(parts) in (2, 3):
+            if len(parts) == 2:
+                a, b = expr(parts[0]), expr(parts[1])
+                if not a or not b or not set_reg(parts[0], f"({a} * {b})"):
+                    return None
+            else:
+                b, c = expr(parts[1]), expr(parts[2])
+                if not b or not c or not set_reg(parts[0], f"({b} * {c})"):
+                    return None
         elif mn == "jmp" and i == len(ins_list) - 1 and op_str.startswith("0x"):
             c_idx += 1
             fn = f"T{c_idx}_{name}"
@@ -224,7 +297,7 @@ def lift_simple(name: str, ins_list: list) -> tuple[str, str] | None:
         if r in used_args or re.search(rf"\ba{idx_r}\b", full_body):
             max_arg = idx_r
     params = ", ".join(f"u64 a{k}" for k in range(1, max_arg + 1))
-    ret_ty = "u64" if used_ret else "void"
+    ret_ty = "float" if float_ret else ("u64" if used_ret else "void")
     fn_code = f"{ret_ty} {name}({params}) {{ {full_body} }}"
     return "\n".join(decls), fn_code
 
@@ -245,7 +318,7 @@ def main() -> int:
         if row["status"] == "matched":
             continue
         sz, rva = int(row["size"]), int(row["rva"], 16)
-        if not 1 <= sz <= 64:
+        if not 1 <= sz <= 128:
             continue
         b = pe.get_data(rva, sz)
         if b"\xcc" in b:

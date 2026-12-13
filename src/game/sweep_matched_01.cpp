@@ -298,4 +298,66 @@ void sub_1425B8C00() {  }
 void sub_1425B8C30() {  }
 void sub_1425B8C40() {  }
 
+extern u64 g1_sub_1401CFF20;
+extern u64 g2_sub_1401CFF20;
+u64 sub_1401CFF20() { g2_sub_1401CFF20 = (u64)(g1_sub_1401CFF20); return g1_sub_1401CFF20; }
+extern u32 g1_sub_1401D0020;
+extern u32 g2_sub_1401D0020;
+u64 sub_1401D0020() { g2_sub_1401D0020 = (u32)((u32)(g1_sub_1401D0020)); return g1_sub_1401D0020; }
+extern u64 g1_sub_1401DF320;
+extern u64 g2_sub_1401DF320;
+extern u64 g3_sub_1401DF320;
+extern u64 g4_sub_1401DF320;
+u64 sub_1401DF320() { g2_sub_1401DF320 = (u64)(g1_sub_1401DF320); g4_sub_1401DF320 = (u64)(g3_sub_1401DF320); return g3_sub_1401DF320; }
+extern u64 g1_sub_1401DF570;
+extern u64 g2_sub_1401DF570;
+u64 sub_1401DF570() { g2_sub_1401DF570 = (u64)(g1_sub_1401DF570); return g1_sub_1401DF570; }
+extern u32 g1_sub_1401DF5E0;
+extern u32 g2_sub_1401DF5E0;
+u64 sub_1401DF5E0() { g2_sub_1401DF5E0 = (u32)((u32)(g1_sub_1401DF5E0)); return g1_sub_1401DF5E0; }
+extern u32 g1_sub_1401DF6E0;
+extern u32 g2_sub_1401DF6E0;
+u64 sub_1401DF6E0() { g2_sub_1401DF6E0 = (u32)((u32)(g1_sub_1401DF6E0)); return g1_sub_1401DF6E0; }
+extern u32 g1_sub_1401E1460;
+extern u32 g2_sub_1401E1460;
+extern u32 g3_sub_1401E1460;
+extern u32 g4_sub_1401E1460;
+extern u32 g5_sub_1401E1460;
+extern u32 g6_sub_1401E1460;
+extern u32 g7_sub_1401E1460;
+extern u32 g8_sub_1401E1460;
+extern u32 g9_sub_1401E1460;
+extern u32 g10_sub_1401E1460;
+u64 sub_1401E1460() { g2_sub_1401E1460 = (u32)((u32)(g1_sub_1401E1460)); g4_sub_1401E1460 = (u32)((u32)(g3_sub_1401E1460)); g6_sub_1401E1460 = (u32)((u32)(g5_sub_1401E1460)); g8_sub_1401E1460 = (u32)((u32)(g7_sub_1401E1460)); g10_sub_1401E1460 = (u32)((u32)(g9_sub_1401E1460)); return g9_sub_1401E1460; }
+extern u64 C1_sub_141286050();
+extern u64 T2_sub_141286050(u64);
+u64 sub_141286050() { u64 rv1 = C1_sub_141286050(); return T2_sub_141286050((u32)(rv1)); }
+extern u8 g1_sub_1416E3870;
+extern u64 g2_sub_1416E3870;
+extern u8 g3_sub_1416E3870;
+extern u8 g4_sub_1416E3870;
+extern u64 g5_sub_1416E3870;
+extern u8 g6_sub_1416E3870;
+extern u8 g7_sub_1416E3870;
+extern u64 g8_sub_1416E3870;
+extern u8 g9_sub_1416E3870;
+extern u64 g10_sub_1416E3870;
+extern u8 g11_sub_1416E3870;
+extern u64 g12_sub_1416E3870;
+extern u64 C1_sub_1416E3870(u64, u64, u64);
+extern u8 g13_sub_1416E3870;
+extern u8 g14_sub_1416E3870;
+extern u64 T2_sub_1416E3870(u64, u64, u64);
+u64 sub_1416E3870() { g2_sub_1416E3870 = (u64)((u64)&g1_sub_1416E3870); g5_sub_1416E3870 = (u64)((u64)&g4_sub_1416E3870); g8_sub_1416E3870 = (u64)((u64)&g7_sub_1416E3870); g10_sub_1416E3870 = (u64)((u64)&g9_sub_1416E3870); g12_sub_1416E3870 = (u64)((u64)&g11_sub_1416E3870); u64 rv1 = C1_sub_1416E3870((u64)&g6_sub_1416E3870, (u64)&g3_sub_1416E3870, 0); return T2_sub_1416E3870((u64)&g14_sub_1416E3870, (u64)&g13_sub_1416E3870, 0); }
+extern u64 g1_sub_1418797A0;
+u64 sub_1418797A0() { return (*reinterpret_cast<u64*>((u8*)(g1_sub_1418797A0) + 0x28) + 0x10); }
+u64 sub_1418AFA60(u64 a1) { *reinterpret_cast<u32*>((u8*)(a1) + 0x598) = (u32)((u32)(*reinterpret_cast<u32*>((u8*)(a1) + 0x594))); return *reinterpret_cast<u32*>((u8*)(a1) + 0x594); }
+extern u32 g1_sub_141908550;
+extern u64 C1_sub_141908550(u64, u64);
+u64 sub_141908550(u64 a1, u64 a2) { u64 rv1 = C1_sub_141908550(a1, ((u32)(g1_sub_141908550) & 1)); return 1; }
+extern u64 T1_sub_1419F08F0(u64, u64);
+u64 sub_1419F08F0(u64 a1) { return T1_sub_1419F08F0(*reinterpret_cast<u64*>((u8*)(a1) + 8), (u64)((u8*)(a1) + 0x10)); }
+u64 sub_141A330D0(u64 a1, u64 a2) { *reinterpret_cast<u64*>((u8*)(a1)) = (u64)(a2); *reinterpret_cast<u64*>((u8*)(a1) + 8) = (u64)(0); *reinterpret_cast<u64*>((u8*)(a1) + 0x10) = (u64)(0); *reinterpret_cast<u64*>((u8*)(a1) + 0x18) = (u64)(0); *reinterpret_cast<u64*>((u8*)(a1) + 0x20) = (u64)(0); *reinterpret_cast<u64*>((u8*)(a1) + 0x28) = (u64)(0); *reinterpret_cast<u64*>((u8*)(a1) + 0x30) = (u64)(0); *reinterpret_cast<u32*>((u8*)(a1) + 0x40) = (u32)((u32)(0)); *reinterpret_cast<u64*>((u8*)(a1) + 0x38) = (u64)(0x3f800000); return a1; }
+float sub_14238A930(u64 a1) { return *reinterpret_cast<float*>((u8*)(*reinterpret_cast<u64*>((u8*)(a1))) + 0x634); }
+
 } // namespace wow
