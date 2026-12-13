@@ -622,23 +622,26 @@ impl GpuState {
                 );
                 let ui_h_cur = 768.0f32;
                 let ui_w_cur = ui_h_cur * (w / h.max(1.0));
-                let (p_lvl, p_xp, p_xpn, p_hp, p_mhp, p_mp, p_mmp, p_coins) = self
-                    .world
-                    .as_ref()
-                    .and_then(|wr| wr.player.as_ref())
-                    .map(|p| {
-                        (
-                            p.level,
-                            p.xp,
-                            p.xp_to_next,
-                            p.hp,
-                            p.max_hp,
-                            p.mana,
-                            p.max_mana,
-                            p.gold_copper,
-                        )
-                    })
-                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0));
+                let (p_lvl, p_xp, p_xpn, p_hp, p_mhp, p_mp, p_mmp, p_coins, p_rested, p_atk_bonus, p_spl_bonus) =
+                    self.world
+                        .as_ref()
+                        .and_then(|wr| wr.player.as_ref())
+                        .map(|p| {
+                            (
+                                p.level,
+                                p.xp,
+                                p.xp_to_next,
+                                p.hp,
+                                p.max_hp,
+                                p.mana,
+                                p.max_mana,
+                                p.gold_copper,
+                                p.rested_xp,
+                                p.talent_ranks[0] as i32 * 5 + p.weapon_bonus,
+                                p.talent_ranks[1] as i32 * 6,
+                            )
+                        })
+                        .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0));
                 if self.show_character_frame {
                     let cx = 24.0;
                     let cy = 626.0;
@@ -663,8 +666,9 @@ impl GpuState {
                         format!("Health: {p_hp} / {p_mhp}"),
                         format!("Mana:   {p_mp} / {p_mmp}"),
                         format!("XP:     {p_xp} / {p_xpn}"),
-                        format!("Attack Power: {}", 22 + (p_lvl as i32 - 1) * 6),
-                        format!("Spell Power:  {}", 32 + (p_lvl as i32 - 1) * 6),
+                        format!("Rested: +{p_rested} XP (2x)"),
+                        format!("Attack Power: {}", 22 + (p_lvl as i32 - 1) * 6 + p_atk_bonus),
+                        format!("Spell Power:  {}", 32 + (p_lvl as i32 - 1) * 6 + p_spl_bonus),
                     ];
                     for (si, line) in stats.iter().enumerate() {
                         let y = cy - 36.0 - (si as f32) * 28.0;
@@ -1162,7 +1166,11 @@ impl GpuState {
                         },
                         texture_path: Some("Interface\\TargetingFrame\\UI-StatusBar".into()),
                         tex_coords: TexCoords::full(),
-                        color: [0.58, 0.0, 0.55, 0.92],
+                        color: if p_rested > 0 {
+                            [0.15, 0.48, 0.95, 0.92]
+                        } else {
+                            [0.58, 0.0, 0.55, 0.92]
+                        },
                     });
                 }
                 // Authentic PlayerFrame health & mana bars using Blizzard UI-StatusBar.blp

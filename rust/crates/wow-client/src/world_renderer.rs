@@ -309,6 +309,7 @@ pub struct PlayerCharacter {
     pub talent_points: u8,
     pub talent_ranks: [u8; 3],
     pub weapon_bonus: i32,
+    pub rested_xp: u32,
     pub cooldown_sec: f32,
     pub regen_accum: f32,
     pub stand_seq: usize,
@@ -497,6 +498,7 @@ impl PlayerCharacter {
             talent_points: 1,
             talent_ranks: [0, 0, 0],
             weapon_bonus: 0,
+            rested_xp: 0,
             cooldown_sec: 0.0,
             regen_accum: 0.0,
             stand_seq,
@@ -514,6 +516,30 @@ impl PlayerCharacter {
             active_seq: stand_seq,
             anim_time_ms: 0.0,
         })
+    }
+
+    /// Awards `raw_xp` plus up to 100% matching Rested XP bonus, returning `(total_awarded, leveled_up_to)`.
+    pub fn grant_xp(&mut self, raw_xp: u32) -> (u32, Option<u8>) {
+        if raw_xp == 0 {
+            return (0, None);
+        }
+        let bonus = raw_xp.min(self.rested_xp);
+        self.rested_xp -= bonus;
+        let awarded = raw_xp + bonus;
+        self.xp += awarded;
+        let mut dinged = None;
+        while self.xp >= self.xp_to_next && self.level < 60 {
+            self.xp -= self.xp_to_next;
+            self.level += 1;
+            self.xp_to_next = classic_xp_to_next(self.level);
+            self.max_hp += 25;
+            self.hp = self.max_hp;
+            self.max_mana += 20;
+            self.mana = self.max_mana;
+            self.talent_points = self.talent_points.saturating_add(1);
+            dinged = Some(self.level);
+        }
+        (awarded, dinged)
     }
 
     pub fn trigger_action(&mut self, slot: u8) {
@@ -2069,6 +2095,8 @@ impl WorldRenderer {
             gold_copper: p.gold_copper,
             talent_points: p.talent_points,
             talent_ranks: p.talent_ranks,
+            weapon_bonus: p.weapon_bonus,
+            rested_xp: p.rested_xp,
             quest_prog: self.quests.iter().map(|q| q.progress).collect(),
         })
     }
@@ -2097,6 +2125,8 @@ impl WorldRenderer {
             p.gold_copper = save.gold_copper;
             p.talent_points = save.talent_points;
             p.talent_ranks = save.talent_ranks;
+            p.weapon_bonus = save.weapon_bonus;
+            p.rested_xp = save.rested_xp.min(p.xp_to_next / 2);
         }
         for (q, &prog) in self.quests.iter_mut().zip(save.quest_prog.iter()) {
             q.progress = prog.min(q.required);
@@ -2359,7 +2389,15 @@ impl WorldRenderer {
             p.mana = p.max_mana;
             return Some(format!("{c_name} restores your health and mana!"));
         }
-        Some(format!("{c_name} says: Light bless you, adventurer! (Press F to sell loot)"))
+        if c_name.contains("Innkeeper") {
+            let cap = p.xp_to_next / 2;
+            p.rested_xp = (p.rested_xp + 80).min(cap);
+            return Some(format!(
+                "{c_name} welcomes you to Goldshire Inn! Rested: +{} XP (2x kills).",
+                p.rested_xp
+            ));
+        }
+        Some(format!("{c_name} says: Light bless you, adventurer! (Press F to trade)"))
     }
 
     pub fn buy_merchant_item(&mut self, idx: usize) -> Option<String> {
@@ -2644,20 +2682,11 @@ impl WorldRenderer {
         }
         if total_xp > 0 {
             if let Some(pl) = self.player.as_mut() {
-                pl.xp += total_xp;
-                let mut dinged = None;
-                while pl.xp >= pl.xp_to_next && pl.level < 60 {
-                    pl.xp -= pl.xp_to_next;
-                    pl.level += 1;
-                    pl.xp_to_next = classic_xp_to_next(pl.level);
-                    pl.max_hp += 25;
-                    pl.hp = pl.max_hp;
-                    pl.max_mana += 20;
-                    pl.mana = pl.max_mana;
-                    pl.talent_points = pl.talent_points.saturating_add(1);
-                    dinged = Some(pl.level);
-                }
+                let (awarded, dinged) = pl.grant_xp(total_xp);
                 if let Some(last) = hits.last_mut() {
+                    if awarded > total_xp {
+                        last.xp_gained = awarded;
+                    }
                     last.leveled_up_to = dinged;
                     last.quest_completed = completed_q;
                 }
@@ -2924,20 +2953,11 @@ impl WorldRenderer {
         if proj_xp > 0 || proj_coins > 0 {
             if let Some(p) = self.player.as_mut() {
                 p.gold_copper += proj_coins;
-                p.xp += proj_xp;
-                let mut dinged = None;
-                while p.xp >= p.xp_to_next && p.level < 60 {
-                    p.xp -= p.xp_to_next;
-                    p.level += 1;
-                    p.xp_to_next = classic_xp_to_next(p.level);
-                    p.max_hp += 25;
-                    p.hp = p.max_hp;
-                    p.max_mana += 20;
-                    p.mana = p.max_mana;
-                    p.talent_points = p.talent_points.saturating_add(1);
-                    dinged = Some(p.level);
-                }
+                let (awarded, dinged) = p.grant_xp(proj_xp);
                 if let Some(last) = events.spell_hits.last_mut() {
+                    if awarded > proj_xp {
+                        last.xp_gained = awarded;
+                    }
                     last.leveled_up_to = dinged;
                     last.quest_completed = proj_quest;
                 }
@@ -2959,13 +2979,22 @@ impl WorldRenderer {
                         c.aggro = false;
                     }
                 }
-            } else if !any_aggro && (p.hp < p.max_hp || p.mana < p.max_mana) {
-                p.regen_accum += dt;
-                if p.regen_accum >= 1.0 {
-                    p.regen_accum -= 1.0;
-                    p.hp = (p.hp + 6).min(p.max_hp);
-                    p.mana = (p.mana + 8).min(p.max_mana);
-                    events.hud_dirty = true;
+            } else if !any_aggro {
+                let in_goldshire = self.map_name == "Azeroth"
+                    && (p.pos.x - (-9460.0)).abs() <= 60.0
+                    && (p.pos.y - 65.0).abs() <= 60.0;
+                let rest_cap = p.xp_to_next / 2;
+                if p.hp < p.max_hp || p.mana < p.max_mana || (in_goldshire && p.rested_xp < rest_cap) {
+                    p.regen_accum += dt;
+                    if p.regen_accum >= 1.0 {
+                        p.regen_accum -= 1.0;
+                        p.hp = (p.hp + 6).min(p.max_hp);
+                        p.mana = (p.mana + 8).min(p.max_mana);
+                        if in_goldshire && p.rested_xp < rest_cap {
+                            p.rested_xp = (p.rested_xp + 4).min(rest_cap);
+                        }
+                        events.hud_dirty = true;
+                    }
                 }
             }
         }
@@ -3438,6 +3467,8 @@ mod tests {
             gold_copper: 245,
             talent_points: 2,
             talent_ranks: [1, 1, 0],
+            weapon_bonus: 10,
+            rested_xp: 60,
             quest_prog: vec![4, 1, 0],
         };
         let encoded = save.to_text();
@@ -3448,6 +3479,8 @@ mod tests {
         assert_eq!(decoded.level, 4);
         assert_eq!(decoded.gold_copper, 245);
         assert_eq!(decoded.talent_ranks, [1, 1, 0]);
+        assert_eq!(decoded.weapon_bonus, 10);
+        assert_eq!(decoded.rested_xp, 60);
         assert_eq!(decoded.quest_prog, vec![4, 1, 0]);
     }
 }
@@ -3466,6 +3499,8 @@ pub struct HeroSave {
     pub gold_copper: u32,
     pub talent_points: u8,
     pub talent_ranks: [u8; 3],
+    pub weapon_bonus: i32,
+    pub rested_xp: u32,
     pub quest_prog: Vec<u8>,
 }
 
@@ -3473,7 +3508,7 @@ impl HeroSave {
     pub fn to_text(&self) -> String {
         let qstr: Vec<String> = self.quest_prog.iter().map(|v| v.to_string()).collect();
         format!(
-            "race={}\nfemale={}\nmap={}\nx={:.2}\ny={:.2}\nlevel={}\nxp={}\nmax_hp={}\nmax_mana={}\ncoins={}\ntalent_points={}\ntalents={},{},{}\nquests={}\n",
+            "race={}\nfemale={}\nmap={}\nx={:.2}\ny={:.2}\nlevel={}\nxp={}\nmax_hp={}\nmax_mana={}\ncoins={}\ntalent_points={}\ntalents={},{},{}\nweapon_bonus={}\nrested_xp={}\nquests={}\n",
             self.race_idx,
             self.is_female,
             self.map_name,
@@ -3488,6 +3523,8 @@ impl HeroSave {
             self.talent_ranks[0],
             self.talent_ranks[1],
             self.talent_ranks[2],
+            self.weapon_bonus,
+            self.rested_xp,
             qstr.join(",")
         )
     }
@@ -3506,6 +3543,8 @@ impl HeroSave {
             gold_copper: 0,
             talent_points: 1,
             talent_ranks: [0, 0, 0],
+            weapon_bonus: 0,
+            rested_xp: 0,
             quest_prog: vec![0, 0, 0],
         };
         for line in src.lines() {
@@ -3531,6 +3570,8 @@ impl HeroSave {
                 "quests" => {
                     s.quest_prog = v.split(',').filter_map(|x| x.trim().parse().ok()).collect();
                 }
+                "weapon_bonus" => s.weapon_bonus = v.trim().parse().unwrap_or(0),
+                "rested_xp" => s.rested_xp = v.trim().parse().unwrap_or(0),
                 _ => {}
             }
         }
