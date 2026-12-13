@@ -1106,7 +1106,7 @@ impl GpuState {
                         frame_name: "TalentBg".into(),
                         rect: Rect {
                             left: tx,
-                            bottom: ty - 245.0,
+                            bottom: ty - 280.0,
                             right: tx + 310.0,
                             top: ty,
                         },
@@ -1190,6 +1190,32 @@ impl GpuState {
                             text: desc.into(),
                             color: [0.78, 0.85, 0.98, 1.0],
                             font_size: 11.0,
+                        });
+                    }
+                    if t_ranks.iter().any(|&r| r > 0) {
+                        let respec_rect = Rect {
+                            left: tx + 75.0,
+                            bottom: ty - 268.0,
+                            right: tx + 235.0,
+                            top: ty - 240.0,
+                        };
+                        lay.buttons.push(ButtonHitbox {
+                            frame_name: "respec".into(),
+                            rect: respec_rect,
+                        });
+                        lay.quads.push(DrawQuad {
+                            frame_name: "RespecBg".into(),
+                            rect: respec_rect,
+                            texture_path: None,
+                            tex_coords: TexCoords::full(),
+                            color: [0.45, 0.14, 0.10, 0.95],
+                        });
+                        lay.texts.push(DrawText {
+                            frame_name: "RespecLabel".into(),
+                            rect: respec_rect,
+                            text: "Reset Talents".into(),
+                            color: [1.0, 0.90, 0.35, 1.0],
+                            font_size: 13.0,
                         });
                     }
                 }
@@ -3590,6 +3616,11 @@ impl ApplicationHandler for ClientApp {
                                                     a.play_button_click(&self.casc);
                                                 }
                                             }
+                                            "/respec" => {
+                                                if let Some(m) = gpu.world.as_mut().and_then(|w| w.reset_talents()) {
+                                                    gpu.push_chat(m, [1.0, 0.88, 0.25, 1.0]);
+                                                }
+                                            }
                                             "/char" => {
                                                 gpu.show_character_frame = !gpu.show_character_frame;
                                                 if let Some(a) = gpu.audio.as_ref() {
@@ -3723,7 +3754,7 @@ impl ApplicationHandler for ClientApp {
                                                 }
                                             }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /cast, /use, /tar, /targetenemy, /targetfriend, /face, /cleartarget, /interact, /goto, /loc, /sell, /mount, /hearth, /autorun, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /r, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /train, /oom, /joke, /flirt, /sit, /stand, /who, /played, /home, /stuck, /bag, /map, /quests, /spells, /talents, /char, /hideui, /fps, /music, /sound, /save, /camp, /quit, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /cast, /use, /tar, /targetenemy, /targetfriend, /face, /cleartarget, /interact, /goto, /loc, /sell, /mount, /hearth, /autorun, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /r, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /train, /oom, /joke, /flirt, /sit, /stand, /who, /played, /home, /stuck, /bag, /map, /quests, /spells, /talents, /respec, /char, /hideui, /fps, /music, /sound, /save, /camp, /quit, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if let Some(sp) = msg.strip_prefix("/cast ").map(|s| s.trim().to_ascii_lowercase()) {
@@ -4491,6 +4522,21 @@ impl ApplicationHandler for ClientApp {
                                             }
                                             handled_hud = true;
                                         }
+                                    } else if lower == "respec" {
+                                        if let Some(m) = gpu.world.as_mut().and_then(|wr| wr.reset_talents()) {
+                                            gpu.push_chat(m, [1.0, 0.88, 0.25, 1.0]);
+                                            gpu.rebuild_ui(
+                                                &self.casc,
+                                                &self.ui_env,
+                                                self.frame_env.as_ref(),
+                                                &self.strings,
+                                                self.font.as_ref(),
+                                            );
+                                        }
+                                        if let Some(a) = gpu.audio.as_ref() {
+                                            a.play_button_click(&self.casc);
+                                        }
+                                        handled_hud = true;
                                     } else if let Some(slot_str) = lower.strip_prefix("bagslot:") {
                                         if let Ok(slot_i) = slot_str.parse::<usize>() {
                                             let msg = gpu.world.as_mut().and_then(|wr| {

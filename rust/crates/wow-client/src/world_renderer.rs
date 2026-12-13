@@ -2645,6 +2645,24 @@ impl WorldRenderer {
         Some(format!("Learned {name} (Rank {rank}/5)!"))
     }
 
+    pub fn reset_talents(&mut self) -> Option<String> {
+        let p = self.player.as_mut()?;
+        let spent = p.talent_ranks[0] + p.talent_ranks[1] + p.talent_ranks[2];
+        if spent == 0 {
+            return Some("No talent points spent yet.".into());
+        }
+        let tough = p.talent_ranks[2] as i32;
+        if tough > 0 {
+            p.max_hp = (p.max_hp - tough * 20).max(1);
+            p.hp = p.hp.min(p.max_hp);
+            p.max_mana = (p.max_mana - tough * 15).max(0);
+            p.mana = p.mana.min(p.max_mana);
+        }
+        p.talent_ranks = [0, 0, 0];
+        p.talent_points += spent;
+        Some(format!("Reset {spent} talent point(s)!"))
+    }
+
     pub fn toggle_mount(
         &mut self,
         device: &wgpu::Device,
