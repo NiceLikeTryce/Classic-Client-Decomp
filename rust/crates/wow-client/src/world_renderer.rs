@@ -341,7 +341,22 @@ impl WorldCamera {
     }
 }
 
+#[derive(Debug, Clone)]
+pub struct TargetInfo {
+    pub name: String,
+    pub level: u8,
+    pub hp: i32,
+    pub max_hp: i32,
+}
+
 struct WorldCreature {
+    name: String,
+    level: u8,
+    hp: i32,
+    max_hp: i32,
+    alive: bool,
+    respawn_timer: f32,
+    wound_timer: f32,
     model: M2Model,
     vb: wgpu::Buffer,
     ib: wgpu::Buffer,
@@ -349,10 +364,14 @@ struct WorldCreature {
     bind_group: wgpu::BindGroup,
     cpu_verts: Vec<WorldVertex>,
     home: Vec3,
+    pos: Vec3,
+    yaw: f32,
     patrol_radius: f32,
     patrol_speed: f32,
     phase: f32,
     walk_seq: usize,
+    wound_seq: usize,
+    death_seq: usize,
     anim_time_ms: f32,
     scale: f32,
 }
@@ -365,6 +384,9 @@ impl WorldCreature {
         tex_bgl: &wgpu::BindGroupLayout,
         sampler: &wgpu::Sampler,
         casc: &CascArchive,
+        name: &str,
+        level: u8,
+        max_hp: i32,
         m2_path: &str,
         tex_path: &str,
         home: Vec3,
@@ -386,9 +408,21 @@ impl WorldCreature {
             .position(|s| s.id == 4)
             .or_else(|| model.sequences.iter().position(|s| s.id == 0))
             .unwrap_or(0);
-        if let Some(afid) = model.external_anim_fdid(walk_seq) {
-            if let Ok(anim_raw) = casc.read_by_fdid(afid) {
-                model.apply_external_anim(walk_seq, &anim_raw);
+        let wound_seq = model
+            .sequences
+            .iter()
+            .position(|s| s.id == 9 || s.id == 10)
+            .unwrap_or(walk_seq);
+        let death_seq = model
+            .sequences
+            .iter()
+            .position(|s| s.id == 1)
+            .unwrap_or(walk_seq);
+        for seq_i in [walk_seq, wound_seq, death_seq] {
+            if let Some(afid) = model.external_anim_fdid(seq_i) {
+                if let Ok(anim_raw) = casc.read_by_fdid(afid) {
+                    model.apply_external_anim(seq_i, &anim_raw);
+                }
             }
         }
 
@@ -426,6 +460,13 @@ impl WorldCreature {
         });
 
         Some(Self {
+            name: name.to_string(),
+            level,
+            hp: max_hp,
+            max_hp,
+            alive: true,
+            respawn_timer: 0.0,
+            wound_timer: 0.0,
             model,
             vb,
             ib,
@@ -433,28 +474,72 @@ impl WorldCreature {
             bind_group,
             cpu_verts,
             home,
+            pos: home,
+            yaw: phase + std::f32::consts::FRAC_PI_2,
             patrol_radius,
             patrol_speed: 0.38,
             phase,
             walk_seq,
+            wound_seq,
+            death_seq,
             anim_time_ms: phase * 1000.0,
             scale,
         })
     }
 
-    fn update(&mut self, queue: &wgpu::Queue, dt: f32, ground_z: Option<f32>) {
-        self.phase += self.patrol_speed * dt;
-        self.anim_time_ms += dt * 1000.0;
-        let px = self.home.x + self.phase.cos() * self.patrol_radius;
-        let py = self.home.y + self.phase.sin() * self.patrol_radius;
-        let pz = ground_z.unwrap_or(self.home.z);
-        let yaw = self.phase + std::f32::consts::FRAC_PI_2;
+    fn take_damage(&mut self, dmg: i32) {
+        if !self.alive {
+            return;
+        }
+        self.hp = (self.hp - dmg).max(0);
+        if self.hp == 0 {
+            self.alive = false;
+            self.respawn_timer = 8.0;
+            self.anim_time_ms = 0.0;
+        } else {
+            self.wound_timer = 0.45;
+            self.anim_time_ms = 0.0;
+        }
+    }
 
-        let mats = self
-            .model
-            .compute_bone_matrices(self.walk_seq, self.anim_time_ms as u32);
-        let world_xform = Mat4::from_translation(Vec3::new(px, py, pz))
-            * Mat4::from_rotation_z(yaw)
+    fn update(&mut self, queue: &wgpu::Queue, dt: f32, ground_z: Option<f32>) {
+        if !self.alive {
+            self.respawn_timer -= dt;
+            if self.respawn_timer <= 0.0 {
+                self.alive = true;
+                self.hp = self.max_hp;
+                self.wound_timer = 0.0;
+                self.anim_time_ms = 0.0;
+            }
+        } else if self.wound_timer > 0.0 {
+            self.wound_timer = (self.wound_timer - dt).max(0.0);
+        } else {
+            self.phase += self.patrol_speed * dt;
+            let px = self.home.x + self.phase.cos() * self.patrol_radius;
+            let py = self.home.y + self.phase.sin() * self.patrol_radius;
+            let pz = ground_z.unwrap_or(self.home.z);
+            self.pos = Vec3::new(px, py, pz);
+            self.yaw = self.phase + std::f32::consts::FRAC_PI_2;
+        }
+
+        self.anim_time_ms += dt * 1000.0;
+        let (seq, t_ms) = if !self.alive {
+            let max_d = self
+                .model
+                .sequences
+                .get(self.death_seq)
+                .map(|s| s.duration.saturating_sub(1))
+                .unwrap_or(900);
+            (self.death_seq, (self.anim_time_ms as u32).min(max_d))
+        } else if self.wound_timer > 0.0 {
+            (self.wound_seq, self.anim_time_ms as u32)
+        } else {
+            (self.walk_seq, self.anim_time_ms as u32)
+        };
+
+        let mats = self.model.compute_bone_matrices(seq, t_ms);
+        let world_xform = Mat4::from_translation(self.pos)
+            * Mat4::from_rotation_z(self.yaw)
             * Mat4::from_scale(Vec3::splat(self.scale));
 
         for (dst, v) in self.cpu_verts.iter_mut().zip(self.model.vertices.iter()) {
@@ -513,6 +598,8 @@ pub struct WorldRenderer {
     seen_doodads: HashSet<u32>,
     tiles: HashMap<(i32, i32), LoadedTile>,
     creatures: Vec<WorldCreature>,
+    pub selected_target: Option<usize>,
+    last_view_proj: Mat4,
     elapsed_sec: f32,
     center_tile: (i32, i32),
     pub player: Option<PlayerCharacter>,
@@ -733,6 +820,8 @@ impl WorldRenderer {
             seen_doodads: HashSet::new(),
             tiles: HashMap::new(),
             creatures: Vec::new(),
+            selected_target: None,
+            last_view_proj: Mat4::IDENTITY,
             elapsed_sec: 0.0,
             center_tile: (i32::MIN, i32::MIN),
             player: None,
@@ -766,12 +855,12 @@ impl WorldRenderer {
 
         // Spawn authentic bone-animated Elwynn wildlife patrolling near Goldshire
         let wildlife_specs = [
-            ("Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", -9444.0, 80.0, 6.0, 0.0, 0.9),
-            ("Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", -9478.0, 88.0, 7.5, 2.1, 0.85),
-            ("Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", -9432.0, 44.0, 5.5, 1.0, 0.95),
-            ("Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", -9488.0, 50.0, 8.0, 3.8, 0.9),
+            ("Timber Wolf", 2u8, 65, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", -9444.0, 80.0, 6.0, 0.0, 0.9),
+            ("Young Wolf", 1u8, 45, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", -9478.0, 88.0, 7.5, 2.1, 0.85),
+            ("Young Forest Bear", 8u8, 160, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", -9432.0, 44.0, 5.5, 1.0, 0.95),
+            ("Deer", 1u8, 30, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", -9488.0, 50.0, 8.0, 3.8, 0.9),
         ];
-        for (m2p, texp, x, y, rad, phase, scale) in wildlife_specs {
+        for (name, lvl, hp, m2p, texp, x, y, rad, phase, scale) in wildlife_specs {
             let z = world.sample_height(x, y).unwrap_or(spawn_z);
             if let Some(mut c) = WorldCreature::load(
                 device,
@@ -779,6 +868,9 @@ impl WorldRenderer {
                 &world.tex_bgl,
                 &world.sampler,
                 casc,
+                name,
+                lvl,
+                hp,
                 m2p,
                 texp,
                 Vec3::new(x, y, z),
@@ -1250,6 +1342,108 @@ pub struct MoveInput {
 }
 
 impl WorldRenderer {
+    pub fn target_info(&self) -> Option<TargetInfo> {
+        let idx = self.selected_target?;
+        let c = self.creatures.get(idx)?;
+        Some(TargetInfo {
+            name: c.name.clone(),
+            level: c.level,
+            hp: c.hp,
+            max_hp: c.max_hp,
+        })
+    }
+
+    pub fn cycle_target(&mut self) -> bool {
+        if self.creatures.is_empty() {
+            return false;
+        }
+        let n = self.creatures.len();
+        let start = self.selected_target.map(|i| (i + 1) % n).unwrap_or(0);
+        for off in 0..n {
+            let idx = (start + off) % n;
+            if self.creatures[idx].alive {
+                self.selected_target = Some(idx);
+                return true;
+            }
+        }
+        false
+    }
+
+    pub fn clear_target(&mut self) -> bool {
+        self.selected_target.take().is_some()
+    }
+
+    pub fn pick_target_at_screen(&mut self, px: f32, py: f32, width: u32, height: u32) -> bool {
+        let w = width.max(1) as f32;
+        let h = height.max(1) as f32;
+        let ndc_x = (px / w) * 2.0 - 1.0;
+        let ndc_y = 1.0 - (py / h) * 2.0;
+        let inv = self.last_view_proj.inverse();
+        let near4 = inv * glam::Vec4::new(ndc_x, ndc_y, 0.0, 1.0);
+        let far4 = inv * glam::Vec4::new(ndc_x, ndc_y, 1.0, 1.0);
+        if near4.w.abs() < 1e-6 || far4.w.abs() < 1e-6 {
+            return false;
+        }
+        let orig = near4.truncate() / near4.w;
+        let dir = ((far4.truncate() / far4.w) - orig).normalize_or(Vec3::X);
+
+        let mut best: Option<(usize, f32)> = None;
+        for (i, c) in self.creatures.iter().enumerate() {
+            let center = c.pos + Vec3::new(0.0, 0.0, 1.0 * c.scale);
+            let oc = center - orig;
+            let t = oc.dot(dir);
+            if t < 0.0 || t > 120.0 {
+                continue;
+            }
+            let closest = orig + dir * t;
+            let dist_sq = (center - closest).length_squared();
+            let radius = 1.8 * c.scale;
+            if dist_sq <= radius * radius && best.is_none_or(|(_, bt)| t < bt) {
+                best = Some((i, t));
+            }
+        }
+        if let Some((idx, _)) = best {
+            self.selected_target = Some(idx);
+            true
+        } else {
+            false
+        }
+    }
+
+    pub fn perform_action(&mut self, slot: u8) -> bool {
+        let Some(p) = self.player.as_mut() else {
+            return false;
+        };
+        p.trigger_action(slot);
+        let p_pos = p.pos;
+        let mut hit = false;
+        match slot {
+            1 | 2 => {
+                if let Some(ti) = self.selected_target {
+                    if let Some(c) = self.creatures.get_mut(ti) {
+                        let range = if slot == 1 { 8.0 } else { 35.0 };
+                        let delta = c.pos - p_pos;
+                        if c.alive && delta.length() <= range {
+                            p.yaw = delta.y.atan2(delta.x);
+                            let dmg = if slot == 1 { 22 } else { 32 };
+                            c.take_damage(dmg);
+                            hit = true;
+                        }
+                    }
+                }
+            }
+            _ => {
+                for c in &mut self.creatures {
+                    if c.alive && (c.pos - p_pos).length() <= 14.0 {
+                        c.take_damage(18);
+                        hit = true;
+                    }
+                }
+            }
+        }
+        hit
+    }
+
     pub fn resize(&mut self, device: &wgpu::Device, width: u32, height: u32) {
         self.depth_view = create_depth(device, width, height);
     }
@@ -1343,8 +1537,10 @@ impl WorldRenderer {
         }
 
         let aspect = width.max(1) as f32 / height.max(1) as f32;
+        let vp = self.camera.view_proj(aspect, look_target);
+        self.last_view_proj = vp;
         let u = CameraUniform {
-            view_proj: self.camera.view_proj(aspect, look_target).to_cols_array_2d(),
+            view_proj: vp.to_cols_array_2d(),
             cam_pos_time: [
                 self.camera.pos.x,
                 self.camera.pos.y,

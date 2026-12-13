@@ -27,6 +27,7 @@ use wow_formats::wdc3::parse_wdc3;
 use wow_ui::layout::{Anchor, AnchorPoint, Rect};
 use wow_ui::scene::{load_ui_texture, ButtonHitbox, DrawQuad, DrawText, UiEnvironment};
 use wow_ui::strings::StringTable;
+use wow_ui::xml::TexCoords;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum ClientScreen {
@@ -422,7 +423,7 @@ impl GpuState {
                     self.buttons.clear();
                     return;
                 };
-                // Authentic Blizzard PlayerFrame_ResetPosition() anchor from PlayerFrame.lua
+                // Authentic Blizzard PlayerFrame & TargetFrame anchors from FrameXML Lua
                 let mut overrides = HashMap::new();
                 overrides.insert(
                     "PlayerFrame",
@@ -434,13 +435,76 @@ impl GpuState {
                         y: -4.0,
                     }],
                 );
-                fenv.layout_frames_with_overrides(
-                    &["MainMenuBar", "PlayerFrame", "MinimapCluster"],
+                let target_info = self.world.as_ref().and_then(|wr| wr.target_info());
+                let mut frames = vec!["MainMenuBar", "PlayerFrame", "MinimapCluster"];
+                if target_info.is_some() {
+                    overrides.insert(
+                        "TargetFrame",
+                        vec![Anchor {
+                            point: AnchorPoint::TopLeft,
+                            relative_to: Some("UIParent".into()),
+                            relative_point: AnchorPoint::TopLeft,
+                            x: 250.0,
+                            y: -4.0,
+                        }],
+                    );
+                    frames.push("TargetFrame");
+                }
+                let mut lay = fenv.layout_frames_with_overrides(
+                    &frames,
                     w,
                     h,
                     Some(strings),
                     Some(&overrides),
-                )
+                );
+                if let Some(ti) = target_info {
+                    let frac = (ti.hp as f32 / ti.max_hp.max(1) as f32).clamp(0.0, 1.0);
+                    let bar_left = 256.0;
+                    let bar_w = 119.0 * frac;
+                    if bar_w > 0.5 {
+                        lay.quads.push(DrawQuad {
+                            frame_name: "TargetFrameHealthBar".into(),
+                            rect: Rect {
+                                left: bar_left,
+                                bottom: 711.0,
+                                right: bar_left + bar_w,
+                                top: 723.0,
+                            },
+                            texture_path: None,
+                            tex_coords: TexCoords::full(),
+                            color: [0.05, 0.78, 0.08, 0.95],
+                        });
+                    }
+                    lay.texts.push(DrawText {
+                        frame_name: "TargetFrameName".into(),
+                        rect: Rect {
+                            left: 256.0,
+                            bottom: 726.0,
+                            right: 375.0,
+                            top: 742.0,
+                        },
+                        text: format!("{} (Lv.{})", ti.name, ti.level),
+                        color: [1.0, 0.85, 0.1, 1.0],
+                        font_size: 12.0,
+                    });
+                    lay.texts.push(DrawText {
+                        frame_name: "TargetFrameHp".into(),
+                        rect: Rect {
+                            left: 256.0,
+                            bottom: 711.0,
+                            right: 375.0,
+                            top: 723.0,
+                        },
+                        text: if ti.hp > 0 {
+                            format!("{}/{}", ti.hp, ti.max_hp)
+                        } else {
+                            "Dead".into()
+                        },
+                        color: [1.0, 1.0, 1.0, 1.0],
+                        font_size: 11.0,
+                    });
+                }
+                lay
             }
         };
         let ui_h = 768.0f32;
@@ -892,16 +956,49 @@ impl ApplicationHandler for ClientApp {
                                         self.font.as_ref(),
                                     );
                                 } else if gpu.screen == ClientScreen::World {
-                                    let slot = match code {
-                                        KeyCode::Digit1 => Some(1),
-                                        KeyCode::Digit2 => Some(2),
-                                        KeyCode::Digit3 => Some(3),
-                                        _ => None,
-                                    };
-                                    if let (Some(s), Some(w)) = (slot, gpu.world.as_mut()) {
-                                        if let Some(p) = w.player.as_mut() {
-                                            p.trigger_action(s);
+                                    let mut hud_dirty = false;
+                                    if code == KeyCode::Tab {
+                                        if let Some(w) = gpu.world.as_mut() {
+                                            if w.cycle_target() {
+                                                if let Some(a) = gpu.audio.as_ref() {
+                                                    a.play_select_target(&self.casc);
+                                                }
+                                                hud_dirty = true;
+                                            }
                                         }
+                                    } else if code == KeyCode::Escape {
+                                        if let Some(w) = gpu.world.as_mut() {
+                                            if w.clear_target() {
+                                                if let Some(a) = gpu.audio.as_ref() {
+                                                    a.play_clear_target(&self.casc);
+                                                }
+                                                hud_dirty = true;
+                                            }
+                                        }
+                                    } else {
+                                        let slot = match code {
+                                            KeyCode::Digit1 => Some(1),
+                                            KeyCode::Digit2 => Some(2),
+                                            KeyCode::Digit3 => Some(3),
+                                            _ => None,
+                                        };
+                                        if let (Some(s), Some(w)) = (slot, gpu.world.as_mut()) {
+                                            if w.perform_action(s) {
+                                                if let Some(a) = gpu.audio.as_ref() {
+                                                    a.play_button_click(&self.casc);
+                                                }
+                                                hud_dirty = true;
+                                            }
+                                        }
+                                    }
+                                    if hud_dirty {
+                                        gpu.rebuild_ui(
+                                            &self.casc,
+                                            &self.ui_env,
+                                            self.frame_env.as_ref(),
+                                            &self.strings,
+                                            self.font.as_ref(),
+                                        );
                                     }
                                 }
                             }
@@ -922,10 +1019,31 @@ impl ApplicationHandler for ClientApp {
                     }
                 } else if button == MouseButton::Left && state == ElementState::Pressed {
                     if let Some(gpu) = self.gpu.as_mut() {
-                        if gpu.screen != ClientScreen::World {
-                            let (px, py) = gpu.cursor_pos;
-                            if let Some(btn_name) = gpu.hit_test_button(px, py) {
-                                let lower = btn_name.to_ascii_lowercase();
+                        let (px, py) = gpu.cursor_pos;
+                        if gpu.screen == ClientScreen::World {
+                            let w = gpu.config.width;
+                            let h = gpu.config.height;
+                            let picked = gpu
+                                .world
+                                .as_mut()
+                                .is_some_and(|wr| wr.pick_target_at_screen(px as f32, py as f32, w, h));
+                            if picked {
+                                if let Some(a) = gpu.audio.as_ref() {
+                                    a.play_select_target(&self.casc);
+                                }
+                                gpu.rebuild_ui(
+                                    &self.casc,
+                                    &self.ui_env,
+                                    self.frame_env.as_ref(),
+                                    &self.strings,
+                                    self.font.as_ref(),
+                                );
+                            }
+                        } else if let Some(btn_name) = gpu.hit_test_button(px, py) {
+                            if let Some(a) = gpu.audio.as_ref() {
+                                a.play_button_click(&self.casc);
+                            }
+                            let lower = btn_name.to_ascii_lowercase();
                                 if lower.contains("exit") || lower.contains("quit") {
                                     event_loop.exit();
                                 } else if lower.contains("enterworld") {
@@ -959,7 +1077,6 @@ impl ApplicationHandler for ClientApp {
                         }
                     }
                 }
-            }
             WindowEvent::CursorMoved { position, .. } => {
                 if let Some(gpu) = self.gpu.as_mut() {
                     gpu.cursor_pos = (position.x, position.y);

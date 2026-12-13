@@ -124,6 +124,25 @@ mod tests {
                 q.frame_name, q.rect.left, q.rect.bottom, q.rect.right, q.rect.top, q.texture_path
             );
         }
+        for sfx in [
+            "Sound\\Interface\\iSelectTarget.ogg",
+            "Sound\\Interface\\uEscapeScreenClose.ogg",
+            "Sound\\Interface\\iUiInterfaceButtonA.ogg",
+            "Sound\\Spells\\FireBallPrecast.ogg",
+            "Sound\\Spells\\FireBallImpact.ogg",
+            "Sound\\Item\\Weapons\\Sword\\mWooshMedium1.ogg",
+            "Sound\\Item\\Weapons\\Sword\\mFlesh1a.ogg",
+            "Sound\\Creature\\Wolf\\mWolfWoundA.ogg",
+            "Sound\\Creature\\Wolf\\mWolfDeathA.ogg",
+            "Sound\\Interface\\iSelectTarget.wav",
+        ] {
+            println!("  sfx probe({sfx}) = {}", casc.has_path(sfx));
+        }
+        let has_target_frame = env
+            .root_frames
+            .iter()
+            .any(|f| f.name.as_deref() == Some("TargetFrame"));
+        println!("  has TargetFrame in FrameXML = {has_target_frame}");
         assert!(env.loaded_xml_count > 50);
         assert!(!hud.quads.is_empty());
         assert!(decoded_ok > 0);

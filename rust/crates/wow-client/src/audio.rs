@@ -1,11 +1,12 @@
 //! Streams authentic WoW Classic 1.14.2 background music straight from CASC via rodio.
 
-use rodio::{Decoder, OutputStream, Sink, Source};
+use rodio::{Decoder, OutputStream, OutputStreamHandle, Sink, Source};
 use std::io::Cursor;
 use wow_casc::CascArchive;
 
 pub struct AudioPlayer {
     _stream: OutputStream,
+    handle: OutputStreamHandle,
     sink: Sink,
     current_track: String,
 }
@@ -14,12 +15,40 @@ impl AudioPlayer {
     pub fn new() -> Option<Self> {
         let (stream, handle) = OutputStream::try_default().ok()?;
         let sink = Sink::try_new(&handle).ok()?;
-        sink.set_volume(0.35);
+        sink.set_volume(0.32);
         Some(Self {
             _stream: stream,
+            handle,
             sink,
             current_track: String::new(),
         })
+    }
+
+    pub fn play_sfx(&self, casc: &CascArchive, paths: &[&str]) {
+        for p in paths {
+            if let Ok(bytes) = casc.read_by_path(p) {
+                if let Ok(source) = Decoder::new(Cursor::new(bytes)) {
+                    if let Ok(sfx_sink) = Sink::try_new(&self.handle) {
+                        sfx_sink.set_volume(0.55);
+                        sfx_sink.append(source);
+                        sfx_sink.detach();
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
+    pub fn play_button_click(&self, casc: &CascArchive) {
+        self.play_sfx(casc, &["Sound\\Interface\\iUiInterfaceButtonA.ogg"]);
+    }
+
+    pub fn play_select_target(&self, casc: &CascArchive) {
+        self.play_sfx(casc, &["Sound\\Interface\\iSelectTarget.ogg"]);
+    }
+
+    pub fn play_clear_target(&self, casc: &CascArchive) {
+        self.play_sfx(casc, &["Sound\\Interface\\uEscapeScreenClose.ogg"]);
     }
 
     pub fn play_login_theme(&mut self, casc: &CascArchive) {
