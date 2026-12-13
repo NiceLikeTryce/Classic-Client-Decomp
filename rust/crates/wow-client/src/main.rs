@@ -1963,8 +1963,11 @@ impl GpuState {
                 });
             }
             if died_ev {
+                if let Some(wr) = self.world.as_mut() {
+                    let _ = wr.cast_hearthstone(&self.device, &self.queue, casc);
+                }
                 self.push_chat(
-                    "The Spirit Healer revives you with full health and mana.",
+                    "The Spirit Healer revives you at Goldshire with full health and mana.",
                     [0.75, 0.90, 1.0, 1.0],
                 );
                 self.show_banner("Spirit Healer", font);

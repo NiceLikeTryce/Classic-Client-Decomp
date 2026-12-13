@@ -2745,6 +2745,8 @@ impl WorldRenderer {
             return hits;
         }
         p.mana -= mana_cost;
+        p.mounted = false;
+        p.is_sitting = false;
         p.cooldown_sec = 1.0;
         p.trigger_action(slot);
         let p_pos = p.pos;
