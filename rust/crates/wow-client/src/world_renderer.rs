@@ -310,6 +310,7 @@ pub struct PlayerCharacter {
     pub talent_ranks: [u8; 3],
     pub weapon_bonus: i32,
     pub rested_xp: u32,
+    pub blessing_sec: f32,
     pub cooldown_sec: f32,
     pub regen_accum: f32,
     pub stand_seq: usize,
@@ -499,6 +500,7 @@ impl PlayerCharacter {
             talent_ranks: [0, 0, 0],
             weapon_bonus: 0,
             rested_xp: 0,
+            blessing_sec: 0.0,
             cooldown_sec: 0.0,
             regen_accum: 0.0,
             stand_seq,
@@ -2397,7 +2399,10 @@ impl WorldRenderer {
                 p.rested_xp
             ));
         }
-        Some(format!("{c_name} says: Light bless you, adventurer! (Press F to trade)"))
+        p.blessing_sec = 180.0;
+        Some(format!(
+            "{c_name} grants Defender's Blessing (+5 Attack Power, 3 min)!"
+        ))
     }
 
     pub fn buy_merchant_item(&mut self, idx: usize) -> Option<String> {
@@ -2566,6 +2571,7 @@ impl WorldRenderer {
         let mana_cost = match slot {
             1 => 0,
             2 => 15,
+            5 => 20,
             _ => 25,
         };
         if p.mana < mana_cost {
@@ -2576,7 +2582,8 @@ impl WorldRenderer {
         p.trigger_action(slot);
         let p_pos = p.pos;
         let p_lvl = p.level as i32;
-        let melee_bonus = p.talent_ranks[0] as i32 * 5 + p.weapon_bonus;
+        let bless_atk = if p.blessing_sec > 0.0 { 5 } else { 0 };
+        let melee_bonus = p.talent_ranks[0] as i32 * 5 + p.weapon_bonus + bless_atk;
         let spell_bonus = p.talent_ranks[1] as i32 * 6;
         let mut total_xp = 0u32;
         let mut killed_names: Vec<String> = Vec::new();
@@ -2628,6 +2635,19 @@ impl WorldRenderer {
                         }
                     }
                 }
+            }
+            5 => {
+                let heal = 45 + (p_lvl - 1) * 12 + spell_bonus;
+                p.hp = (p.hp + heal).min(p.max_hp);
+                hits.push(CombatHit {
+                    world_pos: p_pos + Vec3::new(0.0, 0.0, 2.1),
+                    amount: -heal,
+                    is_spell: true,
+                    xp_gained: 0,
+                    coins_gained: 0,
+                    leveled_up_to: None,
+                    quest_completed: None,
+                });
             }
             _ => {
                 for (ti, c) in self.creatures.iter_mut().enumerate() {
@@ -2966,6 +2986,9 @@ impl WorldRenderer {
 
         if let Some(p) = self.player.as_mut() {
             p.cooldown_sec = (p.cooldown_sec - dt).max(0.0);
+            if p.blessing_sec > 0.0 {
+                p.blessing_sec = (p.blessing_sec - dt).max(0.0);
+            }
             if dmg_taken_total > 0 {
                 p.hp = (p.hp - dmg_taken_total).max(0);
                 events.player_damage_taken =

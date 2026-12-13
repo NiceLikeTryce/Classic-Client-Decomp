@@ -622,26 +622,43 @@ impl GpuState {
                 );
                 let ui_h_cur = 768.0f32;
                 let ui_w_cur = ui_h_cur * (w / h.max(1.0));
-                let (p_lvl, p_xp, p_xpn, p_hp, p_mhp, p_mp, p_mmp, p_coins, p_rested, p_atk_bonus, p_spl_bonus) =
-                    self.world
-                        .as_ref()
-                        .and_then(|wr| wr.player.as_ref())
-                        .map(|p| {
-                            (
-                                p.level,
-                                p.xp,
-                                p.xp_to_next,
-                                p.hp,
-                                p.max_hp,
-                                p.mana,
-                                p.max_mana,
-                                p.gold_copper,
-                                p.rested_xp,
-                                p.talent_ranks[0] as i32 * 5 + p.weapon_bonus,
-                                p.talent_ranks[1] as i32 * 6,
-                            )
-                        })
-                        .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0));
+                let (
+                    p_lvl,
+                    p_xp,
+                    p_xpn,
+                    p_hp,
+                    p_mhp,
+                    p_mp,
+                    p_mmp,
+                    p_coins,
+                    p_rested,
+                    p_atk_bonus,
+                    p_spl_bonus,
+                    p_mounted,
+                    p_bless_sec,
+                ) = self
+                    .world
+                    .as_ref()
+                    .and_then(|wr| wr.player.as_ref())
+                    .map(|p| {
+                        let bless_atk = if p.blessing_sec > 0.0 { 5 } else { 0 };
+                        (
+                            p.level,
+                            p.xp,
+                            p.xp_to_next,
+                            p.hp,
+                            p.max_hp,
+                            p.mana,
+                            p.max_mana,
+                            p.gold_copper,
+                            p.rested_xp,
+                            p.talent_ranks[0] as i32 * 5 + p.weapon_bonus + bless_atk,
+                            p.talent_ranks[1] as i32 * 6,
+                            p.mounted,
+                            p.blessing_sec,
+                        )
+                    })
+                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0));
                 if self.show_character_frame {
                     let cx = 24.0;
                     let cy = 626.0;
@@ -697,7 +714,7 @@ impl GpuState {
                         frame_name: "SpellBookBg".into(),
                         rect: Rect {
                             left: sx,
-                            bottom: sy - 240.0,
+                            bottom: sy - 280.0,
                             right: sx + 300.0,
                             top: sy,
                         },
@@ -717,10 +734,11 @@ impl GpuState {
                         color: [1.0, 0.85, 0.15, 1.0],
                         font_size: 15.0,
                     });
-                    for (bi, (icon_p, title, sub)) in [
-                        ("Interface\\Icons\\INV_Sword_04", "Heroic Strike (1)", "Melee - 0 Mana"),
-                        ("Interface\\Icons\\Spell_Fire_FireBolt02", "Fireball (2)", "35 yd - 15 Mana"),
-                        ("Interface\\Icons\\Spell_Nature_WispSplode", "Arcane Explosion (3)", "AoE - 25 Mana"),
+                    for (bi, (icon_p, title, sub, slot_num)) in [
+                        ("Interface\\Icons\\INV_Sword_04", "Heroic Strike (1)", "Melee - 0 Mana", 1),
+                        ("Interface\\Icons\\Spell_Fire_FireBolt02", "Fireball (2)", "35 yd - 15 Mana", 2),
+                        ("Interface\\Icons\\Spell_Nature_WispSplode", "Arcane Explosion (3)", "AoE - 25 Mana", 3),
+                        ("Interface\\Icons\\Spell_Holy_HolyBolt", "Holy Light (5)", "Self Heal - 20 Mana", 5),
                     ]
                     .into_iter()
                     .enumerate()
@@ -732,7 +750,7 @@ impl GpuState {
                             right: sx + 54.0,
                             top: row_y + 36.0,
                         };
-                        let btn_name = format!("ActionButton{}", bi + 1);
+                        let btn_name = format!("ActionButton{slot_num}");
                         lay.buttons.push(ButtonHitbox {
                             frame_name: btn_name.clone(),
                             rect: Rect {
@@ -1258,7 +1276,7 @@ impl GpuState {
                     color: [1.0, 0.88, 0.35, 1.0],
                     font_size: 12.0,
                 });
-                // Authentic MainMenuBar action slots 1..4 with real Blizzard spell & mount icons
+                // Authentic MainMenuBar action slots 1..5 with real Blizzard spell & mount icons
                 let mount_icon = if self.selected_race.is_horde() {
                     "Interface\\Icons\\Ability_Mount_BlackDireWolf"
                 } else {
@@ -1269,6 +1287,7 @@ impl GpuState {
                     ("Interface\\Icons\\Spell_Fire_FireBolt02", "2"),
                     ("Interface\\Icons\\Spell_Nature_WispSplode", "3"),
                     (mount_icon, "4"),
+                    ("Interface\\Icons\\Spell_Holy_HolyBolt", "5"),
                 ]
                 .into_iter()
                 .enumerate()
@@ -1303,6 +1322,48 @@ impl GpuState {
                         text: key_label.into(),
                         color: [0.95, 0.95, 0.95, 1.0],
                         font_size: 11.0,
+                    });
+                }
+                // Classic Top-Right Buff Bar next to Minimap
+                let mut active_buffs: Vec<(&str, String)> = Vec::new();
+                if p_rested > 0 {
+                    active_buffs.push(("Interface\\Icons\\Spell_Nature_Sleep", "Rest".into()));
+                }
+                if p_mounted {
+                    active_buffs.push((mount_icon, "+60%".into()));
+                }
+                if p_bless_sec > 0.0 {
+                    active_buffs.push((
+                        "Interface\\Icons\\Spell_Holy_GreaterBlessingofKings",
+                        format!("{}s", p_bless_sec.ceil() as i32),
+                    ));
+                }
+                for (bfi, (b_icon, b_lbl)) in active_buffs.into_iter().enumerate() {
+                    let bx = ui_w_cur - 224.0 - (bfi as f32) * 36.0;
+                    let by = 718.0;
+                    lay.quads.push(DrawQuad {
+                        frame_name: format!("BuffIcon{bfi}"),
+                        rect: Rect {
+                            left: bx,
+                            bottom: by,
+                            right: bx + 30.0,
+                            top: by + 30.0,
+                        },
+                        texture_path: Some(b_icon.into()),
+                        tex_coords: TexCoords::full(),
+                        color: [1.0, 1.0, 1.0, 1.0],
+                    });
+                    lay.texts.push(DrawText {
+                        frame_name: format!("BuffTimer{bfi}"),
+                        rect: Rect {
+                            left: bx - 4.0,
+                            bottom: by - 14.0,
+                            right: bx + 34.0,
+                            top: by,
+                        },
+                        text: b_lbl,
+                        color: [1.0, 0.90, 0.25, 1.0],
+                        font_size: 10.0,
                     });
                 }
                 if let Some(ti) = target_info {
@@ -1892,6 +1953,13 @@ impl GpuState {
             }
             if let Some(qc) = h.quest_completed {
                 quest_done = Some(qc);
+            }
+            if h.amount < 0 {
+                self.push_chat(
+                    format!("Holy Light heals you for {}.", -h.amount),
+                    [0.35, 1.0, 0.45, 1.0],
+                );
+                continue;
             }
             let kind = if h.is_spell { "Spell" } else { "Swing" };
             if h.xp_gained > 0 {
@@ -2507,6 +2575,7 @@ impl ApplicationHandler for ClientApp {
                                             KeyCode::Digit1 => Some(1),
                                             KeyCode::Digit2 => Some(2),
                                             KeyCode::Digit3 => Some(3),
+                                            KeyCode::Digit5 => Some(5),
                                             _ => None,
                                         };
                                         if let (Some(s), Some(w)) = (slot, gpu.world.as_mut()) {
