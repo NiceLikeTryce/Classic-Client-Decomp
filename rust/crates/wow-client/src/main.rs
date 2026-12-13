@@ -124,6 +124,7 @@ struct GpuState {
     zone_banner: Option<(GpuQuad, Instant)>,
     floating_hits: Vec<FloatingHit>,
     last_area_id: Option<u32>,
+    current_zone_name: String,
     m2_login: Option<M2SceneRenderer>,
     m2_charselect: Option<M2SceneRenderer>,
     world: Option<WorldRenderer>,
@@ -349,6 +350,7 @@ impl GpuState {
             zone_banner: None,
             floating_hits: Vec::new(),
             last_area_id: None,
+            current_zone_name: "Elwynn Forest".into(),
             m2_login,
             m2_charselect: None,
             world: None,
@@ -747,7 +749,7 @@ impl GpuState {
                         frame_name: "CharPanelBg".into(),
                         rect: Rect {
                             left: cx,
-                            bottom: cy - 286.0,
+                            bottom: cy - 314.0,
                             right: cx + 280.0,
                             top: cy,
                         },
@@ -779,6 +781,7 @@ impl GpuState {
                                 .map(|wr| wr.hearth_zone.as_str())
                                 .unwrap_or("Goldshire Inn")
                         ),
+                        format!("Zone:   {}", self.current_zone_name),
                     ];
                     for (si, line) in stats.iter().enumerate() {
                         let y = cy - 36.0 - (si as f32) * 28.0;
@@ -2172,6 +2175,7 @@ impl GpuState {
             self.update_minimap(casc);
             if let Some(aid) = changed_area {
                 if let Some(name) = area_names.get(&aid) {
+                    self.current_zone_name = name.clone();
                     let map_name = self
                         .world
                         .as_ref()
@@ -3246,7 +3250,12 @@ impl ApplicationHandler for ClientApp {
                                             "/who" => {
                                                 let lvl = gpu.world.as_ref().and_then(|w| w.player.as_ref()).map(|p| p.level).unwrap_or(1);
                                                 gpu.push_chat(
-                                                    format!("[Who]: 1 player online (Level {lvl} {})", gpu.selected_race.display_name()),
+                                                    format!(
+                                                        "[Who]: 1 player online - Level {} {} ({})",
+                                                        lvl,
+                                                        gpu.selected_race.display_name(),
+                                                        gpu.current_zone_name
+                                                    ),
                                                     [1.0, 0.90, 0.25, 1.0],
                                                 );
                                             }
