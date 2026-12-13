@@ -33414,4 +33414,19 @@ u64 sub_140ABAF00(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
+
+
+u64 sub_140ABD2B0(u64 a1, u64 a2, u64 a3, u64 a4) {
+    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
+    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
+    bool zf = 0, sf = 0, cf = 0, of = 0;
+    *(u16*)(rax - 0x73) = (u16)((*(u16*)(rax - 0x73)) - 1); zf = ((u16)(*(u16*)(rax - 0x73)) == 0);
+    rdx = (u64)(u32)(*(u16*)(rax + 0x4c000000));
+    *(u16*)(rbx + 0x98) = (u16)((u32)(rsi));
+    rdx = (u64)(rsi + 0x88);
+    *(u16*)(rcx) = (u16)(r14);
+    *(u16*)(rbx + 0xa0) = (u16)(r14);
+    return rax;
+}
+
 } // namespace wow
