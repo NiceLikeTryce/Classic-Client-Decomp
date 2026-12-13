@@ -885,6 +885,7 @@ impl GpuState {
                         tex_coords: TexCoords::full(),
                         color: [0.08, 0.06, 0.04, 0.90],
                     });
+                    let bag_used = self.world.as_ref().map(|wr| wr.backpack.len()).unwrap_or(0);
                     lay.texts.push(DrawText {
                         frame_name: "BackpackTitle".into(),
                         rect: Rect {
@@ -893,7 +894,7 @@ impl GpuState {
                             right: bx + 180.0,
                             top: by - 6.0,
                         },
-                        text: "Backpack (Click to Use)".into(),
+                        text: format!("Backpack ({bag_used}/16)"),
                         color: [1.0, 0.85, 0.15, 1.0],
                         font_size: 12.0,
                     });
@@ -1227,6 +1228,24 @@ impl GpuState {
                         },
                     });
                 }
+                let xp_pct = (xp_frac * 100.0).round() as u32;
+                let xp_label = if p_rested > 0 {
+                    format!("XP: {p_xp} / {p_xpn} ({xp_pct}%)  Rested: +{p_rested}")
+                } else {
+                    format!("XP: {p_xp} / {p_xpn} ({xp_pct}%)")
+                };
+                lay.texts.push(DrawText {
+                    frame_name: "MainMenuExpBarText".into(),
+                    rect: Rect {
+                        left: bar_left,
+                        bottom: 42.0,
+                        right: bar_left + 1024.0,
+                        top: 53.0,
+                    },
+                    text: xp_label,
+                    color: [1.0, 1.0, 1.0, 0.92],
+                    font_size: 10.0,
+                });
                 // Authentic PlayerFrame health & mana bars using Blizzard UI-StatusBar.blp
                 let hp_frac = (p_hp as f32 / p_mhp.max(1) as f32).clamp(0.0, 1.0);
                 let mp_frac = (p_mp as f32 / p_mmp.max(1) as f32).clamp(0.0, 1.0);
@@ -2773,8 +2792,15 @@ impl ApplicationHandler for ClientApp {
                                                     gpu.push_chat(msg, [0.45, 0.95, 0.55, 1.0]);
                                                 }
                                             }
+                                            "/played" => {
+                                                let secs = gpu.start_time.elapsed().as_secs();
+                                                gpu.push_chat(
+                                                    format!("Total time played this session: {}m {}s.", secs / 60, secs % 60),
+                                                    [1.0, 0.90, 0.25, 1.0],
+                                                );
+                                            }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /yell, /dance, /cheer, /wave, /who, /stuck, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /yell, /dance, /cheer, /wave, /who, /played, /stuck, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if let Some(yell_msg) = msg.strip_prefix("/yell ").or_else(|| msg.strip_prefix("/y ")) {
