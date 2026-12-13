@@ -47,9 +47,13 @@ def main() -> int:
         return False
 
     checks = [
-        (rb"\x48\x83\xec\x48\x48\x8b\x05....\x48\x83\xf8\x02\x74", 85, lambda ins: [st.norm(x) for x in ins] == st.SIG_85),
-        (rb"\x48\x83\xec\x28\x48\x8b\x05....\x48\x85\xc0\x75", 33, lambda ins: [st.norm(x) for x in ins] == st.SIG_33),
-        (rb"\x48\x83\xec\x28\x48\x8d\x0d....\xe8....\x48\x8d\x0d....\x48\x83\xc4\x28\xe9", 32, lambda ins: [st.norm(x) for x in ins] == st.SIG_32B),
+        (rb"\x48\x83\xec\x38\xe8", 55, lambda ins: [st.norm(x) for x in ins] == st.SIG_55B),
+        (rb"\x40\x53\x48\x83\xec\x20\x48\x8b\xd9\xe8", 27, lambda ins: st.match_27_set(ins) is not None),
+        (rb"\x48\x83\xec\x28\x48\x8b\x81", 38, lambda ins: st.match_38_cb(ins) is not None),
+        (rb"\x40\x53\x48\x83\xec\x20\x48\x8b\x99", 49, lambda ins: st.match_49_cb(ins) is not None),
+        (rb"\x48\x83\xec\x28\xe8", 44, lambda ins: st.match_44_cb(ins) is not None),
+        (rb"\x48\x83\xec\x28\xe8....\xb0\x01\x48\x83\xc4\x28\xc3", 16, lambda ins: [st.norm(x) for x in ins] == st.SIG_16_RET1),
+        (rb"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20", 99, lambda ins: [st.norm(x) for x in ins] == st.SIG_99),
     ]
 
     hits: list[tuple[int, int]] = []
