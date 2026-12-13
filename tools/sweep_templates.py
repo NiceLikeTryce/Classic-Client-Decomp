@@ -53,6 +53,53 @@ SIG_59 = [
 ]
 
 
+SIG_ERASE = [
+    "push rbp", "sub rsp, 0x20", "mov r9, qword ptr [rcx + {OFF_B}]", "mov rbp, rcx",
+    "test r9, r9", "je T", "movsxd rax, edx", "movabs rcx, 0xc4ceb9fe1a85ec53",
+]
+
+
+def match_erase_i32(ins_list: list) -> tuple[int, int, int] | None:
+    if len(ins_list) < 40 or ins_list[-1].mnemonic != "ret":
+        return None
+    if ins_list[0].mnemonic != "push" or ins_list[0].op_str != "rbp":
+        return None
+    if ins_list[1].mnemonic != "sub" or ins_list[1].op_str != "rsp, 0x20":
+        return None
+    m_b = re.fullmatch(r"mov r9, qword ptr \[rcx \+ (0x[0-9a-f]+)\]", f"{ins_list[2].mnemonic} {ins_list[2].op_str}")
+    if not m_b or ins_list[3].op_str != "rbp, rcx" or ins_list[6].mnemonic != "movsxd":
+        return None
+    if not any("0xff51afd7ed558ccd" in x.op_str for x in ins_list):
+        return None
+    off_b = int(m_b.group(1), 16)
+    off_bc, off_cnt = None, None
+    for x in ins_list:
+        s = f"{x.mnemonic} {x.op_str}"
+        m1 = re.fullmatch(r"mov rax, qword ptr \[rbp \+ (0x[0-9a-f]+)\]", s)
+        if m1:
+            off_bc = int(m1.group(1), 16)
+        m2 = re.fullmatch(r"dec qword ptr \[rbp \+ (0x[0-9a-f]+)\]", s)
+        if m2:
+            off_cnt = int(m2.group(1), 16)
+    if off_bc is None or off_cnt is None or off_b != off_bc + 8 or off_cnt != off_b + 8:
+        return None
+    return off_bc, off_b, off_cnt
+
+
+def gen_erase_i32(name: str, off_bc: int) -> tuple[str, str]:
+    decls = (
+        f"struct M_{name} {{ u8 pad[{off_bc}]; u64 bc; N86** b; u64 cnt; }}; "
+        f"extern u8 gt_{name}; extern void dn_{name}(N86*, u32); extern void fn_{name}(N86*, u8*, i32, u64);"
+    )
+    code = (
+        f"void {name}(M_{name}* m, i32 key) {{ if (!m->b) return; u64 h = (std::int64_t)key; "
+        f"h ^= h >> 0x21; h *= 0xff51afd7ed558ccdULL; h ^= h >> 0x21; h *= 0xc4ceb9fe1a85ec53ULL; h ^= h >> 0x21; "
+        f"N86** p = &m->b[h & (m->bc - 1)]; for (N86* n = *p; n; p = &n->next, n = *p) {{ if (key == n->key) break; }} "
+        f"if (N86* v = *p) {{ N86* nxt = v->next; dn_{name}(v, 0); fn_{name}(v, &gt_{name}, -6, 0); *p = nxt; --m->cnt; }} }}"
+    )
+    return decls, code
+
+
 def norm(i) -> str:
     op = re.sub(r"\[rip [+-] 0x[0-9a-f]+\]", "[rip]", i.op_str)
     if i.mnemonic in ("call", "jmp") or i.mnemonic.startswith("j"):
@@ -129,25 +176,33 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_268:
                 d, c = gen_268(row["name"])
                 cands.append((row, b, d, c))
-        elif sz == 223:
+        if sz == 223:
             b = pe.get_data(rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_457:
                 d, c = gen_457(row["name"])
                 cands.append((row, b, d, c))
-
-        elif sz == 69:
+                continue
+        if sz == 69:
             b = pe.get_data(rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
             if [norm(x) for x in ins] == SIG_59:
                 d, c = gen_59(row["name"])
+                cands.append((row, b, d, c))
+        if 200 <= sz <= 250:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            er = match_erase_i32(ins)
+            if er:
+                d, c = gen_erase_i32(row["name"], er[0])
                 cands.append((row, b, d, c))
 
     print(f"Found {len(cands)} template copies!")
     header = (
         "struct R268 { u64 a; u64 b; };\nstruct H268 { void* vtbl; void* fn; u8 flag; };\n"
         "struct N457 { N457* next; u64 key; u8 val[1]; };\nstruct L457 { u64 pad[4]; };\nstruct F457 { u64 a; u64 b; };\n"
-        "struct O59 { void* vtbl; u64 f8; u64 f10; O59* child; };"
+        "struct O59 { void* vtbl; u64 f8; u64 f10; O59* child; };\n"
+        "struct N86 { N86* next; i32 key; };"
     )
     matched_names: dict[str, tuple[str, str]] = {}
 
@@ -180,7 +235,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_03.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_04.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -191,7 +246,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_03.cpp"
+            row["unit"] = "src/game/sweep_templates_04.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -200,7 +255,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_03.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_04.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
