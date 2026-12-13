@@ -147,4 +147,8 @@ extern u8 g_sub_141F7B350; extern void A_sub_141F7B350(u8*); extern void B_sub_1
 
 extern u8 g_sub_141F7EF50; extern void A_sub_141F7EF50(u8*, u32); u8* sub_141F7EF50(u8* p, u8 d) { *reinterpret_cast<void**>(p) = &g_sub_141F7EF50; if (d & 1) A_sub_141F7EF50(p, 8); return p; }
 
+extern u8 g_sub_142227CD0; extern void A_sub_142227CD0(u8*, u32); u8* sub_142227CD0(u8* p, u8 d) { *reinterpret_cast<void**>(p) = &g_sub_142227CD0; if (d & 1) A_sub_142227CD0(p, 8); return p; }
+
+
+
 } // namespace wow
