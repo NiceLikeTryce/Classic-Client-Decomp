@@ -315,6 +315,8 @@ pub struct PlayerCharacter {
     pub rested_xp: u32,
     pub blessing_sec: f32,
     pub in_combat: bool,
+    pub breath_sec: f32,
+    pub submerged: bool,
     pub cooldown_sec: f32,
     pub regen_accum: f32,
     pub stand_seq: usize,
@@ -506,6 +508,8 @@ impl PlayerCharacter {
             rested_xp: 0,
             blessing_sec: 0.0,
             in_combat: false,
+            breath_sec: 60.0,
+            submerged: false,
             cooldown_sec: 0.0,
             regen_accum: 0.0,
             stand_seq,
@@ -2981,7 +2985,9 @@ impl WorldRenderer {
                         let surface_z = water_z.unwrap_or(p.pos.z) - 1.15;
                         if jump_pressed {
                             p.pos.z = (p.pos.z + WOW_SWIM_SPEED * dt).min(surface_z + 0.1);
-                        } else {
+                        } else if self.camera.pitch < -0.35 && move_fwd > 0.1 {
+                            p.pos.z += self.camera.pitch * WOW_SWIM_SPEED * dt;
+                        } else if p.pos.z > surface_z - 0.35 {
                             p.pos.z += (surface_z - p.pos.z) * (6.0 * dt).min(1.0);
                         }
                         p.vel_z = 0.0;
@@ -3151,7 +3157,22 @@ impl WorldRenderer {
             }
         }
 
+        let wz_head = self
+            .player
+            .as_ref()
+            .and_then(|p| self.sample_water_height(p.pos.x, p.pos.y));
         if let Some(p) = self.player.as_mut() {
+            let now_submerged = wz_head.is_some_and(|wz| p.pos.z + 1.50 < wz);
+            let prev_breath_sec = p.breath_sec.ceil() as i32;
+            if now_submerged {
+                p.breath_sec = (p.breath_sec - dt).max(0.0);
+            } else if p.breath_sec < 60.0 {
+                p.breath_sec = (p.breath_sec + dt * 12.0).min(60.0);
+            }
+            if p.submerged != now_submerged || (p.breath_sec.ceil() as i32) != prev_breath_sec {
+                p.submerged = now_submerged;
+                events.hud_dirty = true;
+            }
             let now_combat = any_aggro && p.hp > 0;
             if p.in_combat != now_combat {
                 p.in_combat = now_combat;

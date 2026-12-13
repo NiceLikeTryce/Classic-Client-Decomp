@@ -646,6 +646,8 @@ impl GpuState {
                     p_bless_sec,
                     p_cd,
                     p_in_combat,
+                    p_breath,
+                    p_submerged,
                 ) = self
                     .world
                     .as_ref()
@@ -668,9 +670,56 @@ impl GpuState {
                             p.blessing_sec,
                             p.cooldown_sec,
                             p.in_combat,
+                            p.breath_sec,
+                            p.submerged,
                         )
                     })
-                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0, 0.0, false));
+                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0, 0.0, false, 60.0, false));
+                if p_submerged || p_breath < 59.5 {
+                    let bx = (ui_w_cur - 200.0) * 0.5;
+                    let by = 648.0;
+                    lay.quads.push(DrawQuad {
+                        frame_name: "MirrorTimerBg".into(),
+                        rect: Rect {
+                            left: bx,
+                            bottom: by,
+                            right: bx + 200.0,
+                            top: by + 18.0,
+                        },
+                        texture_path: None,
+                        tex_coords: TexCoords::full(),
+                        color: [0.04, 0.04, 0.06, 0.85],
+                    });
+                    let bfrac = (p_breath / 60.0).clamp(0.0, 1.0);
+                    lay.quads.push(DrawQuad {
+                        frame_name: "MirrorTimerFill".into(),
+                        rect: Rect {
+                            left: bx + 2.0,
+                            bottom: by + 2.0,
+                            right: bx + 2.0 + 196.0 * bfrac,
+                            top: by + 16.0,
+                        },
+                        texture_path: Some("Interface\\TargetingFrame\\UI-StatusBar".into()),
+                        tex_coords: TexCoords::full(),
+                        color: if p_breath < 12.0 {
+                            [0.95, 0.25, 0.20, 0.95]
+                        } else {
+                            [0.15, 0.58, 0.96, 0.95]
+                        },
+                    });
+                    lay.texts.push(DrawText {
+                        frame_name: "MirrorTimerText".into(),
+                        rect: Rect {
+                            left: bx,
+                            bottom: by,
+                            right: bx + 200.0,
+                            top: by + 18.0,
+                        },
+                        text: format!("Breath ({}s)", p_breath.ceil() as i32),
+                        color: [1.0, 1.0, 1.0, 1.0],
+                        font_size: 11.0,
+                    });
+                }
                 if self.show_character_frame {
                     let cx = 24.0;
                     let cy = 626.0;
