@@ -3379,6 +3379,37 @@ impl ApplicationHandler for ClientApp {
                                                     );
                                                 }
                                             }
+                                            "/stand" => {
+                                                if gpu.world.as_mut().and_then(|w| w.player.as_mut()).is_some_and(|p| {
+                                                    let was = p.is_sitting;
+                                                    p.is_sitting = false;
+                                                    was
+                                                }) {
+                                                    gpu.push_chat("You stand up.", [1.0, 0.55, 0.25, 1.0]);
+                                                }
+                                            }
+                                            "/autorun" => {
+                                                gpu.auto_run = !gpu.auto_run;
+                                                gpu.push_chat(
+                                                    if gpu.auto_run {
+                                                        "Auto-Run enabled (W or S to stop)."
+                                                    } else {
+                                                        "Auto-Run disabled."
+                                                    },
+                                                    [0.80, 0.90, 1.0, 1.0],
+                                                );
+                                            }
+                                            "/interact" | "/talk" => {
+                                                if let Some(m) = gpu.world.as_mut().and_then(|w| w.interact_with_target()) {
+                                                    gpu.show_merchant = !gpu.show_merchant;
+                                                    gpu.push_chat(m, [0.45, 0.95, 0.55, 1.0]);
+                                                    if let Some(a) = gpu.audio.as_ref() {
+                                                        a.play_button_click(&self.casc);
+                                                    }
+                                                } else {
+                                                    gpu.push_chat("Target a nearby NPC first.", [1.0, 0.55, 0.35, 1.0]);
+                                                }
+                                            }
                                             "/who" => {
                                                 let lvl = gpu.world.as_ref().and_then(|w| w.player.as_ref()).map(|p| p.level).unwrap_or(1);
                                                 gpu.push_chat(
@@ -3633,7 +3664,7 @@ impl ApplicationHandler for ClientApp {
                                                 }
                                             }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /cast, /use, /tar, /targetenemy, /targetfriend, /cleartarget, /goto, /loc, /sell, /mount, /hearth, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /r, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /sit, /who, /played, /home, /stuck, /bag, /map, /quests, /spells, /talents, /char, /fps, /music, /sound, /save, /camp, /quit, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /cast, /use, /tar, /targetenemy, /targetfriend, /cleartarget, /interact, /goto, /loc, /sell, /mount, /hearth, /autorun, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /r, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /sit, /stand, /who, /played, /home, /stuck, /bag, /map, /quests, /spells, /talents, /char, /fps, /music, /sound, /save, /camp, /quit, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if let Some(sp) = msg.strip_prefix("/cast ").map(|s| s.trim().to_ascii_lowercase()) {
