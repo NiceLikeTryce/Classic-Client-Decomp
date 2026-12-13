@@ -914,7 +914,7 @@ impl GpuState {
                         frame_name: "QuestLogBg".into(),
                         rect: Rect {
                             left: qx,
-                            bottom: qy - 230.0,
+                            bottom: qy - 252.0,
                             right: qx + 320.0,
                             top: qy,
                         },
@@ -969,6 +969,20 @@ impl GpuState {
                                 },
                                 text: format!("Reward: {} XP, {}c", q.reward_xp, q.reward_copper),
                                 color: [0.78, 0.85, 0.95, 1.0],
+                                font_size: 11.0,
+                            });
+                        }
+                        if wr.quests.iter().all(|q| q.completed) {
+                            lay.texts.push(DrawText {
+                                frame_name: "QuestTurnInHint".into(),
+                                rect: Rect {
+                                    left: qx + 16.0,
+                                    bottom: qy - 246.0,
+                                    right: qx + 304.0,
+                                    top: qy - 226.0,
+                                },
+                                text: "Talk to a Town Guard for +50c & fresh bounties!".into(),
+                                color: [0.35, 1.0, 0.45, 1.0],
                                 font_size: 11.0,
                             });
                         }
@@ -3407,8 +3421,20 @@ impl ApplicationHandler for ClientApp {
                                                 gpu.push_chat("Panels: C stats, P spells, N talents, L quests, B bag, M map, V nameplates", [0.75, 0.88, 1.0, 1.0]);
                                                 gpu.push_chat("Other: 4/H mount, 6 hearth, Ctrl+R FPS, Ctrl+M/S audio, Alt+Z hide UI", [0.75, 0.88, 1.0, 1.0]);
                                             }
+                                            "/selljunk" | "/sell" => {
+                                                let msg = gpu.world.as_mut().and_then(|w| {
+                                                    if w.merchant_in_range() {
+                                                        w.sell_all_junk()
+                                                    } else {
+                                                        Some("Target a nearby friendly NPC first.".into())
+                                                    }
+                                                });
+                                                if let Some(m) = msg {
+                                                    gpu.push_chat(m, [1.0, 0.88, 0.25, 1.0]);
+                                                }
+                                            }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /keys, /tar, /goto, /roll, /flip, /afk, /stats, /yell, /dance, /cheer, /wave, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /keys, /tar, /goto, /sell, /roll, /flip, /afk, /stats, /yell, /dance, /cheer, /wave, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if msg == "/afk" || msg.starts_with("/afk ") {
