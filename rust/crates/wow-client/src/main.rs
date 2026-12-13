@@ -133,6 +133,7 @@ struct GpuState {
     selected_gender: Gender,
     show_hud: bool,
     keys_down: HashSet<KeyCode>,
+    auto_run: bool,
     lmb_down: bool,
     rmb_down: bool,
     last_cursor: Option<(f64, f64)>,
@@ -350,6 +351,7 @@ impl GpuState {
             selected_gender,
             show_hud: true,
             keys_down: HashSet::new(),
+            auto_run: false,
             lmb_down: false,
             rmb_down: false,
             last_cursor: None,
@@ -1796,7 +1798,7 @@ impl GpuState {
                 } else {
                     let sprint = self.keys_down.contains(&KeyCode::ShiftLeft);
                     let both_mouse = self.lmb_down && self.rmb_down;
-                    let move_fwd = (if self.keys_down.contains(&KeyCode::KeyW) || both_mouse { 1.0 } else { 0.0 })
+                    let move_fwd = (if self.keys_down.contains(&KeyCode::KeyW) || both_mouse || self.auto_run { 1.0 } else { 0.0 })
                         - (if self.keys_down.contains(&KeyCode::KeyS) { 1.0 } else { 0.0 });
                     let strafe_qe: f32 = (if self.keys_down.contains(&KeyCode::KeyE) { 1.0 } else { 0.0 })
                         - (if self.keys_down.contains(&KeyCode::KeyQ) { 1.0 } else { 0.0 });
@@ -2905,6 +2907,19 @@ impl ApplicationHandler for ClientApp {
                                                 hud_dirty = true;
                                             }
                                         }
+                                    } else if code == KeyCode::NumLock || code == KeyCode::KeyR {
+                                        gpu.auto_run = !gpu.auto_run;
+                                        gpu.push_chat(
+                                            if gpu.auto_run {
+                                                "Auto-Run enabled (W or S to stop)."
+                                            } else {
+                                                "Auto-Run disabled."
+                                            },
+                                            [0.80, 0.90, 1.0, 1.0],
+                                        );
+                                        hud_dirty = true;
+                                    } else if code == KeyCode::KeyW || code == KeyCode::KeyS {
+                                        gpu.auto_run = false;
                                     } else if code == KeyCode::Slash || code == KeyCode::NumpadDivide {
                                         if let Some(w) = gpu.world.as_mut() {
                                             if let Some(p) = w.player.as_mut() {
