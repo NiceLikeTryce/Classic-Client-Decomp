@@ -733,4 +733,9 @@ extern u8 g_sub_1410BD650; extern u8 h_sub_1410BD650; extern void A_sub_1410BD65
 
 extern u8* A_sub_1410AC690(); extern u8 B_sub_1410AC690(u8*, u32, u32); u8 sub_1410AC690(u64, u32 d) { return B_sub_1410AC690(A_sub_1410AC690(), 9, d); }
 
+void F1_sub_1410BBB30(u32);
+void sub_1410BBB30() {
+    F1_sub_1410BBB30(0x200);
+}
+
 } // namespace wow

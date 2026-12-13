@@ -122,4 +122,21 @@ extern u8 g_sub_140A0F0C0; extern void f_sub_140A0F0C0(); extern void A_sub_140A
 
 extern void A_sub_140A33A80(u32); u32 sub_140A33A80(u8* p) { if (!*reinterpret_cast<u64*>(p + 8)) A_sub_140A33A80(0xf720007f); return 0; }
 
+void F1_sub_140A08B60(u32);
+void sub_140A08B60(u8* c) {
+    F1_sub_140A08B60(**(u32**)(c + 0x20));
+}
+
+void sub_140A30470(u8** c) {
+    (*(void(**)(u8*))(*(u8**)*c + 0x48))(*c);
+}
+
+void sub_140A30480(u8** c) {
+    (*(void(**)(u8*))(*(u8**)*c + 0x40))(*c);
+}
+
+void sub_140A30490(u8** c) {
+    (*(void(**)(u8*))(*(u8**)*c + 0x38))(*c);
+}
+
 } // namespace wow

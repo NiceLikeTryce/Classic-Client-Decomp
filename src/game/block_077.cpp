@@ -114,6 +114,10 @@ extern u8 A_sub_141355CE0(u8*); u8 sub_141355CE0(u8* p) { u8* a = *reinterpret_c
 
 u32 sub_141358FC0(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 0x470); if (!q) return 5; return (*reinterpret_cast<u32 (*const**)(u8*)>(q))[0x180 / 8](q); }
 
-u32 sub_141359AA0(u8* p, u32 idx) { u8* a = *reinterpret_cast<u8**>(p + 0x478); if (a && idx < 0x23) return *reinterpret_cast<u32*>(a + idx * 4 + 0x20); return 0; }
+u32 sub_141359AA0(u8* c, u32 d) {
+    u8* r8 = *(u8**)(c + 0x478);
+    if (r8 && d < 0x23) return *(u32*)(r8 + (u64)d * 4 + 0x20);
+    return 0;
+}
 
 } // namespace wow

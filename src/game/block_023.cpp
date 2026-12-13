@@ -40,4 +40,14 @@ extern void* A_sub_1405F3260(u32, u32, u8*, u32, void*, void*, void*, void*, voi
 
 u8 sub_1405F38D0(u8* p, i32 i) { return *reinterpret_cast<u32*>(p + (long long)i * 4 + 0x28) != 0; }
 
+void F1_sub_1405D0AC0(u64, u64, u32);
+void sub_1405D0AC0(u64 c, u64 d) {
+    F1_sub_1405D0AC0(c, d, 1);
+}
+
+void F1_sub_1405D5720(u8*, u32);
+void sub_1405D5720(u8* c, u32* d) {
+    F1_sub_1405D5720(c + 8, *d);
+}
+
 } // namespace wow
