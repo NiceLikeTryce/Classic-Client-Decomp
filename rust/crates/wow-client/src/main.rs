@@ -137,6 +137,7 @@ struct GpuState {
     auto_run: bool,
     lmb_down: bool,
     rmb_down: bool,
+    rmb_press_pos: Option<(f64, f64)>,
     last_cursor: Option<(f64, f64)>,
     cursor_pos: (f64, f64),
     start_time: Instant,
@@ -356,6 +357,7 @@ impl GpuState {
             auto_run: false,
             lmb_down: false,
             rmb_down: false,
+            rmb_press_pos: None,
             last_cursor: None,
             cursor_pos: (0.0, 0.0),
             start_time: Instant::now(),
@@ -3282,9 +3284,59 @@ impl ApplicationHandler for ClientApp {
             WindowEvent::MouseInput { state, button, .. } => {
                 if button == MouseButton::Right {
                     if let Some(gpu) = self.gpu.as_mut() {
-                        gpu.rmb_down = state == ElementState::Pressed;
-                        if !gpu.rmb_down {
+                        if state == ElementState::Pressed {
+                            gpu.rmb_down = true;
+                            gpu.rmb_press_pos = Some(gpu.cursor_pos);
+                        } else {
+                            gpu.rmb_down = false;
                             gpu.last_cursor = None;
+                            let is_click = gpu.rmb_press_pos.take().is_some_and(|(sx, sy)| {
+                                let (cx, cy) = gpu.cursor_pos;
+                                (cx - sx).hypot(cy - sy) < 6.0
+                            });
+                            if is_click && gpu.screen == ClientScreen::World {
+                                let (px, py) = gpu.cursor_pos;
+                                let w = gpu.config.width;
+                                let h = gpu.config.height;
+                                let picked = gpu.world.as_mut().is_some_and(|wr| {
+                                    wr.pick_target_at_screen(px as f32, py as f32, w, h)
+                                });
+                                if picked {
+                                    let is_friendly = gpu
+                                        .world
+                                        .as_ref()
+                                        .and_then(|wr| wr.target_info())
+                                        .is_some_and(|ti| ti.is_friendly);
+                                    if is_friendly {
+                                        if let Some(msg) = gpu
+                                            .world
+                                            .as_mut()
+                                            .and_then(|wr| wr.interact_with_target())
+                                        {
+                                            gpu.show_merchant = !gpu.show_merchant;
+                                            gpu.push_chat(msg, [0.45, 0.95, 0.55, 1.0]);
+                                        }
+                                    } else if let Some(wr) = gpu.world.as_mut() {
+                                        let hits = wr.perform_action(1);
+                                        if !hits.is_empty() {
+                                            gpu.handle_combat_hits(
+                                                hits,
+                                                &self.casc,
+                                                self.font.as_ref(),
+                                            );
+                                        } else if let Some(a) = gpu.audio.as_ref() {
+                                            a.play_select_target(&self.casc);
+                                        }
+                                    }
+                                    gpu.rebuild_ui(
+                                        &self.casc,
+                                        &self.ui_env,
+                                        self.frame_env.as_ref(),
+                                        &self.strings,
+                                        self.font.as_ref(),
+                                    );
+                                }
+                            }
                         }
                     }
                 } else if button == MouseButton::Left {
