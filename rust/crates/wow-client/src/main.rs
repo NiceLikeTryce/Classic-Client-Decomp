@@ -1333,6 +1333,33 @@ impl GpuState {
                 // Authentic PlayerFrame health & mana bars using Blizzard UI-StatusBar.blp
                 let hp_frac = (p_hp as f32 / p_mhp.max(1) as f32).clamp(0.0, 1.0);
                 let mp_frac = (p_mp as f32 / p_mmp.max(1) as f32).clamp(0.0, 1.0);
+                let hp_color = if hp_frac > 0.50 {
+                    [0.05, 0.80, 0.08, 1.0]
+                } else if hp_frac > 0.25 {
+                    [0.92, 0.72, 0.10, 1.0]
+                } else {
+                    [0.90, 0.14, 0.12, 1.0]
+                };
+                if hp_frac <= 0.30 && p_hp > 0 {
+                    let edge = 8.0;
+                    for (ei, r) in [
+                        Rect { left: 0.0, bottom: 0.0, right: ui_w_cur, top: edge },
+                        Rect { left: 0.0, bottom: ui_h_cur - edge, right: ui_w_cur, top: ui_h_cur },
+                        Rect { left: 0.0, bottom: edge, right: edge, top: ui_h_cur - edge },
+                        Rect { left: ui_w_cur - edge, bottom: edge, right: ui_w_cur, top: ui_h_cur - edge },
+                    ]
+                    .into_iter()
+                    .enumerate()
+                    {
+                        lay.quads.push(DrawQuad {
+                            frame_name: format!("LowHpEdge{ei}"),
+                            rect: r,
+                            texture_path: None,
+                            tex_coords: TexCoords::full(),
+                            color: [0.85, 0.05, 0.05, 0.38],
+                        });
+                    }
+                }
                 lay.quads.push(DrawQuad {
                     frame_name: "PlayerFrameHealthBar".into(),
                     rect: Rect {
@@ -1343,7 +1370,7 @@ impl GpuState {
                     },
                     texture_path: Some("Interface\\TargetingFrame\\UI-StatusBar".into()),
                     tex_coords: TexCoords::full(),
-                    color: [0.05, 0.80, 0.08, 1.0],
+                    color: hp_color,
                 });
                 lay.quads.push(DrawQuad {
                     frame_name: "PlayerFrameManaBar".into(),
