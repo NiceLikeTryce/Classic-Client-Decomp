@@ -43,4 +43,9 @@ extern i32 A_sub_1422956B0(u8*, u8*); extern void B_sub_1422956B0(u8*, long long
 
 extern u32 A_sub_1422BCB80(u8*, u32); u32 sub_1422BCB80(u8* p, u32 d) { unsigned long idx = 0; _BitScanReverse(&idx, d); u32 lim = (1u << (idx + 1)) - d; u32 v = A_sub_1422BCB80(p, idx); if (v < lim) return v; return v * 2 - lim + A_sub_1422BCB80(p, 1); }
 
+void F1_sub_14228A240(u32);
+void sub_14228A240(u8* c) {
+    F1_sub_14228A240(*(u32*)(c + 0x8c));
+}
+
 } // namespace wow

@@ -47,4 +47,9 @@ void sub_142247A20(u8* p) { *reinterpret_cast<u64*>(p + 0x38) = 0; *reinterpret_
 
 u64 sub_14225EB10(u8* p, u64 d) { u64 n = d + 2; return (*reinterpret_cast<u64 (*const**)(u8*, u64)>(p))[2](p, n) + n; }
 
+void F1_sub_1422726F0(u8*, u32);
+void sub_1422726F0(u8* c, u32* d) {
+    F1_sub_1422726F0(*(u8**)(c + 8), *d);
+}
+
 } // namespace wow

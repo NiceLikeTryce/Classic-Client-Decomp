@@ -35,4 +35,9 @@ extern u8 g_sub_1424AD7F0; extern void A_sub_1424AD7F0(u8*); extern void B_sub_1
 
 extern void A_sub_142494430(u8*, u32, u32); extern void T_sub_142494430(u8*, u32, u32); void sub_142494430(u8* p) { *reinterpret_cast<u32*>(p + 0x14) = 0x1f; *reinterpret_cast<u64*>(p + 0xc) = 0; A_sub_142494430(p, (u32)-1, 0); T_sub_142494430(p, 0x17, 0x3b); }
 
+void F1_sub_1424A4930(u8*, u32, u64);
+void sub_1424A4930(u8* c, u64 d) {
+    F1_sub_1424A4930(c, *(u32*)(c + 0x28), d);
+}
+
 } // namespace wow
