@@ -116,16 +116,22 @@ void sub_1406C5290(u8* p, u64) { u8* q = *reinterpret_cast<u8**>(p + 8); auto vt
 
 u8 sub_1406D78B0(signed char c) { return c == 0 || c == 1 || c == 2 || c == 3; }
 
-extern u64* g_sub_1406DDCB0; void sub_1406DDCB0() { (*reinterpret_cast<void (**)(void*)>(*g_sub_1406DDCB0))(&g_sub_1406DDCB0); }
 
-extern u64* g_sub_1406DDCD0; void sub_1406DDCD0() { (*reinterpret_cast<void (**)(void*)>(*g_sub_1406DDCD0))(&g_sub_1406DDCD0); }
 
-extern u64* g_sub_1406DDCF0; void sub_1406DDCF0() { (*reinterpret_cast<void (**)(void*)>(*g_sub_1406DDCF0))(&g_sub_1406DDCF0); }
 
-extern u64* g_sub_1406DDD30; void sub_1406DDD30() { (*reinterpret_cast<void (**)(void*)>(*g_sub_1406DDD30))(&g_sub_1406DDD30); }
 
-extern u64* g_sub_1406DDD50; void sub_1406DDD50() { (*reinterpret_cast<void (**)(void*)>(*g_sub_1406DDD50))(&g_sub_1406DDD50); }
 
-extern u64* g_sub_1406DDD70; void sub_1406DDD70() { (*reinterpret_cast<void (**)(void*)>(*g_sub_1406DDD70))(&g_sub_1406DDD70); }
+
+struct S_sub_1406DDCB0 { void (*const* vt)(S_sub_1406DDCB0*); }; extern S_sub_1406DDCB0 g_sub_1406DDCB0; void sub_1406DDCB0() { g_sub_1406DDCB0.vt[0](&g_sub_1406DDCB0); }
+
+struct S_sub_1406DDCD0 { void (*const* vt)(S_sub_1406DDCD0*); }; extern S_sub_1406DDCD0 g_sub_1406DDCD0; void sub_1406DDCD0() { g_sub_1406DDCD0.vt[0](&g_sub_1406DDCD0); }
+
+struct S_sub_1406DDCF0 { void (*const* vt)(S_sub_1406DDCF0*); }; extern S_sub_1406DDCF0 g_sub_1406DDCF0; void sub_1406DDCF0() { g_sub_1406DDCF0.vt[0](&g_sub_1406DDCF0); }
+
+struct S_sub_1406DDD30 { void (*const* vt)(S_sub_1406DDD30*); }; extern S_sub_1406DDD30 g_sub_1406DDD30; void sub_1406DDD30() { g_sub_1406DDD30.vt[0](&g_sub_1406DDD30); }
+
+struct S_sub_1406DDD50 { void (*const* vt)(S_sub_1406DDD50*); }; extern S_sub_1406DDD50 g_sub_1406DDD50; void sub_1406DDD50() { g_sub_1406DDD50.vt[0](&g_sub_1406DDD50); }
+
+struct S_sub_1406DDD70 { void (*const* vt)(S_sub_1406DDD70*); }; extern S_sub_1406DDD70 g_sub_1406DDD70; void sub_1406DDD70() { g_sub_1406DDD70.vt[0](&g_sub_1406DDD70); }
 
 } // namespace wow
