@@ -2425,7 +2425,7 @@ impl WorldRenderer {
             ("Greater Healing Potion", "Interface\\Icons\\INV_Potion_54", 90)
         } else if creature_name.contains("Bear") {
             ("Minor Healing Potion", "Interface\\Icons\\INV_Potion_54", 45)
-        } else if creature_name.contains("Wolf") {
+        } else if creature_name.contains("Wolf") || creature_name.contains("Coyote") {
             ("Stringy Wolf Meat", "Interface\\Icons\\INV_Misc_Food_14", 20)
         } else {
             ("Ruined Pelt", "Interface\\Icons\\INV_Misc_Pelt_Wolf_01", 0)
@@ -3320,12 +3320,22 @@ impl WorldRenderer {
             .collect();
         let mut dmg_taken_total = 0i32;
         let mut any_aggro = false;
-        for (c, gz) in self.creatures.iter_mut().zip(creature_grounds) {
+        let mut attacker_idx = None;
+        for (ci, (c, gz)) in self.creatures.iter_mut().zip(creature_grounds).enumerate() {
             if let Some(d) = c.update(queue, dt, gz, player_pos) {
                 dmg_taken_total += d;
+                if attacker_idx.is_none() {
+                    attacker_idx = Some(ci);
+                }
             }
             if c.alive && c.aggro {
                 any_aggro = true;
+            }
+        }
+        if self.selected_target.is_none() {
+            if let Some(ai) = attacker_idx {
+                self.selected_target = Some(ai);
+                events.hud_dirty = true;
             }
         }
         // Advance flying 3D spell projectiles and resolve impacts
