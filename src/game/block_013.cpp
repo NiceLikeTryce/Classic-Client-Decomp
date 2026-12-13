@@ -70,7 +70,6 @@ u32 sub_140348190() { u8* p = A_sub_140348190(1, 0x80); if (!p) { B_sub_14034819
 
 u32 sub_140346E40(u8* p, u8* d) { return (*reinterpret_cast<u32*>(d) == 0x200 && d[0xc] == 4 && *reinterpret_cast<u32*>(d + 8) == *reinterpret_cast<u32*>(p + 8)) ? 0 : 1; }
 
-extern void (*T_sub_140347B80)(u32); void sub_140347B80(u8* p) { T_sub_140347B80(*reinterpret_cast<u32*>(p + 0x294) ? 0x80000002u : 0x80000000u); }
 
 void sub_14034C7B0(u8* p) { u32 a = *reinterpret_cast<u32*>(p + 0x30); if (a) *reinterpret_cast<u32*>(p + 0x30) = a - 1; }
 
@@ -95,5 +94,7 @@ void sub_1403710A0(u8* p) { (*reinterpret_cast<void(***)(void*, u32)>(p + 0x10))
 extern void A_sub_1403791D0(void*, u32); extern void T_sub_1403791D0(void*, u32); void sub_1403791D0(u8* p) { A_sub_1403791D0(*reinterpret_cast<void**>(p + 0x18), 0); T_sub_1403791D0(*reinterpret_cast<void**>(p + 0x18), 0); }
 
 extern void A_sub_14037F110(void*, u32); void* sub_14037F110(u8* p, u8 d) { u8* c = *reinterpret_cast<u8**>(p + 0x18); if (c && _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(c + 0xc), -1) == 1) (*reinterpret_cast<void(***)(void*)>(c))[3](c); if (d & 1) A_sub_14037F110(p, 0x20); return p; }
+
+extern u32 (*T_sub_140347B80)(u32); u32 sub_140347B80(u8* p) { return T_sub_140347B80(*reinterpret_cast<u32*>(p + 0x294) ? 0x80000002u : 0x80000000u); }
 
 } // namespace wow
