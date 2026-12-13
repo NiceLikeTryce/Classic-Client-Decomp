@@ -2554,6 +2554,26 @@ impl GpuState {
         }
     }
 
+    fn spawn_heal_popup(&mut self, wpos: glam::Vec3, gain: i32) {
+        self.floating_hits.push(FloatingHit {
+            hit: CombatHit {
+                world_pos: wpos,
+                amount: -gain,
+                is_spell: true,
+                is_crit: false,
+                xp_gained: 0,
+                coins_gained: 0,
+                leveled_up_to: None,
+                quest_completed: None,
+                quest_progress: None,
+                boss_defeated: None,
+                loot_item: None,
+            },
+            spawned: Instant::now(),
+            is_player_hurt: false,
+        });
+    }
+
     fn show_banner(&mut self, text: &str, font: Option<&FontRasterizer>) {
         let Some(f) = font else {
             return;
@@ -3247,6 +3267,15 @@ impl ApplicationHandler for ClientApp {
                                             "/wave" => {
                                                 gpu.push_chat("You wave.", [1.0, 0.55, 0.25, 1.0]);
                                             }
+                                            "/lol" => {
+                                                gpu.push_chat("You burst out laughing!", [1.0, 0.55, 0.25, 1.0]);
+                                            }
+                                            "/salute" => {
+                                                gpu.push_chat("You salute with respect.", [1.0, 0.55, 0.25, 1.0]);
+                                            }
+                                            "/roar" => {
+                                                gpu.push_chat("You roar with bestial vigor! RAWR!", [1.0, 0.55, 0.25, 1.0]);
+                                            }
                                             "/sit" => {
                                                 let sat = gpu
                                                     .world
@@ -3646,23 +3675,7 @@ impl ApplicationHandler for ClientApp {
                                             let popup = w.take_heal_popup();
                                             gpu.push_chat(msg, [0.45, 0.95, 0.55, 1.0]);
                                             if let Some((wpos, gain)) = popup {
-                                                gpu.floating_hits.push(FloatingHit {
-                                                    hit: CombatHit {
-                                                        world_pos: wpos,
-                                                        amount: -gain,
-                                                        is_spell: true,
-                                                        is_crit: false,
-                                                        xp_gained: 0,
-                                                        coins_gained: 0,
-                                                        leveled_up_to: None,
-                                                        quest_completed: None,
-                                                        quest_progress: None,
-                                                        boss_defeated: None,
-                                                        loot_item: None,
-                                                    },
-                                                    spawned: Instant::now(),
-                                                    is_player_hurt: false,
-                                                });
+                                                gpu.spawn_heal_popup(wpos, gain);
                                             }
                                             if let Some(a) = gpu.audio.as_ref() {
                                                 a.play_button_click(&self.casc);
@@ -4006,8 +4019,12 @@ impl ApplicationHandler for ClientApp {
                                                     &self.casc,
                                                 )
                                             });
+                                            let popup = gpu.world.as_mut().and_then(|wr| wr.take_heal_popup());
                                             if let Some(m) = msg {
                                                 gpu.push_chat(m, [0.45, 0.95, 0.55, 1.0]);
+                                                if let Some((wpos, gain)) = popup {
+                                                    gpu.spawn_heal_popup(wpos, gain);
+                                                }
                                                 gpu.last_area_id = None;
                                                 gpu.update_minimap(&self.casc);
                                                 gpu.rebuild_ui(
@@ -4058,7 +4075,11 @@ impl ApplicationHandler for ClientApp {
                                                         &gpu.queue,
                                                         &self.casc,
                                                     );
+                                                    let popup = wr.take_heal_popup();
                                                     gpu.push_chat(msg, [0.45, 0.95, 0.55, 1.0]);
+                                                    if let Some((wpos, gain)) = popup {
+                                                        gpu.spawn_heal_popup(wpos, gain);
+                                                    }
                                                 }
                                                 if let Some(a) = gpu.audio.as_ref() {
                                                     a.play_button_click(&self.casc);
