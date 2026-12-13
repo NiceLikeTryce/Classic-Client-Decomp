@@ -141,6 +141,7 @@ struct GpuState {
     keys_down: HashSet<KeyCode>,
     auto_run: bool,
     afk_note: Option<String>,
+    dnd_note: Option<String>,
     lmb_down: bool,
     rmb_down: bool,
     rmb_press_pos: Option<(f64, f64)>,
@@ -367,6 +368,7 @@ impl GpuState {
             keys_down: HashSet::new(),
             auto_run: false,
             afk_note: None,
+            dnd_note: None,
             lmb_down: false,
             rmb_down: false,
             rmb_press_pos: None,
@@ -1507,6 +1509,8 @@ impl GpuState {
                     },
                     text: if self.afk_note.is_some() {
                         format!("<AFK> {} (Lv.{})", self.selected_race.display_name(), p_lvl)
+                    } else if self.dnd_note.is_some() {
+                        format!("<DND> {} (Lv.{})", self.selected_race.display_name(), p_lvl)
                     } else {
                         format!("{} (Lv.{})", self.selected_race.display_name(), p_lvl)
                     },
@@ -3387,6 +3391,27 @@ impl ApplicationHandler for ClientApp {
                                                     [1.0, 0.90, 0.25, 1.0],
                                                 );
                                             }
+                                            "/time" => {
+                                                let secs = std::time::SystemTime::now()
+                                                    .duration_since(std::time::UNIX_EPOCH)
+                                                    .map(|d| d.as_secs())
+                                                    .unwrap_or(0);
+                                                let hh = (secs % 86400) / 3600;
+                                                let mm = (secs % 3600) / 60;
+                                                gpu.push_chat(format!("Server Time: {hh:02}:{mm:02} UTC"), [1.0, 0.90, 0.25, 1.0]);
+                                            }
+                                            "/money" | "/gold" | "/coin" => {
+                                                let copper = gpu
+                                                    .world
+                                                    .as_ref()
+                                                    .and_then(|w| w.player.as_ref())
+                                                    .map(|p| p.gold_copper)
+                                                    .unwrap_or(0);
+                                                let g = copper / 10000;
+                                                let s = (copper % 10000) / 100;
+                                                let c = copper % 100;
+                                                gpu.push_chat(format!("Coin purse: {g}g {s}s {c}c"), [1.0, 0.88, 0.25, 1.0]);
+                                            }
                                             "/camp" | "/logout" => {
                                                 gpu.save_progress();
                                                 gpu.enter_char_select(
@@ -3470,7 +3495,7 @@ impl ApplicationHandler for ClientApp {
                                                 }
                                             }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /cast, /use, /tar, /goto, /sell, /mount, /hearth, /roll, /flip, /afk, /stats, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /cast, /use, /tar, /goto, /sell, /mount, /hearth, /roll, /flip, /afk, /dnd, /stats, /money, /time, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if let Some(sp) = msg.strip_prefix("/cast ").map(|s| s.trim().to_ascii_lowercase()) {
@@ -3544,6 +3569,18 @@ impl ApplicationHandler for ClientApp {
                                                         let note = if reason.is_empty() { "Away from Keyboard".to_string() } else { reason.to_string() };
                                                         gpu.push_chat(format!("You are now AFK: {note}"), [1.0, 0.90, 0.25, 1.0]);
                                                         gpu.afk_note = Some(note);
+                                                        gpu.dnd_note = None;
+                                                    }
+                                                } else if msg == "/dnd" || msg.starts_with("/dnd ") {
+                                                    if gpu.dnd_note.is_some() {
+                                                        gpu.dnd_note = None;
+                                                        gpu.push_chat("You are no longer marked Do Not Disturb.", [1.0, 0.90, 0.25, 1.0]);
+                                                    } else {
+                                                        let reason = msg.strip_prefix("/dnd").map(|s| s.trim()).unwrap_or("");
+                                                        let note = if reason.is_empty() { "Do Not Disturb".to_string() } else { reason.to_string() };
+                                                        gpu.push_chat(format!("You are now DND: {note}"), [1.0, 0.90, 0.25, 1.0]);
+                                                        gpu.dnd_note = Some(note);
+                                                        gpu.afk_note = None;
                                                     }
                                                 } else if msg == "/roll" || msg == "/random" || msg.starts_with("/roll ") || msg.starts_with("/random ") {
                                                     let arg = msg.split_once(' ').map(|(_, r)| r.trim()).unwrap_or("");
