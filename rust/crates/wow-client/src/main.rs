@@ -661,6 +661,7 @@ impl GpuState {
                     p_sitting,
                     p_cast_name,
                     p_weapon_bonus,
+                    p_talent_pts,
                 ) = self
                     .world
                     .as_ref()
@@ -688,9 +689,10 @@ impl GpuState {
                             p.is_sitting,
                             p.last_cast_name,
                             p.weapon_bonus,
+                            p.talent_points,
                         )
                     })
-                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0, 0.0, false, 60.0, false, false, "", 0));
+                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0, 0.0, false, 60.0, false, false, "", 0, 0));
                 if p_submerged || p_breath < 59.5 {
                     let bx = (ui_w_cur - 200.0) * 0.5;
                     let by = 648.0;
@@ -1575,20 +1577,31 @@ impl GpuState {
                         tex_coords: TexCoords::full(),
                         color: if m_open {
                             [1.0, 0.90, 0.45, 1.0]
+                        } else if m_id == "talents" && p_talent_pts > 0 {
+                            [0.45, 1.0, 0.55, 1.0]
                         } else {
                             [0.85, 0.85, 0.85, 1.0]
                         },
                     });
+                    let key_lbl = if m_id == "talents" && p_talent_pts > 0 {
+                        format!("N+{p_talent_pts}")
+                    } else {
+                        m_key.into()
+                    };
                     lay.texts.push(DrawText {
                         frame_name: format!("MicroKey{mi}"),
                         rect: Rect {
-                            left: ml + 20.0,
+                            left: ml + 10.0,
                             bottom: 22.0,
                             right: ml + 34.0,
                             top: 37.0,
                         },
-                        text: m_key.into(),
-                        color: [1.0, 0.92, 0.55, 1.0],
+                        text: key_lbl,
+                        color: if m_id == "talents" && p_talent_pts > 0 {
+                            [0.35, 1.0, 0.45, 1.0]
+                        } else {
+                            [1.0, 0.92, 0.55, 1.0]
+                        },
                         font_size: 10.0,
                     });
                 }
@@ -2584,6 +2597,7 @@ impl GpuState {
         }
         if let Some(lvl) = dinged_level {
             self.push_chat(format!("Congratulations, you have reached Level {lvl}!"), [1.0, 0.9, 0.1, 1.0]);
+            self.push_chat("You gained 1 Talent Point! Press N to spend it.", [0.45, 1.0, 0.55, 1.0]);
             if let Some(a) = self.audio.as_ref() {
                 a.play_level_up(casc);
             }
