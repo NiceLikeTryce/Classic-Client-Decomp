@@ -28,4 +28,6 @@ u32 sub_1422BCA30(void* p, u32 b, u32 c) { u32 ebx = 1u << c; return A_sub_1422B
 
 i32 sub_1422A5BE0(u8* p) { return ((*reinterpret_cast<i32*>(p + 0x18) - *reinterpret_cast<i32*>(p + 0x20)) << 3) - *reinterpret_cast<i32*>(p + 0x10); }
 
+extern void T_sub_142290B10(u8*, const char*, u64); void sub_142290B10(u8* p, const char* s) { u64 n = 0; while (s[n]) ++n; T_sub_142290B10(p, s, n); }
+
 } // namespace wow
