@@ -110,6 +110,59 @@ SIG_88 = [
 ]
 
 
+def match_n_child_dtor(ins_list: list) -> list[int] | None:
+    if len(ins_list) < 19 or ins_list[-1].mnemonic != "jmp":
+        return None
+    head = [norm(x) for x in ins_list[:7]]
+    if head != ["push rbx", "sub rsp, 0x20", "lea rax, [rip]", "mov rbx, rcx", "mov qword ptr [rcx], rax", "cmp rcx, qword ptr [rip]", "je T"]:
+        return None
+    tail = [norm(x) for x in ins_list[-6:]]
+    if tail != ["lea rcx, [rbx + 8]", "call T", "mov rcx, rbx", "add rsp, 0x20", "pop rbx", "jmp T"]:
+        return None
+    mid = ins_list[7:-6]
+    if len(mid) == 0 or len(mid) % 6 != 0:
+        return None
+    offs = []
+    for k in range(0, len(mid), 6):
+        blk = [norm(x) for x in mid[k : k + 6]]
+        reg = "rcx" if k == 0 else "rbx"
+        m = re.fullmatch(rf"mov rcx, qword ptr \[{reg} \+ (0x[0-9a-f]+)\]", blk[0])
+        if not m or blk[1:] != ["test rcx, rcx", "je T", "mov rax, qword ptr [rcx]", "mov edx, 1", "call qword ptr [rax]"]:
+            return None
+        offs.append(int(m.group(1), 16))
+    return offs
+
+
+def gen_n_child_dtor(name: str, offs: list[int]) -> tuple[str, str]:
+    max_off = max(offs) + 8
+    fields = []
+    for o in offs:
+        fields.append(f"O_{name}* c_{o:x}")
+    # Build struct with exact offsets
+    s_lines = [f"struct O_{name} {{ void* vtbl; u64 f8; u64 f10;"]
+    cur = 0x18
+    for o in offs:
+        if o > cur:
+            s_lines.append(f"u8 p_{o:x}[{o - cur}];")
+        s_lines.append(f"O_{name}* c_{o:x};")
+        cur = o + 8
+    s_lines.append("};")
+    decls = (
+        " ".join(s_lines) + " "
+        f"extern u8 gv_{name}; extern O_{name}* gs_{name}; "
+        f"extern void ca_{name}(u64*); extern void cb_{name}(O_{name}*);"
+    )
+    calls = " ".join(
+        f"if (self->c_{o:x}) {{ (*reinterpret_cast<void(***)(O_{name}*, u32)>(self->c_{o:x}))[0](self->c_{o:x}, 1); }}"
+        for o in offs
+    )
+    code = (
+        f"void {name}(O_{name}* self) {{ self->vtbl = &gv_{name}; "
+        f"if (self != gs_{name}) {{ {calls} }} ca_{name}(&self->f8); cb_{name}(self); }}"
+    )
+    return decls, code
+
+
 def norm(i) -> str:
     op = re.sub(r"\[rip [+-] 0x[0-9a-f]+\]", "[rip]", i.op_str)
     if i.mnemonic in ("call", "jmp") or i.mnemonic.startswith("j"):
@@ -214,11 +267,12 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_59:
                 d, c = gen_59(row["name"])
                 cands.append((row, b, d, c))
-        if sz == 88:
+        if 69 <= sz <= 260:
             b = pe.get_data(rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
-            if [norm(x) for x in ins] == SIG_88:
-                d, c = gen_88(row["name"])
+            offs = match_n_child_dtor(ins)
+            if offs:
+                d, c = gen_n_child_dtor(row["name"], offs)
                 cands.append((row, b, d, c))
         if 200 <= sz <= 250:
             b = pe.get_data(rva, sz)
@@ -267,7 +321,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_05.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_06.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -278,7 +332,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_05.cpp"
+            row["unit"] = "src/game/sweep_templates_06.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -287,7 +341,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_05.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_06.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
