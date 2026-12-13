@@ -35,6 +35,6 @@ extern u64 g1_sub_1405E7000; extern u32 g2_sub_1405E7000; void sub_1405E7000() {
 
 void sub_1405F3440(u8* p) { if (!p) return; (*reinterpret_cast<u32*>(p + 0x3c))++; u8* r9 = *reinterpret_cast<u8**>(p); if (r9) { u64 r8 = *reinterpret_cast<u64*>(p + 8); u64 rcx = (r8 & 1) || !r8 ? (r8 & ~1ULL) : (u64)(long long)(i32)((u32)(u64)p - *reinterpret_cast<u32*>(r9 + 8)) + r8; *reinterpret_cast<void**>(rcx) = r9; *reinterpret_cast<u64*>(*reinterpret_cast<u8**>(p) + 8) = *reinterpret_cast<u64*>(p + 8); *reinterpret_cast<u64*>(p) = 0; *reinterpret_cast<u64*>(p + 8) = 0; } }
 
-u8 sub_1405F38D0(u8* p, i32 d) { return *reinterpret_cast<u32*>(p + (long long)d * 4 + 0x28) != 0; }
+u8 sub_1405F38D0(u8* p, i32 d) { return *reinterpret_cast<u32*>(p + d * 4 + 0x28) != 0; }
 
 } // namespace wow
