@@ -2452,14 +2452,21 @@ impl WorldRenderer {
             return Some(self.cast_hearthstone(device, queue, casc));
         }
         if item.heal_hp > 0 {
-            if let Some(p) = self.player.as_mut() {
-                p.hp = (p.hp + item.heal_hp).min(p.max_hp);
-            }
+            let healed = if let Some(p) = self.player.as_mut() {
+                if p.hp >= p.max_hp {
+                    return Some("You are already at full health.".into());
+                }
+                let gain = (p.hp + item.heal_hp).min(p.max_hp) - p.hp;
+                p.hp += gain;
+                gain
+            } else {
+                0
+            };
             if let Some(entry) = self.backpack.get_mut(slot) {
                 entry.count = entry.count.saturating_sub(1);
             }
             self.backpack.retain(|it| it.count > 0);
-            return Some(format!("Used {} (+{} HP).", item.name, item.heal_hp));
+            return Some(format!("Used {} (+{} HP).", item.name, healed));
         }
         Some(format!("{} (Vendor Trash).", item.name))
     }
