@@ -779,12 +779,16 @@ impl GpuState {
                         format!("Rested: +{p_rested} XP (2x)"),
                         format!("Attack Power: {}", 22 + (p_lvl as i32 - 1) * 6 + p_atk_bonus),
                         format!("Spell Power:  {}", 32 + (p_lvl as i32 - 1) * 6 + p_spl_bonus),
-                        if p_weapon_bonus >= 10 {
+                        if p_weapon_bonus >= 22 {
+                            format!("Weapon: Knight's Claymore (+{p_weapon_bonus})")
+                        } else if p_weapon_bonus >= 10 {
                             format!("Weapon: Iron Broadsword (+{p_weapon_bonus})")
                         } else {
                             "Weapon: Worn Shortsword".into()
                         },
-                        if p_spell_bonus >= 10 {
+                        if p_spell_bonus >= 22 {
+                            format!("Staff:  Emberstone Staff (+{p_spell_bonus})")
+                        } else if p_spell_bonus >= 10 {
                             format!("Wand:   Apprentice Wand (+{p_spell_bonus})")
                         } else {
                             "Wand:   None".into()
@@ -812,6 +816,8 @@ impl GpuState {
                             text: line.clone(),
                             color: if si == 0 {
                                 [1.0, 0.85, 0.15, 1.0]
+                            } else if (si == 7 && p_weapon_bonus >= 22) || (si == 8 && p_spell_bonus >= 22) {
+                                [0.25, 0.60, 1.0, 1.0]
                             } else if (si == 7 && p_weapon_bonus >= 10) || (si == 8 && p_spell_bonus >= 10) {
                                 [0.12, 1.0, 0.12, 1.0]
                             } else {
