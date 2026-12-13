@@ -256,6 +256,7 @@ pub struct CombatHit {
     pub coins_gained: u32,
     pub leveled_up_to: Option<u8>,
     pub quest_completed: Option<(&'static str, u32, u32)>,
+    pub quest_progress: Option<(&'static str, u8, u8)>,
     pub loot_item: Option<&'static str>,
 }
 
@@ -2393,6 +2394,7 @@ struct KillSummary {
     bonus_xp: u32,
     bonus_copper: u32,
     completed_quest: Option<(&'static str, u32, u32)>,
+    quest_progress: Option<(&'static str, u8, u8)>,
     loot_item: Option<&'static str>,
 }
 
@@ -2790,6 +2792,7 @@ impl WorldRenderer {
         let mut bonus_xp = 0u32;
         let mut bonus_copper = 0u32;
         let mut completed_quest = None;
+        let mut quest_progress = None;
         let mut loot_item = None;
         for name in killed_names {
             if let Some(item) = self.grant_loot_for_kill(name) {
@@ -2803,6 +2806,8 @@ impl WorldRenderer {
                         bonus_xp += q.reward_xp;
                         bonus_copper += q.reward_copper;
                         completed_quest = Some((q.title, q.reward_xp, q.reward_copper));
+                    } else {
+                        quest_progress = Some((q.title, q.progress, q.required));
                     }
                 }
             }
@@ -2811,6 +2816,7 @@ impl WorldRenderer {
             bonus_xp,
             bonus_copper,
             completed_quest,
+            quest_progress,
             loot_item,
         }
     }
@@ -2902,6 +2908,7 @@ impl WorldRenderer {
                                 coins_gained: coins,
                                 leveled_up_to: None,
                                 quest_completed: None,
+                                quest_progress: None,
                                 loot_item: None,
                             });
                         }
@@ -2942,6 +2949,7 @@ impl WorldRenderer {
                     coins_gained: 0,
                     leveled_up_to: None,
                     quest_completed: None,
+                    quest_progress: None,
                     loot_item: None,
                 });
             }
@@ -2976,6 +2984,7 @@ impl WorldRenderer {
                             coins_gained: coins,
                             leveled_up_to: None,
                             quest_completed: None,
+                            quest_progress: None,
                             loot_item: None,
                         });
                     }
@@ -2986,6 +2995,7 @@ impl WorldRenderer {
             bonus_xp: q_xp,
             bonus_copper: q_copper,
             completed_quest: completed_q,
+            quest_progress: q_prog,
             loot_item,
         } = self.process_kills(&killed_names);
         total_xp += q_xp;
@@ -3003,12 +3013,16 @@ impl WorldRenderer {
                     }
                     last.leveled_up_to = dinged;
                     last.quest_completed = completed_q;
+                    last.quest_progress = q_prog;
                     last.loot_item = loot_item;
                 }
             }
         } else if let Some(last) = hits.last_mut() {
             if completed_q.is_some() {
                 last.quest_completed = completed_q;
+            }
+            if q_prog.is_some() {
+                last.quest_progress = q_prog;
             }
             if loot_item.is_some() {
                 last.loot_item = loot_item;
@@ -3253,6 +3267,7 @@ impl WorldRenderer {
                         coins_gained: coins,
                         leveled_up_to: None,
                         quest_completed: None,
+                        quest_progress: None,
                         loot_item: None,
                     });
                     events.hud_dirty = true;
@@ -3267,6 +3282,7 @@ impl WorldRenderer {
             bonus_xp: q_xp,
             bonus_copper: q_copper,
             completed_quest: proj_quest,
+            quest_progress: proj_q_prog,
             loot_item: proj_loot,
         } = self.process_kills(&proj_killed);
         proj_xp += q_xp;
@@ -3281,6 +3297,7 @@ impl WorldRenderer {
                     }
                     last.leveled_up_to = dinged;
                     last.quest_completed = proj_quest;
+                    last.quest_progress = proj_q_prog;
                     last.loot_item = proj_loot;
                 }
             }

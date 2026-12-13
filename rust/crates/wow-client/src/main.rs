@@ -2126,6 +2126,7 @@ impl GpuState {
                         coins_gained: 0,
                         leveled_up_to: None,
                         quest_completed: None,
+                        quest_progress: None,
                         loot_item: None,
                     },
                     spawned: now,
@@ -2550,6 +2551,12 @@ impl GpuState {
             }
             if let Some(qc) = h.quest_completed {
                 quest_done = Some(qc);
+            }
+            if let Some((qt, qp, qr)) = h.quest_progress {
+                self.push_chat(
+                    format!("Quest objective: {qt} ({qp}/{qr})"),
+                    [1.0, 0.90, 0.25, 1.0],
+                );
             }
             if let Some(item_name) = h.loot_item {
                 self.push_chat(
