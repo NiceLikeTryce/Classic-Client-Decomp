@@ -117,6 +117,8 @@ struct GpuState {
     show_merchant: bool,
     chat_lines: Vec<(String, [f32; 4])>,
     chat_typing: bool,
+    chat_history: Vec<String>,
+    chat_history_idx: Option<usize>,
     chat_draft: String,
     worldmap_quads: Vec<GpuQuad>,
     worldmap_rect: Rect,
@@ -344,6 +346,8 @@ impl GpuState {
                 ("WASD move, Enter chat, M map, C stats, P spells, L quests, B bag, N talents.".into(), [0.75, 0.88, 1.0, 1.0]),
             ],
             chat_typing: false,
+            chat_history: Vec::new(),
+            chat_history_idx: None,
             chat_draft: String::new(),
             worldmap_quads: Vec::new(),
             worldmap_rect: Rect::default(),
@@ -3302,6 +3306,13 @@ impl ApplicationHandler for ClientApp {
                                         let msg = gpu.chat_draft.trim().to_string();
                                         gpu.chat_draft.clear();
                                         gpu.chat_typing = false;
+                                        gpu.chat_history_idx = None;
+                                        if !msg.is_empty() && gpu.chat_history.last() != Some(&msg) {
+                                            gpu.chat_history.push(msg.clone());
+                                            if gpu.chat_history.len() > 30 {
+                                                gpu.chat_history.remove(0);
+                                            }
+                                        }
                                         match msg.as_str() {
                                             "" => {}
                                             "/dance" => {
@@ -3772,6 +3783,26 @@ impl ApplicationHandler for ClientApp {
                                     } else if code == KeyCode::Escape {
                                         gpu.chat_draft.clear();
                                         gpu.chat_typing = false;
+                                        gpu.chat_history_idx = None;
+                                    } else if code == KeyCode::ArrowUp {
+                                        if !gpu.chat_history.is_empty() {
+                                            let next_idx = match gpu.chat_history_idx {
+                                                None => gpu.chat_history.len() - 1,
+                                                Some(i) => i.saturating_sub(1),
+                                            };
+                                            gpu.chat_history_idx = Some(next_idx);
+                                            gpu.chat_draft = gpu.chat_history[next_idx].clone();
+                                        }
+                                    } else if code == KeyCode::ArrowDown {
+                                        if let Some(i) = gpu.chat_history_idx {
+                                            if i + 1 < gpu.chat_history.len() {
+                                                gpu.chat_history_idx = Some(i + 1);
+                                                gpu.chat_draft = gpu.chat_history[i + 1].clone();
+                                            } else {
+                                                gpu.chat_history_idx = None;
+                                                gpu.chat_draft.clear();
+                                            }
+                                        }
                                     } else if code == KeyCode::Backspace {
                                         gpu.chat_draft.pop();
                                     } else if let Some(txt) = key_ev.text.as_deref() {
