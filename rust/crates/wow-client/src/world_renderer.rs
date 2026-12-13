@@ -3075,7 +3075,7 @@ impl WorldRenderer {
     pub fn perform_action(&mut self, slot: u8) -> Vec<CombatHit> {
         let mut hits = Vec::new();
         self.last_action_error = None;
-        if slot == 1 || slot == 2 {
+        if slot == 1 || slot == 2 || slot == 8 {
             let needs_target = match self.selected_target.and_then(|ti| self.creatures.get(ti)) {
                 Some(c) => !c.alive || c.is_friendly,
                 None => true,
@@ -3108,6 +3108,8 @@ impl WorldRenderer {
         }
         let mana_cost = match slot {
             1 => 0,
+            8 => 12,
+            9 => 10,
             2 => 15,
             5 => 20,
             _ => 25,
@@ -3124,6 +3126,8 @@ impl WorldRenderer {
             1 => "Heroic Strike",
             2 => "Fireball",
             5 => "Holy Light",
+            8 => "Frostbolt",
+            9 => "Battle Shout",
             _ => "Arcane Explosion",
         };
         p.trigger_action(slot);
@@ -3219,6 +3223,36 @@ impl WorldRenderer {
                     boss_defeated: None,
                     loot_item: None,
                 });
+            }
+            8 => {
+                if let Some(ti) = self.selected_target {
+                    if let Some(c) = self.creatures.get(ti) {
+                        let delta = c.pos - p_pos;
+                        if !c.alive || c.is_friendly {
+                            self.last_action_error = Some("You cannot attack that target.");
+                        } else if delta.length() > 35.0 {
+                            self.last_action_error = Some("Out of range.");
+                        } else {
+                            p.yaw = delta.y.atan2(delta.x);
+                            let base_dmg = 28 + (p_lvl - 1) * 5 + spell_bonus;
+                            let dmg = if spell_crit { base_dmg * 3 / 2 } else { base_dmg };
+                            self.projectiles.push(SpellProjectile {
+                                pos: p_pos + Vec3::new(0.0, 0.0, 1.3),
+                                target_idx: ti,
+                                dmg,
+                                speed: 26.0,
+                                is_arcane: true,
+                                is_crit: spell_crit,
+                                ttl: 3.0,
+                            });
+                        }
+                    }
+                } else {
+                    self.last_action_error = Some("There is nothing to attack.");
+                }
+            }
+            9 => {
+                p.blessing_sec = 120.0;
             }
             _ => {
                 for (ti, c) in self.creatures.iter_mut().enumerate() {

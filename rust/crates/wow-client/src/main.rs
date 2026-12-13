@@ -1665,6 +1665,8 @@ impl GpuState {
                     ("Interface\\Icons\\Spell_Holy_HolyBolt", "5"),
                     ("Interface\\Icons\\INV_Misc_Rune_01", "6"),
                     ("Interface\\Icons\\INV_Potion_54", "7"),
+                    ("Interface\\Icons\\Spell_Frost_FrostBolt02", "8"),
+                    ("Interface\\Icons\\Ability_Warrior_BattleShout", "9"),
                 ]
                 .into_iter()
                 .enumerate()
@@ -3718,6 +3720,8 @@ impl ApplicationHandler for ClientApp {
                                                         "fireball" => Some(2),
                                                         "arcane explosion" => Some(3),
                                                         "holy light" => Some(5),
+                                                        "frostbolt" => Some(8),
+                                                        "battle shout" => Some(9),
                                                         _ => None,
                                                     };
                                                     if sp == "hearthstone" {
@@ -4193,6 +4197,8 @@ impl ApplicationHandler for ClientApp {
                                             KeyCode::Digit2 => Some(2),
                                             KeyCode::Digit3 => Some(3),
                                             KeyCode::Digit5 => Some(5),
+                                            KeyCode::Digit8 => Some(8),
+                                            KeyCode::Digit9 => Some(9),
                                             _ => None,
                                         };
                                         if let (Some(s), Some(w)) = (slot, gpu.world.as_mut()) {
