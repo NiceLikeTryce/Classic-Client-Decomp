@@ -6245,44 +6245,18 @@ u64 sub_1405B4CF0(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
-u64 sub_1405B7D70(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    xmm[0] = (u64)(*(u16*)(rdx));
-    xmm[0] = (u64)(([&](){ u32 _ua = (u32)(xmm[0]), _ub = (u32)(*(u16*)(rcx + 4)); float _fa = *(float*)&_ua, _fb = *(float*)&_ub, _fr = _fa / _fb; return *(u32*)&_fr; })());
-    *(u16*)(r8) = (u16)(xmm[0]);
-    xmm[1] = (u64)(*(u16*)(rdx + 8));
-    xmm[1] = (u64)(([&](){ u32 _ua = (u32)(xmm[1]), _ub = (u32)(*(u16*)(rcx + 4)); float _fa = *(float*)&_ua, _fb = *(float*)&_ub, _fr = _fa / _fb; return *(u32*)&_fr; })());
-    *(u16*)(r8 + 8) = (u16)(xmm[1]);
-    xmm[0] = (u64)(*(u16*)(rdx + 4));
-    xmm[0] = (u64)(([&](){ u32 _ua = (u32)(xmm[0]), _ub = (u32)(*(u16*)(rcx + 8)); float _fa = *(float*)&_ua, _fb = *(float*)&_ub, _fr = _fa / _fb; return *(u32*)&_fr; })());
-    *(u16*)(r8 + 4) = (u16)(xmm[0]);
-    xmm[1] = (u64)(*(u16*)(rdx + 0xc));
-    xmm[1] = (u64)(([&](){ u32 _ua = (u32)(xmm[1]), _ub = (u32)(*(u16*)(rcx + 8)); float _fa = *(float*)&_ua, _fb = *(float*)&_ub, _fr = _fa / _fb; return *(u32*)&_fr; })());
-    *(u16*)(r8 + 0xc) = (u16)(xmm[1]);
-    return rax;
-    return rax;
+void sub_1405B7D70(const float* s, const float* in, float* out) {
+    out[0] = in[0] / s[1];
+    out[2] = in[2] / s[1];
+    out[1] = in[1] / s[2];
+    out[3] = in[3] / s[2];
 }
 
-u64 sub_1405B7DB0(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    xmm[0] = (u64)(*(u16*)(rdx));
-    xmm[0] = (u64)(([&](){ u32 _ua = (u32)(xmm[0]), _ub = (u32)(*(u16*)(rcx + 4)); float _fa = *(float*)&_ua, _fb = *(float*)&_ub, _fr = _fa * _fb; return *(u32*)&_fr; })());
-    *(u16*)(r8) = (u16)(xmm[0]);
-    xmm[1] = (u64)(*(u16*)(rdx + 8));
-    xmm[1] = (u64)(([&](){ u32 _ua = (u32)(xmm[1]), _ub = (u32)(*(u16*)(rcx + 4)); float _fa = *(float*)&_ua, _fb = *(float*)&_ub, _fr = _fa * _fb; return *(u32*)&_fr; })());
-    *(u16*)(r8 + 8) = (u16)(xmm[1]);
-    xmm[0] = (u64)(*(u16*)(rdx + 4));
-    xmm[0] = (u64)(([&](){ u32 _ua = (u32)(xmm[0]), _ub = (u32)(*(u16*)(rcx + 8)); float _fa = *(float*)&_ua, _fb = *(float*)&_ub, _fr = _fa * _fb; return *(u32*)&_fr; })());
-    *(u16*)(r8 + 4) = (u16)(xmm[0]);
-    xmm[1] = (u64)(*(u16*)(rdx + 0xc));
-    xmm[1] = (u64)(([&](){ u32 _ua = (u32)(xmm[1]), _ub = (u32)(*(u16*)(rcx + 8)); float _fa = *(float*)&_ua, _fb = *(float*)&_ub, _fr = _fa * _fb; return *(u32*)&_fr; })());
-    *(u16*)(r8 + 0xc) = (u16)(xmm[1]);
-    return rax;
-    return rax;
+void sub_1405B7DB0(const float* s, const float* in, float* out) {
+    out[0] = in[0] * s[1];
+    out[2] = in[2] * s[1];
+    out[1] = in[1] * s[2];
+    out[3] = in[3] * s[2];
 }
 
 u64 sub_1405B9B40(u64 a1, u64 a2, u64 a3, u64 a4) {
