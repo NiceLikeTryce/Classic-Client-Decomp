@@ -67,8 +67,14 @@ extern u8* A_sub_1416441C0(u32); extern u8 B_sub_1416441C0(u8*, u32, u32); u8 su
 
 extern u32 g_sub_1416794C0[]; void sub_1416794C0(u32 c) { u32 v = c + 1; for (i32 i = 0; i < 0x33; ++i) { u32 cur = g_sub_1416794C0[i]; if (cur == v) return; if (!cur) { g_sub_1416794C0[i] = v; return; } } }
 
-void sub_14166B8D0(u8* p) { u8* q = p + 0x10; if (*q & 1) q = reinterpret_cast<u8*>(*reinterpret_cast<u64*>(q) & ~1ULL); (*reinterpret_cast<void (*const**)(u8*, u64, u8*)>(q))[1](q, 0, p + 0x38); }
 
 extern u32 g_sub_1416722E0; u8 sub_1416722E0(u8 c) { return (g_sub_1416722E0 >> c) & 1; }
+
+void sub_14166B8D0(u8* c, u64 d) {
+    u8* r8 = c;
+    c += 0x10;
+    if (*(u8*)c & 1) c = (u8*)(*(u64*)c & ~1ULL);
+    (*(void(**)(u8*, u64, u8*))(*(u8**)c + 8))(c, d, r8 + 0x38);
+}
 
 } // namespace wow
