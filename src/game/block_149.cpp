@@ -64,7 +64,6 @@ u8* sub_14255DD40(u8* p) { return *reinterpret_cast<u8**>(p + 0x18) + 0x10; }
 
 extern u16* A_sub_14256B2D0(u8*, u32); u64 sub_14256B2D0(u8* p, u64* q) { if (!p[0x120]) { *A_sub_14256B2D0(p, 2) = 0xa0d; p[0x120] = 1; } *q = *reinterpret_cast<u64*>(p + 0x118); return *reinterpret_cast<u64*>(p + 0x110); }
 
-extern u8 a_sub_142570AF0; extern u8 b_sub_142570AF0; extern u8 c_sub_142570AF0; extern u8 d_sub_142570AF0; void* sub_142570AF0(u32 k) { switch (k) { case 0: return &a_sub_142570AF0; case 1: return &b_sub_142570AF0; case 2: return &c_sub_142570AF0; default: return &d_sub_142570AF0; } }
 
 extern void A_sub_142575CD0(u8*); extern void B_sub_142575CD0(u8*); extern void C_sub_142575CD0(u8*, u8*); extern void T_sub_142575CD0(u8*); void sub_142575CD0(u8* p) { A_sub_142575CD0(p); u8* q = *reinterpret_cast<u8**>(p + 0x50); void (*const* vt)(u8*) = *reinterpret_cast<void (*const**)(u8*)>(q); vt[4](q); B_sub_142575CD0(p + 0x88); while (!p[0x13e]) C_sub_142575CD0(p + 0x90, p + 0x88); T_sub_142575CD0(p + 0x88); }
 
@@ -75,5 +74,7 @@ u8* sub_1425785D0(u8* a, u8* b, u8* c) { while (a != b) { *reinterpret_cast<u64*
 extern void T_sub_14257A9B0(u8*); void sub_14257A9B0(u8* p) { *reinterpret_cast<u64*>(p) = 0xffffffffffffffffULL; *reinterpret_cast<u64*>(p + 8) = 0; *reinterpret_cast<u64*>(p + 0x10) = 0; *reinterpret_cast<u64*>(p + 0x18) = 0; *reinterpret_cast<u64*>(p + 0x20) = 0; *reinterpret_cast<u64*>(p + 0x28) = 0; *reinterpret_cast<u64*>(p + 0x40) = 0; T_sub_14257A9B0(p + 0xb0); }
 
 extern void A_sub_14257F9D0(u8*, u64, void*, void*, void*, void*); extern void T_sub_14257F9D0(u8*, void*); void sub_14257F9D0(u8* p, void* b, void* c, u32* d, void* e) { u8* q = *reinterpret_cast<u8**>(p + 0x60); if (*reinterpret_cast<u64*>(p + 0x68) == 0xffffffffffffffffULL || !p[0x79]) { *d = 3; T_sub_14257F9D0(q, e); return; } A_sub_14257F9D0(q, *reinterpret_cast<u64*>(p + 0x68), b, c, d, e); }
+
+extern u8 a_sub_142570AF0[]; extern u8 b_sub_142570AF0[]; extern u8 c_sub_142570AF0[]; extern u8 d_sub_142570AF0[]; u8* sub_142570AF0(u32 c) { if (c == 0) return d_sub_142570AF0; if (c == 1) return c_sub_142570AF0; if (c == 2) return a_sub_142570AF0; return b_sub_142570AF0; }
 
 } // namespace wow
