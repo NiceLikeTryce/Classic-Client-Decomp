@@ -88,4 +88,6 @@ u64 sub_1408EAC30(u8* p) { u64 a = (*reinterpret_cast<u32*>(p + 0x2f8) >> 9) & 0
 
 extern u8* g_sub_1408ECFD0; extern void T_sub_1408ECFD0(u8*); void sub_1408ECFD0(u8* p) { while (true) { p = *reinterpret_cast<u8**>(p + 0x1d0); if (!p) { T_sub_1408ECFD0(g_sub_1408ECFD0); return; } if (*reinterpret_cast<u32*>(p + 0x1ec) & 0x4000) return; if (p[0x2fa] & 1) return; } }
 
+extern void T_sub_1408F9550(u8*, u8*, u8); void sub_1408F9550(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 0x1d0); if (!q) return; u8* r = p + 0x28; for (u32 i = 0; i < 9; ++i) { u8* s = *reinterpret_cast<u8**>(r + (long long)(i32)i * 8 + 0x120); if (s && !(s[0x10] & 8)) return; } T_sub_1408F9550(r, q + 0x28, 1); }
+
 } // namespace wow

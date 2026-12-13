@@ -173,4 +173,6 @@ extern void T_sub_140990820(const char*, u32); void sub_140990820(const char** p
 
 extern u32* a_sub_1409AE040; extern u32* b_sub_1409AE040; extern u32 c_sub_1409AE040; extern u32 d_sub_1409AE040; extern void T_sub_1409AE040(); void sub_1409AE040() { c_sub_1409AE040 = a_sub_1409AE040[0x5c / 4]; d_sub_1409AE040 = b_sub_1409AE040[0x5c / 4]; T_sub_1409AE040(); }
 
+extern void A_sub_140984170(u8*); extern u8 g_sub_140984170; extern void T_sub_140984170(u8*, u8*, u8**); void sub_140984170(u8* p, u8** q) { *reinterpret_cast<u32*>(p + 0x98) = 0x83; u8* r = p + 0x170; q[1] = r; *reinterpret_cast<u32*>(p + 0x70) = (u32)(r - p); A_sub_140984170(p); T_sub_140984170(p, &g_sub_140984170, q); }
+
 } // namespace wow

@@ -55,6 +55,9 @@ extern void A_sub_140C726D0(u8*, u8*); u8 sub_140C726D0(u8* p, u8* d) { if (p ==
 
 u8 sub_140C72700(u8* p, u8* d) { if (p == d) return 0; u8 al = d[4]; if (p[4] != al) p[4] = al; *reinterpret_cast<u64*>(p) = *reinterpret_cast<u64*>(d); return 1; }
 
-u8* sub_140C4DCA0(u8* p) { *reinterpret_cast<u64*>(p + 4) = 0; *reinterpret_cast<u32*>(p + 0xc) = 0; struct S { u64 a; u32 b; }; S* s = reinterpret_cast<S*>(p + 0x14); for (int i = 0; i < 2; ++i) { s[i].a = 0; s[i].b = 0; } *reinterpret_cast<u32*>(p) = 0xffffffff; *reinterpret_cast<u32*>(p + 0x10) = 0; return p; }
+
+u8 sub_140C423C0(u8* p) { for (u32 i = 0; i < 0x61; ++i) if (!p[i]) break; for (u32 j = 0; j < 0x400; ++j) if (!p[0xa8 + j]) return 1; return 0; }
+
+u8* sub_140C4DCA0(u8* p) { *reinterpret_cast<u64*>(p + 4) = 0; *reinterpret_cast<u32*>(p + 0xc) = 0; u8* q = p + 0x14; for (i32 i = 0; i < 2; ++i, q += 0xc) { *reinterpret_cast<u64*>(q) = 0; *reinterpret_cast<u32*>(q + 8) = 0; } *reinterpret_cast<u32*>(p) = 0xffffffffu; *reinterpret_cast<u32*>(p + 0x10) = 0; return p; }
 
 } // namespace wow

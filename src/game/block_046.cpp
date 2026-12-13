@@ -56,7 +56,6 @@ extern void A_sub_140B916F0(u8*, u8*); u8 sub_140B916F0(u8* p, u8* d) { *reinter
 
 extern void A_sub_140B9ADB0(void*, u8*); extern void B_sub_140B9ADB0(void*, u32*); extern void C_sub_140B9ADB0(void*, u8*); void sub_140B9ADB0(u8* p, void* d) { A_sub_140B9ADB0(d, p); u32 x = 0; B_sub_140B9ADB0(d, &x); *reinterpret_cast<u32*>(p + 0x10) = x; u8 b = 0; C_sub_140B9ADB0(d, &b); p[0x14] = b >> 7; }
 
-extern void A_sub_140B9BC70(void*, u8*); extern void T_sub_140B9BC70(void*, u8*); void sub_140B9BC70(u8* p, void* d) { u8 b = 0; A_sub_140B9BC70(d, &b); p[0] = b; T_sub_140B9BC70(d, p + 8); }
 
 extern void A_sub_140B9D5F0(void*, u16*); void sub_140B9D5F0(u16* p, void* d) { u16 x = 0; A_sub_140B9D5F0(d, &x); p[0] = x; x = 0; A_sub_140B9D5F0(d, &x); p[1] = x; }
 
@@ -74,10 +73,13 @@ u8 sub_140B8D950(u64* a, u64* b) { return a[0] == b[0] && a[1] == b[1]; }
 
 extern void A_sub_140B91730(u8*); u8 sub_140B91730(u8* p) { A_sub_140B91730(p); return 1; }
 
-extern void A_sub_140B95FA0(u8*, u8*); extern void B_sub_140B95FA0(u8*, u32*); void sub_140B95FA0(u8* p, u8* q) { A_sub_140B95FA0(q, p); A_sub_140B95FA0(q, p + 0x10); u32 v = 0; B_sub_140B95FA0(q, &v); *reinterpret_cast<u32*>(p + 0x20) = v; A_sub_140B95FA0(q, p + 0x28); }
 
 u8* sub_140B854C0(u8* p) { *reinterpret_cast<u16*>(p + 0x4a) = 0; p[0x4c] = 0; return p; }
 
 void sub_140B8F1C0(u8* p) { *reinterpret_cast<u64*>(p + 4) = 0x21; *reinterpret_cast<u32*>(p) = 0; }
+
+extern void A_sub_140B95FA0(void*, u8*); extern void B_sub_140B95FA0(void*, u32*); void sub_140B95FA0(u8* p, void* q) { A_sub_140B95FA0(q, p); A_sub_140B95FA0(q, p + 0x10); u32 x = 0; B_sub_140B95FA0(q, &x); *reinterpret_cast<u32*>(p + 0x20) = x; A_sub_140B95FA0(q, p + 0x28); }
+
+extern void A_sub_140B9BC70(void*, u8*); extern void T_sub_140B9BC70(void*, u8*); void sub_140B9BC70(u8* p, void* q) { u8 x = 0; A_sub_140B9BC70(q, &x); p[0] = x; T_sub_140B9BC70(q, p + 8); }
 
 } // namespace wow
