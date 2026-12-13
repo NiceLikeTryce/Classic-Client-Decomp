@@ -79,4 +79,10 @@ void sub_142069370(u8* c) {
 u8** F1_sub_142048570();
 u8* sub_142048570() { u8* p = *F1_sub_142048570(); return p ? (p + 8) : 0; }
 
+void F1_sub_142054D70(u8*, u64, u64, u32);
+void sub_142054D70(u8* c, u64 d, u64 r8) { F1_sub_142054D70(c, d, r8, 0); }
+
+void F1_sub_142054D80(u8*, u64, u64, u8);
+void sub_142054D80(u8* c, u64 d, u64 r8) { F1_sub_142054D80(c, d, r8, 1); }
+
 } // namespace wow

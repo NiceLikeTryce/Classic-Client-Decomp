@@ -81,4 +81,7 @@ extern u8* A_sub_141635AA0(u32); extern u16 B_sub_141635AA0(u8*); extern u8 g_su
 void F1_sub_141617A70(u8*, u8);
 void sub_141617A70(u8* c) { F1_sub_141617A70(c, 1); }
 
+void F1_sub_1416177A0(u8*, u32);
+void sub_1416177A0(u8* c) { F1_sub_1416177A0(c, 0); }
+
 } // namespace wow

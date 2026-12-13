@@ -62,4 +62,7 @@ extern u32* A_sub_14054BFA4(); extern void B_sub_14054BFA4(); u32 sub_14054BFA4(
 
 extern u8 g_sub_140551D70; extern void A_sub_140551D70(u8*); void sub_140551D70(u64, u8** p) { u8* q = *p; if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(q), -1) == 1 && *p != &g_sub_140551D70) A_sub_140551D70(*p); *p = &g_sub_140551D70; }
 
+void F1_sub_140563FA0(u8*, u32);
+void sub_140563FA0(u8* c) { F1_sub_140563FA0(c, 0); }
+
 } // namespace wow

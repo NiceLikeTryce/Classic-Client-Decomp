@@ -50,4 +50,7 @@ extern u16 A_sub_142376510(u8*); extern u32 B_sub_142376510(u8*); extern u8 C_su
 
 u8* sub_14236CA90(u8* p) { u8 v = *p; if (v == 1) *p = 2; else if (v == 2) *p = 3; else *reinterpret_cast<u16*>(p) = 0x103; return p; }
 
+void F1_sub_14235C850(u8*, u32);
+void sub_14235C850(u8* c) { F1_sub_14235C850(c, 0); }
+
 } // namespace wow

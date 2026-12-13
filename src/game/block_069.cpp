@@ -41,4 +41,10 @@ i32 sub_141151080(i32 c, i32 d, i32 r8, u8 r9, u8 s5, i32 s6, u8 s7, i32 s8, u8 
     return (((c * r8 + d) * s5 + r9) * s7 + s6) * s9 + s8;
 }
 
+void F1_sub_1411673D0(u8*, u32);
+void sub_1411673D0(u8* c) { F1_sub_1411673D0(c, 0); }
+
+void F1_sub_14117EB80(u8*);
+void sub_14117EB80(u8* c) { F1_sub_14117EB80(c - -0x80); }
+
 } // namespace wow

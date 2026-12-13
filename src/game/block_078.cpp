@@ -254,4 +254,10 @@ u32 sub_1413BDC00(u8* c, u8 d) {
     return 0;
 }
 
+void F1_sub_1413966A0(u8);
+void sub_1413966A0() { F1_sub_1413966A0(1); }
+
+void F1_sub_1413B5D30(u8*, u32);
+void sub_1413B5D30(u8* c) { F1_sub_1413B5D30(c, 0); }
+
 } // namespace wow

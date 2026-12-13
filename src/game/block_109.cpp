@@ -101,4 +101,10 @@ void sub_141B4E9E0(u8* c, u64* d) {
 void F1_sub_141B704E0(u8*);
 void sub_141B704E0(u8* c) { F1_sub_141B704E0(c + 0x78); }
 
+void F1_sub_141B6D900(u8*, u32);
+void sub_141B6D900(u8* c) { F1_sub_141B6D900(c, 0); }
+
+void F1_sub_141B6D990(u8*, u32);
+void sub_141B6D990(u8* c) { F1_sub_141B6D990(c, 0); }
+
 } // namespace wow

@@ -250,4 +250,7 @@ void sub_1411E36C0() { F1_sub_1411E36C0(0); }
 void F1_sub_1411E7060(u8*);
 void sub_1411E7060(u8* c) { F1_sub_1411E7060(c - 0x10); }
 
+void F1_sub_1411E36D0(u8*, u32);
+void sub_1411E36D0(u8* c) { F1_sub_1411E36D0(c, 0); }
+
 } // namespace wow

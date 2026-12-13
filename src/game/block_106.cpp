@@ -62,4 +62,7 @@ extern i32 g_sub_141A9CAE0; extern u8 a_sub_141A9CAE0, b_sub_141A9CAE0, c_sub_14
 
 extern void A_sub_141AB2190(u8*); void sub_141AB2190(u8* p, u32 a, u32 b) { u8** arr = reinterpret_cast<u8**>(p + 0x28); for (u32 i = 0; i < 0x18; ++i) { u8* q = arr[i]; if (q && *reinterpret_cast<u32*>(q + 0x7c) == a) { if (q != arr[0]) { q[0x84] &= 0xfb; if (b) q[0x84] |= 4; A_sub_141AB2190(p); } return; } } }
 
+void F1_sub_141AAE740(u8*, u32);
+void sub_141AAE740(u8* c) { F1_sub_141AAE740(c, 0); }
+
 } // namespace wow

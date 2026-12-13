@@ -67,4 +67,7 @@ extern u32 g_sub_141511BC0; extern void A_sub_141511BC0(); extern void B_sub_141
 
 extern u8* g_sub_141518320; void sub_141518320(u8* p) { if (g_sub_141518320 == p) g_sub_141518320 = *reinterpret_cast<u8**>(p + 0x318); if (*reinterpret_cast<u8**>(p + 0x318)) *reinterpret_cast<u8**>(*reinterpret_cast<u8**>(p + 0x318) + 0x320) = *reinterpret_cast<u8**>(p + 0x320); if (*reinterpret_cast<u8**>(p + 0x320)) *reinterpret_cast<u8**>(*reinterpret_cast<u8**>(p + 0x320) + 0x318) = *reinterpret_cast<u8**>(p + 0x318); *reinterpret_cast<u64*>(p + 0x320) = 0; *reinterpret_cast<u64*>(p + 0x318) = 0; }
 
+void F1_sub_141500C80(u8);
+void sub_141500C80() { F1_sub_141500C80(1); }
+
 } // namespace wow

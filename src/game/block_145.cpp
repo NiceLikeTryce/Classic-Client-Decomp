@@ -129,4 +129,7 @@ extern u8* A_sub_14247DC00(u8*, u32); extern void B_sub_14247DC00(u8*, u32, u8);
 
 extern u8* A_sub_14247E760(u8*, u32); extern i32 B_sub_14247E760(u8*, u32); extern void C_sub_14247E760(u8*, u8); u32 sub_14247E760(u8* p) { u8* q = A_sub_14247E760(p, 0); C_sub_14247E760(q, B_sub_14247E760(p, 2) != 0); return 0; }
 
+void F1_sub_1424439D0(u8*);
+void sub_1424439D0(u8* c) { F1_sub_1424439D0(c - 0x28); }
+
 } // namespace wow

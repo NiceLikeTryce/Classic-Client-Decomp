@@ -301,4 +301,7 @@ void sub_141DB9A70(u8* p, u8* q) { if (p == q) return; u32 t; t = *reinterpret_c
 
 extern u8 g_sub_141DA08B0; extern void A_sub_141DA08B0(u8*); extern void B_sub_141DA08B0(u8*, u8*); u8* sub_141DA08B0(u8* p, u8* q) { *reinterpret_cast<void**>(p) = &g_sub_141DA08B0; A_sub_141DA08B0(p + 8); *reinterpret_cast<u64*>(p + 0x10) = 0; *reinterpret_cast<u64*>(p + 0x18) = 0; B_sub_141DA08B0(p, q); return p; }
 
+void F1_sub_141D8D580(u8*, u32);
+void sub_141D8D580(u8* c) { F1_sub_141D8D580(c, 0); }
+
 } // namespace wow

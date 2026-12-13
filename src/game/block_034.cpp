@@ -152,4 +152,7 @@ struct S_sub_140883B70 { u32 a; u16 b; }; S_sub_140883B70* sub_140883B70(S_sub_1
 
 extern u8* g_sub_1408AC3A0; void sub_1408AC3A0(u8 a, u32 b, u32 c) { u8* p = g_sub_1408AC3A0; auto vt = *reinterpret_cast<void (*const**)(u8*, u32, u32, u32)>(p); vt[0x158 / 8](p, a, b, c * 4); }
 
+void F1_sub_1408BA610(u32);
+void sub_1408BA610() { F1_sub_1408BA610(0); }
+
 } // namespace wow

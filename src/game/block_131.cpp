@@ -66,4 +66,7 @@ void sub_1420F9390(u64 c, u64 d) {
     F1_sub_1420F9390(c, d, c, 0);
 }
 
+void F1_sub_1420F86D0(u8*, u64, u64, u32);
+void sub_1420F86D0(u8* c, u64 d, u64 r8) { F1_sub_1420F86D0(c, d, r8, 0); }
+
 } // namespace wow

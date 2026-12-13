@@ -88,4 +88,7 @@ long long sub_142154610(long long c) {
     return c / 60;
 }
 
+void F1_sub_142155B70(u8*, u64, u8);
+void sub_142155B70(u8* c, u64 d) { F1_sub_142155B70(c, d, 1); }
+
 } // namespace wow

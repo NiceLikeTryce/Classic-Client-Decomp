@@ -346,4 +346,7 @@ void sub_14147B880(u8* p, u64 a, u64 b) { u32 n = *reinterpret_cast<u32*>(p + 0x
 void F1_sub_14147CB70(u8*, u8);
 void sub_14147CB70(u8* c) { F1_sub_14147CB70(c, 1); }
 
+void F1_sub_141476B70(u8*, u32);
+void sub_141476B70(u8* c) { F1_sub_141476B70(c, 5); }
+
 } // namespace wow

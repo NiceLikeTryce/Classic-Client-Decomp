@@ -102,4 +102,7 @@ extern void A_sub_1408E41F0(u8*); void sub_1408E41F0(u8* p) { A_sub_1408E41F0(p)
 
 extern u8* g_sub_1408EE410; extern void A_sub_1408EE410(u8*, u32, u32); void sub_1408EE410(u8* p) { if (!g_sub_1408EE410[0xebb]) A_sub_1408EE410(p, 0x15, 0); }
 
+void F1_sub_1408DDB10(u8*);
+void sub_1408DDB10(u8* c) { F1_sub_1408DDB10(c - 0x28); }
+
 } // namespace wow

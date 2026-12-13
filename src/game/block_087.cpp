@@ -71,4 +71,7 @@ extern u8* A_sub_1415DC450(); extern u32 g_sub_1415DC450[]; u32 sub_1415DC450(i3
 void F1_sub_1415F6AE0(u8*, u8);
 void sub_1415F6AE0(u8* c) { F1_sub_1415F6AE0(c, 1); }
 
+void F1_sub_1415F3090(u8);
+void sub_1415F3090() { F1_sub_1415F3090(1); }
+
 } // namespace wow
