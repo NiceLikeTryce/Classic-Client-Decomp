@@ -56,6 +56,6 @@ extern u8 a_sub_141589140; extern void f_sub_141589140(); extern void A_sub_1415
 
 extern void T_sub_14158E780(const char*, u64, void*); void sub_14158E780(const char* s, void* d) { u64 n = 0; while (s[n]) ++n; T_sub_14158E780(s, n, d); }
 
-u8 sub_1415967E0(i32* p) { i32 a = p[0] < 0 ? -p[0] : p[0]; i32 b = p[1] < 0 ? -p[1] : p[1]; return a >= b; }
+u8 sub_1415967E0(i32* p) { i32 a = p[0], b = p[1]; return (a < 0 ? -a : a) >= (b < 0 ? -b : b); }
 
 } // namespace wow
