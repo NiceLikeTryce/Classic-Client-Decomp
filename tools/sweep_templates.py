@@ -134,6 +134,50 @@ def gen_110(name: str) -> tuple[str, str]:
     return decls, code
 
 
+SIG_99 = [
+    "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20", "xor ebx, ebx", "mov rdi, rcx",
+    "cmp qword ptr [rcx + 8], rbx", "jbe T", "nop word ptr [rax + rax]", "mov rcx, qword ptr [rdi]",
+    "lea rdx, [rip]", "xor r9d, r9d", "mov rcx, qword ptr [rcx + rbx*8]", "lea r8d, [r9 - 6]",
+    "call T", "inc rbx", "cmp rbx, qword ptr [rdi + 8]", "jb T", "mov rcx, qword ptr [rdi]",
+    "lea rdx, [rip]", "xor r9d, r9d", "lea r8d, [r9 - 6]", "mov rbx, qword ptr [rsp + 0x30]",
+    "add rsp, 0x20", "pop rdi", "jmp T",
+]
+
+
+def gen_99(name: str) -> tuple[str, str]:
+    d = f"extern u8 gt1_{name}, gt2_{name}; extern void wf_{name}(void*, u8*, i32, u64);"
+    c = f"void {name}(V99* v) {{ for (u64 i = 0; i < v->count; ++i) {{ wf_{name}(v->arr[i], &gt1_{name}, -6, 0); }} wf_{name}(v->arr, &gt2_{name}, -6, 0); }}"
+    return d, c
+
+
+SIG_78B = [
+    "mov qword ptr [rsp + 8], rbx", "mov qword ptr [rsp + 0x10], rsi", "push rdi", "sub rsp, 0x20",
+    "lea rax, [rip]", "mov dword ptr [rcx + 0x18], 0", "mov qword ptr [rcx], rax", "mov rsi, rcx",
+    "add rcx, 0x20", "mov rdi, rdx", "call T", "mov rdx, rdi", "lea rcx, [rsi + 0x20]", "call T",
+    "mov rbx, qword ptr [rsp + 0x30]", "mov rax, rsi", "mov rsi, qword ptr [rsp + 0x38]",
+    "add rsp, 0x20", "pop rdi", "ret",
+]
+SIG_93 = [
+    "push rbx", "sub rsp, 0x20", "mov rbx, qword ptr [rip]", "test rbx, rbx", "je T",
+    "mov qword ptr [rsp + 0x30], rdi", "nop word ptr [rax + rax]", "mov rdx, qword ptr [rbx + 8]",
+    "lea rcx, [rip]", "call T", "mov rdi, qword ptr [rbx + 0x10]", "lea rdx, [rip]",
+    "xor r9d, r9d", "mov rcx, rbx", "lea r8d, [r9 - 6]", "call T", "mov rbx, rdi",
+    "test rdi, rdi", "jne T", "mov rdi, qword ptr [rsp + 0x30]", "add rsp, 0x20", "pop rbx", "ret",
+]
+
+
+def gen_78b(name: str) -> tuple[str, str]:
+    d = f"extern u8 gv_{name}; extern void if20_{name}(u64*); extern void ia_{name}(u64*, void*);"
+    c = f"O44* {name}(O44* self, void* arg) {{ self->f18 = 0; self->vtbl = &gv_{name}; if20_{name}(&self->f20); ia_{name}(&self->f20, arg); return self; }}"
+    return d, c
+
+
+def gen_93(name: str) -> tuple[str, str]:
+    d = f"extern N93* gh_{name}; extern u8 gc_{name}, gt_{name}; extern void ur_{name}(u8*, void*); extern void wf_{name}(N93*, u8*, i32, u64);"
+    c = f"void {name}() {{ N93* n = gh_{name}; while (n) {{ ur_{name}(&gc_{name}, n->val); N93* nxt = n->next; wf_{name}(n, &gt_{name}, -6, 0); n = nxt; }} }}"
+    return d, c
+
+
 SIG_46 = [
     "push rbx", "sub rsp, 0x20", "mov edx, 1", "mov rbx, rcx", "call T",
     "call T", "movaps xmm1, xmm0", "mov rcx, rbx", "call T", "mov eax, 1",
@@ -424,6 +468,24 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_110:
                 d, c = gen_110(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 99:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_99:
+                d, c = gen_99(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 78:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_78B:
+                d, c = gen_78b(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 93:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_93:
+                d, c = gen_93(row["name"])
+                cands.append((row, b, d, c))
         if sz == 46:
             b = pe.get_data(rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -502,6 +564,8 @@ def main() -> int:
         "struct O110 { void* vtbl; u64 f8; u64 f10; S110* s; };\n"
         "struct O41 { void* vtbl; u64 f8; };\n"
         "struct O44 { void* vtbl; u64 f8; u64 f10; u32 f18; u32 pad; u64 f20; };\n"
+        "struct N93 { u64 f0; void* val; N93* next; };\n"
+        "struct V99 { void** arr; u64 count; };\n"
         "struct N86 { N86* next; i32 key; };\n"
         "struct CI175 { u8* vtbl; u8* cur; u8* end; u8 p[0x0c]; u8 legit; u8 p2[0x13]; i32 depth; i32 max_depth; };\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
@@ -540,7 +604,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_11.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_13.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -551,7 +615,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_11.cpp"
+            row["unit"] = "src/game/sweep_templates_13.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -560,7 +624,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_11.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_13.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
