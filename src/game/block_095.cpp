@@ -1,6 +1,7 @@
 #include "wow/types.h"
 
 namespace wow {
+struct S16 { u64 a, b; };
 
 extern u8 g_map95;
 extern void* g_ptr95;
@@ -9217,16 +9218,7 @@ u64 sub_1417D74D0(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
-u64 sub_1417D7780(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    xmm[0] = (u64)(*(u16*)(&g_rip_1431C0630));
-    rax = (u64)(rcx);
-    *(u16*)(rcx) = (u16)(xmm[0]);
-    return rax;
-    return rax;
-}
+u64 sub_1417D7780(u64 a1, u64 a2, u64 a3, u64 a4) { *(S16*)a1 = *(const S16*)&g_rip_1431C0630; return a1; }
 
 u64 sub_1417D9635(u64 a1, u64 a2, u64 a3, u64 a4) {
     u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
