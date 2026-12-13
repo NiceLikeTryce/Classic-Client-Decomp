@@ -169,6 +169,8 @@ struct S_sub_1409B6D60 { u64 a, b; }; extern S_sub_1409B6D60 arr_sub_1409B6D60[2
 
 extern void A_sub_14098B250(u8*, void*); u8 sub_14098B250(u8* p, u64* q) { u8* b = p + 0x80; while (*reinterpret_cast<u8**>(b)) { u8* c = *reinterpret_cast<u8**>(b); *reinterpret_cast<u64*>(b) = *q; A_sub_14098B250(c, q); b = *reinterpret_cast<u8**>(b) + 0x88; } return 1; }
 
-extern void T_sub_140990820(const char*, u32); void sub_140990820(u64* p) { const char* s = reinterpret_cast<const char*>(p[0]); if (p[1] && s[0] == 0x40) T_sub_140990820(s + 1, 0); else T_sub_140990820(s, 0); }
+extern void T_sub_140990820(const char*, u32); void sub_140990820(const char** p) { const char* s = p[0]; if (p[1] && *s == 0x40) T_sub_140990820(s + 1, 0); else T_sub_140990820(s, 0); }
+
+extern u32* a_sub_1409AE040; extern u32* b_sub_1409AE040; extern u32 c_sub_1409AE040; extern u32 d_sub_1409AE040; extern void T_sub_1409AE040(); void sub_1409AE040() { c_sub_1409AE040 = a_sub_1409AE040[0x5c / 4]; d_sub_1409AE040 = b_sub_1409AE040[0x5c / 4]; T_sub_1409AE040(); }
 
 } // namespace wow
