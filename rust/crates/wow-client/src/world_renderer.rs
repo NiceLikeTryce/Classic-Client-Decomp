@@ -2745,6 +2745,16 @@ impl WorldRenderer {
         }
         let n = self.creatures.len();
         let start = self.selected_target.map(|i| (i + 1) % n).unwrap_or(0);
+        let p_pos = self.player.as_ref().map(|p| p.pos);
+        for off in 0..n {
+            let idx = (start + off) % n;
+            let c = &self.creatures[idx];
+            let in_range = p_pos.is_none_or(|pp| (c.pos - pp).length() <= 50.0);
+            if c.alive && !c.is_friendly && in_range {
+                self.selected_target = Some(idx);
+                return true;
+            }
+        }
         for off in 0..n {
             let idx = (start + off) % n;
             if self.creatures[idx].alive {
