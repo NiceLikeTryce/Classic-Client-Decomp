@@ -9,8 +9,8 @@ use std::collections::{HashMap, HashSet};
 use wgpu::util::DeviceExt;
 use wow_casc::CascArchive;
 use wow_formats::adt::{
-    parse_adt, placement_world_matrix, world_pos_to_tile, AssetRef, TerrainChunk, CHUNK_SIZE,
-    UNIT_SIZE,
+    parse_adt, placement_world_matrix, world_pos_to_tile, AssetRef, TerrainChunk, WaterQuad,
+    CHUNK_SIZE, UNIT_SIZE,
 };
 use wow_formats::blp::decode_blp2;
 use wow_formats::m2::{parse_m2, parse_skin, M2Model};
@@ -110,9 +110,14 @@ pub struct PlayerCharacter {
     pub yaw: f32,
     pub vel_z: f32,
     pub grounded: bool,
+    pub walk_mode: bool,
     pub stand_seq: usize,
+    pub walk_seq: usize,
     pub run_seq: usize,
+    pub back_seq: usize,
     pub jump_seq: usize,
+    pub swim_idle_seq: usize,
+    pub swim_seq: usize,
     pub attack_seq: usize,
     pub cast_dir_seq: usize,
     pub cast_omni_seq: usize,
@@ -143,12 +148,28 @@ impl PlayerCharacter {
         let skin = parse_skin(&skin_raw).ok()?;
 
         let stand_seq = model.sequences.iter().position(|s| s.id == 0).unwrap_or(0);
+        let walk_seq = model.sequences.iter().position(|s| s.id == 4).unwrap_or(stand_seq);
         let run_seq = model.sequences.iter().position(|s| s.id == 5).unwrap_or(stand_seq);
+        let back_seq = model
+            .sequences
+            .iter()
+            .position(|s| s.id == 13)
+            .unwrap_or(walk_seq);
         let jump_seq = model
             .sequences
             .iter()
-            .position(|s| s.id == 37 || s.id == 38)
+            .position(|s| s.id == 38 || s.id == 37)
             .unwrap_or(stand_seq);
+        let swim_idle_seq = model
+            .sequences
+            .iter()
+            .position(|s| s.id == 41)
+            .unwrap_or(stand_seq);
+        let swim_seq = model
+            .sequences
+            .iter()
+            .position(|s| s.id == 42)
+            .unwrap_or(swim_idle_seq);
         let attack_seq = model
             .sequences
             .iter()
@@ -167,8 +188,12 @@ impl PlayerCharacter {
 
         for seq_i in [
             stand_seq,
+            walk_seq,
             run_seq,
+            back_seq,
             jump_seq,
+            swim_idle_seq,
+            swim_seq,
             attack_seq,
             cast_dir_seq,
             cast_omni_seq,
@@ -251,9 +276,14 @@ impl PlayerCharacter {
             yaw: 0.8,
             vel_z: 0.0,
             grounded: true,
+            walk_mode: false,
             stand_seq,
+            walk_seq,
             run_seq,
+            back_seq,
             jump_seq,
+            swim_idle_seq,
+            swim_seq,
             attack_seq,
             cast_dir_seq,
             cast_omni_seq,
@@ -575,6 +605,7 @@ type CachedM2 = (M2Model, Vec<u32>, Vec<(u32, u32, u32)>);
 struct LoadedTile {
     meshes: Vec<DrawMesh>,
     water_mesh: Option<DrawMesh>,
+    water_quads: Vec<WaterQuad>,
     chunks: Vec<TerrainChunk>,
     wmo_ids: Vec<u32>,
     doodad_ids: Vec<u32>,
@@ -1246,6 +1277,7 @@ impl WorldRenderer {
             LoadedTile {
                 meshes,
                 water_mesh,
+                water_quads: tile.water_quads,
                 chunks: tile.chunks,
                 wmo_ids,
                 doodad_ids,
@@ -1306,6 +1338,21 @@ impl WorldRenderer {
         for t in self.tiles.values() {
             if let Some(h) = sample_height_chunks(&t.chunks, x, y) {
                 return Some(h);
+            }
+        }
+        None
+    }
+
+    pub fn sample_water_height(&self, x: f32, y: f32) -> Option<f32> {
+        let coord = world_pos_to_tile(x, y);
+        let t = self.tiles.get(&coord)?;
+        for wq in &t.water_quads {
+            let max_x = wq.corners[0][0];
+            let min_x = wq.corners[2][0];
+            let max_y = wq.corners[0][1];
+            let min_y = wq.corners[2][1];
+            if x >= min_x && x <= max_x && y >= min_y && y <= max_y {
+                return Some(wq.corners[0][2]);
             }
         }
         None
@@ -1466,8 +1513,35 @@ impl WorldRenderer {
         if !self.camera.free_fly {
             let cur_pos = self.player.as_ref().map(|p| p.pos);
             let ground_z = cur_pos.and_then(|pos| self.sample_height(pos.x, pos.y));
+            let water_z = cur_pos.and_then(|pos| self.sample_water_height(pos.x, pos.y));
             if let Some(p) = self.player.as_mut() {
-                let speed = if sprint { 14.0 } else { 7.0 };
+                // Exact WoW Classic 1.14.2 CMovement_C constants
+                const WOW_RUN_SPEED: f32 = 7.0;
+                const WOW_WALK_SPEED: f32 = 2.5;
+                const WOW_BACK_SPEED: f32 = 4.5;
+                const WOW_SWIM_SPEED: f32 = 4.722_2;
+                const WOW_GRAVITY: f32 = 19.291_105;
+                const WOW_JUMP_VEL: f32 = 7.955_547;
+
+                let in_deep_water = match (water_z, ground_z) {
+                    (Some(wz), Some(gz)) => (wz - gz) > 1.25 && p.pos.z <= wz - 1.0,
+                    (Some(wz), None) => p.pos.z <= wz - 1.0,
+                    _ => false,
+                };
+
+                let backpedaling = move_fwd < -0.1 && move_right.abs() < 0.1;
+                let speed = if in_deep_water {
+                    if sprint { WOW_SWIM_SPEED * 1.6 } else { WOW_SWIM_SPEED }
+                } else if backpedaling {
+                    WOW_BACK_SPEED
+                } else if p.walk_mode {
+                    WOW_WALK_SPEED
+                } else if sprint {
+                    WOW_RUN_SPEED * 1.6
+                } else {
+                    WOW_RUN_SPEED
+                };
+
                 let fwd = Vec3::new(self.camera.yaw.cos(), self.camera.yaw.sin(), 0.0);
                 let right = Vec3::new(self.camera.yaw.sin(), -self.camera.yaw.cos(), 0.0);
                 let move_vec = fwd * move_fwd + right * move_right;
@@ -1475,15 +1549,30 @@ impl WorldRenderer {
                 if moving {
                     let dir = move_vec.normalize();
                     p.pos += dir * speed * dt;
-                    p.yaw = dir.y.atan2(dir.x);
+                    if backpedaling {
+                        p.yaw = self.camera.yaw;
+                    } else {
+                        p.yaw = dir.y.atan2(dir.x);
+                    }
                 }
 
-                if jump_pressed && p.grounded {
-                    p.vel_z = 8.2;
+                if in_deep_water {
+                    let surface_z = water_z.unwrap_or(p.pos.z) - 1.15;
+                    if jump_pressed {
+                        p.pos.z = (p.pos.z + WOW_SWIM_SPEED * dt).min(surface_z + 0.1);
+                    } else {
+                        p.pos.z += (surface_z - p.pos.z) * (6.0 * dt).min(1.0);
+                    }
+                    p.vel_z = 0.0;
                     p.grounded = false;
+                } else {
+                    if jump_pressed && p.grounded {
+                        p.vel_z = WOW_JUMP_VEL;
+                        p.grounded = false;
+                    }
+                    p.vel_z -= WOW_GRAVITY * dt;
+                    p.pos.z += p.vel_z * dt;
                 }
-                p.vel_z -= 21.0 * dt;
-                p.pos.z += p.vel_z * dt;
 
                 if let Some(gz) = ground_z {
                     if p.pos.z <= gz {
@@ -1503,10 +1592,14 @@ impl WorldRenderer {
                     }
                 }
                 if p.action_override.is_none() {
-                    p.active_seq = if !p.grounded {
+                    p.active_seq = if in_deep_water {
+                        if moving { p.swim_seq } else { p.swim_idle_seq }
+                    } else if !p.grounded {
                         p.jump_seq
+                    } else if backpedaling {
+                        p.back_seq
                     } else if moving {
-                        p.run_seq
+                        if p.walk_mode { p.walk_seq } else { p.run_seq }
                     } else {
                         p.stand_seq
                     };
@@ -1635,12 +1728,33 @@ fn sample_height_chunks(chunks: &[TerrainChunk], x: f32, y: f32) -> Option<f32> 
             let br = ch.heights[(r + 1) * 17 + c + 1];
             let mid = ch.heights[r * 17 + 9 + c];
 
-            // Bilinear / center-blended interpolation matching Blizzard's 4-tri quad
-            let top = tl + (tr - tl) * u;
-            let bot = bl + (br - bl) * u;
-            let bilin = top + (bot - top) * v;
-            let center_w = (1.0 - ((u - 0.5).abs() + (v - 0.5).abs())).max(0.0);
-            let h = bilin * (1.0 - center_w * 0.5) + mid * (center_w * 0.5);
+            // Exact 4-triangle barycentric plane height matching Blizzard's rendered MCNK quads:
+            // Top (tl, tr, mid), Right (tr, br, mid), Bottom (br, bl, mid), Left (bl, tl, mid)
+            let h = if v <= u && (u + v) <= 1.0 {
+                // Top triangle: (0,0)=tl, (1,0)=tr, (0.5,0.5)=mid
+                let w_mid = 2.0 * v;
+                let w_tr = u - v;
+                let w_tl = 1.0 - w_mid - w_tr;
+                w_tl * tl + w_tr * tr + w_mid * mid
+            } else if v < u && (u + v) > 1.0 {
+                // Right triangle: (1,0)=tr, (1,1)=br, (0.5,0.5)=mid
+                let w_mid = 2.0 * (1.0 - u);
+                let w_br = u + v - 1.0;
+                let w_tr = 1.0 - w_mid - w_br;
+                w_tr * tr + w_br * br + w_mid * mid
+            } else if v >= u && (u + v) >= 1.0 {
+                // Bottom triangle: (1,1)=br, (0,1)=bl, (0.5,0.5)=mid
+                let w_mid = 2.0 * (1.0 - v);
+                let w_bl = v - u;
+                let w_br = 1.0 - w_mid - w_bl;
+                w_br * br + w_bl * bl + w_mid * mid
+            } else {
+                // Left triangle: (0,1)=bl, (0,0)=tl, (0.5,0.5)=mid
+                let w_mid = 2.0 * u;
+                let w_tl = 1.0 - u - v;
+                let w_bl = 1.0 - w_mid - w_tl;
+                w_bl * bl + w_tl * tl + w_mid * mid
+            };
             return Some(ch.base_pos.z + h);
         }
     }

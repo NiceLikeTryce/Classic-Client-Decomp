@@ -108,7 +108,9 @@ pub struct M2Sequence {
     pub id: u16,
     pub variation_index: u16,
     pub duration: u32,
+    pub movespeed: f32,
     pub flags: u32,
+    pub alias_next: u16,
 }
 
 #[derive(Debug, Clone)]
@@ -349,7 +351,7 @@ pub fn parse_m2(data: &[u8]) -> Result<M2Model, M2Error> {
         }
     }
 
-    // M2Sequence: 64 bytes each at header 0x1C
+    // M2Sequence: 64 bytes each at header 0x1C (WoW 3.x+ / Classic 1.14.2 layout)
     let (seq_n, seq_off) = read_array_hdr(md20, 0x1C)?;
     let mut sequences = Vec::with_capacity(seq_n);
     for i in 0..seq_n {
@@ -360,8 +362,10 @@ pub fn parse_m2(data: &[u8]) -> Result<M2Model, M2Error> {
         sequences.push(M2Sequence {
             id: read_u16(md20, base)?,
             variation_index: read_u16(md20, base + 2)?,
-            duration: read_u32(md20, base + 8)?,
-            flags: read_u32(md20, base + 28)?,
+            duration: read_u32(md20, base + 4)?,
+            movespeed: read_f32(md20, base + 8)?,
+            flags: read_u32(md20, base + 12)?,
+            alias_next: read_u16(md20, base + 62)?,
         });
     }
 
@@ -578,9 +582,29 @@ pub fn parse_skin(data: &[u8]) -> Result<M2Skin, M2Error> {
 }
 
 impl M2Model {
+    /// Resolve `M2Sequence.alias_next` chain when `(flags & 0x40) != 0` so aliased animations never T-pose.
+    pub fn resolve_sequence_idx(&self, mut seq_idx: usize) -> usize {
+        for _ in 0..8 {
+            let Some(seq) = self.sequences.get(seq_idx) else {
+                break;
+            };
+            if (seq.flags & 0x40) != 0 && (seq.alias_next as usize) < self.sequences.len() {
+                let next = seq.alias_next as usize;
+                if next == seq_idx {
+                    break;
+                }
+                seq_idx = next;
+            } else {
+                break;
+            }
+        }
+        seq_idx
+    }
+
     /// Find the external `.anim` FileDataID for a sequence index if `(seq.flags & 0x20) == 0`.
     pub fn external_anim_fdid(&self, seq_idx: usize) -> Option<u32> {
-        let seq = self.sequences.get(seq_idx)?;
+        let resolved = self.resolve_sequence_idx(seq_idx);
+        let seq = self.sequences.get(resolved)?;
         if (seq.flags & 0x20) != 0 {
             return None;
         }
@@ -592,6 +616,7 @@ impl M2Model {
 
     /// Hydrate bone animation tracks for `seq_idx` from a loaded `.anim` file (`AFM2` chunk or raw).
     pub fn apply_external_anim(&mut self, seq_idx: usize, anim_raw: &[u8]) {
+        let seq_idx = self.resolve_sequence_idx(seq_idx);
         // Strip AFM2 chunk wrapper if present (WoW 8.x+ / Classic 1.14.2)
         let payload = if anim_raw.len() >= 8 && &anim_raw[0..4] == b"AFM2" {
             let len = u32::from_le_bytes(anim_raw[4..8].try_into().unwrap()) as usize;
@@ -617,12 +642,13 @@ impl M2Model {
     /// Compute exact world-space bone matrices for `seq_idx` at `time_ms` using
     /// Blizzard's pivot -> scale -> rotate -> translate -> unpivot -> parent chain.
     pub fn compute_bone_matrices(&self, seq_idx: usize, time_ms: u32) -> Vec<Mat4> {
+        let resolved = self.resolve_sequence_idx(seq_idx);
         let n = self.bones.len();
         let mut world = vec![Mat4::IDENTITY; n];
         let mut computed = vec![false; n];
 
         for i in 0..n {
-            self.eval_bone(i, seq_idx, time_ms, &mut world, &mut computed);
+            self.eval_bone(i, resolved, time_ms, &mut world, &mut computed);
         }
         world
     }

@@ -966,6 +966,12 @@ impl ApplicationHandler for ClientApp {
                                                 hud_dirty = true;
                                             }
                                         }
+                                    } else if code == KeyCode::Slash || code == KeyCode::NumpadDivide {
+                                        if let Some(w) = gpu.world.as_mut() {
+                                            if let Some(p) = w.player.as_mut() {
+                                                p.walk_mode = !p.walk_mode;
+                                            }
+                                        }
                                     } else if code == KeyCode::Escape {
                                         if let Some(w) = gpu.world.as_mut() {
                                             if w.clear_target() {

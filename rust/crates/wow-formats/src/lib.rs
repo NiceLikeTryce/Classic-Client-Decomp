@@ -241,10 +241,15 @@ mod tests {
             .filter(|(a, b)| !a.abs_diff_eq(**b, 1e-4))
             .count();
         println!(
-            "HumanMale: {} bones, {} afids, Run(seq={run_idx}) moving_bones={moving_bones}, jump={jump_idx:?}",
+            "HumanMale: {} bones, {} afids, Stand(dur={}ms), Run(seq={run_idx}, dur={}ms, spd={:.2}, moving_bones={moving_bones}), jump={jump_idx:?}",
             hm.bones.len(),
-            hm.anim_files.len()
+            hm.anim_files.len(),
+            hm.sequences[stand_idx].duration,
+            hm.sequences[run_idx].duration,
+            hm.sequences[run_idx].movespeed
         );
+        assert!(hm.sequences[run_idx].duration > 200 && hm.sequences[run_idx].duration < 5000);
+        assert!(hm.sequences[run_idx].movespeed > 4.0 && hm.sequences[run_idx].movespeed < 12.0);
         assert!(hm.vertices.len() > 1000);
         assert!(hm.bones.len() > 50);
         assert!(moving_bones > 10, "expected real animated bones in Run sequence!");
