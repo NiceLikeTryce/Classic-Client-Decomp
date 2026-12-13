@@ -301,6 +301,8 @@ pub struct PlayerCharacter {
     pub mana: i32,
     pub max_mana: i32,
     pub gold_copper: u32,
+    pub talent_points: u8,
+    pub talent_ranks: [u8; 3],
     pub cooldown_sec: f32,
     pub regen_accum: f32,
     pub stand_seq: usize,
@@ -478,6 +480,8 @@ impl PlayerCharacter {
             mana: 100,
             max_mana: 100,
             gold_copper: 0,
+            talent_points: 1,
+            talent_ranks: [0, 0, 0],
             cooldown_sec: 0.0,
             regen_accum: 0.0,
             stand_seq,
@@ -2041,6 +2045,28 @@ impl WorldRenderer {
         Some(format!("{} (Vendor Trash).", item.name))
     }
 
+    pub fn spend_talent(&mut self, idx: usize) -> Option<String> {
+        let p = self.player.as_mut()?;
+        if idx >= 3 || p.talent_points == 0 || p.talent_ranks[idx] >= 5 {
+            return None;
+        }
+        p.talent_points -= 1;
+        p.talent_ranks[idx] += 1;
+        let rank = p.talent_ranks[idx];
+        let name = match idx {
+            0 => "Improved Heroic Strike",
+            1 => "Improved Fireball",
+            _ => {
+                p.max_hp += 20;
+                p.hp += 20;
+                p.max_mana += 15;
+                p.mana += 15;
+                "Toughness"
+            }
+        };
+        Some(format!("Learned {name} (Rank {rank}/5)!"))
+    }
+
     pub fn target_info(&self) -> Option<TargetInfo> {
         let idx = self.selected_target?;
         let c = self.creatures.get(idx)?;
@@ -2147,6 +2173,8 @@ impl WorldRenderer {
         p.trigger_action(slot);
         let p_pos = p.pos;
         let p_lvl = p.level as i32;
+        let melee_bonus = p.talent_ranks[0] as i32 * 5;
+        let spell_bonus = p.talent_ranks[1] as i32 * 6;
         let mut total_xp = 0u32;
         let mut killed_names: Vec<String> = Vec::new();
         match slot {
@@ -2156,7 +2184,7 @@ impl WorldRenderer {
                         let delta = c.pos - p_pos;
                         if c.alive && delta.length() <= 8.0 {
                             p.yaw = delta.y.atan2(delta.x);
-                            let dmg = 22 + (p_lvl - 1) * 6;
+                            let dmg = 22 + (p_lvl - 1) * 6 + melee_bonus;
                             c.take_damage(dmg);
                             let (xp, coins) = if !c.alive {
                                 killed_names.push(c.name.clone());
@@ -2185,7 +2213,7 @@ impl WorldRenderer {
                         let delta = c.pos - p_pos;
                         if c.alive && delta.length() <= 35.0 {
                             p.yaw = delta.y.atan2(delta.x);
-                            let dmg = 32 + (p_lvl - 1) * 6;
+                            let dmg = 32 + (p_lvl - 1) * 6 + spell_bonus;
                             self.projectiles.push(SpellProjectile {
                                 pos: p_pos + Vec3::new(0.0, 0.0, 1.3),
                                 target_idx: ti,
@@ -2261,6 +2289,7 @@ impl WorldRenderer {
                     pl.hp = pl.max_hp;
                     pl.max_mana += 20;
                     pl.mana = pl.max_mana;
+                    pl.talent_points = pl.talent_points.saturating_add(1);
                     dinged = Some(pl.level);
                 }
                 if let Some(last) = hits.last_mut() {
@@ -2529,6 +2558,7 @@ impl WorldRenderer {
                     p.hp = p.max_hp;
                     p.max_mana += 20;
                     p.mana = p.max_mana;
+                    p.talent_points = p.talent_points.saturating_add(1);
                     dinged = Some(p.level);
                 }
                 if let Some(last) = events.spell_hits.last_mut() {

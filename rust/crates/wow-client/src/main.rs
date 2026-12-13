@@ -113,6 +113,7 @@ struct GpuState {
     show_spellbook: bool,
     show_quest_log: bool,
     show_backpack: bool,
+    show_talents: bool,
     chat_lines: Vec<(String, [f32; 4])>,
     worldmap_quads: Vec<GpuQuad>,
     worldmap_rect: Rect,
@@ -313,9 +314,10 @@ impl GpuState {
             show_spellbook: false,
             show_quest_log: false,
             show_backpack: false,
+            show_talents: false,
             chat_lines: vec![
                 ("Welcome to World of Warcraft Classic!".into(), [1.0, 0.85, 0.15, 1.0]),
-                ("WASD move, M map, C stats, P spells, L quests, B bag.".into(), [0.75, 0.88, 1.0, 1.0]),
+                ("WASD move, M map, C stats, P spells, L quests, B bag, N talents.".into(), [0.75, 0.88, 1.0, 1.0]),
             ],
             worldmap_quads: Vec::new(),
             worldmap_rect: Rect::default(),
@@ -887,6 +889,100 @@ impl GpuState {
                                 });
                             }
                         }
+                    }
+                }
+                if self.show_talents {
+                    let tx = (ui_w_cur - 310.0) * 0.5;
+                    let ty = 580.0;
+                    lay.quads.push(DrawQuad {
+                        frame_name: "TalentBg".into(),
+                        rect: Rect {
+                            left: tx,
+                            bottom: ty - 245.0,
+                            right: tx + 310.0,
+                            top: ty,
+                        },
+                        texture_path: None,
+                        tex_coords: TexCoords::full(),
+                        color: [0.08, 0.06, 0.04, 0.92],
+                    });
+                    let (t_pts, t_ranks) = self
+                        .world
+                        .as_ref()
+                        .and_then(|wr| wr.player.as_ref())
+                        .map(|p| (p.talent_points, p.talent_ranks))
+                        .unwrap_or((0, [0, 0, 0]));
+                    lay.texts.push(DrawText {
+                        frame_name: "TalentTitle".into(),
+                        rect: Rect {
+                            left: tx + 16.0,
+                            bottom: ty - 32.0,
+                            right: tx + 294.0,
+                            top: ty - 10.0,
+                        },
+                        text: format!("Talents ({t_pts} Points Available)"),
+                        color: [1.0, 0.85, 0.15, 1.0],
+                        font_size: 14.0,
+                    });
+                    for (ti, (icon_p, title, desc)) in [
+                        ("Interface\\Icons\\INV_Sword_04", "Improved Heroic Strike", "+5 Melee Damage / rank"),
+                        ("Interface\\Icons\\Spell_Fire_FireBolt02", "Improved Fireball", "+6 Spell Damage / rank"),
+                        ("Interface\\Icons\\Spell_Nature_WispSplode", "Toughness", "+20 HP & +15 Mana / rank"),
+                    ]
+                    .into_iter()
+                    .enumerate()
+                    {
+                        let row_y = ty - 88.0 - (ti as f32) * 54.0;
+                        let bname = format!("talent:{ti}");
+                        lay.buttons.push(ButtonHitbox {
+                            frame_name: bname.clone(),
+                            rect: Rect {
+                                left: tx + 16.0,
+                                bottom: row_y,
+                                right: tx + 294.0,
+                                top: row_y + 38.0,
+                            },
+                        });
+                        lay.quads.push(DrawQuad {
+                            frame_name: bname,
+                            rect: Rect {
+                                left: tx + 18.0,
+                                bottom: row_y,
+                                right: tx + 54.0,
+                                top: row_y + 36.0,
+                            },
+                            texture_path: Some(icon_p.into()),
+                            tex_coords: TexCoords::full(),
+                            color: [1.0, 1.0, 1.0, 1.0],
+                        });
+                        lay.texts.push(DrawText {
+                            frame_name: format!("TalentName{ti}"),
+                            rect: Rect {
+                                left: tx + 64.0,
+                                bottom: row_y + 18.0,
+                                right: tx + 294.0,
+                                top: row_y + 36.0,
+                            },
+                            text: format!("{title} ({}/5)", t_ranks[ti]),
+                            color: if t_ranks[ti] > 0 {
+                                [0.30, 0.95, 0.40, 1.0]
+                            } else {
+                                [1.0, 0.90, 0.35, 1.0]
+                            },
+                            font_size: 13.0,
+                        });
+                        lay.texts.push(DrawText {
+                            frame_name: format!("TalentDesc{ti}"),
+                            rect: Rect {
+                                left: tx + 64.0,
+                                bottom: row_y,
+                                right: tx + 294.0,
+                                top: row_y + 18.0,
+                            },
+                            text: desc.into(),
+                            color: [0.78, 0.85, 0.98, 1.0],
+                            font_size: 11.0,
+                        });
                     }
                 }
                 // Classic ChatFrame1 combat/zone log above the left gryphon
@@ -2156,6 +2252,12 @@ impl ApplicationHandler for ClientApp {
                                             a.play_button_click(&self.casc);
                                         }
                                         hud_dirty = true;
+                                    } else if code == KeyCode::KeyN {
+                                        gpu.show_talents = !gpu.show_talents;
+                                        if let Some(a) = gpu.audio.as_ref() {
+                                            a.play_button_click(&self.casc);
+                                        }
+                                        hud_dirty = true;
                                     } else if code == KeyCode::Tab {
                                         if let Some(w) = gpu.world.as_mut() {
                                             if w.cycle_target() {
@@ -2181,11 +2283,13 @@ impl ApplicationHandler for ClientApp {
                                             || gpu.show_spellbook
                                             || gpu.show_quest_log
                                             || gpu.show_backpack
+                                            || gpu.show_talents
                                         {
                                             gpu.show_character_frame = false;
                                             gpu.show_spellbook = false;
                                             gpu.show_quest_log = false;
                                             gpu.show_backpack = false;
+                                            gpu.show_talents = false;
                                             if let Some(a) = gpu.audio.as_ref() {
                                                 a.play_clear_target(&self.casc);
                                             }
@@ -2342,6 +2446,27 @@ impl ApplicationHandler for ClientApp {
                                             a.play_button_click(&self.casc);
                                         }
                                         handled_hud = true;
+                                    } else if let Some(t_str) = lower.strip_prefix("talent:") {
+                                        if let Ok(ti) = t_str.parse::<usize>() {
+                                            let msg = gpu
+                                                .world
+                                                .as_mut()
+                                                .and_then(|wr| wr.spend_talent(ti));
+                                            if let Some(m) = msg {
+                                                gpu.push_chat(m, [1.0, 0.88, 0.25, 1.0]);
+                                                gpu.rebuild_ui(
+                                                    &self.casc,
+                                                    &self.ui_env,
+                                                    self.frame_env.as_ref(),
+                                                    &self.strings,
+                                                    self.font.as_ref(),
+                                                );
+                                            }
+                                            if let Some(a) = gpu.audio.as_ref() {
+                                                a.play_button_click(&self.casc);
+                                            }
+                                            handled_hud = true;
+                                        }
                                     } else if let Some(slot_str) = lower.strip_prefix("bagslot:") {
                                         if let Ok(slot_i) = slot_str.parse::<usize>() {
                                             let msg = gpu.world.as_mut().and_then(|wr| {
