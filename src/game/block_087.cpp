@@ -2921,14 +2921,7 @@ u64 sub_1415DC890(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
-u64 sub_1415DC9E0(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[512] = {}; u64 rsp = (u64)(stk + 384);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0;
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    rax = (u64)(u32)(*(u16*)(&g_rip_1431712B8));
-    return rax;
-    return rax;
-}
+u32 sub_1415DC9E0(u64 a1, u64 a2, u64 a3, u64 a4) { return *(u32*)&g_rip_1431712B8; }
 
 u64 sub_1415DCF40(u64 a1, u64 a2, u64 a3, u64 a4) {
     u8 stk[512] = {}; u64 rsp = (u64)(stk + 384);
