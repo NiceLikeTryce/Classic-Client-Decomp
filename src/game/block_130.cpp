@@ -14,6 +14,6 @@ void sub_1420895E0(u32* p) { p[4] = 1; p[2] = 0; p[6] = 0; p[10] = 0; p[14] = 0;
 
 i32 sub_14209BF90(i32* a, i32* b) { if (a[2] < b[2]) return -1; return a[2] > b[2]; }
 
-void sub_1420A3960(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 8); u8* (*const* vt)(u8*, u32, u32) = *reinterpret_cast<u8* (*const**)(u8*, u32, u32)>(q); vt[0](q, 0, 0x82)[0x80] = 0; }
+void sub_1420A3960(u8* p) { auto fn = *reinterpret_cast<u8* (**)(u8*, u32, u32)>(p + 8); u8* r = fn(p, 0, 0x82); r[0x80] = 0; }
 
 } // namespace wow
