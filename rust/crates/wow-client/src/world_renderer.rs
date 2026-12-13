@@ -2291,6 +2291,16 @@ impl WorldRenderer {
         }
     }
 
+    pub fn cast_hearthstone(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        casc: &CascArchive,
+    ) -> String {
+        self.teleport_to(device, queue, casc, "Azeroth", -9460.0, 65.0);
+        "You cast Hearthstone and return to Goldshire.".into()
+    }
+
     pub fn use_bag_slot(
         &mut self,
         slot: usize,
@@ -2300,8 +2310,7 @@ impl WorldRenderer {
     ) -> Option<String> {
         let item = self.backpack.get(slot)?.clone();
         if item.is_hearthstone {
-            self.teleport_to(device, queue, casc, "Azeroth", -9460.0, 65.0);
-            return Some("You cast Hearthstone and return to Goldshire.".into());
+            return Some(self.cast_hearthstone(device, queue, casc));
         }
         if item.heal_hp > 0 {
             if let Some(p) = self.player.as_mut() {

@@ -636,6 +636,7 @@ impl GpuState {
                     p_spl_bonus,
                     p_mounted,
                     p_bless_sec,
+                    p_cd,
                 ) = self
                     .world
                     .as_ref()
@@ -656,9 +657,10 @@ impl GpuState {
                             p.talent_ranks[1] as i32 * 6,
                             p.mounted,
                             p.blessing_sec,
+                            p.cooldown_sec,
                         )
                     })
-                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0));
+                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0, 0.0));
                 if self.show_character_frame {
                     let cx = 24.0;
                     let cy = 626.0;
@@ -1276,7 +1278,7 @@ impl GpuState {
                     color: [1.0, 0.88, 0.35, 1.0],
                     font_size: 12.0,
                 });
-                // Authentic MainMenuBar action slots 1..5 with real Blizzard spell & mount icons
+                // Authentic MainMenuBar action slots 1..6 with real Blizzard spell, mount & hearthstone icons
                 let mount_icon = if self.selected_race.is_horde() {
                     "Interface\\Icons\\Ability_Mount_BlackDireWolf"
                 } else {
@@ -1288,6 +1290,7 @@ impl GpuState {
                     ("Interface\\Icons\\Spell_Nature_WispSplode", "3"),
                     (mount_icon, "4"),
                     ("Interface\\Icons\\Spell_Holy_HolyBolt", "5"),
+                    ("Interface\\Icons\\INV_Misc_Rune_01", "6"),
                 ]
                 .into_iter()
                 .enumerate()
@@ -1304,12 +1307,17 @@ impl GpuState {
                         frame_name: slot_name.clone(),
                         rect: slot_rect,
                     });
+                    let on_gcd = p_cd > 0.0 && i != 3 && i != 5;
                     lay.quads.push(DrawQuad {
                         frame_name: slot_name,
                         rect: slot_rect,
                         texture_path: Some(icon_path.into()),
                         tex_coords: TexCoords::full(),
-                        color: [1.0, 1.0, 1.0, 1.0],
+                        color: if on_gcd {
+                            [0.55, 0.55, 0.65, 1.0]
+                        } else {
+                            [1.0, 1.0, 1.0, 1.0]
+                        },
                     });
                     lay.texts.push(DrawText {
                         frame_name: format!("ActionButton{}HotKey", i + 1),
@@ -1780,10 +1788,17 @@ impl GpuState {
                     if let Some((ux, uy)) = world.project_to_ui(world_p, w, h) {
                         let col = if fh.is_player_hurt {
                             [1.0, 0.20, 0.20, (1.0 - age).clamp(0.0, 1.0)]
+                        } else if fh.hit.amount < 0 {
+                            [0.25, 1.0, 0.35, (1.0 - age).clamp(0.0, 1.0)]
                         } else if fh.hit.is_spell {
                             [1.0, 0.88, 0.15, (1.0 - age).clamp(0.0, 1.0)]
                         } else {
                             [1.0, 1.0, 1.0, (1.0 - age).clamp(0.0, 1.0)]
+                        };
+                        let amt_text = if fh.hit.amount < 0 {
+                            format!("+{}", -fh.hit.amount)
+                        } else {
+                            fh.hit.amount.to_string()
                         };
                         let dt_label = DrawText {
                             frame_name: "CombatText".into(),
@@ -1793,7 +1808,7 @@ impl GpuState {
                                 bottom: uy - 12.0,
                                 top: uy + 12.0,
                             },
-                            text: fh.hit.amount.to_string(),
+                            text: amt_text,
                             color: col,
                             font_size: 20.0,
                         };
@@ -1959,19 +1974,19 @@ impl GpuState {
                     format!("Holy Light heals you for {}.", -h.amount),
                     [0.35, 1.0, 0.45, 1.0],
                 );
-                continue;
-            }
-            let kind = if h.is_spell { "Spell" } else { "Swing" };
-            if h.xp_gained > 0 {
-                self.push_chat(
-                    format!("{kind} hits for {} (+{} XP, +{}c)", h.amount, h.xp_gained, h.coins_gained),
-                    [1.0, 0.85, 0.25, 1.0],
-                );
             } else {
-                self.push_chat(
-                    format!("{kind} hits target for {}.", h.amount),
-                    [1.0, 0.95, 0.70, 1.0],
-                );
+                let kind = if h.is_spell { "Spell" } else { "Swing" };
+                if h.xp_gained > 0 {
+                    self.push_chat(
+                        format!("{kind} hits for {} (+{} XP, +{}c)", h.amount, h.xp_gained, h.coins_gained),
+                        [1.0, 0.85, 0.25, 1.0],
+                    );
+                } else {
+                    self.push_chat(
+                        format!("{kind} hits target for {}.", h.amount),
+                        [1.0, 0.95, 0.70, 1.0],
+                    );
+                }
             }
             self.floating_hits.push(FloatingHit {
                 hit: h,
@@ -2529,6 +2544,15 @@ impl ApplicationHandler for ClientApp {
                                                 p.walk_mode = !p.walk_mode;
                                             }
                                         }
+                                    } else if code == KeyCode::Digit6 {
+                                        if let Some(w) = gpu.world.as_mut() {
+                                            let msg = w.cast_hearthstone(&gpu.device, &gpu.queue, &self.casc);
+                                            gpu.push_chat(msg, [0.45, 0.95, 0.55, 1.0]);
+                                            if let Some(a) = gpu.audio.as_ref() {
+                                                a.play_button_click(&self.casc);
+                                            }
+                                            hud_dirty = true;
+                                        }
                                     } else if code == KeyCode::Escape {
                                         if gpu.show_world_map {
                                             gpu.show_world_map = false;
@@ -2810,6 +2834,19 @@ impl ApplicationHandler for ClientApp {
                                                         },
                                                         [0.85, 0.90, 1.0, 1.0],
                                                     );
+                                                }
+                                                if let Some(a) = gpu.audio.as_ref() {
+                                                    a.play_button_click(&self.casc);
+                                                }
+                                                handled_hud = true;
+                                            } else if slot == 6 {
+                                                if let Some(wr) = gpu.world.as_mut() {
+                                                    let msg = wr.cast_hearthstone(
+                                                        &gpu.device,
+                                                        &gpu.queue,
+                                                        &self.casc,
+                                                    );
+                                                    gpu.push_chat(msg, [0.45, 0.95, 0.55, 1.0]);
                                                 }
                                                 if let Some(a) = gpu.audio.as_ref() {
                                                     a.play_button_click(&self.casc);
