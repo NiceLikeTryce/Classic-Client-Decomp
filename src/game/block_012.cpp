@@ -254,4 +254,13 @@ u64 sub_14033F810(u64* c) { return (*(u64(__fastcall**)(u64))(*(u64*)c[1] + 0x18
 
 u64 sub_14033F820(u64* c) { return (*(u64(__fastcall**)(u64))(*(u64*)c[1] + 0))(c[0]); }
 
+u64 sub_14030E880(u8* c) { return (*(u64(__fastcall**)(u8*))(c + 0x10))(c); }
+
+u64 sub_14030E890(u8* c) { return (*(u64(__fastcall**)(u8*))(c + 8))(c); }
+
+u64 sub_14030E8B0(u8* c) { return (*(u64(__fastcall**)(u8*))(c + 0x18))(c); }
+
+u64 F1_sub_140318C30(u32, u32);
+u64 sub_140318C30(u32 c) { return F1_sub_140318C30(c, c); }
+
 } // namespace wow
