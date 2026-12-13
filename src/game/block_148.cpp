@@ -34826,4 +34826,24 @@ u64 sub_14253FF30(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
+
+
+u64 sub_142510A50(u64 a1, u64 a2, u64 a3, u64 a4) {
+    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
+    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
+    bool zf = 0, sf = 0, cf = 0, of = 0;
+    *(u8*)(rax) = (u8)(((*(u8*)(rax)) + ((u8)(rax))));
+    zf = ((u8)(((*(u8*)(rax)) + ((u8)(rax)))) == 0); sf = ((u8)(((*(u8*)(rax)) + ((u8)(rax)))) >> (7)) & 1; cf = 0; of = 0;
+    rbx = (rbx & ~0xFFULL) | (u8)((((u8)(rbx)) + ((u8)(rdx))));
+    zf = ((u8)((((u8)(rbx)) + ((u8)(rdx)))) == 0); sf = ((u8)((((u8)(rbx)) + ((u8)(rdx)))) >> (7)) & 1; cf = 0; of = 0;
+    xmm[8] = (u64)(*(u16*)(rax + 0x2c));
+    *(u16*)(rsp + 0xe0) = (u16)(xmm[9]);
+    xmm[9] = (u64)(*(u16*)(rax + 0x1c));
+    { u32 _ua = (u32)(xmm[0]), _ub = (u32)(xmm[9]); float _fa = *(float*)&_ua, _fb = *(float*)&_ub; zf = (_fa == _fb); cf = (_fa < _fb); sf = 0; of = 0; }
+    *(u16*)(rsp + 0xd0) = (u16)(xmm[10]);
+    xmm[10] = (u64)(*(u16*)(rax + 0x20));
+    *(u16*)(rsp + 0xc0) = (u16)(xmm[11]);
+    return rax;
+}
+
 } // namespace wow

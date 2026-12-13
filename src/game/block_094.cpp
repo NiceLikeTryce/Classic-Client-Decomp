@@ -47151,4 +47151,21 @@ u64 sub_1417AD8EF(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
+u64 F_141789AB9_sub_141789A80(u64, u64, u64, u64);
+
+u64 sub_141789A80(u64 a1, u64 a2, u64 a3, u64 a4) {
+    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
+    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
+    bool zf = 0, sf = 0, cf = 0, of = 0;
+    if ((sf != of)) return F_141789AB9_sub_141789A80(rcx, rdx, r8, r9);
+    *(u16*)(rax + rax*8 + 0x1d8840f) = (u16)((*(u16*)(rax + rax*8 + 0x1d8840f)) + 1); zf = ((u16)(*(u16*)(rax + rax*8 + 0x1d8840f)) == 0);
+    *(u8*)(rax) = (u8)(((*(u8*)(rax)) + ((u8)(rax))));
+    zf = ((u8)(((*(u8*)(rax)) + ((u8)(rax)))) == 0); sf = ((u8)(((*(u8*)(rax)) + ((u8)(rax)))) >> (7)) & 1; cf = 0; of = 0;
+    *(u16*)(rsp + 0xa8) = (u16)(rsi);
+    rcx = (u64)(rbx + rbx*4);
+    rbx = (u64)(rcx*8);
+    *(u16*)(rsp + 0x78) = (u16)(r14);
+    return rax;
+}
+
 } // namespace wow
