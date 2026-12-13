@@ -153,4 +153,9 @@ extern void A_sub_140441A20(u8*, u64); void sub_140441A20(u8* p, u8* q) { A_sub_
 
 extern void A_sub_140441A40(u8*, u64); void sub_140441A40(u8* p, u8* q) { A_sub_140441A40(p - 0x1d50, q ? **reinterpret_cast<u64**>(q + 0x20) : 0); }
 
+void F1_sub_14044A0F0(u64, u32, u64);
+void sub_14044A0F0(u64 c, u64 d) {
+    F1_sub_14044A0F0(c, 0, d);
+}
+
 } // namespace wow

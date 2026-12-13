@@ -229,4 +229,9 @@ extern u8* g_sub_14032C730; extern u8 A_sub_14032C730(u32, u32); void sub_14032C
 
 extern void A_sub_140339E10(u8*, u32, u8*, u64, u8); extern u8 a_sub_140339E10, b_sub_140339E10; extern void B_sub_140339E10(u8*, u8*, u8*); extern void C_sub_140339E10(u8*); extern void D_sub_140339E10(u8*); extern void E_sub_140339E10(u8*); extern void F_sub_140339E10(u8*); void sub_140339E10(u8* p) { u8* a = *reinterpret_cast<u8**>(p + 0x50); if (!*reinterpret_cast<u32*>(a + 8)) { u8 ch = 0x3f; A_sub_140339E10(a, 3, &ch, 0, 1); B_sub_140339E10(&a_sub_140339E10, &b_sub_140339E10, a); } C_sub_140339E10(*reinterpret_cast<u8**>(p + 0x58)); D_sub_140339E10(*reinterpret_cast<u8**>(p + 0x60)); *reinterpret_cast<u64*>(p + 0x60) = 0; E_sub_140339E10(*reinterpret_cast<u8**>(p + 0x50)); *reinterpret_cast<u64*>(p + 0x50) = 0; F_sub_140339E10(*reinterpret_cast<u8**>(p + 0x58)); }
 
+void F1_sub_140333F40(u64, u64, u32);
+void sub_140333F40(u64 c, u64 d) {
+    F1_sub_140333F40(c, d, 0x112);
+}
+
 } // namespace wow

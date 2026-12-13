@@ -105,4 +105,9 @@ extern u32 A_sub_1402DB520(u32); extern u8* h_sub_1402DB520; u32 sub_1402DB520(u
 
 u32 sub_1402C4C70(u8* p) { u8* q = p + 0xe128; for (u32 i = 0; i < 0x32; i += 5, q += 0x168) { if (!(*reinterpret_cast<u64*>(q) >> 0x3a)) return i; if (!(*reinterpret_cast<u64*>(q + 0x48) >> 0x3a)) return i + 1; if (!(*reinterpret_cast<u64*>(q + 0x90) >> 0x3a)) return i + 2; if (!(*reinterpret_cast<u64*>(q + 0xd8) >> 0x3a)) return i + 3; if (!(*reinterpret_cast<u64*>(q + 0x120) >> 0x3a)) return i + 4; } return 0x32; }
 
+void sub_1402C9240(u8* c) {
+    u8* p = *(u8**)(c + 8);
+    (*(void(**)(u8*))(*(u8**)p + 8))(p);
+}
+
 } // namespace wow
