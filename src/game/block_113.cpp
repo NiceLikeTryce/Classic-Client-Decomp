@@ -69,7 +69,6 @@ extern u32 A_sub_141C7A600(void*, void**); extern u32 B_sub_141C7A600(void*, u8,
 u32 sub_141C7A600(void* a, u8 b) { void* x; u32 r = A_sub_141C7A600(a, &x); if (!r) return B_sub_141C7A600(x, b, 1); return r; }
 
 extern void* A_sub_141C4D900(void*); extern void B_sub_141C4D900(void*, void*, u32); extern void C_sub_141C4D900(void*);
-u8 sub_141C4D900(void* p) { u8 buf[0x90]; B_sub_141C4D900(A_sub_141C4D900(buf), p, 0x20); C_sub_141C4D900(buf); return 1; }
 
 extern u8 g_sub_141C43A10; extern void A_sub_141C43A10(void*, void*, u32); extern void B_sub_141C43A10(void*, void*, u32, u32);
 void sub_141C43A10(u8* p, u64* b, u32* c) { struct { u64 a; void* b; u32 c; u64 d; } s = {*b, 0, *c, 0}; A_sub_141C43A10(*reinterpret_cast<void**>(p + 8), &s, 1); B_sub_141C43A10(s.b, &g_sub_141C43A10, 0x22, 0); }
@@ -226,5 +225,23 @@ void sub_141C75CB0(void* a, u32* b, u32* c, u32* d) { void* x; if (A_sub_141C75C
 
 extern u32 T_sub_141C772B0(void*, u8);
 u32 sub_141C772B0(void* p, u32 d) { if (!p) return 0x25; return T_sub_141C772B0(p, d != 0); }
+
+bool sub_141C40830(u32* p) { return p[0x480/4] == 0 && p[4] == 0; }
+
+extern u64 A_sub_141C427D0(void*, u32, u32); void sub_141C427D0(u64* p, i32 i, void* s) { p[i + 0xf] = A_sub_141C427D0(s, 0, 0); }
+
+extern void T_sub_141C4D1A0(void*, u16); void sub_141C4D1A0(u16* p, void* q) { T_sub_141C4D1A0(q, *p); }
+
+extern void T_sub_141C4D1B0(void*, u32); void sub_141C4D1B0(u32* p, void* q) { T_sub_141C4D1B0(q, *p); }
+
+extern void T_sub_141C4D1D0(void*, u64); void sub_141C4D1D0(u64* p, void* q) { T_sub_141C4D1D0(q, *p); }
+
+extern void* A_sub_141C4D900(u8*); extern void B_sub_141C4D900(void*, void*, u32); extern void C_sub_141C4D900(u8*); u8 sub_141C4D900(void* p) { u8 buf[0x90]; B_sub_141C4D900(A_sub_141C4D900(buf), p, 0x20); C_sub_141C4D900(buf); return 1; }
+
+void sub_141C5BB00(u8* p, void* q) { *reinterpret_cast<void**>(p + 0xa0) = q; p[0x248] = 0; }
+
+void sub_141C5BB10(u8* p, void* q) { *reinterpret_cast<void**>(p + 0xa0) = q; p[0x248] = 1; }
+
+void sub_141C5BB20(u8* p, void* a, void* b) { *reinterpret_cast<void**>(p + 0xa8) = a; *reinterpret_cast<void**>(p + 0xb0) = b; }
 
 } // namespace wow
