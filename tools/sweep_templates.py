@@ -610,8 +610,12 @@ def main() -> int:
         if sz == 108:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
-            if [norm(x) for x in ins] == SIG_268:
+            n_ins = [norm(x) for x in ins]
+            if n_ins == SIG_268:
                 d, c = gen_268(row["name"])
+                cands.append((row, b, d, c))
+            elif n_ins == SIG_108_META:
+                d, c = gen_108_meta(row["name"])
                 cands.append((row, b, d, c))
         if sz == 223:
             b = match_mod.read_rva(pe, rva, sz)
@@ -720,6 +724,9 @@ def main() -> int:
                 cands.append((row, b, d, c))
             elif n_ins == SIG_44B:
                 d, c = gen_44b(row["name"])
+                cands.append((row, b, d, c))
+            elif n_ins == SIG_44_IOS:
+                d, c = gen_44_ios(row["name"])
                 cands.append((row, b, d, c))
         if sz == 55:
             b = match_mod.read_rva(pe, rva, sz)
@@ -950,7 +957,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_31.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_32.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -961,7 +968,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_31.cpp"
+            row["unit"] = "src/game/sweep_templates_32.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -970,7 +977,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_31.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_32.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -1374,6 +1381,44 @@ def gen_140(name: str) -> tuple[str, str]:
         f"if (p) {{ p->dtor(0); if (*reinterpret_cast<u8*>(raw) & 1) {{ ff140_{name}(reinterpret_cast<void*>(*raw & ~1ULL), 0, -6, 0); }} *raw = 1; }} "
         f"return id; }}"
     )
+    return d, c
+
+
+SIG_108_META = [
+    "push rbx", "sub rsp, 0x40", "mov rax, qword ptr [rip]", "mov rbx, rdx",
+    "cmp rax, 2", "je T", "lea rax, [rip]", "mov byte ptr [rsp + 0x30], 0",
+    "mov qword ptr [rsp + 0x20], rax", "lea rdx, [rsp + 0x20]", "lea rax, [rip]",
+    "lea rcx, [rip]", "mov qword ptr [rsp + 0x28], rax", "call T",
+    "lea rcx, [rsp + 0x20]", "call T", "mov rax, qword ptr [rip]",
+    "mov qword ptr [rbx], rax", "mov rax, qword ptr [rip]",
+    "mov qword ptr [rbx + 8], rax", "mov rax, rbx", "add rsp, 0x40", "pop rbx", "ret",
+]
+
+
+def gen_108_meta(name: str) -> tuple[str, str]:
+    d = (
+        f"extern volatile u64 gs108_{name}; extern const void* ga108_{name}; extern void gcb108_{name}(); "
+        f"extern void fr108_{name}(volatile u64*, S85*); extern void fd108_{name}(S85*); "
+        f"extern u64 gma108_{name}, gmb108_{name};"
+    )
+    c = (
+        f"Out16* {name}(void*, Out16* out) {{ if (gs108_{name} != 2) {{ "
+        f"S85 s; s.a = &ga108_{name}; s.b = (const void*)(&gcb108_{name}); s.c = 0; "
+        f"fr108_{name}(&gs108_{name}, &s); fd108_{name}(&s); }} "
+        f"out->a = gma108_{name}; out->b = gmb108_{name}; return out; }}"
+    )
+    return d, c
+
+
+SIG_44_IOS = [
+    "sub rsp, 0x28", "mov eax, dword ptr [rip]", "inc eax", "mov dword ptr [rip], eax",
+    "cmp eax, 1", "jne T", "call T", "lea rcx, [rip]", "add rsp, 0x28", "jmp T",
+]
+
+
+def gen_44_ios(name: str) -> tuple[str, str]:
+    d = f"extern u32 gc44_{name}; extern void fi44_{name}(); extern u8 gd44_{name}; extern i32 fa44_{name}(void*);"
+    c = f"i32 {name}() {{ if (++gc44_{name} == 1) {{ fi44_{name}(); }} return fa44_{name}(&gd44_{name}); }}"
     return d, c
 
 
