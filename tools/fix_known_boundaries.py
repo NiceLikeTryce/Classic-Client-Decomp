@@ -47,8 +47,8 @@ def main() -> int:
         return False
 
     checks = [
-        (rb"\x48\x83\xec\x28\x48\x8b\x51\x10\x4c\x8b\xc9\x4c\x8b\x01", 126, lambda ins: [st.norm(x) for x in ins] == st.SIG_126_HT),
-        (rb"\x40\x53\x48\x83\xec\x20\x65\x48\x8b\x04\x25\x58\x00\x00\x00", 125, lambda ins: [st.norm(x) for x in ins] == st.SIG_125_STAT),
+        (rb"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20\x33\xff\x48\xc7\x81", 236, lambda ins: [st.norm(x) for x in ins] == st.SIG_236),
+        (rb"\x40\x55\x48\x83\xec\x20\x48\x8b\xe9\x48\x8b\x49\x08\x48\x85\xc9", 173, lambda ins: [st.norm(x) for x in ins] == st.SIG_173),
     ]
 
     hits: list[tuple[int, int]] = []

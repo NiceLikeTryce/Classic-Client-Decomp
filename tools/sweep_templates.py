@@ -655,6 +655,18 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_105:
                 d, c = gen_105(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 236:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_236:
+                d, c = gen_236(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 173:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_173:
+                d, c = gen_173(row["name"])
+                cands.append((row, b, d, c))
         if sz == 126:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -936,6 +948,8 @@ def main() -> int:
         "struct Out16 { u64 a, b; };\n"
         "struct O140 { virtual void dtor(i32) = 0; };\n"
         "struct HT126 { u64 cap; u64 f8; u64 count; f32 max_load; };\n"
+        "struct N173 { N173* next; u64 pad; u8 val[1]; };\n"
+        "struct HT173 { u64 cap; N173** buckets; };\n"
         "static __forceinline void reg140_helper(u8* tbl, u64* raw, u64 id, u64(*fn)(u8*, u64*, u64*)) { fn(tbl, raw, &id); }\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
@@ -973,7 +987,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_34.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_35.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -984,7 +998,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_34.cpp"
+            row["unit"] = "src/game/sweep_templates_35.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -993,7 +1007,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_34.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_35.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -1499,6 +1513,79 @@ SIG_125_STAT = [
 def gen_125_stat(name: str) -> tuple[str, str]:
     d = f"struct S125_{name} {{ u8 p[0x10]; S125_{name}(void* a, void* b); }}; extern void *ga125_{name}, *gb125_{name};"
     c = f"S125_{name}* {name}() {{ static S125_{name} s(&ga125_{name}, &gb125_{name}); return &s; }}"
+    return d, c
+
+
+SIG_236 = [
+    "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20", "xor edi, edi",
+    "mov qword ptr [rcx + 0x1290], 0xffffffffffffffff", "mov qword ptr [rcx + 0xb88], rdi",
+    "mov rbx, rcx", "mov qword ptr [rcx + 0xb90], rdi", "mov qword ptr [rcx + 0xb98], rdi",
+    "mov qword ptr [rcx + 0xba0], rdi", "mov qword ptr [rcx + 0xba8], rdi",
+    "mov qword ptr [rcx + 0xb70], rdi", "mov qword ptr [rcx + 0xbb0], rdi",
+    "mov byte ptr [rcx + 0xcbd], dil", "mov qword ptr [rcx + 0x1280], rdi",
+    "mov dword ptr [rcx + 0x1288], edi", "mov byte ptr [rcx + 0x135c], dil",
+    "mov qword ptr [rcx + 0x1298], rdi", "mov qword ptr [rcx + 0x12a0], rdi",
+    "mov qword ptr [rcx + 0x12a8], rdi", "mov dword ptr [rcx + 0x12b0], edi",
+    "mov rcx, qword ptr [rcx + 0x12b8]", "call T",
+    "mov rcx, qword ptr [rbx + 0x12c0]", "mov qword ptr [rbx + 0x12b8], rdi", "call T",
+    "mov rcx, rbx", "mov qword ptr [rbx + 0x12c0], rdi",
+    "mov byte ptr [rbx + 0x12d0], dil", "mov byte ptr [rbx + 0x1304], dil",
+    "mov dword ptr [rbx + 0x1300], edi", "mov dword ptr [rbx + 0x1334], edi",
+    "mov qword ptr [rbx + 0x12c8], rdi", "mov qword ptr [rbx + 0x1338], rdi",
+    "mov dword ptr [rbx + 0x1340], edi", "call T",
+    "mov rbx, qword ptr [rsp + 0x30]", "xor eax, eax", "add rsp, 0x20", "pop rdi", "ret",
+]
+
+
+def gen_236(name: str) -> tuple[str, str]:
+    d = f"extern void (*gc236_{name})(void*); extern void fc236_{name}(void*);"
+    c = (
+        f"u32 {name}(u8* p) {{ "
+        f"*reinterpret_cast<std::int64_t*>(p + 0x1290) = -1; "
+        f"*reinterpret_cast<u64*>(p + 0xb88) = 0; *reinterpret_cast<u64*>(p + 0xb90) = 0; "
+        f"*reinterpret_cast<u64*>(p + 0xb98) = 0; *reinterpret_cast<u64*>(p + 0xba0) = 0; "
+        f"*reinterpret_cast<u64*>(p + 0xba8) = 0; *reinterpret_cast<u64*>(p + 0xb70) = 0; "
+        f"*reinterpret_cast<u64*>(p + 0xbb0) = 0; *reinterpret_cast<u8*>(p + 0xcbd) = 0; "
+        f"*reinterpret_cast<u64*>(p + 0x1280) = 0; *reinterpret_cast<u32*>(p + 0x1288) = 0; "
+        f"*reinterpret_cast<u8*>(p + 0x135c) = 0; *reinterpret_cast<u64*>(p + 0x1298) = 0; "
+        f"*reinterpret_cast<u64*>(p + 0x12a0) = 0; *reinterpret_cast<u64*>(p + 0x12a8) = 0; "
+        f"*reinterpret_cast<u32*>(p + 0x12b0) = 0; "
+        f"gc236_{name}(*reinterpret_cast<void**>(p + 0x12b8)); *reinterpret_cast<u64*>(p + 0x12b8) = 0; "
+        f"gc236_{name}(*reinterpret_cast<void**>(p + 0x12c0)); *reinterpret_cast<u64*>(p + 0x12c0) = 0; "
+        f"*reinterpret_cast<u8*>(p + 0x12d0) = 0; *reinterpret_cast<u8*>(p + 0x1304) = 0; "
+        f"*reinterpret_cast<u32*>(p + 0x1300) = 0; *reinterpret_cast<u32*>(p + 0x1334) = 0; "
+        f"*reinterpret_cast<u64*>(p + 0x12c8) = 0; *reinterpret_cast<u64*>(p + 0x1338) = 0; "
+        f"*reinterpret_cast<u32*>(p + 0x1340) = 0; fc236_{name}(p); return 0; }}"
+    )
+    return d, c
+
+
+SIG_173 = [
+    "push rbp", "sub rsp, 0x20", "mov rbp, rcx", "mov rcx, qword ptr [rcx + 8]",
+    "test rcx, rcx", "je T", "mov qword ptr [rsp + 0x38], rsi", "xor esi, esi",
+    "cmp qword ptr [rbp], rsi", "jbe T", "mov qword ptr [rsp + 0x30], rbx",
+    "mov qword ptr [rsp + 0x40], rdi", "nop dword ptr [rax]",
+    "mov rbx, qword ptr [rcx + rsi*8]", "mov rax, rcx", "test rbx, rbx", "je T",
+    "nop dword ptr [rax]", "mov rdi, qword ptr [rbx]", "lea rcx, [rbx + 0x10]",
+    "call T", "xor r9d, r9d", "lea rdx, [rip]", "mov rcx, rbx", "lea r8d, [r9 - 6]",
+    "call T", "mov rbx, rdi", "test rdi, rdi", "jne T",
+    "mov rcx, qword ptr [rbp + 8]", "mov rax, rcx", "inc rsi",
+    "cmp rsi, qword ptr [rbp]", "jb T", "mov rdi, qword ptr [rsp + 0x40]",
+    "mov rcx, rax", "mov rbx, qword ptr [rsp + 0x30]", "xor r9d, r9d",
+    "lea rdx, [rip]", "lea r8d, [r9 - 6]", "call T",
+    "mov rsi, qword ptr [rsp + 0x38]", "mov qword ptr [rbp + 8], 0",
+    "add rsp, 0x20", "pop rbp", "ret",
+]
+
+
+def gen_173(name: str) -> tuple[str, str]:
+    d = f"extern u8 gt1_{name}, gt2_{name}; extern void fd173_{name}(void*); extern void ff173_{name}(void*, u8*, i32, u64);"
+    c = (
+        f"void {name}(HT173* ht) {{ if (!ht->buckets) return; "
+        f"for (u64 i = 0; i < ht->cap; ++i) {{ N173* n = ht->buckets[i]; "
+        f"while (n) {{ N173* nx = n->next; fd173_{name}(n->val); ff173_{name}(n, &gt1_{name}, -6, 0); n = nx; }} }} "
+        f"ff173_{name}(ht->buckets, &gt2_{name}, -6, 0); ht->buckets = nullptr; }}"
+    )
     return d, c
 
 
