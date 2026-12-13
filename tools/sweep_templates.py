@@ -134,6 +134,33 @@ def gen_110(name: str) -> tuple[str, str]:
     return decls, code
 
 
+SIG_184 = [
+    "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x30", "mov rax, qword ptr gs:[0x58]",
+    "mov rbx, rcx", "mov r8d, dword ptr [rip]", "movzx edi, dl", "mov ecx, 0x110",
+    "mov qword ptr [rsp + 0x50], 0", "mov r8, qword ptr [rax + r8*8]", "mov eax, dword ptr [rcx + r8]",
+    "cmp dword ptr [rip], eax", "jg T", "mov r8d, dword ptr [rip]", "lea rcx, [rsp + 0x50]",
+    "mov byte ptr [rsp + 0x28], 0", "mov r9d, 1", "mov rdx, rbx", "mov byte ptr [rsp + 0x20], dil",
+    "call T", "mov rdx, qword ptr [rsp + 0x50]", "test rdx, rdx", "je T", "mov rcx, rbx",
+    "call T", "xor eax, eax", "mov rbx, qword ptr [rsp + 0x40]", "add rsp, 0x30", "pop rdi", "ret",
+    "lea rcx, [rip]", "call T", "cmp dword ptr [rip], -1", "jne T", "mov eax, dword ptr [rip]",
+    "lea rcx, [rip]", "inc eax", "mov dword ptr [rip], eax", "mov dword ptr [rip], eax", "call T", "jmp T",
+]
+
+
+def gen_184(name: str) -> tuple[str, str]:
+    d = (
+        f"extern u32 gc_{name}; "
+        f"extern i32 lk_{name}(void**, void*, u32, u32, u8, u8); "
+        f"extern void le_{name}(void*, void*);"
+    )
+    c = (
+        f"i32 {name}(void* self, u8 flag) {{ void* msg = 0; static u32 sk = ++gc_{name}; "
+        f"i32 r = lk_{name}(&msg, self, sk, 1, flag, 0); "
+        f"if (msg) {{ le_{name}(self, msg); return 0; }} return r; }}"
+    )
+    return d, c
+
+
 def match_109_sso(ins_list: list) -> str | None:
     if len(ins_list) != 19 or ins_list[-1].mnemonic != "jmp":
         return None
@@ -555,6 +582,12 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_99:
                 d, c = gen_99(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 184:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_184:
+                d, c = gen_184(row["name"])
+                cands.append((row, b, d, c))
         if 100 <= sz <= 116:
             b = pe.get_data(rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -710,7 +743,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_16.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_17.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -721,7 +754,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_16.cpp"
+            row["unit"] = "src/game/sweep_templates_17.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -730,7 +763,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_16.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_17.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
