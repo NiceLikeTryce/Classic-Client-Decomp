@@ -107,7 +107,6 @@ extern u8 g_sub_1418F7750; extern void T_sub_1418F7750(void*, void*, i32, u32); 
 extern void T_sub_1418DE6A0(u32, u8); void sub_1418DE6A0(u64, u64, u8* p) { T_sub_1418DE6A0(*reinterpret_cast<u32*>(p), p[4] != 0); }
 
 
-extern void* A_sub_1418DEE00(u32); extern void B_sub_1418DEE00(void*, u32, u8); extern void T_sub_1418DEE00(u32, u8); void sub_1418DEE00(u32 a, u64, u8* p) { u32 b = *reinterpret_cast<u32*>(p); u8 c = p[4] != 0; B_sub_1418DEE00(A_sub_1418DEE00(a), b, c); T_sub_1418DEE00(b, c); }
 
 
 extern void T_sub_1418DF910(u32, u32, u32, u8); void sub_1418DF910(u64, u32 b, u32 c, u32 d, u8 e) { T_sub_1418DF910(b, c, d, e); }
@@ -126,5 +125,7 @@ extern void A_sub_1418DF7E0(u32*, u32, u32*); void sub_1418DF7E0(u8* p, u64, u32
 extern u64 a_sub_1418E7790; extern u64 b_sub_1418E7790; u64 sub_1418E7790(u64, u16 d) { if (d == 1) return a_sub_1418E7790; if (d == 4) return b_sub_1418E7790; return 0; }
 
 extern "C" char _InterlockedExchange8(char volatile*, char); void sub_1418F81A0(char volatile* p) { _InterlockedExchange8(p + 2, 1); _InterlockedExchange8(p, 1); }
+
+extern u8* A_sub_1418DEE00(u8*, u32, u32); extern void B_sub_1418DEE00(u8*, u32, u8); extern void T_sub_1418DEE00(u32, u8); void sub_1418DEE00(u8* p, u32, u8* r) { u32 a = *reinterpret_cast<u32*>(r); u8 b = r[4] != 0; B_sub_1418DEE00(A_sub_1418DEE00(p, a, b), a, b); T_sub_1418DEE00(a, b); }
 
 } // namespace wow
