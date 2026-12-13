@@ -46601,7 +46601,7 @@ u64 sub_1424CEC00(u64 a1, u64 a2, u64 a3, u64 a4) {
     *(u8*)(rdi + rax*4) = (u8)(((*(u8*)(rdi + rax*4)) >> ((u8)(rcx))));
     zf = ((u8)(((*(u8*)(rdi + rax*4)) >> ((u8)(rcx)))) == 0); sf = ((u8)(((*(u8*)(rdi + rax*4)) >> ((u8)(rcx)))) >> (7)) & 1; cf = 0; of = 0;
     rsp -= 8; *(u64*)rsp = (u64)(rbp);
-    zf = ((u16)(*(u16*)(rcx - 0x5fe2a898)) == 0); rcx = (u64)(u32)(([&](){ u16 _v = (u16)(*(u16*)(rcx - 0x5fe2a898)); if (!_v) return 0ULL; u64 _i=15; while (!(_v & (1ULL<<_i))) --_i; return _i; })());
+    zf = ((u16)(*(u16*)(rcx - 0x5fe2a898)) == 0); rcx = (u64)(u32)(([&](){ u16 _v = (u16)(*(u16*)(rcx - 0x5fe2a898)); if (!_v) return (u64)0; u64 _i=15; while (!(_v & (1ULL<<_i))) --_i; return _i; })());
     /* movsb */
     *(u16*)(rsp + 0x10) = (u16)(rbx);
     *(u16*)(rsp + 0x18) = (u16)(rsi);

@@ -46932,7 +46932,7 @@ u64 sub_1417F2699(u64 a1, u64 a2, u64 a3, u64 a4) {
     u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
     bool zf = 0, sf = 0, cf = 0, of = 0;
     *(u8*)(rax - 0x73) = (u8)((((u8)(*(u8*)(rax - 0x73)) >> ((0xdULL) & 7)) | ((u8)(*(u8*)(rax - 0x73)) << ((8 - ((0xdULL) & 7)) & 7))));
-    zf = ((u16)(*(u16*)(rcx + 1)) == 0); rdx = (u64)(u32)(([&](){ u16 _v = (u16)(*(u16*)(rcx + 1)); if (!_v) return 0ULL; u64 _i=0; while (!(_v & (1ULL<<_i))) ++_i; return _i; })());
+    zf = ((u16)(*(u16*)(rcx + 1)) == 0); rdx = (u64)(u32)(([&](){ u16 _v = (u16)(*(u16*)(rcx + 1)); if (!_v) return (u64)0; u64 _i=0; while (!(_v & (1ULL<<_i))) ++_i; return _i; })());
     rax = F_1408634B0_sub_1417F2699(rcx, rdx, r8, r9);
     return rax;
 }

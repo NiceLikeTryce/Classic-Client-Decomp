@@ -59889,7 +59889,7 @@ u64 sub_141293050(u64 a1, u64 a2, u64 a3, u64 a4) {
     *(u16*)(rbx + 0x78) = (u16)((u32)(rdx));
     if (zf) goto L_1412930FE;
     rax = (u64)(u32)((u32)(rdx));
-    zf = ((u64)(rax) == 0); rcx = (u64)(([&](){ u64 _v = (u64)(rax); if (!_v) return 0ULL; u64 _i=63; while (!(_v & (1ULL<<_i))) --_i; return _i; })());
+    zf = ((u64)(rax) == 0); rcx = (u64)(([&](){ u64 _v = (u64)(rax); if (!_v) return (u64)0; u64 _i=63; while (!(_v & (1ULL<<_i))) --_i; return _i; })());
     if (!zf) goto L_1412930C9;
     rax = (u64)(u32)(0); zf = 1; sf = 0; cf = 0; of = 0;
     goto L_1412930CC;

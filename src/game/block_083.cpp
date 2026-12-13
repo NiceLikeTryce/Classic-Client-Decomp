@@ -60960,7 +60960,7 @@ u64 sub_1414FE3E0(u64 a1, u64 a2, u64 a3, u64 a4) {
     r12 = (u64)(*(u64*)rsp); rsp += 8;
     rbp = (u64)(*(u64*)rsp); rsp += 8;
     return rax;
-    zf = ((u16)(*(u16*)(rax + 0x51)) == 0); rcx = (u64)(u32)(([&](){ u16 _v = (u16)(*(u16*)(rax + 0x51)); if (!_v) return 0ULL; u64 _i=15; while (!(_v & (1ULL<<_i))) --_i; return _i; })());
+    zf = ((u16)(*(u16*)(rax + 0x51)) == 0); rcx = (u64)(u32)(([&](){ u16 _v = (u16)(*(u16*)(rax + 0x51)); if (!_v) return (u64)0; u64 _i=15; while (!(_v & (1ULL<<_i))) --_i; return _i; })());
     /* fstpnce */
     rax = (u64)(u32)((u8)(rcx));
     rcx = (u64)((u64)(&g_rip_142BABE90));

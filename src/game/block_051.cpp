@@ -33574,7 +33574,7 @@ u64 sub_140CF8D40(u64 a1, u64 a2, u64 a3, u64 a4) {
     rdi = (u64)(u32)((((u32)(rdi)) + (0x253f34eaULL)));
     zf = ((u32)((((u32)(rdi)) + (0x253f34eaULL))) == 0); sf = ((u32)((((u32)(rdi)) + (0x253f34eaULL))) >> (31)) & 1; cf = 0; of = 0;
     /* jp */
-    zf = ((u16)(*(u16*)(rbx - 0x712c1efb)) == 0); rcx = (u64)(u32)(([&](){ u16 _v = (u16)(*(u16*)(rbx - 0x712c1efb)); if (!_v) return 0ULL; u64 _i=0; while (!(_v & (1ULL<<_i))) ++_i; return _i; })());
+    zf = ((u16)(*(u16*)(rbx - 0x712c1efb)) == 0); rcx = (u64)(u32)(([&](){ u16 _v = (u16)(*(u16*)(rbx - 0x712c1efb)); if (!_v) return (u64)0; u64 _i=0; while (!(_v & (1ULL<<_i))) ++_i; return _i; })());
     *(u16*)(rax + 3) = (u16)(((*(u16*)(rax + 3)) + ((u32)(rcx))));
     zf = ((u16)(((*(u16*)(rax + 3)) + ((u32)(rcx)))) == 0); sf = ((u16)(((*(u16*)(rax + 3)) + ((u32)(rcx)))) >> (15)) & 1; cf = 0; of = 0;
     return rax;

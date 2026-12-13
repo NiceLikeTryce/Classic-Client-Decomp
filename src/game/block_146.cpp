@@ -43945,7 +43945,7 @@ u64 sub_1424956A3(u64 a1, u64 a2, u64 a3, u64 a4) {
     r13 = (u64)(*(u64*)rsp); rsp += 8;
     rbx = (u64)(*(u64*)rsp); rsp += 8;
     return rax;
-    zf = ((u16)(*(u16*)(&g_rip_14996A5F5)) == 0); rcx = (u64)(u32)(([&](){ u16 _v = (u16)(*(u16*)(&g_rip_14996A5F5)); if (!_v) return 0ULL; u64 _i=15; while (!(_v & (1ULL<<_i))) --_i; return _i; })());
+    zf = ((u16)(*(u16*)(&g_rip_14996A5F5)) == 0); rcx = (u64)(u32)(([&](){ u16 _v = (u16)(*(u16*)(&g_rip_14996A5F5)); if (!_v) return (u64)0; u64 _i=15; while (!(_v & (1ULL<<_i))) --_i; return _i; })());
     rsp -= 8; *(u64*)rsp = (u64)(rcx);
     /* fnstsw */
     *(u8*)(rax - 0x77) = (u8)(((*(u8*)(rax - 0x77)) + ((u8)(rcx)) + (cf ? 1 : 0)));

@@ -56882,7 +56882,7 @@ u64 sub_1415140C0(u64 a1, u64 a2, u64 a3, u64 a4) {
     L_1415142F4:;
     rcx = (u64)(u32)(*(u16*)(rax + 0x18));
     rbp = (u64)(*(u16*)(rsp + 0x40));
-    zf = ((u32)((u32)(rcx)) == 0); r8 = (u64)(u32)(([&](){ u32 _v = (u32)((u32)(rcx)); if (!_v) return 0ULL; u64 _i=0; while (!(_v & (1ULL<<_i))) ++_i; return _i; })());
+    zf = ((u32)((u32)(rcx)) == 0); r8 = (u64)(u32)(([&](){ u32 _v = (u32)((u32)(rcx)); if (!_v) return (u64)0; u64 _i=0; while (!(_v & (1ULL<<_i))) ++_i; return _i; })());
     rdi = (u64)(u32)((((u32)(rdi)) << (0xbULL)));
     zf = ((u32)((((u32)(rdi)) << (0xbULL))) == 0); sf = ((u32)((((u32)(rdi)) << (0xbULL))) >> (31)) & 1; cf = 0; of = 0;
     rdx = (u64)(u32)((u32)(r8));

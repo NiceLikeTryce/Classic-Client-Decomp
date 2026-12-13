@@ -59720,7 +59720,7 @@ u64 sub_14140B7D0(u64 a1, u64 a2, u64 a3, u64 a4) {
     rcx = (u64)(rax + 8);
     rax = F_141406B00_sub_14140B7D0(rcx, rdx, r8, r9);
     rcx = (u64)((long long)(signed char)((u8)(rax)));
-    zf = ((u64)(rcx) == 0); rax = (u64)(([&](){ u64 _v = (u64)(rcx); if (!_v) return 0ULL; u64 _i=63; while (!(_v & (1ULL<<_i))) --_i; return _i; })());
+    zf = ((u64)(rcx) == 0); rax = (u64)(([&](){ u64 _v = (u64)(rcx); if (!_v) return (u64)0; u64 _i=63; while (!(_v & (1ULL<<_i))) --_i; return _i; })());
     if (!zf) goto L_14140B895;
     rcx = (u64)(u32)(0); zf = 1; sf = 0; cf = 0; of = 0;
     goto L_14140B8A5;
