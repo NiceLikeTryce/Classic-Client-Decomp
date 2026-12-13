@@ -104,4 +104,6 @@ void sub_1421BB900(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 0x20); auto vt =
 
 void sub_1421BB920(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 0x20); auto vt = *reinterpret_cast<void (*const**)(u8*)>(q); vt[6](q); }
 
+extern void A_sub_14218E570(u8*, u64); extern void B_sub_14218E570(u8*); extern void T_sub_14218E570(u8*); void sub_14218E570(u8* p) { u64 d = *reinterpret_cast<u64*>(p + 0x170); if (d) A_sub_14218E570(p + 0x170, d); u8* q = *reinterpret_cast<u8**>(p + 0x158); if (q) B_sub_14218E570(q); T_sub_14218E570(p); }
+
 } // namespace wow

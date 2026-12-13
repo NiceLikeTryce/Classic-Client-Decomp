@@ -45,7 +45,6 @@ extern void T_sub_14211A340(void*, void*, void*);
 extern void (*g_sub_142101DB0[])(u8*, u64, u64, u8*); void sub_142101DB0(u8* p, u64 a, u64 b) { g_sub_142101DB0[*reinterpret_cast<i32*>(p + 0x1a0)](p, a, b, p + 0x1b0); }
 
 
-extern u8 g_sub_142108F00; u8* sub_142108F00(u8* p, u8* q) { *reinterpret_cast<void**>(q) = &g_sub_142108F00; u64* dq = reinterpret_cast<u64*>(q); u64* dp = reinterpret_cast<u64*>(p); dq[1] = dp[1]; dp[1] = 0; dq[2] = dp[2]; dp[2] = 0; dq[3] = dp[3]; dp[3] = 0; dq[4] = dp[4]; dp[4] = 0; dq[5] = dp[5]; dp[5] = 0; return q; }
 
 extern void T_sub_142112AF0(void*, void*, void*, u32); void sub_142112AF0(void* a, void* b, void* c) { T_sub_142112AF0(b, c, a, 0); }
 
@@ -123,5 +122,7 @@ extern void T_sub_14211A3A0(u64, u64, u64, u64*); void sub_14211A3A0(u64 a, u64 
 extern void T_sub_14211A3C0(u64, u64, u64, u64*); void sub_14211A3C0(u64 a, u64 b, u64 c, u64 d) { T_sub_14211A3C0(b, c, a, &d); }
 
 extern void T_sub_14211A3E0(u64, u64, u64, u64*); void sub_14211A3E0(u64 a, u64 b, u64 c, u64 d) { T_sub_14211A3E0(b, c, a, &d); }
+
+extern u8 g_sub_142108F00; u64* sub_142108F00(u64* p, u64* q) { q[0] = reinterpret_cast<u64>(&g_sub_142108F00); q[1] = p[1]; q[2] = p[2]; q[3] = p[3]; q[4] = p[4]; q[5] = p[5]; p[1] = 0; p[2] = 0; p[3] = 0; p[4] = 0; p[5] = 0; return q; }
 
 } // namespace wow

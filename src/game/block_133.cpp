@@ -73,4 +73,6 @@ extern "C" long long _InterlockedExchangeAdd64(long long volatile*, long long); 
 
 extern void A_sub_1421706F0(u8*); void* sub_1421706F0(u8* p, void* q) { A_sub_1421706F0(*reinterpret_cast<u8**>(p + 0x10)); return q; }
 
+extern u8 a_sub_142166E10; extern void A_sub_142166E10(u8*); extern u64* b_sub_142166E10; extern u64 c_sub_142166E10; extern void B_sub_142166E10(u8*); extern void T_sub_142166E10(u8*); void sub_142166E10() { A_sub_142166E10(&a_sub_142166E10); for (u64* p = b_sub_142166E10; p != &c_sub_142166E10; p = reinterpret_cast<u64*>(*p)) B_sub_142166E10(reinterpret_cast<u8*>(p) - 0x20); T_sub_142166E10(&a_sub_142166E10); }
+
 } // namespace wow
