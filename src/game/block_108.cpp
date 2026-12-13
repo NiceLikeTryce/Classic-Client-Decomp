@@ -19,4 +19,14 @@ void sub_141B39130(u8* p) { if (*reinterpret_cast<u64*>(p + 0x40)) { A_sub_141B3
 extern void A_sub_141B2AD60(void*, u32, void*, void*);
 void sub_141B2AD60(u8* p, void* b, u16* c) { struct { void* a; void* b; u16* c; } q = {p + 0x200, b, c}; c[0x200] = 0; A_sub_141B2AD60(&q, 0, p + 0x26c, b); }
 
+extern "C" long long _InterlockedExchangeAdd64(long long volatile*, long long);
+#pragma intrinsic(_InterlockedExchangeAdd64)
+extern u8* g_sub_141B06FD0; extern void T_sub_141B06FD0(u32, u32); void sub_141B06FD0(u8* p) { void (*const* vt)(u8*, u32) = *reinterpret_cast<void (*const**)(u8*, u32)>(p); vt[0](p, 0); u8* b = reinterpret_cast<u8*>((u64)*reinterpret_cast<u32*>(g_sub_141B06FD0 + 8)); _InterlockedExchangeAdd64(reinterpret_cast<long long volatile*>(g_sub_141B06FD0 + 0x10), -1); T_sub_141B06FD0(*reinterpret_cast<u32*>(g_sub_141B06FD0 + 0x28), *reinterpret_cast<u32*>(b + (u64)p - 4)); }
+
+extern "C" long long _InterlockedExchangeAdd64(long long volatile*, long long);
+#pragma intrinsic(_InterlockedExchangeAdd64)
+extern u8* g_sub_141B07290; extern void T_sub_141B07290(u32, u32); void sub_141B07290(u8* p) { u8* b = reinterpret_cast<u8*>((u64)*reinterpret_cast<u32*>(g_sub_141B07290 + 8)); _InterlockedExchangeAdd64(reinterpret_cast<long long volatile*>(g_sub_141B07290 + 0x10), -1); T_sub_141B07290(*reinterpret_cast<u32*>(g_sub_141B07290 + 0x28), *reinterpret_cast<u32*>(b + (u64)p - 4)); }
+
+extern void A_sub_141B1A690(u8*); void sub_141B1A690(u8* p) { if (*reinterpret_cast<u16*>(p + 0xb4) && !(p[0x94] & 1)) { A_sub_141B1A690(p); *reinterpret_cast<u32*>(p + 0x94) |= 1; } }
+
 } // namespace wow

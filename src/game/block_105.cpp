@@ -178,4 +178,8 @@ void sub_141A554D0(u8* p) { while (u8* q = *reinterpret_cast<u8**>(p + 0x40)) { 
 
 void sub_141A58E40(u64* p, u64 a) { ((void(*)(u64, u64))p[1])(a, p[2]); }
 
+extern u8* g_sub_141A76B70; extern void A_sub_141A76B70(u8**, u8); void sub_141A76B70() { if (g_sub_141A76B70) { A_sub_141A76B70(&g_sub_141A76B70, 1); g_sub_141A76B70 = nullptr; } }
+
+extern u8 g_sub_141A76BA0; bool sub_141A76BA0() { return g_sub_141A76BA0 <= 0; }
+
 } // namespace wow
