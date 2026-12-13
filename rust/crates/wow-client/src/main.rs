@@ -1826,7 +1826,8 @@ impl GpuState {
                         text: if ti.is_friendly {
                             format!("{} (Press F)", ti.name)
                         } else {
-                            format!("{} (Lv.{}, {} yd)", ti.name, ti.level, ti.distance.round() as i32)
+                            let elite = if ti.is_elite { "+" } else { "" };
+                            format!("{} (Lv.{}{elite}, {} yd)", ti.name, ti.level, ti.distance.round() as i32)
                         },
                         color: name_col,
                         font_size: 12.0,
@@ -2327,7 +2328,8 @@ impl GpuState {
                         text: if np.is_friendly {
                             np.name
                         } else {
-                            format!("{} ({})", np.name, np.level)
+                            let elite = if np.is_elite { "+" } else { "" };
+                            format!("{} ({}{elite})", np.name, np.level)
                         },
                         color: if np.is_friendly {
                             [0.35, 0.98, 0.45, 0.95]

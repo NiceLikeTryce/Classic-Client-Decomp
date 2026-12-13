@@ -646,6 +646,7 @@ pub struct TargetInfo {
     pub max_hp: i32,
     pub is_friendly: bool,
     pub is_aggro: bool,
+    pub is_elite: bool,
     pub distance: f32,
 }
 
@@ -658,6 +659,7 @@ pub struct NameplateInfo {
     pub max_hp: i32,
     pub is_friendly: bool,
     pub is_selected: bool,
+    pub is_elite: bool,
 }
 
 struct WorldCreature {
@@ -2067,6 +2069,7 @@ impl WorldRenderer {
             ("Timber Wolf", 2u8, 65, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
             ("Young Wolf", 1u8, 45, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx - 18.0, cy + 23.0, 7.5, 2.1, 0.85),
             ("Young Forest Bear", 8u8, 160, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
+            ("Grizzlepaw Bear", 10u8, 240, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 38.0, cy + 32.0, 6.0, 1.5, 1.25),
             ("Deer", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
         ];
         for (name, lvl, hp, friendly, m2p, texp, x, y, rad, phase, scale) in wildlife_specs {
@@ -2352,7 +2355,9 @@ struct KillSummary {
 
 impl WorldRenderer {
     pub fn grant_loot_for_kill(&mut self, creature_name: &str) -> Option<&'static str> {
-        let (name, icon_path, heal_hp) = if creature_name.contains("Bear") {
+        let (name, icon_path, heal_hp) = if creature_name.contains("Grizzlepaw") {
+            ("Greater Healing Potion", "Interface\\Icons\\INV_Potion_54", 90)
+        } else if creature_name.contains("Bear") {
             ("Minor Healing Potion", "Interface\\Icons\\INV_Potion_54", 45)
         } else if creature_name.contains("Wolf") {
             ("Stringy Wolf Meat", "Interface\\Icons\\INV_Misc_Food_14", 20)
@@ -2598,6 +2603,7 @@ impl WorldRenderer {
                     max_hp: c.max_hp,
                     is_friendly: c.is_friendly,
                     is_selected: self.selected_target == Some(i),
+                    is_elite: !c.is_friendly && c.max_hp >= 220,
                 });
             }
         }
@@ -2627,6 +2633,7 @@ impl WorldRenderer {
             max_hp: c.max_hp,
             is_friendly: c.is_friendly,
             is_aggro: c.alive && c.aggro,
+            is_elite: !c.is_friendly && c.max_hp >= 220,
             distance,
         })
     }
