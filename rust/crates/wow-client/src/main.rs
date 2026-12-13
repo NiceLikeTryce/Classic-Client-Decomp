@@ -116,6 +116,8 @@ struct GpuState {
     show_talents: bool,
     show_merchant: bool,
     chat_lines: Vec<(String, [f32; 4])>,
+    chat_typing: bool,
+    chat_draft: String,
     worldmap_quads: Vec<GpuQuad>,
     worldmap_rect: Rect,
     worldmap_map: String,
@@ -329,8 +331,10 @@ impl GpuState {
             show_merchant: false,
             chat_lines: vec![
                 ("Welcome to World of Warcraft Classic!".into(), [1.0, 0.85, 0.15, 1.0]),
-                ("WASD move, M map, C stats, P spells, L quests, B bag, N talents.".into(), [0.75, 0.88, 1.0, 1.0]),
+                ("WASD move, Enter chat, M map, C stats, P spells, L quests, B bag, N talents.".into(), [0.75, 0.88, 1.0, 1.0]),
             ],
+            chat_typing: false,
+            chat_draft: String::new(),
             worldmap_quads: Vec::new(),
             worldmap_rect: Rect::default(),
             worldmap_map: String::new(),
@@ -1172,6 +1176,32 @@ impl GpuState {
                         });
                     }
                 }
+                if self.chat_typing {
+                    lay.quads.push(DrawQuad {
+                        frame_name: "ChatInputBg".into(),
+                        rect: Rect {
+                            left: 14.0,
+                            bottom: 106.0,
+                            right: 360.0,
+                            top: 130.0,
+                        },
+                        texture_path: None,
+                        tex_coords: TexCoords::full(),
+                        color: [0.05, 0.05, 0.08, 0.82],
+                    });
+                    lay.texts.push(DrawText {
+                        frame_name: "ChatInputText".into(),
+                        rect: Rect {
+                            left: 20.0,
+                            bottom: 108.0,
+                            right: 354.0,
+                            top: 128.0,
+                        },
+                        text: format!("Say: {}_", self.chat_draft),
+                        color: [1.0, 1.0, 1.0, 1.0],
+                        font_size: 12.0,
+                    });
+                }
                 let bar_left = (ui_w_cur - 1024.0) * 0.5;
                 // Authentic purple MainMenuExpBar fill right inside MainMenuBar
                 let xp_frac = (p_xp as f32 / p_xpn.max(1) as f32).clamp(0.0, 1.0);
@@ -1584,21 +1614,26 @@ impl GpuState {
             let mut died_ev = false;
             let mut pending_spell_hits = Vec::new();
             if let Some(world) = self.world.as_mut() {
-                let sprint = self.keys_down.contains(&KeyCode::ShiftLeft);
-                let both_mouse = self.lmb_down && self.rmb_down;
-                let move_fwd = (if self.keys_down.contains(&KeyCode::KeyW) || both_mouse { 1.0 } else { 0.0 })
-                    - (if self.keys_down.contains(&KeyCode::KeyS) { 1.0 } else { 0.0 });
-                let strafe_qe: f32 = (if self.keys_down.contains(&KeyCode::KeyE) { 1.0 } else { 0.0 })
-                    - (if self.keys_down.contains(&KeyCode::KeyQ) { 1.0 } else { 0.0 });
-                let ad_val: f32 = (if self.keys_down.contains(&KeyCode::KeyD) { 1.0 } else { 0.0 })
-                    - (if self.keys_down.contains(&KeyCode::KeyA) { 1.0 } else { 0.0 });
-                // Classic WoW controls: A/D turn smoothly unless RMB is held (then A/D strafe!)
-                let (move_right, turn) = if self.rmb_down || world.camera.free_fly {
-                    ((strafe_qe + ad_val).clamp(-1.0, 1.0), 0.0)
+                let (move_fwd, move_right, turn, jump, sprint) = if self.chat_typing {
+                    (0.0, 0.0, 0.0, false, false)
                 } else {
-                    (strafe_qe, -ad_val)
+                    let sprint = self.keys_down.contains(&KeyCode::ShiftLeft);
+                    let both_mouse = self.lmb_down && self.rmb_down;
+                    let move_fwd = (if self.keys_down.contains(&KeyCode::KeyW) || both_mouse { 1.0 } else { 0.0 })
+                        - (if self.keys_down.contains(&KeyCode::KeyS) { 1.0 } else { 0.0 });
+                    let strafe_qe: f32 = (if self.keys_down.contains(&KeyCode::KeyE) { 1.0 } else { 0.0 })
+                        - (if self.keys_down.contains(&KeyCode::KeyQ) { 1.0 } else { 0.0 });
+                    let ad_val: f32 = (if self.keys_down.contains(&KeyCode::KeyD) { 1.0 } else { 0.0 })
+                        - (if self.keys_down.contains(&KeyCode::KeyA) { 1.0 } else { 0.0 });
+                    // Classic WoW controls: A/D turn smoothly unless RMB is held (then A/D strafe!)
+                    let (move_right, turn) = if self.rmb_down || world.camera.free_fly {
+                        ((strafe_qe + ad_val).clamp(-1.0, 1.0), 0.0)
+                    } else {
+                        (strafe_qe, -ad_val)
+                    };
+                    let jump = self.keys_down.contains(&KeyCode::Space);
+                    (move_fwd, move_right, turn, jump, sprint)
                 };
-                let jump = self.keys_down.contains(&KeyCode::Space);
 
                 if world.camera.free_fly {
                     let speed = if sprint { 180.0 } else { 60.0 };
@@ -2474,6 +2509,72 @@ impl ApplicationHandler for ClientApp {
                                     if let Some(a) = gpu.audio.as_ref() {
                                         a.play_button_click(&self.casc);
                                     }
+                                } else if gpu.screen == ClientScreen::World && gpu.chat_typing {
+                                    if code == KeyCode::Enter {
+                                        let msg = gpu.chat_draft.trim().to_string();
+                                        gpu.chat_draft.clear();
+                                        gpu.chat_typing = false;
+                                        match msg.as_str() {
+                                            "" => {}
+                                            "/dance" => {
+                                                gpu.push_chat("You burst into dance!", [1.0, 0.55, 0.25, 1.0]);
+                                                if let Some(p) = gpu.world.as_mut().and_then(|w| w.player.as_mut()) {
+                                                    p.trigger_action(3);
+                                                }
+                                            }
+                                            "/cheer" => {
+                                                gpu.push_chat("You cheer enthusiastically!", [1.0, 0.55, 0.25, 1.0]);
+                                                if let Some(p) = gpu.world.as_mut().and_then(|w| w.player.as_mut()) {
+                                                    p.trigger_action(3);
+                                                }
+                                            }
+                                            "/wave" => {
+                                                gpu.push_chat("You wave.", [1.0, 0.55, 0.25, 1.0]);
+                                            }
+                                            "/who" => {
+                                                let lvl = gpu.world.as_ref().and_then(|w| w.player.as_ref()).map(|p| p.level).unwrap_or(1);
+                                                gpu.push_chat(
+                                                    format!("[Who]: 1 player online (Level {lvl} {})", gpu.selected_race.display_name()),
+                                                    [1.0, 0.90, 0.25, 1.0],
+                                                );
+                                            }
+                                            "/help" => {
+                                                gpu.push_chat("Commands: /dance, /cheer, /wave, /who, /help", [0.75, 0.88, 1.0, 1.0]);
+                                            }
+                                            _ => {
+                                                gpu.push_chat(format!("[Say] You say: {msg}"), [1.0, 1.0, 1.0, 1.0]);
+                                            }
+                                        }
+                                    } else if code == KeyCode::Escape {
+                                        gpu.chat_draft.clear();
+                                        gpu.chat_typing = false;
+                                    } else if code == KeyCode::Backspace {
+                                        gpu.chat_draft.pop();
+                                    } else if let Some(txt) = key_ev.text.as_deref() {
+                                        for ch in txt.chars() {
+                                            if !ch.is_control() && gpu.chat_draft.len() < 64 {
+                                                gpu.chat_draft.push(ch);
+                                            }
+                                        }
+                                    }
+                                    gpu.rebuild_ui(
+                                        &self.casc,
+                                        &self.ui_env,
+                                        self.frame_env.as_ref(),
+                                        &self.strings,
+                                        self.font.as_ref(),
+                                    );
+                                } else if gpu.screen == ClientScreen::World && code == KeyCode::Enter {
+                                    gpu.chat_typing = true;
+                                    gpu.chat_draft.clear();
+                                    gpu.keys_down.clear();
+                                    gpu.rebuild_ui(
+                                        &self.casc,
+                                        &self.ui_env,
+                                        self.frame_env.as_ref(),
+                                        &self.strings,
+                                        self.font.as_ref(),
+                                    );
                                 } else if gpu.screen == ClientScreen::World {
                                     let mut hud_dirty = false;
                                     let teleport_dest = match code {
