@@ -35,22 +35,14 @@ def lift_simple(name: str, ins_list: list) -> tuple[str, str] | None:
     for ins in ins_list:
         if ins.mnemonic in ("insb", "std", "cld", "hlt", "lahf", "out", "in", "loop", "jrcxz", "retf", "enter"):
             return None
-
-    fn_start = ins_list[0].address
-    fn_end = ins_list[-1].address + ins_list[-1].size
-    labels: set[int] = set()
-    for ins in ins_list:
-        if (ins.mnemonic in JCC_OPS or ins.mnemonic == "jmp") and ins.op_str.strip().startswith("0x"):
-            tgt = int(ins.op_str.strip(), 16)
-            if fn_start <= tgt < fn_end:
-                labels.add(tgt)
+        if ins.mnemonic in JCC_OPS:
+            return None
 
     decls: list[str] = []
     body: list[str] = []
     env = {"rcx": "a1", "rdx": "a2", "r8": "a3", "r9": "a4", "rax": "0",
-           "rbx": "v_rbx", "rdi": "v_rdi", "rsi": "v_rsi", "xmm0": "0.0f", "xmm1": "0.0f"}
+           "xmm0": "0.0f", "xmm1": "0.0f"}
     used_args = set()
-    used_locals = set()
     used_ret = False
     float_ret = False
     last_cmp_pair: tuple[str, str] | None = None
@@ -81,15 +73,10 @@ def lift_simple(name: str, ins_list: list) -> tuple[str, str] | None:
     def set_reg(dst: str, val: str, bits: int = 64) -> bool:
         nonlocal used_ret
         r64 = REG32.get(dst, REG8.get(dst, dst))
-        if r64 not in ("rax", "rcx", "rdx", "r8", "r9", "r10", "r11", "rbx", "rdi", "rsi"):
+        if r64 not in ("rax", "rcx", "rdx", "r8", "r9", "r10", "r11"):
             return False
         if r64 == "rax":
             used_ret = True
-        if r64 in ("rbx", "rdi", "rsi"):
-            used_locals.add(r64)
-            body.append(f"v_{r64} = (u64)({val});")
-            env[r64] = f"v_{r64}"
-            return True
         env[r64] = val
         return True
 
@@ -109,29 +96,19 @@ def lift_simple(name: str, ins_list: list) -> tuple[str, str] | None:
     i = 0
     while i < len(ins_list):
         ins = ins_list[i]
-        if ins.address in labels:
-            body.append(f"L_{ins.address:x}:")
         mn, op_str = ins.mnemonic, ins.op_str.strip()
         parts = [p.strip() for p in op_str.split(",")] if op_str else []
 
         if mn == "nop":
             i += 1
             continue
-        if mn in ("push", "pop") and op_str in ("rbx", "rdi", "rsi"):
+        if i == 0 and mn == "sub" and op_str == "rsp, 0x28":
             has_frame = True
             i += 1
             continue
-        if mn == "sub" and parts[0] == "rsp":
-            has_frame = True
-            i += 1
-            continue
-        if mn == "add" and parts[0] == "rsp":
-            i += 1
-            continue
-        if mn == "mov" and len(parts) == 2 and (
-            (parts[0].startswith("qword ptr [rsp") and parts[1] in ("rbx", "rdi", "rsi"))
-            or (parts[1].startswith("qword ptr [rsp") and parts[0] in ("rbx", "rdi", "rsi"))
-        ):
+        if mn == "add" and op_str == "rsp, 0x28":
+            if not has_frame:
+                return None
             i += 1
             continue
 
@@ -265,7 +242,7 @@ def lift_simple(name: str, ins_list: list) -> tuple[str, str] | None:
             if not sv or not dv:
                 return None
             if mn == "sar":
-                val = f"((i64)({dv}) >> {sv})"
+                val = f"((std::int64_t)({dv}) >> {sv})"
             elif mn == "shr":
                 val = f"((u64)({dv}) >> {sv})"
             else:
@@ -288,23 +265,7 @@ def lift_simple(name: str, ins_list: list) -> tuple[str, str] | None:
                 b, c = expr(parts[1]), expr(parts[2])
                 if not b or not c or not set_reg(parts[0], f"({b} * {c})"):
                     return None
-        elif mn in JCC_OPS and op_str.startswith("0x"):
-            if not last_cmp_pair:
-                return None
-            tgt = int(op_str, 16)
-            if tgt not in labels:
-                return None
-            signed = mn in ("jl", "jle", "jg", "jge")
-            cast = "(i64)" if signed else "(u64)"
-            body.append(f"if ({cast}({last_cmp_pair[0]}) {JCC_OPS[mn]} {cast}({last_cmp_pair[1]})) goto L_{tgt:x};")
-        elif mn == "jmp" and op_str.startswith("0x"):
-            tgt = int(op_str, 16)
-            if tgt in labels:
-                body.append(f"goto L_{tgt:x};")
-                i += 1
-                continue
-            if i != len(ins_list) - 1:
-                return None
+        elif mn == "jmp" and i == len(ins_list) - 1 and op_str.startswith("0x"):
             c_idx += 1
             fn = f"T{c_idx}_{name}"
             max_arg = 0
@@ -335,8 +296,7 @@ def lift_simple(name: str, ins_list: list) -> tuple[str, str] | None:
             return None
         i += 1
 
-    loc_decls = " ".join(f"u64 v_{r} = 0;" for r in sorted(used_locals))
-    full_body = f"{loc_decls} {' '.join(body)}".strip()
+    full_body = " ".join(body).strip()
     max_arg = 0
     for idx_r, r in enumerate(("rcx", "rdx", "r8", "r9"), 1):
         if r in used_args or re.search(rf"\ba{idx_r}\b", full_body):

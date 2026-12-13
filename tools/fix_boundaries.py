@@ -38,7 +38,7 @@ def main() -> int:
     fixed = 0
     sizes_after: Counter[int] = Counter()
     for r in rows:
-        if r["status"].strip().lower() != "todo":
+        if r["status"].strip().lower() == "matched":
             continue
         rva = int(r["rva"], 16)
         va = int(r["address"], 16)
