@@ -28,6 +28,10 @@ def norm(i) -> str:
 def gen(name: str, L, s: str) -> tuple[str, str] | None:
     sig = [norm(i) for i in L]
     t = f"T_{name}"
+    if sig == ["ret"]:
+        return "", f"void {name}() {{}}"
+    if sig == ["mov rax, rdx", "movzx r9d, r8b", "sub rax, rcx", "sar rax, 3", "mov r8, rax", "jmp T"]:
+        return f"extern void {t}(u64*, u64*, i64, u8);", f"void {name}(u64* a, u64* b, u8 c) {{ {t}(a, b, b - a, c); }}"
     if sig == ["jmp T"]:
         return f"extern void {t}();", f"void {name}() {{ {t}(); }}"
     if sig == ["mov edx, dword ptr [rip]", "lea rcx, [rip]", "jmp T"]:
@@ -105,7 +109,7 @@ def main() -> int:
         if r["status"] != "todo" or r["name"] in skip:
             continue
         sz, rva = int(r["size"]), int(r["rva"], 16)
-        if not 4 <= sz <= 60 or pe.get_data(rva - 1, 1) != b"\xcc":
+        if not 1 <= sz <= 60 or (rva % 16 != 0 and pe.get_data(rva - 1, 1) != b"\xcc"):
             continue
         b = pe.get_data(rva, sz)
         if b"\xcc" in b:

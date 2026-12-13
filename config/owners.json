@@ -530,5 +530,9 @@
   "src/game/block_142.cpp": {
     "claimed_at": "2026-12-10",
     "owner": "NiceLikeTryce"
+  },
+  "src/game/sweep_matched_01.cpp": {
+    "claimed_at": "2026-12-13",
+    "owner": "NiceLikeTryce"
   }
 }
