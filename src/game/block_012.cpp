@@ -201,11 +201,11 @@ u16 sub_14030E8C0(u8* p) { u16 x = 0; (*reinterpret_cast<void (**)(u8*, u16*, u3
 
 extern void A_sub_1403101B0(u32, u16, u16, u32, u32, u32, u32); void sub_1403101B0(u16 a, u16 b) { A_sub_1403101B0(0, a, b, (u32)-1, 0, 0, 0); }
 
-extern u32 A_sub_1403102A0(u16, u16); u32 sub_1403102A0(u16 a, u16 b) { return A_sub_1403102A0(a, b) == 0x28; }
+extern u32 A_sub_1403102A0(u32, u32); u32 sub_1403102A0(u16 a, u16 b) { return A_sub_1403102A0(a, b) == 0x28; }
 
-extern u32 A_sub_140310340(u16, u16); u32 sub_140310340(u16 a, u16 b) { return A_sub_140310340(a, b) == 0x22; }
+extern u32 A_sub_140310340(u32, u32); u32 sub_140310340(u16 a, u16 b) { return A_sub_140310340(a, b) == 0x22; }
 
-extern u32 A_sub_140310360(u16, u16); u32 sub_140310360(u16 a, u16 b) { return A_sub_140310360(a, b) == 0x2d; }
+extern u32 A_sub_140310360(u32, u32); u32 sub_140310360(u16 a, u16 b) { return A_sub_140310360(a, b) == 0x2d; }
 
 u64 sub_1403149F0(u64* p) { if (!p) return 0; return *p; }
 

@@ -4255,30 +4255,13 @@ u64 sub_14020A030(u64 a1, u64 a2, u64 a3, u64 a4) {
 }
 
 u64 sub_14020B370(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0;
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    r9 = (u64)(u32)(*(u8*)(rcx));
-    { u8 _r = (u8)((u8)(r9)) & (u8)((u8)(r9)); zf = (_r == 0); sf = (_r >> 7) & 1; cf = 0; of = 0; }
-    if (zf) goto L_14020B3A8;
-    L_14020B380:;
-    { u64 _r = (u64)(rdx) & (u64)(rdx); zf = (_r == 0); sf = (_r >> 63) & 1; cf = 0; of = 0; }
-    if (zf) goto L_14020B3A8;
-    r9 = (r9 & ~0xFFULL) | (u8)((((u8)(r9)) & (0xc0ULL)));
-    zf = ((u8)((((u8)(r9)) & (0xc0ULL))) == 0); sf = ((u8)((((u8)(r9)) & (0xc0ULL))) >> (7)) & 1; cf = 0; of = 0;
-    rax = (u64)(rdx - 1);
-    rcx = (u64)((rcx) + 1); zf = ((u64)(rcx) == 0);
-    r8 = (u64)(u32)((u8)(r9));
-    { u8 _a = (u8)((u8)(r8)), _b = (u8)(0x80ULL), _r = _a - _b; zf = (_r == 0); cf = (_a < _b); sf = (_r >> 7) & 1; of = (((_a ^ _b) & (_a ^ _r)) >> 7) & 1; }
-    if (zf) { rax = (u64)(rdx); }
-    r9 = (u64)(u32)(*(u8*)(rcx));
-    rdx = (u64)(rax);
-    { u8 _r = (u8)((u8)(r9)) & (u8)((u8)(r9)); zf = (_r == 0); sf = (_r >> 7) & 1; cf = 0; of = 0; }
-    if (!zf) goto L_14020B380;
-    L_14020B3A8:;
-    rax = (u64)(rcx);
-    return rax;
-    return rax;
+    u8* s = (u8*)a1;
+    u64 n = a2;
+    while (*s && n) {
+        if ((*s & 0xC0) != 0x80) --n;
+        ++s;
+    }
+    return (u64)s;
 }
 
 u64 sub_14020BCF0(u64 a1, u64 a2, u64 a3, u64 a4) {

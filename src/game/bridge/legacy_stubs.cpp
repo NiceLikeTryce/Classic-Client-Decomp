@@ -5334,9 +5334,9 @@ u32 A_sub_14023B160(void*) { return 0; }
 u32 A_sub_1402D0D70(u8*, u64, u64*) { return 0; }
 u32 A_sub_1402D0D70(void*, u32, void*) { return 0; }
 u32 A_sub_1402DB520(u32) { return 0; }
-u32 A_sub_1403102A0(u16, u16) { return 0; }
-u32 A_sub_140310340(u16, u16) { return 0; }
-u32 A_sub_140310360(u16, u16) { return 0; }
+u32 A_sub_1403102A0(u32, u32) { return 0; }
+u32 A_sub_140310340(u32, u32) { return 0; }
+u32 A_sub_140310360(u32, u32) { return 0; }
 u32 A_sub_14031B9B0(u8*, u8*) { return 0; }
 u32 A_sub_140335830(void*, u32) { return 0; }
 u32 A_sub_1403647A0() { return 0; }

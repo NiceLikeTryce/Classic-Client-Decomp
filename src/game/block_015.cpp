@@ -8772,28 +8772,12 @@ u64 sub_1403E7ADD(u64 a1, u64 a2, u64 a3, u64 a4) {
 }
 
 u64 sub_1403E8FB0(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    rsp -= 8; *(u64*)rsp = (u64)(rbx);
-    rsp = (u64)(((rsp) - (0x20ULL)));
-    zf = ((u64)(rsp) == (u64)(0x20ULL)); cf = ((u64)(rsp) < (u64)(0x20ULL)); sf = ((u64)(((rsp) - (0x20ULL))) >> (63)) & 1; of = 0;
-    xmm[0] = (u64)(*(u16*)(rcx + 0x14));
-    rbx = (u64)(rdx);
-    xmm[1] = (u64)(*(u16*)(rcx + 0x10));
-    rdx = (u64)(rsp + 0x30);
-    xmm[0] = (u64)(([&](){ u32 _ua = (u32)(xmm[0]), _ub = (u32)(*(u16*)(rcx + 0xc)); float _fa = *(float*)&_ua, _fb = *(float*)&_ub, _fr = _fa - _fb; return *(u32*)&_fr; })());
-    xmm[1] = (u64)(([&](){ u32 _ua = (u32)(xmm[1]), _ub = (u32)(*(u16*)(rcx + 8)); float _fa = *(float*)&_ua, _fb = *(float*)&_ub, _fr = _fa - _fb; return *(u32*)&_fr; })());
-    rcx = (u64)(rbx);
-    *(u16*)(rsp + 0x30) = (u16)(xmm[0]);
-    *(u16*)(rsp + 0x34) = (u16)(xmm[1]);
-    rax = F_1415967A0_sub_1403E8FB0(rcx, rdx, r8, r9);
-    rax = (u64)(rbx);
-    rsp = (u64)(((rsp) + (0x20ULL)));
-    zf = ((u64)(((rsp) + (0x20ULL))) == 0); sf = ((u64)(((rsp) + (0x20ULL))) >> (63)) & 1; cf = 0; of = 0;
-    rbx = (u64)(*(u64*)rsp); rsp += 8;
-    return rax;
-    return rax;
+    struct Vec2f { float x, y; };
+    Vec2f v;
+    v.x = *(float*)(a1 + 0x14) - *(float*)(a1 + 0x0C);
+    v.y = *(float*)(a1 + 0x10) - *(float*)(a1 + 0x08);
+    F_1415967A0_sub_1403E8FB0(a2, (u64)&v, a3, a4);
+    return a2;
 }
 
 u64 sub_1403E9DF0(u64 a1, u64 a2, u64 a3, u64 a4) {

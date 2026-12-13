@@ -1,4 +1,5 @@
 #include "wow/types.h"
+#include <intrin.h>
 
 namespace wow {
 
@@ -7993,30 +7994,23 @@ u64 sub_140385DE0(u64 a1, u64 a2, u64 a3, u64 a4) {
 }
 
 u64 sub_140387B10(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    r8 = (u64)(*(u16*)(rcx + 0xc8));
-    rax = (u64)(*(u16*)(rcx + 0xc0));
-    *(u16*)(rdx) = (u16)(rax);
-    *(u16*)(rdx + 8) = (u16)(r8);
-    { u64 _r = (u64)(r8) & (u64)(r8); zf = (_r == 0); sf = (_r >> 63) & 1; cf = 0; of = 0; }
-    if (zf) goto L_140387B48;
-    rax = (u64)(u32)(*(u16*)(r8 + 8));
-    { u32 _r = (u32)((u32)(rax)) & (u32)((u32)(rax)); zf = (_r == 0); sf = (_r >> 31) & 1; cf = 0; of = 0; }
-    if (zf) goto L_140387B41;
-    L_140387B32:;
-    rcx = (u64)(u32)(rax + 1);
-    if ((u16)rax == (u16)(*(u16*)(r8 + 8))) { *(u16*)(r8 + 8) = (u16)((u32)(rcx)); zf = 1; } else { rax = (u64)(u16)(*(u16*)(r8 + 8)); zf = 0; }
-    if (zf) goto L_140387B48;
-    { u32 _r = (u32)((u32)(rax)) & (u32)((u32)(rax)); zf = (_r == 0); sf = (_r >> 31) & 1; cf = 0; of = 0; }
-    if (!zf) goto L_140387B32;
-    L_140387B41:;
-    *(u16*)(rdx) = (u16)(0ULL);
-    L_140387B48:;
-    rax = (u64)(rdx);
-    return rax;
-    return rax;
+    struct RefCtrl { u64 vtbl; volatile long uses; };
+    struct SharedPtr { void* ptr; RefCtrl* ctrl; };
+    SharedPtr* out = (SharedPtr*)a2;
+    void* p = *(void**)(a1 + 0xC0);
+    RefCtrl* c = *(RefCtrl**)(a1 + 0xC8);
+    out->ptr = p;
+    out->ctrl = c;
+    if (c) {
+        long cur = c->uses;
+        while (cur != 0) {
+            long prev = _InterlockedCompareExchange(&c->uses, cur + 1, cur);
+            if (prev == cur) return (u64)out;
+            cur = prev;
+        }
+        out->ptr = nullptr;
+    }
+    return (u64)out;
 }
 
 u64 sub_140387CA0(u64 a1, u64 a2, u64 a3, u64 a4) {
