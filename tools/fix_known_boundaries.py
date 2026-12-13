@@ -47,14 +47,7 @@ def main() -> int:
         return False
 
     checks = [
-        (rb"\x40\x53\x48\x83\xec\x20\x48\x8b\xd9\xe8", 24, lambda ins: st.match_27_set(ins) is not None),
-        (rb"\x48\x83\xec\x28\x48\x8b\x41", 35, lambda ins: st.match_38_cb(ins) is not None),
-        (rb"\x40\x53\x48\x83\xec\x20\x48\x8b\x59", 46, lambda ins: st.match_49_cb(ins) is not None),
-        (rb"\x48\x83\xec\x28\xe8", 41, lambda ins: st.match_44_cb(ins) is not None),
-        (rb"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20", 110, lambda ins: [st.norm(x) for x in ins] == st.SIG_110),
-        (rb"\x48\x83\xec\x68", 78, lambda ins: st.match_78_fwd(ins) is not None),
-        (rb"\x48\x83\xec\x58", 70, lambda ins: st.match_70_fwd(ins) is not None),
-        (rb"\x48\x83\xec\x68", 81, lambda ins: st.match_81_fwd(ins) is not None),
+        (rb"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20", 109, lambda ins: st.match_109_sso(ins) is not None),
     ]
 
     hits: list[tuple[int, int]] = []
