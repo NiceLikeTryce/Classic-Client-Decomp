@@ -19,4 +19,9 @@ extern u8 a_sub_1420B1BF0, b_sub_1420B1BF0; void sub_1420B1BF0(u8* p) { u8* q = 
 
 void sub_1420A3960(u8* p) { u8* a = (*reinterpret_cast<u8* (**)(u8*, u32, u32)>(*reinterpret_cast<u8**>(p + 8)))(p, 0, 0x82); a[0x80] = 0; }
 
+void F1_sub_14209C000(u64, long long);
+void sub_14209C000(u64 c, u64 d, i32 r8, u64 r9) {
+    F1_sub_14209C000(r9, r8);
+}
+
 } // namespace wow

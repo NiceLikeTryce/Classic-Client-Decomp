@@ -77,4 +77,9 @@ extern u8* g_sub_141D63470; u32 sub_141D63470(u32 a) { u8* p = g_sub_141D63470; 
 
 u8 sub_141D66B70(u8* p) { return (p[0x18] & 7) == 0; }
 
+void F1_sub_141D42490(u64, u64, u32);
+void sub_141D42490(u64 c, u64 d, u64 r8, u32 r9) {
+    F1_sub_141D42490(c, r8, r9);
+}
+
 } // namespace wow

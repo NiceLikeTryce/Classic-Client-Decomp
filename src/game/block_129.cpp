@@ -56,4 +56,24 @@ void sub_142079C60(u8** p) { (*reinterpret_cast<void (**)(u8**)>(*reinterpret_ca
 
 void sub_142079C70(u8** p) { (*reinterpret_cast<void (**)(u8**)>(*reinterpret_cast<u8**>(*p + 0x298) + 0x18))(p); }
 
+void sub_142069310(u8* c) {
+    (*(void(**)(u8*))(*(u8**)(c + 0x2e0) + 0x18))(c);
+}
+
+void sub_142069320(u8* c) {
+    (*(void(**)(u8*))(*(u8**)(c + 0x2e0) + 0x20))(c);
+}
+
+void sub_142069330(u8* c) {
+    (*(void(**)(u8*))(*(u8**)(c + 0x2e0) + 0x28))(c);
+}
+
+void sub_142069360(u8* c) {
+    (*(void(**)(u8*))(*(u8**)(c + 0x2e8)))(c);
+}
+
+void sub_142069370(u8* c) {
+    (*(void(**)(u8*))(*(u8**)(c + 0x2e8) + 0x38))(c);
+}
+
 } // namespace wow

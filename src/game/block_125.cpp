@@ -174,4 +174,14 @@ extern u64 a_sub_141F7CD60, b_sub_141F7CD60; extern u32 c_sub_141F7CD60; extern 
 
 void sub_141F67B50(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 8); (*reinterpret_cast<void (*const**)(u8*, u64)>(q))[0x78 / 8](q, *reinterpret_cast<u64*>(p + 0x18)); }
 
+void F1_sub_141F57CB0(u64, u64);
+void sub_141F57CB0(u64 c, u64 d, u64 r8, u64 r9) {
+    F1_sub_141F57CB0(d, r9);
+}
+
+void F1_sub_141F70200(u64, u32);
+void sub_141F70200(u64 c, u64 d, u32 r8) {
+    F1_sub_141F70200(d, r8);
+}
+
 } // namespace wow

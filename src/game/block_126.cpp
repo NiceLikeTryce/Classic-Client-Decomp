@@ -117,4 +117,9 @@ void sub_141F9D710(u8* c) {
     }
 }
 
+void sub_141F8A2C0(u8* c) {
+    u8* p = *(u8**)(c + 0x48);
+    (*(void(**)(u8*))(*(u8**)p + 8))(p);
+}
+
 } // namespace wow
