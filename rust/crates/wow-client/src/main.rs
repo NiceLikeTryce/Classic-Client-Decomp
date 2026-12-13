@@ -457,32 +457,36 @@ impl GpuState {
 
         if self.screen == ClientScreen::World {
             if let Some(world) = self.world.as_mut() {
-                let speed = if self.keys_down.contains(&KeyCode::ShiftLeft) {
-                    180.0
-                } else {
-                    60.0
-                };
-                let fwd = world.camera.forward();
-                let right = world.camera.right();
-                if self.keys_down.contains(&KeyCode::KeyW) {
-                    world.camera.pos += fwd * speed * dt;
+                let sprint = self.keys_down.contains(&KeyCode::ShiftLeft);
+                let move_fwd = (if self.keys_down.contains(&KeyCode::KeyW) { 1.0 } else { 0.0 })
+                    - (if self.keys_down.contains(&KeyCode::KeyS) { 1.0 } else { 0.0 });
+                let move_right = (if self.keys_down.contains(&KeyCode::KeyD) { 1.0 } else { 0.0 })
+                    - (if self.keys_down.contains(&KeyCode::KeyA) { 1.0 } else { 0.0 });
+                let jump = self.keys_down.contains(&KeyCode::Space);
+
+                if world.camera.free_fly {
+                    let speed = if sprint { 180.0 } else { 60.0 };
+                    let fwd = world.camera.forward();
+                    let right = world.camera.right();
+                    world.camera.pos += (fwd * move_fwd + right * move_right) * speed * dt;
+                    if jump {
+                        world.camera.pos.z += speed * dt;
+                    }
+                    if self.keys_down.contains(&KeyCode::ControlLeft) {
+                        world.camera.pos.z -= speed * dt;
+                    }
                 }
-                if self.keys_down.contains(&KeyCode::KeyS) {
-                    world.camera.pos -= fwd * speed * dt;
-                }
-                if self.keys_down.contains(&KeyCode::KeyD) {
-                    world.camera.pos += right * speed * dt;
-                }
-                if self.keys_down.contains(&KeyCode::KeyA) {
-                    world.camera.pos -= right * speed * dt;
-                }
-                if self.keys_down.contains(&KeyCode::Space) {
-                    world.camera.pos.z += speed * dt;
-                }
-                if self.keys_down.contains(&KeyCode::ControlLeft) {
-                    world.camera.pos.z -= speed * dt;
-                }
-                world.update_camera(&self.queue, self.config.width, self.config.height);
+                world.step_player_and_camera(
+                    &self.queue,
+                    (self.config.width, self.config.height),
+                    world_renderer::MoveInput {
+                        dt,
+                        fwd: move_fwd,
+                        right: move_right,
+                        jump,
+                        sprint,
+                    },
+                );
             }
         } else {
             let elapsed_ms = self.start_time.elapsed().as_millis() as u32;
@@ -648,6 +652,10 @@ impl ApplicationHandler for ClientApp {
                                     gpu.enter_login();
                                 } else if code == KeyCode::F2 {
                                     gpu.enter_world(&self.casc);
+                                } else if code == KeyCode::F3 {
+                                    if let Some(w) = gpu.world.as_mut() {
+                                        w.camera.free_fly = !w.camera.free_fly;
+                                    }
                                 }
                             }
                             ElementState::Released => {
@@ -680,6 +688,17 @@ impl ApplicationHandler for ClientApp {
                             }
                         }
                         gpu.last_cursor = Some((position.x, position.y));
+                    }
+                }
+            }
+            WindowEvent::MouseWheel { delta, .. } => {
+                if let Some(gpu) = self.gpu.as_mut() {
+                    if let Some(w) = gpu.world.as_mut() {
+                        let dy = match delta {
+                            winit::event::MouseScrollDelta::LineDelta(_, y) => y,
+                            winit::event::MouseScrollDelta::PixelDelta(p) => (p.y / 40.0) as f32,
+                        };
+                        w.camera.orbit_dist = (w.camera.orbit_dist - dy * 1.2).clamp(3.0, 28.0);
                     }
                 }
             }

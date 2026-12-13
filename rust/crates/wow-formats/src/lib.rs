@@ -159,18 +159,31 @@ mod tests {
         let hm_raw = casc
             .read_by_path("Character\\Human\\Male\\HumanMale.m2")
             .expect("read HumanMale.m2");
-        let hm = parse_m2(&hm_raw).expect("parse HumanMale.m2");
-        let hm_mats = hm.compute_bone_matrices(0, 250);
+        let mut hm = parse_m2(&hm_raw).expect("parse HumanMale.m2");
+        let stand_idx = hm.sequences.iter().position(|s| s.id == 0).unwrap();
+        let run_idx = hm.sequences.iter().position(|s| s.id == 5).unwrap();
+        let jump_idx = hm.sequences.iter().position(|s| s.id == 37 || s.id == 38);
+        for seq_i in [stand_idx, run_idx] {
+            if let Some(afid) = hm.external_anim_fdid(seq_i) {
+                if let Ok(anim_raw) = casc.read_by_fdid(afid) {
+                    hm.apply_external_anim(seq_i, &anim_raw);
+                }
+            }
+        }
+        let hm_mats_0 = hm.compute_bone_matrices(run_idx, 0);
+        let hm_mats_mid = hm.compute_bone_matrices(run_idx, 300);
+        let moving_bones = hm_mats_0
+            .iter()
+            .zip(hm_mats_mid.iter())
+            .filter(|(a, b)| !a.abs_diff_eq(**b, 1e-4))
+            .count();
         println!(
-            "HumanMale: v={}, {} verts, {} bones, {} seqs, {} skin_fdids",
-            hm.version,
-            hm.vertices.len(),
+            "HumanMale: {} bones, {} afids, Run(seq={run_idx}) moving_bones={moving_bones}, jump={jump_idx:?}",
             hm.bones.len(),
-            hm.sequences.len(),
-            hm.skin_fdids.len()
+            hm.anim_files.len()
         );
         assert!(hm.vertices.len() > 1000);
         assert!(hm.bones.len() > 50);
-        assert_eq!(hm_mats.len(), hm.bones.len());
+        assert!(moving_bones > 10, "expected real animated bones in Run sequence!");
     }
 }

@@ -52,6 +52,9 @@ pub struct M2Track<T> {
     pub global_sequence: i16,
     pub timestamps: Vec<Vec<u32>>,
     pub values: Vec<Vec<T>>,
+    /// Raw `(count, offset)` descriptors per sequence so external `.anim` files can hydrate missing tracks.
+    pub raw_ts_refs: Vec<(usize, usize)>,
+    pub raw_val_refs: Vec<(usize, usize)>,
 }
 
 impl<T: Clone> M2Track<T> {
@@ -118,6 +121,13 @@ pub struct M2Camera {
     pub fov_rad: f32,
 }
 
+#[derive(Debug, Clone, Copy)]
+pub struct AnimFileRef {
+    pub anim_id: u16,
+    pub sub_anim_id: u16,
+    pub file_data_id: u32,
+}
+
 #[derive(Debug, Clone)]
 pub struct M2Model {
     pub name: String,
@@ -131,6 +141,7 @@ pub struct M2Model {
     pub tex_lookup: Vec<u16>,
     pub cameras: Vec<M2Camera>,
     pub skin_fdids: Vec<u32>,
+    pub anim_files: Vec<AnimFileRef>,
 }
 
 #[derive(Debug, Clone)]
@@ -228,8 +239,10 @@ where
     let (val_n, val_off) = read_array_hdr(md20, off + 12)?;
 
     let mut timestamps = Vec::with_capacity(ts_n);
+    let mut raw_ts_refs = Vec::with_capacity(ts_n);
     for i in 0..ts_n {
         let (cnt, sub_off) = read_array_hdr(md20, ts_off + i * 8)?;
+        raw_ts_refs.push((cnt, sub_off));
         let mut seq_ts = Vec::with_capacity(cnt);
         if sub_off + cnt * 4 <= md20.len() {
             for j in 0..cnt {
@@ -240,8 +253,10 @@ where
     }
 
     let mut values = Vec::with_capacity(val_n);
+    let mut raw_val_refs = Vec::with_capacity(val_n);
     for i in 0..val_n {
         let (cnt, sub_off) = read_array_hdr(md20, val_off + i * 8)?;
+        raw_val_refs.push((cnt, sub_off));
         let mut seq_vals = Vec::with_capacity(cnt);
         if sub_off + cnt * elem_size <= md20.len() {
             for j in 0..cnt {
@@ -256,6 +271,8 @@ where
         global_sequence,
         timestamps,
         values,
+        raw_ts_refs,
+        raw_val_refs,
     })
 }
 
@@ -267,6 +284,7 @@ pub fn parse_m2(data: &[u8]) -> Result<M2Model, M2Error> {
     let mut md20_slice: Option<&[u8]> = None;
     let mut skin_fdids = Vec::new();
     let mut txids: Vec<u32> = Vec::new();
+    let mut anim_files: Vec<AnimFileRef> = Vec::new();
 
     if &data[0..4] == b"MD21" {
         let mut pos = 0usize;
@@ -286,6 +304,15 @@ pub fn parse_m2(data: &[u8]) -> Result<M2Model, M2Error> {
                 b"TXID" => {
                     for &chunk in payload.as_chunks::<4>().0 {
                         txids.push(u32::from_le_bytes(chunk));
+                    }
+                }
+                b"AFID" => {
+                    for chunk in payload.as_chunks::<8>().0 {
+                        anim_files.push(AnimFileRef {
+                            anim_id: u16::from_le_bytes([chunk[0], chunk[1]]),
+                            sub_anim_id: u16::from_le_bytes([chunk[2], chunk[3]]),
+                            file_data_id: u32::from_le_bytes([chunk[4], chunk[5], chunk[6], chunk[7]]),
+                        });
                     }
                 }
                 _ => {}
@@ -483,6 +510,7 @@ pub fn parse_m2(data: &[u8]) -> Result<M2Model, M2Error> {
         tex_lookup,
         cameras,
         skin_fdids,
+        anim_files,
     })
 }
 
@@ -546,6 +574,42 @@ pub fn parse_skin(data: &[u8]) -> Result<M2Skin, M2Error> {
 }
 
 impl M2Model {
+    /// Find the external `.anim` FileDataID for a sequence index if `(seq.flags & 0x20) == 0`.
+    pub fn external_anim_fdid(&self, seq_idx: usize) -> Option<u32> {
+        let seq = self.sequences.get(seq_idx)?;
+        if (seq.flags & 0x20) != 0 {
+            return None;
+        }
+        self.anim_files
+            .iter()
+            .find(|a| a.anim_id == seq.id && a.sub_anim_id == seq.variation_index && a.file_data_id != 0)
+            .map(|a| a.file_data_id)
+    }
+
+    /// Hydrate bone animation tracks for `seq_idx` from a loaded `.anim` file (`AFM2` chunk or raw).
+    pub fn apply_external_anim(&mut self, seq_idx: usize, anim_raw: &[u8]) {
+        // Strip AFM2 chunk wrapper if present (WoW 8.x+ / Classic 1.14.2)
+        let payload = if anim_raw.len() >= 8 && &anim_raw[0..4] == b"AFM2" {
+            let len = u32::from_le_bytes(anim_raw[4..8].try_into().unwrap()) as usize;
+            &anim_raw[8..(8 + len).min(anim_raw.len())]
+        } else {
+            anim_raw
+        };
+
+        for b in &mut self.bones {
+            hydrate_track(&mut b.translation, seq_idx, payload, 12, read_vec3);
+            hydrate_track(&mut b.rotation, seq_idx, payload, 8, |buf, o| {
+                Ok(unpack_comp_quat([
+                    read_i16(buf, o)?,
+                    read_i16(buf, o + 2)?,
+                    read_i16(buf, o + 4)?,
+                    read_i16(buf, o + 6)?,
+                ]))
+            });
+            hydrate_track(&mut b.scale, seq_idx, payload, 12, read_vec3);
+        }
+    }
+
     /// Compute exact world-space bone matrices for `seq_idx` at `time_ms` using
     /// Blizzard's pivot -> scale -> rotate -> translate -> unpivot -> parent chain.
     pub fn compute_bone_matrices(&self, seq_idx: usize, time_ms: u32) -> Vec<Mat4> {
@@ -622,6 +686,46 @@ impl M2Model {
         } else {
             let dur = self.sequences.get(seq_idx).map(|s| s.duration).unwrap_or(0);
             if dur > 0 { time_ms % dur } else { 0 }
+        }
+    }
+}
+
+fn hydrate_track<T, F>(
+    track: &mut M2Track<T>,
+    seq_idx: usize,
+    payload: &[u8],
+    elem_size: usize,
+    parse_elem: F,
+) where
+    F: Fn(&[u8], usize) -> Result<T, M2Error>,
+{
+    if track.global_sequence >= 0 {
+        return;
+    }
+    if let Some(&(cnt, off)) = track.raw_ts_refs.get(seq_idx) {
+        if cnt > 0 && off + cnt * 4 <= payload.len() {
+            let mut ts = Vec::with_capacity(cnt);
+            for j in 0..cnt {
+                if let Ok(v) = read_u32(payload, off + j * 4) {
+                    ts.push(v);
+                }
+            }
+            if let Some(slot) = track.timestamps.get_mut(seq_idx) {
+                *slot = ts;
+            }
+        }
+    }
+    if let Some(&(cnt, off)) = track.raw_val_refs.get(seq_idx) {
+        if cnt > 0 && off + cnt * elem_size <= payload.len() {
+            let mut vals = Vec::with_capacity(cnt);
+            for j in 0..cnt {
+                if let Ok(v) = parse_elem(payload, off + j * elem_size) {
+                    vals.push(v);
+                }
+            }
+            if let Some(slot) = track.values.get_mut(seq_idx) {
+                *slot = vals;
+            }
         }
     }
 }
