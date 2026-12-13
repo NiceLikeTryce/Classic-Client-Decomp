@@ -170,10 +170,11 @@ extern u8 a_sub_1414FF290; extern u8 b_sub_1414FF290; extern u8 c_sub_1414FF290;
 extern u8 a_sub_141AF4D10; extern u8 b_sub_141AF4D10; extern u8 c_sub_141AF4D10; extern void A_sub_141AF4D10(void*, u32); extern void B_sub_141AF4D10(void*, u32); extern void T_sub_141AF4D10(void*, u32); void sub_141AF4D10() { A_sub_141AF4D10(&a_sub_141AF4D10, 0); B_sub_141AF4D10(&b_sub_141AF4D10, 0); T_sub_141AF4D10(&c_sub_141AF4D10, 0); }
 extern u8 a_sub_141B5E890; extern u8 b_sub_141B5E890; extern u8 c_sub_141B5E890; extern void A_sub_141B5E890(void*, u32); extern void B_sub_141B5E890(void*, u32); extern void T_sub_141B5E890(void*, u32); void sub_141B5E890() { A_sub_141B5E890(&a_sub_141B5E890, 0); B_sub_141B5E890(&b_sub_141B5E890, 0); T_sub_141B5E890(&c_sub_141B5E890, 0); }
 
-u8 sub_14250DC10(const char* a, const char* b) { while (*a && *a == *b) { ++a; ++b; } return *a == *b; }
 
 extern u8 g_sub_142513490[]; u8* sub_142513490(u32 a, u8* b, u32 c, u32 d) { if (a == 1 || a == 3) return b + ((u64)c + d) * 4; if (a == 5) return b + (u64)d * 8; return g_sub_142513490; }
 
 extern u8 A_sub_1425245E0(u8*, u32); u8 sub_1425245E0(u8* p, u32 d) { if (!A_sub_1425245E0(p, d)) return 0; return d == 0xbd || d == 0x1d1; }
+
+u8 sub_14250DC10(const char* a, const char* b) { i32 d; while (1) { u8 c1 = *a; u8 c2 = *b; d = c1 - c2; if (d != 0) break; ++a; ++b; if (!c2) break; } return d == 0; }
 
 } // namespace wow

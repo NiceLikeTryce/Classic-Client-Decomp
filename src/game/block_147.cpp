@@ -432,14 +432,16 @@ extern u8 g_sub_1424F71B0; u8* sub_1424F71B0(u8* p) { *reinterpret_cast<void**>(
 extern void A_sub_140B22D20(u8*); u8 sub_140B22D20(u8* p) { A_sub_140B22D20(p); return 1; }
 extern void A_sub_140BE3CD0(u8*); u8 sub_140BE3CD0(u8* p) { A_sub_140BE3CD0(p); return 1; }
 
-extern u8 g_sub_1424C1010; u8* sub_1424C1010(u8* p) { *reinterpret_cast<void**>(p) = &g_sub_1424C1010; *reinterpret_cast<u8**>(p + 0x20) = p + 0x28; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<u32*>(p + 0x28) = 0; return p; }
 
 extern void T_sub_1424D4A30(u64, u64, u32, u32, u64); void sub_1424D4A30(u64 a, u64 b, u32, u32 d, u16 e, u64 f) { T_sub_1424D4A30(a, b, d, e, f); }
 
-extern u8 g_sub_1424DA590; u8* sub_1424DA590(u8* p) { *reinterpret_cast<void**>(p) = &g_sub_1424DA590; *reinterpret_cast<u8**>(p + 0x20) = p + 0x28; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<u32*>(p + 0x28) = 0; return p; }
 
 extern u8 g_sub_1424E3CF0; u8* sub_1424E3CF0(u8* p) { *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<void**>(p) = &g_sub_1424E3CF0; *reinterpret_cast<u64*>(p + 0x40) = 0; *reinterpret_cast<u64*>(p + 0x48) = 0; *reinterpret_cast<u64*>(p + 0x50) = 0; return p; }
 
 extern u8 g_sub_1424F8400; u8* sub_1424F8400(u8* p) { *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<void**>(p) = &g_sub_1424F8400; *reinterpret_cast<u64*>(p + 0x20) = 0; *reinterpret_cast<u64*>(p + 0x28) = 0; *reinterpret_cast<u64*>(p + 0x30) = 0; p[0x48] = 0; *reinterpret_cast<u64*>(p + 0x50) = 0; *reinterpret_cast<u64*>(p + 0x58) = 0; *reinterpret_cast<u64*>(p + 0x60) = 0; return p; }
+
+extern u8 g_sub_1424C1010; u8* sub_1424C1010(u8* p) { u32* a = reinterpret_cast<u32*>(p + 0x28); *reinterpret_cast<u32**>(p + 0x20) = a; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<void**>(p) = &g_sub_1424C1010; *a = 0; return p; }
+
+extern u8 g_sub_1424DA590; u8* sub_1424DA590(u8* p) { u32* a = reinterpret_cast<u32*>(p + 0x28); *reinterpret_cast<u32**>(p + 0x20) = a; *reinterpret_cast<u32*>(p + 0x18) = 0; *reinterpret_cast<void**>(p) = &g_sub_1424DA590; *a = 0; return p; }
 
 } // namespace wow
