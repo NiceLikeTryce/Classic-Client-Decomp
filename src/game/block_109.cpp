@@ -110,6 +110,13 @@ void sub_141B67090(u8* c) {
 }
 
 void F1_sub_141B4E9E0(u8*, u32, u8*);
+    u64 r8 = d[1] ^ (d[1] >> 0x21);
+    r8 *= 0xff51afd7ed558ccdULL;
+    u64 r9 = (r8 ^ (r8 >> 0x21)) * 0xc4ceb9fe1a85ec53ULL;
+    F1_sub_141B4E9E0(c + 0x28, (u32)(r9 ^ (r9 >> 0x21)), (u8*)d);
+}
+
+void F1_sub_141B4E9E0(u8*, u32, u8*);
 void sub_141B4E9E0(u8* c, u64* d) {
     u64 r8 = d[1] ^ (d[1] >> 0x21);
     r8 *= 0xff51afd7ed558ccdULL;

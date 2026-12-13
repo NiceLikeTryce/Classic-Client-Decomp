@@ -116,4 +116,12 @@ E_sub_1414E1E60* sub_1414E1E60(E_sub_1414E1E60* c, E_sub_1414E1E60* d, E_sub_141
     return (E_sub_1414E1E60*)((u8*)r8 + sz);
 }
 
+struct E_sub_1414E1E60 { u8 p[0x110]; };
+void F1_sub_1414E1E60(E_sub_1414E1E60*, E_sub_1414E1E60*, long long);
+E_sub_1414E1E60* sub_1414E1E60(E_sub_1414E1E60* c, E_sub_1414E1E60* d, E_sub_1414E1E60* r8) {
+    long long sz = (d - c) * sizeof(E_sub_1414E1E60);
+    F1_sub_1414E1E60(r8, c, sz);
+    return (E_sub_1414E1E60*)((u8*)r8 + sz);
+}
+
 } // namespace wow
