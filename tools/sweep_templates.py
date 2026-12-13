@@ -134,6 +134,40 @@ def gen_110(name: str) -> tuple[str, str]:
     return decls, code
 
 
+SIG_46 = [
+    "push rbx", "sub rsp, 0x20", "mov edx, 1", "mov rbx, rcx", "call T",
+    "call T", "movaps xmm1, xmm0", "mov rcx, rbx", "call T", "mov eax, 1",
+    "add rsp, 0x20", "pop rbx", "ret",
+]
+SIG_44A = [
+    "push rbx", "sub rsp, 0x20", "lea rax, [rip]", "mov dword ptr [rcx + 0x18], 0",
+    "mov qword ptr [rcx], rax", "mov rbx, rcx", "add rcx, 0x20", "call T",
+    "mov rax, rbx", "add rsp, 0x20", "pop rbx", "ret",
+]
+SIG_44B = [
+    "sub rsp, 0x28", "mov eax, dword ptr [rip]", "inc eax", "mov dword ptr [rip], eax",
+    "cmp eax, 1", "jne T", "call T", "lea rcx, [rip]", "add rsp, 0x28", "jmp T",
+]
+
+
+def gen_46(name: str) -> tuple[str, str]:
+    d = f"extern void ca_{name}(void*, u32); extern f32 gf_{name}(); extern void pf_{name}(void*, f32);"
+    c = f"i32 {name}(void* lua) {{ ca_{name}(lua, 1); pf_{name}(lua, gf_{name}()); return 1; }}"
+    return d, c
+
+
+def gen_44a(name: str) -> tuple[str, str]:
+    d = f"extern u8 gv_{name}; extern void if20_{name}(u64*);"
+    c = f"O44* {name}(O44* self) {{ self->f18 = 0; self->vtbl = &gv_{name}; if20_{name}(&self->f20); return self; }}"
+    return d, c
+
+
+def gen_44b(name: str) -> tuple[str, str]:
+    d = f"extern i32 gr_{name}; extern u8 gd_{name}; extern void io_{name}(); extern void ar_{name}(u8*);"
+    c = f"void {name}() {{ if (++gr_{name} == 1) io_{name}(); ar_{name}(&gd_{name}); }}"
+    return d, c
+
+
 SIG_55 = [
     "sub rsp, 0x28", "xor edx, edx", "lea rcx, [rip]", "call T", "mov rax, qword ptr [rip]",
     "lea rcx, [rip]", "mov byte ptr [rax], 0", "mov qword ptr [rip], 0", "add rsp, 0x28", "jmp T",
@@ -390,6 +424,22 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_110:
                 d, c = gen_110(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 46:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_46:
+                d, c = gen_46(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 44:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            n_ins = [norm(x) for x in ins]
+            if n_ins == SIG_44A:
+                d, c = gen_44a(row["name"])
+                cands.append((row, b, d, c))
+            elif n_ins == SIG_44B:
+                d, c = gen_44b(row["name"])
+                cands.append((row, b, d, c))
         if sz == 55:
             b = pe.get_data(rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -451,6 +501,7 @@ def main() -> int:
         "struct S110 { void* data; u64 len; std::int64_t cap; };\n"
         "struct O110 { void* vtbl; u64 f8; u64 f10; S110* s; };\n"
         "struct O41 { void* vtbl; u64 f8; };\n"
+        "struct O44 { void* vtbl; u64 f8; u64 f10; u32 f18; u32 pad; u64 f20; };\n"
         "struct N86 { N86* next; i32 key; };\n"
         "struct CI175 { u8* vtbl; u8* cur; u8* end; u8 p[0x0c]; u8 legit; u8 p2[0x13]; i32 depth; i32 max_depth; };\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
@@ -489,7 +540,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_10.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_11.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -500,7 +551,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_10.cpp"
+            row["unit"] = "src/game/sweep_templates_11.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -509,7 +560,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_10.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_11.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
