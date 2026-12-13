@@ -3673,6 +3673,8 @@ impl ApplicationHandler for ClientApp {
                                                     &self.casc,
                                                     self.font.as_ref(),
                                                 );
+                                            } else if let Some(err) = w.take_action_error() {
+                                                gpu.push_chat(err, [1.0, 0.30, 0.30, 1.0]);
                                             }
                                             hud_dirty = true;
                                         }
@@ -4015,8 +4017,20 @@ impl ApplicationHandler for ClientApp {
                                                         &self.strings,
                                                         self.font.as_ref(),
                                                     );
-                                                } else if let Some(a) = gpu.audio.as_ref() {
-                                                    a.play_button_click(&self.casc);
+                                                } else {
+                                                    if let Some(err) = gpu.world.as_mut().and_then(|wr| wr.take_action_error()) {
+                                                        gpu.push_chat(err, [1.0, 0.30, 0.30, 1.0]);
+                                                        gpu.rebuild_ui(
+                                                            &self.casc,
+                                                            &self.ui_env,
+                                                            self.frame_env.as_ref(),
+                                                            &self.strings,
+                                                            self.font.as_ref(),
+                                                        );
+                                                    }
+                                                    if let Some(a) = gpu.audio.as_ref() {
+                                                        a.play_button_click(&self.casc);
+                                                    }
                                                 }
                                                 handled_hud = true;
                                             }

@@ -1214,6 +1214,7 @@ pub struct WorldRenderer {
     ring_friendly_bg: wgpu::BindGroup,
     pub selected_target: Option<usize>,
     last_target_range_bucket: Option<(bool, bool)>,
+    last_action_error: Option<&'static str>,
     last_view_proj: Mat4,
     elapsed_sec: f32,
     fog_color: [f32; 4],
@@ -1531,6 +1532,7 @@ impl WorldRenderer {
             ring_friendly_bg,
             selected_target: None,
             last_target_range_bucket: None,
+            last_action_error: None,
             last_view_proj: Mat4::IDENTITY,
             elapsed_sec: 0.0,
             fog_color: [0.50, 0.67, 0.86, 1.0],
@@ -2878,8 +2880,13 @@ impl WorldRenderer {
         }
     }
 
+    pub fn take_action_error(&mut self) -> Option<&'static str> {
+        self.last_action_error.take()
+    }
+
     pub fn perform_action(&mut self, slot: u8) -> Vec<CombatHit> {
         let mut hits = Vec::new();
+        self.last_action_error = None;
         if slot == 1 || slot == 2 {
             let needs_target = match self.selected_target.and_then(|ti| self.creatures.get(ti)) {
                 Some(c) => !c.alive || c.is_friendly,
@@ -2918,6 +2925,7 @@ impl WorldRenderer {
             _ => 25,
         };
         if p.mana < mana_cost {
+            self.last_action_error = Some("Not enough mana.");
             return hits;
         }
         p.mana -= mana_cost;
@@ -2943,7 +2951,11 @@ impl WorldRenderer {
                 if let Some(ti) = self.selected_target {
                     if let Some(c) = self.creatures.get_mut(ti) {
                         let delta = c.pos - p_pos;
-                        if c.alive && !c.is_friendly && delta.length() <= 8.0 {
+                        if !c.alive || c.is_friendly {
+                            self.last_action_error = Some("You cannot attack that target.");
+                        } else if delta.length() > 8.0 {
+                            self.last_action_error = Some("You are too far away!");
+                        } else {
                             p.yaw = delta.y.atan2(delta.x);
                             let base_dmg = 22 + (p_lvl - 1) * 6 + melee_bonus;
                             let dmg = if melee_crit { base_dmg * 3 / 2 } else { base_dmg };
@@ -2971,13 +2983,19 @@ impl WorldRenderer {
                             });
                         }
                     }
+                } else {
+                    self.last_action_error = Some("There is nothing to attack.");
                 }
             }
             2 => {
                 if let Some(ti) = self.selected_target {
                     if let Some(c) = self.creatures.get(ti) {
                         let delta = c.pos - p_pos;
-                        if c.alive && !c.is_friendly && delta.length() <= 35.0 {
+                        if !c.alive || c.is_friendly {
+                            self.last_action_error = Some("You cannot attack that target.");
+                        } else if delta.length() > 35.0 {
+                            self.last_action_error = Some("Out of range.");
+                        } else {
                             p.yaw = delta.y.atan2(delta.x);
                             let base_dmg = 32 + (p_lvl - 1) * 6 + spell_bonus;
                             let dmg = if spell_crit { base_dmg * 3 / 2 } else { base_dmg };
@@ -2992,6 +3010,8 @@ impl WorldRenderer {
                             });
                         }
                     }
+                } else {
+                    self.last_action_error = Some("There is nothing to attack.");
                 }
             }
             5 => {
