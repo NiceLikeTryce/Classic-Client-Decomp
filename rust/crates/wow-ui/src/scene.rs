@@ -47,6 +47,21 @@ pub struct DrawQuad {
     pub color: [f32; 4],
 }
 
+#[derive(Debug, Clone)]
+pub struct DrawText {
+    pub frame_name: String,
+    pub rect: Rect,
+    pub text: String,
+    pub color: [f32; 4],
+    pub font_size: f32,
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct ScreenLayout {
+    pub quads: Vec<DrawQuad>,
+    pub texts: Vec<DrawText>,
+}
+
 pub struct UiEnvironment {
     pub templates: HashMap<String, FrameDef>,
     pub tex_templates: HashMap<String, TextureDef>,
@@ -215,6 +230,17 @@ impl UiEnvironment {
     }
 
     pub fn layout_screen(&self, root_name: &str, screen_w: f32, screen_h: f32) -> Vec<DrawQuad> {
+        self.layout_screen_full(root_name, screen_w, screen_h, None)
+            .quads
+    }
+
+    pub fn layout_screen_full(
+        &self,
+        root_name: &str,
+        screen_w: f32,
+        screen_h: f32,
+        strings: Option<&crate::strings::StringTable>,
+    ) -> ScreenLayout {
         let ui_h = 768.0f32;
         let ui_w = ui_h * (screen_w / screen_h.max(1.0));
         let screen_rect = Rect {
@@ -228,25 +254,27 @@ impl UiEnvironment {
         rects.insert("GlueParent".into(), screen_rect);
         rects.insert("UIParent".into(), screen_rect);
 
-        let mut quads = Vec::new();
+        let mut out = ScreenLayout::default();
         if let Some(root) = self
             .root_frames
             .iter()
             .find(|f| f.name.as_deref() == Some(root_name))
         {
-            self.emit_frame(root, "", screen_rect, true, &mut rects, &mut quads);
+            self.emit_frame(root, "", screen_rect, true, strings, &mut rects, &mut out);
         }
-        quads
+        out
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn emit_frame(
         &self,
         raw_def: &FrameDef,
         parent_id: &str,
         parent_rect: Rect,
         force_show: bool,
+        strings: Option<&crate::strings::StringTable>,
         rects: &mut HashMap<String, Rect>,
-        quads: &mut Vec<DrawQuad>,
+        out: &mut ScreenLayout,
     ) {
         let def = self.merge_templates(raw_def, 0);
         if def.hidden && !force_show {
@@ -299,7 +327,7 @@ impl UiEnvironment {
                     top: rect.top - bd.inset_top,
                 };
                 if inner.width() > 0.5 && inner.height() > 0.5 {
-                    quads.push(DrawQuad {
+                    out.quads.push(DrawQuad {
                         frame_name: my_id.clone(),
                         rect: inner,
                         texture_path: Some(bg.clone()),
@@ -335,7 +363,7 @@ impl UiEnvironment {
             if t.file.is_none() && t.color[3] <= 0.01 {
                 continue;
             }
-            quads.push(DrawQuad {
+            out.quads.push(DrawQuad {
                 frame_name: my_id.clone(),
                 rect: trect,
                 texture_path: t.file.clone(),
@@ -344,8 +372,53 @@ impl UiEnvironment {
             });
         }
 
+        // Emit authentic button text attribute if present
+        if let Some(txt_key) = &def.text {
+            let resolved_txt = strings
+                .map(|st| st.resolve(txt_key).to_string())
+                .unwrap_or_else(|| txt_key.clone());
+            if !resolved_txt.is_empty() && rect.width() > 1.0 && rect.height() > 1.0 {
+                out.texts.push(DrawText {
+                    frame_name: my_id.clone(),
+                    rect,
+                    text: resolved_txt,
+                    color: [1.0, 0.82, 0.0, 1.0],
+                    font_size: 14.0,
+                });
+            }
+        }
+
+        // Emit explicit <FontString> labels
+        for fs in &def.font_strings {
+            if fs.hidden {
+                continue;
+            }
+            if let Some(txt_key) = &fs.text {
+                let resolved_txt = strings
+                    .map(|st| st.resolve(txt_key).to_string())
+                    .unwrap_or_else(|| txt_key.clone());
+                if !resolved_txt.is_empty() {
+                    let frect = if fs.anchors.is_empty() {
+                        rect
+                    } else {
+                        let anchors = substitute_anchors(&fs.anchors, &my_id);
+                        resolve_rect(&anchors, fs.width, fs.height, rect, &|n| {
+                            rects.get(n).copied()
+                        })
+                    };
+                    out.texts.push(DrawText {
+                        frame_name: my_id.clone(),
+                        rect: frect,
+                        text: resolved_txt,
+                        color: fs.color,
+                        font_size: 13.0,
+                    });
+                }
+            }
+        }
+
         for child in &def.children {
-            self.emit_frame(child, &my_id, rect, false, rects, quads);
+            self.emit_frame(child, &my_id, rect, false, strings, rects, out);
         }
     }
 }

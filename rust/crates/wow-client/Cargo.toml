@@ -8,6 +8,8 @@ winit.workspace = true
 wgpu.workspace = true
 pollster.workspace = true
 bytemuck.workspace = true
+glam.workspace = true
+fontdue.workspace = true
 wow-casc = { path = "../wow-casc" }
 wow-formats = { path = "../wow-formats" }
 wow-ui = { path = "../wow-ui" }

@@ -2,11 +2,13 @@
 
 pub mod layout;
 pub mod scene;
+pub mod strings;
 pub mod xml;
 
 #[cfg(test)]
 mod tests {
     use crate::scene::{load_ui_texture, UiEnvironment};
+    use crate::strings::StringTable;
     use std::path::Path;
     use wow_casc::CascArchive;
 
@@ -17,32 +19,34 @@ mod tests {
             return;
         }
         let casc = CascArchive::open(game_dir).expect("open CASC");
+        let strings = StringTable::load_glue_strings(&casc);
+        println!(
+            "Loaded {} localization strings (LOGIN={:?}, QUIT={:?})",
+            strings.len(),
+            strings.resolve("LOGIN"),
+            strings.resolve("QUIT")
+        );
+        for probe in [
+            "Fonts\\FRIZQT__.TTF",
+            "Fonts\\ARIALN.TTF",
+            "Interface\\GLUES\\MODELS\\UI_MainMenu\\UI_MainMenu.m2",
+            "Interface\\GLUES\\MODELS\\UI_MainMenu\\UI_MainMenu00.skin",
+            "Interface\\GLUES\\MODELS\\UI_MainMenu_Classic\\UI_MainMenu_Classic.m2",
+            "Interface\\GLUES\\MODELS\\UI_Human\\UI_Human.m2",
+            "Character\\Human\\Male\\HumanMale.m2",
+        ] {
+            println!("  probe({probe}) = {}", casc.has_path(probe));
+        }
+
         let env = UiEnvironment::load_toc(&casc, "Interface\\GlueXML\\GlueXML_Vanilla.toc")
             .expect("load GlueXML_Vanilla.toc");
-        println!(
-            "Loaded {} XML files, {} virtual templates, {} root frames",
-            env.loaded_xml_count,
-            env.templates.len(),
-            env.root_frames.len()
-        );
         assert!(env.loaded_xml_count > 20);
-
         let quads = env.layout_screen("AccountLogin", 1280.0, 720.0);
-        println!("AccountLogin produced {} authentic draw quads:", quads.len());
-        let mut decoded_ok = 0usize;
-        for q in &quads {
-            if let Some(tp) = &q.texture_path {
-                let ok = load_ui_texture(&casc, tp).is_some();
-                if ok {
-                    decoded_ok += 1;
-                }
-                println!(
-                    "  [{}] ({:.0},{:.0})->({:.0},{:.0}) tex={} ok={}",
-                    q.frame_name, q.rect.left, q.rect.bottom, q.rect.right, q.rect.top, tp, ok
-                );
-            }
-        }
-        println!("Successfully decoded {decoded_ok} real BLP textures for AccountLogin!");
+        let decoded_ok = quads
+            .iter()
+            .filter_map(|q| q.texture_path.as_deref())
+            .filter(|tp| load_ui_texture(&casc, tp).is_some())
+            .count();
         assert!(!quads.is_empty());
         assert!(decoded_ok > 0);
     }

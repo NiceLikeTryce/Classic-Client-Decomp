@@ -1,10 +1,16 @@
 //! Clean, zero-guessing WoW Classic 1.14.2 Rust client.
-//! Renders UI strictly from Blizzard's real GlueXML/FrameXML and BLP2 textures in CASC.
+//! Renders the real animated 3D Dark Portal M2 scene + authentic Blizzard GlueXML UI + Friz Quadrata text.
+
+mod m2_renderer;
+mod text_renderer;
 
 use bytemuck::{Pod, Zeroable};
+use m2_renderer::M2SceneRenderer;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
+use std::time::Instant;
+use text_renderer::FontRasterizer;
 use wgpu::util::DeviceExt;
 use winit::application::ApplicationHandler;
 use winit::dpi::LogicalSize;
@@ -12,7 +18,8 @@ use winit::event::WindowEvent;
 use winit::event_loop::{ActiveEventLoop, EventLoop};
 use winit::window::{Window, WindowId};
 use wow_casc::CascArchive;
-use wow_ui::scene::{load_ui_texture, DrawQuad, UiEnvironment};
+use wow_ui::scene::{load_ui_texture, DrawQuad, DrawText, UiEnvironment};
+use wow_ui::strings::StringTable;
 
 const SHADER_WGSL: &str = r#"
 struct VertexIn {
@@ -71,10 +78,18 @@ struct GpuState {
     white_bind_group: wgpu::BindGroup,
     tex_cache: HashMap<String, wgpu::BindGroup>,
     quads: Vec<GpuQuad>,
+    m2_bg: Option<M2SceneRenderer>,
+    start_time: Instant,
 }
 
 impl GpuState {
-    fn new(window: Arc<Window>, casc: &CascArchive, env: &UiEnvironment) -> Self {
+    fn new(
+        window: Arc<Window>,
+        casc: &CascArchive,
+        env: &UiEnvironment,
+        strings: &StringTable,
+        font: Option<&FontRasterizer>,
+    ) -> Self {
         let size = window.inner_size();
         let instance = wgpu::Instance::default();
         let surface = instance
@@ -194,8 +209,25 @@ impl GpuState {
             cache: None,
         });
 
-        let white_bind_group =
-            upload_rgba_texture(&device, &queue, &bind_group_layout, &sampler, 1, 1, &[255, 255, 255, 255]);
+        let white_bind_group = upload_rgba_texture(
+            &device,
+            &queue,
+            &bind_group_layout,
+            &sampler,
+            1,
+            1,
+            &[255, 255, 255, 255],
+        );
+
+        let m2_bg = M2SceneRenderer::load(
+            &device,
+            &queue,
+            format,
+            (config.width, config.height),
+            casc,
+            "Interface\\GLUES\\MODELS\\UI_MainMenu\\UI_MainMenu.m2",
+            "Interface\\GLUES\\MODELS\\UI_MainMenu\\UI_MainMenu00.skin",
+        );
 
         let mut state = Self {
             window,
@@ -209,34 +241,112 @@ impl GpuState {
             white_bind_group,
             tex_cache: HashMap::new(),
             quads: Vec::new(),
+            m2_bg,
+            start_time: Instant::now(),
         };
-        state.rebuild_ui(casc, env);
+        state.rebuild_ui(casc, env, strings, font);
         state
     }
 
-    fn resize(&mut self, width: u32, height: u32, casc: &CascArchive, env: &UiEnvironment) {
+    fn resize(
+        &mut self,
+        width: u32,
+        height: u32,
+        casc: &CascArchive,
+        env: &UiEnvironment,
+        strings: &StringTable,
+        font: Option<&FontRasterizer>,
+    ) {
         if width == 0 || height == 0 {
             return;
         }
         self.config.width = width;
         self.config.height = height;
         self.surface.configure(&self.device, &self.config);
-        self.rebuild_ui(casc, env);
+        if let Some(m2) = self.m2_bg.as_mut() {
+            m2.resize(&self.device, &self.queue, width, height);
+        }
+        self.rebuild_ui(casc, env, strings, font);
     }
 
-    fn rebuild_ui(&mut self, casc: &CascArchive, env: &UiEnvironment) {
+    fn rebuild_ui(
+        &mut self,
+        casc: &CascArchive,
+        env: &UiEnvironment,
+        strings: &StringTable,
+        font: Option<&FontRasterizer>,
+    ) {
         let w = self.config.width as f32;
         let h = self.config.height as f32;
-        let draw_quads = env.layout_screen("AccountLogin", w, h);
+        let layout = env.layout_screen_full("AccountLogin", w, h, Some(strings));
         let ui_h = 768.0f32;
         let ui_w = ui_h * (w / h.max(1.0));
+        let px_scale = h / ui_h;
 
         self.quads.clear();
-        for q in draw_quads {
+        for q in layout.quads {
             if let Some(gq) = self.build_gpu_quad(&q, ui_w, ui_h, casc) {
                 self.quads.push(gq);
             }
         }
+        if let Some(f) = font {
+            for t in layout.texts {
+                if let Some(gq) = self.build_text_quad(&t, ui_w, ui_h, px_scale, f) {
+                    self.quads.push(gq);
+                }
+            }
+        }
+    }
+
+    fn build_text_quad(
+        &self,
+        t: &DrawText,
+        ui_w: f32,
+        ui_h: f32,
+        px_scale: f32,
+        font: &FontRasterizer,
+    ) -> Option<GpuQuad> {
+        let px = (t.font_size * px_scale).max(10.0);
+        let (tw, th, rgba) = font.rasterize_label(&t.text, px, t.color)?;
+        let bg = upload_rgba_texture(
+            &self.device,
+            &self.queue,
+            &self.bind_group_layout,
+            &self.sampler,
+            tw,
+            th,
+            &rgba,
+        );
+        let ui_tw = tw as f32 / px_scale;
+        let ui_th = th as f32 / px_scale;
+        let cx = (t.rect.left + t.rect.right) * 0.5;
+        let cy = (t.rect.bottom + t.rect.top) * 0.5;
+
+        let x0 = ((cx - ui_tw * 0.5) / ui_w) * 2.0 - 1.0;
+        let x1 = ((cx + ui_tw * 0.5) / ui_w) * 2.0 - 1.0;
+        let y0 = ((cy - ui_th * 0.5) / ui_h) * 2.0 - 1.0;
+        let y1 = ((cy + ui_th * 0.5) / ui_h) * 2.0 - 1.0;
+
+        let c = [1.0, 1.0, 1.0, 1.0];
+        let verts = [
+            UiVertex { pos: [x0, y0], uv: [0.0, 1.0], color: c },
+            UiVertex { pos: [x1, y0], uv: [1.0, 1.0], color: c },
+            UiVertex { pos: [x1, y1], uv: [1.0, 0.0], color: c },
+            UiVertex { pos: [x0, y0], uv: [0.0, 1.0], color: c },
+            UiVertex { pos: [x1, y1], uv: [1.0, 0.0], color: c },
+            UiVertex { pos: [x0, y1], uv: [0.0, 0.0], color: c },
+        ];
+        let vertex_buffer = self
+            .device
+            .create_buffer_init(&wgpu::util::BufferInitDescriptor {
+                label: Some("ui-text-vb"),
+                contents: bytemuck::cast_slice(&verts),
+                usage: wgpu::BufferUsages::VERTEX,
+            });
+        Some(GpuQuad {
+            vertex_buffer,
+            bind_group: bg,
+        })
     }
 
     fn build_gpu_quad(
@@ -299,7 +409,12 @@ impl GpuState {
         })
     }
 
-    fn render(&self) {
+    fn render(&mut self) {
+        let elapsed_ms = self.start_time.elapsed().as_millis() as u32;
+        if let Some(m2) = self.m2_bg.as_mut() {
+            m2.update_animation(&self.queue, elapsed_ms);
+        }
+
         let Ok(frame) = self.surface.get_current_texture() else {
             return;
         };
@@ -309,21 +424,32 @@ impl GpuState {
         let mut encoder = self
             .device
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
-                label: Some("ui-encoder"),
+                label: Some("main-encoder"),
             });
+
+        let has_bg = self.m2_bg.is_some();
+        if let Some(m2) = self.m2_bg.as_ref() {
+            m2.render(&mut encoder, &view);
+        }
+
         {
+            let load_op = if has_bg {
+                wgpu::LoadOp::Load
+            } else {
+                wgpu::LoadOp::Clear(wgpu::Color {
+                    r: 0.03,
+                    g: 0.04,
+                    b: 0.07,
+                    a: 1.0,
+                })
+            };
             let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("ui-pass"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
                     view: &view,
                     resolve_target: None,
                     ops: wgpu::Operations {
-                        load: wgpu::LoadOp::Clear(wgpu::Color {
-                            r: 0.03,
-                            g: 0.04,
-                            b: 0.07,
-                            a: 1.0,
-                        }),
+                        load: load_op,
                         store: wgpu::StoreOp::Store,
                     },
                 })],
@@ -402,6 +528,8 @@ fn upload_rgba_texture(
 struct ClientApp {
     casc: CascArchive,
     ui_env: UiEnvironment,
+    strings: StringTable,
+    font: Option<FontRasterizer>,
     gpu: Option<GpuState>,
 }
 
@@ -412,7 +540,13 @@ impl ApplicationHandler for ClientApp {
                 .with_title("World of Warcraft Classic 1.14.2 (Rust)")
                 .with_inner_size(LogicalSize::new(1280.0, 720.0));
             let win = Arc::new(event_loop.create_window(attrs).expect("create window"));
-            self.gpu = Some(GpuState::new(win, &self.casc, &self.ui_env));
+            self.gpu = Some(GpuState::new(
+                win,
+                &self.casc,
+                &self.ui_env,
+                &self.strings,
+                self.font.as_ref(),
+            ));
         }
     }
 
@@ -421,13 +555,21 @@ impl ApplicationHandler for ClientApp {
             WindowEvent::CloseRequested => event_loop.exit(),
             WindowEvent::Resized(new_size) => {
                 if let Some(gpu) = self.gpu.as_mut() {
-                    gpu.resize(new_size.width, new_size.height, &self.casc, &self.ui_env);
+                    gpu.resize(
+                        new_size.width,
+                        new_size.height,
+                        &self.casc,
+                        &self.ui_env,
+                        &self.strings,
+                        self.font.as_ref(),
+                    );
                     gpu.window.request_redraw();
                 }
             }
             WindowEvent::RedrawRequested => {
-                if let Some(gpu) = self.gpu.as_ref() {
+                if let Some(gpu) = self.gpu.as_mut() {
                     gpu.render();
+                    gpu.window.request_redraw();
                 }
             }
             _ => {}
@@ -449,19 +591,27 @@ fn main() {
     });
     let ui_env = UiEnvironment::load_toc(&casc, "Interface\\GlueXML\\GlueXML_Vanilla.toc")
         .expect("Failed to load GlueXML_Vanilla.toc");
+    let strings = StringTable::load_glue_strings(&casc);
+    let font = casc
+        .read_by_path("Fonts\\FRIZQT__.TTF")
+        .ok()
+        .and_then(|bytes| FontRasterizer::from_ttf(&bytes));
 
     println!(
-        "Loaded WoW {} ({} CASC files, {} GlueXML files, {} templates)",
+        "Loaded WoW {} ({} CASC files, {} GlueXML files, {} templates, font={})",
         casc.version,
         casc.file_count(),
         ui_env.loaded_xml_count,
-        ui_env.templates.len()
+        ui_env.templates.len(),
+        font.is_some()
     );
 
     let event_loop = EventLoop::new().expect("create event loop");
     let mut app = ClientApp {
         casc,
         ui_env,
+        strings,
+        font,
         gpu: None,
     };
     event_loop.run_app(&mut app).expect("run event loop");
