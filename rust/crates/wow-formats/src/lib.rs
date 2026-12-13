@@ -1,13 +1,119 @@
 //! Exact binary format decoders for WoW Classic 1.14.2 (BLP2, M2, DB2, WMO, ADT).
 
+pub mod adt;
 pub mod blp;
 pub mod m2;
+pub mod wmo;
 
 #[cfg(test)]
 mod tests {
+    use crate::adt::{parse_adt, AssetRef};
     use crate::m2::{parse_m2, parse_skin};
+    use crate::wmo::{parse_wmo_group, parse_wmo_root};
     use std::path::Path;
     use wow_casc::CascArchive;
+
+    #[test]
+    fn test_decode_real_elwynn_adt_and_wmo_placements() {
+        let game_dir = Path::new(r"G:\G Cortana\Projects\WoW-1.14.2-Rust\game-client-v1142");
+        if !game_dir.exists() {
+            return;
+        }
+        let casc = CascArchive::open(game_dir).expect("open CASC");
+        // Azeroth_31_49 = Elwynn Forest (Northshire / Goldshire)
+        let root_raw = casc
+            .read_by_path("World\\Maps\\Azeroth\\Azeroth_31_49.adt")
+            .expect("read Azeroth_31_49.adt");
+        let tex0_raw = casc
+            .read_by_path("World\\Maps\\Azeroth\\Azeroth_31_49_tex0.adt")
+            .ok();
+        let obj0_raw = casc
+            .read_by_path("World\\Maps\\Azeroth\\Azeroth_31_49_obj0.adt")
+            .ok();
+
+        let tile = parse_adt(&root_raw, tex0_raw.as_deref(), obj0_raw.as_deref())
+            .expect("parse Elwynn ADT");
+        assert_eq!(tile.chunks.len(), 256, "expected 256 terrain chunks");
+        assert!(
+            !tile.textures.is_empty() || !tile.texture_fdids.is_empty(),
+            "expected terrain textures (MTEX or MDID)"
+        );
+        assert!(!tile.doodads.is_empty(), "expected M2 doodad placements");
+        assert!(!tile.wmos.is_empty(), "expected WMO building placements");
+
+        // Compute exact terrain world XY bounds from MCNK base_pos and verify placements fall inside!
+        let mut min_x = f32::MAX;
+        let mut max_x = f32::MIN;
+        let mut min_y = f32::MAX;
+        let mut max_y = f32::MIN;
+        for ch in &tile.chunks {
+            let (verts, _, _, _) = ch.build_mesh();
+            for p in verts {
+                min_x = min_x.min(p[0]);
+                max_x = max_x.max(p[0]);
+                min_y = min_y.min(p[1]);
+                max_y = max_y.max(p[1]);
+            }
+        }
+        let in_bounds_doodads = tile
+            .doodads
+            .iter()
+            .filter(|d| {
+                d.world_pos.x >= min_x - 100.0
+                    && d.world_pos.x <= max_x + 100.0
+                    && d.world_pos.y >= min_y - 100.0
+                    && d.world_pos.y <= max_y + 100.0
+            })
+            .count();
+        println!(
+            "Elwynn 31_49: {} chunks, {} texs, {} doodads ({} in exact tile bounds!), {} WMOs, bounds X=[{:.1},{:.1}] Y=[{:.1},{:.1}]",
+            tile.chunks.len(),
+            tile.textures.len(),
+            tile.doodads.len(),
+            in_bounds_doodads,
+            tile.wmos.len(),
+            min_x, max_x, min_y, max_y
+        );
+        assert!(
+            in_bounds_doodads * 2 >= tile.doodads.len(),
+            "doodad placement coordinates misaligned with terrain!"
+        );
+
+        // Decode first WMO building directly from this tile!
+        let first_wmo = &tile.wmos[0];
+        let wmo_raw = match &first_wmo.name_or_fdid {
+            AssetRef::Path(p) => casc.read_by_path(p).expect("read WMO by path"),
+            AssetRef::FileDataId(id) => casc.read_by_fdid(*id).expect("read WMO by FDID"),
+        };
+        let wmo_root = parse_wmo_root(&wmo_raw).expect("parse WMO root");
+        println!(
+            "First Elwynn WMO: {:?} at {:?} -> {} groups, {} mats, {} gfids",
+            first_wmo.name_or_fdid,
+            first_wmo.world_pos,
+            wmo_root.num_groups,
+            wmo_root.materials.len(),
+            wmo_root.group_fdids.len()
+        );
+        assert!(wmo_root.num_groups > 0);
+        // Load group 0
+        let grp_raw = if let Some(&gfid) = wmo_root.group_fdids.first() {
+            casc.read_by_fdid(gfid).expect("read WMO group 0 by FDID")
+        } else if let AssetRef::Path(p) = &first_wmo.name_or_fdid {
+            let gp = p.replace(".wmo", "_000.wmo").replace(".WMO", "_000.wmo");
+            casc.read_by_path(&gp).expect("read WMO group 0 by path")
+        } else {
+            panic!("no group source");
+        };
+        let grp = parse_wmo_group(&grp_raw).expect("parse WMO group 0");
+        println!(
+            "  WMO group 0: {} verts, {} tris, {} batches",
+            grp.positions.len(),
+            grp.indices.len() / 3,
+            grp.batches.len()
+        );
+        assert!(!grp.positions.is_empty());
+        assert!(!grp.indices.is_empty());
+    }
 
     #[test]
     fn test_decode_real_dark_portal_and_human_male() {

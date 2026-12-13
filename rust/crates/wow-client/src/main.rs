@@ -3,10 +3,11 @@
 
 mod m2_renderer;
 mod text_renderer;
+mod world_renderer;
 
 use bytemuck::{Pod, Zeroable};
 use m2_renderer::M2SceneRenderer;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Instant;
@@ -14,12 +15,20 @@ use text_renderer::FontRasterizer;
 use wgpu::util::DeviceExt;
 use winit::application::ApplicationHandler;
 use winit::dpi::LogicalSize;
-use winit::event::WindowEvent;
+use winit::event::{ElementState, MouseButton, WindowEvent};
 use winit::event_loop::{ActiveEventLoop, EventLoop};
+use winit::keyboard::{KeyCode, PhysicalKey};
 use winit::window::{Window, WindowId};
+use world_renderer::WorldRenderer;
 use wow_casc::CascArchive;
 use wow_ui::scene::{load_ui_texture, DrawQuad, DrawText, UiEnvironment};
 use wow_ui::strings::StringTable;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum ClientScreen {
+    Login,
+    World,
+}
 
 const SHADER_WGSL: &str = r#"
 struct VertexIn {
@@ -79,7 +88,13 @@ struct GpuState {
     tex_cache: HashMap<String, wgpu::BindGroup>,
     quads: Vec<GpuQuad>,
     m2_bg: Option<M2SceneRenderer>,
+    world: Option<WorldRenderer>,
+    screen: ClientScreen,
+    keys_down: HashSet<KeyCode>,
+    rmb_down: bool,
+    last_cursor: Option<(f64, f64)>,
     start_time: Instant,
+    last_frame: Instant,
 }
 
 impl GpuState {
@@ -242,10 +257,33 @@ impl GpuState {
             tex_cache: HashMap::new(),
             quads: Vec::new(),
             m2_bg,
+            world: None,
+            screen: ClientScreen::Login,
+            keys_down: HashSet::new(),
+            rmb_down: false,
+            last_cursor: None,
             start_time: Instant::now(),
+            last_frame: Instant::now(),
         };
         state.rebuild_ui(casc, env, strings, font);
         state
+    }
+
+    fn enter_world(&mut self, casc: &CascArchive) {
+        if self.world.is_none() {
+            self.world = WorldRenderer::load_elwynn(
+                &self.device,
+                &self.queue,
+                self.config.format,
+                (self.config.width, self.config.height),
+                casc,
+            );
+        }
+        self.screen = ClientScreen::World;
+    }
+
+    fn enter_login(&mut self) {
+        self.screen = ClientScreen::Login;
     }
 
     fn resize(
@@ -265,6 +303,9 @@ impl GpuState {
         self.surface.configure(&self.device, &self.config);
         if let Some(m2) = self.m2_bg.as_mut() {
             m2.resize(&self.device, &self.queue, width, height);
+        }
+        if let Some(world) = self.world.as_mut() {
+            world.resize(&self.device, width, height);
         }
         self.rebuild_ui(casc, env, strings, font);
     }
@@ -410,9 +451,44 @@ impl GpuState {
     }
 
     fn render(&mut self) {
-        let elapsed_ms = self.start_time.elapsed().as_millis() as u32;
-        if let Some(m2) = self.m2_bg.as_mut() {
-            m2.update_animation(&self.queue, elapsed_ms);
+        let now = Instant::now();
+        let dt = (now - self.last_frame).as_secs_f32().min(0.1);
+        self.last_frame = now;
+
+        if self.screen == ClientScreen::World {
+            if let Some(world) = self.world.as_mut() {
+                let speed = if self.keys_down.contains(&KeyCode::ShiftLeft) {
+                    180.0
+                } else {
+                    60.0
+                };
+                let fwd = world.camera.forward();
+                let right = world.camera.right();
+                if self.keys_down.contains(&KeyCode::KeyW) {
+                    world.camera.pos += fwd * speed * dt;
+                }
+                if self.keys_down.contains(&KeyCode::KeyS) {
+                    world.camera.pos -= fwd * speed * dt;
+                }
+                if self.keys_down.contains(&KeyCode::KeyD) {
+                    world.camera.pos += right * speed * dt;
+                }
+                if self.keys_down.contains(&KeyCode::KeyA) {
+                    world.camera.pos -= right * speed * dt;
+                }
+                if self.keys_down.contains(&KeyCode::Space) {
+                    world.camera.pos.z += speed * dt;
+                }
+                if self.keys_down.contains(&KeyCode::ControlLeft) {
+                    world.camera.pos.z -= speed * dt;
+                }
+                world.update_camera(&self.queue, self.config.width, self.config.height);
+            }
+        } else {
+            let elapsed_ms = self.start_time.elapsed().as_millis() as u32;
+            if let Some(m2) = self.m2_bg.as_mut() {
+                m2.update_animation(&self.queue, elapsed_ms);
+            }
         }
 
         let Ok(frame) = self.surface.get_current_texture() else {
@@ -426,6 +502,15 @@ impl GpuState {
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
                 label: Some("main-encoder"),
             });
+
+        if self.screen == ClientScreen::World {
+            if let Some(world) = self.world.as_ref() {
+                world.render(&mut encoder, &view);
+            }
+            self.queue.submit(std::iter::once(encoder.finish()));
+            frame.present();
+            return;
+        }
 
         let has_bg = self.m2_bg.is_some();
         if let Some(m2) = self.m2_bg.as_ref() {
@@ -553,6 +638,51 @@ impl ApplicationHandler for ClientApp {
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {
         match event {
             WindowEvent::CloseRequested => event_loop.exit(),
+            WindowEvent::KeyboardInput { event: key_ev, .. } => {
+                if let PhysicalKey::Code(code) = key_ev.physical_key {
+                    if let Some(gpu) = self.gpu.as_mut() {
+                        match key_ev.state {
+                            ElementState::Pressed => {
+                                gpu.keys_down.insert(code);
+                                if code == KeyCode::F1 {
+                                    gpu.enter_login();
+                                } else if code == KeyCode::F2 {
+                                    gpu.enter_world(&self.casc);
+                                }
+                            }
+                            ElementState::Released => {
+                                gpu.keys_down.remove(&code);
+                            }
+                        }
+                    }
+                }
+            }
+            WindowEvent::MouseInput { state, button, .. } => {
+                if button == MouseButton::Right {
+                    if let Some(gpu) = self.gpu.as_mut() {
+                        gpu.rmb_down = state == ElementState::Pressed;
+                        if !gpu.rmb_down {
+                            gpu.last_cursor = None;
+                        }
+                    }
+                }
+            }
+            WindowEvent::CursorMoved { position, .. } => {
+                if let Some(gpu) = self.gpu.as_mut() {
+                    if gpu.rmb_down && gpu.screen == ClientScreen::World {
+                        if let Some((lx, ly)) = gpu.last_cursor {
+                            let dx = (position.x - lx) as f32;
+                            let dy = (position.y - ly) as f32;
+                            if let Some(world) = gpu.world.as_mut() {
+                                world.camera.yaw -= dx * 0.005;
+                                world.camera.pitch =
+                                    (world.camera.pitch - dy * 0.005).clamp(-1.45, 1.45);
+                            }
+                        }
+                        gpu.last_cursor = Some((position.x, position.y));
+                    }
+                }
+            }
             WindowEvent::Resized(new_size) => {
                 if let Some(gpu) = self.gpu.as_mut() {
                     gpu.resize(
