@@ -84,4 +84,6 @@ extern void A_sub_141717D90(u8*, u8*, u32); extern void T_sub_141717D90(u8*); vo
 
 extern u64 a_sub_14173DA00; extern u64 b_sub_14173DA00; extern u8 c_sub_14173DA00; extern u32 d_sub_14173DA00; extern void T_sub_14173DA00(); void sub_14173DA00(u8* p) { a_sub_14173DA00 = *reinterpret_cast<u64*>(p + 0x28); b_sub_14173DA00 = *reinterpret_cast<u64*>(p + 0x30); u8 v = p[0x38]; c_sub_14173DA00 = v; d_sub_14173DA00 = 0; if (!v) { d_sub_14173DA00 = 2; if (*reinterpret_cast<u32*>(p + 0x3c) == 1) d_sub_14173DA00 = 9; T_sub_14173DA00(); } }
 
+extern void A_sub_14173DF90(u32, u32); void sub_14173DF90(u8* p) { u32 v = *reinterpret_cast<u32*>(*reinterpret_cast<u8**>(p + 0x20) + 4); u32 r = 2; if (v == 0) r = 0; else if (v <= 6 && ((0x4a >> v) & 1)) r = 1; else if (v == 5) r = 3; else if (v == 0xc) r = 4; else if (v == 0x11) r = 7; A_sub_14173DF90(r + 1, r); }
+
 } // namespace wow
