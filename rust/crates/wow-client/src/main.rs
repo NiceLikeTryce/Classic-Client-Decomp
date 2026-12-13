@@ -23,6 +23,8 @@ use winit::keyboard::{KeyCode, PhysicalKey};
 use winit::window::{Window, WindowId};
 use world_renderer::WorldRenderer;
 use wow_casc::CascArchive;
+use wow_formats::adt::{world_pos_to_tile, MAP_HALF, TILE_SIZE};
+use wow_formats::blp::{decode_blp2, BlpImage};
 use wow_formats::wdc3::parse_wdc3;
 use wow_ui::layout::{Anchor, AnchorPoint, Rect};
 use wow_ui::scene::{load_ui_texture, ButtonHitbox, DrawQuad, DrawText, UiEnvironment};
@@ -94,6 +96,10 @@ struct GpuState {
     tex_cache: HashMap<String, wgpu::BindGroup>,
     quads: Vec<GpuQuad>,
     buttons: Vec<ButtonHitbox>,
+    minimap_quad: Option<GpuQuad>,
+    minimap_zone_quad: Option<GpuQuad>,
+    minimap_tile_cache: HashMap<(i32, i32), Option<BlpImage>>,
+    last_minimap_key: (i32, i32),
     zone_banner: Option<(GpuQuad, Instant)>,
     last_area_id: Option<u32>,
     m2_login: Option<M2SceneRenderer>,
@@ -276,6 +282,10 @@ impl GpuState {
             tex_cache: HashMap::new(),
             quads: Vec::new(),
             buttons: Vec::new(),
+            minimap_quad: None,
+            minimap_zone_quad: None,
+            minimap_tile_cache: HashMap::new(),
+            last_minimap_key: (i32::MIN, i32::MIN),
             zone_banner: None,
             last_area_id: None,
             m2_login,
@@ -339,10 +349,12 @@ impl GpuState {
             );
         }
         self.screen = ClientScreen::World;
+        self.last_minimap_key = (i32::MIN, i32::MIN);
         if let Some(a) = self.audio.as_mut() {
             a.play_elwynn_theme(casc);
         }
         self.rebuild_ui(casc, glue_env, frame_env, strings, font);
+        self.update_minimap(casc);
     }
 
     fn enter_login(
@@ -402,6 +414,10 @@ impl GpuState {
             world.resize(&self.device, width, height);
         }
         self.rebuild_ui(casc, glue_env, frame_env, strings, font);
+        if self.screen == ClientScreen::World {
+            self.last_minimap_key = (i32::MIN, i32::MIN);
+            self.update_minimap(casc);
+        }
     }
 
     fn rebuild_ui(
@@ -459,6 +475,93 @@ impl GpuState {
                     Some(strings),
                     Some(&overrides),
                 );
+                let ui_h_cur = 768.0f32;
+                let ui_w_cur = ui_h_cur * (w / h.max(1.0));
+                // Authentic PlayerFrame health & mana bars using Blizzard UI-StatusBar.blp
+                lay.quads.push(DrawQuad {
+                    frame_name: "PlayerFrameHealthBar".into(),
+                    rect: Rect {
+                        left: 87.0,
+                        bottom: 711.0,
+                        right: 206.0,
+                        top: 723.0,
+                    },
+                    texture_path: Some("Interface\\TargetingFrame\\UI-StatusBar".into()),
+                    tex_coords: TexCoords::full(),
+                    color: [0.05, 0.80, 0.08, 1.0],
+                });
+                lay.quads.push(DrawQuad {
+                    frame_name: "PlayerFrameManaBar".into(),
+                    rect: Rect {
+                        left: 87.0,
+                        bottom: 698.0,
+                        right: 206.0,
+                        top: 710.0,
+                    },
+                    texture_path: Some("Interface\\TargetingFrame\\UI-StatusBar".into()),
+                    tex_coords: TexCoords::full(),
+                    color: [0.08, 0.35, 0.92, 1.0],
+                });
+                lay.texts.push(DrawText {
+                    frame_name: "PlayerName".into(),
+                    rect: Rect {
+                        left: 87.0,
+                        bottom: 726.0,
+                        right: 206.0,
+                        top: 742.0,
+                    },
+                    text: "Hero".into(),
+                    color: [1.0, 0.85, 0.1, 1.0],
+                    font_size: 12.0,
+                });
+                lay.texts.push(DrawText {
+                    frame_name: "PlayerHpText".into(),
+                    rect: Rect {
+                        left: 87.0,
+                        bottom: 711.0,
+                        right: 206.0,
+                        top: 723.0,
+                    },
+                    text: "100/100".into(),
+                    color: [1.0, 1.0, 1.0, 1.0],
+                    font_size: 11.0,
+                });
+                // Authentic MainMenuBar action slots 1, 2, 3 with real Blizzard spell icons
+                let bar_left = (ui_w_cur - 1024.0) * 0.5;
+                for (i, (icon_path, key_label)) in [
+                    ("Interface\\Icons\\INV_Sword_04", "1"),
+                    ("Interface\\Icons\\Spell_Fire_FireBolt02", "2"),
+                    ("Interface\\Icons\\Spell_Nature_WispSplode", "3"),
+                ]
+                .into_iter()
+                .enumerate()
+                {
+                    let sl = bar_left + 8.0 + (i as f32) * 42.0;
+                    lay.quads.push(DrawQuad {
+                        frame_name: format!("ActionButton{}", i + 1),
+                        rect: Rect {
+                            left: sl,
+                            bottom: 4.0,
+                            right: sl + 36.0,
+                            top: 40.0,
+                        },
+                        texture_path: Some(icon_path.into()),
+                        tex_coords: TexCoords::full(),
+                        color: [1.0, 1.0, 1.0, 1.0],
+                    });
+                    lay.texts.push(DrawText {
+                        frame_name: format!("ActionButton{}HotKey", i + 1),
+                        rect: Rect {
+                            left: sl + 22.0,
+                            bottom: 24.0,
+                            right: sl + 36.0,
+                            top: 39.0,
+                        },
+                        text: key_label.into(),
+                        color: [0.95, 0.95, 0.95, 1.0],
+                        font_size: 11.0,
+                    });
+                }
                 if let Some(ti) = target_info {
                     let frac = (ti.hp as f32 / ti.max_hp.max(1) as f32).clamp(0.0, 1.0);
                     let bar_left = 256.0;
@@ -472,9 +575,9 @@ impl GpuState {
                                 right: bar_left + bar_w,
                                 top: 723.0,
                             },
-                            texture_path: None,
+                            texture_path: Some("Interface\\TargetingFrame\\UI-StatusBar".into()),
                             tex_coords: TexCoords::full(),
-                            color: [0.05, 0.78, 0.08, 0.95],
+                            color: [0.05, 0.78, 0.08, 1.0],
                         });
                     }
                     lay.texts.push(DrawText {
@@ -701,6 +804,7 @@ impl GpuState {
                     }
                 }
             }
+            self.update_minimap(casc);
             if let Some(aid) = changed_area {
                 if let Some(name) = area_names.get(&aid) {
                     self.window
@@ -726,6 +830,20 @@ impl GpuState {
                         if let Some(gq) = self.build_text_quad(&dt_label, ui_w, ui_h, px_scale, f) {
                             self.zone_banner = Some((gq, now));
                         }
+                        let mm_label = DrawText {
+                            frame_name: "MinimapZoneText".into(),
+                            rect: Rect {
+                                left: ui_w - 178.0,
+                                right: ui_w - 30.0,
+                                bottom: 744.0,
+                                top: 762.0,
+                            },
+                            text: name.clone(),
+                            color: [1.0, 0.85, 0.15, 1.0],
+                            font_size: 11.0,
+                        };
+                        self.minimap_zone_quad =
+                            self.build_text_quad(&mm_label, ui_w, ui_h, px_scale, f);
                     }
                 }
             }
@@ -811,12 +929,24 @@ impl GpuState {
                 occlusion_query_set: None,
             });
             pass.set_pipeline(&self.pipeline);
+            if self.screen == ClientScreen::World {
+                if let Some(mm) = &self.minimap_quad {
+                    pass.set_bind_group(0, &mm.bind_group, &[]);
+                    pass.set_vertex_buffer(0, mm.vertex_buffer.slice(..));
+                    pass.draw(0..6, 0..1);
+                }
+            }
             for q in &self.quads {
                 pass.set_bind_group(0, &q.bind_group, &[]);
                 pass.set_vertex_buffer(0, q.vertex_buffer.slice(..));
                 pass.draw(0..6, 0..1);
             }
             if self.screen == ClientScreen::World {
+                if let Some(mz) = &self.minimap_zone_quad {
+                    pass.set_bind_group(0, &mz.bind_group, &[]);
+                    pass.set_vertex_buffer(0, mz.vertex_buffer.slice(..));
+                    pass.draw(0..6, 0..1);
+                }
                 if let Some((zb, _)) = &self.zone_banner {
                     pass.set_bind_group(0, &zb.bind_group, &[]);
                     pass.set_vertex_buffer(0, zb.vertex_buffer.slice(..));
@@ -826,6 +956,131 @@ impl GpuState {
         }
         self.queue.submit(std::iter::once(encoder.finish()));
         frame.present();
+    }
+
+    fn update_minimap(&mut self, casc: &CascArchive) {
+        let Some(world) = self.world.as_ref() else {
+            return;
+        };
+        let focus = if world.camera.free_fly {
+            world.camera.pos
+        } else {
+            world
+                .player
+                .as_ref()
+                .map(|p| p.pos)
+                .unwrap_or(world.camera.pos)
+        };
+        let key = ((focus.x / 3.0).round() as i32, (focus.y / 3.0).round() as i32);
+        if key == self.last_minimap_key {
+            return;
+        }
+        self.last_minimap_key = key;
+
+        // Render a smooth 140x140 circular Blizzard minimap centered on player (x, y)
+        // sampling authentic World\Minimaps\Azeroth\map{tx}_{ty}.blp tiles across borders.
+        const SZ: usize = 140;
+        const HALF: f32 = SZ as f32 * 0.5;
+        const VIEW_YARDS: f32 = 240.0;
+        let yards_per_px = VIEW_YARDS / SZ as f32;
+
+        // Pre-warm surrounding tiles in cache
+        let (ctx, cty) = world_pos_to_tile(focus.x, focus.y);
+        for dy in -1..=1 {
+            for dx in -1..=1 {
+                let tc = (ctx + dx, cty + dy);
+                self.minimap_tile_cache.entry(tc).or_insert_with(|| {
+                    let p = format!("World\\Minimaps\\Azeroth\\map{}_{}.blp", tc.0, tc.1);
+                    casc.read_by_path(&p).ok().and_then(|b| decode_blp2(&b).ok())
+                });
+            }
+        }
+
+        let mut rgba = vec![0u8; SZ * SZ * 4];
+        for py in 0..SZ {
+            for px in 0..SZ {
+                let dx = px as f32 + 0.5 - HALF;
+                let dy = py as f32 + 0.5 - HALF;
+                let r_norm = (dx * dx + dy * dy).sqrt() / (HALF - 2.0);
+                if r_norm > 1.0 {
+                    continue;
+                }
+                let alpha = ((1.0 - r_norm) * 20.0).clamp(0.0, 1.0);
+                let out_i = (py * SZ + px) * 4;
+                // Gold player center dot
+                if dx * dx + dy * dy <= 11.0 {
+                    rgba[out_i] = 255;
+                    rgba[out_i + 1] = 220;
+                    rgba[out_i + 2] = 60;
+                    rgba[out_i + 3] = 255;
+                    continue;
+                }
+                // Screen +X = East = WoW -Y; Screen -Y (up) = North = WoW +X
+                let wx = focus.x - dy * yards_per_px;
+                let wy = focus.y - dx * yards_per_px;
+                let tc = world_pos_to_tile(wx, wy);
+                if let Some(Some(img)) = self.minimap_tile_cache.get(&tc) {
+                    let u = ((MAP_HALF - wy) / TILE_SIZE - tc.0 as f32).clamp(0.0, 0.999);
+                    let v = ((MAP_HALF - wx) / TILE_SIZE - tc.1 as f32).clamp(0.0, 0.999);
+                    let ix = (u * img.width as f32) as usize;
+                    let iy = (v * img.height as f32) as usize;
+                    let si = (iy.min(img.height as usize - 1) * img.width as usize
+                        + ix.min(img.width as usize - 1))
+                        * 4;
+                    rgba[out_i] = img.rgba[si];
+                    rgba[out_i + 1] = img.rgba[si + 1];
+                    rgba[out_i + 2] = img.rgba[si + 2];
+                    rgba[out_i + 3] = (alpha * 255.0) as u8;
+                } else {
+                    rgba[out_i] = 24;
+                    rgba[out_i + 1] = 36;
+                    rgba[out_i + 2] = 28;
+                    rgba[out_i + 3] = (alpha * 255.0) as u8;
+                }
+            }
+        }
+
+        let bg = upload_rgba_texture(
+            &self.device,
+            &self.queue,
+            &self.bind_group_layout,
+            &self.sampler,
+            SZ as u32,
+            SZ as u32,
+            &rgba,
+        );
+        let w = self.config.width as f32;
+        let h = self.config.height as f32;
+        let ui_h = 768.0f32;
+        let ui_w = ui_h * (w / h.max(1.0));
+        // Aligned precisely inside MinimapBackdrop gold ring center (ui_w - 70, 678)
+        let cx = ui_w - 70.0;
+        let cy = 678.0;
+        let rad = 70.0;
+        let x0 = ((cx - rad) / ui_w) * 2.0 - 1.0;
+        let x1 = ((cx + rad) / ui_w) * 2.0 - 1.0;
+        let y0 = ((cy - rad) / ui_h) * 2.0 - 1.0;
+        let y1 = ((cy + rad) / ui_h) * 2.0 - 1.0;
+        let c = [1.0, 1.0, 1.0, 1.0];
+        let verts = [
+            UiVertex { pos: [x0, y0], uv: [0.0, 1.0], color: c },
+            UiVertex { pos: [x1, y0], uv: [1.0, 1.0], color: c },
+            UiVertex { pos: [x1, y1], uv: [1.0, 0.0], color: c },
+            UiVertex { pos: [x0, y0], uv: [0.0, 1.0], color: c },
+            UiVertex { pos: [x1, y1], uv: [1.0, 0.0], color: c },
+            UiVertex { pos: [x0, y1], uv: [0.0, 0.0], color: c },
+        ];
+        let vertex_buffer = self
+            .device
+            .create_buffer_init(&wgpu::util::BufferInitDescriptor {
+                label: Some("ui-minimap-vb"),
+                contents: bytemuck::cast_slice(&verts),
+                usage: wgpu::BufferUsages::VERTEX,
+            });
+        self.minimap_quad = Some(GpuQuad {
+            vertex_buffer,
+            bind_group: bg,
+        });
     }
 }
 
