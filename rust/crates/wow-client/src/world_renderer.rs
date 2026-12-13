@@ -1835,10 +1835,22 @@ impl WorldRenderer {
         race: PlayableRace,
         gender: Gender,
     ) {
-        let prev = self
-            .player
-            .as_ref()
-            .map(|p| (p.pos, p.yaw, p.level, p.xp, p.xp_to_next, p.hp, p.max_hp, p.mana, p.max_mana));
+        let prev = self.player.as_ref().map(|p| {
+            (
+                p.pos,
+                p.yaw,
+                p.level,
+                p.xp,
+                p.xp_to_next,
+                p.hp,
+                p.max_hp,
+                p.mana,
+                p.max_mana,
+                p.gold_copper,
+                p.talent_points,
+                p.talent_ranks,
+            )
+        });
         let (pos, yaw) = prev.map(|t| (t.0, t.1)).unwrap_or((self.camera.pos, 0.8));
         if let Some(mut p) = PlayerCharacter::load(
             device,
@@ -1851,7 +1863,7 @@ impl WorldRenderer {
             pos,
         ) {
             p.yaw = yaw;
-            if let Some((_, _, lvl, xp, xpn, hp, mhp, mp, mmp)) = prev {
+            if let Some((_, _, lvl, xp, xpn, hp, mhp, mp, mmp, coins, tpts, tranks)) = prev {
                 p.level = lvl;
                 p.xp = xp;
                 p.xp_to_next = xpn;
@@ -1859,9 +1871,62 @@ impl WorldRenderer {
                 p.max_hp = mhp;
                 p.mana = mp;
                 p.max_mana = mmp;
+                p.gold_copper = coins;
+                p.talent_points = tpts;
+                p.talent_ranks = tranks;
             }
             p.update_mesh(queue, 0.0);
             self.player = Some(p);
+        }
+    }
+
+    pub fn export_save(&self, race: PlayableRace, gender: Gender) -> Option<HeroSave> {
+        let p = self.player.as_ref()?;
+        Some(HeroSave {
+            race_idx: PlayableRace::ALL.iter().position(|&r| r == race).unwrap_or(0),
+            is_female: gender == Gender::Female,
+            map_name: self.map_name.clone(),
+            x: p.pos.x,
+            y: p.pos.y,
+            level: p.level,
+            xp: p.xp,
+            max_hp: p.max_hp,
+            max_mana: p.max_mana,
+            gold_copper: p.gold_copper,
+            talent_points: p.talent_points,
+            talent_ranks: p.talent_ranks,
+            quest_prog: self.quests.iter().map(|q| q.progress).collect(),
+        })
+    }
+
+    pub fn apply_save(
+        &mut self,
+        save: &HeroSave,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        casc: &CascArchive,
+    ) {
+        if save.map_name != self.map_name
+            || (save.x - (-9460.0)).abs() > 10.0
+            || (save.y - 65.0).abs() > 10.0
+        {
+            self.teleport_to(device, queue, casc, &save.map_name, save.x, save.y);
+        }
+        if let Some(p) = self.player.as_mut() {
+            p.level = save.level.clamp(1, 60);
+            p.xp_to_next = classic_xp_to_next(p.level);
+            p.xp = save.xp.min(p.xp_to_next.saturating_sub(1));
+            p.max_hp = save.max_hp.max(100);
+            p.hp = p.max_hp;
+            p.max_mana = save.max_mana.max(100);
+            p.mana = p.max_mana;
+            p.gold_copper = save.gold_copper;
+            p.talent_points = save.talent_points;
+            p.talent_ranks = save.talent_ranks;
+        }
+        for (q, &prog) in self.quests.iter_mut().zip(save.quest_prog.iter()) {
+            q.progress = prog.min(q.required);
+            q.completed = q.progress >= q.required;
         }
     }
 
@@ -3027,5 +3092,138 @@ mod tests {
         .expect("valid wall");
         let pushed = resolve_tri_wall_slide(&wall, Vec3::new(4.8, 2.0, 1.0), 0.45);
         assert!((pushed.x - 4.55).abs() < 1e-3);
+    }
+
+    #[test]
+    fn test_1to1_accuracy_invariants() {
+        // Exact Azeroth & Kalimdor ADT tile coordinates
+        assert_eq!(world_pos_to_tile(-9460.0, 65.0), (31, 49)); // Goldshire / Northshire
+        assert_eq!(world_pos_to_tile(-8913.0, 554.0), (30, 48)); // Stormwind Gates
+        assert_eq!(world_pos_to_tile(1360.0, -4373.0), (40, 29)); // Orgrimmar Gates
+
+        // Exact Classic XP progression
+        assert_eq!(classic_xp_to_next(1), 400);
+        assert_eq!(classic_xp_to_next(2), 900);
+
+        // Save/Load roundtrip
+        let save = HeroSave {
+            race_idx: 2,
+            is_female: true,
+            map_name: "Kalimdor".into(),
+            x: 1360.0,
+            y: -4373.0,
+            level: 4,
+            xp: 120,
+            max_hp: 195,
+            max_mana: 175,
+            gold_copper: 245,
+            talent_points: 2,
+            talent_ranks: [1, 1, 0],
+            quest_prog: vec![4, 1, 0],
+        };
+        let encoded = save.to_text();
+        let decoded = HeroSave::from_text(&encoded).expect("decode save");
+        assert_eq!(decoded.race_idx, 2);
+        assert!(decoded.is_female);
+        assert_eq!(decoded.map_name, "Kalimdor");
+        assert_eq!(decoded.level, 4);
+        assert_eq!(decoded.gold_copper, 245);
+        assert_eq!(decoded.talent_ranks, [1, 1, 0]);
+        assert_eq!(decoded.quest_prog, vec![4, 1, 0]);
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct HeroSave {
+    pub race_idx: usize,
+    pub is_female: bool,
+    pub map_name: String,
+    pub x: f32,
+    pub y: f32,
+    pub level: u8,
+    pub xp: u32,
+    pub max_hp: i32,
+    pub max_mana: i32,
+    pub gold_copper: u32,
+    pub talent_points: u8,
+    pub talent_ranks: [u8; 3],
+    pub quest_prog: Vec<u8>,
+}
+
+impl HeroSave {
+    pub fn to_text(&self) -> String {
+        let qstr: Vec<String> = self.quest_prog.iter().map(|v| v.to_string()).collect();
+        format!(
+            "race={}\nfemale={}\nmap={}\nx={:.2}\ny={:.2}\nlevel={}\nxp={}\nmax_hp={}\nmax_mana={}\ncoins={}\ntalent_points={}\ntalents={},{},{}\nquests={}\n",
+            self.race_idx,
+            self.is_female,
+            self.map_name,
+            self.x,
+            self.y,
+            self.level,
+            self.xp,
+            self.max_hp,
+            self.max_mana,
+            self.gold_copper,
+            self.talent_points,
+            self.talent_ranks[0],
+            self.talent_ranks[1],
+            self.talent_ranks[2],
+            qstr.join(",")
+        )
+    }
+
+    pub fn from_text(src: &str) -> Option<Self> {
+        let mut s = Self {
+            race_idx: 0,
+            is_female: false,
+            map_name: "Azeroth".into(),
+            x: -9460.0,
+            y: 65.0,
+            level: 1,
+            xp: 0,
+            max_hp: 100,
+            max_mana: 100,
+            gold_copper: 0,
+            talent_points: 1,
+            talent_ranks: [0, 0, 0],
+            quest_prog: vec![0, 0, 0],
+        };
+        for line in src.lines() {
+            let Some((k, v)) = line.split_once('=') else { continue };
+            match k.trim() {
+                "race" => s.race_idx = v.trim().parse().unwrap_or(0),
+                "female" => s.is_female = v.trim() == "true",
+                "map" => s.map_name = v.trim().to_string(),
+                "x" => s.x = v.trim().parse().unwrap_or(-9460.0),
+                "y" => s.y = v.trim().parse().unwrap_or(65.0),
+                "level" => s.level = v.trim().parse().unwrap_or(1),
+                "xp" => s.xp = v.trim().parse().unwrap_or(0),
+                "max_hp" => s.max_hp = v.trim().parse().unwrap_or(100),
+                "max_mana" => s.max_mana = v.trim().parse().unwrap_or(100),
+                "coins" => s.gold_copper = v.trim().parse().unwrap_or(0),
+                "talent_points" => s.talent_points = v.trim().parse().unwrap_or(1),
+                "talents" => {
+                    let parts: Vec<u8> = v.split(',').filter_map(|x| x.trim().parse().ok()).collect();
+                    if parts.len() == 3 {
+                        s.talent_ranks = [parts[0], parts[1], parts[2]];
+                    }
+                }
+                "quests" => {
+                    s.quest_prog = v.split(',').filter_map(|x| x.trim().parse().ok()).collect();
+                }
+                _ => {}
+            }
+        }
+        Some(s)
+    }
+
+    pub fn save_to_disk(&self) {
+        let _ = std::fs::write("hero_save.txt", self.to_text());
+    }
+
+    pub fn load_from_disk() -> Option<Self> {
+        let txt = std::fs::read_to_string("hero_save.txt").ok()?;
+        Self::from_text(&txt)
     }
 }

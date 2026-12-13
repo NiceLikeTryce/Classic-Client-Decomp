@@ -21,7 +21,7 @@ use winit::event::{ElementState, MouseButton, WindowEvent};
 use winit::event_loop::{ActiveEventLoop, EventLoop};
 use winit::keyboard::{KeyCode, PhysicalKey};
 use winit::window::{Window, WindowId};
-use world_renderer::{CombatHit, Gender, PlayableRace, WorldRenderer};
+use world_renderer::{CombatHit, Gender, HeroSave, PlayableRace, WorldRenderer};
 use wow_casc::CascArchive;
 use wow_formats::adt::{world_pos_to_tile, MAP_HALF, TILE_SIZE};
 use wow_formats::blp::{decode_blp2, BlpImage};
@@ -290,6 +290,16 @@ impl GpuState {
             a.play_login_theme(casc);
         }
 
+        let saved = HeroSave::load_from_disk();
+        let selected_race = saved
+            .as_ref()
+            .and_then(|s| PlayableRace::ALL.get(s.race_idx).copied())
+            .unwrap_or(PlayableRace::Human);
+        let selected_gender = saved
+            .as_ref()
+            .map(|s| if s.is_female { Gender::Female } else { Gender::Male })
+            .unwrap_or(Gender::Male);
+
         let mut state = Self {
             window,
             surface,
@@ -330,8 +340,8 @@ impl GpuState {
             world: None,
             audio,
             screen: ClientScreen::Login,
-            selected_race: PlayableRace::Human,
-            selected_gender: Gender::Male,
+            selected_race,
+            selected_gender,
             show_hud: true,
             keys_down: HashSet::new(),
             lmb_down: false,
@@ -429,7 +439,7 @@ impl GpuState {
         font: Option<&FontRasterizer>,
     ) {
         if self.world.is_none() {
-            self.world = WorldRenderer::load_elwynn(
+            let mut wr = WorldRenderer::load_elwynn(
                 &self.device,
                 &self.queue,
                 self.config.format,
@@ -438,6 +448,11 @@ impl GpuState {
                 self.selected_race,
                 self.selected_gender,
             );
+            if let (Some(w), Some(save)) = (wr.as_mut(), HeroSave::load_from_disk()) {
+                w.apply_save(&save, &self.device, &self.queue, casc);
+                self.push_chat("Loaded saved hero progress.", [0.65, 0.90, 1.0, 1.0]);
+            }
+            self.world = wr;
         }
         self.screen = ClientScreen::World;
         self.last_minimap_key = (String::new(), i32::MIN, i32::MIN, 0);
@@ -446,6 +461,14 @@ impl GpuState {
         }
         self.rebuild_ui(casc, glue_env, frame_env, strings, font);
         self.update_minimap(casc);
+    }
+
+    fn save_progress(&self) {
+        if let Some(w) = self.world.as_ref() {
+            if let Some(save) = w.export_save(self.selected_race, self.selected_gender) {
+                save.save_to_disk();
+            }
+        }
     }
 
     fn enter_login(
@@ -1774,6 +1797,7 @@ impl GpuState {
         } else if let Some(a) = self.audio.as_ref() {
             a.play_button_click(casc);
         }
+        self.save_progress();
     }
 
     fn update_minimap(&mut self, casc: &CascArchive) {
@@ -2124,7 +2148,12 @@ impl ApplicationHandler for ClientApp {
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {
         match event {
-            WindowEvent::CloseRequested => event_loop.exit(),
+            WindowEvent::CloseRequested => {
+                if let Some(gpu) = self.gpu.as_ref() {
+                    gpu.save_progress();
+                }
+                event_loop.exit();
+            }
             WindowEvent::KeyboardInput { event: key_ev, .. } => {
                 if let PhysicalKey::Code(code) = key_ev.physical_key {
                     if let Some(gpu) = self.gpu.as_mut() {
@@ -2403,9 +2432,11 @@ impl ApplicationHandler for ClientApp {
                                 if let Some(btn_name) = gpu.hit_test_button(px, py) {
                                     let lower = btn_name.to_ascii_lowercase();
                                     if lower.contains("gamemenubuttonquit") {
+                                        gpu.save_progress();
                                         event_loop.exit();
                                         return;
                                     } else if lower.contains("gamemenubuttonlogout") {
+                                        gpu.save_progress();
                                         gpu.show_game_menu = false;
                                         gpu.enter_char_select(
                                             &self.casc,
