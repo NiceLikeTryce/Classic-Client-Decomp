@@ -134,6 +134,49 @@ def gen_110(name: str) -> tuple[str, str]:
     return decls, code
 
 
+SIG_105 = [
+    "sub rsp, 0x28", "mov rax, qword ptr gs:[0x58]", "mov ecx, dword ptr [rip]", "mov edx, 0x110",
+    "mov rcx, qword ptr [rax + rcx*8]", "mov eax, dword ptr [rdx + rcx]", "cmp dword ptr [rip], eax",
+    "jg T", "mov eax, dword ptr [rip]", "add rsp, 0x28", "ret", "lea rcx, [rip]", "call T",
+    "cmp dword ptr [rip], -1", "jne T", "mov eax, dword ptr [rip]", "lea rcx, [rip]", "inc eax",
+    "mov dword ptr [rip], eax", "mov dword ptr [rip], eax", "call T", "jmp T",
+]
+SIG_125 = [
+    "push rbx", "sub rsp, 0x20", "mov rax, qword ptr gs:[0x58]", "mov ecx, dword ptr [rip]",
+    "mov edx, 0x110", "mov rcx, qword ptr [rax + rcx*8]", "mov eax, dword ptr [rdx + rcx]",
+    "cmp dword ptr [rip], eax", "jg T", "lea rax, [rip]", "add rsp, 0x20", "pop rbx", "ret",
+    "lea rcx, [rip]", "call T", "cmp dword ptr [rip], -1", "jne T", "lea rbx, [rip]",
+    "mov rcx, rbx", "lea r8, [rip]", "lea rdx, [rip]", "call T", "lea rcx, [rip]", "call T",
+    "mov rax, rbx", "add rsp, 0x20", "pop rbx", "ret",
+]
+SIG_98 = [
+    "sub rsp, 0x28", "mov rax, qword ptr gs:[0x58]", "mov ecx, dword ptr [rip]", "mov edx, 0x110",
+    "mov rcx, qword ptr [rax + rcx*8]", "mov eax, dword ptr [rdx + rcx]", "cmp dword ptr [rip], eax",
+    "jg T", "lea rax, [rip]", "add rsp, 0x28", "ret", "lea rcx, [rip]", "call T",
+    "cmp dword ptr [rip], -1", "jne T", "lea rcx, [rip]", "call T", "lea rcx, [rip]", "call T", "jmp T",
+]
+
+
+def gen_105(name: str) -> tuple[str, str]:
+    return f"extern u32 gc_{name};", f"u32 {name}() {{ static u32 sv = ++gc_{name}; return sv; }}"
+
+
+def gen_125(name: str) -> tuple[str, str]:
+    d = (
+        f"extern u8 gn_{name}; extern void gf_{name}(); struct S_{name}; "
+        f"extern void in_{name}(S_{name}*, u8*, void(*)()); "
+        f"struct S_{name} {{ u64 a[4]; S_{name}() {{ in_{name}(this, &gn_{name}, gf_{name}); }} }};"
+    )
+    c = f"S_{name}* {name}() {{ static S_{name} so; return &so; }}"
+    return d, c
+
+
+def gen_98(name: str) -> tuple[str, str]:
+    d = f"struct S_{name}; extern void dt_{name}(S_{name}*); struct S_{name} {{ u64 a[4]; ~S_{name}() {{ dt_{name}(this); }} }};"
+    c = f"S_{name}* {name}() {{ static S_{name} so; return &so; }}"
+    return d, c
+
+
 SIG_184 = [
     "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x30", "mov rax, qword ptr gs:[0x58]",
     "mov rbx, rcx", "mov r8d, dword ptr [rip]", "movzx edi, dl", "mov ecx, 0x110",
@@ -582,6 +625,24 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_99:
                 d, c = gen_99(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 105:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_105:
+                d, c = gen_105(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 125:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_125:
+                d, c = gen_125(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 98:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_98:
+                d, c = gen_98(row["name"])
+                cands.append((row, b, d, c))
         if sz == 184:
             b = pe.get_data(rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -743,7 +804,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_17.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_18.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -754,7 +815,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_17.cpp"
+            row["unit"] = "src/game/sweep_templates_18.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -763,7 +824,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_17.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_18.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
