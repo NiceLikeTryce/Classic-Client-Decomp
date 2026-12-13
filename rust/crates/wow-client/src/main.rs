@@ -840,11 +840,15 @@ impl GpuState {
                         color: [1.0, 0.85, 0.15, 1.0],
                         font_size: 15.0,
                     });
+                    let hs_dmg = 22 + (p_lvl as i32 - 1) * 6 + p_atk_bonus;
+                    let fb_dmg = 32 + (p_lvl as i32 - 1) * 6 + p_spl_bonus;
+                    let ae_dmg = 18 + (p_lvl as i32 - 1) * 4;
+                    let hl_heal = 45 + (p_lvl as i32 - 1) * 12 + p_spl_bonus;
                     for (bi, (icon_p, title, sub, slot_num)) in [
-                        ("Interface\\Icons\\INV_Sword_04", "Heroic Strike (1)", "Melee - 0 Mana", 1),
-                        ("Interface\\Icons\\Spell_Fire_FireBolt02", "Fireball (2)", "35 yd - 15 Mana", 2),
-                        ("Interface\\Icons\\Spell_Nature_WispSplode", "Arcane Explosion (3)", "AoE - 25 Mana", 3),
-                        ("Interface\\Icons\\Spell_Holy_HolyBolt", "Holy Light (5)", "Self Heal - 20 Mana", 5),
+                        ("Interface\\Icons\\INV_Sword_04", "Heroic Strike (1)", format!("{hs_dmg} dmg - 0 Mana (8 yd)"), 1),
+                        ("Interface\\Icons\\Spell_Fire_FireBolt02", "Fireball (2)", format!("{fb_dmg} dmg - 15 Mana (35 yd)"), 2),
+                        ("Interface\\Icons\\Spell_Nature_WispSplode", "Arcane Explosion (3)", format!("{ae_dmg} AoE - 25 Mana (14 yd)"), 3),
+                        ("Interface\\Icons\\Spell_Holy_HolyBolt", "Holy Light (5)", format!("+{hl_heal} HP - 20 Mana"), 5),
                     ]
                     .into_iter()
                     .enumerate()
@@ -897,7 +901,7 @@ impl GpuState {
                                 right: sx + 284.0,
                                 top: row_y + 18.0,
                             },
-                            text: sub.into(),
+                            text: sub,
                             color: [0.75, 0.85, 1.0, 1.0],
                             font_size: 11.0,
                         });
