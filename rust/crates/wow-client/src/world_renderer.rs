@@ -602,10 +602,50 @@ impl WorldCreature {
 
 type CachedM2 = (M2Model, Vec<u32>, Vec<(u32, u32, u32)>);
 
+#[derive(Clone, Copy)]
+struct WmoCollisionTri {
+    v0: Vec3,
+    v1: Vec3,
+    v2: Vec3,
+    normal: Vec3,
+    min_x: f32,
+    max_x: f32,
+    min_y: f32,
+    max_y: f32,
+    min_z: f32,
+    max_z: f32,
+}
+
+impl WmoCollisionTri {
+    fn from_verts(v0: Vec3, v1: Vec3, v2: Vec3) -> Option<Self> {
+        let e1 = v1 - v0;
+        let e2 = v2 - v0;
+        let cross = e1.cross(e2);
+        let len_sq = cross.length_squared();
+        if len_sq < 1e-6 {
+            return None;
+        }
+        let normal = cross / len_sq.sqrt();
+        Some(Self {
+            v0,
+            v1,
+            v2,
+            normal,
+            min_x: v0.x.min(v1.x).min(v2.x),
+            max_x: v0.x.max(v1.x).max(v2.x),
+            min_y: v0.y.min(v1.y).min(v2.y),
+            max_y: v0.y.max(v1.y).max(v2.y),
+            min_z: v0.z.min(v1.z).min(v2.z),
+            max_z: v0.z.max(v1.z).max(v2.z),
+        })
+    }
+}
+
 struct LoadedTile {
     meshes: Vec<DrawMesh>,
     water_mesh: Option<DrawMesh>,
     water_quads: Vec<WaterQuad>,
+    wmo_tris: Vec<WmoCollisionTri>,
     chunks: Vec<TerrainChunk>,
     wmo_ids: Vec<u32>,
     doodad_ids: Vec<u32>,
@@ -1065,6 +1105,7 @@ impl WorldRenderer {
         }
 
         let mut wmo_ids = Vec::new();
+        let mut wmo_tris = Vec::new();
         for wp in &tile.wmos {
             if !self.seen_wmos.insert(wp.unique_id) {
                 continue;
@@ -1109,25 +1150,35 @@ impl WorldRenderer {
                         continue;
                     }
                     let (vb_v, ib_v) = wmo_buckets.entry(b.material_id).or_default();
-                    for &vi in &grp.indices[start..end] {
-                        let vi = vi as usize;
-                        if vi >= grp.positions.len() {
+                    for tri in grp.indices[start..end].as_chunks::<3>().0 {
+                        let (i0, i1, i2) = (tri[0] as usize, tri[1] as usize, tri[2] as usize);
+                        if i0 >= grp.positions.len()
+                            || i1 >= grp.positions.len()
+                            || i2 >= grp.positions.len()
+                        {
                             continue;
                         }
-                        let p = world_mat.transform_point3(grp.positions[vi]);
-                        let n = grp
-                            .normals
-                            .get(vi)
-                            .map(|&nv| world_mat.transform_vector3(nv).normalize_or(Vec3::Z))
-                            .unwrap_or(Vec3::Z);
-                        let uv = grp.uvs.get(vi).copied().unwrap_or_default();
-                        let out_idx = vb_v.len() as u32;
-                        vb_v.push(WorldVertex {
-                            pos: p.to_array(),
-                            normal: n.to_array(),
-                            uv: uv.to_array(),
-                        });
-                        ib_v.push(out_idx);
+                        let p0 = world_mat.transform_point3(grp.positions[i0]);
+                        let p1 = world_mat.transform_point3(grp.positions[i1]);
+                        let p2 = world_mat.transform_point3(grp.positions[i2]);
+                        if let Some(ct) = WmoCollisionTri::from_verts(p0, p1, p2) {
+                            wmo_tris.push(ct);
+                        }
+                        for (vi, p) in [(i0, p0), (i1, p1), (i2, p2)] {
+                            let n = grp
+                                .normals
+                                .get(vi)
+                                .map(|&nv| world_mat.transform_vector3(nv).normalize_or(Vec3::Z))
+                                .unwrap_or(Vec3::Z);
+                            let uv = grp.uvs.get(vi).copied().unwrap_or_default();
+                            let out_idx = vb_v.len() as u32;
+                            vb_v.push(WorldVertex {
+                                pos: p.to_array(),
+                                normal: n.to_array(),
+                                uv: uv.to_array(),
+                            });
+                            ib_v.push(out_idx);
+                        }
                     }
                 }
             }
@@ -1278,6 +1329,7 @@ impl WorldRenderer {
                 meshes,
                 water_mesh,
                 water_quads: tile.water_quads,
+                wmo_tris,
                 chunks: tile.chunks,
                 wmo_ids,
                 doodad_ids,
@@ -1343,6 +1395,54 @@ impl WorldRenderer {
         None
     }
 
+    /// Sample highest walkable floor height (terrain OR WMO building floor/stairs/bridge)
+    /// reachable from `feet_z` within WoW's step-up tolerance (`+1.15` yards).
+    pub fn sample_surface_height(&self, x: f32, y: f32, feet_z: f32) -> Option<f32> {
+        let mut best = self.sample_height(x, y);
+        let max_step_z = feet_z + 1.15;
+        for t in self.tiles.values() {
+            for tri in &t.wmo_tris {
+                if tri.normal.z.abs() <= 0.55 {
+                    continue;
+                }
+                if x < tri.min_x || x > tri.max_x || y < tri.min_y || y > tri.max_y {
+                    continue;
+                }
+                if let Some(z) = point_in_tri_z(tri, x, y) {
+                    if z <= max_step_z && best.is_none_or(|b| z > b) {
+                        best = Some(z);
+                    }
+                }
+            }
+        }
+        best
+    }
+
+    fn resolve_wall_collision(&self, desired: Vec3) -> Vec3 {
+        let mut pos = desired;
+        let z_lo = pos.z + 0.45;
+        let z_hi = pos.z + 1.75;
+        let radius = 0.45f32;
+        for t in self.tiles.values() {
+            for tri in &t.wmo_tris {
+                if tri.normal.z.abs() > 0.55 {
+                    continue;
+                }
+                if pos.x + radius < tri.min_x
+                    || pos.x - radius > tri.max_x
+                    || pos.y + radius < tri.min_y
+                    || pos.y - radius > tri.max_y
+                    || z_hi < tri.min_z
+                    || z_lo > tri.max_z
+                {
+                    continue;
+                }
+                pos = resolve_tri_wall_slide(tri, pos, radius);
+            }
+        }
+        pos
+    }
+
     pub fn sample_water_height(&self, x: f32, y: f32) -> Option<f32> {
         let coord = world_pos_to_tile(x, y);
         let t = self.tiles.get(&coord)?;
@@ -1384,6 +1484,7 @@ pub struct MoveInput {
     pub dt: f32,
     pub fwd: f32,
     pub right: f32,
+    pub turn: f32,
     pub jump: bool,
     pub sprint: bool,
 }
@@ -1506,29 +1607,29 @@ impl WorldRenderer {
             dt,
             fwd: move_fwd,
             right: move_right,
+            turn: turn_input,
             jump: jump_pressed,
             sprint,
         } = input;
+        if turn_input.abs() > 0.01 {
+            // Exact Blizzard keyboard turn speed: PI rad/sec (180 deg/sec)
+            self.camera.yaw += turn_input * std::f32::consts::PI * dt;
+        }
         let mut look_target = None;
         if !self.camera.free_fly {
             let cur_pos = self.player.as_ref().map(|p| p.pos);
-            let ground_z = cur_pos.and_then(|pos| self.sample_height(pos.x, pos.y));
             let water_z = cur_pos.and_then(|pos| self.sample_water_height(pos.x, pos.y));
-            if let Some(p) = self.player.as_mut() {
-                // Exact WoW Classic 1.14.2 CMovement_C constants
+            let base_ground_z = cur_pos.and_then(|pos| self.sample_surface_height(pos.x, pos.y, pos.z));
+            let next_xy_candidate = self.player.as_ref().map(|p| {
                 const WOW_RUN_SPEED: f32 = 7.0;
                 const WOW_WALK_SPEED: f32 = 2.5;
                 const WOW_BACK_SPEED: f32 = 4.5;
                 const WOW_SWIM_SPEED: f32 = 4.722_2;
-                const WOW_GRAVITY: f32 = 19.291_105;
-                const WOW_JUMP_VEL: f32 = 7.955_547;
-
-                let in_deep_water = match (water_z, ground_z) {
+                let in_deep_water = match (water_z, base_ground_z) {
                     (Some(wz), Some(gz)) => (wz - gz) > 1.25 && p.pos.z <= wz - 1.0,
                     (Some(wz), None) => p.pos.z <= wz - 1.0,
                     _ => false,
                 };
-
                 let backpedaling = move_fwd < -0.1 && move_right.abs() < 0.1;
                 let speed = if in_deep_water {
                     if sprint { WOW_SWIM_SPEED * 1.6 } else { WOW_SWIM_SPEED }
@@ -1541,75 +1642,105 @@ impl WorldRenderer {
                 } else {
                     WOW_RUN_SPEED
                 };
-
                 let fwd = Vec3::new(self.camera.yaw.cos(), self.camera.yaw.sin(), 0.0);
                 let right = Vec3::new(self.camera.yaw.sin(), -self.camera.yaw.cos(), 0.0);
                 let move_vec = fwd * move_fwd + right * move_right;
                 let moving = move_vec.length_squared() > 0.01;
-                if moving {
-                    let dir = move_vec.normalize();
-                    p.pos += dir * speed * dt;
-                    if backpedaling {
-                        p.yaw = self.camera.yaw;
-                    } else {
-                        p.yaw = dir.y.atan2(dir.x);
-                    }
-                }
-
-                if in_deep_water {
-                    let surface_z = water_z.unwrap_or(p.pos.z) - 1.15;
-                    if jump_pressed {
-                        p.pos.z = (p.pos.z + WOW_SWIM_SPEED * dt).min(surface_z + 0.1);
-                    } else {
-                        p.pos.z += (surface_z - p.pos.z) * (6.0 * dt).min(1.0);
-                    }
-                    p.vel_z = 0.0;
-                    p.grounded = false;
+                let desired = if moving {
+                    p.pos + move_vec.normalize() * speed * dt
                 } else {
-                    if jump_pressed && p.grounded {
-                        p.vel_z = WOW_JUMP_VEL;
-                        p.grounded = false;
-                    }
-                    p.vel_z -= WOW_GRAVITY * dt;
-                    p.pos.z += p.vel_z * dt;
-                }
+                    p.pos
+                };
+                (desired, moving, backpedaling, in_deep_water, move_vec)
+            });
 
-                if let Some(gz) = ground_z {
-                    if p.pos.z <= gz {
-                        p.pos.z = gz;
+            if let Some((desired, moving, backpedaling, in_deep_water, move_vec)) = next_xy_candidate {
+                let collided = if moving {
+                    self.resolve_wall_collision(desired)
+                } else {
+                    desired
+                };
+                let ground_z = self.sample_surface_height(collided.x, collided.y, collided.z);
+                if let Some(p) = self.player.as_mut() {
+                    const WOW_SWIM_SPEED: f32 = 4.722_2;
+                    const WOW_GRAVITY: f32 = 19.291_105;
+                    const WOW_JUMP_VEL: f32 = 7.955_547;
+
+                    p.pos.x = collided.x;
+                    p.pos.y = collided.y;
+                    if moving {
+                        let dir = move_vec.normalize();
+                        if backpedaling {
+                            p.yaw = self.camera.yaw;
+                        } else {
+                            p.yaw = dir.y.atan2(dir.x);
+                        }
+                    } else if turn_input.abs() > 0.01 {
+                        p.yaw = self.camera.yaw;
+                    }
+
+                    if in_deep_water {
+                        let surface_z = water_z.unwrap_or(p.pos.z) - 1.15;
+                        if jump_pressed {
+                            p.pos.z = (p.pos.z + WOW_SWIM_SPEED * dt).min(surface_z + 0.1);
+                        } else {
+                            p.pos.z += (surface_z - p.pos.z) * (6.0 * dt).min(1.0);
+                        }
                         p.vel_z = 0.0;
-                        p.grounded = true;
+                        p.grounded = false;
+                    } else {
+                        if jump_pressed && p.grounded {
+                            p.vel_z = WOW_JUMP_VEL;
+                            p.grounded = false;
+                        }
+                        p.vel_z -= WOW_GRAVITY * dt;
+                        p.pos.z += p.vel_z * dt;
+                    }
+
+                    if let Some(gz) = ground_z {
+                        if p.pos.z <= gz {
+                            p.pos.z = gz;
+                            p.vel_z = 0.0;
+                            p.grounded = true;
+                        }
+                    }
+
+                    if let Some((seq, rem_ms)) = p.action_override {
+                        let next_rem = rem_ms - dt * 1000.0;
+                        if next_rem <= 0.0 {
+                            p.action_override = None;
+                        } else {
+                            p.action_override = Some((seq, next_rem));
+                            p.active_seq = seq;
+                        }
+                    }
+                    if p.action_override.is_none() {
+                        p.active_seq = if in_deep_water {
+                            if moving { p.swim_seq } else { p.swim_idle_seq }
+                        } else if !p.grounded {
+                            p.jump_seq
+                        } else if backpedaling {
+                            p.back_seq
+                        } else if moving {
+                            if p.walk_mode { p.walk_seq } else { p.run_seq }
+                        } else {
+                            p.stand_seq
+                        };
+                    }
+                    p.update_mesh(queue, dt);
+
+                    let head = p.pos + Vec3::new(0.0, 0.0, 1.5);
+                    let back = -self.camera.forward();
+                    let cam_pos = head + back * self.camera.orbit_dist;
+                    self.camera.pos = cam_pos;
+                    look_target = Some(head);
+                }
+                // Prevent 3rd-person camera from clipping underneath terrain
+                if let Some(cam_gz) = self.sample_height(self.camera.pos.x, self.camera.pos.y) {
+                    if self.camera.pos.z < cam_gz + 0.45 {
+                        self.camera.pos.z = cam_gz + 0.45;
                     }
                 }
-
-                if let Some((seq, rem_ms)) = p.action_override {
-                    let next_rem = rem_ms - dt * 1000.0;
-                    if next_rem <= 0.0 {
-                        p.action_override = None;
-                    } else {
-                        p.action_override = Some((seq, next_rem));
-                        p.active_seq = seq;
-                    }
-                }
-                if p.action_override.is_none() {
-                    p.active_seq = if in_deep_water {
-                        if moving { p.swim_seq } else { p.swim_idle_seq }
-                    } else if !p.grounded {
-                        p.jump_seq
-                    } else if backpedaling {
-                        p.back_seq
-                    } else if moving {
-                        if p.walk_mode { p.walk_seq } else { p.run_seq }
-                    } else {
-                        p.stand_seq
-                    };
-                }
-                p.update_mesh(queue, dt);
-
-                let head = p.pos + Vec3::new(0.0, 0.0, 1.5);
-                let back = -self.camera.forward();
-                self.camera.pos = head + back * self.camera.orbit_dist;
-                look_target = Some(head);
             }
         }
 
@@ -1772,6 +1903,40 @@ fn sample_area_chunks(chunks: &[TerrainChunk], x: f32, y: f32) -> Option<u32> {
     None
 }
 
+fn point_in_tri_z(tri: &WmoCollisionTri, x: f32, y: f32) -> Option<f32> {
+    let (ax, ay) = (tri.v0.x, tri.v0.y);
+    let (bx, by) = (tri.v1.x, tri.v1.y);
+    let (cx, cy) = (tri.v2.x, tri.v2.y);
+    let det = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+    if det.abs() < 1e-6 {
+        return None;
+    }
+    let w0 = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / det;
+    let w1 = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / det;
+    let w2 = 1.0 - w0 - w1;
+    if w0 >= -1e-4 && w1 >= -1e-4 && w2 >= -1e-4 {
+        Some(w0 * tri.v0.z + w1 * tri.v1.z + w2 * tri.v2.z)
+    } else {
+        None
+    }
+}
+
+fn resolve_tri_wall_slide(tri: &WmoCollisionTri, mut pos: Vec3, radius: f32) -> Vec3 {
+    let n2 = Vec3::new(tri.normal.x, tri.normal.y, 0.0);
+    let n_len = n2.length();
+    if n_len < 1e-4 {
+        return pos;
+    }
+    let n = n2 / n_len;
+    let d = (pos - tri.v0).dot(n);
+    if d.abs() < radius {
+        let push = if d >= 0.0 { radius - d } else { -(radius + d) };
+        pos.x += n.x * push;
+        pos.y += n.y * push;
+    }
+    pos
+}
+
 #[allow(clippy::too_many_arguments)]
 fn resolve_fdid_tex(
     fdid: u32,
@@ -1917,4 +2082,32 @@ fn upload_tex(
             },
         ],
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_wmo_stairs_and_wall_collision() {
+        // Sloped ramp/stair from z=10 at x=0 to z=12 at x=4
+        let ramp = WmoCollisionTri::from_verts(
+            Vec3::new(0.0, 0.0, 10.0),
+            Vec3::new(4.0, 0.0, 12.0),
+            Vec3::new(0.0, 4.0, 10.0),
+        )
+        .expect("valid ramp");
+        let h = point_in_tri_z(&ramp, 2.0, 1.0).expect("on ramp");
+        assert!((h - 11.0).abs() < 1e-4);
+
+        // Vertical wall at x=5 facing -X
+        let wall = WmoCollisionTri::from_verts(
+            Vec3::new(5.0, 0.0, 0.0),
+            Vec3::new(5.0, 4.0, 0.0),
+            Vec3::new(5.0, 0.0, 4.0),
+        )
+        .expect("valid wall");
+        let pushed = resolve_tri_wall_slide(&wall, Vec3::new(4.8, 2.0, 1.0), 0.45);
+        assert!((pushed.x - 4.55).abs() < 1e-3);
+    }
 }

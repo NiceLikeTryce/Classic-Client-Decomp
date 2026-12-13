@@ -103,6 +103,7 @@ struct GpuState {
     screen: ClientScreen,
     show_hud: bool,
     keys_down: HashSet<KeyCode>,
+    lmb_down: bool,
     rmb_down: bool,
     last_cursor: Option<(f64, f64)>,
     cursor_pos: (f64, f64),
@@ -284,6 +285,7 @@ impl GpuState {
             screen: ClientScreen::Login,
             show_hud: true,
             keys_down: HashSet::new(),
+            lmb_down: false,
             rmb_down: false,
             last_cursor: None,
             cursor_pos: (0.0, 0.0),
@@ -652,10 +654,19 @@ impl GpuState {
             let mut changed_area: Option<u32> = None;
             if let Some(world) = self.world.as_mut() {
                 let sprint = self.keys_down.contains(&KeyCode::ShiftLeft);
-                let move_fwd = (if self.keys_down.contains(&KeyCode::KeyW) { 1.0 } else { 0.0 })
+                let both_mouse = self.lmb_down && self.rmb_down;
+                let move_fwd = (if self.keys_down.contains(&KeyCode::KeyW) || both_mouse { 1.0 } else { 0.0 })
                     - (if self.keys_down.contains(&KeyCode::KeyS) { 1.0 } else { 0.0 });
-                let move_right = (if self.keys_down.contains(&KeyCode::KeyD) { 1.0 } else { 0.0 })
+                let strafe_qe: f32 = (if self.keys_down.contains(&KeyCode::KeyE) { 1.0 } else { 0.0 })
+                    - (if self.keys_down.contains(&KeyCode::KeyQ) { 1.0 } else { 0.0 });
+                let ad_val: f32 = (if self.keys_down.contains(&KeyCode::KeyD) { 1.0 } else { 0.0 })
                     - (if self.keys_down.contains(&KeyCode::KeyA) { 1.0 } else { 0.0 });
+                // Classic WoW controls: A/D turn smoothly unless RMB is held (then A/D strafe!)
+                let (move_right, turn) = if self.rmb_down || world.camera.free_fly {
+                    ((strafe_qe + ad_val).clamp(-1.0, 1.0), 0.0)
+                } else {
+                    (strafe_qe, -ad_val)
+                };
                 let jump = self.keys_down.contains(&KeyCode::Space);
 
                 if world.camera.free_fly {
@@ -677,6 +688,7 @@ impl GpuState {
                         dt,
                         fwd: move_fwd,
                         right: move_right,
+                        turn,
                         jump,
                         sprint,
                     },
@@ -1023,8 +1035,12 @@ impl ApplicationHandler for ClientApp {
                             gpu.last_cursor = None;
                         }
                     }
-                } else if button == MouseButton::Left && state == ElementState::Pressed {
+                } else if button == MouseButton::Left {
                     if let Some(gpu) = self.gpu.as_mut() {
+                        gpu.lmb_down = state == ElementState::Pressed;
+                    }
+                    if state == ElementState::Pressed {
+                        if let Some(gpu) = self.gpu.as_mut() {
                         let (px, py) = gpu.cursor_pos;
                         if gpu.screen == ClientScreen::World {
                             let w = gpu.config.width;
@@ -1083,6 +1099,7 @@ impl ApplicationHandler for ClientApp {
                         }
                     }
                 }
+            }
             WindowEvent::CursorMoved { position, .. } => {
                 if let Some(gpu) = self.gpu.as_mut() {
                     gpu.cursor_pos = (position.x, position.y);
