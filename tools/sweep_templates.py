@@ -134,6 +134,37 @@ def gen_110(name: str) -> tuple[str, str]:
     return decls, code
 
 
+def match_109_sso(ins_list: list) -> str | None:
+    if len(ins_list) != 19 or ins_list[-1].mnemonic != "jmp":
+        return None
+    if [norm(x) for x in ins_list[:9]] != [
+        "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20", "lea rdi, [rip]",
+        "mov rbx, rdi", "lea rcx, [rip]", "or rbx, 1", "mov qword ptr [rip], rbx", "call T",
+    ]:
+        return None
+    m = re.fullmatch(r"mov dword ptr \[rip\], (0x[0-9a-f]+|\d+)", norm(ins_list[10]))
+    if not m or [norm(x) for x in ins_list[11:15]] != [
+        "mov qword ptr [rip], rdi", "mov qword ptr [rip], rbx",
+        "mov dword ptr [rip], 0xffffffff", "mov dword ptr [rip], 0x80000000",
+    ]:
+        return None
+    return m.group(1)
+
+
+def gen_109_sso(name: str, k: str) -> tuple[str, str]:
+    d = (
+        f"extern u8 go_{name}, gb_{name}, gd_{name}; extern u64 gp1_{name}, gca_{name}; "
+        f"extern u32 gl_{name}, gh_{name}; extern void* gp2_{name}; extern i32 gn_{name}; "
+        f"extern void in_{name}(u8*); extern void ax_{name}(u8*);"
+    )
+    c = (
+        f"void {name}() {{ u64 t = reinterpret_cast<u64>(&gb_{name}) | 1ULL; gp1_{name} = t; "
+        f"in_{name}(&go_{name}); gl_{name} = {k}; gp2_{name} = &gb_{name}; gca_{name} = t; "
+        f"gn_{name} = -1; gh_{name} = 0x80000000u; ax_{name}(&gd_{name}); }}"
+    )
+    return d, c
+
+
 SIG_16_RET1 = ["sub rsp, 0x28", "call T", "mov al, 1", "add rsp, 0x28", "ret"]
 
 
@@ -524,6 +555,13 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_99:
                 d, c = gen_99(row["name"])
                 cands.append((row, b, d, c))
+        if 100 <= sz <= 116:
+            b = pe.get_data(rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            k109 = match_109_sso(ins)
+            if k109:
+                d, c = gen_109_sso(row["name"], k109)
+                cands.append((row, b, d, c))
         if sz == 16:
             b = pe.get_data(rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -672,7 +710,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_15.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_16.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -683,7 +721,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_15.cpp"
+            row["unit"] = "src/game/sweep_templates_16.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -692,7 +730,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_15.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_16.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
