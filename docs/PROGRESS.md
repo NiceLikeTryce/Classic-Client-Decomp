@@ -3,7 +3,7 @@
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
 - **Matched functions**: 8120 / 221397 (3.67%)
 - **Matched bytes**: 269878 / 36034494 (0.75%)
-- **Work in progress**: 135445 functions (15371873 bytes)
+- **Work in progress**: 135477 functions (15582955 bytes)
 
 ## Top Modules / Blocks
 
