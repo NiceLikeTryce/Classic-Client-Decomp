@@ -3458,6 +3458,8 @@ impl ApplicationHandler for ClientApp {
                                                     }
                                                 } else if let Some(yell_msg) = msg.strip_prefix("/yell ").or_else(|| msg.strip_prefix("/y ")) {
                                                     gpu.push_chat(format!("[Yell] You yell: {}", yell_msg.trim()), [1.0, 0.25, 0.25, 1.0]);
+                                                } else if let Some(say_msg) = msg.strip_prefix("/say ").or_else(|| msg.strip_prefix("/s ")) {
+                                                    gpu.push_chat(format!("[Say] You say: {}", say_msg.trim()), [1.0, 1.0, 1.0, 1.0]);
                                                 } else {
                                                     gpu.push_chat(format!("[Say] You say: {msg}"), [1.0, 1.0, 1.0, 1.0]);
                                                 }

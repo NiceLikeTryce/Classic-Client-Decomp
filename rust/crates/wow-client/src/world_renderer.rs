@@ -3464,6 +3464,11 @@ impl WorldRenderer {
             }
         }
 
+        let in_town = player_pos.is_some_and(|pp| {
+            self.creatures
+                .iter()
+                .any(|c| c.alive && c.is_friendly && (c.pos - pp).length() <= 45.0)
+        });
         let wz_head = self
             .player
             .as_ref()
@@ -3522,18 +3527,15 @@ impl WorldRenderer {
                     events.player_died = true;
                 }
             } else if !any_aggro {
-                let in_goldshire = self.map_name == "Azeroth"
-                    && (p.pos.x - (-9460.0)).abs() <= 60.0
-                    && (p.pos.y - 65.0).abs() <= 60.0;
                 let rest_cap = p.xp_to_next / 2;
-                if p.hp < p.max_hp || p.mana < p.max_mana || (in_goldshire && p.rested_xp < rest_cap) {
+                if p.hp < p.max_hp || p.mana < p.max_mana || (in_town && p.rested_xp < rest_cap) {
                     p.regen_accum += dt;
                     if p.regen_accum >= 1.0 {
                         p.regen_accum -= 1.0;
                         let mult = if p.is_sitting { 2 } else { 1 };
                         p.hp = (p.hp + 6 * mult).min(p.max_hp);
                         p.mana = (p.mana + 8 * mult).min(p.max_mana);
-                        if in_goldshire && p.rested_xp < rest_cap {
+                        if in_town && p.rested_xp < rest_cap {
                             p.rested_xp = (p.rested_xp + 4).min(rest_cap);
                         }
                         events.hud_dirty = true;
