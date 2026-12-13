@@ -839,7 +839,11 @@ impl GpuState {
                                 top: row_y + 36.0,
                             },
                             text: title.into(),
-                            color: [1.0, 0.90, 0.35, 1.0],
+                            color: if bi == 2 {
+                                [0.12, 1.0, 0.12, 1.0]
+                            } else {
+                                [1.0, 0.90, 0.35, 1.0]
+                            },
                             font_size: 13.0,
                         });
                         lay.texts.push(DrawText {
@@ -964,6 +968,27 @@ impl GpuState {
                                 top: sy + 36.0,
                             };
                             if let Some(item) = wr.backpack.get(slot_i) {
+                                let border_col = if item.is_hearthstone {
+                                    [1.0, 0.82, 0.18, 0.95]
+                                } else if item.heal_hp >= 40 {
+                                    [0.15, 0.95, 0.25, 0.95]
+                                } else if item.heal_hp == 0 {
+                                    [0.55, 0.55, 0.55, 0.90]
+                                } else {
+                                    [0.92, 0.92, 0.92, 0.90]
+                                };
+                                lay.quads.push(DrawQuad {
+                                    frame_name: format!("BagBorder{slot_i}"),
+                                    rect: Rect {
+                                        left: sx - 1.5,
+                                        bottom: sy - 1.5,
+                                        right: sx + 37.5,
+                                        top: sy + 37.5,
+                                    },
+                                    texture_path: None,
+                                    tex_coords: TexCoords::full(),
+                                    color: border_col,
+                                });
                                 let bname = format!("bagslot:{slot_i}");
                                 lay.buttons.push(ButtonHitbox {
                                     frame_name: bname.clone(),
@@ -1163,7 +1188,11 @@ impl GpuState {
                                 top: row_y + 36.0,
                             },
                             text: title.into(),
-                            color: [1.0, 0.90, 0.35, 1.0],
+                            color: if bi == 2 {
+                                [0.12, 1.0, 0.12, 1.0]
+                            } else {
+                                [1.0, 0.90, 0.35, 1.0]
+                            },
                             font_size: 13.0,
                         });
                         lay.texts.push(DrawText {
@@ -2968,8 +2997,18 @@ impl ApplicationHandler for ClientApp {
                                                     [1.0, 0.90, 0.25, 1.0],
                                                 );
                                             }
+                                            "/camp" | "/logout" => {
+                                                gpu.save_progress();
+                                                gpu.enter_char_select(
+                                                    &self.casc,
+                                                    &self.ui_env,
+                                                    &self.strings,
+                                                    self.font.as_ref(),
+                                                );
+                                                return;
+                                            }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /yell, /dance, /cheer, /wave, /sit, /who, /played, /stuck, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /yell, /dance, /cheer, /wave, /sit, /who, /played, /stuck, /camp, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if let Some(yell_msg) = msg.strip_prefix("/yell ").or_else(|| msg.strip_prefix("/y ")) {
