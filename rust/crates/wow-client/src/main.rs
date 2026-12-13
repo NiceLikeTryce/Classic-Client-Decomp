@@ -111,6 +111,7 @@ struct GpuState {
     show_game_menu: bool,
     show_character_frame: bool,
     show_spellbook: bool,
+    show_quest_log: bool,
     chat_lines: Vec<(String, [f32; 4])>,
     worldmap_quads: Vec<GpuQuad>,
     worldmap_rect: Rect,
@@ -309,9 +310,10 @@ impl GpuState {
             show_game_menu: false,
             show_character_frame: false,
             show_spellbook: false,
+            show_quest_log: false,
             chat_lines: vec![
                 ("Welcome to World of Warcraft Classic!".into(), [1.0, 0.85, 0.15, 1.0]),
-                ("WASD move, M world map, Tab target, 1/2/3 combat.".into(), [0.75, 0.88, 1.0, 1.0]),
+                ("WASD move, M map, C stats, P spells, L quests, 1/2/3 combat.".into(), [0.75, 0.88, 1.0, 1.0]),
             ],
             worldmap_quads: Vec::new(),
             worldmap_rect: Rect::default(),
@@ -738,6 +740,73 @@ impl GpuState {
                             color: [0.75, 0.85, 1.0, 1.0],
                             font_size: 11.0,
                         });
+                    }
+                }
+                if self.show_quest_log {
+                    let qx = ui_w_cur - 340.0;
+                    let qy = 540.0;
+                    lay.quads.push(DrawQuad {
+                        frame_name: "QuestLogBg".into(),
+                        rect: Rect {
+                            left: qx,
+                            bottom: qy - 230.0,
+                            right: qx + 320.0,
+                            top: qy,
+                        },
+                        texture_path: None,
+                        tex_coords: TexCoords::full(),
+                        color: [0.08, 0.06, 0.04, 0.90],
+                    });
+                    lay.texts.push(DrawText {
+                        frame_name: "QuestLogTitle".into(),
+                        rect: Rect {
+                            left: qx + 16.0,
+                            bottom: qy - 32.0,
+                            right: qx + 304.0,
+                            top: qy - 10.0,
+                        },
+                        text: "Quest Log (Elwynn Forest)".into(),
+                        color: [1.0, 0.85, 0.15, 1.0],
+                        font_size: 15.0,
+                    });
+                    if let Some(wr) = self.world.as_ref() {
+                        for (qi, q) in wr.quests.iter().enumerate() {
+                            let row_y = qy - 78.0 - (qi as f32) * 56.0;
+                            let status = if q.completed {
+                                format!("{} (Complete!)", q.title)
+                            } else {
+                                format!("{} ({}/{})", q.title, q.progress, q.required)
+                            };
+                            let col = if q.completed {
+                                [0.25, 0.95, 0.35, 1.0]
+                            } else {
+                                [1.0, 0.90, 0.35, 1.0]
+                            };
+                            lay.texts.push(DrawText {
+                                frame_name: format!("QuestTitle{qi}"),
+                                rect: Rect {
+                                    left: qx + 16.0,
+                                    bottom: row_y + 18.0,
+                                    right: qx + 304.0,
+                                    top: row_y + 38.0,
+                                },
+                                text: status,
+                                color: col,
+                                font_size: 13.0,
+                            });
+                            lay.texts.push(DrawText {
+                                frame_name: format!("QuestRew{qi}"),
+                                rect: Rect {
+                                    left: qx + 24.0,
+                                    bottom: row_y,
+                                    right: qx + 304.0,
+                                    top: row_y + 18.0,
+                                },
+                                text: format!("Reward: {} XP, {}c", q.reward_xp, q.reward_copper),
+                                color: [0.78, 0.85, 0.95, 1.0],
+                                font_size: 11.0,
+                            });
+                        }
                     }
                 }
                 // Classic ChatFrame1 combat/zone log above the left gryphon
@@ -1180,6 +1249,7 @@ impl GpuState {
                         xp_gained: 0,
                         coins_gained: 0,
                         leveled_up_to: None,
+                        quest_completed: None,
                     },
                     spawned: now,
                     is_player_hurt: true,
@@ -1484,9 +1554,13 @@ impl GpuState {
     ) {
         let now = Instant::now();
         let mut dinged_level = None;
+        let mut quest_done = None;
         for h in hits {
             if let Some(lvl) = h.leveled_up_to {
                 dinged_level = Some(lvl);
+            }
+            if let Some(qc) = h.quest_completed {
+                quest_done = Some(qc);
             }
             let kind = if h.is_spell { "Spell" } else { "Swing" };
             if h.xp_gained > 0 {
@@ -1505,6 +1579,15 @@ impl GpuState {
                 spawned: now,
                 is_player_hurt: false,
             });
+        }
+        if let Some((qtitle, qxp, qcopper)) = quest_done {
+            self.push_chat(
+                format!("Quest completed: {qtitle} (+{qxp} XP, +{qcopper}c)!"),
+                [0.35, 1.0, 0.45, 1.0],
+            );
+            if dinged_level.is_none() {
+                self.show_banner("Quest Complete!", font);
+            }
         }
         if let Some(lvl) = dinged_level {
             self.push_chat(format!("Congratulations, you have reached Level {lvl}!"), [1.0, 0.9, 0.1, 1.0]);
@@ -1981,6 +2064,12 @@ impl ApplicationHandler for ClientApp {
                                             a.play_button_click(&self.casc);
                                         }
                                         hud_dirty = true;
+                                    } else if code == KeyCode::KeyL {
+                                        gpu.show_quest_log = !gpu.show_quest_log;
+                                        if let Some(a) = gpu.audio.as_ref() {
+                                            a.play_button_click(&self.casc);
+                                        }
+                                        hud_dirty = true;
                                     } else if code == KeyCode::Tab {
                                         if let Some(w) = gpu.world.as_mut() {
                                             if w.cycle_target() {
@@ -2002,9 +2091,13 @@ impl ApplicationHandler for ClientApp {
                                             if let Some(a) = gpu.audio.as_ref() {
                                                 a.play_clear_target(&self.casc);
                                             }
-                                        } else if gpu.show_character_frame || gpu.show_spellbook {
+                                        } else if gpu.show_character_frame
+                                            || gpu.show_spellbook
+                                            || gpu.show_quest_log
+                                        {
                                             gpu.show_character_frame = false;
                                             gpu.show_spellbook = false;
+                                            gpu.show_quest_log = false;
                                             if let Some(a) = gpu.audio.as_ref() {
                                                 a.play_clear_target(&self.casc);
                                             }

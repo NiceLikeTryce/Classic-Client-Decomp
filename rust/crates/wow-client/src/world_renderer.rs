@@ -222,6 +222,17 @@ impl PlayableRace {
     }
 }
 
+#[derive(Debug, Clone)]
+pub struct QuestEntry {
+    pub title: &'static str,
+    pub match_keyword: &'static str,
+    pub progress: u8,
+    pub required: u8,
+    pub reward_xp: u32,
+    pub reward_copper: u32,
+    pub completed: bool,
+}
+
 #[derive(Debug, Clone, Copy)]
 pub struct CombatHit {
     pub world_pos: Vec3,
@@ -230,6 +241,7 @@ pub struct CombatHit {
     pub xp_gained: u32,
     pub coins_gained: u32,
     pub leveled_up_to: Option<u8>,
+    pub quest_completed: Option<(&'static str, u32, u32)>,
 }
 
 struct SpellProjectile {
@@ -944,6 +956,7 @@ pub struct WorldRenderer {
     seen_doodads: HashSet<u32>,
     tiles: HashMap<(i32, i32), LoadedTile>,
     creatures: Vec<WorldCreature>,
+    pub quests: Vec<QuestEntry>,
     projectiles: Vec<SpellProjectile>,
     proj_vb: wgpu::Buffer,
     proj_ib: wgpu::Buffer,
@@ -1181,6 +1194,35 @@ impl WorldRenderer {
             seen_doodads: HashSet::new(),
             tiles: HashMap::new(),
             creatures: Vec::new(),
+            quests: vec![
+                QuestEntry {
+                    title: "Wolves Across the Border",
+                    match_keyword: "Wolf",
+                    progress: 0,
+                    required: 4,
+                    reward_xp: 250,
+                    reward_copper: 75,
+                    completed: false,
+                },
+                QuestEntry {
+                    title: "Bears of Elwynn",
+                    match_keyword: "Bear",
+                    progress: 0,
+                    required: 2,
+                    reward_xp: 350,
+                    reward_copper: 120,
+                    completed: false,
+                },
+                QuestEntry {
+                    title: "Venison for Goldshire",
+                    match_keyword: "Deer",
+                    progress: 0,
+                    required: 2,
+                    reward_xp: 180,
+                    reward_copper: 50,
+                    completed: false,
+                },
+            ],
             projectiles: Vec::new(),
             proj_vb,
             proj_ib,
@@ -2034,6 +2076,7 @@ impl WorldRenderer {
         let p_pos = p.pos;
         let p_lvl = p.level as i32;
         let mut total_xp = 0u32;
+        let mut killed_names: Vec<String> = Vec::new();
         match slot {
             1 => {
                 if let Some(ti) = self.selected_target {
@@ -2044,6 +2087,7 @@ impl WorldRenderer {
                             let dmg = 22 + (p_lvl - 1) * 6;
                             c.take_damage(dmg);
                             let (xp, coins) = if !c.alive {
+                                killed_names.push(c.name.clone());
                                 (85 + c.level as u32 * 25, 12 + c.level as u32 * 7)
                             } else {
                                 (0, 0)
@@ -2057,6 +2101,7 @@ impl WorldRenderer {
                                 xp_gained: xp,
                                 coins_gained: coins,
                                 leveled_up_to: None,
+                                quest_completed: None,
                             });
                         }
                     }
@@ -2087,6 +2132,7 @@ impl WorldRenderer {
                         let dmg = 18 + (p_lvl - 1) * 4;
                         c.take_damage(dmg);
                         let (xp, coins) = if !c.alive {
+                            killed_names.push(c.name.clone());
                             (85 + c.level as u32 * 25, 12 + c.level as u32 * 7)
                         } else {
                             (0, 0)
@@ -2108,7 +2154,22 @@ impl WorldRenderer {
                             xp_gained: xp,
                             coins_gained: coins,
                             leveled_up_to: None,
+                            quest_completed: None,
                         });
+                    }
+                }
+            }
+        }
+        let mut completed_q = None;
+        for name in &killed_names {
+            for q in &mut self.quests {
+                if !q.completed && name.contains(q.match_keyword) {
+                    q.progress = (q.progress + 1).min(q.required);
+                    if q.progress >= q.required {
+                        q.completed = true;
+                        total_xp += q.reward_xp;
+                        p.gold_copper += q.reward_copper;
+                        completed_q = Some((q.title, q.reward_xp, q.reward_copper));
                     }
                 }
             }
@@ -2128,7 +2189,10 @@ impl WorldRenderer {
             }
             if let Some(last) = hits.last_mut() {
                 last.leveled_up_to = dinged;
+                last.quest_completed = completed_q;
             }
+        } else if let (Some(cq), Some(last)) = (completed_q, hits.last_mut()) {
+            last.quest_completed = Some(cq);
         }
         hits
     }
@@ -2310,6 +2374,7 @@ impl WorldRenderer {
         // Advance flying 3D spell projectiles and resolve impacts
         let mut proj_xp = 0u32;
         let mut proj_coins = 0u32;
+        let mut proj_killed: Vec<String> = Vec::new();
         let mut i = 0usize;
         while i < self.projectiles.len() {
             self.projectiles[i].ttl -= dt;
@@ -2335,6 +2400,7 @@ impl WorldRenderer {
                 if c.alive {
                     c.take_damage(dmg);
                     let (xp, coins) = if !c.alive {
+                        proj_killed.push(c.name.clone());
                         (85 + c.level as u32 * 25, 12 + c.level as u32 * 7)
                     } else {
                         (0, 0)
@@ -2348,6 +2414,7 @@ impl WorldRenderer {
                         xp_gained: xp,
                         coins_gained: coins,
                         leveled_up_to: None,
+                        quest_completed: None,
                     });
                     events.hud_dirty = true;
                 }
@@ -2355,6 +2422,20 @@ impl WorldRenderer {
             } else {
                 self.projectiles[i].pos += delta / dist * step;
                 i += 1;
+            }
+        }
+        let mut proj_quest = None;
+        for name in &proj_killed {
+            for q in &mut self.quests {
+                if !q.completed && name.contains(q.match_keyword) {
+                    q.progress = (q.progress + 1).min(q.required);
+                    if q.progress >= q.required {
+                        q.completed = true;
+                        proj_xp += q.reward_xp;
+                        proj_coins += q.reward_copper;
+                        proj_quest = Some((q.title, q.reward_xp, q.reward_copper));
+                    }
+                }
             }
         }
         if proj_xp > 0 || proj_coins > 0 {
@@ -2374,6 +2455,7 @@ impl WorldRenderer {
                 }
                 if let Some(last) = events.spell_hits.last_mut() {
                     last.leveled_up_to = dinged;
+                    last.quest_completed = proj_quest;
                 }
             }
         }
