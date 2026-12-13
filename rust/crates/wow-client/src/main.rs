@@ -665,6 +665,7 @@ impl GpuState {
                     p_sitting,
                     p_cast_name,
                     p_weapon_bonus,
+                    p_spell_bonus,
                     p_talent_pts,
                 ) = self
                     .world
@@ -693,10 +694,11 @@ impl GpuState {
                             p.is_sitting,
                             p.last_cast_name,
                             p.weapon_bonus,
+                            p.spell_bonus,
                             p.talent_points,
                         )
                     })
-                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0, 0.0, false, 60.0, false, false, "", 0, 0));
+                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0, 0.0, false, 60.0, false, false, "", 0, 0, 0));
                 if p_submerged || p_breath < 59.5 {
                     let bx = (ui_w_cur - 200.0) * 0.5;
                     let by = 648.0;
@@ -749,7 +751,7 @@ impl GpuState {
                         frame_name: "CharPanelBg".into(),
                         rect: Rect {
                             left: cx,
-                            bottom: cy - 342.0,
+                            bottom: cy - 370.0,
                             right: cx + 280.0,
                             top: cy,
                         },
@@ -774,6 +776,11 @@ impl GpuState {
                         } else {
                             "Weapon: Worn Shortsword".into()
                         },
+                        if p_spell_bonus >= 10 {
+                            format!("Wand:   Apprentice Wand (+{p_spell_bonus})")
+                        } else {
+                            "Wand:   None".into()
+                        },
                         format!(
                             "Home:   {}",
                             self.world
@@ -797,7 +804,7 @@ impl GpuState {
                             text: line.clone(),
                             color: if si == 0 {
                                 [1.0, 0.85, 0.15, 1.0]
-                            } else if si == 7 && p_weapon_bonus >= 10 {
+                            } else if (si == 7 && p_weapon_bonus >= 10) || (si == 8 && p_spell_bonus >= 10) {
                                 [0.12, 1.0, 0.12, 1.0]
                             } else {
                                 [0.95, 0.95, 0.95, 1.0]
@@ -1240,8 +1247,16 @@ impl GpuState {
                                 right: mx + 294.0,
                                 top: row_y + 18.0,
                             },
-                            text: price.into(),
-                            color: [0.80, 0.90, 1.0, 1.0],
+                            text: if (bi == 2 && p_weapon_bonus >= 10) || (bi == 3 && p_spell_bonus >= 10) {
+                                "Owned (Equipped)".into()
+                            } else {
+                                price.into()
+                            },
+                            color: if (bi == 2 && p_weapon_bonus >= 10) || (bi == 3 && p_spell_bonus >= 10) {
+                                [0.35, 0.95, 0.45, 1.0]
+                            } else {
+                                [0.80, 0.90, 1.0, 1.0]
+                            },
                             font_size: 11.0,
                         });
                     }
