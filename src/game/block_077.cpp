@@ -75,14 +75,11 @@ void sub_141340160(u8* p) { *reinterpret_cast<u32*>(p + 0x170) = 0; }
 extern void T_sub_141361A50(u8*); void sub_141361A50(u8* p) { p[0x54] &= 0xfe; *reinterpret_cast<u32*>(p + 0x58) = 0xffffffff; T_sub_141361A50(p); }
 
 
-extern u8 T_sub_141355CE0(u8*); u8 sub_141355CE0(u8* p) { u8* q = *reinterpret_cast<u8**>(*reinterpret_cast<u8**>(p + 8) + 0x10); if ((*reinterpret_cast<u32*>(q + 0x14) >> 4) & 1) return 0; return T_sub_141355CE0(p); }
 
 
 
 
-u32 sub_141358FC0(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 0x470); if (!q) return 5; auto vt = *reinterpret_cast<u32 (*const**)(u8*)>(q); return vt[0x180 / 8](q); }
 
-u32 sub_141359AA0(u8* p, u32 d) { u8* q = *reinterpret_cast<u8**>(p + 0x478); if (!q || d >= 0x23) return 0; return *reinterpret_cast<u32*>(q + d * 4 + 0x20); }
 
 extern void* A_sub_14135D400(void*); extern void T_sub_14135D400(void*, void*); void sub_14135D400(u8* p) { void* b = *reinterpret_cast<void**>(p + 8); T_sub_14135D400(b, A_sub_14135D400(*reinterpret_cast<void**>(p + 0x10))); }
 
@@ -112,5 +109,11 @@ extern void A_sub_141358D80(u32, u8); void sub_141358D80(u8* p) { auto vt = *rei
 extern void A_sub_141358DB0(u32, u8); void sub_141358DB0(u8* p) { auto vt = *reinterpret_cast<u8 (*const**)(u8*, u32, u32, u32)>(p); u8 r = vt[9](p, 0, 0, 0); A_sub_141358DB0(0xf, !r); }
 
 extern void A_sub_141358EE0(u32, u8); void sub_141358EE0(u8* p) { auto vt = *reinterpret_cast<u8 (*const**)(u8*, u32, u32, u32)>(p); u8 r = vt[9](p, 0, 0, 0); A_sub_141358EE0(5, !r); }
+
+extern u8 A_sub_141355CE0(u8*); u8 sub_141355CE0(u8* p) { u8* a = *reinterpret_cast<u8**>(*reinterpret_cast<u8**>(p + 8) + 0x10); if ((*reinterpret_cast<u32*>(a + 0x14) >> 4) & 1) return 0; return A_sub_141355CE0(p); }
+
+u32 sub_141358FC0(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 0x470); if (!q) return 5; return (*reinterpret_cast<u32 (*const**)(u8*)>(q))[0x180 / 8](q); }
+
+u32 sub_141359AA0(u8* p, u32 idx) { u8* a = *reinterpret_cast<u8**>(p + 0x478); if (a && idx < 0x23) return *reinterpret_cast<u32*>(a + idx * 4 + 0x20); return 0; }
 
 } // namespace wow

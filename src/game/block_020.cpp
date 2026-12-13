@@ -23,7 +23,6 @@ void sub_140500544(void* a, void* b, void* c, void* d) { A_sub_140500544(a, b, c
 
 
 
-u8 sub_140538B40(u8* p) { return (*reinterpret_cast<u32*>(*reinterpret_cast<u8**>(p) + 0x14) & 0x4c0) != 0; }
 
 
 struct S_sub_1405386E0 { u8* p; u16** q; u8 pad[8]; u8 f; }; extern void A_sub_1405386E0(S_sub_1405386E0*, u32); u32 sub_1405386E0(i32 c) { S_sub_1405386E0 s; A_sub_1405386E0(&s, 0); u32 r = ((u32)(c + 1) <= 0x100) ? ((*s.q)[c] & 0x8000) : 0; if (s.f) *reinterpret_cast<u32*>(s.p + 0x3a8) &= ~2u; return r; }
@@ -37,5 +36,7 @@ extern void A_sub_1405194E0(u8*, u32, u32); void sub_1405194E0(u8* p) { u32 f = 
 extern u64 A_sub_140539640(u64*, u64*, u64, u64*); u64 sub_140539640(u64 a, u64 b) { u64 c = a, d = a; u64 out; return A_sub_140539640(&out, &d, b, &c); }
 
 extern void A_sub_14053D2C0(u32, u32, u64, u64, u64, u32); void sub_14053D2C0(u64, u32 a, u64 b, u64 c, u32 d) { A_sub_14053D2C0(a, 9, b, c, c, d); }
+
+u8 sub_140538B40(u8** p) { return (*reinterpret_cast<u32*>(*p + 0x14) & 0x4c0) != 0; }
 
 } // namespace wow

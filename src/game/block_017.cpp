@@ -134,11 +134,8 @@ extern u8 vt_sub_14047D780; extern void T_sub_14047D780(void*); void sub_14047D7
 
 extern void A_sub_14047F950(void*, void*); extern void T_sub_14047F950(void*, void*); void sub_14047F950(u8* p, u8* d) { *reinterpret_cast<void**>(p + 0x18) = d; A_sub_14047F950(p + 0x20, d + 8); T_sub_14047F950(p + 0x48, d + 8); }
 
-extern void T_sub_140441A00(u8*, u64); void sub_140441A00(u8* p, u8* q) { T_sub_140441A00(p - 0xfc8, q ? **reinterpret_cast<u64**>(q + 0x20) : 0); }
 
-extern void T_sub_140441A20(u8*, u64); void sub_140441A20(u8* p, u8* q) { T_sub_140441A20(p - 0x1d50, q ? *reinterpret_cast<u64*>(q + 0x18) : 0); }
 
-extern void T_sub_140441A40(u8*, u64); void sub_140441A40(u8* p, u8* q) { T_sub_140441A40(p - 0x1d50, q ? **reinterpret_cast<u64**>(q + 0x20) : 0); }
 
 
 
@@ -149,5 +146,11 @@ extern u8 g_sub_14047DAD0; extern void A_sub_14047DAD0(u64, u8*, u32, u32); exte
 extern u8 a_sub_140443040, b_sub_140443040; extern void A_sub_140443040(u8*, i32, u8*); extern void B_sub_140443040(u8*, u64); void sub_140443040(u8* p) { u8* a = *reinterpret_cast<u8**>(p); if (!a) return; u8* b = *reinterpret_cast<u8**>(p + 8); if (!b) return; ++*reinterpret_cast<u64*>(p + 0x18); auto vt = *reinterpret_cast<i32 (*const**)(u8*, u8*, u64)>(a); i32 r = vt[0xe](a, b, *reinterpret_cast<u64*>(p + 0x18)); if (r < 0) { A_sub_140443040(&a_sub_140443040, r, &b_sub_140443040); --*reinterpret_cast<u64*>(p + 0x18); B_sub_140443040(p, *reinterpret_cast<u64*>(p + 0x18)); } }
 
 void sub_140458630(u8* p, u8 a, u8 b) { u8* q = p + (u32)a * 8; u32 m = 1u << b; *reinterpret_cast<u32*>(q + 0x8e8) |= m; *reinterpret_cast<u32*>(q + 0x8ec) |= m; }
+
+extern void A_sub_140441A00(u8*, u64); void sub_140441A00(u8* p, u8* q) { A_sub_140441A00(p - 0xfc8, q ? **reinterpret_cast<u64**>(q + 0x20) : 0); }
+
+extern void A_sub_140441A20(u8*, u64); void sub_140441A20(u8* p, u8* q) { A_sub_140441A20(p - 0x1d50, q ? *reinterpret_cast<u64*>(q + 0x18) : 0); }
+
+extern void A_sub_140441A40(u8*, u64); void sub_140441A40(u8* p, u8* q) { A_sub_140441A40(p - 0x1d50, q ? **reinterpret_cast<u64**>(q + 0x20) : 0); }
 
 } // namespace wow
