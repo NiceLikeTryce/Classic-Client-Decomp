@@ -1195,12 +1195,12 @@ impl GpuState {
                 }
                 if self.show_merchant {
                     let mx = 24.0;
-                    let my = 560.0;
+                    let my = 620.0;
                     lay.quads.push(DrawQuad {
                         frame_name: "MerchantBg".into(),
                         rect: Rect {
                             left: mx,
-                            bottom: my - 310.0,
+                            bottom: my - 460.0,
                             right: mx + 310.0,
                             top: my,
                         },
@@ -1225,6 +1225,9 @@ impl GpuState {
                         ("Interface\\Icons\\INV_Misc_Food_14", "Stringy Wolf Meat", "12c (+20 HP)"),
                         ("Interface\\Icons\\INV_Sword_04", "Iron Broadsword", "150c (+10 Melee)"),
                         ("Interface\\Icons\\INV_Wand_04", "Apprentice Wand", "180c (+10 Spell)"),
+                        ("Interface\\Icons\\INV_Potion_51", "Healing Potion", "60c (+90 HP)"),
+                        ("Interface\\Icons\\INV_Sword_25", "Knight's Claymore", "400c (+22 Melee)"),
+                        ("Interface\\Icons\\INV_Staff_13", "Emberstone Staff", "450c (+22 Spell)"),
                     ]
                     .into_iter()
                     .enumerate()
@@ -1261,13 +1264,19 @@ impl GpuState {
                                 top: row_y + 36.0,
                             },
                             text: title.into(),
-                            color: if bi >= 2 {
+                            color: if bi >= 5 {
+                                [0.20, 0.55, 1.0, 1.0]
+                            } else if bi == 2 || bi == 3 {
                                 [0.12, 1.0, 0.12, 1.0]
                             } else {
                                 [1.0, 0.90, 0.35, 1.0]
                             },
                             font_size: 13.0,
                         });
+                        let owned = (bi == 2 && p_weapon_bonus >= 10)
+                            || (bi == 3 && p_spell_bonus >= 10)
+                            || (bi == 5 && p_weapon_bonus >= 22)
+                            || (bi == 6 && p_spell_bonus >= 22);
                         lay.texts.push(DrawText {
                             frame_name: format!("BuyPrice{bi}"),
                             rect: Rect {
@@ -1276,12 +1285,12 @@ impl GpuState {
                                 right: mx + 294.0,
                                 top: row_y + 18.0,
                             },
-                            text: if (bi == 2 && p_weapon_bonus >= 10) || (bi == 3 && p_spell_bonus >= 10) {
+                            text: if owned {
                                 "Owned (Equipped)".into()
                             } else {
                                 price.into()
                             },
-                            color: if (bi == 2 && p_weapon_bonus >= 10) || (bi == 3 && p_spell_bonus >= 10) {
+                            color: if owned {
                                 [0.35, 0.95, 0.45, 1.0]
                             } else {
                                 [0.80, 0.90, 1.0, 1.0]
@@ -1291,9 +1300,9 @@ impl GpuState {
                     }
                     let sell_rect = Rect {
                         left: mx + 70.0,
-                        bottom: my - 294.0,
+                        bottom: my - 444.0,
                         right: mx + 240.0,
-                        top: my - 266.0,
+                        top: my - 416.0,
                     };
                     lay.buttons.push(ButtonHitbox {
                         frame_name: "selljunk".into(),

@@ -2811,7 +2811,7 @@ impl WorldRenderer {
                 p.weapon_bonus = 10;
                 Some("Equipped Iron Broadsword (+10 Melee Damage)!".into())
             }
-            _ => {
+            3 => {
                 if p.spell_bonus >= 10 {
                     return Some("You already wield the Apprentice Wand!".into());
                 }
@@ -2821,6 +2821,46 @@ impl WorldRenderer {
                 p.gold_copper -= 180;
                 p.spell_bonus = 10;
                 Some("Equipped Apprentice Wand (+10 Spell Power)!".into())
+            }
+            4 => {
+                if p.gold_copper < 60 {
+                    return Some("Need 60c for Healing Potion.".into());
+                }
+                p.gold_copper -= 60;
+                if let Some(ex) = self.backpack.iter_mut().find(|it| it.name == "Healing Potion" && it.count < 20) {
+                    ex.count += 1;
+                } else if self.backpack.len() < 16 {
+                    self.backpack.push(BagItem {
+                        name: "Healing Potion",
+                        icon_path: "Interface\\Icons\\INV_Potion_51",
+                        count: 1,
+                        heal_hp: 90,
+                        is_hearthstone: false,
+                    });
+                }
+                Some("Bought Healing Potion (-60c).".into())
+            }
+            5 => {
+                if p.weapon_bonus >= 22 {
+                    return Some("You already wield the Knight's Claymore!".into());
+                }
+                if p.gold_copper < 400 {
+                    return Some("Need 400c for Knight's Claymore (+22 Melee).".into());
+                }
+                p.gold_copper -= 400;
+                p.weapon_bonus = 22;
+                Some("Equipped Knight's Claymore (+22 Melee Damage)!".into())
+            }
+            _ => {
+                if p.spell_bonus >= 22 {
+                    return Some("You already wield the Emberstone Staff!".into());
+                }
+                if p.gold_copper < 450 {
+                    return Some("Need 450c for Emberstone Staff (+22 Spell Power).".into());
+                }
+                p.gold_copper -= 450;
+                p.spell_bonus = 22;
+                Some("Equipped Emberstone Staff (+22 Spell Power)!".into())
             }
         }
     }
