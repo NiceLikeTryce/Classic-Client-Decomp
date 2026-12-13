@@ -834,6 +834,12 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_33:
                 d, c = gen_33(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 140:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_140:
+                d, c = gen_140(row["name"])
+                cands.append((row, b, d, c))
         if sz == 187:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -906,6 +912,8 @@ def main() -> int:
         "struct S85 { const void* a; const void* b; u8 c; };\n"
         "struct alignas(16) F16 { f32 x, y, z, w; };\n"
         "struct Out16 { u64 a, b; };\n"
+        "struct O140 { virtual void dtor(i32) = 0; };\n"
+        "static __forceinline void reg140_helper(u8* tbl, u64* raw, u64 id, u64(*fn)(u8*, u64*, u64*)) { fn(tbl, raw, &id); }\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
         "if (tag < 0x4000) { out[0] = (u8)(tag | 0x80); out[1] = (u8)(tag >> 7); return out + 2; } "
@@ -942,7 +950,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_30.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_31.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -953,7 +961,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_30.cpp"
+            row["unit"] = "src/game/sweep_templates_31.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -962,7 +970,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_30.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_31.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -1334,6 +1342,38 @@ def match_49b_cb(ins_list: list) -> tuple[str, str] | None:
 def gen_49b_cb(name: str, off: str, h: str) -> tuple[str, str]:
     d = f"using F49b_{name} = void(*)(u64, void*); extern void* fa49b_{name}(Out16*);"
     c = f"void {name}(u8* p) {{ auto f = *reinterpret_cast<F49b_{name}*>(p + {off}); if (f) {{ Out16 out; f({h}ULL, fa49b_{name}(&out)); }} }}"
+    return d, c
+
+
+SIG_140 = [
+    "mov qword ptr [rsp + 0x10], rbx", "push rdi", "sub rsp, 0x20",
+    "mov rdi, qword ptr [rip]", "lea r8, [rsp + 0x30]", "inc rdi",
+    "mov rbx, rcx", "mov rdx, rcx", "mov qword ptr [rip], rdi",
+    "lea rcx, [rip]", "mov qword ptr [rsp + 0x30], rdi", "call T",
+    "test byte ptr [rbx], 1", "je T", "mov rcx, qword ptr [rbx]",
+    "and rcx, 0xfffffffffffffffe", "jne T", "mov rax, rdi",
+    "mov rbx, qword ptr [rsp + 0x38]", "add rsp, 0x20", "pop rdi", "ret",
+    "mov rcx, rbx", "mov rax, qword ptr [rcx]", "xor edx, edx",
+    "call qword ptr [rax]", "test byte ptr [rbx], 1", "je T",
+    "mov rcx, qword ptr [rbx]", "xor r9d, r9d", "and rcx, 0xfffffffffffffffe",
+    "xor edx, edx", "lea r8d, [r9 - 6]", "call T",
+    "mov qword ptr [rbx], 1", "mov rax, rdi",
+    "mov rbx, qword ptr [rsp + 0x38]", "add rsp, 0x20", "pop rdi", "ret",
+]
+
+
+def gen_140(name: str) -> tuple[str, str]:
+    d = (
+        f"extern u64 gc140_{name}; extern u8 gt140_{name}; "
+        f"extern u64 fr140_{name}(u8*, u64*, u64*); extern void ff140_{name}(void*, u64, i32, u64);"
+    )
+    c = (
+        f"u64 {name}(u64* raw) {{ u64 id = ++gc140_{name}; "
+        f"reg140_helper(&gt140_{name}, raw, id, fr140_{name}); "
+        f"O140* p = (*reinterpret_cast<u8*>(raw) & 1) ? reinterpret_cast<O140*>(*raw & ~1ULL) : reinterpret_cast<O140*>(raw); "
+        f"if (p) {{ p->dtor(0); if (*reinterpret_cast<u8*>(raw) & 1) {{ ff140_{name}(reinterpret_cast<void*>(*raw & ~1ULL), 0, -6, 0); }} *raw = 1; }} "
+        f"return id; }}"
+    )
     return d, c
 
 
