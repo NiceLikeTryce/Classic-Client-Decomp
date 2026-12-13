@@ -325,7 +325,7 @@ def main() -> int:
         sz, rva = int(row["size"]), int(row["rva"], 16)
         if not 1 <= sz <= 128:
             continue
-        b = pe.get_data(rva, sz)
+        b = match_mod.read_rva(pe, rva, sz)
         if b"\xcc" in b:
             continue
         ins = list(md.disasm(b, int(row["address"], 16)))

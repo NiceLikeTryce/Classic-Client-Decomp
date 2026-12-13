@@ -739,6 +739,27 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_32:
                 d, c = gen_32(row["name"])
                 cands.append((row, b, d, c))
+        if 52 <= sz <= 62:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            k57 = match_57_chk(ins)
+            if k57 is not None:
+                d, c = gen_57_chk(row["name"], k57)
+                cands.append((row, b, d, c))
+        if 48 <= sz <= 58:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            f53 = match_53_free(ins)
+            if f53 is not None:
+                d, c = gen_53_free(row["name"], *f53)
+                cands.append((row, b, d, c))
+        if 76 <= sz <= 88:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            fw81 = match_81_fwd(ins)
+            if fw81 is not None:
+                d, c = gen_81_fwd(row["name"], *fw81)
+                cands.append((row, b, d, c))
         if 66 <= sz <= 76:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -899,7 +920,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_23.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_24.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -910,7 +931,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_23.cpp"
+            row["unit"] = "src/game/sweep_templates_24.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -919,7 +940,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_23.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_24.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -1142,6 +1163,84 @@ def match_44_cb(ins_list: list) -> tuple[str, str] | None:
 def gen_44_cb(name: str, off: str, h: str) -> tuple[str, str]:
     d = f"using F44_{name} = void(*)(u64, void*); extern u8* fg44_{name}();"
     c = f"void {name}() {{ auto f = *reinterpret_cast<F44_{name}*>(fg44_{name}() + {off}); if (f) {{ u64 out; f({h}ULL, &out); }} }}"
+    return d, c
+
+
+def match_57_chk(ins_list: list) -> str | None:
+    if len(ins_list) != 16:
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:6] != [
+        "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20",
+        "mov rdi, rdx", "mov rbx, rcx", "mov rcx, rdi",
+    ] or n[7:] != [
+        "call T", "lea rcx, [rbx + 0x20]", "mov rdx, rdi", "call T",
+        "mov rbx, qword ptr [rsp + 0x30]", "test al, al", "setne al",
+        "add rsp, 0x20", "pop rdi", "ret",
+    ]:
+        return None
+    m = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", n[6])
+    return m.group(1) if m else None
+
+
+def gen_57_chk(name: str, k: str) -> tuple[str, str]:
+    d = f"extern void fa57_{name}(void*, u32); extern u8 fb57_{name}(void*, void*);"
+    c = f"bool {name}(u8* p, void* q) {{ fa57_{name}(q, {k}); return fb57_{name}(p + 0x20, q) != 0; }}"
+    return d, c
+
+
+def match_53_free(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 13:
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:2] != ["push rbx", "sub rsp, 0x20"] or n[3:5] != ["mov rbx, rcx", "jl T"] or n[6:10] != [
+        "lea rdx, [rip]", "xor r9d, r9d", "lea r8d, [r9 - 6]", "call T",
+    ] or n[11:] != ["add rsp, 0x20", "pop rbx", "ret"]:
+        return None
+    m1 = re.fullmatch(r"cmp qword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\], 0", n[2])
+    m2 = re.fullmatch(r"mov rcx, qword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[5])
+    m3 = re.fullmatch(r"mov qword ptr \[rbx \+ (0x[0-9a-f]+|\d+)\], 0", n[10])
+    if not (m1 and m2 and m3) or m2.group(1) != m3.group(1):
+        return None
+    return m1.group(1), m2.group(1)
+
+
+def gen_53_free(name: str, foff: str, poff: str) -> tuple[str, str]:
+    d = f"extern u8 gt53_{name}; extern void ff53_{name}(void*, u8*, i32, u64);"
+    c = (
+        f"void {name}(u8* p) {{ if (*reinterpret_cast<std::int64_t*>(p + {foff}) >= 0) {{ "
+        f"ff53_{name}(*reinterpret_cast<void**>(p + {poff}), &gt53_{name}, -6, 0); "
+        f"*reinterpret_cast<void**>(p + {poff}) = nullptr; }} }}"
+    )
+    return d, c
+
+
+def match_81_fwd(ins_list: list) -> tuple[str, str, str, str] | None:
+    if len(ins_list) != 14 or ins_list[-1].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:3] != ["sub rsp, 0x68", "mov eax, dword ptr [rsp + 0x90]", "mov dword ptr [rsp + 0x50], eax"] or n[3] != "lea rax, [rip]" or n[5:8] != [
+        "mov qword ptr [rsp + 0x40], rax", "lea rax, [rip]", "mov qword ptr [rsp + 0x38], rax",
+    ] or n[11:] != ["call T", "add rsp, 0x68", "ret"]:
+        return None
+    m4 = re.fullmatch(r"mov dword ptr \[rsp \+ 0x48\], (0x[0-9a-f]+|\d+)", n[4])
+    m3 = re.fullmatch(r"mov dword ptr \[rsp \+ 0x30\], (0x[0-9a-f]+|\d+)", n[8])
+    m2 = re.fullmatch(r"mov dword ptr \[rsp \+ 0x28\], (0x[0-9a-f]+|\d+)", n[9])
+    m1 = re.fullmatch(r"mov dword ptr \[rsp \+ 0x20\], (0x[0-9a-f]+|\d+)", n[10])
+    if not (m1 and m2 and m3 and m4):
+        return None
+    return m1.group(1), m2.group(1), m3.group(1), m4.group(1)
+
+
+def gen_81_fwd(name: str, k1: str, k2: str, k3: str, k4: str) -> tuple[str, str]:
+    d = (
+        f"extern void fa81_{name}(); extern void fb81_{name}(); "
+        f"extern void c81_{name}(u64, u64, u64, u64, u32, u32, u32, void*, void*, u32, u32);"
+    )
+    c = (
+        f"void {name}(u64 a1, u64 a2, u64 a3, u64 a4, u32 a5) {{ "
+        f"c81_{name}(a1, a2, a3, a4, {k1}, {k2}, {k3}, (void*)&fb81_{name}, (void*)&fa81_{name}, {k4}, a5); }}"
+    )
     return d, c
 
 
