@@ -2080,13 +2080,47 @@ impl WorldRenderer {
         let (cx, cy) = center_xy;
         let base_z = self.sample_height(cx, cy).unwrap_or(60.0);
         let wildlife_specs = if self.map_name == "Kalimdor" {
+            if cx > 5000.0 {
+                vec![
+                    ("Darnassus Sentinel", 20u8, 450, true, "Character\\NightElf\\Female\\NightElfFemale.m2", "Character\\NightElf\\Female\\NightElfFemaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
+                    ("Innkeeper Saelienne", 15u8, 300, true, "Character\\NightElf\\Female\\NightElfFemale.m2", "Character\\NightElf\\Female\\NightElfFemaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
+                    ("Teldrassil Timber Wolf", 4u8, 80, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
+                    ("Teldrassil Bear", 7u8, 145, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
+                    ("Teldrassil Stag", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
+                ]
+            } else if cx < 0.0 && cy > -1000.0 {
+                vec![
+                    ("Thunder Bluff Brave", 20u8, 450, true, "Character\\Tauren\\Male\\TaurenMale.m2", "Character\\Tauren\\Male\\TaurenMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
+                    ("Innkeeper Pala", 15u8, 300, true, "Character\\Tauren\\Female\\TaurenFemale.m2", "Character\\Tauren\\Female\\TaurenFemaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
+                    ("Mulgore Prairie Wolf", 5u8, 90, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
+                    ("Mulgore Bear", 8u8, 160, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
+                    ("Mulgore Gazelle", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
+                ]
+            } else if cx < 0.0 {
+                vec![
+                    ("Crossroads Grunt", 20u8, 450, true, "Character\\Orc\\Male\\OrcMale.m2", "Character\\Orc\\Male\\OrcMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
+                    ("Innkeeper Boorand", 15u8, 300, true, "Character\\Troll\\Male\\TrollMale.m2", "Character\\Troll\\Male\\TrollMaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
+                    ("Savannah Prowler", 12u8, 180, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.95),
+                    ("Barrens Bear", 13u8, 210, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 1.0),
+                    ("Barrens Gazelle", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
+                ]
+            } else {
+                vec![
+                    ("Orgrimmar Grunt", 20u8, 450, true, "Character\\Orc\\Male\\OrcMale.m2", "Character\\Orc\\Male\\OrcMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
+                    ("Innkeeper Gryshka", 15u8, 300, true, "Character\\Orc\\Female\\OrcFemale.m2", "Character\\Orc\\Female\\OrcFemaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
+                    ("Durotar Wolf", 2u8, 65, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
+                    ("Prairie Wolf", 1u8, 45, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx - 18.0, cy + 23.0, 7.5, 2.1, 0.85),
+                    ("Barrens Bear", 8u8, 160, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
+                    ("Durotar Gazelle", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
+                ]
+            }
+        } else if cx > 0.0 {
             vec![
-                ("Orgrimmar Grunt", 20u8, 450, true, "Character\\Orc\\Male\\OrcMale.m2", "Character\\Orc\\Male\\OrcMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
-                ("Innkeeper Gryshka", 15u8, 300, true, "Character\\Orc\\Female\\OrcFemale.m2", "Character\\Orc\\Female\\OrcFemaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
-                ("Durotar Wolf", 2u8, 65, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
-                ("Prairie Wolf", 1u8, 45, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx - 18.0, cy + 23.0, 7.5, 2.1, 0.85),
-                ("Barrens Bear", 8u8, 160, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
-                ("Durotar Gazelle", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
+                ("Undercity Guardian", 20u8, 450, true, "Character\\Scourge\\Male\\ScourgeMale.m2", "Character\\Scourge\\Male\\ScourgeMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
+                ("Innkeeper Norman", 15u8, 300, true, "Character\\Scourge\\Male\\ScourgeMale.m2", "Character\\Scourge\\Male\\ScourgeMaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
+                ("Tirisfal Wolf", 3u8, 70, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
+                ("Tirisfal Bear", 6u8, 130, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
+                ("Tirisfal Doe", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
             ]
         } else if cx > -6500.0 {
             vec![
@@ -2641,7 +2675,17 @@ impl WorldRenderer {
             let cap = p.xp_to_next / 2;
             p.rested_xp = (p.rested_xp + 80).min(cap);
             let inn_name = if self.map_name == "Kalimdor" {
-                "Orgrimmar Inn"
+                if p.pos.x > 5000.0 {
+                    "Darnassus Inn"
+                } else if p.pos.x < 0.0 && p.pos.y > -1000.0 {
+                    "Thunder Bluff Inn"
+                } else if p.pos.x < 0.0 {
+                    "Crossroads Inn"
+                } else {
+                    "Orgrimmar Inn"
+                }
+            } else if p.pos.x > 0.0 {
+                "Undercity Inn"
             } else if p.pos.x > -6500.0 {
                 "Ironforge Inn"
             } else if p.pos.x < -9900.0 {

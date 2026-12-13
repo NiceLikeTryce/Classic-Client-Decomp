@@ -3842,7 +3842,11 @@ impl ApplicationHandler for ClientApp {
                                                         "stormwind" => Some(("Azeroth", -8913.0f32, 554.0f32, "Stormwind City")),
                                                         "ironforge" => Some(("Azeroth", -5032.0f32, -819.0f32, "Ironforge")),
                                                         "westfall" => Some(("Azeroth", -10520.0f32, 1050.0f32, "Westfall")),
+                                                        "undercity" => Some(("Azeroth", 1585.0f32, 240.0f32, "Undercity")),
                                                         "orgrimmar" => Some(("Kalimdor", 1360.0f32, -4373.0f32, "Orgrimmar")),
+                                                        "darnassus" => Some(("Kalimdor", 9950.0f32, 2280.0f32, "Darnassus")),
+                                                        "thunderbluff" => Some(("Kalimdor", -1275.0f32, 120.0f32, "Thunder Bluff")),
+                                                        "crossroads" => Some(("Kalimdor", -445.0f32, -2645.0f32, "The Crossroads")),
                                                         _ => None,
                                                     };
                                                     if let Some((map, tx, ty, label)) = coords {
@@ -3853,7 +3857,7 @@ impl ApplicationHandler for ClientApp {
                                                         }
                                                         gpu.push_chat(format!("Teleported to {label}."), [0.45, 0.95, 0.55, 1.0]);
                                                     } else {
-                                                        gpu.push_chat("Places: goldshire, northshire, stormwind, ironforge, westfall, orgrimmar", [0.75, 0.88, 1.0, 1.0]);
+                                                        gpu.push_chat("Places: goldshire, northshire, stormwind, ironforge, westfall, undercity, orgrimmar, darnassus, thunderbluff, crossroads", [0.75, 0.88, 1.0, 1.0]);
                                                     }
                                                 } else if let Some(emote_txt) = msg.strip_prefix("/e ").or_else(|| msg.strip_prefix("/me ")).or_else(|| msg.strip_prefix("/emote ")) {
                                                     let txt = emote_txt.trim();
