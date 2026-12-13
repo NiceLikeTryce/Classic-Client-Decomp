@@ -739,6 +739,38 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_32:
                 d, c = gen_32(row["name"])
                 cands.append((row, b, d, c))
+        if 24 <= sz <= 28:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            o27 = match_27_set(ins)
+            if o27 is not None:
+                d, c = gen_27_set(row["name"], o27)
+                cands.append((row, b, d, c))
+        if sz == 55:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_55B:
+                d, c = gen_55b(row["name"])
+                cands.append((row, b, d, c))
+        if 32 <= sz <= 42:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            cb38 = match_38_cb(ins)
+            if cb38 is not None:
+                d, c = gen_38_cb(row["name"], cb38[0], cb38[1])
+                cands.append((row, b, d, c))
+        if sz == 33:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_33:
+                d, c = gen_33(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 187:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_187:
+                d, c = gen_187(row["name"])
+                cands.append((row, b, d, c))
         if sz == 96:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -803,6 +835,7 @@ def main() -> int:
         "struct N86 { N86* next; i32 key; };\n"
         "struct CI175 { u8* vtbl; u8* cur; u8* end; u8 p[0x0c]; u8 legit; u8 p2[0x13]; i32 depth; i32 max_depth; };\n"
         "struct S85 { const void* a; const void* b; u8 c; };\n"
+        "struct alignas(16) F16 { f32 x, y, z, w; };\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
         "if (tag < 0x4000) { out[0] = (u8)(tag | 0x80); out[1] = (u8)(tag >> 7); return out + 2; } "
@@ -839,7 +872,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_20.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_22.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -850,7 +883,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_20.cpp"
+            row["unit"] = "src/game/sweep_templates_22.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -859,7 +892,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_20.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_22.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -912,6 +945,99 @@ def gen_85(name: str) -> tuple[str, str]:
         f"u64 {name}() {{ if (gs_{name} != 2) {{ S85 s; s.a = &ga_{name}; s.b = (const void*)(&gcb_{name}); "
         f"s.c = 0; fr_{name}(&gs_{name}, &s); fd_{name}(&s); }} return gr_{name}; }}"
     )
+    return d, c
+
+
+SIG_187 = [
+    "mov r11, rsp", "sub rsp, 0xa8", "mov rax, qword ptr [rsp + 0x108]", "movups xmm0, xmmword ptr [rax]",
+    "movzx eax, byte ptr [rsp + 0x130]", "mov byte ptr [r11 - 0x28], al",
+    "movzx eax, byte ptr [rsp + 0x128]", "mov byte ptr [rsp + 0x78], al",
+    "movzx eax, byte ptr [rsp + 0x120]", "mov byte ptr [rsp + 0x70], al",
+    "movzx eax, byte ptr [rsp + 0x118]", "mov byte ptr [rsp + 0x68], al",
+    "mov eax, dword ptr [rsp + 0x110]", "mov dword ptr [rsp + 0x60], eax",
+    "lea rax, [r11 - 0x18]", "mov qword ptr [r11 - 0x50], rax",
+    "mov eax, dword ptr [rsp + 0x100]", "mov dword ptr [rsp + 0x50], eax",
+    "mov eax, dword ptr [rsp + 0xf8]", "mov dword ptr [rsp + 0x48], eax",
+    "mov rax, qword ptr [rsp + 0xf0]", "mov qword ptr [r11 - 0x68], rax",
+    "mov eax, dword ptr [rsp + 0xe8]", "mov dword ptr [rsp + 0x38], eax",
+    "mov eax, dword ptr [rsp + 0xe0]", "mov dword ptr [rsp + 0x30], eax",
+    "mov rax, qword ptr [rsp + 0xd8]", "mov qword ptr [r11 - 0x80], rax",
+    "mov rax, qword ptr [rsp + 0xd0]", "mov qword ptr [rsp + 0x20], rax",
+    "movaps xmmword ptr [r11 - 0x18], xmm0", "call T", "add rsp, 0xa8", "ret",
+]
+
+
+def gen_187(name: str) -> tuple[str, str]:
+    d = (
+        f"extern void f187_{name}(u64, u64, u64, u64, u64, u64, u32, u32, "
+        f"u64, u32, u32, F16, u32, u8, u8, u8, u8);"
+    )
+    c = (
+        f"void {name}(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u32 a7, u32 a8, "
+        f"u64 a9, u32 a10, u32 a11, F16 a12, u32 a13, u8 a14, u8 a15, u8 a16, u8 a17) {{ "
+        f"f187_{name}(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17); }}"
+    )
+    return d, c
+
+
+def match_27_set(ins_list: list) -> str | None:
+    if len(ins_list) != 8:
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:4] != ["push rbx", "sub rsp, 0x20", "mov rbx, rcx", "call T"] or n[5:] != ["add rsp, 0x20", "pop rbx", "ret"]:
+        return None
+    m = re.fullmatch(r"mov qword ptr \[rax \+ (0x[0-9a-f]+|\d+)\], rbx", n[4])
+    return m.group(1) if m else None
+
+
+def gen_27_set(name: str, off: str) -> tuple[str, str]:
+    d = f"extern u8* f27_{name}();"
+    c = f"void {name}(u64 v) {{ *reinterpret_cast<u64*>(f27_{name}() + {off}) = v; }}"
+    return d, c
+
+
+SIG_55B = [
+    "sub rsp, 0x38", "call T", "mov r8, rax", "lea r9, [rip]", "lea rax, [rip]",
+    "lea rdx, [rip]", "mov qword ptr [rsp + 0x20], rax", "lea rcx, [rip]",
+    "call T", "add rsp, 0x38", "ret",
+]
+
+
+def gen_55b(name: str) -> tuple[str, str]:
+    d = (
+        f"extern void* fg55_{name}(); extern void fr55_{name}(void*, void*, void*, void*, void*); "
+        f"extern u8 ga55_{name}, gb55_{name}, gc55_{name}, gd55_{name};"
+    )
+    c = f"void {name}() {{ fr55_{name}(&ga55_{name}, &gb55_{name}, fg55_{name}(), &gc55_{name}, &gd55_{name}); }}"
+    return d, c
+
+
+def match_38_cb(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 9:
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[0] != "sub rsp, 0x28" or n[2:5] != ["test rax, rax", "je T", "lea rdx, [rsp + 0x30]"] or n[6:] != ["call rax", "add rsp, 0x28", "ret"]:
+        return None
+    m1 = re.fullmatch(r"mov rax, qword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[1])
+    m2 = re.fullmatch(r"movabs rcx, (0x[0-9a-f]+|\d+)", n[5])
+    return (m1.group(1), m2.group(1)) if (m1 and m2) else None
+
+
+def gen_38_cb(name: str, off: str, h: str) -> tuple[str, str]:
+    d = f"using F38_{name} = void(*)(u64, void*);"
+    c = f"void {name}(u8* p) {{ auto f = *reinterpret_cast<F38_{name}*>(p + {off}); if (f) {{ u64 out; f({h}ULL, &out); }} }}"
+    return d, c
+
+
+SIG_33 = [
+    "sub rsp, 0x28", "mov rax, qword ptr [rip]", "test rax, rax", "jne T",
+    "call T", "mov rax, qword ptr [rip]", "add rsp, 0x28", "ret",
+]
+
+
+def gen_33(name: str) -> tuple[str, str]:
+    d = f"extern u64 g33_{name}; extern void f33_{name}();"
+    c = f"u64 {name}() {{ if (!g33_{name}) {{ f33_{name}(); }} return g33_{name}; }}"
     return d, c
 
 
