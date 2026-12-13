@@ -109,6 +109,8 @@ struct GpuState {
     last_minimap_key: (String, i32, i32, i32),
     show_world_map: bool,
     show_game_menu: bool,
+    show_character_frame: bool,
+    show_spellbook: bool,
     chat_lines: Vec<(String, [f32; 4])>,
     worldmap_quads: Vec<GpuQuad>,
     worldmap_rect: Rect,
@@ -305,6 +307,8 @@ impl GpuState {
             last_minimap_key: (String::new(), i32::MIN, i32::MIN, 0),
             show_world_map: false,
             show_game_menu: false,
+            show_character_frame: false,
+            show_spellbook: false,
             chat_lines: vec![
                 ("Welcome to World of Warcraft Classic!".into(), [1.0, 0.85, 0.15, 1.0]),
                 ("WASD move, M world map, Tab target, 1/2/3 combat.".into(), [0.75, 0.88, 1.0, 1.0]),
@@ -549,6 +553,32 @@ impl GpuState {
                     );
                     frames.push("TargetFrame");
                 }
+                if self.show_character_frame {
+                    overrides.insert(
+                        "CharacterFrame",
+                        vec![Anchor {
+                            point: AnchorPoint::TopLeft,
+                            relative_to: Some("UIParent".into()),
+                            relative_point: AnchorPoint::TopLeft,
+                            x: 16.0,
+                            y: -104.0,
+                        }],
+                    );
+                    frames.push("CharacterFrame");
+                }
+                if self.show_spellbook {
+                    overrides.insert(
+                        "SpellBookFrame",
+                        vec![Anchor {
+                            point: AnchorPoint::TopLeft,
+                            relative_to: Some("UIParent".into()),
+                            relative_point: AnchorPoint::TopLeft,
+                            x: if self.show_character_frame { 380.0 } else { 16.0 },
+                            y: -104.0,
+                        }],
+                    );
+                    frames.push("SpellBookFrame");
+                }
                 if self.show_game_menu {
                     frames.push("GameMenuFrame");
                 }
@@ -559,6 +589,157 @@ impl GpuState {
                     Some(strings),
                     Some(&overrides),
                 );
+                let ui_h_cur = 768.0f32;
+                let ui_w_cur = ui_h_cur * (w / h.max(1.0));
+                let (p_lvl, p_xp, p_xpn, p_hp, p_mhp, p_mp, p_mmp, p_coins) = self
+                    .world
+                    .as_ref()
+                    .and_then(|wr| wr.player.as_ref())
+                    .map(|p| {
+                        (
+                            p.level,
+                            p.xp,
+                            p.xp_to_next,
+                            p.hp,
+                            p.max_hp,
+                            p.mana,
+                            p.max_mana,
+                            p.gold_copper,
+                        )
+                    })
+                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0));
+                if self.show_character_frame {
+                    let cx = 24.0;
+                    let cy = 626.0;
+                    lay.quads.push(DrawQuad {
+                        frame_name: "CharPanelBg".into(),
+                        rect: Rect {
+                            left: cx,
+                            bottom: cy - 260.0,
+                            right: cx + 280.0,
+                            top: cy,
+                        },
+                        texture_path: None,
+                        tex_coords: TexCoords::full(),
+                        color: [0.07, 0.06, 0.05, 0.88],
+                    });
+                    let stats = [
+                        format!(
+                            "{} {}  (Level {p_lvl})",
+                            self.selected_race.display_name(),
+                            self.selected_gender.dir_name()
+                        ),
+                        format!("Health: {p_hp} / {p_mhp}"),
+                        format!("Mana:   {p_mp} / {p_mmp}"),
+                        format!("XP:     {p_xp} / {p_xpn}"),
+                        format!("Attack Power: {}", 22 + (p_lvl as i32 - 1) * 6),
+                        format!("Spell Power:  {}", 32 + (p_lvl as i32 - 1) * 6),
+                    ];
+                    for (si, line) in stats.iter().enumerate() {
+                        let y = cy - 36.0 - (si as f32) * 28.0;
+                        lay.texts.push(DrawText {
+                            frame_name: format!("CharStat{si}"),
+                            rect: Rect {
+                                left: cx + 18.0,
+                                bottom: y,
+                                right: cx + 266.0,
+                                top: y + 20.0,
+                            },
+                            text: line.clone(),
+                            color: if si == 0 {
+                                [1.0, 0.85, 0.15, 1.0]
+                            } else {
+                                [0.95, 0.95, 0.95, 1.0]
+                            },
+                            font_size: 13.0,
+                        });
+                    }
+                }
+                if self.show_spellbook {
+                    let sx = if self.show_character_frame { 388.0 } else { 24.0 };
+                    let sy = 626.0;
+                    lay.quads.push(DrawQuad {
+                        frame_name: "SpellBookBg".into(),
+                        rect: Rect {
+                            left: sx,
+                            bottom: sy - 240.0,
+                            right: sx + 300.0,
+                            top: sy,
+                        },
+                        texture_path: None,
+                        tex_coords: TexCoords::full(),
+                        color: [0.08, 0.06, 0.04, 0.90],
+                    });
+                    lay.texts.push(DrawText {
+                        frame_name: "SpellBookTitle".into(),
+                        rect: Rect {
+                            left: sx + 16.0,
+                            bottom: sy - 32.0,
+                            right: sx + 284.0,
+                            top: sy - 10.0,
+                        },
+                        text: "Spellbook & Abilities".into(),
+                        color: [1.0, 0.85, 0.15, 1.0],
+                        font_size: 15.0,
+                    });
+                    for (bi, (icon_p, title, sub)) in [
+                        ("Interface\\Icons\\INV_Sword_04", "Heroic Strike (1)", "Melee - 0 Mana"),
+                        ("Interface\\Icons\\Spell_Fire_FireBolt02", "Fireball (2)", "35 yd - 15 Mana"),
+                        ("Interface\\Icons\\Spell_Nature_WispSplode", "Arcane Explosion (3)", "AoE - 25 Mana"),
+                    ]
+                    .into_iter()
+                    .enumerate()
+                    {
+                        let row_y = sy - 88.0 - (bi as f32) * 52.0;
+                        let icon_rect = Rect {
+                            left: sx + 18.0,
+                            bottom: row_y,
+                            right: sx + 54.0,
+                            top: row_y + 36.0,
+                        };
+                        let btn_name = format!("ActionButton{}", bi + 1);
+                        lay.buttons.push(ButtonHitbox {
+                            frame_name: btn_name.clone(),
+                            rect: Rect {
+                                left: sx + 18.0,
+                                bottom: row_y,
+                                right: sx + 284.0,
+                                top: row_y + 36.0,
+                            },
+                        });
+                        lay.quads.push(DrawQuad {
+                            frame_name: btn_name,
+                            rect: icon_rect,
+                            texture_path: Some(icon_p.into()),
+                            tex_coords: TexCoords::full(),
+                            color: [1.0, 1.0, 1.0, 1.0],
+                        });
+                        lay.texts.push(DrawText {
+                            frame_name: format!("SpellTitle{bi}"),
+                            rect: Rect {
+                                left: sx + 64.0,
+                                bottom: row_y + 18.0,
+                                right: sx + 284.0,
+                                top: row_y + 36.0,
+                            },
+                            text: title.into(),
+                            color: [1.0, 0.90, 0.35, 1.0],
+                            font_size: 13.0,
+                        });
+                        lay.texts.push(DrawText {
+                            frame_name: format!("SpellSub{bi}"),
+                            rect: Rect {
+                                left: sx + 64.0,
+                                bottom: row_y,
+                                right: sx + 284.0,
+                                top: row_y + 18.0,
+                            },
+                            text: sub.into(),
+                            color: [0.75, 0.85, 1.0, 1.0],
+                            font_size: 11.0,
+                        });
+                    }
+                }
                 // Classic ChatFrame1 combat/zone log above the left gryphon
                 if !self.chat_lines.is_empty() {
                     lay.quads.push(DrawQuad {
@@ -589,25 +770,6 @@ impl GpuState {
                         });
                     }
                 }
-                let ui_h_cur = 768.0f32;
-                let ui_w_cur = ui_h_cur * (w / h.max(1.0));
-                let (p_lvl, p_xp, p_xpn, p_hp, p_mhp, p_mp, p_mmp, p_coins) = self
-                    .world
-                    .as_ref()
-                    .and_then(|wr| wr.player.as_ref())
-                    .map(|p| {
-                        (
-                            p.level,
-                            p.xp,
-                            p.xp_to_next,
-                            p.hp,
-                            p.max_hp,
-                            p.mana,
-                            p.max_mana,
-                            p.gold_copper,
-                        )
-                    })
-                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0));
                 let bar_left = (ui_w_cur - 1024.0) * 0.5;
                 // Authentic purple MainMenuExpBar fill right inside MainMenuBar
                 let xp_frac = (p_xp as f32 / p_xpn.max(1) as f32).clamp(0.0, 1.0);
@@ -1807,6 +1969,18 @@ impl ApplicationHandler for ClientApp {
                                         if let Some(a) = gpu.audio.as_ref() {
                                             a.play_button_click(&self.casc);
                                         }
+                                    } else if code == KeyCode::KeyC {
+                                        gpu.show_character_frame = !gpu.show_character_frame;
+                                        if let Some(a) = gpu.audio.as_ref() {
+                                            a.play_button_click(&self.casc);
+                                        }
+                                        hud_dirty = true;
+                                    } else if code == KeyCode::KeyP {
+                                        gpu.show_spellbook = !gpu.show_spellbook;
+                                        if let Some(a) = gpu.audio.as_ref() {
+                                            a.play_button_click(&self.casc);
+                                        }
+                                        hud_dirty = true;
                                     } else if code == KeyCode::Tab {
                                         if let Some(w) = gpu.world.as_mut() {
                                             if w.cycle_target() {
@@ -1828,6 +2002,13 @@ impl ApplicationHandler for ClientApp {
                                             if let Some(a) = gpu.audio.as_ref() {
                                                 a.play_clear_target(&self.casc);
                                             }
+                                        } else if gpu.show_character_frame || gpu.show_spellbook {
+                                            gpu.show_character_frame = false;
+                                            gpu.show_spellbook = false;
+                                            if let Some(a) = gpu.audio.as_ref() {
+                                                a.play_clear_target(&self.casc);
+                                            }
+                                            hud_dirty = true;
                                         } else if gpu.show_game_menu {
                                             gpu.show_game_menu = false;
                                             if let Some(a) = gpu.audio.as_ref() {
