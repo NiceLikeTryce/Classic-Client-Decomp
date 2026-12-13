@@ -1165,7 +1165,7 @@ impl GpuState {
                             right: mx + 294.0,
                             top: my - 10.0,
                         },
-                        text: "Goldshire Merchant (Click to Buy)".into(),
+                        text: "Town Merchant (Click to Buy)".into(),
                         color: [1.0, 0.85, 0.15, 1.0],
                         font_size: 14.0,
                     });

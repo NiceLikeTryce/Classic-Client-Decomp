@@ -2072,6 +2072,15 @@ impl WorldRenderer {
                 ("Barrens Bear", 8u8, 160, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
                 ("Durotar Gazelle", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
             ]
+        } else if cx > -6500.0 {
+            vec![
+                ("Ironforge Guard", 20u8, 450, true, "Character\\Dwarf\\Male\\DwarfMale.m2", "Character\\Dwarf\\Male\\DwarfMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
+                ("Innkeeper Firebrew", 15u8, 300, true, "Character\\Dwarf\\Female\\DwarfFemale.m2", "Character\\Dwarf\\Female\\DwarfFemaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
+                ("Winter Wolf", 2u8, 65, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
+                ("Young Snow Wolf", 1u8, 45, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx - 18.0, cy + 23.0, 7.5, 2.1, 0.85),
+                ("Ice Claw Bear", 8u8, 160, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
+                ("Dun Morogh Stag", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
+            ]
         } else {
             vec![
                 ("Marshal Dughan", 20u8, 450, true, "Character\\Human\\Male\\HumanMale.m2", "Character\\Human\\Male\\HumanMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
@@ -2504,8 +2513,15 @@ impl WorldRenderer {
         if c_name.contains("Innkeeper") {
             let cap = p.xp_to_next / 2;
             p.rested_xp = (p.rested_xp + 80).min(cap);
+            let inn_name = if self.map_name == "Kalimdor" {
+                "Orgrimmar Inn"
+            } else if p.pos.x > -6500.0 {
+                "Ironforge Inn"
+            } else {
+                "Goldshire Inn"
+            };
             return Some(format!(
-                "{c_name} welcomes you to Goldshire Inn! Rested: +{} XP (2x kills).",
+                "{c_name} welcomes you to {inn_name}! Rested: +{} XP (2x kills).",
                 p.rested_xp
             ));
         }
