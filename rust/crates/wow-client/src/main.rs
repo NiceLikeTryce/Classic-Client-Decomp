@@ -2328,6 +2328,44 @@ impl GpuState {
             }
         }
 
+        // Draw Classic Minimap radar dots (green = friendly NPC, red = hostile creature)
+        for (cx, cy, friendly) in world.minimap_blips() {
+            let dx = (focus.y - cy) / yards_per_px;
+            let dy = (focus.x - cx) / yards_per_px;
+            if dx * dx + dy * dy <= (HALF - 5.0) * (HALF - 5.0) {
+                let px = (HALF + dx).round() as i32;
+                let py = (HALF + dy).round() as i32;
+                let col = if friendly {
+                    [70u8, 240, 95, 255]
+                } else {
+                    [245u8, 65, 55, 255]
+                };
+                for oy in -1..=1 {
+                    for ox in -1..=1 {
+                        let ix = px + ox;
+                        let iy = py + oy;
+                        if ix >= 0 && ix < SZ as i32 && iy >= 0 && iy < SZ as i32 {
+                            let oi = (iy as usize * SZ + ix as usize) * 4;
+                            rgba[oi..oi + 4].copy_from_slice(&col);
+                        }
+                    }
+                }
+            }
+        }
+        // Draw player facing arrow tip in white
+        if let Some(p) = world.player.as_ref() {
+            let fdx = -p.yaw.sin();
+            let fdy = -p.yaw.cos();
+            for step in 3..=7 {
+                let ix = (HALF + fdx * step as f32).round() as i32;
+                let iy = (HALF + fdy * step as f32).round() as i32;
+                if ix >= 0 && ix < SZ as i32 && iy >= 0 && iy < SZ as i32 {
+                    let oi = (iy as usize * SZ + ix as usize) * 4;
+                    rgba[oi..oi + 4].copy_from_slice(&[255, 255, 255, 255]);
+                }
+            }
+        }
+
         let bg = upload_rgba_texture(
             &self.device,
             &self.queue,

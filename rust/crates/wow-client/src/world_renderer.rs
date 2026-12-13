@@ -2511,6 +2511,14 @@ impl WorldRenderer {
         Some(format!("Sold Ruined Pelts for +{sold}c!"))
     }
 
+    pub fn minimap_blips(&self) -> Vec<(f32, f32, bool)> {
+        self.creatures
+            .iter()
+            .filter(|c| c.alive)
+            .map(|c| (c.pos.x, c.pos.y, c.is_friendly))
+            .collect()
+    }
+
     pub fn target_info(&self) -> Option<TargetInfo> {
         let idx = self.selected_target?;
         let c = self.creatures.get(idx)?;
