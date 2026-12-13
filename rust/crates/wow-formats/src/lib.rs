@@ -142,6 +142,10 @@ mod tests {
             "Character\\Tauren\\Male\\TaurenMale.m2",
             "Character\\Gnome\\Male\\GnomeMale.m2",
             "Character\\Troll\\Male\\TrollMale.m2",
+            "Character\\Human\\Female\\HumanFemale.m2",
+            "Character\\Orc\\Female\\OrcFemale.m2",
+            "Character\\NightElf\\Female\\NightElfFemale.m2",
+            "Sound\\Interface\\LevelUp.ogg",
         ] {
             assert!(casc.has_path(p), "expected real classic asset {p}");
         }

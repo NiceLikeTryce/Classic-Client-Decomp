@@ -51,6 +51,13 @@ impl AudioPlayer {
         self.play_sfx(casc, &["Sound\\Interface\\uEscapeScreenClose.ogg"]);
     }
 
+    pub fn play_level_up(&self, casc: &CascArchive) {
+        self.play_sfx(
+            casc,
+            &["Sound\\Interface\\LevelUp.ogg", "Sound\\Spells\\LevelUp.ogg"],
+        );
+    }
+
     pub fn play_login_theme(&mut self, casc: &CascArchive) {
         self.play_first(
             casc,

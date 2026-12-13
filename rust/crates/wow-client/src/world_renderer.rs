@@ -93,6 +93,28 @@ struct CameraUniform {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Gender {
+    Male,
+    Female,
+}
+
+impl Gender {
+    pub fn toggle(self) -> Self {
+        match self {
+            Self::Male => Self::Female,
+            Self::Female => Self::Male,
+        }
+    }
+
+    pub fn dir_name(self) -> &'static str {
+        match self {
+            Self::Male => "Male",
+            Self::Female => "Female",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PlayableRace {
     Human,
     Dwarf,
@@ -139,49 +161,27 @@ impl PlayableRace {
         }
     }
 
-    pub fn model_paths(self) -> (&'static str, &'static str, &'static str) {
+    pub fn dir_name(self) -> &'static str {
         match self {
-            Self::Human => (
-                "Character\\Human\\Male\\HumanMale.m2",
-                "Character\\Human\\Male\\HumanMale00.skin",
-                "Character\\Human\\Male\\HumanMaleSkin00_00.blp",
-            ),
-            Self::Dwarf => (
-                "Character\\Dwarf\\Male\\DwarfMale.m2",
-                "Character\\Dwarf\\Male\\DwarfMale00.skin",
-                "Character\\Dwarf\\Male\\DwarfMaleSkin00_00.blp",
-            ),
-            Self::NightElf => (
-                "Character\\NightElf\\Male\\NightElfMale.m2",
-                "Character\\NightElf\\Male\\NightElfMale00.skin",
-                "Character\\NightElf\\Male\\NightElfMaleSkin00_00.blp",
-            ),
-            Self::Gnome => (
-                "Character\\Gnome\\Male\\GnomeMale.m2",
-                "Character\\Gnome\\Male\\GnomeMale00.skin",
-                "Character\\Gnome\\Male\\GnomeMaleSkin00_00.blp",
-            ),
-            Self::Orc => (
-                "Character\\Orc\\Male\\OrcMale.m2",
-                "Character\\Orc\\Male\\OrcMale00.skin",
-                "Character\\Orc\\Male\\OrcMaleSkin00_00.blp",
-            ),
-            Self::Scourge => (
-                "Character\\Scourge\\Male\\ScourgeMale.m2",
-                "Character\\Scourge\\Male\\ScourgeMale00.skin",
-                "Character\\Scourge\\Male\\ScourgeMaleSkin00_00.blp",
-            ),
-            Self::Tauren => (
-                "Character\\Tauren\\Male\\TaurenMale.m2",
-                "Character\\Tauren\\Male\\TaurenMale00.skin",
-                "Character\\Tauren\\Male\\TaurenMaleSkin00_00.blp",
-            ),
-            Self::Troll => (
-                "Character\\Troll\\Male\\TrollMale.m2",
-                "Character\\Troll\\Male\\TrollMale00.skin",
-                "Character\\Troll\\Male\\TrollMaleSkin00_00.blp",
-            ),
+            Self::Human => "Human",
+            Self::Dwarf => "Dwarf",
+            Self::NightElf => "NightElf",
+            Self::Gnome => "Gnome",
+            Self::Orc => "Orc",
+            Self::Scourge => "Scourge",
+            Self::Tauren => "Tauren",
+            Self::Troll => "Troll",
         }
+    }
+
+    pub fn model_paths(self, gender: Gender) -> (String, String, String) {
+        let r = self.dir_name();
+        let g = gender.dir_name();
+        (
+            format!("Character\\{r}\\{g}\\{r}{g}.m2"),
+            format!("Character\\{r}\\{g}\\{r}{g}00.skin"),
+            format!("Character\\{r}\\{g}\\{r}{g}Skin00_00.blp"),
+        )
     }
 
     pub fn char_select_backdrop(self) -> (&'static str, &'static str) {
@@ -227,6 +227,20 @@ pub struct CombatHit {
     pub world_pos: Vec3,
     pub amount: i32,
     pub is_spell: bool,
+    pub xp_gained: u32,
+    pub leveled_up_to: Option<u8>,
+}
+
+/// Authentic WoW Classic 1.14.2 XP needed to advance from `level` to `level + 1`.
+pub fn classic_xp_to_next(level: u8) -> u32 {
+    match level {
+        1 => 400,
+        2 => 900,
+        3 => 1400,
+        4 => 2100,
+        5 => 2800,
+        l => 2800 + (l.saturating_sub(5) as u32) * 850,
+    }
 }
 
 struct DrawMesh {
@@ -248,6 +262,13 @@ pub struct PlayerCharacter {
     pub vel_z: f32,
     pub grounded: bool,
     pub walk_mode: bool,
+    pub level: u8,
+    pub xp: u32,
+    pub xp_to_next: u32,
+    pub hp: i32,
+    pub max_hp: i32,
+    pub mana: i32,
+    pub max_mana: i32,
     pub stand_seq: usize,
     pub walk_seq: usize,
     pub run_seq: usize,
@@ -264,6 +285,7 @@ pub struct PlayerCharacter {
 }
 
 impl PlayerCharacter {
+    #[allow(clippy::too_many_arguments)]
     fn load(
         device: &wgpu::Device,
         queue: &wgpu::Queue,
@@ -271,16 +293,17 @@ impl PlayerCharacter {
         sampler: &wgpu::Sampler,
         casc: &CascArchive,
         race: PlayableRace,
+        gender: Gender,
         spawn_pos: Vec3,
     ) -> Option<Self> {
-        let (m2_path, skin_path, tex_path) = race.model_paths();
-        let m2_raw = casc.read_by_path(m2_path).ok()?;
+        let (m2_path, skin_path, tex_path) = race.model_paths(gender);
+        let m2_raw = casc.read_by_path(&m2_path).ok()?;
         let mut model = parse_m2(&m2_raw).ok()?;
         let skin_raw = model
             .skin_fdids
             .first()
             .and_then(|&id| casc.read_by_fdid(id).ok())
-            .or_else(|| casc.read_by_path(skin_path).ok())?;
+            .or_else(|| casc.read_by_path(&skin_path).ok())?;
         let skin = parse_skin(&skin_raw).ok()?;
 
         let stand_seq = model.sequences.iter().position(|s| s.id == 0).unwrap_or(0);
@@ -342,7 +365,7 @@ impl PlayerCharacter {
         }
 
         let skin_tex = casc
-            .read_by_path(tex_path)
+            .read_by_path(&tex_path)
             .ok()
             .and_then(|raw| decode_blp2(&raw).ok());
         let bind_group = if let Some(img) = skin_tex {
@@ -413,6 +436,13 @@ impl PlayerCharacter {
             vel_z: 0.0,
             grounded: true,
             walk_mode: false,
+            level: 1,
+            xp: 0,
+            xp_to_next: classic_xp_to_next(1),
+            hp: 100,
+            max_hp: 100,
+            mana: 100,
+            max_mana: 100,
             stand_seq,
             walk_seq,
             run_seq,
@@ -831,6 +861,7 @@ impl WorldRenderer {
         size: (u32, u32),
         casc: &CascArchive,
         race: PlayableRace,
+        gender: Gender,
     ) -> Option<Self> {
         let (width, height) = size;
 
@@ -1065,6 +1096,7 @@ impl WorldRenderer {
             &world.sampler,
             casc,
             race,
+            gender,
             spawn_pos,
         );
         if let Some(p) = player.as_mut() {
@@ -1591,23 +1623,39 @@ impl WorldRenderer {
         self.camera.pos = dest + Vec3::new(-8.0, -4.0, 4.5);
     }
 
-    pub fn set_player_race(
+    pub fn set_player_appearance(
         &mut self,
         device: &wgpu::Device,
         queue: &wgpu::Queue,
         casc: &CascArchive,
         race: PlayableRace,
+        gender: Gender,
     ) {
-        let pos = self
+        let prev = self
             .player
             .as_ref()
-            .map(|p| p.pos)
-            .unwrap_or(self.camera.pos);
-        let yaw = self.player.as_ref().map(|p| p.yaw).unwrap_or(0.8);
-        if let Some(mut p) =
-            PlayerCharacter::load(device, queue, &self.tex_bgl, &self.sampler, casc, race, pos)
-        {
+            .map(|p| (p.pos, p.yaw, p.level, p.xp, p.xp_to_next, p.hp, p.max_hp, p.mana, p.max_mana));
+        let (pos, yaw) = prev.map(|t| (t.0, t.1)).unwrap_or((self.camera.pos, 0.8));
+        if let Some(mut p) = PlayerCharacter::load(
+            device,
+            queue,
+            &self.tex_bgl,
+            &self.sampler,
+            casc,
+            race,
+            gender,
+            pos,
+        ) {
             p.yaw = yaw;
+            if let Some((_, _, lvl, xp, xpn, hp, mhp, mp, mmp)) = prev {
+                p.level = lvl;
+                p.xp = xp;
+                p.xp_to_next = xpn;
+                p.hp = hp;
+                p.max_hp = mhp;
+                p.mana = mp;
+                p.max_mana = mmp;
+            }
             p.update_mesh(queue, 0.0);
             self.player = Some(p);
         }
@@ -1832,6 +1880,8 @@ impl WorldRenderer {
         };
         p.trigger_action(slot);
         let p_pos = p.pos;
+        let p_lvl = p.level as i32;
+        let mut total_xp = 0u32;
         match slot {
             1 | 2 => {
                 if let Some(ti) = self.selected_target {
@@ -1840,12 +1890,16 @@ impl WorldRenderer {
                         let delta = c.pos - p_pos;
                         if c.alive && delta.length() <= range {
                             p.yaw = delta.y.atan2(delta.x);
-                            let dmg = if slot == 1 { 22 } else { 32 };
+                            let dmg = (if slot == 1 { 22 } else { 32 }) + (p_lvl - 1) * 6;
                             c.take_damage(dmg);
+                            let xp = if !c.alive { 85 + c.level as u32 * 25 } else { 0 };
+                            total_xp += xp;
                             hits.push(CombatHit {
                                 world_pos: c.pos + Vec3::new(0.0, 0.0, 2.0 * c.scale),
                                 amount: dmg,
                                 is_spell: slot == 2,
+                                xp_gained: xp,
+                                leveled_up_to: None,
                             });
                         }
                     }
@@ -1854,14 +1908,36 @@ impl WorldRenderer {
             _ => {
                 for c in &mut self.creatures {
                     if c.alive && (c.pos - p_pos).length() <= 14.0 {
-                        c.take_damage(18);
+                        let dmg = 18 + (p_lvl - 1) * 4;
+                        c.take_damage(dmg);
+                        let xp = if !c.alive { 85 + c.level as u32 * 25 } else { 0 };
+                        total_xp += xp;
                         hits.push(CombatHit {
                             world_pos: c.pos + Vec3::new(0.0, 0.0, 2.0 * c.scale),
-                            amount: 18,
+                            amount: dmg,
                             is_spell: true,
+                            xp_gained: xp,
+                            leveled_up_to: None,
                         });
                     }
                 }
+            }
+        }
+        if total_xp > 0 {
+            p.xp += total_xp;
+            let mut dinged = None;
+            while p.xp >= p.xp_to_next && p.level < 60 {
+                p.xp -= p.xp_to_next;
+                p.level += 1;
+                p.xp_to_next = classic_xp_to_next(p.level);
+                p.max_hp += 25;
+                p.hp = p.max_hp;
+                p.max_mana += 20;
+                p.mana = p.max_mana;
+                dinged = Some(p.level);
+            }
+            if let Some(last) = hits.last_mut() {
+                last.leveled_up_to = dinged;
             }
         }
         hits

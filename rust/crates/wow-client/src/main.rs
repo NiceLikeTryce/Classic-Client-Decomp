@@ -21,7 +21,7 @@ use winit::event::{ElementState, MouseButton, WindowEvent};
 use winit::event_loop::{ActiveEventLoop, EventLoop};
 use winit::keyboard::{KeyCode, PhysicalKey};
 use winit::window::{Window, WindowId};
-use world_renderer::{CombatHit, PlayableRace, WorldRenderer};
+use world_renderer::{CombatHit, Gender, PlayableRace, WorldRenderer};
 use wow_casc::CascArchive;
 use wow_formats::adt::{world_pos_to_tile, MAP_HALF, TILE_SIZE};
 use wow_formats::blp::{decode_blp2, BlpImage};
@@ -115,6 +115,7 @@ struct GpuState {
     audio: Option<AudioPlayer>,
     screen: ClientScreen,
     selected_race: PlayableRace,
+    selected_gender: Gender,
     show_hud: bool,
     keys_down: HashSet<KeyCode>,
     lmb_down: bool,
@@ -304,6 +305,7 @@ impl GpuState {
             audio,
             screen: ClientScreen::Login,
             selected_race: PlayableRace::Human,
+            selected_gender: Gender::Male,
             show_hud: true,
             keys_down: HashSet::new(),
             lmb_down: false,
@@ -346,8 +348,9 @@ impl GpuState {
             skinp,
         );
         self.window.set_title(&format!(
-            "World of Warcraft Classic 1.14.2 - Character Select ({})",
-            self.selected_race.display_name()
+            "World of Warcraft Classic 1.14.2 - Character Select ({} {})",
+            self.selected_race.display_name(),
+            self.selected_gender.dir_name()
         ));
     }
 
@@ -361,7 +364,33 @@ impl GpuState {
             self.load_char_select_backdrop(casc);
         }
         if let Some(w) = self.world.as_mut() {
-            w.set_player_race(&self.device, &self.queue, casc, self.selected_race);
+            w.set_player_appearance(
+                &self.device,
+                &self.queue,
+                casc,
+                self.selected_race,
+                self.selected_gender,
+            );
+        }
+    }
+
+    fn toggle_gender(&mut self, casc: &CascArchive) {
+        self.selected_gender = self.selected_gender.toggle();
+        if self.screen == ClientScreen::CharSelect {
+            self.window.set_title(&format!(
+                "World of Warcraft Classic 1.14.2 - Character Select ({} {})",
+                self.selected_race.display_name(),
+                self.selected_gender.dir_name()
+            ));
+        }
+        if let Some(w) = self.world.as_mut() {
+            w.set_player_appearance(
+                &self.device,
+                &self.queue,
+                casc,
+                self.selected_race,
+                self.selected_gender,
+            );
         }
     }
 
@@ -381,6 +410,7 @@ impl GpuState {
                 (self.config.width, self.config.height),
                 casc,
                 self.selected_race,
+                self.selected_gender,
             );
         }
         self.screen = ClientScreen::World;
@@ -512,13 +542,38 @@ impl GpuState {
                 );
                 let ui_h_cur = 768.0f32;
                 let ui_w_cur = ui_h_cur * (w / h.max(1.0));
+                let (p_lvl, p_xp, p_xpn, p_hp, p_mhp, p_mp, p_mmp) = self
+                    .world
+                    .as_ref()
+                    .and_then(|wr| wr.player.as_ref())
+                    .map(|p| (p.level, p.xp, p.xp_to_next, p.hp, p.max_hp, p.mana, p.max_mana))
+                    .unwrap_or((1, 0, 400, 100, 100, 100, 100));
+                let bar_left = (ui_w_cur - 1024.0) * 0.5;
+                // Authentic purple MainMenuExpBar fill right inside MainMenuBar
+                let xp_frac = (p_xp as f32 / p_xpn.max(1) as f32).clamp(0.0, 1.0);
+                if xp_frac > 0.002 {
+                    lay.quads.push(DrawQuad {
+                        frame_name: "MainMenuExpBarFill".into(),
+                        rect: Rect {
+                            left: bar_left,
+                            bottom: 43.0,
+                            right: bar_left + 1024.0 * xp_frac,
+                            top: 52.0,
+                        },
+                        texture_path: Some("Interface\\TargetingFrame\\UI-StatusBar".into()),
+                        tex_coords: TexCoords::full(),
+                        color: [0.58, 0.0, 0.55, 0.92],
+                    });
+                }
                 // Authentic PlayerFrame health & mana bars using Blizzard UI-StatusBar.blp
+                let hp_frac = (p_hp as f32 / p_mhp.max(1) as f32).clamp(0.0, 1.0);
+                let mp_frac = (p_mp as f32 / p_mmp.max(1) as f32).clamp(0.0, 1.0);
                 lay.quads.push(DrawQuad {
                     frame_name: "PlayerFrameHealthBar".into(),
                     rect: Rect {
                         left: 87.0,
                         bottom: 711.0,
-                        right: 206.0,
+                        right: 87.0 + 119.0 * hp_frac,
                         top: 723.0,
                     },
                     texture_path: Some("Interface\\TargetingFrame\\UI-StatusBar".into()),
@@ -530,7 +585,7 @@ impl GpuState {
                     rect: Rect {
                         left: 87.0,
                         bottom: 698.0,
-                        right: 206.0,
+                        right: 87.0 + 119.0 * mp_frac,
                         top: 710.0,
                     },
                     texture_path: Some("Interface\\TargetingFrame\\UI-StatusBar".into()),
@@ -545,7 +600,7 @@ impl GpuState {
                         right: 206.0,
                         top: 742.0,
                     },
-                    text: self.selected_race.display_name().into(),
+                    text: format!("{} (Lv.{})", self.selected_race.display_name(), p_lvl),
                     color: [1.0, 0.85, 0.1, 1.0],
                     font_size: 12.0,
                 });
@@ -557,12 +612,11 @@ impl GpuState {
                         right: 206.0,
                         top: 723.0,
                     },
-                    text: "100/100".into(),
+                    text: format!("{p_hp}/{p_mhp}"),
                     color: [1.0, 1.0, 1.0, 1.0],
                     font_size: 11.0,
                 });
                 // Authentic MainMenuBar action slots 1, 2, 3 with real Blizzard spell icons
-                let bar_left = (ui_w_cur - 1024.0) * 0.5;
                 for (i, (icon_path, key_label)) in [
                     ("Interface\\Icons\\INV_Sword_04", "1"),
                     ("Interface\\Icons\\Spell_Fire_FireBolt02", "2"),
@@ -985,13 +1039,34 @@ impl GpuState {
                             color: col,
                             font_size: 20.0,
                         };
-                        if let Some(gq) = self.build_text_quad(&dt_label, ui_w, ui_h, px_scale, f) {
-                            combat_quads.push(gq);
+                            if let Some(gq) =
+                                self.build_text_quad(&dt_label, ui_w, ui_h, px_scale, f)
+                            {
+                                combat_quads.push(gq);
+                            }
+                            if fh.hit.xp_gained > 0 {
+                                let xp_label = DrawText {
+                                    frame_name: "XpText".into(),
+                                    rect: Rect {
+                                        left: ux - 50.0,
+                                        right: ux + 50.0,
+                                        bottom: uy + 14.0,
+                                        top: uy + 34.0,
+                                    },
+                                    text: format!("+{} XP", fh.hit.xp_gained),
+                                    color: [0.85, 0.45, 1.0, (1.0 - age).clamp(0.0, 1.0)],
+                                    font_size: 15.0,
+                                };
+                                if let Some(gq) =
+                                    self.build_text_quad(&xp_label, ui_w, ui_h, px_scale, f)
+                                {
+                                    combat_quads.push(gq);
+                                }
+                            }
                         }
                     }
                 }
             }
-        }
 
         let draw_ui = self.screen != ClientScreen::World || self.show_hud;
         if draw_ui {
@@ -1052,6 +1127,59 @@ impl GpuState {
         }
         self.queue.submit(std::iter::once(encoder.finish()));
         frame.present();
+    }
+
+    fn show_banner(&mut self, text: &str, font: Option<&FontRasterizer>) {
+        let Some(f) = font else {
+            return;
+        };
+        let w = self.config.width as f32;
+        let h = self.config.height as f32;
+        let ui_h = 768.0f32;
+        let ui_w = ui_h * (w / h.max(1.0));
+        let px_scale = h / ui_h;
+        let dt_label = DrawText {
+            frame_name: "BannerText".into(),
+            rect: Rect {
+                left: 0.0,
+                right: ui_w,
+                bottom: ui_h * 0.72,
+                top: ui_h * 0.80,
+            },
+            text: text.to_string(),
+            color: [1.0, 0.88, 0.2, 1.0],
+            font_size: 32.0,
+        };
+        if let Some(gq) = self.build_text_quad(&dt_label, ui_w, ui_h, px_scale, f) {
+            self.zone_banner = Some((gq, Instant::now()));
+        }
+    }
+
+    fn handle_combat_hits(
+        &mut self,
+        hits: Vec<CombatHit>,
+        casc: &CascArchive,
+        font: Option<&FontRasterizer>,
+    ) {
+        let now = Instant::now();
+        let mut dinged_level = None;
+        for h in hits {
+            if let Some(lvl) = h.leveled_up_to {
+                dinged_level = Some(lvl);
+            }
+            self.floating_hits.push(FloatingHit {
+                hit: h,
+                spawned: now,
+            });
+        }
+        if let Some(lvl) = dinged_level {
+            if let Some(a) = self.audio.as_ref() {
+                a.play_level_up(casc);
+            }
+            self.show_banner(&format!("Level {lvl}!"), font);
+        } else if let Some(a) = self.audio.as_ref() {
+            a.play_button_click(casc);
+        }
     }
 
     fn update_minimap(&mut self, casc: &CascArchive) {
@@ -1335,6 +1463,23 @@ impl ApplicationHandler for ClientApp {
                                             self.font.as_ref(),
                                         );
                                     }
+                                } else if code == KeyCode::F10
+                                    || (gpu.screen == ClientScreen::CharSelect
+                                        && code == KeyCode::KeyG)
+                                {
+                                    gpu.toggle_gender(&self.casc);
+                                    if let Some(a) = gpu.audio.as_ref() {
+                                        a.play_button_click(&self.casc);
+                                    }
+                                    if gpu.screen == ClientScreen::World {
+                                        gpu.rebuild_ui(
+                                            &self.casc,
+                                            &self.ui_env,
+                                            self.frame_env.as_ref(),
+                                            &self.strings,
+                                            self.font.as_ref(),
+                                        );
+                                    }
                                 } else if gpu.screen == ClientScreen::CharSelect
                                     && (code == KeyCode::ArrowLeft || code == KeyCode::ArrowRight)
                                 {
@@ -1392,16 +1537,11 @@ impl ApplicationHandler for ClientApp {
                                         if let (Some(s), Some(w)) = (slot, gpu.world.as_mut()) {
                                             let hits = w.perform_action(s);
                                             if !hits.is_empty() {
-                                                let now = Instant::now();
-                                                for h in hits {
-                                                    gpu.floating_hits.push(FloatingHit {
-                                                        hit: h,
-                                                        spawned: now,
-                                                    });
-                                                }
-                                                if let Some(a) = gpu.audio.as_ref() {
-                                                    a.play_button_click(&self.casc);
-                                                }
+                                                gpu.handle_combat_hits(
+                                                    hits,
+                                                    &self.casc,
+                                                    self.font.as_ref(),
+                                                );
                                                 hud_dirty = true;
                                             }
                                         }
@@ -1467,17 +1607,12 @@ impl ApplicationHandler for ClientApp {
                                                 .as_mut()
                                                 .map(|wr| wr.perform_action(slot))
                                                 .unwrap_or_default();
-                                            if let Some(a) = gpu.audio.as_ref() {
-                                                a.play_button_click(&self.casc);
-                                            }
                                             if !hits.is_empty() {
-                                                let now = Instant::now();
-                                                for h in hits {
-                                                    gpu.floating_hits.push(FloatingHit {
-                                                        hit: h,
-                                                        spawned: now,
-                                                    });
-                                                }
+                                                gpu.handle_combat_hits(
+                                                    hits,
+                                                    &self.casc,
+                                                    self.font.as_ref(),
+                                                );
                                                 gpu.rebuild_ui(
                                                     &self.casc,
                                                     &self.ui_env,
@@ -1485,6 +1620,8 @@ impl ApplicationHandler for ClientApp {
                                                     &self.strings,
                                                     self.font.as_ref(),
                                                 );
+                                            } else if let Some(a) = gpu.audio.as_ref() {
+                                                a.play_button_click(&self.casc);
                                             }
                                             handled_hud = true;
                                         }
