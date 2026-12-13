@@ -1215,6 +1215,7 @@ pub struct WorldRenderer {
     pub selected_target: Option<usize>,
     last_target_range_bucket: Option<(bool, bool)>,
     last_action_error: Option<&'static str>,
+    last_heal_popup: Option<(Vec3, i32)>,
     last_view_proj: Mat4,
     elapsed_sec: f32,
     fog_color: [f32; 4],
@@ -1533,6 +1534,7 @@ impl WorldRenderer {
             selected_target: None,
             last_target_range_bucket: None,
             last_action_error: None,
+            last_heal_popup: None,
             last_view_proj: Mat4::IDENTITY,
             elapsed_sec: 0.0,
             fog_color: [0.50, 0.67, 0.86, 1.0],
@@ -2463,6 +2465,10 @@ impl WorldRenderer {
         format!("You cast Hearthstone and return to {hz}.")
     }
 
+    pub fn take_heal_popup(&mut self) -> Option<(Vec3, i32)> {
+        self.last_heal_popup.take()
+    }
+
     pub fn healing_item_count(&self) -> u32 {
         self.backpack
             .iter()
@@ -2510,6 +2516,9 @@ impl WorldRenderer {
                 }
                 let gain = (p.hp + item.heal_hp).min(p.max_hp) - p.hp;
                 p.hp += gain;
+                if gain > 0 {
+                    self.last_heal_popup = Some((p.pos + Vec3::new(0.0, 0.0, 2.1), gain));
+                }
                 gain
             } else {
                 0

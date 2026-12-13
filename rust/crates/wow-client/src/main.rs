@@ -3338,8 +3338,13 @@ impl ApplicationHandler for ClientApp {
                                                     }
                                                 }
                                             }
+                                            "/keys" | "/controls" => {
+                                                gpu.push_chat("Move: WASD, Space, Shift, X sit, R auto-run | Combat: 1-3, 5 heal, 7 potion, Tab", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Panels: C stats, P spells, N talents, L quests, B bag, M map, V nameplates", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Other: 4/H mount, 6 hearth, Ctrl+R FPS, Ctrl+M/S audio, Alt+Z hide UI", [0.75, 0.88, 1.0, 1.0]);
+                                            }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /tar, /goto, /roll, /flip, /afk, /stats, /yell, /dance, /cheer, /wave, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /keys, /tar, /goto, /roll, /flip, /afk, /stats, /yell, /dance, /cheer, /wave, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if msg == "/afk" || msg.starts_with("/afk ") {
@@ -3638,7 +3643,27 @@ impl ApplicationHandler for ClientApp {
                                     } else if code == KeyCode::Digit7 {
                                         if let Some(w) = gpu.world.as_mut() {
                                             let msg = w.use_best_healing_item(&gpu.device, &gpu.queue, &self.casc);
+                                            let popup = w.take_heal_popup();
                                             gpu.push_chat(msg, [0.45, 0.95, 0.55, 1.0]);
+                                            if let Some((wpos, gain)) = popup {
+                                                gpu.floating_hits.push(FloatingHit {
+                                                    hit: CombatHit {
+                                                        world_pos: wpos,
+                                                        amount: -gain,
+                                                        is_spell: true,
+                                                        is_crit: false,
+                                                        xp_gained: 0,
+                                                        coins_gained: 0,
+                                                        leveled_up_to: None,
+                                                        quest_completed: None,
+                                                        quest_progress: None,
+                                                        boss_defeated: None,
+                                                        loot_item: None,
+                                                    },
+                                                    spawned: Instant::now(),
+                                                    is_player_hurt: false,
+                                                });
+                                            }
                                             if let Some(a) = gpu.audio.as_ref() {
                                                 a.play_button_click(&self.casc);
                                             }
