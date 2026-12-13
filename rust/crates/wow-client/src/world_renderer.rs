@@ -2709,6 +2709,23 @@ impl WorldRenderer {
         })
     }
 
+    pub fn target_by_name(&mut self, query: &str) -> Option<String> {
+        let q = query.trim().to_ascii_lowercase();
+        if q.is_empty() {
+            return None;
+        }
+        let p_pos = self.player.as_ref()?.pos;
+        let (idx, name, dist) = self
+            .creatures
+            .iter()
+            .enumerate()
+            .filter(|(_, c)| c.alive && c.name.to_ascii_lowercase().contains(&q))
+            .map(|(i, c)| (i, c.name.clone(), (c.pos - p_pos).length()))
+            .min_by(|a, b| a.2.total_cmp(&b.2))?;
+        self.selected_target = Some(idx);
+        Some(format!("Targeted {name} ({} yd).", dist.round() as i32))
+    }
+
     pub fn cycle_target(&mut self) -> bool {
         if self.creatures.is_empty() {
             return false;

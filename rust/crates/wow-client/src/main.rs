@@ -3172,10 +3172,19 @@ impl ApplicationHandler for ClientApp {
                                                 gpu.chat_lines.clear();
                                             }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /goto <place>, /yell, /dance, /cheer, /wave, /sit, /who, /played, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /tar <name>, /goto <place>, /yell, /dance, /cheer, /wave, /sit, /who, /played, /home, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
-                                                if let Some(dest) = msg.strip_prefix("/goto ").map(|s| s.trim().to_ascii_lowercase()) {
+                                                if let Some(tq) = msg.strip_prefix("/target ").or_else(|| msg.strip_prefix("/tar ")) {
+                                                    if let Some(res) = gpu.world.as_mut().and_then(|w| w.target_by_name(tq)) {
+                                                        gpu.push_chat(res, [0.45, 0.95, 0.55, 1.0]);
+                                                        if let Some(a) = gpu.audio.as_ref() {
+                                                            a.play_select_target(&self.casc);
+                                                        }
+                                                    } else {
+                                                        gpu.push_chat(format!("No nearby target matching '{}'.", tq.trim()), [1.0, 0.55, 0.35, 1.0]);
+                                                    }
+                                                } else if let Some(dest) = msg.strip_prefix("/goto ").map(|s| s.trim().to_ascii_lowercase()) {
                                                     let coords = match dest.as_str() {
                                                         "goldshire" => Some(("Azeroth", -9460.0f32, 65.0f32, "Goldshire")),
                                                         "northshire" => Some(("Azeroth", -8920.0f32, -135.0f32, "Northshire Abbey")),
