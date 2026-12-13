@@ -638,6 +638,16 @@ pub struct TargetInfo {
     pub distance: f32,
 }
 
+pub struct NameplateInfo {
+    pub ux: f32,
+    pub uy: f32,
+    pub name: String,
+    pub level: u8,
+    pub hp: i32,
+    pub max_hp: i32,
+    pub is_friendly: bool,
+}
+
 struct WorldCreature {
     name: String,
     level: u8,
@@ -2521,6 +2531,31 @@ impl WorldRenderer {
         self.backpack.retain(|it| it.name != "Ruined Pelt");
         p.gold_copper += sold;
         Some(format!("Sold Ruined Pelts for +{sold}c!"))
+    }
+
+    pub fn nearby_nameplates(&self, screen_w: f32, screen_h: f32) -> Vec<NameplateInfo> {
+        let Some(p) = self.player.as_ref() else {
+            return Vec::new();
+        };
+        let mut out = Vec::new();
+        for c in &self.creatures {
+            if !c.alive || (c.pos - p.pos).length() > 42.0 {
+                continue;
+            }
+            let head = c.pos + Vec3::new(0.0, 0.0, 2.35 * c.scale);
+            if let Some((ux, uy)) = self.project_to_ui(head, screen_w, screen_h) {
+                out.push(NameplateInfo {
+                    ux,
+                    uy,
+                    name: c.name.clone(),
+                    level: c.level,
+                    hp: c.hp,
+                    max_hp: c.max_hp,
+                    is_friendly: c.is_friendly,
+                });
+            }
+        }
+        out
     }
 
     pub fn minimap_blips(&self) -> Vec<(f32, f32, bool)> {

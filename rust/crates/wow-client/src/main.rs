@@ -132,6 +132,7 @@ struct GpuState {
     selected_race: PlayableRace,
     selected_gender: Gender,
     show_hud: bool,
+    show_nameplates: bool,
     keys_down: HashSet<KeyCode>,
     auto_run: bool,
     lmb_down: bool,
@@ -350,6 +351,7 @@ impl GpuState {
             selected_race,
             selected_gender,
             show_hud: true,
+            show_nameplates: true,
             keys_down: HashSet::new(),
             auto_run: false,
             lmb_down: false,
@@ -2038,12 +2040,84 @@ impl GpuState {
 
         let mut combat_quads = Vec::new();
         if self.screen == ClientScreen::World && self.show_hud {
+            let w = self.config.width as f32;
+            let h = self.config.height as f32;
+            let ui_h = 768.0f32;
+            let ui_w = ui_h * (w / h.max(1.0));
+            let px_scale = h / ui_h;
+            let nameplates = if self.show_nameplates {
+                self.world
+                    .as_ref()
+                    .map(|wr| wr.nearby_nameplates(w, h))
+                    .unwrap_or_default()
+            } else {
+                Vec::new()
+            };
+            if let Some(f) = font {
+                for np in nameplates {
+                    let bar_w = 72.0;
+                    let left = np.ux - bar_w * 0.5;
+                    let bg_q = DrawQuad {
+                        frame_name: "NameplateBg".into(),
+                        rect: Rect {
+                            left: left - 1.0,
+                            bottom: np.uy - 1.0,
+                            right: left + bar_w + 1.0,
+                            top: np.uy + 7.0,
+                        },
+                        texture_path: None,
+                        tex_coords: TexCoords::full(),
+                        color: [0.05, 0.05, 0.05, 0.78],
+                    };
+                    if let Some(gq) = self.build_gpu_quad(&bg_q, ui_w, ui_h, casc) {
+                        combat_quads.push(gq);
+                    }
+                    let frac = (np.hp as f32 / np.max_hp.max(1) as f32).clamp(0.0, 1.0);
+                    let fill_q = DrawQuad {
+                        frame_name: "NameplateFill".into(),
+                        rect: Rect {
+                            left,
+                            bottom: np.uy,
+                            right: left + bar_w * frac,
+                            top: np.uy + 6.0,
+                        },
+                        texture_path: None,
+                        tex_coords: TexCoords::full(),
+                        color: if np.is_friendly {
+                            [0.12, 0.85, 0.25, 0.92]
+                        } else {
+                            [0.88, 0.16, 0.14, 0.92]
+                        },
+                    };
+                    if let Some(gq) = self.build_gpu_quad(&fill_q, ui_w, ui_h, casc) {
+                        combat_quads.push(gq);
+                    }
+                    let lbl = DrawText {
+                        frame_name: "NameplateLabel".into(),
+                        rect: Rect {
+                            left: np.ux - 90.0,
+                            bottom: np.uy + 7.0,
+                            right: np.ux + 90.0,
+                            top: np.uy + 22.0,
+                        },
+                        text: if np.is_friendly {
+                            np.name
+                        } else {
+                            format!("{} ({})", np.name, np.level)
+                        },
+                        color: if np.is_friendly {
+                            [0.35, 0.98, 0.45, 0.95]
+                        } else {
+                            [1.0, 0.88, 0.30, 0.95]
+                        },
+                        font_size: 11.0,
+                    };
+                    if let Some(gq) = self.build_text_quad(&lbl, ui_w, ui_h, px_scale, f) {
+                        combat_quads.push(gq);
+                    }
+                }
+            }
             if let (Some(world), Some(f)) = (self.world.as_ref(), font) {
-                let w = self.config.width as f32;
-                let h = self.config.height as f32;
-                let ui_h = 768.0f32;
-                let ui_w = ui_h * (w / h.max(1.0));
-                let px_scale = h / ui_h;
                 for fh in &self.floating_hits {
                     let age = now.duration_since(fh.spawned).as_secs_f32();
                     let world_p = fh.hit.world_pos + glam::Vec3::new(0.0, 0.0, age * 1.8);
@@ -2924,6 +2998,17 @@ impl ApplicationHandler for ClientApp {
                                                 a.play_button_click(&self.casc);
                                             }
                                         }
+                                    } else if code == KeyCode::KeyV {
+                                        gpu.show_nameplates = !gpu.show_nameplates;
+                                        gpu.push_chat(
+                                            if gpu.show_nameplates {
+                                                "Enemy & NPC nameplates shown."
+                                            } else {
+                                                "Nameplates hidden."
+                                            },
+                                            [0.80, 0.90, 1.0, 1.0],
+                                        );
+                                        hud_dirty = true;
                                     } else if code == KeyCode::Tab {
                                         if let Some(w) = gpu.world.as_mut() {
                                             if w.cycle_target() {
