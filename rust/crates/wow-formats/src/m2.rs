@@ -146,6 +146,7 @@ pub struct M2Model {
 
 #[derive(Debug, Clone)]
 pub struct M2SkinBatch {
+    pub submesh_id: u16,
     pub vertex_start: u32,
     pub vertex_count: u32,
     pub index_start: u32,
@@ -541,11 +542,13 @@ pub fn parse_skin(data: &[u8]) -> Result<M2Skin, M2Error> {
         if base + 48 > data.len() {
             break;
         }
+        let submesh_id = read_u16(data, base)?;
+        let level = read_u16(data, base + 2)? as u32;
         let vertex_start = read_u16(data, base + 4)? as u32;
         let vertex_count = read_u16(data, base + 6)? as u32;
-        let index_start = read_u16(data, base + 8)? as u32;
+        let index_start = (level << 16) | (read_u16(data, base + 8)? as u32);
         let index_count = read_u16(data, base + 10)? as u32;
-        submeshes.push((vertex_start, vertex_count, index_start, index_count));
+        submeshes.push((submesh_id, vertex_start, vertex_count, index_start, index_count));
     }
 
     // M2Batch: 24 bytes each
@@ -558,8 +561,9 @@ pub fn parse_skin(data: &[u8]) -> Result<M2Skin, M2Error> {
         let skin_sec = read_u16(data, base + 4)? as usize;
         let material_index = read_u16(data, base + 10)?;
         let texture_combo_index = read_u16(data, base + 16)?;
-        if let Some(&(vs, vc, is, ic)) = submeshes.get(skin_sec) {
+        if let Some(&(sid, vs, vc, is, ic)) = submeshes.get(skin_sec) {
             batches.push(M2SkinBatch {
+                submesh_id: sid,
                 vertex_start: vs,
                 vertex_count: vc,
                 index_start: is,

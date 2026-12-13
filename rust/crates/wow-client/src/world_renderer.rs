@@ -19,6 +19,7 @@ use wow_formats::wmo::{parse_wmo_group, parse_wmo_root, WmoTexRef};
 const WORLD_SHADER_WGSL: &str = r#"
 struct CameraUniform {
     view_proj: mat4x4<f32>,
+    cam_pos_time: vec4<f32>,
 };
 
 @group(0) @binding(0) var<uniform> cam: CameraUniform;
@@ -35,6 +36,7 @@ struct VertexOut {
     @builtin(position) clip_pos: vec4<f32>,
     @location(0) normal: vec3<f32>,
     @location(1) uv: vec2<f32>,
+    @location(2) world_pos: vec3<f32>,
 };
 
 @vertex
@@ -43,6 +45,7 @@ fn vs_main(in: VertexIn) -> VertexOut {
     out.clip_pos = cam.view_proj * vec4<f32>(in.pos, 1.0);
     out.normal = in.normal;
     out.uv = in.uv;
+    out.world_pos = in.pos;
     return out;
 }
 
@@ -55,7 +58,22 @@ fn fs_main(in: VertexOut) -> @location(0) vec4<f32> {
     let sun_dir = normalize(vec3<f32>(0.35, -0.45, 0.82));
     let ndl = max(dot(normalize(in.normal), sun_dir), 0.0);
     let shade = 0.44 + 0.56 * ndl;
-    return vec4<f32>(texel.rgb * shade, 1.0);
+    let lit = texel.rgb * shade;
+    let dist = distance(in.world_pos, cam.cam_pos_time.xyz);
+    let fog_t = clamp((dist - 160.0) / 380.0, 0.0, 1.0);
+    let fog_col = vec3<f32>(0.50, 0.67, 0.86);
+    return vec4<f32>(mix(lit, fog_col, fog_t), 1.0);
+}
+
+@fragment
+fn fs_water(in: VertexOut) -> @location(0) vec4<f32> {
+    let t = cam.cam_pos_time.w;
+    let wave = 0.04 * sin(in.world_pos.x * 0.35 + t * 1.8) * cos(in.world_pos.y * 0.35 - t * 1.4);
+    let base_col = vec3<f32>(0.11, 0.36, 0.48) + vec3<f32>(wave);
+    let dist = distance(in.world_pos, cam.cam_pos_time.xyz);
+    let fog_t = clamp((dist - 160.0) / 380.0, 0.0, 1.0);
+    let fog_col = vec3<f32>(0.50, 0.67, 0.86);
+    return vec4<f32>(mix(base_col, fog_col, fog_t), 0.72);
 }
 "#;
 
@@ -71,6 +89,7 @@ struct WorldVertex {
 #[derive(Clone, Copy, Pod, Zeroable)]
 struct CameraUniform {
     view_proj: [[f32; 4]; 4],
+    cam_pos_time: [f32; 4],
 }
 
 struct DrawMesh {
@@ -181,13 +200,29 @@ impl PlayerCharacter {
             })
             .collect();
 
-        // Keep only base character body submeshes (skip stacked alternate hairstyles/beards/boots)
+        // Authentic Blizzard character geoset filter: base body (0) + clean hairstyle (1) + base limb/gear slots
         let mut indices = Vec::new();
         for b in &skin.batches {
+            let keep = matches!(
+                b.submesh_id,
+                0 | 1 | 101 | 201 | 301 | 401 | 501 | 701 | 801 | 901 | 1001 | 1101 | 1301
+            );
+            if !keep {
+                continue;
+            }
             let start = b.index_start as usize;
             let end = (start + b.index_count as usize).min(skin.indices.len());
             if start < end {
                 indices.extend_from_slice(&skin.indices[start..end]);
+            }
+        }
+        if indices.is_empty() {
+            for b in &skin.batches {
+                let start = b.index_start as usize;
+                let end = (start + b.index_count as usize).min(skin.indices.len());
+                if start < end {
+                    indices.extend_from_slice(&skin.indices[start..end]);
+                }
             }
         }
         if indices.is_empty() {
@@ -306,10 +341,155 @@ impl WorldCamera {
     }
 }
 
+struct WorldCreature {
+    model: M2Model,
+    vb: wgpu::Buffer,
+    ib: wgpu::Buffer,
+    index_count: u32,
+    bind_group: wgpu::BindGroup,
+    cpu_verts: Vec<WorldVertex>,
+    home: Vec3,
+    patrol_radius: f32,
+    patrol_speed: f32,
+    phase: f32,
+    walk_seq: usize,
+    anim_time_ms: f32,
+    scale: f32,
+}
+
+impl WorldCreature {
+    #[allow(clippy::too_many_arguments)]
+    fn load(
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        tex_bgl: &wgpu::BindGroupLayout,
+        sampler: &wgpu::Sampler,
+        casc: &CascArchive,
+        m2_path: &str,
+        tex_path: &str,
+        home: Vec3,
+        patrol_radius: f32,
+        phase: f32,
+        scale: f32,
+    ) -> Option<Self> {
+        let m2_raw = casc.read_by_path(m2_path).ok()?;
+        let mut model = parse_m2(&m2_raw).ok()?;
+        let skin_raw = model
+            .skin_fdids
+            .first()
+            .and_then(|&id| casc.read_by_fdid(id).ok())?;
+        let skin = parse_skin(&skin_raw).ok()?;
+
+        let walk_seq = model
+            .sequences
+            .iter()
+            .position(|s| s.id == 4)
+            .or_else(|| model.sequences.iter().position(|s| s.id == 0))
+            .unwrap_or(0);
+        if let Some(afid) = model.external_anim_fdid(walk_seq) {
+            if let Ok(anim_raw) = casc.read_by_fdid(afid) {
+                model.apply_external_anim(walk_seq, &anim_raw);
+            }
+        }
+
+        let bind_group = casc
+            .read_by_path(tex_path)
+            .ok()
+            .and_then(|raw| decode_blp2(&raw).ok())
+            .map(|img| upload_tex(device, queue, tex_bgl, sampler, img.width, img.height, &img.rgba))
+            .unwrap_or_else(|| {
+                upload_tex(device, queue, tex_bgl, sampler, 1, 1, &[155, 130, 105, 255])
+            });
+
+        let cpu_verts: Vec<WorldVertex> = model
+            .vertices
+            .iter()
+            .map(|v| WorldVertex {
+                pos: v.pos.to_array(),
+                normal: v.normal.to_array(),
+                uv: v.uv0.to_array(),
+            })
+            .collect();
+        let indices = skin.indices;
+        if indices.is_empty() {
+            return None;
+        }
+        let vb = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            label: Some("creature-vb"),
+            contents: bytemuck::cast_slice(&cpu_verts),
+            usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
+        });
+        let ib = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            label: Some("creature-ib"),
+            contents: bytemuck::cast_slice(&indices),
+            usage: wgpu::BufferUsages::INDEX,
+        });
+
+        Some(Self {
+            model,
+            vb,
+            ib,
+            index_count: indices.len() as u32,
+            bind_group,
+            cpu_verts,
+            home,
+            patrol_radius,
+            patrol_speed: 0.38,
+            phase,
+            walk_seq,
+            anim_time_ms: phase * 1000.0,
+            scale,
+        })
+    }
+
+    fn update(&mut self, queue: &wgpu::Queue, dt: f32, ground_z: Option<f32>) {
+        self.phase += self.patrol_speed * dt;
+        self.anim_time_ms += dt * 1000.0;
+        let px = self.home.x + self.phase.cos() * self.patrol_radius;
+        let py = self.home.y + self.phase.sin() * self.patrol_radius;
+        let pz = ground_z.unwrap_or(self.home.z);
+        let yaw = self.phase + std::f32::consts::FRAC_PI_2;
+
+        let mats = self
+            .model
+            .compute_bone_matrices(self.walk_seq, self.anim_time_ms as u32);
+        let world_xform = Mat4::from_translation(Vec3::new(px, py, pz))
+            * Mat4::from_rotation_z(yaw)
+            * Mat4::from_scale(Vec3::splat(self.scale));
+
+        for (dst, v) in self.cpu_verts.iter_mut().zip(self.model.vertices.iter()) {
+            let mut local_pos = Vec3::ZERO;
+            let mut local_norm = Vec3::ZERO;
+            let mut total_w = 0.0f32;
+            for k in 0..4 {
+                let w = v.bone_weights[k] as f32 / 255.0;
+                if w <= 0.0 {
+                    continue;
+                }
+                if let Some(m) = mats.get(v.bone_indices[k] as usize) {
+                    local_pos += m.transform_point3(v.pos) * w;
+                    local_norm += m.transform_vector3(v.normal) * w;
+                    total_w += w;
+                }
+            }
+            let p = if total_w > 0.001 { local_pos } else { v.pos };
+            let n = if total_w > 0.001 {
+                local_norm.normalize_or(Vec3::Z)
+            } else {
+                v.normal
+            };
+            dst.pos = world_xform.transform_point3(p).to_array();
+            dst.normal = world_xform.transform_vector3(n).normalize_or(Vec3::Z).to_array();
+        }
+        queue.write_buffer(&self.vb, 0, bytemuck::cast_slice(&self.cpu_verts));
+    }
+}
+
 type CachedM2 = (M2Model, Vec<u32>, Vec<(u32, u32, u32)>);
 
 struct LoadedTile {
     meshes: Vec<DrawMesh>,
+    water_mesh: Option<DrawMesh>,
     chunks: Vec<TerrainChunk>,
     wmo_ids: Vec<u32>,
     doodad_ids: Vec<u32>,
@@ -317,6 +497,7 @@ struct LoadedTile {
 
 pub struct WorldRenderer {
     pipeline: wgpu::RenderPipeline,
+    water_pipeline: wgpu::RenderPipeline,
     tex_bgl: wgpu::BindGroupLayout,
     sampler: wgpu::Sampler,
     clamped_sampler: wgpu::Sampler,
@@ -331,6 +512,8 @@ pub struct WorldRenderer {
     seen_wmos: HashSet<u32>,
     seen_doodads: HashSet<u32>,
     tiles: HashMap<(i32, i32), LoadedTile>,
+    creatures: Vec<WorldCreature>,
+    elapsed_sec: f32,
     center_tile: (i32, i32),
     pub player: Option<PlayerCharacter>,
     pub camera: WorldCamera,
@@ -456,6 +639,49 @@ impl WorldRenderer {
             cache: None,
         });
 
+        let water_pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+            label: Some("world-water-pipeline"),
+            layout: Some(&pl),
+            vertex: wgpu::VertexState {
+                module: &shader,
+                entry_point: Some("vs_main"),
+                buffers: &[wgpu::VertexBufferLayout {
+                    array_stride: std::mem::size_of::<WorldVertex>() as wgpu::BufferAddress,
+                    step_mode: wgpu::VertexStepMode::Vertex,
+                    attributes: &wgpu::vertex_attr_array![
+                        0 => Float32x3,
+                        1 => Float32x3,
+                        2 => Float32x2
+                    ],
+                }],
+                compilation_options: Default::default(),
+            },
+            fragment: Some(wgpu::FragmentState {
+                module: &shader,
+                entry_point: Some("fs_water"),
+                targets: &[Some(wgpu::ColorTargetState {
+                    format: surface_format,
+                    blend: Some(wgpu::BlendState::ALPHA_BLENDING),
+                    write_mask: wgpu::ColorWrites::ALL,
+                })],
+                compilation_options: Default::default(),
+            }),
+            primitive: wgpu::PrimitiveState {
+                cull_mode: None,
+                ..Default::default()
+            },
+            depth_stencil: Some(wgpu::DepthStencilState {
+                format: wgpu::TextureFormat::Depth32Float,
+                depth_write_enabled: false,
+                depth_compare: wgpu::CompareFunction::LessEqual,
+                stencil: Default::default(),
+                bias: Default::default(),
+            }),
+            multisample: wgpu::MultisampleState::default(),
+            multiview: None,
+            cache: None,
+        });
+
         let fallback_grass =
             upload_tex(device, queue, &tex_bgl, &sampler, 1, 1, &[78, 118, 62, 255]);
 
@@ -472,6 +698,7 @@ impl WorldRenderer {
         let aspect = width.max(1) as f32 / height.max(1) as f32;
         let cam_uniform = CameraUniform {
             view_proj: camera.view_proj(aspect, None).to_cols_array_2d(),
+            cam_pos_time: [camera.pos.x, camera.pos.y, camera.pos.z, 0.0],
         };
         let camera_buffer = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
             label: Some("world-cam-ub"),
@@ -490,6 +717,7 @@ impl WorldRenderer {
         let depth_view = create_depth(device, width, height);
         let mut world = Self {
             pipeline,
+            water_pipeline,
             tex_bgl,
             sampler,
             clamped_sampler,
@@ -504,6 +732,8 @@ impl WorldRenderer {
             seen_wmos: HashSet::new(),
             seen_doodads: HashSet::new(),
             tiles: HashMap::new(),
+            creatures: Vec::new(),
+            elapsed_sec: 0.0,
             center_tile: (i32::MIN, i32::MIN),
             player: None,
             camera,
@@ -534,10 +764,38 @@ impl WorldRenderer {
         world.player = player;
         world.camera.pos = spawn_pos + Vec3::new(-8.0, -4.0, 4.5);
 
+        // Spawn authentic bone-animated Elwynn wildlife patrolling near Goldshire
+        let wildlife_specs = [
+            ("Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", -9444.0, 80.0, 6.0, 0.0, 0.9),
+            ("Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", -9478.0, 88.0, 7.5, 2.1, 0.85),
+            ("Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", -9432.0, 44.0, 5.5, 1.0, 0.95),
+            ("Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", -9488.0, 50.0, 8.0, 3.8, 0.9),
+        ];
+        for (m2p, texp, x, y, rad, phase, scale) in wildlife_specs {
+            let z = world.sample_height(x, y).unwrap_or(spawn_z);
+            if let Some(mut c) = WorldCreature::load(
+                device,
+                queue,
+                &world.tex_bgl,
+                &world.sampler,
+                casc,
+                m2p,
+                texp,
+                Vec3::new(x, y, z),
+                rad,
+                phase,
+                scale,
+            ) {
+                c.update(queue, 0.0, Some(z));
+                world.creatures.push(c);
+            }
+        }
+
         println!(
-            "Loaded streaming Eastern Kingdoms world at tile {:?} ({} tiles loaded, player={})",
+            "Loaded streaming Eastern Kingdoms world at tile {:?} ({} tiles, {} wildlife, player={})",
             init_tile,
             world.tiles.len(),
+            world.creatures.len(),
             world.player.is_some()
         );
         Some(world)
@@ -871,10 +1129,31 @@ impl WorldRenderer {
             meshes.push(create_draw_mesh(device, &verts, &indices, bg));
         }
 
+        let water_mesh = if !tile.water_quads.is_empty() {
+            let mut wv = Vec::with_capacity(tile.water_quads.len() * 4);
+            let mut wi = Vec::with_capacity(tile.water_quads.len() * 6);
+            for wq in &tile.water_quads {
+                let b = wv.len() as u32;
+                let uvs = [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]];
+                for k in 0..4 {
+                    wv.push(WorldVertex {
+                        pos: wq.corners[k],
+                        normal: [0.0, 0.0, 1.0],
+                        uv: uvs[k],
+                    });
+                }
+                wi.extend_from_slice(&[b, b + 1, b + 2, b, b + 2, b + 3]);
+            }
+            Some(create_draw_mesh(device, &wv, &wi, self.fallback_grass.clone()))
+        } else {
+            None
+        };
+
         self.tiles.insert(
             coord,
             LoadedTile {
                 meshes,
+                water_mesh,
                 chunks: tile.chunks,
                 wmo_ids,
                 doodad_ids,
@@ -1047,9 +1326,31 @@ impl WorldRenderer {
             }
         }
 
+        self.elapsed_sec += dt;
+        // Animate patrolling Elwynn wildlife planted cleanly on real terrain height
+        let creature_grounds: Vec<Option<f32>> = self
+            .creatures
+            .iter()
+            .map(|c| {
+                let next_p = c.phase + c.patrol_speed * dt;
+                let px = c.home.x + next_p.cos() * c.patrol_radius;
+                let py = c.home.y + next_p.sin() * c.patrol_radius;
+                self.sample_height(px, py)
+            })
+            .collect();
+        for (c, gz) in self.creatures.iter_mut().zip(creature_grounds) {
+            c.update(queue, dt, gz);
+        }
+
         let aspect = width.max(1) as f32 / height.max(1) as f32;
         let u = CameraUniform {
             view_proj: self.camera.view_proj(aspect, look_target).to_cols_array_2d(),
+            cam_pos_time: [
+                self.camera.pos.x,
+                self.camera.pos.y,
+                self.camera.pos.z,
+                self.elapsed_sec,
+            ],
         };
         queue.write_buffer(&self.camera_buffer, 0, bytemuck::bytes_of(&u));
     }
@@ -1097,6 +1398,24 @@ impl WorldRenderer {
             pass.set_vertex_buffer(0, p.vb.slice(..));
             pass.set_index_buffer(p.ib.slice(..), wgpu::IndexFormat::Uint32);
             pass.draw_indexed(0..p.index_count, 0, 0..1);
+        }
+        for c in &self.creatures {
+            pass.set_bind_group(1, &c.bind_group, &[]);
+            pass.set_vertex_buffer(0, c.vb.slice(..));
+            pass.set_index_buffer(c.ib.slice(..), wgpu::IndexFormat::Uint32);
+            pass.draw_indexed(0..c.index_count, 0, 0..1);
+        }
+
+        // Translucent MH2O water surfaces (lakes, ponds, rivers)
+        pass.set_pipeline(&self.water_pipeline);
+        pass.set_bind_group(0, &self.camera_bind_group, &[]);
+        for tile in self.tiles.values() {
+            if let Some(wm) = &tile.water_mesh {
+                pass.set_bind_group(1, &wm.bind_group, &[]);
+                pass.set_vertex_buffer(0, wm.vb.slice(..));
+                pass.set_index_buffer(wm.ib.slice(..), wgpu::IndexFormat::Uint32);
+                pass.draw_indexed(0..wm.index_count, 0, 0..1);
+            }
         }
     }
 }

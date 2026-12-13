@@ -83,6 +83,12 @@ pub enum AssetRef {
     FileDataId(u32),
 }
 
+#[derive(Debug, Clone)]
+pub struct WaterQuad {
+    pub corners: [[f32; 3]; 4],
+    pub liquid_type: u16,
+}
+
 #[derive(Debug, Clone, Default)]
 pub struct AdtTile {
     pub chunks: Vec<TerrainChunk>,
@@ -90,6 +96,7 @@ pub struct AdtTile {
     pub texture_fdids: Vec<u32>,
     pub doodads: Vec<DoodadPlacement>,
     pub wmos: Vec<WmoPlacement>,
+    pub water_quads: Vec<WaterQuad>,
 }
 
 /// Convert WoW Z-up world `(x, y)` coordinates into the containing ADT tile `(tile_x, tile_y)`.
@@ -147,7 +154,8 @@ pub fn parse_adt(
 ) -> Result<AdtTile, AdtError> {
     let mut tile = AdtTile::default();
 
-    // 1) Parse root MCNK chunks (heights, normals, exact world base_pos)
+    // 1) Parse root MCNK chunks + MH2O liquid water surfaces
+    let mut mh2o_payload: Option<&[u8]> = None;
     let mut pos = 0usize;
     while pos + 8 <= root_data.len() {
         let tag = &root_data[pos..pos + 4];
@@ -156,13 +164,19 @@ pub fn parse_adt(
         let payload_end = (payload_start + size).min(root_data.len());
         let payload = &root_data[payload_start..payload_end];
 
-        // IFF tags in ADT are stored reversed (`KNCM` = MCNK)
+        // IFF tags in ADT are stored reversed (`KNCM` = MCNK, `O2HM` = MH2O)
         if tag == b"KNCM" {
             if let Ok(chunk) = parse_mcnk_root(payload) {
                 tile.chunks.push(chunk);
             }
+        } else if tag == b"O2HM" {
+            mh2o_payload = Some(payload);
         }
         pos = payload_start + size;
+    }
+
+    if let Some(mh2o) = mh2o_payload {
+        parse_mh2o(mh2o, &mut tile);
     }
 
     // 2) Parse tex0 (MTEX textures + MCLY layer texture indices per chunk)
@@ -230,6 +244,78 @@ fn parse_mcnk_root(data: &[u8]) -> Result<TerrainChunk, AdtError> {
         texture_ids: Vec::new(),
         layers: Vec::new(),
     })
+}
+
+fn parse_mh2o(mh2o: &[u8], tile: &mut AdtTile) {
+    if mh2o.len() < 256 * 12 || tile.chunks.is_empty() {
+        return;
+    }
+    for (ci, ch) in tile.chunks.iter().enumerate().take(256) {
+        let h_off = ci * 12;
+        let Ok(inst_off) = read_u32(mh2o, h_off) else { continue };
+        let Ok(layer_count) = read_u32(mh2o, h_off + 4) else { continue };
+        if inst_off == 0 || layer_count == 0 {
+            continue;
+        }
+        for li in 0..(layer_count as usize).min(4) {
+            let ioff = inst_off as usize + li * 24;
+            if ioff + 24 > mh2o.len() {
+                break;
+            }
+            let Ok(liquid_type) = read_u16(mh2o, ioff) else { continue };
+            let Ok(lvf) = read_u16(mh2o, ioff + 2) else { continue };
+            let Ok(min_h) = read_f32(mh2o, ioff + 4) else { continue };
+            let x_off = mh2o[ioff + 12] as usize;
+            let y_off = mh2o[ioff + 13] as usize;
+            let w = (mh2o[ioff + 14] as usize).min(8usize.saturating_sub(x_off));
+            let h = (mh2o[ioff + 15] as usize).min(8usize.saturating_sub(y_off));
+            let exists_off = read_u32(mh2o, ioff + 16).unwrap_or(0) as usize;
+            let vdata_off = read_u32(mh2o, ioff + 20).unwrap_or(0) as usize;
+            if w == 0 || h == 0 {
+                continue;
+            }
+            let vw = w + 1;
+            let vh = h + 1;
+            let has_heights = lvf != 2 && vdata_off > 0 && vdata_off + vw * vh * 4 <= mh2o.len();
+
+            let sample_z = |lx: usize, ly: usize| -> f32 {
+                if has_heights {
+                    read_f32(mh2o, vdata_off + (ly * vw + lx) * 4).unwrap_or(min_h)
+                } else {
+                    min_h
+                }
+            };
+
+            for ly in 0..h {
+                for lx in 0..w {
+                    if exists_off > 0 {
+                        let bit_idx = ly * w + lx;
+                        if let Some(&byte) = mh2o.get(exists_off + bit_idx / 8) {
+                            if (byte & (1 << (bit_idx % 8))) == 0 {
+                                continue;
+                            }
+                        }
+                    }
+                    let cx = x_off + lx;
+                    let cy = y_off + ly;
+                    let x0 = ch.base_pos.x - (cy as f32) * UNIT_SIZE;
+                    let x1 = ch.base_pos.x - ((cy + 1) as f32) * UNIT_SIZE;
+                    let y0 = ch.base_pos.y - (cx as f32) * UNIT_SIZE;
+                    let y1 = ch.base_pos.y - ((cx + 1) as f32) * UNIT_SIZE;
+
+                    let z00 = sample_z(lx, ly);
+                    let z10 = sample_z(lx + 1, ly);
+                    let z11 = sample_z(lx + 1, ly + 1);
+                    let z01 = sample_z(lx, ly + 1);
+
+                    tile.water_quads.push(WaterQuad {
+                        corners: [[x0, y0, z00], [x0, y1, z10], [x1, y1, z11], [x1, y0, z01]],
+                        liquid_type,
+                    });
+                }
+            }
+        }
+    }
 }
 
 fn decode_mcal_layer(mcal: &[u8], offset: usize, flags: u32, next_offset: usize) -> Vec<u8> {

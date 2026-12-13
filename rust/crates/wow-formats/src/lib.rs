@@ -67,14 +67,28 @@ mod tests {
             })
             .count();
         println!(
-            "Elwynn 31_49: {} chunks, {} texs, {} doodads ({} in exact tile bounds!), {} WMOs, bounds X=[{:.1},{:.1}] Y=[{:.1},{:.1}]",
+            "Elwynn 31_49: {} chunks, {} texs, {} doodads ({} in exact tile bounds!), {} WMOs, {} water quads, bounds X=[{:.1},{:.1}] Y=[{:.1},{:.1}]",
             tile.chunks.len(),
             tile.textures.len(),
             tile.doodads.len(),
             in_bounds_doodads,
             tile.wmos.len(),
+            tile.water_quads.len(),
             min_x, max_x, min_y, max_y
         );
+        for probe in [
+            "Creature\\Wolf\\Wolf.m2",
+            "Creature\\Wolf\\WolfSkinBrown.blp",
+            "Creature\\Wolf\\WolfSkinTimber.blp",
+            "Creature\\Kobold\\Kobold.m2",
+            "Creature\\Kobold\\KoboldSkin.blp",
+            "Creature\\Bear\\Bear.m2",
+            "Creature\\Bear\\BearSkinBrown.blp",
+            "Creature\\Deer\\Deer.m2",
+            "Creature\\Deer\\DeerSkin.blp",
+        ] {
+            println!("  creature probe({probe}) = {}", casc.has_path(probe));
+        }
         assert!(
             in_bounds_doodads * 2 >= tile.doodads.len(),
             "doodad placement coordinates misaligned with terrain!"
