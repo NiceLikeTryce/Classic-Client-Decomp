@@ -2100,6 +2100,23 @@ impl WorldRenderer {
                 ("Timber Wolf", 2u8, 65, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
                 ("Young Forest Bear", 8u8, 160, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
             ]
+        } else if cx < -9900.0 {
+            vec![
+                ("Westfall Guard", 20u8, 450, true, "Character\\Human\\Male\\HumanMale.m2", "Character\\Human\\Male\\HumanMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
+                ("Innkeeper Heather", 15u8, 300, true, "Character\\Human\\Female\\HumanFemale.m2", "Character\\Human\\Female\\HumanFemaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
+                ("Coyote", 11u8, 130, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.9),
+                ("Westfall Wolf", 10u8, 110, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx - 18.0, cy + 23.0, 7.5, 2.1, 0.85),
+                ("Shore Bear", 12u8, 190, false, "Creature\\Bear\\Bear.m2", "Creature\\Bear\\BearSkinBrown.blp", cx + 28.0, cy - 21.0, 5.5, 1.0, 0.95),
+                ("Westfall Deer", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
+            ]
+        } else if cx > -9100.0 && cy < 0.0 {
+            vec![
+                ("Deputy Willem", 20u8, 450, true, "Character\\Human\\Male\\HumanMale.m2", "Character\\Human\\Male\\HumanMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
+                ("Innkeeper Janos", 15u8, 300, true, "Character\\Human\\Male\\HumanMale.m2", "Character\\Human\\Male\\HumanMaleSkin00_00.blp", cx - 4.0, cy - 6.0, 0.0, 2.3, 1.0),
+                ("Young Wolf", 1u8, 45, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx + 16.0, cy + 15.0, 6.0, 0.0, 0.85),
+                ("Timber Wolf", 2u8, 60, false, "Creature\\Wolf\\Wolf.m2", "Creature\\Wolf\\WolfSkinTimber.blp", cx - 18.0, cy + 23.0, 7.5, 2.1, 0.9),
+                ("Northshire Deer", 1u8, 30, false, "Creature\\Deer\\Deer.m2", "Creature\\Deer\\DeerSkin.blp", cx - 28.0, cy - 15.0, 8.0, 3.8, 0.9),
+            ]
         } else {
             vec![
                 ("Marshal Dughan", 20u8, 450, true, "Character\\Human\\Male\\HumanMale.m2", "Character\\Human\\Male\\HumanMaleSkin00_00.blp", cx + 3.5, cy + 5.0, 0.0, 0.8, 1.0),
@@ -2581,6 +2598,10 @@ impl WorldRenderer {
                 "Orgrimmar Inn"
             } else if p.pos.x > -6500.0 {
                 "Ironforge Inn"
+            } else if p.pos.x < -9900.0 {
+                "Sentinel Hill Inn"
+            } else if p.pos.x > -9100.0 && p.pos.y < 0.0 {
+                "Northshire Abbey"
             } else if p.pos.x > -9100.0 && p.pos.y > 300.0 {
                 "Stormwind Inn"
             } else {
