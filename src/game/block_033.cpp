@@ -63,4 +63,6 @@ struct E_sub_14087F800 { u64 a, b; };
 void F1_sub_14087F800(E_sub_14087F800*, E_sub_14087F800*, long long, u64);
 void sub_14087F800(E_sub_14087F800* c, E_sub_14087F800* d, u64 r8) { F1_sub_14087F800(c, d, d - c, r8); }
 
+u8 sub_14085A9A8(u8* c) { return *(u8*)(c + 3); }
+
 } // namespace wow
