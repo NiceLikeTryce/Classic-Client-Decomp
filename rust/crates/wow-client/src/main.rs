@@ -3044,13 +3044,23 @@ impl GpuState {
             }
         }
         let landmarks: &[(&str, f32, f32)] = if map_name == "Kalimdor" {
-            &[("Orgrimmar", 1360.0, -4373.0)]
+            &[
+                ("Orgrimmar", 1360.0, -4373.0),
+                ("Darnassus", 9950.0, 2280.0),
+                ("Thunder Bluff", -1275.0, 120.0),
+                ("Crossroads", -445.0, -2645.0),
+            ]
         } else {
             &[
                 ("Goldshire", -9460.0, 65.0),
                 ("Stormwind", -8913.0, 554.0),
                 ("Ironforge", -5032.0, -819.0),
+                ("Thelsamar", -5400.0, -2920.0),
+                ("Lakeshire", -9220.0, -2150.0),
+                ("Darkshire", -10530.0, -1180.0),
                 ("Westfall", -10520.0, 1050.0),
+                ("Booty Bay", -14400.0, 490.0),
+                ("Undercity", 1585.0, 240.0),
             ]
         };
         let (loc_l, loc_r, loc_t, loc_b) = Self::world_map_bounds(&map_name);
