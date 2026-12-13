@@ -2831,11 +2831,15 @@ impl GpuState {
         }
     }
 
-    fn rebuild_world_map(&mut self, casc: &CascArchive, font: Option<&FontRasterizer>) {
-        let map_name = self
-            .world
-            .as_ref()
-            .map(|w| w.map_name.clone())
+    fn rebuild_world_map(
+        &mut self,
+        casc: &CascArchive,
+        font: Option<&FontRasterizer>,
+        override_map: Option<&str>,
+    ) {
+        let map_name = override_map
+            .map(str::to_string)
+            .or_else(|| self.world.as_ref().map(|w| w.map_name.clone()))
             .unwrap_or_else(|| "Azeroth".into());
         let w = self.config.width as f32;
         let h = self.config.height as f32;
@@ -2937,10 +2941,46 @@ impl GpuState {
                 }
             }
         }
+        let sw_rect = Rect {
+            left: left + map_w - 200.0,
+            bottom: bottom + map_h - 36.0,
+            right: left + map_w - 12.0,
+            top: bottom + map_h - 10.0,
+        };
+        let sw_bg = DrawQuad {
+            frame_name: "WorldMapSwitchBg".into(),
+            rect: sw_rect,
+            texture_path: None,
+            tex_coords: TexCoords::full(),
+            color: [0.16, 0.12, 0.08, 0.92],
+        };
+        if let Some(gq) = self.build_gpu_quad(&sw_bg, ui_w, ui_h, casc) {
+            self.worldmap_quads.push(gq);
+        }
+        if let Some(f) = font {
+            let px_scale = h / ui_h;
+            let sw_lbl = DrawText {
+                frame_name: "WorldMapSwitchText".into(),
+                rect: sw_rect,
+                text: if map_name == "Kalimdor" {
+                    "View Eastern Kingdoms".into()
+                } else {
+                    "View Kalimdor".into()
+                },
+                color: [1.0, 0.90, 0.35, 1.0],
+                font_size: 12.0,
+            };
+            if let Some(gq) = self.build_text_quad(&sw_lbl, ui_w, ui_h, px_scale, f) {
+                self.worldmap_quads.push(gq);
+            }
+        }
     }
 
     fn build_worldmap_pin_quad(&self) -> Option<GpuQuad> {
         let world = self.world.as_ref()?;
+        if self.worldmap_map != world.map_name {
+            return None;
+        }
         let ppos = world
             .player
             .as_ref()
@@ -3372,14 +3412,14 @@ impl ApplicationHandler for ClientApp {
                                             gpu.last_area_id = None;
                                             gpu.update_minimap(&self.casc);
                                             if gpu.show_world_map && gpu.worldmap_map != map {
-                                                gpu.rebuild_world_map(&self.casc, self.font.as_ref());
+                                                gpu.rebuild_world_map(&self.casc, self.font.as_ref(), None);
                                             }
                                             hud_dirty = true;
                                         }
                                     } else if code == KeyCode::KeyM {
                                         gpu.show_world_map = !gpu.show_world_map;
                                         if gpu.show_world_map {
-                                            gpu.rebuild_world_map(&self.casc, self.font.as_ref());
+                                            gpu.rebuild_world_map(&self.casc, self.font.as_ref(), None);
                                         }
                                         if let Some(a) = gpu.audio.as_ref() {
                                             a.play_button_click(&self.casc);
@@ -3679,7 +3719,21 @@ impl ApplicationHandler for ClientApp {
                                 let ux = (px as f32 / w) * ui_w;
                                 let uy = ui_h - (py as f32 / h) * ui_h;
                                 let mr = gpu.worldmap_rect;
-                                if ux >= mr.left && ux <= mr.right && uy >= mr.bottom && uy <= mr.top {
+                                let sw_left = mr.right - 200.0;
+                                let sw_bottom = mr.top - 36.0;
+                                let sw_right = mr.right - 12.0;
+                                let sw_top = mr.top - 10.0;
+                                if ux >= sw_left && ux <= sw_right && uy >= sw_bottom && uy <= sw_top {
+                                    let next_map = if gpu.worldmap_map == "Kalimdor" {
+                                        "Azeroth"
+                                    } else {
+                                        "Kalimdor"
+                                    };
+                                    gpu.rebuild_world_map(&self.casc, self.font.as_ref(), Some(next_map));
+                                    if let Some(a) = gpu.audio.as_ref() {
+                                        a.play_button_click(&self.casc);
+                                    }
+                                } else if ux >= mr.left && ux <= mr.right && uy >= mr.bottom && uy <= mr.top {
                                     let u = ((ux - mr.left) / mr.width()).clamp(0.0, 1.0);
                                     let v = ((mr.top - uy) / mr.height()).clamp(0.0, 1.0);
                                     let map = gpu.worldmap_map.clone();
@@ -3762,7 +3816,7 @@ impl ApplicationHandler for ClientApp {
                                             "map" => {
                                                 gpu.show_world_map = !gpu.show_world_map;
                                                 if gpu.show_world_map {
-                                                    gpu.rebuild_world_map(&self.casc, self.font.as_ref());
+                                                    gpu.rebuild_world_map(&self.casc, self.font.as_ref(), None);
                                                 }
                                             }
                                             "bag" => gpu.show_backpack = !gpu.show_backpack,
