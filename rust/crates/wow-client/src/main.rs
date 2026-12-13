@@ -1328,6 +1328,54 @@ impl GpuState {
                     color: [1.0, 0.88, 0.35, 1.0],
                     font_size: 12.0,
                 });
+                // Classic Micro-Menu & Backpack buttons (C, P, N, L, M, B) on the right side of MainMenuBar
+                for (mi, (m_id, m_icon, m_key, m_open)) in [
+                    ("char", "Interface\\Icons\\INV_Helmet_03", "C", self.show_character_frame),
+                    ("spells", "Interface\\Icons\\INV_Misc_Book_09", "P", self.show_spellbook),
+                    ("talents", "Interface\\Icons\\Ability_Marksmanship", "N", self.show_talents),
+                    ("quests", "Interface\\Icons\\INV_Misc_Note_01", "L", self.show_quest_log),
+                    ("map", "Interface\\Icons\\INV_Misc_Map_01", "M", self.show_world_map),
+                    ("bag", "Interface\\Icons\\INV_Misc_Bag_08", "B", self.show_backpack),
+                ]
+                .into_iter()
+                .enumerate()
+                {
+                    let ml = bar_left + 576.0 + (mi as f32) * 40.0;
+                    let m_rect = Rect {
+                        left: ml,
+                        bottom: 4.0,
+                        right: ml + 34.0,
+                        top: 38.0,
+                    };
+                    let btn_id = format!("micro:{m_id}");
+                    lay.buttons.push(ButtonHitbox {
+                        frame_name: btn_id.clone(),
+                        rect: m_rect,
+                    });
+                    lay.quads.push(DrawQuad {
+                        frame_name: btn_id,
+                        rect: m_rect,
+                        texture_path: Some(m_icon.into()),
+                        tex_coords: TexCoords::full(),
+                        color: if m_open {
+                            [1.0, 0.90, 0.45, 1.0]
+                        } else {
+                            [0.85, 0.85, 0.85, 1.0]
+                        },
+                    });
+                    lay.texts.push(DrawText {
+                        frame_name: format!("MicroKey{mi}"),
+                        rect: Rect {
+                            left: ml + 20.0,
+                            bottom: 22.0,
+                            right: ml + 34.0,
+                            top: 37.0,
+                        },
+                        text: m_key.into(),
+                        color: [1.0, 0.92, 0.55, 1.0],
+                        font_size: 10.0,
+                    });
+                }
                 // Authentic MainMenuBar action slots 1..6 with real Blizzard spell, mount & hearthstone icons
                 let mount_icon = if self.selected_race.is_horde() {
                     "Interface\\Icons\\Ability_Mount_BlackDireWolf"
@@ -2977,6 +3025,32 @@ impl ApplicationHandler for ClientApp {
                                         gpu.minimap_zoom_yards =
                                             (gpu.minimap_zoom_yards + 50.0).clamp(120.0, 420.0);
                                         gpu.update_minimap(&self.casc);
+                                        if let Some(a) = gpu.audio.as_ref() {
+                                            a.play_button_click(&self.casc);
+                                        }
+                                        handled_hud = true;
+                                    } else if let Some(m_id) = lower.strip_prefix("micro:") {
+                                        match m_id {
+                                            "char" => gpu.show_character_frame = !gpu.show_character_frame,
+                                            "spells" => gpu.show_spellbook = !gpu.show_spellbook,
+                                            "talents" => gpu.show_talents = !gpu.show_talents,
+                                            "quests" => gpu.show_quest_log = !gpu.show_quest_log,
+                                            "map" => {
+                                                gpu.show_world_map = !gpu.show_world_map;
+                                                if gpu.show_world_map {
+                                                    gpu.rebuild_world_map(&self.casc);
+                                                }
+                                            }
+                                            "bag" => gpu.show_backpack = !gpu.show_backpack,
+                                            _ => {}
+                                        }
+                                        gpu.rebuild_ui(
+                                            &self.casc,
+                                            &self.ui_env,
+                                            self.frame_env.as_ref(),
+                                            &self.strings,
+                                            self.font.as_ref(),
+                                        );
                                         if let Some(a) = gpu.audio.as_ref() {
                                             a.play_button_click(&self.casc);
                                         }
