@@ -828,7 +828,7 @@ impl GpuState {
                         frame_name: "SpellBookBg".into(),
                         rect: Rect {
                             left: sx,
-                            bottom: sy - 280.0,
+                            bottom: sy - 384.0,
                             right: sx + 300.0,
                             top: sy,
                         },
@@ -850,6 +850,7 @@ impl GpuState {
                     });
                     let hs_dmg = 22 + (p_lvl as i32 - 1) * 6 + p_atk_bonus;
                     let fb_dmg = 32 + (p_lvl as i32 - 1) * 6 + p_spl_bonus;
+                    let fr_dmg = 28 + (p_lvl as i32 - 1) * 5 + p_spl_bonus;
                     let ae_dmg = 18 + (p_lvl as i32 - 1) * 4;
                     let hl_heal = 45 + (p_lvl as i32 - 1) * 12 + p_spl_bonus;
                     for (bi, (icon_p, title, sub, slot_num)) in [
@@ -857,6 +858,8 @@ impl GpuState {
                         ("Interface\\Icons\\Spell_Fire_FireBolt02", "Fireball (2)", format!("{fb_dmg} dmg - 15 Mana (35 yd)"), 2),
                         ("Interface\\Icons\\Spell_Nature_WispSplode", "Arcane Explosion (3)", format!("{ae_dmg} AoE - 25 Mana (14 yd)"), 3),
                         ("Interface\\Icons\\Spell_Holy_HolyBolt", "Holy Light (5)", format!("+{hl_heal} HP - 20 Mana"), 5),
+                        ("Interface\\Icons\\Spell_Frost_FrostBolt02", "Frostbolt (8)", format!("{fr_dmg} dmg - 12 Mana (35 yd)"), 8),
+                        ("Interface\\Icons\\Ability_Warrior_BattleShout", "Battle Shout (9)", "+5 AP for 2m - 10 Mana".into(), 9),
                     ]
                     .into_iter()
                     .enumerate()
@@ -3660,7 +3663,7 @@ impl ApplicationHandler for ClientApp {
                                                 }
                                             }
                                             "/keys" | "/controls" => {
-                                                gpu.push_chat("Move: WASD, Space, Shift, X sit, R auto-run | Combat: 1-3, 5 heal, 7 potion, Tab", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Move: WASD, Space, Shift, X sit, R auto-run | Combat: 1-3, 5 heal, 7 potion, 8 frost, 9 shout, Tab", [0.75, 0.88, 1.0, 1.0]);
                                                 gpu.push_chat("Panels: C stats, P spells, N talents, L quests, B bag, M map, V nameplates", [0.75, 0.88, 1.0, 1.0]);
                                                 gpu.push_chat("Other: 4/H mount, 6 hearth, Ctrl+R FPS, Ctrl+M/S audio, Alt+Z hide UI", [0.75, 0.88, 1.0, 1.0]);
                                             }
