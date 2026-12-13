@@ -739,6 +739,33 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_32:
                 d, c = gen_32(row["name"])
                 cands.append((row, b, d, c))
+        if 66 <= sz <= 76:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            fw70 = match_70_fwd(ins)
+            if fw70 is not None:
+                d, c = gen_70_fwd(row["name"], *fw70)
+                cands.append((row, b, d, c))
+        if 44 <= sz <= 52:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            cb49 = match_49_cb(ins)
+            if cb49 is not None:
+                d, c = gen_49_cb(row["name"], *cb49)
+                cands.append((row, b, d, c))
+        if sz == 32:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_32B:
+                d, c = gen_32b(row["name"])
+                cands.append((row, b, d, c))
+        if 38 <= sz <= 48:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            cb44 = match_44_cb(ins)
+            if cb44 is not None:
+                d, c = gen_44_cb(row["name"], *cb44)
+                cands.append((row, b, d, c))
         if 24 <= sz <= 28:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -872,7 +899,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_22.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_23.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -883,7 +910,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_22.cpp"
+            row["unit"] = "src/game/sweep_templates_23.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -892,7 +919,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_22.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_23.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -1038,6 +1065,83 @@ SIG_33 = [
 def gen_33(name: str) -> tuple[str, str]:
     d = f"extern u64 g33_{name}; extern void f33_{name}();"
     c = f"u64 {name}() {{ if (!g33_{name}) {{ f33_{name}(); }} return g33_{name}; }}"
+    return d, c
+
+
+def match_70_fwd(ins_list: list) -> tuple[str, str, str, str] | None:
+    if len(ins_list) != 12 or ins_list[-1].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[0] != "sub rsp, 0x58" or n[2:6] != [
+        "lea rax, [rip]", "mov qword ptr [rsp + 0x40], rax",
+        "lea rax, [rip]", "mov qword ptr [rsp + 0x38], rax",
+    ] or n[9:] != ["call T", "add rsp, 0x58", "ret"]:
+        return None
+    m4 = re.fullmatch(r"mov dword ptr \[rsp \+ 0x48\], (0x[0-9a-f]+|\d+)", n[1])
+    m3 = re.fullmatch(r"mov dword ptr \[rsp \+ 0x30\], (0x[0-9a-f]+|\d+)", n[6])
+    m2 = re.fullmatch(r"mov dword ptr \[rsp \+ 0x28\], (0x[0-9a-f]+|\d+)", n[7])
+    m1 = re.fullmatch(r"mov dword ptr \[rsp \+ 0x20\], (0x[0-9a-f]+|\d+)", n[8])
+    if not (m1 and m2 and m3 and m4):
+        return None
+    return m1.group(1), m2.group(1), m3.group(1), m4.group(1)
+
+
+def gen_70_fwd(name: str, k1: str, k2: str, k3: str, k4: str) -> tuple[str, str]:
+    d = (
+        f"extern void fa70_{name}(); extern void fb70_{name}(); "
+        f"extern void c70_{name}(u64, u64, u64, u64, u32, u32, u32, void*, void*, u32);"
+    )
+    c = (
+        f"void {name}(u64 a1, u64 a2, u64 a3, u64 a4) {{ "
+        f"c70_{name}(a1, a2, a3, a4, {k1}, {k2}, {k3}, (void*)&fb70_{name}, (void*)&fa70_{name}, {k4}); }}"
+    )
+    return d, c
+
+
+def match_49_cb(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 13:
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:2] != ["push rbx", "sub rsp, 0x20"] or n[3:7] != [
+        "test rbx, rbx", "je T", "lea rcx, [rsp + 0x30]", "call T",
+    ] or n[7] != "mov rdx, rax" or n[9:] != ["call rbx", "add rsp, 0x20", "pop rbx", "ret"]:
+        return None
+    m1 = re.fullmatch(r"mov rbx, qword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[2])
+    m2 = re.fullmatch(r"movabs rcx, (0x[0-9a-f]+|\d+)", n[8])
+    return (m1.group(1), m2.group(1)) if (m1 and m2) else None
+
+
+def gen_49_cb(name: str, off: str, h: str) -> tuple[str, str]:
+    d = f"using F49_{name} = void(*)(u64, void*); extern void* fa49_{name}(void*);"
+    c = f"void {name}(u8* p) {{ auto f = *reinterpret_cast<F49_{name}*>(p + {off}); if (f) {{ u64 out; f({h}ULL, fa49_{name}(&out)); }} }}"
+    return d, c
+
+
+SIG_32B = ["sub rsp, 0x28", "lea rcx, [rip]", "call T", "lea rcx, [rip]", "add rsp, 0x28", "jmp T"]
+
+
+def gen_32b(name: str) -> tuple[str, str]:
+    d = f"extern u8 go32_{name}, gd32_{name}; extern void fc32_{name}(void*); extern i32 fa32_{name}(void*);"
+    c = f"i32 {name}() {{ fc32_{name}(&go32_{name}); return fa32_{name}(&gd32_{name}); }}"
+    return d, c
+
+
+def match_44_cb(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 10:
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:2] != ["sub rsp, 0x28", "call T"] or n[3:6] != [
+        "test r8, r8", "je T", "lea rdx, [rsp + 0x30]",
+    ] or n[7:] != ["call r8", "add rsp, 0x28", "ret"]:
+        return None
+    m1 = re.fullmatch(r"mov r8, qword ptr \[rax \+ (0x[0-9a-f]+|\d+)\]", n[2])
+    m2 = re.fullmatch(r"movabs rcx, (0x[0-9a-f]+|\d+)", n[6])
+    return (m1.group(1), m2.group(1)) if (m1 and m2) else None
+
+
+def gen_44_cb(name: str, off: str, h: str) -> tuple[str, str]:
+    d = f"using F44_{name} = void(*)(u64, void*); extern u8* fg44_{name}();"
+    c = f"void {name}() {{ auto f = *reinterpret_cast<F44_{name}*>(fg44_{name}() + {off}); if (f) {{ u64 out; f({h}ULL, &out); }} }}"
     return d, c
 
 
