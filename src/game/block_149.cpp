@@ -58,4 +58,8 @@ extern u8 vt_sub_14255FA80; extern void A_sub_14255FA80(void*); u8* sub_14255FA8
 
 extern u8 g_sub_142548F10; extern void A_sub_142548F10(void*); extern void B_sub_142548F10(void*, void*, i32, u32); void sub_142548F10(u8* p) { void** b = *reinterpret_cast<void***>(p); void** end = b + *reinterpret_cast<u64*>(p + 8) * 2; for (; b != end; b += 2) { if (*b) A_sub_142548F10(*b); } if (*reinterpret_cast<long long*>(p + 0x10) >= 0) { B_sub_142548F10(*reinterpret_cast<void**>(p), &g_sub_142548F10, -6, 0); *reinterpret_cast<u64*>(p) = 0; } }
 
+extern void A_sub_142547380(u8*); extern void T_sub_142547380(u8*, u32); void sub_142547380(u8* p) { u8* b = *reinterpret_cast<u8**>(p + 0x10); if (b) { A_sub_142547380(b); T_sub_142547380(b, 0x590); } }
+
+u8* sub_14255DD40(u8* p) { return *reinterpret_cast<u8**>(p + 0x18) + 0x10; }
+
 } // namespace wow
