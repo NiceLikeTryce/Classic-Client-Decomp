@@ -251,6 +251,7 @@ pub struct CombatHit {
     pub world_pos: Vec3,
     pub amount: i32,
     pub is_spell: bool,
+    pub is_crit: bool,
     pub xp_gained: u32,
     pub coins_gained: u32,
     pub leveled_up_to: Option<u8>,
@@ -263,6 +264,7 @@ struct SpellProjectile {
     dmg: i32,
     speed: f32,
     is_arcane: bool,
+    is_crit: bool,
     ttl: f32,
 }
 
@@ -2267,6 +2269,7 @@ pub struct StepEvents {
     pub player_damage_taken: Option<(Vec3, i32)>,
     pub spell_hits: Vec<CombatHit>,
     pub hud_dirty: bool,
+    pub player_died: bool,
 }
 
 #[derive(Clone, Copy)]
@@ -2579,8 +2582,15 @@ impl WorldRenderer {
         Some((ux, uy))
     }
 
+    fn roll_crit_at(elapsed_sec: f32, seed: usize) -> bool {
+        let ticks = (elapsed_sec * 1000.0) as usize;
+        (ticks.wrapping_add(seed * 37) % 100) < 15
+    }
+
     pub fn perform_action(&mut self, slot: u8) -> Vec<CombatHit> {
         let mut hits = Vec::new();
+        let melee_crit = Self::roll_crit_at(self.elapsed_sec, self.selected_target.unwrap_or(0));
+        let spell_crit = Self::roll_crit_at(self.elapsed_sec, slot as usize + 13);
         let Some(p) = self.player.as_mut() else {
             return hits;
         };
@@ -2613,7 +2623,8 @@ impl WorldRenderer {
                         let delta = c.pos - p_pos;
                         if c.alive && !c.is_friendly && delta.length() <= 8.0 {
                             p.yaw = delta.y.atan2(delta.x);
-                            let dmg = 22 + (p_lvl - 1) * 6 + melee_bonus;
+                            let base_dmg = 22 + (p_lvl - 1) * 6 + melee_bonus;
+                            let dmg = if melee_crit { base_dmg * 3 / 2 } else { base_dmg };
                             c.take_damage(dmg);
                             let (xp, coins) = if !c.alive {
                                 killed_names.push(c.name.clone());
@@ -2627,6 +2638,7 @@ impl WorldRenderer {
                                 world_pos: c.pos + Vec3::new(0.0, 0.0, 2.0 * c.scale),
                                 amount: dmg,
                                 is_spell: false,
+                                is_crit: melee_crit,
                                 xp_gained: xp,
                                 coins_gained: coins,
                                 leveled_up_to: None,
@@ -2642,13 +2654,15 @@ impl WorldRenderer {
                         let delta = c.pos - p_pos;
                         if c.alive && !c.is_friendly && delta.length() <= 35.0 {
                             p.yaw = delta.y.atan2(delta.x);
-                            let dmg = 32 + (p_lvl - 1) * 6 + spell_bonus;
+                            let base_dmg = 32 + (p_lvl - 1) * 6 + spell_bonus;
+                            let dmg = if spell_crit { base_dmg * 3 / 2 } else { base_dmg };
                             self.projectiles.push(SpellProjectile {
                                 pos: p_pos + Vec3::new(0.0, 0.0, 1.3),
                                 target_idx: ti,
                                 dmg,
                                 speed: 28.0,
                                 is_arcane: false,
+                                is_crit: spell_crit,
                                 ttl: 3.0,
                             });
                         }
@@ -2656,12 +2670,14 @@ impl WorldRenderer {
                 }
             }
             5 => {
-                let heal = 45 + (p_lvl - 1) * 12 + spell_bonus;
+                let base_heal = 45 + (p_lvl - 1) * 12 + spell_bonus;
+                let heal = if spell_crit { base_heal * 3 / 2 } else { base_heal };
                 p.hp = (p.hp + heal).min(p.max_hp);
                 hits.push(CombatHit {
                     world_pos: p_pos + Vec3::new(0.0, 0.0, 2.1),
                     amount: -heal,
                     is_spell: true,
+                    is_crit: spell_crit,
                     xp_gained: 0,
                     coins_gained: 0,
                     leveled_up_to: None,
@@ -2687,12 +2703,14 @@ impl WorldRenderer {
                             dmg: 0,
                             speed: 0.0,
                             is_arcane: true,
+                            is_crit: false,
                             ttl: 0.35,
                         });
                         hits.push(CombatHit {
                             world_pos: c.pos + Vec3::new(0.0, 0.0, 2.0 * c.scale),
                             amount: dmg,
                             is_spell: true,
+                            is_crit: false,
                             xp_gained: xp,
                             coins_gained: coins,
                             leveled_up_to: None,
@@ -2961,6 +2979,7 @@ impl WorldRenderer {
                         world_pos: c.pos + Vec3::new(0.0, 0.0, 2.0 * c.scale),
                         amount: dmg,
                         is_spell: true,
+                        is_crit: self.projectiles[i].is_crit,
                         xp_gained: xp,
                         coins_gained: coins,
                         leveled_up_to: None,
@@ -3025,6 +3044,7 @@ impl WorldRenderer {
                     for c in &mut self.creatures {
                         c.aggro = false;
                     }
+                    events.player_died = true;
                 }
             } else if !any_aggro {
                 let in_goldshire = self.map_name == "Azeroth"

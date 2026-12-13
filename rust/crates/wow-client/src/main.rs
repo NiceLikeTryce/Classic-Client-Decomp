@@ -1581,6 +1581,7 @@ impl GpuState {
             let mut changed_area: Option<u32> = None;
             let mut hud_dirty = false;
             let mut hurt_ev: Option<(glam::Vec3, i32)> = None;
+            let mut died_ev = false;
             let mut pending_spell_hits = Vec::new();
             if let Some(world) = self.world.as_mut() {
                 let sprint = self.keys_down.contains(&KeyCode::ShiftLeft);
@@ -1631,6 +1632,7 @@ impl GpuState {
                     hud_dirty = true;
                 }
                 hurt_ev = step_ev.player_damage_taken;
+                died_ev = step_ev.player_died;
                 world.stream_tiles_if_needed(&self.device, &self.queue, casc);
                 if let Some(aid) = world.current_area_id() {
                     if self.last_area_id != Some(aid) {
@@ -1646,6 +1648,7 @@ impl GpuState {
                         world_pos: wpos,
                         amount: dmg,
                         is_spell: false,
+                        is_crit: false,
                         xp_gained: 0,
                         coins_gained: 0,
                         leveled_up_to: None,
@@ -1654,6 +1657,13 @@ impl GpuState {
                     spawned: now,
                     is_player_hurt: true,
                 });
+            }
+            if died_ev {
+                self.push_chat(
+                    "The Spirit Healer revives you with full health and mana.",
+                    [0.75, 0.90, 1.0, 1.0],
+                );
+                self.show_banner("Spirit Healer", font);
             }
             if !pending_spell_hits.is_empty() {
                 self.handle_combat_hits(pending_spell_hits, casc, font);
@@ -1828,7 +1838,7 @@ impl GpuState {
                             },
                             text: amt_text,
                             color: col,
-                            font_size: 20.0,
+                            font_size: if fh.hit.is_crit { 28.0 } else { 20.0 },
                         };
                             if let Some(gq) =
                                 self.build_text_quad(&dt_label, ui_w, ui_h, px_scale, f)
@@ -1987,21 +1997,22 @@ impl GpuState {
             if let Some(qc) = h.quest_completed {
                 quest_done = Some(qc);
             }
+            let crit_tag = if h.is_crit { " (Critical!)" } else { "" };
             if h.amount < 0 {
                 self.push_chat(
-                    format!("Holy Light heals you for {}.", -h.amount),
+                    format!("Holy Light heals you for {}{crit_tag}.", -h.amount),
                     [0.35, 1.0, 0.45, 1.0],
                 );
             } else {
                 let kind = if h.is_spell { "Spell" } else { "Swing" };
                 if h.xp_gained > 0 {
                     self.push_chat(
-                        format!("{kind} hits for {} (+{} XP, +{}c)", h.amount, h.xp_gained, h.coins_gained),
+                        format!("{kind} hits for {}{crit_tag} (+{} XP, +{}c)", h.amount, h.xp_gained, h.coins_gained),
                         [1.0, 0.85, 0.25, 1.0],
                     );
                 } else {
                     self.push_chat(
-                        format!("{kind} hits target for {}.", h.amount),
+                        format!("{kind} hits target for {}{crit_tag}.", h.amount),
                         [1.0, 0.95, 0.70, 1.0],
                     );
                 }
