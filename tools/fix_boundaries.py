@@ -19,7 +19,13 @@ PROLOGUES = (
     b"\x40\x57\x48", b"\x4c\x8b\xdc", b"\x48\x89\x4c", b"\x48\x89\x54",
     b"\x40\x56\x48",
 )
-STARTS_2 = (b"\x48\x8b", b"\x48\x8d", b"\x33\xc0", b"\xb0\x01", b"\x4c\x89")
+STARTS_2 = (
+    b"\x48\x8b", b"\x48\x8d", b"\x33\xc0", b"\xb0\x01", b"\x4c\x89",
+    b"\x48\x85", b"\x48\x39", b"\x45\x33", b"\x33\xd2", b"\xf3\x0f",
+    b"\xf2\x0f", b"\x85\xc9", b"\x83\x79", b"\x80\x79", b"\xf6\x41",
+    b"\x89\x41", b"\x8b\x41", b"\x32\xc0",
+)
+STARTS_1 = (b"\x53", b"\x55", b"\x56", b"\x57", b"\xb8", b"\xe9")
 
 
 def main() -> int:
@@ -47,7 +53,7 @@ def main() -> int:
         if rva % 16 != 0 and prev != b"\xcc":
             continue
         head = pe.get_data(rva, 4)
-        if len(head) < 3 or (head[:3] not in PROLOGUES and head[:2] not in STARTS_2):
+        if len(head) < 3 or (head[:3] not in PROLOGUES and head[:2] not in STARTS_2 and head[:1] not in STARTS_1):
             continue
         buf = pe.get_data(rva, 512)
         if not buf:
@@ -69,7 +75,7 @@ def main() -> int:
             end_cur = ins.address + ins.size
             if end_cur > max_jmp and ins.mnemonic in ("ret", "jmp"):
                 nxt_b = pe.get_data(rva + (end_cur - va), 1)
-                if nxt_b == b"\xcc" or (rva + (end_cur - va)) % 16 == 0:
+                if nxt_b in (b"\xcc", b"\x90", b"\x66") or (rva + (end_cur - va)) % 16 == 0:
                     true_sz = end_cur - va
                     break
 
