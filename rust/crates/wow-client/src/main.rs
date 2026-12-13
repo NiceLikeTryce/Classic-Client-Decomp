@@ -641,6 +641,7 @@ impl GpuState {
                     p_mounted,
                     p_bless_sec,
                     p_cd,
+                    p_in_combat,
                 ) = self
                     .world
                     .as_ref()
@@ -662,9 +663,10 @@ impl GpuState {
                             p.mounted,
                             p.blessing_sec,
                             p.cooldown_sec,
+                            p.in_combat,
                         )
                     })
-                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0, 0.0));
+                    .unwrap_or((1, 0, 400, 100, 100, 100, 100, 0, 0, 0, 0, false, 0.0, 0.0, false));
                 if self.show_character_frame {
                     let cx = 24.0;
                     let cy = 626.0;
@@ -1259,9 +1261,27 @@ impl GpuState {
                         top: 742.0,
                     },
                     text: format!("{} (Lv.{})", self.selected_race.display_name(), p_lvl),
-                    color: [1.0, 0.85, 0.1, 1.0],
+                    color: if p_in_combat {
+                        [1.0, 0.25, 0.25, 1.0]
+                    } else {
+                        [1.0, 0.85, 0.1, 1.0]
+                    },
                     font_size: 12.0,
                 });
+                if p_in_combat {
+                    lay.quads.push(DrawQuad {
+                        frame_name: "PlayerCombatIcon".into(),
+                        rect: Rect {
+                            left: 20.0,
+                            bottom: 688.0,
+                            right: 40.0,
+                            top: 708.0,
+                        },
+                        texture_path: Some("Interface\\Icons\\INV_Sword_04".into()),
+                        tex_coords: TexCoords::full(),
+                        color: [1.0, 0.45, 0.45, 1.0],
+                    });
+                }
                 lay.texts.push(DrawText {
                     frame_name: "PlayerHpText".into(),
                     rect: Rect {

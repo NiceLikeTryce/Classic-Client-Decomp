@@ -313,6 +313,7 @@ pub struct PlayerCharacter {
     pub weapon_bonus: i32,
     pub rested_xp: u32,
     pub blessing_sec: f32,
+    pub in_combat: bool,
     pub cooldown_sec: f32,
     pub regen_accum: f32,
     pub stand_seq: usize,
@@ -503,6 +504,7 @@ impl PlayerCharacter {
             weapon_bonus: 0,
             rested_xp: 0,
             blessing_sec: 0.0,
+            in_combat: false,
             cooldown_sec: 0.0,
             regen_accum: 0.0,
             stand_seq,
@@ -2424,6 +2426,16 @@ impl WorldRenderer {
                 p.rested_xp
             ));
         }
+        if !c_name.contains("Innkeeper") && self.quests.iter().all(|q| q.completed) {
+            for q in &mut self.quests {
+                q.progress = 0;
+                q.completed = false;
+            }
+            p.gold_copper += 50;
+            return Some(format!(
+                "{c_name} rewards your service (+50c) and posts fresh Elwynn bounties!"
+            ));
+        }
         p.blessing_sec = 180.0;
         Some(format!(
             "{c_name} grants Defender's Blessing (+5 Attack Power, 3 min)!"
@@ -3034,6 +3046,11 @@ impl WorldRenderer {
         }
 
         if let Some(p) = self.player.as_mut() {
+            let now_combat = any_aggro && p.hp > 0;
+            if p.in_combat != now_combat {
+                p.in_combat = now_combat;
+                events.hud_dirty = true;
+            }
             if p.cooldown_sec > 0.0 {
                 p.cooldown_sec = (p.cooldown_sec - dt).max(0.0);
                 if p.cooldown_sec == 0.0 {
@@ -3052,6 +3069,7 @@ impl WorldRenderer {
                     // Spirit Healer / Goldshire respawn with full health & mana
                     p.hp = p.max_hp;
                     p.mana = p.max_mana;
+                    p.in_combat = false;
                     for c in &mut self.creatures {
                         c.aggro = false;
                     }
