@@ -139,6 +139,9 @@ mod tests {
             "Character\\Dwarf\\Male\\DwarfMale.m2",
             "Character\\NightElf\\Male\\NightElfMale.m2",
             "Character\\Scourge\\Male\\ScourgeMale.m2",
+            "Character\\Tauren\\Male\\TaurenMale.m2",
+            "Character\\Gnome\\Male\\GnomeMale.m2",
+            "Character\\Troll\\Male\\TrollMale.m2",
         ] {
             assert!(casc.has_path(p), "expected real classic asset {p}");
         }

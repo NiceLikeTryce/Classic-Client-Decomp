@@ -95,19 +95,25 @@ struct CameraUniform {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PlayableRace {
     Human,
-    Orc,
     Dwarf,
     NightElf,
+    Gnome,
+    Orc,
     Scourge,
+    Tauren,
+    Troll,
 }
 
 impl PlayableRace {
-    pub const ALL: [Self; 5] = [
+    pub const ALL: [Self; 8] = [
         Self::Human,
-        Self::Orc,
         Self::Dwarf,
         Self::NightElf,
+        Self::Gnome,
+        Self::Orc,
         Self::Scourge,
+        Self::Tauren,
+        Self::Troll,
     ];
 
     pub fn next(self) -> Self {
@@ -123,10 +129,13 @@ impl PlayableRace {
     pub fn display_name(self) -> &'static str {
         match self {
             Self::Human => "Human",
-            Self::Orc => "Orc",
             Self::Dwarf => "Dwarf",
             Self::NightElf => "Night Elf",
+            Self::Gnome => "Gnome",
+            Self::Orc => "Orc",
             Self::Scourge => "Undead",
+            Self::Tauren => "Tauren",
+            Self::Troll => "Troll",
         }
     }
 
@@ -136,11 +145,6 @@ impl PlayableRace {
                 "Character\\Human\\Male\\HumanMale.m2",
                 "Character\\Human\\Male\\HumanMale00.skin",
                 "Character\\Human\\Male\\HumanMaleSkin00_00.blp",
-            ),
-            Self::Orc => (
-                "Character\\Orc\\Male\\OrcMale.m2",
-                "Character\\Orc\\Male\\OrcMale00.skin",
-                "Character\\Orc\\Male\\OrcMaleSkin00_00.blp",
             ),
             Self::Dwarf => (
                 "Character\\Dwarf\\Male\\DwarfMale.m2",
@@ -152,10 +156,30 @@ impl PlayableRace {
                 "Character\\NightElf\\Male\\NightElfMale00.skin",
                 "Character\\NightElf\\Male\\NightElfMaleSkin00_00.blp",
             ),
+            Self::Gnome => (
+                "Character\\Gnome\\Male\\GnomeMale.m2",
+                "Character\\Gnome\\Male\\GnomeMale00.skin",
+                "Character\\Gnome\\Male\\GnomeMaleSkin00_00.blp",
+            ),
+            Self::Orc => (
+                "Character\\Orc\\Male\\OrcMale.m2",
+                "Character\\Orc\\Male\\OrcMale00.skin",
+                "Character\\Orc\\Male\\OrcMaleSkin00_00.blp",
+            ),
             Self::Scourge => (
                 "Character\\Scourge\\Male\\ScourgeMale.m2",
                 "Character\\Scourge\\Male\\ScourgeMale00.skin",
                 "Character\\Scourge\\Male\\ScourgeMaleSkin00_00.blp",
+            ),
+            Self::Tauren => (
+                "Character\\Tauren\\Male\\TaurenMale.m2",
+                "Character\\Tauren\\Male\\TaurenMale00.skin",
+                "Character\\Tauren\\Male\\TaurenMaleSkin00_00.blp",
+            ),
+            Self::Troll => (
+                "Character\\Troll\\Male\\TrollMale.m2",
+                "Character\\Troll\\Male\\TrollMale00.skin",
+                "Character\\Troll\\Male\\TrollMaleSkin00_00.blp",
             ),
         }
     }
@@ -166,10 +190,6 @@ impl PlayableRace {
                 "Interface\\GLUES\\MODELS\\UI_Human\\UI_Human.m2",
                 "Interface\\GLUES\\MODELS\\UI_Human\\UI_Human00.skin",
             ),
-            Self::Orc => (
-                "Interface\\GLUES\\MODELS\\UI_Orc\\UI_Orc.m2",
-                "Interface\\GLUES\\MODELS\\UI_Orc\\UI_Orc00.skin",
-            ),
             Self::Dwarf => (
                 "Interface\\GLUES\\MODELS\\UI_Dwarf\\UI_Dwarf.m2",
                 "Interface\\GLUES\\MODELS\\UI_Dwarf\\UI_Dwarf00.skin",
@@ -178,12 +198,35 @@ impl PlayableRace {
                 "Interface\\GLUES\\MODELS\\UI_NightElf\\UI_NightElf.m2",
                 "Interface\\GLUES\\MODELS\\UI_NightElf\\UI_NightElf00.skin",
             ),
+            Self::Gnome => (
+                "Interface\\GLUES\\MODELS\\UI_Gnome\\UI_Gnome.m2",
+                "Interface\\GLUES\\MODELS\\UI_Gnome\\UI_Gnome00.skin",
+            ),
+            Self::Orc => (
+                "Interface\\GLUES\\MODELS\\UI_Orc\\UI_Orc.m2",
+                "Interface\\GLUES\\MODELS\\UI_Orc\\UI_Orc00.skin",
+            ),
             Self::Scourge => (
                 "Interface\\GLUES\\MODELS\\UI_Scourge\\UI_Scourge.m2",
                 "Interface\\GLUES\\MODELS\\UI_Scourge\\UI_Scourge00.skin",
             ),
+            Self::Tauren => (
+                "Interface\\GLUES\\MODELS\\UI_Tauren\\UI_Tauren.m2",
+                "Interface\\GLUES\\MODELS\\UI_Tauren\\UI_Tauren00.skin",
+            ),
+            Self::Troll => (
+                "Interface\\GLUES\\MODELS\\UI_Troll\\UI_Troll.m2",
+                "Interface\\GLUES\\MODELS\\UI_Troll\\UI_Troll00.skin",
+            ),
         }
     }
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct CombatHit {
+    pub world_pos: Vec3,
+    pub amount: i32,
+    pub is_spell: bool,
 }
 
 struct DrawMesh {
@@ -1765,13 +1808,30 @@ impl WorldRenderer {
         }
     }
 
-    pub fn perform_action(&mut self, slot: u8) -> bool {
+    pub fn project_to_ui(&self, world_pos: Vec3, screen_w: f32, screen_h: f32) -> Option<(f32, f32)> {
+        let clip = self.last_view_proj * world_pos.extend(1.0);
+        if clip.w <= 0.1 {
+            return None;
+        }
+        let ndc_x = clip.x / clip.w;
+        let ndc_y = clip.y / clip.w;
+        if !(-1.1..=1.1).contains(&ndc_x) || !(-1.1..=1.1).contains(&ndc_y) {
+            return None;
+        }
+        let ui_h = 768.0f32;
+        let ui_w = ui_h * (screen_w / screen_h.max(1.0));
+        let ux = (ndc_x * 0.5 + 0.5) * ui_w;
+        let uy = (ndc_y * 0.5 + 0.5) * ui_h;
+        Some((ux, uy))
+    }
+
+    pub fn perform_action(&mut self, slot: u8) -> Vec<CombatHit> {
+        let mut hits = Vec::new();
         let Some(p) = self.player.as_mut() else {
-            return false;
+            return hits;
         };
         p.trigger_action(slot);
         let p_pos = p.pos;
-        let mut hit = false;
         match slot {
             1 | 2 => {
                 if let Some(ti) = self.selected_target {
@@ -1782,7 +1842,11 @@ impl WorldRenderer {
                             p.yaw = delta.y.atan2(delta.x);
                             let dmg = if slot == 1 { 22 } else { 32 };
                             c.take_damage(dmg);
-                            hit = true;
+                            hits.push(CombatHit {
+                                world_pos: c.pos + Vec3::new(0.0, 0.0, 2.0 * c.scale),
+                                amount: dmg,
+                                is_spell: slot == 2,
+                            });
                         }
                     }
                 }
@@ -1791,12 +1855,16 @@ impl WorldRenderer {
                 for c in &mut self.creatures {
                     if c.alive && (c.pos - p_pos).length() <= 14.0 {
                         c.take_damage(18);
-                        hit = true;
+                        hits.push(CombatHit {
+                            world_pos: c.pos + Vec3::new(0.0, 0.0, 2.0 * c.scale),
+                            amount: 18,
+                            is_spell: true,
+                        });
                     }
                 }
             }
         }
-        hit
+        hits
     }
 
     pub fn resize(&mut self, device: &wgpu::Device, width: u32, height: u32) {

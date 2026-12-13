@@ -21,7 +21,7 @@ use winit::event::{ElementState, MouseButton, WindowEvent};
 use winit::event_loop::{ActiveEventLoop, EventLoop};
 use winit::keyboard::{KeyCode, PhysicalKey};
 use winit::window::{Window, WindowId};
-use world_renderer::{PlayableRace, WorldRenderer};
+use world_renderer::{CombatHit, PlayableRace, WorldRenderer};
 use wow_casc::CascArchive;
 use wow_formats::adt::{world_pos_to_tile, MAP_HALF, TILE_SIZE};
 use wow_formats::blp::{decode_blp2, BlpImage};
@@ -83,6 +83,11 @@ struct GpuQuad {
     bind_group: wgpu::BindGroup,
 }
 
+struct FloatingHit {
+    hit: CombatHit,
+    spawned: Instant,
+}
+
 struct GpuState {
     window: Arc<Window>,
     surface: wgpu::Surface<'static>,
@@ -102,6 +107,7 @@ struct GpuState {
     minimap_zoom_yards: f32,
     last_minimap_key: (String, i32, i32, i32),
     zone_banner: Option<(GpuQuad, Instant)>,
+    floating_hits: Vec<FloatingHit>,
     last_area_id: Option<u32>,
     m2_login: Option<M2SceneRenderer>,
     m2_charselect: Option<M2SceneRenderer>,
@@ -290,6 +296,7 @@ impl GpuState {
             minimap_zoom_yards: 240.0,
             last_minimap_key: (String::new(), i32::MIN, i32::MIN, 0),
             zone_banner: None,
+            floating_hits: Vec::new(),
             last_area_id: None,
             m2_login,
             m2_charselect: None,
@@ -897,6 +904,8 @@ impl GpuState {
                     self.zone_banner = None;
                 }
             }
+            self.floating_hits
+                .retain(|fh| now.duration_since(fh.spawned).as_secs_f32() < 1.0);
         } else {
             let elapsed_ms = self.start_time.elapsed().as_millis() as u32;
             match self.screen {
@@ -947,6 +956,43 @@ impl GpuState {
             }
         };
 
+        let mut combat_quads = Vec::new();
+        if self.screen == ClientScreen::World && self.show_hud {
+            if let (Some(world), Some(f)) = (self.world.as_ref(), font) {
+                let w = self.config.width as f32;
+                let h = self.config.height as f32;
+                let ui_h = 768.0f32;
+                let ui_w = ui_h * (w / h.max(1.0));
+                let px_scale = h / ui_h;
+                for fh in &self.floating_hits {
+                    let age = now.duration_since(fh.spawned).as_secs_f32();
+                    let world_p = fh.hit.world_pos + glam::Vec3::new(0.0, 0.0, age * 1.8);
+                    if let Some((ux, uy)) = world.project_to_ui(world_p, w, h) {
+                        let col = if fh.hit.is_spell {
+                            [1.0, 0.88, 0.15, (1.0 - age).clamp(0.0, 1.0)]
+                        } else {
+                            [1.0, 1.0, 1.0, (1.0 - age).clamp(0.0, 1.0)]
+                        };
+                        let dt_label = DrawText {
+                            frame_name: "CombatText".into(),
+                            rect: Rect {
+                                left: ux - 30.0,
+                                right: ux + 30.0,
+                                bottom: uy - 12.0,
+                                top: uy + 12.0,
+                            },
+                            text: fh.hit.amount.to_string(),
+                            color: col,
+                            font_size: 20.0,
+                        };
+                        if let Some(gq) = self.build_text_quad(&dt_label, ui_w, ui_h, px_scale, f) {
+                            combat_quads.push(gq);
+                        }
+                    }
+                }
+            }
+        }
+
         let draw_ui = self.screen != ClientScreen::World || self.show_hud;
         if draw_ui {
             let load_op = if has_bg {
@@ -995,6 +1041,11 @@ impl GpuState {
                 if let Some((zb, _)) = &self.zone_banner {
                     pass.set_bind_group(0, &zb.bind_group, &[]);
                     pass.set_vertex_buffer(0, zb.vertex_buffer.slice(..));
+                    pass.draw(0..6, 0..1);
+                }
+                for cq in &combat_quads {
+                    pass.set_bind_group(0, &cq.bind_group, &[]);
+                    pass.set_vertex_buffer(0, cq.vertex_buffer.slice(..));
                     pass.draw(0..6, 0..1);
                 }
             }
@@ -1339,7 +1390,15 @@ impl ApplicationHandler for ClientApp {
                                             _ => None,
                                         };
                                         if let (Some(s), Some(w)) = (slot, gpu.world.as_mut()) {
-                                            if w.perform_action(s) {
+                                            let hits = w.perform_action(s);
+                                            if !hits.is_empty() {
+                                                let now = Instant::now();
+                                                for h in hits {
+                                                    gpu.floating_hits.push(FloatingHit {
+                                                        hit: h,
+                                                        spawned: now,
+                                                    });
+                                                }
                                                 if let Some(a) = gpu.audio.as_ref() {
                                                     a.play_button_click(&self.casc);
                                                 }
@@ -1403,14 +1462,22 @@ impl ApplicationHandler for ClientApp {
                                         handled_hud = true;
                                     } else if let Some(slot_str) = lower.strip_prefix("actionbutton") {
                                         if let Ok(slot) = slot_str.parse::<u8>() {
-                                            let hit = gpu
+                                            let hits = gpu
                                                 .world
                                                 .as_mut()
-                                                .is_some_and(|wr| wr.perform_action(slot));
+                                                .map(|wr| wr.perform_action(slot))
+                                                .unwrap_or_default();
                                             if let Some(a) = gpu.audio.as_ref() {
                                                 a.play_button_click(&self.casc);
                                             }
-                                            if hit {
+                                            if !hits.is_empty() {
+                                                let now = Instant::now();
+                                                for h in hits {
+                                                    gpu.floating_hits.push(FloatingHit {
+                                                        hit: h,
+                                                        spawned: now,
+                                                    });
+                                                }
                                                 gpu.rebuild_ui(
                                                     &self.casc,
                                                     &self.ui_env,
