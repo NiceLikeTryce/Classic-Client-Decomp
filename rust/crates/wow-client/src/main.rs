@@ -133,6 +133,10 @@ struct GpuState {
     selected_gender: Gender,
     show_hud: bool,
     show_nameplates: bool,
+    show_fps: bool,
+    fps_accum: f32,
+    fps_frames: u32,
+    fps_value: u32,
     keys_down: HashSet<KeyCode>,
     auto_run: bool,
     lmb_down: bool,
@@ -353,6 +357,10 @@ impl GpuState {
             selected_gender,
             show_hud: true,
             show_nameplates: true,
+            show_fps: false,
+            fps_accum: 0.0,
+            fps_frames: 0,
+            fps_value: 60,
             keys_down: HashSet::new(),
             auto_run: false,
             lmb_down: false,
@@ -1330,6 +1338,20 @@ impl GpuState {
                     color: [1.0, 1.0, 1.0, 0.92],
                     font_size: 10.0,
                 });
+                if self.show_fps {
+                    lay.texts.push(DrawText {
+                        frame_name: "FramerateLabel".into(),
+                        rect: Rect {
+                            left: bar_left + 440.0,
+                            bottom: 56.0,
+                            right: bar_left + 584.0,
+                            top: 72.0,
+                        },
+                        text: format!("{} fps", self.fps_value),
+                        color: [1.0, 0.92, 0.30, 1.0],
+                        font_size: 12.0,
+                    });
+                }
                 // Authentic PlayerFrame health & mana bars using Blizzard UI-StatusBar.blp
                 let hp_frac = (p_hp as f32 / p_mhp.max(1) as f32).clamp(0.0, 1.0);
                 let mp_frac = (p_mp as f32 / p_mmp.max(1) as f32).clamp(0.0, 1.0);
@@ -1932,10 +1954,21 @@ impl GpuState {
         let now = Instant::now();
         let dt = (now - self.last_frame).as_secs_f32().min(0.1);
         self.last_frame = now;
+        self.fps_accum += dt;
+        self.fps_frames += 1;
+        let mut fps_dirty = false;
+        if self.fps_accum >= 0.5 {
+            self.fps_value = (self.fps_frames as f32 / self.fps_accum).round() as u32;
+            self.fps_accum = 0.0;
+            self.fps_frames = 0;
+            if self.show_fps {
+                fps_dirty = true;
+            }
+        }
 
         if self.screen == ClientScreen::World {
             let mut changed_area: Option<u32> = None;
-            let mut hud_dirty = false;
+            let mut hud_dirty = fps_dirty;
             let mut hurt_ev: Option<(glam::Vec3, i32)> = None;
             let mut died_ev = false;
             let mut pending_spell_hits = Vec::new();
@@ -3036,8 +3069,11 @@ impl ApplicationHandler for ClientApp {
                                                 );
                                                 return;
                                             }
+                                            "/clear" => {
+                                                gpu.chat_lines.clear();
+                                            }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /goto <place>, /yell, /dance, /cheer, /wave, /sit, /who, /played, /stuck, /camp, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /goto <place>, /yell, /dance, /cheer, /wave, /sit, /who, /played, /stuck, /camp, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if let Some(dest) = msg.strip_prefix("/goto ").map(|s| s.trim().to_ascii_lowercase()) {
@@ -3221,6 +3257,12 @@ impl ApplicationHandler for ClientApp {
                                                 hud_dirty = true;
                                             }
                                         }
+                                    } else if code == KeyCode::KeyR
+                                        && (gpu.keys_down.contains(&KeyCode::ControlLeft)
+                                            || gpu.keys_down.contains(&KeyCode::ControlRight))
+                                    {
+                                        gpu.show_fps = !gpu.show_fps;
+                                        hud_dirty = true;
                                     } else if code == KeyCode::NumLock || code == KeyCode::KeyR {
                                         gpu.auto_run = !gpu.auto_run;
                                         gpu.push_chat(
