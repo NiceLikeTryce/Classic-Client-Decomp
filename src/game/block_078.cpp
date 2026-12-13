@@ -215,9 +215,7 @@ extern void A_sub_14138D540(u8*); extern void B_sub_14138D540(u8*); extern void 
 
 extern u64 g_sub_14138D820; extern void f1_sub_14138D820(); extern void A_sub_14138D820(void*, void*); extern u8 h_sub_14138D820; extern void f2_sub_14138D820(); extern void T_sub_14138D820(void*, void*); void sub_14138D820() { g_sub_14138D820 = 0; A_sub_14138D820(reinterpret_cast<void*>(f1_sub_14138D820), &g_sub_14138D820); T_sub_14138D820(reinterpret_cast<void*>(f2_sub_14138D820), &h_sub_14138D820); }
 
-extern void T_sub_141392220(void*, u8, u64); void sub_141392220(u8* p, void* b, u8 c) { T_sub_141392220(b, c, *reinterpret_cast<u64*>(p + 0x18)); }
 
-u8* sub_1413979E0(u8* p, u64* q) { *reinterpret_cast<u64**>(p) = q; u8* r = reinterpret_cast<u8*>(q[1]) + q[0] * 40; *reinterpret_cast<u8**>(p + 8) = r; *reinterpret_cast<u8**>(p + 0x10) = r; return p; }
 
 void sub_1413B2C50(u8* p, u64 b, u32* c) { (*reinterpret_cast<void (**)(u64, u64, u32)>(p + 8))(*reinterpret_cast<u64*>(p + 0x18), b, *c); }
 
@@ -228,5 +226,9 @@ u32 sub_1413BDB60(u8* p) { u64 v = *reinterpret_cast<u64*>(p + 0x15f8) >> 58; re
 extern u32 A_sub_1413BDC00(u8*); u32 sub_1413BDC00(u8* p, u8 d) { u8* q = *reinterpret_cast<u8**>(p + 0xe818); if (!q) return 0; u32 v = *reinterpret_cast<u32*>(q + 0x20); if (v == 2) return 1; if (v != 5) return 0; if (!d && A_sub_1413BDC00(q)) return 0; return 1; }
 
 extern void A_sub_1413BE920(u8*); extern void B_sub_1413BE920(u64, u32); extern void T_sub_1413BE920(u8*); void sub_1413BE920(u8* p) { u8* q = *reinterpret_cast<u8**>(p + 0xe818); if (q) { A_sub_1413BE920(q); B_sub_1413BE920(*reinterpret_cast<u64*>(p + 8), 0); *reinterpret_cast<u64*>(p + 0xe818) = 0; } T_sub_1413BE920(p); }
+
+extern void T_sub_141392220(void*, u32, u8*); void sub_141392220(u8* p, void* q, u8 r) { T_sub_141392220(q, r, *reinterpret_cast<u8**>(p + 0x18)); }
+
+u8* sub_1413979E0(u8* p, u64* q) { *reinterpret_cast<u64**>(p) = q; u8* r = reinterpret_cast<u8*>(q[1]) + q[0] * 0x28; *reinterpret_cast<u8**>(p + 8) = r; *reinterpret_cast<u8**>(p + 0x10) = r; return p; }
 
 } // namespace wow

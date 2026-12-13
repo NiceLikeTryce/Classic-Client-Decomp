@@ -31,6 +31,6 @@ extern u8* g_sub_14117F710; extern void A_sub_14117F710(u64); extern void T_sub_
 
 extern void T_sub_141160250(u8*, u64, u32); extern void U_sub_141160250(u32, u64, u32); void sub_141160250(u8* p, u64 b) { if (p[0x10]) T_sub_141160250(p + 0x10, b, 0); else U_sub_141160250(*reinterpret_cast<u32*>(p + 0x114), b, 0); }
 
-u8 sub_14116B360(u8* p) { u32 v = *reinterpret_cast<u32*>(p + 8); if (!(v & 1)) return 0; if (v & 0x100) return 1; u8 (*const* vt)(u8*) = *reinterpret_cast<u8 (*const**)(u8*)>(p); return vt[3](p); }
+u8 sub_14116B360(u8* p) { u32 v = *reinterpret_cast<u32*>(p + 8); if (!(v & 1)) return 0; if ((v >> 8) & 1) return 1; auto vt = *reinterpret_cast<u8 (*const**)(u8*)>(p); return vt[3](p); }
 
 } // namespace wow
