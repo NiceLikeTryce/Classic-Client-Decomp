@@ -86,6 +86,7 @@ struct GpuQuad {
 struct FloatingHit {
     hit: CombatHit,
     spawned: Instant,
+    is_player_hurt: bool,
 }
 
 struct GpuState {
@@ -616,6 +617,18 @@ impl GpuState {
                     color: [1.0, 1.0, 1.0, 1.0],
                     font_size: 11.0,
                 });
+                lay.texts.push(DrawText {
+                    frame_name: "PlayerManaText".into(),
+                    rect: Rect {
+                        left: 87.0,
+                        bottom: 698.0,
+                        right: 206.0,
+                        top: 710.0,
+                    },
+                    text: format!("{p_mp}/{p_mmp}"),
+                    color: [1.0, 1.0, 1.0, 1.0],
+                    font_size: 11.0,
+                });
                 // Authentic MainMenuBar action slots 1, 2, 3 with real Blizzard spell icons
                 for (i, (icon_path, key_label)) in [
                     ("Interface\\Icons\\INV_Sword_04", "1"),
@@ -838,9 +851,13 @@ impl GpuState {
         })
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn render(
         &mut self,
         casc: &CascArchive,
+        glue_env: &UiEnvironment,
+        frame_env: Option<&UiEnvironment>,
+        strings: &StringTable,
         area_names: &HashMap<u32, String>,
         font: Option<&FontRasterizer>,
     ) {
@@ -850,6 +867,7 @@ impl GpuState {
 
         if self.screen == ClientScreen::World {
             let mut changed_area: Option<u32> = None;
+            let mut hud_dirty = false;
             if let Some(world) = self.world.as_mut() {
                 let sprint = self.keys_down.contains(&KeyCode::ShiftLeft);
                 let both_mouse = self.lmb_down && self.rmb_down;
@@ -879,7 +897,7 @@ impl GpuState {
                         world.camera.pos.z -= speed * dt;
                     }
                 }
-                world.step_player_and_camera(
+                let step_ev = world.step_player_and_camera(
                     &self.queue,
                     (self.config.width, self.config.height),
                     world_renderer::MoveInput {
@@ -891,6 +909,22 @@ impl GpuState {
                         sprint,
                     },
                 );
+                if step_ev.hud_dirty {
+                    hud_dirty = true;
+                }
+                if let Some((wpos, dmg)) = step_ev.player_damage_taken {
+                    self.floating_hits.push(FloatingHit {
+                        hit: CombatHit {
+                            world_pos: wpos,
+                            amount: dmg,
+                            is_spell: false,
+                            xp_gained: 0,
+                            leveled_up_to: None,
+                        },
+                        spawned: now,
+                        is_player_hurt: true,
+                    });
+                }
                 world.stream_tiles_if_needed(&self.device, &self.queue, casc);
                 if let Some(aid) = world.current_area_id() {
                     if self.last_area_id != Some(aid) {
@@ -898,6 +932,9 @@ impl GpuState {
                         changed_area = Some(aid);
                     }
                 }
+            }
+            if hud_dirty {
+                self.rebuild_ui(casc, glue_env, frame_env, strings, font);
             }
             self.update_minimap(casc);
             if let Some(aid) = changed_area {
@@ -1022,7 +1059,9 @@ impl GpuState {
                     let age = now.duration_since(fh.spawned).as_secs_f32();
                     let world_p = fh.hit.world_pos + glam::Vec3::new(0.0, 0.0, age * 1.8);
                     if let Some((ux, uy)) = world.project_to_ui(world_p, w, h) {
-                        let col = if fh.hit.is_spell {
+                        let col = if fh.is_player_hurt {
+                            [1.0, 0.20, 0.20, (1.0 - age).clamp(0.0, 1.0)]
+                        } else if fh.hit.is_spell {
                             [1.0, 0.88, 0.15, (1.0 - age).clamp(0.0, 1.0)]
                         } else {
                             [1.0, 1.0, 1.0, (1.0 - age).clamp(0.0, 1.0)]
@@ -1170,6 +1209,7 @@ impl GpuState {
             self.floating_hits.push(FloatingHit {
                 hit: h,
                 spawned: now,
+                is_player_hurt: false,
             });
         }
         if let Some(lvl) = dinged_level {
@@ -1730,7 +1770,14 @@ impl ApplicationHandler for ClientApp {
             }
             WindowEvent::RedrawRequested => {
                 if let Some(gpu) = self.gpu.as_mut() {
-                    gpu.render(&self.casc, &self.area_names, self.font.as_ref());
+                    gpu.render(
+                        &self.casc,
+                        &self.ui_env,
+                        self.frame_env.as_ref(),
+                        &self.strings,
+                        &self.area_names,
+                        self.font.as_ref(),
+                    );
                     gpu.window.request_redraw();
                 }
             }

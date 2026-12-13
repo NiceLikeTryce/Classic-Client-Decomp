@@ -4,7 +4,7 @@
 //! - Live bone-animated 3rd-person playable Human character (Stand / Run / Jump)
 
 use bytemuck::{Pod, Zeroable};
-use glam::{Mat4, Vec3};
+use glam::{Mat4, Vec2, Vec3};
 use std::collections::{HashMap, HashSet};
 use wgpu::util::DeviceExt;
 use wow_casc::CascArchive;
@@ -269,6 +269,8 @@ pub struct PlayerCharacter {
     pub max_hp: i32,
     pub mana: i32,
     pub max_mana: i32,
+    pub cooldown_sec: f32,
+    pub regen_accum: f32,
     pub stand_seq: usize,
     pub walk_seq: usize,
     pub run_seq: usize,
@@ -443,6 +445,8 @@ impl PlayerCharacter {
             max_hp: 100,
             mana: 100,
             max_mana: 100,
+            cooldown_sec: 0.0,
+            regen_accum: 0.0,
             stand_seq,
             walk_seq,
             run_seq,
@@ -551,6 +555,9 @@ struct WorldCreature {
     hp: i32,
     max_hp: i32,
     alive: bool,
+    aggro: bool,
+    attack_timer: f32,
+    attack_anim_timer: f32,
     respawn_timer: f32,
     wound_timer: f32,
     model: M2Model,
@@ -566,6 +573,8 @@ struct WorldCreature {
     patrol_speed: f32,
     phase: f32,
     walk_seq: usize,
+    run_seq: usize,
+    attack_seq: usize,
     wound_seq: usize,
     death_seq: usize,
     anim_time_ms: f32,
@@ -604,6 +613,16 @@ impl WorldCreature {
             .position(|s| s.id == 4)
             .or_else(|| model.sequences.iter().position(|s| s.id == 0))
             .unwrap_or(0);
+        let run_seq = model
+            .sequences
+            .iter()
+            .position(|s| s.id == 5)
+            .unwrap_or(walk_seq);
+        let attack_seq = model
+            .sequences
+            .iter()
+            .position(|s| s.id == 16 || s.id == 17)
+            .unwrap_or(walk_seq);
         let wound_seq = model
             .sequences
             .iter()
@@ -614,7 +633,7 @@ impl WorldCreature {
             .iter()
             .position(|s| s.id == 1)
             .unwrap_or(walk_seq);
-        for seq_i in [walk_seq, wound_seq, death_seq] {
+        for seq_i in [walk_seq, run_seq, attack_seq, wound_seq, death_seq] {
             if let Some(afid) = model.external_anim_fdid(seq_i) {
                 if let Ok(anim_raw) = casc.read_by_fdid(afid) {
                     model.apply_external_anim(seq_i, &anim_raw);
@@ -661,6 +680,9 @@ impl WorldCreature {
             hp: max_hp,
             max_hp,
             alive: true,
+            aggro: false,
+            attack_timer: 0.0,
+            attack_anim_timer: 0.0,
             respawn_timer: 0.0,
             wound_timer: 0.0,
             model,
@@ -676,6 +698,8 @@ impl WorldCreature {
             patrol_speed: 0.38,
             phase,
             walk_seq,
+            run_seq,
+            attack_seq,
             wound_seq,
             death_seq,
             anim_time_ms: phase * 1000.0,
@@ -690,25 +714,87 @@ impl WorldCreature {
         self.hp = (self.hp - dmg).max(0);
         if self.hp == 0 {
             self.alive = false;
+            self.aggro = false;
             self.respawn_timer = 8.0;
             self.anim_time_ms = 0.0;
         } else {
+            self.aggro = true;
             self.wound_timer = 0.45;
             self.anim_time_ms = 0.0;
         }
     }
 
-    fn update(&mut self, queue: &wgpu::Queue, dt: f32, ground_z: Option<f32>) {
+    fn next_target_xy(&self, dt: f32, player_pos: Option<Vec3>) -> (f32, f32) {
+        if self.alive && self.aggro {
+            if let Some(pp) = player_pos {
+                let delta = pp - self.pos;
+                let dist = delta.truncate().length();
+                if dist > 2.4 {
+                    let dir = delta.truncate().normalize_or(Vec2::X);
+                    let step = (6.2 * dt).min(dist - 2.4);
+                    return (self.pos.x + dir.x * step, self.pos.y + dir.y * step);
+                }
+            }
+            return (self.pos.x, self.pos.y);
+        }
+        let next_p = self.phase + self.patrol_speed * dt;
+        (
+            self.home.x + next_p.cos() * self.patrol_radius,
+            self.home.y + next_p.sin() * self.patrol_radius,
+        )
+    }
+
+    fn update(
+        &mut self,
+        queue: &wgpu::Queue,
+        dt: f32,
+        ground_z: Option<f32>,
+        player_pos: Option<Vec3>,
+    ) -> Option<i32> {
+        let mut dealt_dmg = None;
+        let mut chasing = false;
         if !self.alive {
             self.respawn_timer -= dt;
             if self.respawn_timer <= 0.0 {
                 self.alive = true;
+                self.aggro = false;
                 self.hp = self.max_hp;
                 self.wound_timer = 0.0;
                 self.anim_time_ms = 0.0;
             }
         } else if self.wound_timer > 0.0 {
             self.wound_timer = (self.wound_timer - dt).max(0.0);
+        } else if self.aggro {
+            self.attack_anim_timer = (self.attack_anim_timer - dt).max(0.0);
+            self.attack_timer = (self.attack_timer - dt).max(0.0);
+            if let Some(pp) = player_pos {
+                if (pp - self.home).truncate().length() > 34.0 {
+                    self.aggro = false;
+                } else {
+                    let delta = pp - self.pos;
+                    let dist = delta.truncate().length();
+                    if dist > 0.05 {
+                        self.yaw = delta.y.atan2(delta.x);
+                    }
+                    if dist > 2.4 {
+                        chasing = true;
+                        let dir = delta.truncate().normalize_or(Vec2::X);
+                        let step = (6.2 * dt).min(dist - 2.4);
+                        self.pos.x += dir.x * step;
+                        self.pos.y += dir.y * step;
+                        if let Some(gz) = ground_z {
+                            self.pos.z = gz;
+                        }
+                    } else if self.attack_timer <= 0.0 {
+                        self.attack_timer = 1.8;
+                        self.attack_anim_timer = 0.6;
+                        self.anim_time_ms = 0.0;
+                        dealt_dmg = Some(5 + self.level as i32 * 2);
+                    }
+                }
+            } else {
+                self.aggro = false;
+            }
         } else {
             self.phase += self.patrol_speed * dt;
             let px = self.home.x + self.phase.cos() * self.patrol_radius;
@@ -729,6 +815,10 @@ impl WorldCreature {
             (self.death_seq, (self.anim_time_ms as u32).min(max_d))
         } else if self.wound_timer > 0.0 {
             (self.wound_seq, self.anim_time_ms as u32)
+        } else if self.attack_anim_timer > 0.0 {
+            (self.attack_seq, self.anim_time_ms as u32)
+        } else if chasing {
+            (self.run_seq, self.anim_time_ms as u32)
         } else {
             (self.walk_seq, self.anim_time_ms as u32)
         };
@@ -763,6 +853,7 @@ impl WorldCreature {
             dst.normal = world_xform.transform_vector3(n).normalize_or(Vec3::Z).to_array();
         }
         queue.write_buffer(&self.vb, 0, bytemuck::cast_slice(&self.cpu_verts));
+        dealt_dmg
     }
 }
 
@@ -1130,7 +1221,7 @@ impl WorldRenderer {
                 phase,
                 scale,
             ) {
-                c.update(queue, 0.0, Some(z));
+                c.update(queue, 0.0, Some(z), None);
                 world.creatures.push(c);
             }
         }
@@ -1777,6 +1868,12 @@ impl WorldRenderer {
     }
 }
 
+#[derive(Default)]
+pub struct StepEvents {
+    pub player_damage_taken: Option<(Vec3, i32)>,
+    pub hud_dirty: bool,
+}
+
 #[derive(Clone, Copy)]
 pub struct MoveInput {
     pub dt: f32,
@@ -1878,6 +1975,19 @@ impl WorldRenderer {
         let Some(p) = self.player.as_mut() else {
             return hits;
         };
+        if p.cooldown_sec > 0.0 {
+            return hits;
+        }
+        let mana_cost = match slot {
+            1 => 0,
+            2 => 15,
+            _ => 25,
+        };
+        if p.mana < mana_cost {
+            return hits;
+        }
+        p.mana -= mana_cost;
+        p.cooldown_sec = 1.0;
         p.trigger_action(slot);
         let p_pos = p.pos;
         let p_lvl = p.level as i32;
@@ -1952,7 +2062,8 @@ impl WorldRenderer {
         queue: &wgpu::Queue,
         size: (u32, u32),
         input: MoveInput,
-    ) {
+    ) -> StepEvents {
+        let mut events = StepEvents::default();
         let (width, height) = size;
         let MoveInput {
             dt,
@@ -2096,19 +2207,50 @@ impl WorldRenderer {
         }
 
         self.elapsed_sec += dt;
-        // Animate patrolling Elwynn wildlife planted cleanly on real terrain height
+        let player_pos = self.player.as_ref().map(|p| p.pos);
+        // Update patrolling & aggroed Elwynn wildlife planted cleanly on real terrain height
         let creature_grounds: Vec<Option<f32>> = self
             .creatures
             .iter()
             .map(|c| {
-                let next_p = c.phase + c.patrol_speed * dt;
-                let px = c.home.x + next_p.cos() * c.patrol_radius;
-                let py = c.home.y + next_p.sin() * c.patrol_radius;
+                let (px, py) = c.next_target_xy(dt, player_pos);
                 self.sample_height(px, py)
             })
             .collect();
+        let mut dmg_taken_total = 0i32;
+        let mut any_aggro = false;
         for (c, gz) in self.creatures.iter_mut().zip(creature_grounds) {
-            c.update(queue, dt, gz);
+            if let Some(d) = c.update(queue, dt, gz, player_pos) {
+                dmg_taken_total += d;
+            }
+            if c.alive && c.aggro {
+                any_aggro = true;
+            }
+        }
+        if let Some(p) = self.player.as_mut() {
+            p.cooldown_sec = (p.cooldown_sec - dt).max(0.0);
+            if dmg_taken_total > 0 {
+                p.hp = (p.hp - dmg_taken_total).max(0);
+                events.player_damage_taken =
+                    Some((p.pos + Vec3::new(0.0, 0.0, 2.0), dmg_taken_total));
+                events.hud_dirty = true;
+                if p.hp == 0 {
+                    // Spirit Healer / Goldshire respawn with full health & mana
+                    p.hp = p.max_hp;
+                    p.mana = p.max_mana;
+                    for c in &mut self.creatures {
+                        c.aggro = false;
+                    }
+                }
+            } else if !any_aggro && (p.hp < p.max_hp || p.mana < p.max_mana) {
+                p.regen_accum += dt;
+                if p.regen_accum >= 1.0 {
+                    p.regen_accum -= 1.0;
+                    p.hp = (p.hp + 6).min(p.max_hp);
+                    p.mana = (p.mana + 8).min(p.max_mana);
+                    events.hud_dirty = true;
+                }
+            }
         }
 
         let aspect = width.max(1) as f32 / height.max(1) as f32;
@@ -2125,6 +2267,7 @@ impl WorldRenderer {
             fog_color: self.fog_color,
         };
         queue.write_buffer(&self.camera_buffer, 0, bytemuck::bytes_of(&u));
+        events
     }
 
     pub fn render(&self, encoder: &mut wgpu::CommandEncoder, color_view: &wgpu::TextureView) {
