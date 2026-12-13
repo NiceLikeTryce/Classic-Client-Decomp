@@ -360,4 +360,10 @@ u64 sub_1419F08F0(u64 a1) { return T1_sub_1419F08F0(*reinterpret_cast<u64*>((u8*
 u64 sub_141A330D0(u64 a1, u64 a2) { *reinterpret_cast<u64*>((u8*)(a1)) = (u64)(a2); *reinterpret_cast<u64*>((u8*)(a1) + 8) = (u64)(0); *reinterpret_cast<u64*>((u8*)(a1) + 0x10) = (u64)(0); *reinterpret_cast<u64*>((u8*)(a1) + 0x18) = (u64)(0); *reinterpret_cast<u64*>((u8*)(a1) + 0x20) = (u64)(0); *reinterpret_cast<u64*>((u8*)(a1) + 0x28) = (u64)(0); *reinterpret_cast<u64*>((u8*)(a1) + 0x30) = (u64)(0); *reinterpret_cast<u32*>((u8*)(a1) + 0x40) = (u32)((u32)(0)); *reinterpret_cast<u64*>((u8*)(a1) + 0x38) = (u64)(0x3f800000); return a1; }
 float sub_14238A930(u64 a1) { return *reinterpret_cast<float*>((u8*)(*reinterpret_cast<u64*>((u8*)(a1))) + 0x634); }
 
+extern u64 C1_sub_1401D6220();
+extern u64 C2_sub_1401D6220();
+extern u8 g1_sub_1401D6220;
+extern u64 T3_sub_1401D6220(u64, u64, u64);
+u64 sub_1401D6220() { u64 v_rbx = 0; u64 rv1 = C1_sub_1401D6220(); v_rbx = (u64)(rv1); u64 rv2 = C2_sub_1401D6220(); return T3_sub_1401D6220((u64)&g1_sub_1401D6220, rv2, v_rbx); }
+
 } // namespace wow
