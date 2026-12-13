@@ -223,6 +223,15 @@ impl PlayableRace {
 }
 
 #[derive(Debug, Clone)]
+pub struct BagItem {
+    pub name: &'static str,
+    pub icon_path: &'static str,
+    pub count: u8,
+    pub heal_hp: i32,
+    pub is_hearthstone: bool,
+}
+
+#[derive(Debug, Clone)]
 pub struct QuestEntry {
     pub title: &'static str,
     pub match_keyword: &'static str,
@@ -957,6 +966,7 @@ pub struct WorldRenderer {
     tiles: HashMap<(i32, i32), LoadedTile>,
     creatures: Vec<WorldCreature>,
     pub quests: Vec<QuestEntry>,
+    pub backpack: Vec<BagItem>,
     projectiles: Vec<SpellProjectile>,
     proj_vb: wgpu::Buffer,
     proj_ib: wgpu::Buffer,
@@ -1221,6 +1231,22 @@ impl WorldRenderer {
                     reward_xp: 180,
                     reward_copper: 50,
                     completed: false,
+                },
+            ],
+            backpack: vec![
+                BagItem {
+                    name: "Hearthstone",
+                    icon_path: "Interface\\Icons\\INV_Misc_Rune_01",
+                    count: 1,
+                    heal_hp: 0,
+                    is_hearthstone: true,
+                },
+                BagItem {
+                    name: "Minor Healing Potion",
+                    icon_path: "Interface\\Icons\\INV_Potion_54",
+                    count: 3,
+                    heal_hp: 45,
+                    is_hearthstone: false,
                 },
             ],
             projectiles: Vec::new(),
@@ -1969,6 +1995,52 @@ pub struct MoveInput {
 }
 
 impl WorldRenderer {
+    pub fn grant_loot_for_kill(&mut self, creature_name: &str) {
+        let (name, icon_path, heal_hp) = if creature_name.contains("Bear") {
+            ("Minor Healing Potion", "Interface\\Icons\\INV_Potion_54", 45)
+        } else if creature_name.contains("Wolf") {
+            ("Stringy Wolf Meat", "Interface\\Icons\\INV_Misc_Food_14", 20)
+        } else {
+            ("Ruined Pelt", "Interface\\Icons\\INV_Misc_Pelt_Wolf_01", 0)
+        };
+        if let Some(existing) = self.backpack.iter_mut().find(|it| it.name == name && it.count < 20) {
+            existing.count += 1;
+        } else if self.backpack.len() < 16 {
+            self.backpack.push(BagItem {
+                name,
+                icon_path,
+                count: 1,
+                heal_hp,
+                is_hearthstone: false,
+            });
+        }
+    }
+
+    pub fn use_bag_slot(
+        &mut self,
+        slot: usize,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        casc: &CascArchive,
+    ) -> Option<String> {
+        let item = self.backpack.get(slot)?.clone();
+        if item.is_hearthstone {
+            self.teleport_to(device, queue, casc, "Azeroth", -9460.0, 65.0);
+            return Some("You cast Hearthstone and return to Goldshire.".into());
+        }
+        if item.heal_hp > 0 {
+            if let Some(p) = self.player.as_mut() {
+                p.hp = (p.hp + item.heal_hp).min(p.max_hp);
+            }
+            if let Some(entry) = self.backpack.get_mut(slot) {
+                entry.count = entry.count.saturating_sub(1);
+            }
+            self.backpack.retain(|it| it.count > 0);
+            return Some(format!("Used {} (+{} HP).", item.name, item.heal_hp));
+        }
+        Some(format!("{} (Vendor Trash).", item.name))
+    }
+
     pub fn target_info(&self) -> Option<TargetInfo> {
         let idx = self.selected_target?;
         let c = self.creatures.get(idx)?;
@@ -2162,34 +2234,39 @@ impl WorldRenderer {
         }
         let mut completed_q = None;
         for name in &killed_names {
+            self.grant_loot_for_kill(name);
             for q in &mut self.quests {
                 if !q.completed && name.contains(q.match_keyword) {
                     q.progress = (q.progress + 1).min(q.required);
                     if q.progress >= q.required {
                         q.completed = true;
                         total_xp += q.reward_xp;
-                        p.gold_copper += q.reward_copper;
+                        if let Some(pl) = self.player.as_mut() {
+                            pl.gold_copper += q.reward_copper;
+                        }
                         completed_q = Some((q.title, q.reward_xp, q.reward_copper));
                     }
                 }
             }
         }
         if total_xp > 0 {
-            p.xp += total_xp;
-            let mut dinged = None;
-            while p.xp >= p.xp_to_next && p.level < 60 {
-                p.xp -= p.xp_to_next;
-                p.level += 1;
-                p.xp_to_next = classic_xp_to_next(p.level);
-                p.max_hp += 25;
-                p.hp = p.max_hp;
-                p.max_mana += 20;
-                p.mana = p.max_mana;
-                dinged = Some(p.level);
-            }
-            if let Some(last) = hits.last_mut() {
-                last.leveled_up_to = dinged;
-                last.quest_completed = completed_q;
+            if let Some(pl) = self.player.as_mut() {
+                pl.xp += total_xp;
+                let mut dinged = None;
+                while pl.xp >= pl.xp_to_next && pl.level < 60 {
+                    pl.xp -= pl.xp_to_next;
+                    pl.level += 1;
+                    pl.xp_to_next = classic_xp_to_next(pl.level);
+                    pl.max_hp += 25;
+                    pl.hp = pl.max_hp;
+                    pl.max_mana += 20;
+                    pl.mana = pl.max_mana;
+                    dinged = Some(pl.level);
+                }
+                if let Some(last) = hits.last_mut() {
+                    last.leveled_up_to = dinged;
+                    last.quest_completed = completed_q;
+                }
             }
         } else if let (Some(cq), Some(last)) = (completed_q, hits.last_mut()) {
             last.quest_completed = Some(cq);
@@ -2426,6 +2503,7 @@ impl WorldRenderer {
         }
         let mut proj_quest = None;
         for name in &proj_killed {
+            self.grant_loot_for_kill(name);
             for q in &mut self.quests {
                 if !q.completed && name.contains(q.match_keyword) {
                     q.progress = (q.progress + 1).min(q.required);

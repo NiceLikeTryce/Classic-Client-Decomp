@@ -131,6 +131,14 @@ mod tests {
             .root_frames
             .iter()
             .any(|f| f.name.as_deref() == Some("TargetFrame")));
+        for probe in [
+            "Interface\\Icons\\INV_Misc_Rune_01.blp",
+            "Interface\\Icons\\INV_Potion_54.blp",
+            "Interface\\Icons\\INV_Misc_Food_14.blp",
+            "Interface\\Icons\\INV_Misc_Pelt_Wolf_01.blp",
+        ] {
+            assert!(casc.has_path(probe), "expected real icon {probe}");
+        }
         assert!(casc.has_path("Interface\\WorldMap\\Azeroth\\Azeroth1.blp"));
         assert!(casc.has_path("Interface\\WorldMap\\Kalimdor\\Kalimdor1.blp"));
         assert!(env.loaded_xml_count > 50);

@@ -112,6 +112,7 @@ struct GpuState {
     show_character_frame: bool,
     show_spellbook: bool,
     show_quest_log: bool,
+    show_backpack: bool,
     chat_lines: Vec<(String, [f32; 4])>,
     worldmap_quads: Vec<GpuQuad>,
     worldmap_rect: Rect,
@@ -311,9 +312,10 @@ impl GpuState {
             show_character_frame: false,
             show_spellbook: false,
             show_quest_log: false,
+            show_backpack: false,
             chat_lines: vec![
                 ("Welcome to World of Warcraft Classic!".into(), [1.0, 0.85, 0.15, 1.0]),
-                ("WASD move, M map, C stats, P spells, L quests, 1/2/3 combat.".into(), [0.75, 0.88, 1.0, 1.0]),
+                ("WASD move, M map, C stats, P spells, L quests, B bag.".into(), [0.75, 0.88, 1.0, 1.0]),
             ],
             worldmap_quads: Vec::new(),
             worldmap_rect: Rect::default(),
@@ -806,6 +808,84 @@ impl GpuState {
                                 color: [0.78, 0.85, 0.95, 1.0],
                                 font_size: 11.0,
                             });
+                        }
+                    }
+                }
+                if self.show_backpack {
+                    let bx = ui_w_cur - 210.0;
+                    let by = 290.0;
+                    lay.quads.push(DrawQuad {
+                        frame_name: "BackpackBg".into(),
+                        rect: Rect {
+                            left: bx,
+                            bottom: by - 210.0,
+                            right: bx + 190.0,
+                            top: by,
+                        },
+                        texture_path: None,
+                        tex_coords: TexCoords::full(),
+                        color: [0.08, 0.06, 0.04, 0.90],
+                    });
+                    lay.texts.push(DrawText {
+                        frame_name: "BackpackTitle".into(),
+                        rect: Rect {
+                            left: bx + 10.0,
+                            bottom: by - 26.0,
+                            right: bx + 180.0,
+                            top: by - 6.0,
+                        },
+                        text: "Backpack (Click to Use)".into(),
+                        color: [1.0, 0.85, 0.15, 1.0],
+                        font_size: 12.0,
+                    });
+                    if let Some(wr) = self.world.as_ref() {
+                        for slot_i in 0..16 {
+                            let row = slot_i / 4;
+                            let col = slot_i % 4;
+                            let sx = bx + 14.0 + (col as f32) * 42.0;
+                            let sy = by - 72.0 - (row as f32) * 42.0;
+                            let srect = Rect {
+                                left: sx,
+                                bottom: sy,
+                                right: sx + 36.0,
+                                top: sy + 36.0,
+                            };
+                            if let Some(item) = wr.backpack.get(slot_i) {
+                                let bname = format!("bagslot:{slot_i}");
+                                lay.buttons.push(ButtonHitbox {
+                                    frame_name: bname.clone(),
+                                    rect: srect,
+                                });
+                                lay.quads.push(DrawQuad {
+                                    frame_name: bname,
+                                    rect: srect,
+                                    texture_path: Some(item.icon_path.into()),
+                                    tex_coords: TexCoords::full(),
+                                    color: [1.0, 1.0, 1.0, 1.0],
+                                });
+                                if item.count > 1 {
+                                    lay.texts.push(DrawText {
+                                        frame_name: format!("BagCnt{slot_i}"),
+                                        rect: Rect {
+                                            left: sx + 18.0,
+                                            bottom: sy + 2.0,
+                                            right: sx + 36.0,
+                                            top: sy + 16.0,
+                                        },
+                                        text: item.count.to_string(),
+                                        color: [1.0, 1.0, 1.0, 1.0],
+                                        font_size: 11.0,
+                                    });
+                                }
+                            } else {
+                                lay.quads.push(DrawQuad {
+                                    frame_name: format!("BagEmpty{slot_i}"),
+                                    rect: srect,
+                                    texture_path: None,
+                                    tex_coords: TexCoords::full(),
+                                    color: [0.14, 0.12, 0.10, 0.75],
+                                });
+                            }
                         }
                     }
                 }
@@ -2070,6 +2150,12 @@ impl ApplicationHandler for ClientApp {
                                             a.play_button_click(&self.casc);
                                         }
                                         hud_dirty = true;
+                                    } else if code == KeyCode::KeyB {
+                                        gpu.show_backpack = !gpu.show_backpack;
+                                        if let Some(a) = gpu.audio.as_ref() {
+                                            a.play_button_click(&self.casc);
+                                        }
+                                        hud_dirty = true;
                                     } else if code == KeyCode::Tab {
                                         if let Some(w) = gpu.world.as_mut() {
                                             if w.cycle_target() {
@@ -2094,10 +2180,12 @@ impl ApplicationHandler for ClientApp {
                                         } else if gpu.show_character_frame
                                             || gpu.show_spellbook
                                             || gpu.show_quest_log
+                                            || gpu.show_backpack
                                         {
                                             gpu.show_character_frame = false;
                                             gpu.show_spellbook = false;
                                             gpu.show_quest_log = false;
+                                            gpu.show_backpack = false;
                                             if let Some(a) = gpu.audio.as_ref() {
                                                 a.play_clear_target(&self.casc);
                                             }
@@ -2254,6 +2342,33 @@ impl ApplicationHandler for ClientApp {
                                             a.play_button_click(&self.casc);
                                         }
                                         handled_hud = true;
+                                    } else if let Some(slot_str) = lower.strip_prefix("bagslot:") {
+                                        if let Ok(slot_i) = slot_str.parse::<usize>() {
+                                            let msg = gpu.world.as_mut().and_then(|wr| {
+                                                wr.use_bag_slot(
+                                                    slot_i,
+                                                    &gpu.device,
+                                                    &gpu.queue,
+                                                    &self.casc,
+                                                )
+                                            });
+                                            if let Some(m) = msg {
+                                                gpu.push_chat(m, [0.45, 0.95, 0.55, 1.0]);
+                                                gpu.last_area_id = None;
+                                                gpu.update_minimap(&self.casc);
+                                                gpu.rebuild_ui(
+                                                    &self.casc,
+                                                    &self.ui_env,
+                                                    self.frame_env.as_ref(),
+                                                    &self.strings,
+                                                    self.font.as_ref(),
+                                                );
+                                            }
+                                            if let Some(a) = gpu.audio.as_ref() {
+                                                a.play_button_click(&self.casc);
+                                            }
+                                            handled_hud = true;
+                                        }
                                     } else if let Some(slot_str) = lower.strip_prefix("actionbutton") {
                                         if let Ok(slot) = slot_str.parse::<u8>() {
                                             let hits = gpu
