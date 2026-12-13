@@ -53,8 +53,6 @@ extern void A_sub_141CE7850(u8*, u32*); u8 sub_141CE7850(u64, u8* p) { u32 a, b;
 u32 sub_141CFAA00(u8* p, u32 a, u32 b) { long long n = *reinterpret_cast<i32*>(p + 0x35c); if (n > 0) { u8* arr = *reinterpret_cast<u8**>(p + 0x360); for (long long i = 0; i < n; ++i, arr += 0xc) if (*reinterpret_cast<u16*>(arr) == a && *reinterpret_cast<u16*>(arr + 4) == b) return 0; } return 0x25; }
 
 void F1_sub_141CC85B0(u8*, u64, u64, u64);
-void sub_141CC85B0(u8* c, u64 d, u64 r8, u64 r9) { F1_sub_141CC85B0(c ? (c - 0x38) : 0, d, r8, r9); }
-
 void F1_sub_141CE45E0(u8*, u64, u64);
 void sub_141CE45E0(u8* c, u64 d, u64 r8) { F1_sub_141CE45E0(c ? (c - 0x38) : 0, d, r8); }
 
