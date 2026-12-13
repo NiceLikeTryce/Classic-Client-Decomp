@@ -315,8 +315,10 @@ pub struct PlayerCharacter {
     pub rested_xp: u32,
     pub blessing_sec: f32,
     pub in_combat: bool,
+    pub is_sitting: bool,
     pub breath_sec: f32,
     pub submerged: bool,
+    drown_accum: f32,
     pub cooldown_sec: f32,
     pub regen_accum: f32,
     pub stand_seq: usize,
@@ -508,8 +510,10 @@ impl PlayerCharacter {
             rested_xp: 0,
             blessing_sec: 0.0,
             in_combat: false,
+            is_sitting: false,
             breath_sec: 60.0,
             submerged: false,
+            drown_accum: 0.0,
             cooldown_sec: 0.0,
             regen_accum: 0.0,
             stand_seq,
@@ -3166,12 +3170,25 @@ impl WorldRenderer {
             let prev_breath_sec = p.breath_sec.ceil() as i32;
             if now_submerged {
                 p.breath_sec = (p.breath_sec - dt).max(0.0);
-            } else if p.breath_sec < 60.0 {
-                p.breath_sec = (p.breath_sec + dt * 12.0).min(60.0);
+                if p.breath_sec == 0.0 {
+                    p.drown_accum += dt;
+                    if p.drown_accum >= 2.0 {
+                        p.drown_accum -= 2.0;
+                        dmg_taken_total += 12;
+                    }
+                }
+            } else {
+                p.drown_accum = 0.0;
+                if p.breath_sec < 60.0 {
+                    p.breath_sec = (p.breath_sec + dt * 12.0).min(60.0);
+                }
             }
             if p.submerged != now_submerged || (p.breath_sec.ceil() as i32) != prev_breath_sec {
                 p.submerged = now_submerged;
                 events.hud_dirty = true;
+            }
+            if move_fwd.abs() > 0.05 || move_right.abs() > 0.05 || jump_pressed || now_submerged || any_aggro {
+                p.is_sitting = false;
             }
             let now_combat = any_aggro && p.hp > 0;
             if p.in_combat != now_combat {
@@ -3211,8 +3228,9 @@ impl WorldRenderer {
                     p.regen_accum += dt;
                     if p.regen_accum >= 1.0 {
                         p.regen_accum -= 1.0;
-                        p.hp = (p.hp + 6).min(p.max_hp);
-                        p.mana = (p.mana + 8).min(p.max_mana);
+                        let mult = if p.is_sitting { 2 } else { 1 };
+                        p.hp = (p.hp + 6 * mult).min(p.max_hp);
+                        p.mana = (p.mana + 8 * mult).min(p.max_mana);
                         if in_goldshire && p.rested_xp < rest_cap {
                             p.rested_xp = (p.rested_xp + 4).min(rest_cap);
                         }

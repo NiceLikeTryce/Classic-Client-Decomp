@@ -2920,6 +2920,26 @@ impl ApplicationHandler for ClientApp {
                                             "/wave" => {
                                                 gpu.push_chat("You wave.", [1.0, 0.55, 0.25, 1.0]);
                                             }
+                                            "/sit" => {
+                                                let sat = gpu
+                                                    .world
+                                                    .as_mut()
+                                                    .and_then(|w| w.player.as_mut())
+                                                    .and_then(|p| {
+                                                        if !p.in_combat && !p.submerged {
+                                                            p.is_sitting = !p.is_sitting;
+                                                            Some(p.is_sitting)
+                                                        } else {
+                                                            None
+                                                        }
+                                                    });
+                                                if let Some(sitting) = sat {
+                                                    gpu.push_chat(
+                                                        if sitting { "You sit down to rest (2x regen)." } else { "You stand up." },
+                                                        [1.0, 0.55, 0.25, 1.0],
+                                                    );
+                                                }
+                                            }
                                             "/who" => {
                                                 let lvl = gpu.world.as_ref().and_then(|w| w.player.as_ref()).map(|p| p.level).unwrap_or(1);
                                                 gpu.push_chat(
@@ -2941,7 +2961,7 @@ impl ApplicationHandler for ClientApp {
                                                 );
                                             }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /yell, /dance, /cheer, /wave, /who, /played, /stuck, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /yell, /dance, /cheer, /wave, /sit, /who, /played, /stuck, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if let Some(yell_msg) = msg.strip_prefix("/yell ").or_else(|| msg.strip_prefix("/y ")) {
@@ -3064,6 +3084,26 @@ impl ApplicationHandler for ClientApp {
                                             if let Some(a) = gpu.audio.as_ref() {
                                                 a.play_button_click(&self.casc);
                                             }
+                                        }
+                                    } else if code == KeyCode::KeyX {
+                                        let sat = gpu
+                                            .world
+                                            .as_mut()
+                                            .and_then(|w| w.player.as_mut())
+                                            .and_then(|p| {
+                                                if !p.in_combat && !p.submerged {
+                                                    p.is_sitting = !p.is_sitting;
+                                                    Some(p.is_sitting)
+                                                } else {
+                                                    None
+                                                }
+                                            });
+                                        if let Some(sitting) = sat {
+                                            gpu.push_chat(
+                                                if sitting { "You sit down to rest (2x regen)." } else { "You stand up." },
+                                                [0.80, 0.90, 1.0, 1.0],
+                                            );
+                                            hud_dirty = true;
                                         }
                                     } else if code == KeyCode::KeyV {
                                         gpu.show_nameplates = !gpu.show_nameplates;
