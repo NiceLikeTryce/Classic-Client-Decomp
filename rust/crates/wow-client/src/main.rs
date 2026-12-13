@@ -3442,6 +3442,9 @@ impl ApplicationHandler for ClientApp {
                                             }
                                             "/map" => {
                                                 gpu.show_world_map = !gpu.show_world_map;
+                                                if gpu.show_world_map {
+                                                    gpu.rebuild_world_map(&self.casc, self.font.as_ref(), None);
+                                                }
                                                 if let Some(a) = gpu.audio.as_ref() {
                                                     a.play_button_click(&self.casc);
                                                 }
@@ -3469,6 +3472,44 @@ impl ApplicationHandler for ClientApp {
                                                 if let Some(a) = gpu.audio.as_ref() {
                                                     a.play_button_click(&self.casc);
                                                 }
+                                            }
+                                            "/fps" => {
+                                                gpu.show_fps = !gpu.show_fps;
+                                                gpu.push_chat(
+                                                    if gpu.show_fps { "FPS display enabled." } else { "FPS display hidden." },
+                                                    [0.80, 0.90, 1.0, 1.0],
+                                                );
+                                            }
+                                            "/music" => {
+                                                if let Some(on) = gpu.audio.as_mut().map(|a| a.toggle_music()) {
+                                                    gpu.push_chat(
+                                                        if on { "Music enabled." } else { "Music muted." },
+                                                        [0.80, 0.90, 1.0, 1.0],
+                                                    );
+                                                }
+                                            }
+                                            "/sound" | "/sfx" => {
+                                                if let Some(on) = gpu.audio.as_mut().map(|a| a.toggle_sfx()) {
+                                                    gpu.push_chat(
+                                                        if on { "Sound effects enabled." } else { "Sound effects muted." },
+                                                        [0.80, 0.90, 1.0, 1.0],
+                                                    );
+                                                }
+                                            }
+                                            "/nameplates" => {
+                                                gpu.show_nameplates = !gpu.show_nameplates;
+                                                gpu.push_chat(
+                                                    if gpu.show_nameplates {
+                                                        "Enemy & NPC nameplates shown."
+                                                    } else {
+                                                        "Nameplates hidden."
+                                                    },
+                                                    [0.80, 0.90, 1.0, 1.0],
+                                                );
+                                            }
+                                            "/save" => {
+                                                gpu.save_progress();
+                                                gpu.push_chat("Progress saved.", [0.45, 0.95, 0.55, 1.0]);
                                             }
                                             "/home" | "/bind" => {
                                                 let hz = gpu
@@ -3559,7 +3600,7 @@ impl ApplicationHandler for ClientApp {
                                                 }
                                             }
                                             "/help" => {
-                                                gpu.push_chat("Commands: /cast, /use, /tar, /cleartarget, /goto, /loc, /sell, /mount, /hearth, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /sit, /who, /played, /home, /stuck, /bag, /map, /quests, /spells, /talents, /char, /camp, /quit, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
+                                                gpu.push_chat("Commands: /cast, /use, /tar, /cleartarget, /goto, /loc, /sell, /mount, /hearth, /roll, /flip, /afk, /dnd, /stats, /money, /time, /w, /e, /yell, /dance, /cheer, /wave, /bow, /clap, /flex, /sit, /who, /played, /home, /stuck, /bag, /map, /quests, /spells, /talents, /char, /fps, /music, /sound, /save, /camp, /quit, /clear, /help", [0.75, 0.88, 1.0, 1.0]);
                                             }
                                             _ => {
                                                 if let Some(sp) = msg.strip_prefix("/cast ").map(|s| s.trim().to_ascii_lowercase()) {
