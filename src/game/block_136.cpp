@@ -100,4 +100,6 @@ u32 sub_1422116A0(u8* p) { u8** a = *reinterpret_cast<u8***>(p); u32 s = a ? (*r
 
 u8 sub_1422207F0(u8** p, i32 d) { u8* a = *p; u8* b = reinterpret_cast<u8*>(p); while (a) { if (*reinterpret_cast<i32*>(a + 0x20) >= d) { b = a; a = *reinterpret_cast<u8**>(a + 8); } else a = *reinterpret_cast<u8**>(a + 0x10); } if (b == reinterpret_cast<u8*>(p) || d < *reinterpret_cast<i32*>(b + 0x20)) return 0; return (b[0x32] & 0xf) == 0; }
 
+extern void A_sub_14220EBA0(u8*, u8*, u32); extern u8 B_sub_14220EBA0(u8*, u8*); extern void C_sub_14220EBA0(u8*); u8 sub_14220EBA0(u8* p, u8* q) { u8 buf[0x60]; A_sub_14220EBA0(buf, q, (u32)-1); u8 ok = B_sub_14220EBA0(p, buf); C_sub_14220EBA0(buf); if (!ok) return 0; i32 off = *reinterpret_cast<i32*>(*reinterpret_cast<u8**>(q) + 4); return *reinterpret_cast<u32*>(q + off + 0x10) == 0; }
+
 } // namespace wow

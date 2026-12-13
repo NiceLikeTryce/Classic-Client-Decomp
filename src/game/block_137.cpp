@@ -23,7 +23,6 @@ void sub_14225C590(u8* p) { void* o = p + 0x18; (*reinterpret_cast<void(***)(voi
 
 void sub_14225C930(u8* p) { void* o = p + 0x18; (*reinterpret_cast<void(***)(void*)>(o))[1](o); }
 
-extern void T_sub_1422570F0(u8*); void sub_1422570F0(u8* p) { u8 c = p[0x90]; if (c == 0xa) { (*reinterpret_cast<i32*>(p + 0xac))++; *reinterpret_cast<i32*>(p + 0xb0) = 0; } else { i32 col = *reinterpret_cast<i32*>(p + 0xb0); if (c == 9) col = col - (col % 8) + 8; *reinterpret_cast<i32*>(p + 0xb0) = col + 1; } i32 idx = (*reinterpret_cast<i32*>(p + 0xa4))++; if (idx + 1 < *reinterpret_cast<i32*>(p + 0xa0)) p[0x90] = (*reinterpret_cast<u8**>(p + 0x98))[idx + 1]; else T_sub_1422570F0(p); }
 
 
 void sub_14225C640(u8* p) { void (*const* vt)(u8*) = *reinterpret_cast<void (*const**)(u8*)>(p + 0x18); vt[4](p + 0x18); }
@@ -40,5 +39,9 @@ void sub_142247A20(u8* p) { *reinterpret_cast<u64*>(p + 0x38) = 0; *reinterpret_
 u64 sub_14225EB10(u8* p, u64 d) { auto vt = *reinterpret_cast<u64 (*const**)(u8*, u64)>(p); return vt[2](p, d + 2) + d + 2; }
 
 extern i32 A_sub_14225F860(u8*, const char*, u64); u8 sub_14225F860(const char** p, const char* s) { u64 n = 0; while (s[n]) ++n; if (reinterpret_cast<u64>(p[1]) != n) return 0; return A_sub_14225F860(reinterpret_cast<u8*>(const_cast<char*>(*p)), s, n) == 0; }
+
+u8 sub_142250910(u8* p, u64 a, u64 b) { for (i32 i = 0; (u64)i < *reinterpret_cast<u64*>(p + 0x10); ++i) { u8* q = (*reinterpret_cast<u8***>(p + 8))[i]; auto vt = *reinterpret_cast<u8 (*const**)(u8*, u64, u64)>(q); if (vt[1](q, a, b)) return 1; } return 0; }
+
+extern void A_sub_1422570F0(u8*); void sub_1422570F0(u8* p) { u8 ch = p[0x90]; i32 col; if (ch == 0xa) { ++*reinterpret_cast<i32*>(p + 0xac); col = 0; } else { col = *reinterpret_cast<i32*>(p + 0xb0); if (ch == 9) col = col - (col % 8) + 8; else ++col; } *reinterpret_cast<i32*>(p + 0xb0) = col; i32 idx = *reinterpret_cast<i32*>(p + 0xa4); *reinterpret_cast<i32*>(p + 0xa4) = idx + 1; if (idx + 1 < *reinterpret_cast<i32*>(p + 0xa0)) p[0x90] = (*reinterpret_cast<u8**>(p + 0x98))[idx + 1]; else A_sub_1422570F0(p); }
 
 } // namespace wow

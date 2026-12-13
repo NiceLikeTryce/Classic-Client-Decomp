@@ -90,4 +90,6 @@ extern void A_sub_1421FC150(u8*, u32, u8*); u8* sub_1421FC150(u8*, u8* q) { *rei
 
 extern void A_sub_1421FC490(u8*, u32, u8*); u8* sub_1421FC490(u8*, u8* q) { *reinterpret_cast<u64*>(q + 8) = 0; *reinterpret_cast<u8**>(q) = q + 0x18; *reinterpret_cast<u64*>(q + 0x10) = 0x800000000000000fULL; q[0x18] = 0; A_sub_1421FC490(q, 0, q); return q; }
 
+u8 sub_1421D7F40(u8** p) { u8* b = *p; i32 off = *reinterpret_cast<i32*>(*reinterpret_cast<u8**>(b) + 4); u32 st = *reinterpret_cast<u32*>(b + off + 0x10); if (!st) { u8* s = *reinterpret_cast<u8**>(b + off + 8); u8* cur = *reinterpret_cast<u8**>(s + 0x28); if (cur == *reinterpret_cast<u8**>(s + 0x30)) { auto vt = *reinterpret_cast<i32 (*const**)(u8*, u32)>(s); if (vt[0xb](s, 0x7d) != -1) return 1; *reinterpret_cast<u32*>(b + *reinterpret_cast<i32*>(*reinterpret_cast<u8**>(b) + 4) + 0x10) |= 1; return 1; } *cur = 0x7d; ++*reinterpret_cast<u64*>(s + 0x28); return 1; } *reinterpret_cast<u32*>(b + off + 0x10) = st | 1; return 1; }
+
 } // namespace wow

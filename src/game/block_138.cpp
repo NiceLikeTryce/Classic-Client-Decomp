@@ -37,4 +37,10 @@ extern void T_sub_142290B10(u8*, u8*, u64); void sub_142290B10(u8* p, u8* q) { u
 
 extern void (*T_sub_142290CE0)(const char*); void sub_142290CE0(const char* s) { if (*s) T_sub_142290CE0(s); }
 
+extern i32 A_sub_142295640(u8*, u8*); extern void B_sub_142295640(u8*, long long); extern void C_sub_142295640(u32*, long long, u8*, u8*); void sub_142295640(u8* p, u8* q, u8* r) { long long n = A_sub_142295640(q, r); B_sub_142295640(p, n); C_sub_142295640(*reinterpret_cast<u32**>(p), n + 1, q, r); (*reinterpret_cast<u32**>(p))[n] = 0; *reinterpret_cast<long long*>(p + 8) = n; }
+
+extern i32 A_sub_1422956B0(u8*, u8*); extern void B_sub_1422956B0(u8*, long long); extern void C_sub_1422956B0(u16*, long long, u8*, u8*); void sub_1422956B0(u8* p, u8* q, u8* r) { long long n = A_sub_1422956B0(q, r); B_sub_1422956B0(p, n); C_sub_1422956B0(*reinterpret_cast<u16**>(p), n + 1, q, r); (*reinterpret_cast<u16**>(p))[n] = 0; *reinterpret_cast<long long*>(p + 8) = n; }
+
+extern u32 A_sub_1422BCB80(u8*, u32); u32 sub_1422BCB80(u8* p, u32 d) { unsigned long idx = 0; _BitScanReverse(&idx, d); u32 lim = (1u << (idx + 1)) - d; u32 v = A_sub_1422BCB80(p, idx); if (v < lim) return v; return v * 2 - lim + A_sub_1422BCB80(p, 1); }
+
 } // namespace wow
