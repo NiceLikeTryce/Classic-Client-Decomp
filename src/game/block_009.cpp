@@ -21086,24 +21086,8 @@ u64 sub_140271FA0(u64 a1, u64 a2, u64 a3, u64 a4) {
     return rax;
 }
 
-u64 sub_140272120(u64 a1, u64 a2, u64 a3, u64 a4) {
-    u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
-    u64 rax = 0, rcx = a1, rdx = a2, r8 = a3, r9 = a4, rbx = 0, rbp = 0, rsi = 0, rdi = 0, r10 = 0, r11 = 0, r12 = 0, r13 = 0, r14 = 0, r15 = 0; u64 xmm[16] = {};
-    bool zf = 0, sf = 0, cf = 0, of = 0;
-    rdx = (u64)(((rdx) - (rcx)));
-    zf = ((u64)(rdx) == (u64)(rcx)); cf = ((u64)(rdx) < (u64)(rcx)); sf = ((u64)(((rdx) - (rcx))) >> (63)) & 1; of = 0;
-    rax = (u64)(0x6666666666666667ULL);
-    rax = (u64)((long long)rax * (long long)(rdx)); rdx = 0;
-    rdx = (u64)(((long long)(rdx) >> (4ULL & 0x3F)));
-    zf = ((u64)(((long long)(rdx) >> (4ULL & 0x3F))) == 0); sf = ((u64)(((long long)(rdx) >> (4ULL & 0x3F))) >> (63)) & 1; cf = 0; of = 0;
-    rax = (u64)(rdx);
-    rax = (u64)(((rax) >> (0x3fULL)));
-    zf = ((u64)(((rax) >> (0x3fULL))) == 0); sf = ((u64)(((rax) >> (0x3fULL))) >> (63)) & 1; cf = 0; of = 0;
-    rax = (u64)(((rax) + (rdx)));
-    zf = ((u64)(((rax) + (rdx))) == 0); sf = ((u64)(((rax) + (rdx))) >> (63)) & 1; cf = 0; of = 0;
-    return rax;
-    return rax;
-}
+struct E_sub_140272120 { u8 p[40]; };
+long long sub_140272120(E_sub_140272120* c, E_sub_140272120* d) { return d - c; }
 
 u64 sub_14027214B(u64 a1, u64 a2, u64 a3, u64 a4) {
     u8 stk[2048] = {}; u64 rsp = (u64)(stk + 1536);
