@@ -744,6 +744,7 @@ extern void* helper_141DE5E70();
 extern void* helper_141DBB3A0();
 extern void* helper_141DF5F60();
 extern void helper_142267660(u8*, void*);
+extern u8 g_141D8E871[];
 struct S_34D0 { u8 pad0[0x18]; int f18; };
 struct S_34E0 { u8 pad0[0x18]; long long f18; u8 pad1[0x10]; int f30; };
 extern u32 g_val_1414A6440;
@@ -2042,5 +2043,7 @@ void sub_141AFC240(u8* p, f32 v) { *reinterpret_cast<f32*>(p + 0xfa24) = v; }
 f32 sub_14238B690(const u8* p) { return *reinterpret_cast<const f32*>(p + 0x156c); }
 f32 sub_14238B940(const u8* p) { return *reinterpret_cast<const f32*>(p + 0x634); }
 f32 sub_14238BAA0(const u8* p) { return *reinterpret_cast<const f32*>(p + 0x1494); }
+
+void* sub_141D8E871() { return g_141D8E871; }
 
 } // namespace wow
