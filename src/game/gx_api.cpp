@@ -1629,6 +1629,13 @@ extern void h_70F3D0_3(u8*, u64, u32);
 
 extern void h_FB24E0(u8*, u8*);
 
+
+struct Msg_2B95B0 { u8 pad[0x20]; M16_528260 a; f32 b; u8 c; u8 pad2[3]; };
+extern u8 g_2B95B0_s[];
+extern void h_2B95B0_1(u8*);
+extern void h_2B95B0_2(Msg_2B95B0*);
+extern void h_2B95B0_3(Msg_2B95B0*);
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -4271,6 +4278,17 @@ u8* sub_140FB24E0(u8* a, u8* b) {
     *(u32*)(a + 0x34) = *(u32*)(b + 0x34);
     h_FB24E0(a + 0x38, b + 0x38);
     return a;
+}
+
+
+void sub_1402B95B0(M16_528260* a, f32* b, u8 c) {
+    h_2B95B0_1(g_2B95B0_s);
+    Msg_2B95B0 m;
+    h_2B95B0_2(&m);
+    m.a = *a;
+    m.b = *b;
+    m.c = c;
+    h_2B95B0_3(&m);
 }
 
 } // namespace wow
