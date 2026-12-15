@@ -1970,6 +1970,10 @@ extern "C" void h_124ED88(void*, void*, void*);
 extern const char g_12BEC10_s[];
 extern "C" void* h_1485370(void*, u32, const char*, u32);
 extern "C" void h_12DE130(void*, void*);
+extern "C" u8 h_9649C0(void*, u32);
+extern void* g_8F0320_p;
+extern "C" void h_8C5D50(void*, void*, u32);
+extern "C" u32 h_6C3B10(u8, u32);
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -6299,6 +6303,22 @@ void sub_141267BE0(u8* a) {
 void sub_1412BEC10(u8* a) {
     if (void* p = h_1485370(a + 0x28, 8, g_12BEC10_s, 0xa02)) {
         h_12DE130(p, a);
+    }
+}
+
+
+void sub_1408F0320(u8* a) {
+    if (!(a[0x12] & 0x10) && h_9649C0(a, 0xc)) {
+        h_8C5D50(g_8F0320_p, a, 0xc);
+    }
+}
+
+void sub_1414BDAD0(u8* a, u32, u32, u32, u32 e, u32* f, u64* g) {
+    u8* rdx = *(u8**)a;
+    u8* rbx = *(u8**)(rdx + (long long)*(i32*)(a + 8) * 8 + 0x48);
+    if (*(u64*)(rbx + 0x90)) {
+        *f = h_6C3B10(rbx[0x71], *(u32*)(rdx + 0x18));
+        *g = (*(u64**)(rbx + 0x90))[e];
     }
 }
 
