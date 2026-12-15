@@ -1041,6 +1041,12 @@ def main() -> int:
             if v44 is not None:
                 d, c = gen_44_v16copy(row["name"], *v44)
                 cands.append((row, b, d, c))
+        if 112 <= sz <= 136:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_124_DBP:
+                d, c = gen_124_dbp(row["name"])
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1507,7 +1513,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_70.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_71.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1518,7 +1524,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_70.cpp"
+            row["unit"] = "src/game/sweep_templates_71.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1527,7 +1533,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_70.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_71.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3497,6 +3503,32 @@ def gen_44_v16copy(name: str, o1: str, o2: str) -> tuple[str, str]:
         return "", f"/* skip {name} */"
     d = f"struct O44v_{name} {{ u8 pad[{off1}]; V16 v; u8 rest[1]; }}; extern void f44v_{name}(u8*, const u8*);"
     c = f"bool {name}(O44v_{name}* dst, const O44v_{name}* src) {{ if (dst == src) return false; dst->v = src->v; f44v_{name}(dst->rest, src->rest); return true; }}"
+    return d, c
+
+
+SIG_124_DBP = [
+    "mov qword ptr [rsp + 8], rbx", "mov qword ptr [rsp + 0x10], rbp", "mov qword ptr [rsp + 0x20], rsi",
+    "push rdi", "sub rsp, 0x20", "mov ebx, edx", "mov ebp, ecx", "nop dword ptr [rax + rax]",
+    "mov edx, ebx", "mov ecx, ebp", "call T",
+    "lea r9, [rsp + 0x40]", "xor r8d, r8d", "mov edx, ebx", "lea rcx, [rip]", "mov rsi, rax", "call T",
+    "mov rdi, rax", "test rax, rax", "je T",
+    "lea rcx, [rax + 4]", "call T", "movzx ebx, al", "jmp T",
+    "xor ebx, ebx", "test rsi, rsi", "jne T", "test rdi, rdi", "jne T",
+    "mov rbx, qword ptr [rsp + 0x30]", "mov rax, rsi", "mov rsi, qword ptr [rsp + 0x48]",
+    "mov rbp, qword ptr [rsp + 0x38]", "add rsp, 0x20", "pop rdi", "ret",
+]
+
+
+def gen_124_dbp(name: str) -> tuple[str, str]:
+    d = (
+        f"extern void* f124g_{name}(u32, u32); extern u8* f124f_{name}(void*, u32, u32, u8*); "
+        f"extern u8 f124n_{name}(u8*); extern u8 g124_{name};"
+    )
+    c = (
+        f"void* {name}(u32 a, u32 b) {{ void* res; u8* row; do {{ "
+        f"res = f124g_{name}(a, b); u8 tmp; row = f124f_{name}(&g124_{name}, b, 0, &tmp); "
+        f"b = row ? f124n_{name}(row + 4) : 0; }} while (!res && row); return res; }}"
+    )
     return d, c
 
 
