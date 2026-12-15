@@ -712,8 +712,24 @@ def main() -> int:
         if sz == 30:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
-            if [norm(x) for x in ins] == SIG_30_INIT:
+            n_ins = [norm(x) for x in ins]
+            if n_ins == SIG_30_INIT:
                 d, c = gen_30_init(row["name"])
+                cands.append((row, b, d, c))
+            elif n_ins == SIG_30_VDTOR:
+                d, c = gen_30_vdtor(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 19:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_19_ARG3:
+                d, c = gen_19_arg3(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 21:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_21_FWD:
+                d, c = gen_21_fwd(row["name"])
                 cands.append((row, b, d, c))
         if sz == 46:
             b = match_mod.read_rva(pe, rva, sz)
@@ -1050,6 +1066,8 @@ def main() -> int:
         "struct Buf29 { void* vtbl; u64 f8, f10; u32 f18; u32 pad; u8* ptr; u8 data[1]; };\n"
         "struct N142 { N142* next; };\n"
         "struct HT142 { u64 cap; N142** buckets; };\n"
+        "struct O30 { virtual void dtor(u32) = 0; };\n"
+        "struct H30 { u8 pad[0x18]; O30* c; };\n"
         "static __forceinline void reg140_helper(u8* tbl, u64* raw, u64 id, u64(*fn)(u8*, u64*, u64*)) { fn(tbl, raw, &id); }\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
@@ -1087,7 +1105,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_42.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_43.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1098,7 +1116,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_42.cpp"
+            row["unit"] = "src/game/sweep_templates_43.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1107,7 +1125,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_42.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_43.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -1971,6 +1989,37 @@ def match_rcx_add_jmp(ins_list: list) -> str | None:
 
 def gen_rcx_add_jmp(name: str, off: str) -> tuple[str, str]:
     return f"extern void fma_{name}(u8*);", f"void {name}(u8* p) {{ fma_{name}(p + ({off})); }}"
+
+
+SIG_30_VDTOR = [
+    "cmp rcx, qword ptr [rip]", "je T", "mov rcx, qword ptr [rcx + 0x18]",
+    "test rcx, rcx", "je T", "mov rax, qword ptr [rcx]", "mov edx, 1",
+    "jmp qword ptr [rax]", "ret",
+]
+
+
+def gen_30_vdtor(name: str) -> tuple[str, str]:
+    d = f"extern H30* gs30v_{name};"
+    c = f"void {name}(H30* self) {{ if (self != gs30v_{name} && self->c) self->c->dtor(1); }}"
+    return d, c
+
+
+SIG_19_ARG3 = ["lea r8, [rip]", "lea rdx, [rip]", "jmp T"]
+
+
+def gen_19_arg3(name: str) -> tuple[str, str]:
+    d = f"extern u8 ga19_{name}, gb19_{name}; extern void f19_{name}(void*, u8*, u8*);"
+    c = f"void {name}(void* p) {{ f19_{name}(p, &gb19_{name}, &ga19_{name}); }}"
+    return d, c
+
+
+SIG_21_FWD = ["sub rsp, 0x28", "call T", "mov rcx, rax", "add rsp, 0x28", "jmp T"]
+
+
+def gen_21_fwd(name: str) -> tuple[str, str]:
+    d = f"extern void* fa21_{name}(); extern void fb21_{name}(void*);"
+    c = f"void {name}() {{ fb21_{name}(fa21_{name}()); }}"
+    return d, c
 
 
 if __name__ == "__main__":

@@ -47,12 +47,10 @@ def main() -> int:
         return False
 
     checks = [
-        (rb"\xe9", 5, lambda ins: [st.norm(x) for x in ins] == st.SIG_5_JMP),
-        (rb"\x48\x8b\x0d....\xe9", 12, lambda ins: [st.norm(x) for x in ins] == st.SIG_12_GLOB),
-        (rb"\x48\x8b\x89....\xe9", 12, lambda ins: st.match_rcx_deref_jmp(ins) is not None),
-        (rb"\x48\x8b\x49.\xe9", 9, lambda ins: st.match_rcx_deref_jmp(ins) is not None),
-        (rb"\x48\x81\xc1....\xe9", 12, lambda ins: st.match_rcx_add_jmp(ins) is not None),
-        (rb"\x48\x83\xc1.\xe9", 9, lambda ins: st.match_rcx_add_jmp(ins) is not None),
+        (rb"\x48\x3b\x0d....\x74\x13\x48\x8b\x49\x18", 30, lambda ins: [st.norm(x) for x in ins] == st.SIG_30_VDTOR),
+        (rb"\x48\x85\xc9\x75", 14, lambda ins: st.match_14_lea(ins) is not None),
+        (rb"\x4c\x8d\x05....\x48\x8d\x15....\xe9", 19, lambda ins: [st.norm(x) for x in ins] == st.SIG_19_ARG3),
+        (rb"\x48\x83\xec\x28\xe8....\x48\x8b\xc8\x48\x83\xc4\x28\xe9", 21, lambda ins: [st.norm(x) for x in ins] == st.SIG_21_FWD),
     ]
 
     hits: list[tuple[int, int]] = []
