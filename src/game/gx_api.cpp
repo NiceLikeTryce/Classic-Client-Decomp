@@ -424,6 +424,17 @@ extern GxApiV* g_gxv_1403E6140;
 extern GxApiV* g_gxv_1403E6160;
 extern void* g_ptr_1403F0540;
 extern u8* g_ptr_140419EE0;
+extern void tail_140411240(char*, u8, u32);
+
+struct S_C5E0 {
+    u8 pad0[0x168];
+    Pair16 items[1];
+};
+
+struct ResC5E0 {
+    Pair16* ptr;
+    u32 state;
+};
 
 struct Ver8 {
     u16 a;
@@ -965,6 +976,19 @@ bool sub_1403F0540() {
 
 void sub_140419EE0() {
     g_ptr_140419EE0[9] = 0;
+}
+
+#pragma float_control(precise, off, push)
+void sub_1403EA2E0(S_A2E0* s, const f32* src) {
+    if (s->v[0] != src[0] || s->v[1] != src[1] || s->v[2] != src[2] || s->v[3] != src[3]) {
+        s->dirty = 1;
+        *reinterpret_cast<__m128*>(s->v) = _mm_loadu_ps(src);
+    }
+}
+#pragma float_control(pop)
+
+void sub_140411240(char* p, u32 idx) {
+    tail_140411240(p - 0x2508, 3, idx);
 }
 
 } // namespace wow
