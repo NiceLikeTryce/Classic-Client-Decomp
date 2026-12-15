@@ -890,6 +890,13 @@ def main() -> int:
             if r8o is not None:
                 d, c = gen_9_r8add(row["name"], r8o)
                 cands.append((row, b, d, c))
+        if 50 <= sz <= 62:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            l56 = match_56_list(ins)
+            if l56 is not None:
+                d, c = gen_56_list(row["name"], *l56)
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1314,6 +1321,7 @@ def main() -> int:
         "template<u32 Off> struct P12b { struct I { u8 p[Off]; u32 f; }* inner; };\n"
         "struct V11c { virtual void f0(); virtual void f1(); };\n"
         "template<u32 Off> struct O11c { u8 pad[Off]; V11c* v; };\n"
+        "struct Node56 { Node56* next; };\n"
         "static __forceinline void reg140_helper(u8* tbl, u64* raw, u64 id, u64(*fn)(u8*, u64*, u64*)) { fn(tbl, raw, &id); }\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
@@ -1351,7 +1359,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_55.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_56.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1362,7 +1370,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_55.cpp"
+            row["unit"] = "src/game/sweep_templates_56.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1371,7 +1379,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_55.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_56.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -2819,6 +2827,36 @@ def match_9_r8add(ins_list: list) -> str | None:
 
 def gen_9_r8add(name: str, off: str) -> tuple[str, str]:
     return f"extern void f9r8_{name}(void*, void*, u8*);", f"void {name}(void* a, void* b, u8* c) {{ f9r8_{name}(a, b, c + ({off})); }}"
+
+
+def match_56_list(ins_list: list) -> tuple[str, str, str] | None:
+    if len(ins_list) != 17 or ins_list[15].mnemonic != "ret" or ins_list[16].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[0] != "mov rax, qword ptr [rip]" or n[2:4] != ["mov r10, qword ptr [rax]", "xor eax, eax"] or n[5:14] != [
+        "test rcx, rcx", "cmove r11, rax", "mov rax, qword ptr [r10]", "nop",
+        "cmp rax, r11", "je T", "mov rax, qword ptr [rax]", "cmp rax, r10", "jne T"
+    ]:
+        return None
+    m1 = re.fullmatch(r"lea r11, \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[1])
+    m2 = re.fullmatch(r"add r10, (0x[0-9a-f]+|\d+)", n[4])
+    m3 = re.fullmatch(r"mov eax, (0x[0-9a-f]+|\d+)", n[14])
+    if not (m1 and m2 and m3):
+        return None
+    return m1.group(1), m2.group(1), m3.group(1)
+
+
+def gen_56_list(name: str, off1: str, off2: str, k: str) -> tuple[str, str]:
+    d = f"extern Node56* const* g56_{name}; extern u32 f56_{name}(const u8*, u64, u64, u64);"
+    c = (
+        f"u32 {name}(const u8* p, u64 a2, u64 a3, u64 a4) {{ "
+        f"Node56* s = (Node56*)((u8*)(*g56_{name}) + {off2}); "
+        f"const Node56* t = p ? (const Node56*)(p + {off1}) : nullptr; "
+        f"Node56* cur = s->next; "
+        f"do {{ if (cur == t) return f56_{name}(p, a2, a3, a4); cur = cur->next; }} while (cur != s); "
+        f"return {k}; }}"
+    )
+    return d, c
 
 
 if __name__ == "__main__":
