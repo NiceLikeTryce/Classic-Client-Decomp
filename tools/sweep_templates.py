@@ -1174,6 +1174,32 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_7_DUP:
                 d, c = gen_7_dup(row["name"])
                 cands.append((row, b, d, c))
+        if 17 <= sz <= 22:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            r20_64 = match_20_rot64(ins)
+            if r20_64 is not None:
+                d, c = gen_20_rot64(row["name"], *r20_64)
+                cands.append((row, b, d, c))
+        if 9 <= sz <= 18:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            ddr = match_12_ddret(ins)
+            if ddr is not None:
+                d, c = gen_12_ddret(row["name"], *ddr)
+                cands.append((row, b, d, c))
+        if sz == 14:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_14_GTBL8:
+                d, c = gen_14_gtbl8(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 13:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_13_GTBL4:
+                d, c = gen_13_gtbl4(row["name"])
+                cands.append((row, b, d, c))
         if 74 <= sz <= 86:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1742,7 +1768,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_85.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_86.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1753,7 +1779,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_85.cpp"
+            row["unit"] = "src/game/sweep_templates_86.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1762,7 +1788,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_85.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_86.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -4360,6 +4386,54 @@ SIG_7_DUP = ["mov edx, ecx", "jmp T"]
 
 def gen_7_dup(name: str) -> tuple[str, str]:
     return f"extern void f7dup_{name}(u32, u32);", f"void {name}(u32 a) {{ f7dup_{name}(a, a); }}"
+
+
+def match_20_rot64(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 5 or ins_list[4].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[0] != "mov r9, r8" or n[2] != "mov r8d, edx":
+        return None
+    m1 = re.fullmatch(r"add rcx, (-?0x[0-9a-f]+|-?\d+)", n[1])
+    m2 = re.fullmatch(r"mov dl, (0x[0-9a-f]+|\d+)", n[3])
+    if not m1 or not m2:
+        return None
+    return m1.group(1), m2.group(1)
+
+
+def gen_20_rot64(name: str, off: str, k: str) -> tuple[str, str]:
+    d = f"extern void fr20_{name}(u8*, u8, u32, u64);"
+    c = f"void {name}(u8* p, u32 a2, u64 a3) {{ fr20_{name}(p + ({off}), {k}, a2, a3); }}"
+    return d, c
+
+
+def match_12_ddret(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 3 or ins_list[2].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    m1 = re.fullmatch(r"mov rax, qword ptr \[rcx(?: \+ (0x[0-9a-f]+|\d+))?\]", n[0])
+    m2 = re.fullmatch(r"mov rax, qword ptr \[rax(?: \+ (0x[0-9a-f]+|\d+))?\]", n[1])
+    if not (m1 and m2):
+        return None
+    return (m1.group(1) or "0"), (m2.group(1) or "0")
+
+
+def gen_12_ddret(name: str, o1: str, o2: str) -> tuple[str, str]:
+    return "", f"void* {name}(const u8* p) {{ return *(void* const*)(*(const u8* const*)(p + {o1}) + {o2}); }}"
+
+
+SIG_14_GTBL8 = ["mov eax, ecx", "lea rcx, [rip]", "mov rax, qword ptr [rcx + rax*8]", "ret"]
+
+
+def gen_14_gtbl8(name: str) -> tuple[str, str]:
+    return f"extern void* g14t8_{name}[];", f"void* {name}(u32 i) {{ return g14t8_{name}[i]; }}"
+
+
+SIG_13_GTBL4 = ["mov eax, ecx", "lea rcx, [rip]", "mov eax, dword ptr [rcx + rax*4]", "ret"]
+
+
+def gen_13_gtbl4(name: str) -> tuple[str, str]:
+    return f"extern u32 g13t4_{name}[];", f"u32 {name}(u32 i) {{ return g13t4_{name}[i]; }}"
 
 
 if __name__ == "__main__":
