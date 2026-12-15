@@ -59,6 +59,14 @@ struct GxApiV {
     virtual void f45(); virtual void f46(); virtual void f47();
     virtual void* f48(void*);
     virtual void f49(void**);
+    virtual void f50(); virtual void f51(); virtual void f52(); virtual void f53();
+    virtual void f54(); virtual void f55(); virtual void f56(); virtual void f57();
+    virtual void f58(); virtual void f59(); virtual void f60(); virtual void f61();
+    virtual void f62(); virtual void f63(); virtual void f64(); virtual void f65();
+    virtual void f66(); virtual void f67(); virtual void f68(); virtual void f69();
+    virtual void f70(); virtual void f71(); virtual void f72(); virtual void f73();
+    virtual void f74(); virtual void f75();
+    virtual void f76(void*);
 };
 
 extern u32 tail_b50_1403E2B50(const S_b50*);
@@ -74,6 +82,7 @@ extern const char* get_amd_1403E2AF0(u8);
 extern const char* get_nv_1403E2AF0(u8);
 extern const char* get_intel_1403E2AF0(u8);
 extern const char g_unknown_1403E2AF0[];
+extern GxApiV* g_gxv_1403E2150;
 
 u32 sub_1403E2B50(const S_b50* s) {
     u32 v = s->f14 >> 28;
@@ -141,6 +150,19 @@ const char* sub_1403E2AF0(const GxAdapter* a) {
         case 0x8086: return get_intel_1403E2AF0(a->info->intel);
         default: return g_unknown_1403E2AF0;
     }
+}
+
+void** sub_1403E2150(void** first, void** last, void** dst) {
+    for (; first != last; ++first, ++dst) {
+        void* val = *first;
+        *first = nullptr;
+        void* old = *dst;
+        *dst = val;
+        if (old) {
+            g_gxv_1403E2150->f76(old);
+        }
+    }
+    return dst;
 }
 
 } // namespace wow
