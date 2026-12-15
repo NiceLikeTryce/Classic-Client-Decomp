@@ -1111,6 +1111,7 @@ extern void (*g_fn1424D7840)();
 extern void (*g_fn1424D7D30)();
 extern void (*g_fn1424F08D0)();
 extern void (*g_fn1424FB560)();
+extern u64 g_p140590540;
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -2898,4 +2899,6 @@ void sub_1424D7D30() { if (g_fn1424D7D30) g_fn1424D7D30(); }
 void sub_1424F08D0() { if (g_fn1424F08D0) g_fn1424F08D0(); }
 void sub_1424FB560() { if (g_fn1424FB560) g_fn1424FB560(); }
 const u8* sub_1425482C0(const u8* const* a) { return a[4] + 0x4c8; }
+void sub_140590540(u8* a, u32 b) { u8* p = *(u8**)(a + 0x28); *(u64*)(p + 0x10) = g_p140590540; *(u32*)(p + 8) = 1; *(u32*)p = (b != 0); *(u8**)(a + 0x28) += 0x18; }
+u8 sub_140A9F570(u8* a, const u8* b) { a[0x30] = b[0x30]; a[0x31] = b[0x31]; a[0x32] = b[0x32]; a[0x33] = b[0x33]; *(u32*)(a + 0x34) = *(const u32*)(b + 0x34); return 1; }
 } // namespace wow
