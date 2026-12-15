@@ -668,6 +668,7 @@ extern u8 g_b_1402BBA10;
 extern u8 g_obj_140991850[];
 struct S_A3A0 { u8 pad[0x1c]; u8 f1c; };
 struct S_AB70 { u8 pad[0x30]; u64 f30; };
+struct S_05A0 { u8 pad0[0x10]; u8 f10; u8 pad1[0xf]; u64 f20; };
 struct S_34D0 { u8 pad0[0x18]; int f18; };
 struct S_34E0 { u8 pad0[0x18]; long long f18; u8 pad1[0x10]; int f30; };
 extern u32 g_val_1414A6440;
@@ -1834,5 +1835,24 @@ bool sub_140A8A3A0(S_A3A0* dst, const S_A3A0* src) { dst->f1c = src->f1c; return
 bool sub_140A8AB70(S_AB70* dst, const S_AB70* src) { dst->f30 = src->f30; return true; }
 void* sub_140AED960(void* p) { return p; }
 bool sub_140B1CED0() { return true; }
+
+void sub_140B905A0(S_05A0* s) { s->f10 = 0; s->f20 = 0; }
+void sub_140BD28E0(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0xb8) = v; }
+void* sub_140C7EC60(void* p) { return p; }
+void sub_14106D900(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0xba38) = v; }
+void sub_14106D930(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0xba50) = v; }
+void sub_14106DAF0(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0xc978) = v; }
+void sub_14106DBB0(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0xee20) = v; }
+void sub_14106DD40(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0x12b60) = v; }
+void sub_14106DE90(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0x15168) = v; }
+void sub_14106DFD0(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0x15550) = v; }
+void sub_14106E030(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0x15698) = v; }
+void sub_14106E0A0(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0x156d0) = v; }
+void sub_14106E100(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0x15700) = v; }
+void sub_14106E1B0(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0x15758) = v; }
+void sub_14106E270(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0x157b8) = v; }
+void sub_14106E2D0(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0x157e8) = v; }
+void sub_14106E3B0(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0x15858) = v; }
+void sub_14106E3E0(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0x15870) = v; }
 
 } // namespace wow
