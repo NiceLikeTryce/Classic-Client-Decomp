@@ -709,6 +709,34 @@ def main() -> int:
                     if oa is not None:
                         d, c = gen_rcx_add_jmp(row["name"], oa)
                         cands.append((row, b, d, c))
+        if 38 <= sz <= 46:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            m43 = match_43_init(ins)
+            if m43 is not None:
+                d, c = gen_43_init(row["name"], *m43)
+                cands.append((row, b, d, c))
+        if 34 <= sz <= 40:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            m37 = match_37_init(ins)
+            if m37 is not None:
+                d, c = gen_37_init(row["name"], m37)
+                cands.append((row, b, d, c))
+        if sz in (7, 10):
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            k10 = match_10_k(ins)
+            if k10 is not None:
+                d, c = gen_10_k(row["name"], k10)
+                cands.append((row, b, d, c))
+        if sz in (10, 13):
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            k13 = match_13_k(ins)
+            if k13 is not None:
+                d, c = gen_13_k(row["name"], k13)
+                cands.append((row, b, d, c))
         if sz == 28:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1144,7 +1172,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_45.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_46.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1155,7 +1183,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_45.cpp"
+            row["unit"] = "src/game/sweep_templates_46.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1164,7 +1192,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_45.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_46.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -2172,6 +2200,85 @@ SIG_78_ADAPT = [
 def gen_78_adapt(name: str) -> tuple[str, str]:
     c = f"void* {name}(void* a1, void(*fn)(void*, void*, u32, u32, u32), void* a3, u32* a4, u32* a5, u32* a6) {{ fn(a3, a1, *a4, *a5, *a6); return a1; }}"
     return "", c
+
+
+def match_43_init(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 8:
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[0] != "sub rsp, 0x28" or n[2] != "lea rcx, [rip]" or n[4:] != ["call T", "lea rcx, [rip]", "add rsp, 0x28", "jmp T"]:
+        return None
+    if n[1] == "xor edx, edx":
+        k1 = "0"
+    else:
+        m1 = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", n[1])
+        if not m1:
+            return None
+        k1 = m1.group(1)
+    if n[3] == "xor r8d, r8d":
+        k2 = "0"
+    else:
+        m2 = re.fullmatch(r"mov r8d, (0x[0-9a-f]+|\d+)", n[3])
+        if m2:
+            k2 = m2.group(1)
+        else:
+            m3 = re.fullmatch(r"lea r8d, \[rdx ([+-]) (0x[0-9a-f]+|\d+)\]", n[3])
+            if not m3:
+                return None
+            k2 = f"({k1} {m3.group(1)} {m3.group(2)})"
+    return k1, k2
+
+
+def gen_43_init(name: str, k1: str, k2: str) -> tuple[str, str]:
+    d = f"extern u8 go43_{name}, gd43_{name}; extern void f43_{name}(void*, u32, u32); extern i32 fa43_{name}(void*);"
+    c = f"i32 {name}() {{ f43_{name}(&go43_{name}, {k1}, {k2}); return fa43_{name}(&gd43_{name}); }}"
+    return d, c
+
+
+def match_37_init(ins_list: list) -> str | None:
+    if len(ins_list) != 7:
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[0] != "sub rsp, 0x28" or n[2:] != ["lea rcx, [rip]", "call T", "lea rcx, [rip]", "add rsp, 0x28", "jmp T"]:
+        return None
+    if n[1] == "xor edx, edx":
+        return "0"
+    m = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", n[1])
+    return m.group(1) if m else None
+
+
+def gen_37_init(name: str, k1: str) -> tuple[str, str]:
+    d = f"extern u8 go37_{name}, gd37_{name}; extern void f37_{name}(void*, u32); extern i32 fa37_{name}(void*);"
+    c = f"i32 {name}() {{ f37_{name}(&go37_{name}, {k1}); return fa37_{name}(&gd37_{name}); }}"
+    return d, c
+
+
+def match_10_k(ins_list: list) -> str | None:
+    if len(ins_list) != 2 or ins_list[1].mnemonic != "jmp":
+        return None
+    n0 = norm(ins_list[0])
+    if n0 == "xor edx, edx":
+        return "0"
+    m = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", n0)
+    return m.group(1) if m else None
+
+
+def gen_10_k(name: str, k: str) -> tuple[str, str]:
+    return f"extern void fk10_{name}(void*, u32);", f"void {name}(void* p) {{ fk10_{name}(p, {k}); }}"
+
+
+def match_13_k(ins_list: list) -> str | None:
+    if len(ins_list) != 3 or ins_list[2].mnemonic != "jmp" or norm(ins_list[0]) != "mov r8, rdx":
+        return None
+    n1 = norm(ins_list[1])
+    if n1 == "xor edx, edx":
+        return "0"
+    m = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", n1)
+    return m.group(1) if m else None
+
+
+def gen_13_k(name: str, k: str) -> tuple[str, str]:
+    return f"extern void fk13_{name}(void*, u32, void*);", f"void {name}(void* p, void* q) {{ fk13_{name}(p, {k}, q); }}"
 
 
 if __name__ == "__main__":
