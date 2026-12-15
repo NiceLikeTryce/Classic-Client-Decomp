@@ -1675,6 +1675,14 @@ struct Vec_BD7A10 { VecElem_BD7A10* data; u64 count; long long cap; };
 extern void h_BD7A10(u8*);
 extern u8 g_BD7A10[];
 
+
+extern void h_1AF4240_1(u8*);
+extern u8 g_1AF4240_s[];
+extern void h_1AF4240_2(u8*, u32, u32);
+extern void h_1C599F0(u8*, u64);
+extern u8 g_1C599F0_s1[];
+extern u8 g_1C599F0_s2[];
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -4419,6 +4427,33 @@ void sub_140BD7A10(Vec_BD7A10* v) {
     if (v->cap >= 0) {
         h_24B11C0((u8*)v->data, g_BD7A10, -6, 0);
         v->data = 0;
+    }
+}
+
+
+void sub_141AF4240(u8* a) {
+    u8* p = *(u8**)(a + 0x2e8);
+    if (p) {
+        h_1AF4240_1(p + 0x30);
+        if (*(long long*)(p + 0x28) >= 0) {
+            h_24B11C0(*(u8**)(p + 0x18), g_1AF4240_s, -6, 0);
+            *(u64*)(p + 0x18) = 0;
+        }
+        h_1AF4240_2(*(u8**)(a + 0x2e8), 0x48, 1);
+        *(u64*)(a + 0x2e8) = 0;
+    }
+}
+
+void sub_141C599F0(u8** a) {
+    u8* p = *a;
+    while (p) {
+        h_1C599F0((u8*)a, *(u64*)(p + 8));
+        u8* next = *(u8**)(p + 0x10);
+        if (*(long long*)(p + 0x170) >= 0) {
+            h_24B11C0(*(u8**)(p + 0x160), g_1C599F0_s1, -6, 0);
+        }
+        h_24B11C0(p, g_1C599F0_s2, -6, 0);
+        p = next;
     }
 }
 
