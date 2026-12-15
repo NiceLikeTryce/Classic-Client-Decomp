@@ -11,6 +11,8 @@ struct S_b50 {
 struct Gx150 {
     u8 pad[0x150];
     u8 f150;
+    u8 f151;
+    u8 f152;
 };
 
 struct Gx152 {
@@ -56,12 +58,20 @@ struct GxApiV {
     virtual void f6();
     virtual void f7();
     virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
-    virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
-    virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
-    virtual void f20(); virtual void f21(); virtual void f22(); virtual void f23();
+    virtual void f12(); virtual void f13(); virtual void f14();
+    virtual void f15(Rect16*, void*);
+    virtual void f16();
+    virtual void f17(void*);
+    virtual void f18(void*);
+    virtual void f19(void*);
+    virtual void f20(void*);
+    virtual void f21();
+    virtual void f22(void*);
+    virtual void f23(void*);
     virtual void f24(); virtual void f25();
     virtual void f26(void*);
-    virtual void f27(); virtual void f28(); virtual void f29(); virtual void f30(); virtual void f31();
+    virtual void f27(Rect16*);
+    virtual void f28(); virtual void f29(); virtual void f30(); virtual void f31();
     virtual void f32(void*);
     virtual void f33(); virtual void f34(); virtual void f35(); virtual void f36();
     virtual void f37(); virtual void f38(); virtual void f39(); virtual void f40();
@@ -115,6 +125,15 @@ extern u32 g_gen_1403E3C50;
 extern GxApiV* g_gxv_1403E3C50;
 extern void* g_lock_1403E3C50;
 extern void unlock_gx_1403E3C50(void*);
+extern GxApiV* g_gxv_1403E39D0;
+extern GxApiV* g_gxv_1403E39F0;
+extern GxApiV* g_gxv_1403E3A10;
+extern GxApiV* g_gxv_1403E3A40;
+extern GxApiV* g_gxv_1403E3A60;
+extern GxApiV* g_gxv_1403E3A80;
+extern GxApiV* g_gxv_1403E3AA0;
+extern Gx150* g_gx151_1403E3D80;
+extern GxApiV* g_gxv_1403E3DA0;
 
 u32 sub_1403E2B50(const S_b50* s) {
     u32 v = s->f14 >> 28;
@@ -265,6 +284,44 @@ void sub_1403E3C50() {
     g_flag1_1403E3C50 = 0;
     unlock_cs_1403E3C50(g_cs_1403E3C50);
     unlock_gx_1403E3C50(g_lock_1403E3C50);
+}
+
+void sub_1403E39D0(void* a) {
+    g_gxv_1403E39D0->f19(a);
+}
+
+void sub_1403E39F0(void* a) {
+    g_gxv_1403E39F0->f20(a);
+}
+
+Rect16* sub_1403E3A10(Rect16* out, void* a) {
+    g_gxv_1403E3A10->f15(out, a);
+    return out;
+}
+
+void sub_1403E3A40(void* a) {
+    g_gxv_1403E3A40->f17(a);
+}
+
+void sub_1403E3A60(void* a) {
+    g_gxv_1403E3A60->f18(a);
+}
+
+void sub_1403E3A80(void* a) {
+    g_gxv_1403E3A80->f22(a);
+}
+
+void sub_1403E3AA0(void* a) {
+    g_gxv_1403E3AA0->f23(a);
+}
+
+bool sub_1403E3D80() {
+    return g_gx151_1403E3D80 && g_gx151_1403E3D80->f151 != 0;
+}
+
+Rect16* sub_1403E3DA0(Rect16* out) {
+    g_gxv_1403E3DA0->f27(out);
+    return out;
 }
 
 } // namespace wow
