@@ -1636,6 +1636,16 @@ extern void h_2B95B0_1(u8*);
 extern void h_2B95B0_2(Msg_2B95B0*);
 extern void h_2B95B0_3(Msg_2B95B0*);
 
+
+extern void h_2BD910(void*);
+struct Msg_13C28F0 { u8 pad[0x20]; M16_528260 m; };
+extern void h_13C28F0(Msg_13C28F0*);
+struct Msg_15C7CC0 { u8 pad[0x20]; u8 v; u8 pad2[7]; };
+extern u8* h_15C7CC0_1();
+extern u32 h_15C7CC0_2(u8*, u32);
+extern void h_15C7CC0_3(Msg_15C7CC0*);
+extern void h_15C7CC0_4(Msg_15C7CC0*);
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -4289,6 +4299,29 @@ void sub_1402B95B0(M16_528260* a, f32* b, u8 c) {
     m.b = *b;
     m.c = c;
     h_2B95B0_3(&m);
+}
+
+
+void sub_1413C28F0(M16_528260* a) {
+    Msg_13C28F0 m;
+    h_13C28F0(&m);
+    m.m = *a;
+    h_2BD910(&m);
+}
+
+u32 sub_1415C7CC0(u8* a) {
+    if (h_15C7CC0_1()) {
+        u8 b = h_15C7CC0_2(a, 1) != 0;
+        Msg_15C7CC0 m1;
+        h_15C7CC0_3(&m1);
+        m1.v = b;
+        h_2BD910(&m1);
+        Msg_15C7CC0 m2;
+        h_15C7CC0_4(&m2);
+        m2.v = b;
+        h_2BD910(&m2);
+    }
+    return 0;
 }
 
 } // namespace wow
