@@ -1532,6 +1532,9 @@ extern void h_24DC620_2(u8*, u64, u32);
 extern void h_24E7E90_1(u8*, u8*);
 extern void h_24E7E90_2(u8*, u8*);
 
+
+extern void h_C05190(u8*, u8*);
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -3905,6 +3908,14 @@ u8 sub_1424E7E90(u8* a, u8* b) {
     h_24E7E90_1(a + 0x20, b + 0x20);
     h_24E7E90_2(a + 0x60, b + 0x60);
     return 1;
+}
+
+
+u8 sub_140C05190(u8* a, u8* b) {
+    u8 v = 0;
+    h_C05190(b, &v);
+    *a = v;
+    return *(u32*)(b + 0x1c) <= *(u32*)(b + 0x18);
 }
 
 } // namespace wow
