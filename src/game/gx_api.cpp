@@ -428,7 +428,46 @@ extern void tail_140411240(char*, u8, u32);
 struct Elem58 { u8 data[0x58]; };
 extern Elem58 g_arr_14050FF1C[];
 extern void* g_ptr_140551604;
+struct S_5F40 { u8 pad[0x24]; u8 f24; };
 struct S_0428 { u8 pad[0x14]; u32 f14; };
+extern bool helper_140A76E20(void*, u32);
+struct MsgBase {
+    u64 f08, f10;
+    u32 f18, f1c;
+    MsgBase() : f18(0) {}
+    virtual ~MsgBase() = default;
+};
+struct S_3FF0 : MsgBase {
+    u64 f20; u32 f28, f2c; u64 f30, f38;
+    S_3FF0() : f2c(0), f30(0), f38(0) {}
+};
+struct S_1F60 : MsgBase {
+    u64 f20, f28, f30, f38, f40, f48, f50, f58;
+    S_1F60() : f48(0), f50(0), f58(0) {}
+};
+struct S_2650 : MsgBase {
+    u16* f20;
+    u16 f28;
+    S_2650(u16 v) : f20(&f28) { *f20 = v; }
+};
+struct S_BE90 : MsgBase {
+    u64 f20; u32 f28; u8 f2c;
+    S_BE90() : f20(0), f28(0), f2c(0) {}
+};
+struct S_8D50 {
+    struct Inner { u32 a; u8 b; };
+    virtual ~S_8D50() = default;
+    Inner* ptr;
+    Inner data;
+    S_8D50(u32 a, u8 b) : ptr(&data) { ptr->a = a; ptr->b = b; }
+};
+struct S_8EC0 {
+    struct Inner { u64 a; u8 b; };
+    virtual ~S_8EC0() = default;
+    Inner* ptr;
+    Inner data;
+    S_8EC0(u8 b, u64 a) : ptr(&data) { ptr->a = a; ptr->b = b; }
+};
 
 struct S_C5E0 {
     u8 pad0[0x168];
@@ -1035,6 +1074,35 @@ u32 sub_14056D65C(u32 x) {
 
 u32 sub_14056DACC(u32 x) {
     return ((x & 0x3Fu) << 24) | x;
+}
+
+S_3FF0* sub_140A53FF0(S_3FF0* self) {
+    return new (self) S_3FF0();
+}
+
+bool sub_140A76E20(void*, void* p) {
+    helper_140A76E20(p, 0x36ac);
+    return true;
+}
+
+S_1F60* sub_140A81F60(S_1F60* self) {
+    return new (self) S_1F60();
+}
+
+S_2650* sub_140A82650(S_2650* self, u16 v) {
+    return new (self) S_2650(v);
+}
+
+S_BE90* sub_140A9BE90(S_BE90* self) {
+    return new (self) S_BE90();
+}
+
+S_8D50* sub_140AA8D50(S_8D50* self, u32 a, u8 b) {
+    return new (self) S_8D50(a, b);
+}
+
+S_8EC0* sub_140AA8EC0(S_8EC0* self, u8 b, u64 a) {
+    return new (self) S_8EC0(b, a);
 }
 
 } // namespace wow
