@@ -1031,6 +1031,8 @@ extern u8 g_tbl1422A24C0[];
 extern const u8* g_p14032A900;
 extern const u8* g_p14032B440;
 extern u8 g_b140401230;
+struct S13_824680 { u32 a, b, c; u16 d, e; u8 f, g, h; };
+struct S24_1288ED0 { u32 f0, f4, f8, fc, f10, f14; };
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -2690,4 +2692,7 @@ i32 sub_141D70330(const u32* const* a, const u32* const* b) { u32 x = **a, y = *
 const u8* sub_14032A900(u32 a) { const u8* p = g_p14032A900; if (!p) return nullptr; const u8* n = *(const u8* const*)(p + 0x2b8); while (n) { if (*(const u32*)(n + 8) == a) return n; n = *(const u8* const*)(n + 0xd0); } return nullptr; }
 void sub_14032B440(u64 a) { const u8* p = g_p14032B440; if (p && a) { auto fn = *(void(**)(const u8*, u64))(p + 0x1f0); if (fn) fn(p, a); } }
 void sub_140401230(const u8* a, const u8* b) { if (g_b140401230) { u8* o = *(u8* const*)(a + 0x440); (*(void(***)(u8*, u64))o)[0x198 / 8](o, *(const u64*)(b + 0x88)); } }
+S13_824680* sub_140824680(S13_824680* dst, const S13_824680* src) { dst->a = src->a; dst->b = src->b; dst->c = src->c; dst->d = src->d; dst->e = src->e; dst->f = src->f; dst->g = src->g; dst->h = src->h; return dst; }
+const S24_1288ED0* sub_141288ED0(const S24_1288ED0* cur, const S24_1288ED0* end, const S24_1288ED0* key) { for (; cur != end; ++cur) { if (cur->f8 == key->f8 && cur->fc == key->fc && cur->f10 == key->f10) break; } return cur; }
+u64* sub_1406DA440(const u64* a, const u64* b, u64* c) { for (; a != b; ++a, ++c) { if (c) *c = *a; } return c; }
 } // namespace wow
