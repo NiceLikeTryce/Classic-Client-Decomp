@@ -82,6 +82,15 @@ struct GxTblCount {
     u64 rest[17];
 };
 
+struct S74A0 {
+    u8 pad[8];
+    u8 data[1];
+};
+
+struct Buf74C0 {
+    u8 data[0x20];
+};
+
 struct GxApiV {
     virtual void f0(); virtual void f1(); virtual void f2();
     virtual void f3(u32);
@@ -131,8 +140,9 @@ struct GxApiV {
     virtual void f62();
     virtual void f63(void*, void*);
     virtual void f64(void*, void*, void*);
-    virtual void f65();
-    virtual void f66(); virtual void f67(); virtual void f68(); virtual void f69();
+    virtual void f65(void*, void*, void*);
+    virtual void f66(void*, void*, void*);
+    virtual void f67(); virtual void f68(); virtual void f69();
     virtual void* f70(void*, u32);
     virtual void* f71(void*);
     virtual void f72(); virtual void f73();
@@ -213,6 +223,15 @@ extern void fn_1403E6CE0(void*, void*);
 extern GxTblRow g_tbl_1403E6CF0[];
 extern GxTblCount g_tbl_1403E6D10[];
 extern GxApiV* g_gxv_1403E6D30;
+extern GxApiV* g_gxv_1403E6D50;
+extern GxApiV* g_gxv_1403E6D70;
+extern f32 g_f0_1403E7040, g_f1_1403E7040, g_f2_1403E7040, g_f3_1403E7040, g_f4_1403E7040, g_f5_1403E7040;
+extern u32 fn_1403E74A0(void*, void*);
+extern void fill_1403E74C0(Buf74C0*);
+extern u8 g_cur_1403E74C0;
+extern void apply_1403E74C0(Buf74C0*, u8);
+extern void* g_lock_1403E74C0;
+extern void unlock_1403E74C0(void*);
 extern GxApiV* g_gxv_1403E59F0;
 extern u8 g_flag_1403E5AB0;
 extern GxApiV* g_gxv_1403E5BA0;
@@ -558,6 +577,40 @@ u32 sub_1403E6D10(u8 a) {
 
 void sub_1403E6D30(void* a, void* b, void* c) {
     g_gxv_1403E6D30->f64(a, b, c);
+}
+
+void sub_1403E6D50(void* a, void* b, void* c) {
+    g_gxv_1403E6D50->f66(a, b, c);
+}
+
+void sub_1403E6D70(void* a, void* b, void* c) {
+    g_gxv_1403E6D70->f65(a, b, c);
+}
+
+void sub_1403E7040(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) {
+    g_f0_1403E7040 = a;
+    g_f1_1403E7040 = b;
+    g_f4_1403E7040 = e;
+    g_f5_1403E7040 = f;
+    g_f2_1403E7040 = c;
+    g_f3_1403E7040 = d;
+}
+
+u32 sub_1403E74A0(S74A0* s, void* p) {
+    if (p) {
+        return fn_1403E74A0(p, s->data);
+    }
+    return 0;
+}
+
+void sub_1403E74C0() {
+    Buf74C0 b;
+    fill_1403E74C0(&b);
+    if (g_cur_1403E74C0 != b.data[0]) {
+        g_cur_1403E74C0 = b.data[0];
+        apply_1403E74C0(&b, 1);
+        unlock_1403E74C0(g_lock_1403E74C0);
+    }
 }
 
 } // namespace wow
