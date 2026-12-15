@@ -1138,6 +1138,42 @@ def main() -> int:
             if b71 is not None:
                 d, c = gen_71_b3(row["name"], *b71)
                 cands.append((row, b, d, c))
+        if sz == 8:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_8_ARG2:
+                d, c = gen_8_arg2(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 10:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_10_IARG2:
+                d, c = gen_10_iarg2(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 11:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_11_EDXG:
+                d, c = gen_11_edxg(row["name"])
+                cands.append((row, b, d, c))
+        if 10 <= sz <= 18:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            dd = match_13_dd(ins)
+            if dd is not None:
+                d, c = gen_13_dd(row["name"], *dd)
+                cands.append((row, b, d, c))
+            else:
+                sb = match_12_setb(ins)
+                if sb is not None:
+                    d, c = gen_12_setb(row["name"], *sb)
+                    cands.append((row, b, d, c))
+        if sz == 7:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_7_DUP:
+                d, c = gen_7_dup(row["name"])
+                cands.append((row, b, d, c))
         if 74 <= sz <= 86:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1706,7 +1742,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_84.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_85.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1717,7 +1753,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_84.cpp"
+            row["unit"] = "src/game/sweep_templates_85.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1726,7 +1762,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_84.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_85.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -4266,6 +4302,64 @@ def gen_71_b3(name: str, off: str, sh: str, k: str) -> tuple[str, str]:
         f"f71a_{name}(a, g71_{name}); f71b_{name}(a, bit); f71c_{name}(a, {k}); }}"
     )
     return d, c
+
+
+SIG_8_ARG2 = ["mov rcx, rdx", "jmp T"]
+
+
+def gen_8_arg2(name: str) -> tuple[str, str]:
+    return f"extern void f8a2_{name}(void*);", f"void {name}(void*, void* b) {{ f8a2_{name}(b); }}"
+
+
+SIG_10_IARG2 = ["mov rcx, rdx", "jmp qword ptr [rip]"]
+
+
+def gen_10_iarg2(name: str) -> tuple[str, str]:
+    return f"extern void (*const g10a2_{name})(void*);", f"void {name}(void*, void* b) {{ g10a2_{name}(b); }}"
+
+
+SIG_11_EDXG = ["mov edx, dword ptr [rip]", "jmp T"]
+
+
+def gen_11_edxg(name: str) -> tuple[str, str]:
+    return f"extern u32 g11d_{name}; extern void f11d_{name}(void*, u32);", f"void {name}(void* a) {{ f11d_{name}(a, g11d_{name}); }}"
+
+
+def match_13_dd(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 3 or ins_list[2].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    m1 = re.fullmatch(r"mov rcx, qword ptr \[rcx(?: \+ (0x[0-9a-f]+|\d+))?\]", n[0])
+    m2 = re.fullmatch(r"mov rcx, qword ptr \[rcx(?: \+ (0x[0-9a-f]+|\d+))?\]", n[1])
+    if not (m1 and m2):
+        return None
+    return (m1.group(1) or "0"), (m2.group(1) or "0")
+
+
+def gen_13_dd(name: str, o1: str, o2: str) -> tuple[str, str]:
+    return f"extern void f13dd_{name}(void*);", f"void {name}(const u8* p) {{ f13dd_{name}(*(void* const*)(*(const u8* const*)(p + {o1}) + {o2})); }}"
+
+
+def match_12_setb(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 3 or ins_list[2].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    m1 = re.fullmatch(r"mov byte ptr \[rcx(?: \+ (0x[0-9a-f]+|\d+))?\], dl", n[0])
+    m2 = re.fullmatch(r"mov rcx, qword ptr \[rcx(?: \+ (0x[0-9a-f]+|\d+))?\]", n[1])
+    if not (m1 and m2):
+        return None
+    return (m1.group(1) or "0"), (m2.group(1) or "0")
+
+
+def gen_12_setb(name: str, o1: str, o2: str) -> tuple[str, str]:
+    return f"extern void f12sb_{name}(void*);", f"void {name}(u8* p, u8 v) {{ p[{o1}] = v; f12sb_{name}(*(void**)(p + {o2})); }}"
+
+
+SIG_7_DUP = ["mov edx, ecx", "jmp T"]
+
+
+def gen_7_dup(name: str) -> tuple[str, str]:
+    return f"extern void f7dup_{name}(u32, u32);", f"void {name}(u32 a) {{ f7dup_{name}(a, a); }}"
 
 
 if __name__ == "__main__":
