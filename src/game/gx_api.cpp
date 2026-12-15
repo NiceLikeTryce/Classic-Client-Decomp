@@ -17,6 +17,15 @@ struct Gx152 {
     u8 f152;
 };
 
+struct GxBufDesc {
+    u8 a;
+    u8 b;
+    u64 size;
+    u8 c;
+    u32 d;
+    void* e;
+};
+
 struct GxApiV {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
@@ -31,7 +40,7 @@ struct GxApiV {
     virtual void f37(); virtual void f38(); virtual void f39(); virtual void f40();
     virtual void f41(); virtual void f42(); virtual void f43(); virtual void f44();
     virtual void f45(); virtual void f46(); virtual void f47();
-    virtual void f48(void*);
+    virtual void* f48(void*);
     virtual void f49(void**);
 };
 
@@ -41,6 +50,8 @@ extern GxApiV* g_gxv_1403E2C20;
 extern Gx152* g_gx152_1403E2CA0;
 extern GxApiV* g_gxv_1403E2D50;
 extern GxApiV* g_gxv_1403E2E00;
+extern GxApiV* g_gxv_1403E2D70;
+extern GxApiV* g_gxv_1403E2DC0;
 
 u32 sub_1403E2B50(const S_b50* s) {
     u32 v = s->f14 >> 28;
@@ -73,6 +84,28 @@ void sub_1403E2E00(void** p) {
         g_gxv_1403E2E00->f49(p);
         *p = nullptr;
     }
+}
+
+void* sub_1403E2D70(u8 a, u8 b, u32 w, u32 h, void* e) {
+    GxBufDesc desc;
+    desc.a = a;
+    desc.b = b;
+    desc.c = 0xff;
+    desc.d = 0;
+    desc.size = static_cast<u64>(w * h);
+    desc.e = e;
+    return g_gxv_1403E2D70->f48(&desc);
+}
+
+void* sub_1403E2DC0(u8 a, u8 b, u64 size, void* e) {
+    GxBufDesc desc;
+    desc.a = a;
+    desc.b = b;
+    desc.size = size;
+    desc.c = 0xff;
+    desc.d = 0;
+    desc.e = e;
+    return g_gxv_1403E2DC0->f48(&desc);
 }
 
 } // namespace wow
