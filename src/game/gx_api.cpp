@@ -612,7 +612,8 @@ extern const char g_str_141088BB0[];
 extern const char g_str_1410881F0[];
 extern void reg_141088070(u64, u32, const char*, u32, u32, u32);
 extern int helper_14031F2D0(void*, void*, u32);
-extern u64 helper_1404F0400();
+struct TimeHM { u32 sec; u8 min; };
+extern TimeHM helper_1404F0400();
 extern int helper_140504C68(char*, char*);
 extern int helper_140525DDC(u32, u32, void*);
 struct S_7460 { u8 pad0[0x28]; void* f28; u8 pad1[8]; u8 f38[1]; };
@@ -622,6 +623,13 @@ extern u8 g_obj_14097DFB0[];
 extern void* helper_14097DFB0(u8*, void*);
 extern u8 g_obj_140A0DB70[];
 extern void helper_140A0DB70(u8*, u32);
+struct S_5A30 { u8 pad0[0x20]; u8 f20[0x10]; u32 f30; u32 f34; };
+extern void helper1_140B25A30(void*, u8*);
+extern void helper2_140B25A30(void*, u32*);
+extern void helper3_140B25A30(void*, u8*);
+struct Inner_A2F0 { u8 pad0[0x168]; u8 f168; u8 pad1[3]; u32 f16c; u8 pad2[0x70]; u32 f1e0; };
+struct S_A2F0 { u64 pad; Inner_A2F0* p; };
+struct S_A300 { u8 pad[0x1970]; u32 f1970; };
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -1615,8 +1623,8 @@ u32 sub_14031F2D0(void* a, void* b) {
 }
 
 u32 sub_1404F0400() {
-    u64 t = helper_1404F0400();
-    return static_cast<u32>(t) + static_cast<u8>(t >> 32) * 0x3c;
+    TimeHM t = helper_1404F0400();
+    return t.sec + t.min * 0x3c;
 }
 
 bool sub_140504C68(char* a, char* b) {
@@ -1644,6 +1652,32 @@ bool sub_14097DFB0(void* p) {
 u32 sub_140A0DB70() {
     helper_140A0DB70(g_obj_140A0DB70, 1);
     return 0;
+}
+
+void sub_140B25A30(S_5A30* s, void* ds) {
+    helper1_140B25A30(ds, s->f20);
+    u32 a = 0;
+    helper2_140B25A30(ds, &a);
+    s->f30 = a;
+    u8 b = 0;
+    helper3_140B25A30(ds, &b);
+    s->f34 = b >> 7;
+}
+
+bool sub_14124A2F0(const S_A2F0* s) {
+    return (s->p->f1e0 >> 7) & 1;
+}
+
+bool sub_14124A300(const S_A300* s) {
+    return (s->f1970 >> 6) & 1;
+}
+
+bool sub_14124A690(const S_A2F0* s) {
+    return (s->p->f16c >> 0xd) & 1;
+}
+
+bool sub_14124A6A0(const S_A2F0* s) {
+    return s->p->f168 & 1;
 }
 
 } // namespace wow
