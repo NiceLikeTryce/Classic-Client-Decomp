@@ -15,12 +15,12 @@ This document is the permanent reference guide for our methodology, goals, and p
 
 ## Execution Phases
 
-### Phase 1: Big-Net Sweeps (Current Phase)
+### Phase 1: Big-Net Sweeps (Completed: 27,528 functions / 1,093,323 bytes / 2.73%)
 - Scan the binary directly for large repeating patterns and fix crooked function boundaries where needed.
 - Batch-match and verify every candidate to 100% byte accuracy before committing.
 - Continue until high-volume repeating chunks are cleared out.
 
-### Phase 2: Area-by-Area Matching + Immediate Rust Translation
+### Phase 2: Area-by-Area Matching + Immediate Rust Translation (Current Phase)
 - Once the big-net sweeps are exhausted, work through the game one complete subsystem/area at a time (for example: core systems, networking, world/maps, rendering, animations, UI, audio).
 - As soon as a subsystem reaches 100% exact match in the decompilation, immediately translate that exact subsystem into clean, behavior-identical Rust.
 - Validate each area against the original behavior before moving to the next.

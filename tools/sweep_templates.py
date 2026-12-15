@@ -1822,6 +1822,12 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_49_PBCOPY:
                 d, c = gen_49_pbcopy(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 109:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_109_SINIT:
+                d, c = gen_109_sinit(row["name"])
+                cands.append((row, b, d, c))
 
     seen_names: set[str] = set()
     cands = [cand for cand in cands if not (cand[0]["name"] in seen_names or seen_names.add(cand[0]["name"]))]
@@ -1920,7 +1926,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_91.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_92.cpp"
     lines = ['#include <new>', '#include <intrin.h>', '#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1931,7 +1937,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_91.cpp"
+            row["unit"] = "src/game/sweep_templates_92.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1940,7 +1946,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_91.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_92.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -4881,6 +4887,31 @@ SIG_49_PBCOPY = [
 def gen_49_pbcopy(name: str) -> tuple[str, str]:
     d = f"extern void m49_{name}(V49*, V49*);"
     c = f"void {name}(V49* to, V49* from) {{ if (from == to) return; to->clear(); m49_{name}(to, from); }}"
+    return d, c
+
+
+SIG_109_SINIT = [
+    "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20", "lea rdi, [rip]",
+    "mov rbx, rdi", "lea rcx, [rip]", "or rbx, 1", "mov qword ptr [rip], rbx",
+    "call T", "lea rcx, [rip]", "mov dword ptr [rip], 0x10", "mov qword ptr [rip], rdi",
+    "mov qword ptr [rip], rbx", "mov dword ptr [rip], 0xffffffff", "mov dword ptr [rip], 0x80000000",
+    "mov rbx, qword ptr [rsp + 0x30]", "add rsp, 0x20", "pop rdi", "jmp T"
+]
+
+
+def gen_109_sinit(name: str) -> tuple[str, str]:
+    d = (
+        f"extern u8 vt109_{name}[], sub109_{name}[], dtor109_{name}[]; "
+        f"extern u64 p109_{name}, f8_109_{name}, f10_109_{name}; "
+        f"extern u32 f0_109_{name}, f38_109_{name}, f34_109_{name}; "
+        f"extern void ctor109_{name}(void*); extern std::int64_t atexit109_{name}(void*);"
+    )
+    c = (
+        f"std::int64_t {name}() {{ u64 v = reinterpret_cast<std::uintptr_t>(vt109_{name}) | 1; "
+        f"p109_{name} = v; ctor109_{name}(sub109_{name}); f0_109_{name} = 0x10; "
+        f"f8_109_{name} = reinterpret_cast<std::uintptr_t>(vt109_{name}); f10_109_{name} = v; "
+        f"f38_109_{name} = 0xffffffffu; f34_109_{name} = 0x80000000u; return atexit109_{name}(dtor109_{name}); }}"
+    )
     return d, c
 
 
