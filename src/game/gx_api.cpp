@@ -1058,6 +1058,10 @@ extern u32 g_a141743720; extern u64 g_b141743720;
 extern u8 g_a141777E40; extern u8 g_b141777E40;
 extern u8 g_b1417F9400;
 extern u32 g_tbl1418168E0[];
+extern const u8* g_p141FE9230;
+void h_1420978F0(u64, u64, u64, u64);
+extern float g_f1423A3B30;
+extern u8 g_b142447080;
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -2765,4 +2769,15 @@ void sub_1418168E0(i32 a) { g_tbl1418168E0[a] = 0; }
 void sub_1419358C0(u64* a, u64 b, u64 c, u64 d, u64 e) { a[3] = e; a[0] = b; a[1] = c; a[2] = d; }
 void sub_141AF5AB0(u32* a) { a[2] = 0; }
 u8 sub_141B31D20(const u8* a) { return (*(const u32*)(a + 8) >> 6) & 1; }
+void sub_141BC10A0(u8* a, i32 b) { a[b + 7] = 1; }
+void sub_141D68860(u32* a, u16 b) { a[7] = b; a[8] = a[6]; }
+u64 sub_141FE9230() { return *(const u64*)(g_p141FE9230 + 0x1a78); }
+u32 sub_1420978F0(u64 a, u64 b, u64 c, u64 d) { h_1420978F0(d, a, b, c); return 0; }
+void sub_14214C930(u64* a, u64 b) { *a += b * 36; }
+bool sub_1423640A0(u16 a) { return (u16)(a - 0x400) <= 0xff; }
+void sub_1423A3B30(float a) { g_f1423A3B30 = a; }
+u32 sub_1423F0A60(const u32* a) { return a[7] * a[6] * a[2] + a[3] * 8; }
+u64* sub_1423F3EE0(u64* a) { a[0] = 0; a[3] = 0; a[1] = 0; a[2] = 0; a[4] = 0; return a; }
+void sub_14243FD80(u32* a) { u32 v = a[0x3b0 / 4]; a[0x3a0 / 4] = v; a[0x39c / 4] = v; }
+u32 sub_142447080(const u32* a) { u32 v = a[0x3e4 / 4]; return g_b142447080 ? v : (v & ~1u); }
 } // namespace wow
