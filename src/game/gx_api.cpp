@@ -1489,6 +1489,10 @@ struct S_1FDB350 { u32 a; short b; short c; short d; short e; u8 pad[0x12]; u8 f
 extern u8 g_1FDB350[];
 extern void h_1FDB350(u8*, u32, u8*, i32, i32, i32, i32, u32);
 
+
+extern u8* h_49A3E0(u8*, u32, u32);
+extern i32 h_11862D0();
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -3793,6 +3797,23 @@ u8 sub_1408FCF80(u8* a, u64 b) {
 
 void sub_141FDB350(S_1FDB350* a) {
     h_1FDB350(g_1FDB350, a->a, a->g, a->b, a->c, a->d, a->e, a->f);
+}
+
+
+void sub_14049A3E0(u8* a, u8* b, u32 c) {
+    if (*b == 1) {
+        u8* p = h_49A3E0(a + 0x20, 0x18, 8);
+        *(u32*)p = 0x38;
+        *(u32*)(p + 4) = 0x18;
+        *(u8**)(p + 8) = b;
+        *(u32*)(p + 0x10) = c;
+    }
+}
+
+u32 sub_1411862D0(u8* a) {
+    i32 lo = *(i32*)(a + 0x14);
+    i32 v = lo + (h_11862D0() * (*(i32*)(a + 0x18) - lo)) / 0x8000;
+    return (u32)v < 1 ? 1 : (u32)v;
 }
 
 } // namespace wow
