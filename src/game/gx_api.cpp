@@ -630,6 +630,15 @@ extern void helper3_140B25A30(void*, u8*);
 struct Inner_A2F0 { u8 pad0[0x168]; u8 f168; u8 pad1[3]; u32 f16c; u8 pad2[0x70]; u32 f1e0; };
 struct S_A2F0 { u64 pad; Inner_A2F0* p; };
 struct S_A300 { u8 pad[0x1970]; u32 f1970; };
+struct S_0E50 { u64 a; u32 b; };
+extern u32 g_flags_14050E21C;
+struct S_E228 { u64 pad; u32 f08; };
+struct S_4130 { u8 pad[0x18]; u8 f18; };
+struct S_4134 { u8 pad[0x18]; u16 f18; };
+struct S_F764 { const u8* p; u64 pad; u32 f10; };
+extern u8 g_141D8E859[];
+extern u8 g_141D8E861[];
+extern u8 g_141D8E869[];
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -1679,5 +1688,57 @@ bool sub_14124A690(const S_A2F0* s) {
 bool sub_14124A6A0(const S_A2F0* s) {
     return s->p->f168 & 1;
 }
+
+S_0E50* sub_140480E50(void*, S_0E50* out) {
+    out->a = 0;
+    out->b = 0;
+    return out;
+}
+
+u32 sub_14050E21C() {
+    return g_flags_14050E21C & 0x4000;
+}
+
+u32 sub_14050E228(const S_E228* s) {
+    return (s->f08 >> 0xb) & 1;
+}
+
+void sub_140520660(u32* p) {
+    *p = 0xffc00000u;
+}
+
+void sub_140520668(u64* p) {
+    *p = 0xfff8000000000000ULL;
+}
+
+bool sub_140534130(const S_4130* s) {
+    return s->f18;
+}
+
+u16 sub_140534134(const S_4134* s) {
+    return s->f18;
+}
+
+bool sub_14055F764(const S_F764* s) {
+    return static_cast<u32>(s->f10 + 1) > 1;
+}
+
+bool sub_14055F770(const S_F764* s) {
+    return static_cast<u32>(s->f10 + 1) > 2;
+}
+
+bool sub_14055F77C(S_F764* s) {
+    s->f10--;
+    return *s->p++;
+}
+
+u32 sub_1413D0C31() { return 0x2c; }
+u32 sub_1413D0C37() { return 0x95; }
+u32 sub_1413D0C3D() { return 0x1b; }
+u32 sub_1413D0C43() { return 0x1c; }
+
+void* sub_141D8E859() { return g_141D8E859; }
+void* sub_141D8E861() { return g_141D8E861; }
+void* sub_141D8E869() { return g_141D8E869; }
 
 } // namespace wow
