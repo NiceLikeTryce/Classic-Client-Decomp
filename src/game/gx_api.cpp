@@ -66,16 +66,22 @@ struct GxApiV {
     virtual void f18(void*);
     virtual void f19(void*);
     virtual void f20(void*);
-    virtual void f21();
+    virtual void f21(void*, u8);
     virtual void f22(void*);
     virtual void f23(void*);
     virtual void f24(Rect16*, void*);
     virtual void f25();
     virtual void f26(void*);
     virtual void f27(Rect16*);
-    virtual void f28(); virtual void f29(); virtual void f30(); virtual void f31();
+    virtual void f28();
+    virtual void f29(void*);
+    virtual void f30(void*);
+    virtual void f31();
     virtual void f32(void*);
-    virtual void f33(); virtual void f34(); virtual void f35(); virtual void f36();
+    virtual void f33(void*);
+    virtual void f34(void*);
+    virtual void f35(void*);
+    virtual void f36();
     virtual void f37(); virtual void f38(); virtual void f39(); virtual void f40();
     virtual void f41();
     virtual void f42(void*);
@@ -85,7 +91,9 @@ struct GxApiV {
     virtual void* f48(void*);
     virtual void f49(void**);
     virtual void f50(); virtual void f51(); virtual void f52(); virtual void f53();
-    virtual void f54(); virtual void f55(); virtual void f56(); virtual void f57();
+    virtual void f54();
+    virtual void f55(void*);
+    virtual void f56(); virtual void f57();
     virtual void f58(); virtual Rect16 f59(void*); virtual void f60(); virtual void f61();
     virtual void f62(); virtual void f63(); virtual void f64(); virtual void f65();
     virtual void f66(); virtual void f67(); virtual void f68(); virtual void f69();
@@ -148,6 +156,15 @@ extern GxApiV* g_gxv_1403E51F0;
 extern GxApiV* g_gxv_1403E5730;
 extern GxApiV* g_gxv_1403E5750;
 extern GxApiV* g_gxv_1403E57A0;
+extern GxApiV* g_gxv_1403E59F0;
+extern u8 g_flag_1403E5AB0;
+extern GxApiV* g_gxv_1403E5BA0;
+extern void* g_arg_1403E5BA0;
+extern GxApiV* g_gxv_1403E60D0;
+extern GxApiV* g_gxv_1403E60F0;
+extern GxApiV* g_gxv_1403E6120;
+extern GxApiV* g_gxv_1403E6140;
+extern GxApiV* g_gxv_1403E6160;
 
 u32 sub_1403E2B50(const S_b50* s) {
     u32 v = s->f14 >> 28;
@@ -373,6 +390,42 @@ u8 sub_1403E57A0(void* p, u8 b, void* c) {
         return 0;
     }
     return g_gxv_1403E57A0->f77(p, b, c);
+}
+
+void sub_1403E59F0(void* a) {
+    g_gxv_1403E59F0->f55(a);
+}
+
+void sub_1403E5AB0(u8 v) {
+    g_flag_1403E5AB0 = v;
+}
+
+void sub_1403E5BA0(u8 a) {
+    g_gxv_1403E5BA0->f21(g_arg_1403E5BA0, a);
+}
+
+void sub_1403E60D0(void* a) {
+    g_gxv_1403E60D0->f29(a);
+}
+
+void sub_1403E60F0(void** p) {
+    void* v = *p;
+    if (v) {
+        g_gxv_1403E60F0->f30(v);
+        *p = nullptr;
+    }
+}
+
+void sub_1403E6120(void* a) {
+    g_gxv_1403E6120->f34(a);
+}
+
+void sub_1403E6140(void* a) {
+    g_gxv_1403E6140->f35(a);
+}
+
+void sub_1403E6160(void* a) {
+    g_gxv_1403E6160->f33(a);
 }
 
 } // namespace wow
