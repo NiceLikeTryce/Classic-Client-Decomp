@@ -1987,6 +1987,9 @@ extern u64 g_AD35C0_vt[];
 extern "C" void h_5B9080(void*, u8*);
 extern u64 g_AA8D90_vt[];
 extern u8 g_3F4410_s[];
+extern i32 g_9EBE30_ref;
+extern void* g_9EBE30_arr[12];
+extern "C" void h_1A57630(void*);
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -6398,6 +6401,18 @@ void sub_1403F4410(u8* a) {
     if (*(long long*)(a + 0x10) >= 0) {
         h_24B11C0(*(u8**)a, g_3F4410_s, -6, 0);
         *(u64*)a = 0;
+    }
+}
+
+
+void sub_1409EBE30() {
+    if (--g_9EBE30_ref == 0) {
+        for (i32 i = 0; i < 12; ++i) {
+            if (g_9EBE30_arr[i]) {
+                h_1A57630(g_9EBE30_arr[i]);
+                g_9EBE30_arr[i] = nullptr;
+            }
+        }
     }
 }
 
