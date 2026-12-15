@@ -697,6 +697,25 @@ extern void helper_141438A80(void*, void*);
 extern void helper_1415BFFB0();
 extern void helper_14248E790();
 extern void helper_1415F5E30(void*, u32, u32, u32);
+extern void helper_14164C453();
+extern void helper_141656717();
+extern void helper_14109CFF0();
+extern void helper_14188F510();
+extern void helper_1408EC060();
+extern void helper_140211380();
+extern void helper_1419ABAE0();
+extern void helper_1419EC800();
+extern void helper_141A69140();
+extern void helper_141A646C0();
+extern void helper_141135F20();
+extern void helper_14114DD20();
+extern void helper_14116CC90();
+extern void helper_141B0FDC8();
+extern void helper_141D47430();
+extern void helper_141D65290();
+extern void helper_141D7318A();
+extern void helper_14220EC20();
+extern void helper_141FA3D72();
 struct S_34D0 { u8 pad0[0x18]; int f18; };
 struct S_34E0 { u8 pad0[0x18]; long long f18; u8 pad1[0x10]; int f30; };
 extern u32 g_val_1414A6440;
@@ -1938,5 +1957,25 @@ void sub_14143FDC0(void* a, void** b) { helper_141438A80(a, *b); }
 void sub_1415C0110() { helper_1415BFFB0(); }
 void sub_1415DED10() { helper_14248E790(); }
 void sub_1415E6DF0(void* a) { helper_1415F5E30(a, 0, 0, 0); }
+
+void sub_14164C2E0() { helper_14164C453(); }
+void sub_141656570() { helper_141656717(); }
+void sub_14173EDC0() { helper_14109CFF0(); }
+void sub_14188F670() { helper_14188F510(); }
+void sub_1418B3F60() { helper_1408EC060(); }
+void sub_1418F8C70() { helper_140211380(); }
+void sub_1419ABC40() { helper_1419ABAE0(); }
+void sub_1419EC960() { helper_1419EC800(); }
+void sub_141A4F8E0() { helper_141A69140(); }
+void sub_141A52C10() { helper_141A646C0(); }
+void sub_141A562B0() { helper_141135F20(); }
+void sub_141A57FD0() { helper_14114DD20(); }
+void sub_141A58000() { helper_14116CC90(); }
+void sub_141B0FAD0() { helper_141B0FDC8(); }
+void sub_141D474E0() { helper_141D47430(); }
+void sub_141D47500() { helper_141D65290(); }
+void sub_141D72CA0() { helper_141D7318A(); }
+void sub_141E05280() { helper_14220EC20(); }
+void sub_141FA3BC0() { helper_141FA3D72(); }
 
 } // namespace wow
