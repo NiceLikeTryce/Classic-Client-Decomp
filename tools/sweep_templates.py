@@ -712,6 +712,11 @@ def main() -> int:
         if 100 <= sz <= 116:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
+            st109 = match_109_vec_dtor(ins)
+            if st109 is not None:
+                d, c = gen_109_vec_dtor(row["name"], st109)
+                cands.append((row, b, d, c))
+                continue
             k109 = match_109_sso(ins)
             if k109:
                 d, c = gen_109_sso(row["name"], k109)
@@ -966,6 +971,7 @@ def main() -> int:
         "struct HT173 { u64 cap; N173** buckets; };\n"
         "struct LogMsg { u8 p[0x40]; LogMsg(u32 l, const char* f, u32 ln); ~LogMsg(); void* stream(const char* m); };\n"
         "struct LogFin { void operator=(void* p); };\n"
+        "struct Vec109 { u8* data; u64 count; std::int64_t cap; };\n"
         "static __forceinline void reg140_helper(u8* tbl, u64* raw, u64 id, u64(*fn)(u8*, u64*, u64*)) { fn(tbl, raw, &id); }\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
@@ -1003,7 +1009,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_37.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_38.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1014,7 +1020,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_37.cpp"
+            row["unit"] = "src/game/sweep_templates_38.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1023,7 +1029,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_37.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_38.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -1672,6 +1678,36 @@ def gen_170_pb_merge(name: str, line: str) -> tuple[str, str]:
         f"u32 hb = from->hb; if (static_cast<u8>(hb)) {{ if (hb & 1) {{ "
         f"void* dst = to->mut1(); fm170_{name}(dst, from->f18 ? from->f18 : gd170_{name}->f18); }} }} "
         f"fs170_{name}(&to->f8, &from->f8); }}"
+    )
+    return d, c
+
+
+def match_109_vec_dtor(ins_list: list) -> str | None:
+    if len(ins_list) != 28:
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:4] != ["mov qword ptr [rsp + 8], rbx", "mov qword ptr [rsp + 0x10], rsi", "push rdi", "sub rsp, 0x20"] or n[5:11] != [
+        "mov rbx, qword ptr [rcx]", "mov rsi, rcx", "add rdi, rbx", "cmp rbx, rdi", "je T", "mov rcx, rbx",
+    ] or n[11] != "call T" or n[13:] != [
+        "cmp rbx, rdi", "jne T", "cmp qword ptr [rsi + 0x10], 0", "jl T",
+        "mov rcx, qword ptr [rsi]", "lea rdx, [rip]", "xor r9d, r9d", "lea r8d, [r9 - 6]",
+        "call T", "mov qword ptr [rsi], 0", "mov rbx, qword ptr [rsp + 0x30]",
+        "mov rsi, qword ptr [rsp + 0x38]", "add rsp, 0x20", "pop rdi", "ret",
+    ]:
+        return None
+    m1 = re.fullmatch(r"imul rdi, qword ptr \[rcx \+ 8\], (0x[0-9a-f]+|\d+)", n[4])
+    m2 = re.fullmatch(r"add rbx, (0x[0-9a-f]+|\d+)", n[12])
+    if not m1 or not m2 or m1.group(1) != m2.group(1):
+        return None
+    return m1.group(1)
+
+
+def gen_109_vec_dtor(name: str, stride: str) -> tuple[str, str]:
+    d = f"extern void fed_{name}(void*); extern u8 gt_{name}; extern void ffv_{name}(void*, u8*, i32, u64);"
+    c = (
+        f"void {name}(Vec109* v) {{ u8* p = v->data; u8* end = p + v->count * {stride}; "
+        f"for (; p != end; p += {stride}) {{ fed_{name}(p); }} "
+        f"if (v->cap >= 0) {{ ffv_{name}(v->data, &gt_{name}, -6, 0); v->data = nullptr; }} }}"
     )
     return d, c
 
