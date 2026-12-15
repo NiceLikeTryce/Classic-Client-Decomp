@@ -1375,6 +1375,9 @@ extern i32 h_243AA00_1(u8*, i32, i32); extern void h_243AA00_2(u8*, i32, u32);
 extern void h_24B4A80(u8*);
 extern void h_24D76F0(u8*);
 
+extern u8 g_6D6930_b; extern u64 g_6D6930_o; extern void h_6D6930(u64, u32, u8, u32, u8, u8);
+extern void h_1C45690_lock(u8*); extern void h_1C45690_addref(u64); extern void h_1C45690_unlock(u8*);
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -3430,4 +3433,7 @@ void sub_14243AA00(u8* a, u32 b) { i32 d = *(i32*)(a + 0x3b0); i32 x = h_243AA00
 void sub_14243AA40(u8* a, u32 b) { i32 x = h_243AA00_1(a, 0, *(i32*)(a + 0x3b0)); if (x) h_243AA00_2(a, -x, b); }
 u8* sub_1424B4A80(u8* a, u32 b) { h_24B4A80(a + 0x20); if (b & 1) h_2CA1B0(a, 0x68); return a; }
 u8* sub_1424D76F0(u8* a, u32 b) { h_24D76F0(a + 0x20); if (b & 1) h_2CA1B0(a, 0x168); return a; }
+void sub_1406D6930(u32 a) { if (!g_6D6930_b) h_6D6930(g_6D6930_o, a, 1, 0, 0, 1); }
+void sub_14134A670(u8* a, u32 b, u32 c) { if (a) { a[0x90] &= 0xfc; a[0x90] |= ((!(b & 0x1000080)) ? 2 : 0) | ((c >> 2) & 1); } }
+u64* sub_141C45690(u8* a, u64* b) { h_1C45690_lock(a + 8); u64 p = *(u64*)(a + 0x10); *b = p; if (p) h_1C45690_addref(p); h_1C45690_unlock(a + 8); return b; }
 } // namespace wow
