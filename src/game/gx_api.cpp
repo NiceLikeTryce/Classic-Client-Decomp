@@ -1380,6 +1380,13 @@ extern void h_1C45690_lock(u8*); extern void h_1C45690_addref(u64); extern void 
 
 extern void h_2A8F80(u64, u32);
 
+extern u8 g_159F240[]; extern void h_159F240(u64, u8*, u32, u32);
+extern i32 g_16D4FC0_n, g_16D4FC0_f; extern u8** g_16D4FC0_arr;
+extern u64 h_1BD8A50_1(); extern void h_1BD8A50_2(u64); extern void h_1BD8A50_3(u8*); extern void h_1BD8A50_4(u32);
+extern void h_1D69BD0(u64);
+extern u64 g_1DA99D0_1, g_1DA99D0_2; extern void h_1DA99D0();
+extern u8 g_21CD390_1[], g_21CD390_2[];
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -3441,4 +3448,11 @@ u64* sub_141C45690(u8* a, u64* b) { h_1C45690_lock(a + 8); u64 p = *(u64*)(a + 0
 u64* sub_140215DE0(u64, u64* b) { b[0] = 8; b[1] = 8; *((u8*)b + 0x10) = 1; return b; }
 void sub_1402A8F80(u64, const u8* b) { h_2A8F80(*(u64*)(*(u8**)(b + 0x18) + 0x10), 0); }
 u16 sub_14030E460(const u8* a) { return ((u16)a[1] << 8) | a[0]; }
+void sub_1404C4840(u64, u8* b, u8* c) { if (b) (*(void(***)(u8*))b)[2](b); if (c) (*(void(***)(u8*))c)[2](c); }
+void sub_14159F240(u64* a) { if (!a[1] && a[4]) { h_159F240(a[4], g_159F240, 0x2b, 0); a[4] = 0; } }
+void sub_1416D4FC0() { i32 n = g_16D4FC0_n - 1; g_16D4FC0_f = 0; for (long long i = n; i >= 0; i--) h_2CA1B0(g_16D4FC0_arr[i], 0xc); g_16D4FC0_arr = 0; }
+void sub_141BD8A50(u8* a) { if (!*(u64*)(a + 0xd8)) { a[0xec] = 1; h_1BD8A50_2(h_1BD8A50_1()); h_1BD8A50_3(a + 0xc8); if (*(u32*)(a + 0xe8)) { h_1BD8A50_4(*(u32*)(a + 0xe8)); *(u32*)(a + 0xe8) = 0; } } }
+void sub_141D69BD0(u64* a) { if (a[0]) h_1D69BD0(a[0]); if (a[1]) h_1D69BD0(a[1]); a[0] = 0; a[1] = 0; *(u32*)(a + 2) = 0; }
+void sub_141DA99D0(u64* a) { u64 x = g_1DA99D0_1; if (!x) { h_1DA99D0(); x = g_1DA99D0_1; } a[3] = x; u64 y = g_1DA99D0_2; if (!y) { h_1DA99D0(); y = g_1DA99D0_2; } a[4] = y; }
+void sub_1421CD390(u8* a) { *(void**)a = g_21CD390_1; u8* p = *(u8**)(a + 0x18); if (p) (*(void(***)(u8*))p)[2](p); u8* q = *(u8**)(a + 0x10); if (q) (*(void(***)(u8*))q)[2](q); *(void**)a = g_21CD390_2; }
 } // namespace wow
