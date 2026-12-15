@@ -65,6 +65,23 @@ struct S65F0 {
     U64_4 f14;
 };
 
+struct GxTblItem {
+    u8 pad0[4];
+    u8 f4;
+    u8 pad1[3];
+    u32 f8;
+};
+
+struct GxTblRow {
+    GxTblItem* items[18];
+};
+
+struct GxTblCount {
+    u32 count;
+    u32 pad;
+    u64 rest[17];
+};
+
 struct GxApiV {
     virtual void f0(); virtual void f1(); virtual void f2();
     virtual void f3(u32);
@@ -73,7 +90,8 @@ struct GxApiV {
     virtual void f6();
     virtual void f7();
     virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
-    virtual void f12(); virtual void f13(); virtual void f14();
+    virtual void f12(); virtual void f13();
+    virtual void f14(void*, void*);
     virtual void f15(Rect16*, void*);
     virtual void f16();
     virtual void f17(void*);
@@ -110,7 +128,10 @@ struct GxApiV {
     virtual void f55(void*);
     virtual void f56(); virtual void f57();
     virtual void f58(void*); virtual Rect16 f59(void*); virtual void f60(); virtual void f61();
-    virtual void f62(); virtual void f63(); virtual void f64(); virtual void f65();
+    virtual void f62();
+    virtual void f63(void*, void*);
+    virtual void f64(void*, void*, void*);
+    virtual void f65();
     virtual void f66(); virtual void f67(); virtual void f68(); virtual void f69();
     virtual void* f70(void*, u32);
     virtual void* f71(void*);
@@ -181,6 +202,17 @@ extern void free_1403E5800(Obj5800*, u32);
 extern GxApiV* g_gxv_1403E65B0;
 extern GxApiV* g_gxv_1403E65D0;
 extern GxApiV* g_gxv_1403E6630;
+extern void* g_ptr_1403E6650;
+extern void fn_1403E6650(void*, void*);
+extern GxApiV* g_gxv_1403E6A50;
+extern GxApiV* g_gxv_1403E6A70;
+extern GxTblRow g_tbl_1403E6CA0[];
+extern GxTblRow g_tbl_1403E6CC0[];
+extern void* g_ptr_1403E6CE0;
+extern void fn_1403E6CE0(void*, void*);
+extern GxTblRow g_tbl_1403E6CF0[];
+extern GxTblCount g_tbl_1403E6D10[];
+extern GxApiV* g_gxv_1403E6D30;
 extern GxApiV* g_gxv_1403E59F0;
 extern u8 g_flag_1403E5AB0;
 extern GxApiV* g_gxv_1403E5BA0;
@@ -490,6 +522,42 @@ void sub_1403E6630(void* p) {
     if (p) {
         g_gxv_1403E6630->f58(p);
     }
+}
+
+void sub_1403E6650(void* a) {
+    fn_1403E6650(g_ptr_1403E6650, a);
+}
+
+void sub_1403E6A50(void* a, void* b) {
+    g_gxv_1403E6A50->f14(a, b);
+}
+
+void sub_1403E6A70(void* a, void* b) {
+    g_gxv_1403E6A70->f63(a, b);
+}
+
+u32 sub_1403E6CA0(u8 a, u32 b) {
+    return g_tbl_1403E6CA0[a].items[b]->f8;
+}
+
+u8 sub_1403E6CC0(u8 a, u32 b) {
+    return g_tbl_1403E6CC0[a].items[b]->f4;
+}
+
+void sub_1403E6CE0(void* a) {
+    fn_1403E6CE0(g_ptr_1403E6CE0, a);
+}
+
+bool sub_1403E6CF0(u8 a, u32 b) {
+    return g_tbl_1403E6CF0[a].items[b] != nullptr;
+}
+
+u32 sub_1403E6D10(u8 a) {
+    return g_tbl_1403E6D10[a].count;
+}
+
+void sub_1403E6D30(void* a, void* b, void* c) {
+    g_gxv_1403E6D30->f64(a, b, c);
 }
 
 } // namespace wow
