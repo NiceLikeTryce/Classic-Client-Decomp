@@ -1198,8 +1198,12 @@ def main() -> int:
             if n_ins == SIG_30_INIT:
                 d, c = gen_30_init(row["name"])
                 cands.append((row, b, d, c))
-            elif n_ins == SIG_30_VDTOR:
-                d, c = gen_30_vdtor(row["name"])
+        if 24 <= sz <= 36:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            v30 = match_30_vdtor(ins)
+            if v30 is not None:
+                d, c = gen_30_vdtor(row["name"], v30)
                 cands.append((row, b, d, c))
         if sz == 19:
             b = match_mod.read_rva(pe, rva, sz)
@@ -1611,7 +1615,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_77.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_78.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1622,7 +1626,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_77.cpp"
+            row["unit"] = "src/game/sweep_templates_78.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1631,7 +1635,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_77.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_78.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -2497,16 +2501,20 @@ def gen_rcx_add_jmp(name: str, off: str) -> tuple[str, str]:
     return f"extern void fma_{name}(u8*);", f"void {name}(u8* p) {{ fma_{name}(p + ({off})); }}"
 
 
-SIG_30_VDTOR = [
-    "cmp rcx, qword ptr [rip]", "je T", "mov rcx, qword ptr [rcx + 0x18]",
-    "test rcx, rcx", "je T", "mov rax, qword ptr [rcx]", "mov edx, 1",
-    "jmp qword ptr [rax]", "ret",
-]
+def match_30_vdtor(ins_list: list) -> str | None:
+    if len(ins_list) != 9 or ins_list[1].mnemonic != "je" or ins_list[4].mnemonic != "je" or ins_list[7].mnemonic != "jmp" or ins_list[8].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[0] != "cmp rcx, qword ptr [rip]" or n[3] != "test rcx, rcx" or n[5:8] != ["mov rax, qword ptr [rcx]", "mov edx, 1", "jmp qword ptr [rax]"]:
+        return None
+    m = re.fullmatch(r"mov rcx, qword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[2])
+    return m.group(1) if m else None
 
 
-def gen_30_vdtor(name: str) -> tuple[str, str]:
-    d = f"extern H30* gs30v_{name};"
-    c = f"void {name}(H30* self) {{ if (self != gs30v_{name} && self->c) self->c->dtor(1); }}"
+def gen_30_vdtor(name: str, off: str = "0x18") -> tuple[str, str]:
+    o = int(off, 16) if off.startswith("0x") else int(off)
+    d = f"struct H30_{name} {{ u8 pad[{o}]; O30* c; }}; extern H30_{name}* gs30v_{name};"
+    c = f"void {name}(H30_{name}* self) {{ if (self != gs30v_{name} && self->c) self->c->dtor(1); }}"
     return d, c
 
 

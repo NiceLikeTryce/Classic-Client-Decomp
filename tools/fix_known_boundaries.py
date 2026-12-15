@@ -65,7 +65,7 @@ def main() -> int:
         (rb"\x48\xff\x25", 7, lambda ins: [st.norm(x) for x in ins] == st.SIG_7_IJMP),
         (rb"\x40\x53\x48\x83\xec\x20\x48\x8d\x05....\xc7\x41\x18\x00\x00\x00\x00", 44, lambda ins: [st.norm(x) for x in ins] == st.SIG_44D),
         (rb"\x40\x53\x48\x83\xec\x40\x48\x8b\x05", 108, lambda ins: [st.norm(x) for x in ins] == st.SIG_108_META),
-        (rb"\x48\x3b\x0d", 30, lambda ins: [st.norm(x) for x in ins] == st.SIG_30_VDTOR),
+        (rb"\x48\x3b\x0d", 30, lambda ins: st.match_30_vdtor(ins) is not None),
         (rb"\x48\x8d\x05....\x48\x83\xc8\x01", 30, lambda ins: [st.norm(x) for x in ins] == st.SIG_30_INIT),
         (rb"\x40\x53\x48\x83\xec\x20\x48\x8d\x05", 41, lambda ins: st.match_41_vdtor(ins) is not None),
         (rb"\x48\x8b\x49\x08\x48\x8b\x01.\xff\x60\x08", 11, lambda ins: st.match_vcall1(ins) is not None),
