@@ -1954,6 +1954,12 @@ extern u8 g_FCC270_s2[];
 extern "C" void h_4E1F20(void*);
 extern "C" void h_4E1F60(void*);
 extern "C" void h_487520(void*, void*);
+extern "C" void h_51E378(void*);
+extern "C" void* h_51E394(void*, void*);
+extern "C" u32 h_26CD70(void*, u32);
+extern "C" u32 h_11CEFD0();
+extern "C" void h_271540(void*, u32, u32, u32);
+extern "C" void h_26E550(void*, u32, u32);
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -6240,6 +6246,24 @@ void sub_1402B5A30(u8* a) {
 void sub_140407670(u8** a) {
     h_487520(*(u8**)(a[1] + 0x450), *(void**)(a[0] + 8));
     h_20AE60(a[0], 0x10);
+}
+
+
+void* sub_1405919E0(void*, void* b, void*, void* d) {
+    if (!d) {
+        h_51E378(b);
+        return nullptr;
+    }
+    return h_51E394(b, d);
+}
+
+void sub_14026E840(void* a, u8 b) {
+    if (!b) {
+        h_26CD70(a, 0x6ff0);
+        u32 v = h_11CEFD0();
+        h_271540(a, v, 1, 1);
+    }
+    h_26E550(a, 0x20, b ^ 1);
 }
 
 } // namespace wow
