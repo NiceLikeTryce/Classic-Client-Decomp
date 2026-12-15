@@ -1683,6 +1683,21 @@ extern void h_1C599F0(u8*, u64);
 extern u8 g_1C599F0_s1[];
 extern u8 g_1C599F0_s2[];
 
+
+extern void h_1F1E280_1(u8*, u64);
+extern void h_1F1E280_2(u8*);
+extern u8 g_1F1E280_s[];
+struct Deq_1F6C470 { u8** map; u64 mask; u64 off; u64 size; };
+extern u8 g_1F6C470_s[];
+struct VecElem_24BF240 { u8 pad[0xf8]; };
+struct Vec_24BF240 { VecElem_24BF240* data; u64 count; long long cap; };
+extern void h_24BF240(u8*);
+extern u8 g_24BF240_s[];
+struct Node_25551F0 { Node_25551F0* prev; Node_25551F0* next; };
+struct List_25551F0 { Node_25551F0 head; u64 count; };
+extern void h_25551F0(u8*);
+extern u8 g_25551F0_s[];
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -4453,6 +4468,55 @@ void sub_141C599F0(u8** a) {
             h_24B11C0(*(u8**)(p + 0x160), g_1C599F0_s1, -6, 0);
         }
         h_24B11C0(p, g_1C599F0_s2, -6, 0);
+        p = next;
+    }
+}
+
+
+void sub_141F1E280(u8** a) {
+    u8* p = *a;
+    while (p) {
+        h_1F1E280_1((u8*)a, *(u64*)(p + 8));
+        u8* next = *(u8**)(p + 0x10);
+        h_1F1E280_2(p + 0x28);
+        h_24B11C0(p, g_1F1E280_s, -6, 0);
+        p = next;
+    }
+}
+
+void sub_141F6C470(Deq_1F6C470* d) {
+    u64 off = d->off;
+    u8* elem = d->map[(off >> 3) & (d->mask - 1)] + (off & 7) * 0x20;
+    if (*(long long*)(elem + 0x10) >= 0) {
+        h_24B11C0(*(u8**)elem, g_1F6C470_s, -6, 0);
+        *(u64*)elem = 0;
+        off = d->off;
+    }
+    d->size--;
+    d->off = off + 1;
+}
+
+void sub_1424BF240(Vec_24BF240* v) {
+    VecElem_24BF240* p = v->data;
+    VecElem_24BF240* end = p + v->count;
+    for (; p != end; p++) {
+        h_24BF240((u8*)p + 8);
+    }
+    if (v->cap >= 0) {
+        h_24B11C0((u8*)v->data, g_24BF240_s, -6, 0);
+        v->data = 0;
+    }
+}
+
+void sub_1425551F0(List_25551F0* l) {
+    Node_25551F0* p = l->head.next;
+    l->head.next = &l->head;
+    l->head.prev = &l->head;
+    l->count = 0;
+    while (p != &l->head) {
+        Node_25551F0* next = p->next;
+        h_25551F0((u8*)p + 0x10);
+        h_24B11C0((u8*)p, g_25551F0_s, -6, 0);
         p = next;
     }
 }
