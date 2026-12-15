@@ -76,7 +76,9 @@ struct GxApiV {
     virtual void f32(void*);
     virtual void f33(); virtual void f34(); virtual void f35(); virtual void f36();
     virtual void f37(); virtual void f38(); virtual void f39(); virtual void f40();
-    virtual void f41(); virtual void f42(); virtual void f43(); virtual void f44();
+    virtual void f41(); virtual void f42();
+    virtual void f43(u32, u32, u8);
+    virtual void f44();
     virtual void f45(); virtual void f46(); virtual void f47();
     virtual void* f48(void*);
     virtual void f49(void**);
@@ -136,6 +138,7 @@ extern GxApiV* g_gxv_1403E3AA0;
 extern Gx150* g_gx151_1403E3D80;
 extern GxApiV* g_gxv_1403E3DA0;
 extern GxApiV* g_gxv_1403E3AC0;
+extern GxApiV* g_gxv_1403E4B10;
 
 u32 sub_1403E2B50(const S_b50* s) {
     u32 v = s->f14 >> 28;
@@ -329,6 +332,10 @@ Rect16* sub_1403E3DA0(Rect16* out) {
 Rect16* sub_1403E3AC0(Rect16* out, void* a) {
     g_gxv_1403E3AC0->f24(out, a);
     return out;
+}
+
+void sub_1403E4B10(u32 a, u32 b, u8 c) {
+    g_gxv_1403E4B10->f43(a, b, c);
 }
 
 } // namespace wow
