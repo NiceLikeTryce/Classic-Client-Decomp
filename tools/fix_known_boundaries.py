@@ -153,6 +153,11 @@ def main() -> int:
         (rb"\x48\x8b\x41.\x48\x8b\x80....\xc3", 12, lambda ins: st.match_12_ddret(ins) is not None),
         (rb"\x8b\xc1\x48\x8d\x0d....\x48\x8b\x04\xc1\xc3", 14, lambda ins: [st.norm(x) for x in ins] == st.SIG_14_GTBL8),
         (rb"\x8b\xc1\x48\x8d\x0d....\x8b\x04\x81\xc3", 13, lambda ins: [st.norm(x) for x in ins] == st.SIG_13_GTBL4),
+        (rb"\x48\x8b\xd1\x48\x8b\x0d....\x48\x8b\x01\xff\xa0", 20, lambda ins: st.match_20_gvcall(ins) is not None),
+        (rb"\x48\x83\xec\x38\x41\xb9\xfe\xff\xff\xff\xc6\x44\x24\x20\x01", 52, lambda ins: [st.norm(x) for x in ins] == st.SIG_52C),
+        (rb"\x48\x83\xec\x28\x33\xd2\x48\x8d\x0d....\xe8....\x48\x8b\x05....\x48\x8d\x0d", 55, lambda ins: [st.norm(x) for x in ins] == st.SIG_55),
+        (rb"\x40\x53\x48\x83\xec\x20\xba....\x48\x8b\xd9\xe8", 46, lambda ins: st.match_46_f1f(ins) is not None),
+        (rb"\x48\x83\xec\x28\x48\x8d\x0d....\xe8....\x48\x8d\x0d....\xe8....\x48\x8d\x0d....\xe8....\x48\x8d\x0d....\x48\x83\xc4\x28\xe9", 56, lambda ins: [st.norm(x) for x in ins] == st.SIG_56_4CALL),
     ]
 
     hits: list[tuple[int, int]] = []
