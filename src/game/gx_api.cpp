@@ -1992,6 +1992,11 @@ extern void* g_9EBE30_arr[12];
 extern "C" void h_1A57630(void*);
 extern "C" void h_9902B0(void*, void*);
 extern u8 g_987120_cb[];
+extern "C" void h_44F030(void*);
+extern "C" void h_45A750(void*, u32);
+extern "C" void h_4566D0(void*);
+struct V_4A27E0 { void* pad[10]; void (*fn)(void*, void*, u32); };
+extern "C" void h_439EF0(void*);
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -6428,6 +6433,20 @@ void sub_140987120(u8* a, u8** b) {
     *(volatile u32*)(a + 0x70) = (u32)(u64)b[1] - (u32)(u64)a;
     h_9902B0(a, b);
     h_98C480(a, g_987120_cb, b);
+}
+
+
+void sub_140456D80(u8* a) {
+    h_44F030(a + 0x440);
+    h_45A750(a + 0x4f0, 1);
+    h_4566D0(a);
+}
+
+void sub_1404A27E0(u8* a, void** b) {
+    u8* c = *(u8**)(a + 0x10);
+    (*(V_4A27E0**)c)->fn(c, *b, 0);
+    a[0x30] = 1;
+    h_439EF0(*(void**)(a + 0x38));
 }
 
 } // namespace wow
