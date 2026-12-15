@@ -1116,6 +1116,7 @@ extern u64* g_p141319980;
 struct S56_138D940 { u64 a[7]; };
 extern u32 g_u141504E60;
 extern u8* g_p141EDB680;
+struct M16_528260 { u64 a, b; };
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -2911,4 +2912,6 @@ void sub_141504E60(u8 a) { g_u141504E60 = (g_u141504E60 & ~(1u << 0xa)) | ((u32)
 void sub_141EDB680(u8* a) { if (a != g_p141EDB680) { u8* c = *(u8**)(a + 0x18); if (c) (*(void(***)(u8*, u32))c)[0](c, 1); } }
 u32 sub_14208D490(const u8* a, u32* b) { const u8* p = *(const u8* const*)(a + 0x18); b[1] = 2; b[0] = ((u32)p[4] << 8) | p[5]; return 0; }
 void sub_1420B50F0(const u32* a) { u32* d = *(u32* const*)(a + 0x240 / 4); d[0xb8 / 4] = a[0x17c / 4]; d[0xbc / 4] = a[0x78 / 4]; }
+u8* sub_140AED580(u8* a, u64, u32 c, u32 d, u32 e, u64 f, u32 g) { *(u32*)(a + 0x5c) = e; *(u64*)(a + 0x60) = f; *(u32*)(a + 0x68) = g; *(u32*)(a + 0x54) = c; *(u32*)(a + 0x58) = d; return a; }
+void sub_142528260(u8* a, const u8* b) { *(M16_528260*)a = *(const M16_528260*)b; *(u32*)(a + 0x10) = *(const u32*)(b + 0x10); *(u32*)(a + 0x14) = *(const u32*)(b + 0x14); *(u32*)(a + 0x18) = *(const u32*)(b + 0x18); *(u32*)(a + 0x1c) = *(const u32*)(b + 0x1c); }
 } // namespace wow
