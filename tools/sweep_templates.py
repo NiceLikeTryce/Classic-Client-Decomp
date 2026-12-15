@@ -848,10 +848,20 @@ def main() -> int:
             if k14:
                 d, c = gen_14_lea(row["name"], k14)
                 cands.append((row, b, d, c))
+        if 72 <= sz <= 82:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            m78 = match_78_msdd(ins)
+            if m78 is not None:
+                d, c = gen_78_msdd(row["name"], *m78)
+                cands.append((row, b, d, c))
         if sz == 78:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
-            if [norm(x) for x in ins] == SIG_78B:
+            if [norm(x) for x in ins] == SIG_78_ADAPT:
+                d, c = gen_78_adapt(row["name"])
+                cands.append((row, b, d, c))
+            elif [norm(x) for x in ins] == SIG_78B:
                 d, c = gen_78b(row["name"])
                 cands.append((row, b, d, c))
             else:
@@ -1134,7 +1144,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_44.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_45.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1145,7 +1155,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_44.cpp"
+            row["unit"] = "src/game/sweep_templates_45.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1154,7 +1164,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_44.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_45.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -2119,6 +2129,49 @@ def gen_94_tree(name: str) -> tuple[str, str]:
         f"{name}(ctx, node->left); Node94* r = node->right; ff94_{name}(node, &gt94_{name}, -6, 0); node = r; }} }}"
     )
     return d, c
+
+
+def match_78_msdd(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 21:
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:7] != [
+        "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20", "lea rax, [rip]",
+        "mov rdi, rcx", "mov qword ptr [rcx], rax", "mov ebx, edx",
+    ]:
+        return None
+    m1 = re.fullmatch(r"add rcx, (0x[0-9a-f]+|\d+)", n[7])
+    if not m1 or n[8:13] != ["call T", "lea rcx, [rdi + 8]", "call T", "test bl, 1", "je T"]:
+        return None
+    m2 = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", n[13])
+    if not m2 or n[14:] != ["mov rcx, rdi", "call T", "mov rbx, qword ptr [rsp + 0x30]", "mov rax, rdi", "add rsp, 0x20", "pop rdi", "ret"]:
+        return None
+    return m1.group(1), m2.group(1)
+
+
+def gen_78_msdd(name: str, off1: str, sz_k: str) -> tuple[str, str]:
+    d = f"extern u8 gv78m_{name}; extern void fm78m_{name}(void*); extern void fb78m_{name}(void*); extern void ff78m_{name}(void*, u64);"
+    c = (
+        f"S62d* {name}(S62d* self, u32 flags) {{ self->vtbl = &gv78m_{name}; "
+        f"fm78m_{name}(reinterpret_cast<u8*>(self) + {off1}); fb78m_{name}(reinterpret_cast<u8*>(self) + 8); "
+        f"if (flags & 1) ff78m_{name}(self, {sz_k}); return self; }}"
+    )
+    return d, c
+
+
+SIG_78_ADAPT = [
+    "mov qword ptr [rsp + 8], rbx", "mov qword ptr [rsp + 0x10], rsi", "push rdi", "sub rsp, 0x30",
+    "mov rax, qword ptr [rsp + 0x68]", "mov r11, r9", "mov rbx, r8", "mov rdi, rdx", "mov rsi, rcx",
+    "mov rdx, rcx", "mov rcx, rbx", "mov r10d, dword ptr [rax]", "mov rax, qword ptr [rsp + 0x60]",
+    "mov r8d, dword ptr [r11]", "mov dword ptr [rsp + 0x20], r10d", "mov r9d, dword ptr [rax]",
+    "call rdi", "mov rbx, qword ptr [rsp + 0x40]", "mov rax, rsi", "mov rsi, qword ptr [rsp + 0x48]",
+    "add rsp, 0x30", "pop rdi", "ret",
+]
+
+
+def gen_78_adapt(name: str) -> tuple[str, str]:
+    c = f"void* {name}(void* a1, void(*fn)(void*, void*, u32, u32, u32), void* a3, u32* a4, u32* a5, u32* a6) {{ fn(a3, a1, *a4, *a5, *a6); return a1; }}"
+    return "", c
 
 
 if __name__ == "__main__":
