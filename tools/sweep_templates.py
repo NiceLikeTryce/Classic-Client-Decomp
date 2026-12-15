@@ -783,6 +783,26 @@ def main() -> int:
             if k45 is not None:
                 d, c = gen_45_p2k(row["name"], k45)
                 cands.append((row, b, d, c))
+        if sz == 12:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            k12g = match_12_gbit(ins)
+            if k12g is not None:
+                d, c = gen_12_gbit(row["name"], k12g)
+                cands.append((row, b, d, c))
+        if 10 <= sz <= 14:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            p12 = match_12_pbit(ins)
+            if p12 is not None:
+                d, c = gen_12_pbit(row["name"], *p12)
+                cands.append((row, b, d, c))
+        if sz == 29:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_29_STREQ:
+                d, c = gen_29_streq(row["name"])
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1204,6 +1224,7 @@ def main() -> int:
         "struct S44d { void* vtbl; u64 f8, f10; u32 f18; u32 pad; u8 f20[4]; u8 f24[1]; };\n"
         "struct S62d { void* vtbl; };\n"
         "struct Node94 { u64 pad; Node94* left; Node94* right; };\n"
+        "template<u32 Off> struct P12b { struct I { u8 p[Off]; u32 f; }* inner; };\n"
         "static __forceinline void reg140_helper(u8* tbl, u64* raw, u64 id, u64(*fn)(u8*, u64*, u64*)) { fn(tbl, raw, &id); }\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
@@ -1241,7 +1262,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_50.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_51.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1252,7 +1273,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_50.cpp"
+            row["unit"] = "src/game/sweep_templates_51.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1261,7 +1282,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_50.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_51.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -2503,6 +2524,46 @@ def match_45_p2k(ins_list: list) -> str | None:
 def gen_45_p2k(name: str, k: str) -> tuple[str, str]:
     d = f"extern void f45a_{name}(void*, u32); extern void f45b_{name}(void*, u32);"
     c = f"void {name}(void* a, u32 b) {{ f45a_{name}(a, {k}); f45b_{name}(a, b); }}"
+    return d, c
+
+
+def match_12_gbit(ins_list: list) -> str | None:
+    if len(ins_list) != 4 or ins_list[3].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[0] != "mov eax, dword ptr [rip]" or n[2:] != ["and al, 1", "ret"]:
+        return None
+    m = re.fullmatch(r"shr eax, (0x[0-9a-f]+|\d+)", n[1])
+    return m.group(1) if m else None
+
+
+def gen_12_gbit(name: str, k: str) -> tuple[str, str]:
+    return f"extern u32 g12b_{name};", f"bool {name}() {{ return (g12b_{name} >> {k}) & 1; }}"
+
+
+def match_12_pbit(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 5 or ins_list[4].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[0] != "mov rax, qword ptr [rcx]" or n[3:] != ["and al, 1", "ret"]:
+        return None
+    m1 = re.fullmatch(r"mov eax, dword ptr \[rax \+ (0x[0-9a-f]+|\d+)\]", n[1])
+    m2 = re.fullmatch(r"shr eax, (0x[0-9a-f]+|\d+)", n[2])
+    if not m1 or not m2:
+        return None
+    return m1.group(1), m2.group(1)
+
+
+def gen_12_pbit(name: str, off: str, k: str) -> tuple[str, str]:
+    return "", f"bool {name}(P12b<{off}>* p) {{ return (p->inner->f >> {k}) & 1; }}"
+
+
+SIG_29_STREQ = ["sub rsp, 0x28", "mov rcx, rdx", "lea rdx, [rip]", "call T", "test eax, eax", "sete al", "add rsp, 0x28", "ret"]
+
+
+def gen_29_streq(name: str) -> tuple[str, str]:
+    d = f"extern i32 f29s_{name}(const char*, const char*); extern const char g29s_{name}[];"
+    c = f"bool {name}(void*, const char* s) {{ return f29s_{name}(s, g29s_{name}) == 0; }}"
     return d, c
 
 
