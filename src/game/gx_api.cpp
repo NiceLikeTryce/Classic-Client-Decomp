@@ -68,7 +68,8 @@ struct GxApiV {
     virtual void f21();
     virtual void f22(void*);
     virtual void f23(void*);
-    virtual void f24(); virtual void f25();
+    virtual void f24(Rect16*, void*);
+    virtual void f25();
     virtual void f26(void*);
     virtual void f27(Rect16*);
     virtual void f28(); virtual void f29(); virtual void f30(); virtual void f31();
@@ -134,6 +135,7 @@ extern GxApiV* g_gxv_1403E3A80;
 extern GxApiV* g_gxv_1403E3AA0;
 extern Gx150* g_gx151_1403E3D80;
 extern GxApiV* g_gxv_1403E3DA0;
+extern GxApiV* g_gxv_1403E3AC0;
 
 u32 sub_1403E2B50(const S_b50* s) {
     u32 v = s->f14 >> 28;
@@ -321,6 +323,11 @@ bool sub_1403E3D80() {
 
 Rect16* sub_1403E3DA0(Rect16* out) {
     g_gxv_1403E3DA0->f27(out);
+    return out;
+}
+
+Rect16* sub_1403E3AC0(Rect16* out, void* a) {
+    g_gxv_1403E3AC0->f24(out, a);
     return out;
 }
 
