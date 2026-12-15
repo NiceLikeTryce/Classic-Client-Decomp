@@ -51,6 +51,20 @@ struct Rect16 {
     f32 v[4];
 };
 
+struct Obj5800 {
+    u8 pad[8];
+    u32 gen;
+};
+
+struct U64_4 {
+    u32 lo, hi;
+};
+
+struct S65F0 {
+    u8 pad[0x14];
+    U64_4 f14;
+};
+
 struct GxApiV {
     virtual void f0(); virtual void f1(); virtual void f2();
     virtual void f3(u32);
@@ -90,14 +104,17 @@ struct GxApiV {
     virtual void f45(); virtual void f46(); virtual void f47();
     virtual void* f48(void*);
     virtual void f49(void**);
-    virtual void f50(); virtual void f51(); virtual void f52(); virtual void f53();
+    virtual void f50(); virtual void f51(); virtual void f52();
+    virtual void f53(void*);
     virtual void f54();
     virtual void f55(void*);
     virtual void f56(); virtual void f57();
-    virtual void f58(); virtual Rect16 f59(void*); virtual void f60(); virtual void f61();
+    virtual void f58(void*); virtual Rect16 f59(void*); virtual void f60(); virtual void f61();
     virtual void f62(); virtual void f63(); virtual void f64(); virtual void f65();
     virtual void f66(); virtual void f67(); virtual void f68(); virtual void f69();
-    virtual void f70(); virtual void f71(); virtual void f72(); virtual void f73();
+    virtual void* f70(void*, u32);
+    virtual void* f71(void*);
+    virtual void f72(); virtual void f73();
     virtual void f74();
     virtual void f75(u8);
     virtual void f76(void*);
@@ -156,6 +173,14 @@ extern GxApiV* g_gxv_1403E51F0;
 extern GxApiV* g_gxv_1403E5730;
 extern GxApiV* g_gxv_1403E5750;
 extern GxApiV* g_gxv_1403E57A0;
+extern u32 g_gen_1403E5800;
+extern GxApiV* g_gxv_1403E5800;
+extern void log_gx_1403E5800(const char*);
+extern const char g_err_1403E5800[];
+extern void free_1403E5800(Obj5800*, u32);
+extern GxApiV* g_gxv_1403E65B0;
+extern GxApiV* g_gxv_1403E65D0;
+extern GxApiV* g_gxv_1403E6630;
 extern GxApiV* g_gxv_1403E59F0;
 extern u8 g_flag_1403E5AB0;
 extern GxApiV* g_gxv_1403E5BA0;
@@ -426,6 +451,45 @@ void sub_1403E6140(void* a) {
 
 void sub_1403E6160(void* a) {
     g_gxv_1403E6160->f33(a);
+}
+
+void sub_1403E5800(Obj5800** p) {
+    Obj5800* o = *p;
+    if (!o) {
+        return;
+    }
+    if (o->gen == g_gen_1403E5800) {
+        g_gxv_1403E5800->f53(o);
+        *p = nullptr;
+        return;
+    }
+    log_gx_1403E5800(g_err_1403E5800);
+    free_1403E5800(*p, 0xc);
+    *p = nullptr;
+}
+
+void* sub_1403E65B0(void* p, u32 b) {
+    if (!p) {
+        return nullptr;
+    }
+    return g_gxv_1403E65B0->f70(p, b);
+}
+
+void* sub_1403E65D0(void* p) {
+    if (!p) {
+        return nullptr;
+    }
+    return g_gxv_1403E65D0->f71(p);
+}
+
+void sub_1403E65F0(const S65F0* s, U64_4* out) {
+    *out = s->f14;
+}
+
+void sub_1403E6630(void* p) {
+    if (p) {
+        g_gxv_1403E6630->f58(p);
+    }
 }
 
 } // namespace wow
