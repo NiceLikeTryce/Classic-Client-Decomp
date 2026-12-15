@@ -663,6 +663,11 @@ extern u32 g_flags_140507D84;
 struct S_E494 { u8 pad[8]; long f08; };
 struct S_E4D4 { u8 pad[8]; signed char f08; };
 struct S_A350 { u32 f00; u8 f04; };
+struct S_67B0 { u8 pad[0x228]; u32 f228; };
+extern u8 g_b_1402BBA10;
+extern u8 g_obj_140991850[];
+struct S_A3A0 { u8 pad[0x1c]; u8 f1c; };
+struct S_AB70 { u8 pad[0x30]; u64 f30; };
 struct S_34D0 { u8 pad0[0x18]; int f18; };
 struct S_34E0 { u8 pad0[0x18]; long long f18; u8 pad1[0x10]; int f30; };
 extern u32 g_val_1414A6440;
@@ -1819,5 +1824,15 @@ bool sub_14124AF20(const S_AF10* s) { return (s->p->f30 & 0x80480000u) != 0; }
 long long sub_1403D34D0(const S_34D0* s) { return s->f18; }
 long long sub_1403D34E0(const S_34E0* s) { return s->f18 - s->f30; }
 u32 sub_1414A6440() { return g_val_1414A6440; }
+
+u32 sub_1402A67B0(const S_67B0* s) { return s->f228; }
+u8 sub_1402BBA10() { return g_b_1402BBA10; }
+void* sub_140991850() { return g_obj_140991850; }
+bool sub_140A3E3A0() { return true; }
+bool sub_140A890C0() { return true; }
+bool sub_140A8A3A0(S_A3A0* dst, const S_A3A0* src) { dst->f1c = src->f1c; return true; }
+bool sub_140A8AB70(S_AB70* dst, const S_AB70* src) { dst->f30 = src->f30; return true; }
+void* sub_140AED960(void* p) { return p; }
+bool sub_140B1CED0() { return true; }
 
 } // namespace wow
