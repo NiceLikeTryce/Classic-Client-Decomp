@@ -47,7 +47,7 @@ def main() -> int:
         return False
 
     checks = [
-        (rb"\x48\x89\x5c\x24\x10\x57\x48\x83\xec\x60\x33\xc0", 121, lambda ins: st.match_121_pb_swap(ins) is not None),
+        (rb"\x48\x89\x5c\x24\x10\x57\x48\x83\xec\x60\x33\xc0", 170, lambda ins: st.match_170_pb_merge(ins) is not None),
     ]
 
     hits: list[tuple[int, int]] = []

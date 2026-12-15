@@ -667,6 +667,13 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_173:
                 d, c = gen_173(row["name"])
                 cands.append((row, b, d, c))
+        if 166 <= sz <= 176:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            ln170 = match_170_pb_merge(ins)
+            if ln170 is not None:
+                d, c = gen_170_pb_merge(row["name"], ln170)
+                cands.append((row, b, d, c))
         if 118 <= sz <= 125:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -996,7 +1003,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_36.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_37.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1007,7 +1014,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_36.cpp"
+            row["unit"] = "src/game/sweep_templates_37.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1016,7 +1023,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_36.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_37.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -1624,6 +1631,47 @@ def gen_121_pb_swap(name: str, line: str) -> tuple[str, str]:
         f"void {name}(void* to, void* from) {{ "
         f"(from != to) ? void(0) : (LogFin() = LogMsg(3, gf121_{name}, {line}).stream(gm121_{name})); "
         f"sw121_{name}(from, to); }}"
+    )
+    return d, c
+
+
+def match_170_pb_merge(ins_list: list) -> str | None:
+    if len(ins_list) != 45 or ins_list[-1].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:9] != [
+        "mov qword ptr [rsp + 0x10], rbx", "push rdi", "sub rsp, 0x60", "xor eax, eax",
+        "mov rbx, rdx", "mov dword ptr [rsp + 0x70], eax", "mov rdi, rcx",
+        "cmp rdx, rcx", "jne T",
+    ] or n[10:25] != [
+        "lea r8, [rip]", "lea edx, [rax + 3]", "lea rcx, [rsp + 0x20]", "call T",
+        "lea rdx, [rip]", "mov rcx, rax", "call T", "mov rdx, rax",
+        "lea rcx, [rsp + 0x70]", "call T", "mov eax, 1", "test al, 1", "je T",
+        "lea rcx, [rsp + 0x20]", "call T",
+    ] or n[25:] != [
+        "mov eax, dword ptr [rbx + 0x10]", "test al, al", "je T", "test al, 1", "je T",
+        "mov rcx, rdi", "call T", "mov rdx, qword ptr [rbx + 0x18]", "mov rcx, rax",
+        "test rdx, rdx", "jne T", "mov rax, qword ptr [rip]", "mov rdx, qword ptr [rax + 0x18]",
+        "call T", "lea rdx, [rbx + 8]", "lea rcx, [rdi + 8]",
+        "mov rbx, qword ptr [rsp + 0x78]", "add rsp, 0x60", "pop rdi", "jmp T",
+    ]:
+        return None
+    m = re.fullmatch(r"mov r9d, (0x[0-9a-f]+|\d+)", n[9])
+    return m.group(1) if m else None
+
+
+def gen_170_pb_merge(name: str, line: str) -> tuple[str, str]:
+    d = (
+        f"struct PB170_{name} {{ void* vtbl; u64 f8; u32 hb; u32 pad; void* f18; void* mut1(); }}; "
+        f"extern PB170_{name}* gd170_{name}; extern void fm170_{name}(void*, void*); "
+        f"extern void fs170_{name}(u64*, u64*); extern const char gf170_{name}[], gm170_{name}[];"
+    )
+    c = (
+        f"void {name}(PB170_{name}* to, PB170_{name}* from) {{ "
+        f"(from != to) ? void(0) : (LogFin() = LogMsg(3, gf170_{name}, {line}).stream(gm170_{name})); "
+        f"u32 hb = from->hb; if (static_cast<u8>(hb)) {{ if (hb & 1) {{ "
+        f"void* dst = to->mut1(); fm170_{name}(dst, from->f18 ? from->f18 : gd170_{name}->f18); }} }} "
+        f"fs170_{name}(&to->f8, &from->f8); }}"
     )
     return d, c
 
