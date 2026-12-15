@@ -1108,6 +1108,9 @@ def main() -> int:
             elif n_ins == SIG_32_U8V16:
                 d, c = gen_32_u8v16(row["name"])
                 cands.append((row, b, d, c))
+            elif n_ins == SIG_32_SW:
+                d, c = gen_32_sw(row["name"])
+                cands.append((row, b, d, c))
         if 56 <= sz <= 70:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1601,7 +1604,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_75.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_76.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1612,7 +1615,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_75.cpp"
+            row["unit"] = "src/game/sweep_templates_76.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1621,7 +1624,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_75.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_76.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3926,6 +3929,13 @@ def match_80_memmove(ins_list: list) -> int | None:
         return None
     sh = int(m3.group(1), 16) if m3.group(1).startswith("0x") else int(m3.group(1))
     return 9 << sh
+
+
+SIG_32_SW = ["push rbx", "sub rsp, 0x20", "mov rax, rdx", "mov rbx, rcx", "mov rdx, rcx", "mov rcx, rax", "call T", "mov rax, rbx", "add rsp, 0x20", "pop rbx", "ret"]
+
+
+def gen_32_sw(name: str) -> tuple[str, str]:
+    return f"extern void f32s_{name}(void*, void*);", f"void* {name}(void* a, void* b) {{ f32s_{name}(b, a); return a; }}"
 
 
 if __name__ == "__main__":
