@@ -709,6 +709,25 @@ def main() -> int:
                     if oa is not None:
                         d, c = gen_rcx_add_jmp(row["name"], oa)
                         cands.append((row, b, d, c))
+                    else:
+                        ob = match_rdx_add_jmp(ins)
+                        if ob is not None:
+                            d, c = gen_rdx_add_jmp(row["name"], ob)
+                            cands.append((row, b, d, c))
+        if 14 <= sz <= 22:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            m18 = match_18_m3(ins)
+            if m18 is not None:
+                d, c = gen_18_m3(row["name"], *m18)
+                cands.append((row, b, d, c))
+        if 36 <= sz <= 44:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            k40 = match_40_p2(ins)
+            if k40 is not None:
+                d, c = gen_40_p2(row["name"], k40)
+                cands.append((row, b, d, c))
         if 38 <= sz <= 46:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1172,7 +1191,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_46.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_47.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1183,7 +1202,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_46.cpp"
+            row["unit"] = "src/game/sweep_templates_47.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1192,7 +1211,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_46.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_47.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -2279,6 +2298,63 @@ def match_13_k(ins_list: list) -> str | None:
 
 def gen_13_k(name: str, k: str) -> tuple[str, str]:
     return f"extern void fk13_{name}(void*, u32, void*);", f"void {name}(void* p, void* q) {{ fk13_{name}(p, {k}, q); }}"
+
+
+def match_rdx_add_jmp(ins_list: list) -> str | None:
+    if len(ins_list) != 2 or ins_list[1].mnemonic != "jmp":
+        return None
+    n0 = norm(ins_list[0])
+    m = re.fullmatch(r"add rdx, (-?0x[0-9a-f]+|-?\d+)", n0)
+    if m:
+        return m.group(1)
+    m2 = re.fullmatch(r"sub rdx, (-?0x[0-9a-f]+|-?\d+)", n0)
+    return f"-({m2.group(1)})" if m2 else None
+
+
+def gen_rdx_add_jmp(name: str, off: str) -> tuple[str, str]:
+    return f"extern void frdx_{name}(void*, u8*);", f"void {name}(void* a, u8* b) {{ frdx_{name}(a, b + ({off})); }}"
+
+
+def match_18_m3(ins_list: list) -> tuple[str, str, str] | None:
+    if len(ins_list) != 4 or ins_list[3].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    m1 = re.fullmatch(r"mov r8d, dword ptr \[rdx \+ (0x[0-9a-f]+|\d+)\]", n[0])
+    m2 = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", n[1])
+    if not m2 and n[1] == "xor edx, edx":
+        k = "0"
+    elif m2:
+        k = m2.group(1)
+    else:
+        return None
+    m3 = re.fullmatch(r"mov rcx, qword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[2])
+    if not m1 or not m3:
+        return None
+    return m3.group(1), k, m1.group(1)
+
+
+def gen_18_m3(name: str, off1: str, k: str, off2: str) -> tuple[str, str]:
+    d = f"extern void fm18_{name}(void*, u32, u32);"
+    c = f"void {name}(u8* a, u8* b) {{ fm18_{name}(*reinterpret_cast<void**>(a + {off1}), {k}, *reinterpret_cast<u32*>(b + {off2})); }}"
+    return d, c
+
+
+def match_40_p2(ins_list: list) -> str | None:
+    if len(ins_list) != 10 or ins_list[9].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:4] != ["push rbx", "sub rsp, 0x20", "mov rbx, rcx", "call T"] or n[5:] != [
+        "lea rdx, [rip]", "mov rcx, rbx", "add rsp, 0x20", "pop rbx", "jmp T",
+    ]:
+        return None
+    m = re.fullmatch(r"mov r8d, (0x[0-9a-f]+|\d+)", n[4])
+    return m.group(1) if m else None
+
+
+def gen_40_p2(name: str, k: str) -> tuple[str, str]:
+    d = f"extern void f40a_{name}(void*); extern void f40b_{name}(void*, void*, u32); extern u8 g40_{name};"
+    c = f"void {name}(void* p) {{ f40a_{name}(p); f40b_{name}(p, &g40_{name}, {k}); }}"
+    return d, c
 
 
 if __name__ == "__main__":
