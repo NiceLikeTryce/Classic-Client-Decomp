@@ -14,6 +14,8 @@ struct Gx150 {
     u8 f150;
     u8 f151;
     u8 f152;
+    u8 f153;
+    u8 f154;
 };
 
 struct Gx152 {
@@ -111,6 +113,39 @@ struct Vec2_9FB0 {
     f32 w, h;
 };
 
+struct Pair5E0 {
+    void* ptr;
+    u32 state;
+    Pair5E0(void* p, u32 s) : ptr(p), state(s) {}
+};
+
+struct Item5E0 {
+    void* a;
+    void* b;
+};
+
+struct S5E0 {
+    u8 pad[0x168];
+    Item5E0 items[4];
+};
+
+struct S620 {
+    u8 pad[0x15c];
+    u32 a;
+    u32 b;
+};
+
+struct Gx8_640 {
+    u8 pad[8];
+    u8 f8;
+};
+
+struct Ver6A0 {
+    u16 a;
+    u16 b;
+    u32 c;
+};
+
 struct S_A2E0 {
     u8 pad[0x74];
     u8 dirty;
@@ -135,7 +170,9 @@ struct GxApiV {
     virtual bool f5(void*);
     virtual void f6();
     virtual void f7();
-    virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
+    virtual void f8(); virtual void f9();
+    virtual void f10();
+    virtual void f11();
     virtual void f12(); virtual void f13();
     virtual void f14(void*, void*);
     virtual void f15(Rect16*, void*);
@@ -276,6 +313,13 @@ extern void unlock_1403E7500(void*);
 extern const char g_s2_1403E7520[];
 extern void* g_lock_1403E7520;
 extern void unlock_1403E7520(void*);
+extern Gx8_640* g_gx_1403EC640;
+extern u8 fallback_1403EC640();
+extern Gx8_640* g_gx_1403EC660;
+extern u8 fallback_1403EC660();
+extern GxApiV* g_gxv_1403EC690;
+extern Gx150* g_gx154_1403EC6D0;
+extern Gx150* g_gx153_1403EC6E0;
 extern void make_vec2_1403E9FB0(Vec2_9FB0*, const Vec2_9FB0*);
 extern u8 g_init_1403EBB90;
 extern void init_1403EBB90();
@@ -725,6 +769,35 @@ Res_BC90* sub_1403EBC90(GxApiV* s, void* a, u32 w, u32 h) {
     r->flag = 0;
     r->size = w * h;
     return r;
+}
+
+void sub_1403EC620(const S620* s, u32* a, u32* b) {
+    *a = s->a;
+    *b = s->b;
+}
+
+u8 sub_1403EC640() {
+    if (g_gx_1403EC640) {
+        return g_gx_1403EC640->f8;
+    }
+    return fallback_1403EC640();
+}
+
+bool sub_1403EC660() {
+    u8 v = g_gx_1403EC660 ? g_gx_1403EC660->f8 : fallback_1403EC660();
+    return v < 2;
+}
+
+void sub_1403EC690() {
+    g_gxv_1403EC690->f10();
+}
+
+u8 sub_1403EC6D0() {
+    return g_gx154_1403EC6D0->f154;
+}
+
+u8 sub_1403EC6E0() {
+    return g_gx153_1403EC6E0->f153;
 }
 
 } // namespace wow
