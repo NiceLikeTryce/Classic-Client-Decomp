@@ -106,6 +106,13 @@ def main() -> int:
         (rb"\x40\x53\x48\x83\xec\x20\x48\x8d\x05....\x48\x8b\xd9\x48\x89\x01\x48\x3b\x0d", 69, lambda ins: st.match_n_child_dtor(ins) is not None),
         (rb"\x40\x53\x48\x83\xec\x20\x48\x8b\x1d", 93, lambda ins: [st.norm(x) for x in ins] == st.SIG_93),
         (rb"\x48\x89\x5c\x24\x08\x48\x89\x6c\x24\x10\x48\x89\x74\x24\x20\x57\x48\x83\xec\x20\x8b\xda\x8b\xe9", 124, lambda ins: [st.norm(x) for x in ins] == st.SIG_124_DBP),
+        (rb"\x48\x85\xd2\x74.\x48\x89\x5c\x24\x10\x56\x48\x83\xec\x20\x48\x8b\xda\x48\x89\x7c\x24\x30\x48\x8b\xf1", 124, lambda ins: st.match_124_tree_rec(ins) is not None),
+        (rb"\x48\x89\x5c\x24\x10\x56\x48\x83\xec\x20\x48\x8b\x19\x48\x8b\xf1\x48\x85\xdb\x74", 124, lambda ins: st.match_124_tree_root(ins) is not None),
+        (rb"\x48\x8d\x81....\xc7\x81", 31, lambda ins: st.match_31_reloff(ins) is not None),
+        (rb"\x48\x2b\xd1\x48\xb8", 31, lambda ins: st.match_31_ptrdiff(ins) is not None),
+        (rb"\x48\x8d\x05....\x48\x89\x01\xe9", 15, lambda ins: [st.norm(x) for x in ins] == st.SIG_15_VTJMP),
+        (rb"\x48\x89\x0d....\x48\x89\x15....\xc3", 15, lambda ins: [st.norm(x) for x in ins] == st.SIG_15_GSET2),
+        (rb"\x0f\x10\x05....\x0f\x11\x05....\xc3", 15, lambda ins: [st.norm(x) for x in ins] == st.SIG_15_V16CPY),
     ]
 
     hits: list[tuple[int, int]] = []
@@ -113,7 +120,7 @@ def main() -> int:
     for rx, sz, fn in checks:
         for mt in re.finditer(rx, raw, re.DOTALL):
             rva = va0 + mt.start()
-            if mt.start() == 0 or rva % 16 != 0 or raw[mt.start() - 1] != 0xCC or raw[mt.start() + sz : mt.start() + sz + 2] != b"\xcc\xcc":
+            if mt.start() == 0 or rva % 16 != 0 or raw[mt.start() - 1] != 0xCC or raw[mt.start() + sz] != 0xCC or (sz % 16 != 15 and raw[mt.start() + sz + 1] != 0xCC):
                 continue
             if overlaps_matched(rva, rva + sz):
                 continue

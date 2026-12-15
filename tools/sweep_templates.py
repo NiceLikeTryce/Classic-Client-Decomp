@@ -1047,6 +1047,41 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_124_DBP:
                 d, c = gen_124_dbp(row["name"])
                 cands.append((row, b, d, c))
+            else:
+                tr1 = match_124_tree_rec(ins)
+                if tr1 is not None:
+                    d, c = gen_124_tree_rec(row["name"], *tr1)
+                    cands.append((row, b, d, c))
+                else:
+                    tr2 = match_124_tree_root(ins)
+                    if tr2 is not None:
+                        d, c = gen_124_tree_root(row["name"], *tr2)
+                        cands.append((row, b, d, c))
+        if 24 <= sz <= 36:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            r31 = match_31_reloff(ins)
+            if r31 is not None:
+                d, c = gen_31_reloff(row["name"], *r31)
+                cands.append((row, b, d, c))
+            else:
+                d31 = match_31_ptrdiff(ins)
+                if d31 is not None:
+                    d, c = gen_31_ptrdiff(row["name"], d31)
+                    cands.append((row, b, d, c))
+        if sz == 15:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            n_ins = [norm(x) for x in ins]
+            if n_ins == SIG_15_VTJMP:
+                d, c = gen_15_vtjmp(row["name"])
+                cands.append((row, b, d, c))
+            elif n_ins == SIG_15_GSET2:
+                d, c = gen_15_gset2(row["name"])
+                cands.append((row, b, d, c))
+            elif n_ins == SIG_15_V16CPY:
+                d, c = gen_15_v16cpy(row["name"])
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1513,7 +1548,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_71.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_72.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1524,7 +1559,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_71.cpp"
+            row["unit"] = "src/game/sweep_templates_72.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1533,7 +1568,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_71.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_72.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3530,6 +3565,168 @@ def gen_124_dbp(name: str) -> tuple[str, str]:
         f"b = row ? f124n_{name}(row + 4) : 0; }} while (!res && row); return res; }}"
     )
     return d, c
+
+
+def match_124_tree_rec(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 33 or ins_list[32].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:12] != [
+        "test rdx, rdx", "je T", "mov qword ptr [rsp + 0x10], rbx", "push rsi", "sub rsp, 0x20",
+        "mov rbx, rdx", "mov qword ptr [rsp + 0x30], rdi", "mov rsi, rcx", "nop word ptr [rax + rax]",
+        "mov rdx, qword ptr [rbx + 8]", "mov rcx, rsi", "call T"
+    ] or n[14:16] != ["mov rdi, qword ptr [rbx + 0x10]", "jl T"] or n[17:] != [
+        "lea rdx, [rip]", "xor r9d, r9d", "lea r8d, [r9 - 6]", "call T",
+        "xor r9d, r9d", "lea rdx, [rip]", "mov rcx, rbx", "lea r8d, [r9 - 6]", "call T",
+        "mov rbx, rdi", "test rdi, rdi", "jne T",
+        "mov rdi, qword ptr [rsp + 0x30]", "mov rbx, qword ptr [rsp + 0x38]", "add rsp, 0x20", "pop rsi", "ret"
+    ]:
+        return None
+    m1 = re.fullmatch(r"cmp qword ptr \[rbx \+ (0x[0-9a-f]+|\d+)\], 0", n[12])
+    m2 = re.fullmatch(r"mov rcx, qword ptr \[rbx \+ (0x[0-9a-f]+|\d+)\]", n[16])
+    if not (m1 and m2):
+        return None
+    return m2.group(1), m1.group(1)
+
+
+def gen_124_tree_rec(name: str, o_buf: str, o_cap: str) -> tuple[str, str]:
+    bo = int(o_buf, 16) if o_buf.startswith("0x") else int(o_buf)
+    co = int(o_cap, 16) if o_cap.startswith("0x") else int(o_cap)
+    if co != bo + 16:
+        return "", f"/* skip {name} */"
+    pad = bo - 0x18
+    d = (
+        f"struct TN124a_{name} {{ u64 p0; TN124a_{name}* left; TN124a_{name}* right; "
+        + (f"u8 p18[{pad}]; " if pad > 0 else "")
+        + f"void* buf; u64 len; std::int64_t cap; }};\n"
+        f"extern void f124tr_{name}(void*, const char*, i32, i32); extern const char g124a1_{name}[], g124a2_{name}[];"
+    )
+    c = (
+        f"void {name}(void* tree, TN124a_{name}* node) {{ while (node) {{ "
+        f"{name}(tree, node->left); TN124a_{name}* r = node->right; "
+        f"if (node->cap >= 0) f124tr_{name}(node->buf, g124a1_{name}, -6, 0); "
+        f"f124tr_{name}(node, g124a2_{name}, -6, 0); node = r; }} }}"
+    )
+    return d, c
+
+
+def match_124_tree_root(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 33 or ins_list[32].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:12] != [
+        "mov qword ptr [rsp + 0x10], rbx", "push rsi", "sub rsp, 0x20",
+        "mov rbx, qword ptr [rcx]", "mov rsi, rcx", "test rbx, rbx", "je T",
+        "mov qword ptr [rsp + 0x30], rdi", "nop word ptr [rax + rax]",
+        "mov rdx, qword ptr [rbx + 8]", "mov rcx, rsi", "call T"
+    ] or n[14:16] != ["mov rdi, qword ptr [rbx + 0x10]", "jl T"] or n[17:] != [
+        "lea rdx, [rip]", "xor r9d, r9d", "lea r8d, [r9 - 6]", "call T",
+        "xor r9d, r9d", "lea rdx, [rip]", "mov rcx, rbx", "lea r8d, [r9 - 6]", "call T",
+        "mov rbx, rdi", "test rdi, rdi", "jne T",
+        "mov rdi, qword ptr [rsp + 0x30]", "mov rbx, qword ptr [rsp + 0x38]", "add rsp, 0x20", "pop rsi", "ret"
+    ]:
+        return None
+    m1 = re.fullmatch(r"cmp qword ptr \[rbx \+ (0x[0-9a-f]+|\d+)\], 0", n[12])
+    m2 = re.fullmatch(r"mov rcx, qword ptr \[rbx \+ (0x[0-9a-f]+|\d+)\]", n[16])
+    if not (m1 and m2):
+        return None
+    return m2.group(1), m1.group(1)
+
+
+def gen_124_tree_root(name: str, o_buf: str, o_cap: str) -> tuple[str, str]:
+    bo = int(o_buf, 16) if o_buf.startswith("0x") else int(o_buf)
+    co = int(o_cap, 16) if o_cap.startswith("0x") else int(o_cap)
+    if co != bo + 16:
+        return "", f"/* skip {name} */"
+    pad = bo - 0x18
+    d = (
+        f"struct TN124b_{name} {{ u64 p0; TN124b_{name}* left; TN124b_{name}* right; "
+        + (f"u8 p18[{pad}]; " if pad > 0 else "")
+        + f"void* buf; u64 len; std::int64_t cap; }};\n"
+        f"extern void f124bc_{name}(TN124b_{name}**, TN124b_{name}*);\n"
+        f"extern void f124bf_{name}(void*, const char*, i32, i32); extern const char g124b1_{name}[], g124b2_{name}[];"
+    )
+    c = (
+        f"void {name}(TN124b_{name}** root) {{ TN124b_{name}* node = *root; while (node) {{ "
+        f"f124bc_{name}(root, node->left); TN124b_{name}* r = node->right; "
+        f"if (node->cap >= 0) f124bf_{name}(node->buf, g124b1_{name}, -6, 0); "
+        f"f124bf_{name}(node, g124b2_{name}, -6, 0); node = r; }} }}"
+    )
+    return d, c
+
+
+def match_31_reloff(ins_list: list) -> tuple[str, str, str, str, str] | None:
+    if len(ins_list) != 6 or ins_list[5].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[3] != "sub eax, ecx":
+        return None
+    m1 = re.fullmatch(r"lea rax, \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[0])
+    m2 = re.fullmatch(r"mov dword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\], (0x[0-9a-f]+|\d+)", n[1])
+    m3 = re.fullmatch(r"mov qword ptr \[rdx \+ (0x[0-9a-f]+|\d+)\], rax", n[2])
+    m4 = re.fullmatch(r"mov dword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\], eax", n[4])
+    if not (m1 and m2 and m3 and m4):
+        return None
+    return m1.group(1), m2.group(1), m2.group(2), m3.group(1), m4.group(1)
+
+
+def gen_31_reloff(name: str, o_buf: str, o_k: str, k: str, o_ptr: str, o_off: str) -> tuple[str, str]:
+    d = f"extern void f31r_{name}(u8*, u8*);"
+    c = (
+        f"void {name}(u8* o, u8* d) {{ *(u32*)(o + {o_k}) = {k}; u8* q = o + {o_buf}; "
+        f"*(u8**)(d + {o_ptr}) = q; *(i32*)(o + {o_off}) = (i32)(q - o); f31r_{name}(o, d); }}"
+    )
+    return d, c
+
+
+PTRDIFF_MAP = {
+    ("0x6666666666666667", "4"): 40,
+    ("0x6666666666666667", "5"): 80,
+    ("0xaaaaaaaaaaaaaaab", "3"): 24,
+    ("0xaaaaaaaaaaaaaaab", "4"): 48,
+    ("0x4924924924924925", "3"): 56,
+    ("0x38e38e38e38e38e4", "4"): 72,
+}
+
+
+def match_31_ptrdiff(ins_list: list) -> int | None:
+    if len(ins_list) != 8 or ins_list[7].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[0] != "sub rdx, rcx" or n[2] != "imul rdx" or n[4:] != ["mov rax, rdx", "shr rax, 0x3f", "add rax, rdx", "ret"]:
+        return None
+    m1 = re.fullmatch(r"movabs rax, (0x[0-9a-f]+)", n[1])
+    m2 = re.fullmatch(r"sar rdx, (0x[0-9a-f]+|\d+)", n[3])
+    if not (m1 and m2):
+        return None
+    return PTRDIFF_MAP.get((m1.group(1), m2.group(1)))
+
+
+def gen_31_ptrdiff(name: str, sz: int) -> tuple[str, str]:
+    d = f"struct E31_{name} {{ u8 d[{sz}]; }};"
+    c = f"std::int64_t {name}(const E31_{name}* a, const E31_{name}* b) {{ return b - a; }}"
+    return d, c
+
+
+SIG_15_VTJMP = ["lea rax, [rip]", "mov qword ptr [rcx], rax", "jmp T"]
+
+
+def gen_15_vtjmp(name: str) -> tuple[str, str]:
+    return f"extern void* vt15_{name}; extern void f15v_{name}(void**);", f"void {name}(void** p) {{ *p = &vt15_{name}; f15v_{name}(p); }}"
+
+
+SIG_15_GSET2 = ["mov qword ptr [rip], rcx", "mov qword ptr [rip], rdx", "ret"]
+
+
+def gen_15_gset2(name: str) -> tuple[str, str]:
+    return f"extern u64 g15a_{name}, g15b_{name};", f"void {name}(u64 a, u64 b) {{ g15a_{name} = a; g15b_{name} = b; }}"
+
+
+SIG_15_V16CPY = ["movups xmm0, xmmword ptr [rip]", "movups xmmword ptr [rip], xmm0", "ret"]
+
+
+def gen_15_v16cpy(name: str) -> tuple[str, str]:
+    return f"extern V16 g15s_{name}, g15d_{name};", f"void {name}() {{ g15d_{name} = g15s_{name}; }}"
 
 
 if __name__ == "__main__":
