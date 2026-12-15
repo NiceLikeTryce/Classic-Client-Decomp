@@ -1,4 +1,5 @@
 #include "wow/types.h"
+#include <cstdarg>
 #include <xmmintrin.h>
 
 namespace wow {
@@ -76,7 +77,8 @@ struct GxApiV {
     virtual void f32(void*);
     virtual void f33(); virtual void f34(); virtual void f35(); virtual void f36();
     virtual void f37(); virtual void f38(); virtual void f39(); virtual void f40();
-    virtual void f41(); virtual void f42();
+    virtual void f41();
+    virtual void f42(void*);
     virtual void f43(u32, u32, u8);
     virtual void f44();
     virtual void f45(); virtual void f46(); virtual void f47();
@@ -88,9 +90,11 @@ struct GxApiV {
     virtual void f62(); virtual void f63(); virtual void f64(); virtual void f65();
     virtual void f66(); virtual void f67(); virtual void f68(); virtual void f69();
     virtual void f70(); virtual void f71(); virtual void f72(); virtual void f73();
-    virtual void f74(); virtual void f75();
+    virtual void f74();
+    virtual void f75(u8);
     virtual void f76(void*);
-    virtual void f77(); virtual void f78(); virtual void f79();
+    virtual u8 f77(void*, u8, void*);
+    virtual void f78(); virtual void f79();
     virtual void f80(void*);
 };
 
@@ -139,6 +143,11 @@ extern Gx150* g_gx151_1403E3D80;
 extern GxApiV* g_gxv_1403E3DA0;
 extern GxApiV* g_gxv_1403E3AC0;
 extern GxApiV* g_gxv_1403E4B10;
+extern void vprintf_gx_1403E4B30(const char*, va_list);
+extern GxApiV* g_gxv_1403E51F0;
+extern GxApiV* g_gxv_1403E5730;
+extern GxApiV* g_gxv_1403E5750;
+extern GxApiV* g_gxv_1403E57A0;
 
 u32 sub_1403E2B50(const S_b50* s) {
     u32 v = s->f14 >> 28;
@@ -336,6 +345,34 @@ Rect16* sub_1403E3AC0(Rect16* out, void* a) {
 
 void sub_1403E4B10(u32 a, u32 b, u8 c) {
     g_gxv_1403E4B10->f43(a, b, c);
+}
+
+void sub_1403E4B30(const char* fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    vprintf_gx_1403E4B30(fmt, ap);
+    va_end(ap);
+}
+
+void sub_1403E51F0(void* a) {
+    g_gxv_1403E51F0->f42(a);
+}
+
+void sub_1403E5730(u8 a) {
+    g_gxv_1403E5730->f75(a);
+}
+
+void sub_1403E5750(void* p) {
+    if (p) {
+        g_gxv_1403E5750->f76(p);
+    }
+}
+
+u8 sub_1403E57A0(void* p, u8 b, void* c) {
+    if (!p) {
+        return 0;
+    }
+    return g_gxv_1403E57A0->f77(p, b, c);
 }
 
 } // namespace wow
