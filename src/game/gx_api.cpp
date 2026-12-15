@@ -26,6 +26,23 @@ struct GxBufDesc {
     void* e;
 };
 
+struct GpuInfo {
+    u8 pad1[0x10];
+    u16 vendor;
+    u8 pad2[0x2e];
+    u8 amd;
+    u8 pad3[0x37];
+    u8 intel;
+    u8 pad4[0x17];
+    u8 nv;
+};
+
+struct GxAdapter {
+    u8 pad[0x58];
+    GpuInfo* info58;
+    GpuInfo* volatile info;
+};
+
 struct GxApiV {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
@@ -53,6 +70,10 @@ extern GxApiV* g_gxv_1403E2E00;
 extern GxApiV* g_gxv_1403E2D70;
 extern GxApiV* g_gxv_1403E2DC0;
 extern void* vt_1403E2210[];
+extern const char* get_amd_1403E2AF0(u8);
+extern const char* get_nv_1403E2AF0(u8);
+extern const char* get_intel_1403E2AF0(u8);
+extern const char g_unknown_1403E2AF0[];
 
 u32 sub_1403E2B50(const S_b50* s) {
     u32 v = s->f14 >> 28;
@@ -111,6 +132,15 @@ void* sub_1403E2DC0(u8 a, u8 b, u64 size, void* e) {
 
 void sub_1403E2210(void** p) {
     *p = vt_1403E2210;
+}
+
+const char* sub_1403E2AF0(const GxAdapter* a) {
+    switch (a->info58->vendor) {
+        case 0x1002: return get_amd_1403E2AF0(a->info->amd);
+        case 0x10de: return get_nv_1403E2AF0(a->info->nv);
+        case 0x8086: return get_intel_1403E2AF0(a->info->intel);
+        default: return g_unknown_1403E2AF0;
+    }
 }
 
 } // namespace wow

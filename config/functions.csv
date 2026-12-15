@@ -24031,8 +24031,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001403E2A60,0x003E2A60,20,sub_1403E2A60,matched,src/game/block_015.cpp,0x029AB73C
 0x00000001403E2A80,0x003E2A80,20,sub_1403E2A80,matched,src/game/block_015.cpp,0x029AB73C
 0x00000001403E2AA0,0x003E2AA0,20,sub_1403E2AA0,matched,src/game/block_015.cpp,0x029AB73C
-0x00000001403E2AC0,0x003E2AC0,78,sub_1403E2AC0,wip,src/game/block_015.cpp,0x029AB73C
-0x00000001403E2B10,0x003E2B10,64,sub_1403E2B10,wip,src/game/block_015.cpp,
+0x00000001403E2AC0,0x003E2AC0,48,sub_1403E2AC0,wip,src/game/block_015.cpp,0x029AB73C
+0x00000001403E2AF0,0x003E2AF0,88,sub_1403E2AF0,matched,src/game/gx_api.cpp,
 0x00000001403E2B50,0x003E2B50,15,sub_1403E2B50,matched,src/game/gx_api.cpp,
 0x00000001403E2B60,0x003E2B60,14,sub_1403E2B60,matched,src/game/sweep_matched_01.cpp,
 0x00000001403E2B70,0x003E2B70,15,sub_1403E2B70,matched,src/game/gx_api.cpp,
