@@ -1387,6 +1387,13 @@ extern void h_1D69BD0(u64);
 extern u64 g_1DA99D0_1, g_1DA99D0_2; extern void h_1DA99D0();
 extern u8 g_21CD390_1[], g_21CD390_2[];
 
+typedef void (*Fn85BC00)(); extern Fn85BC00* g_85BC00_arr; extern u64 g_85BC00_n;
+struct S16_9BB090 { void (*fn)(u64); u64 arg; }; extern S16_9BB090* g_9BB090_arr; extern u64 g_9BB090_n; extern u64 g_9BB090_f1; extern u8 g_9BB090_f2;
+extern u64 h_11E60C0();
+extern void h_1B3E680(u64);
+extern u8 g_1D67160[]; extern void h_1D67160_1(u8*, u16); extern void h_1D67160_2(u32);
+extern void h_23D66E0(u8*, u64, u8);
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -3455,4 +3462,11 @@ void sub_141BD8A50(u8* a) { if (!*(u64*)(a + 0xd8)) { a[0xec] = 1; h_1BD8A50_2(h
 void sub_141D69BD0(u64* a) { if (a[0]) h_1D69BD0(a[0]); if (a[1]) h_1D69BD0(a[1]); a[0] = 0; a[1] = 0; *(u32*)(a + 2) = 0; }
 void sub_141DA99D0(u64* a) { u64 x = g_1DA99D0_1; if (!x) { h_1DA99D0(); x = g_1DA99D0_1; } a[3] = x; u64 y = g_1DA99D0_2; if (!y) { h_1DA99D0(); y = g_1DA99D0_2; } a[4] = y; }
 void sub_1421CD390(u8* a) { *(void**)a = g_21CD390_1; u8* p = *(u8**)(a + 0x18); if (p) (*(void(***)(u8*))p)[2](p); u8* q = *(u8**)(a + 0x10); if (q) (*(void(***)(u8*))q)[2](q); *(void**)a = g_21CD390_2; }
+void sub_14085BC00() { Fn85BC00* p = g_85BC00_arr; Fn85BC00* end = p + g_85BC00_n; for (; p != end; ++p) (*p)(); }
+void sub_1409BB090() { S16_9BB090* p = g_9BB090_arr; S16_9BB090* end = p + g_9BB090_n; g_9BB090_f1 = 0; g_9BB090_f2 = 0; for (; p != end; ++p) p->fn(p->arg); }
+void sub_1411E60C0(u32* a, u32* b) { u64 v = h_11E60C0(); if (a) *a = (u32)v; if (b) *b = (u32)(v >> 32); }
+void sub_141333610(u8* a, u64 b) { if (*(u64*)(a + 0x920)) h_2CA1B0(*(u8**)(a + 0x920), 0x60); *(u64*)(a + 0x920) = b; if (b) *(u16*)(a + 0x8d0) &= 0xfffd; }
+void sub_141B3E680(u8* a) { u64* p = (u64*)(a + 0x58); for (i32 i = 0; i < 5; i++) { if (p[i]) h_1B3E680(p[i]); } }
+void sub_141D67160(const u8* a) { for (u32 i = 0; i < *(const u32*)(a + 8); i++) h_1D67160_1(g_1D67160, (*(const u16* const*)a)[i]); h_1D67160_2(0xa); }
+void sub_1423D66E0(u8* a, u64 b, u8 c) { if (c != a[0x1ad]) { if (!c) h_23D66E0(a, b, 1); a[0x1ad] = c; } }
 } // namespace wow
