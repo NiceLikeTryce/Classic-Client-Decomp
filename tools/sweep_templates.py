@@ -1034,6 +1034,13 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_28_GCTX:
                 d, c = gen_28_gctx(row["name"])
                 cands.append((row, b, d, c))
+        if 36 <= sz <= 52:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            v44 = match_44_v16copy(ins)
+            if v44 is not None:
+                d, c = gen_44_v16copy(row["name"], *v44)
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1500,7 +1507,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_68.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_69.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1511,7 +1518,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_68.cpp"
+            row["unit"] = "src/game/sweep_templates_69.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1520,7 +1527,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_68.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_69.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3463,6 +3470,33 @@ SIG_28_GCTX = ["mov rdx, qword ptr [rip]", "test rdx, rdx", "je T", "mov r8, rcx
 def gen_28_gctx(name: str) -> tuple[str, str]:
     d = f"extern void* g28p_{name}; extern u8 g28c_{name}; extern void f28c_{name}(void*, void*, void*);"
     c = f"void {name}(void* a) {{ if (void* p = g28p_{name}) f28c_{name}(&g28c_{name}, p, a); }}"
+    return d, c
+
+
+def match_44_v16copy(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 14 or ins_list[5].mnemonic != "ret" or ins_list[13].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:6] != ["sub rsp, 0x28", "cmp rcx, rdx", "jne T", "xor al, al", "add rsp, 0x28", "ret"] or n[10:] != [
+        "call T", "mov al, 1", "add rsp, 0x28", "ret"
+    ]:
+        return None
+    m1 = re.fullmatch(r"movups xmm0, xmmword ptr \[rdx \+ (0x[0-9a-f]+|\d+)\]", n[6])
+    m2 = re.fullmatch(r"add rdx, (0x[0-9a-f]+|\d+)", n[7])
+    m3 = re.fullmatch(r"movups xmmword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\], xmm0", n[8])
+    m4 = re.fullmatch(r"add rcx, (0x[0-9a-f]+|\d+)", n[9])
+    if not (m1 and m2 and m3 and m4) or m1.group(1) != m3.group(1) or m2.group(1) != m4.group(1):
+        return None
+    return m1.group(1), m2.group(1)
+
+
+def gen_44_v16copy(name: str, o1: str, o2: str) -> tuple[str, str]:
+    off1 = int(o1, 16) if o1.startswith("0x") else int(o1)
+    off2 = int(o2, 16) if o2.startswith("0x") else int(o2)
+    if off2 != off1 + 16:
+        return "", f"/* skip {name} */"
+    d = f"struct O44v_{name} {{ u8 pad[{off1}]; V16 v; u8 rest[1]; }}; extern void f44v_{name}(u8*, const u8*);"
+    c = f"bool {name}(O44v_{name}* dst, const O44v_{name}* src) {{ if (dst == src) return false; dst->v = src->v; f44v_{name}(dst->rest, src->rest); return true; }}"
     return d, c
 
 
