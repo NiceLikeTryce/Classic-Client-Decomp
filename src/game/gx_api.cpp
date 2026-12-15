@@ -1698,6 +1698,14 @@ struct List_25551F0 { Node_25551F0 head; u64 count; };
 extern void h_25551F0(u8*);
 extern u8 g_25551F0_s[];
 
+extern "C" void h_20AE60(void*, u64);
+extern u64 g_1E664B0_vt[];
+extern "C" void h_1E664B0_1(void*);
+extern "C" void h_1E664B0_2(void*);
+extern u64 g_1E6EDD0_vt[];
+extern u64 g_23A5710_vt[];
+extern "C" void h_23A5710(void*);
+extern u64 g_23A5760_vt[];
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -4519,6 +4527,41 @@ void sub_1425551F0(List_25551F0* l) {
         h_24B11C0((u8*)p, g_25551F0_s, -6, 0);
         p = next;
     }
+}
+
+
+u8* sub_141E664B0(u8* a, u32 b) {
+    *(u64**)a = g_1E664B0_vt;
+    h_1E664B0_1(a + 8);
+    h_1E664B0_2(a);
+    if (b & 1) h_20AE60(a, 0x28);
+    return a;
+}
+
+u8* sub_141E6EDD0(u8* a, u32 b) {
+    *(u64**)a = g_1E6EDD0_vt;
+    h_1E664B0_1(a + 8);
+    h_1E664B0_2(a);
+    if (b & 1) h_20AE60(a, 0x18);
+    return a;
+}
+
+u8* sub_1423A5710(u8* a, u32 b) {
+    *(u64**)a = g_23A5710_vt;
+    h_23A5710(*(u8**)(a + 8));
+    *(u64*)(a + 8) = 0;
+    a[0x14] = 0;
+    if (b & 1) h_20AE60(a, 0xd8);
+    return a;
+}
+
+u8* sub_1423A5760(u8* a, u32 b) {
+    *(u64**)a = g_23A5760_vt;
+    h_23A5710(*(u8**)(a + 8));
+    *(u64*)(a + 8) = 0;
+    a[0x14] = 0;
+    if (b & 1) h_20AE60(a, 0x50);
+    return a;
 }
 
 } // namespace wow
