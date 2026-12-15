@@ -756,6 +756,13 @@ def main() -> int:
             if k13 is not None:
                 d, c = gen_13_k(row["name"], k13)
                 cands.append((row, b, d, c))
+        if 17 <= sz <= 20:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            r20 = match_20_rot(ins)
+            if r20 is not None:
+                d, c = gen_20_rot(row["name"], *r20)
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1214,7 +1221,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_48.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_49.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1225,7 +1232,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_48.cpp"
+            row["unit"] = "src/game/sweep_templates_49.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1234,7 +1241,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_48.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_49.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -2415,6 +2422,25 @@ SIG_29_P2 = ["push rbx", "sub rsp, 0x20", "mov rbx, rcx", "call T", "mov edx, ea
 
 def gen_29_p2(name: str) -> tuple[str, str]:
     return f"extern u32 f29a_{name}(void*); extern void f29b_{name}(void*, u32);", f"void {name}(void* p) {{ f29b_{name}(p, f29a_{name}(p)); }}"
+
+
+def match_20_rot(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 5 or ins_list[4].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[0] != "mov r9d, r8d" or n[2] != "mov r8d, edx":
+        return None
+    m1 = re.fullmatch(r"add rcx, (-?0x[0-9a-f]+|-?\d+)", n[1])
+    m2 = re.fullmatch(r"mov dl, (0x[0-9a-f]+|\d+)", n[3])
+    if not m1 or not m2:
+        return None
+    return m1.group(1), m2.group(1)
+
+
+def gen_20_rot(name: str, off: str, k: str) -> tuple[str, str]:
+    d = f"extern void fr20_{name}(u8*, u8, u32, u32);"
+    c = f"void {name}(u8* p, u32 a2, u32 a3) {{ fr20_{name}(p + ({off}), {k}, a2, a3); }}"
+    return d, c
 
 
 if __name__ == "__main__":
