@@ -1538,6 +1538,12 @@ extern void h_C05190(u8*, u8*);
 
 extern void h_A743E0_q(u8*, u64);
 
+
+static const char g_str_1403CD5F0[] = "D7";
+extern u64* h_3CD5F0_1(u32, u32, const char*, u32, u32);
+extern void h_3CD5F0_2(u64*);
+extern u8* h_A2FC60_1();
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -3935,6 +3941,25 @@ u8 sub_140A743E0(u8* a, u8* b) {
     h_A743E0_q(b, (*(u64**)(a + 0x20))[2]);
     h_24C6ED0_1(b, *(u32*)(*(u8**)(a + 0x20) + 0x18));
     return 1;
+}
+
+
+u64** sub_1403CD5F0(u64** a) {
+    u32 h = 0x811c9dc5u;
+    const char* p = g_str_1403CD5F0;
+    while (u32 c = static_cast<u8>(*p++)) {
+        h = (c ^ h) * 0x1000193u;
+    }
+    u64* q = h_3CD5F0_1(8, 0xb, g_str_1403CD5F0, h, 0xf1);
+    *a = q;
+    h_3CD5F0_2(q);
+    return a;
+}
+
+u8 sub_140A2FCA0(i32 a) {
+    u8* p = h_A2FC60_1();
+    p[a + 0x138] = 1;
+    return p[0x38d];
 }
 
 } // namespace wow
