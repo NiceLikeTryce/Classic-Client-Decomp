@@ -1095,8 +1095,13 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_63_ADDDESC:
                 d, c = gen_63_adddesc(row["name"])
                 cands.append((row, b, d, c))
-        if sz == 32:
+        if 28 <= sz <= 36:
             b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            gf32 = match_32_gfree(ins)
+            if gf32 is not None:
+                d, c = gen_32_gfree(row["name"], gf32)
+                cands.append((row, b, d, c))
             ins = list(md.disasm(b, int(row["address"], 16)))
             n_ins = [norm(x) for x in ins]
             if n_ins == SIG_32_V16F:
@@ -1522,6 +1527,8 @@ def main() -> int:
                 d, c = gen_erase_i32(row["name"], er[0])
                 cands.append((row, b, d, c))
 
+    seen_names: set[str] = set()
+    cands = [cand for cand in cands if not (cand[0]["name"] in seen_names or seen_names.add(cand[0]["name"]))]
     print(f"Found {len(cands)} template copies!")
     header = (
         "struct R268 { u64 a; u64 b; };\nstruct H268 { void* vtbl; void* fn; u8 flag; };\n"
@@ -1604,7 +1611,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_76.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_77.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1615,7 +1622,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_76.cpp"
+            row["unit"] = "src/game/sweep_templates_77.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1624,7 +1631,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_76.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_77.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3936,6 +3943,22 @@ SIG_32_SW = ["push rbx", "sub rsp, 0x20", "mov rax, rdx", "mov rbx, rcx", "mov r
 
 def gen_32_sw(name: str) -> tuple[str, str]:
     return f"extern void f32s_{name}(void*, void*);", f"void* {name}(void* a, void* b) {{ f32s_{name}(b, a); return a; }}"
+
+
+def match_32_gfree(ins_list: list) -> str | None:
+    if len(ins_list) != 8 or ins_list[2].mnemonic != "je" or ins_list[6].mnemonic != "jmp" or ins_list[7].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:2] != ["mov rcx, qword ptr [rip]", "test rcx, rcx"] or n[3:5] != ["xor r9d, r9d", "lea rdx, [rip]"]:
+        return None
+    m = re.fullmatch(r"lea r8d, \[r9 (- \d+)\]", n[5])
+    return m.group(1).replace(" ", "") if m else None
+
+
+def gen_32_gfree(name: str, k: str) -> tuple[str, str]:
+    d = f"extern void* g32p_{name}; extern const char g32f_{name}[]; extern void f32f_{name}(void*, const char*, i32, i32);"
+    c = f"void {name}() {{ if (g32p_{name}) f32f_{name}(g32p_{name}, g32f_{name}, {k}, 0); }}"
+    return d, c
 
 
 if __name__ == "__main__":
