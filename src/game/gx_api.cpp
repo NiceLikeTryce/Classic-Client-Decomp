@@ -513,6 +513,32 @@ struct S_A0F0 { virtual ~S_A0F0() = default; };
 struct Out_A2B0 { void* p; u32 a; u32 pad; u64 b; };
 struct S_19E0 { u8 pad0[0x200]; u64 f200; u8 pad1[0x68]; u64 f270; u8 pad2[0xf08]; u64 f1180; u64 f1188; };
 struct S_F430 { u64 pad; u32 f08; };
+struct S_5AA0 : MsgBase {
+    struct Inner { u32 a; f32 b; f32 c; };
+    Inner* ptr; Inner data;
+    S_5AA0(u32 a, f32 b, f32 c) : ptr(&data) { ptr->a = a; ptr->b = b; ptr->c = c; }
+};
+struct S_5EF0 : MsgBase {
+    struct Inner { u64 a; u32 b; u32 c; };
+    Inner* ptr; Inner data;
+    S_5EF0(u64 a, u32 b, u32 c) : ptr(&data) { ptr->a = a; ptr->b = b; ptr->c = c; }
+};
+struct S_1BC0 : MsgBase {
+    struct Inner { u32 a; f32 b; u32 c; };
+    Inner* ptr; Inner data;
+    S_1BC0(u32 a, f32 b, u32 c) : ptr(&data) { ptr->a = a; ptr->b = b; ptr->c = c; }
+};
+struct S_3510 : MsgBase {
+    struct Inner { u64 a; u32 b; u32 c; };
+    Inner* ptr; Inner data;
+    S_3510(u64 a, u32 b, u32 c) : ptr(&data) { ptr->a = a; ptr->b = b; ptr->c = c; }
+};
+struct S_2650_C3 : MsgBase {
+    u64 f20, f28, f30; u8 pad38[0x34]; u32 f6c; u64 f70, f78; u8 pad80[0x34]; u32 fb4;
+    S_2650_C3() : f28(0), f30(0), f6c(0), f70(0), f78(0), fb4(0) {}
+};
+struct S_3960 { u32 a, b, c, d; u8 rest[1]; };
+extern void helper_140B23960(u8*, const u8*);
 
 struct S_C5E0 {
     u8 pad0[0x168];
@@ -1348,6 +1374,35 @@ void sub_14037D7D0(Pair16* a, Pair16* b) {
     u64 tb1 = a->b;
     a->b = ta1;
     b->b = tb1;
+}
+
+S_5AA0* sub_140A55AA0(S_5AA0* self, u32 a, f32 b, f32 c) {
+    return new (self) S_5AA0(a, b, c);
+}
+
+S_5EF0* sub_140A55EF0(S_5EF0* self, u64 a, u32 b, u32 c) {
+    return new (self) S_5EF0(a, b, c);
+}
+
+S_1BC0* sub_140A81BC0(S_1BC0* self, u32 a, f32 b, u32 c) {
+    return new (self) S_1BC0(a, b, c);
+}
+
+S_3510* sub_140AD3510(S_3510* self, u64 a, u32 b, u32 c) {
+    return new (self) S_3510(a, b, c);
+}
+
+bool sub_140B23960(S_3960* dst, const S_3960* src) {
+    dst->a = src->a;
+    dst->b = src->b;
+    dst->c = src->c;
+    dst->d = src->d;
+    helper_140B23960(dst->rest, src->rest);
+    return true;
+}
+
+S_2650_C3* sub_140C32650(S_2650_C3* self) {
+    return new (self) S_2650_C3();
 }
 
 } // namespace wow
