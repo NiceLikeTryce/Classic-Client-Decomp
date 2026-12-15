@@ -939,6 +939,37 @@ def main() -> int:
             if r75 is not None:
                 d, c = gen_75_reloff(row["name"], *r75)
                 cands.append((row, b, d, c))
+        if sz == 12:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_12_GNE:
+                d, c = gen_12_gne(row["name"])
+                cands.append((row, b, d, c))
+        if 9 <= sz <= 15:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            i12 = match_12_idx8(ins)
+            if i12 is not None:
+                d, c = gen_12_idx8(row["name"], i12)
+                cands.append((row, b, d, c))
+            else:
+                gd = match_12_gderef(ins)
+                if gd is not None:
+                    d, c = gen_12_gderef(row["name"], gd)
+                    cands.append((row, b, d, c))
+        if 10 <= sz <= 16:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            rng = match_13_range(ins)
+            if rng is not None:
+                d, c = gen_13_range(row["name"], *rng)
+                cands.append((row, b, d, c))
+        if sz == 14:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_14_OUT16:
+                d, c = gen_14_out16(row["name"])
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1402,7 +1433,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_61.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_62.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1413,7 +1444,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_61.cpp"
+            row["unit"] = "src/game/sweep_templates_62.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1422,7 +1453,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_61.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_62.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3124,6 +3155,67 @@ def gen_75_reloff(name: str, o_buf: str, o_k: str, k: str, o_ptr: str, o_off: st
         f"f75r1_{name}(o, d); f75r2_{name}(o, g75r_{name}, d); }}"
     )
     return d, c
+
+
+SIG_12_GNE = ["cmp qword ptr [rip], 0", "setne al", "ret"]
+
+
+def gen_12_gne(name: str) -> tuple[str, str]:
+    return f"extern void* g12ne_{name};", f"bool {name}() {{ return g12ne_{name} != nullptr; }}"
+
+
+def match_12_idx8(ins_list: list) -> str | None:
+    if len(ins_list) != 3 or ins_list[2].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[0] != "movzx eax, dl":
+        return None
+    m = re.fullmatch(r"mov rax, qword ptr \[rcx \+ rax\*8(?: ([+-] (?:0x[0-9a-f]+|\d+)))?\]", n[1])
+    if not m:
+        return None
+    return m.group(1) or "+ 0"
+
+
+def gen_12_idx8(name: str, off: str) -> tuple[str, str]:
+    return "", f"void* {name}(const u8* p, u8 idx) {{ return *(void* const*)(p + (u64)idx * 8 {off}); }}"
+
+
+def match_12_gderef(ins_list: list) -> str | None:
+    if len(ins_list) != 3 or ins_list[2].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[0] != "mov rax, qword ptr [rip]":
+        return None
+    m = re.fullmatch(r"mov rax, qword ptr \[rax(?: \+ (0x[0-9a-f]+|\d+))?\]", n[1])
+    return (m.group(1) or "0") if m else None
+
+
+def gen_12_gderef(name: str, off: str) -> tuple[str, str]:
+    return f"extern const u8* g12d_{name};", f"void* {name}() {{ return *(void* const*)(g12d_{name} + {off}); }}"
+
+
+def match_13_range(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 4 or ins_list[3].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[2] != "setbe al":
+        return None
+    m1 = re.fullmatch(r"lea eax, \[rcx ([+-] (?:0x[0-9a-f]+|\d+))\]", n[0])
+    m2 = re.fullmatch(r"cmp eax, (0x[0-9a-f]+|\d+)", n[1])
+    if not (m1 and m2):
+        return None
+    return m1.group(1), m2.group(1)
+
+
+def gen_13_range(name: str, off: str, lim: str) -> tuple[str, str]:
+    return "", f"bool {name}(u32 x) {{ return (u32)(x {off}) <= {lim}u; }}"
+
+
+SIG_14_OUT16 = ["movups xmm0, xmmword ptr [rip]", "mov rax, rcx", "movups xmmword ptr [rcx], xmm0", "ret"]
+
+
+def gen_14_out16(name: str) -> tuple[str, str]:
+    return f"extern Out16 g14o_{name};", f"Out16* {name}(Out16* out) {{ *out = g14o_{name}; return out; }}"
 
 
 if __name__ == "__main__":

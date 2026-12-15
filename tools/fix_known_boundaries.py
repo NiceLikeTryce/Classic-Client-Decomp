@@ -85,6 +85,12 @@ def main() -> int:
         (rb"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20\x48\x8b\xda\x48\x8b\xf9\x48\x8d\x15", 62, lambda ins: st.match_62_s3(ins) is not None),
         (rb"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20\x8b\x42", 57, lambda ins: st.match_57_reloff(ins) is not None),
         (rb"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20\x48\x8d\x81", 75, lambda ins: st.match_75_reloff(ins) is not None),
+        (rb"\x48\xb8\x00\x00\x00\x00\x00\x00\x00\x80\x48\x85\x05", 46, lambda ins: [st.norm(x) for x in ins] == st.SIG_46_FREE),
+        (rb"\x48\x83\x3d....\x00\x0f\x95\xc0\xc3", 12, lambda ins: [st.norm(x) for x in ins] == st.SIG_12_GNE),
+        (rb"\x0f\xb6\xc2\x48\x8b\x84\xc1....\xc3", 12, lambda ins: st.match_12_idx8(ins) is not None),
+        (rb"\x48\x8b\x05....\x48\x8b\x40.\xc3", 12, lambda ins: st.match_12_gderef(ins) is not None),
+        (rb"\x8d\x81....\x83\xf8.\x0f\x96\xc0\xc3", 13, lambda ins: st.match_13_range(ins) is not None),
+        (rb"\x0f\x10\x05....\x48\x8b\xc1\x0f\x11\x01\xc3", 14, lambda ins: [st.norm(x) for x in ins] == st.SIG_14_OUT16),
     ]
 
     hits: list[tuple[int, int]] = []
