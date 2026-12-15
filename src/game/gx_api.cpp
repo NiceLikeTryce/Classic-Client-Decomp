@@ -67,6 +67,8 @@ struct GxApiV {
     virtual void f70(); virtual void f71(); virtual void f72(); virtual void f73();
     virtual void f74(); virtual void f75();
     virtual void f76(void*);
+    virtual void f77(); virtual void f78(); virtual void f79();
+    virtual void f80(void*);
 };
 
 extern u32 tail_b50_1403E2B50(const S_b50*);
@@ -83,6 +85,7 @@ extern const char* get_nv_1403E2AF0(u8);
 extern const char* get_intel_1403E2AF0(u8);
 extern const char g_unknown_1403E2AF0[];
 extern GxApiV* g_gxv_1403E2150;
+extern GxApiV* g_gxv_1403E3B60;
 
 u32 sub_1403E2B50(const S_b50* s) {
     u32 v = s->f14 >> 28;
@@ -163,6 +166,14 @@ void** sub_1403E2150(void** first, void** last, void** dst) {
         }
     }
     return dst;
+}
+
+void sub_1403E3B60(void** p) {
+    void* v = *p;
+    if (v) {
+        g_gxv_1403E3B60->f80(v);
+        *p = nullptr;
+    }
 }
 
 } // namespace wow
