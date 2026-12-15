@@ -981,6 +981,12 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_29_CPY2:
                 d, c = gen_29_cpy2(row["name"])
                 cands.append((row, b, d, c))
+        if 290 <= sz <= 325:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_306_DB2:
+                d, c = gen_306_db2(row["name"])
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1407,6 +1413,9 @@ def main() -> int:
         "template<u32 Off> struct O11c { u8 pad[Off]; V11c* v; };\n"
         "struct Node56 { Node56* next; };\n"
         "struct V78v { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(u32, u32, u32, void*, void*); };\n"
+        "struct S306 { u8 a; u64 b, c, d; u32 e; u64 f; S306() : a(0), b(0), c(0), d(0), e(0), f(0) {} };\n"
+        "struct Ret306 { u8 data[0x1c8]; };\n"
+        "struct Tbl306 { S306 items[8]; u8 tail[0x48]; };\n"
         "static __forceinline void reg140_helper(u8* tbl, u64* raw, u64 id, u64(*fn)(u8*, u64*, u64*)) { fn(tbl, raw, &id); }\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
@@ -1444,7 +1453,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_63.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_64.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1455,7 +1464,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_63.cpp"
+            row["unit"] = "src/game/sweep_templates_64.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1464,7 +1473,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_63.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_64.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3249,6 +3258,42 @@ SIG_29_CPY2 = ["mov rax, qword ptr [rip]", "mov qword ptr [rip], rax", "mov rax,
 def gen_29_cpy2(name: str) -> tuple[str, str]:
     d = f"extern u64 g29s1_{name}, g29s2_{name}, g29d1_{name}, g29d2_{name};"
     c = f"void {name}() {{ g29d1_{name} = g29s1_{name}; g29d2_{name} = g29s2_{name}; }}"
+    return d, c
+
+
+SIG_306_DB2 = [
+    "sub rsp, 0x1f8", "mov rax, qword ptr gs:[0x58]", "mov ecx, dword ptr [rip]", "mov edx, 0x110",
+    "mov rcx, qword ptr [rax + rcx*8]", "mov eax, dword ptr [rdx + rcx]", "cmp dword ptr [rip], eax", "jg T",
+    "lea rdx, [rip]", "lea rcx, [rsp + 0x20]", "call T", "lea rdx, [rip]", "mov ecx, 3",
+    "nop dword ptr [rax + rax]", "lea rdx, [rdx + 0x80]", "movups xmm0, xmmword ptr [rax]",
+    "lea rax, [rax + 0x80]", "movups xmmword ptr [rdx - 0x80], xmm0",
+    "movups xmm1, xmmword ptr [rax - 0x70]", "movups xmmword ptr [rdx - 0x70], xmm1",
+    "movups xmm0, xmmword ptr [rax - 0x60]", "movups xmmword ptr [rdx - 0x60], xmm0",
+    "movups xmm1, xmmword ptr [rax - 0x50]", "movups xmmword ptr [rdx - 0x50], xmm1",
+    "movups xmm0, xmmword ptr [rax - 0x40]", "movups xmmword ptr [rdx - 0x40], xmm0",
+    "movups xmm1, xmmword ptr [rax - 0x30]", "movups xmmword ptr [rdx - 0x30], xmm1",
+    "movups xmm0, xmmword ptr [rax - 0x20]", "movups xmmword ptr [rdx - 0x20], xmm0",
+    "movups xmm1, xmmword ptr [rax - 0x10]", "movups xmmword ptr [rdx - 0x10], xmm1",
+    "sub rcx, 1", "jne T",
+    "movups xmm0, xmmword ptr [rax]", "movups xmmword ptr [rdx], xmm0",
+    "movups xmm1, xmmword ptr [rax + 0x10]", "movups xmmword ptr [rdx + 0x10], xmm1",
+    "movups xmm0, xmmword ptr [rax + 0x20]", "movups xmmword ptr [rdx + 0x20], xmm0",
+    "movups xmm1, xmmword ptr [rax + 0x30]", "movups xmmword ptr [rdx + 0x30], xmm1",
+    "mov rcx, qword ptr [rax + 0x40]", "lea rax, [rip]", "mov qword ptr [rdx + 0x40], rcx",
+    "add rsp, 0x1f8", "ret",
+    "lea rcx, [rip]", "call T", "cmp dword ptr [rip], -1", "jne T",
+    "mov edx, 8", "lea rax, [rip]", "xor r8d, r8d",
+    "mov byte ptr [rax - 0x10], r8b", "mov qword ptr [rax - 8], r8",
+    "mov qword ptr [rax], r8", "mov qword ptr [rax + 8], r8",
+    "mov dword ptr [rax + 0x10], r8d", "mov qword ptr [rax + 0x18], r8",
+    "lea rax, [rax + 0x30]", "sub rdx, 1", "jne T",
+    "lea rcx, [rip]", "call T", "jmp T",
+]
+
+
+def gen_306_db2(name: str) -> tuple[str, str]:
+    d = f"extern Ret306* f306_{name}(Ret306*, const void*); extern const u8 g306_{name}[];"
+    c = f"const void* {name}() {{ static Tbl306 table; Ret306 tmp; *(Ret306*)&table = *f306_{name}(&tmp, g306_{name}); return &table; }}"
     return d, c
 
 
