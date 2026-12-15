@@ -1811,4 +1811,6 @@ void sub_14050E494(S_E494* s) { _bittestandset(&s->f08, 0xb); }
 int sub_14050E4D4(const S_E4D4* s) { return s->f08; }
 S_A350* sub_1406DA350(S_A350* s) { s->f00 = 2; s->f04 = 1; return s; }
 
+bool sub_14124AF20(const S_AF10* s) { return (s->p->f30 & 0x80480000u) != 0; }
+
 } // namespace wow
