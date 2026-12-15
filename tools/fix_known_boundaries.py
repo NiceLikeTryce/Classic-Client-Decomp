@@ -142,6 +142,7 @@ def main() -> int:
         (rb"\x48\x8b\x89....\x48\x8b\x01\xff\x60", 14, lambda ins: st.match_vcall1(ins) is not None),
         (rb"\x33\xd2\xe9", 7, lambda ins: [st.norm(x) for x in ins] == st.SIG_7_EDX0),
         (rb"\xb2.\xe9", 7, lambda ins: st.match_7_dlk(ins) is not None),
+        (rb"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20\x8b\x9a....\x48\x8b\xf9\xc1\xeb", 71, lambda ins: st.match_71_b3(ins) is not None),
     ]
 
     hits: list[tuple[int, int]] = []
