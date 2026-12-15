@@ -1,5 +1,6 @@
 #include "wow/types.h"
 #include <cstdarg>
+#include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
 
@@ -503,6 +504,15 @@ struct S_1A70 { u64 pad[2]; Inner_1A70* p; };
 struct S_3B10 { u64 f00, f08, f10, f18, f20, f28; };
 extern void helper_1423362C0(void*, void*, u32, void*, void*);
 extern void helper_1423362E0(void*, void*, u32, void*, void*);
+extern int helper1_14024A740(void*);
+extern void helper2_14024A740(bool);
+extern int helper1_140275400(void*);
+extern void helper2_140275400(bool);
+struct S_B7F0 { u64 pad; u64 f08; };
+struct S_A0F0 { virtual ~S_A0F0() = default; };
+struct Out_A2B0 { void* p; u32 a; u32 pad; u64 b; };
+struct S_19E0 { u8 pad0[0x200]; u64 f200; u8 pad1[0x68]; u64 f270; u8 pad2[0xf08]; u64 f1180; u64 f1188; };
+struct S_F430 { u64 pad; u32 f08; };
 
 struct S_C5E0 {
     u8 pad0[0x168];
@@ -1283,6 +1293,61 @@ void sub_1423362E0(void* a, void* b, void* c, void* d) {
 
 u32 sub_1425268B0(u32 x, const u32* p) {
     return (*p << 0x18) | (x & 0xffffffu);
+}
+
+void sub_14020BF00(u64* a, u64* b, u64* c) {
+    *a = 0;
+    *b = 0;
+    *c = 0;
+}
+
+bool sub_14024A740(void*, void*, void* p) {
+    helper2_14024A740(helper1_14024A740(p) != 0);
+    return true;
+}
+
+long long sub_140254C20(volatile long long* p) {
+    return _InterlockedIncrement64(p);
+}
+
+bool sub_140275400(void*, void*, void* p) {
+    helper2_140275400(helper1_140275400(p) != 0);
+    return true;
+}
+
+bool sub_1402AB7F0(const S_B7F0* s, u32 v) {
+    return v == static_cast<u32>(s->f08 >> 0x3a);
+}
+
+S_A0F0* sub_1402CA0F0(S_A0F0* self) {
+    return new (self) S_A0F0();
+}
+
+void sub_1402EA2B0(void* p, Out_A2B0* out) {
+    out->p = p;
+    out->a = 0;
+    out->b = 0;
+}
+
+void sub_1402F19E0(S_19E0* s) {
+    s->f1180 = s->f270;
+    s->f1188 = s->f200;
+}
+
+u32 sub_14033F430(S_F430* s, int v) {
+    s->f08 = (v == 0);
+    return 0;
+}
+
+void sub_14037D7D0(Pair16* a, Pair16* b) {
+    u64 ta0 = b->a;
+    u64 tb0 = a->a;
+    a->a = ta0;
+    u64 ta1 = b->b;
+    b->a = tb0;
+    u64 tb1 = a->b;
+    a->b = ta1;
+    b->b = tb1;
 }
 
 } // namespace wow
