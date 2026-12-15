@@ -1120,6 +1120,9 @@ struct M16_528260 { u64 a, b; };
 extern u32 g_s1401E06B0_0, g_s1401E06B0_1, g_s1401E06B0_2, g_s1401E06B0_3, g_s1401E06B0_4; extern u32 g_d1401E06B0_0, g_d1401E06B0_1, g_d1401E06B0_2, g_d1401E06B0_3, g_d1401E06B0_4;
 void h_140496920(u8*, u64, u32, u32, u32, u32, u64);
 void h_1412704C0_a(u64); void h_1412704C0_b(u64); void h_1412704C0_c(); void h_1412704C0_d();
+extern void (**g_fn1406DED10)(void*); extern u8 g_o1406DED10[];
+u64 h_1408E0FE0(u64);
+extern void (*g_fn140B1A5F0)();
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -2930,4 +2933,7 @@ void sub_1401E06B0() { g_d1401E06B0_0 = g_s1401E06B0_0; g_d1401E06B0_1 = g_s1401
 void sub_14124D020(u8* a) { (*(void(***)(u8*))a)[0x200 / 8](a); }
 void sub_140496920(u8* a, u32 b, u32 c, u32 d, u32 e, u64 f) { h_140496920(a - 0x20, *(const u64*)(a + 0x78), b, c, d, e, f); }
 void sub_1412704C0(u64 a) { h_1412704C0_a(a); h_1412704C0_b(a); h_1412704C0_c(); h_1412704C0_d(); }
+void sub_1406DED10() { (*g_fn1406DED10)(g_o1406DED10); }
+u64 sub_1408E0FE0(const u8* a) { u64 c = *(const u64*)(a + 0x270); return c ? h_1408E0FE0(c) : 0; }
+void sub_140B1A5F0() { if (g_fn140B1A5F0) g_fn140B1A5F0(); }
 } // namespace wow
