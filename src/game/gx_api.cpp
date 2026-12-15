@@ -468,6 +468,14 @@ struct S_8EC0 {
     Inner data;
     S_8EC0(u8 b, u64 a) : ptr(&data) { ptr->a = a; ptr->b = b; }
 };
+extern void helper_140B1FF90(char*, char*);
+struct S_0860 { u8 pad[0x20]; u32 a, b; u8 c, d; };
+struct S_28F0 { u8 pad[0x20]; u32 a, b; u8 c; u8 pad2[3]; u32 d; };
+struct S_3FE0 { u32 a; u32 pad; u8 rest[1]; };
+extern void helper_140B23FE0(u8*, const u8*);
+extern void helper_140B927B0(u8*, const u8*);
+extern void helper_140B93910(u8*, const u8*);
+struct S_6820 { u64 pad[2]; u64 f10; };
 
 struct S_C5E0 {
     u8 pad0[0x168];
@@ -1103,6 +1111,49 @@ S_8D50* sub_140AA8D50(S_8D50* self, u32 a, u8 b) {
 
 S_8EC0* sub_140AA8EC0(S_8EC0* self, u8 b, u64 a) {
     return new (self) S_8EC0(b, a);
+}
+
+bool sub_140B1FF90(char* dst, char* src) {
+    helper_140B1FF90(dst + 0x20, src + 0x20);
+    return true;
+}
+
+bool sub_140B20860(S_0860* dst, const S_0860* src) {
+    dst->a = src->a;
+    dst->b = src->b;
+    dst->c = src->c;
+    dst->d = src->d;
+    return true;
+}
+
+bool sub_140B228F0(S_28F0* dst, const S_28F0* src) {
+    dst->a = src->a;
+    dst->b = src->b;
+    dst->d = src->d;
+    dst->c = src->c;
+    return true;
+}
+
+bool sub_140B23FE0(S_3FE0* dst, const S_3FE0* src) {
+    dst->a = src->a;
+    helper_140B23FE0(dst->rest, src->rest);
+    return true;
+}
+
+bool sub_140B927B0(S_3FE0* dst, const S_3FE0* src) {
+    dst->a = src->a;
+    helper_140B927B0(dst->rest, src->rest);
+    return true;
+}
+
+bool sub_140B93910(S_3FE0* dst, const S_3FE0* src) {
+    dst->a = src->a;
+    helper_140B93910(dst->rest, src->rest);
+    return true;
+}
+
+bool sub_140BB6820(const S_6820* s) {
+    return static_cast<u8>(s->f10 >> 0x3a) == 3;
 }
 
 } // namespace wow
