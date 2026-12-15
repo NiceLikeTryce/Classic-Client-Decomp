@@ -659,6 +659,10 @@ extern void helper_1408BC750(void*, u64, u64, u64, u64);
 struct S_5010 { const void* vt; };
 extern const void* g_vt_141CE5010;
 struct S_5020 { u8 pad[0x10]; volatile long refcnt; };
+extern u32 g_flags_140507D84;
+struct S_E494 { u8 pad[8]; long f08; };
+struct S_E4D4 { u8 pad[8]; signed char f08; };
+struct S_A350 { u32 f00; u8 f04; };
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -1802,5 +1806,9 @@ void sub_1408BC5D0(u64 a, u64 b, u64 c, u64 d) { helper_1408BC750(nullptr, a, b,
 
 void sub_141CE5010(S_5010* s) { s->vt = &g_vt_141CE5010; }
 long sub_141CE5020(S_5020* s) { return _InterlockedIncrement(&s->refcnt); }
+
+void sub_14050E494(S_E494* s) { _bittestandset(&s->f08, 0xb); }
+int sub_14050E4D4(const S_E4D4* s) { return s->f08; }
+S_A350* sub_1406DA350(S_A350* s) { s->f00 = 2; s->f04 = 1; return s; }
 
 } // namespace wow
