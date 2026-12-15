@@ -50,8 +50,9 @@ struct GxApiV {
     virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
     virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
     virtual void f20(); virtual void f21(); virtual void f22(); virtual void f23();
-    virtual void f24(); virtual void f25(); virtual void f26(); virtual void f27();
-    virtual void f28(); virtual void f29(); virtual void f30(); virtual void f31();
+    virtual void f24(); virtual void f25();
+    virtual void f26(void*);
+    virtual void f27(); virtual void f28(); virtual void f29(); virtual void f30(); virtual void f31();
     virtual void f32(void*);
     virtual void f33(); virtual void f34(); virtual void f35(); virtual void f36();
     virtual void f37(); virtual void f38(); virtual void f39(); virtual void f40();
@@ -86,6 +87,9 @@ extern const char* get_intel_1403E2AF0(u8);
 extern const char g_unknown_1403E2AF0[];
 extern GxApiV* g_gxv_1403E2150;
 extern GxApiV* g_gxv_1403E3B60;
+extern GxApiV* g_gxv_1403E41A0;
+extern u32 g_tbl_1403E41C0[];
+extern u8 g_flag_1403E4100;
 
 u32 sub_1403E2B50(const S_b50* s) {
     u32 v = s->f14 >> 28;
@@ -174,6 +178,18 @@ void sub_1403E3B60(void** p) {
         g_gxv_1403E3B60->f80(v);
         *p = nullptr;
     }
+}
+
+void sub_1403E41A0(void* a) {
+    g_gxv_1403E41A0->f26(a);
+}
+
+u32 sub_1403E41C0(u32 a, u32 b, u8 idx) {
+    return 1u << (a + g_tbl_1403E41C0[idx] + b);
+}
+
+u8 sub_1403E4100() {
+    return g_flag_1403E4100;
 }
 
 } // namespace wow

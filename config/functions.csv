@@ -24088,7 +24088,10 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001403E3F30,0x003E3F30,448,sub_1403E3F30,wip,src/game/block_015.cpp,0x029902B0
 0x00000001403E3F70,0x003E3F70,384,sub_1403E3F70,wip,src/game/block_015.cpp,0x029AB5E4
 0x00000001403E40F0,0x003E40F0,14,sub_1403E40F0,matched,src/game/sweep_matched_01.cpp,
+0x00000001403E4100,0x003E4100,8,sub_1403E4100,matched,src/game/gx_api.cpp,
 0x00000001403E4190,0x003E4190,12,sub_1403E4190,matched,src/game/sweep_matched_01.cpp,
+0x00000001403E41A0,0x003E41A0,20,sub_1403E41A0,matched,src/game/gx_api.cpp,
+0x00000001403E41C0,0x003E41C0,28,sub_1403E41C0,matched,src/game/gx_api.cpp,
 0x00000001403E41E0,0x003E41E0,5,sub_1403E41E0,matched,src/game/block_015.cpp,
 0x00000001403E41F0,0x003E41F0,20,sub_1403E41F0,matched,src/game/block_015.cpp,0x029AB5E4
 0x00000001403E4210,0x003E4210,335,sub_1403E4210,wip,src/game/block_015.cpp,0x029AB5E4
