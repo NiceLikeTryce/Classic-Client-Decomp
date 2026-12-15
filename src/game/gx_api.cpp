@@ -425,6 +425,10 @@ extern GxApiV* g_gxv_1403E6160;
 extern void* g_ptr_1403F0540;
 extern u8* g_ptr_140419EE0;
 extern void tail_140411240(char*, u8, u32);
+struct Elem58 { u8 data[0x58]; };
+extern Elem58 g_arr_14050FF1C[];
+extern void* g_ptr_140551604;
+struct S_0428 { u8 pad[0x14]; u32 f14; };
 
 struct S_C5E0 {
     u8 pad0[0x168];
@@ -989,6 +993,48 @@ void sub_1403EA2E0(S_A2E0* s, const f32* src) {
 
 void sub_140411240(char* p, u32 idx) {
     tail_140411240(p - 0x2508, 3, idx);
+}
+
+u32 sub_140501B74(u32** p) {
+    u32 v = **p;
+    *p = *p + 1;
+    return v;
+}
+
+Elem58* sub_14050FF1C(u32 idx) {
+    return &g_arr_14050FF1C[idx];
+}
+
+bool sub_140510428(S_0428** p, u32 mask) {
+    return ((*p)->f14 & mask) == mask;
+}
+
+void sub_140520678(u8 sign, u32* out) {
+    *out = (static_cast<u32>(sign) << 31) | 0x7F800000u;
+}
+
+void sub_140520754(u8 sign, u64* out) {
+    *out = static_cast<u64>(sign) << 63;
+}
+
+void sub_140551604(void** p) {
+    g_ptr_140551604 = *p;
+}
+
+u32 sub_14055485C(u32 x) {
+    return (x == 1) + 1;
+}
+
+u32 sub_14056D3D4(u32 val, u32 mask, u32 shift) {
+    return (val & mask) << shift;
+}
+
+u32 sub_14056D65C(u32 x) {
+    return (((x >> 2) & 0x0FC00000u) | (x & 0xC03FFFFFu)) >> 22;
+}
+
+u32 sub_14056DACC(u32 x) {
+    return ((x & 0x3Fu) << 24) | x;
 }
 
 } // namespace wow
