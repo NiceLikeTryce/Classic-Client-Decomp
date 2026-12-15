@@ -1234,6 +1234,13 @@ extern u8 g_1C311B0_1[], g_1C311B0_2[]; extern void h_1C311B0_1(u8*); extern voi
 extern u8 g_1DA2730[]; extern void h_1DA2730_1(u8*); extern void h_1DA2730_2(u8*);
 extern u8 g_1E794F0[];
 
+extern u8 g_1F07BA0[];
+extern u8 g_1F21520[]; extern void h_1F21520(u8*);
+extern void h_21C1480_1(u8*); extern void h_21C1480_2(u8*);
+extern u8 g_2236420[];
+extern void h_235AF40_1(u8*, u32); extern u32 h_235AF40_2(u8*, u32); extern u64 h_235AF40_3(u8*, u32); extern void h_235AF40_4(u8*, u64);
+extern double h_235F300_1(u8*, u32); extern void h_235F300_2(u8*, double);
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -3129,4 +3136,10 @@ void sub_141C31180(u8* a) { h_1C31180_1(a + 0x50); h_1C31180_2(a + 0x28); h_1C31
 void sub_141C311B0(u8* a) { *(void**)a = g_1C311B0_1; h_1C311B0_1(a + 0xa8); h_1C311B0_2(a + 0x10); *(void**)a = g_1C311B0_2; }
 u8* sub_141DA2730(u8* a) { *(void**)a = g_1DA2730; h_1DA2730_1(a + 8); h_1DA2730_2(a); return a; }
 u8* sub_141E794F0(u8* a) { *(void**)a = g_1E794F0; h_1DA2730_1(a + 8); *(u64*)(a+0x10)=0; *(u64*)(a+0x18)=0; *(u64*)(a+0x20)=0; *(u64*)(a+0x28)=0; return a; }
+u8* sub_141F07BA0(u8* a) { *(void**)a = g_1F07BA0; h_1DA2730_1(a + 8); *(u64*)(a+0x18)=0; *(u64*)(a+0x20)=0; *(u32*)(a+0x28)=0; *(u64*)(a+0x10)=0; *(u32*)(a+0x30)=0; return a; }
+u8* sub_141F21520(u8* a) { *(void**)a = g_1F21520; h_1DA2730_1(a + 8); h_1F21520(a); return a; }
+u8* sub_1421C1480(u8* a) { h_21C1480_1(a); *(u64*)(a+0x40)=0; *(u64*)(a+0x48)=0; *(u64*)(a+0x50)=0; *(u64*)(a+0x58)=0; *(u64*)(a+0x60)=0; *(u64*)(a+0x68)=0; *(u64*)(a+0x70)=0; *(u64*)(a+0x78)=0; *(u64*)(a+0x80)=0; *(u64*)(a+0x88)=0; *(u64*)(a+0x90)=0; h_21C1480_2(a); return a; }
+u8* sub_142236420(u8* a) { *(void**)a = g_2236420; h_1DA2730_1(a + 8); *(u64*)(a+0x18)=0; *(u64*)(a+0x20)=0; *(u32*)(a+0x28)=0; *(u64*)(a+0x10)=0; return a; }
+u32 sub_14235AF40(u8* a) { h_235AF40_1(a, 1); u32 x = h_235AF40_2(a, 1); u64 y = h_235AF40_3(a, x); h_235AF40_4(a, y); return 1; }
+u32 sub_14235F300(u8* a) { u32 v = (u32)(long long)h_235F300_1(a, 1); h_235F300_2(a, (double)(~v)); return 1; }
 } // namespace wow
