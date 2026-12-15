@@ -756,6 +756,8 @@ struct S_2AD0 : MsgBase { u64 pad; u64 f28, f30, f38; S_2AD0() : f28(0), f30(0),
 struct S_1C80 : MsgBase { u64 pad[2]; u64 f30, f38, f40; S_1C80() : f30(0), f38(0), f40(0) {} };
 struct S_66D0 : MsgBase { u64 f20, f28, f30; S_66D0() : f20(0), f28(0), f30(0) {} };
 struct S_9DC0 : MsgBase { u64 pad; u64 f28, f30, f38; S_9DC0() : f28(0), f30(0), f38(0) {} };
+struct S_AF10_B { u32 f00; u8 f04; u32 f08; u8 f0c; };
+struct S_8310 : MsgBase { u64 pad; u64 f28, f30, f38; S_8310() : f28(0), f30(0), f38(0) {} };
 struct S_34D0 { u8 pad0[0x18]; int f18; };
 struct S_34E0 { u8 pad0[0x18]; long long f18; u8 pad1[0x10]; int f30; };
 extern u32 g_val_1414A6440;
@@ -2067,5 +2069,8 @@ S_2AD0* sub_140AD2AD0(S_2AD0* s) { return new (s) S_2AD0(); }
 S_1C80* sub_140AE1C80(S_1C80* s) { return new (s) S_1C80(); }
 S_66D0* sub_140AE66D0(S_66D0* s) { return new (s) S_66D0(); }
 S_9DC0* sub_140AE9DC0(S_9DC0* s) { return new (s) S_9DC0(); }
+
+void sub_140B1AF10(S_AF10_B* s) { s->f00 = 0; s->f04 = 0; s->f08 = 0; s->f0c = 0; }
+S_8310* sub_1424F8310(S_8310* s) { return new (s) S_8310(); }
 
 } // namespace wow
