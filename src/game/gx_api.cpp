@@ -1,5 +1,6 @@
 #include "wow/types.h"
 #include <cstdarg>
+#include <new>
 #include <xmmintrin.h>
 
 namespace wow {
@@ -163,6 +164,20 @@ struct Obj4E0 {
 struct Time4E0 {
     u8 pad[0x15];
     u8 flag;
+};
+
+struct Pair16 {
+    u64 a, b;
+};
+
+extern u8 g_fn_1403F14E0[];
+extern u8 g_vt_1403F14E0[];
+struct S_14E0 {
+    u64 f0;
+    void* f8;
+    u64 f10, f18, f20, f28, f30, f38;
+    void* f40;
+    S_14E0() : f0(0x10000), f8(g_fn_1403F14E0), f10(0), f18(0), f20(0), f28(0), f30(0), f38(0), f40(g_vt_1403F14E0) {}
 };
 
 struct S_A2E0 {
@@ -845,6 +860,21 @@ void sub_1403F04E0(void*, Obj4E0** p) {
         }
         g_init_1403F04E0 = 1;
     }
+}
+
+void sub_1403F17D0(Pair16* dst, const Pair16* src) {
+    dst->a = src->a;
+    dst->b = src->b;
+}
+
+u64* sub_1403F3160(u64* first, u64* last, u64* dst) {
+    for (; first != last; ++first, ++dst) {
+        u64 t = *dst;
+        u64 u = *first;
+        *first = t;
+        *dst = u;
+    }
+    return dst;
 }
 
 } // namespace wow
