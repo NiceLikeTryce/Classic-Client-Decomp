@@ -103,6 +103,7 @@ def main() -> int:
         (rb"\x80\x3d....\x00\x0f\x85....\xc3", 14, lambda ins: [st.norm(x) for x in ins] == st.SIG_14_GBOOL),
         (rb"\x48\x8b\x15....\x48\x85\xd2\x74", 28, lambda ins: [st.norm(x) for x in ins] == st.SIG_28_GCTX),
         (rb"\x48\x83\xec\x28\x48\x3b\xca\x75\x07\x32\xc0\x48\x83\xc4\x28\xc3", 44, lambda ins: st.match_44_v16copy(ins) is not None),
+        (rb"\x40\x53\x48\x83\xec\x20\x48\x8d\x05....\x48\x8b\xd9\x48\x89\x01\x48\x3b\x0d", 69, lambda ins: st.match_n_child_dtor(ins) is not None),
     ]
 
     hits: list[tuple[int, int]] = []
