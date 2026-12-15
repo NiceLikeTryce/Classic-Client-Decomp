@@ -165,6 +165,10 @@ def main() -> int:
         (rb"\x49\x8b\xc0\x4c\x8b\xd2\x4c\x8b\xc1\x48\x8b\xd0\x49\x8b\xca\xe9", 20, lambda ins: [st.norm(x) for x in ins] == st.SIG_20_ROT3),
         (rb"\x33\xd2\x48\x8d\x0d....\xe9", 14, lambda ins: [st.norm(x) for x in ins] == st.SIG_14_Z2),
         (rb"\x48\x8d\x05....\x48\x89\x05....\xc3", 15, lambda ins: [st.norm(x) for x in ins] == st.SIG_15_SETG),
+        (rb"\x48\x8b\xd1\x48\x8d\x0d....\xe9", 15, lambda ins: [st.norm(x) for x in ins] == st.SIG_15_FWDG),
+        (rb"\x45\x33\xd2\x48\x8d\x41\xc8\x48\x85\xc9\x49\x0f\x44\xc2\x48\x8b\xc8\xe9", 22, lambda ins: [st.norm(x) for x in ins] == st.SIG_22_THUNK38),
+        (rb"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20\x33\xd2\x48\x8b\xf9\xe8", 72, lambda ins: [st.norm(x) for x in ins] == st.SIG_72_VCALL),
+        (rb"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20\x48\x8b\x01\x33\xd2\x48\x8b\x3d", 65, lambda ins: [st.norm(x) for x in ins] == st.SIG_65_LOCK),
     ]
 
     hits: list[tuple[int, int]] = []

@@ -1737,14 +1737,39 @@ def main() -> int:
         if sz == 15:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
-            if [norm(x) for x in ins] == SIG_15_SETG:
+            ns = [norm(x) for x in ins]
+            if ns == SIG_15_SETG:
                 d, c = gen_15_setg(row["name"])
+                cands.append((row, b, d, c))
+            elif ns == SIG_15_FWDG:
+                d, c = gen_15_fwdg(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 22:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_22_THUNK38:
+                d, c = gen_22_thunk38(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 72:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_72_VCALL:
+                d, c = gen_72_vcall(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 65:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_65_LOCK:
+                d, c = gen_65_lock(row["name"])
                 cands.append((row, b, d, c))
 
     seen_names: set[str] = set()
     cands = [cand for cand in cands if not (cand[0]["name"] in seen_names or seen_names.add(cand[0]["name"]))]
     print(f"Found {len(cands)} template copies!")
     header = (
+        "struct Obj72 { virtual void f0(); virtual const char* f1(); char pad[0x330]; void* f338; };\n"
+        "struct V65 { virtual void f0(int); };\n"
+        "struct G65 { char pad[8]; u32 off; char pad2[4]; volatile std::int64_t refcnt; char pad3[0x10]; u32 val28; };\n"
         "struct Base31 { char pad[0x10]; u32 f18; virtual void v() {} Base31() : f18(0) {} };\n"
         "struct Sub31a { u32* p; u32 val; Sub31a() : p(&val) {} };\n"
         "struct S31a : Base31 { Sub31a sub; S31a(u32 v) { *sub.p = v; } };\n"
@@ -1810,7 +1835,7 @@ def main() -> int:
             chunk = cands[chunk_i : chunk_i + 300]
             cpp = tmp_p / f"tmpl_{chunk_i}.cpp"
             obj = tmp_p / f"tmpl_{chunk_i}.obj"
-            lines = ['#include <new>', '#include <xmmintrin.h>', '#include "wow/types.h"', "namespace wow {", header]
+            lines = ['#include <new>', '#include <intrin.h>', '#include <xmmintrin.h>', '#include "wow/types.h"', "namespace wow {", header]
             for _, _, d, c in chunk:
                 lines.append(d)
                 lines.append(c)
@@ -1833,8 +1858,8 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_88.cpp"
-    lines = ['#include <new>', '#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_89.cpp"
+    lines = ['#include <new>', '#include <intrin.h>', '#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
         lines.append(c)
@@ -1844,7 +1869,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_88.cpp"
+            row["unit"] = "src/game/sweep_templates_89.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1853,7 +1878,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_88.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_89.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -4625,6 +4650,56 @@ SIG_15_SETG = ["lea rax, [rip]", "mov qword ptr [rip], rax", "ret"]
 def gen_15_setg(name: str) -> tuple[str, str]:
     d = f"extern void* vt15_{name}[]; extern void** g15_{name};"
     c = f"void {name}() {{ g15_{name} = vt15_{name}; }}"
+    return d, c
+
+
+SIG_15_FWDG = ["mov rdx, rcx", "lea rcx, [rip]", "jmp T"]
+
+
+def gen_15_fwdg(name: str) -> tuple[str, str]:
+    d = f"extern u8 g15f_{name}[]; extern std::int64_t f15f_{name}(void*, void*);"
+    c = f"std::int64_t {name}(void* a) {{ return f15f_{name}(g15f_{name}, a); }}"
+    return d, c
+
+
+SIG_22_THUNK38 = [
+    "xor r10d, r10d", "lea rax, [rcx - 0x38]", "test rcx, rcx", "cmove rax, r10", "mov rcx, rax", "jmp T"
+]
+
+
+def gen_22_thunk38(name: str) -> tuple[str, str]:
+    d = f"extern std::int64_t f22_{name}(void*, void*, void*, void*);"
+    c = f"std::int64_t {name}(char* p, void* b, void* c, void* d) {{ return f22_{name}(p ? p - 0x38 : nullptr, b, c, d); }}"
+    return d, c
+
+
+SIG_72_VCALL = [
+    "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20", "xor edx, edx",
+    "mov rdi, rcx", "call T", "mov rcx, rax", "mov r8, qword ptr [rax]",
+    "mov rbx, qword ptr [rax + 0x338]", "call qword ptr [r8 + 8]", "lea rcx, [rip]",
+    "mov r8, rdi", "test rax, rax", "mov rdx, rbx", "cmovne rcx, rax",
+    "mov rbx, qword ptr [rsp + 0x30]", "add rsp, 0x20", "pop rdi", "jmp T"
+]
+
+
+def gen_72_vcall(name: str) -> tuple[str, str]:
+    d = f"extern Obj72* g72_{name}(void*, int); extern const char ge72_{name}[]; extern std::int64_t t72_{name}(const char*, void*, void*);"
+    c = f"std::int64_t {name}(void* a) {{ Obj72* o = g72_{name}(a, 0); void* x = o->f338; const char* s = o->f1(); return t72_{name}(s ? s : ge72_{name}, x, a); }}"
+    return d, c
+
+
+SIG_65_LOCK = [
+    "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20", "mov rax, qword ptr [rcx]",
+    "xor edx, edx", "mov rdi, qword ptr [rip]", "mov rbx, rcx", "call qword ptr [rax]",
+    "mov edx, dword ptr [rdi + 8]", "mov rax, 0xffffffffffffffff", "lock xadd qword ptr [rdi + 0x10], rax",
+    "mov edx, dword ptr [rdx + rbx - 4]", "mov ecx, dword ptr [rdi + 0x28]",
+    "mov rbx, qword ptr [rsp + 0x30]", "add rsp, 0x20", "pop rdi", "jmp T"
+]
+
+
+def gen_65_lock(name: str) -> tuple[str, str]:
+    d = f"extern G65* g65_{name}; extern std::int64_t t65_{name}(u32, u32);"
+    c = f"std::int64_t {name}(V65* self) {{ G65* g = g65_{name}; self->f0(0); u32 off = g->off; _InterlockedExchangeAdd64(&g->refcnt, -1); u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(self) + off - 4); return t65_{name}(g->val28, v); }}"
     return d, c
 
 
