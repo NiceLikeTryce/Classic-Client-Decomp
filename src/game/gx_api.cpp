@@ -1143,6 +1143,25 @@ extern u8 g_a_141E77F70[], g_b_141E77F70[]; extern u64 g_c_141E77F70, g_d_141E77
 extern u8 g_a_141F074C0[], g_b_141F074C0[]; extern u64 g_c_141F074C0, g_d_141F074C0; void h1_141F074C0(void*, void*); void h2_141F074C0(); void h3_141F074C0(u64, u64);
 extern u8 g_a_141F11920[], g_b_141F11920[]; extern u64 g_c_141F11920, g_d_141F11920; void h1_141F11920(void*, void*); void h2_141F11920(); void h3_141F11920(u64, u64);
 extern u8 g_a_141F4AFB0[], g_b_141F4AFB0[]; extern u64 g_c_141F4AFB0, g_d_141F4AFB0; void h1_141F4AFB0(void*, void*); void h2_141F4AFB0(); void h3_141F4AFB0(u64, u64);
+extern u8 g_o2BC3A0[]; void h_2BC3A0_a(void*); void h_2BC3A0_b(u64);
+void h_2E6C40(u8*);
+void h_348C30_a(u64); void h_348C30_b(u64); void h_348C30_c(u64);
+void h_3CD700_a(u64); void h_3CD700_b(u64, u32);
+void h_456DC0_a(u8*); void h_456DC0_b(u8*, u32); void h_456DC0_c(u8*);
+void h_8B9FF0_a(); void h_8B9FF0_b(); void h_8B9FF0_c(); void h_8B9FF0_d();
+void h_CC6280_1(u32); void h_CC6280_2(u32); void h_CC6280_3(u32); void h_CC6280_4(u32); void h_CC6280_5(u32); void h_CC6280_6(u32); void h_CC6280_7(u32);
+void h_F0BAD0_1(u32); void h_F0BAD0_2(u32); void h_F0BAD0_3(u32); void h_F0BAD0_4(u32); void h_F0BAD0_5(u32); void h_F0BAD0_6(u32); void h_F0BAD0_7(u32); void h_F0BAD0_8(u32);
+extern u8 g_F29DF0_1[], g_F29DF0_2[], g_F29DF0_3[], g_F29DF0_4[], g_F29DF0_5[]; void h_F29DF0_1(void*); void h_F29DF0_2(void*); void h_F29DF0_3(void*); void h_F29DF0_4(void*); void h_F29DF0_5(void*);
+void h_12A4010_a(u8*); void h_12A4010_b(u8*, u32);
+extern u8 g_147C600[]; void h_147C600(void*, u8*, u32, u32);
+extern u8 g_14F1820_1[], g_14F1820_2[], g_14F1820_3[]; void h_14F1820_1(void*, u32); void h_14F1820_2(void*, u32); void h_14F1820_3(void*, u32); void h_14F1820_4(u32);
+extern u32 g_182F0C0; void h_182F0C0_a(); void h_182F0C0_b();
+extern u64 g_1934E80_a, g_1934E80_b; void h_1934E80_a(u64); void h_1934E80_b(u64);
+void h_1B74640_a(u8*); void h_1B74640_b(u8*);
+void h_1B78F60_a(u8*); void h_1B78F60_b(u8*);
+void h_1B80080_a(u8*); void h_1B80080_b(u8*);
+void h_1BA7000_1(); void h_1BA7000_2(); void h_1BA7000_3(u64); extern u64 g_1BA7000; void h_1BA7000_4(u64);
+const u64* h_2456A60_a(u64, u32); void h_2456A60_b(u64, u64);
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -2976,4 +2995,23 @@ void sub_141E77F70() { h1_141E77F70(g_a_141E77F70, g_b_141E77F70); if (!g_c_141E
 void sub_141F074C0() { h1_141F074C0(g_a_141F074C0, g_b_141F074C0); if (!g_c_141F074C0) h2_141F074C0(); h3_141F074C0(g_d_141F074C0, g_c_141F074C0); }
 void sub_141F11920() { h1_141F11920(g_a_141F11920, g_b_141F11920); if (!g_c_141F11920) h2_141F11920(); h3_141F11920(g_d_141F11920, g_c_141F11920); }
 void sub_141F4AFB0() { h1_141F4AFB0(g_a_141F4AFB0, g_b_141F4AFB0); if (!g_c_141F4AFB0) h2_141F4AFB0(); h3_141F4AFB0(g_d_141F4AFB0, g_c_141F4AFB0); }
+void sub_1402BC3A0(u64, u64 b) { h_2BC3A0_a(g_o2BC3A0); h_2BC3A0_b(b); }
+void sub_1402E6C40(u8* a) { h_2E6C40(a + 0xdc8); h_2E6C40(a + 0xdf0); }
+void sub_140348C30(u64 a) { h_348C30_a(a); h_348C30_b(a); h_348C30_c(a); }
+void sub_1403CD700(u64* a) { h_3CD700_a(*a); h_3CD700_b(*a, 8); }
+void sub_140456DC0(u8* a) { h_456DC0_a(a + 0x440); h_456DC0_b(a + 0x520, 1); h_456DC0_c(a); }
+void sub_1408B9FF0() { h_8B9FF0_a(); h_8B9FF0_b(); h_8B9FF0_c(); h_8B9FF0_d(); }
+void sub_140CC6280() { h_CC6280_1(0); h_CC6280_2(0); h_CC6280_3(0); h_CC6280_4(0); h_CC6280_5(0); h_CC6280_6(0); h_CC6280_7(0); }
+void sub_140F0BAD0() { h_F0BAD0_1(0); h_F0BAD0_2(0); h_F0BAD0_3(0); h_F0BAD0_4(0); h_F0BAD0_5(0); h_F0BAD0_6(0); h_F0BAD0_7(0); h_F0BAD0_8(0); }
+void sub_140F29DF0() { h_F29DF0_1(g_F29DF0_1); h_F29DF0_2(g_F29DF0_2); h_F29DF0_3(g_F29DF0_3); h_F29DF0_4(g_F29DF0_4); h_F29DF0_5(g_F29DF0_5); }
+void sub_1412A4010(u8* a) { h_12A4010_a(a); *(u32*)(a + 0x138) = 0; a[0x13c] = 0; h_12A4010_b(a + 0x10, 0); }
+void sub_14147C600(u8* a) { (*(void(***)(u8*, u32))a)[0](a, 0); h_147C600(g_147C600, a, 0, 0); }
+void sub_1414F1820() { h_14F1820_1(g_14F1820_1, 0); h_14F1820_2(g_14F1820_2, 0); h_14F1820_3(g_14F1820_3, 0); h_14F1820_4(0); }
+void sub_14182F0C0(u32 a) { g_182F0C0 = a; h_182F0C0_a(); h_182F0C0_b(); }
+void sub_141934E80() { h_1934E80_a(g_1934E80_a); h_1934E80_b(g_1934E80_b); }
+void sub_141B74640(u8* a) { h_1B74640_a(a); h_1B74640_b(a + 0x270); }
+void sub_141B78F60(u8* a) { h_1B78F60_a(a); h_1B78F60_b(a + 0x2c8); }
+void sub_141B80080(u8* a) { h_1B80080_a(a); h_1B80080_b(a + 0x548); }
+void sub_141BA7000(u64, u64 b) { h_1BA7000_1(); h_1BA7000_2(); h_1BA7000_3(b); h_1BA7000_4(g_1BA7000); }
+void sub_142456A60(u64 a) { h_2456A60_b(a, h_2456A60_a(a, 0)[0x348 / 8]); }
 } // namespace wow
