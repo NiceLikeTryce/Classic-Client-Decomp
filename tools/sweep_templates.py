@@ -1703,11 +1703,55 @@ def main() -> int:
             if er:
                 d, c = gen_erase_i32(row["name"], er[0])
                 cands.append((row, b, d, c))
+        if sz == 31:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            ns = [norm(x) for x in ins]
+            if ns == SIG_31_A:
+                d, c = gen_31_a(row["name"])
+                cands.append((row, b, d, c))
+            elif ns == SIG_31_C:
+                d, c = gen_31_c(row["name"])
+                cands.append((row, b, d, c))
+            elif ns == SIG_31_B:
+                d, c = gen_31_b(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 44:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_44_CTOR:
+                d, c = gen_44_ctor(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 20:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_20_ROT3:
+                d, c = gen_20_rot3(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 14:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_14_Z2:
+                d, c = gen_14_z2(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 15:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_15_SETG:
+                d, c = gen_15_setg(row["name"])
+                cands.append((row, b, d, c))
 
     seen_names: set[str] = set()
     cands = [cand for cand in cands if not (cand[0]["name"] in seen_names or seen_names.add(cand[0]["name"]))]
     print(f"Found {len(cands)} template copies!")
     header = (
+        "struct Base31 { char pad[0x10]; u32 f18; virtual void v() {} Base31() : f18(0) {} };\n"
+        "struct Sub31a { u32* p; u32 val; Sub31a() : p(&val) {} };\n"
+        "struct S31a : Base31 { Sub31a sub; S31a(u32 v) { *sub.p = v; } };\n"
+        "struct Sub31c { u8* p; u8 val; Sub31c() : p(&val) {} };\n"
+        "struct S31c : Base31 { Sub31c sub; S31c(u8 v) { *sub.p = v; } };\n"
+        "struct S31b : Base31 { u64 f20, f28, f30; S31b() : f20(0), f28(0), f30(0) {} };\n"
+        "struct S44_sub { void** vtbl; char pad[0x10]; u32 f18; char pad2[4]; char sub[8]; };\n"
         "struct R268 { u64 a; u64 b; };\nstruct H268 { void* vtbl; void* fn; u8 flag; };\n"
         "struct N457 { N457* next; u64 key; u8 val[1]; };\nstruct L457 { u64 pad[4]; };\nstruct F457 { u64 a; u64 b; };\n"
         "struct O59 { void* vtbl; u64 f8; u64 f10; O59* child; };\n"
@@ -1766,7 +1810,7 @@ def main() -> int:
             chunk = cands[chunk_i : chunk_i + 300]
             cpp = tmp_p / f"tmpl_{chunk_i}.cpp"
             obj = tmp_p / f"tmpl_{chunk_i}.obj"
-            lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "namespace wow {", header]
+            lines = ['#include <new>', '#include <xmmintrin.h>', '#include "wow/types.h"', "namespace wow {", header]
             for _, _, d, c in chunk:
                 lines.append(d)
                 lines.append(c)
@@ -1789,8 +1833,8 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_87.cpp"
-    lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_88.cpp"
+    lines = ['#include <new>', '#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
         lines.append(c)
@@ -1800,7 +1844,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_87.cpp"
+            row["unit"] = "src/game/sweep_templates_88.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1809,7 +1853,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_87.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_88.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -4506,6 +4550,81 @@ SIG_56_4CALL = [
 def gen_56_4call(name: str) -> tuple[str, str]:
     d = f"extern void f56a_{name}(void*), f56b_{name}(void*), f56c_{name}(void*), f56d_{name}(void*); extern u8 g56a_{name}, g56b_{name}, g56c_{name}, g56d_{name};"
     c = f"void {name}() {{ f56a_{name}(&g56a_{name}); f56b_{name}(&g56b_{name}); f56c_{name}(&g56c_{name}); f56d_{name}(&g56d_{name}); }}"
+    return d, c
+
+
+SIG_31_A = [
+    "lea rax, [rip]", "mov dword ptr [rcx + 0x18], 0", "mov qword ptr [rcx], rax",
+    "lea rax, [rcx + 0x28]", "mov qword ptr [rcx + 0x20], rax", "mov dword ptr [rax], edx",
+    "mov rax, rcx", "ret"
+]
+
+
+def gen_31_a(name: str) -> tuple[str, str]:
+    return "", f"S31a* {name}(S31a* self, u32 v) {{ return new (self) S31a(v); }}"
+
+
+SIG_31_C = [
+    "lea rax, [rip]", "mov dword ptr [rcx + 0x18], 0", "mov qword ptr [rcx], rax",
+    "lea rax, [rcx + 0x28]", "mov qword ptr [rcx + 0x20], rax", "mov byte ptr [rax], dl",
+    "mov rax, rcx", "ret"
+]
+
+
+def gen_31_c(name: str) -> tuple[str, str]:
+    return "", f"S31c* {name}(S31c* self, u8 v) {{ return new (self) S31c(v); }}"
+
+
+SIG_31_B = [
+    "xor edx, edx", "lea rax, [rip]", "mov qword ptr [rcx], rax", "mov rax, rcx",
+    "mov dword ptr [rcx + 0x18], edx", "mov qword ptr [rcx + 0x20], rdx",
+    "mov qword ptr [rcx + 0x28], rdx", "mov qword ptr [rcx + 0x30], rdx", "ret"
+]
+
+
+def gen_31_b(name: str) -> tuple[str, str]:
+    return "", f"S31b* {name}(S31b* self) {{ return new (self) S31b(); }}"
+
+
+SIG_44_CTOR = [
+    "push rbx", "sub rsp, 0x20", "lea rax, [rip]", "mov dword ptr [rcx + 0x18], 0",
+    "mov qword ptr [rcx], rax", "mov rbx, rcx", "add rcx, 0x20", "call T",
+    "mov rax, rbx", "add rsp, 0x20", "pop rbx", "ret"
+]
+
+
+def gen_44_ctor(name: str) -> tuple[str, str]:
+    d = f"extern void* vt44_{name}[]; extern void sub44_{name}(void*);"
+    c = f"S44_sub* {name}(S44_sub* self) {{ self->f18 = 0; self->vtbl = vt44_{name}; sub44_{name}(self->sub); return self; }}"
+    return d, c
+
+
+SIG_20_ROT3 = [
+    "mov rax, r8", "mov r10, rdx", "mov r8, rcx", "mov rdx, rax", "mov rcx, r10", "jmp T"
+]
+
+
+def gen_20_rot3(name: str) -> tuple[str, str]:
+    d = f"extern std::int64_t f20_{name}(void*, void*, void*, void*);"
+    c = f"std::int64_t {name}(void* a, void* b, void* c, void* d) {{ return f20_{name}(b, c, a, d); }}"
+    return d, c
+
+
+SIG_14_Z2 = ["xor edx, edx", "lea rcx, [rip]", "jmp T"]
+
+
+def gen_14_z2(name: str) -> tuple[str, str]:
+    d = f"extern u8 g14_{name}[]; extern std::int64_t f14_{name}(void*, i32);"
+    c = f"std::int64_t {name}() {{ return f14_{name}(g14_{name}, 0); }}"
+    return d, c
+
+
+SIG_15_SETG = ["lea rax, [rip]", "mov qword ptr [rip], rax", "ret"]
+
+
+def gen_15_setg(name: str) -> tuple[str, str]:
+    d = f"extern void* vt15_{name}[]; extern void** g15_{name};"
+    c = f"void {name}() {{ g15_{name} = vt15_{name}; }}"
     return d, c
 
 
