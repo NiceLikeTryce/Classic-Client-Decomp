@@ -2036,6 +2036,13 @@ extern u64 g_1F10DD0_vt[];
 extern u64 g_213CE60_vt[];
 extern "C" void h_21410B0(void*);
 extern "C" void h_213CDB0(void*);
+struct Ref21B9340 { void (**vt)(void*, u32); volatile long ref; };
+extern u64 g_21B9340_vt[];
+extern "C" void h_2589DC0(void*);
+extern "C" void h_23C6280(void*);
+extern "C" u8* h_2457280(void*, u32);
+extern "C" u8* h_247F900(void*, u32);
+extern "C" void h_963F60(void*, void*);
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -6600,6 +6607,32 @@ void sub_14213CE60(u8* a) {
     *(u64**)a = g_213CE60_vt;
     h_21410B0(a + 0x100);
     h_213CDB0(a + 8);
+}
+
+
+void sub_1421B9340(u8* a) {
+    *(u64**)a = g_21B9340_vt;
+    if (Ref21B9340* r = *(Ref21B9340**)(a + 0x18)) {
+        if (_InterlockedExchangeAdd(&r->ref, -1) == 1) {
+            r->vt[0](r, 1);
+        }
+    }
+    h_2589DC0(a);
+}
+
+void sub_1423F3F00(void** a) {
+    h_23C6280(a[3]);
+    h_23C6280(a[0]);
+}
+
+void sub_142456BE0(void* a) {
+    u8* r = h_2457280(a, 0);
+    h_963F60(a, *(void**)(r + 0x360));
+}
+
+void sub_14247F190(void* a) {
+    u8* r = h_247F900(a, 0);
+    h_963F60(a, *(void**)(r + 0x310));
 }
 
 } // namespace wow
