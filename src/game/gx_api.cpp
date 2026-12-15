@@ -1760,6 +1760,9 @@ extern u8* g_25C3320_p1;
 extern u8 g_25C3320_s1[];
 extern u8* g_25C3320_p2;
 extern u8 g_25C3320_s2[];
+extern "C" void h_248290(u32, void*, void*);
+extern "C" void h_246E10(void*);
+extern "C" void h_2A48C0(void*);
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -4874,6 +4877,22 @@ void sub_1425B6750() {
 void sub_1425C3320() {
     if (g_25C3320_p1) h_24B11C0(g_25C3320_p1, g_25C3320_s1, -2, 0);
     if (g_25C3320_p2) h_24B11C0(g_25C3320_p2, g_25C3320_s2, -2, 0);
+}
+
+
+void sub_140248630(u8* a, u32* b) {
+    if (*(u32*)(a + 0x2f0) != b[0] || *(u32*)(a + 0x2f4) != b[1]) {
+        *(u64*)(a + 0x2f0) = *(u64*)b;
+        h_248290(0, a + 0xe38, a);
+        h_246E10(a);
+    }
+}
+
+void sub_1402A4C40(u8** a) {
+    if (u8* p = *a) {
+        h_2A48C0(p);
+        h_20AE60(p, 0x508);
+    }
 }
 
 } // namespace wow
