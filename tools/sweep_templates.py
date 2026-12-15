@@ -1804,11 +1804,30 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_22_THUNK38_3:
                 d, c = gen_22_thunk38_3(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 63:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_63_INIT:
+                d, c = gen_63_init(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 29:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_29_CTOR:
+                d, c = gen_29_ctor(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 49:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_49_PBCOPY:
+                d, c = gen_49_pbcopy(row["name"])
+                cands.append((row, b, d, c))
 
     seen_names: set[str] = set()
     cands = [cand for cand in cands if not (cand[0]["name"] in seen_names or seen_names.add(cand[0]["name"]))]
     print(f"Found {len(cands)} template copies!")
     header = (
+        "struct V49 { virtual void f0(); virtual void f1(); virtual void f2(); virtual void clear(); };\n"
         "struct Obj72 { virtual void f0(); virtual const char* f1(); char pad[0x330]; void* f338; };\n"
         "struct V65 { virtual void f0(int); };\n"
         "struct G65 { char pad[8]; u32 off; char pad2[4]; volatile std::int64_t refcnt; char pad3[0x10]; u32 val28; };\n"
@@ -1818,6 +1837,7 @@ def main() -> int:
         "struct Sub31c { u8* p; u8 val; Sub31c() : p(&val) {} };\n"
         "struct S31c : Base31 { Sub31c sub; S31c(u8 v) { *sub.p = v; } };\n"
         "struct S31b : Base31 { u64 f20, f28, f30; S31b() : f20(0), f28(0), f30(0) {} };\n"
+        "struct S29a : Base31 { Sub31a sub; S29a() { *sub.p = 0; } };\n"
         "struct S44_sub { void** vtbl; char pad[0x10]; u32 f18; char pad2[4]; char sub[8]; };\n"
         "struct R268 { u64 a; u64 b; };\nstruct H268 { void* vtbl; void* fn; u8 flag; };\n"
         "struct N457 { N457* next; u64 key; u8 val[1]; };\nstruct L457 { u64 pad[4]; };\nstruct F457 { u64 a; u64 b; };\n"
@@ -1900,7 +1920,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_90.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_91.cpp"
     lines = ['#include <new>', '#include <intrin.h>', '#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1911,7 +1931,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_90.cpp"
+            row["unit"] = "src/game/sweep_templates_91.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1920,7 +1940,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_90.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_91.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -4820,6 +4840,47 @@ SIG_22_THUNK38_3 = [
 def gen_22_thunk38_3(name: str) -> tuple[str, str]:
     d = f"extern std::int64_t f22t_{name}(void*, void*, void*);"
     c = f"std::int64_t {name}(char* p, void* b, void* c) {{ return f22t_{name}(p ? p - 0x38 : nullptr, b, c); }}"
+    return d, c
+
+
+SIG_63_INIT = [
+    "sub rsp, 0x28", "lea rdx, [rip]", "lea rcx, [rip]", "call T",
+    "mov rdx, qword ptr [rip]", "test rdx, rdx", "jne T", "call T",
+    "mov rdx, qword ptr [rip]", "mov rcx, qword ptr [rip]", "add rsp, 0x28", "jmp T"
+]
+
+
+def gen_63_init(name: str) -> tuple[str, str]:
+    d = (
+        f"extern u8 g63a_{name}[], g63fn_{name}[]; extern void* g63b_{name}; extern void* g63c_{name}; "
+        f"extern void f63r_{name}(void*, void*); extern void f63i_{name}(); extern void f63t_{name}(void*, void*);"
+    )
+    c = f"void {name}() {{ f63r_{name}(g63a_{name}, g63fn_{name}); if (!g63b_{name}) f63i_{name}(); f63t_{name}(g63c_{name}, g63b_{name}); }}"
+    return d, c
+
+
+SIG_29_CTOR = [
+    "lea rax, [rip]", "xor edx, edx", "mov qword ptr [rcx], rax", "lea rax, [rcx + 0x28]",
+    "mov qword ptr [rcx + 0x20], rax", "mov dword ptr [rcx + 0x18], edx",
+    "mov dword ptr [rax], edx", "mov rax, rcx", "ret"
+]
+
+
+def gen_29_ctor(name: str) -> tuple[str, str]:
+    return "", f"S29a* {name}(S29a* self) {{ return new (self) S29a(); }}"
+
+
+SIG_49_PBCOPY = [
+    "cmp rdx, rcx", "je T", "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20",
+    "mov rax, qword ptr [rcx]", "mov rdi, rdx", "mov rbx, rcx", "call qword ptr [rax + 0x18]",
+    "mov rdx, rdi", "mov rcx, rbx", "call T", "mov rbx, qword ptr [rsp + 0x30]",
+    "add rsp, 0x20", "pop rdi", "ret"
+]
+
+
+def gen_49_pbcopy(name: str) -> tuple[str, str]:
+    d = f"extern void m49_{name}(V49*, V49*);"
+    c = f"void {name}(V49* to, V49* from) {{ if (from == to) return; to->clear(); m49_{name}(to, from); }}"
     return d, c
 
 
