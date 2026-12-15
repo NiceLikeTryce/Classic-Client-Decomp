@@ -994,6 +994,13 @@ def main() -> int:
             if v97 is not None:
                 d, c = gen_97_vlog(row["name"], v97)
                 cands.append((row, b, d, c))
+        if 60 <= sz <= 76:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            p68 = match_68_p2(ins)
+            if p68 is not None:
+                d, c = gen_68_p2(row["name"], *p68)
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1460,7 +1467,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_65.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_66.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1471,7 +1478,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_65.cpp"
+            row["unit"] = "src/game/sweep_templates_66.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1480,7 +1487,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_65.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_66.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3336,6 +3343,27 @@ def gen_97_vlog(name: str, off: str) -> tuple[str, str]:
         f"const char* nm = o->names[idx]; const char* s = o->f1(); "
         f"f97l_{name}(s ? s : g97d_{name}, nm, a); }}"
     )
+    return d, c
+
+
+def match_68_p2(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 18 or ins_list[17].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:6] != ["mov qword ptr [rsp + 8], rbx", "mov qword ptr [rsp + 0x10], rsi", "push rdi", "sub rsp, 0x20", "mov rsi, rdx", "mov rbx, rcx"] or n[7:10] != [
+        "movzx edi, r8b", "mov rcx, rsi", "call T"
+    ] or n[11:] != ["movzx r8d, dil", "mov rdx, rsi", "mov rbx, qword ptr [rsp + 0x30]", "mov rsi, qword ptr [rsp + 0x38]", "add rsp, 0x20", "pop rdi", "jmp T"]:
+        return None
+    m1 = re.fullmatch(r"lea rdx, \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[6])
+    m2 = re.fullmatch(r"lea rcx, \[rbx \+ (0x[0-9a-f]+|\d+)\]", n[10])
+    if not (m1 and m2):
+        return None
+    return m1.group(1), m2.group(1)
+
+
+def gen_68_p2(name: str, o1: str, o2: str) -> tuple[str, str]:
+    d = f"extern void f68a_{name}(void*, u8*, u8); extern void f68b_{name}(u8*, void*, u8);"
+    c = f"void {name}(u8* a, void* b, u8 c) {{ f68a_{name}(b, a + {o1}, c); f68b_{name}(a + {o2}, b, c); }}"
     return d, c
 
 
