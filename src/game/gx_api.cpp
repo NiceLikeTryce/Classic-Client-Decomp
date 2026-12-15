@@ -1997,6 +1997,18 @@ extern "C" void h_45A750(void*, u32);
 extern "C" void h_4566D0(void*);
 struct V_4A27E0 { void* pad[10]; void (*fn)(void*, void*, u32); };
 extern "C" void h_439EF0(void*);
+extern u8 g_8AEA40_b;
+extern "C" void h_8BBFC0(u32);
+extern "C" void h_8BCAD0(u32);
+extern "C" void h_27E210(void*);
+extern u8 g_8EC250_s[];
+extern "C" u8 h_10DFD00(void*);
+extern "C" void h_1276C80(void*, u8, u8);
+extern "C" void h_11EB0E0(void*, u32);
+extern "C" void h_1485250(void*);
+extern "C" void h_118FDC0(void*);
+extern "C" void h_1406860(void*, u32);
+extern "C" void h_1318830(void*);
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -6447,6 +6459,39 @@ void sub_1404A27E0(u8* a, void** b) {
     (*(V_4A27E0**)c)->fn(c, *b, 0);
     a[0x30] = 1;
     h_439EF0(*(void**)(a + 0x38));
+}
+
+
+void sub_1408AEA40() {
+    u8 v = g_8AEA40_b;
+    h_8BBFC0(v);
+    h_8BCAD0(v);
+}
+
+void sub_1408EC250(void*, u8* b) {
+    h_27E210(b);
+    h_24B11C0(b, g_8EC250_s, -2, 0);
+}
+
+void sub_141276C50(void* a) {
+    u8 r = h_10DFD00(a);
+    h_1276C80(a, 1, r == 0);
+}
+
+void sub_1412A50C0(u8* a) {
+    h_11EB0E0(a + 0x10, 0);
+    h_1485250(a);
+}
+
+void sub_1412B68F0(u8* a) {
+    h_118FDC0(a + 0x15e0);
+    h_1406860(a, 0);
+}
+
+void sub_141400D70(u8* a, void* b) {
+    h_1318830(b);
+    *(u64*)(a + 0x1980) = 0;
+    h_1406860(a, 0);
 }
 
 } // namespace wow
