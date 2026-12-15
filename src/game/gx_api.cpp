@@ -546,6 +546,36 @@ struct S_9400 : MsgBase {
     u64 f50, f58, f60;
     S_9400() : f20(0), f28(0), f30(0), f48(0), f50(0), f58(0), f60(0) {}
 };
+struct S_2EC0 {
+    u8 pad[0x20];
+    struct Inner { u32 a, b, c, d; };
+    Inner* ptr;
+    Inner data;
+};
+struct S_C5B0 {
+    u8 pad[0x20];
+    struct Inner { u64 a; u32 b, c, d; };
+    Inner* ptr;
+    Inner data;
+};
+struct S_AEA0 {
+    u32 f00, f04;
+    u8 mid[0x18];
+    u64 f20;
+    u32 f28, f2c;
+    u64 f30;
+};
+extern void helper_140C3AEA0(u8*, const u8*);
+struct Guid16 { u64 lo, hi; };
+using FnEvent = void(*)(u64, const Guid16*, void*);
+struct EventTbl {
+    u8 pad0[0x7190]; FnEvent fn7190;
+    u8 pad1[0x57c8]; FnEvent fnC960;
+    FnEvent fnC968;
+    FnEvent fnC970;
+    u8 pad2[0x20]; FnEvent fnC998;
+};
+extern EventTbl* get_event_tbl_141065FF0();
 
 struct S_C5E0 {
     u8 pad0[0x168];
@@ -1414,6 +1444,75 @@ S_2650_C3* sub_140C32650(S_2650_C3* self) {
 
 S_9400* sub_1424F9400(S_9400* self) {
     return new (self) S_9400();
+}
+
+bool sub_140A62EC0(S_2EC0* dst, const S_2EC0* src) {
+    dst->ptr = &dst->data;
+    dst->ptr->a = src->ptr->a;
+    dst->ptr->b = src->ptr->b;
+    dst->ptr->c = src->ptr->c;
+    dst->ptr->d = src->ptr->d;
+    return true;
+}
+
+bool sub_140B1C5B0(S_C5B0* dst, const S_C5B0* src) {
+    dst->ptr = &dst->data;
+    dst->ptr->a = src->ptr->a;
+    dst->ptr->b = src->ptr->b;
+    dst->ptr->c = src->ptr->c;
+    dst->ptr->d = src->ptr->d;
+    return true;
+}
+
+bool sub_140C3AEA0(S_AEA0* dst, const S_AEA0* src) {
+    dst->f00 = src->f00;
+    dst->f04 = src->f04;
+    dst->f20 = src->f20;
+    dst->f28 = src->f28;
+    dst->f2c = src->f2c;
+    dst->f30 = src->f30;
+    helper_140C3AEA0(dst->mid, src->mid);
+    return true;
+}
+
+void sub_141065FF0(const Guid16* g) {
+    if (FnEvent fn = get_event_tbl_141065FF0()->fn7190) {
+        alignas(16) Guid16 tmp = *g;
+        u32 out;
+        fn(0x6f4da33747f03fedULL, &tmp, &out);
+    }
+}
+
+void sub_141066CE0(const Guid16* g) {
+    if (FnEvent fn = get_event_tbl_141065FF0()->fnC960) {
+        alignas(16) Guid16 tmp = *g;
+        u32 out;
+        fn(0x3c24b6372f3d42afULL, &tmp, &out);
+    }
+}
+
+void sub_141066D20(const Guid16* g) {
+    if (FnEvent fn = get_event_tbl_141065FF0()->fnC968) {
+        alignas(16) Guid16 tmp = *g;
+        u32 out;
+        fn(0x67d2c32a512417c4ULL, &tmp, &out);
+    }
+}
+
+void sub_141066D60(const Guid16* g) {
+    if (FnEvent fn = get_event_tbl_141065FF0()->fnC970) {
+        alignas(16) Guid16 tmp = *g;
+        u32 out;
+        fn(0x5986ae57e1028d1cULL, &tmp, &out);
+    }
+}
+
+void sub_141066DA0(const Guid16* g) {
+    if (FnEvent fn = get_event_tbl_141065FF0()->fnC998) {
+        alignas(16) Guid16 tmp = *g;
+        u32 out;
+        fn(0xa8cc2470ed2180f0ULL, &tmp, &out);
+    }
 }
 
 } // namespace wow
