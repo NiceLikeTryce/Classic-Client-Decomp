@@ -1143,6 +1143,42 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_16_CALL0:
                 d, c = gen_16_call0(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 14:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            n_ins = [norm(x) for x in ins]
+            if n_ins == SIG_14_G0:
+                d, c = gen_14_g0(row["name"])
+                cands.append((row, b, d, c))
+            elif n_ins == SIG_14_DDD:
+                d, c = gen_14_ddd(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 11:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_11_GB:
+                d, c = gen_11_gb(row["name"])
+                cands.append((row, b, d, c))
+        if 9 <= sz <= 18:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            pp = match_13_pp(ins)
+            if pp is not None:
+                d, c = gen_13_pp(row["name"], *pp)
+                cands.append((row, b, d, c))
+        if 10 <= sz <= 16:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            s12 = match_12_s32p(ins)
+            if s12 is not None:
+                d, c = gen_12_s32p(row["name"], *s12)
+                cands.append((row, b, d, c))
+        if sz == 10:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_10_CB:
+                d, c = gen_10_cb(row["name"])
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1615,7 +1651,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_78.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_79.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1626,7 +1662,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_78.cpp"
+            row["unit"] = "src/game/sweep_templates_79.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1635,7 +1671,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_78.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_79.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3967,6 +4003,65 @@ def gen_32_gfree(name: str, k: str) -> tuple[str, str]:
     d = f"extern void* g32p_{name}; extern const char g32f_{name}[]; extern void f32f_{name}(void*, const char*, i32, i32);"
     c = f"void {name}() {{ if (g32p_{name}) f32f_{name}(g32p_{name}, g32f_{name}, {k}, 0); }}"
     return d, c
+
+
+SIG_14_G0 = ["xor edx, edx", "lea rcx, [rip]", "jmp T"]
+
+
+def gen_14_g0(name: str) -> tuple[str, str]:
+    return f"extern void f14g0_{name}(void*, u32); extern u8 g14g0_{name};", f"void {name}() {{ f14g0_{name}(&g14g0_{name}, 0); }}"
+
+
+SIG_11_GB = ["mov byte ptr [rip], cl", "jmp T"]
+
+
+def gen_11_gb(name: str) -> tuple[str, str]:
+    return f"extern u8 g11b_{name}; extern void f11b_{name}(u8);", f"void {name}(u8 v) {{ g11b_{name} = v; f11b_{name}(v); }}"
+
+
+def match_13_pp(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 3 or ins_list[2].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    m1 = re.fullmatch(r"mov rdx, qword ptr \[rcx(?: \+ (0x[0-9a-f]+|\d+))?\]", n[0])
+    m2 = re.fullmatch(r"mov rcx, qword ptr \[rcx(?: \+ (0x[0-9a-f]+|\d+))?\]", n[1])
+    if not (m1 and m2):
+        return None
+    return (m2.group(1) or "0"), (m1.group(1) or "0")
+
+
+def gen_13_pp(name: str, o1: str, o2: str) -> tuple[str, str]:
+    return f"extern void f13pp_{name}(void*, void*);", f"void {name}(const u8* p) {{ f13pp_{name}(*(void* const*)(p + {o1}), *(void* const*)(p + {o2})); }}"
+
+
+def match_12_s32p(ins_list: list) -> str | None:
+    if len(ins_list) != 3 or ins_list[2].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[0] != "mov r8d, dword ptr [rcx]":
+        return None
+    m = re.fullmatch(r"mov rdx, qword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[1])
+    return m.group(1) if m else None
+
+
+def gen_12_s32p(name: str, off: str) -> tuple[str, str]:
+    return f"extern void f12s_{name}(const u8*, void*, u32);", f"void {name}(const u8* p) {{ f12s_{name}(p, *(void* const*)(p + {off}), *(const u32*)p); }}"
+
+
+SIG_10_CB = ["mov rax, rcx", "mov rcx, qword ptr [rdx]", "jmp qword ptr [rax + 8]"]
+
+
+def gen_10_cb(name: str) -> tuple[str, str]:
+    d = f"struct CB10_{name} {{ u64 p; void (*fn)(void*); }};"
+    c = f"void {name}(CB10_{name}* cb, void** a) {{ cb->fn(*a); }}"
+    return d, c
+
+
+SIG_14_DDD = ["mov r8, qword ptr [r8]", "mov rdx, qword ptr [rdx]", "mov rcx, qword ptr [rcx]", "jmp T"]
+
+
+def gen_14_ddd(name: str) -> tuple[str, str]:
+    return f"extern void f14ddd_{name}(void*, void*, void*);", f"void {name}(void** a, void** b, void** c) {{ f14ddd_{name}(*a, *b, *c); }}"
 
 
 if __name__ == "__main__":
