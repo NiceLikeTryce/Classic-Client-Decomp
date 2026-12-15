@@ -1762,6 +1762,48 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_65_LOCK:
                 d, c = gen_65_lock(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 44:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_44_ERR:
+                d, c = gen_44_err(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 63:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_63_LOCK:
+                d, c = gen_63_lock(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 28:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_28_CALL20:
+                d, c = gen_28_call20(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 18:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_18_PAIR:
+                d, c = gen_18_pair(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 12:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_12_FWDG:
+                d, c = gen_12_fwdg(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 27:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_27_PAIR:
+                d, c = gen_27_pair(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 22:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_22_THUNK38_3:
+                d, c = gen_22_thunk38_3(row["name"])
+                cands.append((row, b, d, c))
 
     seen_names: set[str] = set()
     cands = [cand for cand in cands if not (cand[0]["name"] in seen_names or seen_names.add(cand[0]["name"]))]
@@ -1858,7 +1900,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_89.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_90.cpp"
     lines = ['#include <new>', '#include <intrin.h>', '#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1869,7 +1911,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_89.cpp"
+            row["unit"] = "src/game/sweep_templates_90.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1878,7 +1920,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_89.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_90.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -4700,6 +4742,84 @@ SIG_65_LOCK = [
 def gen_65_lock(name: str) -> tuple[str, str]:
     d = f"extern G65* g65_{name}; extern std::int64_t t65_{name}(u32, u32);"
     c = f"std::int64_t {name}(V65* self) {{ G65* g = g65_{name}; self->f0(0); u32 off = g->off; _InterlockedExchangeAdd64(&g->refcnt, -1); u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(self) + off - 4); return t65_{name}(g->val28, v); }}"
+    return d, c
+
+
+SIG_44_ERR = [
+    "sub rsp, 0x28", "call T", "mov r8d, dword ptr [rip]", "mov edx, 0xffffd8f0",
+    "mov rcx, rax", "call T", "mov dword ptr [rip], 0xfffffffe", "add rsp, 0x28", "ret"
+]
+
+
+def gen_44_err(name: str) -> tuple[str, str]:
+    d = f"extern u32 g44e_{name}; extern void* f44a_{name}(); extern void f44b_{name}(void*, i32, u32);"
+    c = f"void {name}() {{ void* p = f44a_{name}(); f44b_{name}(p, -10000, g44e_{name}); g44e_{name} = 0xfffffffeu; }}"
+    return d, c
+
+
+SIG_63_LOCK = [
+    "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20", "mov rdi, qword ptr [rip]",
+    "mov rbx, rcx", "call T", "mov edx, dword ptr [rdi + 8]", "mov rax, 0xffffffffffffffff",
+    "lock xadd qword ptr [rdi + 0x10], rax", "mov edx, dword ptr [rdx + rbx - 4]",
+    "mov ecx, dword ptr [rdi + 0x28]", "mov rbx, qword ptr [rsp + 0x30]", "add rsp, 0x20", "pop rdi", "jmp T"
+]
+
+
+def gen_63_lock(name: str) -> tuple[str, str]:
+    d = f"extern G65* g63_{name}; extern void f63p_{name}(void*); extern std::int64_t t63_{name}(u32, u32);"
+    c = f"std::int64_t {name}(char* self) {{ G65* g = g63_{name}; f63p_{name}(self); u32 off = g->off; _InterlockedExchangeAdd64(&g->refcnt, -1); u32 v = *reinterpret_cast<u32*>(self + off - 4); return t63_{name}(g->val28, v); }}"
+    return d, c
+
+
+SIG_28_CALL20 = [
+    "sub rsp, 0x38", "mov qword ptr [rsp + 0x20], r9", "mov r9, r8", "mov r8d, 0x20",
+    "call T", "add rsp, 0x38", "ret"
+]
+
+
+def gen_28_call20(name: str) -> tuple[str, str]:
+    d = f"extern void f28_{name}(void*, void*, u32, void*, void*);"
+    c = f"void {name}(void* a, void* b, void* c, void* d) {{ f28_{name}(a, b, 0x20, c, d); }}"
+    return d, c
+
+
+SIG_18_PAIR = ["sub rsp, 0x28", "call T", "add rsp, 0x28", "jmp T"]
+
+
+def gen_18_pair(name: str) -> tuple[str, str]:
+    d = f"extern void f18a_{name}(); extern std::int64_t f18b_{name}();"
+    c = f"std::int64_t {name}() {{ f18a_{name}(); return f18b_{name}(); }}"
+    return d, c
+
+
+SIG_12_FWDG = ["lea rdx, [rip]", "jmp T"]
+
+
+def gen_12_fwdg(name: str) -> tuple[str, str]:
+    d = f"extern u8 g12f_{name}[]; extern std::int64_t f12f_{name}(void*, void*);"
+    c = f"std::int64_t {name}(void* a) {{ return f12f_{name}(a, g12f_{name}); }}"
+    return d, c
+
+
+SIG_27_PAIR = [
+    "push rbx", "sub rsp, 0x20", "mov rbx, rcx", "call T", "mov rcx, rbx", "add rsp, 0x20", "pop rbx", "jmp T"
+]
+
+
+def gen_27_pair(name: str) -> tuple[str, str]:
+    d = f"extern void f27a_{name}(void*); extern std::int64_t f27b_{name}(void*);"
+    c = f"std::int64_t {name}(void* a) {{ f27a_{name}(a); return f27b_{name}(a); }}"
+    return d, c
+
+
+SIG_22_THUNK38_3 = [
+    "xor r9d, r9d", "lea rax, [rcx - 0x38]", "test rcx, rcx", "cmove rax, r9", "mov rcx, rax", "jmp T"
+]
+
+
+def gen_22_thunk38_3(name: str) -> tuple[str, str]:
+    d = f"extern std::int64_t f22t_{name}(void*, void*, void*);"
+    c = f"std::int64_t {name}(char* p, void* b, void* c) {{ return f22t_{name}(p ? p - 0x38 : nullptr, b, c); }}"
     return d, c
 
 

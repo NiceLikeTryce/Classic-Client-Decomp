@@ -1,9 +1,9 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions**: 27442 / 233416 (11.76%)
-- **Matched bytes**: 1090524 / 40063379 (2.72%)
-- **Work in progress**: 168057 functions (30575432 bytes)
+- **Matched functions**: 27511 / 233462 (11.78%)
+- **Matched bytes**: 1092710 / 40037919 (2.73%)
+- **Work in progress**: 168046 functions (30549557 bytes)
 
 ## Top Modules / Blocks
 
@@ -14,7 +14,7 @@
 | `src/game/block_003.cpp` | 2281 | 155871 | 0 | 1840 |
 | `src/game/block_004.cpp` | 122 | 32875 | 0 | 87 |
 | `src/game/block_005.cpp` | 63 | 101777 | 0 | 47 |
-| `src/game/block_006.cpp` | 1635 | 100825 | 1164 | 236 |
+| `src/game/block_006.cpp` | 1624 | 100341 | 1164 | 236 |
 | `src/game/block_007.cpp` | 1367 | 63787 | 777 | 468 |
 | `src/game/block_008.cpp` | 1388 | 266477 | 35 | 1117 |
 | `src/game/block_009.cpp` | 1215 | 257184 | 23 | 948 |
@@ -30,9 +30,9 @@
 | `src/game/block_019.cpp` | 1596 | 253601 | 57 | 1288 |
 | `src/game/block_020.cpp` | 1082 | 226013 | 6 | 892 |
 | `src/game/block_021.cpp` | 874 | 220523 | 13 | 675 |
-| `src/game/block_022.cpp` | 1307 | 276016 | 45 | 1014 |
+| `src/game/block_022.cpp` | 1307 | 275984 | 45 | 1014 |
 | `src/game/block_023.cpp` | 1823 | 311237 | 17 | 1593 |
-| `src/game/block_024.cpp` | 1553 | 289463 | 4 | 1229 |
+| `src/game/block_024.cpp` | 1553 | 288341 | 4 | 1229 |
 | `src/game/block_025.cpp` | 695 | 303270 | 0 | 391 |
 | `src/game/block_026.cpp` | 657 | 290697 | 0 | 509 |
 | `src/game/block_027.cpp` | 2083 | 259404 | 49 | 1686 |
@@ -45,8 +45,8 @@
 | `src/game/block_034.cpp` | 1926 | 278201 | 30 | 1615 |
 | `src/game/block_035.cpp` | 1982 | 289906 | 30 | 1588 |
 | `src/game/block_036.cpp` | 407 | 261889 | 6 | 290 |
-| `src/game/block_037.cpp` | 1228 | 262580 | 37 | 938 |
-| `src/game/block_038.cpp` | 1693 | 288037 | 75 | 1347 |
+| `src/game/block_037.cpp` | 1227 | 259509 | 37 | 937 |
+| `src/game/block_038.cpp` | 1693 | 287918 | 75 | 1347 |
 | `src/game/block_039.cpp` | 1452 | 274610 | 16 | 1185 |
 | `src/game/block_040.cpp` | 1802 | 293874 | 50 | 1435 |
-| ... (202 more blocks in `progress.json`) | | | | |
+| ... (203 more blocks in `progress.json`) | | | | |
