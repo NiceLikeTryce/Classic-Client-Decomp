@@ -1923,6 +1923,16 @@ extern "C" void h_8A1C70(void*);
 extern "C" void h_8A4520(void*);
 extern "C" void h_B679A0(void*);
 extern "C" void h_C7F7A0(void*);
+struct S16_153 { u64 a, b; };
+extern "C" void h_1A47224(void*, void*);
+extern "C" void h_1A47230(void*, void*);
+extern "C" void h_1A4723C(void*, void*);
+extern "C" void h_1A47248(void*, void*);
+extern "C" void h_1A47260(void*, void*);
+extern "C" void h_1C38150(void*, void*);
+extern "C" void h_1C388C0(void*, void*);
+extern "C" void h_3F4D2C(void*, void*);
+extern "C" void h_87CF30(void*, void*, long long, void*);
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -6106,5 +6116,41 @@ u8* sub_142561D30(u8* a, u32 b) {
     h_2560CF0(a);
     if (b & 1) h_20AE60(a, 0x168);
     return a;
+}
+
+void sub_140880800(S16_153* a, S16_153* b, void* c) {
+    h_87CF30(a, b, b - a, c);
+}
+
+void sub_141C38AF0(u8* a) {
+    h_1C38150(*(void**)(a + 8), a);
+}
+
+void sub_141C38B00(u8* a) {
+    h_1A47224(*(void**)(a + 8), a);
+}
+
+void sub_141C38B70(u8* a) {
+    h_3F4D2C(*(void**)(a + 8), a);
+}
+
+void sub_141C38B80(u8* a) {
+    h_1C388C0(*(void**)(a + 8), a);
+}
+
+void sub_141C38B90(u8* a) {
+    h_1A47230(*(void**)(a + 8), a);
+}
+
+void sub_141C38C10(u8* a) {
+    h_1A47260(*(void**)(a + 8), a);
+}
+
+void sub_141C38C20(u8* a) {
+    h_1A47248(*(void**)(a + 8), a);
+}
+
+void sub_141C38C30(u8* a) {
+    h_1A4723C(*(void**)(a + 8), a);
 }
 } // namespace wow
