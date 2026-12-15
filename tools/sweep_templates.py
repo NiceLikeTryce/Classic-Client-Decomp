@@ -925,6 +925,20 @@ def main() -> int:
             if s62 is not None:
                 d, c = gen_62_s3(row["name"], *s62)
                 cands.append((row, b, d, c))
+        if 50 <= sz <= 64:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            r57 = match_57_reloff(ins)
+            if r57 is not None:
+                d, c = gen_57_reloff(row["name"], *r57)
+                cands.append((row, b, d, c))
+        if 68 <= sz <= 84:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            r75 = match_75_reloff(ins)
+            if r75 is not None:
+                d, c = gen_75_reloff(row["name"], *r75)
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1388,7 +1402,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_60.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_61.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1399,7 +1413,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_60.cpp"
+            row["unit"] = "src/game/sweep_templates_61.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1408,7 +1422,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_60.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_61.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3048,6 +3062,67 @@ def gen_62_s3(name: str, off: str, k: str) -> tuple[str, str]:
         f"extern void f62c_{name}(void*, u32); extern const u8 g62_{name}[];"
     )
     c = f"void {name}(void* a, const u8* b) {{ f62a_{name}(a, g62_{name}); f62b_{name}(a, *(const u32*)(b + {off})); f62c_{name}(a, {k}); }}"
+    return d, c
+
+
+def match_57_reloff(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 16 or ins_list[15].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:3] != ["mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20"] or n[4:7] != [
+        "mov rbx, rdx", "sub eax, ecx", "mov rdi, rcx"
+    ] or n[8:] != [
+        "call T", "mov r8, rbx", "lea rdx, [rip]", "mov rcx, rdi",
+        "mov rbx, qword ptr [rsp + 0x30]", "add rsp, 0x20", "pop rdi", "jmp T"
+    ]:
+        return None
+    m1 = re.fullmatch(r"mov eax, dword ptr \[rdx \+ (0x[0-9a-f]+|\d+)\]", n[3])
+    m2 = re.fullmatch(r"mov dword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\], eax", n[7])
+    if not (m1 and m2):
+        return None
+    return m1.group(1), m2.group(1)
+
+
+def gen_57_reloff(name: str, o_ptr: str, o_off: str) -> tuple[str, str]:
+    d = f"extern void f57r1_{name}(u8*, u8*); extern void f57r2_{name}(u8*, const void*, u8*); extern const u8 g57r_{name}[];"
+    c = (
+        f"void {name}(u8* o, u8* d) {{ "
+        f"*(i32*)(o + {o_off}) = (i32)(*(u8* const*)(d + {o_ptr}) - o); "
+        f"f57r1_{name}(o, d); f57r2_{name}(o, g57r_{name}, d); }}"
+    )
+    return d, c
+
+
+def match_75_reloff(ins_list: list) -> tuple[str, str, str, str, str] | None:
+    if len(ins_list) != 19 or ins_list[18].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:3] != ["mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20"] or n[6:9] != [
+        "mov rbx, rdx", "sub eax, ecx", "mov rdi, rcx"
+    ] or n[10:] != [
+        "call T", "mov r8, rbx", "lea rdx, [rip]", "mov rcx, rdi",
+        "mov rbx, qword ptr [rsp + 0x30]", "add rsp, 0x20", "pop rdi", "jmp T"
+    ]:
+        return None
+    m1 = re.fullmatch(r"lea rax, \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[3])
+    m2 = re.fullmatch(r"mov dword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\], (0x[0-9a-f]+|\d+)", n[4])
+    m3 = re.fullmatch(r"mov qword ptr \[rdx \+ (0x[0-9a-f]+|\d+)\], rax", n[5])
+    m4 = re.fullmatch(r"mov dword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\], eax", n[9])
+    if not (m1 and m2 and m3 and m4):
+        return None
+    return m1.group(1), m2.group(1), m2.group(2), m3.group(1), m4.group(1)
+
+
+def gen_75_reloff(name: str, o_buf: str, o_k: str, k: str, o_ptr: str, o_off: str) -> tuple[str, str]:
+    d = f"extern void f75r1_{name}(u8*, u8*); extern void f75r2_{name}(u8*, const void*, u8*); extern const u8 g75r_{name}[];"
+    c = (
+        f"void {name}(u8* o, u8* d) {{ "
+        f"*(u32*)(o + {o_k}) = {k}; "
+        f"u8* q = o + {o_buf}; "
+        f"*(u8**)(d + {o_ptr}) = q; "
+        f"*(i32*)(o + {o_off}) = (i32)(q - o); "
+        f"f75r1_{name}(o, d); f75r2_{name}(o, g75r_{name}, d); }}"
+    )
     return d, c
 
 
