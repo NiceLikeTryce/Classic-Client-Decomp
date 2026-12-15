@@ -52,6 +52,7 @@ extern GxApiV* g_gxv_1403E2D50;
 extern GxApiV* g_gxv_1403E2E00;
 extern GxApiV* g_gxv_1403E2D70;
 extern GxApiV* g_gxv_1403E2DC0;
+extern void* vt_1403E2210[];
 
 u32 sub_1403E2B50(const S_b50* s) {
     u32 v = s->f14 >> 28;
@@ -106,6 +107,10 @@ void* sub_1403E2DC0(u8 a, u8 b, u64 size, void* e) {
     desc.d = 0;
     desc.e = e;
     return g_gxv_1403E2DC0->f48(&desc);
+}
+
+void sub_1403E2210(void** p) {
+    *p = vt_1403E2210;
 }
 
 } // namespace wow
