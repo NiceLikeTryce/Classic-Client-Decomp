@@ -987,6 +987,13 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_306_DB2:
                 d, c = gen_306_db2(row["name"])
                 cands.append((row, b, d, c))
+        if 88 <= sz <= 106:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            v97 = match_97_vlog(ins)
+            if v97 is not None:
+                d, c = gen_97_vlog(row["name"], v97)
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1453,7 +1460,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_64.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_65.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1464,7 +1471,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_64.cpp"
+            row["unit"] = "src/game/sweep_templates_65.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1473,7 +1480,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_64.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_65.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3294,6 +3301,41 @@ SIG_306_DB2 = [
 def gen_306_db2(name: str) -> tuple[str, str]:
     d = f"extern Ret306* f306_{name}(Ret306*, const void*); extern const u8 g306_{name}[];"
     c = f"const void* {name}() {{ static Tbl306 table; Ret306 tmp; *(Ret306*)&table = *f306_{name}(&tmp, g306_{name}); return &table; }}"
+    return d, c
+
+
+def match_97_vlog(ins_list: list) -> str | None:
+    if len(ins_list) != 25 or ins_list[24].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:13] != [
+        "mov qword ptr [rsp + 8], rbx", "mov qword ptr [rsp + 0x10], rsi", "push rdi", "sub rsp, 0x20",
+        "xor edx, edx", "mov rsi, rcx", "call T", "mov rcx, rsi", "mov rbx, rax", "call T",
+        "mov r8, qword ptr [rbx]", "mov rcx, rbx", "movsxd rdx, eax"
+    ] or n[14:] != [
+        "call qword ptr [r8 + 8]", "lea rcx, [rip]", "mov r8, rsi", "test rax, rax",
+        "mov rdx, rdi", "cmovne rcx, rax", "mov rbx, qword ptr [rsp + 0x30]",
+        "mov rsi, qword ptr [rsp + 0x38]", "add rsp, 0x20", "pop rdi", "jmp T"
+    ]:
+        return None
+    m = re.fullmatch(r"mov rdi, qword ptr \[rbx \+ rdx\*8 \+ (0x[0-9a-f]+|\d+)\]", n[13])
+    return m.group(1) if m else None
+
+
+def gen_97_vlog(name: str, off: str) -> tuple[str, str]:
+    pad = (int(off, 16) if off.startswith("0x") else int(off)) - 8
+    d = (
+        f"struct V97_{name} {{ virtual void f0(); virtual const char* f1(); }};\n"
+        f"struct O97_{name} : V97_{name} {{ u8 pad[{pad}]; const char* names[1]; }};\n"
+        f"extern O97_{name}* f97g_{name}(void*, u32); extern i32 f97i_{name}(void*);\n"
+        f"extern const char g97d_{name}[]; extern void f97l_{name}(const char*, const char*, void*);"
+    )
+    c = (
+        f"void {name}(void* a) {{ "
+        f"O97_{name}* o = f97g_{name}(a, 0); i32 idx = f97i_{name}(a); "
+        f"const char* nm = o->names[idx]; const char* s = o->f1(); "
+        f"f97l_{name}(s ? s : g97d_{name}, nm, a); }}"
+    )
     return d, c
 
 
