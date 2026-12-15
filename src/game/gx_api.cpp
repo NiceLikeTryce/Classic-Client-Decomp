@@ -111,6 +111,23 @@ struct Vec2_9FB0 {
     f32 w, h;
 };
 
+struct S_A2E0 {
+    u8 pad[0x74];
+    u8 dirty;
+    f32 v[4];
+};
+
+struct Vec16_BBF0 {
+    struct Item { u64 a, b; }* data;
+    u64 count;
+};
+
+struct Res_BC90 {
+    u32 size;
+    u16 pad;
+    u8 flag;
+};
+
 struct GxApiV {
     virtual void f0(); virtual void f1(); virtual void f2();
     virtual void f3(u32);
@@ -137,7 +154,7 @@ struct GxApiV {
     virtual void f28();
     virtual void f29(void*);
     virtual void f30(void*);
-    virtual void f31();
+    virtual Res_BC90* f31(void*);
     virtual void f32(void*);
     virtual void f33(void*);
     virtual void f34(void*);
@@ -260,6 +277,15 @@ extern const char g_s2_1403E7520[];
 extern void* g_lock_1403E7520;
 extern void unlock_1403E7520(void*);
 extern void make_vec2_1403E9FB0(Vec2_9FB0*, const Vec2_9FB0*);
+extern u8 g_init_1403EBB90;
+extern void init_1403EBB90();
+extern u64 g_cnt_1403EBB90;
+extern void** g_arr_1403EBB90;
+extern void init_1403EBBF0(void*, Vec16_BBF0*);
+extern u8 g_cmp_1403EBBF0[];
+extern void sort_1403EBBF0(void*, void*, u64, void*);
+extern u8 g_init_1403EBC30;
+extern u64 g_cnt_1403EBC30;
 extern GxApiV* g_gxv_1403E59F0;
 extern u8 g_flag_1403E5AB0;
 extern GxApiV* g_gxv_1403E5BA0;
@@ -666,6 +692,39 @@ Vec2_9FB0* sub_1403E9FB0(const S9FB0* s, Vec2_9FB0* out) {
     sz.h = s->x1 - s->x0;
     make_vec2_1403E9FB0(out, &sz);
     return out;
+}
+
+void sub_1403EA4F0(GxApiV* s) {
+    s->f6();
+}
+
+void sub_1403EB530(u64* a, u64* b) {
+    u64 t = *b;
+    u64 u = *a;
+    *a = t;
+    *b = u;
+}
+
+void* sub_1403EBB90(u32 idx) {
+    if (!g_init_1403EBB90) {
+        init_1403EBB90();
+    }
+    if (idx >= g_cnt_1403EBB90) {
+        return nullptr;
+    }
+    return g_arr_1403EBB90[idx];
+}
+
+void sub_1403EBC30() {
+    g_init_1403EBC30 = 0;
+    g_cnt_1403EBC30 = 0;
+}
+
+Res_BC90* sub_1403EBC90(GxApiV* s, void* a, u32 w, u32 h) {
+    Res_BC90* r = s->f31(a);
+    r->flag = 0;
+    r->size = w * h;
+    return r;
 }
 
 } // namespace wow
