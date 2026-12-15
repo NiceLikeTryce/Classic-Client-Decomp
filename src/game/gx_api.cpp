@@ -422,6 +422,14 @@ extern GxApiV* g_gxv_1403E60F0;
 extern GxApiV* g_gxv_1403E6120;
 extern GxApiV* g_gxv_1403E6140;
 extern GxApiV* g_gxv_1403E6160;
+extern void* g_ptr_1403F0540;
+extern u8* g_ptr_140419EE0;
+
+struct Ver8 {
+    u16 a;
+    u16 b;
+    u32 c;
+};
 
 u32 sub_1403E2B50(const S_b50* s) {
     u32 v = s->f14 >> 28;
@@ -940,6 +948,23 @@ u64* sub_1403F3160(u64* first, u64* last, u64* dst) {
         *dst = u;
     }
     return dst;
+}
+
+bool sub_1403EC6A0(const Ver8* x, const Ver8* y) {
+    if (x->a < y->a) return false;
+    if (x->a > y->a) return true;
+    if (x->b < y->b) return false;
+    if (x->b > y->b) return true;
+    if (x->c < y->c) return false;
+    return x->c > y->c;
+}
+
+bool sub_1403F0540() {
+    return g_ptr_1403F0540 != nullptr;
+}
+
+void sub_140419EE0() {
+    g_ptr_140419EE0[9] = 0;
 }
 
 } // namespace wow

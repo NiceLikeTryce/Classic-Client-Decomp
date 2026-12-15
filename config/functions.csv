@@ -24397,7 +24397,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001403EC640,0x003EC640,22,sub_1403EC640,matched,src/game/gx_api.cpp,
 0x00000001403EC660,0x003EC660,45,sub_1403EC660,matched,src/game/gx_api.cpp,
 0x00000001403EC690,0x003EC690,14,sub_1403EC690,matched,src/game/gx_api.cpp,
-0x00000001403EC6A0,0x003EC6A0,40,sub_1403EC6A0,wip,src/game/block_012.cpp,
+0x00000001403EC6A0,0x003EC6A0,40,sub_1403EC6A0,matched,src/game/gx_api.cpp,
 0x00000001403EC6D0,0x003EC6D0,15,sub_1403EC6D0,matched,src/game/gx_api.cpp,
 0x00000001403EC6E0,0x003EC6E0,15,sub_1403EC6E0,matched,src/game/gx_api.cpp,
 0x00000001403EC780,0x003EC780,95,sub_1403EC780,wip,src/game/block_015.cpp,
@@ -24507,7 +24507,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001403F0480,0x003F0480,80,sub_1403F0480,wip,src/game/block_015.cpp,0x029AC3FC
 0x00000001403F04D0,0x003F04D0,8,sub_1403F04D0,matched,src/game/gx_api.cpp,
 0x00000001403F04E0,0x003F04E0,82,sub_1403F04E0,matched,src/game/gx_api.cpp,
-0x00000001403F0540,0x003F0540,16,sub_1403F0540,wip,src/game/block_015.cpp,0x029AC3A0
+0x00000001403F0540,0x003F0540,12,sub_1403F0540,matched,src/game/gx_api.cpp,0x029AC3A0
 0x00000001403F0550,0x003F0550,12,sub_1403F0550,matched,src/game/sweep_templates_62.cpp,
 0x00000001403F0560,0x003F0560,12,sub_1403F0560,matched,src/game/sweep_templates_62.cpp,
 0x00000001403F05C0,0x003F05C0,101,sub_1403F05C0,wip,src/game/block_015.cpp,
@@ -25850,7 +25850,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140419E70,0x00419E70,12,sub_140419E70,matched,src/game/sweep_templates_42.cpp,
 0x0000000140419E90,0x00419E90,33,sub_140419E90,wip,src/game/block_016.cpp,0x029A7AA0
 0x0000000140419EB1,0x00419EB1,47,sub_140419EB1,todo,src/game/block_016.cpp,0x029AEFC4
-0x0000000140419EE0,0x00419EE0,12,sub_140419EE0,todo,src/game/block_006.cpp,
+0x0000000140419EE0,0x00419EE0,12,sub_140419EE0,matched,src/game/gx_api.cpp,
 0x0000000140419F70,0x00419F70,13,sub_140419F70,wip,src/game/block_016.cpp,0x029AEFDC
 0x0000000140419F80,0x00419F80,33,sub_140419F80,wip,src/game/block_016.cpp,0x029A7AA0
 0x0000000140419FA1,0x00419FA1,191,sub_140419FA1,wip,src/game/block_016.cpp,0x029AE89C
