@@ -1660,6 +1660,21 @@ extern u8 g_190CC10_1[];
 extern u8 g_190CC10_2[];
 extern void h_190CC10(u8*);
 
+
+extern u64 g_4A09B0_vt1[];
+extern u64 g_4A09B0_vt2[];
+extern u64 g_4A09B0_vt3[];
+extern void h_4A09B0(u8*);
+extern u8 g_4A09B0_s[];
+struct VecElem_860B20 { u64 a; u8* b; u8 pad[0x18]; };
+struct Vec_860B20 { VecElem_860B20* data; u64 count; long long cap; };
+extern u8 g_860B20_1[];
+extern u8 g_860B20_2[];
+struct VecElem_BD7A10 { u8 pad[0x28]; };
+struct Vec_BD7A10 { VecElem_BD7A10* data; u64 count; long long cap; };
+extern void h_BD7A10(u8*);
+extern u8 g_BD7A10[];
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -4369,6 +4384,42 @@ void sub_14190CC10(u64, u8* b) {
     *(u64*)(b + 0x40) = 0;
     h_190CC10(b);
     h_24B11C0(b, g_190CC10_2, -2, 0);
+}
+
+
+void sub_1404A09B0(u8* a) {
+    *(u64**)a = g_4A09B0_vt1;
+    *(u64**)(a + 0x20) = g_4A09B0_vt2;
+    h_4A09B0(a);
+    if (*(long long*)(a + 0x48) >= 0) {
+        h_24B11C0(*(u8**)(a + 0x38), g_4A09B0_s, -6, 0);
+        *(u64*)(a + 0x38) = 0;
+    }
+    *(u64**)a = g_4A09B0_vt3;
+}
+
+void sub_140860B20(Vec_860B20* v) {
+    VecElem_860B20* p = v->data;
+    VecElem_860B20* end = p + v->count;
+    for (; p != end; p++) {
+        h_24B11C0(p->b, g_860B20_1, 0x103, 0);
+    }
+    if (v->cap >= 0) {
+        h_24B11C0((u8*)v->data, g_860B20_2, -6, 0);
+        v->data = 0;
+    }
+}
+
+void sub_140BD7A10(Vec_BD7A10* v) {
+    VecElem_BD7A10* p = v->data;
+    VecElem_BD7A10* end = p + v->count;
+    for (; p != end; p++) {
+        h_BD7A10((u8*)p + 0x10);
+    }
+    if (v->cap >= 0) {
+        h_24B11C0((u8*)v->data, g_BD7A10, -6, 0);
+        v->data = 0;
+    }
 }
 
 } // namespace wow
