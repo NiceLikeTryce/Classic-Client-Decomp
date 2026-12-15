@@ -476,6 +476,16 @@ extern void helper_140B23FE0(u8*, const u8*);
 extern void helper_140B927B0(u8*, const u8*);
 extern void helper_140B93910(u8*, const u8*);
 struct S_6820 { u64 pad[2]; u64 f10; };
+struct Inner_1DC { u8 pad[0x1dc]; u32 f1dc; };
+struct S_1DC { u64 pad; Inner_1DC* p; };
+struct Inner_34 { u8 pad[0x34]; u32 f34; };
+struct S_34 { Inner_34* p; };
+struct Inner_14 { u8 pad[0x14]; u32 f14; };
+struct S_14 { u64 pad[2]; Inner_14* p; };
+struct S_E7B8 { u8 pad[0xe7b8]; u8 f; };
+struct Inner_58 { u8 pad[0x58]; u32 f58; };
+struct S_5FDF { u8 pad[0x5c]; u32 f5c; };
+extern u32 g_val_14142FDF0;
 
 struct S_C5E0 {
     u8 pad0[0x168];
@@ -1154,6 +1164,35 @@ bool sub_140B93910(S_3FE0* dst, const S_3FE0* src) {
 
 bool sub_140BB6820(const S_6820* s) {
     return static_cast<u8>(s->f10 >> 0x3a) == 3;
+}
+
+u32 sub_14124A2E0(const S_1DC* s) {
+    return s->p->f1dc >> 31;
+}
+
+bool sub_14124A940(const S_1DC* s) {
+    return (s->p->f1dc & 0xc0000) == 0xc0000;
+}
+
+bool sub_141257260(const S_34* s) {
+    return !((s->p->f34 >> 7) & 1);
+}
+
+bool sub_1412A5AA0(const S_14* s) {
+    return (s->p->f14 >> 1) & 1;
+}
+
+u32 sub_1412FA580(const S_E7B8* s) {
+    return (s->f >> 6) & 1;
+}
+
+u32 sub_141421920(const char* p) {
+    return ((*reinterpret_cast<Inner_58* const*>(p - 8))->f58 >> 0x14) & 1;
+}
+
+bool sub_14142FDF0(const S_5FDF* s) {
+    g_val_14142FDF0 = s->f5c;
+    return true;
 }
 
 } // namespace wow
