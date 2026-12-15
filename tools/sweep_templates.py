@@ -687,6 +687,12 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_126_HT:
                 d, c = gen_126_ht(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 190:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_190_HTC:
+                d, c = gen_190_htc(row["name"])
+                cands.append((row, b, d, c))
         if sz == 125:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -696,6 +702,9 @@ def main() -> int:
                 cands.append((row, b, d, c))
             elif n_ins == SIG_125_STAT:
                 d, c = gen_125_stat(row["name"])
+                cands.append((row, b, d, c))
+            elif n_ins == SIG_125_SDD:
+                d, c = gen_125_sdd(row["name"])
                 cands.append((row, b, d, c))
         if sz == 98:
             b = match_mod.read_rva(pe, rva, sz)
@@ -972,6 +981,8 @@ def main() -> int:
         "struct LogMsg { u8 p[0x40]; LogMsg(u32 l, const char* f, u32 ln); ~LogMsg(); void* stream(const char* m); };\n"
         "struct LogFin { void operator=(void* p); };\n"
         "struct Vec109 { u8* data; u64 count; std::int64_t cap; };\n"
+        "struct S125b { void* vtbl; u8 p[0x10]; u32 f18; u32 pad; void* f20; };\n"
+        "struct HT190 { u64 cap; N173** buckets; u64 count; };\n"
         "static __forceinline void reg140_helper(u8* tbl, u64* raw, u64 id, u64(*fn)(u8*, u64*, u64*)) { fn(tbl, raw, &id); }\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
@@ -1009,7 +1020,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_38.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_39.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1020,7 +1031,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_38.cpp"
+            row["unit"] = "src/game/sweep_templates_39.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1029,7 +1040,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_38.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_39.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -1708,6 +1719,62 @@ def gen_109_vec_dtor(name: str, stride: str) -> tuple[str, str]:
         f"void {name}(Vec109* v) {{ u8* p = v->data; u8* end = p + v->count * {stride}; "
         f"for (; p != end; p += {stride}) {{ fed_{name}(p); }} "
         f"if (v->cap >= 0) {{ ffv_{name}(v->data, &gt_{name}, -6, 0); v->data = nullptr; }} }}"
+    )
+    return d, c
+
+
+SIG_125_SDD = [
+    "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20", "lea rax, [rip]",
+    "mov edi, edx", "mov qword ptr [rcx], rax", "mov rbx, rcx", "mov ecx, dword ptr [rcx + 0x18]",
+    "xor edx, edx", "call T", "mov rcx, qword ptr [rbx + 0x20]", "test rcx, rcx", "je T",
+    "call T", "test rax, rax", "je T", "mov rcx, qword ptr [rbx + 0x20]", "mov dl, 1",
+    "call T", "mov rcx, qword ptr [rbx + 0x20]", "call T", "mov qword ptr [rbx + 0x20], 0",
+    "lea rax, [rip]", "mov qword ptr [rbx], rax", "test dil, 1", "je T",
+    "mov edx, 0x30", "mov rcx, rbx", "call T", "mov rax, rbx",
+    "mov rbx, qword ptr [rsp + 0x30]", "add rsp, 0x20", "pop rdi", "ret",
+]
+
+
+def gen_125_sdd(name: str) -> tuple[str, str]:
+    d = (
+        f"extern u8 gv1_{name}, gv2_{name}; extern void f1_{name}(u32, u32); "
+        f"extern u64 f2_{name}(void*); extern void f3_{name}(void*, bool); "
+        f"extern void f4_{name}(void*); extern void f5_{name}(void*, u64);"
+    )
+    c = (
+        f"void* {name}(S125b* self, u32 flags) {{ self->vtbl = &gv1_{name}; f1_{name}(self->f18, 0); "
+        f"if (self->f20) {{ if (f2_{name}(self->f20)) f3_{name}(self->f20, true); f4_{name}(self->f20); self->f20 = nullptr; }} "
+        f"self->vtbl = &gv2_{name}; if (flags & 1) f5_{name}(self, 0x30); return self; }}"
+    )
+    return d, c
+
+
+SIG_190_HTC = [
+    "mov qword ptr [rsp + 0x20], rsi", "push r14", "sub rsp, 0x20", "xor r14d, r14d",
+    "mov rsi, rcx", "cmp qword ptr [rcx + 8], r14", "je T", "mov qword ptr [rsp + 0x38], rbp",
+    "mov ebp, r14d", "cmp qword ptr [rcx], r14", "jbe T", "mov qword ptr [rsp + 0x30], rbx",
+    "mov qword ptr [rsp + 0x40], rdi", "mov rax, qword ptr [rsi + 8]",
+    "mov rbx, qword ptr [rax + rbp*8]", "test rbx, rbx", "je T", "nop",
+    "mov rdi, qword ptr [rbx]", "lea rcx, [rbx + 0x10]", "call T", "xor r9d, r9d",
+    "lea rdx, [rip]", "mov rcx, rbx", "lea r8d, [r9 - 6]", "call T",
+    "mov rbx, rdi", "test rdi, rdi", "jne T", "mov rax, qword ptr [rsi + 8]",
+    "mov qword ptr [rax + rbp*8], r14", "inc rbp", "cmp rbp, qword ptr [rsi]", "jb T",
+    "mov rdi, qword ptr [rsp + 0x40]", "mov rbx, qword ptr [rsp + 0x30]",
+    "mov rbp, qword ptr [rsp + 0x38]", "mov qword ptr [rsi + 0x10], r14",
+    "mov rsi, qword ptr [rsp + 0x48]", "add rsp, 0x20", "pop r14", "ret",
+    "mov rbp, qword ptr [rsp + 0x38]", "mov qword ptr [rcx + 0x10], r14",
+    "mov rsi, qword ptr [rsp + 0x48]", "add rsp, 0x20", "pop r14", "ret",
+    "mov rsi, qword ptr [rsp + 0x48]", "mov qword ptr [rcx + 0x10], r14",
+    "add rsp, 0x20", "pop r14", "ret",
+]
+
+
+def gen_190_htc(name: str) -> tuple[str, str]:
+    d = f"extern u8 gt190_{name}; extern void fv190_{name}(void*); extern void ff190_{name}(void*, u8*, i32, u64);"
+    c = (
+        f"void {name}(HT190* ht) {{ if (ht->buckets) {{ for (u64 i = 0; i < ht->cap; ++i) {{ "
+        f"N173* n = ht->buckets[i]; while (n) {{ N173* nx = n->next; fv190_{name}(n->val); "
+        f"ff190_{name}(n, &gt190_{name}, -6, 0); n = nx; }} ht->buckets[i] = nullptr; }} }} ht->count = 0; }}"
     )
     return d, c
 
