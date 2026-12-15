@@ -3918,4 +3918,10 @@ u8 sub_140C05190(u8* a, u8* b) {
     return *(u32*)(b + 0x1c) <= *(u32*)(b + 0x18);
 }
 
+
+u8 sub_1424CC0E0(u64, u8* b) {
+    h_24C6ED0_1(b, 0x3079);
+    return 1;
+}
+
 } // namespace wow
