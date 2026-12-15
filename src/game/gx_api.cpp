@@ -1117,6 +1117,7 @@ struct S56_138D940 { u64 a[7]; };
 extern u32 g_u141504E60;
 extern u8* g_p141EDB680;
 struct M16_528260 { u64 a, b; };
+extern u32 g_s1401E06B0_0, g_s1401E06B0_1, g_s1401E06B0_2, g_s1401E06B0_3, g_s1401E06B0_4; extern u32 g_d1401E06B0_0, g_d1401E06B0_1, g_d1401E06B0_2, g_d1401E06B0_3, g_d1401E06B0_4;
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -2923,4 +2924,6 @@ void sub_141F8E9A0(const u8* a, u64 b, const u32* c) { u8* p = *(u8* const*)(a +
 void sub_141F91C20(const u8* a) { u8* p = *(u8* const*)(a + 0x1f8); (*(void(***)(u8*))p)[0x38 / 8](p); }
 void sub_1421994E0(u8* a) { (*(void(***)(u8*))a)[0x60 / 8](a); }
 void sub_1421774C0(u64** a, u64 b, u64 c) { u64* p = a[2]; p[8] = b; p[9] = c; }
+void sub_1401E06B0() { g_d1401E06B0_0 = g_s1401E06B0_0; g_d1401E06B0_1 = g_s1401E06B0_1; g_d1401E06B0_2 = g_s1401E06B0_2; g_d1401E06B0_3 = g_s1401E06B0_3; g_d1401E06B0_4 = g_s1401E06B0_4; }
+void sub_14124D020(u8* a) { (*(void(***)(u8*))a)[0x200 / 8](a); }
 } // namespace wow
