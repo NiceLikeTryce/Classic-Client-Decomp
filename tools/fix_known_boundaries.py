@@ -115,6 +115,10 @@ def main() -> int:
         (rb"\x0f\x10\x05....\x0f\x11\x05....\xc3", 15, lambda ins: [st.norm(x) for x in ins] == st.SIG_15_V16CPY),
         (rb"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20\x48\x2b\xd1\x49\x8b\xf8\x48\xb8", 79, lambda ins: st.match_79_memmove(ins) is not None),
         (rb"\x48\x83\xec\x28\x48\x8d\x15....\x48\x8d\x0d....\xe8", 63, lambda ins: [st.norm(x) for x in ins] == st.SIG_63_ADDDESC),
+        (rb"\x48\x83\xec\x28\x48\x8d\x0d....\xe8....\x48\x8d\x0d....\x48\x83\xc4\x28\xe9", 32, lambda ins: [st.norm(x) for x in ins] == st.SIG_32),
+        (rb"\x48\x8d\x05....\xc7\x41\x18\x00\x00\x00\x00\x48\x89\x01\x48\x8b\xc1\x0f\x10\x02\x44\x88\x41\x30\x0f\x11\x41\x20\xc3", 32, lambda ins: [st.norm(x) for x in ins] == st.SIG_32_V16F),
+        (rb"\x4d\x8b\xc8\x4c\x8b\xc2\xba....\xe9", 16, lambda ins: st.match_16_ins4k(ins) is not None),
+        (rb"\x48\x83\xec\x28\xe8....\x33\xc0\x48\x83\xc4\x28\xc3", 16, lambda ins: [st.norm(x) for x in ins] == st.SIG_16_CALL0),
     ]
 
     hits: list[tuple[int, int]] = []
@@ -122,7 +126,11 @@ def main() -> int:
     for rx, sz, fn in checks:
         for mt in re.finditer(rx, raw, re.DOTALL):
             rva = va0 + mt.start()
-            if mt.start() == 0 or rva % 16 != 0 or raw[mt.start() - 1] != 0xCC or raw[mt.start() + sz] != 0xCC or (sz % 16 != 15 and raw[mt.start() + sz + 1] != 0xCC):
+            if mt.start() == 0 or rva % 16 != 0 or raw[mt.start() - 1] != 0xCC:
+                continue
+            if sz % 16 != 0 and raw[mt.start() + sz] != 0xCC:
+                continue
+            if sz % 16 not in (0, 15) and raw[mt.start() + sz + 1] != 0xCC:
                 continue
             if overlaps_matched(rva, rva + sz):
                 continue

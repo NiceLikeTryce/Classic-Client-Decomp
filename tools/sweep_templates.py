@@ -1095,6 +1095,25 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_63_ADDDESC:
                 d, c = gen_63_adddesc(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 32:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_32_V16F:
+                d, c = gen_32_v16f(row["name"])
+                cands.append((row, b, d, c))
+        if 12 <= sz <= 18:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            k16 = match_16_ins4k(ins)
+            if k16 is not None:
+                d, c = gen_16_ins4k(row["name"], k16)
+                cands.append((row, b, d, c))
+        if sz == 16:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_16_CALL0:
+                d, c = gen_16_call0(row["name"])
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1561,7 +1580,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_73.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_74.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1572,7 +1591,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_73.cpp"
+            row["unit"] = "src/game/sweep_templates_74.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1581,7 +1600,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_73.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_74.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3782,6 +3801,39 @@ def gen_63_adddesc(name: str) -> tuple[str, str]:
     d = f"extern void f63a_{name}(void*, void*); extern void f63b_{name}(); extern void f63c_{name}(void*, void*); extern u8 g63a_{name}, g63b_{name}; extern void* g63p_{name};"
     c = f"void {name}() {{ f63a_{name}(&g63a_{name}, &g63b_{name}); if (!g63p_{name}) f63b_{name}(); f63c_{name}(&g63a_{name}, g63p_{name}); }}"
     return d, c
+
+
+SIG_32_V16F = [
+    "lea rax, [rip]", "mov dword ptr [rcx + 0x18], 0", "mov qword ptr [rcx], rax", "mov rax, rcx",
+    "movups xmm0, xmmword ptr [rdx]", "mov byte ptr [rcx + 0x30], r8b", "movups xmmword ptr [rcx + 0x20], xmm0", "ret"
+]
+
+
+def gen_32_v16f(name: str) -> tuple[str, str]:
+    d = f"struct O32v_{name} {{ void* vtbl; u64 a, b; u32 len; u32 pad; V16 v; u8 flag; }}; extern void* vt32v_{name};"
+    c = f"O32v_{name}* {name}(O32v_{name}* p, const V16* v, u8 flag) {{ p->len = 0; p->vtbl = &vt32v_{name}; p->v = *v; p->flag = flag; return p; }}"
+    return d, c
+
+
+def match_16_ins4k(ins_list: list) -> str | None:
+    if len(ins_list) != 4 or ins_list[3].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:2] != ["mov r9, r8", "mov r8, rdx"]:
+        return None
+    m = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", n[2])
+    return m.group(1) if m else None
+
+
+def gen_16_ins4k(name: str, k: str) -> tuple[str, str]:
+    return f"extern void f16k_{name}(void*, u32, void*, void*);", f"void {name}(void* a, void* b, void* c) {{ f16k_{name}(a, {k}, b, c); }}"
+
+
+SIG_16_CALL0 = ["sub rsp, 0x28", "call T", "xor eax, eax", "add rsp, 0x28", "ret"]
+
+
+def gen_16_call0(name: str) -> tuple[str, str]:
+    return f"extern void f16z_{name}();", f"u32 {name}() {{ f16z_{name}(); return 0; }}"
 
 
 if __name__ == "__main__":
