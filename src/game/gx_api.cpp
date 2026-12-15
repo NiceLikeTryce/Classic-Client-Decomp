@@ -1535,6 +1535,9 @@ extern void h_24E7E90_2(u8*, u8*);
 
 extern void h_C05190(u8*, u8*);
 
+
+extern void h_A743E0_q(u8*, u64);
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -3921,6 +3924,16 @@ u8 sub_140C05190(u8* a, u8* b) {
 
 u8 sub_1424CC0E0(u64, u8* b) {
     h_24C6ED0_1(b, 0x3079);
+    return 1;
+}
+
+
+u8 sub_140A743E0(u8* a, u8* b) {
+    h_24C6ED0_1(b, 0x3679);
+    h_A743E0_q(b, (*(u64**)(a + 0x20))[0]);
+    h_A743E0_q(b, (*(u64**)(a + 0x20))[1]);
+    h_A743E0_q(b, (*(u64**)(a + 0x20))[2]);
+    h_24C6ED0_1(b, *(u32*)(*(u8**)(a + 0x20) + 0x18));
     return 1;
 }
 
