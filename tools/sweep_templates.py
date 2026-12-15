@@ -687,6 +687,30 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_126_HT:
                 d, c = gen_126_ht(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 18:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_18_DTOR:
+                d, c = gen_18_dtor(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 12:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_12_DTOR:
+                d, c = gen_12_dtor(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 29:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_29_BUF:
+                d, c = gen_29_buf(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 13:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_13_FWD:
+                d, c = gen_13_fwd(row["name"])
+                cands.append((row, b, d, c))
         if sz == 190:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -983,6 +1007,7 @@ def main() -> int:
         "struct Vec109 { u8* data; u64 count; std::int64_t cap; };\n"
         "struct S125b { void* vtbl; u8 p[0x10]; u32 f18; u32 pad; void* f20; };\n"
         "struct HT190 { u64 cap; N173** buckets; u64 count; };\n"
+        "struct Buf29 { void* vtbl; u64 f8, f10; u32 f18; u32 pad; u8* ptr; u8 data[1]; };\n"
         "static __forceinline void reg140_helper(u8* tbl, u64* raw, u64 id, u64(*fn)(u8*, u64*, u64*)) { fn(tbl, raw, &id); }\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
@@ -1020,7 +1045,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_39.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_40.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1031,7 +1056,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_39.cpp"
+            row["unit"] = "src/game/sweep_templates_40.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1040,7 +1065,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_39.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_40.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -1776,6 +1801,45 @@ def gen_190_htc(name: str) -> tuple[str, str]:
         f"N173* n = ht->buckets[i]; while (n) {{ N173* nx = n->next; fv190_{name}(n->val); "
         f"ff190_{name}(n, &gt190_{name}, -6, 0); n = nx; }} ht->buckets[i] = nullptr; }} }} ht->count = 0; }}"
     )
+    return d, c
+
+
+SIG_18_DTOR = ["mov edx, dword ptr [rip]", "lea rcx, [rip]", "jmp T"]
+
+
+def gen_18_dtor(name: str) -> tuple[str, str]:
+    d = f"extern u8 go18_{name}; extern u32 ga18_{name}; extern i32 fd18_{name}(void*, u32);"
+    c = f"i32 {name}() {{ return fd18_{name}(&go18_{name}, ga18_{name}); }}"
+    return d, c
+
+
+SIG_12_DTOR = ["lea rcx, [rip]", "jmp T"]
+
+
+def gen_12_dtor(name: str) -> tuple[str, str]:
+    d = f"extern u8 go12_{name}; extern i32 fd12_{name}(void*);"
+    c = f"i32 {name}() {{ return fd12_{name}(&go12_{name}); }}"
+    return d, c
+
+
+SIG_29_BUF = [
+    "lea rax, [rip]", "mov dword ptr [rcx + 0x18], 0", "mov qword ptr [rcx], rax",
+    "lea rax, [rcx + 0x28]", "mov qword ptr [rcx + 0x20], rax", "mov rax, rcx", "ret",
+]
+
+
+def gen_29_buf(name: str) -> tuple[str, str]:
+    d = f"extern u8 gv29_{name};"
+    c = f"Buf29* {name}(Buf29* self) {{ self->f18 = 0; self->vtbl = &gv29_{name}; self->ptr = self->data; return self; }}"
+    return d, c
+
+
+SIG_13_FWD = ["mov r8, rdx", "mov rdx, rcx", "xor ecx, ecx", "jmp T"]
+
+
+def gen_13_fwd(name: str) -> tuple[str, str]:
+    d = f"extern void ff13_{name}(void*, void*, void*);"
+    c = f"void {name}(void* a, void* b) {{ ff13_{name}(nullptr, a, b); }}"
     return d, c
 
 
