@@ -498,6 +498,11 @@ struct S_BF00 { u64 pad[3]; VDel* p; };
 extern S_BF00* g_sent_141D9BF00;
 struct S_FA80 { u8 pad[0x1f8c]; u32 f1f8c; };
 extern S_FA80* g_ptr_141FCFA80;
+struct Inner_1A70 { u8 pad[0x820]; u64 f820; };
+struct S_1A70 { u64 pad[2]; Inner_1A70* p; };
+struct S_3B10 { u64 f00, f08, f10, f18, f20, f28; };
+extern void helper_1423362C0(void*, void*, u32, void*, void*);
+extern void helper_1423362E0(void*, void*, u32, void*, void*);
 
 struct S_C5E0 {
     u8 pad0[0x168];
@@ -1252,6 +1257,32 @@ void sub_141D9BF00(S_BF00* s) {
 
 void sub_141FCFA80(u32 v) {
     g_ptr_141FCFA80->f1f8c = v;
+}
+
+void sub_142171A70(const S_1A70* s, u64 v) {
+    s->p->f820 = v;
+}
+
+void sub_142313B10(S_3B10* s) {
+    s->f00 = 0;
+    s->f08 = 0;
+    s->f10 = 0;
+    s->f18 = 0;
+    s->f20 = 0;
+    s->f28 = 0;
+    *reinterpret_cast<volatile u32*>(&s->f08) = 0;
+}
+
+void sub_1423362C0(void* a, void* b, void* c, void* d) {
+    helper_1423362C0(a, b, 8, c, d);
+}
+
+void sub_1423362E0(void* a, void* b, void* c, void* d) {
+    helper_1423362E0(a, b, 0x10, c, d);
+}
+
+u32 sub_1425268B0(u32 x, const u32* p) {
+    return (*p << 0x18) | (x & 0xffffffu);
 }
 
 } // namespace wow
