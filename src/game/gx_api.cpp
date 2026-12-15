@@ -663,6 +663,9 @@ extern u32 g_flags_140507D84;
 struct S_E494 { u8 pad[8]; long f08; };
 struct S_E4D4 { u8 pad[8]; signed char f08; };
 struct S_A350 { u32 f00; u8 f04; };
+struct S_34D0 { u8 pad0[0x18]; int f18; };
+struct S_34E0 { u8 pad0[0x18]; long long f18; u8 pad1[0x10]; int f30; };
+extern u32 g_val_1414A6440;
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -1812,5 +1815,9 @@ int sub_14050E4D4(const S_E4D4* s) { return s->f08; }
 S_A350* sub_1406DA350(S_A350* s) { s->f00 = 2; s->f04 = 1; return s; }
 
 bool sub_14124AF20(const S_AF10* s) { return (s->p->f30 & 0x80480000u) != 0; }
+
+long long sub_1403D34D0(const S_34D0* s) { return s->f18; }
+long long sub_1403D34E0(const S_34E0* s) { return s->f18 - s->f30; }
+u32 sub_1414A6440() { return g_val_1414A6440; }
 
 } // namespace wow
