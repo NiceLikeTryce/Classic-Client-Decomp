@@ -904,6 +904,13 @@ def main() -> int:
             if p140 is not None:
                 d, c = gen_140_pb_rep1dtor(row["name"], *p140)
                 cands.append((row, b, d, c))
+        if 115 <= sz <= 132:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            p123 = match_123_pb_repdtor(ins)
+            if p123 is not None:
+                d, c = gen_123_pb_repdtor(row["name"], *p123)
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1366,7 +1373,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_58.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_59.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1377,7 +1384,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_58.cpp"
+            row["unit"] = "src/game/sweep_templates_59.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1386,7 +1393,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_58.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_59.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -2919,6 +2926,59 @@ def gen_140_pb_rep1dtor(name: str, o_sub: str, o_el: str, o_sz: str) -> tuple[st
         f"if (p != g140_{name} && p->sub) p->sub->dtor(1); "
         f"for (i32 i = 0; i < p->size; ++i) {{ if (p->elems[i]) p->elems[i]->dtor(1); }} "
         f"f140f_{name}(p->elems); f140m_{name}(p->meta); f140b_{name}(p); }}"
+    )
+    return d, c
+
+
+def match_123_pb_repdtor(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 33 or ins_list[32].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:7] != [
+        "mov qword ptr [rsp + 0x10], rbx", "push rdi", "sub rsp, 0x20", "lea rax, [rip]",
+        "xor ebx, ebx", "mov qword ptr [rcx], rax", "mov rdi, rcx"
+    ]:
+        return None
+    m1 = re.fullmatch(r"cmp dword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\], ebx", n[7])
+    m2 = re.fullmatch(r"mov rax, qword ptr \[rdi \+ (0x[0-9a-f]+|\d+)\]", n[11])
+    if not (m1 and m2):
+        return None
+    if n[8:11] != ["jle T", "mov qword ptr [rsp + 0x30], rsi", "mov esi, ebx"] or n[12:] != [
+        "mov rcx, qword ptr [rsi + rax]", "test rcx, rcx", "je T", "mov rax, qword ptr [rcx]",
+        "mov edx, 1", "call qword ptr [rax]", "inc ebx", "add rsi, 8",
+        f"cmp ebx, dword ptr [rdi + {m1.group(1)}]", "jl T",
+        "mov rsi, qword ptr [rsp + 0x30]", f"mov rcx, qword ptr [rdi + {m2.group(1)}]",
+        "call T", "lea rcx, [rdi + 8]", "call T", "mov rcx, rdi",
+        "mov rbx, qword ptr [rsp + 0x38]", "add rsp, 0x20", "pop rdi", "jmp T"
+    ]:
+        return None
+    return m2.group(1), m1.group(1)
+
+
+def gen_123_pb_repdtor(name: str, o_el: str, o_sz: str) -> tuple[str, str]:
+    el_off = int(o_el, 16) if o_el.startswith("0x") else int(o_el)
+    sz_off = int(o_sz, 16) if o_sz.startswith("0x") else int(o_sz)
+    p1 = el_off - 0x18
+    p2 = sz_off - el_off - 8 - 4
+    d = (
+        f"struct Elem123_{name} {{ virtual void dtor(u32) = 0; }};\n"
+        f"extern void f123f_{name}(void*);\n"
+        f"struct Rep123_{name} {{ Elem123_{name}** elems; u32 alloc; "
+        + (f"u8 p2[{p2}]; " if p2 > 0 else "")
+        + f"i32 size; "
+        f"static __forceinline void destroy(Rep123_{name}* r) {{ " if False else f"__forceinline void destroy() {{ "
+        f"for (i32 i = 0; i < size; ++i) {{ if (elems[i]) elems[i]->dtor(1); }} "
+        f"f123f_{name}(elems); }} }};\n"
+        f"struct Obj123_{name} {{ void* vtbl; u8 meta[0x10]; "
+        + (f"u8 p1[{p1}]; " if p1 > 0 else "")
+        + f"Rep123_{name} rep; }};\n"
+        f"extern void* vt123_{name}; extern void f123m_{name}(u8*); extern void f123b_{name}(Obj123_{name}*);"
+    )
+    c = (
+        f"void {name}(Obj123_{name}* p) {{ "
+        f"p->vtbl = &vt123_{name}; "
+        f"p->rep.destroy(); "
+        f"f123m_{name}(p->meta); f123b_{name}(p); }}"
     )
     return d, c
 
