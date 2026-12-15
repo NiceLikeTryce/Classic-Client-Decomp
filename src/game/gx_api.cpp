@@ -1033,6 +1033,8 @@ extern const u8* g_p14032B440;
 extern u8 g_b140401230;
 struct S13_824680 { u32 a, b, c; u16 d, e; u8 f, g, h; };
 struct S24_1288ED0 { u32 f0, f4, f8, fc, f10, f14; };
+extern u8* g_p14171E170_a; extern u8* g_p14171E170_b; extern u8* g_p14171E170_c; extern u64 g_q14171E170_a; extern u64 g_q14171E170_b; extern u64 g_q14171E170_c; extern u64 g_q14171E170_d;
+extern u32 g_seq14151A990;
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -2695,4 +2697,6 @@ void sub_140401230(const u8* a, const u8* b) { if (g_b140401230) { u8* o = *(u8*
 S13_824680* sub_140824680(S13_824680* dst, const S13_824680* src) { dst->a = src->a; dst->b = src->b; dst->c = src->c; dst->d = src->d; dst->e = src->e; dst->f = src->f; dst->g = src->g; dst->h = src->h; return dst; }
 const S24_1288ED0* sub_141288ED0(const S24_1288ED0* cur, const S24_1288ED0* end, const S24_1288ED0* key) { for (; cur != end; ++cur) { if (cur->f8 == key->f8 && cur->fc == key->fc && cur->f10 == key->f10) break; } return cur; }
 u64* sub_1406DA440(const u64* a, const u64* b, u64* c) { for (; a != b; ++a, ++c) { if (c) *c = *a; } return c; }
+void sub_14171E170() { *g_p14171E170_a = 0; g_q14171E170_a = 0; *g_p14171E170_b = 0; g_q14171E170_b = 0; *g_p14171E170_c = 0; g_q14171E170_c = 0; g_q14171E170_d = 0; }
+u8* sub_14151A990(u8* a) { *(u64*)a = 0; *(u64*)(a + 8) = 0; *(u64*)(a + 0x10) = 0; *(u64*)(a + 0x18) = 0; *(u64*)(a + 0x20) = 0; *(u32*)(a + 0x28) = 0; *(u32*)(a + 0x38) = 0; *(u64*)(a + 0x40) = 0; *(u32*)(a + 0x48) = 0; *(u32*)(a + 0x50) = 0; *(u32*)(a + 0x30) = ++g_seq14151A990; return a; }
 } // namespace wow
