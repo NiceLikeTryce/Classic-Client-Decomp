@@ -1179,6 +1179,20 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_10_CB:
                 d, c = gen_10_cb(row["name"])
                 cands.append((row, b, d, c))
+        if 22 <= sz <= 30:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            r26 = match_26_reloff(ins)
+            if r26 is not None:
+                d, c = gen_26_reloff(row["name"], *r26)
+                cands.append((row, b, d, c))
+        if 40 <= sz <= 50:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            k45i = match_45_init(ins)
+            if k45i is not None:
+                d, c = gen_45_init(row["name"], k45i)
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1651,7 +1665,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_79.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_80.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1662,7 +1676,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_79.cpp"
+            row["unit"] = "src/game/sweep_templates_80.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1671,7 +1685,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_79.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_80.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -4062,6 +4076,40 @@ SIG_14_DDD = ["mov r8, qword ptr [r8]", "mov rdx, qword ptr [rdx]", "mov rcx, qw
 
 def gen_14_ddd(name: str) -> tuple[str, str]:
     return f"extern void f14ddd_{name}(void*, void*, void*);", f"void {name}(void** a, void** b, void** c) {{ f14ddd_{name}(*a, *b, *c); }}"
+
+
+def match_26_reloff(ins_list: list) -> tuple[str, str, str, str] | None:
+    if len(ins_list) != 4 or ins_list[3].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    m1 = re.fullmatch(r"lea rax, \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[0])
+    m2 = re.fullmatch(r"mov dword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\], (0x[0-9a-f]+|\d+)", n[1])
+    m3 = re.fullmatch(r"mov qword ptr \[rdx \+ (0x[0-9a-f]+|\d+)\], rax", n[2])
+    if not (m1 and m2 and m3):
+        return None
+    return m1.group(1), m2.group(1), m2.group(2), m3.group(1)
+
+
+def gen_26_reloff(name: str, o_buf: str, o_k: str, k: str, o_ptr: str) -> tuple[str, str]:
+    d = f"extern void f26r_{name}(u8*, u8*);"
+    c = f"void {name}(u8* o, u8* d) {{ *(u32*)(o + {o_k}) = {k}; *(u8**)(d + {o_ptr}) = o + {o_buf}; f26r_{name}(o, d); }}"
+    return d, c
+
+
+def match_45_init(ins_list: list) -> str | None:
+    if len(ins_list) != 8 or ins_list[7].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[0] != "sub rsp, 0x28" or n[2:] != ["lea rdx, [rip]", "lea rcx, [rip]", "call T", "lea rcx, [rip]", "add rsp, 0x28", "jmp T"]:
+        return None
+    m = re.fullmatch(r"mov r8d, (0x[0-9a-f]+|\d+)", n[1])
+    return m.group(1) if m else None
+
+
+def gen_45_init(name: str, k: str) -> tuple[str, str]:
+    d = f"extern void f45i_{name}(void*, const void*, u32); extern int f45a_{name}(void(*)()); extern u8 g45o_{name}, g45a_{name}[]; extern void g45d_{name}();"
+    c = f"int {name}() {{ f45i_{name}(&g45o_{name}, g45a_{name}, {k}); return f45a_{name}(g45d_{name}); }}"
+    return d, c
 
 
 if __name__ == "__main__":

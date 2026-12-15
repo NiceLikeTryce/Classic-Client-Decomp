@@ -131,6 +131,9 @@ def main() -> int:
         (rb"\x44\x8b\x01\x48\x8b\x51.\xe9", 12, lambda ins: st.match_12_s32p(ins) is not None),
         (rb"\x48\x8b\xc1\x48\x8b\x0a\xff\x60\x08", 10, lambda ins: [st.norm(x) for x in ins] == st.SIG_10_CB),
         (rb"\x4d\x8b\x00\x48\x8b\x12\x48\x8b\x09\xe9", 14, lambda ins: [st.norm(x) for x in ins] == st.SIG_14_DDD),
+        (rb"\x48\x83\xec\x28\xba....\x48\x8d\x0d....\xe8", 37, lambda ins: st.match_37_init(ins) is not None),
+        (rb"\x48\x8d\x81....\xc7\x81....\x48\x89\x42", 26, lambda ins: st.match_26_reloff(ins) is not None),
+        (rb"\x48\x83\xec\x28\x41\xb8....\x48\x8d\x15....\x48\x8d\x0d....\xe8", 45, lambda ins: st.match_45_init(ins) is not None),
     ]
 
     hits: list[tuple[int, int]] = []
