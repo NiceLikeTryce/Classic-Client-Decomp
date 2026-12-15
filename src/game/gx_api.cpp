@@ -90,6 +90,7 @@ extern GxApiV* g_gxv_1403E3B60;
 extern GxApiV* g_gxv_1403E41A0;
 extern u32 g_tbl_1403E41C0[];
 extern u8 g_flag_1403E4100;
+extern u32 g_val_1403E4110;
 
 u32 sub_1403E2B50(const S_b50* s) {
     u32 v = s->f14 >> 28;
@@ -190,6 +191,10 @@ u32 sub_1403E41C0(u32 a, u32 b, u8 idx) {
 
 u8 sub_1403E4100() {
     return g_flag_1403E4100;
+}
+
+u32 sub_1403E4110() {
+    return g_val_1403E4110;
 }
 
 } // namespace wow
