@@ -576,6 +576,22 @@ struct EventTbl {
     u8 pad2[0x20]; FnEvent fnC998;
 };
 extern EventTbl* get_event_tbl_141065FF0();
+struct S_5F10 {
+    u8 pad[0x10];
+    u32 f10;
+    u8 f14;
+};
+extern void helper1_140BD5F10(void*, S_5F10*);
+extern void helper2_140BD5F10(void*, u32*);
+extern void helper3_140BD5F10(void*, u8*);
+extern u64 g_a_141566180;
+extern u64 g_b_141566180;
+extern u64 g_c_141566180;
+extern u32 g_d_141566180;
+extern u32 g_e_141566180;
+extern u32 g_f_141566180;
+extern u32 g_g_141566180;
+extern u32 g_h_141566180;
 
 struct S_C5E0 {
     u8 pad0[0x168];
@@ -1478,7 +1494,7 @@ bool sub_140C3AEA0(S_AEA0* dst, const S_AEA0* src) {
 void sub_141065FF0(const Guid16* g) {
     if (FnEvent fn = get_event_tbl_141065FF0()->fn7190) {
         alignas(16) Guid16 tmp = *g;
-        u32 out;
+        u8 out;
         fn(0x6f4da33747f03fedULL, &tmp, &out);
     }
 }
@@ -1486,7 +1502,7 @@ void sub_141065FF0(const Guid16* g) {
 void sub_141066CE0(const Guid16* g) {
     if (FnEvent fn = get_event_tbl_141065FF0()->fnC960) {
         alignas(16) Guid16 tmp = *g;
-        u32 out;
+        u8 out;
         fn(0x3c24b6372f3d42afULL, &tmp, &out);
     }
 }
@@ -1494,7 +1510,7 @@ void sub_141066CE0(const Guid16* g) {
 void sub_141066D20(const Guid16* g) {
     if (FnEvent fn = get_event_tbl_141065FF0()->fnC968) {
         alignas(16) Guid16 tmp = *g;
-        u32 out;
+        u8 out;
         fn(0x67d2c32a512417c4ULL, &tmp, &out);
     }
 }
@@ -1502,7 +1518,7 @@ void sub_141066D20(const Guid16* g) {
 void sub_141066D60(const Guid16* g) {
     if (FnEvent fn = get_event_tbl_141065FF0()->fnC970) {
         alignas(16) Guid16 tmp = *g;
-        u32 out;
+        u8 out;
         fn(0x5986ae57e1028d1cULL, &tmp, &out);
     }
 }
@@ -1510,9 +1526,30 @@ void sub_141066D60(const Guid16* g) {
 void sub_141066DA0(const Guid16* g) {
     if (FnEvent fn = get_event_tbl_141065FF0()->fnC998) {
         alignas(16) Guid16 tmp = *g;
-        u32 out;
+        u8 out;
         fn(0xa8cc2470ed2180f0ULL, &tmp, &out);
     }
+}
+
+void sub_140BD5F10(S_5F10* s, void* ds) {
+    helper1_140BD5F10(ds, s);
+    u32 a = 0;
+    helper2_140BD5F10(ds, &a);
+    s->f10 = a;
+    u8 b = 0;
+    helper3_140BD5F10(ds, &b);
+    s->f14 = b;
+}
+
+void sub_141566180(u32 v) {
+    g_a_141566180 = ~0ULL;
+    g_b_141566180 = 0;
+    g_c_141566180 = 0;
+    g_d_141566180 = 0;
+    g_e_141566180 = 0;
+    g_f_141566180 = ~0U;
+    g_g_141566180 = v;
+    g_h_141566180 = v;
 }
 
 } // namespace wow
