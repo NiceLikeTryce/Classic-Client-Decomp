@@ -1522,6 +1522,16 @@ inline void fnv_reg_custom(u64 idx) {
     reg_141088070(idx * Scale, Arg2, Str, h, Arg5, 0);
 }
 
+
+static const char g_str_140A1B580[] = "D6";
+extern void reg_14020BF10(u64, long long, u32, const char*, u32, u32, u32);
+extern void h_24C6ED0_1(u8*, u32);
+extern u8 h_24C6ED0_2(u8*, u8*);
+extern u8 h_24CFCA0_2(u8*, u8*);
+extern void h_24DC620_2(u8*, u64, u32);
+extern void h_24E7E90_1(u8*, u8*);
+extern void h_24E7E90_2(u8*, u8*);
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -3863,5 +3873,38 @@ void sub_14086C710(u64, u64 idx) { fnv_reg_custom<g_str_14086C710, 4, 0x24, 0xfb
 void sub_14086C770(u64, u64 idx) { fnv_reg_custom<g_str_14086C770, 40, 0x24, 0xfb>(idx); }
 void sub_14086C7D0(u64, u64 idx) { fnv_reg_custom<g_str_14086C7D0, 24, 0x24, 0xfb>(idx); }
 void sub_140A1B500(u64, i32 idx) { fnv_reg_custom<g_str_140A1B500, 1, 0x1b, 0x270>((u64)(long long)idx); }
+
+
+void sub_140A1B580(u64, u64, i32 a3, u64 a4) {
+    u32 h = 0x811c9dc5u;
+    const char* p = g_str_140A1B580;
+    while (u32 c = static_cast<u8>(*p++)) {
+        h = (c ^ h) * 0x1000193u;
+    }
+    reg_14020BF10(a4, (long long)a3, 0x1b, g_str_140A1B580, h, 0x286, 0);
+}
+
+u8 sub_1424C6ED0(u8* a, u8* b) {
+    h_24C6ED0_1(b, 0x3a36);
+    return h_24C6ED0_2(a + 0x20, b) != 0;
+}
+
+u8 sub_1424CFCA0(u8* a, u8* b) {
+    h_24C6ED0_1(b, 0x37ee);
+    return h_24CFCA0_2(a + 0x20, b) != 0;
+}
+
+u8 sub_1424DC620(u8* a, u8* b) {
+    h_24C6ED0_1(b, 0x3126);
+    h_24C6ED0_1(b, *(u32*)(a + 0x38));
+    h_24DC620_2(b, *(u64*)(a + 0x28), *(u32*)(a + 0x38));
+    return 1;
+}
+
+u8 sub_1424E7E90(u8* a, u8* b) {
+    h_24E7E90_1(a + 0x20, b + 0x20);
+    h_24E7E90_2(a + 0x60, b + 0x60);
+    return 1;
+}
 
 } // namespace wow
