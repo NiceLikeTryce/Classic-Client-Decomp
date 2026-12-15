@@ -1,4 +1,5 @@
 #include "wow/types.h"
+#include <xmmintrin.h>
 
 namespace wow {
 
@@ -43,6 +44,10 @@ struct GxAdapter {
     GpuInfo* volatile info;
 };
 
+struct Rect16 {
+    f32 v[4];
+};
+
 struct GxApiV {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
@@ -62,7 +67,7 @@ struct GxApiV {
     virtual void f49(void**);
     virtual void f50(); virtual void f51(); virtual void f52(); virtual void f53();
     virtual void f54(); virtual void f55(); virtual void f56(); virtual void f57();
-    virtual void f58(); virtual void f59(); virtual void f60(); virtual void f61();
+    virtual void f58(); virtual Rect16 f59(void*); virtual void f60(); virtual void f61();
     virtual void f62(); virtual void f63(); virtual void f64(); virtual void f65();
     virtual void f66(); virtual void f67(); virtual void f68(); virtual void f69();
     virtual void f70(); virtual void f71(); virtual void f72(); virtual void f73();
@@ -91,6 +96,10 @@ extern GxApiV* g_gxv_1403E41A0;
 extern u32 g_tbl_1403E41C0[];
 extern u8 g_flag_1403E4100;
 extern u32 g_val_1403E4110;
+extern u8 g_ptr_1403E4120[];
+extern u8 g_ptr_1403E4130[];
+extern Gx152* g_gx152_1403E4140;
+extern GxApiV* g_gxv_1403E3960;
 
 u32 sub_1403E2B50(const S_b50* s) {
     u32 v = s->f14 >> 28;
@@ -195,6 +204,27 @@ u8 sub_1403E4100() {
 
 u32 sub_1403E4110() {
     return g_val_1403E4110;
+}
+
+void* sub_1403E4120() {
+    return g_ptr_1403E4120;
+}
+
+void* sub_1403E4130() {
+    return g_ptr_1403E4130;
+}
+
+u8 sub_1403E4140() {
+    return g_gx152_1403E4140 ? g_gx152_1403E4140->f152 : 0;
+}
+
+Rect16 sub_1403E3960(void* arg) {
+    if (g_gxv_1403E3960) {
+        return g_gxv_1403E3960->f59(arg);
+    }
+    Rect16 r;
+    _mm_storeu_ps(r.v, _mm_setzero_ps());
+    return r;
 }
 
 } // namespace wow

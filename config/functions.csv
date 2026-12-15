@@ -24072,8 +24072,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001403E3880,0x003E3880,17,sub_1403E3880,matched,src/game/block_015.cpp,0x0298FA24
 0x00000001403E38A0,0x003E38A0,17,sub_1403E38A0,wip,src/game/block_015.cpp,0x0298FA24
 0x00000001403E38B1,0x003E38B1,123,sub_1403E38B1,wip,src/game/block_015.cpp,0x029AB508
-0x00000001403E3930,0x003E3930,71,sub_1403E3930,wip,src/game/block_015.cpp,0x029AB508
-0x00000001403E3977,0x003E3977,59,sub_1403E3977,todo,src/game/block_015.cpp,0x029AB520
+0x00000001403E3930,0x003E3930,48,sub_1403E3930,wip,src/game/block_015.cpp,0x029AB508
+0x00000001403E3960,0x003E3960,68,sub_1403E3960,matched,src/game/gx_api.cpp,
 0x00000001403E39C0,0x003E39C0,14,sub_1403E39C0,matched,src/game/block_015.cpp,0x029AB520
 0x00000001403E39D0,0x003E39D0,308,sub_1403E39D0,wip,src/game/block_015.cpp,
 0x00000001403E3B10,0x003E3B10,30,sub_1403E3B10,matched,src/game/block_015.cpp,0x029AB520
@@ -24090,6 +24090,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001403E40F0,0x003E40F0,14,sub_1403E40F0,matched,src/game/sweep_matched_01.cpp,
 0x00000001403E4100,0x003E4100,8,sub_1403E4100,matched,src/game/gx_api.cpp,
 0x00000001403E4110,0x003E4110,7,sub_1403E4110,matched,src/game/gx_api.cpp,
+0x00000001403E4120,0x003E4120,8,sub_1403E4120,matched,src/game/gx_api.cpp,
+0x00000001403E4130,0x003E4130,8,sub_1403E4130,matched,src/game/gx_api.cpp,
+0x00000001403E4140,0x003E4140,21,sub_1403E4140,matched,src/game/gx_api.cpp,
 0x00000001403E4190,0x003E4190,12,sub_1403E4190,matched,src/game/sweep_matched_01.cpp,
 0x00000001403E41A0,0x003E41A0,20,sub_1403E41A0,matched,src/game/gx_api.cpp,
 0x00000001403E41C0,0x003E41C0,28,sub_1403E41C0,matched,src/game/gx_api.cpp,
