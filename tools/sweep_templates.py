@@ -1001,6 +1001,20 @@ def main() -> int:
             if p68 is not None:
                 d, c = gen_68_p2(row["name"], *p68)
                 cands.append((row, b, d, c))
+        if 10 <= sz <= 18:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            o14 = match_14_pif(ins)
+            if o14 is not None:
+                d, c = gen_14_pif(row["name"], o14)
+                cands.append((row, b, d, c))
+        if 25 <= sz <= 34:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            p29 = match_29_pfree(ins)
+            if p29 is not None:
+                d, c = gen_29_pfree(row["name"], *p29)
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1467,7 +1481,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_66.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_67.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1478,7 +1492,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_66.cpp"
+            row["unit"] = "src/game/sweep_templates_67.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1487,7 +1501,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_66.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_67.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3364,6 +3378,39 @@ def match_68_p2(ins_list: list) -> tuple[str, str] | None:
 def gen_68_p2(name: str, o1: str, o2: str) -> tuple[str, str]:
     d = f"extern void f68a_{name}(void*, u8*, u8); extern void f68b_{name}(u8*, void*, u8);"
     c = f"void {name}(u8* a, void* b, u8 c) {{ f68a_{name}(b, a + {o1}, c); f68b_{name}(a + {o2}, b, c); }}"
+    return d, c
+
+
+def match_14_pif(ins_list: list) -> str | None:
+    if len(ins_list) != 4 or ins_list[2].mnemonic != "jne" or ins_list[3].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[1] != "test rcx, rcx":
+        return None
+    m = re.fullmatch(r"mov rcx, qword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[0])
+    return m.group(1) if m else None
+
+
+def gen_14_pif(name: str, off: str) -> tuple[str, str]:
+    return f"extern void f14p_{name}(void*);", f"void {name}(const u8* p) {{ if (void* q = *(void* const*)(p + {off})) f14p_{name}(q); }}"
+
+
+def match_29_pfree(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 8 or ins_list[2].mnemonic != "je" or ins_list[6].mnemonic != "jmp" or ins_list[7].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[1] != "test rcx, rcx" or n[3:5] != ["xor r9d, r9d", "lea rdx, [rip]"]:
+        return None
+    m1 = re.fullmatch(r"mov rcx, qword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[0])
+    m2 = re.fullmatch(r"lea r8d, \[r9 (- \d+)\]", n[5])
+    if not (m1 and m2):
+        return None
+    return m1.group(1), m2.group(1).replace(" ", "")
+
+
+def gen_29_pfree(name: str, off: str, k: str) -> tuple[str, str]:
+    d = f"extern void f29f_{name}(void*, const char*, i32, i32); extern const char g29f_{name}[];"
+    c = f"void {name}(const u8* p) {{ if (void* q = *(void* const*)(p + {off})) f29f_{name}(q, g29f_{name}, {k}, 0); }}"
     return d, c
 
 
