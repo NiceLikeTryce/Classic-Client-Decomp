@@ -2914,4 +2914,13 @@ u32 sub_14208D490(const u8* a, u32* b) { const u8* p = *(const u8* const*)(a + 0
 void sub_1420B50F0(const u32* a) { u32* d = *(u32* const*)(a + 0x240 / 4); d[0xb8 / 4] = a[0x17c / 4]; d[0xbc / 4] = a[0x78 / 4]; }
 u8* sub_140AED580(u8* a, u64, u32 c, u32 d, u32 e, u64 f, u32 g) { *(u32*)(a + 0x5c) = e; *(u64*)(a + 0x60) = f; *(u32*)(a + 0x68) = g; *(u32*)(a + 0x54) = c; *(u32*)(a + 0x58) = d; return a; }
 void sub_142528260(u8* a, const u8* b) { *(M16_528260*)a = *(const M16_528260*)b; *(u32*)(a + 0x10) = *(const u32*)(b + 0x10); *(u32*)(a + 0x14) = *(const u32*)(b + 0x14); *(u32*)(a + 0x18) = *(const u32*)(b + 0x18); *(u32*)(a + 0x1c) = *(const u32*)(b + 0x1c); }
+void sub_1411C0F70(u8* a) { (*(void(***)(u8*))a)[0x18 / 8](a); }
+void sub_141C38960(u8* a) { (*(void(***)(u8*))a)[0xe0 / 8](a); }
+void sub_141F2FDC0(const u8* a) { u8* p = *(u8* const*)(a + 0x10); (*(void(***)(u8*))p)[0x30 / 8](p); }
+void sub_141F8B260(const u8* a) { u8* p = *(u8* const*)(a + 0x48); (*(void(***)(u8*))p)[0x80 / 8](p); }
+void sub_141F8B2F0(const u8* a) { u8* p = *(u8* const*)(a + 0x48); (*(void(***)(u8*))p)[0x20 / 8](p); }
+void sub_141F8E9A0(const u8* a, u64 b, const u32* c) { u8* p = *(u8* const*)(a + 8); (*(void(***)(u8*, u64, u32))p)[0x20 / 8](p, b, *c); }
+void sub_141F91C20(const u8* a) { u8* p = *(u8* const*)(a + 0x1f8); (*(void(***)(u8*))p)[0x38 / 8](p); }
+void sub_1421994E0(u8* a) { (*(void(***)(u8*))a)[0x60 / 8](a); }
+void sub_1421774C0(u64** a, u64 b, u64 c) { u64* p = a[2]; p[8] = b; p[9] = c; }
 } // namespace wow
