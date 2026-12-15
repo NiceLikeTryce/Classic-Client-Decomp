@@ -113,6 +113,8 @@ def main() -> int:
         (rb"\x48\x8d\x05....\x48\x89\x01\xe9", 15, lambda ins: [st.norm(x) for x in ins] == st.SIG_15_VTJMP),
         (rb"\x48\x89\x0d....\x48\x89\x15....\xc3", 15, lambda ins: [st.norm(x) for x in ins] == st.SIG_15_GSET2),
         (rb"\x0f\x10\x05....\x0f\x11\x05....\xc3", 15, lambda ins: [st.norm(x) for x in ins] == st.SIG_15_V16CPY),
+        (rb"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20\x48\x2b\xd1\x49\x8b\xf8\x48\xb8", 79, lambda ins: st.match_79_memmove(ins) is not None),
+        (rb"\x48\x83\xec\x28\x48\x8d\x15....\x48\x8d\x0d....\xe8", 63, lambda ins: [st.norm(x) for x in ins] == st.SIG_63_ADDDESC),
     ]
 
     hits: list[tuple[int, int]] = []

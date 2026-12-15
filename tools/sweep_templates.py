@@ -1082,6 +1082,19 @@ def main() -> int:
             elif n_ins == SIG_15_V16CPY:
                 d, c = gen_15_v16cpy(row["name"])
                 cands.append((row, b, d, c))
+        if 70 <= sz <= 88:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            m79 = match_79_memmove(ins)
+            if m79 is not None:
+                d, c = gen_79_memmove(row["name"], m79)
+                cands.append((row, b, d, c))
+        if sz == 63:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_63_ADDDESC:
+                d, c = gen_63_adddesc(row["name"])
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1548,7 +1561,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_72.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_73.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1559,7 +1572,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_72.cpp"
+            row["unit"] = "src/game/sweep_templates_73.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1568,7 +1581,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_72.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_73.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3727,6 +3740,48 @@ SIG_15_V16CPY = ["movups xmm0, xmmword ptr [rip]", "movups xmmword ptr [rip], xm
 
 def gen_15_v16cpy(name: str) -> tuple[str, str]:
     return f"extern V16 g15s_{name}, g15d_{name};", f"void {name}() {{ g15d_{name} = g15s_{name}; }}"
+
+
+def match_79_memmove(ins_list: list) -> int | None:
+    if len(ins_list) != 21 or ins_list[20].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:5] != ["mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20", "sub rdx, rcx", "mov rdi, r8"] or n[6] != "imul rdx" or n[8:11] != [
+        "mov rax, rdx", "shr rax, 0x3f", "add rdx, rax"
+    ] or n[12:] != [
+        "mov rdx, rcx", "mov rcx, rdi", "mov r8, rbx", "call T",
+        "lea rax, [rbx + rdi]", "mov rbx, qword ptr [rsp + 0x30]", "add rsp, 0x20", "pop rdi", "ret"
+    ]:
+        return None
+    m1 = re.fullmatch(r"movabs rax, (0x[0-9a-f]+)", n[5])
+    m2 = re.fullmatch(r"sar rdx, (0x[0-9a-f]+|\d+)", n[7])
+    m3 = re.fullmatch(r"imul rbx, rdx, (0x[0-9a-f]+|\d+)", n[11])
+    if not (m1 and m2 and m3):
+        return None
+    return int(m3.group(1), 16) if m3.group(1).startswith("0x") else int(m3.group(1))
+
+
+def gen_79_memmove(name: str, sz: int) -> tuple[str, str]:
+    d = f"struct E79_{name} {{ u8 d[{sz}]; }}; extern void f79m_{name}(void*, const void*, u64);"
+    c = (
+        f"E79_{name}* {name}(const E79_{name}* first, const E79_{name}* last, E79_{name}* dst) {{ "
+        f"u64 bytes = (u64)(last - first) * sizeof(E79_{name}); "
+        f"f79m_{name}(dst, first, bytes); return (E79_{name}*)((u8*)dst + bytes); }}"
+    )
+    return d, c
+
+
+SIG_63_ADDDESC = [
+    "sub rsp, 0x28", "lea rdx, [rip]", "lea rcx, [rip]", "call T",
+    "mov rdx, qword ptr [rip]", "test rdx, rdx", "jne T", "call T",
+    "mov rdx, qword ptr [rip]", "mov rcx, qword ptr [rip]", "add rsp, 0x28", "jmp T"
+]
+
+
+def gen_63_adddesc(name: str) -> tuple[str, str]:
+    d = f"extern void f63a_{name}(void*, void*); extern void f63b_{name}(); extern void f63c_{name}(void*, void*); extern u8 g63a_{name}, g63b_{name}; extern void* g63p_{name};"
+    c = f"void {name}() {{ f63a_{name}(&g63a_{name}, &g63b_{name}); if (!g63p_{name}) f63b_{name}(); f63c_{name}(&g63a_{name}, g63p_{name}); }}"
+    return d, c
 
 
 if __name__ == "__main__":
