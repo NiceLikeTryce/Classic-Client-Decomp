@@ -1051,6 +1051,13 @@ i32 h_1402E6C30();
 extern u8 g_b1408ADF10;
 extern u64 g_a14097F180; extern u64 g_b14097F180; extern u32 g_c14097F180; extern u32 g_d14097F180;
 extern u8 g_b140A10EC0;
+extern u32 g_u1413CD1B0;
+extern u64 g_tbl1414B81A0[];
+extern u32 g_u14163CE40; void h_14163CE40(u64, double);
+extern u32 g_a141743720; extern u64 g_b141743720;
+extern u8 g_a141777E40; extern u8 g_b141777E40;
+extern u8 g_b1417F9400;
+extern u32 g_tbl1418168E0[];
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -2745,4 +2752,17 @@ u8 sub_140AA7530(u32* a) { *a = 0; return 1; }
 u8* sub_140C65170(u8* a) { *(u64*)(a + 8) = 0; *(u64*)(a + 0x10) = 0; *(u64*)(a + 0x18) = 0; *(u16*)a = 0; return a; }
 void sub_141161010(u64* a, const u8* b) { *a = *(const u64*)(b + 0x538); }
 void sub_14116FDF0(u8* a, u64 b, u32 c) { *(u32*)(a + 0x10) |= 1; *(u64*)(a + 0x138) = 0; *(u64*)(a + 0x150) = b; *(u32*)(a + 0x158) = c; }
+u8 sub_141237330(const u8* const* a) { return (*(const u32*)(*a + 0x30) >> 0x1b) & 1; }
+void sub_1413CD1B0() { g_u1413CD1B0 = 1; }
+u8 sub_1413E9500(const u8* a) { return (*(const u32*)(a + 0x1d0) >> 1) & 1; }
+u64 sub_1414B81A0(i32 a) { return g_tbl1414B81A0[a]; }
+void sub_1414E0A80(u8* a, float b) { *(float*)(a + 0x128) = b; }
+u32 sub_14163CE40(u64 a) { h_14163CE40(a, (double)g_u14163CE40); return 1; }
+u64 sub_141743720(u32* a) { *a = g_a141743720; return g_b141743720; }
+void sub_141777E40() { g_a141777E40 = 0; g_b141777E40 = 0; }
+u32 sub_1417F9400() { return g_b1417F9400; }
+void sub_1418168E0(i32 a) { g_tbl1418168E0[a] = 0; }
+void sub_1419358C0(u64* a, u64 b, u64 c, u64 d, u64 e) { a[3] = e; a[0] = b; a[1] = c; a[2] = d; }
+void sub_141AF5AB0(u32* a) { a[2] = 0; }
+u8 sub_141B31D20(const u8* a) { return (*(const u32*)(a + 8) >> 6) & 1; }
 } // namespace wow
