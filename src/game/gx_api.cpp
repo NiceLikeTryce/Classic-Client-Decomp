@@ -6376,4 +6376,15 @@ u8* sub_140AA8D90(u8* a) {
     return a;
 }
 
+
+u8* sub_1420FE4D0(u8* a) {
+    *(long long*)(a + 0x1a0) = -1;
+    return a;
+}
+
+u8* sub_14217E720(u8* a) {
+    *(u64*)(a + 0x90) = 0;
+    return a;
+}
+
 } // namespace wow
