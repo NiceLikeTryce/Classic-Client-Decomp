@@ -1015,6 +1015,11 @@ void h_142157A70(u8*);
 void h_1423DFA10(u64);
 void h_1418352E0_a(void*); void h_1418352E0_b(void*);
 void h_14183A960_a(void*); void h_14183A960_b(void*);
+extern u32 g_u1401FC2C0;
+extern u8 g_vt1403CECB0[];
+extern u64 g_p1405519D8;
+extern u64 g_tbl1408A5FD0[];
+extern u8 g_vt1409A2690[];
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -2621,4 +2626,22 @@ u8* sub_142157A70(u8* a) { h_142157A70(a); *(u64*)(a + 8) = 0; return a; }
 void sub_1423DFA10(u64* a) { h_1423DFA10(*a); a[0] = 0; a[1] = 0; a[2] = 0; a[3] = 0; }
 u32 sub_1418352E0() { u8 buf[48]; h_1418352E0_a(buf); h_1418352E0_b(buf); return 0; }
 void sub_14183A960() { u8 buf[48]; h_14183A960_a(buf); h_14183A960_b(buf); }
+void sub_1401FC2C0() { g_u1401FC2C0 = 0; }
+struct S_2144D0 { u64 a; u64 b; u8 c; }; S_2144D0* sub_1402144D0(u64, S_2144D0* b) { b->a = 0x10; b->b = 8; b->c = 1; return b; }
+u32 sub_14023B0A0(const u8* a) { return *(const u16*)(*(const u8* const*)(a + 0x10) + 0xe); }
+u32 sub_1402F8020(u8 a, u8** b) { *(*b)++ = a; return a; }
+u16 sub_14030E450(const u8* a) { return (u16)((a[0] << 8) | a[1]); }
+u64 sub_14036C7C0(const u64* const* a) { return *a[0] + (u64)a[1]; }
+u32* sub_1403AADA0(const u32* a, u32* b) { b[0] = a[2]; b[1] = 1; return b; }
+void sub_1403CECB0(void** a) { *a = g_vt1403CECB0; }
+u8* sub_140427060(u8* a) { *(u64*)a = 0; *(u64*)(a + 8) = 0; *(u64*)(a + 0x10) = 0; *(u16*)(a + 0x18) = 0; *(u32*)(a + 0x1c) = 0; return a; }
+const u8* sub_140456F00(const u8* a) { return a - 0x24d8; }
+long long sub_140462B50(const u64* a, const u64* b) { return b[1] - a[1]; }
+u64* sub_1404CD230(const u8* a, u64* b) { *b = *(const u64*)(a + 0x14); return b; }
+u64* sub_1404E41E0(u64* a, u64* b) { u64 v = *b; *b = ~0ull; *a = v; return a; }
+void sub_1405519D8(u64 a) { g_p1405519D8 = a; }
+bool sub_1408830E0(const u64* a) { return a[1] == 0; }
+u64 sub_1408A5FD0(i32 a) { return g_tbl1408A5FD0[a]; }
+u8 sub_1408EC240(u64 a, const u8* b) { return b[0x1cc] & 1; }
+void sub_1409A2690(void** a) { *a = g_vt1409A2690; }
 } // namespace wow
