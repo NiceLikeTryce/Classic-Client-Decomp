@@ -1985,6 +1985,7 @@ extern "C" void h_5B9120(void*, u32*);
 extern "C" void h_2AB370(void*, void*);
 extern u64 g_AD35C0_vt[];
 extern "C" void h_5B9080(void*, u8*);
+extern u64 g_AA8D90_vt[];
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -6363,6 +6364,15 @@ u8* sub_140AD35C0(u8* a, u64 b, u64 c, void* d, u32 e) {
     *(u8*)&e = 0;
     h_5B9080(d, (u8*)&e);
     a[0x20] = *(u8*)&e >> 7;
+    return a;
+}
+
+
+u8* sub_140AA8D90(u8* a) {
+    *(u64**)a = g_AA8D90_vt;
+    *(u64*)(a + 8) = 0;
+    *(u64*)(a + 0x10) = 0;
+    *(u64*)(a + 0x18) = 0;
     return a;
 }
 
