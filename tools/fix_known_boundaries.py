@@ -68,8 +68,13 @@ def main() -> int:
         (rb"\x48\x3b\x0d", 30, lambda ins: [st.norm(x) for x in ins] == st.SIG_30_VDTOR),
         (rb"\x48\x8d\x05....\x48\x83\xc8\x01", 30, lambda ins: [st.norm(x) for x in ins] == st.SIG_30_INIT),
         (rb"\x40\x53\x48\x83\xec\x20\x48\x8d\x05", 41, lambda ins: st.match_41_vdtor(ins) is not None),
-        (rb"\x48\x8b\x49\x08\x48\x8b\x01.\xff\x60\x08", 11, lambda ins: [st.norm(x) for x in ins] == st.SIG_11_VCALL1),
+        (rb"\x48\x8b\x49\x08\x48\x8b\x01.\xff\x60\x08", 11, lambda ins: st.match_vcall1(ins) is not None),
+        (rb"\x48\x8b\x89....\x48\x8b\x01.\xff\x60\x08", 14, lambda ins: st.match_vcall1(ins) is not None),
         (rb"\x48\x8b\x09.\xff\x25", 10, lambda ins: [st.norm(x) for x in ins] == st.SIG_10_IDEREF),
+        (rb"\x48\x89\x5c\x24\x08\x48\x89\x74\x24\x10\x57\x48\x83\xec\x20\x48\x8d\x05", 78, lambda ins: [st.norm(x) for x in ins] == st.SIG_78B),
+        (rb"\x8b\xca\xe9", 7, lambda ins: [st.norm(x) for x in ins] == st.SIG_7_EDX),
+        (rb"\x33\xc9\xe9", 7, lambda ins: [st.norm(x) for x in ins] == st.SIG_7_ECX0),
+        (rb"\x49\x83\xc0.\xe9", 9, lambda ins: st.match_9_r8add(ins) is not None),
     ]
 
     hits: list[tuple[int, int]] = []
