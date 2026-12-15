@@ -709,6 +709,31 @@ def main() -> int:
                     if oa is not None:
                         d, c = gen_rcx_add_jmp(row["name"], oa)
                         cands.append((row, b, d, c))
+        if sz == 28:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_28_F4:
+                d, c = gen_28_f4(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 44:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_44D:
+                d, c = gen_44d(row["name"])
+                cands.append((row, b, d, c))
+        if 58 <= sz <= 66:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            k62 = match_62_sdd(ins)
+            if k62 is not None:
+                d, c = gen_62_sdd(row["name"], k62)
+                cands.append((row, b, d, c))
+        if sz == 94:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_94_TREE:
+                d, c = gen_94_tree(row["name"])
+                cands.append((row, b, d, c))
         if sz == 30:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1068,6 +1093,10 @@ def main() -> int:
         "struct HT142 { u64 cap; N142** buckets; };\n"
         "struct O30 { virtual void dtor(u32) = 0; };\n"
         "struct H30 { u8 pad[0x18]; O30* c; };\n"
+        "struct S28f { void* vtbl; u64 f8, f10; u32 f18; u32 pad; u8 f20[16]; };\n"
+        "struct S44d { void* vtbl; u64 f8, f10; u32 f18; u32 pad; u8 f20[4]; u8 f24[1]; };\n"
+        "struct S62d { void* vtbl; };\n"
+        "struct Node94 { u64 pad; Node94* left; Node94* right; };\n"
         "static __forceinline void reg140_helper(u8* tbl, u64* raw, u64 id, u64(*fn)(u8*, u64*, u64*)) { fn(tbl, raw, &id); }\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
@@ -1082,7 +1111,7 @@ def main() -> int:
             chunk = cands[chunk_i : chunk_i + 300]
             cpp = tmp_p / f"tmpl_{chunk_i}.cpp"
             obj = tmp_p / f"tmpl_{chunk_i}.obj"
-            lines = ['#include "wow/types.h"', "namespace wow {", header]
+            lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "namespace wow {", header]
             for _, _, d, c in chunk:
                 lines.append(d)
                 lines.append(c)
@@ -1105,8 +1134,8 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_43.cpp"
-    lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_44.cpp"
+    lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
         lines.append(c)
@@ -1116,7 +1145,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_43.cpp"
+            row["unit"] = "src/game/sweep_templates_44.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1125,7 +1154,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_43.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_44.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -2019,6 +2048,76 @@ SIG_21_FWD = ["sub rsp, 0x28", "call T", "mov rcx, rax", "add rsp, 0x28", "jmp T
 def gen_21_fwd(name: str) -> tuple[str, str]:
     d = f"extern void* fa21_{name}(); extern void fb21_{name}(void*);"
     c = f"void {name}() {{ fb21_{name}(fa21_{name}()); }}"
+    return d, c
+
+
+SIG_28_F4 = [
+    "lea rax, [rip]", "mov dword ptr [rcx + 0x18], 0", "mov qword ptr [rcx], rax",
+    "mov rax, rcx", "movups xmm0, xmmword ptr [rdx]", "movups xmmword ptr [rcx + 0x20], xmm0", "ret",
+]
+
+
+def gen_28_f4(name: str) -> tuple[str, str]:
+    d = f"extern u8 gv28_{name};"
+    c = (
+        f"S28f* {name}(S28f* self, const f32* v) {{ self->f18 = 0; self->vtbl = &gv28_{name}; "
+        f"_mm_storeu_ps(reinterpret_cast<f32*>(&self->f20), _mm_loadu_ps(v)); return self; }}"
+    )
+    return d, c
+
+
+SIG_44D = [
+    "push rbx", "sub rsp, 0x20", "lea rax, [rip]", "mov dword ptr [rcx + 0x18], 0",
+    "mov qword ptr [rcx], rax", "mov rbx, rcx", "add rcx, 0x24", "call T",
+    "mov rax, rbx", "add rsp, 0x20", "pop rbx", "ret",
+]
+
+
+def gen_44d(name: str) -> tuple[str, str]:
+    d = f"extern u8 gv44d_{name}; extern void fi44d_{name}(void*);"
+    c = f"S44d* {name}(S44d* self) {{ self->f18 = 0; self->vtbl = &gv44d_{name}; fi44d_{name}(self->f24); return self; }}"
+    return d, c
+
+
+def match_62_sdd(ins_list: list) -> str | None:
+    if len(ins_list) != 18:
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:9] != [
+        "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20", "lea rax, [rip]",
+        "mov ebx, edx", "mov qword ptr [rcx], rax", "mov rdi, rcx", "call T", "test bl, 1",
+    ] or n[9] != "je T" or n[11:] != [
+        "mov rcx, rdi", "call T", "mov rbx, qword ptr [rsp + 0x30]",
+        "mov rax, rdi", "add rsp, 0x20", "pop rdi", "ret",
+    ]:
+        return None
+    m = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", n[10])
+    return m.group(1) if m else None
+
+
+def gen_62_sdd(name: str, sz_k: str) -> tuple[str, str]:
+    d = f"extern u8 gv62_{name}; extern void fb62_{name}(void*); extern void ff62_{name}(void*, u64);"
+    c = f"S62d* {name}(S62d* self, u32 flags) {{ self->vtbl = &gv62_{name}; fb62_{name}(self); if (flags & 1) ff62_{name}(self, {sz_k}); return self; }}"
+    return d, c
+
+
+SIG_94_TREE = [
+    "test rdx, rdx", "je T", "mov qword ptr [rsp + 0x10], rbx", "push rsi", "sub rsp, 0x20",
+    "mov rbx, rdx", "mov qword ptr [rsp + 0x30], rdi", "mov rsi, rcx", "nop word ptr [rax + rax]",
+    "mov rdx, qword ptr [rbx + 8]", "mov rcx, rsi", "call T",
+    "mov rdi, qword ptr [rbx + 0x10]", "lea rdx, [rip]", "xor r9d, r9d", "mov rcx, rbx",
+    "lea r8d, [r9 - 6]", "call T", "mov rbx, rdi", "test rdi, rdi", "jne T",
+    "mov rdi, qword ptr [rsp + 0x30]", "mov rbx, qword ptr [rsp + 0x38]",
+    "add rsp, 0x20", "pop rsi", "ret",
+]
+
+
+def gen_94_tree(name: str) -> tuple[str, str]:
+    d = f"extern u8 gt94_{name}; extern void ff94_{name}(void*, u8*, i32, u64);"
+    c = (
+        f"void {name}(void* ctx, Node94* node) {{ while (node) {{ "
+        f"{name}(ctx, node->left); Node94* r = node->right; ff94_{name}(node, &gt94_{name}, -6, 0); node = r; }} }}"
+    )
     return d, c
 
 

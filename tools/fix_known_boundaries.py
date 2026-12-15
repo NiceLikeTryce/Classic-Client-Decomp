@@ -47,10 +47,10 @@ def main() -> int:
         return False
 
     checks = [
-        (rb"\x48\x3b\x0d....\x74\x13\x48\x8b\x49\x18", 30, lambda ins: [st.norm(x) for x in ins] == st.SIG_30_VDTOR),
-        (rb"\x48\x85\xc9\x75", 14, lambda ins: st.match_14_lea(ins) is not None),
-        (rb"\x4c\x8d\x05....\x48\x8d\x15....\xe9", 19, lambda ins: [st.norm(x) for x in ins] == st.SIG_19_ARG3),
-        (rb"\x48\x83\xec\x28\xe8....\x48\x8b\xc8\x48\x83\xc4\x28\xe9", 21, lambda ins: [st.norm(x) for x in ins] == st.SIG_21_FWD),
+        (rb"\x48\x8d\x05....\xc7\x41\x18\x00\x00\x00\x00\x48\x89\x01\x48\x8b\xc1\x0f\x10\x02", 28, lambda ins: [st.norm(x) for x in ins] == st.SIG_28_F4),
+        (rb"\x40\x53\x48\x83\xec\x20\x48\x8d\x05....\xc7\x41\x18\x00\x00\x00\x00", 44, lambda ins: [st.norm(x) for x in ins] == st.SIG_44D),
+        (rb"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20\x48\x8d\x05", 62, lambda ins: st.match_62_sdd(ins) is not None),
+        (rb"\x48\x85\xd2\x74\x58\x48\x89\x5c\x24\x10\x56", 94, lambda ins: [st.norm(x) for x in ins] == st.SIG_94_TREE),
     ]
 
     hits: list[tuple[int, int]] = []
