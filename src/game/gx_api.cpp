@@ -827,6 +827,66 @@ extern u8 g_obj_140783C30[];
 extern u8 g_obj_140788800[];
 extern u8 g_obj_140789880[];
 extern u8 g_obj_14078AE30[];
+extern u8 g_obj_14078B560[];
+extern u8 g_obj_140793290[];
+extern u8 g_obj_1407939C0[];
+extern u8 g_obj_140795890[];
+extern u8 g_obj_140795FC0[];
+extern u8 g_obj_1407970C0[];
+extern u8 g_obj_140798140[];
+extern u8 g_obj_14079AE80[];
+extern u8 g_obj_14079B5B0[];
+extern u8 g_obj_14079F330[];
+extern u8 g_obj_14079FA60[];
+extern u8 g_obj_1407A0430[];
+extern u8 g_obj_1407A36A0[];
+extern u8 g_obj_1407A3DF0[];
+extern u8 g_obj_1407A4520[];
+extern u8 g_obj_1407A8B40[];
+extern u8 g_obj_1407AC680[];
+extern u8 g_obj_1407ACEE0[];
+extern u8 g_obj_1407AE190[];
+extern u8 g_obj_1407B5220[];
+extern u8 g_obj_1407B8720[];
+extern u8 g_obj_1407B8E50[];
+extern u8 g_obj_1407BC350[];
+extern u8 g_obj_1407BCA80[];
+extern u8 g_obj_1407BDB70[];
+extern u8 g_obj_1407BF6F0[];
+extern u8 g_obj_1407C91B0[];
+extern u8 g_obj_1407C98E0[];
+extern u8 g_obj_1407CA9D0[];
+extern u8 g_obj_1407CB100[];
+extern u8 g_obj_1407CEE50[];
+extern u8 g_obj_1407CF580[];
+extern u8 g_obj_1407D95F0[];
+extern u8 g_obj_1407DA620[];
+extern u8 g_obj_1407DBBB0[];
+extern u8 g_obj_1407DC2E0[];
+extern u8 g_obj_1407DE920[];
+extern u8 g_obj_1407DFA20[];
+extern u8 g_obj_1407E0150[];
+extern u8 g_obj_1407E0880[];
+extern u8 g_obj_1407E5970[];
+extern u8 g_obj_1407E6990[];
+extern u8 g_obj_1407E70C0[];
+extern u8 g_obj_1407EE420[];
+extern u8 g_obj_1407EEB70[];
+extern u8 g_obj_1407F0AD0[];
+extern u8 g_obj_1407F6270[];
+extern u8 g_obj_1407F72F0[];
+extern u8 g_obj_1407F8AA0[];
+extern u8 g_obj_1407FAFA0[];
+extern u8 g_obj_1407FB6F0[];
+extern u8 g_obj_1407FEF70[];
+extern u8 g_obj_1408008F0[];
+extern u8 g_obj_140802280[];
+extern u8 g_obj_140805B60[];
+extern u8 g_obj_1408086C0[];
+extern u8 g_obj_14080AF10[];
+extern u8 g_obj_14080B670[];
+extern u8 g_obj_14080BFC0[];
+extern u8 g_obj_14080C6F0[];
 struct S_34D0 { u8 pad0[0x18]; int f18; };
 struct S_34E0 { u8 pad0[0x18]; long long f18; u8 pad1[0x10]; int f30; };
 extern u32 g_val_1414A6440;
@@ -2218,5 +2278,65 @@ void* sub_140783C30() { return g_obj_140783C30; }
 void* sub_140788800() { return g_obj_140788800; }
 void* sub_140789880() { return g_obj_140789880; }
 void* sub_14078AE30() { return g_obj_14078AE30; }
+void* sub_14078B560() { return g_obj_14078B560; }
+void* sub_140793290() { return g_obj_140793290; }
+void* sub_1407939C0() { return g_obj_1407939C0; }
+void* sub_140795890() { return g_obj_140795890; }
+void* sub_140795FC0() { return g_obj_140795FC0; }
+void* sub_1407970C0() { return g_obj_1407970C0; }
+void* sub_140798140() { return g_obj_140798140; }
+void* sub_14079AE80() { return g_obj_14079AE80; }
+void* sub_14079B5B0() { return g_obj_14079B5B0; }
+void* sub_14079F330() { return g_obj_14079F330; }
+void* sub_14079FA60() { return g_obj_14079FA60; }
+void* sub_1407A0430() { return g_obj_1407A0430; }
+void* sub_1407A36A0() { return g_obj_1407A36A0; }
+void* sub_1407A3DF0() { return g_obj_1407A3DF0; }
+void* sub_1407A4520() { return g_obj_1407A4520; }
+void* sub_1407A8B40() { return g_obj_1407A8B40; }
+void* sub_1407AC680() { return g_obj_1407AC680; }
+void* sub_1407ACEE0() { return g_obj_1407ACEE0; }
+void* sub_1407AE190() { return g_obj_1407AE190; }
+void* sub_1407B5220() { return g_obj_1407B5220; }
+void* sub_1407B8720() { return g_obj_1407B8720; }
+void* sub_1407B8E50() { return g_obj_1407B8E50; }
+void* sub_1407BC350() { return g_obj_1407BC350; }
+void* sub_1407BCA80() { return g_obj_1407BCA80; }
+void* sub_1407BDB70() { return g_obj_1407BDB70; }
+void* sub_1407BF6F0() { return g_obj_1407BF6F0; }
+void* sub_1407C91B0() { return g_obj_1407C91B0; }
+void* sub_1407C98E0() { return g_obj_1407C98E0; }
+void* sub_1407CA9D0() { return g_obj_1407CA9D0; }
+void* sub_1407CB100() { return g_obj_1407CB100; }
+void* sub_1407CEE50() { return g_obj_1407CEE50; }
+void* sub_1407CF580() { return g_obj_1407CF580; }
+void* sub_1407D95F0() { return g_obj_1407D95F0; }
+void* sub_1407DA620() { return g_obj_1407DA620; }
+void* sub_1407DBBB0() { return g_obj_1407DBBB0; }
+void* sub_1407DC2E0() { return g_obj_1407DC2E0; }
+void* sub_1407DE920() { return g_obj_1407DE920; }
+void* sub_1407DFA20() { return g_obj_1407DFA20; }
+void* sub_1407E0150() { return g_obj_1407E0150; }
+void* sub_1407E0880() { return g_obj_1407E0880; }
+void* sub_1407E5970() { return g_obj_1407E5970; }
+void* sub_1407E6990() { return g_obj_1407E6990; }
+void* sub_1407E70C0() { return g_obj_1407E70C0; }
+void* sub_1407EE420() { return g_obj_1407EE420; }
+void* sub_1407EEB70() { return g_obj_1407EEB70; }
+void* sub_1407F0AD0() { return g_obj_1407F0AD0; }
+void* sub_1407F6270() { return g_obj_1407F6270; }
+void* sub_1407F72F0() { return g_obj_1407F72F0; }
+void* sub_1407F8AA0() { return g_obj_1407F8AA0; }
+void* sub_1407FAFA0() { return g_obj_1407FAFA0; }
+void* sub_1407FB6F0() { return g_obj_1407FB6F0; }
+void* sub_1407FEF70() { return g_obj_1407FEF70; }
+void* sub_1408008F0() { return g_obj_1408008F0; }
+void* sub_140802280() { return g_obj_140802280; }
+void* sub_140805B60() { return g_obj_140805B60; }
+void* sub_1408086C0() { return g_obj_1408086C0; }
+void* sub_14080AF10() { return g_obj_14080AF10; }
+void* sub_14080B670() { return g_obj_14080B670; }
+void* sub_14080BFC0() { return g_obj_14080BFC0; }
+void* sub_14080C6F0() { return g_obj_14080C6F0; }
 
 } // namespace wow
