@@ -970,6 +970,17 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_14_OUT16:
                 d, c = gen_14_out16(row["name"])
                 cands.append((row, b, d, c))
+            else:
+                k14 = match_14_arg5(ins)
+                if k14 is not None:
+                    d, c = gen_14_arg5(row["name"], k14)
+                    cands.append((row, b, d, c))
+        if sz == 29:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_29_CPY2:
+                d, c = gen_29_cpy2(row["name"])
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1433,7 +1444,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_62.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_63.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1444,7 +1455,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_62.cpp"
+            row["unit"] = "src/game/sweep_templates_63.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1453,7 +1464,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_62.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_63.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3216,6 +3227,29 @@ SIG_14_OUT16 = ["movups xmm0, xmmword ptr [rip]", "mov rax, rcx", "movups xmmwor
 
 def gen_14_out16(name: str) -> tuple[str, str]:
     return f"extern Out16 g14o_{name};", f"Out16* {name}(Out16* out) {{ *out = g14o_{name}; return out; }}"
+
+
+def match_14_arg5(ins_list: list) -> str | None:
+    if len(ins_list) != 4 or ins_list[3].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:2] != ["mov rax, qword ptr [rsp + 0x28]", "mov qword ptr [rcx], rax"]:
+        return None
+    m = re.fullmatch(r"mov eax, (0x[0-9a-f]+|\d+)", n[2])
+    return m.group(1) if m else None
+
+
+def gen_14_arg5(name: str, k: str) -> tuple[str, str]:
+    return "", f"u32 {name}(void** out, u64, u64, u64, void* a5) {{ *out = a5; return {k}; }}"
+
+
+SIG_29_CPY2 = ["mov rax, qword ptr [rip]", "mov qword ptr [rip], rax", "mov rax, qword ptr [rip]", "mov qword ptr [rip], rax", "ret"]
+
+
+def gen_29_cpy2(name: str) -> tuple[str, str]:
+    d = f"extern u64 g29s1_{name}, g29s2_{name}, g29d1_{name}, g29d2_{name};"
+    c = f"void {name}() {{ g29d1_{name} = g29s1_{name}; g29d2_{name} = g29s2_{name}; }}"
+    return d, c
 
 
 if __name__ == "__main__":
