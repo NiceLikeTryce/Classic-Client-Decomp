@@ -667,6 +667,13 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_173:
                 d, c = gen_173(row["name"])
                 cands.append((row, b, d, c))
+        if 118 <= sz <= 125:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            ln121 = match_121_pb_swap(ins)
+            if ln121 is not None:
+                d, c = gen_121_pb_swap(row["name"], ln121)
+                cands.append((row, b, d, c))
         if sz == 126:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -950,6 +957,8 @@ def main() -> int:
         "struct HT126 { u64 cap; u64 f8; u64 count; f32 max_load; };\n"
         "struct N173 { N173* next; u64 pad; u8 val[1]; };\n"
         "struct HT173 { u64 cap; N173** buckets; };\n"
+        "struct LogMsg { u8 p[0x40]; LogMsg(u32 l, const char* f, u32 ln); ~LogMsg(); void* stream(const char* m); };\n"
+        "struct LogFin { void operator=(void* p); };\n"
         "static __forceinline void reg140_helper(u8* tbl, u64* raw, u64 id, u64(*fn)(u8*, u64*, u64*)) { fn(tbl, raw, &id); }\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
@@ -987,7 +996,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_35.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_36.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -998,7 +1007,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_35.cpp"
+            row["unit"] = "src/game/sweep_templates_36.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1007,7 +1016,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_35.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_36.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -1585,6 +1594,36 @@ def gen_173(name: str) -> tuple[str, str]:
         f"for (u64 i = 0; i < ht->cap; ++i) {{ N173* n = ht->buckets[i]; "
         f"while (n) {{ N173* nx = n->next; fd173_{name}(n->val); ff173_{name}(n, &gt1_{name}, -6, 0); n = nx; }} }} "
         f"ff173_{name}(ht->buckets, &gt2_{name}, -6, 0); ht->buckets = nullptr; }}"
+    )
+    return d, c
+
+
+def match_121_pb_swap(ins_list: list) -> str | None:
+    if len(ins_list) != 31 or ins_list[-1].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:9] != [
+        "mov qword ptr [rsp + 0x10], rbx", "push rdi", "sub rsp, 0x60", "xor eax, eax",
+        "mov rbx, rdx", "mov dword ptr [rsp + 0x70], eax", "mov rdi, rcx",
+        "cmp rdx, rcx", "jne T",
+    ] or n[10:] != [
+        "lea r8, [rip]", "lea edx, [rax + 3]", "lea rcx, [rsp + 0x20]", "call T",
+        "lea rdx, [rip]", "mov rcx, rax", "call T", "mov rdx, rax",
+        "lea rcx, [rsp + 0x70]", "call T", "mov eax, 1", "test al, 1", "je T",
+        "lea rcx, [rsp + 0x20]", "call T", "mov rdx, rdi", "mov rcx, rbx",
+        "mov rbx, qword ptr [rsp + 0x78]", "add rsp, 0x60", "pop rdi", "jmp T",
+    ]:
+        return None
+    m = re.fullmatch(r"mov r9d, (0x[0-9a-f]+|\d+)", n[9])
+    return m.group(1) if m else None
+
+
+def gen_121_pb_swap(name: str, line: str) -> tuple[str, str]:
+    d = f"extern void sw121_{name}(void*, void*); extern const char gf121_{name}[], gm121_{name}[];"
+    c = (
+        f"void {name}(void* to, void* from) {{ "
+        f"(from != to) ? void(0) : (LogFin() = LogMsg(3, gf121_{name}, {line}).stream(gm121_{name})); "
+        f"sw121_{name}(from, to); }}"
     )
     return d, c
 
