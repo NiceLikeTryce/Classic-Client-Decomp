@@ -853,6 +853,25 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_7_IJMP:
                 d, c = gen_7_ijmp(row["name"])
                 cands.append((row, b, d, c))
+        if 38 <= sz <= 44:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            o41 = match_41_vdtor(ins)
+            if o41 is not None:
+                d, c = gen_41_vdtor(row["name"], o41)
+                cands.append((row, b, d, c))
+        if sz == 11:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_11_VCALL1:
+                d, c = gen_11_vcall1(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 10:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_10_IDEREF:
+                d, c = gen_10_ideref(row["name"])
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1275,6 +1294,8 @@ def main() -> int:
         "struct S62d { void* vtbl; };\n"
         "struct Node94 { u64 pad; Node94* left; Node94* right; };\n"
         "template<u32 Off> struct P12b { struct I { u8 p[Off]; u32 f; }* inner; };\n"
+        "struct V11c { virtual void f0(); virtual void f1(); };\n"
+        "struct O11c { u64 pad; V11c* v; };\n"
         "static __forceinline void reg140_helper(u8* tbl, u64* raw, u64 id, u64(*fn)(u8*, u64*, u64*)) { fn(tbl, raw, &id); }\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
@@ -1312,7 +1333,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_53.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_54.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1323,7 +1344,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_53.cpp"
+            row["unit"] = "src/game/sweep_templates_54.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1332,7 +1353,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_53.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_54.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -2715,6 +2736,38 @@ SIG_7_IJMP = ["jmp qword ptr [rip]"]
 
 def gen_7_ijmp(name: str) -> tuple[str, str]:
     return f"extern void (*const g7i_{name})();", f"void {name}() {{ g7i_{name}(); }}"
+
+
+def match_41_vdtor(ins_list: list) -> str | None:
+    if len(ins_list) != 11 or ins_list[10].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:5] != ["push rbx", "sub rsp, 0x20", "lea rax, [rip]", "mov rbx, rcx", "mov qword ptr [rcx], rax"] or n[6:] != [
+        "call T", "mov rcx, rbx", "add rsp, 0x20", "pop rbx", "jmp T"
+    ]:
+        return None
+    m = re.fullmatch(r"add rcx, (0x[0-9a-f]+|\d+)", n[5])
+    return m.group(1) if m else None
+
+
+def gen_41_vdtor(name: str, off: str) -> tuple[str, str]:
+    d = f"extern void* vt41_{name}; extern void f41a_{name}(u8*); extern void f41b_{name}(u8*);"
+    c = f"void {name}(u8* p) {{ *(void**)p = &vt41_{name}; f41a_{name}(p + {off}); f41b_{name}(p); }}"
+    return d, c
+
+
+SIG_11_VCALL1 = ["mov rcx, qword ptr [rcx + 8]", "mov rax, qword ptr [rcx]", "jmp qword ptr [rax + 8]"]
+
+
+def gen_11_vcall1(name: str) -> tuple[str, str]:
+    return "", f"void {name}(O11c* p) {{ p->v->f1(); }}"
+
+
+SIG_10_IDEREF = ["mov rcx, qword ptr [rcx]", "jmp qword ptr [rip]"]
+
+
+def gen_10_ideref(name: str) -> tuple[str, str]:
+    return f"extern void (*const g10i_{name})(void*);", f"void {name}(void** p) {{ g10i_{name}(*p); }}"
 
 
 if __name__ == "__main__":
