@@ -102,6 +102,15 @@ struct S87A0 {
     void (*fn)(u8);
 };
 
+struct S9FB0 {
+    u8 pad[8];
+    f32 x0, y0, x1, y1;
+};
+
+struct Vec2_9FB0 {
+    f32 w, h;
+};
+
 struct GxApiV {
     virtual void f0(); virtual void f1(); virtual void f2();
     virtual void f3(u32);
@@ -250,6 +259,7 @@ extern void unlock_1403E7500(void*);
 extern const char g_s2_1403E7520[];
 extern void* g_lock_1403E7520;
 extern void unlock_1403E7520(void*);
+extern void make_vec2_1403E9FB0(Vec2_9FB0*, const Vec2_9FB0*);
 extern GxApiV* g_gxv_1403E59F0;
 extern u8 g_flag_1403E5AB0;
 extern GxApiV* g_gxv_1403E5BA0;
@@ -648,6 +658,14 @@ void* sub_1403E83A0(S83A0* s, u32 idx, void** out) {
 
 void sub_1403E87A0(S87A0* s, const u8* p) {
     s->fn(*p);
+}
+
+Vec2_9FB0* sub_1403E9FB0(const S9FB0* s, Vec2_9FB0* out) {
+    Vec2_9FB0 sz;
+    sz.w = s->y1 - s->y0;
+    sz.h = s->x1 - s->x0;
+    make_vec2_1403E9FB0(out, &sz);
+    return out;
 }
 
 } // namespace wow
