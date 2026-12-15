@@ -146,6 +146,25 @@ struct Ver6A0 {
     u32 c;
 };
 
+struct S910 {
+    u8 pad[0x14];
+    u32 flags;
+};
+
+struct Cfg32 {
+    u8 data[32];
+};
+
+struct Obj4E0 {
+    u8 pad[0x40];
+    Cfg32* cfg;
+};
+
+struct Time4E0 {
+    u8 pad[0x15];
+    u8 flag;
+};
+
 struct S_A2E0 {
     u8 pad[0x74];
     u8 dirty;
@@ -320,6 +339,11 @@ extern u8 fallback_1403EC660();
 extern GxApiV* g_gxv_1403EC690;
 extern Gx150* g_gx154_1403EC6D0;
 extern Gx150* g_gx153_1403EC6E0;
+extern u8 g_flag_1403F04D0;
+extern u8 g_init_1403F04E0;
+extern Time4E0* get_time_1403F04E0();
+extern Cfg32* g_cfg_ptr_1403F04E0;
+extern Cfg32 g_cfg_copy_1403F04E0;
 extern void make_vec2_1403E9FB0(Vec2_9FB0*, const Vec2_9FB0*);
 extern u8 g_init_1403EBB90;
 extern void init_1403EBB90();
@@ -798,6 +822,29 @@ u8 sub_1403EC6D0() {
 
 u8 sub_1403EC6E0() {
     return g_gx153_1403EC6E0->f153;
+}
+
+bool sub_1403ED910(void*, const S910* s) {
+    return (s->flags & 0x140000) == 0;
+}
+
+bool sub_1403ED920(void*, void* b) {
+    return b != nullptr;
+}
+
+u8 sub_1403F04D0() {
+    return g_flag_1403F04D0;
+}
+
+void sub_1403F04E0(void*, Obj4E0** p) {
+    if (!g_init_1403F04E0 && !get_time_1403F04E0()->flag) {
+        Cfg32* c = (*p)->cfg;
+        g_cfg_ptr_1403F04E0 = c;
+        if (c) {
+            g_cfg_copy_1403F04E0 = *c;
+        }
+        g_init_1403F04E0 = 1;
+    }
 }
 
 } // namespace wow
