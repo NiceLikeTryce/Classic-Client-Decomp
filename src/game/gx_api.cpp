@@ -91,6 +91,17 @@ struct Buf74C0 {
     u8 data[0x20];
 };
 
+struct S83A0 {
+    u64 pad[3];
+    void* a[5];
+    void* b[5];
+};
+
+struct S87A0 {
+    u64 pad;
+    void (*fn)(u8);
+};
+
 struct GxApiV {
     virtual void f0(); virtual void f1(); virtual void f2();
     virtual void f3(u32);
@@ -232,6 +243,13 @@ extern u8 g_cur_1403E74C0;
 extern void apply_1403E74C0(Buf74C0*, u8);
 extern void* g_lock_1403E74C0;
 extern void unlock_1403E74C0(void*);
+extern void log_gx_1403E7500(const char*);
+extern const char g_s1_1403E7500[];
+extern void* g_lock_1403E7500;
+extern void unlock_1403E7500(void*);
+extern const char g_s2_1403E7520[];
+extern void* g_lock_1403E7520;
+extern void unlock_1403E7520(void*);
 extern GxApiV* g_gxv_1403E59F0;
 extern u8 g_flag_1403E5AB0;
 extern GxApiV* g_gxv_1403E5BA0;
@@ -611,6 +629,25 @@ void sub_1403E74C0() {
         apply_1403E74C0(&b, 1);
         unlock_1403E74C0(g_lock_1403E74C0);
     }
+}
+
+void sub_1403E7500() {
+    log_gx_1403E7500(g_s1_1403E7500);
+    unlock_1403E7500(g_lock_1403E7500);
+}
+
+void sub_1403E7520() {
+    log_gx_1403E7500(g_s2_1403E7520);
+    unlock_1403E7520(g_lock_1403E7520);
+}
+
+void* sub_1403E83A0(S83A0* s, u32 idx, void** out) {
+    *out = s->a[idx + 1];
+    return s->b[idx + 1];
+}
+
+void sub_1403E87A0(S87A0* s, const u8* p) {
+    s->fn(*p);
 }
 
 } // namespace wow
