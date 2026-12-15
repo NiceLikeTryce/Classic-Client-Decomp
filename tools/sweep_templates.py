@@ -835,6 +835,24 @@ def main() -> int:
             if c30 is not None:
                 d, c = gen_30_copy_ret1(row["name"], *c30)
                 cands.append((row, b, d, c))
+        if sz == 19:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_19_ARG2:
+                d, c = gen_19_arg2(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 8:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_8_R8B1:
+                d, c = gen_8_r8b1(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 7:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_7_IJMP:
+                d, c = gen_7_ijmp(row["name"])
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1294,7 +1312,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_52.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_53.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1305,7 +1323,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_52.cpp"
+            row["unit"] = "src/game/sweep_templates_53.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1314,7 +1332,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_52.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_53.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -2674,6 +2692,29 @@ def gen_30_copy_ret1(name: str, o1: str, o2: str) -> tuple[str, str]:
     d = f"extern void f30c_{name}(u8*, u8*);"
     c = f"bool {name}(u8* dst, u8* src) {{ *(u32*)(dst + {o1}) = *(u32*)(src + {o1}); f30c_{name}(dst + {o2}, src + {o2}); return true; }}"
     return d, c
+
+
+SIG_19_ARG2 = ["lea rdx, [rip]", "lea rcx, [rip]", "jmp T"]
+
+
+def gen_19_arg2(name: str) -> tuple[str, str]:
+    d = f"extern void f19a_{name}(void*, void*); extern u8 g19a1_{name}; extern u8 g19a2_{name};"
+    c = f"void {name}() {{ f19a_{name}(&g19a1_{name}, &g19a2_{name}); }}"
+    return d, c
+
+
+SIG_8_R8B1 = ["mov r8b, 1", "jmp T"]
+
+
+def gen_8_r8b1(name: str) -> tuple[str, str]:
+    return f"extern void f8r_{name}(void*, void*, u8);", f"void {name}(void* a, void* b) {{ f8r_{name}(a, b, 1); }}"
+
+
+SIG_7_IJMP = ["jmp qword ptr [rip]"]
+
+
+def gen_7_ijmp(name: str) -> tuple[str, str]:
+    return f"extern void (*const g7i_{name})();", f"void {name}() {{ g7i_{name}(); }}"
 
 
 if __name__ == "__main__":

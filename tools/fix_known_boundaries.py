@@ -58,6 +58,12 @@ def main() -> int:
         (rb"\x8b\x81....\xc1\xe8.\x24\x01\xc3", 12, lambda ins: st.match_rcx_ubit(ins) is not None),
         (rb"\x8b\x81....\xc1\xe8.\x83\xe0\x01\xc3", 13, lambda ins: st.match_rcx_ubit(ins) is not None),
         (rb"\x0f\xb6\x81....\xc0\xe8.\x24\x01\xc3", 13, lambda ins: st.match_rcx_bbit(ins) is not None),
+        (rb"\x8b\x15....\x48\x8d\x0d....\xe9", 18, lambda ins: [st.norm(x) for x in ins] == st.SIG_18_DTOR),
+        (rb"\x48\x8d\x0d....\xe9", 12, lambda ins: [st.norm(x) for x in ins] == st.SIG_12_DTOR),
+        (rb"\x48\x8d\x15....\x48\x8d\x0d....\xe9", 19, lambda ins: [st.norm(x) for x in ins] == st.SIG_19_ARG2),
+        (rb"\x41\xb0\x01\xe9", 8, lambda ins: [st.norm(x) for x in ins] == st.SIG_8_R8B1),
+        (rb"\x48\xff\x25", 7, lambda ins: [st.norm(x) for x in ins] == st.SIG_7_IJMP),
+        (rb"\x40\x53\x48\x83\xec\x20\x48\x8d\x05....\xc7\x41\x18\x00\x00\x00\x00", 44, lambda ins: [st.norm(x) for x in ins] == st.SIG_44D),
     ]
 
     hits: list[tuple[int, int]] = []
@@ -65,7 +71,7 @@ def main() -> int:
     for rx, sz, fn in checks:
         for mt in re.finditer(rx, raw, re.DOTALL):
             rva = va0 + mt.start()
-            if sz <= 12 and (mt.start() == 0 or rva % 16 != 0 or raw[mt.start() - 1] != 0xCC or raw[mt.start() + sz : mt.start() + sz + 2] != b"\xcc\xcc"):
+            if mt.start() == 0 or rva % 16 != 0 or raw[mt.start() - 1] != 0xCC or raw[mt.start() + sz : mt.start() + sz + 2] != b"\xcc\xcc":
                 continue
             if overlaps_matched(rva, rva + sz):
                 continue
