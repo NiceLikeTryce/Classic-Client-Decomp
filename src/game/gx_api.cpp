@@ -647,6 +647,18 @@ struct S_AF10 { Inner_AF10* p; };
 struct Inner_1A80 { u8 pad0[0x5f8]; u64 f5f8; u8 pad1[0x218]; u32 f818; };
 struct S_1A80 { u64 pad[2]; Inner_1A80* p; };
 struct S_8AE0 { u32 a; u8 b; S_8AE0() : a(3), b(1) {} };
+extern void* g_ptr_14050F588;
+extern u64 g_key_14050F590;
+extern void* g_ptr_1405AE950;
+extern u32 g_flag_1405AE961;
+extern u8 g_obj_140835000[];
+struct S_35010 { u32 pad; u8 data[1]; };
+extern u8 helper_140834CF0(u8*);
+extern u8 g_flag_1408BC5C0;
+extern void helper_1408BC750(void*, u64, u64, u64, u64);
+struct S_5010 { const void* vt; };
+extern const void* g_vt_141CE5010;
+struct S_5020 { u8 pad[0x10]; volatile long refcnt; };
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -1769,5 +1781,26 @@ void sub_142171A80(const S_1A80* s, u32 v) { s->p->f818 = v; }
 void sub_142171A90(const S_1A80* s, u64 v) { s->p->f5f8 = v; }
 
 S_8AE0* sub_142368AE0(S_8AE0* self) { return new (self) S_8AE0(); }
+
+u32 sub_140505D8C(const u32* p) { return *p & 0x1fffffff; }
+u32 sub_140505D94() { return 0x19930522; }
+
+void sub_14050F588(void* p) { g_ptr_14050F588 = p; }
+void* sub_14050F590() {
+    u64 k = g_key_14050F590;
+    return reinterpret_cast<void*>(_rotr64(k ^ reinterpret_cast<u64>(g_ptr_14050F588), static_cast<int>(k) & 0x3f));
+}
+
+void sub_1405AE950(void* p) { g_ptr_1405AE950 = p; }
+bool sub_1405AE961() { return g_flag_1405AE961 != 0; }
+
+void* sub_140835000() { return g_obj_140835000; }
+bool sub_140835010(S_35010* s, u8 mask) { return (helper_140834CF0(s->data) & mask) != 0; }
+
+void sub_1408BC5C0(u8 v) { g_flag_1408BC5C0 = v; }
+void sub_1408BC5D0(u64 a, u64 b, u64 c, u64 d) { helper_1408BC750(nullptr, a, b, c, d); }
+
+void sub_141CE5010(S_5010* s) { s->vt = &g_vt_141CE5010; }
+long sub_141CE5020(S_5020* s) { return _InterlockedIncrement(&s->refcnt); }
 
 } // namespace wow
