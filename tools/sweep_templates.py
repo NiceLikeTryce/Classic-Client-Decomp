@@ -756,11 +756,34 @@ def main() -> int:
             if k13 is not None:
                 d, c = gen_13_k(row["name"], k13)
                 cands.append((row, b, d, c))
+        if 16 <= sz <= 22:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            o20 = match_20_m1(ins)
+            if o20 is not None:
+                d, c = gen_20_m1(row["name"], o20)
+                cands.append((row, b, d, c))
         if sz == 28:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
-            if [norm(x) for x in ins] == SIG_28_F4:
+            n_ins = [norm(x) for x in ins]
+            if n_ins == SIG_28_F4:
                 d, c = gen_28_f4(row["name"])
+                cands.append((row, b, d, c))
+            else:
+                lim = match_28_tbl(ins)
+                if lim is not None:
+                    d, c = gen_28_tbl(row["name"], lim)
+                    cands.append((row, b, d, c))
+        if sz == 29:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            n_ins = [norm(x) for x in ins]
+            if n_ins == SIG_29_BUF:
+                d, c = gen_29_buf(row["name"])
+                cands.append((row, b, d, c))
+            elif n_ins == SIG_29_P2:
+                d, c = gen_29_p2(row["name"])
                 cands.append((row, b, d, c))
         if sz == 44:
             b = match_mod.read_rva(pe, rva, sz)
@@ -1191,7 +1214,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_47.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_48.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1202,7 +1225,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_47.cpp"
+            row["unit"] = "src/game/sweep_templates_48.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1211,7 +1234,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_47.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_48.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -2355,6 +2378,43 @@ def gen_40_p2(name: str, k: str) -> tuple[str, str]:
     d = f"extern void f40a_{name}(void*); extern void f40b_{name}(void*, void*, u32); extern u8 g40_{name};"
     c = f"void {name}(void* p) {{ f40a_{name}(p); f40b_{name}(p, &g40_{name}, {k}); }}"
     return d, c
+
+
+def match_20_m1(ins_list: list) -> str | None:
+    if len(ins_list) != 4 or ins_list[3].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[1:3] != ["mov r8, rcx", "mov ecx, 0xffffffff"]:
+        return None
+    m = re.fullmatch(r"lea rdx, \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[0])
+    return m.group(1) if m else None
+
+
+def gen_20_m1(name: str, off: str) -> tuple[str, str]:
+    return f"extern void fm20_{name}(i32, u8*, u8*);", f"void {name}(u8* p) {{ fm20_{name}(-1, p + {off}, p); }}"
+
+
+def match_28_tbl(ins_list: list) -> str | None:
+    if len(ins_list) != 8 or ins_list[5].mnemonic != "ret" or ins_list[7].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    m = re.fullmatch(r"cmp cl, (0x[0-9a-f]+|\d+)", n[0])
+    if not m or n[1:] != ["jae T", "movzx eax, cl", "lea rcx, [rip]", "mov rax, qword ptr [rcx + rax*8]", "ret", "lea rax, [rip]", "ret"]:
+        return None
+    return m.group(1)
+
+
+def gen_28_tbl(name: str, lim: str) -> tuple[str, str]:
+    d = f"extern const void* gt28_{name}[]; extern const u8 gd28_{name};"
+    c = f"const void* {name}(u8 idx) {{ return idx < {lim} ? gt28_{name}[idx] : &gd28_{name}; }}"
+    return d, c
+
+
+SIG_29_P2 = ["push rbx", "sub rsp, 0x20", "mov rbx, rcx", "call T", "mov edx, eax", "mov rcx, rbx", "add rsp, 0x20", "pop rbx", "jmp T"]
+
+
+def gen_29_p2(name: str) -> tuple[str, str]:
+    return f"extern u32 f29a_{name}(void*); extern void f29b_{name}(void*, u32);", f"void {name}(void* p) {{ f29b_{name}(p, f29a_{name}(p)); }}"
 
 
 if __name__ == "__main__":
