@@ -1015,6 +1015,25 @@ def main() -> int:
             if p29 is not None:
                 d, c = gen_29_pfree(row["name"], *p29)
                 cands.append((row, b, d, c))
+        if 13 <= sz <= 25:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            p19 = match_19_pif(ins)
+            if p19 is not None:
+                d, c = gen_19_pif(row["name"], *p19)
+                cands.append((row, b, d, c))
+        if sz == 14:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_14_GBOOL:
+                d, c = gen_14_gbool(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 28:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_28_GCTX:
+                d, c = gen_28_gctx(row["name"])
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1481,7 +1500,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_67.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_68.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1492,7 +1511,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_67.cpp"
+            row["unit"] = "src/game/sweep_templates_68.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1501,7 +1520,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_67.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_68.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3411,6 +3430,39 @@ def match_29_pfree(ins_list: list) -> tuple[str, str] | None:
 def gen_29_pfree(name: str, off: str, k: str) -> tuple[str, str]:
     d = f"extern void f29f_{name}(void*, const char*, i32, i32); extern const char g29f_{name}[];"
     c = f"void {name}(const u8* p) {{ if (void* q = *(void* const*)(p + {off})) f29f_{name}(q, g29f_{name}, {k}, 0); }}"
+    return d, c
+
+
+def match_19_pif(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 4 or ins_list[2].mnemonic != "jne" or ins_list[3].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    m1 = re.fullmatch(r"mov rax, qword ptr \[rcx(?: \+ (0x[0-9a-f]+|\d+))?\]", n[0])
+    m2 = re.fullmatch(r"cmp byte ptr \[rax(?: \+ (0x[0-9a-f]+|\d+))?\], 0", n[1])
+    if not (m1 and m2):
+        return None
+    return (m1.group(1) or "0"), (m2.group(1) or "0")
+
+
+def gen_19_pif(name: str, o1: str, o2: str) -> tuple[str, str]:
+    d = f"extern void f19t_{name}(const u8*); extern void f19f_{name}(const u8*);"
+    c = f"void {name}(const u8* p) {{ if (*(*(const u8* const*)(p + {o1}) + {o2})) f19t_{name}(p); else f19f_{name}(p); }}"
+    return d, c
+
+
+SIG_14_GBOOL = ["cmp byte ptr [rip], 0", "jne T", "ret"]
+
+
+def gen_14_gbool(name: str) -> tuple[str, str]:
+    return f"extern bool g14b_{name}; extern void f14b_{name}();", f"void {name}() {{ if (g14b_{name}) f14b_{name}(); }}"
+
+
+SIG_28_GCTX = ["mov rdx, qword ptr [rip]", "test rdx, rdx", "je T", "mov r8, rcx", "lea rcx, [rip]", "jmp T", "ret"]
+
+
+def gen_28_gctx(name: str) -> tuple[str, str]:
+    d = f"extern void* g28p_{name}; extern u8 g28c_{name}; extern void f28c_{name}(void*, void*, void*);"
+    c = f"void {name}(void* a) {{ if (void* p = g28p_{name}) f28c_{name}(&g28c_{name}, p, a); }}"
     return d, c
 
 

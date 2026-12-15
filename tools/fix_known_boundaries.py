@@ -99,6 +99,9 @@ def main() -> int:
         (rb"\x48\x83\xec\x28\x8b\x05....\xff\xc0\x89\x05....\x83\xf8\x01", 44, lambda ins: [st.norm(x) for x in ins] == st.SIG_44_IOS),
         (rb"\x48\x8b\x49.\x48\x85\xc9\x0f\x85....\xc3", 14, lambda ins: st.match_14_pif(ins) is not None),
         (rb"\x48\x8b\x49.\x48\x85\xc9\x74", 29, lambda ins: st.match_29_pfree(ins) is not None),
+        (rb"\x48\x8b\x41.\x80\x78.\x00\x0f\x85....\xe9", 19, lambda ins: st.match_19_pif(ins) is not None),
+        (rb"\x80\x3d....\x00\x0f\x85....\xc3", 14, lambda ins: [st.norm(x) for x in ins] == st.SIG_14_GBOOL),
+        (rb"\x48\x8b\x15....\x48\x85\xd2\x74", 28, lambda ins: [st.norm(x) for x in ins] == st.SIG_28_GCTX),
     ]
 
     hits: list[tuple[int, int]] = []
