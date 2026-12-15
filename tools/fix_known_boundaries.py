@@ -47,10 +47,9 @@ def main() -> int:
         return False
 
     checks = [
-        (rb"\x8b\x15....\x48\x8d\x0d....\xe9", 18, lambda ins: [st.norm(x) for x in ins] == st.SIG_18_DTOR),
-        (rb"\x48\x8d\x0d....\xe9", 12, lambda ins: [st.norm(x) for x in ins] == st.SIG_12_DTOR),
-        (rb"\x48\x8d\x05....\xc7\x41\x18\x00\x00\x00\x00", 29, lambda ins: [st.norm(x) for x in ins] == st.SIG_29_BUF),
-        (rb"\x4c\x8b\xc2\x48\x8b\xd1\x33\xc9\xe9", 13, lambda ins: [st.norm(x) for x in ins] == st.SIG_13_FWD),
+        (rb"\x48\x8d\x05....\x48\x83\xc8\x01\x48\x8d\x0d....\x48\x89\x05", 30, lambda ins: [st.norm(x) for x in ins] == st.SIG_30_INIT),
+        (rb"\x48\xb8\x00\x00\x00\x00\x00\x00\x00\x80\x48\x85\x05", 46, lambda ins: [st.norm(x) for x in ins] == st.SIG_46_FREE),
+        (rb"\x56\x48\x83\xec\x20\x48\x8b\x41\x08\x48\x8b\xf1\x48\x85\xc0", 142, lambda ins: [st.norm(x) for x in ins] == st.SIG_142_HTD),
     ]
 
     hits: list[tuple[int, int]] = []

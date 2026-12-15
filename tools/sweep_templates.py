@@ -687,6 +687,24 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_126_HT:
                 d, c = gen_126_ht(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 30:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_30_INIT:
+                d, c = gen_30_init(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 46:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_46_FREE:
+                d, c = gen_46_free(row["name"])
+                cands.append((row, b, d, c))
+        if sz == 142:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_142_HTD:
+                d, c = gen_142_htd(row["name"])
+                cands.append((row, b, d, c))
         if sz == 18:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1008,6 +1026,8 @@ def main() -> int:
         "struct S125b { void* vtbl; u8 p[0x10]; u32 f18; u32 pad; void* f20; };\n"
         "struct HT190 { u64 cap; N173** buckets; u64 count; };\n"
         "struct Buf29 { void* vtbl; u64 f8, f10; u32 f18; u32 pad; u8* ptr; u8 data[1]; };\n"
+        "struct N142 { N142* next; };\n"
+        "struct HT142 { u64 cap; N142** buckets; };\n"
         "static __forceinline void reg140_helper(u8* tbl, u64* raw, u64 id, u64(*fn)(u8*, u64*, u64*)) { fn(tbl, raw, &id); }\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
@@ -1045,7 +1065,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_40.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_41.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1056,7 +1076,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_40.cpp"
+            row["unit"] = "src/game/sweep_templates_41.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1065,7 +1085,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_40.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_41.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -1840,6 +1860,54 @@ SIG_13_FWD = ["mov r8, rdx", "mov rdx, rcx", "xor ecx, ecx", "jmp T"]
 def gen_13_fwd(name: str) -> tuple[str, str]:
     d = f"extern void ff13_{name}(void*, void*, void*);"
     c = f"void {name}(void* a, void* b) {{ ff13_{name}(nullptr, a, b); }}"
+    return d, c
+
+
+SIG_30_INIT = ["lea rax, [rip]", "or rax, 1", "lea rcx, [rip]", "mov qword ptr [rip], rax", "jmp T"]
+
+
+def gen_30_init(name: str) -> tuple[str, str]:
+    d = f"extern u8 gb30_{name}, gd30_{name}; extern u64 gp30_{name}; extern i32 fa30_{name}(void*);"
+    c = f"i32 {name}() {{ gp30_{name} = reinterpret_cast<u64>(&gb30_{name}) | 1ULL; return fa30_{name}(&gd30_{name}); }}"
+    return d, c
+
+
+SIG_46_FREE = [
+    "movabs rax, 0x8000000000000000", "test qword ptr [rip], rax", "jne T",
+    "mov rcx, qword ptr [rip]", "lea rdx, [rip]", "xor r9d, r9d", "lea r8d, [r9 - 6]", "jmp T",
+    "ret",
+]
+
+
+def gen_46_free(name: str) -> tuple[str, str]:
+    d = f"extern u64 gc46_{name}; extern void* gp46_{name}; extern u8 gt46_{name}; extern void ff46_{name}(void*, u8*, i32, u64);"
+    c = f"void {name}() {{ if ((gc46_{name} & 0x8000000000000000ULL) == 0) ff46_{name}(gp46_{name}, &gt46_{name}, -6, 0); }}"
+    return d, c
+
+
+SIG_142_HTD = [
+    "push rsi", "sub rsp, 0x20", "mov rax, qword ptr [rcx + 8]", "mov rsi, rcx",
+    "test rax, rax", "je T", "mov qword ptr [rsp + 0x38], rdi", "xor edi, edi",
+    "cmp qword ptr [rcx], rdi", "jbe T", "mov qword ptr [rsp + 0x30], rbx",
+    "mov rcx, qword ptr [rax + rdi*8]", "mov rdx, rax", "test rcx, rcx", "je T", "nop",
+    "mov rbx, qword ptr [rcx]", "lea rdx, [rip]", "xor r9d, r9d", "lea r8d, [r9 - 6]",
+    "call T", "mov rcx, rbx", "test rbx, rbx", "jne T",
+    "mov rax, qword ptr [rsi + 8]", "mov rdx, rax", "inc rdi",
+    "cmp rdi, qword ptr [rsi]", "jb T", "mov rbx, qword ptr [rsp + 0x30]",
+    "mov rax, rdx", "xor r9d, r9d", "lea rdx, [rip]", "mov rcx, rax",
+    "lea r8d, [r9 - 6]", "call T", "mov rdi, qword ptr [rsp + 0x38]",
+    "mov qword ptr [rsi + 8], 0", "add rsp, 0x20", "pop rsi", "ret",
+]
+
+
+def gen_142_htd(name: str) -> tuple[str, str]:
+    d = f"extern u8 gt1_{name}, gt2_{name}; extern void ff142_{name}(void*, u8*, i32, u64);"
+    c = (
+        f"void {name}(HT142* ht) {{ if (!ht->buckets) return; "
+        f"for (u64 i = 0; i < ht->cap; ++i) {{ N142* n = ht->buckets[i]; "
+        f"while (n) {{ N142* nx = n->next; ff142_{name}(n, &gt1_{name}, -6, 0); n = nx; }} }} "
+        f"ff142_{name}(ht->buckets, &gt2_{name}, -6, 0); ht->buckets = nullptr; }}"
+    )
     return d, c
 
 
