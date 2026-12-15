@@ -745,6 +745,17 @@ extern void* helper_141DBB3A0();
 extern void* helper_141DF5F60();
 extern void helper_142267660(u8*, void*);
 extern u8 g_141D8E871[];
+struct S_A1B0 { int a; u32 b; u64 c; S_A1B0() : a(-1), b(0), c(0) {} };
+struct S_B650 { u8 pad[0x224]; u32 f224, f228, f22c, f230; };
+extern const void* g_vt_140A16330[];
+struct S_6330 { const void* vt; S_6330(int i) : vt(g_vt_140A16330[i]) {} };
+struct S_F6B0 { u8 pad[0x40]; u64 f40, f48; };
+struct S_5800 : MsgBase { u8 f20; S_5800(u8 v) : f20(v) {} };
+struct S_B540 : MsgBase { u64 pad[3]; u64 f38, f40, f48; S_B540() : f38(0), f40(0), f48(0) {} };
+struct S_2AD0 : MsgBase { u64 pad; u64 f28, f30, f38; S_2AD0() : f28(0), f30(0), f38(0) {} };
+struct S_1C80 : MsgBase { u64 pad[2]; u64 f30, f38, f40; S_1C80() : f30(0), f38(0), f40(0) {} };
+struct S_66D0 : MsgBase { u64 f20, f28, f30; S_66D0() : f20(0), f28(0), f30(0) {} };
+struct S_9DC0 : MsgBase { u64 pad; u64 f28, f30, f38; S_9DC0() : f28(0), f30(0), f38(0) {} };
 struct S_34D0 { u8 pad0[0x18]; int f18; };
 struct S_34E0 { u8 pad0[0x18]; long long f18; u8 pad1[0x10]; int f30; };
 extern u32 g_val_1414A6440;
@@ -2045,5 +2056,16 @@ f32 sub_14238B940(const u8* p) { return *reinterpret_cast<const f32*>(p + 0x634)
 f32 sub_14238BAA0(const u8* p) { return *reinterpret_cast<const f32*>(p + 0x1494); }
 
 void* sub_141D8E871() { return g_141D8E871; }
+
+S_A1B0* sub_14046A1B0(S_A1B0* s) { return new (s) S_A1B0(); }
+void sub_1408EB650(const S_B650* s, u32* a, u32* b, u32* c, u32* d) { *a = s->f228; *b = s->f230; *c = s->f22c; *d = s->f224; }
+S_6330* sub_140A16330(S_6330* s, int i) { return new (s) S_6330(i); }
+bool sub_140A9F6B0(S_F6B0* dst, const S_F6B0* src) { dst->f40 = src->f40; dst->f48 = src->f48; return true; }
+S_5800* sub_140A85800(S_5800* s, u8 v) { return new (s) S_5800(v); }
+S_B540* sub_140ACB540(S_B540* s) { return new (s) S_B540(); }
+S_2AD0* sub_140AD2AD0(S_2AD0* s) { return new (s) S_2AD0(); }
+S_1C80* sub_140AE1C80(S_1C80* s) { return new (s) S_1C80(); }
+S_66D0* sub_140AE66D0(S_66D0* s) { return new (s) S_66D0(); }
+S_9DC0* sub_140AE9DC0(S_9DC0* s) { return new (s) S_9DC0(); }
 
 } // namespace wow
