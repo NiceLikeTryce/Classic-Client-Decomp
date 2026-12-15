@@ -1422,6 +1422,21 @@ extern u8 g_15C0CD0_1[];
 extern u8 g_15C0CD0_2[];
 extern u8 g_15C0CD0_3[];
 
+
+extern void (*g_2CC710_1)(u8*, u8*, u8*, u32);
+extern void (*g_2CC710_2)(u8*);
+extern u32 h_5A6900(u64, u64);
+extern void h_1406DF450(u8*);
+extern void h_1406DF470(u8*);
+extern void h_1406DF490(u8*);
+extern void h_1406DF4B0(u8*);
+extern void h_1406DF4D0(u8*);
+extern void h_1406DF4F0(u8*);
+extern void h_1406DF510(u8*);
+extern void h_1406DF530(u8*);
+extern void h_1406DF550(u8*);
+extern void h_1406DF570(u8*);
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -3550,6 +3565,70 @@ u32 sub_1415C0CD0() {
     u8* p = h_15C0CD0_1(g_15C0CD0_1, 2, g_15C0CD0_2, 0xfa2);
     if (p) h_15C0CD0_2(p, 0, g_15C0CD0_3);
     return 0;
+}
+
+
+void sub_1402CC710(u8* a) {
+    *(u32*)(a + 0x110) = 0;
+    g_2CC710_1(*(u8**)(a + 0x30), a + 0xd0, a + 0xfc, 0);
+    u8* p = *(u8**)(a + 0x100);
+    if (p) g_2CC710_2(p);
+    *(u64*)(a + 0x100) = 0;
+}
+
+void sub_1405A6900(u64 a, u32* b, u64 c) {
+    b[3] = h_5A6900(a, c);
+    b[0] = 9;
+}
+void sub_1406DF450(u8* a) {
+    h_1406DF450(a);
+    (*(void(**)(u8*))(*(u64*)a))(a);
+    a[0x30] = 0;
+}
+void sub_1406DF470(u8* a) {
+    h_1406DF470(a);
+    (*(void(**)(u8*))(*(u64*)a))(a);
+    a[0x30] = 0;
+}
+void sub_1406DF490(u8* a) {
+    h_1406DF490(a);
+    (*(void(**)(u8*))(*(u64*)a))(a);
+    a[0x30] = 0;
+}
+void sub_1406DF4B0(u8* a) {
+    h_1406DF4B0(a);
+    (*(void(**)(u8*))(*(u64*)a))(a);
+    a[0x30] = 0;
+}
+void sub_1406DF4D0(u8* a) {
+    h_1406DF4D0(a);
+    (*(void(**)(u8*))(*(u64*)a))(a);
+    a[0x30] = 0;
+}
+void sub_1406DF4F0(u8* a) {
+    h_1406DF4F0(a);
+    (*(void(**)(u8*))(*(u64*)a))(a);
+    a[0x30] = 0;
+}
+void sub_1406DF510(u8* a) {
+    h_1406DF510(a);
+    (*(void(**)(u8*))(*(u64*)a))(a);
+    a[0x30] = 0;
+}
+void sub_1406DF530(u8* a) {
+    h_1406DF530(a);
+    (*(void(**)(u8*))(*(u64*)a))(a);
+    a[0x30] = 0;
+}
+void sub_1406DF550(u8* a) {
+    h_1406DF550(a);
+    (*(void(**)(u8*))(*(u64*)a))(a);
+    a[0x30] = 0;
+}
+void sub_1406DF570(u8* a) {
+    h_1406DF570(a);
+    (*(void(**)(u8*))(*(u64*)a))(a);
+    a[0x30] = 0;
 }
 
 } // namespace wow
