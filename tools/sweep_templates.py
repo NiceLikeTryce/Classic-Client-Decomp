@@ -865,7 +865,7 @@ def main() -> int:
             ins = list(md.disasm(b, int(row["address"], 16)))
             vo = match_vcall1(ins)
             if vo is not None:
-                d, c = gen_vcall1(row["name"], vo)
+                d, c = gen_vcall1(row["name"], *vo)
                 cands.append((row, b, d, c))
         if sz == 10:
             b = match_mod.read_rva(pe, rva, sz)
@@ -1186,6 +1186,24 @@ def main() -> int:
             if r26 is not None:
                 d, c = gen_26_reloff(row["name"], *r26)
                 cands.append((row, b, d, c))
+        if sz == 8:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_8_DEREF:
+                d, c = gen_8_deref(row["name"])
+                cands.append((row, b, d, c))
+        if 9 <= sz <= 14:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            cb11 = match_11_objcb(ins)
+            if cb11 is not None:
+                d, c = gen_11_objcb(row["name"], cb11)
+                cands.append((row, b, d, c))
+            else:
+                k10 = match_10_ecxk(ins)
+                if k10 is not None:
+                    d, c = gen_10_ecxk(row["name"], k10)
+                    cands.append((row, b, d, c))
         if 40 <= sz <= 50:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1629,7 +1647,7 @@ def main() -> int:
         "struct S62d { void* vtbl; };\n"
         "struct Node94 { u64 pad; Node94* left; Node94* right; };\n"
         "template<u32 Off> struct P12b { struct I { u8 p[Off]; u32 f; }* inner; };\n"
-        "struct V11c { virtual void f0(); virtual void f1(); };\n"
+        "struct V11c { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7(); };\n"
         "template<u32 Off> struct O11c { u8 pad[Off]; V11c* v; };\n"
         "struct Node56 { Node56* next; };\n"
         "struct V78v { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(u32, u32, u32, void*, void*); };\n"
@@ -1673,7 +1691,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_81.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_82.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1684,7 +1702,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_81.cpp"
+            row["unit"] = "src/game/sweep_templates_82.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1693,7 +1711,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_81.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_82.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3100,18 +3118,24 @@ def gen_41_vdtor(name: str, off: str) -> tuple[str, str]:
     return d, c
 
 
-def match_vcall1(ins_list: list) -> str | None:
+def match_vcall1(ins_list: list) -> tuple[str, int] | None:
     if len(ins_list) != 3 or ins_list[2].mnemonic != "jmp":
         return None
     n = [norm(x) for x in ins_list]
-    if n[1:] != ["mov rax, qword ptr [rcx]", "jmp qword ptr [rax + 8]"]:
+    if n[1] != "mov rax, qword ptr [rcx]":
         return None
-    m = re.fullmatch(r"mov rcx, qword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[0])
-    return m.group(1) if m else None
+    m1 = re.fullmatch(r"mov rcx, qword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[0])
+    m2 = re.fullmatch(r"jmp qword ptr \[rax \+ (0x[0-9a-f]+|\d+)\]", n[2])
+    if not (m1 and m2):
+        return None
+    vo = int(m2.group(1), 16) if m2.group(1).startswith("0x") else int(m2.group(1))
+    if vo % 8 != 0 or not (8 <= vo <= 0x38):
+        return None
+    return m1.group(1), vo // 8
 
 
-def gen_vcall1(name: str, off: str) -> tuple[str, str]:
-    return "", f"void {name}(O11c<{off}>* p) {{ p->v->f1(); }}"
+def gen_vcall1(name: str, off: str, slot: int) -> tuple[str, str]:
+    return "", f"void {name}(O11c<{off}>* p) {{ p->v->f{slot}(); }}"
 
 
 SIG_10_IDEREF = ["mov rcx, qword ptr [rcx]", "jmp qword ptr [rip]"]
@@ -4145,6 +4169,41 @@ def gen_44_init2(name: str) -> tuple[str, str]:
     d = f"extern void f44i1_{name}(void*); extern void f44i2_{name}(void*); extern int f44at_{name}(void(*)()); extern u8 g44a_{name}, g44b_{name}; extern void g44d_{name}();"
     c = f"int {name}() {{ f44i1_{name}(&g44a_{name}); f44i2_{name}(&g44b_{name}); return f44at_{name}(g44d_{name}); }}"
     return d, c
+
+
+SIG_8_DEREF = ["mov rcx, qword ptr [rcx]", "jmp T"]
+
+
+def gen_8_deref(name: str) -> tuple[str, str]:
+    return f"extern void f8d_{name}(void*);", f"void {name}(void** p) {{ f8d_{name}(*p); }}"
+
+
+def match_11_objcb(ins_list: list) -> str | None:
+    if len(ins_list) != 3 or ins_list[2].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:2] != ["mov rax, qword ptr [rcx + 8]", "mov rcx, qword ptr [rcx]"]:
+        return None
+    m = re.fullmatch(r"jmp qword ptr \[rax \+ (0x[0-9a-f]+|\d+)\]", n[2])
+    return m.group(1) if m else None
+
+
+def gen_11_objcb(name: str, off: str) -> tuple[str, str]:
+    d = f"struct V11cb_{name} {{ u8 p[{off}]; void (*fn)(void*); }}; struct S11cb_{name} {{ void* obj; V11cb_{name}* v; }};"
+    c = f"void {name}(S11cb_{name}* p) {{ p->v->fn(p->obj); }}"
+    return d, c
+
+
+def match_10_ecxk(ins_list: list) -> str | None:
+    if len(ins_list) != 2 or ins_list[1].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    m = re.fullmatch(r"mov ecx, (0x[0-9a-f]+|\d+)", n[0])
+    return m.group(1) if m else None
+
+
+def gen_10_ecxk(name: str, k: str) -> tuple[str, str]:
+    return f"extern void f10k_{name}(u32);", f"void {name}() {{ f10k_{name}({k}); }}"
 
 
 if __name__ == "__main__":
