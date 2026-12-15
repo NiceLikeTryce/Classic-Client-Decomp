@@ -486,6 +486,18 @@ struct S_E7B8 { u8 pad[0xe7b8]; u8 f; };
 struct Inner_58 { u8 pad[0x58]; u32 f58; };
 struct S_5FDF { u8 pad[0x5c]; u32 f5c; };
 extern u32 g_val_14142FDF0;
+struct S_19B0 { u64 pad[4]; u16* p; };
+extern u32 g_val_1416E19B0;
+struct Inner_B960 { u8 pad[0x11a]; short f11a; u8 pad2[0x44]; signed char f160; };
+struct S_B960 { u64 pad[2]; Inner_B960* p; };
+extern void helper_1417E7050(void*, void*, u8, u64*);
+struct S_CDC0 { u8 pad0[0x408]; f32 f408; u8 pad1[0x2c]; f32 f438; u8 pad2[0x2c]; f32 f468; };
+struct S_C8F0 { u8 pad[0x3b2]; u8 f3b2; };
+struct VDel { virtual void dtor(u32); };
+struct S_BF00 { u64 pad[3]; VDel* p; };
+extern S_BF00* g_sent_141D9BF00;
+struct S_FA80 { u8 pad[0x1f8c]; u32 f1f8c; };
+extern S_FA80* g_ptr_141FCFA80;
 
 struct S_C5E0 {
     u8 pad0[0x168];
@@ -1193,6 +1205,53 @@ u32 sub_141421920(const char* p) {
 bool sub_14142FDF0(const S_5FDF* s) {
     g_val_14142FDF0 = s->f5c;
     return true;
+}
+
+void sub_1416E19B0(const S_19B0* s) {
+    g_val_1416E19B0 = *s->p;
+}
+
+int sub_1417AB960(const S_B960* s) {
+    return s->p->f11a;
+}
+
+int sub_1417ABA10(const S_B960* s) {
+    return s->p->f160;
+}
+
+void* sub_1417E7050(void* self, void* arg) {
+    u64 tmp;
+    helper_1417E7050(self, arg, 5, &tmp);
+    return self;
+}
+
+u32 sub_14185CDC0(S_CDC0* s, f32 v) {
+    s->f468 = v;
+    return 1;
+}
+
+u32 sub_14185DA00(S_CDC0* s, f32 v) {
+    s->f408 = v;
+    return 1;
+}
+
+u32 sub_14185DD00(S_CDC0* s, f32 v) {
+    s->f438 = v;
+    return 1;
+}
+
+void sub_141A6C8F0(S_C8F0* s, int v) {
+    s->f3b2 = v != 0;
+}
+
+void sub_141D9BF00(S_BF00* s) {
+    if (s != g_sent_141D9BF00 && s->p) {
+        s->p->dtor(1);
+    }
+}
+
+void sub_141FCFA80(u32 v) {
+    g_ptr_141FCFA80->f1f8c = v;
 }
 
 } // namespace wow
