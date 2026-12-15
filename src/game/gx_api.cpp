@@ -639,6 +639,14 @@ struct S_F764 { const u8* p; u64 pad; u32 f10; };
 extern u8 g_141D8E859[];
 extern u8 g_141D8E861[];
 extern u8 g_141D8E869[];
+struct S_E490 { u64 pad; u32 lo : 11; u32 bit11 : 1; u32 pad2[3]; u32 f18; };
+extern void* g_ptr_140551644;
+extern int helper_140551654(int);
+struct Inner_AF10 { u8 pad[0x30]; u32 f30; };
+struct S_AF10 { Inner_AF10* p; };
+struct Inner_1A80 { u8 pad0[0x5f8]; u64 f5f8; u8 pad1[0x218]; u32 f818; };
+struct S_1A80 { u64 pad[2]; Inner_1A80* p; };
+struct S_8AE0 { u32 a; u8 b; S_8AE0() : a(3), b(1) {} };
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -1740,5 +1748,26 @@ u32 sub_1413D0C43() { return 0x1c; }
 void* sub_141D8E859() { return g_141D8E859; }
 void* sub_141D8E861() { return g_141D8E861; }
 void* sub_141D8E869() { return g_141D8E869; }
+
+u32 sub_14050E490(const S_E490* s) { return s->f18; }
+
+bool sub_140512EA0(u8 c) { return c == 'p'; }
+bool sub_140512EA8(u16 c) { return c == L'p'; }
+bool sub_140512EB0(u8 c) { return (static_cast<u8>(c - 'S') & 0xdf) == 0; }
+
+bool sub_1405365C8(const u8* bits, u8 idx) {
+    return (bits[idx >> 3] & (1 << (idx & 7))) != 0;
+}
+
+void* sub_140551644() { return g_ptr_140551644; }
+void* sub_14055164C() { return g_ptr_140551644; }
+bool sub_140551654(signed char c) { return helper_140551654(c) != 0; }
+
+u32 sub_14124AF10(const S_AF10* s) { return s->p->f30 >> 31; }
+
+void sub_142171A80(const S_1A80* s, u32 v) { s->p->f818 = v; }
+void sub_142171A90(const S_1A80* s, u64 v) { s->p->f5f8 = v; }
+
+S_8AE0* sub_142368AE0(S_8AE0* self) { return new (self) S_8AE0(); }
 
 } // namespace wow
