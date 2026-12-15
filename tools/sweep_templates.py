@@ -911,6 +911,20 @@ def main() -> int:
             if p123 is not None:
                 d, c = gen_123_pb_repdtor(row["name"], *p123)
                 cands.append((row, b, d, c))
+        if 70 <= sz <= 86:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            v78 = match_78_v3(ins)
+            if v78 is not None:
+                d, c = gen_78_v3(row["name"], *v78)
+                cands.append((row, b, d, c))
+        if 56 <= sz <= 68:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            s62 = match_62_s3(ins)
+            if s62 is not None:
+                d, c = gen_62_s3(row["name"], *s62)
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1336,6 +1350,7 @@ def main() -> int:
         "struct V11c { virtual void f0(); virtual void f1(); };\n"
         "template<u32 Off> struct O11c { u8 pad[Off]; V11c* v; };\n"
         "struct Node56 { Node56* next; };\n"
+        "struct V78v { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(u32, u32, u32, void*, void*); };\n"
         "static __forceinline void reg140_helper(u8* tbl, u64* raw, u64 id, u64(*fn)(u8*, u64*, u64*)) { fn(tbl, raw, &id); }\n"
         "static __forceinline u8* pb_write_tag(u32 tag, u8* out, u8*(*slow)(u32, u8*)) { "
         "if (tag < 0x80) { out[0] = (u8)tag; return out + 1; } "
@@ -1373,7 +1388,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_59.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_60.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1384,7 +1399,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_59.cpp"
+            row["unit"] = "src/game/sweep_templates_60.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1393,7 +1408,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_59.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_60.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -2980,6 +2995,59 @@ def gen_123_pb_repdtor(name: str, o_el: str, o_sz: str) -> tuple[str, str]:
         f"p->rep.destroy(); "
         f"f123m_{name}(p->meta); f123b_{name}(p); }}"
     )
+    return d, c
+
+
+def match_78_v3(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 21 or ins_list[20].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:10] != [
+        "mov qword ptr [rsp + 8], rbx", "mov qword ptr [rsp + 0x10], rsi", "push rdi", "sub rsp, 0x30",
+        "mov rbx, r8", "mov rdi, rdx", "mov esi, ecx", "call T",
+        "mov qword ptr [rsp + 0x28], rbx", "mov r9d, esi"
+    ] or n[11] != "mov qword ptr [rsp + 0x20], rdi" or n[13:] != [
+        "mov rcx, rax", "mov r10, qword ptr [rax]", "call qword ptr [r10 + 0x18]",
+        "mov rbx, qword ptr [rsp + 0x40]", "mov rsi, qword ptr [rsp + 0x48]", "add rsp, 0x30", "pop rdi", "ret"
+    ]:
+        return None
+    m1 = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", n[10])
+    m2 = re.fullmatch(r"mov r8d, (0x[0-9a-f]+|\d+)", n[12])
+    if not (m1 and m2):
+        return None
+    return m1.group(1), m2.group(1)
+
+
+def gen_78_v3(name: str, k1: str, k2: str) -> tuple[str, str]:
+    d = f"extern V78v* f78v_{name}();"
+    c = f"void {name}(u32 a, void* b, void* c) {{ f78v_{name}()->f3({k1}, {k2}, a, b, c); }}"
+    return d, c
+
+
+def match_62_s3(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 16 or ins_list[15].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:7] != [
+        "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20",
+        "mov rbx, rdx", "mov rdi, rcx", "lea rdx, [rip]", "call T"
+    ] or n[8:10] != ["mov rcx, rdi", "call T"] or n[11:] != [
+        "mov rcx, rdi", "mov rbx, qword ptr [rsp + 0x30]", "add rsp, 0x20", "pop rdi", "jmp T"
+    ]:
+        return None
+    m1 = re.fullmatch(r"mov edx, dword ptr \[rbx \+ (0x[0-9a-f]+|\d+)\]", n[7])
+    m2 = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", n[10])
+    if not (m1 and m2):
+        return None
+    return m1.group(1), m2.group(1)
+
+
+def gen_62_s3(name: str, off: str, k: str) -> tuple[str, str]:
+    d = (
+        f"extern void f62a_{name}(void*, const void*); extern void f62b_{name}(void*, u32); "
+        f"extern void f62c_{name}(void*, u32); extern const u8 g62_{name}[];"
+    )
+    c = f"void {name}(void* a, const u8* b) {{ f62a_{name}(a, g62_{name}); f62b_{name}(a, *(const u32*)(b + {off})); f62c_{name}(a, {k}); }}"
     return d, c
 
 
