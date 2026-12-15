@@ -602,15 +602,22 @@ extern const char g_str_141088640[];
 extern const char g_str_1410886A0[];
 extern const char g_str_141088700[];
 extern const char g_str_141088760[];
+extern const char g_str_141088010[];
+extern const char g_str_141088380[];
+extern const char g_str_1410887C0[];
+extern const char g_str_141088830[];
+extern const char g_str_1410888A0[];
+extern const char g_str_141088B40[];
+extern const char g_str_141088BB0[];
 extern void reg_141088070(u64, u32, const char*, u32, u32, u32);
-template <const char* Str>
+template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
     const char* p = Str;
     while (u32 c = static_cast<u8>(*p++)) {
         h = (c ^ h) * 0x1000193u;
     }
-    reg_141088070(idx * 2, 11, Str, h, -6, 0);
+    reg_141088070(idx * Scale, 11, Str, h, -6, 0);
 }
 
 struct S_C5E0 {
@@ -1582,5 +1589,12 @@ void sub_141088640(u64, u64 idx) { fnv_reg_11<g_str_141088640>(idx); }
 void sub_1410886A0(u64, u64 idx) { fnv_reg_11<g_str_1410886A0>(idx); }
 void sub_141088700(u64, u64 idx) { fnv_reg_11<g_str_141088700>(idx); }
 void sub_141088760(u64, u64 idx) { fnv_reg_11<g_str_141088760>(idx); }
+void sub_141088010(u64, u64 idx) { fnv_reg_11<g_str_141088010>(idx); }
+void sub_141088380(u64, u64 idx) { fnv_reg_11<g_str_141088380>(idx); }
+void sub_1410887C0(u64, u64 idx) { fnv_reg_11<g_str_1410887C0, 40>(idx); }
+void sub_141088830(u64, u64 idx) { fnv_reg_11<g_str_141088830, 40>(idx); }
+void sub_1410888A0(u64, u64 idx) { fnv_reg_11<g_str_1410888A0, 40>(idx); }
+void sub_141088B40(u64, u64 idx) { fnv_reg_11<g_str_141088B40, 40>(idx); }
+void sub_141088BB0(u64, u64 idx) { fnv_reg_11<g_str_141088BB0, 40>(idx); }
 
 } // namespace wow
