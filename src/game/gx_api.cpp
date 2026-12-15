@@ -758,6 +758,21 @@ struct S_66D0 : MsgBase { u64 f20, f28, f30; S_66D0() : f20(0), f28(0), f30(0) {
 struct S_9DC0 : MsgBase { u64 pad; u64 f28, f30, f38; S_9DC0() : f28(0), f30(0), f38(0) {} };
 struct S_AF10_B { u32 f00; u8 f04; u32 f08; u8 f0c; };
 struct S_8310 : MsgBase { u64 pad; u64 f28, f30, f38; S_8310() : f28(0), f30(0), f38(0) {} };
+extern u8 g_obj_1404FDDE0[];
+struct S_2B00 { u8 pad[0x1c]; int f1c; };
+extern u8 g_obj_140518E10[];
+struct S_40E0 { u8 pad0[0x16]; u8 f16; u64 f18; };
+extern u8 g_obj_140713510[];
+extern u8 g_obj_140713C40[];
+extern u8 g_obj_140715BA0[];
+extern u8 g_obj_140718590[];
+extern u8 g_obj_14071F2F0[];
+extern u8 g_obj_14071FA20[];
+extern u8 g_obj_140720390[];
+extern u8 g_obj_140722140[];
+extern u8 g_obj_140722FA0[];
+extern u8 g_obj_1407257B0[];
+extern u8 g_obj_140725EE0[];
 struct S_34D0 { u8 pad0[0x18]; int f18; };
 struct S_34E0 { u8 pad0[0x18]; long long f18; u8 pad1[0x10]; int f30; };
 extern u32 g_val_1414A6440;
@@ -2072,5 +2087,26 @@ S_9DC0* sub_140AE9DC0(S_9DC0* s) { return new (s) S_9DC0(); }
 
 void sub_140B1AF10(S_AF10_B* s) { s->f00 = 0; s->f04 = 0; s->f08 = 0; s->f0c = 0; }
 S_8310* sub_1424F8310(S_8310* s) { return new (s) S_8310(); }
+
+void sub_14029E530(u8* p, u64 v) { *reinterpret_cast<u64*>(p + 0xc0) = v; }
+void* sub_14038F270(u8* p) { return p + 0x80; }
+void* sub_140492280(u8* p) { return p + 0xf8; }
+void* sub_1404FDDE0() { return g_obj_1404FDDE0; }
+void sub_140502B00(u8* const* a, const S_2B00* b, u32 v) { *reinterpret_cast<u32*>(*a + b->f1c) = v; }
+void* sub_140518E10() { return g_obj_140518E10; }
+void sub_14055B0F0(u64* p, u64 v) { *p = v; }
+void* sub_1406C3A20(u8* p) { return p + 4; }
+void sub_1406C40E0(S_40E0* s, u64 a, u8 b) { s->f18 = a; s->f16 = b; }
+void* sub_140713510() { return g_obj_140713510; }
+void* sub_140713C40() { return g_obj_140713C40; }
+void* sub_140715BA0() { return g_obj_140715BA0; }
+void* sub_140718590() { return g_obj_140718590; }
+void* sub_14071F2F0() { return g_obj_14071F2F0; }
+void* sub_14071FA20() { return g_obj_14071FA20; }
+void* sub_140720390() { return g_obj_140720390; }
+void* sub_140722140() { return g_obj_140722140; }
+void* sub_140722FA0() { return g_obj_140722FA0; }
+void* sub_1407257B0() { return g_obj_1407257B0; }
+void* sub_140725EE0() { return g_obj_140725EE0; }
 
 } // namespace wow
