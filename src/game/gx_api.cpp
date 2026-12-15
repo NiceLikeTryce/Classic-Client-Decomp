@@ -680,6 +680,14 @@ extern u32 g_val_1416505B0;
 extern u32 g_val_141A58560;
 extern u8 g_obj_1407AD7C0[];
 struct S_6A70 { u8 pad[0x20]; u8 f20; u32 f24; };
+extern u8 g_obj_1401E2750[];
+extern void helper_1404FE934(void*);
+extern void helper_14020BD90(void*, void*, u32, u32);
+extern void helper_14020C8F0(void*, void*, u32, void*);
+extern void helper_14031CA70(void*);
+extern void helper_1403AEDD0(void*);
+struct S_0300 { u64 f00; void* f08; void* f10; };
+extern void helper_14040E240(void*, void*);
 struct S_34D0 { u8 pad0[0x18]; int f18; };
 struct S_34E0 { u8 pad0[0x18]; long long f18; u8 pad1[0x10]; int f30; };
 extern u32 g_val_1414A6440;
@@ -1905,5 +1913,12 @@ u32 sub_1417ED1D0(u32 a) { return a; }
 u8 sub_141BC1030(const u8* p, int i) { return p[i]; }
 void sub_141CDE8D0(u8* p) { *reinterpret_cast<u64*>(p + 0x60) = 0x3f800000ULL; }
 u32 sub_14258BA30(const u8* p) { return *reinterpret_cast<const u32*>(p + 0x130); }
+
+void sub_1401E2750() { helper_1404FE934(g_obj_1401E2750); }
+void sub_14020B190(void* a, void*, void* b, void*, u32 c, u32 d) { helper_14020BD90(a, b, c, d); }
+void sub_1402B1AF0(void* a, u32 b, void* c, void* d) { helper_14020C8F0(a, c, b, d); }
+void sub_140325B10(void* a) { helper_14031CA70(a); }
+void sub_1403ADA90(void* a) { helper_1403AEDD0(a); }
+void sub_140410300(const S_0300* s) { helper_14040E240(s->f08, s->f10); }
 
 } // namespace wow
