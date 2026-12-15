@@ -1062,6 +1062,9 @@ extern const u8* g_p141FE9230;
 void h_1420978F0(u64, u64, u64, u64);
 extern float g_f1423A3B30;
 extern u8 g_b142447080;
+extern u8 g_obj_141743730[];
+extern u8 g_obj_141D8E879[];
+extern u8 g_obj_141D8E891[];
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -2780,4 +2783,17 @@ u32 sub_1423F0A60(const u32* a) { return a[7] * a[6] * a[2] + a[3] * 8; }
 u64* sub_1423F3EE0(u64* a) { a[0] = 0; a[3] = 0; a[1] = 0; a[2] = 0; a[4] = 0; return a; }
 void sub_14243FD80(u32* a) { u32 v = a[0x3b0 / 4]; a[0x3a0 / 4] = v; a[0x39c / 4] = v; }
 u32 sub_142447080(const u32* a) { u32 v = a[0x3e4 / 4]; return g_b142447080 ? v : (v & ~1u); }
+u8 sub_140510454() { return 0; }
+u8 sub_1408EC6B3() { return 0; }
+u32 sub_14160BDE6() { return 0x9u; }
+void* sub_141743730() { return g_obj_141743730; }
+u32 sub_141765ED8() { return 0x1u; }
+u8 sub_1417FAC3F() { return 0; }
+u8 sub_1418E0F9E() { return 0; }
+u32 sub_141A305C5() { return 0; }
+u32 sub_141A8B09F() { return 0; }
+u32 sub_141BD93B4() { return 0; }
+u32 sub_141CE1636() { return 0; }
+void* sub_141D8E879() { return g_obj_141D8E879; }
+void* sub_141D8E891() { return g_obj_141D8E891; }
 } // namespace wow
