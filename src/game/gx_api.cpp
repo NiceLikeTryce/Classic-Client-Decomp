@@ -1366,6 +1366,15 @@ extern u32 h_1101C70();
 extern void h_133AE10(u8*, u64, u64, u32*);
 extern u64 g_1B5CBB0[2]; extern void h_1B5CBB0(u64*);
 
+extern void h_1C51130(u8*);
+extern i32 h_1C73F30_1(u64, u64*); extern void h_1C73F30_2(u64, u32, u64);
+extern i32 h_1C76BD0_1(u64, u64*); extern void h_1C76BD0_2(u64, u64, u64);
+extern void h_1E3FBE0(u8*);
+extern u8 g_215C780[]; extern void h_215C780_1(u8*); extern void h_215C780_2(u8*);
+extern i32 h_243AA00_1(u8*, i32, i32); extern void h_243AA00_2(u8*, i32, u32);
+extern void h_24B4A80(u8*);
+extern void h_24D76F0(u8*);
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -3412,4 +3421,13 @@ u8* sub_140B14030(u8* a, u32 b) { h_B14030(a + 0x20); if (b & 1) h_2CA1B0(a, 0x3
 void sub_141101C70(u8* a, u32 b) { u32 t = h_1101C70(); if (b > t) *(u32*)(a + 0xe8) = b - t; }
 void sub_14133AE10(u8* a, u64 b, u64 c, u32* d) { h_133AE10(a, b, c, d); if (a[0x2b0] & 1) *d = 1; }
 void sub_141B5CBB0() { for (i32 i = 0; i < 2; i++) h_1B5CBB0(&g_1B5CBB0[i]); }
+u8* sub_141C51130(u8* a, u32 b) { h_1C51130(a); if (b & 1) h_2CA1B0(a, 0x38); return a; }
+void sub_141C73F30(u64 a, u32 b, u64 c) { u64 p; if (h_1C73F30_1(a, &p) == 0) h_1C73F30_2(p, b, c); }
+void sub_141C76BD0(u64 a, u64 b, u64 c) { u64 p; if (h_1C76BD0_1(a, &p) == 0) h_1C76BD0_2(p, b, c); }
+u8* sub_141E3FBE0(u8* a, u32 b) { h_1E3FBE0(a); if (b & 1) h_2CA1B0(a, 0x80); return a; }
+u8* sub_14215C780(u8* a, u32 b) { *(void**)a = g_215C780; h_215C780_1(a); h_215C780_2(a); if (b & 1) h_2CA1B0(a, 0x90); return a; }
+void sub_14243AA00(u8* a, u32 b) { i32 d = *(i32*)(a + 0x3b0); i32 x = h_243AA00_1(a, d, *(i32*)(a + 0x358) - d); if (x) h_243AA00_2(a, x, b); }
+void sub_14243AA40(u8* a, u32 b) { i32 x = h_243AA00_1(a, 0, *(i32*)(a + 0x3b0)); if (x) h_243AA00_2(a, -x, b); }
+u8* sub_1424B4A80(u8* a, u32 b) { h_24B4A80(a + 0x20); if (b & 1) h_2CA1B0(a, 0x68); return a; }
+u8* sub_1424D76F0(u8* a, u32 b) { h_24D76F0(a + 0x20); if (b & 1) h_2CA1B0(a, 0x168); return a; }
 } // namespace wow
