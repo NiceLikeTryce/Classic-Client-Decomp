@@ -2058,6 +2058,42 @@ extern "C" void h_250EAA0(void*, void*);
 extern "C" void h_250E570(void*, u8);
 extern "C" void h_4E1910(void*);
 extern "C" void h_4E1940(void*);
+extern "C" void h_8BDB70();
+extern "C" void h_8BDE50();
+extern "C" void h_8BE140();
+extern "C" void h_8BE490();
+extern "C" f32 h_24E5D0();
+extern u8 g_9F8560_p[];
+extern "C" void h_5B8DF0(void*, f32);
+extern "C" void h_3E8E00(void*, u32);
+extern "C" void h_3E8E20(void*, u32);
+extern u8 g_A162E0_1[];
+extern u8 g_A162E0_2[];
+extern "C" void h_3E87E0(void*, u32);
+extern "C" void h_3E8870(void*, u32);
+extern u8 g_A16370_1[];
+extern u8 g_A16370_2[];
+extern "C" void h_1056800(u32);
+extern "C" void h_1056820(u32);
+extern "C" void h_1056840(u32);
+extern "C" void h_1056860(u32);
+extern "C" void h_1056880(u32);
+extern "C" void h_10568A0(u32);
+extern "C" void h_10568C0(u32);
+extern "C" void h_10568E0(u32);
+extern "C" void h_1056900(u32);
+extern "C" void h_1056920(u32);
+extern "C" void h_1060AD0(void*);
+extern "C" void h_1060AF0(void*);
+extern "C" void h_1060B10(void*);
+extern u8 g_F4D680_1[];
+extern u8 g_F4D680_2[];
+extern u8 g_F4D680_3[];
+extern "C" void h_14E6FB0(u32);
+extern "C" void h_14EEC50(void*, u32);
+extern u8 g_14E79D0_1[];
+extern u8 g_14E79D0_2[];
+extern u8 g_14E79D0_3[];
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -6695,6 +6731,47 @@ void sub_14255F130(u8* a, u64* b) {
     *b = *(u64*)(a + 0x130);
     *(u64**)(a + 0x130) = b;
     h_4E1940(a);
+}
+
+
+void sub_1408B9FD0() {
+    h_8BDB70();
+    h_8BDE50();
+    h_8BE140();
+    h_8BE490();
+}
+
+void sub_1409F8560() {
+    f32 v = h_24E5D0();
+    h_5B8DF0(g_9F8560_p, v);
+}
+
+void sub_140A162E0() {
+    h_3E8E00(g_A162E0_1, 0);
+    h_3E8E20(g_A162E0_2, 0);
+}
+
+void sub_140A16370() {
+    h_3E87E0(g_A16370_1, 0);
+    h_3E8870(g_A16370_2, 0);
+}
+
+void sub_140E2BD90() {
+    h_1056800(0); h_1056820(0); h_1056840(0); h_1056860(0); h_1056880(0);
+    h_10568A0(0); h_10568C0(0); h_10568E0(0); h_1056900(0); h_1056920(0);
+}
+
+void sub_140F4D680() {
+    h_1060AD0(g_F4D680_1);
+    h_1060AF0(g_F4D680_2);
+    h_1060B10(g_F4D680_3);
+}
+
+void sub_1414E79D0() {
+    h_3E8E00(g_14E79D0_1, 0);
+    h_3E8E20(g_14E79D0_2, 0);
+    h_14E6FB0(0);
+    h_14EEC50(g_14E79D0_3, 0);
 }
 
 } // namespace wow
