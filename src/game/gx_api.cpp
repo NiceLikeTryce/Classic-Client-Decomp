@@ -679,6 +679,7 @@ extern u8 g_b_1415F14A0;
 extern u32 g_val_1416505B0;
 extern u32 g_val_141A58560;
 extern u8 g_obj_1407AD7C0[];
+struct S_6A70 { u8 pad[0x20]; u8 f20; u32 f24; };
 struct S_34D0 { u8 pad0[0x18]; int f18; };
 struct S_34E0 { u8 pad0[0x18]; long long f18; u8 pad1[0x10]; int f30; };
 extern u32 g_val_1414A6440;
@@ -1895,5 +1896,14 @@ void sub_1423F7380(void*, u8* b, u8* c, u8* d) {
     *reinterpret_cast<void**>(d + 0x28) = b;
     *reinterpret_cast<void**>(c + 0x10) = b;
 }
+
+u64 sub_14036C620(const u64* p, u64 off) { return *p + off; }
+u8* sub_1403FFED0(u64 a, u8* b) { return b + 0x28 + a; }
+u8 sub_140604910(const u8* p) { return p[3]; }
+void sub_1412A6A70(S_6A70* s, u8 a, u32 b) { s->f20 = a; s->f24 = b; }
+u32 sub_1417ED1D0(u32 a) { return a; }
+u8 sub_141BC1030(const u8* p, int i) { return p[i]; }
+void sub_141CDE8D0(u8* p) { *reinterpret_cast<u64*>(p + 0x60) = 0x3f800000ULL; }
+u32 sub_14258BA30(const u8* p) { return *reinterpret_cast<const u32*>(p + 0x130); }
 
 } // namespace wow
