@@ -49,8 +49,12 @@ struct Rect16 {
 };
 
 struct GxApiV {
-    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
-    virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+    virtual void f0(); virtual void f1(); virtual void f2();
+    virtual void f3(u32);
+    virtual void f4();
+    virtual bool f5(void*);
+    virtual void f6();
+    virtual void f7();
     virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
     virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
     virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
@@ -100,6 +104,17 @@ extern u8 g_ptr_1403E4120[];
 extern u8 g_ptr_1403E4130[];
 extern Gx152* g_gx152_1403E4140;
 extern GxApiV* g_gxv_1403E3960;
+extern u8 g_flag_1403E4160;
+extern u8 g_flag_1403E4170;
+extern void fn_1403E3C50(u32);
+extern u8 g_cs_1403E3C50[];
+extern void lock_cs_1403E3C50(void*);
+extern void unlock_cs_1403E3C50(void*);
+extern u8 g_flag1_1403E3C50;
+extern u32 g_gen_1403E3C50;
+extern GxApiV* g_gxv_1403E3C50;
+extern void* g_lock_1403E3C50;
+extern void unlock_gx_1403E3C50(void*);
 
 u32 sub_1403E2B50(const S_b50* s) {
     u32 v = s->f14 >> 28;
@@ -225,6 +240,31 @@ Rect16 sub_1403E3960(void* arg) {
     Rect16 r;
     _mm_storeu_ps(r.v, _mm_setzero_ps());
     return r;
+}
+
+u8 sub_1403E4160() {
+    return g_flag_1403E4160;
+}
+
+u8 sub_1403E4170() {
+    return g_flag_1403E4170;
+}
+
+void sub_1403E3C50() {
+    fn_1403E3C50(2);
+    fn_1403E3C50(1);
+    fn_1403E3C50(0);
+    lock_cs_1403E3C50(g_cs_1403E3C50);
+    g_flag1_1403E3C50 = 1;
+    if (g_gxv_1403E3C50) {
+        g_gxv_1403E3C50->f7();
+        g_gxv_1403E3C50->f3(0);
+        g_gxv_1403E3C50 = nullptr;
+    }
+    ++g_gen_1403E3C50;
+    g_flag1_1403E3C50 = 0;
+    unlock_cs_1403E3C50(g_cs_1403E3C50);
+    unlock_gx_1403E3C50(g_lock_1403E3C50);
 }
 
 } // namespace wow
