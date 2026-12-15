@@ -688,6 +688,15 @@ extern void helper_14031CA70(void*);
 extern void helper_1403AEDD0(void*);
 struct S_0300 { u64 f00; void* f08; void* f10; };
 extern void helper_14040E240(void*, void*);
+extern void helper_1405B06C0_t();
+extern const u8 g_data_14097C8C0[];
+extern void helper_14097F0C0(void*, const u8*, u32);
+extern void helper_141BBC7E0();
+extern void helper_140BB4AA0();
+extern void helper_141438A80(void*, void*);
+extern void helper_1415BFFB0();
+extern void helper_14248E790();
+extern void helper_1415F5E30(void*, u32, u32, u32);
 struct S_34D0 { u8 pad0[0x18]; int f18; };
 struct S_34E0 { u8 pad0[0x18]; long long f18; u8 pad1[0x10]; int f30; };
 extern u32 g_val_1414A6440;
@@ -1920,5 +1929,14 @@ void sub_1402B1AF0(void* a, u32 b, void* c, void* d) { helper_14020C8F0(a, c, b,
 void sub_140325B10(void* a) { helper_14031CA70(a); }
 void sub_1403ADA90(void* a) { helper_1403AEDD0(a); }
 void sub_140410300(const S_0300* s) { helper_14040E240(s->f08, s->f10); }
+
+void sub_1405B06C0() { helper_1405B06C0_t(); }
+void sub_14097CC20(void* a, u8 b) { helper_14097F0C0(a, g_data_14097C8C0, b); }
+void sub_140A05D10() { helper_141BBC7E0(); }
+void sub_140B92B10() { helper_140BB4AA0(); }
+void sub_14143FDC0(void* a, void** b) { helper_141438A80(a, *b); }
+void sub_1415C0110() { helper_1415BFFB0(); }
+void sub_1415DED10() { helper_14248E790(); }
+void sub_1415E6DF0(void* a) { helper_1415F5E30(a, 0, 0, 0); }
 
 } // namespace wow
