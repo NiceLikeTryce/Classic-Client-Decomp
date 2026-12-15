@@ -883,6 +883,14 @@ def main() -> int:
             elif n_ins == SIG_7_ECX0:
                 d, c = gen_7_ecx0(row["name"])
                 cands.append((row, b, d, c))
+            elif n_ins == SIG_7_EDX0:
+                d, c = gen_7_edx0(row["name"])
+                cands.append((row, b, d, c))
+            else:
+                dlk = match_7_dlk(ins)
+                if dlk is not None:
+                    d, c = gen_7_dlk(row["name"], dlk)
+                    cands.append((row, b, d, c))
         if 7 <= sz <= 12:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1691,7 +1699,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_82.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_83.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1702,7 +1710,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_82.cpp"
+            row["unit"] = "src/game/sweep_templates_83.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1711,7 +1719,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_82.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_83.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -4204,6 +4212,25 @@ def match_10_ecxk(ins_list: list) -> str | None:
 
 def gen_10_ecxk(name: str, k: str) -> tuple[str, str]:
     return f"extern void f10k_{name}(u32);", f"void {name}() {{ f10k_{name}({k}); }}"
+
+
+SIG_7_EDX0 = ["xor edx, edx", "jmp T"]
+
+
+def gen_7_edx0(name: str) -> tuple[str, str]:
+    return f"extern void f7d0_{name}(void*, u32);", f"void {name}(void* a) {{ f7d0_{name}(a, 0); }}"
+
+
+def match_7_dlk(ins_list: list) -> str | None:
+    if len(ins_list) != 2 or ins_list[1].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    m = re.fullmatch(r"mov dl, (0x[0-9a-f]+|\d+)", n[0])
+    return m.group(1) if m else None
+
+
+def gen_7_dlk(name: str, k: str) -> tuple[str, str]:
+    return f"extern void f7dl_{name}(void*, u8);", f"void {name}(void* a) {{ f7dl_{name}(a, {k}); }}"
 
 
 if __name__ == "__main__":

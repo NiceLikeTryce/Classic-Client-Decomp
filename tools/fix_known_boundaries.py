@@ -140,6 +140,8 @@ def main() -> int:
         (rb"\x48\x8b\x41\x08\x48\x8b\x09\xff\x60", 11, lambda ins: st.match_11_objcb(ins) is not None),
         (rb"\xb9....\xe9", 10, lambda ins: st.match_10_ecxk(ins) is not None),
         (rb"\x48\x8b\x89....\x48\x8b\x01\xff\x60", 14, lambda ins: st.match_vcall1(ins) is not None),
+        (rb"\x33\xd2\xe9", 7, lambda ins: [st.norm(x) for x in ins] == st.SIG_7_EDX0),
+        (rb"\xb2.\xe9", 7, lambda ins: st.match_7_dlk(ins) is not None),
     ]
 
     hits: list[tuple[int, int]] = []
