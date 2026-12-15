@@ -1558,6 +1558,9 @@ extern u8 g_1549580_s5[];
 extern u8 g_1549580_s6[];
 extern void h_1549580(u32, u8*, u32, u8*);
 
+
+extern long long h_4E9D80(long long);
+
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -3997,6 +4000,13 @@ void sub_141549580(u8* a) {
     *(u32*)(a + 0x24) = 0x100;
     *(u32*)(a + 0x28) = 0x20;
     *(u64*)(a + 0x38) = 0xac44;
+}
+
+
+long long sub_1404E9D80(u8* a) {
+    if (!a) return 0;
+    long long p = *(long long*)(a - 8);
+    return h_4E9D80(p) + (p - (long long)a);
 }
 
 } // namespace wow
