@@ -47,9 +47,12 @@ def main() -> int:
         return False
 
     checks = [
-        (rb"\x48\x8d\x05....\x48\x83\xc8\x01\x48\x8d\x0d....\x48\x89\x05", 30, lambda ins: [st.norm(x) for x in ins] == st.SIG_30_INIT),
-        (rb"\x48\xb8\x00\x00\x00\x00\x00\x00\x00\x80\x48\x85\x05", 46, lambda ins: [st.norm(x) for x in ins] == st.SIG_46_FREE),
-        (rb"\x56\x48\x83\xec\x20\x48\x8b\x41\x08\x48\x8b\xf1\x48\x85\xc0", 142, lambda ins: [st.norm(x) for x in ins] == st.SIG_142_HTD),
+        (rb"\xe9", 5, lambda ins: [st.norm(x) for x in ins] == st.SIG_5_JMP),
+        (rb"\x48\x8b\x0d....\xe9", 12, lambda ins: [st.norm(x) for x in ins] == st.SIG_12_GLOB),
+        (rb"\x48\x8b\x89....\xe9", 12, lambda ins: st.match_rcx_deref_jmp(ins) is not None),
+        (rb"\x48\x8b\x49.\xe9", 9, lambda ins: st.match_rcx_deref_jmp(ins) is not None),
+        (rb"\x48\x81\xc1....\xe9", 12, lambda ins: st.match_rcx_add_jmp(ins) is not None),
+        (rb"\x48\x83\xc1.\xe9", 9, lambda ins: st.match_rcx_add_jmp(ins) is not None),
     ]
 
     hits: list[tuple[int, int]] = []
@@ -57,6 +60,8 @@ def main() -> int:
     for rx, sz, fn in checks:
         for mt in re.finditer(rx, raw, re.DOTALL):
             rva = va0 + mt.start()
+            if sz <= 12 and (mt.start() == 0 or rva % 16 != 0 or raw[mt.start() - 1] != 0xCC or raw[mt.start() + sz : mt.start() + sz + 2] != b"\xcc\xcc"):
+                continue
             if overlaps_matched(rva, rva + sz):
                 continue
             if any(rva < tb and ta < rva + sz for ta, tb in taken_ranges):

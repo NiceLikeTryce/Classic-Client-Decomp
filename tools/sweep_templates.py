@@ -687,6 +687,28 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_126_HT:
                 d, c = gen_126_ht(row["name"])
                 cands.append((row, b, d, c))
+        if sz == 5:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_5_JMP:
+                d, c = gen_5_jmp(row["name"])
+                cands.append((row, b, d, c))
+        if sz in (9, 12):
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if sz == 12 and [norm(x) for x in ins] == SIG_12_GLOB:
+                d, c = gen_12_glob(row["name"])
+                cands.append((row, b, d, c))
+            else:
+                om = match_rcx_deref_jmp(ins)
+                if om is not None:
+                    d, c = gen_rcx_deref_jmp(row["name"], om)
+                    cands.append((row, b, d, c))
+                else:
+                    oa = match_rcx_add_jmp(ins)
+                    if oa is not None:
+                        d, c = gen_rcx_add_jmp(row["name"], oa)
+                        cands.append((row, b, d, c))
         if sz == 30:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1065,7 +1087,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_41.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_42.cpp"
     lines = ['#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1076,7 +1098,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_41.cpp"
+            row["unit"] = "src/game/sweep_templates_42.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1085,7 +1107,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_41.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_42.cpp"] = {"claimed_at": "2026-12-13", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -1909,6 +1931,46 @@ def gen_142_htd(name: str) -> tuple[str, str]:
         f"ff142_{name}(ht->buckets, &gt2_{name}, -6, 0); ht->buckets = nullptr; }}"
     )
     return d, c
+
+
+SIG_5_JMP = ["jmp T"]
+
+
+def gen_5_jmp(name: str) -> tuple[str, str]:
+    return f"extern void fj5_{name}();", f"void {name}() {{ fj5_{name}(); }}"
+
+
+SIG_12_GLOB = ["mov rcx, qword ptr [rip]", "jmp T"]
+
+
+def gen_12_glob(name: str) -> tuple[str, str]:
+    return f"extern void* gg12_{name}; extern void fg12_{name}(void*);", f"void {name}() {{ fg12_{name}(gg12_{name}); }}"
+
+
+def match_rcx_deref_jmp(ins_list: list) -> str | None:
+    if len(ins_list) != 2 or ins_list[1].mnemonic != "jmp":
+        return None
+    m = re.fullmatch(r"mov rcx, qword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\]", norm(ins_list[0]))
+    return m.group(1) if m else None
+
+
+def gen_rcx_deref_jmp(name: str, off: str) -> tuple[str, str]:
+    return f"extern void fmd_{name}(void*);", f"void {name}(u8* p) {{ fmd_{name}(*reinterpret_cast<void**>(p + {off})); }}"
+
+
+def match_rcx_add_jmp(ins_list: list) -> str | None:
+    if len(ins_list) != 2 or ins_list[1].mnemonic != "jmp":
+        return None
+    n0 = norm(ins_list[0])
+    m = re.fullmatch(r"add rcx, (-?0x[0-9a-f]+|-?\d+)", n0)
+    if m:
+        return m.group(1)
+    m2 = re.fullmatch(r"sub rcx, (-?0x[0-9a-f]+|-?\d+)", n0)
+    return f"-({m2.group(1)})" if m2 else None
+
+
+def gen_rcx_add_jmp(name: str, off: str) -> tuple[str, str]:
+    return f"extern void fma_{name}(u8*);", f"void {name}(u8* p) {{ fma_{name}(p + ({off})); }}"
 
 
 if __name__ == "__main__":
