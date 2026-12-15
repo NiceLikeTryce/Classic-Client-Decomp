@@ -539,6 +539,13 @@ struct S_2650_C3 : MsgBase {
 };
 struct S_3960 { u32 a, b, c, d; u8 rest[1]; };
 extern void helper_140B23960(u8*, const u8*);
+struct S_9400 : MsgBase {
+    u64 f20, f28, f30;
+    u64 f38, f40;
+    u8 f48;
+    u64 f50, f58, f60;
+    S_9400() : f20(0), f28(0), f30(0), f48(0), f50(0), f58(0), f60(0) {}
+};
 
 struct S_C5E0 {
     u8 pad0[0x168];
@@ -1403,6 +1410,10 @@ bool sub_140B23960(S_3960* dst, const S_3960* src) {
 
 S_2650_C3* sub_140C32650(S_2650_C3* self) {
     return new (self) S_2650_C3();
+}
+
+S_9400* sub_1424F9400(S_9400* self) {
+    return new (self) S_9400();
 }
 
 } // namespace wow
