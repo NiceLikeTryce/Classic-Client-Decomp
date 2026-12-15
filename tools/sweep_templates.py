@@ -1098,8 +1098,29 @@ def main() -> int:
         if sz == 32:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
-            if [norm(x) for x in ins] == SIG_32_V16F:
+            n_ins = [norm(x) for x in ins]
+            if n_ins == SIG_32_V16F:
                 d, c = gen_32_v16f(row["name"])
+                cands.append((row, b, d, c))
+            elif n_ins == SIG_32_U8U32U8:
+                d, c = gen_32_u8u32u8(row["name"])
+                cands.append((row, b, d, c))
+            elif n_ins == SIG_32_U8V16:
+                d, c = gen_32_u8v16(row["name"])
+                cands.append((row, b, d, c))
+        if 56 <= sz <= 70:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            f64 = match_64_f3(ins)
+            if f64 is not None:
+                d, c = gen_64_f3(row["name"], *f64)
+                cands.append((row, b, d, c))
+        if 74 <= sz <= 86:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            m80 = match_80_memmove(ins)
+            if m80 is not None:
+                d, c = gen_79_memmove(row["name"], m80)
                 cands.append((row, b, d, c))
         if 12 <= sz <= 18:
             b = match_mod.read_rva(pe, rva, sz)
@@ -1580,7 +1601,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_74.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_75.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1591,7 +1612,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_74.cpp"
+            row["unit"] = "src/game/sweep_templates_75.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1600,7 +1621,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_74.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_75.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -3834,6 +3855,77 @@ SIG_16_CALL0 = ["sub rsp, 0x28", "call T", "xor eax, eax", "add rsp, 0x28", "ret
 
 def gen_16_call0(name: str) -> tuple[str, str]:
     return f"extern void f16z_{name}();", f"u32 {name}() {{ f16z_{name}(); return 0; }}"
+
+
+SIG_32_U8U32U8 = [
+    "lea rax, [rip]", "mov dword ptr [rcx + 0x18], 0", "mov qword ptr [rcx], rax", "mov rax, rcx",
+    "mov byte ptr [rcx + 0x20], dl", "mov dword ptr [rcx + 0x24], r8d", "mov byte ptr [rcx + 0x28], r9b", "ret"
+]
+
+
+def gen_32_u8u32u8(name: str) -> tuple[str, str]:
+    d = f"struct O32x_{name} {{ void* vtbl; u64 a, b; u32 len; u32 pad; u8 x; u32 y; u8 z; }}; extern void* vt32x_{name};"
+    c = f"O32x_{name}* {name}(O32x_{name}* p, u8 a, u32 b, u8 c) {{ p->len = 0; p->vtbl = &vt32x_{name}; p->x = a; p->y = b; p->z = c; return p; }}"
+    return d, c
+
+
+SIG_32_U8V16 = [
+    "lea rax, [rip]", "mov dword ptr [rcx + 0x18], 0", "mov qword ptr [rcx], rax", "mov rax, rcx",
+    "mov byte ptr [rcx + 0x20], dl", "movups xmm0, xmmword ptr [r8]", "movups xmmword ptr [rcx + 0x28], xmm0", "ret"
+]
+
+
+def gen_32_u8v16(name: str) -> tuple[str, str]:
+    d = f"struct O32y_{name} {{ void* vtbl; u64 a, b; u32 len; u32 pad; u8 x; u8 p2[7]; V16 v; }}; extern void* vt32y_{name};"
+    c = f"O32y_{name}* {name}(O32y_{name}* p, u8 a, const V16* v) {{ p->len = 0; p->vtbl = &vt32y_{name}; p->x = a; p->v = *v; return p; }}"
+    return d, c
+
+
+def match_64_f3(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 16 or ins_list[15].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:7] != [
+        "mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20",
+        "mov rbx, rdx", "mov rdi, rcx", "lea rdx, [rip]", "call T"
+    ] or n[8:10] != ["mov rcx, rdi", "call T"] or n[11:] != [
+        "mov rcx, rdi", "mov rbx, qword ptr [rsp + 0x30]", "add rsp, 0x20", "pop rdi", "jmp T"
+    ]:
+        return None
+    m1 = re.fullmatch(r"movss xmm1, dword ptr \[rbx \+ (0x[0-9a-f]+|\d+)\]", n[7])
+    m2 = re.fullmatch(r"mov edx, (0x[0-9a-f]+|\d+)", n[10])
+    if not (m1 and m2):
+        return None
+    return m1.group(1), m2.group(1)
+
+
+def gen_64_f3(name: str, off: str, k: str) -> tuple[str, str]:
+    d = (
+        f"extern void f64a_{name}(void*, const void*); extern void f64b_{name}(void*, f32); "
+        f"extern void f64c_{name}(void*, u32); extern const u8 g64_{name}[];"
+    )
+    c = f"void {name}(void* a, const u8* b) {{ f64a_{name}(a, g64_{name}); f64b_{name}(a, *(const f32*)(b + {off})); f64c_{name}(a, {k}); }}"
+    return d, c
+
+
+def match_80_memmove(ins_list: list) -> int | None:
+    if len(ins_list) != 22 or ins_list[21].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:5] != ["mov qword ptr [rsp + 8], rbx", "push rdi", "sub rsp, 0x20", "sub rdx, rcx", "mov rdi, r8"] or n[6] != "imul rdx" or n[8:11] != [
+        "mov rax, rdx", "shr rax, 0x3f", "add rdx, rax"
+    ] or n[11:13] != ["lea rbx, [rdx + rdx*8]", "mov rdx, rcx"] or n[14:] != [
+        "mov rcx, rdi", "mov r8, rbx", "call T",
+        "lea rax, [rbx + rdi]", "mov rbx, qword ptr [rsp + 0x30]", "add rsp, 0x20", "pop rdi", "ret"
+    ]:
+        return None
+    m1 = re.fullmatch(r"movabs rax, (0x[0-9a-f]+)", n[5])
+    m2 = re.fullmatch(r"sar rdx, (0x[0-9a-f]+|\d+)", n[7])
+    m3 = re.fullmatch(r"shl rbx, (0x[0-9a-f]+|\d+)", n[13])
+    if not (m1 and m2 and m3):
+        return None
+    sh = int(m3.group(1), 16) if m3.group(1).startswith("0x") else int(m3.group(1))
+    return 9 << sh
 
 
 if __name__ == "__main__":
