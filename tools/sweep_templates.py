@@ -1193,6 +1193,14 @@ def main() -> int:
             if k45i is not None:
                 d, c = gen_45_init(row["name"], k45i)
                 cands.append((row, b, d, c))
+            else:
+                k44f = match_44_dtorfree(ins)
+                if k44f is not None:
+                    d, c = gen_44_dtorfree(row["name"], k44f)
+                    cands.append((row, b, d, c))
+                elif sz == 44 and [norm(x) for x in ins] == SIG_44_INIT2:
+                    d, c = gen_44_init2(row["name"])
+                    cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1665,7 +1673,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_80.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_81.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1676,7 +1684,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_80.cpp"
+            row["unit"] = "src/game/sweep_templates_81.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1685,7 +1693,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_80.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_81.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -4109,6 +4117,33 @@ def match_45_init(ins_list: list) -> str | None:
 def gen_45_init(name: str, k: str) -> tuple[str, str]:
     d = f"extern void f45i_{name}(void*, const void*, u32); extern int f45a_{name}(void(*)()); extern u8 g45o_{name}, g45a_{name}[]; extern void g45d_{name}();"
     c = f"int {name}() {{ f45i_{name}(&g45o_{name}, g45a_{name}, {k}); return f45a_{name}(g45d_{name}); }}"
+    return d, c
+
+
+def match_44_dtorfree(ins_list: list) -> str | None:
+    if len(ins_list) != 12 or ins_list[11].mnemonic != "jmp":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[:8] != ["push rbx", "sub rsp, 0x20", "mov rcx, rdx", "mov rbx, rdx", "call T", "xor r9d, r9d", "lea rdx, [rip]", "mov rcx, rbx"] or n[9:] != [
+        "add rsp, 0x20", "pop rbx", "jmp T"
+    ]:
+        return None
+    m = re.fullmatch(r"lea r8d, \[r9 (- \d+)\]", n[8])
+    return m.group(1).replace(" ", "") if m else None
+
+
+def gen_44_dtorfree(name: str, k: str) -> tuple[str, str]:
+    d = f"extern void f44d_{name}(void*); extern void f44f_{name}(void*, const char*, i32, i32); extern const char g44f_{name}[];"
+    c = f"void {name}(void*, void* b) {{ f44d_{name}(b); f44f_{name}(b, g44f_{name}, {k}, 0); }}"
+    return d, c
+
+
+SIG_44_INIT2 = ["sub rsp, 0x28", "lea rcx, [rip]", "call T", "lea rcx, [rip]", "call T", "lea rcx, [rip]", "add rsp, 0x28", "jmp T"]
+
+
+def gen_44_init2(name: str) -> tuple[str, str]:
+    d = f"extern void f44i1_{name}(void*); extern void f44i2_{name}(void*); extern int f44at_{name}(void(*)()); extern u8 g44a_{name}, g44b_{name}; extern void g44d_{name}();"
+    c = f"int {name}() {{ f44i1_{name}(&g44a_{name}); f44i2_{name}(&g44b_{name}); return f44at_{name}(g44d_{name}); }}"
     return d, c
 
 
