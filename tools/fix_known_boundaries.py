@@ -54,6 +54,10 @@ def main() -> int:
         (rb"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20\x8b\xda\x48\x8b\xf9\xba", 45, lambda ins: st.match_45_p2k(ins) is not None),
         (rb"\x8b\x05....\xc1\xe8.\x24\x01\xc3", 12, lambda ins: st.match_12_gbit(ins) is not None),
         (rb"\x48\x83\xec\x28\x48\x8b\xca\x48\x8d\x15", 29, lambda ins: [st.norm(x) for x in ins] == st.SIG_29_STREQ),
+        (rb"\x48\xc7\x05....\x00\x00\x00\x00\xc3", 12, lambda ins: [st.norm(x) for x in ins] == st.SIG_12_GZERO),
+        (rb"\x8b\x81....\xc1\xe8.\x24\x01\xc3", 12, lambda ins: st.match_rcx_ubit(ins) is not None),
+        (rb"\x8b\x81....\xc1\xe8.\x83\xe0\x01\xc3", 13, lambda ins: st.match_rcx_ubit(ins) is not None),
+        (rb"\x0f\xb6\x81....\xc0\xe8.\x24\x01\xc3", 13, lambda ins: st.match_rcx_bbit(ins) is not None),
     ]
 
     hits: list[tuple[int, int]] = []

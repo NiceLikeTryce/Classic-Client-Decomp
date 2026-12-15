@@ -803,6 +803,38 @@ def main() -> int:
             if [norm(x) for x in ins] == SIG_29_STREQ:
                 d, c = gen_29_streq(row["name"])
                 cands.append((row, b, d, c))
+        if 9 <= sz <= 14:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            rb = match_rcx_ubit(ins)
+            if rb is not None:
+                d, c = gen_rcx_ubit(row["name"], *rb)
+                cands.append((row, b, d, c))
+            else:
+                bb = match_rcx_bbit(ins)
+                if bb is not None:
+                    d, c = gen_rcx_bbit(row["name"], *bb)
+                    cands.append((row, b, d, c))
+        if sz == 12:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            if [norm(x) for x in ins] == SIG_12_GZERO:
+                d, c = gen_12_gzero(row["name"])
+                cands.append((row, b, d, c))
+        if 10 <= sz <= 18:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            p14 = match_p14_b0(ins)
+            if p14 is not None:
+                d, c = gen_p14_b0(row["name"], *p14)
+                cands.append((row, b, d, c))
+        if 24 <= sz <= 34:
+            b = match_mod.read_rva(pe, rva, sz)
+            ins = list(md.disasm(b, int(row["address"], 16)))
+            c30 = match_30_copy_ret1(ins)
+            if c30 is not None:
+                d, c = gen_30_copy_ret1(row["name"], *c30)
+                cands.append((row, b, d, c))
         if 16 <= sz <= 22:
             b = match_mod.read_rva(pe, rva, sz)
             ins = list(md.disasm(b, int(row["address"], 16)))
@@ -1262,7 +1294,7 @@ def main() -> int:
     if not matched_names:
         return 0
 
-    out_cpp = ROOT / "src" / "game" / "sweep_templates_51.cpp"
+    out_cpp = ROOT / "src" / "game" / "sweep_templates_52.cpp"
     lines = ['#include <xmmintrin.h>', '#include "wow/types.h"', "", "namespace wow {", "", header, ""]
     for _, (d, c) in matched_names.items():
         lines.append(d)
@@ -1273,7 +1305,7 @@ def main() -> int:
     for row in rows:
         if row["name"] in matched_names:
             row["status"] = "matched"
-            row["unit"] = "src/game/sweep_templates_51.cpp"
+            row["unit"] = "src/game/sweep_templates_52.cpp"
 
     with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1282,7 +1314,7 @@ def main() -> int:
 
     owners_p = ROOT / "config" / "owners.json"
     owners = json.loads(owners_p.read_text(encoding="utf-8"))
-    owners["src/game/sweep_templates_51.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
+    owners["src/game/sweep_templates_52.cpp"] = {"claimed_at": "2026-12-14", "owner": "NiceLikeTryce"}
     owners_p.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
     return 0
 
@@ -2564,6 +2596,83 @@ SIG_29_STREQ = ["sub rsp, 0x28", "mov rcx, rdx", "lea rdx, [rip]", "call T", "te
 def gen_29_streq(name: str) -> tuple[str, str]:
     d = f"extern i32 f29s_{name}(const char*, const char*); extern const char g29s_{name}[];"
     c = f"bool {name}(void*, const char* s) {{ return f29s_{name}(s, g29s_{name}) == 0; }}"
+    return d, c
+
+
+def match_rcx_ubit(ins_list: list) -> tuple[str, str, str] | None:
+    if len(ins_list) != 4 or ins_list[3].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    m1 = re.fullmatch(r"mov eax, dword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[0])
+    m2 = re.fullmatch(r"shr eax, (0x[0-9a-f]+|\d+)", n[1])
+    if not m1 or not m2:
+        return None
+    if n[2] == "and al, 1":
+        return "bool", m1.group(1), m2.group(1)
+    if n[2] == "and eax, 1":
+        return "u32", m1.group(1), m2.group(1)
+    return None
+
+
+def gen_rcx_ubit(name: str, rty: str, off: str, k: str) -> tuple[str, str]:
+    return "", f"{rty} {name}(const u8* p) {{ return (*(const u32*)(p + {off}) >> {k}) & 1; }}"
+
+
+def match_rcx_bbit(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 4 or ins_list[3].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    m1 = re.fullmatch(r"movzx eax, byte ptr \[rcx \+ (0x[0-9a-f]+|\d+)\]", n[0])
+    m2 = re.fullmatch(r"shr al, (0x[0-9a-f]+|\d+)", n[1])
+    if not m1 or not m2 or n[2] != "and al, 1":
+        return None
+    return m1.group(1), m2.group(1)
+
+
+def gen_rcx_bbit(name: str, off: str, k: str) -> tuple[str, str]:
+    return "", f"bool {name}(const u8* p) {{ return (p[{off}] >> {k}) & 1; }}"
+
+
+SIG_12_GZERO = ["mov qword ptr [rip], 0", "ret"]
+
+
+def gen_12_gzero(name: str) -> tuple[str, str]:
+    return f"extern void* g12z_{name};", f"void {name}() {{ g12z_{name} = nullptr; }}"
+
+
+def match_p14_b0(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 4 or ins_list[3].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    m1 = re.fullmatch(r"mov rax, qword ptr \[rcx(?: \+ (0x[0-9a-f]+|\d+))?\]", n[0])
+    m2 = re.fullmatch(r"movzx eax, byte ptr \[rax \+ (0x[0-9a-f]+|\d+)\]", n[1])
+    if not m1 or not m2 or n[2] != "and al, 1":
+        return None
+    return (m1.group(1) or "0"), m2.group(1)
+
+
+def gen_p14_b0(name: str, o1: str, o2: str) -> tuple[str, str]:
+    return "", f"bool {name}(const u8* const* p) {{ return (*(*(const u8* const*)((const u8*)p + {o1}) + {o2})) & 1; }}"
+
+
+def match_30_copy_ret1(ins_list: list) -> tuple[str, str] | None:
+    if len(ins_list) != 9 or ins_list[8].mnemonic != "ret":
+        return None
+    n = [norm(x) for x in ins_list]
+    if n[0] != "sub rsp, 0x28" or n[5:8] != ["call T", "mov al, 1", "add rsp, 0x28"]:
+        return None
+    m1 = re.fullmatch(r"mov eax, dword ptr \[rdx \+ (0x[0-9a-f]+|\d+)\]", n[1])
+    m2 = re.fullmatch(r"add rdx, (0x[0-9a-f]+|\d+)", n[2])
+    m3 = re.fullmatch(r"mov dword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\], eax", n[3])
+    m4 = re.fullmatch(r"add rcx, (0x[0-9a-f]+|\d+)", n[4])
+    if not (m1 and m2 and m3 and m4) or m1.group(1) != m3.group(1) or m2.group(1) != m4.group(1):
+        return None
+    return m1.group(1), m2.group(1)
+
+
+def gen_30_copy_ret1(name: str, o1: str, o2: str) -> tuple[str, str]:
+    d = f"extern void f30c_{name}(u8*, u8*);"
+    c = f"bool {name}(u8* dst, u8* src) {{ *(u32*)(dst + {o1}) = *(u32*)(src + {o1}); f30c_{name}(dst + {o2}, src + {o2}); return true; }}"
     return d, c
 
 
