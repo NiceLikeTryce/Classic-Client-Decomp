@@ -2031,4 +2031,16 @@ void sub_141E11300(S_1280* s) { s->f18 = helper_141D911E0(); s->f20 = helper_141
 void sub_141E8CF70(S_1280* s) { s->f18 = helper_141DBB3A0(); s->f20 = helper_141DF5F60(); }
 void* sub_142268B60(u8* a, void* b) { helper_142267660(a + 8, b); return b; }
 
+bool sub_140874610(const u8* p) { return *reinterpret_cast<const u64*>(p + 0x80) == 0; }
+bool sub_1409C04C0(const u8* p) { return *reinterpret_cast<const int*>(p + 8) == -1; }
+bool sub_140C61370(const u8* p) { return *reinterpret_cast<const u64*>(p + 0x28) <= 0xffffULL; }
+bool sub_142293860(const u8* p) { return *reinterpret_cast<const long long*>(p + 0x28) != -1LL; }
+bool sub_14236CF70(u32 a) { return (a | 0xfffffu) == 0xfffffu; }
+bool sub_142373080(u32 a) { return (a | 0x1ffffu) == 0x1ffffu; }
+void sub_14119EA10(u8* p, f32 v) { *reinterpret_cast<f32*>(p + 0xcc) = v; }
+void sub_141AFC240(u8* p, f32 v) { *reinterpret_cast<f32*>(p + 0xfa24) = v; }
+f32 sub_14238B690(const u8* p) { return *reinterpret_cast<const f32*>(p + 0x156c); }
+f32 sub_14238B940(const u8* p) { return *reinterpret_cast<const f32*>(p + 0x634); }
+f32 sub_14238BAA0(const u8* p) { return *reinterpret_cast<const f32*>(p + 0x1494); }
+
 } // namespace wow
