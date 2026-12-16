@@ -180923,7 +180923,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141C46B80,0x01C46B80,154,sub_141C46B80,wip,src/game/block_113.cpp,0x0298F614
 0x0000000141C46C60,0x01C46C60,124,sub_141C46C60,wip,src/game/block_113.cpp,0x02AE9420
 0x0000000141C46CE0,0x01C46CE0,191,sub_141C46CE0,wip,src/game/block_113.cpp,0x02AE9420
-0x0000000141C46E60,0x01C46E60,312,sub_141C46E60,wip,src/game/block_113.cpp,0x02A3D2AC
+0x0000000141C46E60,0x01C46E60,29,sub_141C46E60,matched,src/game/gx_api.cpp,0x02A3D2AC
 0x0000000141C46FA0,0x01C46FA0,316,sub_141C46FA0,wip,src/game/block_113.cpp,0x02A3D1A0
 0x0000000141C470E0,0x01C470E0,491,sub_141C470E0,wip,src/game/block_113.cpp,0x02991954
 0x0000000141C472D0,0x01C472D0,206,sub_141C472D0,wip,src/game/block_113.cpp,0x02AFC000
@@ -259754,3 +259754,16 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141D15810,0x01D15810,29,sub_141D15810,matched,src/game/gx_api.cpp,
 0x0000000141D3F280,0x01D3F280,29,sub_141D3F280,matched,src/game/gx_api.cpp,
 0x0000000141D48670,0x01D48670,29,sub_141D48670,matched,src/game/gx_api.cpp,
+0x00000001408F0980,0x008F0980,31,sub_1408F0980,matched,src/game/gx_api.cpp,
+0x00000001411986D0,0x011986D0,15,sub_1411986D0,matched,src/game/gx_api.cpp,
+0x00000001411986E0,0x011986E0,15,sub_1411986E0,matched,src/game/gx_api.cpp,
+0x0000000141198C80,0x01198C80,15,sub_141198C80,matched,src/game/gx_api.cpp,
+0x0000000141198C90,0x01198C90,15,sub_141198C90,matched,src/game/gx_api.cpp,
+0x0000000141296140,0x01296140,15,sub_141296140,matched,src/game/gx_api.cpp,
+0x0000000141296D40,0x01296D40,15,sub_141296D40,matched,src/game/gx_api.cpp,
+0x00000001413E94C0,0x013E94C0,15,sub_1413E94C0,matched,src/game/gx_api.cpp,
+0x0000000141C46DE0,0x01C46DE0,29,sub_141C46DE0,matched,src/game/gx_api.cpp,
+0x0000000141C46E00,0x01C46E00,29,sub_141C46E00,matched,src/game/gx_api.cpp,
+0x0000000141C46E40,0x01C46E40,29,sub_141C46E40,matched,src/game/gx_api.cpp,
+0x0000000141C46E80,0x01C46E80,29,sub_141C46E80,matched,src/game/gx_api.cpp,
+0x000000014215F8F0,0x0215F8F0,15,sub_14215F8F0,matched,src/game/gx_api.cpp,

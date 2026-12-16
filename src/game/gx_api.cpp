@@ -149098,4 +149098,72 @@ u32 sub_141D48670(char* p, u64* out) {
     return 0;
 }
 
+// Batch 568
+void sub_1408F0980(char* p, u32 mask, u8 on) {
+    u32 v = *(u32*)(p + 492);
+    *(u32*)(p + 492) = on ? (v | mask) : (v & ~mask);
+}
+void* sub_1411986D0(const char* p) {
+    const char* q = *(const char* const*)(p + 16);
+    return q ? *(void* const*)(q + 32) : nullptr;
+}
+void* sub_1411986E0(const char* p) {
+    const char* q = *(const char* const*)(p + 16);
+    return q ? *(void* const*)(q + 8) : nullptr;
+}
+void* sub_141198C80(const char* p) {
+    const char* q = *(const char* const*)(p + 16);
+    return q ? *(void* const*)(q + 40) : nullptr;
+}
+void* sub_141198C90(const char* p) {
+    const char* q = *(const char* const*)(p + 16);
+    return q ? *(void* const*)(q + 24) : nullptr;
+}
+void* sub_141296140(const char* p) {
+    const char* q = *(const char* const*)(p + 32);
+    return q ? *(void* const*)(q + 40) : nullptr;
+}
+void* sub_141296D40(const char* p) {
+    const char* q = *(const char* const*)(p + 32);
+    return q ? *(void* const*)(q + 72) : nullptr;
+}
+void* sub_1413E94C0(const char* p) {
+    const char* q = *(const char* const*)(p + 32);
+    return q ? *(void* const*)(q + 48) : nullptr;
+}
+int sub_141C46DE0(const char* a, const char* b) {
+    int x = *(const int*)(a + 12);
+    int y = *(const int*)(b + 12);
+    if (x > y) return 1;
+    return (x >= y) - 1;
+}
+int sub_141C46E00(const char* a, const char* b) {
+    int x = *(const int*)(a + 4);
+    int y = *(const int*)(b + 4);
+    if (x > y) return 1;
+    return (x >= y) - 1;
+}
+int sub_141C46E40(const char* a, const char* b) {
+    int x = *(const int*)(a + 16);
+    int y = *(const int*)(b + 16);
+    if (x > y) return 1;
+    return (x >= y) - 1;
+}
+int sub_141C46E60(const char* a, const char* b) {
+    int x = *(const int*)(a + 8);
+    int y = *(const int*)(b + 8);
+    if (x > y) return 1;
+    return (x >= y) - 1;
+}
+int sub_141C46E80(const char* a, const char* b) {
+    int x = *(const int*)(a + 20);
+    int y = *(const int*)(b + 20);
+    if (x > y) return 1;
+    return (x >= y) - 1;
+}
+void* sub_14215F8F0(const char* p) {
+    const char* q = *(const char* const*)(p + 112);
+    return q ? *(void* const*)(q + 8) : nullptr;
+}
+
 } // namespace wow
