@@ -148673,4 +148673,10 @@ void* sub_140A99B00(char* p, u8 a2, u8 a3, u32 a4, u32 a5, u32 a6) {
     return p;
 }
 
+// Batch 547
+extern u32 g_140341B60;
+extern void t_140341B60();
+void sub_140341B60() { if (g_140341B60) t_140341B60(); }
+void sub_14034D7B0(char* p) { u32 x = *(u32*)(p + 48); if (x) *(u32*)(p + 48) = x - 1; }
+
 } // namespace wow
