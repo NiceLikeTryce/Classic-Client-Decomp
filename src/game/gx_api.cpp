@@ -149824,4 +149824,35 @@ u32 sub_141914290(u32 key) {
     return -1U;
 }
 
+// Batch 584
+u32 sub_141CA8F00(const char* p, u64* o1, u32* o2, u32* o3) {
+    if (o1) *o1 = *(const u64*)(p + 464);
+    if (o2) *o2 = *(const u32*)(p + 472);
+    if (o3) *o3 = 0x4000U;
+    return 0;
+}
+u32 sub_14206FA10(const char* p, u64* o1, u64* o2, u32* o3) {
+    if (o1) *o1 = *(const u64*)(p + 248);
+    if (o2) *o2 = *(const u64*)(p + 256);
+    if (o3) *o3 = *(const u32*)(p + 264);
+    return 0;
+}
+bool sub_1424BAF70(char* a, const char* b) {
+    if (a == b) return false;
+    *(__m128*)(a + 32) = *(const __m128*)(b + 32);
+    *(__m128*)(a + 48) = *(const __m128*)(b + 48);
+    *(u32*)(a + 64) = *(const u32*)(b + 64);
+    *(u32*)(a + 68) = *(const u32*)(b + 68);
+    *(u8*)(a + 72) = *(const u8*)(b + 72);
+    return true;
+}
+struct E16_1425795D0 { u32 a; u64 b; };
+E16_1425795D0* sub_1425795D0(E16_1425795D0* first, E16_1425795D0* last, E16_1425795D0* dst) {
+    for (; first != last; ++first, ++dst) {
+        dst->b = first->b;
+        dst->a = first->a;
+    }
+    return dst;
+}
+
 } // namespace wow
