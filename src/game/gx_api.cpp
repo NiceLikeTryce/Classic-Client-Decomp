@@ -2149,6 +2149,11 @@ extern "C" void h_22233E0(void*, u32, void*, void*, void*);
 extern "C" void h_23356E0(void*, void*, u32, void*, void*);
 extern "C" void h_2335920(void*, void*, u32, void*, void*);
 extern "C" u8* h_495A50(void*, u32, u32);
+struct S183_48 { u64 x[6]; };
+extern "C" void h_A85FE0(S183_48*);
+extern "C" void h_A56540(S183_48*);
+extern "C" void h_A573B0(S183_48*);
+extern "C" void h_A84280(S183_48*);
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7003,6 +7008,32 @@ void sub_140497180(u8* a, f32 b, f32 c) {
     *(f32*)(p + 0xc) = c;
     *(u32*)p = 0x2d;
     *(u32*)(p + 4) = 0x10;
+}
+
+
+u32 sub_1415C8AD0() {
+    S183_48 s;
+    h_A85FE0(&s);
+    h_2BD910(&s);
+    return 0;
+}
+
+void sub_141682870() {
+    S183_48 s;
+    h_A56540(&s);
+    h_2BD910(&s);
+}
+
+void sub_1416ABEB0() {
+    S183_48 s;
+    h_A573B0(&s);
+    h_2BD910(&s);
+}
+
+void sub_141799400() {
+    S183_48 s;
+    h_A84280(&s);
+    h_2BD910(&s);
 }
 
 } // namespace wow
