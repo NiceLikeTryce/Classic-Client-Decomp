@@ -148454,4 +148454,9 @@ extern void (*init_1401FEDC0)(void*);
 extern void ax_1401FEDC0(void*);
 void sub_1401FEDC0() { init_1401FEDC0(&g1_1401FEDC0); ax_1401FEDC0(&g2_1401FEDC0); }
 
+// Batch 542
+extern u32 f1_1404FE4C4();
+extern u32* f2_1404FE4C4();
+void sub_1404FE4C4() { u32 x = f1_1404FE4C4(); *f2_1404FE4C4() = x; }
+
 } // namespace wow
