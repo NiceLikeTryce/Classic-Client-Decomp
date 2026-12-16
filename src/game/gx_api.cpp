@@ -149227,4 +149227,81 @@ void* sub_1409AB090(const char* p, u32 idx) {
     return nullptr;
 }
 
+// Batch 571
+u32 g_key_140788050(void*);
+bool sub_140788050(void** a, void** b) {
+    void* pb = *b;
+    u32 ka = g_key_140788050(*a);
+    return ka < g_key_140788050(pb);
+}
+u32 g_key_1408294C0(void*);
+bool sub_1408294C0(void** a, void** b) {
+    void* pb = *b;
+    u32 ka = g_key_1408294C0(*a);
+    return ka < g_key_1408294C0(pb);
+}
+void sub_1413F2230(char* p, u32 mask, u32 on) {
+    u32 v = *(u32*)(p + 468);
+    *(u32*)(p + 468) = on ? (v | mask) : (v & ~mask);
+}
+void sub_1413F2250(char* p, u32 mask, u32 on) {
+    u32 v = *(u32*)(p + 464);
+    *(u32*)(p + 464) = on ? (v | mask) : (v & ~mask);
+}
+struct E16_141495360 { u32 a; u64 b; };
+E16_141495360* sub_141495360(E16_141495360* first, E16_141495360* last, E16_141495360* dst) {
+    for (; first != last; ++first, ++dst) {
+        dst->a = first->a;
+        dst->b = first->b;
+    }
+    return dst;
+}
+void g_fn_1415E6210(int, int, int);
+void sub_1415E6210(int a, int b, int c) {
+    if (a && !c) g_fn_1415E6210(a, b, c);
+}
+void g_fn_1415F3B80(int, int, int);
+void sub_1415F3B80(int a, int b, int c) {
+    if (a && !c) g_fn_1415F3B80(a, b, c);
+}
+bool g_fn_1418B0A70(u64, u16);
+bool sub_1418B0A70(u64 a, u16 b) {
+    if (b != 0x4B) return g_fn_1418B0A70(a, b);
+    return true;
+}
+bool g_fn_1418B47E0(u64, u16);
+bool sub_1418B47E0(u64 a, u16 b) {
+    if (b != 0x4C) return g_fn_1418B47E0(a, b);
+    return true;
+}
+bool g_fn_1418B7950(u64, u16);
+bool sub_1418B7950(u64 a, u16 b) {
+    if (b != 0x30) return g_fn_1418B7950(a, b);
+    return true;
+}
+void sub_14204BF10(const char* p, u32* o1, u32* o2) {
+    if (o1) *o1 = *(const u32*)(p + 7524);
+    if (o2) *o2 = *(const u32*)(p + 268);
+}
+void sub_14204BF30(const char* p, u32* o1, u32* o2) {
+    if (o1) *o1 = *(const u32*)(p + 9532);
+    if (o2) *o2 = *(const u32*)(p + 268);
+}
+u32 sub_14215F4A0(const char* p) {
+    const char* q = *(const char* const*)(p + 112);
+    return q ? *(const u8*)(q + 6) : 0;
+}
+u32 sub_14215F9F0(const char* p) {
+    const char* q = *(const char* const*)(p + 112);
+    return q ? *(const u8*)(q + 7) : 0;
+}
+u32 sub_14215FA00(const char* p) {
+    const char* q = *(const char* const*)(p + 112);
+    return q ? *(const u8*)(q + 5) : 0;
+}
+u32 sub_14215FA10(const char* p) {
+    const char* q = *(const char* const*)(p + 112);
+    return q ? *(const u8*)(q + 4) : 0;
+}
+
 } // namespace wow
