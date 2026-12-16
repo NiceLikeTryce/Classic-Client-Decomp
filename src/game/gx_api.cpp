@@ -58438,4 +58438,168 @@ void* sub_1402A4660(void** out) {
     return out;
 }
 
+
+
+// Batch 360
+template <int OPtr, int OCap>
+struct Node124_T {
+    u64 f0;
+    void* val;
+    Node124_T* next;
+    u8 pad1[OPtr - 24];
+    void* ptr;
+    u8 pad2[OCap - OPtr - 8];
+    long long cap;
+};
+
+extern const char gs124_1_141C3B110[], gs124_2_141C3B110[];
+void fn_use124_141C3B110(void*, void*);
+void fn_free124_141C3B110(void*, const char*, int, int);
+void sub_141C3B110(Node124_T<32, 48>** head) {
+    for (auto* cur = *head; cur; ) {
+        fn_use124_141C3B110(head, cur->val);
+        auto* nxt = cur->next;
+        if (cur->cap >= 0) {
+            fn_free124_141C3B110(cur->ptr, gs124_1_141C3B110, -6, 0);
+        }
+        fn_free124_141C3B110(cur, gs124_2_141C3B110, -6, 0);
+        cur = nxt;
+    }
+}
+
+extern const char gs124_1_14214EAE0[], gs124_2_14214EAE0[];
+void fn_use124_14214EAE0(void*, void*);
+void fn_free124_14214EAE0(void*, const char*, int, int);
+void sub_14214EAE0(Node124_T<48, 64>** head) {
+    for (auto* cur = *head; cur; ) {
+        fn_use124_14214EAE0(head, cur->val);
+        auto* nxt = cur->next;
+        if (cur->cap >= 0) {
+            fn_free124_14214EAE0(cur->ptr, gs124_1_14214EAE0, -6, 0);
+        }
+        fn_free124_14214EAE0(cur, gs124_2_14214EAE0, -6, 0);
+        cur = nxt;
+    }
+}
+
+extern const char gs124_1_1421EDBE0[], gs124_2_1421EDBE0[];
+void fn_use124_1421EDBE0(void*, void*);
+void fn_free124_1421EDBE0(void*, const char*, int, int);
+void sub_1421EDBE0(Node124_T<32, 48>** head) {
+    for (auto* cur = *head; cur; ) {
+        fn_use124_1421EDBE0(head, cur->val);
+        auto* nxt = cur->next;
+        if (cur->cap >= 0) {
+            fn_free124_1421EDBE0(cur->ptr, gs124_1_1421EDBE0, -6, 0);
+        }
+        fn_free124_1421EDBE0(cur, gs124_2_1421EDBE0, -6, 0);
+        cur = nxt;
+    }
+}
+
+extern const char gs124_1_14224E530[], gs124_2_14224E530[];
+void fn_use124_14224E530(void*, void*);
+void fn_free124_14224E530(void*, const char*, int, int);
+void sub_14224E530(Node124_T<32, 48>** head) {
+    for (auto* cur = *head; cur; ) {
+        fn_use124_14224E530(head, cur->val);
+        auto* nxt = cur->next;
+        if (cur->cap >= 0) {
+            fn_free124_14224E530(cur->ptr, gs124_1_14224E530, -6, 0);
+        }
+        fn_free124_14224E530(cur, gs124_2_14224E530, -6, 0);
+        cur = nxt;
+    }
+}
+
+extern const char gs124_1_14224E5B0[], gs124_2_14224E5B0[];
+void fn_use124_14224E5B0(void*, void*);
+void fn_free124_14224E5B0(void*, const char*, int, int);
+void sub_14224E5B0(Node124_T<32, 48>** head) {
+    for (auto* cur = *head; cur; ) {
+        fn_use124_14224E5B0(head, cur->val);
+        auto* nxt = cur->next;
+        if (cur->cap >= 0) {
+            fn_free124_14224E5B0(cur->ptr, gs124_1_14224E5B0, -6, 0);
+        }
+        fn_free124_14224E5B0(cur, gs124_2_14224E5B0, -6, 0);
+        cur = nxt;
+    }
+}
+
+extern const char gs124_1_14224E630[], gs124_2_14224E630[];
+void fn_use124_14224E630(void*, void*);
+void fn_free124_14224E630(void*, const char*, int, int);
+void sub_14224E630(Node124_T<32, 48>** head) {
+    for (auto* cur = *head; cur; ) {
+        fn_use124_14224E630(head, cur->val);
+        auto* nxt = cur->next;
+        if (cur->cap >= 0) {
+            fn_free124_14224E630(cur->ptr, gs124_1_14224E630, -6, 0);
+        }
+        fn_free124_14224E630(cur, gs124_2_14224E630, -6, 0);
+        cur = nxt;
+    }
+}
+
+extern const char gs124_1_14224E6B0[], gs124_2_14224E6B0[];
+void fn_use124_14224E6B0(void*, void*);
+void fn_free124_14224E6B0(void*, const char*, int, int);
+void sub_14224E6B0(Node124_T<32, 48>** head) {
+    for (auto* cur = *head; cur; ) {
+        fn_use124_14224E6B0(head, cur->val);
+        auto* nxt = cur->next;
+        if (cur->cap >= 0) {
+            fn_free124_14224E6B0(cur->ptr, gs124_1_14224E6B0, -6, 0);
+        }
+        fn_free124_14224E6B0(cur, gs124_2_14224E6B0, -6, 0);
+        cur = nxt;
+    }
+}
+
+extern const char gs124_1_142549D20[], gs124_2_142549D20[];
+void fn_use124_142549D20(void*, void*);
+void fn_free124_142549D20(void*, const char*, int, int);
+void sub_142549D20(Node124_T<32, 48>** head) {
+    for (auto* cur = *head; cur; ) {
+        fn_use124_142549D20(head, cur->val);
+        auto* nxt = cur->next;
+        if (cur->cap >= 0) {
+            fn_free124_142549D20(cur->ptr, gs124_1_142549D20, -6, 0);
+        }
+        fn_free124_142549D20(cur, gs124_2_142549D20, -6, 0);
+        cur = nxt;
+    }
+}
+
+extern const char gs124_1_142549DA0[], gs124_2_142549DA0[];
+void fn_use124_142549DA0(void*, void*);
+void fn_free124_142549DA0(void*, const char*, int, int);
+void sub_142549DA0(Node124_T<32, 48>** head) {
+    for (auto* cur = *head; cur; ) {
+        fn_use124_142549DA0(head, cur->val);
+        auto* nxt = cur->next;
+        if (cur->cap >= 0) {
+            fn_free124_142549DA0(cur->ptr, gs124_1_142549DA0, -6, 0);
+        }
+        fn_free124_142549DA0(cur, gs124_2_142549DA0, -6, 0);
+        cur = nxt;
+    }
+}
+
+extern const char gs124_1_142549E20[], gs124_2_142549E20[];
+void fn_use124_142549E20(void*, void*);
+void fn_free124_142549E20(void*, const char*, int, int);
+void sub_142549E20(Node124_T<40, 56>** head) {
+    for (auto* cur = *head; cur; ) {
+        fn_use124_142549E20(head, cur->val);
+        auto* nxt = cur->next;
+        if (cur->cap >= 0) {
+            fn_free124_142549E20(cur->ptr, gs124_1_142549E20, -6, 0);
+        }
+        fn_free124_142549E20(cur, gs124_2_142549E20, -6, 0);
+        cur = nxt;
+    }
+}
+
 } // namespace wow
