@@ -1526,6 +1526,25 @@ struct Arr_203 {
 extern "C" void h_203_free(void*, void*, i32, i32);
 extern u8 g_203_s1;
 extern u8 g_203_s2;
+struct Elem_204_160_a {
+    u8 pad[0x20];
+    u8 sub[0x80];
+};
+struct Elem_204_160_b {
+    u8 pad[0x28];
+    u8 sub[0x78];
+};
+template <typename T>
+struct Arr_204 {
+    T* data;
+    u64 count;
+    long long cap;
+};
+extern "C" void h_204_elem160(void*);
+extern "C" void h_204_free(void*, void*, i32, i32);
+extern u8 g_204_s;
+extern void* g_204_ctx;
+extern "C" void h_204_elem8(void*, void*);
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7474,4 +7493,46 @@ void sub_140A430E0(Arr_203* a) {
         a->data = nullptr;
     }
 }
+
+void sub_140A42C40(Arr_204<Elem_204_160_a>* a) {
+    Elem_204_160_a* it = a->data;
+    Elem_204_160_a* end = it + a->count;
+    while (it != end) {
+        h_204_elem160(it->sub);
+        ++it;
+    }
+    if (a->cap >= 0) {
+        h_204_free(a->data, &g_204_s, -6, 0);
+        a->data = nullptr;
+    }
+}
+
+void sub_1424F1450(Arr_204<Elem_204_160_b>* a) {
+    Elem_204_160_b* it = a->data;
+    Elem_204_160_b* end = it + a->count;
+    while (it != end) {
+        h_204_elem160(it->sub);
+        ++it;
+    }
+    if (a->cap >= 0) {
+        h_204_free(a->data, &g_204_s, -6, 0);
+        a->data = nullptr;
+    }
+}
+
+void sub_14040BFF0(Arr_204<void*>* a) {
+    void** it = a->data;
+    void** end = it + a->count;
+    while (it != end) {
+        if (*it) {
+            h_204_elem8(g_204_ctx, *it);
+        }
+        ++it;
+    }
+    if (a->cap >= 0) {
+        h_204_free(a->data, &g_204_s, -6, 0);
+        a->data = nullptr;
+    }
+}
+
 } // namespace wow
