@@ -5894,6 +5894,88 @@ u8* sub_1421B69C0(u8* a1);
 extern void fn_14234B370(u64, u64);
 void sub_14234B370(const u64* a1, const u64* a2);
 
+extern u8 g_140298DB0;
+extern void fn_140298DB0();
+void sub_140298DB0();
+extern u8 g_1403268B0[];
+extern void fn_1403268B0(u64, void*, u32);
+void sub_1403268B0(u64 a1);
+extern void fn_140334F40(u64, u64, u32);
+void sub_140334F40(u64 a1, u64 a2);
+extern u8 g_14055F2C0[];
+extern void fn_14055F2C0(u64, void*, u32);
+void sub_14055F2C0(u64 a1);
+extern void fn_1405D1AC0(u64, u64, u32);
+void sub_1405D1AC0(u64 a1, u64 a2);
+extern u8 g_140864060[];
+extern void fn_140864060(u64, void*, u32, u32);
+void sub_140864060(u64 a1, u64 a2);
+extern u8 g_14095B200[];
+extern void fn_14095B200(u64, void*, u32);
+void sub_14095B200(u64 a1);
+extern u8 g_14099CB90[];
+extern void fn_14099CB90(u64, void*, u32, u32);
+void sub_14099CB90(u64 a1, u64 a2);
+extern u8 g_140C9A560[];
+extern void fn_140C9A560(u64, void*, u64, u64);
+void sub_140C9A560(u64 a1, u64 a2, u64 a3);
+extern u8 g_140C9A580[];
+extern void fn_140C9A580(u64, void*, u64, u64);
+void sub_140C9A580(u64 a1, u64 a2, u64 a3);
+extern u8 g_140C9A5A0[];
+extern void fn_140C9A5A0(u64, void*, u64, u64);
+void sub_140C9A5A0(u64 a1, u64 a2, u64 a3);
+extern void fn_14109B860(u64, u64, u64, u64, u64, u8, u8);
+void sub_14109B860(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u8 a6, u8 a7);
+extern void fn_14109B880(u64, u64, u64, u64, u64, u8, u8);
+void sub_14109B880(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u8 a6, u8 a7);
+extern void fn_14109B8A0(u64, u64, u64, u64, u64, u8, u8);
+void sub_14109B8A0(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u8 a6, u8 a7);
+extern u8 g_1411C76B0[];
+extern void fn_1411C76B0(u64, void*, u32, u32);
+void sub_1411C76B0(u64 a1, u64 a2);
+extern void fn_1413976A0(u8);
+void sub_1413976A0();
+extern void fn_141501C80(u8);
+void sub_141501C80();
+extern void fn_1415F4090(u8);
+void sub_1415F4090();
+extern void fn_14169B130(u64, u32);
+void sub_14169B130(const u8* a1, u64 a2);
+extern void fn_14169B1B0(u64, u32);
+void sub_14169B1B0(const u8* a1, u64 a2);
+extern void fn_14169B2D0(u64, u32);
+void sub_14169B2D0(const u8* a1, u64 a2);
+extern u8 g_1417777C0;
+extern void fn_1417777C0();
+void sub_1417777C0();
+extern void fn_1417F9F80(u64, u64, u64, u32);
+void sub_1417F9F80(u64 a1, u64 a2, u64 a3);
+extern void fn_141D796D0(u64, u64, u64, u32);
+void sub_141D796D0(u64 a1, u64 a2, u64 a3);
+extern void fn_141F10CB0(u64, u64, u32);
+void sub_141F10CB0(u64 a1, u64 a2);
+extern void fn_14211B400(u32, u64, u64);
+void sub_14211B400(u64 a1, u64 a2);
+extern void fn_14211B410(u32, u64, u64);
+void sub_14211B410(u64 a1, u64 a2);
+extern void fn_14211B420(u32, u64, u64);
+void sub_14211B420(u64 a1, u64 a2);
+extern void fn_142166800(u64, u64, u64, u32);
+void sub_142166800(u64 a1, u64 a2, u64 a3);
+extern u64 g_1425B4150_obj;
+extern u8 g_1425B4150_arg[];
+extern void fn_1425B4150(u64, void*, i32, u32);
+void sub_1425B4150();
+extern u64 g_1425B6260_obj;
+extern u8 g_1425B6260_arg[];
+extern void fn_1425B6260(u64, void*, i32, u32);
+void sub_1425B6260();
+extern u64 g_1425BC8C0_obj;
+extern u8 g_1425BC8C0_arg[];
+extern void fn_1425BC8C0(u64, void*, i32, u32);
+void sub_1425BC8C0();
+
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -19892,6 +19974,139 @@ u8* sub_1421B69C0(u8* a1) {
 
 void sub_14234B370(const u64* a1, const u64* a2) {
     fn_14234B370(*a1, *a2);
+}
+
+void sub_140298DB0() {
+    g_140298DB0 = 0;
+    fn_140298DB0();
+}
+
+void sub_1403268B0(u64 a1) {
+    fn_1403268B0(a1, &g_1403268B0, 0x800u);
+}
+
+void sub_140334F40(u64 a1, u64 a2) {
+    fn_140334F40(a1, a2, 0x112u);
+}
+
+void sub_14055F2C0(u64 a1) {
+    fn_14055F2C0(a1, &g_14055F2C0, 0x1eu);
+}
+
+void sub_1405D1AC0(u64 a1, u64 a2) {
+    fn_1405D1AC0(a1, a2, 0x1u);
+}
+
+void sub_140864060(u64 a1, u64 a2) {
+    (void)a1;
+    fn_140864060(a2, &g_140864060, 0x308u, 0);
+}
+
+void sub_14095B200(u64 a1) {
+    fn_14095B200(a1, &g_14095B200, 0x7u);
+}
+
+void sub_14099CB90(u64 a1, u64 a2) {
+    (void)a1;
+    fn_14099CB90(a2, &g_14099CB90, 0x102u, 0);
+}
+
+void sub_140C9A560(u64 a1, u64 a2, u64 a3) {
+    fn_140C9A560(a1, &g_140C9A560, a2, a3);
+}
+
+void sub_140C9A580(u64 a1, u64 a2, u64 a3) {
+    fn_140C9A580(a1, &g_140C9A580, a2, a3);
+}
+
+void sub_140C9A5A0(u64 a1, u64 a2, u64 a3) {
+    fn_140C9A5A0(a1, &g_140C9A5A0, a2, a3);
+}
+
+void sub_14109B860(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u8 a6, u8 a7) {
+    fn_14109B860(a1, a2, a3, a4, a5, a6, a7);
+}
+
+void sub_14109B880(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u8 a6, u8 a7) {
+    fn_14109B880(a1, a2, a3, a4, a5, a6, a7);
+}
+
+void sub_14109B8A0(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u8 a6, u8 a7) {
+    fn_14109B8A0(a1, a2, a3, a4, a5, a6, a7);
+}
+
+void sub_1411C76B0(u64 a1, u64 a2) {
+    (void)a1;
+    fn_1411C76B0(a2, &g_1411C76B0, 0x73fu, 0);
+}
+
+void sub_1413976A0() {
+    fn_1413976A0(0x1);
+}
+
+void sub_141501C80() {
+    fn_141501C80(0x1);
+}
+
+void sub_1415F4090() {
+    fn_1415F4090(0x1);
+}
+
+void sub_14169B130(const u8* a1, u64 a2) {
+    fn_14169B130(a2, a1[0x96] & 1);
+}
+
+void sub_14169B1B0(const u8* a1, u64 a2) {
+    fn_14169B1B0(a2, a1[0x97] & 1);
+}
+
+void sub_14169B2D0(const u8* a1, u64 a2) {
+    fn_14169B2D0(a2, a1[0x89] & 1);
+}
+
+void sub_1417777C0() {
+    g_1417777C0 = 0;
+    fn_1417777C0();
+}
+
+void sub_1417F9F80(u64 a1, u64 a2, u64 a3) {
+    fn_1417F9F80(a1, a2, a3, 0x1u);
+}
+
+void sub_141D796D0(u64 a1, u64 a2, u64 a3) {
+    fn_141D796D0(a1, a2, a3, 0x1u);
+}
+
+void sub_141F10CB0(u64 a1, u64 a2) {
+    fn_141F10CB0(a1, a2, 0x811c9dc5u);
+}
+
+void sub_14211B400(u64 a1, u64 a2) {
+    fn_14211B400(0x30u, a2, a1);
+}
+
+void sub_14211B410(u64 a1, u64 a2) {
+    fn_14211B410(0x30u, a2, a1);
+}
+
+void sub_14211B420(u64 a1, u64 a2) {
+    fn_14211B420(0x30u, a2, a1);
+}
+
+void sub_142166800(u64 a1, u64 a2, u64 a3) {
+    fn_142166800(a1, a2, a3, 0x1u);
+}
+
+void sub_1425B4150() {
+    fn_1425B4150(g_1425B4150_obj, &g_1425B4150_arg, -6, 0);
+}
+
+void sub_1425B6260() {
+    fn_1425B6260(g_1425B6260_obj, &g_1425B6260_arg, -6, 0);
+}
+
+void sub_1425BC8C0() {
+    fn_1425BC8C0(g_1425BC8C0_obj, &g_1425BC8C0_arg, -6, 0);
 }
 
 } // namespace wow
