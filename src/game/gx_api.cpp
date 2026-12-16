@@ -148228,4 +148228,48 @@ extern u8 g2_1418FCF60;
 extern void f1_1418FCF60(u64, u8*);
 void sub_1418FCF60(u64 a) { u8 b = 0x1u; f1_1418FCF60(a, &b); g2_1418FCF60 = b ? 0 : g1_1418FCF60; }
 
+// Batch 534
+struct Pr_1405286CC { void* a; void** b; };
+extern void f1_1405286CC(u64, Pr_1405286CC*, u64, u8);
+void sub_1405286CC(void* a, void** b, u64 r8, u64 r9) {
+    Pr_1405286CC pr = { a, b };
+    if (b) *b = a;
+    f1_1405286CC(r9, &pr, r8, 0x1u);
+}
+struct Pr_1405286FC { void* a; void** b; };
+extern void f1_1405286FC(u64, Pr_1405286FC*, u64, u8);
+void sub_1405286FC(void* a, void** b, u64 r8, u64 r9) {
+    Pr_1405286FC pr = { a, b };
+    if (b) *b = a;
+    f1_1405286FC(r9, &pr, r8, 0x1u);
+}
+struct Pr_14052878C { void* a; void** b; };
+extern void f1_14052878C(u64, Pr_14052878C*, u64, u8);
+void sub_14052878C(void* a, void** b, u64 r8, u64 r9) {
+    Pr_14052878C pr = { a, b };
+    if (b) *b = a;
+    f1_14052878C(r9, &pr, r8, 0x1u);
+}
+struct Pr_1405287BC { void* a; void** b; };
+extern void f1_1405287BC(u64, Pr_1405287BC*, u64, u8);
+void sub_1405287BC(void* a, void** b, u64 r8, u64 r9) {
+    Pr_1405287BC pr = { a, b };
+    if (b) *b = a;
+    f1_1405287BC(r9, &pr, r8, 0x1u);
+}
+extern void t_14053313C(void*, void*);
+void sub_14053313C(void** a, void** b) { t_14053313C(*a, *b); }
+extern void t_14055017C(void*, void*);
+void sub_14055017C(void** a, void** b) { t_14055017C(*a, *b); }
+extern void t_140550188(void*, void*);
+void sub_140550188(void** a, void** b) { t_140550188(*a, *b); }
+extern void t_140550194(void*, void*);
+void sub_140550194(void** a, void** b) { t_140550194(*a, *b); }
+extern void t_140569CC8(void*, void*);
+void sub_140569CC8(void** a, void** b) { t_140569CC8(*a, *b); }
+extern void t_141697DE0(void*, void*);
+void sub_141697DE0(void** a, void** b) { t_141697DE0(*a, *b); }
+extern void t_14234B364(void*, void*);
+void sub_14234B364(void** a, void** b) { t_14234B364(*a, *b); }
+
 } // namespace wow
