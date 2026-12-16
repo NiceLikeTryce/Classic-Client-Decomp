@@ -151453,4 +151453,155 @@ void sub_14250EBE0(void* a, void*, void* c) {
     g1_14250EBE0(a, c, 11, 0, 0, 4294967290u, 0);
 }
 
+// Batch 631
+struct B_1405A7F30 { u64 d[6]; };
+B_1405A7F30* g1_1405A7F30(void*, B_1405A7F30*);
+static char g_s_1405A7F30;
+void g2_1405A7F30(char*, B_1405A7F30*);
+void sub_1405A7F30(char* p, void* q) {
+    if (*(int*)(p + 8) >= 2) {
+        B_1405A7F30 buf;
+        g2_1405A7F30(&g_s_1405A7F30, g1_1405A7F30(q, &buf));
+    }
+}
+struct B_1405A80D0 { u64 d[6]; };
+B_1405A80D0* g1_1405A80D0(void*, B_1405A80D0*);
+static char g_s_1405A80D0;
+void g2_1405A80D0(char*, B_1405A80D0*);
+void sub_1405A80D0(char* p, void* q) {
+    if (*(int*)(p + 8) >= 2) {
+        B_1405A80D0 buf;
+        g2_1405A80D0(&g_s_1405A80D0, g1_1405A80D0(q, &buf));
+    }
+}
+struct B_1405A8100 { u64 d[6]; };
+B_1405A8100* g1_1405A8100(void*, B_1405A8100*);
+static char g_s_1405A8100;
+void g2_1405A8100(char*, B_1405A8100*);
+void sub_1405A8100(char* p, void* q) {
+    if (*(int*)(p + 8) >= 1) {
+        B_1405A8100 buf;
+        g2_1405A8100(&g_s_1405A8100, g1_1405A8100(q, &buf));
+    }
+}
+struct B_1405A8130 { u64 d[6]; };
+B_1405A8130* g1_1405A8130(void*, B_1405A8130*);
+static char g_s_1405A8130;
+void g2_1405A8130(char*, B_1405A8130*);
+void sub_1405A8130(char* p, void* q) {
+    if (*(int*)(p + 8) >= 1) {
+        B_1405A8130 buf;
+        g2_1405A8130(&g_s_1405A8130, g1_1405A8130(q, &buf));
+    }
+}
+struct B_140A00970 { u64 d[6]; };
+void g1_140A00970(B_140A00970*);
+void g2_140A00970(B_140A00970*);
+void sub_140A00970() {
+    B_140A00970 buf;
+    g1_140A00970(&buf);
+    g2_140A00970(&buf);
+}
+struct B_140A08020 { u64 d[6]; };
+void g1_140A08020(B_140A08020*);
+void g2_140A08020(B_140A08020*);
+u32 sub_140A08020() {
+    B_140A08020 buf;
+    g1_140A08020(&buf);
+    g2_140A08020(&buf);
+    return 0;
+}
+struct B_1412B98B0 { u64 d[6]; };
+void g1_1412B98B0(B_1412B98B0*);
+void g2_1412B98B0(B_1412B98B0*);
+void sub_1412B98B0() {
+    B_1412B98B0 buf;
+    g1_1412B98B0(&buf);
+    g2_1412B98B0(&buf);
+}
+struct B_141516FC0 { u64 d[6]; };
+void g1_141516FC0(B_141516FC0*);
+void g2_141516FC0(B_141516FC0*);
+void sub_141516FC0() {
+    B_141516FC0 buf;
+    g1_141516FC0(&buf);
+    g2_141516FC0(&buf);
+}
+struct B_1415174A0 { u64 d[6]; };
+void g1_1415174A0(B_1415174A0*);
+void g2_1415174A0(B_1415174A0*);
+void sub_1415174A0() {
+    B_1415174A0 buf;
+    g1_1415174A0(&buf);
+    g2_1415174A0(&buf);
+}
+struct B_1415CE0D0 { u64 d[6]; };
+void g1_1415CE0D0(B_1415CE0D0*);
+void g2_1415CE0D0(B_1415CE0D0*);
+u32 sub_1415CE0D0() {
+    B_1415CE0D0 buf;
+    g1_1415CE0D0(&buf);
+    g2_1415CE0D0(&buf);
+    return 0;
+}
+struct B_1416A5F40 { u64 d[6]; };
+void g1_1416A5F40(B_1416A5F40*);
+void g2_1416A5F40(B_1416A5F40*);
+void sub_1416A5F40() {
+    B_1416A5F40 buf;
+    g1_1416A5F40(&buf);
+    g2_1416A5F40(&buf);
+}
+struct B_1416AB390 { u64 d[6]; };
+void g1_1416AB390(B_1416AB390*);
+void g2_1416AB390(B_1416AB390*);
+void sub_1416AB390() {
+    B_1416AB390 buf;
+    g1_1416AB390(&buf);
+    g2_1416AB390(&buf);
+}
+struct B_1416B3410 { u64 d[6]; };
+void g1_1416B3410(B_1416B3410*);
+void g2_1416B3410(B_1416B3410*);
+u32 sub_1416B3410() {
+    B_1416B3410 buf;
+    g1_1416B3410(&buf);
+    g2_1416B3410(&buf);
+    return 0;
+}
+struct B_1416CD9A0 { u64 d[6]; };
+void g1_1416CD9A0(B_1416CD9A0*);
+void g2_1416CD9A0(B_1416CD9A0*);
+u32 sub_1416CD9A0() {
+    B_1416CD9A0 buf;
+    g1_1416CD9A0(&buf);
+    g2_1416CD9A0(&buf);
+    return 0;
+}
+struct B_14178AC70 { u64 d[6]; };
+void g1_14178AC70(B_14178AC70*);
+void g2_14178AC70(B_14178AC70*);
+void sub_14178AC70() {
+    B_14178AC70 buf;
+    g1_14178AC70(&buf);
+    g2_14178AC70(&buf);
+}
+struct B_14178F810 { u64 d[6]; };
+void g1_14178F810(B_14178F810*);
+void g2_14178F810(B_14178F810*);
+u32 sub_14178F810() {
+    B_14178F810 buf;
+    g1_14178F810(&buf);
+    g2_14178F810(&buf);
+    return 0;
+}
+struct B_14181AAC0 { u64 d[6]; };
+void g1_14181AAC0(B_14181AAC0*);
+void g2_14181AAC0(B_14181AAC0*);
+void sub_14181AAC0() {
+    B_14181AAC0 buf;
+    g1_14181AAC0(&buf);
+    g2_14181AAC0(&buf);
+}
+
 } // namespace wow
