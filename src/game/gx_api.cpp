@@ -151041,4 +151041,30 @@ void sub_142313AE0(S_142313AE0* s) {
     if (s->fn) s->flags |= (s->fn(s->a, s->b) == 0);
 }
 
+// Batch 617
+void g1_14235CFC0(void*, u32, u32*);
+void g2_14235CFC0(void*, u32);
+int sub_14235CFC0(void* L) {
+    u32 v;
+    g1_14235CFC0(L, 1, &v);
+    g2_14235CFC0(L, v);
+    return 1;
+}
+void g1_1423ABFC0(void*, u8);
+void sub_1423ABFC0(void** p) {
+    g1_1423ABFC0(*p, 1);
+    *p = nullptr;
+}
+void g1_14242F0F0(char*, void*, char*);
+void sub_14242F0F0(char* p, void* q) {
+    g1_14242F0F0(*(char**)(p + 8), q, p + 16);
+    char* a = *(char**)(p + 8);
+    if (*(u8*)(a + 3156)) *(u8*)(a + 3156) = 0;
+}
+void g1_14244BE40(char*);
+void sub_14244BE40(char* p) {
+    g1_14244BE40(p);
+    *(u32*)(p + 744) |= 1024u;
+}
+
 } // namespace wow
