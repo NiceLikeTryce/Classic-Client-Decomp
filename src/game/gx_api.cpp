@@ -53092,4 +53092,91 @@ void sub_1422354F0(u32 tag_num, u8* msg, u8* out) {
     }
 }
 
+
+
+// Batch 339
+void fn_61_14211B4F0(void*, void*, void*, __m128i*);
+void sub_14211B4F0(void* c, void* a, void* b, __m128i* d) {
+    __m128i tmp = *d;
+    fn_61_14211B4F0(a, b, c, &tmp);
+    *d = tmp;
+}
+
+void fn_61_14211B530(void*, void*, void*, __m128i*);
+void sub_14211B530(void* c, void* a, void* b, __m128i* d) {
+    __m128i tmp = *d;
+    fn_61_14211B530(a, b, c, &tmp);
+    *d = tmp;
+}
+
+void fn_61_14211B570(void*, void*, void*, __m128i*);
+void sub_14211B570(void* c, void* a, void* b, __m128i* d) {
+    __m128i tmp = *d;
+    fn_61_14211B570(a, b, c, &tmp);
+    *d = tmp;
+}
+
+void fn_61_14211B5B0(void*, void*, void*, __m128i*);
+void sub_14211B5B0(void* c, void* a, void* b, __m128i* d) {
+    __m128i tmp = *d;
+    fn_61_14211B5B0(a, b, c, &tmp);
+    *d = tmp;
+}
+
+void fn_61_14211B6E0(void*, void*, void*, __m128i*);
+void sub_14211B6E0(void* c, void* a, void* b, __m128i* d) {
+    __m128i tmp = *d;
+    fn_61_14211B6E0(a, b, c, &tmp);
+    *d = tmp;
+}
+
+void fn_61_14211B720(void*, void*, void*, __m128i*);
+void sub_14211B720(void* c, void* a, void* b, __m128i* d) {
+    __m128i tmp = *d;
+    fn_61_14211B720(a, b, c, &tmp);
+    *d = tmp;
+}
+
+void fn_61_14211B760(void*, void*, void*, __m128i*);
+void sub_14211B760(void* c, void* a, void* b, __m128i* d) {
+    __m128i tmp = *d;
+    fn_61_14211B760(a, b, c, &tmp);
+    *d = tmp;
+}
+
+void fn_61_14211B7A0(void*, void*, void*, __m128i*);
+void sub_14211B7A0(void* c, void* a, void* b, __m128i* d) {
+    __m128i tmp = *d;
+    fn_61_14211B7A0(a, b, c, &tmp);
+    *d = tmp;
+}
+
+void fn_61_14211B8D0(void*, void*, void*, __m128i*);
+void sub_14211B8D0(void* c, void* a, void* b, __m128i* d) {
+    __m128i tmp = *d;
+    fn_61_14211B8D0(a, b, c, &tmp);
+    *d = tmp;
+}
+
+void fn_61_14211B910(void*, void*, void*, __m128i*);
+void sub_14211B910(void* c, void* a, void* b, __m128i* d) {
+    __m128i tmp = *d;
+    fn_61_14211B910(a, b, c, &tmp);
+    *d = tmp;
+}
+
+void fn_61_14211B950(void*, void*, void*, __m128i*);
+void sub_14211B950(void* c, void* a, void* b, __m128i* d) {
+    __m128i tmp = *d;
+    fn_61_14211B950(a, b, c, &tmp);
+    *d = tmp;
+}
+
+void fn_61_14211B990(void*, void*, void*, __m128i*);
+void sub_14211B990(void* c, void* a, void* b, __m128i* d) {
+    __m128i tmp = *d;
+    fn_61_14211B990(a, b, c, &tmp);
+    *d = tmp;
+}
+
 } // namespace wow
