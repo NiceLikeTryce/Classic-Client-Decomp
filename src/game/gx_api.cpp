@@ -52044,4 +52044,76 @@ u32 sub_142457510() {
     return s;
 }
 
+extern void fn1_141439970(u64);
+extern void fn2_141439970(u64, u8);
+extern void fn3_141439970(u64, u32);
+void sub_141439970(u64 a1, u64 a2, const u8* a3);
+
+extern void fn1_141439C40(u64);
+extern void fn2_141439C40(u64, u8);
+extern void fn3_141439C40(u64, u32);
+void sub_141439C40(u64 a1, u64 a2, const u8* a3);
+
+extern void fn1_14143F9F0(u64);
+extern void fn2_14143F9F0(u64, u8);
+extern void fn3_14143F9F0(u64, u32);
+void sub_14143F9F0(u64 a1, u64 a2, const u8* a3);
+
+extern u8 ga_141AF5D10, gb_141AF5D10, gc_141AF5D10;
+extern void fn1_141AF5D10(u8*, u32);
+extern void fn2_141AF5D10(u8*, u32);
+extern void fn3_141AF5D10(u8*, u32);
+void sub_141AF5D10();
+
+extern u8 ga_141B5F890, gb_141B5F890, gc_141B5F890;
+extern void fn1_141B5F890(u8*, u32);
+extern void fn2_141B5F890(u8*, u32);
+extern void fn3_141B5F890(u8*, u32);
+void sub_141B5F890();
+
+extern u8 ga_14252F3F0, gb_14252F3F0, gc_14252F3F0;
+extern void fn1_14252F3F0(u8*, u32);
+extern void fn2_14252F3F0(u8*, u32);
+extern void fn3_14252F3F0(u8*, u32);
+void sub_14252F3F0();
+
+void sub_141439970(u64 a1, u64 a2, const u8* a3) {
+    (void)a2;
+    fn1_141439970(a1);
+    fn2_141439970(a1, *a3);
+    fn3_141439970(a1, 0xfffffffdu);
+}
+
+void sub_141439C40(u64 a1, u64 a2, const u8* a3) {
+    (void)a2;
+    fn1_141439C40(a1);
+    fn2_141439C40(a1, *a3);
+    fn3_141439C40(a1, 0xfffffffdu);
+}
+
+void sub_14143F9F0(u64 a1, u64 a2, const u8* a3) {
+    (void)a2;
+    fn1_14143F9F0(a1);
+    fn2_14143F9F0(a1, *a3);
+    fn3_14143F9F0(a1, 0xfffffffdu);
+}
+
+void sub_141AF5D10() {
+    fn1_141AF5D10(&ga_141AF5D10, 0);
+    fn2_141AF5D10(&gb_141AF5D10, 0);
+    fn3_141AF5D10(&gc_141AF5D10, 0);
+}
+
+void sub_141B5F890() {
+    fn1_141B5F890(&ga_141B5F890, 0);
+    fn2_141B5F890(&gb_141B5F890, 0);
+    fn3_141B5F890(&gc_141B5F890, 0);
+}
+
+void sub_14252F3F0() {
+    fn1_14252F3F0(&ga_14252F3F0, 0);
+    fn2_14252F3F0(&gb_14252F3F0, 0);
+    fn3_14252F3F0(&gc_14252F3F0, 0);
+}
+
 } // namespace wow
