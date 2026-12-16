@@ -149034,4 +149034,10 @@ u32 sub_1414F0DF0(u8 v) {
     return v == 0x2;
 }
 
+// Batch 565
+extern u32 g_v_140507D84;
+u32 sub_140507D84() {
+    return (g_v_140507D84 & 0x60U) != 0x60U;
+}
+
 } // namespace wow
