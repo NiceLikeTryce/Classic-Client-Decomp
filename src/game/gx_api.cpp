@@ -148679,4 +148679,13 @@ extern void t_140341B60();
 void sub_140341B60() { if (g_140341B60) t_140341B60(); }
 void sub_14034D7B0(char* p) { u32 x = *(u32*)(p + 48); if (x) *(u32*)(p + 48) = x - 1; }
 
+// Batch 548
+struct S_1404C2340 { u64 a; u32 b; };
+S_1404C2340* sub_1404C2340(u64 a1, S_1404C2340* out, char* p) {
+    u32 x = *(u32*)(p + 12) + 0xFFFFu;
+    out->b = 0x10000u;
+    out->a = (u64)x & 0xFFFF0000u;
+    return out;
+}
+
 } // namespace wow
