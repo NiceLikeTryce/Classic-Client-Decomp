@@ -114657,4 +114657,15 @@ void sub_140371CC0(char* p) {
     unlock59_140371CC0(lk);
 }
 
+
+// Batch 439
+void fn_140509D9C(void*);
+void* sub_140509D9C(void* p) { fn_140509D9C(p); return p; }
+void fn_14050DC98(void*);
+void* sub_14050DC98(void* p) { fn_14050DC98(p); return p; }
+void fn_1411D4840(void*);
+void* sub_1411D4840(void* p) { fn_1411D4840(p); return p; }
+void fn_141BB4EA0(void*);
+void* sub_141BB4EA0(void* p) { fn_141BB4EA0(p); return p; }
+
 } // namespace wow
