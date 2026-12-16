@@ -151292,4 +151292,46 @@ void sub_1422C1700(void* a, void* b, void* c, void* d) {
     g1_1422C1700(a, b, c, d, 1, 1);
 }
 
+// Batch 624
+void g1_1416451A0(u32, void*, void*, void*, u32);
+void sub_1416451A0(void* a, void* b, void* c, u32 d) {
+    g1_1416451A0(0, a, b, c, d);
+}
+void* g1_14168A540();
+void g2_14168A540(void*, float);
+void sub_14168A540(char* p, float x) {
+    *(float*)(p + 8) = x;
+    void* q = g1_14168A540();
+    if (q) g2_14168A540(q, x);
+}
+void g1_1417797A0(void*, void*, u32, u32, u8);
+void sub_1417797A0(void* a, void* b) {
+    g1_1417797A0(a, b, 32, 129, 1);
+}
+void* g1_1417A3D50();
+static char g_s_1417A3D50;
+void g2_1417A3D50(void*, u8, u32, char*, u64);
+void sub_1417A3D50() {
+    g2_1417A3D50(g1_1417A3D50(), 5, 5896, &g_s_1417A3D50, 0);
+}
+struct S16_1417AD590 { __m128 v; };
+void g1_1417AD590(S16_1417AD590*);
+void sub_1417AD590(void*, const S16_1417AD590* b, void*, u32 d) {
+    if (!d) {
+        S16_1417AD590 tmp;
+        tmp.v = b->v;
+        g1_1417AD590(&tmp);
+    }
+}
+void g1_1417C22B0(void*, void*, u8, u32, u32);
+void sub_1417C22B0(void* a, void* b) {
+    g1_1417C22B0(a, b, 1, 0, 0);
+}
+struct P16_141879D40 { u64 a, b; };
+void g1_141879D40(P16_141879D40*);
+void sub_141879D40() {
+    P16_141879D40 tmp{0, 0};
+    g1_141879D40(&tmp);
+}
+
 } // namespace wow
