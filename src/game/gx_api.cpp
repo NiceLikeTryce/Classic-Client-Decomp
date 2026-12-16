@@ -5425,6 +5425,9 @@ extern S_141E92C00* g_cmp_141E92C00;
 extern void d1_141E92C00(void*), d2_141E92C00(void*);
 void sub_141E92C00(S_141E92C00* s);
 
+extern void fn_1402A67E0(u8*, u8*);
+void sub_1402A67E0(u8* s, u64* out);
+
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -18473,6 +18476,14 @@ void sub_141E92C00(S_141E92C00* s) {
     }
     d1_141E92C00(&s->m_08);
     d2_141E92C00(s);
+}
+
+void sub_1402A67E0(u8* s, u64* out) {
+    fn_1402A67E0(s + 0x440, s);
+    if (out) {
+        out[0] = *(u64*)(s + 0x18);
+        out[1] = *(u64*)(s + 0x20);
+    }
 }
 
 } // namespace wow

@@ -16277,6 +16277,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001402A6700,0x002A6700,176,sub_1402A6700,wip,src/game/block_010.cpp,0x02999394
 0x00000001402A67B0,0x002A67B0,7,sub_1402A67B0,matched,src/game/gx_api.cpp,
 0x00000001402A67B7,0x002A67B7,39,sub_1402A67B7,todo,src/game/block_006.cpp,
+0x00000001402A67E0,0x002A67E0,62,sub_1402A67E0,matched,src/game/gx_api.cpp,
 0x00000001402A6850,0x002A6850,83,sub_1402A6850,wip,src/game/block_010.cpp,0x02999394
 0x00000001402A6860,0x002A6860,19,sub_1402A6860,matched,src/game/gx_api.cpp,
 0x00000001402A68A3,0x002A68A3,279,sub_1402A68A3,wip,src/game/block_010.cpp,0x029993AC
