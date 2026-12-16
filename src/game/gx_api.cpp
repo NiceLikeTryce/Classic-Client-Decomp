@@ -1699,6 +1699,17 @@ extern "C" void h_1D05760(void*, u32, u32, u32);
 extern "C" void h_20978D0(void*, void*, void*);
 extern void (*g_229D640_fn)();
 struct V_2542040 { void* pad; void (*fn)(void*, void*, void*, u32*); };
+struct Elem_14A6E00 {
+    u64 pad;
+    void* p;
+};
+struct S_14A6E00 {
+    u8 pad0[0x30];
+    Elem_14A6E00* arr;
+    i32 count;
+};
+extern "C" void h_14A6E00_1(void*, void*);
+extern "C" void h_14A6E00_2(void*, u16);
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -8004,6 +8015,18 @@ u32 sub_1420978D0(void* a1, void* a2, void* a3) {
 u32 sub_14229D640() {
     g_229D640_fn();
     return 0;
+}
+
+
+void sub_1414A6E00(S_14A6E00* s, i32* idx, void* a3) {
+    i32 i = *idx;
+    if (i != -1 && i < s->count) {
+        Elem_14A6E00* e = &s->arr[i];
+        if (e->p) {
+            h_14A6E00_1(e->p, a3);
+            h_14A6E00_2(e->p, *(u16*)idx);
+        }
+    }
 }
 
 } // namespace wow
