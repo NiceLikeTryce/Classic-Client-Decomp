@@ -151131,4 +151131,63 @@ void sub_1404CD410(void*, void* b, void* c, void* d, u32 e) {
     g1_1404CD410(b, e, c, d, 16);
 }
 
+// Batch 620
+static void (*g_fn_1404E0520)(void*, void*, void*, void*, u32, void*);
+void sub_1404E0520(char* p, void** q) {
+    g_fn_1404E0520(*(void**)(p + 24), *(void**)(p + 32), *q, *(void**)p, *(u32*)(p + 8), p + 12);
+}
+static void (*g_fn_1404E0610)(void*, void*, void*, void*, u32, void*);
+void sub_1404E0610(char* p, void** q) {
+    g_fn_1404E0610(*(void**)(p + 24), *(void**)(p + 32), *q, *(void**)p, *(u32*)(p + 8), p + 12);
+}
+struct P16_14052872C { void* a; void** b; };
+void g1_14052872C(void*, P16_14052872C*, u32, u32);
+void sub_14052872C(void* a, void** b, u32 c, void* d) {
+    P16_14052872C tmp{a, b};
+    if (b) *b = a;
+    g1_14052872C(d, &tmp, c, 0);
+}
+struct P16_14052875C { void* a; void** b; };
+void g1_14052875C(void*, P16_14052875C*, u32, u32);
+void sub_14052875C(void* a, void** b, u32 c, void* d) {
+    P16_14052875C tmp{a, b};
+    if (b) *b = a;
+    g1_14052875C(d, &tmp, c, 0);
+}
+struct P16_1405287EC { void* a; void** b; };
+void g1_1405287EC(void*, P16_1405287EC*, u32, u32);
+void sub_1405287EC(void* a, void** b, u32 c, void* d) {
+    P16_1405287EC tmp{a, b};
+    if (b) *b = a;
+    g1_1405287EC(d, &tmp, c, 0);
+}
+struct P16_1405288A4 { void* a; void** b; };
+void g1_1405288A4(u32, P16_1405288A4*, u32, u32);
+void sub_1405288A4(void* a, void** b, u32 c) {
+    P16_1405288A4 tmp{a, b};
+    if (b) *b = a;
+    g1_1405288A4(0, &tmp, c, 0);
+}
+struct P16_1405288FC { void* a; void** b; };
+void g1_1405288FC(u32, P16_1405288FC*, u32, u32);
+void sub_1405288FC(void* a, void** b, u32 c) {
+    P16_1405288FC tmp{a, b};
+    if (b) *b = a;
+    g1_1405288FC(0, &tmp, c, 0);
+}
+struct P16_140528954 { void* a; void** b; };
+void g1_140528954(u32, P16_140528954*, u32, u32);
+void sub_140528954(void* a, void** b, u32 c) {
+    P16_140528954 tmp{a, b};
+    if (b) *b = a;
+    g1_140528954(0, &tmp, c, 0);
+}
+struct P16_1405289AC { void* a; void** b; };
+void g1_1405289AC(u32, P16_1405289AC*, u32, u32);
+void sub_1405289AC(void* a, void** b, u32 c) {
+    P16_1405289AC tmp{a, b};
+    if (b) *b = a;
+    g1_1405289AC(0, &tmp, c, 0);
+}
+
 } // namespace wow
