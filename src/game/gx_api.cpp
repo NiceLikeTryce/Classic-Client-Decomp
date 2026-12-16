@@ -126945,4 +126945,22 @@ void sub_142510320(char* a) {
     fn19ka_142510320(a + 140, g_str19k_142510320);
 }
 
+// Batch 481
+extern void* vtbl73b_141DC7780[];
+void fn73ba_141DC7780(char*);
+char* sub_141DC7780(char* p) {
+    *(void**)p = vtbl73b_141DC7780;
+    fn73ba_141DC7780(p + 8);
+    *(void**)(p + 40) = nullptr;
+    *(void**)(p + 48) = nullptr;
+    *(u32*)(p + 56) = 0;
+    *(void**)(p + 16) = nullptr;
+    *(void**)(p + 24) = nullptr;
+    *(void**)(p + 32) = nullptr;
+    *(void**)(p + 64) = nullptr;
+    *(u8*)(p + 80) = 0;
+    *(void**)(p + 72) = nullptr;
+    return p;
+}
+
 } // namespace wow
