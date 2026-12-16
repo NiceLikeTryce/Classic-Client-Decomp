@@ -148537,4 +148537,116 @@ void sub_141DE4FB0(char* p) {
     *(u32*)(p + 56) = 0;
 }
 
+// Batch 545
+extern void* vt_1406EFD00;
+void* sub_1406EFD00(char* p, u64 d) {
+    *(void**)p = &vt_1406EFD00;
+    *(u64*)(p + 8) = 0x8ULL;
+    *(u64*)(p + 24) = 0;
+    *(u64*)(p + 16) = 0;
+    *(u32*)(p + 32) = 0x3F800000u;
+    *(u64*)(p + 40) = d;
+    *(u8*)(p + 48) = 0x1u;
+    return p;
+}
+extern void* vt_1406F0E80;
+void* sub_1406F0E80(char* p, u64 d) {
+    *(void**)p = &vt_1406F0E80;
+    *(u64*)(p + 8) = 0x8ULL;
+    *(u64*)(p + 24) = 0;
+    *(u64*)(p + 16) = 0;
+    *(u32*)(p + 32) = 0x3F800000u;
+    *(u64*)(p + 40) = d;
+    *(u8*)(p + 48) = 0x1u;
+    return p;
+}
+extern void* vt_1406F2200;
+void* sub_1406F2200(char* p, u64 d) {
+    *(void**)p = &vt_1406F2200;
+    *(u64*)(p + 8) = 0x8ULL;
+    *(u64*)(p + 24) = 0;
+    *(u64*)(p + 16) = 0;
+    *(u32*)(p + 32) = 0x3F800000u;
+    *(u64*)(p + 40) = d;
+    *(u8*)(p + 48) = 0x1u;
+    return p;
+}
+extern void* vt_1406F3B10;
+void* sub_1406F3B10(char* p, u64 d) {
+    *(void**)p = &vt_1406F3B10;
+    *(u64*)(p + 8) = 0x8ULL;
+    *(u64*)(p + 24) = 0;
+    *(u64*)(p + 16) = 0;
+    *(u32*)(p + 32) = 0x3F800000u;
+    *(u64*)(p + 40) = d;
+    *(u8*)(p + 48) = 0x1u;
+    return p;
+}
+extern void* vt_1406F5940;
+void* sub_1406F5940(char* p, u64 d) {
+    *(void**)p = &vt_1406F5940;
+    *(u64*)(p + 8) = 0x8ULL;
+    *(u64*)(p + 24) = 0;
+    *(u64*)(p + 16) = 0;
+    *(u32*)(p + 32) = 0x3F800000u;
+    *(u64*)(p + 40) = d;
+    *(u8*)(p + 48) = 0x1u;
+    return p;
+}
+extern void* vt_1406F6A60;
+void* sub_1406F6A60(char* p, u64 d) {
+    *(void**)p = &vt_1406F6A60;
+    *(u64*)(p + 8) = 0x8ULL;
+    *(u64*)(p + 24) = 0;
+    *(u64*)(p + 16) = 0;
+    *(u32*)(p + 32) = 0x3F800000u;
+    *(u64*)(p + 40) = d;
+    *(u8*)(p + 48) = 0x1u;
+    return p;
+}
+extern void* vt_1406F7EF0;
+void* sub_1406F7EF0(char* p, u64 d) {
+    *(void**)p = &vt_1406F7EF0;
+    *(u64*)(p + 8) = 0x8ULL;
+    *(u64*)(p + 24) = 0;
+    *(u64*)(p + 16) = 0;
+    *(u32*)(p + 32) = 0x3F800000u;
+    *(u64*)(p + 40) = d;
+    *(u8*)(p + 48) = 0x1u;
+    return p;
+}
+extern void* vt_1406FB450;
+void* sub_1406FB450(char* p, u64 d) {
+    *(void**)p = &vt_1406FB450;
+    *(u64*)(p + 8) = 0x8ULL;
+    *(u64*)(p + 24) = 0;
+    *(u64*)(p + 16) = 0;
+    *(u32*)(p + 32) = 0x3F800000u;
+    *(u64*)(p + 40) = d;
+    *(u8*)(p + 48) = 0x1u;
+    return p;
+}
+extern void* vt_1406FF700;
+void* sub_1406FF700(char* p, u64 d) {
+    *(void**)p = &vt_1406FF700;
+    *(u64*)(p + 8) = 0x8ULL;
+    *(u64*)(p + 24) = 0;
+    *(u64*)(p + 16) = 0;
+    *(u32*)(p + 32) = 0x3F800000u;
+    *(u64*)(p + 40) = d;
+    *(u8*)(p + 48) = 0x1u;
+    return p;
+}
+extern void* vt_14070F5D0;
+void* sub_14070F5D0(char* p, u64 d) {
+    *(void**)p = &vt_14070F5D0;
+    *(u64*)(p + 8) = 0x8ULL;
+    *(u64*)(p + 24) = 0;
+    *(u64*)(p + 16) = 0;
+    *(u32*)(p + 32) = 0x3F800000u;
+    *(u64*)(p + 40) = d;
+    *(u8*)(p + 48) = 0x1u;
+    return p;
+}
+
 } // namespace wow
