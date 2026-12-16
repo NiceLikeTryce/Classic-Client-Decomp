@@ -53179,4 +53179,60 @@ void sub_14211B990(void* c, void* a, void* b, __m128i* d) {
     *d = tmp;
 }
 
+
+
+// Batch 340
+struct V16_61 { float v[4]; };
+struct Msg61 { u8 pad[0x20]; u32 id; u32 pad2; V16_61 vec; };
+
+void fn61_1_1406F3360(Msg61*);
+void fn61_2_1406F3360(Msg61*);
+void sub_1406F3360(const u32* a, const V16_61* b) {
+    Msg61 msg;
+    fn61_1_1406F3360(&msg);
+    msg.id = *a;
+    msg.vec = *b;
+    fn61_2_1406F3360(&msg);
+}
+
+void fn61_1_1406F4440(Msg61*);
+void fn61_2_1406F4440(Msg61*);
+void sub_1406F4440(const u32* a, const V16_61* b) {
+    Msg61 msg;
+    fn61_1_1406F4440(&msg);
+    msg.id = *a;
+    msg.vec = *b;
+    fn61_2_1406F4440(&msg);
+}
+
+void fn61_1_1406F5490(Msg61*);
+void fn61_2_1406F5490(Msg61*);
+void sub_1406F5490(const u32* a, const V16_61* b) {
+    Msg61 msg;
+    fn61_1_1406F5490(&msg);
+    msg.id = *a;
+    msg.vec = *b;
+    fn61_2_1406F5490(&msg);
+}
+
+void fn61_1_1406F6590(Msg61*);
+void fn61_2_1406F6590(Msg61*);
+void sub_1406F6590(const u32* a, const V16_61* b) {
+    Msg61 msg;
+    fn61_1_1406F6590(&msg);
+    msg.id = *a;
+    msg.vec = *b;
+    fn61_2_1406F6590(&msg);
+}
+
+void fn61_1_1406F7600(Msg61*);
+void fn61_2_1406F7600(Msg61*);
+void sub_1406F7600(const u32* a, const V16_61* b) {
+    Msg61 msg;
+    fn61_1_1406F7600(&msg);
+    msg.id = *a;
+    msg.vec = *b;
+    fn61_2_1406F7600(&msg);
+}
+
 } // namespace wow
