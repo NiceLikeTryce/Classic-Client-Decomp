@@ -150966,4 +150966,26 @@ char* sub_141EB6A70(char* p) {
     return p;
 }
 
+// Batch 614
+void g1_141F7FDD0(u64*);
+void g2_141F7FDD0(void*, u64*, u32);
+void* sub_141F7FDD0(void* p) {
+    u64 tmp;
+    g1_141F7FDD0(&tmp);
+    g2_141F7FDD0(p, &tmp, 1);
+    return p;
+}
+char* g1_141F808A0(u16);
+bool sub_141F808A0(char* p, u8 mask) {
+    char* q = g1_141F808A0(*(u16*)(p + 10));
+    u8 old = *(u8*)(q + 40);
+    *(u8*)(q + 40) = old & ~mask;
+    return (mask & old) != 0;
+}
+void g1_141F9A040(void*, char*);
+void* sub_141F9A040(char* p, void* q) {
+    g1_141F9A040(q, p + 56);
+    return q;
+}
+
 } // namespace wow
