@@ -76253,4 +76253,1198 @@ void sub_1403F41A0(Obj128_371* self) {
         self->data = nullptr;
     }
 }
+// Batch 381: 24B serializer tag-only family
+void fn24_140A3FC20(void*, u32);
+bool sub_140A3FC20(void* self, void* arg) {
+    fn24_140A3FC20(arg, 0x376bu);
+    return true;
+}
+
+void fn24_140A3FC40(void*, u32);
+bool sub_140A3FC40(void* self, void* arg) {
+    fn24_140A3FC40(arg, 0x3767u);
+    return true;
+}
+
+void fn24_140A724B0(void*, u32);
+bool sub_140A724B0(void* self, void* arg) {
+    fn24_140A724B0(arg, 0x35fdu);
+    return true;
+}
+
+void fn24_140A72540(void*, u32);
+bool sub_140A72540(void* self, void* arg) {
+    fn24_140A72540(arg, 0x3620u);
+    return true;
+}
+
+void fn24_140A72560(void*, u32);
+bool sub_140A72560(void* self, void* arg) {
+    fn24_140A72560(arg, 0x373au);
+    return true;
+}
+
+void fn24_140A72580(void*, u32);
+bool sub_140A72580(void* self, void* arg) {
+    fn24_140A72580(arg, 0x3713u);
+    return true;
+}
+
+void fn24_140A73550(void*, u32);
+bool sub_140A73550(void* self, void* arg) {
+    fn24_140A73550(arg, 0x3628u);
+    return true;
+}
+
+void fn24_140A736F0(void*, u32);
+bool sub_140A736F0(void* self, void* arg) {
+    fn24_140A736F0(arg, 0x3625u);
+    return true;
+}
+
+void fn24_140A73710(void*, u32);
+bool sub_140A73710(void* self, void* arg) {
+    fn24_140A73710(arg, 0x3624u);
+    return true;
+}
+
+void fn24_140A740A0(void*, u32);
+bool sub_140A740A0(void* self, void* arg) {
+    fn24_140A740A0(arg, 0x3671u);
+    return true;
+}
+
+void fn24_140A74100(void*, u32);
+bool sub_140A74100(void* self, void* arg) {
+    fn24_140A74100(arg, 0x367cu);
+    return true;
+}
+
+void fn24_140A74BB0(void*, u32);
+bool sub_140A74BB0(void* self, void* arg) {
+    fn24_140A74BB0(arg, 0x36e6u);
+    return true;
+}
+
+void fn24_140A74E10(void*, u32);
+bool sub_140A74E10(void* self, void* arg) {
+    fn24_140A74E10(arg, 0x35f7u);
+    return true;
+}
+
+void fn24_140A74F80(void*, u32);
+bool sub_140A74F80(void* self, void* arg) {
+    fn24_140A74F80(arg, 0x3732u);
+    return true;
+}
+
+void fn24_140A74FA0(void*, u32);
+bool sub_140A74FA0(void* self, void* arg) {
+    fn24_140A74FA0(arg, 0x3701u);
+    return true;
+}
+
+void fn24_140A74FC0(void*, u32);
+bool sub_140A74FC0(void* self, void* arg) {
+    fn24_140A74FC0(arg, 0x3703u);
+    return true;
+}
+
+void fn24_140A75920(void*, u32);
+bool sub_140A75920(void* self, void* arg) {
+    fn24_140A75920(arg, 0x35f6u);
+    return true;
+}
+
+void fn24_140A75C50(void*, u32);
+bool sub_140A75C50(void* self, void* arg) {
+    fn24_140A75C50(arg, 0x36f5u);
+    return true;
+}
+
+void fn24_140A763A0(void*, u32);
+bool sub_140A763A0(void* self, void* arg) {
+    fn24_140A763A0(arg, 0x3615u);
+    return true;
+}
+
+void fn24_140A766A0(void*, u32);
+bool sub_140A766A0(void* self, void* arg) {
+    fn24_140A766A0(arg, 0x35e2u);
+    return true;
+}
+
+void fn24_140A76790(void*, u32);
+bool sub_140A76790(void* self, void* arg) {
+    fn24_140A76790(arg, 0x3602u);
+    return true;
+}
+
+void fn24_140A76880(void*, u32);
+bool sub_140A76880(void* self, void* arg) {
+    fn24_140A76880(arg, 0x3601u);
+    return true;
+}
+
+void fn24_140A768E0(void*, u32);
+bool sub_140A768E0(void* self, void* arg) {
+    fn24_140A768E0(arg, 0x35e9u);
+    return true;
+}
+
+void fn24_140A76900(void*, u32);
+bool sub_140A76900(void* self, void* arg) {
+    fn24_140A76900(arg, 0x36e3u);
+    return true;
+}
+
+void fn24_140A76920(void*, u32);
+bool sub_140A76920(void* self, void* arg) {
+    fn24_140A76920(arg, 0x36f9u);
+    return true;
+}
+
+void fn24_140A76940(void*, u32);
+bool sub_140A76940(void* self, void* arg) {
+    fn24_140A76940(arg, 0x3730u);
+    return true;
+}
+
+void fn24_140A76960(void*, u32);
+bool sub_140A76960(void* self, void* arg) {
+    fn24_140A76960(arg, 0x3688u);
+    return true;
+}
+
+void fn24_140A77600(void*, u32);
+bool sub_140A77600(void* self, void* arg) {
+    fn24_140A77600(arg, 0x368fu);
+    return true;
+}
+
+void fn24_140A77620(void*, u32);
+bool sub_140A77620(void* self, void* arg) {
+    fn24_140A77620(arg, 0x368eu);
+    return true;
+}
+
+void fn24_140A77920(void*, u32);
+bool sub_140A77920(void* self, void* arg) {
+    fn24_140A77920(arg, 0x36e7u);
+    return true;
+}
+
+void fn24_140A77940(void*, u32);
+bool sub_140A77940(void* self, void* arg) {
+    fn24_140A77940(arg, 0x35efu);
+    return true;
+}
+
+void fn24_140A77A20(void*, u32);
+bool sub_140A77A20(void* self, void* arg) {
+    fn24_140A77A20(arg, 0x3661u);
+    return true;
+}
+
+void fn24_140A77A40(void*, u32);
+bool sub_140A77A40(void* self, void* arg) {
+    fn24_140A77A40(arg, 0x3700u);
+    return true;
+}
+
+void fn24_140A77A60(void*, u32);
+bool sub_140A77A60(void* self, void* arg) {
+    fn24_140A77A60(arg, 0x36e5u);
+    return true;
+}
+
+void fn24_140A78210(void*, u32);
+bool sub_140A78210(void* self, void* arg) {
+    fn24_140A78210(arg, 0x3600u);
+    return true;
+}
+
+void fn24_140A78570(void*, u32);
+bool sub_140A78570(void* self, void* arg) {
+    fn24_140A78570(arg, 0x3681u);
+    return true;
+}
+
+void fn24_140A78880(void*, u32);
+bool sub_140A78880(void* self, void* arg) {
+    fn24_140A78880(arg, 0x360cu);
+    return true;
+}
+
+void fn24_140A793F0(void*, u32);
+bool sub_140A793F0(void* self, void* arg) {
+    fn24_140A793F0(arg, 0x366bu);
+    return true;
+}
+
+void fn24_140A794C0(void*, u32);
+bool sub_140A794C0(void* self, void* arg) {
+    fn24_140A794C0(arg, 0x36fau);
+    return true;
+}
+
+void fn24_140A79810(void*, u32);
+bool sub_140A79810(void* self, void* arg) {
+    fn24_140A79810(arg, 0x3669u);
+    return true;
+}
+
+void fn24_140A79A90(void*, u32);
+bool sub_140A79A90(void* self, void* arg) {
+    fn24_140A79A90(arg, 0x3737u);
+    return true;
+}
+
+void fn24_140A79DD0(void*, u32);
+bool sub_140A79DD0(void* self, void* arg) {
+    fn24_140A79DD0(arg, 0x3733u);
+    return true;
+}
+
+void fn24_140A7A0F0(void*, u32);
+bool sub_140A7A0F0(void* self, void* arg) {
+    fn24_140A7A0F0(arg, 0x3740u);
+    return true;
+}
+
+void fn24_140A7A110(void*, u32);
+bool sub_140A7A110(void* self, void* arg) {
+    fn24_140A7A110(arg, 0x35ddu);
+    return true;
+}
+
+void fn24_140A7A970(void*, u32);
+bool sub_140A7A970(void* self, void* arg) {
+    fn24_140A7A970(arg, 0x361bu);
+    return true;
+}
+
+void fn24_140A7A990(void*, u32);
+bool sub_140A7A990(void* self, void* arg) {
+    fn24_140A7A990(arg, 0x369bu);
+    return true;
+}
+
+void fn24_140A7C020(void*, u32);
+bool sub_140A7C020(void* self, void* arg) {
+    fn24_140A7C020(arg, 0x3659u);
+    return true;
+}
+
+void fn24_140A7C620(void*, u32);
+bool sub_140A7C620(void* self, void* arg) {
+    fn24_140A7C620(arg, 0x3714u);
+    return true;
+}
+
+void fn24_140A7C7D0(void*, u32);
+bool sub_140A7C7D0(void* self, void* arg) {
+    fn24_140A7C7D0(arg, 0x3660u);
+    return true;
+}
+
+void fn24_140A7C7F0(void*, u32);
+bool sub_140A7C7F0(void* self, void* arg) {
+    fn24_140A7C7F0(arg, 0x35fau);
+    return true;
+}
+
+void fn24_140A8F540(void*, u32);
+bool sub_140A8F540(void* self, void* arg) {
+    fn24_140A8F540(arg, 0x32d6u);
+    return true;
+}
+
+void fn24_140A8F880(void*, u32);
+bool sub_140A8F880(void* self, void* arg) {
+    fn24_140A8F880(arg, 0x3251u);
+    return true;
+}
+
+void fn24_140A8F8E0(void*, u32);
+bool sub_140A8F8E0(void* self, void* arg) {
+    fn24_140A8F8E0(arg, 0x31e1u);
+    return true;
+}
+
+void fn24_140A8FA00(void*, u32);
+bool sub_140A8FA00(void* self, void* arg) {
+    fn24_140A8FA00(arg, 0x3157u);
+    return true;
+}
+
+void fn24_140A8FA20(void*, u32);
+bool sub_140A8FA20(void* self, void* arg) {
+    fn24_140A8FA20(arg, 0x32ebu);
+    return true;
+}
+
+void fn24_140A8FAE0(void*, u32);
+bool sub_140A8FAE0(void* self, void* arg) {
+    fn24_140A8FAE0(arg, 0x3158u);
+    return true;
+}
+
+void fn24_140A8FDF0(void*, u32);
+bool sub_140A8FDF0(void* self, void* arg) {
+    fn24_140A8FDF0(arg, 0x326au);
+    return true;
+}
+
+void fn24_140A8FE50(void*, u32);
+bool sub_140A8FE50(void* self, void* arg) {
+    fn24_140A8FE50(arg, 0x327au);
+    return true;
+}
+
+void fn24_140A8FE70(void*, u32);
+bool sub_140A8FE70(void* self, void* arg) {
+    fn24_140A8FE70(arg, 0x3183u);
+    return true;
+}
+
+void fn24_140A8FE90(void*, u32);
+bool sub_140A8FE90(void* self, void* arg) {
+    fn24_140A8FE90(arg, 0x315cu);
+    return true;
+}
+
+void fn24_140A8FFC0(void*, u32);
+bool sub_140A8FFC0(void* self, void* arg) {
+    fn24_140A8FFC0(arg, 0x3205u);
+    return true;
+}
+
+void fn24_140A90190(void*, u32);
+bool sub_140A90190(void* self, void* arg) {
+    fn24_140A90190(arg, 0x329au);
+    return true;
+}
+
+void fn24_140A90290(void*, u32);
+bool sub_140A90290(void* self, void* arg) {
+    fn24_140A90290(arg, 0x32dcu);
+    return true;
+}
+
+void fn24_140A903E0(void*, u32);
+bool sub_140A903E0(void* self, void* arg) {
+    fn24_140A903E0(arg, 0x31c2u);
+    return true;
+}
+
+void fn24_140A90400(void*, u32);
+bool sub_140A90400(void* self, void* arg) {
+    fn24_140A90400(arg, 0x3196u);
+    return true;
+}
+
+void fn24_140A90490(void*, u32);
+bool sub_140A90490(void* self, void* arg) {
+    fn24_140A90490(arg, 0x3180u);
+    return true;
+}
+
+void fn24_140A905A0(void*, u32);
+bool sub_140A905A0(void* self, void* arg) {
+    fn24_140A905A0(arg, 0x3192u);
+    return true;
+}
+
+void fn24_140A905C0(void*, u32);
+bool sub_140A905C0(void* self, void* arg) {
+    fn24_140A905C0(arg, 0x3191u);
+    return true;
+}
+
+void fn24_140A90AC0(void*, u32);
+bool sub_140A90AC0(void* self, void* arg) {
+    fn24_140A90AC0(arg, 0x325au);
+    return true;
+}
+
+void fn24_140A90AE0(void*, u32);
+bool sub_140A90AE0(void* self, void* arg) {
+    fn24_140A90AE0(arg, 0x32cdu);
+    return true;
+}
+
+void fn24_140A90C20(void*, u32);
+bool sub_140A90C20(void* self, void* arg) {
+    fn24_140A90C20(arg, 0x31b2u);
+    return true;
+}
+
+void fn24_140A90C40(void*, u32);
+bool sub_140A90C40(void* self, void* arg) {
+    fn24_140A90C40(arg, 0x31b3u);
+    return true;
+}
+
+void fn24_140A90C60(void*, u32);
+bool sub_140A90C60(void* self, void* arg) {
+    fn24_140A90C60(arg, 0x31b4u);
+    return true;
+}
+
+void fn24_140A911B0(void*, u32);
+bool sub_140A911B0(void* self, void* arg) {
+    fn24_140A911B0(arg, 0x31c3u);
+    return true;
+}
+
+void fn24_140A911D0(void*, u32);
+bool sub_140A911D0(void* self, void* arg) {
+    fn24_140A911D0(arg, 0x31c1u);
+    return true;
+}
+
+void fn24_140A91230(void*, u32);
+bool sub_140A91230(void* self, void* arg) {
+    fn24_140A91230(arg, 0x3227u);
+    return true;
+}
+
+void fn24_140A912F0(void*, u32);
+bool sub_140A912F0(void* self, void* arg) {
+    fn24_140A912F0(arg, 0x31d8u);
+    return true;
+}
+
+void fn24_140A91390(void*, u32);
+bool sub_140A91390(void* self, void* arg) {
+    fn24_140A91390(arg, 0x3239u);
+    return true;
+}
+
+void fn24_140A919C0(void*, u32);
+bool sub_140A919C0(void* self, void* arg) {
+    fn24_140A919C0(arg, 0x31fau);
+    return true;
+}
+
+void fn24_140A92110(void*, u32);
+bool sub_140A92110(void* self, void* arg) {
+    fn24_140A92110(arg, 0x3159u);
+    return true;
+}
+
+void fn24_140A925B0(void*, u32);
+bool sub_140A925B0(void* self, void* arg) {
+    fn24_140A925B0(arg, 0x31deu);
+    return true;
+}
+
+void fn24_140A92650(void*, u32);
+bool sub_140A92650(void* self, void* arg) {
+    fn24_140A92650(arg, 0x3245u);
+    return true;
+}
+
+void fn24_140A92A60(void*, u32);
+bool sub_140A92A60(void* self, void* arg) {
+    fn24_140A92A60(arg, 0x320du);
+    return true;
+}
+
+void fn24_140A92D90(void*, u32);
+bool sub_140A92D90(void* self, void* arg) {
+    fn24_140A92D90(arg, 0x3173u);
+    return true;
+}
+
+void fn24_140A92F60(void*, u32);
+bool sub_140A92F60(void* self, void* arg) {
+    fn24_140A92F60(arg, 0x32e0u);
+    return true;
+}
+
+void fn24_140A92F80(void*, u32);
+bool sub_140A92F80(void* self, void* arg) {
+    fn24_140A92F80(arg, 0x32deu);
+    return true;
+}
+
+void fn24_140A92FA0(void*, u32);
+bool sub_140A92FA0(void* self, void* arg) {
+    fn24_140A92FA0(arg, 0x32dfu);
+    return true;
+}
+
+void fn24_140A92FC0(void*, u32);
+bool sub_140A92FC0(void* self, void* arg) {
+    fn24_140A92FC0(arg, 0x32ddu);
+    return true;
+}
+
+void fn24_140A93090(void*, u32);
+bool sub_140A93090(void* self, void* arg) {
+    fn24_140A93090(arg, 0x31c4u);
+    return true;
+}
+
+void fn24_140A931D0(void*, u32);
+bool sub_140A931D0(void* self, void* arg) {
+    fn24_140A931D0(arg, 0x317fu);
+    return true;
+}
+
+void fn24_140A93360(void*, u32);
+bool sub_140A93360(void* self, void* arg) {
+    fn24_140A93360(arg, 0x31e3u);
+    return true;
+}
+
+void fn24_140A933E0(void*, u32);
+bool sub_140A933E0(void* self, void* arg) {
+    fn24_140A933E0(arg, 0x31e2u);
+    return true;
+}
+
+void fn24_140A93510(void*, u32);
+bool sub_140A93510(void* self, void* arg) {
+    fn24_140A93510(arg, 0x31e4u);
+    return true;
+}
+
+void fn24_140A93740(void*, u32);
+bool sub_140A93740(void* self, void* arg) {
+    fn24_140A93740(arg, 0x3287u);
+    return true;
+}
+
+void fn24_140A93760(void*, u32);
+bool sub_140A93760(void* self, void* arg) {
+    fn24_140A93760(arg, 0x31bfu);
+    return true;
+}
+
+void fn24_140A939E0(void*, u32);
+bool sub_140A939E0(void* self, void* arg) {
+    fn24_140A939E0(arg, 0x32f6u);
+    return true;
+}
+
+void fn24_140A93F50(void*, u32);
+bool sub_140A93F50(void* self, void* arg) {
+    fn24_140A93F50(arg, 0x31c0u);
+    return true;
+}
+
+void fn24_140A94100(void*, u32);
+bool sub_140A94100(void* self, void* arg) {
+    fn24_140A94100(arg, 0x32fau);
+    return true;
+}
+
+void fn24_140A94120(void*, u32);
+bool sub_140A94120(void* self, void* arg) {
+    fn24_140A94120(arg, 0x322eu);
+    return true;
+}
+
+void fn24_140A94140(void*, u32);
+bool sub_140A94140(void* self, void* arg) {
+    fn24_140A94140(arg, 0x317cu);
+    return true;
+}
+
+void fn24_140A94160(void*, u32);
+bool sub_140A94160(void* self, void* arg) {
+    fn24_140A94160(arg, 0x3181u);
+    return true;
+}
+
+void fn24_140A94180(void*, u32);
+bool sub_140A94180(void* self, void* arg) {
+    fn24_140A94180(arg, 0x3179u);
+    return true;
+}
+
+void fn24_140A941A0(void*, u32);
+bool sub_140A941A0(void* self, void* arg) {
+    fn24_140A941A0(arg, 0x32acu);
+    return true;
+}
+
+void fn24_140A941C0(void*, u32);
+bool sub_140A941C0(void* self, void* arg) {
+    fn24_140A941C0(arg, 0x3207u);
+    return true;
+}
+
+void fn24_140A942A0(void*, u32);
+bool sub_140A942A0(void* self, void* arg) {
+    fn24_140A942A0(arg, 0x329cu);
+    return true;
+}
+
+void fn24_140A942C0(void*, u32);
+bool sub_140A942C0(void* self, void* arg) {
+    fn24_140A942C0(arg, 0x3198u);
+    return true;
+}
+
+void fn24_140A942E0(void*, u32);
+bool sub_140A942E0(void* self, void* arg) {
+    fn24_140A942E0(arg, 0x3197u);
+    return true;
+}
+
+void fn24_140A94360(void*, u32);
+bool sub_140A94360(void* self, void* arg) {
+    fn24_140A94360(arg, 0x3168u);
+    return true;
+}
+
+void fn24_140A943D0(void*, u32);
+bool sub_140A943D0(void* self, void* arg) {
+    fn24_140A943D0(arg, 0x3232u);
+    return true;
+}
+
+void fn24_140A943F0(void*, u32);
+bool sub_140A943F0(void* self, void* arg) {
+    fn24_140A943F0(arg, 0x3234u);
+    return true;
+}
+
+void fn24_140A94410(void*, u32);
+bool sub_140A94410(void* self, void* arg) {
+    fn24_140A94410(arg, 0x3233u);
+    return true;
+}
+
+void fn24_140A944C0(void*, u32);
+bool sub_140A944C0(void* self, void* arg) {
+    fn24_140A944C0(arg, 0x3203u);
+    return true;
+}
+
+void fn24_140A944E0(void*, u32);
+bool sub_140A944E0(void* self, void* arg) {
+    fn24_140A944E0(arg, 0x3204u);
+    return true;
+}
+
+void fn24_140A94540(void*, u32);
+bool sub_140A94540(void* self, void* arg) {
+    fn24_140A94540(arg, 0x31f8u);
+    return true;
+}
+
+void fn24_140A945A0(void*, u32);
+bool sub_140A945A0(void* self, void* arg) {
+    fn24_140A945A0(arg, 0x32dbu);
+    return true;
+}
+
+void fn24_140A94A60(void*, u32);
+bool sub_140A94A60(void* self, void* arg) {
+    fn24_140A94A60(arg, 0x3252u);
+    return true;
+}
+
+void fn24_140A94AC0(void*, u32);
+bool sub_140A94AC0(void* self, void* arg) {
+    fn24_140A94AC0(arg, 0x3215u);
+    return true;
+}
+
+void fn24_140A94AE0(void*, u32);
+bool sub_140A94AE0(void* self, void* arg) {
+    fn24_140A94AE0(arg, 0x3217u);
+    return true;
+}
+
+void fn24_140A94B00(void*, u32);
+bool sub_140A94B00(void* self, void* arg) {
+    fn24_140A94B00(arg, 0x321au);
+    return true;
+}
+
+void fn24_140A94B20(void*, u32);
+bool sub_140A94B20(void* self, void* arg) {
+    fn24_140A94B20(arg, 0x3218u);
+    return true;
+}
+
+void fn24_140A94B40(void*, u32);
+bool sub_140A94B40(void* self, void* arg) {
+    fn24_140A94B40(arg, 0x321bu);
+    return true;
+}
+
+void fn24_140A94BA0(void*, u32);
+bool sub_140A94BA0(void* self, void* arg) {
+    fn24_140A94BA0(arg, 0x32a6u);
+    return true;
+}
+
+void fn24_140A94E20(void*, u32);
+bool sub_140A94E20(void* self, void* arg) {
+    fn24_140A94E20(arg, 0x32f2u);
+    return true;
+}
+
+void fn24_140A94E40(void*, u32);
+bool sub_140A94E40(void* self, void* arg) {
+    fn24_140A94E40(arg, 0x324au);
+    return true;
+}
+
+void fn24_140A94F80(void*, u32);
+bool sub_140A94F80(void* self, void* arg) {
+    fn24_140A94F80(arg, 0x31fdu);
+    return true;
+}
+
+void fn24_140A95150(void*, u32);
+bool sub_140A95150(void* self, void* arg) {
+    fn24_140A95150(arg, 0x3253u);
+    return true;
+}
+
+void fn24_140A95D70(void*, u32);
+bool sub_140A95D70(void* self, void* arg) {
+    fn24_140A95D70(arg, 0x319cu);
+    return true;
+}
+
+void fn24_140A95F20(void*, u32);
+bool sub_140A95F20(void* self, void* arg) {
+    fn24_140A95F20(arg, 0x319au);
+    return true;
+}
+
+void fn24_140A95F40(void*, u32);
+bool sub_140A95F40(void* self, void* arg) {
+    fn24_140A95F40(arg, 0x319bu);
+    return true;
+}
+
+void fn24_140A961C0(void*, u32);
+bool sub_140A961C0(void* self, void* arg) {
+    fn24_140A961C0(arg, 0x316eu);
+    return true;
+}
+
+void fn24_140A96410(void*, u32);
+bool sub_140A96410(void* self, void* arg) {
+    fn24_140A96410(arg, 0x3177u);
+    return true;
+}
+
+void fn24_140A966F0(void*, u32);
+bool sub_140A966F0(void* self, void* arg) {
+    fn24_140A966F0(arg, 0x32a3u);
+    return true;
+}
+
+void fn24_140A96710(void*, u32);
+bool sub_140A96710(void* self, void* arg) {
+    fn24_140A96710(arg, 0x32cau);
+    return true;
+}
+
+void fn24_140A96CC0(void*, u32);
+bool sub_140A96CC0(void* self, void* arg) {
+    fn24_140A96CC0(arg, 0x318au);
+    return true;
+}
+
+void fn24_140A96E40(void*, u32);
+bool sub_140A96E40(void* self, void* arg) {
+    fn24_140A96E40(arg, 0x322au);
+    return true;
+}
+
+void fn24_140A96E60(void*, u32);
+bool sub_140A96E60(void* self, void* arg) {
+    fn24_140A96E60(arg, 0x32d5u);
+    return true;
+}
+
+void fn24_140AA1D60(void*, u32);
+bool sub_140AA1D60(void* self, void* arg) {
+    fn24_140AA1D60(arg, 0x34d3u);
+    return true;
+}
+
+void fn24_140AA2800(void*, u32);
+bool sub_140AA2800(void* self, void* arg) {
+    fn24_140AA2800(arg, 0x34dau);
+    return true;
+}
+
+void fn24_140AA2970(void*, u32);
+bool sub_140AA2970(void* self, void* arg) {
+    fn24_140AA2970(arg, 0x34e7u);
+    return true;
+}
+
+void fn24_140AA2990(void*, u32);
+bool sub_140AA2990(void* self, void* arg) {
+    fn24_140AA2990(arg, 0x3540u);
+    return true;
+}
+
+void fn24_140AA29B0(void*, u32);
+bool sub_140AA29B0(void* self, void* arg) {
+    fn24_140AA29B0(arg, 0x34acu);
+    return true;
+}
+
+void fn24_140AA2A50(void*, u32);
+bool sub_140AA2A50(void* self, void* arg) {
+    fn24_140AA2A50(arg, 0x347bu);
+    return true;
+}
+
+void fn24_140AA2AB0(void*, u32);
+bool sub_140AA2AB0(void* self, void* arg) {
+    fn24_140AA2AB0(arg, 0x3515u);
+    return true;
+}
+
+void fn24_140AA2AD0(void*, u32);
+bool sub_140AA2AD0(void* self, void* arg) {
+    fn24_140AA2AD0(arg, 0x3516u);
+    return true;
+}
+
+void fn24_140AA2AF0(void*, u32);
+bool sub_140AA2AF0(void* self, void* arg) {
+    fn24_140AA2AF0(arg, 0x3518u);
+    return true;
+}
+
+void fn24_140AA2B10(void*, u32);
+bool sub_140AA2B10(void* self, void* arg) {
+    fn24_140AA2B10(arg, 0x3517u);
+    return true;
+}
+
+void fn24_140AA2B30(void*, u32);
+bool sub_140AA2B30(void* self, void* arg) {
+    fn24_140AA2B30(arg, 0x34fdu);
+    return true;
+}
+
+void fn24_140AA2C00(void*, u32);
+bool sub_140AA2C00(void* self, void* arg) {
+    fn24_140AA2C00(arg, 0x3544u);
+    return true;
+}
+
+void fn24_140AA2C20(void*, u32);
+bool sub_140AA2C20(void* self, void* arg) {
+    fn24_140AA2C20(arg, 0x34ddu);
+    return true;
+}
+
+void fn24_140AA2C90(void*, u32);
+bool sub_140AA2C90(void* self, void* arg) {
+    fn24_140AA2C90(arg, 0x350cu);
+    return true;
+}
+
+void fn24_140AA2F10(void*, u32);
+bool sub_140AA2F10(void* self, void* arg) {
+    fn24_140AA2F10(arg, 0x3562u);
+    return true;
+}
+
+void fn24_140AA3140(void*, u32);
+bool sub_140AA3140(void* self, void* arg) {
+    fn24_140AA3140(arg, 0x34d4u);
+    return true;
+}
+
+void fn24_140AA33E0(void*, u32);
+bool sub_140AA33E0(void* self, void* arg) {
+    fn24_140AA33E0(arg, 0x350eu);
+    return true;
+}
+
+void fn24_140AA36F0(void*, u32);
+bool sub_140AA36F0(void* self, void* arg) {
+    fn24_140AA36F0(arg, 0x351eu);
+    return true;
+}
+
+void fn24_140AA37D0(void*, u32);
+bool sub_140AA37D0(void* self, void* arg) {
+    fn24_140AA37D0(arg, 0x354bu);
+    return true;
+}
+
+void fn24_140AA43A0(void*, u32);
+bool sub_140AA43A0(void* self, void* arg) {
+    fn24_140AA43A0(arg, 0x3506u);
+    return true;
+}
+
+void fn24_140AA43C0(void*, u32);
+bool sub_140AA43C0(void* self, void* arg) {
+    fn24_140AA43C0(arg, 0x34f0u);
+    return true;
+}
+
+void fn24_140AA4760(void*, u32);
+bool sub_140AA4760(void* self, void* arg) {
+    fn24_140AA4760(arg, 0x34d8u);
+    return true;
+}
+
+void fn24_140AA4780(void*, u32);
+bool sub_140AA4780(void* self, void* arg) {
+    fn24_140AA4780(arg, 0x34d9u);
+    return true;
+}
+
+void fn24_140AA47A0(void*, u32);
+bool sub_140AA47A0(void* self, void* arg) {
+    fn24_140AA47A0(arg, 0x34d7u);
+    return true;
+}
+
+void fn24_140AA4A50(void*, u32);
+bool sub_140AA4A50(void* self, void* arg) {
+    fn24_140AA4A50(arg, 0x351cu);
+    return true;
+}
+
+void fn24_140AA4AB0(void*, u32);
+bool sub_140AA4AB0(void* self, void* arg) {
+    fn24_140AA4AB0(arg, 0x3543u);
+    return true;
+}
+
+void fn24_140AA4B80(void*, u32);
+bool sub_140AA4B80(void* self, void* arg) {
+    fn24_140AA4B80(arg, 0x3542u);
+    return true;
+}
+
+void fn24_140AA50E0(void*, u32);
+bool sub_140AA50E0(void* self, void* arg) {
+    fn24_140AA50E0(arg, 0x3538u);
+    return true;
+}
+
+void fn24_140AA5170(void*, u32);
+bool sub_140AA5170(void* self, void* arg) {
+    fn24_140AA5170(arg, 0x34d5u);
+    return true;
+}
+
+void fn24_140AA5410(void*, u32);
+bool sub_140AA5410(void* self, void* arg) {
+    fn24_140AA5410(arg, 0x349du);
+    return true;
+}
+
+void fn24_140AA5850(void*, u32);
+bool sub_140AA5850(void* self, void* arg) {
+    fn24_140AA5850(arg, 0x3490u);
+    return true;
+}
+
+void fn24_140AA58B0(void*, u32);
+bool sub_140AA58B0(void* self, void* arg) {
+    fn24_140AA58B0(arg, 0x34e4u);
+    return true;
+}
+
+void fn24_140AA58D0(void*, u32);
+bool sub_140AA58D0(void* self, void* arg) {
+    fn24_140AA58D0(arg, 0x355au);
+    return true;
+}
+
+void fn24_140AA6520(void*, u32);
+bool sub_140AA6520(void* self, void* arg) {
+    fn24_140AA6520(arg, 0x3550u);
+    return true;
+}
+
+void fn24_140AA6A00(void*, u32);
+bool sub_140AA6A00(void* self, void* arg) {
+    fn24_140AA6A00(arg, 0x34a5u);
+    return true;
+}
+
+void fn24_140AA6A20(void*, u32);
+bool sub_140AA6A20(void* self, void* arg) {
+    fn24_140AA6A20(arg, 0x34a6u);
+    return true;
+}
+
+void fn24_140AA6AC0(void*, u32);
+bool sub_140AA6AC0(void* self, void* arg) {
+    fn24_140AA6AC0(arg, 0x34a7u);
+    return true;
+}
+
+void fn24_140AA6F80(void*, u32);
+bool sub_140AA6F80(void* self, void* arg) {
+    fn24_140AA6F80(arg, 0x3526u);
+    return true;
+}
+
+void fn24_1424C6510(void*, u32);
+bool sub_1424C6510(void* self, void* arg) {
+    fn24_1424C6510(arg, 0x3a48u);
+    return true;
+}
+
+void fn24_1424CAF60(void*, u32);
+bool sub_1424CAF60(void* self, void* arg) {
+    fn24_1424CAF60(arg, 0x308fu);
+    return true;
+}
+
+void fn24_1424CB2F0(void*, u32);
+bool sub_1424CB2F0(void* self, void* arg) {
+    fn24_1424CB2F0(arg, 0x3061u);
+    return true;
+}
+
+void fn24_1424CB3E0(void*, u32);
+bool sub_1424CB3E0(void* self, void* arg) {
+    fn24_1424CB3E0(arg, 0x3083u);
+    return true;
+}
+
+void fn24_1424CB590(void*, u32);
+bool sub_1424CB590(void* self, void* arg) {
+    fn24_1424CB590(arg, 0x307bu);
+    return true;
+}
+
+void fn24_1424CB640(void*, u32);
+bool sub_1424CB640(void* self, void* arg) {
+    fn24_1424CB640(arg, 0x3060u);
+    return true;
+}
+
+void fn24_1424CB660(void*, u32);
+bool sub_1424CB660(void* self, void* arg) {
+    fn24_1424CB660(arg, 0x3068u);
+    return true;
+}
+
+void fn24_1424CB700(void*, u32);
+bool sub_1424CB700(void* self, void* arg) {
+    fn24_1424CB700(arg, 0x3085u);
+    return true;
+}
+
+void fn24_1424CB810(void*, u32);
+bool sub_1424CB810(void* self, void* arg) {
+    fn24_1424CB810(arg, 0x3073u);
+    return true;
+}
+
+void fn24_1424CB830(void*, u32);
+bool sub_1424CB830(void* self, void* arg) {
+    fn24_1424CB830(arg, 0x3062u);
+    return true;
+}
+
+void fn24_1424CB850(void*, u32);
+bool sub_1424CB850(void* self, void* arg) {
+    fn24_1424CB850(arg, 0x308bu);
+    return true;
+}
+
+void fn24_1424CBA50(void*, u32);
+bool sub_1424CBA50(void* self, void* arg) {
+    fn24_1424CBA50(arg, 0x3084u);
+    return true;
+}
+
+void fn24_1424CBBE0(void*, u32);
+bool sub_1424CBBE0(void* self, void* arg) {
+    fn24_1424CBBE0(arg, 0x3088u);
+    return true;
+}
+
+void fn24_1424CBF20(void*, u32);
+bool sub_1424CBF20(void* self, void* arg) {
+    fn24_1424CBF20(arg, 0x3081u);
+    return true;
+}
+
+void fn24_1424D1F30(void*, u32);
+bool sub_1424D1F30(void* self, void* arg) {
+    fn24_1424D1F30(arg, 0x37f1u);
+    return true;
+}
+
+void fn24_1424D1F50(void*, u32);
+bool sub_1424D1F50(void* self, void* arg) {
+    fn24_1424D1F50(arg, 0x37f0u);
+    return true;
+}
+
+void fn24_1424D21A0(void*, u32);
+bool sub_1424D21A0(void* self, void* arg) {
+    fn24_1424D21A0(arg, 0x37ceu);
+    return true;
+}
+
+void fn24_1424DC210(void*, u32);
+bool sub_1424DC210(void* self, void* arg) {
+    fn24_1424DC210(arg, 0x3134u);
+    return true;
+}
+
+void fn24_1424DC3D0(void*, u32);
+bool sub_1424DC3D0(void* self, void* arg) {
+    fn24_1424DC3D0(arg, 0x3135u);
+    return true;
+}
+
+void fn24_1424DC3F0(void*, u32);
+bool sub_1424DC3F0(void* self, void* arg) {
+    fn24_1424DC3F0(arg, 0x3136u);
+    return true;
+}
+
+void fn24_1424DC460(void*, u32);
+bool sub_1424DC460(void* self, void* arg) {
+    fn24_1424DC460(arg, 0x3137u);
+    return true;
+}
+
+void fn24_1424DC480(void*, u32);
+bool sub_1424DC480(void* self, void* arg) {
+    fn24_1424DC480(arg, 0x3132u);
+    return true;
+}
+
+void fn24_1424DC530(void*, u32);
+bool sub_1424DC530(void* self, void* arg) {
+    fn24_1424DC530(arg, 0x312au);
+    return true;
+}
+
+void fn24_1424DC550(void*, u32);
+bool sub_1424DC550(void* self, void* arg) {
+    fn24_1424DC550(arg, 0x312bu);
+    return true;
+}
+
+void fn24_1424DC810(void*, u32);
+bool sub_1424DC810(void* self, void* arg) {
+    fn24_1424DC810(arg, 0x3127u);
+    return true;
+}
 } // namespace wow
