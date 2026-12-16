@@ -146340,4 +146340,291 @@ u32 sub_142534FC9() { return 0xFFFFFFFEu; }
 float sub_14253EB4A() { return 0.0f; }
 u8 sub_1425654DC() { return 0x1u; }
 
+// Batch 515
+u8 sub_14028D6FA() { return 0; }
+u8 sub_1402AB81D() { return 0x1u; }
+u8 sub_1402D212D() { return 0; }
+u8 sub_1402F0A99() { return 0; }
+u32 sub_14035745D(u32 a) { return a; }
+u8 sub_1403848E9() { return 0; }
+u8 sub_1403EF18B() { return 0; }
+u64 sub_140422779(u64, u64 b) { return b; }
+u8 sub_1404927CD() { return 0x4u; }
+u8 sub_1404927FD() { return 0x18u; }
+u8 sub_14049282D() { return 0x29u; }
+u8 sub_14049285D() { return 0x39u; }
+u8 sub_14049288D() { return 0x86u; }
+u8 sub_1404D0D4D() { return 0x9u; }
+u8 sub_1404E03A9() { return 0; }
+u8 sub_1404FE59C() { return 0; }
+u8 sub_1405163ED() { return 0; }
+u64 sub_140548609(u64, u64 b) { return b; }
+u8 sub_140560B8A() { return 0; }
+u8 sub_1405689CD() { return 0; }
+u8 sub_1405689EB() { return 0; }
+u64 sub_1405A95B9(u64, u64 b) { return b; }
+u8 sub_1405DEE5D() { return 0x36u; }
+char* sub_1405E0992(char* p) {
+    *(u8*)(p + 4) = 0x1u;
+    *(u32*)p = 0x2u;
+    return p;
+}
+char* sub_1405E0A02(char* p) {
+    *(u8*)(p + 4) = 0x1u;
+    *(u32*)p = 0xFu;
+    return p;
+}
+char* sub_1405E0B32(char* p) {
+    *(u8*)(p + 4) = 0x1u;
+    *(u32*)p = 0x8u;
+    return p;
+}
+char* sub_1405E0D62(char* p) {
+    *(u8*)(p + 4) = 0x1u;
+    *(u32*)p = 0x7u;
+    return p;
+}
+char* sub_1405E0E22(char* p) {
+    *(u8*)(p + 4) = 0x1u;
+    *(u32*)p = 0x1u;
+    return p;
+}
+char* sub_1405E0E92(char* p) {
+    *(u8*)(p + 4) = 0x1u;
+    *(u32*)p = 0x9u;
+    return p;
+}
+u8 sub_1405EA85B() { return 0; }
+u8 sub_1405FBCED() { return 0; }
+u8 sub_140604CDA() { return 0; }
+u8 sub_1406CD1BD() { return 0; }
+u8 sub_1406CD45C() { return 0; }
+u8 sub_1406DA0AD() { return 0x1u; }
+u64 sub_14087E2B9(u64, u64 b) { return b; }
+u8 sub_1408B34BD() { return 0; }
+u8 sub_1408B34DD() { return 0; }
+u8 sub_1408B634D() { return 0; }
+u8 sub_1408B90CD() { return 0; }
+u8 sub_1408B998C() { return 0; }
+u8 sub_1408B9E9C() { return 0; }
+u8 sub_1408BB4CC() { return 0; }
+u8 sub_1408CAAF9() { return 0; }
+u8 sub_1408D174A() { return 0; }
+u8 sub_1408F148D() { return 0x1u; }
+u8 sub_14096902A() { return 0; }
+u8 sub_140994AFC() { return 0; }
+u8 sub_140994B3C() { return 0; }
+u8 sub_140994BBC() { return 0; }
+u8 sub_140994BCD() { return 0; }
+u8 sub_1409EA6AD() { return 0x1u; }
+u8 sub_140A7D59D() { return 0; }
+u8 sub_140A7D5CB() { return 0; }
+u8 sub_140A7D5FB() { return 0; }
+u8 sub_140A7D62B() { return 0; }
+u8 sub_140A7D73B() { return 0; }
+u8 sub_140AACB8B() { return 0; }
+u8 sub_140AACBBB() { return 0; }
+u8 sub_140B1C06D() { return 0x1u; }
+u8 sub_140B42E6D() { return 0x1u; }
+u8 sub_140B5A5EB() { return 0; }
+u8 sub_140B5A61B() { return 0; }
+u8 sub_140B5A79B() { return 0; }
+u8 sub_140B5AB1B() { return 0; }
+u8 sub_140B5AD5B() { return 0; }
+u8 sub_140B5AD8B() { return 0; }
+u8 sub_140B5B1CD() { return 0; }
+u8 sub_140B5B1ED() { return 0; }
+u8 sub_140B5B26D() { return 0; }
+u8 sub_140B5B35B() { return 0; }
+u8 sub_140B8E949() { return 0; }
+u8 sub_140B8E9A9() { return 0; }
+u8 sub_140B8ED99() { return 0; }
+u8 sub_140B8EE89() { return 0; }
+u8 sub_140B8EEB9() { return 0; }
+u8 sub_140B8EFFD() { return 0x1u; }
+u8 sub_140BB53FB() { return 0; }
+u8 sub_140BB542B() { return 0; }
+u8 sub_140BB54EB() { return 0; }
+u8 sub_140BB551B() { return 0; }
+u8 sub_140BB578B() { return 0; }
+u8 sub_140BB5BF9() { return 0; }
+u8 sub_140BB607B() { return 0; }
+u8 sub_140BB654D() { return 0; }
+u8 sub_140BB66DB() { return 0; }
+u8 sub_140BB67DB() { return 0; }
+u8 sub_140BB685B() { return 0; }
+u8 sub_140BB6C9D() { return 0x1u; }
+u8 sub_140BB739B() { return 0; }
+u8 sub_140BB7BFC() { return 0; }
+u8 sub_140BB874C() { return 0; }
+u8 sub_140BD6AED() { return 0; }
+u8 sub_140BFED5D() { return 0; }
+u8 sub_140BFEF2D() { return 0; }
+u8 sub_140BFF16B() { return 0; }
+u8 sub_140BFF80B() { return 0; }
+u8 sub_140BFF95B() { return 0; }
+u8 sub_140BFFA0B() { return 0; }
+u8 sub_140BFFB4B() { return 0; }
+u8 sub_140BFFF6B() { return 0; }
+u8 sub_140C0016B() { return 0; }
+u8 sub_140C0019B() { return 0; }
+u8 sub_140C1B01B() { return 0; }
+u8 sub_140C2926B() { return 0; }
+u8 sub_140C2960B() { return 0; }
+u8 sub_140C4311B() { return 0; }
+u8 sub_140C4333B() { return 0; }
+u8 sub_140C433BB() { return 0; }
+u8 sub_140C4340B() { return 0; }
+u8 sub_140C4345B() { return 0; }
+u8 sub_140C434CC() { return 0; }
+u8 sub_140C4CF5C() { return 0; }
+u8 sub_140C4F22A() { return 0; }
+u8 sub_140C5BA5D() { return 0; }
+u8 sub_140C6134C() { return 0; }
+u8 sub_140C6150C() { return 0; }
+u8 sub_140C6162A() { return 0; }
+u8 sub_140C6164A() { return 0; }
+u8 sub_140C61669() { return 0; }
+u8 sub_140C6BAED() { return 0; }
+u8 sub_140C6BB1C() { return 0; }
+u8 sub_140EDB87D() { return 0; }
+u8 sub_14109975B() { return 0; }
+u8 sub_14109AF7D() { return 0; }
+u64 sub_1411151B9(u64, u64 b) { return b; }
+u8 sub_14115A569() { return 0; }
+u8 sub_141192C2D() { return 0; }
+u8 sub_141192DEB() { return 0; }
+u8 sub_141192EBB() { return 0; }
+u8 sub_141192F4B() { return 0; }
+u8 sub_1411AD7ED() { return 0; }
+u8 sub_1411E218B() { return 0; }
+u8 sub_1411EBD9A() { return 0; }
+u8 sub_14124B30D() { return 0; }
+u8 sub_14127942B() { return 0; }
+u8 sub_14127946B() { return 0; }
+u64 sub_14128832B(u64, u64 b) { return b; }
+u8 sub_141295E1D() { return 0xFFu; }
+u8 sub_141296F4B() { return 0; }
+u8 sub_14129700C() { return 0; }
+u8 sub_1412B833A() { return 0; }
+u8 sub_1412D790B() { return 0; }
+u8 sub_1412D79BC() { return 0; }
+u8 sub_1412D84AB() { return 0; }
+u8 sub_1413427DA() { return 0; }
+u8 sub_14135F11D() { return 0x1u; }
+u8 sub_14135F2DD() { return 0; }
+u8 sub_14136BFD9() { return 0; }
+u8 sub_14136C01B() { return 0; }
+u8 sub_14139307A() { return 0; }
+u8 sub_14139A489() { return 0; }
+u8 sub_14139EE2A() { return 0; }
+u8 sub_1413B5CAD() { return 0x1u; }
+u8 sub_1413BECDA() { return 0; }
+u8 sub_1413EB029() { return 0; }
+u8 sub_1413EB049() { return 0; }
+u8 sub_1413EB069() { return 0; }
+u8 sub_1413EB309() { return 0; }
+u8 sub_1413EB3B9() { return 0; }
+u8 sub_14142244B() { return 0; }
+u8 sub_14142246B() { return 0; }
+u8 sub_1414C4E5C() { return 0; }
+u8 sub_1414EF10C() { return 0; }
+u64 sub_1414F36FC(u64, u64 b) { return b; }
+u8 sub_14152AF7A() { return 0; }
+u8 sub_14153916C() { return 0; }
+u64 sub_141555608(u64, u64 b) { return b; }
+u8 sub_14157B54D() { return 0x5u; }
+u8 sub_141599B6D() { return 0; }
+u8 sub_141599C0C() { return 0; }
+u8 sub_141610A89() { return 0; }
+u8 sub_1416846A9() { return 0; }
+u8 sub_14168757A() { return 0; }
+u8 sub_1416875EA() { return 0; }
+u8 sub_1416AA9DD() { return 0x9u; }
+u8 sub_1416DAA5C() { return 0; }
+u8 sub_1416DAC1C() { return 0; }
+u8 sub_1416EA6ED() { return 0; }
+u8 sub_141727A2D() { return 0x1u; }
+u8 sub_141734DED() { return 0x81u; }
+u8 sub_141754C69() { return 0; }
+u8 sub_14177805D() { return 0; }
+u8 sub_14178A4CB() { return 0; }
+u64 sub_1417A7078(u64, u64 b) { return b; }
+u8 sub_141851D0A() { return 0; }
+u8 sub_1418725EB() { return 0; }
+u8 sub_14187260D() { return 0; }
+u8 sub_1418E0BAC() { return 0; }
+u8 sub_1418E0D3D() { return 0; }
+u8 sub_1418E8B69() { return 0; }
+u8 sub_14190487B() { return 0; }
+u8 sub_14192C67D() { return 0; }
+u8 sub_14195F7FC() { return 0; }
+u8 sub_1419FCB8D() { return 0x1u; }
+u64 sub_141A7E37A(u64, u64 b) { return b; }
+u8 sub_141A8E07D() { return 0; }
+u8 sub_141A8E15C() { return 0; }
+u8 sub_141A9B17D() { return 0; }
+u8 sub_141AEDD7C() { return 0; }
+u8 sub_141AEDE2C() { return 0; }
+u8 sub_141B2902B() { return 0; }
+u8 sub_141B304AD() { return 0x1u; }
+u8 sub_141B4C63D() { return 0x1u; }
+u8 sub_141B50709() { return 0; }
+u8 sub_141BD8C9D() { return 0x1Bu; }
+u8 sub_141BD8D0D() { return 0x2u; }
+u8 sub_141BD8D3D() { return 0x8u; }
+u8 sub_141C58A5A() { return 0; }
+u8 sub_141DF7A1C() { return 0; }
+u8 sub_141DF7C0B() { return 0; }
+u8 sub_141DF7CBD() { return 0; }
+u8 sub_141F1672D() { return 0x1u; }
+u8 sub_141F7406B() { return 0; }
+u8 sub_141F758EB() { return 0; }
+u8 sub_141F75949() { return 0; }
+u8 sub_141F75A6A() { return 0; }
+u8 sub_141F75F8B() { return 0; }
+u8 sub_141F75FE9() { return 0; }
+u8 sub_141F79BD9() { return 0; }
+u8 sub_141F8348A() { return 0; }
+u8 sub_141F8383B() { return 0; }
+u8 sub_141FD7C5D() { return 0; }
+u8 sub_141FEAD6B() { return 0; }
+u8 sub_141FED3EC() { return 0; }
+u8 sub_141FED4DC() { return 0; }
+u8 sub_141FED73D() { return 0; }
+u8 sub_141FEDEED() { return 0x1u; }
+u8 sub_14203431D() { return 0; }
+u8 sub_14204AC4B() { return 0; }
+u8 sub_1420EA2DD() { return 0x8u; }
+u8 sub_1420EB6BD() { return 0; }
+u8 sub_14213D80D() { return 0x1u; }
+u64 sub_1421D38AC(u64, u64 b) { return b; }
+u8 sub_14220AA2C() { return 0; }
+u8 sub_14222182B() { return 0; }
+u8 sub_142252469() { return 0; }
+u8 sub_14234AD2D() { return 0; }
+u8 sub_14236425B() { return 0; }
+u8 sub_14236436D() { return 0; }
+u8 sub_142364EBA() { return 0; }
+u8 sub_142368E9C() { return 0; }
+u8 sub_14238BEFD() { return 0; }
+u8 sub_14238BF1A() { return 0; }
+u8 sub_1423D02BC() { return 0; }
+u8 sub_1423D83C9() { return 0; }
+u8 sub_1423DE85C() { return 0; }
+u8 sub_1423DEBFD() { return 0; }
+u8 sub_1423E02DB() { return 0; }
+u8 sub_14240BDA9() { return 0; }
+u8 sub_14244BA99() { return 0; }
+u8 sub_14248E76D() { return 0x1u; }
+u8 sub_1424D2219() { return 0; }
+u64 sub_142508218(u64, u64 b) { return b; }
+u8 sub_14250953A() { return 0; }
+u8 sub_1425255AD() { return 0x1u; }
+u8 sub_14252569D() { return 0; }
+u8 sub_142525CFD() { return 0; }
+u8 sub_142525E1D() { return 0x1u; }
+u8 sub_1425277ED() { return 0; }
+u8 sub_14252795D() { return 0; }
+
 } // namespace wow
