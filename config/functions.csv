@@ -4788,6 +4788,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001401AE230,0x001AE230,32,sub_1401AE230,matched,src/game/sweep_templates_27.cpp,
 0x00000001401AE250,0x001AE250,12,sub_1401AE250,matched,src/game/sweep_templates_40.cpp,
 0x00000001401AE260,0x001AE260,30,sub_1401AE260,matched,src/game/sweep_templates_41.cpp,
+0x00000001401AE280,0x001AE280,43,sub_1401AE280,matched,src/game/gx_api.cpp,
 0x00000001401AE290,0x001AE290,12,sub_1401AE290,matched,src/game/block_006.cpp,0x0298F634
 0x00000001401AE2A0,0x001AE2A0,12,sub_1401AE2A0,matched,src/game/block_006.cpp,0x0298F634
 0x00000001401AE2B0,0x001AE2B0,12,sub_1401AE2B0,matched,src/game/block_006.cpp,0x0298F634
@@ -4816,6 +4817,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001401AEA60,0x001AEA60,44,sub_1401AEA60,matched,src/game/sweep_templates_32.cpp,
 0x00000001401AEA90,0x001AEA90,12,sub_1401AEA90,matched,src/game/sweep_templates_40.cpp,
 0x00000001401AEAA0,0x001AEAA0,43,sub_1401AEAA0,matched,src/game/sweep_templates_46.cpp,
+0x00000001401AEAD0,0x001AEAD0,43,sub_1401AEAD0,matched,src/game/gx_api.cpp,
 0x00000001401AEAE0,0x001AEAE0,12,sub_1401AEAE0,matched,src/game/block_006.cpp,0x0298F634
 0x00000001401AEAF0,0x001AEAF0,12,sub_1401AEAF0,matched,src/game/block_006.cpp,0x0298F634
 0x00000001401AEB00,0x001AEB00,43,sub_1401AEB00,matched,src/game/sweep_templates_46.cpp,
@@ -4997,6 +4999,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001401B1240,0x001B1240,44,sub_1401B1240,matched,src/game/sweep_templates_32.cpp,
 0x00000001401B1270,0x001B1270,29,sub_1401B1270,matched,src/game/gx_api.cpp,
 0x00000001401B1280,0x001B1280,18,sub_1401B1280,matched,src/game/block_006.cpp,0x0298F614
+0x00000001401B1290,0x001B1290,43,sub_1401B1290,matched,src/game/gx_api.cpp,
 0x00000001401B12A0,0x001B12A0,12,sub_1401B12A0,wip,src/game/block_006.cpp,0x0298F614
 0x00000001401B12B0,0x001B12B0,2,sub_1401B12B0,wip,src/game/block_006.cpp,0x029B03BC
 0x00000001401B12C0,0x001B12C0,18,sub_1401B12C0,matched,src/game/block_006.cpp,0x029B03BC
@@ -8329,6 +8332,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001401CF5B0,0x001CF5B0,40,sub_1401CF5B0,matched,src/game/block_007.cpp,
 0x00000001401CF5E0,0x001CF5E0,43,sub_1401CF5E0,matched,src/game/sweep_templates_46.cpp,
 0x00000001401CF620,0x001CF620,109,sub_1401CF620,matched,src/game/sweep_templates_16.cpp,0x02A6A040
+0x00000001401CF640,0x001CF640,43,sub_1401CF640,matched,src/game/gx_api.cpp,
 0x00000001401CF690,0x001CF690,43,sub_1401CF690,matched,src/game/sweep_templates_46.cpp,
 0x00000001401CF6C0,0x001CF6C0,12,sub_1401CF6C0,matched,src/game/sweep_templates_40.cpp,
 0x00000001401CF6D0,0x001CF6D0,12,sub_1401CF6D0,matched,src/game/sweep_templates_40.cpp,
@@ -8392,6 +8396,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001401D02B0,0x001D02B0,43,sub_1401D02B0,matched,src/game/sweep_templates_46.cpp,
 0x00000001401D0410,0x001D0410,43,sub_1401D0410,matched,src/game/sweep_templates_46.cpp,
 0x00000001401D0440,0x001D0440,41,sub_1401D0440,matched,src/game/sweep_templates_46.cpp,
+0x00000001401D0470,0x001D0470,43,sub_1401D0470,matched,src/game/gx_api.cpp,
 0x00000001401D0490,0x001D0490,12,sub_1401D0490,matched,src/game/block_007.cpp,0x0298F634
 0x00000001401D04A0,0x001D04A0,12,sub_1401D04A0,matched,src/game/sweep_templates_40.cpp,
 0x00000001401D04B0,0x001D04B0,30,sub_1401D04B0,matched,src/game/sweep_templates_41.cpp,
@@ -8752,6 +8757,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001401D4980,0x001D4980,14,sub_1401D4980,matched,src/game/gx_api.cpp,
 0x00000001401D4990,0x001D4990,12,sub_1401D4990,matched,src/game/gx_api.cpp,
 0x00000001401D49A0,0x001D49A0,55,sub_1401D49A0,matched,src/game/block_007.cpp,0x0298F710
+0x00000001401D49B0,0x001D49B0,43,sub_1401D49B0,matched,src/game/gx_api.cpp,
 0x00000001401D49E0,0x001D49E0,55,sub_1401D49E0,matched,src/game/block_007.cpp,0x0298F710
 0x00000001401D4A20,0x001D4A20,55,sub_1401D4A20,matched,src/game/block_007.cpp,0x0298F710
 0x00000001401D4A60,0x001D4A60,55,sub_1401D4A60,matched,src/game/block_007.cpp,0x0298F710
@@ -60940,7 +60946,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140949230,0x00949230,47,sub_140949230,matched,src/game/block_037.cpp,0x02990FA8
 0x000000014094927D,0x0094927D,177,sub_14094927D,wip,src/game/block_037.cpp,0x02A09430
 0x000000014094932E,0x0094932E,51,sub_14094932E,wip,src/game/block_037.cpp,0x02A0944C
-0x0000000140949370,0x00949370,133,sub_140949370,wip,src/game/block_037.cpp,0x02A09424
+0x0000000140949370,0x00949370,46,sub_140949370,matched,src/game/gx_api.cpp,0x02A09424
 0x0000000140949400,0x00949400,77,sub_140949400,wip,src/game/block_037.cpp,0x02990FA8
 0x000000014094944D,0x0094944D,181,sub_14094944D,todo,src/game/block_037.cpp,0x02A0945C
 0x0000000140949502,0x00949502,51,sub_140949502,todo,src/game/block_037.cpp,0x02A09478
@@ -61015,10 +61021,17 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014094B720,0x0094B720,68,sub_14094B720,wip,src/game/block_037.cpp,0x0298F608
 0x000000014094B770,0x0094B770,47,sub_14094B770,wip,src/game/block_037.cpp,0x0298F634
 0x000000014094B7C0,0x0094B7C0,393,sub_14094B7C0,wip,src/game/block_037.cpp,0x0298F608
+0x000000014094B8D0,0x0094B8D0,47,sub_14094B8D0,matched,src/game/gx_api.cpp,
 0x000000014094B950,0x0094B950,101,sub_14094B950,wip,src/game/block_037.cpp,0x0298F634
+0x000000014094B990,0x0094B990,47,sub_14094B990,matched,src/game/gx_api.cpp,
 0x000000014094B9E0,0x0094B9E0,99,sub_14094B9E0,todo,src/game/block_037.cpp,0x0298F608
 0x000000014094BA80,0x0094BA80,17,sub_14094BA80,wip,src/game/block_037.cpp,0x02A092C0
 0x000000014094BA91,0x0094BA91,3023,sub_14094BA91,wip,src/game/block_037.cpp,0x02A092CC
+0x000000014094BEA0,0x0094BEA0,47,sub_14094BEA0,matched,src/game/gx_api.cpp,
+0x000000014094BF70,0x0094BF70,47,sub_14094BF70,matched,src/game/gx_api.cpp,
+0x000000014094C000,0x0094C000,47,sub_14094C000,matched,src/game/gx_api.cpp,
+0x000000014094C070,0x0094C070,47,sub_14094C070,matched,src/game/gx_api.cpp,
+0x000000014094C0E0,0x0094C0E0,47,sub_14094C0E0,matched,src/game/gx_api.cpp,
 0x000000014094C660,0x0094C660,12,sub_14094C660,matched,src/game/sweep_templates_90.cpp,
 0x000000014094C670,0x0094C670,12,sub_14094C670,matched,src/game/sweep_templates_90.cpp,
 0x000000014094C752,0x0094C752,31,sub_14094C752,wip,src/game/block_037.cpp,0x02A092F0
@@ -69403,7 +69416,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140A832D0,0x00A832D0,29,sub_140A832D0,matched,src/game/sweep_templates_40.cpp,
 0x0000000140A833F0,0x00A833F0,29,sub_140A833F0,matched,src/game/sweep_templates_40.cpp,
 0x0000000140A83450,0x00A83450,29,sub_140A83450,matched,src/game/sweep_templates_40.cpp,
+0x0000000140A834F0,0x00A834F0,44,sub_140A834F0,matched,src/game/gx_api.cpp,
 0x0000000140A83520,0x00A83520,32,sub_140A83520,matched,src/game/sweep_templates_74.cpp,
+0x0000000140A835E0,0x00A835E0,44,sub_140A835E0,matched,src/game/gx_api.cpp,
 0x0000000140A83610,0x00A83610,29,sub_140A83610,matched,src/game/sweep_templates_40.cpp,
 0x0000000140A83790,0x00A83790,29,sub_140A83790,matched,src/game/sweep_templates_40.cpp,
 0x0000000140A837B0,0x00A837B0,31,sub_140A837B0,matched,src/game/sweep_templates_88.cpp,
@@ -69571,6 +69586,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140A86270,0x00A86270,87,sub_140A86270,wip,src/game/block_042.cpp,0x029991B0
 0x0000000140A862C7,0x00A862C7,121,sub_140A862C7,wip,src/game/block_042.cpp,0x02A18D10
 0x0000000140A86340,0x00A86340,28,sub_140A86340,matched,src/game/sweep_templates_44.cpp,
+0x0000000140A86400,0x00A86400,44,sub_140A86400,matched,src/game/gx_api.cpp,
 0x0000000140A86404,0x00A86404,15,sub_140A86404,wip,src/game/block_042.cpp,0x02A18D28
 0x0000000140A86420,0x00A86420,110,sub_140A86420,todo,src/game/block_042.cpp,0x029C4574
 0x0000000140A8648E,0x00A8648E,105,sub_140A8648E,wip,src/game/block_042.cpp,0x02A19194
@@ -70552,6 +70568,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140A9B1B0,0x00A9B1B0,29,sub_140A9B1B0,matched,src/game/sweep_templates_40.cpp,
 0x0000000140A9B1D0,0x00A9B1D0,31,sub_140A9B1D0,matched,src/game/sweep_templates_88.cpp,
 0x0000000140A9B1F0,0x00A9B1F0,29,sub_140A9B1F0,matched,src/game/sweep_templates_40.cpp,
+0x0000000140A9B2F0,0x00A9B2F0,44,sub_140A9B2F0,matched,src/game/gx_api.cpp,
 0x0000000140A9B370,0x00A9B370,28,sub_140A9B370,matched,src/game/sweep_templates_44.cpp,
 0x0000000140A9B480,0x00A9B480,29,sub_140A9B480,matched,src/game/sweep_templates_40.cpp,
 0x0000000140A9B4A0,0x00A9B4A0,28,sub_140A9B4A0,matched,src/game/sweep_templates_44.cpp,
@@ -72597,6 +72614,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140ACAF50,0x00ACAF50,15,sub_140ACAF50,wip,src/game/block_043.cpp,0x0298F608
 0x0000000140ACAF60,0x00ACAF60,108,sub_140ACAF60,wip,src/game/block_043.cpp,
 0x0000000140ACB000,0x00ACB000,168,sub_140ACB000,wip,src/game/block_043.cpp,0x0298F608
+0x0000000140ACB0C0,0x00ACB0C0,44,sub_140ACB0C0,matched,src/game/gx_api.cpp,
 0x0000000140ACB100,0x00ACB100,111,sub_140ACB100,wip,src/game/block_043.cpp,0x0298F608
 0x0000000140ACB170,0x00ACB170,39,sub_140ACB170,wip,src/game/block_043.cpp,
 0x0000000140ACB1C0,0x00ACB1C0,123,sub_140ACB1C0,wip,src/game/block_043.cpp,0x0298F608
@@ -72659,6 +72677,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140ACC8D0,0x00ACC8D0,15,sub_140ACC8D0,wip,src/game/block_043.cpp,
 0x0000000140ACC8E0,0x00ACC8E0,16,sub_140ACC8E0,wip,src/game/block_043.cpp,
 0x0000000140ACC8F0,0x00ACC8F0,211,sub_140ACC8F0,wip,src/game/block_043.cpp,0x02993920
+0x0000000140ACC9B0,0x00ACC9B0,44,sub_140ACC9B0,matched,src/game/gx_api.cpp,
 0x0000000140ACC9D0,0x00ACC9D0,44,sub_140ACC9D0,matched,src/game/block_043.cpp,0x0298F634
 0x0000000140ACCA00,0x00ACCA00,129,sub_140ACCA00,wip,src/game/block_043.cpp,0x02992AD4
 0x0000000140ACCA90,0x00ACCA90,45,sub_140ACCA90,wip,src/game/block_043.cpp,0x0298F6CC
@@ -225839,7 +225858,11 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014244FB10,0x0244FB10,159,sub_14244FB10,wip,src/game/block_145.cpp,0x0298F608
 0x000000014244FBB0,0x0244FBB0,46,sub_14244FBB0,wip,src/game/block_145.cpp,0x0298F634
 0x000000014244FBE0,0x0244FBE0,70,sub_14244FBE0,todo,src/game/block_145.cpp,0x02990FB4
+0x000000014244FC10,0x0244FC10,46,sub_14244FC10,matched,src/game/gx_api.cpp,
 0x000000014244FC30,0x0244FC30,624,sub_14244FC30,wip,src/game/block_145.cpp,0x02B61978
+0x000000014244FC40,0x0244FC40,46,sub_14244FC40,matched,src/game/gx_api.cpp,
+0x000000014244FC70,0x0244FC70,46,sub_14244FC70,matched,src/game/gx_api.cpp,
+0x000000014244FCA0,0x0244FCA0,46,sub_14244FCA0,matched,src/game/gx_api.cpp,
 0x000000014244FE00,0x0244FE00,25,sub_14244FE00,wip,src/game/block_145.cpp,0x0298F614
 0x000000014244FE20,0x0244FE20,128,sub_14244FE20,wip,src/game/block_145.cpp,0x0298F608
 0x000000014244FEB0,0x0244FEB0,46,sub_14244FEB0,wip,src/game/block_145.cpp,0x0298F634
@@ -225868,7 +225891,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000142450610,0x02450610,157,sub_142450610,wip,src/game/block_145.cpp,0x0298F608
 0x00000001424506B0,0x024506B0,89,sub_1424506B0,wip,src/game/block_145.cpp,0x0298F608
 0x0000000142450710,0x02450710,157,sub_142450710,wip,src/game/block_145.cpp,0x0298F608
-0x00000001424507B0,0x024507B0,88,sub_1424507B0,wip,src/game/block_145.cpp,0x029901A8
+0x00000001424507B0,0x024507B0,46,sub_1424507B0,matched,src/game/gx_api.cpp,0x029901A8
 0x0000000142450810,0x02450810,22,sub_142450810,matched,src/game/block_145.cpp,0x029901A8
 0x0000000142450830,0x02450830,56,sub_142450830,wip,src/game/block_145.cpp,0x029901A8
 0x0000000142450870,0x02450870,191,sub_142450870,wip,src/game/block_145.cpp,0x029C76D0
@@ -226407,6 +226430,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000142477D10,0x02477D10,72,sub_142477D10,matched,src/game/sweep_templates_89.cpp,
 0x0000000142477EE0,0x02477EE0,72,sub_142477EE0,matched,src/game/sweep_templates_89.cpp,
 0x0000000142477F90,0x02477F90,1013,sub_142477F90,wip,src/game/block_145.cpp,0x029957A8
+0x00000001424781B0,0x024781B0,46,sub_1424781B0,matched,src/game/gx_api.cpp,
 0x0000000142478390,0x02478390,192,sub_142478390,todo,src/game/block_145.cpp,0x02A08244
 0x0000000142478450,0x02478450,26,sub_142478450,matched,src/game/gx_api.cpp,
 0x000000014247846A,0x0247846A,198,sub_14247846A,todo,src/game/block_145.cpp,
