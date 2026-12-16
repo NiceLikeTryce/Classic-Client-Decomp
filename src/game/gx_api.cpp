@@ -148649,4 +148649,28 @@ void* sub_14070F5D0(char* p, u64 d) {
     return p;
 }
 
+// Batch 546
+extern void* vt_140A53FC0;
+void* sub_140A53FC0(char* p, u8 a2, u8 a3, u32 a4, u32 a5, u32 a6) {
+    *(void**)p = &vt_140A53FC0;
+    *(u32*)(p + 24) = 0;
+    *(u32*)(p + 40) = a5;
+    *(u32*)(p + 44) = a6;
+    *(u8*)(p + 32) = a2;
+    *(u8*)(p + 33) = a3;
+    *(u32*)(p + 36) = a4;
+    return p;
+}
+extern void* vt_140A99B00;
+void* sub_140A99B00(char* p, u8 a2, u8 a3, u32 a4, u32 a5, u32 a6) {
+    *(void**)p = &vt_140A99B00;
+    *(u32*)(p + 24) = 0;
+    *(u32*)(p + 40) = a5;
+    *(u32*)(p + 44) = a6;
+    *(u8*)(p + 32) = a2;
+    *(u8*)(p + 33) = a3;
+    *(u32*)(p + 36) = a4;
+    return p;
+}
+
 } // namespace wow
