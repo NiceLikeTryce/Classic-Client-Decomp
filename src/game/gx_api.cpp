@@ -54301,4 +54301,85 @@ u8* sub_1424F9160(u8* self) {
     return self;
 }
 
+
+
+// Batch 348
+extern void* gv28a_140ADB550;
+void fn28a_1_140ADB550(u8*);
+void fn28a_2_140ADB550(u8*, u64, u8);
+u8* sub_140ADB550(u8* self, u64 f8, u64 f10, u64 a4, u32 f18) {
+    *(u32*)(self + 0x18) = f18;
+    *(void**)self = &gv28a_140ADB550;
+    *(u64*)(self + 8) = f8;
+    *(u64*)(self + 0x10) = f10;
+    fn28a_1_140ADB550(self + 0x20);
+    fn28a_2_140ADB550(self, a4, 1);
+    return self;
+}
+
+extern void* gv28a_140AE1500;
+void fn28a_1_140AE1500(u8*);
+void fn28a_2_140AE1500(u8*, u64, u8);
+u8* sub_140AE1500(u8* self, u64 f8, u64 f10, u64 a4, u32 f18) {
+    *(u32*)(self + 0x18) = f18;
+    *(void**)self = &gv28a_140AE1500;
+    *(u64*)(self + 8) = f8;
+    *(u64*)(self + 0x10) = f10;
+    fn28a_1_140AE1500(self + 0x20);
+    fn28a_2_140AE1500(self, a4, 1);
+    return self;
+}
+
+extern void* gv28a_140AE2670;
+void fn28a_1_140AE2670(u8*);
+void fn28a_2_140AE2670(u8*, u64, u8);
+u8* sub_140AE2670(u8* self, u64 f8, u64 f10, u64 a4, u32 f18) {
+    *(u32*)(self + 0x18) = f18;
+    *(void**)self = &gv28a_140AE2670;
+    *(u64*)(self + 8) = f8;
+    *(u64*)(self + 0x10) = f10;
+    fn28a_1_140AE2670(self + 0x20);
+    fn28a_2_140AE2670(self, a4, 1);
+    return self;
+}
+
+extern void* gv28a_140AE8A80;
+void fn28a_1_140AE8A80(u8*);
+void fn28a_2_140AE8A80(u8*, u64, u8);
+u8* sub_140AE8A80(u8* self, u64 f8, u64 f10, u64 a4, u32 f18) {
+    *(u32*)(self + 0x18) = f18;
+    *(void**)self = &gv28a_140AE8A80;
+    *(u64*)(self + 8) = f8;
+    *(u64*)(self + 0x10) = f10;
+    fn28a_1_140AE8A80(self + 0x20);
+    fn28a_2_140AE8A80(self, a4, 1);
+    return self;
+}
+
+extern void* gv28a_140C1F5B0;
+void fn28a_1_140C1F5B0(u8*);
+void fn28a_2_140C1F5B0(u8*, u64, u8);
+u8* sub_140C1F5B0(u8* self, u64 f8, u64 f10, u64 a4, u32 f18) {
+    *(u32*)(self + 0x18) = f18;
+    *(void**)self = &gv28a_140C1F5B0;
+    *(u64*)(self + 8) = f8;
+    *(u64*)(self + 0x10) = f10;
+    fn28a_1_140C1F5B0(self + 0x20);
+    fn28a_2_140C1F5B0(self, a4, 1);
+    return self;
+}
+
+extern void* gv28a_1424D6F70;
+void fn28a_1_1424D6F70(u8*);
+void fn28a_2_1424D6F70(u8*, u64, u8);
+u8* sub_1424D6F70(u8* self, u64 f8, u64 f10, u64 a4, u32 f18) {
+    *(u32*)(self + 0x18) = f18;
+    *(void**)self = &gv28a_1424D6F70;
+    *(u64*)(self + 8) = f8;
+    *(u64*)(self + 0x10) = f10;
+    fn28a_1_1424D6F70(self + 0x20);
+    fn28a_2_1424D6F70(self, a4, 1);
+    return self;
+}
+
 } // namespace wow
