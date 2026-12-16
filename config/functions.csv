@@ -136603,7 +136603,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141524E1E,0x01524E1E,2,sub_141524E1E,todo,,
 0x0000000141524E20,0x01524E20,5,sub_141524E20,matched,src/game/sweep_templates_42.cpp,
 0x0000000141524E40,0x01524E40,31,sub_141524E40,matched,src/game/block_100.cpp,
-0x0000000141524E60,0x01524E60,53,sub_141524E60,wip,src/game/block_084.cpp,
+0x0000000141524E60,0x01524E60,46,sub_141524E60,matched,src/game/gx_api.cpp,
 0x0000000141524EC0,0x01524EC0,31,sub_141524EC0,wip,src/game/block_084.cpp,0x0298F614
 0x0000000141524EE0,0x01524EE0,140,sub_141524EE0,wip,src/game/block_084.cpp,0x0298F6CC
 0x0000000141524F80,0x01524F80,79,sub_141524F80,wip,src/game/block_084.cpp,0x02992008
@@ -259504,3 +259504,17 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014251F020,0x0251F020,17,sub_14251F020,matched,src/game/gx_api.cpp,
 0x00000001425207D0,0x025207D0,17,sub_1425207D0,matched,src/game/gx_api.cpp,
 0x0000000142523580,0x02523580,17,sub_142523580,matched,src/game/gx_api.cpp,
+0x00000001404BB880,0x004BB880,41,sub_1404BB880,matched,src/game/gx_api.cpp,
+0x00000001404BB8B0,0x004BB8B0,41,sub_1404BB8B0,matched,src/game/gx_api.cpp,
+0x00000001404BB950,0x004BB950,41,sub_1404BB950,matched,src/game/gx_api.cpp,
+0x0000000140B539B0,0x00B539B0,28,sub_140B539B0,matched,src/game/gx_api.cpp,
+0x0000000140BA3210,0x00BA3210,28,sub_140BA3210,matched,src/game/gx_api.cpp,
+0x0000000140BF0190,0x00BF0190,28,sub_140BF0190,matched,src/game/gx_api.cpp,
+0x0000000140C4A9B0,0x00C4A9B0,28,sub_140C4A9B0,matched,src/game/gx_api.cpp,
+0x0000000140C73F20,0x00C73F20,28,sub_140C73F20,matched,src/game/gx_api.cpp,
+0x0000000140C741F0,0x00C741F0,28,sub_140C741F0,matched,src/game/gx_api.cpp,
+0x0000000141524E90,0x01524E90,46,sub_141524E90,matched,src/game/gx_api.cpp,
+0x0000000141A6C890,0x01A6C890,31,sub_141A6C890,matched,src/game/gx_api.cpp,
+0x0000000141A6C8B0,0x01A6C8B0,31,sub_141A6C8B0,matched,src/game/gx_api.cpp,
+0x0000000141A6C8D0,0x01A6C8D0,31,sub_141A6C8D0,matched,src/game/gx_api.cpp,
+0x0000000141A6C900,0x01A6C900,31,sub_141A6C900,matched,src/game/gx_api.cpp,

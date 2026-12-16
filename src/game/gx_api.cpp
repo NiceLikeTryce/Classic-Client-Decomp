@@ -148064,4 +148064,47 @@ extern u32 g_142523580;
 extern void* vt_142523580;
 void sub_142523580(void** p) { --g_142523580; *p = &vt_142523580; }
 
+// Batch 528
+extern void t1_1404BB880(char*);
+extern void t2_1404BB880(char*, char*);
+void sub_1404BB880(char* p) { if (*(u64*)(p + 64)) t1_1404BB880(p); t2_1404BB880(p + 376, p); }
+extern void t1_1404BB8B0(char*);
+extern void t2_1404BB8B0(char*, char*);
+void sub_1404BB8B0(char* p) { if (*(u64*)(p + 64)) t1_1404BB8B0(p); t2_1404BB8B0(p + 376, p); }
+extern void t1_1404BB950(char*);
+extern void t2_1404BB950(char*, char*);
+void sub_1404BB950(char* p) { if (*(u64*)(p + 64)) t1_1404BB950(p); t2_1404BB950(p + 240, p); }
+extern void t_140B539B0(u64, u64);
+bool sub_140B539B0(u64 a, u64 b) { if (a == b) return false; t_140B539B0(a, b); return true; }
+extern void t_140BA3210(u64, u64);
+bool sub_140BA3210(u64 a, u64 b) { if (a == b) return false; t_140BA3210(a, b); return true; }
+extern void t_140BF0190(u64, u64);
+bool sub_140BF0190(u64 a, u64 b) { if (a == b) return false; t_140BF0190(a, b); return true; }
+extern void t_140C4A9B0(u64, u64);
+bool sub_140C4A9B0(u64 a, u64 b) { if (a == b) return false; t_140C4A9B0(a, b); return true; }
+extern void t_140C73F20(u64, u64);
+bool sub_140C73F20(u64 a, u64 b) { if (a == b) return false; t_140C73F20(a, b); return true; }
+extern void t_140C741F0(u64, u64);
+bool sub_140C741F0(u64 a, u64 b) { if (a == b) return false; t_140C741F0(a, b); return true; }
+extern void t1_141524E60(void*);
+extern void t2_141524E60(void*);
+void sub_141524E60(char* p) {
+    void* q = *(void**)(p + 72);
+    if (q) { t1_141524E60(q); t2_141524E60(*(void**)(p + 72)); *(u64*)(p + 72) = 0; }
+}
+extern void t1_141524E90(void*);
+extern void t2_141524E90(void*);
+void sub_141524E90(char* p) {
+    void* q = *(void**)(p + 48);
+    if (q) { t1_141524E90(q); t2_141524E90(*(void**)(p + 48)); *(u64*)(p + 48) = 0; }
+}
+extern float t_141A6C890(float);
+void sub_141A6C890(char* p, float v) { *(float*)(p + 2076) = t_141A6C890(v); }
+extern float t_141A6C8B0(float);
+void sub_141A6C8B0(char* p, float v) { *(float*)(p + 2072) = t_141A6C8B0(v); }
+extern float t_141A6C8D0(float);
+void sub_141A6C8D0(char* p, float v) { *(float*)(p + 2080) = t_141A6C8D0(v); }
+extern float t_141A6C900(float);
+void sub_141A6C900(char* p, float v) { *(float*)(p + 2092) = t_141A6C900(v); }
+
 } // namespace wow
