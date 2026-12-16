@@ -50282,4 +50282,118 @@ u8* sub_1424C57C0(u8* self, u32 flags) {
     return self;
 }
 
+extern bool fn_141A52110(u64);
+bool sub_141A52110(u64 a1);
+
+extern bool fn_141A52140(u64);
+bool sub_141A52140(u64 a1);
+
+extern bool fn_141A52150(u64);
+bool sub_141A52150(u64 a1);
+
+void sub_14206A300(u8* a1);
+
+void sub_14206A310(u8* a1);
+
+void sub_14206A320(u8* a1);
+
+void sub_14206A330(u8* a1);
+
+void sub_14206A340(u8* a1);
+
+void sub_14206A350(u8* a1);
+
+void sub_14206A370(u8* a1);
+
+void sub_14225D590(u8* a1);
+
+void sub_14225D630(u8* a1);
+
+void sub_14225D640(u8* a1);
+
+void sub_14225D930(u8* a1);
+
+struct S_142571410 { void (**vtbl)(S_142571410*); };
+void sub_142571410(u8* a1);
+
+struct S_142571420 { void (**vtbl)(S_142571420*); };
+void sub_142571420(u8* a1);
+
+struct S_142571430 { void (**vtbl)(S_142571430*); };
+void sub_142571430(u8* a1);
+
+bool sub_141A52110(u64 a1) {
+    if (!a1) return false;
+    return fn_141A52110(a1);
+}
+
+bool sub_141A52140(u64 a1) {
+    if (!a1) return false;
+    return fn_141A52140(a1);
+}
+
+bool sub_141A52150(u64 a1) {
+    if (!a1) return false;
+    return fn_141A52150(a1);
+}
+
+void sub_14206A300(u8* a1) {
+    (*(void (**)(u8*))(*(const u8* const*)(a1 + 0x2e0) + 0x10))(a1);
+}
+
+void sub_14206A310(u8* a1) {
+    (*(void (**)(u8*))(*(const u8* const*)(a1 + 0x2e0) + 0x18))(a1);
+}
+
+void sub_14206A320(u8* a1) {
+    (*(void (**)(u8*))(*(const u8* const*)(a1 + 0x2e0) + 0x20))(a1);
+}
+
+void sub_14206A330(u8* a1) {
+    (*(void (**)(u8*))(*(const u8* const*)(a1 + 0x2e0) + 0x28))(a1);
+}
+
+void sub_14206A340(u8* a1) {
+    (*(void (**)(u8*))(*(const u8* const*)(a1 + 0x2e0) + 0x30))(a1);
+}
+
+void sub_14206A350(u8* a1) {
+    (*(void (**)(u8*))(*(const u8* const*)(a1 + 0x2e0) + 0x38))(a1);
+}
+
+void sub_14206A370(u8* a1) {
+    (*(void (**)(u8*))(*(const u8* const*)(a1 + 0x2e8) + 0x38))(a1);
+}
+
+void sub_14225D590(u8* a1) {
+    (*(void (**)(u8*))(*(const u8* const*)(a1 + 0x18) + 0x10))(a1 + 0x18);
+}
+
+void sub_14225D630(u8* a1) {
+    (*(void (**)(u8*))(*(const u8* const*)(a1 + 0x20) + 0x18))(a1 + 0x20);
+}
+
+void sub_14225D640(u8* a1) {
+    (*(void (**)(u8*))(*(const u8* const*)(a1 + 0x18) + 0x20))(a1 + 0x18);
+}
+
+void sub_14225D930(u8* a1) {
+    (*(void (**)(u8*))(*(const u8* const*)(a1 + 0x18) + 0x8))(a1 + 0x18);
+}
+
+void sub_142571410(u8* a1) {
+    S_142571410* p = *(S_142571410* const*)(*(const u8* const*)(a1 + 0x18) + 0x28);
+    p->vtbl[3](p);
+}
+
+void sub_142571420(u8* a1) {
+    S_142571420* p = *(S_142571420* const*)(*(const u8* const*)(a1 + 0x18) + 0x28);
+    p->vtbl[4](p);
+}
+
+void sub_142571430(u8* a1) {
+    S_142571430* p = *(S_142571430* const*)(*(const u8* const*)(a1 + 0x18) + 0x28);
+    p->vtbl[5](p);
+}
+
 } // namespace wow
