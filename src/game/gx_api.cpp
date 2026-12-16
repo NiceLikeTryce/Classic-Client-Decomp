@@ -122765,4 +122765,371 @@ u8 sub_1424FBE40(char* a, char* b) {
     return 1;
 }
 
+// Batch 458
+extern void (*g_free36_140211380)(void*);
+void sub_140211380(void** p) {
+    if (*p) {
+        g_free36_140211380(*p);
+        *p = nullptr;
+    }
+}
+struct Elem_14023C2D0 { u8 b[0x30]; };
+void fn_14023C2D0(void*, void*, u64);
+Elem_14023C2D0* sub_14023C2D0(Elem_14023C2D0* first, Elem_14023C2D0* last, Elem_14023C2D0* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_14023C2D0);
+    fn_14023C2D0(dst, first, bytes);
+    return (Elem_14023C2D0*)((char*)dst + bytes);
+}
+u32* fn50p_140496E60(char*, u32, u32);
+void sub_140496E60(char* a, void* b) {
+    u32* r = fn50p_140496E60(a + 32, 16u, 8u);
+    r[0] = 0x2Fu;
+    r[1] = 16u;
+    *(void**)(r + 2) = b;
+}
+u32* fn50p_140496EA0(char*, u32, u32);
+void sub_140496EA0(char* a, void* b) {
+    u32* r = fn50p_140496EA0(a + 64, 16u, 8u);
+    r[0] = 0x2Fu;
+    r[1] = 16u;
+    *(void**)(r + 2) = b;
+}
+u32* fn50p_140497950(char*, u32, u32);
+void sub_140497950(char* a, void* b) {
+    u32* r = fn50p_140497950(a + 32, 16u, 8u);
+    r[0] = 0xFu;
+    r[1] = 16u;
+    *(void**)(r + 2) = b;
+}
+u32* fn50p_140497990(char*, u32, u32);
+void sub_140497990(char* a, void* b) {
+    u32* r = fn50p_140497990(a + 64, 16u, 8u);
+    r[0] = 0xFu;
+    r[1] = 16u;
+    *(void**)(r + 2) = b;
+}
+struct Elem_1404C8900 { u8 b[0x1C]; };
+void fn_1404C8900(void*, void*, u64);
+Elem_1404C8900* sub_1404C8900(Elem_1404C8900* first, Elem_1404C8900* last, Elem_1404C8900* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_1404C8900);
+    fn_1404C8900(dst, first, bytes);
+    return (Elem_1404C8900*)((char*)dst + bytes);
+}
+void fn29z_14050B60C(void*, void*, void*, u32);
+void* sub_14050B60C(void* a, void* b, void* c) {
+    fn29z_14050B60C(a, b, c, 1u);
+    return a;
+}
+struct Elem_1405C41F0 { u8 b[0x1EC]; };
+void fn_1405C41F0(void*, void*, u64);
+Elem_1405C41F0* sub_1405C41F0(Elem_1405C41F0* first, Elem_1405C41F0* last, Elem_1405C41F0* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_1405C41F0);
+    fn_1405C41F0(dst, first, bytes);
+    return (Elem_1405C41F0*)((char*)dst + bytes);
+}
+struct Elem_1409DE130 { u8 b[0x170]; };
+void fn_1409DE130(void*, void*, u64);
+Elem_1409DE130* sub_1409DE130(Elem_1409DE130* first, Elem_1409DE130* last, Elem_1409DE130* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_1409DE130);
+    fn_1409DE130(dst, first, bytes);
+    return (Elem_1409DE130*)((char*)dst + bytes);
+}
+struct Elem_140A53690 { u8 b[0x440]; };
+void fn_140A53690(void*, void*, u64);
+Elem_140A53690* sub_140A53690(Elem_140A53690* first, Elem_140A53690* last, Elem_140A53690* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140A53690);
+    fn_140A53690(dst, first, bytes);
+    return (Elem_140A53690*)((char*)dst + bytes);
+}
+struct Elem_140A53730 { u8 b[0x44]; };
+void fn_140A53730(void*, void*, u64);
+Elem_140A53730* sub_140A53730(Elem_140A53730* first, Elem_140A53730* last, Elem_140A53730* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140A53730);
+    fn_140A53730(dst, first, bytes);
+    return (Elem_140A53730*)((char*)dst + bytes);
+}
+struct Elem_140A537D0 { u8 b[0x14A]; };
+void fn_140A537D0(void*, void*, u64);
+Elem_140A537D0* sub_140A537D0(Elem_140A537D0* first, Elem_140A537D0* last, Elem_140A537D0* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140A537D0);
+    fn_140A537D0(dst, first, bytes);
+    return (Elem_140A537D0*)((char*)dst + bytes);
+}
+struct Elem_140A7FA50 { u8 b[0xA6]; };
+void fn_140A7FA50(void*, void*, u64);
+Elem_140A7FA50* sub_140A7FA50(Elem_140A7FA50* first, Elem_140A7FA50* last, Elem_140A7FA50* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140A7FA50);
+    fn_140A7FA50(dst, first, bytes);
+    return (Elem_140A7FA50*)((char*)dst + bytes);
+}
+struct Elem_140AA8B60 { u8 b[0x70]; };
+void fn_140AA8B60(void*, void*, u64);
+Elem_140AA8B60* sub_140AA8B60(Elem_140AA8B60* first, Elem_140AA8B60* last, Elem_140AA8B60* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AA8B60);
+    fn_140AA8B60(dst, first, bytes);
+    return (Elem_140AA8B60*)((char*)dst + bytes);
+}
+struct Elem_140AC45A0 { u8 b[0xA80]; };
+void fn_140AC45A0(void*, void*, u64);
+Elem_140AC45A0* sub_140AC45A0(Elem_140AC45A0* first, Elem_140AC45A0* last, Elem_140AC45A0* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AC45A0);
+    fn_140AC45A0(dst, first, bytes);
+    return (Elem_140AC45A0*)((char*)dst + bytes);
+}
+struct Elem_140AC4600 { u8 b[0xCC]; };
+void fn_140AC4600(void*, void*, u64);
+Elem_140AC4600* sub_140AC4600(Elem_140AC4600* first, Elem_140AC4600* last, Elem_140AC4600* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AC4600);
+    fn_140AC4600(dst, first, bytes);
+    return (Elem_140AC4600*)((char*)dst + bytes);
+}
+struct Elem_140AC4660 { u8 b[0xA8]; };
+void fn_140AC4660(void*, void*, u64);
+Elem_140AC4660* sub_140AC4660(Elem_140AC4660* first, Elem_140AC4660* last, Elem_140AC4660* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AC4660);
+    fn_140AC4660(dst, first, bytes);
+    return (Elem_140AC4660*)((char*)dst + bytes);
+}
+struct Elem_140AC46C0 { u8 b[0xB0]; };
+void fn_140AC46C0(void*, void*, u64);
+Elem_140AC46C0* sub_140AC46C0(Elem_140AC46C0* first, Elem_140AC46C0* last, Elem_140AC46C0* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AC46C0);
+    fn_140AC46C0(dst, first, bytes);
+    return (Elem_140AC46C0*)((char*)dst + bytes);
+}
+struct Elem_140AC4710 { u8 b[0x2C]; };
+void fn_140AC4710(void*, void*, u64);
+Elem_140AC4710* sub_140AC4710(Elem_140AC4710* first, Elem_140AC4710* last, Elem_140AC4710* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AC4710);
+    fn_140AC4710(dst, first, bytes);
+    return (Elem_140AC4710*)((char*)dst + bytes);
+}
+struct Elem_140AC47F0 { u8 b[0x94]; };
+void fn_140AC47F0(void*, void*, u64);
+Elem_140AC47F0* sub_140AC47F0(Elem_140AC47F0* first, Elem_140AC47F0* last, Elem_140AC47F0* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AC47F0);
+    fn_140AC47F0(dst, first, bytes);
+    return (Elem_140AC47F0*)((char*)dst + bytes);
+}
+struct Elem_140AC4840 { u8 b[0x34]; };
+void fn_140AC4840(void*, void*, u64);
+Elem_140AC4840* sub_140AC4840(Elem_140AC4840* first, Elem_140AC4840* last, Elem_140AC4840* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AC4840);
+    fn_140AC4840(dst, first, bytes);
+    return (Elem_140AC4840*)((char*)dst + bytes);
+}
+struct Elem_140AC4930 { u8 b[0x38]; };
+void fn_140AC4930(void*, void*, u64);
+Elem_140AC4930* sub_140AC4930(Elem_140AC4930* first, Elem_140AC4930* last, Elem_140AC4930* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AC4930);
+    fn_140AC4930(dst, first, bytes);
+    return (Elem_140AC4930*)((char*)dst + bytes);
+}
+struct Elem_140AC4B30 { u8 b[0xF8]; };
+void fn_140AC4B30(void*, void*, u64);
+Elem_140AC4B30* sub_140AC4B30(Elem_140AC4B30* first, Elem_140AC4B30* last, Elem_140AC4B30* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AC4B30);
+    fn_140AC4B30(dst, first, bytes);
+    return (Elem_140AC4B30*)((char*)dst + bytes);
+}
+struct Elem_140AC4B90 { u8 b[0x210]; };
+void fn_140AC4B90(void*, void*, u64);
+Elem_140AC4B90* sub_140AC4B90(Elem_140AC4B90* first, Elem_140AC4B90* last, Elem_140AC4B90* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AC4B90);
+    fn_140AC4B90(dst, first, bytes);
+    return (Elem_140AC4B90*)((char*)dst + bytes);
+}
+struct Elem_140AC4C30 { u8 b[0x124]; };
+void fn_140AC4C30(void*, void*, u64);
+Elem_140AC4C30* sub_140AC4C30(Elem_140AC4C30* first, Elem_140AC4C30* last, Elem_140AC4C30* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AC4C30);
+    fn_140AC4C30(dst, first, bytes);
+    return (Elem_140AC4C30*)((char*)dst + bytes);
+}
+struct Elem_140AC4CC0 { u8 b[0x88]; };
+void fn_140AC4CC0(void*, void*, u64);
+Elem_140AC4CC0* sub_140AC4CC0(Elem_140AC4CC0* first, Elem_140AC4CC0* last, Elem_140AC4CC0* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AC4CC0);
+    fn_140AC4CC0(dst, first, bytes);
+    return (Elem_140AC4CC0*)((char*)dst + bytes);
+}
+struct Elem_140AC4DB0 { u8 b[0x1C0]; };
+void fn_140AC4DB0(void*, void*, u64);
+Elem_140AC4DB0* sub_140AC4DB0(Elem_140AC4DB0* first, Elem_140AC4DB0* last, Elem_140AC4DB0* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AC4DB0);
+    fn_140AC4DB0(dst, first, bytes);
+    return (Elem_140AC4DB0*)((char*)dst + bytes);
+}
+struct Elem_140AC4EA0 { u8 b[0x58]; };
+void fn_140AC4EA0(void*, void*, u64);
+Elem_140AC4EA0* sub_140AC4EA0(Elem_140AC4EA0* first, Elem_140AC4EA0* last, Elem_140AC4EA0* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AC4EA0);
+    fn_140AC4EA0(dst, first, bytes);
+    return (Elem_140AC4EA0*)((char*)dst + bytes);
+}
+struct Elem_140AC5100 { u8 b[0x610]; };
+void fn_140AC5100(void*, void*, u64);
+Elem_140AC5100* sub_140AC5100(Elem_140AC5100* first, Elem_140AC5100* last, Elem_140AC5100* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AC5100);
+    fn_140AC5100(dst, first, bytes);
+    return (Elem_140AC5100*)((char*)dst + bytes);
+}
+struct Elem_140B84650 { u8 b[0xD0]; };
+void fn_140B84650(void*, void*, u64);
+Elem_140B84650* sub_140B84650(Elem_140B84650* first, Elem_140B84650* last, Elem_140B84650* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140B84650);
+    fn_140B84650(dst, first, bytes);
+    return (Elem_140B84650*)((char*)dst + bytes);
+}
+struct Elem_140B846A0 { u8 b[0xB8]; };
+void fn_140B846A0(void*, void*, u64);
+Elem_140B846A0* sub_140B846A0(Elem_140B846A0* first, Elem_140B846A0* last, Elem_140B846A0* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140B846A0);
+    fn_140B846A0(dst, first, bytes);
+    return (Elem_140B846A0*)((char*)dst + bytes);
+}
+struct Elem_140C14B10 { u8 b[0xFB0]; };
+void fn_140C14B10(void*, void*, u64);
+Elem_140C14B10* sub_140C14B10(Elem_140C14B10* first, Elem_140C14B10* last, Elem_140C14B10* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140C14B10);
+    fn_140C14B10(dst, first, bytes);
+    return (Elem_140C14B10*)((char*)dst + bytes);
+}
+struct Elem_140C1E150 { u8 b[0x220]; };
+void fn_140C1E150(void*, void*, u64);
+Elem_140C1E150* sub_140C1E150(Elem_140C1E150* first, Elem_140C1E150* last, Elem_140C1E150* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140C1E150);
+    fn_140C1E150(dst, first, bytes);
+    return (Elem_140C1E150*)((char*)dst + bytes);
+}
+struct Elem_140C31020 { u8 b[0x148]; };
+void fn_140C31020(void*, void*, u64);
+Elem_140C31020* sub_140C31020(Elem_140C31020* first, Elem_140C31020* last, Elem_140C31020* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140C31020);
+    fn_140C31020(dst, first, bytes);
+    return (Elem_140C31020*)((char*)dst + bytes);
+}
+struct Elem_140C7D7D0 { u8 b[0x8C]; };
+void fn_140C7D7D0(void*, void*, u64);
+Elem_140C7D7D0* sub_140C7D7D0(Elem_140C7D7D0* first, Elem_140C7D7D0* last, Elem_140C7D7D0* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140C7D7D0);
+    fn_140C7D7D0(dst, first, bytes);
+    return (Elem_140C7D7D0*)((char*)dst + bytes);
+}
+struct Elem_1414CB5E0 { u8 b[0xD8]; };
+void fn_1414CB5E0(void*, void*, u64);
+Elem_1414CB5E0* sub_1414CB5E0(Elem_1414CB5E0* first, Elem_1414CB5E0* last, Elem_1414CB5E0* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_1414CB5E0);
+    fn_1414CB5E0(dst, first, bytes);
+    return (Elem_1414CB5E0*)((char*)dst + bytes);
+}
+struct Elem_1418D6430 { u8 b[0x10008]; };
+void fn_1418D6430(void*, void*, u64);
+Elem_1418D6430* sub_1418D6430(Elem_1418D6430* first, Elem_1418D6430* last, Elem_1418D6430* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_1418D6430);
+    fn_1418D6430(dst, first, bytes);
+    return (Elem_1418D6430*)((char*)dst + bytes);
+}
+extern void* vtbl50b_141DA1B80[];
+void fn50z_141DA1B80(char*);
+char* sub_141DA1B80(char* p) {
+    *(void**)p = vtbl50b_141DA1B80;
+    fn50z_141DA1B80(p + 8);
+    *(void**)(p + 16) = nullptr;
+    *(u32*)(p + 32) = 0;
+    *(void**)(p + 24) = nullptr;
+    return p;
+}
+extern void* vtbl53b_141DA1EA0[];
+void fn53z_141DA1EA0(char*);
+char* sub_141DA1EA0(char* p) {
+    *(void**)p = vtbl53b_141DA1EA0;
+    fn53z_141DA1EA0(p + 8);
+    *(void**)(p + 20) = nullptr;
+    *(u32*)(p + 28) = 0;
+    *(void**)(p + 32) = nullptr;
+    *(u32*)(p + 16) = 0;
+    return p;
+}
+extern void* vtbl50b_141DE9030[];
+void fn50z_141DE9030(char*);
+char* sub_141DE9030(char* p) {
+    *(void**)p = vtbl50b_141DE9030;
+    fn50z_141DE9030(p + 8);
+    *(void**)(p + 16) = nullptr;
+    *(u32*)(p + 32) = 0;
+    *(void**)(p + 24) = nullptr;
+    return p;
+}
+extern void* vtbl50b_141E3ED70[];
+void fn50z_141E3ED70(char*);
+char* sub_141E3ED70(char* p) {
+    *(void**)p = vtbl50b_141E3ED70;
+    fn50z_141E3ED70(p + 8);
+    *(void**)(p + 16) = nullptr;
+    *(u32*)(p + 32) = 0;
+    *(void**)(p + 24) = nullptr;
+    return p;
+}
+extern void* vtbl62_141E5C3C0[];
+void fn62z_141E5C3C0(char*);
+char* sub_141E5C3C0(char* p) {
+    *(void**)p = vtbl62_141E5C3C0;
+    fn62z_141E5C3C0(p + 8);
+    *(void**)(p + 32) = nullptr;
+    *(void**)(p + 40) = nullptr;
+    *(u32*)(p + 48) = 0;
+    *(void**)(p + 16) = nullptr;
+    *(void**)(p + 24) = nullptr;
+    *(void**)(p + 56) = nullptr;
+    return p;
+}
+extern void* vtbl62_141E5C460[];
+void fn62z_141E5C460(char*);
+char* sub_141E5C460(char* p) {
+    *(void**)p = vtbl62_141E5C460;
+    fn62z_141E5C460(p + 8);
+    *(void**)(p + 32) = nullptr;
+    *(void**)(p + 40) = nullptr;
+    *(u32*)(p + 48) = 0;
+    *(void**)(p + 16) = nullptr;
+    *(void**)(p + 24) = nullptr;
+    *(void**)(p + 56) = nullptr;
+    return p;
+}
+extern void* vtbl62_141EB65D0[];
+void fn62z_141EB65D0(char*);
+char* sub_141EB65D0(char* p) {
+    *(void**)p = vtbl62_141EB65D0;
+    fn62z_141EB65D0(p + 8);
+    *(void**)(p + 24) = nullptr;
+    *(void**)(p + 32) = nullptr;
+    *(u32*)(p + 40) = 0;
+    *(void**)(p + 16) = nullptr;
+    *(void**)(p + 48) = nullptr;
+    *(void**)(p + 56) = nullptr;
+    return p;
+}
+extern void (*g_free36_141FC8730)(void*);
+void sub_141FC8730(void** p) {
+    if (*p) {
+        g_free36_141FC8730(*p);
+        *p = nullptr;
+    }
+}
+extern void (*g_free36_14229CA00)(void*);
+void sub_14229CA00(void** p) {
+    if (*p) {
+        g_free36_14229CA00(*p);
+        *p = nullptr;
+    }
+}
+struct Elem_1424CC3D0 { u8 b[0x11]; };
+void fn_1424CC3D0(void*, void*, u64);
+Elem_1424CC3D0* sub_1424CC3D0(Elem_1424CC3D0* first, Elem_1424CC3D0* last, Elem_1424CC3D0* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_1424CC3D0);
+    fn_1424CC3D0(dst, first, bytes);
+    return (Elem_1424CC3D0*)((char*)dst + bytes);
+}
+
 } // namespace wow
