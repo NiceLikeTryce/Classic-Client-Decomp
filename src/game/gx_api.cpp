@@ -149919,4 +149919,52 @@ void sub_141721850(char* p) {
     if (f & 0x10) *(u32*)(p + 88) = *(u32*)(p + 112);
 }
 
+// Batch 588
+char* sub_141A32AC0(char* p, double d) {
+    *(double*)(p + 8) = d;
+    *(u32*)p = 0x3U;
+    return p;
+}
+void sub_141C38AC0(char* a, const char* b) {
+    *(__m128*)(a + 884) = *(const __m128*)(b + 32);
+}
+u32 sub_141CBA180(char* p, int idx, float v) {
+    if (!idx) *(float*)(p + 484) = v;
+    return 0;
+}
+int sub_141D68C60(u32 x) {
+    int n = 0;
+    while (x >>= 1) ++n;
+    return n;
+}
+int sub_141D68C70(u64 x) {
+    int n = 0;
+    while (x >>= 1) ++n;
+    return n;
+}
+int sub_141D70110(u32 x) {
+    int n = 0;
+    for (; x; x >>= 1) ++n;
+    return n;
+}
+int sub_1421DFE50(u64, u64 x) {
+    int n = 0;
+    do { x >>= 7; ++n; } while (x);
+    return n;
+}
+void g_fn_14243FD60(char*, u8);
+void sub_14243FD60(char* p, int x) {
+    int v = x >= 0 ? x : 0;
+    if (v != *(int*)(p + 872)) {
+        *(int*)(p + 872) = v;
+        g_fn_14243FD60(p, 1);
+    }
+}
+int sub_142499EE0(const char* a, const char* b) {
+    u16 x = *(const u16*)(a + 2);
+    u16 y = *(const u16*)(b + 2);
+    if (x < y) return -1;
+    return x > y;
+}
+
 } // namespace wow
