@@ -148927,4 +148927,17 @@ u8 sub_141194DC0(char* p, u8 v) { u32 x = *(u32*)(p+92); *(u32*)(p+92) = v ? (x 
 u8 sub_141196560(char* p, u8 v) { u32 x = *(u32*)(p+88); *(u32*)(p+88) = v ? (x | 0x4000000u) : (x & ~0x4000000u); return v; }
 float sub_1412574D0(float* p) { return p[0] * p[0] + p[1] * p[1]; }
 
+// Batch 557
+void sub_141B3E3E0(char* a, char* b) {
+    float m1 = *(float*)(b + 20); float c1 = *(float*)(a + 60); *(float*)(a + 60) = m1 > c1 ? m1 : c1;
+    float m2 = *(float*)(b + 8); float c2 = *(float*)(a + 48); *(float*)(a + 48) = m2 < c2 ? m2 : c2;
+}
+long long sub_141F7A870(long long* p) { return *p / 1000LL; }
+u32 sub_1420F4A50(u8* p) { return (((((u32)p[0] << 8) + p[1]) << 8) + p[2] << 8) + p[3]; }
+extern float g_1423FC960;
+float sub_1423FC960(char* p) { float x = *(float*)(p + 16); return x * g_1423FC960 * x; }
+extern float g_1423FD3D0;
+float sub_1423FD3D0(char* p) { float x = *(float*)(p + 16); return x * g_1423FD3D0 * x; }
+void* sub_1424B0590(char* p, u32 a, u32 b, float c, u32 d, u32 e) { *(u32*)(p+0xc)=d; *(u32*)(p+0x10)=e; *(float*)(p+8)=c; *(u32*)p=a; *(u32*)(p+4)=b; return p; }
+
 } // namespace wow
