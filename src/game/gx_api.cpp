@@ -149749,4 +149749,33 @@ void* sub_1409E99D0() {
     return g_f_1409E99D0 ? g_p2_1409E99D0 : p;
 }
 
+// Batch 582
+u64 sub_1403808D0(const char* p) {
+    const char* q = *(const char* const*)(p + 24);
+    u64 n = *(const u64*)(q + 184);
+    if (n > 1) {
+        if (*(const u64*)(*(const char* const*)(p + 8) + 16) > (*(const u64*)(q + 8) >> 1) + 1) return n + n;
+    }
+    return n;
+}
+void sub_14045E210(char* p, const char* q) {
+    if (q != *(const char**)(p + 2184) && q) {
+        *(const char**)(p + 2184) = q;
+        *(u8*)(p + 2192) = 1;
+        if (*(u8*)(p + 10680) != *(const u8*)(q + 73)) *(u8*)(p + 116) = 1;
+    }
+}
+int sub_140562B00(int y) {
+    return (y + 1900) % 100;
+}
+bool sub_140B43ED0(char* a, const char* b) {
+    if (a == b) return false;
+    *(u32*)(a + 32) = *(const u32*)(b + 32);
+    *(u32*)(a + 36) = *(const u32*)(b + 36);
+    *(u8*)(a + 40) = *(const u8*)(b + 40);
+    *(u64*)(a + 48) = *(const u64*)(b + 48);
+    *(u64*)(a + 56) = *(const u64*)(b + 56);
+    return true;
+}
+
 } // namespace wow
