@@ -2187,6 +2187,8 @@ struct S_B13FD0 {
 };
 struct Elem_AC1C40 { u8 pad[0x20a8]; };
 extern "C" void h_AC1C40(void*, void*);
+extern u8 g_5DF080;
+extern "C" void h_5DF080(void*, u32, u32, u32*);
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7156,6 +7158,12 @@ Elem_AC1C40* sub_140AC1C40(Elem_AC1C40* first, Elem_AC1C40* last, Elem_AC1C40* d
         ++first;
     }
     return dst;
+}
+
+
+void sub_1405DF080(u32* arr, u32 idx) {
+    u32 tmp;
+    h_5DF080(&g_5DF080, arr[idx], 0, &tmp);
 }
 
 } // namespace wow
