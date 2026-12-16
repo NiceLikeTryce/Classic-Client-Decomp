@@ -113970,4 +113970,15 @@ void* sub_1421A8820(long long* p) { p[73] = 0LL; return p; }
 void* sub_1421AA890(long long* p) { p[24] = 0LL; return p; }
 void* sub_14258A760(long long* p) { p[8] = 0LL; return p; }
 
+
+// Batch 422
+extern u64* g_p_1402BC160;
+u64 sub_1402BC160() { return g_p_1402BC160[10]; }
+extern u64* g_p_141BB5850;
+u64 sub_141BB5850() { return g_p_141BB5850[3]; }
+extern u64* g_p_141BB96C0;
+u64 sub_141BB96C0() { return g_p_141BB96C0[6]; }
+extern u64* g_p_141BBAFB0;
+u64 sub_141BBAFB0() { return g_p_141BBAFB0[4]; }
+
 } // namespace wow
