@@ -148917,4 +148917,14 @@ u8 sub_140A9F250(char* a, char* b) {
     return 1;
 }
 
+// Batch 556
+void* sub_140AEDBD0(char* p, u32 a, u32 b, u32 c, u8 d, u8 e) { *(u8*)(p+0xc) = d; *(u8*)(p+0xd) = e; *(u32*)p = a; *(u32*)(p+4) = b; *(u32*)(p+8) = c; return p; }
+void* sub_141041B30(char* p, u64 a, float b, float c, float d) { *(float*)(p+0x10) = d; *(float*)(p+8) = b; *(float*)(p+0xc) = c; *(u64*)p = a; return p; }
+void* sub_141095C00(char* p, u64 a, u64 b, u64 c, u32 d) { *(u32*)(p+0x18) = d; *(u64*)p = a; *(u64*)(p+8) = b; *(u64*)(p+0x10) = c; return p; }
+void* sub_14109B690(char* p, u64 a, u32 b, u32 c, u32 d, u8 e) { *(u32*)(p+0x10) = d; *(u8*)(p+0x14) = e; *(u64*)p = a; *(u32*)(p+8) = b; *(u32*)(p+0xc) = c; return p; }
+void sub_1411945F0(char* p) { *(u32*)(p+88) |= 0x1000u; *(u32*)(p+208) = 0; *(u32*)(p+152) = 0; *(u32*)(p+156) = *(u32*)(p+40); }
+u8 sub_141194DC0(char* p, u8 v) { u32 x = *(u32*)(p+92); *(u32*)(p+92) = v ? (x | 0x1000u) : (x & ~0x1000u); return v; }
+u8 sub_141196560(char* p, u8 v) { u32 x = *(u32*)(p+88); *(u32*)(p+88) = v ? (x | 0x4000000u) : (x & ~0x4000000u); return v; }
+float sub_1412574D0(float* p) { return p[0] * p[0] + p[1] * p[1]; }
+
 } // namespace wow
