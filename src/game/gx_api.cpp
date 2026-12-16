@@ -150366,4 +150366,47 @@ void sub_14243F740(char* p) {
     if (g_p_14243F740) *(u8*)(p + 800) = g_fn_14243F740(g_p_14243F740);
 }
 
+// Batch 597
+void g1_140257500(void*);
+void g2_140257500(void*);
+u32 sub_140257500(char* p) {
+    g1_140257500(p);
+    g2_140257500(p + 8);
+    return 0;
+}
+void g1_1402C2360(char*);
+char* sub_1402C2360(char* p) {
+    g1_1402C2360(p);
+    *(u64*)(p + 24) = 0;
+    *(u64*)(p + 32) = 0;
+    *(u64*)(p + 40) = 0;
+    *(u64*)(p + 48) = 0;
+    *(u64*)(p + 56) = 0;
+    *(u8*)(p + 64) = 0;
+    return p;
+}
+static void* (*g_alloc_1402DAB20)(u32, u32);
+int sub_1402DAB20(void*, void** out) {
+    void* p = g_alloc_1402DAB20(1, 16);
+    *out = p;
+    return p ? 0 : 27;
+}
+static void (*g_free_1402F5110)(void*);
+void sub_1402F5110(char* p) {
+    char* q = *(char**)(p + 24);
+    void* r = *(void**)(q + 1984);
+    if (r) {
+        g_free_1402F5110(r);
+        *(void**)(q + 1984) = nullptr;
+    }
+}
+u32 g1_140325F90(char*);
+static char* g_head_140325F90;
+void sub_140325F90(char* p) {
+    *(u8*)(p + 24) = 1;
+    *(u32*)(p + 28) = g1_140325F90(p);
+    *(char**)(p + 1400) = g_head_140325F90;
+    g_head_140325F90 = p;
+}
+
 } // namespace wow
