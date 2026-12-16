@@ -1668,6 +1668,24 @@ struct C_212_66 {
 };
 struct Vec4_212 { f32 x, y, z, w; };
 extern void (*g_3F0440_fn)(i32);
+extern u8 g_15079B0_1;
+extern u8 g_15079B0_2;
+extern "C" void h_15079B0(void*, u32);
+extern u32 g_171AFD0;
+extern "C" void h_171AFD0(void*, u8);
+extern u32 g_1867500;
+extern "C" void h_1867500(void*, u32);
+extern "C" void h_1A5DBD0_1(void*);
+extern "C" void h_1A5DBD0_2();
+extern i32 g_181B4A0;
+extern "C" void h_181B4A0(void*, double);
+struct S_A07C40 { u8 pad[0x5c]; i32 m_5c; };
+extern S_A07C40* g_A07C40_1;
+extern S_A07C40* g_A07C40_2;
+extern "C" void h_A07C40(void*, double);
+extern "C" void h_A07E00();
+extern "C" void* h_956840_1(void*, u32);
+extern "C" void h_956840_2(void*);
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7873,6 +7891,63 @@ u8 sub_140C18060(u8* a, u8* b) {
     *(Vec4_212*)(a + 0x28) = *(Vec4_212*)(b + 0x28);
     h_209_24(a + 0x40, b + 0x40);
     return 1;
+}
+
+
+u8 sub_1424E8840(u8* a, u8* b) {
+    *(Vec4_212*)(a + 0x20) = *(Vec4_212*)(b + 0x20);
+    *(u64*)(a + 0x48) = *(u64*)(b + 0x48);
+    h_209_24(a + 0x30, b + 0x30);
+    return 1;
+}
+
+u8 sub_1424B6150(u8* a, u8* b) {
+    *a = *b;
+    if (a[0xf0] != b[0xf0]) a[0xf0] = b[0xf0];
+    h_209_24(a + 8, b + 8);
+    return 1;
+}
+
+u32 sub_1415079B0() {
+    h_15079B0(&g_15079B0_1, 0);
+    h_15079B0(&g_15079B0_2, 0);
+    return 1;
+}
+
+u32 sub_141867500(void* a) {
+    h_1867500(a, g_1867500);
+    return 1;
+}
+
+u8 sub_141A5DBD0(void*, void*, void* a3) {
+    h_1A5DBD0_1(a3);
+    h_1A5DBD0_2();
+    return 1;
+}
+
+u32 sub_14181B4A0(void* a) {
+    h_181B4A0(a, (double)g_181B4A0);
+    return 1;
+}
+
+u32 sub_140A07C40(void* a) {
+    h_A07C40(a, (double)g_A07C40_1->m_5c);
+    return 1;
+}
+
+u32 sub_140A07C70(void* a) {
+    h_A07C40(a, (double)g_A07C40_2->m_5c);
+    return 1;
+}
+
+u32 sub_140A07E00() {
+    h_A07E00();
+    return 0;
+}
+
+u32 sub_140956840(void* a) {
+    h_956840_2(h_956840_1(a, 0));
+    return 0;
 }
 
 } // namespace wow
