@@ -53339,4 +53339,134 @@ void sub_140950560(void* ctx) {
     reg93_140950560(ctx, arr, 3);
 }
 
+
+
+// Batch 343
+void reg_at_chain(void (*)());
+
+void at_1401D48C0_0(); void at_1401D48C0_1();
+void sub_1401D48C0() {
+    reg_at_chain(at_1401D48C0_0); reg_at_chain(at_1401D48C0_1);
+}
+
+void at_1401E2D10_0(); void at_1401E2D10_1();
+void sub_1401E2D10() {
+    reg_at_chain(at_1401E2D10_0); reg_at_chain(at_1401E2D10_1);
+}
+
+void at_1401E2D30_0(); void at_1401E2D30_1();
+void sub_1401E2D30() {
+    reg_at_chain(at_1401E2D30_0); reg_at_chain(at_1401E2D30_1);
+}
+
+void at_140CAADF0_0(); void at_140CAADF0_1(); void at_140CAADF0_2();
+void sub_140CAADF0() {
+    reg_at_chain(at_140CAADF0_0); reg_at_chain(at_140CAADF0_1); reg_at_chain(at_140CAADF0_2);
+}
+
+void at_140CAD370_0(); void at_140CAD370_1(); void at_140CAD370_2(); void at_140CAD370_3(); void at_140CAD370_4(); void at_140CAD370_5(); void at_140CAD370_6(); void at_140CAD370_7(); void at_140CAD370_8(); void at_140CAD370_9(); void at_140CAD370_10();
+void sub_140CAD370() {
+    reg_at_chain(at_140CAD370_0); reg_at_chain(at_140CAD370_1); reg_at_chain(at_140CAD370_2); reg_at_chain(at_140CAD370_3); reg_at_chain(at_140CAD370_4); reg_at_chain(at_140CAD370_5); reg_at_chain(at_140CAD370_6); reg_at_chain(at_140CAD370_7); reg_at_chain(at_140CAD370_8); reg_at_chain(at_140CAD370_9); reg_at_chain(at_140CAD370_10);
+}
+
+void at_140CAE4C0_0(); void at_140CAE4C0_1(); void at_140CAE4C0_2(); void at_140CAE4C0_3(); void at_140CAE4C0_4();
+void sub_140CAE4C0() {
+    reg_at_chain(at_140CAE4C0_0); reg_at_chain(at_140CAE4C0_1); reg_at_chain(at_140CAE4C0_2); reg_at_chain(at_140CAE4C0_3); reg_at_chain(at_140CAE4C0_4);
+}
+
+void at_140CB81A0_0(); void at_140CB81A0_1(); void at_140CB81A0_2(); void at_140CB81A0_3(); void at_140CB81A0_4(); void at_140CB81A0_5(); void at_140CB81A0_6(); void at_140CB81A0_7(); void at_140CB81A0_8(); void at_140CB81A0_9(); void at_140CB81A0_10();
+void sub_140CB81A0() {
+    reg_at_chain(at_140CB81A0_0); reg_at_chain(at_140CB81A0_1); reg_at_chain(at_140CB81A0_2); reg_at_chain(at_140CB81A0_3); reg_at_chain(at_140CB81A0_4); reg_at_chain(at_140CB81A0_5); reg_at_chain(at_140CB81A0_6); reg_at_chain(at_140CB81A0_7); reg_at_chain(at_140CB81A0_8); reg_at_chain(at_140CB81A0_9); reg_at_chain(at_140CB81A0_10);
+}
+
+void at_140CB9630_0(); void at_140CB9630_1(); void at_140CB9630_2(); void at_140CB9630_3(); void at_140CB9630_4();
+void sub_140CB9630() {
+    reg_at_chain(at_140CB9630_0); reg_at_chain(at_140CB9630_1); reg_at_chain(at_140CB9630_2); reg_at_chain(at_140CB9630_3); reg_at_chain(at_140CB9630_4);
+}
+
+void at_140CBF390_0(); void at_140CBF390_1(); void at_140CBF390_2(); void at_140CBF390_3(); void at_140CBF390_4(); void at_140CBF390_5(); void at_140CBF390_6(); void at_140CBF390_7(); void at_140CBF390_8(); void at_140CBF390_9(); void at_140CBF390_10(); void at_140CBF390_11(); void at_140CBF390_12(); void at_140CBF390_13(); void at_140CBF390_14(); void at_140CBF390_15(); void at_140CBF390_16(); void at_140CBF390_17(); void at_140CBF390_18(); void at_140CBF390_19(); void at_140CBF390_20(); void at_140CBF390_21(); void at_140CBF390_22(); void at_140CBF390_23(); void at_140CBF390_24(); void at_140CBF390_25();
+void sub_140CBF390() {
+    reg_at_chain(at_140CBF390_0); reg_at_chain(at_140CBF390_1); reg_at_chain(at_140CBF390_2); reg_at_chain(at_140CBF390_3); reg_at_chain(at_140CBF390_4); reg_at_chain(at_140CBF390_5); reg_at_chain(at_140CBF390_6); reg_at_chain(at_140CBF390_7); reg_at_chain(at_140CBF390_8); reg_at_chain(at_140CBF390_9); reg_at_chain(at_140CBF390_10); reg_at_chain(at_140CBF390_11); reg_at_chain(at_140CBF390_12); reg_at_chain(at_140CBF390_13); reg_at_chain(at_140CBF390_14); reg_at_chain(at_140CBF390_15); reg_at_chain(at_140CBF390_16); reg_at_chain(at_140CBF390_17); reg_at_chain(at_140CBF390_18); reg_at_chain(at_140CBF390_19); reg_at_chain(at_140CBF390_20); reg_at_chain(at_140CBF390_21); reg_at_chain(at_140CBF390_22); reg_at_chain(at_140CBF390_23); reg_at_chain(at_140CBF390_24); reg_at_chain(at_140CBF390_25);
+}
+
+void at_140DF0F70_0(); void at_140DF0F70_1(); void at_140DF0F70_2(); void at_140DF0F70_3(); void at_140DF0F70_4(); void at_140DF0F70_5(); void at_140DF0F70_6(); void at_140DF0F70_7(); void at_140DF0F70_8(); void at_140DF0F70_9(); void at_140DF0F70_10(); void at_140DF0F70_11(); void at_140DF0F70_12(); void at_140DF0F70_13();
+void sub_140DF0F70() {
+    reg_at_chain(at_140DF0F70_0); reg_at_chain(at_140DF0F70_1); reg_at_chain(at_140DF0F70_2); reg_at_chain(at_140DF0F70_3); reg_at_chain(at_140DF0F70_4); reg_at_chain(at_140DF0F70_5); reg_at_chain(at_140DF0F70_6); reg_at_chain(at_140DF0F70_7); reg_at_chain(at_140DF0F70_8); reg_at_chain(at_140DF0F70_9); reg_at_chain(at_140DF0F70_10); reg_at_chain(at_140DF0F70_11); reg_at_chain(at_140DF0F70_12); reg_at_chain(at_140DF0F70_13);
+}
+
+void at_140E2BD10_0(); void at_140E2BD10_1(); void at_140E2BD10_2(); void at_140E2BD10_3(); void at_140E2BD10_4(); void at_140E2BD10_5(); void at_140E2BD10_6(); void at_140E2BD10_7(); void at_140E2BD10_8(); void at_140E2BD10_9();
+void sub_140E2BD10() {
+    reg_at_chain(at_140E2BD10_0); reg_at_chain(at_140E2BD10_1); reg_at_chain(at_140E2BD10_2); reg_at_chain(at_140E2BD10_3); reg_at_chain(at_140E2BD10_4); reg_at_chain(at_140E2BD10_5); reg_at_chain(at_140E2BD10_6); reg_at_chain(at_140E2BD10_7); reg_at_chain(at_140E2BD10_8); reg_at_chain(at_140E2BD10_9);
+}
+
+void at_140E5B960_0(); void at_140E5B960_1(); void at_140E5B960_2(); void at_140E5B960_3(); void at_140E5B960_4(); void at_140E5B960_5(); void at_140E5B960_6(); void at_140E5B960_7();
+void sub_140E5B960() {
+    reg_at_chain(at_140E5B960_0); reg_at_chain(at_140E5B960_1); reg_at_chain(at_140E5B960_2); reg_at_chain(at_140E5B960_3); reg_at_chain(at_140E5B960_4); reg_at_chain(at_140E5B960_5); reg_at_chain(at_140E5B960_6); reg_at_chain(at_140E5B960_7);
+}
+
+void at_140E7C6A0_0(); void at_140E7C6A0_1(); void at_140E7C6A0_2(); void at_140E7C6A0_3(); void at_140E7C6A0_4(); void at_140E7C6A0_5(); void at_140E7C6A0_6(); void at_140E7C6A0_7(); void at_140E7C6A0_8(); void at_140E7C6A0_9();
+void sub_140E7C6A0() {
+    reg_at_chain(at_140E7C6A0_0); reg_at_chain(at_140E7C6A0_1); reg_at_chain(at_140E7C6A0_2); reg_at_chain(at_140E7C6A0_3); reg_at_chain(at_140E7C6A0_4); reg_at_chain(at_140E7C6A0_5); reg_at_chain(at_140E7C6A0_6); reg_at_chain(at_140E7C6A0_7); reg_at_chain(at_140E7C6A0_8); reg_at_chain(at_140E7C6A0_9);
+}
+
+void at_140EF3430_0(); void at_140EF3430_1(); void at_140EF3430_2(); void at_140EF3430_3(); void at_140EF3430_4(); void at_140EF3430_5();
+void sub_140EF3430() {
+    reg_at_chain(at_140EF3430_0); reg_at_chain(at_140EF3430_1); reg_at_chain(at_140EF3430_2); reg_at_chain(at_140EF3430_3); reg_at_chain(at_140EF3430_4); reg_at_chain(at_140EF3430_5);
+}
+
+void at_140F46240_0(); void at_140F46240_1(); void at_140F46240_2(); void at_140F46240_3();
+void sub_140F46240() {
+    reg_at_chain(at_140F46240_0); reg_at_chain(at_140F46240_1); reg_at_chain(at_140F46240_2); reg_at_chain(at_140F46240_3);
+}
+
+void at_140F4E680_0(); void at_140F4E680_1(); void at_140F4E680_2(); void at_140F4E680_3();
+void sub_140F4E680() {
+    reg_at_chain(at_140F4E680_0); reg_at_chain(at_140F4E680_1); reg_at_chain(at_140F4E680_2); reg_at_chain(at_140F4E680_3);
+}
+
+void at_140F53620_0(); void at_140F53620_1(); void at_140F53620_2(); void at_140F53620_3(); void at_140F53620_4(); void at_140F53620_5(); void at_140F53620_6(); void at_140F53620_7(); void at_140F53620_8(); void at_140F53620_9(); void at_140F53620_10(); void at_140F53620_11(); void at_140F53620_12(); void at_140F53620_13(); void at_140F53620_14(); void at_140F53620_15(); void at_140F53620_16();
+void sub_140F53620() {
+    reg_at_chain(at_140F53620_0); reg_at_chain(at_140F53620_1); reg_at_chain(at_140F53620_2); reg_at_chain(at_140F53620_3); reg_at_chain(at_140F53620_4); reg_at_chain(at_140F53620_5); reg_at_chain(at_140F53620_6); reg_at_chain(at_140F53620_7); reg_at_chain(at_140F53620_8); reg_at_chain(at_140F53620_9); reg_at_chain(at_140F53620_10); reg_at_chain(at_140F53620_11); reg_at_chain(at_140F53620_12); reg_at_chain(at_140F53620_13); reg_at_chain(at_140F53620_14); reg_at_chain(at_140F53620_15); reg_at_chain(at_140F53620_16);
+}
+
+void at_140F93AB0_0(); void at_140F93AB0_1(); void at_140F93AB0_2(); void at_140F93AB0_3(); void at_140F93AB0_4(); void at_140F93AB0_5(); void at_140F93AB0_6(); void at_140F93AB0_7(); void at_140F93AB0_8(); void at_140F93AB0_9(); void at_140F93AB0_10(); void at_140F93AB0_11(); void at_140F93AB0_12(); void at_140F93AB0_13(); void at_140F93AB0_14(); void at_140F93AB0_15(); void at_140F93AB0_16(); void at_140F93AB0_17(); void at_140F93AB0_18(); void at_140F93AB0_19(); void at_140F93AB0_20(); void at_140F93AB0_21();
+void sub_140F93AB0() {
+    reg_at_chain(at_140F93AB0_0); reg_at_chain(at_140F93AB0_1); reg_at_chain(at_140F93AB0_2); reg_at_chain(at_140F93AB0_3); reg_at_chain(at_140F93AB0_4); reg_at_chain(at_140F93AB0_5); reg_at_chain(at_140F93AB0_6); reg_at_chain(at_140F93AB0_7); reg_at_chain(at_140F93AB0_8); reg_at_chain(at_140F93AB0_9); reg_at_chain(at_140F93AB0_10); reg_at_chain(at_140F93AB0_11); reg_at_chain(at_140F93AB0_12); reg_at_chain(at_140F93AB0_13); reg_at_chain(at_140F93AB0_14); reg_at_chain(at_140F93AB0_15); reg_at_chain(at_140F93AB0_16); reg_at_chain(at_140F93AB0_17); reg_at_chain(at_140F93AB0_18); reg_at_chain(at_140F93AB0_19); reg_at_chain(at_140F93AB0_20); reg_at_chain(at_140F93AB0_21);
+}
+
+void at_140F9EAE0_0(); void at_140F9EAE0_1(); void at_140F9EAE0_2(); void at_140F9EAE0_3(); void at_140F9EAE0_4(); void at_140F9EAE0_5(); void at_140F9EAE0_6(); void at_140F9EAE0_7(); void at_140F9EAE0_8(); void at_140F9EAE0_9(); void at_140F9EAE0_10();
+void sub_140F9EAE0() {
+    reg_at_chain(at_140F9EAE0_0); reg_at_chain(at_140F9EAE0_1); reg_at_chain(at_140F9EAE0_2); reg_at_chain(at_140F9EAE0_3); reg_at_chain(at_140F9EAE0_4); reg_at_chain(at_140F9EAE0_5); reg_at_chain(at_140F9EAE0_6); reg_at_chain(at_140F9EAE0_7); reg_at_chain(at_140F9EAE0_8); reg_at_chain(at_140F9EAE0_9); reg_at_chain(at_140F9EAE0_10);
+}
+
+void at_140FA16E0_0(); void at_140FA16E0_1(); void at_140FA16E0_2(); void at_140FA16E0_3(); void at_140FA16E0_4(); void at_140FA16E0_5(); void at_140FA16E0_6(); void at_140FA16E0_7(); void at_140FA16E0_8(); void at_140FA16E0_9(); void at_140FA16E0_10(); void at_140FA16E0_11(); void at_140FA16E0_12();
+void sub_140FA16E0() {
+    reg_at_chain(at_140FA16E0_0); reg_at_chain(at_140FA16E0_1); reg_at_chain(at_140FA16E0_2); reg_at_chain(at_140FA16E0_3); reg_at_chain(at_140FA16E0_4); reg_at_chain(at_140FA16E0_5); reg_at_chain(at_140FA16E0_6); reg_at_chain(at_140FA16E0_7); reg_at_chain(at_140FA16E0_8); reg_at_chain(at_140FA16E0_9); reg_at_chain(at_140FA16E0_10); reg_at_chain(at_140FA16E0_11); reg_at_chain(at_140FA16E0_12);
+}
+
+void at_140FA27A0_0(); void at_140FA27A0_1(); void at_140FA27A0_2(); void at_140FA27A0_3(); void at_140FA27A0_4();
+void sub_140FA27A0() {
+    reg_at_chain(at_140FA27A0_0); reg_at_chain(at_140FA27A0_1); reg_at_chain(at_140FA27A0_2); reg_at_chain(at_140FA27A0_3); reg_at_chain(at_140FA27A0_4);
+}
+
+void at_140FF0450_0(); void at_140FF0450_1(); void at_140FF0450_2(); void at_140FF0450_3(); void at_140FF0450_4(); void at_140FF0450_5(); void at_140FF0450_6(); void at_140FF0450_7(); void at_140FF0450_8(); void at_140FF0450_9();
+void sub_140FF0450() {
+    reg_at_chain(at_140FF0450_0); reg_at_chain(at_140FF0450_1); reg_at_chain(at_140FF0450_2); reg_at_chain(at_140FF0450_3); reg_at_chain(at_140FF0450_4); reg_at_chain(at_140FF0450_5); reg_at_chain(at_140FF0450_6); reg_at_chain(at_140FF0450_7); reg_at_chain(at_140FF0450_8); reg_at_chain(at_140FF0450_9);
+}
+
+void at_14103DEC0_0(); void at_14103DEC0_1(); void at_14103DEC0_2(); void at_14103DEC0_3(); void at_14103DEC0_4(); void at_14103DEC0_5(); void at_14103DEC0_6(); void at_14103DEC0_7(); void at_14103DEC0_8(); void at_14103DEC0_9(); void at_14103DEC0_10(); void at_14103DEC0_11(); void at_14103DEC0_12(); void at_14103DEC0_13();
+void sub_14103DEC0() {
+    reg_at_chain(at_14103DEC0_0); reg_at_chain(at_14103DEC0_1); reg_at_chain(at_14103DEC0_2); reg_at_chain(at_14103DEC0_3); reg_at_chain(at_14103DEC0_4); reg_at_chain(at_14103DEC0_5); reg_at_chain(at_14103DEC0_6); reg_at_chain(at_14103DEC0_7); reg_at_chain(at_14103DEC0_8); reg_at_chain(at_14103DEC0_9); reg_at_chain(at_14103DEC0_10); reg_at_chain(at_14103DEC0_11); reg_at_chain(at_14103DEC0_12); reg_at_chain(at_14103DEC0_13);
+}
+
+void at_1414A1400_0(); void at_1414A1400_1(); void at_1414A1400_2(); void at_1414A1400_3();
+void sub_1414A1400() {
+    reg_at_chain(at_1414A1400_0); reg_at_chain(at_1414A1400_1); reg_at_chain(at_1414A1400_2); reg_at_chain(at_1414A1400_3);
+}
+
+void at_1425C46C0_0(); void at_1425C46C0_1(); void at_1425C46C0_2();
+void sub_1425C46C0() {
+    reg_at_chain(at_1425C46C0_0); reg_at_chain(at_1425C46C0_1); reg_at_chain(at_1425C46C0_2);
+}
+
 } // namespace wow
