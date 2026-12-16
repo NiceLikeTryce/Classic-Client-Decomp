@@ -51792,4 +51792,142 @@ void sub_1425CEE60() {
     }
 }
 
+struct List111 { Node94* head; List111* f8; List111* f10; u64 f18; u64 f20; };
+
+extern const char s1_1402764E0[], s2_1402764E0[];
+extern void fn_1402764E0(u64, const char*, int, int);
+void sub_1402764E0(u8* self);
+
+extern const char s1_140A451A0[], s2_140A451A0[];
+extern void fn_140A451A0(u64, const char*, int, int);
+void sub_140A451A0(u8* self);
+
+extern const char s1_140AEF770[], s2_140AEF770[];
+extern void fn_140AEF770(u64, const char*, int, int);
+void sub_140AEF770(u8* self);
+
+extern const char s_1413BD110[];
+extern void fn1_1413BD110(List111*, u64);
+extern void fn2_1413BD110(Node94*, const char*, int, int);
+void sub_1413BD110(List111* self);
+
+extern const char s_1417C8B70[];
+extern void fn1_1417C8B70(List111*, u64);
+extern void fn2_1417C8B70(Node94*, const char*, int, int);
+void sub_1417C8B70(List111* self);
+
+extern const char s_1417C8BE0[];
+extern void fn1_1417C8BE0(List111*, u64);
+extern void fn2_1417C8BE0(Node94*, const char*, int, int);
+void sub_1417C8BE0(List111* self);
+
+extern const char s_141873E90[];
+extern void fn1_141873E90(List111*, u64);
+extern void fn2_141873E90(Node94*, const char*, int, int);
+void sub_141873E90(List111* self);
+
+extern const char s1_1424D73E0[], s2_1424D73E0[];
+extern void fn_1424D73E0(u64, const char*, int, int);
+void sub_1424D73E0(u8* self);
+
+void sub_1402764E0(u8* self) {
+    if (*(const long long*)(self + 0x260) >= 0) {
+        fn_1402764E0(*(const u64*)(self + 0x250), s1_1402764E0, -6, 0);
+        *(u64*)(self + 0x250) = 0;
+    }
+    if (*(const long long*)(self + 0x198) >= 0) {
+        fn_1402764E0(*(const u64*)(self + 0x188), s2_1402764E0, -6, 0);
+        *(u64*)(self + 0x188) = 0;
+    }
+}
+
+void sub_140A451A0(u8* self) {
+    if (*(const long long*)(self + 0x4a8) >= 0) {
+        fn_140A451A0(*(const u64*)(self + 0x498), s1_140A451A0, -6, 0);
+        *(u64*)(self + 0x498) = 0;
+    }
+    if (*(const long long*)(self + 0x490) >= 0) {
+        fn_140A451A0(*(const u64*)(self + 0x480), s2_140A451A0, -6, 0);
+        *(u64*)(self + 0x480) = 0;
+    }
+}
+
+void sub_140AEF770(u8* self) {
+    if (*(const long long*)(self + 0x488) >= 0) {
+        fn_140AEF770(*(const u64*)(self + 0x478), s1_140AEF770, -6, 0);
+        *(u64*)(self + 0x478) = 0;
+    }
+    if (*(const long long*)(self + 0x470) >= 0) {
+        fn_140AEF770(*(const u64*)(self + 0x460), s2_140AEF770, -6, 0);
+        *(u64*)(self + 0x460) = 0;
+    }
+}
+
+void sub_1413BD110(List111* self) {
+    Node94* cur = self->head;
+    while (cur) {
+        fn1_1413BD110(self, cur->f8);
+        Node94* nxt = cur->next;
+        fn2_1413BD110(cur, s_1413BD110, -6, 0);
+        cur = nxt;
+    }
+    self->f8 = self;
+    self->head = nullptr;
+    self->f20 = 0;
+    self->f10 = self;
+}
+
+void sub_1417C8B70(List111* self) {
+    Node94* cur = self->head;
+    while (cur) {
+        fn1_1417C8B70(self, cur->f8);
+        Node94* nxt = cur->next;
+        fn2_1417C8B70(cur, s_1417C8B70, -6, 0);
+        cur = nxt;
+    }
+    self->f8 = self;
+    self->head = nullptr;
+    self->f20 = 0;
+    self->f10 = self;
+}
+
+void sub_1417C8BE0(List111* self) {
+    Node94* cur = self->head;
+    while (cur) {
+        fn1_1417C8BE0(self, cur->f8);
+        Node94* nxt = cur->next;
+        fn2_1417C8BE0(cur, s_1417C8BE0, -6, 0);
+        cur = nxt;
+    }
+    self->f8 = self;
+    self->head = nullptr;
+    self->f20 = 0;
+    self->f10 = self;
+}
+
+void sub_141873E90(List111* self) {
+    Node94* cur = self->head;
+    while (cur) {
+        fn1_141873E90(self, cur->f8);
+        Node94* nxt = cur->next;
+        fn2_141873E90(cur, s_141873E90, -6, 0);
+        cur = nxt;
+    }
+    self->f8 = self;
+    self->head = nullptr;
+    self->f20 = 0;
+    self->f10 = self;
+}
+
+void sub_1424D73E0(u8* self) {
+    if (*(const long long*)(self + 0x140) >= 0) {
+        fn_1424D73E0(*(const u64*)(self + 0x130), s1_1424D73E0, -6, 0);
+        *(u64*)(self + 0x130) = 0;
+    }
+    if (*(const long long*)(self + 0xa0) >= 0) {
+        fn_1424D73E0(*(const u64*)(self + 0x90), s2_1424D73E0, -6, 0);
+        *(u64*)(self + 0x90) = 0;
+    }
+}
+
 } // namespace wow
