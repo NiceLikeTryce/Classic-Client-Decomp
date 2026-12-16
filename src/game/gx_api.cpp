@@ -2224,6 +2224,16 @@ struct S_217E730 {
     u64 m_28;
     u64 m_30;
 };
+extern "C" u32 h_26DC00();
+extern u32 g_26DC00;
+struct Sub_2CEA10 {
+    u8 pad[0x70];
+    void (*fn)(void*, void*, u32);
+};
+struct S_2CEA10 {
+    u8 pad[0x3e8];
+    Sub_2CEA10* sub;
+};
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7255,6 +7265,18 @@ S_217E730* sub_14217E730(S_217E730* s) {
     s->m_28 = 0;
     s->m_30 = 0;
     return s;
+}
+
+
+void sub_14026DC00() {
+    g_26DC00 = h_26DC00();
+}
+
+u32 sub_1402CEA10(void* a, S_2CEA10* b) {
+    if (auto fn = b->sub->fn) {
+        fn(a, b, 2);
+    }
+    return 0;
 }
 
 } // namespace wow
