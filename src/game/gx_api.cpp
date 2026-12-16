@@ -148940,4 +148940,19 @@ extern float g_1423FD3D0;
 float sub_1423FD3D0(char* p) { float x = *(float*)(p + 16); return x * g_1423FD3D0 * x; }
 void* sub_1424B0590(char* p, u32 a, u32 b, float c, u32 d, u32 e) { *(u32*)(p+0xc)=d; *(u32*)(p+0x10)=e; *(float*)(p+8)=c; *(u32*)p=a; *(u32*)(p+4)=b; return p; }
 
+// Batch 558
+void sub_1405B8D70(float* s, float* a, float* out) {
+    out[0] = a[0] / s[1]; out[2] = a[2] / s[1];
+    out[1] = a[1] / s[2]; out[3] = a[3] / s[2];
+}
+void sub_1405B8DB0(float* s, float* a, float* out) {
+    out[0] = a[0] * s[1]; out[2] = a[2] * s[1];
+    out[1] = a[1] * s[2]; out[3] = a[3] * s[2];
+}
+void* sub_14109B6B0(char* p, u64 a, u32 b, u32 c, u32 d, u32 e, u8 f, u8 g) {
+    *(u32*)(p+16)=d; *(u32*)(p+20)=e; *(u8*)(p+24)=f; *(u8*)(p+25)=g;
+    *(u64*)p=a; *(u32*)(p+8)=b; *(u32*)(p+12)=c;
+    return p;
+}
+
 } // namespace wow
