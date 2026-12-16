@@ -68959,4 +68959,36 @@ void sub_141F37DC0(HashTab208_T<0x8>* self, u64 key) {
     }
 }
 
+
+
+// Batch 370
+struct Node233 { Node233* next; u64 key; };
+struct HashTab233 { u64 cap; Node233** buckets; u64 count; };
+
+extern const char gs233_140372260[];
+void fn_dtor233_140372260(Node233*, int);
+void fn_free233_140372260(Node233*, const char*, int, int);
+u32 sub_140372260(HashTab233* self, const u64* key_ptr) {
+    Node233** b = self->buckets;
+    if (!b) return 0;
+    u64 key = *key_ptr;
+    u64 h = key ^ (key >> 33);
+    h *= 0xff51afd7ed558ccdULL;
+    h ^= h >> 33;
+    h *= 0xc4ceb9fe1a85ec53ULL;
+    h ^= h >> 33;
+    Node233** slot = &b[h & (self->cap - 1)];
+    for (Node233* cur = *slot; cur && key != cur->key; cur = cur->next) {
+        slot = &cur->next;
+    }
+    Node233* hit = *slot;
+    if (!hit) return 0;
+    Node233* nxt = hit->next;
+    fn_dtor233_140372260(hit, 0);
+    fn_free233_140372260(hit, gs233_140372260, -6, 0);
+    *slot = nxt;
+    self->count--;
+    return 1;
+}
+
 } // namespace wow
