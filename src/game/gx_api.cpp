@@ -114437,4 +114437,110 @@ void* sub_1404DECB0(char* p) {
     return p;
 }
 
+
+// Batch 433
+void* get62c_1409495D0(void*, int);
+int lua_tobool62_1409495D0(void*, int);
+void set62c_1409495D0(void*, u8);
+int sub_1409495D0(void* L) {
+    void* w = get62c_1409495D0(L, 0);
+    set62c_1409495D0(w, lua_tobool62_1409495D0(L, 2) != 0);
+    return 0;
+}
+void* get62c_14094BE60(void*, int);
+int lua_tobool62_14094BE60(void*, int);
+void set62c_14094BE60(void*, u8);
+int sub_14094BE60(void* L) {
+    void* w = get62c_14094BE60(L, 0);
+    set62c_14094BE60(w, lua_tobool62_14094BE60(L, 2) != 0);
+    return 0;
+}
+void* get62c_14094BF30(void*, int);
+int lua_tobool62_14094BF30(void*, int);
+void set62c_14094BF30(void*, u8);
+int sub_14094BF30(void* L) {
+    void* w = get62c_14094BF30(L, 0);
+    set62c_14094BF30(w, lua_tobool62_14094BF30(L, 2) != 0);
+    return 0;
+}
+void* get62c_14094C030(void*, int);
+int lua_tobool62_14094C030(void*, int);
+void set62c_14094C030(void*, u8);
+int sub_14094C030(void* L) {
+    void* w = get62c_14094C030(L, 0);
+    set62c_14094C030(w, lua_tobool62_14094C030(L, 2) != 0);
+    return 0;
+}
+void* get62c_14094C0A0(void*, int);
+int lua_tobool62_14094C0A0(void*, int);
+void set62c_14094C0A0(void*, u8);
+int sub_14094C0A0(void* L) {
+    void* w = get62c_14094C0A0(L, 0);
+    set62c_14094C0A0(w, lua_tobool62_14094C0A0(L, 2) != 0);
+    return 0;
+}
+void* fn76a_1415C0B70();
+int fn76b_1415C0B70(void*);
+void lua_pushbool76_1415C0B70(void*, int);
+int sub_1415C0B70(void* L) {
+    void* p = fn76a_1415C0B70();
+    if (p && fn76b_1415C0B70(p)) {
+        lua_pushbool76_1415C0B70(L, 1);
+        return 1;
+    }
+    lua_pushbool76_1415C0B70(L, 0);
+    return 1;
+}
+void* fn76a_1415C0BC0();
+int fn76b_1415C0BC0(void*);
+void lua_pushbool76_1415C0BC0(void*, int);
+int sub_1415C0BC0(void* L) {
+    void* p = fn76a_1415C0BC0();
+    if (p && fn76b_1415C0BC0(p)) {
+        lua_pushbool76_1415C0BC0(L, 1);
+        return 1;
+    }
+    lua_pushbool76_1415C0BC0(L, 0);
+    return 1;
+}
+void* fn76a_1415C0C10();
+int fn76b_1415C0C10(void*);
+void lua_pushbool76_1415C0C10(void*, int);
+int sub_1415C0C10(void* L) {
+    void* p = fn76a_1415C0C10();
+    if (p && fn76b_1415C0C10(p)) {
+        lua_pushbool76_1415C0C10(L, 1);
+        return 1;
+    }
+    lua_pushbool76_1415C0C10(L, 0);
+    return 1;
+}
+double lua_tonum78_14235A200(void*, int);
+double math78_14235A200(double, double);
+void lua_pushnum78_14235A200(void*, double);
+int sub_14235A200(void* L) {
+    double a = lua_tonum78_14235A200(L, 1);
+    double b = lua_tonum78_14235A200(L, 2);
+    lua_pushnum78_14235A200(L, math78_14235A200(a, b));
+    return 1;
+}
+double lua_tonum78_14235A350(void*, int);
+double math78_14235A350(double, double);
+void lua_pushnum78_14235A350(void*, double);
+int sub_14235A350(void* L) {
+    double a = lua_tonum78_14235A350(L, 1);
+    double b = lua_tonum78_14235A350(L, 2);
+    lua_pushnum78_14235A350(L, math78_14235A350(a, b));
+    return 1;
+}
+double lua_tonum78_14235A420(void*, int);
+double math78_14235A420(double, double);
+void lua_pushnum78_14235A420(void*, double);
+int sub_14235A420(void* L) {
+    double a = lua_tonum78_14235A420(L, 1);
+    double b = lua_tonum78_14235A420(L, 2);
+    lua_pushnum78_14235A420(L, math78_14235A420(a, b));
+    return 1;
+}
+
 } // namespace wow
