@@ -2165,6 +2165,10 @@ extern "C" void h_109BA80();
 extern u32 g_16C9EF0_n;
 extern u32* g_16C9EF0_arr;
 extern u32 g_16C9EF0_key;
+extern "C" void* h_9535B0_1();
+extern "C" u32 h_9535B0_2(void*, void*);
+extern u8 g_9535B0_str;
+extern u32 g_9535B0_out;
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7095,6 +7099,12 @@ u32 sub_1416C9EF0(void* a) {
 found:
     h_5907F0(a, (i32)(i + 1));
     return 1;
+}
+
+
+void sub_1409535B0() {
+    void* p = h_9535B0_1();
+    g_9535B0_out = h_9535B0_2(p, &g_9535B0_str);
 }
 
 } // namespace wow
