@@ -1904,6 +1904,18 @@ extern "C" void h_227_B435B0(void*, void*);
 extern "C" u8 h_227_B5AEB0_1(void*);
 extern "C" u8 h_227_B5AEB0_2(void*);
 extern "C" short h_227_B5B8B0(double);
+extern "C" void h_228_116FE10(void*);
+struct S_228_118C0C0 { u8 pad[0x38]; void* m_38; u8 pad2[0x60]; i32 m_a0; };
+extern "C" i32 h_228_118C0C0(void*, i32);
+extern u8 g_228_12CC170;
+extern f32 g_228_12CC170_f;
+extern u8 g_228_132F280;
+extern "C" void* h_228_132F280_1(void*, u32, u32, u32*);
+extern "C" signed char h_228_132F280_2(void*);
+extern "C" i32 h_228_1338290(void*);
+extern "C" i32 h_228_1356440(void*);
+struct S_228_1D70350 { u64 m_0; i32 m_8; u8 pad[0x1c]; i32* m_28; };
+extern "C" i32 h_228_1D70350(void*);
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -8893,6 +8905,62 @@ u8 sub_140B5AEB0(void* s) {
 
 u8 sub_140B5B8B0(f32* a1) {
     return h_227_B5B8B0((double)a1[1]) <= 0 && h_227_B5B8B0((double)a1[2]) <= 0;
+}
+
+
+u8 sub_14116FE10(u8* a1) {
+    void* p = *(void**)(a1 + 0x138);
+    if (p) {
+        h_228_116FE10(p);
+        return 1;
+    }
+    return 0;
+}
+
+void sub_14118C0C0(S_228_118C0C0* s, i32 a2) {
+    if (a2) {
+        s->m_a0 = h_228_118C0C0(s->m_38, a2);
+        return;
+    }
+    s->m_a0 = -1;
+}
+
+f32 sub_1412CC170(void* a1) {
+    u8* p = (u8*)h_224_1360070_1(a1, 8, &g_228_12CC170, 0x1ad6);
+    if (p) {
+        u8* q = *(u8**)(p + 0x188);
+        return *(f32*)(q + 0x1c0);
+    }
+    return g_228_12CC170_f;
+}
+
+i32 sub_14132F280(u8* a1) {
+    u32 tmp;
+    u8* p = *(u8**)(a1 + 0x10);
+    void* r = h_228_132F280_1(&g_228_132F280, *(u32*)(p + 0x10), 0, &tmp);
+    if (r) return h_228_132F280_2(r);
+    return -1;
+}
+
+u8 sub_141338290(u8* a1) {
+    void* p = *(void**)(a1 + 0x48);
+    if (p) return h_228_1338290(p) != 0;
+    return 1;
+}
+
+u8 sub_141356440(u8* s) {
+    if (h_228_1356440(s)) return 1;
+    u8* a = *(u8**)(s + 8);
+    u8* c = *(u8**)(a + 0x180);
+    return (~(*(u32*)(c + 0x24) >> 4)) & 1;
+}
+
+i32 sub_141D70350(S_228_1D70350* s) {
+    if (s->m_8 > 0) {
+        i32 i = h_228_1D70350(s);
+        if (i >= 0) return s->m_28[i];
+    }
+    return -1;
 }
 
 } // namespace wow
