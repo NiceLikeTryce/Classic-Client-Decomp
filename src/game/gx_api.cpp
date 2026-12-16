@@ -2169,6 +2169,22 @@ extern "C" void* h_9535B0_1();
 extern "C" u32 h_9535B0_2(void*, void*);
 extern u8 g_9535B0_str;
 extern u32 g_9535B0_out;
+extern "C" void h_B13F10_1(void*, void*, i32, i32);
+extern "C" void h_B13F10_2(void*, u32);
+extern u8 g_B13F10_s1;
+extern u8 g_B13F10_s2;
+struct S_B13F10 {
+    u8 pad0[0x50];
+    void* m_50;
+    u64 pad58;
+    long long m_60;
+};
+struct S_B13FD0 {
+    u8 pad0[0x30];
+    void* m_30;
+    u64 pad38;
+    long long m_40;
+};
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7105,6 +7121,29 @@ found:
 void sub_1409535B0() {
     void* p = h_9535B0_1();
     g_9535B0_out = h_9535B0_2(p, &g_9535B0_str);
+}
+
+
+S_B13F10* sub_140B13F10(S_B13F10* s, u32 flags) {
+    if (s->m_60 >= 0) {
+        h_B13F10_1(s->m_50, &g_B13F10_s1, -6, 0);
+        s->m_50 = nullptr;
+    }
+    if (flags & 1) {
+        h_B13F10_2(s, 0x68);
+    }
+    return s;
+}
+
+S_B13FD0* sub_140B13FD0(S_B13FD0* s, u32 flags) {
+    if (s->m_40 >= 0) {
+        h_B13F10_1(s->m_30, &g_B13F10_s2, -6, 0);
+        s->m_30 = nullptr;
+    }
+    if (flags & 1) {
+        h_B13F10_2(s, 0x48);
+    }
+    return s;
 }
 
 } // namespace wow
