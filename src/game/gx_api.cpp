@@ -148410,4 +148410,24 @@ void sub_141E99E00(char* p) {
     fn_141E99E00_tail(p);
 }
 
+// Batch 540
+struct E_140465B40 { u8 pad[4]; u32 v; u8 pad2[60]; };
+struct D_140465B40 { u8 pad[0x10]; E_140465B40** map; u64 map_sz; u64 off; };
+void sub_140465B40(D_140465B40* d, u32 idx, u32 val) {
+    u64 i = (u64)idx + d->off;
+    d->map[(i >> 3) & (d->map_sz - 1)][i & 7].v = val;
+}
+struct E_140465EA0 { u8 pad[64]; u32 v; u8 pad2[0]; };
+struct D_140465EA0 { u8 pad[0x10]; E_140465EA0** map; u64 map_sz; u64 off; };
+void sub_140465EA0(D_140465EA0* d, u32 idx, u32 val) {
+    u64 i = (u64)idx + d->off;
+    d->map[(i >> 3) & (d->map_sz - 1)][i & 7].v = val;
+}
+struct E_140465ED0 { u8 pad[60]; u32 v; u8 pad2[4]; };
+struct D_140465ED0 { u8 pad[0x10]; E_140465ED0** map; u64 map_sz; u64 off; };
+void sub_140465ED0(D_140465ED0* d, u32 idx, u32 val) {
+    u64 i = (u64)idx + d->off;
+    d->map[(i >> 3) & (d->map_sz - 1)][i & 7].v = val;
+}
+
 } // namespace wow
