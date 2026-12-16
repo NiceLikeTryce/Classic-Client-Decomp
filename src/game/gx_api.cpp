@@ -1842,6 +1842,23 @@ extern "C" u8 h_223_2375E70(void*);
 extern "C" u8 h_223_24E10B0(void*);
 struct S_223_2561EB0 { u64 m_0; u8 m_8; u8 pad[7]; u64 m_10; };
 extern "C" void h_223_2561EB0(void*);
+extern void (*g_224_2767A0_fn)();
+extern "C" void h_224_2767A0_1(void*);
+extern "C" void h_224_2767A0_2(void*);
+extern "C" void h_224_2767A0_3(void*);
+extern u32 g_224_2767A0_flag;
+struct Vt_2CA170 { void (*dtor)(void*, u32); };
+struct Obj_2CA170 { Vt_2CA170* vt; };
+struct S_224_2CA170 { void* vt; Obj_2CA170* m_08; };
+extern void* g_224_2CA170_vt1;
+extern void* g_224_2CA170_vt2;
+struct Vt_480F80 { void* pad[2]; void (*fn)(void*); };
+struct Obj_480F80 { Vt_480F80* vt; };
+struct S_224_480F80 { u8 pad[0x30]; Obj_480F80* m_30; u8 pad2[0x18]; Obj_480F80* m_50; };
+extern "C" void* h_224_1360070_1(void*, u32, void*, u32);
+extern "C" void h_224_1360070_2(void*, u32);
+extern u8 g_224_1360070;
+extern u8 g_224_1549520;
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -8618,6 +8635,59 @@ void sub_142561EB0(S_223_2561EB0* s) {
         h_223_2561EB0(&s->m_10);
         s->m_8 = 1;
     }
+}
+
+
+void sub_1402767A0(u8* s) {
+    if (g_224_2767A0_fn) g_224_2767A0_fn();
+    h_224_2767A0_1(s);
+    h_224_2767A0_2(s);
+    s[4] = 0;
+    h_224_2767A0_3(s);
+    g_224_2767A0_flag = 0;
+}
+
+void sub_1402CA170(S_224_2CA170* s) {
+    s->vt = &g_224_2CA170_vt2;
+    if (s->m_08) {
+        s->m_08->vt->dtor(s->m_08, 1);
+        s->m_08 = nullptr;
+    }
+    s->vt = &g_224_2CA170_vt1;
+}
+
+void sub_140480F80(S_224_480F80* s) {
+    if (s->m_50) {
+        s->m_50->vt->fn(s->m_50);
+        s->m_50 = nullptr;
+    }
+    if (s->m_30) {
+        s->m_30->vt->fn(s->m_30);
+        s->m_30 = nullptr;
+    }
+}
+
+u32 sub_141360070(void* a1, void*, void*, u32* a4) {
+    void* p = h_224_1360070_1(a1, 0x40, &g_224_1360070, 0x1b94);
+    if (p) h_224_1360070_2(p, *a4);
+    return 1;
+}
+
+void sub_141400DA0(void*, S_219_wrap** a2) {
+    S_219_wrap* p = *a2;
+    if (p) {
+        S_13FF3C0* q = p->inner;
+        if (q && q->m_19a8) {
+            h_13FF3C0(q->m_19a8);
+            q->m_19a8 = nullptr;
+        }
+    }
+}
+
+u32 sub_141549520(void* a1) {
+    void* p = h_224_1360070_1(a1, 8, &g_224_1549520, 0x23c);
+    if (p) h_224_1360070_2(p, 0);
+    return 1;
 }
 
 } // namespace wow
