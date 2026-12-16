@@ -148978,4 +148978,28 @@ u32 sub_14050E2B8(char* p) { return *(signed char*)(p + 8) <= 1; }
 extern u64 g_14050F048;
 u64 sub_14050F048(u64 x) { u64 k = g_14050F048; return _rotr64(x, 64 - ((int)k & 0x3F)) ^ k; }
 
+// Batch 561
+u32 sub_1402B0DD0(u32 x) { return x & 0xFFFF0000u; }
+extern double g_1403CD410;
+double sub_1403CD410() { return g_1403CD410; }
+extern double g_1403CD4B0;
+double sub_1403CD4B0() { return g_1403CD4B0; }
+void sub_14051E9F4(char*** p) { _InterlockedIncrement(*(volatile long**)(**p + 8)); }
+int sub_14051EC9C(int c) { return (u32)(c - 'A') <= 0x19 ? c + 0x20 : c; }
+extern double g_140527278;
+double sub_140527278() { return g_140527278; }
+u32 sub_14052A6EC() { return _mm_getcsr(); }
+void sub_14052A6F8(u32 x) { _mm_setcsr(x); }
+bool sub_14053B134(u8 c) { return (u8)(c - 1) <= 0x1u; }
+u32 sub_1405485D8(u64 a, u64 b) { return (b - 3u) <= 0x1u; }
+float sub_14055E15C(u32 x) { union { u32 i; float f; } u; u.i = x | 0x400000u; return u.f; }
+u32 sub_14056D3EC(u32 a, u32 b, u32 c, u32 d) { return (a & b) ? c : d; }
+u32 sub_14056D674(u32 x) { return (x >> 24) & 0x3Fu; }
+u32 sub_14056D694() { return _mm_getcsr() & 0x3Fu; }
+void sub_14056D6C8(u32 x) { _mm_setcsr((_mm_getcsr() & ~0x3Fu) | (x & 0x3Fu)); }
+u32 sub_14056D9CC(u32 x) { return x & 0x300u; }
+extern double g_140960AF0;
+double sub_140960AF0() { return g_140960AF0; }
+u32 sub_142526B50(u32 x) { return x & 0xFFFFFFu; }
+
 } // namespace wow
