@@ -69026,4 +69026,384 @@ void sub_14134B780(Obj206_14134B780* self) {
     self->f470 = s;
 }
 
+
+
+// Batch 372
+struct Inner206_14134B160 { Inner206_vtbl* vtbl; u8 pad[0x1b0]; void* f1b8; };
+struct Obj206_14134B160 { u64 f0; Inner206_14134B160* f8; u64 f10; u8 pad[0x458]; S206* f470; };
+extern void* gv206_14134B160;
+extern const char s_arr206_14134B160[] = { (char)0x44, 'x', 0 };
+void fn206_1_14134B160(Obj206_14134B160*, u8);
+void fn206_2_14134B160(void*, u32);
+S206* fn_alloc206_14134B160(u32, u32, const char*, u32, u32, u32);
+void sub_14134B160(Obj206_14134B160* self) {
+    fn206_1_14134B160(self, 0x3);
+    self->f8->vtbl->f8(self->f8, self->f10, 0);
+    fn206_2_14134B160(self->f8->f1b8, 0x2);
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr206_14134B160 + 1;
+    u32 c = (u8)s_arr206_14134B160[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    S206* s = fn_alloc206_14134B160(0x48, 0x3, s_arr206_14134B160, h, 0x1bd1, 0);
+    s->f8 = self;
+    s->f14 = 5.0f;
+    s->f10 = 0x101;
+    s->f18 = 0;
+    s->f20 = 0;
+    s->f28 = 0;
+    s->f30 = 0;
+    s->f38 = 0;
+    s->f40 = 0x9d;
+    s->vtbl = &gv206_14134B160;
+    self->f470 = s;
+}
+
+struct Inner206_14134B6B0 { Inner206_vtbl* vtbl; u8 pad[0x1b0]; void* f1b8; };
+struct Obj206_14134B6B0 { u64 f0; Inner206_14134B6B0* f8; u64 f10; u8 pad[0x458]; S206* f470; };
+extern void* gv206_14134B6B0;
+extern const char s_arr206_14134B6B0[] = { (char)0x44, 'x', 0 };
+void fn206_1_14134B6B0(Obj206_14134B6B0*, u8);
+void fn206_2_14134B6B0(void*, u32);
+S206* fn_alloc206_14134B6B0(u32, u32, const char*, u32, u32, u32);
+void sub_14134B6B0(Obj206_14134B6B0* self) {
+    fn206_1_14134B6B0(self, 0x3);
+    self->f8->vtbl->f8(self->f8, self->f10, 0);
+    fn206_2_14134B6B0(self->f8->f1b8, 0x2);
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr206_14134B6B0 + 1;
+    u32 c = (u8)s_arr206_14134B6B0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    S206* s = fn_alloc206_14134B6B0(0x48, 0x3, s_arr206_14134B6B0, h, 0x1bd1, 0);
+    s->f8 = self;
+    s->f14 = 5.0f;
+    s->f10 = 0x101;
+    s->f18 = 0;
+    s->f20 = 0;
+    s->f28 = 0;
+    s->f30 = 0;
+    s->f38 = 0;
+    s->f40 = 0x9d;
+    s->vtbl = &gv206_14134B6B0;
+    self->f470 = s;
+}
+
+struct Inner206_14134B850 { Inner206_vtbl* vtbl; u8 pad[0x1b0]; void* f1b8; };
+struct Obj206_14134B850 { u64 f0; Inner206_14134B850* f8; u64 f10; u8 pad[0x458]; S206* f470; };
+extern void* gv206_14134B850;
+extern const char s_arr206_14134B850[] = { (char)0x44, 'x', 0 };
+void fn206_1_14134B850(Obj206_14134B850*, u8);
+void fn206_2_14134B850(void*, u32);
+S206* fn_alloc206_14134B850(u32, u32, const char*, u32, u32, u32);
+void sub_14134B850(Obj206_14134B850* self) {
+    fn206_1_14134B850(self, 0x3);
+    self->f8->vtbl->f8(self->f8, self->f10, 0);
+    fn206_2_14134B850(self->f8->f1b8, 0x2);
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr206_14134B850 + 1;
+    u32 c = (u8)s_arr206_14134B850[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    S206* s = fn_alloc206_14134B850(0x48, 0x3, s_arr206_14134B850, h, 0x1bd1, 0);
+    s->f8 = self;
+    s->f14 = 5.0f;
+    s->f10 = 0x101;
+    s->f18 = 0;
+    s->f20 = 0;
+    s->f28 = 0;
+    s->f30 = 0;
+    s->f38 = 0;
+    s->f40 = 0x9d;
+    s->vtbl = &gv206_14134B850;
+    self->f470 = s;
+}
+
+struct Inner206_14134BFC0 { Inner206_vtbl* vtbl; u8 pad[0x1b0]; void* f1b8; };
+struct Obj206_14134BFC0 { u64 f0; Inner206_14134BFC0* f8; u64 f10; u8 pad[0x458]; S206* f470; };
+extern void* gv206_14134BFC0;
+extern const char s_arr206_14134BFC0[] = { (char)0x44, 'x', 0 };
+void fn206_1_14134BFC0(Obj206_14134BFC0*, u8);
+void fn206_2_14134BFC0(void*, u32);
+S206* fn_alloc206_14134BFC0(u32, u32, const char*, u32, u32, u32);
+void sub_14134BFC0(Obj206_14134BFC0* self) {
+    fn206_1_14134BFC0(self, 0x3);
+    self->f8->vtbl->f8(self->f8, self->f10, 0);
+    fn206_2_14134BFC0(self->f8->f1b8, 0x2);
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr206_14134BFC0 + 1;
+    u32 c = (u8)s_arr206_14134BFC0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    S206* s = fn_alloc206_14134BFC0(0x48, 0x3, s_arr206_14134BFC0, h, 0x1bd1, 0);
+    s->f8 = self;
+    s->f14 = 5.0f;
+    s->f10 = 0x101;
+    s->f18 = 0;
+    s->f20 = 0;
+    s->f28 = 0;
+    s->f30 = 0;
+    s->f38 = 0;
+    s->f40 = 0x9d;
+    s->vtbl = &gv206_14134BFC0;
+    self->f470 = s;
+}
+
+struct Inner206_14134C090 { Inner206_vtbl* vtbl; u8 pad[0x1b0]; void* f1b8; };
+struct Obj206_14134C090 { u64 f0; Inner206_14134C090* f8; u64 f10; u8 pad[0x458]; S206* f470; };
+extern void* gv206_14134C090;
+extern const char s_arr206_14134C090[] = { (char)0x44, 'x', 0 };
+void fn206_1_14134C090(Obj206_14134C090*, u8);
+void fn206_2_14134C090(void*, u32);
+S206* fn_alloc206_14134C090(u32, u32, const char*, u32, u32, u32);
+void sub_14134C090(Obj206_14134C090* self) {
+    fn206_1_14134C090(self, 0x3);
+    self->f8->vtbl->f8(self->f8, self->f10, 0);
+    fn206_2_14134C090(self->f8->f1b8, 0x2);
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr206_14134C090 + 1;
+    u32 c = (u8)s_arr206_14134C090[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    S206* s = fn_alloc206_14134C090(0x48, 0x3, s_arr206_14134C090, h, 0x1bd1, 0);
+    s->f8 = self;
+    s->f14 = 5.0f;
+    s->f10 = 0x101;
+    s->f18 = 0;
+    s->f20 = 0;
+    s->f28 = 0;
+    s->f30 = 0;
+    s->f38 = 0;
+    s->f40 = 0x9d;
+    s->vtbl = &gv206_14134C090;
+    self->f470 = s;
+}
+
+struct Inner206_14134C160 { Inner206_vtbl* vtbl; u8 pad[0x1b0]; void* f1b8; };
+struct Obj206_14134C160 { u64 f0; Inner206_14134C160* f8; u64 f10; u8 pad[0x458]; S206* f470; };
+extern void* gv206_14134C160;
+extern const char s_arr206_14134C160[] = { (char)0x44, 'x', 0 };
+void fn206_1_14134C160(Obj206_14134C160*, u8);
+void fn206_2_14134C160(void*, u32);
+S206* fn_alloc206_14134C160(u32, u32, const char*, u32, u32, u32);
+void sub_14134C160(Obj206_14134C160* self) {
+    fn206_1_14134C160(self, 0x3);
+    self->f8->vtbl->f8(self->f8, self->f10, 0);
+    fn206_2_14134C160(self->f8->f1b8, 0x2);
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr206_14134C160 + 1;
+    u32 c = (u8)s_arr206_14134C160[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    S206* s = fn_alloc206_14134C160(0x48, 0x3, s_arr206_14134C160, h, 0x1bd1, 0);
+    s->f8 = self;
+    s->f14 = 5.0f;
+    s->f10 = 0x101;
+    s->f18 = 0;
+    s->f20 = 0;
+    s->f28 = 0;
+    s->f30 = 0;
+    s->f38 = 0;
+    s->f40 = 0x9d;
+    s->vtbl = &gv206_14134C160;
+    self->f470 = s;
+}
+
+struct Inner206_14134C230 { Inner206_vtbl* vtbl; u8 pad[0x1b0]; void* f1b8; };
+struct Obj206_14134C230 { u64 f0; Inner206_14134C230* f8; u64 f10; u8 pad[0x458]; S206* f470; };
+extern void* gv206_14134C230;
+extern const char s_arr206_14134C230[] = { (char)0x44, 'x', 0 };
+void fn206_1_14134C230(Obj206_14134C230*, u8);
+void fn206_2_14134C230(void*, u32);
+S206* fn_alloc206_14134C230(u32, u32, const char*, u32, u32, u32);
+void sub_14134C230(Obj206_14134C230* self) {
+    fn206_1_14134C230(self, 0x3);
+    self->f8->vtbl->f8(self->f8, self->f10, 0);
+    fn206_2_14134C230(self->f8->f1b8, 0x2);
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr206_14134C230 + 1;
+    u32 c = (u8)s_arr206_14134C230[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    S206* s = fn_alloc206_14134C230(0x48, 0x3, s_arr206_14134C230, h, 0x1bd1, 0);
+    s->f8 = self;
+    s->f14 = 5.0f;
+    s->f10 = 0x101;
+    s->f18 = 0;
+    s->f20 = 0;
+    s->f28 = 0;
+    s->f30 = 0;
+    s->f38 = 0;
+    s->f40 = 0x9d;
+    s->vtbl = &gv206_14134C230;
+    self->f470 = s;
+}
+
+struct Inner206_14134C660 { Inner206_vtbl* vtbl; u8 pad[0x1b0]; void* f1b8; };
+struct Obj206_14134C660 { u64 f0; Inner206_14134C660* f8; u64 f10; u8 pad[0x458]; S206* f470; };
+extern void* gv206_14134C660;
+extern const char s_arr206_14134C660[] = { (char)0x44, 'x', 0 };
+void fn206_1_14134C660(Obj206_14134C660*, u8);
+void fn206_2_14134C660(void*, u32);
+S206* fn_alloc206_14134C660(u32, u32, const char*, u32, u32, u32);
+void sub_14134C660(Obj206_14134C660* self) {
+    fn206_1_14134C660(self, 0x3);
+    self->f8->vtbl->f8(self->f8, self->f10, 0);
+    fn206_2_14134C660(self->f8->f1b8, 0x2);
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr206_14134C660 + 1;
+    u32 c = (u8)s_arr206_14134C660[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    S206* s = fn_alloc206_14134C660(0x48, 0x3, s_arr206_14134C660, h, 0x1bd1, 0);
+    s->f8 = self;
+    s->f14 = 5.0f;
+    s->f10 = 0x101;
+    s->f18 = 0;
+    s->f20 = 0;
+    s->f28 = 0;
+    s->f30 = 0;
+    s->f38 = 0;
+    s->f40 = 0x9d;
+    s->vtbl = &gv206_14134C660;
+    self->f470 = s;
+}
+
+struct Inner206_14134C800 { Inner206_vtbl* vtbl; u8 pad[0x1b0]; void* f1b8; };
+struct Obj206_14134C800 { u64 f0; Inner206_14134C800* f8; u64 f10; u8 pad[0x458]; S206* f470; };
+extern void* gv206_14134C800;
+extern const char s_arr206_14134C800[] = { (char)0x44, 'x', 0 };
+void fn206_1_14134C800(Obj206_14134C800*, u8);
+void fn206_2_14134C800(void*, u32);
+S206* fn_alloc206_14134C800(u32, u32, const char*, u32, u32, u32);
+void sub_14134C800(Obj206_14134C800* self) {
+    fn206_1_14134C800(self, 0x3);
+    self->f8->vtbl->f8(self->f8, self->f10, 0);
+    fn206_2_14134C800(self->f8->f1b8, 0x2);
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr206_14134C800 + 1;
+    u32 c = (u8)s_arr206_14134C800[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    S206* s = fn_alloc206_14134C800(0x48, 0x3, s_arr206_14134C800, h, 0x1bd1, 0);
+    s->f8 = self;
+    s->f14 = 5.0f;
+    s->f10 = 0x101;
+    s->f18 = 0;
+    s->f20 = 0;
+    s->f28 = 0;
+    s->f30 = 0;
+    s->f38 = 0;
+    s->f40 = 0x9d;
+    s->vtbl = &gv206_14134C800;
+    self->f470 = s;
+}
+
+struct Inner206_14134C8D0 { Inner206_vtbl* vtbl; u8 pad[0x1b0]; void* f1b8; };
+struct Obj206_14134C8D0 { u64 f0; Inner206_14134C8D0* f8; u64 f10; u8 pad[0x458]; S206* f470; };
+extern void* gv206_14134C8D0;
+extern const char s_arr206_14134C8D0[] = { (char)0x44, 'x', 0 };
+void fn206_1_14134C8D0(Obj206_14134C8D0*, u8);
+void fn206_2_14134C8D0(void*, u32);
+S206* fn_alloc206_14134C8D0(u32, u32, const char*, u32, u32, u32);
+void sub_14134C8D0(Obj206_14134C8D0* self) {
+    fn206_1_14134C8D0(self, 0x3);
+    self->f8->vtbl->f8(self->f8, self->f10, 0);
+    fn206_2_14134C8D0(self->f8->f1b8, 0x2);
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr206_14134C8D0 + 1;
+    u32 c = (u8)s_arr206_14134C8D0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    S206* s = fn_alloc206_14134C8D0(0x48, 0x3, s_arr206_14134C8D0, h, 0x1bd1, 0);
+    s->f8 = self;
+    s->f14 = 5.0f;
+    s->f10 = 0x101;
+    s->f18 = 0;
+    s->f20 = 0;
+    s->f28 = 0;
+    s->f30 = 0;
+    s->f38 = 0;
+    s->f40 = 0x9d;
+    s->vtbl = &gv206_14134C8D0;
+    self->f470 = s;
+}
+
+struct Inner206_14134CB20 { Inner206_vtbl* vtbl; u8 pad[0x1b0]; void* f1b8; };
+struct Obj206_14134CB20 { u64 f0; Inner206_14134CB20* f8; u64 f10; u8 pad[0x458]; S206* f470; };
+extern void* gv206_14134CB20;
+extern const char s_arr206_14134CB20[] = { (char)0x44, 'x', 0 };
+void fn206_1_14134CB20(Obj206_14134CB20*, u8);
+void fn206_2_14134CB20(void*, u32);
+S206* fn_alloc206_14134CB20(u32, u32, const char*, u32, u32, u32);
+void sub_14134CB20(Obj206_14134CB20* self) {
+    fn206_1_14134CB20(self, 0x3);
+    self->f8->vtbl->f8(self->f8, self->f10, 0);
+    fn206_2_14134CB20(self->f8->f1b8, 0x2);
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr206_14134CB20 + 1;
+    u32 c = (u8)s_arr206_14134CB20[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    S206* s = fn_alloc206_14134CB20(0x48, 0x3, s_arr206_14134CB20, h, 0x1bd1, 0);
+    s->f8 = self;
+    s->f14 = 5.0f;
+    s->f10 = 0x101;
+    s->f18 = 0;
+    s->f20 = 0;
+    s->f28 = 0;
+    s->f30 = 0;
+    s->f38 = 0;
+    s->f40 = 0x9d;
+    s->vtbl = &gv206_14134CB20;
+    self->f470 = s;
+}
+
+struct Inner206_14134CF10 { Inner206_vtbl* vtbl; u8 pad[0x1b0]; void* f1b8; };
+struct Obj206_14134CF10 { u64 f0; Inner206_14134CF10* f8; u64 f10; u8 pad[0x458]; S206* f470; };
+extern void* gv206_14134CF10;
+extern const char s_arr206_14134CF10[] = { (char)0x44, 'x', 0 };
+void fn206_1_14134CF10(Obj206_14134CF10*, u8);
+void fn206_2_14134CF10(void*, u32);
+S206* fn_alloc206_14134CF10(u32, u32, const char*, u32, u32, u32);
+void sub_14134CF10(Obj206_14134CF10* self) {
+    fn206_1_14134CF10(self, 0x3);
+    self->f8->vtbl->f8(self->f8, self->f10, 0);
+    fn206_2_14134CF10(self->f8->f1b8, 0x2);
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr206_14134CF10 + 1;
+    u32 c = (u8)s_arr206_14134CF10[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    S206* s = fn_alloc206_14134CF10(0x48, 0x3, s_arr206_14134CF10, h, 0x1bd1, 0);
+    s->f8 = self;
+    s->f14 = 5.0f;
+    s->f10 = 0x101;
+    s->f18 = 0;
+    s->f20 = 0;
+    s->f28 = 0;
+    s->f30 = 0;
+    s->f38 = 0;
+    s->f40 = 0x9d;
+    s->vtbl = &gv206_14134CF10;
+    self->f470 = s;
+}
+
+struct Inner206_14134CFE0 { Inner206_vtbl* vtbl; u8 pad[0x1b0]; void* f1b8; };
+struct Obj206_14134CFE0 { u64 f0; Inner206_14134CFE0* f8; u64 f10; u8 pad[0x458]; S206* f470; };
+extern void* gv206_14134CFE0;
+extern const char s_arr206_14134CFE0[] = { (char)0x44, 'x', 0 };
+void fn206_1_14134CFE0(Obj206_14134CFE0*, u8);
+void fn206_2_14134CFE0(void*, u32);
+S206* fn_alloc206_14134CFE0(u32, u32, const char*, u32, u32, u32);
+void sub_14134CFE0(Obj206_14134CFE0* self) {
+    fn206_1_14134CFE0(self, 0x3);
+    self->f8->vtbl->f8(self->f8, self->f10, 0);
+    fn206_2_14134CFE0(self->f8->f1b8, 0x2);
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr206_14134CFE0 + 1;
+    u32 c = (u8)s_arr206_14134CFE0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    S206* s = fn_alloc206_14134CFE0(0x48, 0x3, s_arr206_14134CFE0, h, 0x1bd1, 0);
+    s->f8 = self;
+    s->f14 = 5.0f;
+    s->f10 = 0x101;
+    s->f18 = 0;
+    s->f20 = 0;
+    s->f28 = 0;
+    s->f30 = 0;
+    s->f38 = 0;
+    s->f40 = 0x9d;
+    s->vtbl = &gv206_14134CFE0;
+    self->f470 = s;
+}
+
 } // namespace wow
