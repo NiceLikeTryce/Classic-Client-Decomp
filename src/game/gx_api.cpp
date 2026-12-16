@@ -150893,4 +150893,36 @@ char* sub_142526760(char* p) {
     return p;
 }
 
+// Batch 612
+struct V_141C53AF0 { void (*fn[4])(void*, char*, u32); };
+static char g_s_141C53AF0;
+void sub_141C53AF0(char* p) {
+    if (*(u8*)(p + 58)) {
+        V_141C53AF0** q = *(V_141C53AF0***)p;
+        (*q)->fn[3](q, &g_s_141C53AF0, 1);
+        *(u8*)(p + 58) = 0;
+    }
+}
+struct V_141C575C0 { void (*fn[4])(void*, char*, u32); };
+static char g_s_141C575C0;
+void sub_141C575C0(char* p) {
+    if (!*(u8*)(p + 56)) {
+        V_141C575C0** q = *(V_141C575C0***)p;
+        (*q)->fn[3](q, &g_s_141C575C0, 38);
+        *(u8*)(p + 56) = 1;
+    }
+}
+int g1_141C76500(void*, void**);
+u8 g2_141C76500(void*);
+int sub_141C76500(void* a, u8* b) {
+    *b = 1;
+    void* out;
+    int r = g1_141C76500(a, &out);
+    if (!r) {
+        *b = g2_141C76500(out);
+        return 0;
+    }
+    return r;
+}
+
 } // namespace wow
