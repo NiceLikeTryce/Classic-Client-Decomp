@@ -113742,4 +113742,92 @@ u8 sub_140BF5EE0(char* p, void* stream) {
     return 1;
 }
 
+
+// Batch 419
+struct V140_141DD9290 { virtual void dtor(int) = 0; };
+struct S140_141DD9290 { void* vtbl; char pad[0x10]; V140_141DD9290** arr; int pad20; int count; char pad28[8]; V140_141DD9290* child; };
+extern void* g_vtbl140_141DD9290;
+extern S140_141DD9290* g_sent140_141DD9290;
+void free140_141DD9290(void*);
+void dtor140a_141DD9290(char*);
+void dtor140b_141DD9290(void*);
+void sub_141DD9290(S140_141DD9290* p) {
+    p->vtbl = &g_vtbl140_141DD9290;
+    if (p != g_sent140_141DD9290 && p->child) p->child->dtor(1);
+    for (int i = 0; i < p->count; ++i) {
+        if (p->arr[i]) p->arr[i]->dtor(1);
+    }
+    free140_141DD9290(p->arr);
+    dtor140a_141DD9290((char*)p + 8);
+    dtor140b_141DD9290(p);
+}
+struct V140_141DD9320 { virtual void dtor(int) = 0; };
+struct S140_141DD9320 { void* vtbl; char pad[0x10]; V140_141DD9320** arr; int pad20; int count; char pad28[8]; V140_141DD9320* child; };
+extern void* g_vtbl140_141DD9320;
+extern S140_141DD9320* g_sent140_141DD9320;
+void free140_141DD9320(void*);
+void dtor140a_141DD9320(char*);
+void dtor140b_141DD9320(void*);
+void sub_141DD9320(S140_141DD9320* p) {
+    p->vtbl = &g_vtbl140_141DD9320;
+    if (p != g_sent140_141DD9320 && p->child) p->child->dtor(1);
+    for (int i = 0; i < p->count; ++i) {
+        if (p->arr[i]) p->arr[i]->dtor(1);
+    }
+    free140_141DD9320(p->arr);
+    dtor140a_141DD9320((char*)p + 8);
+    dtor140b_141DD9320(p);
+}
+struct V140_141EE3660 { virtual void dtor(int) = 0; };
+struct S140_141EE3660 { void* vtbl; char pad[0x10]; V140_141EE3660** arr; int pad20; int count; char pad28[8]; V140_141EE3660* child; };
+extern void* g_vtbl140_141EE3660;
+extern S140_141EE3660* g_sent140_141EE3660;
+void free140_141EE3660(void*);
+void dtor140a_141EE3660(char*);
+void dtor140b_141EE3660(void*);
+void sub_141EE3660(S140_141EE3660* p) {
+    p->vtbl = &g_vtbl140_141EE3660;
+    if (p != g_sent140_141EE3660 && p->child) p->child->dtor(1);
+    for (int i = 0; i < p->count; ++i) {
+        if (p->arr[i]) p->arr[i]->dtor(1);
+    }
+    free140_141EE3660(p->arr);
+    dtor140a_141EE3660((char*)p + 8);
+    dtor140b_141EE3660(p);
+}
+struct V140_141EE8A00 { virtual void dtor(int) = 0; };
+struct S140_141EE8A00 { void* vtbl; char pad[0x10]; V140_141EE8A00** arr; int pad20; int count; char pad28[8]; V140_141EE8A00* child; };
+extern void* g_vtbl140_141EE8A00;
+extern S140_141EE8A00* g_sent140_141EE8A00;
+void free140_141EE8A00(void*);
+void dtor140a_141EE8A00(char*);
+void dtor140b_141EE8A00(void*);
+void sub_141EE8A00(S140_141EE8A00* p) {
+    p->vtbl = &g_vtbl140_141EE8A00;
+    if (p != g_sent140_141EE8A00 && p->child) p->child->dtor(1);
+    for (int i = 0; i < p->count; ++i) {
+        if (p->arr[i]) p->arr[i]->dtor(1);
+    }
+    free140_141EE8A00(p->arr);
+    dtor140a_141EE8A00((char*)p + 8);
+    dtor140b_141EE8A00(p);
+}
+struct V140_141F08320 { virtual void dtor(int) = 0; };
+struct S140_141F08320 { void* vtbl; char pad[0x10]; V140_141F08320** arr; int pad20; int count; char pad28[8]; V140_141F08320* child; };
+extern void* g_vtbl140_141F08320;
+extern S140_141F08320* g_sent140_141F08320;
+void free140_141F08320(void*);
+void dtor140a_141F08320(char*);
+void dtor140b_141F08320(void*);
+void sub_141F08320(S140_141F08320* p) {
+    p->vtbl = &g_vtbl140_141F08320;
+    if (p != g_sent140_141F08320 && p->child) p->child->dtor(1);
+    for (int i = 0; i < p->count; ++i) {
+        if (p->arr[i]) p->arr[i]->dtor(1);
+    }
+    free140_141F08320(p->arr);
+    dtor140a_141F08320((char*)p + 8);
+    dtor140b_141F08320(p);
+}
+
 } // namespace wow
