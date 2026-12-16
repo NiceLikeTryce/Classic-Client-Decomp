@@ -150203,4 +150203,57 @@ int sub_1425268C0(const char* p) {
     return *(const int*)(p + 248) - g_fn_1425268C0(p);
 }
 
+// Batch 594
+void g_memcpy_14047CA60(void*, const void*, u64);
+char* sub_14047CA60(char* dst, const void* src, u64 n) {
+    u64 sz = n * 4;
+    g_memcpy_14047CA60(dst, src, sz);
+    return dst + sz;
+}
+int g_key_14083AC80(void*);
+bool sub_14083AC80(void** a, void** b) {
+    void* pb = *b;
+    int ka = g_key_14083AC80(*a);
+    return ka > g_key_14083AC80(pb);
+}
+void g_copy_140A04010(char*, const char*);
+char* sub_140A04010(char* a, const char* b) {
+    *(u32*)a = *(const u32*)b;
+    g_copy_140A04010(a + 8, b + 8);
+    g_copy_140A04010(a + 48, b + 48);
+    return a;
+}
+void g_f1_140AAC8F0(const char*, char*);
+void g_f2_140AAC8F0(char*, u16);
+bool sub_140AAC8F0(const char* a, char* b) {
+    g_f1_140AAC8F0(a, b);
+    g_f2_140AAC8F0(b, *(const u16*)(a + 24));
+    return true;
+}
+void g_memset_1411D1020(void*, int, u64);
+char* sub_1411D1020(char* dst, u64 n) {
+    u64 sz = n * 8;
+    g_memset_1411D1020(dst, 0, sz);
+    return dst + sz;
+}
+u32 g_fn_1411F5D50(char*, char*);
+void sub_1411F5D50(char* p, char* base) {
+    *(char**)(p + 8) = base + ((u64)g_fn_1411F5D50(p, base) << 5);
+}
+void* g_f1_1413E3170(void*, char*);
+void g_f2_1413E3170(void*, char*);
+void* sub_1413E3170(void* a, char* b) {
+    void* r = g_f1_1413E3170(a, b);
+    g_f2_1413E3170(r, b + 8);
+    return r;
+}
+void* g_alloc_141C437D0(void*, u32, u32);
+void sub_141C437D0(char* p, u32 idx, void* a3) {
+    *(void**)(p + (u64)idx * 8 + 120) = g_alloc_141C437D0(a3, 0, 0);
+}
+void* g_alloc_141C43800(void*, u32, u32);
+void sub_141C43800(char* p, u32 idx, void* a3) {
+    *(void**)(p + (u64)idx * 8 + 32) = g_alloc_141C43800(a3, 0, 0);
+}
+
 } // namespace wow
