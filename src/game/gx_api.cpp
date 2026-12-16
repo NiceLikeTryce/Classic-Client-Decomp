@@ -2129,6 +2129,14 @@ extern "C" void h_1B922C0(void*, void*, u8);
 extern "C" void h_2278950(void*);
 extern "C" void h_22781B0(void*, u64);
 extern "C" u8 h_37CB60(void*);
+struct S179_490 { u8 x[0x490]; };
+extern "C" void* h_1798180(void*);
+extern "C" void h_1796410(void*, void*);
+extern "C" void h_7E5860(void*);
+extern "C" void h_7E5A60(void*);
+extern "C" void h_109C220();
+extern "C" void h_10957E0();
+extern "C" void h_200E10(void*, u64, u64);
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -6894,6 +6902,38 @@ u8 sub_1403892B0(u8* a) {
     u8 r = h_37CB60(*(void**)(a + 0xe0));
     h_4E1F60(a + 0x28);
     return r;
+}
+
+
+void sub_141796C60(u8* a) {
+    S179_490* p = *(S179_490**)(a + 0x20);
+    S179_490* end = p + *(u64*)(a + 0x28);
+    for (; p != end; ++p) {
+        if (void* q = h_1798180(p)) h_1796410(q, p);
+    }
+}
+
+void sub_141868D10(void*, void*, void** c, u32* d) {
+    void* p = *c;
+    u32 v = *d;
+    if (p) h_7E5860(p);
+    if (v == 2) h_109C220();
+    if (p) h_7E5A60(p);
+}
+
+void sub_14188FDC0(void*, void*, void** c, u32* d) {
+    void* p = *c;
+    u32 v = *d;
+    if (p) h_7E5860(p);
+    if (v == 2) h_10957E0();
+    if (p) h_7E5A60(p);
+}
+
+void sub_142268D90(u8* a, u8* b) {
+    u8* p = *(u8**)(a + 8);
+    u32 v = *(u32*)(b + 0x28);
+    h_200E10(p, *(u64*)b, *(u64*)(b + 8));
+    *(u32*)(p + 0x28) = v;
 }
 
 } // namespace wow
