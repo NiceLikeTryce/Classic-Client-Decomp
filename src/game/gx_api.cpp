@@ -150451,4 +150451,38 @@ void sub_1414F0170(void** p) {
     }
 }
 
+// Batch 599
+static void (*g_fn_140334440)(void*, u32);
+void sub_140334440(void*, char* rdxp) {
+    char* q = *(char**)(rdxp + 192);
+    *(u32*)(q + 100) = 1;
+    g_fn_140334440(*(void**)(q + 8), 3);
+    *(u32*)(q + 100) = 0;
+}
+static void (*g_fn_140334510)(void*, u32);
+void sub_140334510(void*, char* rdxp) {
+    char* q = *(char**)(rdxp + 192);
+    *(u32*)(q + 100) = 1;
+    g_fn_140334510(*(void**)(q + 8), 9);
+    *(u32*)(q + 100) = 0;
+}
+void g1_1403D3590(void*);
+void sub_1403D3590(char* p) {
+    *(u32*)(p + 44) = 0;
+    void* q = *(void**)(p + 32);
+    if (q) {
+        g1_1403D3590(q);
+        *(void**)(p + 32) = nullptr;
+    }
+}
+struct V_1403E5700 { void (*fn[38])(void*, void*); };
+static V_1403E5700** g_mgr_1403E5700;
+void sub_1403E5700(void** p) {
+    void* q = *p;
+    if (q) {
+        (*g_mgr_1403E5700)->fn[37](g_mgr_1403E5700, q);
+        *p = nullptr;
+    }
+}
+
 } // namespace wow
