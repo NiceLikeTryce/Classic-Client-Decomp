@@ -52170,4 +52170,57 @@ void sub_141E06180(u8* self) {
     fn3_141E06180(self);
 }
 
+struct TreeNode124 {
+    u64 f0; TreeNode124* left; TreeNode124* right;
+    u64 f18, f20, ptr, f30; long long cap;
+};
+
+extern const char s1_1417E9770[], s2_1417E9770[];
+extern void fn_1417E9770(u64, const char*, int, int);
+void sub_1417E9770(u64 a1, TreeNode124* node);
+
+extern const char s1_141931A90[], s2_141931A90[];
+extern void fn_141931A90(u64, const char*, int, int);
+void sub_141931A90(u64 a1, TreeNode124* node);
+
+extern const char s1_142555070[], s2_142555070[];
+extern void fn_142555070(u64, const char*, int, int);
+void sub_142555070(u64 a1, TreeNode124* node);
+
+void sub_1417E9770(u64 a1, TreeNode124* node) {
+    while (node) {
+        sub_1417E9770(a1, node->left);
+        TreeNode124* r = node->right;
+        if (node->cap >= 0) {
+            fn_1417E9770(node->ptr, s1_1417E9770, -6, 0);
+        }
+        fn_1417E9770((u64)node, s2_1417E9770, -6, 0);
+        node = r;
+    }
+}
+
+void sub_141931A90(u64 a1, TreeNode124* node) {
+    while (node) {
+        sub_141931A90(a1, node->left);
+        TreeNode124* r = node->right;
+        if (node->cap >= 0) {
+            fn_141931A90(node->ptr, s1_141931A90, -6, 0);
+        }
+        fn_141931A90((u64)node, s2_141931A90, -6, 0);
+        node = r;
+    }
+}
+
+void sub_142555070(u64 a1, TreeNode124* node) {
+    while (node) {
+        sub_142555070(a1, node->left);
+        TreeNode124* r = node->right;
+        if (node->cap >= 0) {
+            fn_142555070(node->ptr, s1_142555070, -6, 0);
+        }
+        fn_142555070((u64)node, s2_142555070, -6, 0);
+        node = r;
+    }
+}
+
 } // namespace wow
