@@ -1,5 +1,6 @@
 #include "wow/types.h"
 #include <cstdarg>
+#include <cstring>
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
@@ -23992,6 +23993,156 @@ void sub_1425BDDC0() {
     }
     gb_1425BDDC0 = gv2_1425BDDC0;
     fn2_1425BDDC0(&gb_1425BDDC0);
+}
+
+extern const char* gs_141F7D080;
+extern void fn_141F7D080(u64, const char*, u64);
+u64 sub_141F7D080(u64 a1, u64 a2);
+
+extern const char* gs_141F7D0D0;
+extern void fn_141F7D0D0(u64, const char*, u64);
+u64 sub_141F7D0D0(u64 a1, u64 a2);
+
+extern const char* gs_141F7D120;
+extern void fn_141F7D120(u64, const char*, u64);
+u64 sub_141F7D120(u64 a1, u64 a2);
+
+extern const char* gs_141F7D170;
+extern void fn_141F7D170(u64, const char*, u64);
+u64 sub_141F7D170(u64 a1, u64 a2);
+
+extern const char* gs_141F7D210;
+extern void fn_141F7D210(u64, const char*, u64);
+u64 sub_141F7D210(u64 a1, u64 a2);
+
+extern const char* gs_141F7D260;
+extern void fn_141F7D260(u64, const char*, u64);
+u64 sub_141F7D260(u64 a1, u64 a2);
+
+extern const char* gs_141F7D2B0;
+extern void fn_141F7D2B0(u64, const char*, u64);
+u64 sub_141F7D2B0(u64 a1, u64 a2);
+
+extern const char* gs_141F7D300;
+extern void fn_141F7D300(u64, const char*, u64);
+u64 sub_141F7D300(u64 a1, u64 a2);
+
+extern const char* gs_141F7D350;
+extern void fn_141F7D350(u64, const char*, u64);
+u64 sub_141F7D350(u64 a1, u64 a2);
+
+extern const char* gs_141F7D3A0;
+extern void fn_141F7D3A0(u64, const char*, u64);
+u64 sub_141F7D3A0(u64 a1, u64 a2);
+
+u64 sub_141F7D080(u64 a1, u64 a2) {
+    (void)a1;
+    const char* s = gs_141F7D080;
+    if (*s) {
+        fn_141F7D080(a2, s, strlen(s));
+        return a2;
+    }
+    fn_141F7D080(a2, s, 0);
+    return a2;
+}
+
+u64 sub_141F7D0D0(u64 a1, u64 a2) {
+    (void)a1;
+    const char* s = gs_141F7D0D0;
+    if (*s) {
+        fn_141F7D0D0(a2, s, strlen(s));
+        return a2;
+    }
+    fn_141F7D0D0(a2, s, 0);
+    return a2;
+}
+
+u64 sub_141F7D120(u64 a1, u64 a2) {
+    (void)a1;
+    const char* s = gs_141F7D120;
+    if (*s) {
+        fn_141F7D120(a2, s, strlen(s));
+        return a2;
+    }
+    fn_141F7D120(a2, s, 0);
+    return a2;
+}
+
+u64 sub_141F7D170(u64 a1, u64 a2) {
+    (void)a1;
+    const char* s = gs_141F7D170;
+    if (*s) {
+        fn_141F7D170(a2, s, strlen(s));
+        return a2;
+    }
+    fn_141F7D170(a2, s, 0);
+    return a2;
+}
+
+u64 sub_141F7D210(u64 a1, u64 a2) {
+    (void)a1;
+    const char* s = gs_141F7D210;
+    if (*s) {
+        fn_141F7D210(a2, s, strlen(s));
+        return a2;
+    }
+    fn_141F7D210(a2, s, 0);
+    return a2;
+}
+
+u64 sub_141F7D260(u64 a1, u64 a2) {
+    (void)a1;
+    const char* s = gs_141F7D260;
+    if (*s) {
+        fn_141F7D260(a2, s, strlen(s));
+        return a2;
+    }
+    fn_141F7D260(a2, s, 0);
+    return a2;
+}
+
+u64 sub_141F7D2B0(u64 a1, u64 a2) {
+    (void)a1;
+    const char* s = gs_141F7D2B0;
+    if (*s) {
+        fn_141F7D2B0(a2, s, strlen(s));
+        return a2;
+    }
+    fn_141F7D2B0(a2, s, 0);
+    return a2;
+}
+
+u64 sub_141F7D300(u64 a1, u64 a2) {
+    (void)a1;
+    const char* s = gs_141F7D300;
+    if (*s) {
+        fn_141F7D300(a2, s, strlen(s));
+        return a2;
+    }
+    fn_141F7D300(a2, s, 0);
+    return a2;
+}
+
+u64 sub_141F7D350(u64 a1, u64 a2) {
+    (void)a1;
+    const char* s = gs_141F7D350;
+    if (*s) {
+        fn_141F7D350(a2, s, strlen(s));
+        return a2;
+    }
+    fn_141F7D350(a2, s, 0);
+    return a2;
+}
+
+u64 sub_141F7D3A0(u64 a1, u64 a2) {
+    (void)a1;
+    const char* s = gs_141F7D3A0;
+    if (*s) {
+        fn_141F7D3A0(a2, s, strlen(s));
+        return a2;
+    }
+    fn_141F7D3A0(a2, s, 0);
+    return a2;
 }
 
 } // namespace wow
