@@ -112056,4 +112056,160 @@ void sub_142512860(void* p) { fn_142512860(p, 0); }
 void fn_14258D570(char*);
 void sub_14258D570(char* p) { fn_14258D570(p + (16)); }
 
+
+// Batch 409
+bool sub_1400BF380() { return true; }
+extern char g_obj_1401DCE00[];
+void fn_1401DCE00(void*);
+void sub_1401DCE00() { fn_1401DCE00(g_obj_1401DCE00); }
+extern u8 g_u8_1402BB9E0;
+u8 sub_1402BB9E0() { return g_u8_1402BB9E0; }
+extern u32 g_u32_140322A70;
+u32 sub_140322A70() { return g_u32_140322A70; }
+extern char g_obj_14034FCF0[];
+void fn_14034FCF0(void*, void*);
+void sub_14034FCF0(void* p) { fn_14034FCF0(p, g_obj_14034FCF0); }
+extern void* g_ptr_1403E4F20;
+void fn_1403E4F20(void*);
+void sub_1403E4F20() { fn_1403E4F20(g_ptr_1403E4F20); }
+extern void* g_ptr_140420970;
+void* sub_140420970() { return g_ptr_140420970; }
+extern void* g_ptr_14050EFC8;
+void* sub_14050EFC8() { return g_ptr_14050EFC8; }
+extern u32 g_u32_14050F3D0;
+u32 sub_14050F3D0() { return g_u32_14050F3D0; }
+bool sub_140516410() { return true; }
+extern u32 g_u32_14055D9F0;
+u32 sub_14055D9F0() { return g_u32_14055D9F0; }
+extern void* g_ptr_140565FC8;
+void* sub_140565FC8() { return g_ptr_140565FC8; }
+extern void* g_ptr_1406D32D0;
+void fn_1406D32D0(void*);
+void sub_1406D32D0() { fn_1406D32D0(g_ptr_1406D32D0); }
+extern u32 g_u32_1408A5AD0;
+u32 sub_1408A5AD0() { return g_u32_1408A5AD0; }
+extern void* g_ptr_1408AE000;
+void fn_1408AE000(void*);
+void sub_1408AE000() { fn_1408AE000(g_ptr_1408AE000); }
+extern u32 g_u32_1408E6A40;
+u32 sub_1408E6A40() { return g_u32_1408E6A40; }
+bool sub_1408F1850() { return true; }
+extern u32 g_u32_1409417B0;
+u32 sub_1409417B0() { return g_u32_1409417B0; }
+extern u32 g_u32_140941810;
+u32 sub_140941810() { return g_u32_140941810; }
+extern char g_obj_14094C650[];
+void fn_14094C650(void*, void*);
+void sub_14094C650(void* p) { fn_14094C650(p, g_obj_14094C650); }
+extern u32 g_u32_140A08F30;
+u32 sub_140A08F30() { return g_u32_140A08F30; }
+extern u32 g_u32_140A0B720;
+u32 sub_140A0B720() { return g_u32_140A0B720; }
+bool sub_140A62B70() { return true; }
+bool sub_140A65620() { return true; }
+bool sub_140A68890() { return true; }
+bool sub_140A8AC80() { return true; }
+bool sub_140A8C280() { return true; }
+bool sub_140A9E670() { return true; }
+bool sub_140B1F6D0() { return true; }
+bool sub_140B20B80() { return true; }
+bool sub_140B4A570() { return true; }
+bool sub_140B4C910() { return true; }
+bool sub_140B4EF50() { return true; }
+bool sub_140B4FAF0() { return true; }
+bool sub_140B50EB5() { return false; }
+bool sub_140B518B5() { return false; }
+bool sub_140BA0F30() { return true; }
+bool sub_140BB57E0() { return false; }
+bool sub_140BD5160() { return true; }
+bool sub_140BD6430() { return true; }
+bool sub_140BD6A80() { return true; }
+bool sub_140C397C0() { return true; }
+bool sub_140C3A060() { return true; }
+bool sub_141192C40() { return false; }
+extern u32 g_u32_1412440C0;
+u32 sub_1412440C0() { return g_u32_1412440C0; }
+extern u32 g_u32_141245F60;
+u32 sub_141245F60() { return g_u32_141245F60; }
+extern u32 g_u32_141247440;
+u32 sub_141247440() { return g_u32_141247440; }
+extern u32 g_u32_141249510;
+u32 sub_141249510() { return g_u32_141249510; }
+extern u32 g_u32_141296510;
+u32 sub_141296510() { return g_u32_141296510; }
+bool sub_141296F48() { return true; }
+bool sub_141312080() { return false; }
+extern char g_obj_14133B360[];
+void fn_14133B360(void*, void*);
+void sub_14133B360(void* p) { fn_14133B360(p, g_obj_14133B360); }
+bool sub_14136B290() { return true; }
+bool sub_1414A01C0() { return false; }
+extern u8 g_u8_1414E9860;
+u8 sub_1414E9860() { return g_u8_1414E9860; }
+extern u32 g_u32_141651550;
+u32 sub_141651550() { return g_u32_141651550; }
+extern u32 g_u32_1416572C0;
+u32 sub_1416572C0() { return g_u32_1416572C0; }
+extern u8 g_u8_1416A8140;
+u8 sub_1416A8140() { return g_u8_1416A8140; }
+extern char g_obj_14175E560[];
+void fn_14175E560(void*, void*);
+void sub_14175E560(void* p) { fn_14175E560(p, g_obj_14175E560); }
+bool sub_1417887D0() { return true; }
+bool sub_1417C2A0C() { return true; }
+bool sub_1417FAC42() { return true; }
+extern void* g_ptr_14180EFB0;
+void fn_14180EFB0(void*);
+void sub_14180EFB0() { fn_14180EFB0(g_ptr_14180EFB0); }
+bool sub_1418F84B0() { return true; }
+bool sub_1419046A0() { return false; }
+extern u32 g_u32_14191AAB0;
+u32 sub_14191AAB0() { return g_u32_14191AAB0; }
+extern void* g_ptr_141934BA0;
+void fn_141934BA0(void*);
+void sub_141934BA0() { fn_141934BA0(g_ptr_141934BA0); }
+extern void* g_ptr_141934EA0;
+void* sub_141934EA0() { return g_ptr_141934EA0; }
+extern u8 g_u8_141A300E0;
+u8 sub_141A300E0() { return g_u8_141A300E0; }
+extern u32 g_u32_141A32F30;
+u32 sub_141A32F30() { return g_u32_141A32F30; }
+extern void* g_ptr_141A68B70;
+void* sub_141A68B70() { return g_ptr_141A68B70; }
+extern void* g_ptr_141A8B100;
+void* sub_141A8B100() { return g_ptr_141A8B100; }
+bool sub_141B4C530() { return false; }
+extern u32 g_u32_141BB41E0;
+u32 sub_141BB41E0() { return g_u32_141BB41E0; }
+extern void* g_ptr_141BB42C0;
+void* sub_141BB42C0() { return g_ptr_141BB42C0; }
+extern void* g_ptr_141BB51D0;
+void fn_141BB51D0(void*);
+void sub_141BB51D0() { fn_141BB51D0(g_ptr_141BB51D0); }
+bool sub_141C4B810() { return true; }
+bool sub_141C4BCD2() { return false; }
+bool sub_141CD55BD() { return false; }
+extern void* g_ptr_141F672E0;
+void* sub_141F672E0() { return g_ptr_141F672E0; }
+bool sub_141F75B90() { return false; }
+bool sub_14218A438() { return false; }
+extern char g_obj_14235D8F0[];
+void fn_14235D8F0(void*, void*);
+void sub_14235D8F0(void* p) { fn_14235D8F0(p, g_obj_14235D8F0); }
+bool sub_142364F00() { return false; }
+bool sub_14236ACC0() { return false; }
+bool sub_142373920() { return false; }
+extern u32 g_u32_142436D30;
+u32 sub_142436D30() { return g_u32_142436D30; }
+extern u32 g_u32_142447170;
+u32 sub_142447170() { return g_u32_142447170; }
+extern u8 g_u8_14249A140;
+u8 sub_14249A140() { return g_u8_14249A140; }
+bool sub_1424CEFD0() { return true; }
+bool sub_1424DF780() { return true; }
+bool sub_1424E8370() { return true; }
+bool sub_1424EC1E5() { return false; }
+bool sub_142526B75() { return false; }
+bool sub_14252F520() { return false; }
+
 } // namespace wow
