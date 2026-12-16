@@ -55070,4 +55070,18 @@ void* sub_1417E7C50(void* a, u64 b) {
     return a;
 }
 
+
+
+// Batch 354
+extern const char g_str95_1406F0930[];
+void fn95_1406F0930(u32, u32, const char*, u32, int, u32);
+void sub_1406F0930() {
+    u32 h = 0x811c9dc5u;
+    const char* p = g_str95_1406F0930;
+    for (u32 c = (u8)*p++; c; c = (u8)*p++) {
+        h = (h ^ c) * 0x1000193u;
+    }
+    fn95_1406F0930(0x38, 0xb, g_str95_1406F0930, h, -6, 0);
+}
+
 } // namespace wow
