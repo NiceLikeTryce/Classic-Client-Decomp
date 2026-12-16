@@ -128709,4 +128709,14 @@ u8 sub_1411BD040(char* p, u32 b, u8 c) {
     return 0;
 }
 
+// Batch 490
+u32 fn30_140311280(u32, u32);
+u32 sub_140311280(u16 a, u16 b) { return fn30_140311280(a, b) == 0x27u; }
+u32 fn30_1403112A0(u32, u32);
+u32 sub_1403112A0(u16 a, u16 b) { return fn30_1403112A0(a, b) == 0x28u; }
+u32 fn30_140311320(u32, u32);
+u32 sub_140311320(u16 a, u16 b) { return fn30_140311320(a, b) == 0x2Au; }
+u32 fn30_140311340(u32, u32);
+u32 sub_140311340(u16 a, u16 b) { return fn30_140311340(a, b) == 0x22u; }
+
 } // namespace wow
