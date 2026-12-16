@@ -148829,4 +148829,14 @@ void sub_14225D060(char* p) {
     fn_14225D060_tail(p);
 }
 
+// Batch 552
+char* sub_14041BCA0(u64 a, char* b, u32 c) { return b + ((u64)c << 5) + 0x30; }
+char* sub_14041BCB0(u64 a, char* b, u32 c) { return b + ((u64)c << 6) + 0x48; }
+void sub_1404CD2A0(char* p) { *(u32*)(p + 20) = (*(u32*)(p + 20) + 1u) % *(u32*)(p + 24); }
+struct T_1404F4FE0 { long long s; int ns; };
+long long sub_1404F4FE0(T_1404F4FE0* t) { return t->s * 1000000000LL + t->ns; }
+u64 sub_1404FE5A0() { return __readgsqword(0x30); }
+bool sub_140504DA0(char* a, char* b) { return *(u32*)(a + 8) < *(u32*)(b + 8); }
+void sub_14051E8F0(char*** p) { *(u32*)(**p + 936) &= 0xFFFFFFEFu; }
+
 } // namespace wow
