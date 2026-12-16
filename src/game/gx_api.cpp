@@ -151923,4 +151923,33 @@ void sub_1411CE540(__int64 t) {
     g_fn_1411CE540(&ft);
 }
 
+// Batch 647
+void g1_141252410(void*, void*, u32, u64*);
+void sub_141252410(void* a, void* b) {
+    u64 tmp;
+    g1_141252410(a, b, 0, &tmp);
+}
+void* g1_141265D80();
+void g2_141265D80(u32);
+int sub_141265D80() {
+    if (g1_141265D80()) g2_141265D80(0);
+    return 1;
+}
+int g1_14126B2B0(void*, void*, u32*);
+u32 sub_14126B2B0(void* a, void* b) {
+    u32 out;
+    return g1_14126B2B0(a, b, &out) ? out : 0;
+}
+static char g_s_14126EBF0;
+void g1_14126EBF0(char*, u32);
+int sub_14126EBF0() {
+    g1_14126EBF0(&g_s_14126EBF0, 0);
+    return 1;
+}
+struct V_1412A6C60 { void (*fn[52])(void*, u32); };
+int sub_1412A6C60(V_1412A6C60** p) {
+    if (p) (*p)->fn[51](p, 0);
+    return 1;
+}
+
 } // namespace wow
