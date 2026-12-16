@@ -114042,4 +114042,9 @@ void sub_142526B80(float* p, float v) { p[86] = v; }
 bool sub_14036C7F0(u64* p) { return p[4] != 0; }
 bool sub_141393080(u64* p) { return p[6] != 0; }
 
+
+// Batch 426
+u16 sub_1411398A0(u16* p) { return *p; }
+void sub_141A585CC(u32* p, u32 v) { *p = v; }
+
 } // namespace wow
