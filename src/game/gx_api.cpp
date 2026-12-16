@@ -148459,4 +148459,24 @@ extern u32 f1_1404FE4C4();
 extern u32* f2_1404FE4C4();
 void sub_1404FE4C4() { u32 x = f1_1404FE4C4(); *f2_1404FE4C4() = x; }
 
+// Batch 543
+extern void* vt_1404FD780;
+void* sub_1404FD780(char* p) {
+    *(void**)p = &vt_1404FD780;
+    _mm_storeu_ps((float*)(p + 8), _mm_setzero_ps());
+    return p;
+}
+void* sub_140533500(char* p) {
+    __m128 z = _mm_setzero_ps();
+    _mm_storeu_ps((float*)(p + 0), z);
+    _mm_storeu_ps((float*)(p + 16), z);
+    return p;
+}
+void* sub_140533530(u16** p, u16* a, u64 b) {
+    p[0] = a;
+    p[1] = a + b;
+    p[2] = a;
+    return p;
+}
+
 } // namespace wow
