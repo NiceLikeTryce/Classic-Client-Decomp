@@ -127604,4 +127604,49 @@ void sub_14169ACE0(BF48_14169ACE0* p, u64 a, u32 b) {
     p->b = (fn48b_14169ACE0(a, b) != 0);
 }
 
+// Batch 485
+extern void* vtbl14_140506650[];
+char* sub_140506650(char* p) {
+    *(void**)p = vtbl14_140506650;
+    return p;
+}
+extern void* vtbl32c_140A81CE0[];
+char* sub_140A81CE0(char* p, u8 a, u8 b, u8 c) {
+    *(u32*)(p + 24) = 0;
+    *(void**)p = vtbl32c_140A81CE0;
+    *(u8*)(p + 32) = a;
+    *(u8*)(p + 33) = b;
+    *(u8*)(p + 34) = c;
+    return p;
+}
+extern void* vtbl32d_14134D460[];
+char* sub_14134D460(char* p, u64 b) {
+    *(u64*)(p + 8) = b;
+    *(void**)p = vtbl32d_14134D460;
+    *(u32*)(p + 20) = 0x40A00000u;
+    *(u32*)(p + 16) = 0x101u;
+    return p;
+}
+extern void* vtbl32d_14134D590[];
+char* sub_14134D590(char* p, u64 b) {
+    *(u64*)(p + 8) = b;
+    *(void**)p = vtbl32d_14134D590;
+    *(u32*)(p + 16) = 0x101u;
+    *(u32*)(p + 20) = 0x41200000u;
+    return p;
+}
+extern void* vtbl32d_14134D820[];
+char* sub_14134D820(char* p, u64 b) {
+    *(u64*)(p + 8) = b;
+    *(void**)p = vtbl32d_14134D820;
+    *(u32*)(p + 20) = 0x40A00000u;
+    *(u32*)(p + 16) = 0x101u;
+    return p;
+}
+extern void* vtbl14_141F2C5B0[];
+char* sub_141F2C5B0(char* p) {
+    *(void**)p = vtbl14_141F2C5B0;
+    return p;
+}
+
 } // namespace wow
