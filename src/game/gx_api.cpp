@@ -125817,4 +125817,156 @@ void sub_1423D2EC0(void* a, void* b) {
     fn10b_1423D2EC0(a, 0, b);
 }
 
+// Batch 471
+u16 fn21aa_140745C50(char*);
+u32 sub_140745C50(void*, char* b) {
+    return fn21aa_140745C50(b + 8);
+}
+u8 fn20aa_1407504E0(void*);
+u32 sub_1407504E0(void*, void* b) {
+    return fn20aa_1407504E0(b);
+}
+u16 fn21aa_14079B780(char*);
+u32 sub_14079B780(void*, char* b) {
+    return fn21aa_14079B780(b + 8);
+}
+extern const char g_str33a_140873D30[];
+void fn33aa_140873D30(void*, const char*);
+void* sub_140873D30(void*, void* b) {
+    fn33aa_140873D30(b, g_str33a_140873D30);
+    return b;
+}
+u16 fn21aa_140891350(char*);
+u32 sub_140891350(void*, char* b) {
+    return fn21aa_140891350(b + 12);
+}
+extern void* g_p24a_14095F1B0;
+void* fn24aa_14095F1B0(void*);
+bool sub_14095F1B0(void* p) {
+    return fn24aa_14095F1B0(p) == g_p24a_14095F1B0;
+}
+u32 fn30aa_1409947A0(void*);
+void sub_1409947A0(char* p) {
+    *(u32*)(p + 12) = fn30aa_1409947A0(p);
+    *(u32*)(p + 8) = 1;
+}
+char* fn21ab_1409BCEB0(void*);
+u32 sub_1409BCEB0(void* p) {
+    return *(u8*)(fn21ab_1409BCEB0(p) + 904);
+}
+void fn21ac_1409F3880(void*, u32);
+int sub_1409F3880(void* p) {
+    fn21ac_1409F3880(p, 0);
+    return 1;
+}
+void fn18aa_140A0D6B0(u32);
+u32 sub_140A0D6B0() {
+    fn18aa_140A0D6B0(0);
+    return 0;
+}
+u8 fn17aa_140A0DBA0(void*);
+u32 sub_140A0DBA0(void* p) {
+    return fn17aa_140A0DBA0(p);
+}
+void fn21ad_140A0F030(void*, u32);
+u32 sub_140A0F030(void* p) {
+    fn21ad_140A0F030(p, 1);
+    return 0;
+}
+void fn38aa_140B1BD30(char*, char*);
+u8 sub_140B1BD30(char* a, char* b) {
+    *(u8*)(a + 32) = *(u8*)(b + 32);
+    *(u8*)(a + 33) = *(u8*)(b + 33);
+    fn38aa_140B1BD30(a + 40, b + 40);
+    return 1;
+}
+void fn37aa_140B1D3E0(char*, char*);
+u8 sub_140B1D3E0(char* a, char* b) {
+    *(u32*)(a + 32) = *(u32*)(b + 32);
+    *(u8*)(a + 36) = *(u8*)(b + 36);
+    fn37aa_140B1D3E0(a + 40, b + 40);
+    return 1;
+}
+void fn37aa_140B1D5B0(char*, char*);
+u8 sub_140B1D5B0(char* a, char* b) {
+    *(u32*)(a + 56) = *(u32*)(b + 56);
+    *(u8*)(a + 60) = *(u8*)(b + 60);
+    fn37aa_140B1D5B0(a + 32, b + 32);
+    return 1;
+}
+void fn37aa_140B1F6E0(char*, char*);
+u8 sub_140B1F6E0(char* a, char* b) {
+    *(u32*)(a + 32) = *(u32*)(b + 32);
+    *(u8*)(a + 36) = *(u8*)(b + 36);
+    fn37aa_140B1F6E0(a + 40, b + 40);
+    return 1;
+}
+void fn38aa_140B21100(char*, char*);
+u8 sub_140B21100(char* a, char* b) {
+    *(u8*)(a + 56) = *(u8*)(b + 56);
+    *(u8*)(a + 57) = *(u8*)(b + 57);
+    fn38aa_140B21100(a + 32, b + 32);
+    return 1;
+}
+void fn38aa_140B21EB0(char*, char*);
+u8 sub_140B21EB0(char* a, char* b) {
+    *(u8*)(a + 56) = *(u8*)(b + 56);
+    *(u8*)(a + 57) = *(u8*)(b + 57);
+    fn38aa_140B21EB0(a + 32, b + 32);
+    return 1;
+}
+void fn24ab_1410E0430(void*);
+int sub_1410E0430(void* p) {
+    if (p) fn24ab_1410E0430(p);
+    return 1;
+}
+extern const char g_str33a_14110CEB0[];
+void fn33aa_14110CEB0(void*, const char*);
+void* sub_14110CEB0(void*, void* b) {
+    fn33aa_14110CEB0(b, g_str33a_14110CEB0);
+    return b;
+}
+void fn18aa_1411E9840(u32);
+u32 sub_1411E9840() {
+    fn18aa_1411E9840(0);
+    return 0;
+}
+extern void* g_p24a_1414BCF40;
+void* fn24aa_1414BCF40(void*);
+bool sub_1414BCF40(void* p) {
+    return fn24aa_1414BCF40(p) == g_p24a_1414BCF40;
+}
+void fn21ac_141805840(void*, u32);
+int sub_141805840(void* p) {
+    fn21ac_141805840(p, 0);
+    return 1;
+}
+char* fn21ab_14191A3E0(void*);
+u32 sub_14191A3E0(void* p) {
+    return *(u8*)(fn21ab_14191A3E0(p) + 905);
+}
+u8 fn17aa_14191AAD0(void*);
+u32 sub_14191AAD0(void* p) {
+    return fn17aa_14191AAD0(p);
+}
+void fn18aa_1419EB350(u32);
+u32 sub_1419EB350() {
+    fn18aa_1419EB350(0);
+    return 0;
+}
+void fn24ab_141BA7E20(void*);
+int sub_141BA7E20(void* p) {
+    if (p) fn24ab_141BA7E20(p);
+    return 1;
+}
+void fn24ab_141BA7E40(void*);
+int sub_141BA7E40(void* p) {
+    if (p) fn24ab_141BA7E40(p);
+    return 1;
+}
+char* fn21ab_1425126B0(void*);
+u32 sub_1425126B0(void* p) {
+    return *(u8*)(fn21ab_1425126B0(p) + 1864);
+}
+
 } // namespace wow
