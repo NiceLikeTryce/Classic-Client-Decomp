@@ -150705,4 +150705,40 @@ void sub_141136720(char* p) {
     *(void**)(p + 72) = r;
 }
 
+// Batch 606
+void* g1_1412809A0(void*, u32, u32);
+void sub_1412809A0(char* p, void* q) {
+    *(u32*)(p + 196) |= 4096u;
+    *(void**)(p + 368) = g1_1412809A0(q, 0, 0);
+}
+void* g1_141280E30(void*, u32, u32);
+void sub_141280E30(char* p, void* q) {
+    *(u32*)(p + 196) |= 2u;
+    *(void**)(p + 352) = g1_141280E30(q, 0, 0);
+}
+static char g_s_141289E70;
+void g1_141289E70(char*, void*, u32, u32);
+void sub_141289E70(void** p) {
+    if (*p) {
+        g1_141289E70(&g_s_141289E70, *p, 0, 0);
+        *p = nullptr;
+    }
+}
+void g1_141322570(void*, float*);
+float g2_141322570(void*);
+static float g_f_141322570;
+float sub_141322570(void* p) {
+    float x = g_f_141322570;
+    g1_141322570(p, &x);
+    return g2_141322570(p) * x;
+}
+static char g_s_141420790;
+void g1_141420790(char*, void*, u32, u32);
+void sub_141420790(void** p) {
+    if (*p) {
+        g1_141420790(&g_s_141420790, *p, 0, 0);
+        *p = nullptr;
+    }
+}
+
 } // namespace wow
