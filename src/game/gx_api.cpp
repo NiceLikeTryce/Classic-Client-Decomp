@@ -53286,4 +53286,57 @@ void sub_1401EFE10() {
     gd127_1401EFE10_0 = gs127_1401EFE10_0; gd127_1401EFE10_1 = gs127_1401EFE10_1; gd127_1401EFE10_2 = gs127_1401EFE10_2; gd127_1401EFE10_3 = gs127_1401EFE10_3; gd127_1401EFE10_4 = gs127_1401EFE10_4; gd127_1401EFE10_5 = gs127_1401EFE10_5; gd127_1401EFE10_6 = gs127_1401EFE10_6; gd127_1401EFE10_7 = gs127_1401EFE10_7; gd127_1401EFE10_8 = gs127_1401EFE10_8;
 }
 
+
+
+// Batch 342
+struct Entry93 { const char* name; void (*fn)(); };
+
+extern const char s93_14093B460_0[], s93_14093B460_1[], s93_14093B460_2[];
+void fn93_14093B460_0(); void fn93_14093B460_1(); void fn93_14093B460_2();
+void reg93_14093B460(void*, const Entry93*, u32);
+void sub_14093B460(void* ctx) {
+    Entry93 arr[3] = {
+        { s93_14093B460_0, fn93_14093B460_0 },
+        { s93_14093B460_1, fn93_14093B460_1 },
+        { s93_14093B460_2, fn93_14093B460_2 },
+    };
+    reg93_14093B460(ctx, arr, 3);
+}
+
+extern const char s93_14093B4C0_0[], s93_14093B4C0_1[], s93_14093B4C0_2[];
+void fn93_14093B4C0_0(); void fn93_14093B4C0_1(); void fn93_14093B4C0_2();
+void reg93_14093B4C0(void*, const Entry93*, u32);
+void sub_14093B4C0(void* ctx) {
+    Entry93 arr[3] = {
+        { s93_14093B4C0_0, fn93_14093B4C0_0 },
+        { s93_14093B4C0_1, fn93_14093B4C0_1 },
+        { s93_14093B4C0_2, fn93_14093B4C0_2 },
+    };
+    reg93_14093B4C0(ctx, arr, 3);
+}
+
+extern const char s93_14093B520_0[], s93_14093B520_1[], s93_14093B520_2[];
+void fn93_14093B520_0(); void fn93_14093B520_1(); void fn93_14093B520_2();
+void reg93_14093B520(void*, const Entry93*, u32);
+void sub_14093B520(void* ctx) {
+    Entry93 arr[3] = {
+        { s93_14093B520_0, fn93_14093B520_0 },
+        { s93_14093B520_1, fn93_14093B520_1 },
+        { s93_14093B520_2, fn93_14093B520_2 },
+    };
+    reg93_14093B520(ctx, arr, 3);
+}
+
+extern const char s93_140950560_0[], s93_140950560_1[], s93_140950560_2[];
+void fn93_140950560_0(); void fn93_140950560_1(); void fn93_140950560_2();
+void reg93_140950560(void*, const Entry93*, u32);
+void sub_140950560(void* ctx) {
+    Entry93 arr[3] = {
+        { s93_140950560_0, fn93_140950560_0 },
+        { s93_140950560_1, fn93_140950560_1 },
+        { s93_140950560_2, fn93_140950560_2 },
+    };
+    reg93_140950560(ctx, arr, 3);
+}
+
 } // namespace wow
