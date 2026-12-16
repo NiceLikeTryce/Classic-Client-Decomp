@@ -126282,4 +126282,100 @@ void sub_1422E4C60(void* a, void* b, void* c, void* d, u32 e, u32 f, u32 g, u32 
     fn66c_1422E4C60(a, b, c, d, e, f, g, h, 9u);
 }
 
+// Batch 475
+void sub_14029E0A0(char* p, float a) {
+    *(float*)(p + 88) = a;
+    *(u32*)(p + 84) = 0;
+}
+void sub_1402A37B0(u64** p, long long n) {
+    *p += n;
+}
+extern u32 g_u14m_1410C5470;
+bool sub_1410C5470() {
+    return (g_u14m_1410C5470 & 0x4010u) != 0;
+}
+extern u32 g_u14m_1410C5580;
+bool sub_1410C5580() {
+    return (g_u14m_1410C5580 & 0x4800u) != 0;
+}
+extern u32 g_u14m_1410C5650;
+bool sub_1410C5650() {
+    return (g_u14m_1410C5650 & 0x1878Eu) != 0;
+}
+u32 sub_1410F19B0(char* p) {
+    u32 v = *(u32*)(p + 512);
+    return v == 0xFFFFFFFFu ? *(u32*)p : v;
+}
+void sub_1411659B0(char* a, void*, const float* c) {
+    _mm_storeu_ps((float*)(a + 54600), _mm_loadu_ps(c));
+}
+bool sub_14124A310(char* p) {
+    return *(u32*)(*(char**)(p + 8) + 168) != 0;
+}
+bool sub_14124AA20(char* p) {
+    return (*(u32*)(*(char**)(p + 24) + 88) & 0x6008FFu) != 0;
+}
+bool sub_14124B020(char* p) {
+    return (*(u32*)(*(char**)(p + 24) + 88) & 0x1100000u) != 0;
+}
+bool sub_14124B280(char* p) {
+    return (*(u32*)(*(char**)(p + 24) + 88) & 0x170080Fu) != 0;
+}
+u32 sub_1413107B0(char* p) {
+    u32 v = *(u32*)(p + 256);
+    return v == 0xFFFFFFFFu ? *(u32*)p : v;
+}
+u32 sub_141357D70(char* p) {
+    u32 v = *(u32*)(p + 192);
+    return v == 0xFFFFFFFFu ? *(u32*)p : v;
+}
+u32 sub_1413C3670(char* p) {
+    return *(u32*)(p + 160) & 0x4000000u;
+}
+u32 sub_1413EB0D0(char* p) {
+    return *(u32*)(p + 464) & 0x400000u;
+}
+u32 sub_1413EC110(char* p) {
+    return *(u32*)(p + 464) & 0x200u;
+}
+void sub_141783880(char* p) {
+    *(void**)(p + 0) = nullptr;
+    *(void**)(p + 8) = nullptr;
+    *(void**)(p + 16) = nullptr;
+    *(u16*)(p + 24) = 0;
+    *(u8*)(p + 26) = 0;
+    *(void**)(p + 32) = nullptr;
+    *(u32*)(p + 40) = 0;
+}
+extern void* vtbl30_1418E9F70[];
+char* sub_1418E9F70(char* p, void* a) {
+    *(void**)(p + 8) = nullptr;
+    *(void**)p = vtbl30_1418E9F70;
+    *(u8*)(p + 16) = 0;
+    *(void**)(p + 24) = a;
+    return p;
+}
+void fn14j_1419E2180(void*);
+void sub_1419E2180(void*, void* b, void*, int d) {
+    if (!d) fn14j_1419E2180(b);
+}
+extern char* g_p14a_141FE9090;
+char* sub_141FE9090() {
+    return g_p14a_141FE9090 + 0x1A88;
+}
+extern char* g_p14a_141FEA120;
+char* sub_141FEA120() {
+    return g_p14a_141FEA120 + 0x1558;
+}
+extern char* g_p14a_141FEA460;
+char* sub_141FEA460() {
+    return g_p14a_141FEA460 + 0x1638;
+}
+u32 sub_14208CFA0(char* a, u32* b) {
+    u8* p = *(u8**)(a + 24);
+    b[1] = 0;
+    b[0] = ((u32)p[4] << 8) | p[5];
+    return 0;
+}
+
 } // namespace wow
