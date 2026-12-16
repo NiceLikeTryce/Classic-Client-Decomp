@@ -2239,6 +2239,9 @@ extern "C" void h_200_fam2(void*, void*, i32, i32);
 extern u8 g_200_fam2;
 extern "C" i32 h_200_fam3_1(void*, void**);
 extern "C" void h_200_fam3_2(void*, void*);
+extern "C" void h_201_dtor1(void*, void*, i32, i32);
+extern "C" void h_201_dtor2(void*, u32);
+extern u8 g_201_dtor;
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7392,5 +7395,55 @@ void sub_141C7B230(void* a, void* b) {
     if (!h_200_fam3_1(a, &tmp)) {
         h_200_fam3_2(tmp, b);
     }
+}
+u8* sub_140C82210(u8* s, u32 flags) {
+    if (*(long long*)(s + 0x30) >= 0) {
+        h_201_dtor1(*(void**)(s + 0x20), &g_201_dtor, -6, 0);
+        *(void**)(s + 0x20) = nullptr;
+    }
+    if (flags & 1) {
+        h_201_dtor2(s, 0x38u);
+    }
+    return s;
+}
+u8* sub_1424B4AC0(u8* s, u32 flags) {
+    if (*(long long*)(s + 0x30) >= 0) {
+        h_201_dtor1(*(void**)(s + 0x20), &g_201_dtor, -6, 0);
+        *(void**)(s + 0x20) = nullptr;
+    }
+    if (flags & 1) {
+        h_201_dtor2(s, 0x38u);
+    }
+    return s;
+}
+u8* sub_1424D43E0(u8* s, u32 flags) {
+    if (*(long long*)(s + 0x30) >= 0) {
+        h_201_dtor1(*(void**)(s + 0x20), &g_201_dtor, -6, 0);
+        *(void**)(s + 0x20) = nullptr;
+    }
+    if (flags & 1) {
+        h_201_dtor2(s, 0x208u);
+    }
+    return s;
+}
+u8* sub_1424B4840(u8* s, u32 flags) {
+    if (*(long long*)(s + 0x90) >= 0) {
+        h_201_dtor1(*(void**)(s + 0x80), &g_201_dtor, -6, 0);
+        *(void**)(s + 0x80) = nullptr;
+    }
+    if (flags & 1) {
+        h_201_dtor2(s, 0xc8u);
+    }
+    return s;
+}
+u8* sub_1424D7690(u8* s, u32 flags) {
+    if (*(long long*)(s + 0xc0) >= 0) {
+        h_201_dtor1(*(void**)(s + 0xb0), &g_201_dtor, -6, 0);
+        *(void**)(s + 0xb0) = nullptr;
+    }
+    if (flags & 1) {
+        h_201_dtor2(s, 0x148u);
+    }
+    return s;
 }
 } // namespace wow
