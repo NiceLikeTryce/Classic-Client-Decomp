@@ -123132,4 +123132,41 @@ Elem_1424CC3D0* sub_1424CC3D0(Elem_1424CC3D0* first, Elem_1424CC3D0* last, Elem_
     return (Elem_1424CC3D0*)((char*)dst + bytes);
 }
 
+// Batch 459
+struct Elem_1409B5A20 { u8 b[0x3C]; };
+void fn_1409B5A20(void*, void*, u64);
+Elem_1409B5A20* sub_1409B5A20(Elem_1409B5A20* first, Elem_1409B5A20* last, Elem_1409B5A20* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_1409B5A20);
+    fn_1409B5A20(dst, first, bytes);
+    return (Elem_1409B5A20*)((char*)dst + bytes);
+}
+struct Elem_140A536E0 { u8 b[0x50]; };
+void fn_140A536E0(void*, void*, u64);
+Elem_140A536E0* sub_140A536E0(Elem_140A536E0* first, Elem_140A536E0* last, Elem_140A536E0* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140A536E0);
+    fn_140A536E0(dst, first, bytes);
+    return (Elem_140A536E0*)((char*)dst + bytes);
+}
+struct Elem_140AC4A80 { u8 b[0x6C]; };
+void fn_140AC4A80(void*, void*, u64);
+Elem_140AC4A80* sub_140AC4A80(Elem_140AC4A80* first, Elem_140AC4A80* last, Elem_140AC4A80* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140AC4A80);
+    fn_140AC4A80(dst, first, bytes);
+    return (Elem_140AC4A80*)((char*)dst + bytes);
+}
+struct Elem_140BD1EA0 { u8 b[0x64]; };
+void fn_140BD1EA0(void*, void*, u64);
+Elem_140BD1EA0* sub_140BD1EA0(Elem_140BD1EA0* first, Elem_140BD1EA0* last, Elem_140BD1EA0* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140BD1EA0);
+    fn_140BD1EA0(dst, first, bytes);
+    return (Elem_140BD1EA0*)((char*)dst + bytes);
+}
+struct Elem_140C30FD0 { u8 b[0x4C]; };
+void fn_140C30FD0(void*, void*, u64);
+Elem_140C30FD0* sub_140C30FD0(Elem_140C30FD0* first, Elem_140C30FD0* last, Elem_140C30FD0* dst) {
+    u64 bytes = (u64)(last - first) * sizeof(Elem_140C30FD0);
+    fn_140C30FD0(dst, first, bytes);
+    return (Elem_140C30FD0*)((char*)dst + bytes);
+}
+
 } // namespace wow
