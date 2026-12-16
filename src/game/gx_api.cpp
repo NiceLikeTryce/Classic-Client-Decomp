@@ -151248,4 +151248,48 @@ void sub_1413B6740(void* a, void* b, u8 c, void* d) {
     g1_1413B6740(a, b, 0, c, 0, d);
 }
 
+// Batch 623
+struct P16_141415030 { u32 a; u32 pad; void* b; };
+void g1_141415030(void*, void*, u32, float, u8);
+void sub_141415030(void* a, P16_141415030* b, float c) {
+    g1_141415030(a, b->b, b->a, c, 0);
+}
+struct P16_141415470 { u32 a; u32 pad; void* b; };
+void g1_141415470(void*, void*, u32, float, u8);
+void sub_141415470(void* a, P16_141415470* b, float c) {
+    g1_141415470(a, b->b, b->a, c, 1);
+}
+struct S16_1414AC700 { __m128 v; };
+void g1_1414AC700(char*, void*, S16_1414AC700*);
+void sub_1414AC700(char* a, void* b, const S16_1414AC700* c) {
+    S16_1414AC700 tmp;
+    tmp.v = c->v;
+    g1_1414AC700(a + (40), b, &tmp);
+}
+static void* g_p_141531330;
+void g1_141531330(void*, u32, void*, void*, void*, void*);
+void sub_141531330(void* a, void* b, void* c, void* d) {
+    if (g_p_141531330) g1_141531330(g_p_141531330, 0, a, d, b, c);
+}
+static char g_s_141590260;
+void g1_141590260(void*, u32, void*, char*, void*);
+void sub_141590260(void* a, u32 b, void* c, void* d) {
+    g1_141590260(a, b * 3, c, &g_s_141590260, d);
+}
+struct P16_1415C0B40 { u64 a, b; };
+void* g1_1415C0B40();
+void g2_1415C0B40(void*, P16_1415C0B40*);
+u32 sub_1415C0B40() {
+    void* p = g1_1415C0B40();
+    if (p) {
+        P16_1415C0B40 tmp{0, 0};
+        g2_1415C0B40(p, &tmp);
+    }
+    return 0;
+}
+void g1_1422C1700(void*, void*, void*, void*, u32, u32);
+void sub_1422C1700(void* a, void* b, void* c, void* d) {
+    g1_1422C1700(a, b, c, d, 1, 1);
+}
+
 } // namespace wow
