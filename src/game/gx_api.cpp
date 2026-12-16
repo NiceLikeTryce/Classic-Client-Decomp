@@ -105801,4 +105801,871 @@ bool sub_1424F1170(char* p) { return fn23a_1424F1170(p + (40)) != 0; }
 u8 fn23a_1424FEE30(char*);
 bool sub_1424FEE30(char* p) { return fn23a_1424FEE30(p + (32)) != 0; }
 
+
+// Batch 401
+struct V30_141D91160 { virtual void dtor(int) = 0; };
+struct S30_141D91160 { char pad[0x18]; V30_141D91160* child; };
+extern S30_141D91160* g_sent30_141D91160;
+void sub_141D91160(S30_141D91160* p) {
+    if (p != g_sent30_141D91160 && p->child) {
+        p->child->dtor(1);
+    }
+}
+extern void* g_vtbl55_141D923F0;
+void ctor55_141D923F0(char*);
+struct S55_141D923F0 { void* vtbl; char pad[8]; u64 f10, f18, f20, f28; };
+void* sub_141D923F0(char* p) {
+    *(void**)p = &g_vtbl55_141D923F0;
+    ctor55_141D923F0(p + 8);
+    S55_141D923F0* s = (S55_141D923F0*)p;
+    s->f20 = 0; s->f28 = 0; s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl55_141D92480;
+void ctor55_141D92480(char*);
+struct S55_141D92480 { void* vtbl; char pad[8]; u64 f10, f18, f20, f28; };
+void* sub_141D92480(char* p) {
+    *(void**)p = &g_vtbl55_141D92480;
+    ctor55_141D92480(p + 8);
+    S55_141D92480* s = (S55_141D92480*)p;
+    s->f20 = 0; s->f28 = 0; s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141D925A0;
+void ctor47_141D925A0(char*);
+struct S47_141D925A0 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141D925A0(char* p) {
+    *(void**)p = &g_vtbl47_141D925A0;
+    ctor47_141D925A0(p + 8);
+    S47_141D925A0* s = (S47_141D925A0*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+struct V30_141D9BD80 { virtual void dtor(int) = 0; };
+struct S30_141D9BD80 { char pad[0x18]; V30_141D9BD80* child; };
+extern S30_141D9BD80* g_sent30_141D9BD80;
+void sub_141D9BD80(S30_141D9BD80* p) {
+    if (p != g_sent30_141D9BD80 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141D9BE70 { virtual void dtor(int) = 0; };
+struct S30_141D9BE70 { char pad[0x18]; V30_141D9BE70* child; };
+extern S30_141D9BE70* g_sent30_141D9BE70;
+void sub_141D9BE70(S30_141D9BE70* p) {
+    if (p != g_sent30_141D9BE70 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141D9C0B0 { virtual void dtor(int) = 0; };
+struct S30_141D9C0B0 { char pad[0x18]; V30_141D9C0B0* child; };
+extern S30_141D9C0B0* g_sent30_141D9C0B0;
+void sub_141D9C0B0(S30_141D9C0B0* p) {
+    if (p != g_sent30_141D9C0B0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+extern void* g_vtbl47_141DA2470;
+void ctor47_141DA2470(char*);
+struct S47_141DA2470 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141DA2470(char* p) {
+    *(void**)p = &g_vtbl47_141DA2470;
+    ctor47_141DA2470(p + 8);
+    S47_141DA2470* s = (S47_141DA2470*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+struct V30_141DBA270 { virtual void dtor(int) = 0; };
+struct S30_141DBA270 { char pad[0x18]; V30_141DBA270* child; };
+extern S30_141DBA270* g_sent30_141DBA270;
+void sub_141DBA270(S30_141DBA270* p) {
+    if (p != g_sent30_141DBA270 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141DD3E50 { virtual void dtor(int) = 0; };
+struct S30_141DD3E50 { char pad[0x18]; V30_141DD3E50* child; };
+extern S30_141DD3E50* g_sent30_141DD3E50;
+void sub_141DD3E50(S30_141DD3E50* p) {
+    if (p != g_sent30_141DD3E50 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141DEEAF0 { virtual void dtor(int) = 0; };
+struct S30_141DEEAF0 { char pad[0x18]; V30_141DEEAF0* child; };
+extern S30_141DEEAF0* g_sent30_141DEEAF0;
+void sub_141DEEAF0(S30_141DEEAF0* p) {
+    if (p != g_sent30_141DEEAF0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+extern void* g_vtbl47_141DF1740;
+void ctor47_141DF1740(char*);
+struct S47_141DF1740 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141DF1740(char* p) {
+    *(void**)p = &g_vtbl47_141DF1740;
+    ctor47_141DF1740(p + 8);
+    S47_141DF1740* s = (S47_141DF1740*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141DF17C0;
+void ctor47_141DF17C0(char*);
+struct S47_141DF17C0 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141DF17C0(char* p) {
+    *(void**)p = &g_vtbl47_141DF17C0;
+    ctor47_141DF17C0(p + 8);
+    S47_141DF17C0* s = (S47_141DF17C0*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141DF1840;
+void ctor47_141DF1840(char*);
+struct S47_141DF1840 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141DF1840(char* p) {
+    *(void**)p = &g_vtbl47_141DF1840;
+    ctor47_141DF1840(p + 8);
+    S47_141DF1840* s = (S47_141DF1840*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+struct V30_141DF5DB0 { virtual void dtor(int) = 0; };
+struct S30_141DF5DB0 { char pad[0x18]; V30_141DF5DB0* child; };
+extern S30_141DF5DB0* g_sent30_141DF5DB0;
+void sub_141DF5DB0(S30_141DF5DB0* p) {
+    if (p != g_sent30_141DF5DB0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+extern void* g_vtbl47_141E01C40;
+void ctor47_141E01C40(char*);
+struct S47_141E01C40 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E01C40(char* p) {
+    *(void**)p = &g_vtbl47_141E01C40;
+    ctor47_141E01C40(p + 8);
+    S47_141E01C40* s = (S47_141E01C40*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E01D50;
+void ctor47_141E01D50(char*);
+struct S47_141E01D50 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E01D50(char* p) {
+    *(void**)p = &g_vtbl47_141E01D50;
+    ctor47_141E01D50(p + 8);
+    S47_141E01D50* s = (S47_141E01D50*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E01F80;
+void ctor47_141E01F80(char*);
+struct S47_141E01F80 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E01F80(char* p) {
+    *(void**)p = &g_vtbl47_141E01F80;
+    ctor47_141E01F80(p + 8);
+    S47_141E01F80* s = (S47_141E01F80*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E021C0;
+void ctor47_141E021C0(char*);
+struct S47_141E021C0 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E021C0(char* p) {
+    *(void**)p = &g_vtbl47_141E021C0;
+    ctor47_141E021C0(p + 8);
+    S47_141E021C0* s = (S47_141E021C0*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E02480;
+void ctor47_141E02480(char*);
+struct S47_141E02480 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E02480(char* p) {
+    *(void**)p = &g_vtbl47_141E02480;
+    ctor47_141E02480(p + 8);
+    S47_141E02480* s = (S47_141E02480*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E02590;
+void ctor47_141E02590(char*);
+struct S47_141E02590 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E02590(char* p) {
+    *(void**)p = &g_vtbl47_141E02590;
+    ctor47_141E02590(p + 8);
+    S47_141E02590* s = (S47_141E02590*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E027D0;
+void ctor47_141E027D0(char*);
+struct S47_141E027D0 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E027D0(char* p) {
+    *(void**)p = &g_vtbl47_141E027D0;
+    ctor47_141E027D0(p + 8);
+    S47_141E027D0* s = (S47_141E027D0*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E02A00;
+void ctor47_141E02A00(char*);
+struct S47_141E02A00 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E02A00(char* p) {
+    *(void**)p = &g_vtbl47_141E02A00;
+    ctor47_141E02A00(p + 8);
+    S47_141E02A00* s = (S47_141E02A00*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E02B10;
+void ctor47_141E02B10(char*);
+struct S47_141E02B10 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E02B10(char* p) {
+    *(void**)p = &g_vtbl47_141E02B10;
+    ctor47_141E02B10(p + 8);
+    S47_141E02B10* s = (S47_141E02B10*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E02D50;
+void ctor47_141E02D50(char*);
+struct S47_141E02D50 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E02D50(char* p) {
+    *(void**)p = &g_vtbl47_141E02D50;
+    ctor47_141E02D50(p + 8);
+    S47_141E02D50* s = (S47_141E02D50*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E030E0;
+void ctor47_141E030E0(char*);
+struct S47_141E030E0 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E030E0(char* p) {
+    *(void**)p = &g_vtbl47_141E030E0;
+    ctor47_141E030E0(p + 8);
+    S47_141E030E0* s = (S47_141E030E0*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E031F0;
+void ctor47_141E031F0(char*);
+struct S47_141E031F0 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E031F0(char* p) {
+    *(void**)p = &g_vtbl47_141E031F0;
+    ctor47_141E031F0(p + 8);
+    S47_141E031F0* s = (S47_141E031F0*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E03560;
+void ctor47_141E03560(char*);
+struct S47_141E03560 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E03560(char* p) {
+    *(void**)p = &g_vtbl47_141E03560;
+    ctor47_141E03560(p + 8);
+    S47_141E03560* s = (S47_141E03560*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+struct V30_141E2C9C0 { virtual void dtor(int) = 0; };
+struct S30_141E2C9C0 { char pad[0x18]; V30_141E2C9C0* child; };
+extern S30_141E2C9C0* g_sent30_141E2C9C0;
+void sub_141E2C9C0(S30_141E2C9C0* p) {
+    if (p != g_sent30_141E2C9C0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E2CAA0 { virtual void dtor(int) = 0; };
+struct S30_141E2CAA0 { char pad[0x18]; V30_141E2CAA0* child; };
+extern S30_141E2CAA0* g_sent30_141E2CAA0;
+void sub_141E2CAA0(S30_141E2CAA0* p) {
+    if (p != g_sent30_141E2CAA0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E2CBA0 { virtual void dtor(int) = 0; };
+struct S30_141E2CBA0 { char pad[0x18]; V30_141E2CBA0* child; };
+extern S30_141E2CBA0* g_sent30_141E2CBA0;
+void sub_141E2CBA0(S30_141E2CBA0* p) {
+    if (p != g_sent30_141E2CBA0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E2CCB0 { virtual void dtor(int) = 0; };
+struct S30_141E2CCB0 { char pad[0x18]; V30_141E2CCB0* child; };
+extern S30_141E2CCB0* g_sent30_141E2CCB0;
+void sub_141E2CCB0(S30_141E2CCB0* p) {
+    if (p != g_sent30_141E2CCB0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E2CE90 { virtual void dtor(int) = 0; };
+struct S30_141E2CE90 { char pad[0x18]; V30_141E2CE90* child; };
+extern S30_141E2CE90* g_sent30_141E2CE90;
+void sub_141E2CE90(S30_141E2CE90* p) {
+    if (p != g_sent30_141E2CE90 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E2CF00 { virtual void dtor(int) = 0; };
+struct S30_141E2CF00 { char pad[0x18]; V30_141E2CF00* child; };
+extern S30_141E2CF00* g_sent30_141E2CF00;
+void sub_141E2CF00(S30_141E2CF00* p) {
+    if (p != g_sent30_141E2CF00 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E2D040 { virtual void dtor(int) = 0; };
+struct S30_141E2D040 { char pad[0x18]; V30_141E2D040* child; };
+extern S30_141E2D040* g_sent30_141E2D040;
+void sub_141E2D040(S30_141E2D040* p) {
+    if (p != g_sent30_141E2D040 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E2D130 { virtual void dtor(int) = 0; };
+struct S30_141E2D130 { char pad[0x18]; V30_141E2D130* child; };
+extern S30_141E2D130* g_sent30_141E2D130;
+void sub_141E2D130(S30_141E2D130* p) {
+    if (p != g_sent30_141E2D130 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E2D210 { virtual void dtor(int) = 0; };
+struct S30_141E2D210 { char pad[0x18]; V30_141E2D210* child; };
+extern S30_141E2D210* g_sent30_141E2D210;
+void sub_141E2D210(S30_141E2D210* p) {
+    if (p != g_sent30_141E2D210 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E2D300 { virtual void dtor(int) = 0; };
+struct S30_141E2D300 { char pad[0x18]; V30_141E2D300* child; };
+extern S30_141E2D300* g_sent30_141E2D300;
+void sub_141E2D300(S30_141E2D300* p) {
+    if (p != g_sent30_141E2D300 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E2D3F0 { virtual void dtor(int) = 0; };
+struct S30_141E2D3F0 { char pad[0x18]; V30_141E2D3F0* child; };
+extern S30_141E2D3F0* g_sent30_141E2D3F0;
+void sub_141E2D3F0(S30_141E2D3F0* p) {
+    if (p != g_sent30_141E2D3F0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E2D520 { virtual void dtor(int) = 0; };
+struct S30_141E2D520 { char pad[0x18]; V30_141E2D520* child; };
+extern S30_141E2D520* g_sent30_141E2D520;
+void sub_141E2D520(S30_141E2D520* p) {
+    if (p != g_sent30_141E2D520 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E2D600 { virtual void dtor(int) = 0; };
+struct S30_141E2D600 { char pad[0x18]; V30_141E2D600* child; };
+extern S30_141E2D600* g_sent30_141E2D600;
+void sub_141E2D600(S30_141E2D600* p) {
+    if (p != g_sent30_141E2D600 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E2D6C0 { virtual void dtor(int) = 0; };
+struct S30_141E2D6C0 { char pad[0x18]; V30_141E2D6C0* child; };
+extern S30_141E2D6C0* g_sent30_141E2D6C0;
+void sub_141E2D6C0(S30_141E2D6C0* p) {
+    if (p != g_sent30_141E2D6C0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E2D7B0 { virtual void dtor(int) = 0; };
+struct S30_141E2D7B0 { char pad[0x18]; V30_141E2D7B0* child; };
+extern S30_141E2D7B0* g_sent30_141E2D7B0;
+void sub_141E2D7B0(S30_141E2D7B0* p) {
+    if (p != g_sent30_141E2D7B0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+extern void* g_vtbl47_141E3ECF0;
+void ctor47_141E3ECF0(char*);
+struct S47_141E3ECF0 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E3ECF0(char* p) {
+    *(void**)p = &g_vtbl47_141E3ECF0;
+    ctor47_141E3ECF0(p + 8);
+    S47_141E3ECF0* s = (S47_141E3ECF0*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E3EF00;
+void ctor47_141E3EF00(char*);
+struct S47_141E3EF00 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E3EF00(char* p) {
+    *(void**)p = &g_vtbl47_141E3EF00;
+    ctor47_141E3EF00(p + 8);
+    S47_141E3EF00* s = (S47_141E3EF00*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+struct V30_141E49EC0 { virtual void dtor(int) = 0; };
+struct S30_141E49EC0 { char pad[0x18]; V30_141E49EC0* child; };
+extern S30_141E49EC0* g_sent30_141E49EC0;
+void sub_141E49EC0(S30_141E49EC0* p) {
+    if (p != g_sent30_141E49EC0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E4A3D0 { virtual void dtor(int) = 0; };
+struct S30_141E4A3D0 { char pad[0x18]; V30_141E4A3D0* child; };
+extern S30_141E4A3D0* g_sent30_141E4A3D0;
+void sub_141E4A3D0(S30_141E4A3D0* p) {
+    if (p != g_sent30_141E4A3D0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E5A690 { virtual void dtor(int) = 0; };
+struct S30_141E5A690 { char pad[0x18]; V30_141E5A690* child; };
+extern S30_141E5A690* g_sent30_141E5A690;
+void sub_141E5A690(S30_141E5A690* p) {
+    if (p != g_sent30_141E5A690 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E5A700 { virtual void dtor(int) = 0; };
+struct S30_141E5A700 { char pad[0x18]; V30_141E5A700* child; };
+extern S30_141E5A700* g_sent30_141E5A700;
+void sub_141E5A700(S30_141E5A700* p) {
+    if (p != g_sent30_141E5A700 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E62540 { virtual void dtor(int) = 0; };
+struct S30_141E62540 { char pad[0x18]; V30_141E62540* child; };
+extern S30_141E62540* g_sent30_141E62540;
+void sub_141E62540(S30_141E62540* p) {
+    if (p != g_sent30_141E62540 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E62620 { virtual void dtor(int) = 0; };
+struct S30_141E62620 { char pad[0x18]; V30_141E62620* child; };
+extern S30_141E62620* g_sent30_141E62620;
+void sub_141E62620(S30_141E62620* p) {
+    if (p != g_sent30_141E62620 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E74CB0 { virtual void dtor(int) = 0; };
+struct S30_141E74CB0 { char pad[0x18]; V30_141E74CB0* child; };
+extern S30_141E74CB0* g_sent30_141E74CB0;
+void sub_141E74CB0(S30_141E74CB0* p) {
+    if (p != g_sent30_141E74CB0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E74EB0 { virtual void dtor(int) = 0; };
+struct S30_141E74EB0 { char pad[0x18]; V30_141E74EB0* child; };
+extern S30_141E74EB0* g_sent30_141E74EB0;
+void sub_141E74EB0(S30_141E74EB0* p) {
+    if (p != g_sent30_141E74EB0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E86170 { virtual void dtor(int) = 0; };
+struct S30_141E86170 { char pad[0x18]; V30_141E86170* child; };
+extern S30_141E86170* g_sent30_141E86170;
+void sub_141E86170(S30_141E86170* p) {
+    if (p != g_sent30_141E86170 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E86300 { virtual void dtor(int) = 0; };
+struct S30_141E86300 { char pad[0x18]; V30_141E86300* child; };
+extern S30_141E86300* g_sent30_141E86300;
+void sub_141E86300(S30_141E86300* p) {
+    if (p != g_sent30_141E86300 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E863C0 { virtual void dtor(int) = 0; };
+struct S30_141E863C0 { char pad[0x18]; V30_141E863C0* child; };
+extern S30_141E863C0* g_sent30_141E863C0;
+void sub_141E863C0(S30_141E863C0* p) {
+    if (p != g_sent30_141E863C0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E86430 { virtual void dtor(int) = 0; };
+struct S30_141E86430 { char pad[0x18]; V30_141E86430* child; };
+extern S30_141E86430* g_sent30_141E86430;
+void sub_141E86430(S30_141E86430* p) {
+    if (p != g_sent30_141E86430 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E865A0 { virtual void dtor(int) = 0; };
+struct S30_141E865A0 { char pad[0x18]; V30_141E865A0* child; };
+extern S30_141E865A0* g_sent30_141E865A0;
+void sub_141E865A0(S30_141E865A0* p) {
+    if (p != g_sent30_141E865A0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+extern void* g_vtbl47_141E8B090;
+void ctor47_141E8B090(char*);
+struct S47_141E8B090 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E8B090(char* p) {
+    *(void**)p = &g_vtbl47_141E8B090;
+    ctor47_141E8B090(p + 8);
+    S47_141E8B090* s = (S47_141E8B090*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E8B1A0;
+void ctor47_141E8B1A0(char*);
+struct S47_141E8B1A0 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E8B1A0(char* p) {
+    *(void**)p = &g_vtbl47_141E8B1A0;
+    ctor47_141E8B1A0(p + 8);
+    S47_141E8B1A0* s = (S47_141E8B1A0*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E8B480;
+void ctor47_141E8B480(char*);
+struct S47_141E8B480 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E8B480(char* p) {
+    *(void**)p = &g_vtbl47_141E8B480;
+    ctor47_141E8B480(p + 8);
+    S47_141E8B480* s = (S47_141E8B480*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E8B500;
+void ctor47_141E8B500(char*);
+struct S47_141E8B500 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E8B500(char* p) {
+    *(void**)p = &g_vtbl47_141E8B500;
+    ctor47_141E8B500(p + 8);
+    S47_141E8B500* s = (S47_141E8B500*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+struct V30_141E903C0 { virtual void dtor(int) = 0; };
+struct S30_141E903C0 { char pad[0x18]; V30_141E903C0* child; };
+extern S30_141E903C0* g_sent30_141E903C0;
+void sub_141E903C0(S30_141E903C0* p) {
+    if (p != g_sent30_141E903C0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E90430 { virtual void dtor(int) = 0; };
+struct S30_141E90430 { char pad[0x18]; V30_141E90430* child; };
+extern S30_141E90430* g_sent30_141E90430;
+void sub_141E90430(S30_141E90430* p) {
+    if (p != g_sent30_141E90430 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E904A0 { virtual void dtor(int) = 0; };
+struct S30_141E904A0 { char pad[0x18]; V30_141E904A0* child; };
+extern S30_141E904A0* g_sent30_141E904A0;
+void sub_141E904A0(S30_141E904A0* p) {
+    if (p != g_sent30_141E904A0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E90510 { virtual void dtor(int) = 0; };
+struct S30_141E90510 { char pad[0x18]; V30_141E90510* child; };
+extern S30_141E90510* g_sent30_141E90510;
+void sub_141E90510(S30_141E90510* p) {
+    if (p != g_sent30_141E90510 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E96CE0 { virtual void dtor(int) = 0; };
+struct S30_141E96CE0 { char pad[0x18]; V30_141E96CE0* child; };
+extern S30_141E96CE0* g_sent30_141E96CE0;
+void sub_141E96CE0(S30_141E96CE0* p) {
+    if (p != g_sent30_141E96CE0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141E96DA0 { virtual void dtor(int) = 0; };
+struct S30_141E96DA0 { char pad[0x18]; V30_141E96DA0* child; };
+extern S30_141E96DA0* g_sent30_141E96DA0;
+void sub_141E96DA0(S30_141E96DA0* p) {
+    if (p != g_sent30_141E96DA0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+extern void* g_vtbl47_141E9E9C0;
+void ctor47_141E9E9C0(char*);
+struct S47_141E9E9C0 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E9E9C0(char* p) {
+    *(void**)p = &g_vtbl47_141E9E9C0;
+    ctor47_141E9E9C0(p + 8);
+    S47_141E9E9C0* s = (S47_141E9E9C0*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E9EB80;
+void ctor47_141E9EB80(char*);
+struct S47_141E9EB80 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E9EB80(char* p) {
+    *(void**)p = &g_vtbl47_141E9EB80;
+    ctor47_141E9EB80(p + 8);
+    S47_141E9EB80* s = (S47_141E9EB80*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141E9EC00;
+void ctor47_141E9EC00(char*);
+struct S47_141E9EC00 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141E9EC00(char* p) {
+    *(void**)p = &g_vtbl47_141E9EC00;
+    ctor47_141E9EC00(p + 8);
+    S47_141E9EC00* s = (S47_141E9EC00*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+struct V30_141EA3710 { virtual void dtor(int) = 0; };
+struct S30_141EA3710 { char pad[0x18]; V30_141EA3710* child; };
+extern S30_141EA3710* g_sent30_141EA3710;
+void sub_141EA3710(S30_141EA3710* p) {
+    if (p != g_sent30_141EA3710 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141EA3810 { virtual void dtor(int) = 0; };
+struct S30_141EA3810 { char pad[0x18]; V30_141EA3810* child; };
+extern S30_141EA3810* g_sent30_141EA3810;
+void sub_141EA3810(S30_141EA3810* p) {
+    if (p != g_sent30_141EA3810 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141EB0A70 { virtual void dtor(int) = 0; };
+struct S30_141EB0A70 { char pad[0x18]; V30_141EB0A70* child; };
+extern S30_141EB0A70* g_sent30_141EB0A70;
+void sub_141EB0A70(S30_141EB0A70* p) {
+    if (p != g_sent30_141EB0A70 && p->child) {
+        p->child->dtor(1);
+    }
+}
+extern void* g_vtbl47_141EB6C20;
+void ctor47_141EB6C20(char*);
+struct S47_141EB6C20 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141EB6C20(char* p) {
+    *(void**)p = &g_vtbl47_141EB6C20;
+    ctor47_141EB6C20(p + 8);
+    S47_141EB6C20* s = (S47_141EB6C20*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141EB6CA0;
+void ctor47_141EB6CA0(char*);
+struct S47_141EB6CA0 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141EB6CA0(char* p) {
+    *(void**)p = &g_vtbl47_141EB6CA0;
+    ctor47_141EB6CA0(p + 8);
+    S47_141EB6CA0* s = (S47_141EB6CA0*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141EB6DA0;
+void ctor47_141EB6DA0(char*);
+struct S47_141EB6DA0 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141EB6DA0(char* p) {
+    *(void**)p = &g_vtbl47_141EB6DA0;
+    ctor47_141EB6DA0(p + 8);
+    S47_141EB6DA0* s = (S47_141EB6DA0*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141EB6F40;
+void ctor47_141EB6F40(char*);
+struct S47_141EB6F40 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141EB6F40(char* p) {
+    *(void**)p = &g_vtbl47_141EB6F40;
+    ctor47_141EB6F40(p + 8);
+    S47_141EB6F40* s = (S47_141EB6F40*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+struct V30_141EC3A20 { virtual void dtor(int) = 0; };
+struct S30_141EC3A20 { char pad[0x18]; V30_141EC3A20* child; };
+extern S30_141EC3A20* g_sent30_141EC3A20;
+void sub_141EC3A20(S30_141EC3A20* p) {
+    if (p != g_sent30_141EC3A20 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141EC3BB0 { virtual void dtor(int) = 0; };
+struct S30_141EC3BB0 { char pad[0x18]; V30_141EC3BB0* child; };
+extern S30_141EC3BB0* g_sent30_141EC3BB0;
+void sub_141EC3BB0(S30_141EC3BB0* p) {
+    if (p != g_sent30_141EC3BB0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141EC3CD0 { virtual void dtor(int) = 0; };
+struct S30_141EC3CD0 { char pad[0x18]; V30_141EC3CD0* child; };
+extern S30_141EC3CD0* g_sent30_141EC3CD0;
+void sub_141EC3CD0(S30_141EC3CD0* p) {
+    if (p != g_sent30_141EC3CD0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141EC3DA0 { virtual void dtor(int) = 0; };
+struct S30_141EC3DA0 { char pad[0x18]; V30_141EC3DA0* child; };
+extern S30_141EC3DA0* g_sent30_141EC3DA0;
+void sub_141EC3DA0(S30_141EC3DA0* p) {
+    if (p != g_sent30_141EC3DA0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+extern void* g_vtbl47_141ED0F50;
+void ctor47_141ED0F50(char*);
+struct S47_141ED0F50 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141ED0F50(char* p) {
+    *(void**)p = &g_vtbl47_141ED0F50;
+    ctor47_141ED0F50(p + 8);
+    S47_141ED0F50* s = (S47_141ED0F50*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141ED1210;
+void ctor47_141ED1210(char*);
+struct S47_141ED1210 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141ED1210(char* p) {
+    *(void**)p = &g_vtbl47_141ED1210;
+    ctor47_141ED1210(p + 8);
+    S47_141ED1210* s = (S47_141ED1210*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+struct V30_141EDB530 { virtual void dtor(int) = 0; };
+struct S30_141EDB530 { char pad[0x18]; V30_141EDB530* child; };
+extern S30_141EDB530* g_sent30_141EDB530;
+void sub_141EDB530(S30_141EDB530* p) {
+    if (p != g_sent30_141EDB530 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141EDB5A0 { virtual void dtor(int) = 0; };
+struct S30_141EDB5A0 { char pad[0x18]; V30_141EDB5A0* child; };
+extern S30_141EDB5A0* g_sent30_141EDB5A0;
+void sub_141EDB5A0(S30_141EDB5A0* p) {
+    if (p != g_sent30_141EDB5A0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141EDB770 { virtual void dtor(int) = 0; };
+struct S30_141EDB770 { char pad[0x18]; V30_141EDB770* child; };
+extern S30_141EDB770* g_sent30_141EDB770;
+void sub_141EDB770(S30_141EDB770* p) {
+    if (p != g_sent30_141EDB770 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141EEDEA0 { virtual void dtor(int) = 0; };
+struct S30_141EEDEA0 { char pad[0x18]; V30_141EEDEA0* child; };
+extern S30_141EEDEA0* g_sent30_141EEDEA0;
+void sub_141EEDEA0(S30_141EEDEA0* p) {
+    if (p != g_sent30_141EEDEA0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141EEDF30 { virtual void dtor(int) = 0; };
+struct S30_141EEDF30 { char pad[0x18]; V30_141EEDF30* child; };
+extern S30_141EEDF30* g_sent30_141EEDF30;
+void sub_141EEDF30(S30_141EEDF30* p) {
+    if (p != g_sent30_141EEDF30 && p->child) {
+        p->child->dtor(1);
+    }
+}
+extern void* g_vtbl47_141EF6410;
+void ctor47_141EF6410(char*);
+struct S47_141EF6410 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141EF6410(char* p) {
+    *(void**)p = &g_vtbl47_141EF6410;
+    ctor47_141EF6410(p + 8);
+    S47_141EF6410* s = (S47_141EF6410*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl47_141EF6530;
+void ctor47_141EF6530(char*);
+struct S47_141EF6530 { void* vtbl; char pad[8]; u64 f10, f18; };
+void* sub_141EF6530(char* p) {
+    *(void**)p = &g_vtbl47_141EF6530;
+    ctor47_141EF6530(p + 8);
+    S47_141EF6530* s = (S47_141EF6530*)p;
+    s->f10 = 0; s->f18 = 0;
+    return p;
+}
+struct V30_141EFCAE0 { virtual void dtor(int) = 0; };
+struct S30_141EFCAE0 { char pad[0x18]; V30_141EFCAE0* child; };
+extern S30_141EFCAE0* g_sent30_141EFCAE0;
+void sub_141EFCAE0(S30_141EFCAE0* p) {
+    if (p != g_sent30_141EFCAE0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141EFCDB0 { virtual void dtor(int) = 0; };
+struct S30_141EFCDB0 { char pad[0x18]; V30_141EFCDB0* child; };
+extern S30_141EFCDB0* g_sent30_141EFCDB0;
+void sub_141EFCDB0(S30_141EFCDB0* p) {
+    if (p != g_sent30_141EFCDB0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+struct V30_141F005A0 { virtual void dtor(int) = 0; };
+struct S30_141F005A0 { char pad[0x18]; V30_141F005A0* child; };
+extern S30_141F005A0* g_sent30_141F005A0;
+void sub_141F005A0(S30_141F005A0* p) {
+    if (p != g_sent30_141F005A0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+extern void* g_vtbl55_141F147B0;
+void ctor55_141F147B0(char*);
+struct S55_141F147B0 { void* vtbl; char pad[8]; u64 f10, f18, f20, f28; };
+void* sub_141F147B0(char* p) {
+    *(void**)p = &g_vtbl55_141F147B0;
+    ctor55_141F147B0(p + 8);
+    S55_141F147B0* s = (S55_141F147B0*)p;
+    s->f20 = 0; s->f28 = 0; s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl55_141F14960;
+void ctor55_141F14960(char*);
+struct S55_141F14960 { void* vtbl; char pad[8]; u64 f10, f18, f20, f28; };
+void* sub_141F14960(char* p) {
+    *(void**)p = &g_vtbl55_141F14960;
+    ctor55_141F14960(p + 8);
+    S55_141F14960* s = (S55_141F14960*)p;
+    s->f20 = 0; s->f28 = 0; s->f10 = 0; s->f18 = 0;
+    return p;
+}
+extern void* g_vtbl55_141F14B20;
+void ctor55_141F14B20(char*);
+struct S55_141F14B20 { void* vtbl; char pad[8]; u64 f10, f18, f20, f28; };
+void* sub_141F14B20(char* p) {
+    *(void**)p = &g_vtbl55_141F14B20;
+    ctor55_141F14B20(p + 8);
+    S55_141F14B20* s = (S55_141F14B20*)p;
+    s->f20 = 0; s->f28 = 0; s->f10 = 0; s->f18 = 0;
+    return p;
+}
+struct V30_141F41BC0 { virtual void dtor(int) = 0; };
+struct S30_141F41BC0 { char pad[0x18]; V30_141F41BC0* child; };
+extern S30_141F41BC0* g_sent30_141F41BC0;
+void sub_141F41BC0(S30_141F41BC0* p) {
+    if (p != g_sent30_141F41BC0 && p->child) {
+        p->child->dtor(1);
+    }
+}
+
 } // namespace wow
