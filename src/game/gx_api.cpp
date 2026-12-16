@@ -101879,4 +101879,200 @@ void* sub_14226D680(char* p, u32 flags) {
     if (flags & 1) free66_14226D680(p, 0xa8ULL);
     return p;
 }
+// Batch 393: 173B scalar deleting destructors
+struct V173_389 { virtual void dtor(int); };
+struct Str173_389 { void* ptr; u64 len; int64_t cap; };
+struct Obj173_389 { void* vtbl; char pad[0x10]; Str173_389* f18; V173_389* f20; };
+
+extern Obj173_389* g_obj173_141589210;
+extern Str173_389* g_empty173_141589210;
+extern void* g_vtbl173_141589210;
+extern const char s173_141589210[];
+void free173s_141589210(void*, const char*, int, int);
+void free173_141589210(void*, u64);
+void dtor173a_141589210(char*);
+void dtor173b_141589210(void*);
+void* sub_141589210(Obj173_389* p, u32 flags) {
+    Str173_389* s = p->f18;
+    p->vtbl = &g_vtbl173_141589210;
+    if (s != g_empty173_141589210 && s) {
+        if (s->cap >= 0) free173s_141589210(s->ptr, s173_141589210, -6, 0);
+        free173_141589210(s, 0x28ULL);
+    }
+    if (p != g_obj173_141589210 && p->f20) {
+        p->f20->dtor(1);
+    }
+    dtor173a_141589210((char*)p + 8);
+    dtor173b_141589210(p);
+    if (flags & 1) free173_141589210(p, 0x30ULL);
+    return p;
+}
+
+extern Obj173_389* g_obj173_141DC1E70;
+extern Str173_389* g_empty173_141DC1E70;
+extern void* g_vtbl173_141DC1E70;
+extern const char s173_141DC1E70[];
+void free173s_141DC1E70(void*, const char*, int, int);
+void free173_141DC1E70(void*, u64);
+void dtor173a_141DC1E70(char*);
+void dtor173b_141DC1E70(void*);
+void* sub_141DC1E70(Obj173_389* p, u32 flags) {
+    Str173_389* s = p->f18;
+    p->vtbl = &g_vtbl173_141DC1E70;
+    if (s != g_empty173_141DC1E70 && s) {
+        if (s->cap >= 0) free173s_141DC1E70(s->ptr, s173_141DC1E70, -6, 0);
+        free173_141DC1E70(s, 0x28ULL);
+    }
+    if (p != g_obj173_141DC1E70 && p->f20) {
+        p->f20->dtor(1);
+    }
+    dtor173a_141DC1E70((char*)p + 8);
+    dtor173b_141DC1E70(p);
+    if (flags & 1) free173_141DC1E70(p, 0x28ULL);
+    return p;
+}
+
+extern Obj173_389* g_obj173_141DC86A0;
+extern Str173_389* g_empty173_141DC86A0;
+extern void* g_vtbl173_141DC86A0;
+extern const char s173_141DC86A0[];
+void free173s_141DC86A0(void*, const char*, int, int);
+void free173_141DC86A0(void*, u64);
+void dtor173a_141DC86A0(char*);
+void dtor173b_141DC86A0(void*);
+void* sub_141DC86A0(Obj173_389* p, u32 flags) {
+    Str173_389* s = p->f18;
+    p->vtbl = &g_vtbl173_141DC86A0;
+    if (s != g_empty173_141DC86A0 && s) {
+        if (s->cap >= 0) free173s_141DC86A0(s->ptr, s173_141DC86A0, -6, 0);
+        free173_141DC86A0(s, 0x28ULL);
+    }
+    if (p != g_obj173_141DC86A0 && p->f20) {
+        p->f20->dtor(1);
+    }
+    dtor173a_141DC86A0((char*)p + 8);
+    dtor173b_141DC86A0(p);
+    if (flags & 1) free173_141DC86A0(p, 0x28ULL);
+    return p;
+}
+
+extern Obj173_389* g_obj173_141DD9860;
+extern Str173_389* g_empty173_141DD9860;
+extern void* g_vtbl173_141DD9860;
+extern const char s173_141DD9860[];
+void free173s_141DD9860(void*, const char*, int, int);
+void free173_141DD9860(void*, u64);
+void dtor173a_141DD9860(char*);
+void dtor173b_141DD9860(void*);
+void* sub_141DD9860(Obj173_389* p, u32 flags) {
+    Str173_389* s = p->f18;
+    p->vtbl = &g_vtbl173_141DD9860;
+    if (s != g_empty173_141DD9860 && s) {
+        if (s->cap >= 0) free173s_141DD9860(s->ptr, s173_141DD9860, -6, 0);
+        free173_141DD9860(s, 0x28ULL);
+    }
+    if (p != g_obj173_141DD9860 && p->f20) {
+        p->f20->dtor(1);
+    }
+    dtor173a_141DD9860((char*)p + 8);
+    dtor173b_141DD9860(p);
+    if (flags & 1) free173_141DD9860(p, 0x30ULL);
+    return p;
+}
+
+extern Obj173_389* g_obj173_141E07B60;
+extern Str173_389* g_empty173_141E07B60;
+extern void* g_vtbl173_141E07B60;
+extern const char s173_141E07B60[];
+void free173s_141E07B60(void*, const char*, int, int);
+void free173_141E07B60(void*, u64);
+void dtor173a_141E07B60(char*);
+void dtor173b_141E07B60(void*);
+void* sub_141E07B60(Obj173_389* p, u32 flags) {
+    Str173_389* s = p->f18;
+    p->vtbl = &g_vtbl173_141E07B60;
+    if (s != g_empty173_141E07B60 && s) {
+        if (s->cap >= 0) free173s_141E07B60(s->ptr, s173_141E07B60, -6, 0);
+        free173_141E07B60(s, 0x28ULL);
+    }
+    if (p != g_obj173_141E07B60 && p->f20) {
+        p->f20->dtor(1);
+    }
+    dtor173a_141E07B60((char*)p + 8);
+    dtor173b_141E07B60(p);
+    if (flags & 1) free173_141E07B60(p, 0x28ULL);
+    return p;
+}
+
+extern Obj173_389* g_obj173_141E53BD0;
+extern Str173_389* g_empty173_141E53BD0;
+extern void* g_vtbl173_141E53BD0;
+extern const char s173_141E53BD0[];
+void free173s_141E53BD0(void*, const char*, int, int);
+void free173_141E53BD0(void*, u64);
+void dtor173a_141E53BD0(char*);
+void dtor173b_141E53BD0(void*);
+void* sub_141E53BD0(Obj173_389* p, u32 flags) {
+    Str173_389* s = p->f18;
+    p->vtbl = &g_vtbl173_141E53BD0;
+    if (s != g_empty173_141E53BD0 && s) {
+        if (s->cap >= 0) free173s_141E53BD0(s->ptr, s173_141E53BD0, -6, 0);
+        free173_141E53BD0(s, 0x28ULL);
+    }
+    if (p != g_obj173_141E53BD0 && p->f20) {
+        p->f20->dtor(1);
+    }
+    dtor173a_141E53BD0((char*)p + 8);
+    dtor173b_141E53BD0(p);
+    if (flags & 1) free173_141E53BD0(p, 0x28ULL);
+    return p;
+}
+
+extern Obj173_389* g_obj173_141F08770;
+extern Str173_389* g_empty173_141F08770;
+extern void* g_vtbl173_141F08770;
+extern const char s173_141F08770[];
+void free173s_141F08770(void*, const char*, int, int);
+void free173_141F08770(void*, u64);
+void dtor173a_141F08770(char*);
+void dtor173b_141F08770(void*);
+void* sub_141F08770(Obj173_389* p, u32 flags) {
+    Str173_389* s = p->f18;
+    p->vtbl = &g_vtbl173_141F08770;
+    if (s != g_empty173_141F08770 && s) {
+        if (s->cap >= 0) free173s_141F08770(s->ptr, s173_141F08770, -6, 0);
+        free173_141F08770(s, 0x28ULL);
+    }
+    if (p != g_obj173_141F08770 && p->f20) {
+        p->f20->dtor(1);
+    }
+    dtor173a_141F08770((char*)p + 8);
+    dtor173b_141F08770(p);
+    if (flags & 1) free173_141F08770(p, 0x30ULL);
+    return p;
+}
+
+extern Obj173_389* g_obj173_142237A50;
+extern Str173_389* g_empty173_142237A50;
+extern void* g_vtbl173_142237A50;
+extern const char s173_142237A50[];
+void free173s_142237A50(void*, const char*, int, int);
+void free173_142237A50(void*, u64);
+void dtor173a_142237A50(char*);
+void dtor173b_142237A50(void*);
+void* sub_142237A50(Obj173_389* p, u32 flags) {
+    Str173_389* s = p->f18;
+    p->vtbl = &g_vtbl173_142237A50;
+    if (s != g_empty173_142237A50 && s) {
+        if (s->cap >= 0) free173s_142237A50(s->ptr, s173_142237A50, -6, 0);
+        free173_142237A50(s, 0x28ULL);
+    }
+    if (p != g_obj173_142237A50 && p->f20) {
+        p->f20->dtor(1);
+    }
+    dtor173a_142237A50((char*)p + 8);
+    dtor173b_142237A50(p);
+    if (flags & 1) free173_142237A50(p, 0x30ULL);
+    return p;
+}
 } // namespace wow
