@@ -63111,4 +63111,821 @@ u8* sub_142245860() {
     return nullptr;
 }
 
+
+
+// Batch 363
+struct Node56 { Node56* next; };
+
+struct List56_141C79800 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79800** g_list56_141C79800;
+u32 fn56_141C79800(u8*, u64);
+u32 sub_141C79800(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C79800)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79800(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79940 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79940** g_list56_141C79940;
+u32 fn56_141C79940(u8*, u64);
+u32 sub_141C79940(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C79940)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79940(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79A30 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79A30** g_list56_141C79A30;
+u32 fn56_141C79A30(u8*, u64);
+u32 sub_141C79A30(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C79A30)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79A30(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79B30 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79B30** g_list56_141C79B30;
+u32 fn56_141C79B30(u8*, u64);
+u32 sub_141C79B30(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C79B30)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79B30(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79BF0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79BF0** g_list56_141C79BF0;
+u32 fn56_141C79BF0(u8*, u64);
+u32 sub_141C79BF0(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C79BF0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79BF0(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79C30 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79C30** g_list56_141C79C30;
+u32 fn56_141C79C30(u8*, u64);
+u32 sub_141C79C30(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C79C30)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79C30(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79D70 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79D70** g_list56_141C79D70;
+u32 fn56_141C79D70(u8*, u64);
+u32 sub_141C79D70(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C79D70)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79D70(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79DB0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79DB0** g_list56_141C79DB0;
+u32 fn56_141C79DB0(u8*, u64);
+u32 sub_141C79DB0(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C79DB0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79DB0(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79DF0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79DF0** g_list56_141C79DF0;
+u32 fn56_141C79DF0(u8*, u64);
+u32 sub_141C79DF0(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C79DF0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79DF0(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79E30 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79E30** g_list56_141C79E30;
+u32 fn56_141C79E30(u8*, u64);
+u32 sub_141C79E30(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C79E30)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79E30(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79EF0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79EF0** g_list56_141C79EF0;
+u32 fn56_141C79EF0(u8*, u64);
+u32 sub_141C79EF0(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C79EF0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79EF0(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79F30 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79F30** g_list56_141C79F30;
+u32 fn56_141C79F30(u8*, u64);
+u32 sub_141C79F30(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C79F30)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79F30(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79F70 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79F70** g_list56_141C79F70;
+u32 fn56_141C79F70(u8*, u64);
+u32 sub_141C79F70(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C79F70)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79F70(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79FF0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79FF0** g_list56_141C79FF0;
+u32 fn56_141C79FF0(u8*, u64);
+u32 sub_141C79FF0(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C79FF0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79FF0(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A030 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A030** g_list56_141C7A030;
+u32 fn56_141C7A030(u8*, u64);
+u32 sub_141C7A030(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7A030)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A030(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A070 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A070** g_list56_141C7A070;
+u32 fn56_141C7A070(u8*, u64);
+u32 sub_141C7A070(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7A070)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A070(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A1F0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A1F0** g_list56_141C7A1F0;
+u32 fn56_141C7A1F0(u8*, u64);
+u32 sub_141C7A1F0(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7A1F0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A1F0(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A270 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A270** g_list56_141C7A270;
+u32 fn56_141C7A270(u8*, u64);
+u32 sub_141C7A270(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7A270)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A270(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A2B0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A2B0** g_list56_141C7A2B0;
+u32 fn56_141C7A2B0(u8*, u64);
+u32 sub_141C7A2B0(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7A2B0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A2B0(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A2F0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A2F0** g_list56_141C7A2F0;
+u32 fn56_141C7A2F0(u8*, u64);
+u32 sub_141C7A2F0(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7A2F0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A2F0(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A3B0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A3B0** g_list56_141C7A3B0;
+u32 fn56_141C7A3B0(u8*, u64);
+u32 sub_141C7A3B0(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7A3B0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A3B0(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A470 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A470** g_list56_141C7A470;
+u32 fn56_141C7A470(u8*, u64);
+u32 sub_141C7A470(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7A470)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A470(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A4B0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A4B0** g_list56_141C7A4B0;
+u32 fn56_141C7A4B0(u8*, u64);
+u32 sub_141C7A4B0(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7A4B0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A4B0(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A770 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A770** g_list56_141C7A770;
+u32 fn56_141C7A770(u8*, u64);
+u32 sub_141C7A770(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7A770)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A770(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A880 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A880** g_list56_141C7A880;
+u32 fn56_141C7A880(u8*, u64);
+u32 sub_141C7A880(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7A880)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A880(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A8C0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A8C0** g_list56_141C7A8C0;
+u32 fn56_141C7A8C0(u8*, u64);
+u32 sub_141C7A8C0(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7A8C0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A8C0(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A990 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A990** g_list56_141C7A990;
+u32 fn56_141C7A990(u8*, u64);
+u32 sub_141C7A990(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7A990)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A990(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A9D0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A9D0** g_list56_141C7A9D0;
+u32 fn56_141C7A9D0(u8*, u64);
+u32 sub_141C7A9D0(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7A9D0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A9D0(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7AA50 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7AA50** g_list56_141C7AA50;
+u32 fn56_141C7AA50(u8*, u64);
+u32 sub_141C7AA50(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7AA50)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7AA50(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7AB10 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7AB10** g_list56_141C7AB10;
+u32 fn56_141C7AB10(u8*, u64);
+u32 sub_141C7AB10(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7AB10)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7AB10(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7AB50 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7AB50** g_list56_141C7AB50;
+u32 fn56_141C7AB50(u8*, u64);
+u32 sub_141C7AB50(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7AB50)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7AB50(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7AB90 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7AB90** g_list56_141C7AB90;
+u32 fn56_141C7AB90(u8*, u64);
+u32 sub_141C7AB90(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7AB90)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7AB90(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7ABD0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7ABD0** g_list56_141C7ABD0;
+u32 fn56_141C7ABD0(u8*, u64);
+u32 sub_141C7ABD0(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7ABD0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7ABD0(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7AC10 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7AC10** g_list56_141C7AC10;
+u32 fn56_141C7AC10(u8*, u64);
+u32 sub_141C7AC10(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7AC10)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7AC10(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7AC50 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7AC50** g_list56_141C7AC50;
+u32 fn56_141C7AC50(u8*, u64);
+u32 sub_141C7AC50(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7AC50)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7AC50(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7AC90 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7AC90** g_list56_141C7AC90;
+u32 fn56_141C7AC90(u8*, u64);
+u32 sub_141C7AC90(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7AC90)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7AC90(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7ACD0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7ACD0** g_list56_141C7ACD0;
+u32 fn56_141C7ACD0(u8*, u64);
+u32 sub_141C7ACD0(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7ACD0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7ACD0(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7AD10 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7AD10** g_list56_141C7AD10;
+u32 fn56_141C7AD10(u8*, u64);
+u32 sub_141C7AD10(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7AD10)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7AD10(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7AD90 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7AD90** g_list56_141C7AD90;
+u32 fn56_141C7AD90(u8*, u64);
+u32 sub_141C7AD90(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7AD90)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7AD90(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7AE10 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7AE10** g_list56_141C7AE10;
+u32 fn56_141C7AE10(u8*, u64);
+u32 sub_141C7AE10(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7AE10)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7AE10(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7AE50 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7AE50** g_list56_141C7AE50;
+u32 fn56_141C7AE50(u8*, u64);
+u32 sub_141C7AE50(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7AE50)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7AE50(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7AED0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7AED0** g_list56_141C7AED0;
+u32 fn56_141C7AED0(u8*, u64);
+u32 sub_141C7AED0(u8* p, u64 b) {
+    Node56* head = &(*g_list56_141C7AED0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7AED0(p, b);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C794D0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C794D0** g_list56_141C794D0;
+u32 fn56_141C794D0(u8*, u64, u64);
+u32 sub_141C794D0(u8* p, u64 b, u64 c) {
+    Node56* head = &(*g_list56_141C794D0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C794D0(p, b, c);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C796C0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C796C0** g_list56_141C796C0;
+u32 fn56_141C796C0(u8*, u64, u64);
+u32 sub_141C796C0(u8* p, u64 b, u64 c) {
+    Node56* head = &(*g_list56_141C796C0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C796C0(p, b, c);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79700 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79700** g_list56_141C79700;
+u32 fn56_141C79700(u8*, u64, u64);
+u32 sub_141C79700(u8* p, u64 b, u64 c) {
+    Node56* head = &(*g_list56_141C79700)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79700(p, b, c);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79740 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79740** g_list56_141C79740;
+u32 fn56_141C79740(u8*, u64, u64);
+u32 sub_141C79740(u8* p, u64 b, u64 c) {
+    Node56* head = &(*g_list56_141C79740)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79740(p, b, c);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79780 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79780** g_list56_141C79780;
+u32 fn56_141C79780(u8*, u64, u64);
+u32 sub_141C79780(u8* p, u64 b, u64 c) {
+    Node56* head = &(*g_list56_141C79780)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79780(p, b, c);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79880 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79880** g_list56_141C79880;
+u32 fn56_141C79880(u8*, u64, u64);
+u32 sub_141C79880(u8* p, u64 b, u64 c) {
+    Node56* head = &(*g_list56_141C79880)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79880(p, b, c);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79AF0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79AF0** g_list56_141C79AF0;
+u32 fn56_141C79AF0(u8*, u64, u64);
+u32 sub_141C79AF0(u8* p, u64 b, u64 c) {
+    Node56* head = &(*g_list56_141C79AF0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79AF0(p, b, c);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79B70 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79B70** g_list56_141C79B70;
+u32 fn56_141C79B70(u8*, u64, u64);
+u32 sub_141C79B70(u8* p, u64 b, u64 c) {
+    Node56* head = &(*g_list56_141C79B70)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79B70(p, b, c);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79BB0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79BB0** g_list56_141C79BB0;
+u32 fn56_141C79BB0(u8*, u64, u64);
+u32 sub_141C79BB0(u8* p, u64 b, u64 c) {
+    Node56* head = &(*g_list56_141C79BB0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79BB0(p, b, c);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79EB0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79EB0** g_list56_141C79EB0;
+u32 fn56_141C79EB0(u8*, u64, u64);
+u32 sub_141C79EB0(u8* p, u64 b, u64 c) {
+    Node56* head = &(*g_list56_141C79EB0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79EB0(p, b, c);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C79FB0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C79FB0** g_list56_141C79FB0;
+u32 fn56_141C79FB0(u8*, u64, u64);
+u32 sub_141C79FB0(u8* p, u64 b, u64 c) {
+    Node56* head = &(*g_list56_141C79FB0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C79FB0(p, b, c);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A230 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A230** g_list56_141C7A230;
+u32 fn56_141C7A230(u8*, u64, u64);
+u32 sub_141C7A230(u8* p, u64 b, u64 c) {
+    Node56* head = &(*g_list56_141C7A230)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A230(p, b, c);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A430 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A430** g_list56_141C7A430;
+u32 fn56_141C7A430(u8*, u64, u64);
+u32 sub_141C7A430(u8* p, u64 b, u64 c) {
+    Node56* head = &(*g_list56_141C7A430)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A430(p, b, c);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7A7F0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7A7F0** g_list56_141C7A7F0;
+u32 fn56_141C7A7F0(u8*, u64, u64);
+u32 sub_141C7A7F0(u8* p, u64 b, u64 c) {
+    Node56* head = &(*g_list56_141C7A7F0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7A7F0(p, b, c);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7AA10 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7AA10** g_list56_141C7AA10;
+u32 fn56_141C7AA10(u8*, u64, u64);
+u32 sub_141C7AA10(u8* p, u64 b, u64 c) {
+    Node56* head = &(*g_list56_141C7AA10)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7AA10(p, b, c);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
+struct List56_141C7ADD0 { u8 pad[0x8]; Node56 head; };
+extern List56_141C7ADD0** g_list56_141C7ADD0;
+u32 fn56_141C7ADD0(u8*, u64, u64);
+u32 sub_141C7ADD0(u8* p, u64 b, u64 c) {
+    Node56* head = &(*g_list56_141C7ADD0)->head;
+    Node56* target = p ? (Node56*)(p + 0x8) : nullptr;
+    Node56* cur = head->next;
+    do {
+        if (cur == target) return fn56_141C7ADD0(p, b, c);
+        cur = cur->next;
+    } while (cur != head);
+    return 0x25;
+}
+
 } // namespace wow
