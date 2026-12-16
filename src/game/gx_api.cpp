@@ -1877,6 +1877,15 @@ extern u8 g_225_2519F80_obj1;
 extern u8 g_225_2519F80_obj2;
 extern "C" void h_225_2519F80_1(void*);
 extern "C" void h_225_2519F80_2(void*);
+extern u8 g_226_20DDA10_1;
+extern u8 g_226_20DDA10_2;
+extern "C" void h_226_20DDA10_1(void*, void*, void*, void*);
+extern "C" void h_226_20DDA10_2(void*);
+struct S_226_2296400 { u8 pad[0x18]; u64 m_18; u64 m_20; };
+extern "C" void h_226_2296400_1(void*);
+extern "C" void h_226_2296400_2(void*);
+extern "C" void h_226_2296400_3(void*);
+extern "C" void h_226_2296400_free(void*, u32);
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -8767,6 +8776,23 @@ void sub_142519F80() {
         g_225_2519F80_flag = 0;
         h_225_2519F80_1(&g_225_2519F80_obj1);
         h_225_2519F80_2(&g_225_2519F80_obj2);
+    }
+}
+
+
+void sub_1420DDA10(void**** a1) {
+    h_226_20DDA10_1(***a1, a1, &g_226_20DDA10_1, &g_226_20DDA10_2);
+    h_226_20DDA10_2(a1);
+}
+
+void sub_142296400(S_226_2296400** a1, S_226_2296400* a2) {
+    S_226_2296400* old = *a1;
+    *a1 = a2;
+    if (old) {
+        h_226_2296400_1(old);
+        h_226_2296400_2(&old->m_20);
+        h_226_2296400_3(&old->m_18);
+        h_226_2296400_free(old, 0x38);
     }
 }
 
