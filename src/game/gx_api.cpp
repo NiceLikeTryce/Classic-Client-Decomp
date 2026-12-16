@@ -148955,4 +148955,14 @@ void* sub_14109B6B0(char* p, u64 a, u32 b, u32 c, u32 d, u32 e, u8 f, u8 g) {
     return p;
 }
 
+// Batch 559
+struct V3_141203010 { float x, y, z; };
+struct B_141203010 { V3_141203010 a, b; };
+B_141203010* sub_141203010(B_141203010* p, V3_141203010* v) { p->a = *v; p->b = *v; return p; }
+void sub_1415976A0(char* a, float* b) {
+    *(float*)(a + 48) += b[0];
+    *(float*)(a + 52) += b[1];
+    *(float*)(a + 56) += b[2];
+}
+
 } // namespace wow
