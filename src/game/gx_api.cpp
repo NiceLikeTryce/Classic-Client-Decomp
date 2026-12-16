@@ -113273,4 +113273,24 @@ void sub_140533158(void** a, void** b, u32* c) { fn14_140533158(*a, *b, *c); }
 void sub_140A02220(char* p) { (*(void(**)(void*))(p + 8))(*(void**)(p + 24)); }
 void sub_141A47AA0(char* p) { (*(void(**)(void*))(p + 32))(*(void**)(p + 24)); }
 
+
+// Batch 415
+u64 sub_14026D7F0(u64* p) { return p[19]; }
+u64 sub_140388B80(u64* p) { return p[16]; }
+u8 sub_1403AAAD0(u8* p) { return p[89]; }
+u64 sub_140406310(u64* p) { return p[264]; }
+void sub_14044DE60(u8* p) { p[69] = 255u; }
+u64 sub_1405368E0(u64* p) { return p[4]; }
+char* sub_14053B8D0(char* p) { return p + 120; }
+void sub_140560EB0(u8* p) { p[40] = 0u; }
+u64 sub_1406048D0(u64* p) { return p[6]; }
+void sub_140874630(u8* p) { p[113] = 0u; }
+void sub_1408BAD50(u8* p) { p[8] = 0u; }
+void sub_14134DBE0(u32* p) { p[6] = 0u; }
+u64 sub_141D57EE0(u64* p) { return p[2]; }
+u8 sub_141DF9F00(u8* p) { return p[62]; }
+void sub_141F83AD0(u8* p, u8 v) { p[5] = v; }
+void sub_141F83B10(u8* p, u8 v) { p[3] = v; }
+u64 sub_14238AF50(u64* p) { return p[901]; }
+
 } // namespace wow
