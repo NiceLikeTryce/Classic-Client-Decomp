@@ -126861,4 +126861,88 @@ char* sub_1424C83C0(char* p, void* a, void* b, char* c, u32 d) {
     return p;
 }
 
+// Batch 480
+extern u8 g_b18_1408F5C40;
+extern void* g_p18_1408F5C40;
+void fn18ka_1408F5C40(void*);
+void sub_1408F5C40(u8 a) {
+    g_b18_1408F5C40 = a;
+    fn18ka_1408F5C40(g_p18_1408F5C40);
+}
+extern void* g_p20k_14095FE70;
+void fn20ka_14095FE70(void*, u32, u32);
+void sub_14095FE70(u32 a) {
+    fn20ka_14095FE70(g_p20k_14095FE70, 0xFFFFD8F0u, a);
+}
+void fn8k_140E74230(void*, u64, u64);
+void sub_140E74230(void* a, u64 b, u64 c) {
+    fn8k_140E74230(a, b, b + c);
+}
+void fn8k_140E74530(void*, u64, u64);
+void sub_140E74530(void* a, u64 b, u64 c) {
+    fn8k_140E74530(a, b, b + c);
+}
+void fn26kb_141129F60(void*, char*, void*, u32);
+void sub_141129F60(char* a, void* b, u32 c) {
+    *(u64*)(a + 16) = 0;
+    fn26kb_141129F60(*(void**)(a + 24), a, b, c);
+}
+void fn26kb_14117C9E0(void*, char*, void*, u32);
+void sub_14117C9E0(char* a, void* b, u32 c) {
+    *(u64*)(a + 16) = 0;
+    fn26kb_14117C9E0(*(void**)(a + 24), a, b, c);
+}
+void fn14kb_1411CE9F0(u64);
+void sub_1411CE9F0(u32 a) {
+    fn14kb_1411CE9F0((u64)a * 0xF4240ULL);
+}
+void fn14kb_1411CEA00(u64);
+void sub_1411CEA00(u32 a) {
+    fn14kb_1411CEA00((u64)a * 0x3E8ULL);
+}
+void fn14kc_141245F30(void*, u32, u32, u32);
+void sub_141245F30(void* a) {
+    fn14kc_141245F30(a, 0u, 1u, 0u);
+}
+void fn23ka_1412E4B90(void*, void*, u32);
+void sub_1412E4B90(char* a, void* b) {
+    fn23ka_1412E4B90(*(void**)(a + 8), b, *(u32*)(*(char**)(a + 392) + 784));
+}
+void fn14kd_1412E7CD0(char*, u8);
+void sub_1412E7CD0(char* a, u8 b) {
+    *(u32*)(a + 6964) = b;
+    fn14kd_1412E7CD0(a, b);
+}
+extern const char g_str19k_1413474E0[];
+void fn19ka_1413474E0(char*, const char*);
+void sub_1413474E0(char* a) {
+    fn19ka_1413474E0(a + 440, g_str19k_1413474E0);
+}
+void fn13ka_14140C980(u32, u32);
+void sub_14140C980(char* a) {
+    fn13ka_14140C980(*(u32*)(a + 6904), 0);
+}
+extern const char g_str19kb_141478500[];
+void fn19kb_141478500(void*, const char*, char*);
+void sub_141478500(void* a, char* b) {
+    fn19kb_141478500(a, g_str19kb_141478500, b + 216);
+}
+void fn17ka_1414E2BA0(char*, char*, char*, char*);
+void sub_1414E2BA0(char* a) {
+    fn17ka_1414E2BA0(a, a + 12, a + 24, a + 36);
+}
+void fn17ka_1414E2BC0(char*, char*, char*, char*);
+void sub_1414E2BC0(char* a) {
+    fn17ka_1414E2BC0(a, a + 16, a + 32, a + 48);
+}
+void fn13kb_14160B510(u32, u32);
+void sub_14160B510(char* a) {
+    fn13kb_14160B510(**(u32**)(a + 32), 0);
+}
+extern const char g_str19k_142510320[];
+void fn19ka_142510320(char*, const char*);
+void sub_142510320(char* a) {
+    fn19ka_142510320(a + 140, g_str19k_142510320);
+}
+
 } // namespace wow
