@@ -151624,4 +151624,18 @@ void sub_1416C0040() {
     g_b_1416C0040 = g_a_1416C0040;
 }
 
+// Batch 633
+u32 g1_140592020(void*, u32);
+void g2_140592020(void*, u32, u32);
+void sub_140592020(void* a, u32 b, u32 c) {
+    if (g1_140592020(a, b) != c) g2_140592020(a, b, c);
+}
+u64* g1_140A33900(void*);
+void g2_140A33900(void*, u64, u64);
+void sub_140A33900(void* a, void* b, u64 c) {
+    u64* p = g1_140A33900(a);
+    g2_140A33900(b, *p, c);
+    *p += c;
+}
+
 } // namespace wow
