@@ -1710,6 +1710,24 @@ struct S_14A6E00 {
 };
 extern "C" void h_14A6E00_1(void*, void*);
 extern "C" void h_14A6E00_2(void*, u16);
+extern "C" u32 h_216_bit(void*);
+extern "C" void* h_70ED50(void*);
+struct V_7AC780 { void (*dtor)(void*, u32); };
+extern V_7AC780** g_7AC780;
+extern void (*g_4E4210_fn)(long long);
+struct S_6C3700 {
+    u8 pad0[0x168];
+    u8 m_168;
+    u8 pad169[0xf];
+    void* m_178;
+};
+extern "C" void h_6C3700(void*);
+struct S_38B200 {
+    u8 pad0[0xa8];
+    void* m_a8;
+    void* m_b0;
+};
+extern "C" void h_38B200(void*, void*, void*);
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -8027,6 +8045,45 @@ void sub_1414A6E00(S_14A6E00* s, i32* idx, void* a3) {
             h_14A6E00_2(e->p, *(u16*)idx);
         }
     }
+}
+
+u32 sub_140361720(void* a) { return (h_216_bit(a) >> 3) & 1; }
+u32 sub_140361740(void* a) { return (h_216_bit(a) >> 13) & 1; }
+u32 sub_140361760(void* a) { return (h_216_bit(a) >> 9) & 1; }
+u32 sub_140361780(void* a) { return (h_216_bit(a) >> 10) & 1; }
+u32 sub_1403617A0(void* a) { return (h_216_bit(a) >> 12) & 1; }
+u32 sub_1403617E0(void* a) { return (h_216_bit(a) >> 2) & 1; }
+u32 sub_1403617C0(void* a) { return (h_216_bit(a) >> 1) & 1; }
+
+u8 sub_14070ED50(void* a) {
+    return h_70ED50(a) != nullptr;
+}
+
+void sub_1407AC780() {
+    if (g_7AC780) {
+        (*g_7AC780)->dtor(g_7AC780, 1);
+    }
+    g_7AC780 = nullptr;
+}
+
+void sub_1404E4210(long long* s) {
+    if (*s != -1) {
+        g_4E4210_fn(*s);
+        *s = -1;
+    }
+}
+
+void sub_1406C3700(S_6C3700* s) {
+    if (s->m_178) {
+        h_6C3700(s->m_178);
+        s->m_168 &= ~0x10;
+        s->m_178 = nullptr;
+    }
+}
+
+void* sub_14038B200(S_38B200* a1, void* a2) {
+    h_38B200(a2, a1->m_a8, a1->m_b0);
+    return a2;
 }
 
 } // namespace wow
