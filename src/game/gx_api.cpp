@@ -68991,4 +68991,39 @@ u32 sub_140372260(HashTab233* self, const u64* key_ptr) {
     return 1;
 }
 
+
+
+// Batch 371
+struct Inner206_vtbl { void* f0; void (*f8)(void*, u64, u32); };
+struct S206 { void* vtbl; void* f8; u32 f10; float f14; u32 f18, f1c; u64 f20, f28, f30, f38; u32 f40; };
+
+struct Inner206_14134B780 { Inner206_vtbl* vtbl; u8 pad[0x1b0]; void* f1b8; };
+struct Obj206_14134B780 { u64 f0; Inner206_14134B780* f8; u64 f10; u8 pad[0x458]; S206* f470; };
+extern void* gv206_14134B780;
+extern const char s_arr206_14134B780[] = { (char)0x44, 'x', 0 };
+void fn206_1_14134B780(Obj206_14134B780*, u8);
+void fn206_2_14134B780(void*, u32);
+S206* fn_alloc206_14134B780(u32, u32, const char*, u32, u32, u32);
+void sub_14134B780(Obj206_14134B780* self) {
+    fn206_1_14134B780(self, 0x3);
+    self->f8->vtbl->f8(self->f8, self->f10, 0);
+    fn206_2_14134B780(self->f8->f1b8, 0x2);
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr206_14134B780 + 1;
+    u32 c = (u8)s_arr206_14134B780[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    S206* s = fn_alloc206_14134B780(0x48, 0x3, s_arr206_14134B780, h, 0x1bd1, 0);
+    s->f8 = self;
+    s->f14 = 5.0f;
+    s->f10 = 0x101;
+    s->f18 = 0;
+    s->f20 = 0;
+    s->f28 = 0;
+    s->f30 = 0;
+    s->f38 = 0;
+    s->f40 = 0x9d;
+    s->vtbl = &gv206_14134B780;
+    self->f470 = s;
+}
+
 } // namespace wow

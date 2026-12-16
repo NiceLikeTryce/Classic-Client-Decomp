@@ -240111,3 +240111,4 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141F37CF0,0x01F37CF0,208,sub_141F37CF0,matched,src/game/gx_api.cpp,
 0x0000000141F37DC0,0x01F37DC0,208,sub_141F37DC0,matched,src/game/gx_api.cpp,
 0x0000000140372260,0x00372260,233,sub_140372260,matched,src/game/gx_api.cpp,
+0x000000014134B780,0x0134B780,206,sub_14134B780,matched,src/game/gx_api.cpp,
