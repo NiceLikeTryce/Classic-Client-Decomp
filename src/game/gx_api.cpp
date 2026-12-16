@@ -149029,4 +149029,9 @@ void sub_1422BDCC0(char* p, char* d, long long n) {
     *(char**)(p + 24) = d;
 }
 
+// Batch 564
+u32 sub_1414F0DF0(u8 v) {
+    return v == 0x2;
+}
+
 } // namespace wow

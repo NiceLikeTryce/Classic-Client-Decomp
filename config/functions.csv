@@ -135140,7 +135140,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001414F0DAB,0x014F0DAB,64,sub_1414F0DAB,todo,src/game/block_083.cpp,0x02A88970
 0x00000001414F0DEB,0x014F0DEB,3,sub_1414F0DEB,matched,src/game/gx_api.cpp,
 0x00000001414F0DEE,0x014F0DEE,2,sub_1414F0DEE,todo,src/game/block_083.cpp,
-0x00000001414F0DF0,0x014F0DF0,9,sub_1414F0DF0,todo,src/game/block_000.cpp,
+0x00000001414F0DF0,0x014F0DF0,9,sub_1414F0DF0,matched,src/game/gx_api.cpp,
 0x00000001414F0DF9,0x014F0DF9,62,sub_1414F0DF9,todo,src/game/block_083.cpp,
 0x00000001414F0E40,0x014F0E40,234,sub_1414F0E40,wip,src/game/block_083.cpp,0x0298F634
 0x00000001414F0F30,0x014F0F30,55,sub_1414F0F30,wip,src/game/block_083.cpp,0x0298F614
