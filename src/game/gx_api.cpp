@@ -1591,6 +1591,24 @@ extern Obj_21A36F0* g_21A36F0_head;
 extern "C" void h_21A36F0_lock(void*);
 extern "C" void h_21A36F0_unlock(void*);
 extern "C" void h_21A36F0_init(Obj_21A36F0**);
+extern "C" void h_210_51c(void*);
+template <int Id>
+struct C_210_51 {
+    u64 m_08;
+    u64 m_10;
+    u64 m_18;
+    u64 m_20;
+    virtual void dtor() {}
+    __forceinline C_210_51() {
+        h_210_51c(&m_08);
+        m_10 = 0;
+        m_18 = 0;
+        m_20 = 0;
+    }
+};
+extern "C" void h_210_59(void*);
+extern u64 g_210_arr[3];
+extern "C" void h_210_arr(u64*);
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7709,6 +7727,34 @@ Obj_21A36F0* sub_1421A36F0() {
     if (p->sub) ++p->sub->cnt;
     h_21A36F0_unlock(&g_21A36F0_lock);
     return p;
+}
+
+C_210_51<0>* sub_141E01950(C_210_51<0>* s) { return new (s) C_210_51<0>(); }
+C_210_51<1>* sub_141E66440(C_210_51<1>* s) { return new (s) C_210_51<1>(); }
+C_210_51<2>* sub_141E8B110(C_210_51<2>* s) { return new (s) C_210_51<2>(); }
+C_210_51<3>* sub_141ED14D0(C_210_51<3>* s) { return new (s) C_210_51<3>(); }
+C_210_51<4>* sub_141EFF520(C_210_51<4>* s) { return new (s) C_210_51<4>(); }
+
+struct S_1A7B830 {
+    u8 pad0[0x38];
+    void* m_38;
+    void* m_40;
+};
+void sub_141A7B830(S_1A7B830* s) {
+    if (s->m_40) {
+        h_210_59(s->m_40);
+        s->m_40 = nullptr;
+    }
+    if (s->m_38) {
+        h_210_59(s->m_38);
+        s->m_38 = nullptr;
+    }
+}
+
+void sub_1408B85B0() {
+    for (int i = 0; i < 3; ++i) {
+        h_210_arr(&g_210_arr[i]);
+    }
 }
 
 } // namespace wow
