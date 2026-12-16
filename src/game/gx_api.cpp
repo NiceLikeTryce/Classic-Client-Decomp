@@ -1826,6 +1826,22 @@ extern "C" u32 h_222_220ECD0();
 extern u8 g_222_2380210_1;
 extern u8 g_222_2380210_2;
 extern "C" void h_222_2380210(void*, void*, void*, void*, void*, void*);
+extern "C" void h_223_2B1AC0(void*, void*, u32, void*, u32, u32, u32);
+struct Buf32_223 { u8 data[32]; };
+extern u8 g_223_9F7AD0;
+extern "C" void h_223_9F7AD0(void*, Buf32_223*, void*);
+struct S24_223 { u64 a, b, c; };
+extern "C" S24_223* h_223_159DF90(void*, void*, u32);
+struct S_223_1B5BDC0 { u64 m_00; void* m_08; u32 m_10; };
+extern u8 g_223_1B5BDC0;
+extern "C" void h_223_1B5BDC0(void*, void*, i32, u32);
+struct Res_21FE7B0 { u32 ok; void* val; };
+extern "C" void h_223_21FE7B0(void*, Res_21FE7B0*, void*, void*, u32);
+extern "C" u8* h_223_221EA50(void*, void*, void*);
+extern "C" u8 h_223_2375E70(void*);
+extern "C" u8 h_223_24E10B0(void*);
+struct S_223_2561EB0 { u64 m_0; u8 m_8; u8 pad[7]; u64 m_10; };
+extern "C" void h_223_2561EB0(void*);
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -8552,6 +8568,56 @@ u32 sub_14220ECD0(Obj_220ECD0* s) {
 
 void sub_142380210(void* a1, void* a2, void* a3, void* a4) {
     h_222_2380210(a1, a2, a3, a4, &g_222_2380210_1, &g_222_2380210_2);
+}
+
+
+void sub_1402B1AC0(void* a1, void* a2, u32 a3, void* a4) {
+    h_223_2B1AC0(a1, a2, 3, a4, 0, a3, 0);
+}
+
+void sub_1409F7AD0(void* a1) {
+    Buf32_223 tmp;
+    h_223_9F7AD0(&g_223_9F7AD0, &tmp, a1);
+}
+
+void sub_14159DF90(u8* a1, S24_223* a2) {
+    u8 buf[32];
+    *a2 = *h_223_159DF90(buf, a1 + 0x60, 8);
+}
+
+void sub_141B5BDC0(S_223_1B5BDC0* s) {
+    if (s->m_08) {
+        h_223_1B5BDC0(s->m_08, &g_223_1B5BDC0, -2, 0);
+    }
+    s->m_10 = 0;
+    *(u32*)&s->m_00 = 0;
+    s->m_08 = nullptr;
+}
+
+void* sub_1421FE7B0(u8* a1, void* a2) {
+    Res_21FE7B0 res;
+    h_223_21FE7B0(*(void**)(a1 + 0x90), &res, a1, a2, 5);
+    return res.ok ? res.val : nullptr;
+}
+
+u32 sub_14221EA50(void* a1, void* a2) {
+    u8 buf[32];
+    return h_223_221EA50(a1, buf, a2)[0x18];
+}
+
+u8 sub_142375E70(u8* a1) {
+    return (h_223_2375E70(a1 + 4) >> 5) & 1;
+}
+
+u8 sub_1424E10B0(void* a1) {
+    return h_223_24E10B0(a1) != 0;
+}
+
+void sub_142561EB0(S_223_2561EB0* s) {
+    if (!s->m_8) {
+        h_223_2561EB0(&s->m_10);
+        s->m_8 = 1;
+    }
 }
 
 } // namespace wow
