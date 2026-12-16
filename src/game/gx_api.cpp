@@ -147080,4 +147080,19 @@ u8 sub_142544510(char* p) { return (*(u32*)(p + 16) >> 6) & 1; }
 u8 sub_142544530(char* p) { return (*(u32*)(p + 16) >> 3) & 1; }
 u8 sub_142544540(char* p) { return (*(u32*)(p + 16) >> 7) & 1; }
 
+// Batch 522
+void* sub_140AE1CA0(char* p, u8 a, u32 b) { *(u32*)p = b; *(u8*)(p + 4) = a; return p; }
+void sub_141585370(char* p) {
+    *(u64*)(p + 20) = 0;
+    *(u64*)(p + 28) = 0;
+    *(u64*)(p + 36) = 0;
+    *(u32*)(p + 16) = 0;
+}
+void sub_141E74AC0(char* p) {
+    *(u64*)(p + 16) = 0;
+    *(u64*)(p + 24) = 0;
+    *(u64*)(p + 32) = 0;
+    *(u32*)(p + 40) = 0;
+}
+
 } // namespace wow
