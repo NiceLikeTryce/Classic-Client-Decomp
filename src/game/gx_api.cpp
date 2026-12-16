@@ -2173,6 +2173,23 @@ extern u8 g_246_14097CC70;
 extern u8 g_246_1415CEC50;
 struct Vt_247_10_u32 { void* pad[2]; void (*fn)(void*, u32); };
 struct Obj_247_10_u32 { Vt_247_10_u32* vt; };
+struct S_1406F4900 { void* vt; u64 m_08; u64 m_10; u64 m_18; u32 m_20; u32 pad_24; u64 m_28; u8 m_30; };
+extern u8 g_vt_1406F4900[];
+S_1406F4900* sub_1406F4900(S_1406F4900* s, u64 a2);
+struct S_140ACED30 { void* vt; u64 pad_08[2]; u32 m_18; u32 pad_1c; u32 m_20; u32 m_24; };
+extern u8 g_vt_140ACED30[];
+S_140ACED30* sub_140ACED30(S_140ACED30* s, u32 a2, u32 a3);
+struct S_140AD7650 { void* vt; u64 pad_08[2]; u32 m_18; u32 pad_1c; u32 m_20; u32 m_24; u32 m_28; u32 m_2c; u8 m_30; };
+extern u8 g_vt_140AD7650[];
+S_140AD7650* sub_140AD7650(S_140AD7650* s, u32 a2, u32 a3, u32 a4, u32 a5, u8 a6);
+extern void* g_1417AD5B0_a;
+extern void* g_1417AD5B0_b;
+extern u8 g_fn1_1417AD5B0[];
+extern u8 g_fn2_1417AD5B0[];
+void sub_1417AD5B0();
+extern u8 g_vt_141C5CC70[];
+void sub_141C5CC70(u8* s, u32 a2);
+
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -10360,6 +10377,47 @@ void sub_141F91C30(u8* s) {
 void sub_141FA2820(u8* s) {
     Obj_243<5>* p = *(Obj_243<5>**)(s + 0xf18);
     p->vt->fn(p);
+}
+
+S_1406F4900* sub_1406F4900(S_1406F4900* s, u64 a2) {
+    s->m_08 = 8;
+    s->vt = &g_vt_1406F4900;
+    s->m_18 = 0;
+    s->m_10 = 0;
+    s->m_20 = 0x3f800000u;
+    s->m_28 = a2;
+    s->m_30 = 1;
+    return s;
+}
+
+S_140ACED30* sub_140ACED30(S_140ACED30* s, u32 a2, u32 a3) {
+    s->m_18 = 0;
+    s->vt = &g_vt_140ACED30;
+    s->m_20 = a2;
+    s->m_24 = a3;
+    return s;
+}
+
+S_140AD7650* sub_140AD7650(S_140AD7650* s, u32 a2, u32 a3, u32 a4, u32 a5, u8 a6) {
+    s->m_18 = 0;
+    s->vt = &g_vt_140AD7650;
+    s->m_2c = a5;
+    s->m_30 = a6;
+    s->m_20 = a2;
+    s->m_24 = a3;
+    s->m_28 = a4;
+    return s;
+}
+
+void sub_1417AD5B0() {
+    g_1417AD5B0_a = &g_fn1_1417AD5B0;
+    g_1417AD5B0_b = &g_fn2_1417AD5B0;
+}
+
+void sub_141C5CC70(u8* s, u32 a2) {
+    if (*(void**)(s + 0x218) == &g_vt_141C5CC70) {
+        s[0x1d1] = (a2 != 0);
+    }
 }
 
 } // namespace wow
