@@ -1512,6 +1512,20 @@ static const char g_str_14086C770[] = "D3";
 static const char g_str_14086C7D0[] = "D4";
 static const char g_str_140A1B500[] = "D5";
 
+struct Elem_203 {
+    void* p;
+    u32 pad;
+    u8 flag;
+    u8 pad2[3];
+};
+struct Arr_203 {
+    Elem_203* data;
+    u64 count;
+    long long cap;
+};
+extern "C" void h_203_free(void*, void*, i32, i32);
+extern u8 g_203_s1;
+extern u8 g_203_s2;
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7445,5 +7459,19 @@ u8* sub_1424D7690(u8* s, u32 flags) {
         h_201_dtor2(s, 0x148u);
     }
     return s;
+}
+void sub_140A430E0(Arr_203* a) {
+    Elem_203* it = a->data;
+    Elem_203* end = it + a->count;
+    while (it != end) {
+        if (it->p && it->flag) {
+            h_203_free(it->p, &g_203_s1, 0x82, 0);
+        }
+        ++it;
+    }
+    if (a->cap >= 0) {
+        h_203_free(a->data, &g_203_s2, -6, 0);
+        a->data = nullptr;
+    }
 }
 } // namespace wow
