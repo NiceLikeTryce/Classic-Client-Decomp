@@ -148889,4 +148889,32 @@ bool sub_14236CF60(u16 x) { return (u16)(x | 0x3u) == 0x3u; }
 bool sub_14236CFA0(u16 x) { return (u16)(x | 0x7u) == 0x7u; }
 float sub_142518250(char* p, u32 i) { return *(float*)(p + (u64)i * 4 + 1788); }
 
+// Batch 555
+extern u64 g_14050F030;
+u64 sub_14050F030(u64 x) { u64 k = g_14050F030; return _rotr64(k ^ x, (int)k & 0x3F); }
+extern const u8 tbl_140534020[];
+bool sub_140534020(int i, int j) { return tbl_140534020[(long long)i * 12 + j] != 0; }
+struct S16_140A63A60 { u64 a, b; };
+u8 sub_140A63A60(char* a, char* b) {
+    *(u8*)(a + 32) = *(u8*)(b + 32);
+    *(u8*)(a + 33) = *(u8*)(b + 33);
+    *(S16_140A63A60*)(a + 40) = *(S16_140A63A60*)(b + 40);
+    *(u32*)(a + 56) = *(u32*)(b + 56);
+    return 1;
+}
+u8 sub_140A9E2C0(char* a, char* b) {
+    *(u8*)(a + 32) = *(u8*)(b + 32);
+    *(u8*)(a + 33) = *(u8*)(b + 33);
+    *(u8*)(a + 34) = *(u8*)(b + 34);
+    *(u8*)(a + 35) = *(u8*)(b + 35);
+    return 1;
+}
+u8 sub_140A9F250(char* a, char* b) {
+    *(u8*)(a + 48) = *(u8*)(b + 48);
+    *(u8*)(a + 49) = *(u8*)(b + 49);
+    *(u8*)(a + 50) = *(u8*)(b + 50);
+    *(u8*)(a + 51) = *(u8*)(b + 51);
+    return 1;
+}
+
 } // namespace wow
