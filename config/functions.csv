@@ -259864,3 +259864,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001422A30E0,0x022A30E0,28,sub_1422A30E0,matched,src/game/gx_api.cpp,
 0x0000000142308F50,0x02308F50,29,sub_142308F50,matched,src/game/gx_api.cpp,
 0x0000000142516550,0x02516550,31,sub_142516550,matched,src/game/gx_api.cpp,
+0x000000014024E030,0x0024E030,28,sub_14024E030,matched,src/game/gx_api.cpp,
+0x0000000140436190,0x00436190,28,sub_140436190,matched,src/game/gx_api.cpp,
+0x00000001404361B0,0x004361B0,28,sub_1404361B0,matched,src/game/gx_api.cpp,
+0x00000001409E99D0,0x009E99D0,29,sub_1409E99D0,matched,src/game/gx_api.cpp,
