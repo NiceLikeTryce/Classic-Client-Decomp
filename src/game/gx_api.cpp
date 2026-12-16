@@ -53599,4 +53599,31 @@ void sub_1401FE470() {
     fn20_3_1401FE470(&g20_at_1401FE470);
 }
 
+
+
+// Batch 345
+void fn17_14211B430(void*, void*, void*, __m128i*);
+void sub_14211B430(void* c, void* a, void* b, __m128i* d) {
+    __m128i tmp;
+    _mm_storeu_si128(&tmp, _mm_loadu_si128(d));
+    fn17_14211B430(a, b, c, &tmp);
+    *d = tmp;
+}
+
+void fn17_14211B470(void*, void*, void*, __m128i*);
+void sub_14211B470(void* c, void* a, void* b, __m128i* d) {
+    __m128i tmp;
+    _mm_storeu_si128(&tmp, _mm_loadu_si128(d));
+    fn17_14211B470(a, b, c, &tmp);
+    *d = tmp;
+}
+
+void fn17_14211B4B0(void*, void*, void*, __m128i*);
+void sub_14211B4B0(void* c, void* a, void* b, __m128i* d) {
+    __m128i tmp;
+    _mm_storeu_si128(&tmp, _mm_loadu_si128(d));
+    fn17_14211B4B0(a, b, c, &tmp);
+    *d = tmp;
+}
+
 } // namespace wow
