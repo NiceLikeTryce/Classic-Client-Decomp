@@ -126139,4 +126139,81 @@ u8 sub_1424B5F30(char* a, char* b) {
     return 1;
 }
 
+// Batch 473
+extern float g_src15x_1401964F0[4];
+extern float g_dst15x_1401964F0[4];
+void sub_1401964F0() {
+    _mm_storeu_ps(g_dst15x_1401964F0, _mm_loadu_ps(g_src15x_1401964F0));
+}
+extern float g_src15x_1401968C0[4];
+extern float g_dst15x_1401968C0[4];
+void sub_1401968C0() {
+    _mm_storeu_ps(g_dst15x_1401968C0, _mm_loadu_ps(g_src15x_1401968C0));
+}
+struct E12_1402175C0 { u8 b[0x30]; };
+void sub_1402175C0(E12_1402175C0** p, long long n) {
+    *p += n;
+}
+void fn40d_1402B12D0(void*, void*, void*);
+void* sub_1402B12D0(char* a, void* b) {
+    fn40d_1402B12D0(b, *(void**)(a + 568), *(void**)(a + 576));
+    return b;
+}
+void fn40d_14038CB70(void*, void*, void*);
+void* sub_14038CB70(char* a, void* b) {
+    fn40d_14038CB70(b, *(void**)(a + 128), *(void**)(a + 136));
+    return b;
+}
+struct S16_140423260 { u64 a; u32 b; u8 pad[4]; };
+S16_140423260* sub_140423260(S16_140423260* first, S16_140423260* last, S16_140423260* dst) {
+    for (; first != last; ++first, ++dst) {
+        dst->a = first->a;
+        dst->b = first->b;
+    }
+    return dst;
+}
+bool sub_140538110(void* a, void* b) {
+    return a == b;
+}
+extern float g_f12z_1408AECE0;
+void sub_1408AECE0() {
+    g_f12z_1408AECE0 = 0.0f;
+}
+extern float g_f12z_1408B7690;
+void sub_1408B7690() {
+    g_f12z_1408B7690 = 0.0f;
+}
+extern float g_f12z_1408B79F0;
+void sub_1408B79F0() {
+    g_f12z_1408B79F0 = 0.0f;
+}
+bool sub_1408CA000(char* p) {
+    return (*(u16*)(p + 416) >> 10) & 1;
+}
+struct E12_14097B5D0 { u8 b[0x18]; };
+void sub_14097B5D0(E12_14097B5D0** p, long long n) {
+    *p += n;
+}
+bool sub_1409DABA0(void*, char* b) {
+    return (*(u8*)(b + 16) & 0x42u) == 0x40u;
+}
+void sub_140A157C0(char* p) {
+    if (p) *(u32*)(p + 456) |= 0x40u;
+}
+struct E12_141308B30 { u8 b[0xC]; };
+void sub_141308B30(E12_141308B30** p, long long n) {
+    *p += n;
+}
+void fn40d_141704DD0(void*, void*, void*);
+void* sub_141704DD0(char* a, void* b) {
+    fn40d_141704DD0(b, *(void**)(a + 592), *(void**)(a + 600));
+    return b;
+}
+void sub_1420EA3C0(char* p) {
+    if (p) *(u32*)(p + 364) |= 0x1u;
+}
+void sub_1420EA4A0(char* p) {
+    if (p) *(u32*)(p + 364) |= 0x20u;
+}
+
 } // namespace wow
