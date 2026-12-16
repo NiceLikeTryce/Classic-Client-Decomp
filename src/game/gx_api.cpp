@@ -151730,4 +151730,15 @@ u32 sub_1404C45B0() {
     return g_fn_1404C45B0() ? 0 : 3221225473u;
 }
 
+// Batch 638
+void g1_14050224C();
+void g2_14050224C();
+bool sub_14050224C(u8 a) {
+    if (!a) {
+        g1_14050224C();
+        g2_14050224C();
+    }
+    return true;
+}
+
 } // namespace wow
