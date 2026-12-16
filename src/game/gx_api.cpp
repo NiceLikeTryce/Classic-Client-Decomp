@@ -149993,4 +149993,77 @@ bool sub_140BA6660(char* a, const char* b) {
     return true;
 }
 
+// Batch 590
+const char* g_fn_1404D19A0();
+extern const char g_empty_1404D19A0[];
+const char* sub_1404D19A0() {
+    const char* s = g_fn_1404D19A0();
+    return s ? s : g_empty_1404D19A0;
+}
+bool g_fn_14056CC60();
+u32 sub_14056CC60() {
+    return !g_fn_14056CC60();
+}
+short g_fn_140BB7510(double);
+bool sub_140BB7510(const char* p) {
+    return g_fn_140BB7510((double)*(const float*)(p + 8)) <= 0;
+}
+short g_fn_140C29710(double);
+bool sub_140C29710(const char* p) {
+    return g_fn_140C29710((double)*(const float*)(p + 24)) <= 0;
+}
+short g_fn_140C4AC70(double);
+bool sub_140C4AC70(const char* p) {
+    return g_fn_140C4AC70((double)*(const float*)(p + 4)) <= 0;
+}
+extern const float g_c_14119C580;
+int g_fn_14119C580(char*, float);
+bool sub_14119C580(char* p) {
+    return g_fn_14119C580(p + 32, g_c_14119C580) != 0;
+}
+extern char g_obj_141386830[];
+void g_fn_141386830(void*, u32, u32, u64*);
+void sub_141386830(u32 a) {
+    u64 out;
+    g_fn_141386830(g_obj_141386830, a, 0, &out);
+}
+int g_fn_1413E95C0();
+int sub_1413E95C0() {
+    return g_fn_1413E95C0() ? 0 : 2;
+}
+extern char g_obj_141635B50[];
+void g_fn_141635B50(void*, u32, u32, u64*);
+void sub_141635B50(u32 a) {
+    u64 out;
+    g_fn_141635B50(g_obj_141635B50, a, 0, &out);
+}
+extern char g_obj_141636A80[];
+void g_fn_141636A80(void*, u32, u32, u64*);
+void sub_141636A80(u32 a) {
+    u64 out;
+    g_fn_141636A80(g_obj_141636A80, a, 0, &out);
+}
+extern char g_obj_141656360[];
+int g_fn_141656360(void*, u32, u32);
+bool sub_141656360(u32 a) {
+    return g_fn_141656360(g_obj_141656360, 0, a) != 0;
+}
+extern char g_obj_1416567C0[];
+int g_fn_1416567C0(void*, u32, u32);
+bool sub_1416567C0(u32 a) {
+    return g_fn_1416567C0(g_obj_1416567C0, 0, a) != 0;
+}
+extern int g_v_141867600;
+void g_fn_141867600(void*, double);
+int sub_141867600(void* p) {
+    g_fn_141867600(p, (double)g_v_141867600);
+    return 1;
+}
+void g_fn_141D14C40(char*, u64, u32);
+u32 sub_141D14C40(char* p) {
+    char* q = p ? (p - 56) : nullptr;
+    g_fn_141D14C40(q, *(u64*)(q + 592), *(u32*)(q + 584));
+    return 0;
+}
+
 } // namespace wow
