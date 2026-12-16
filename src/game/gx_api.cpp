@@ -3343,6 +3343,199 @@ extern u32 g_1411AD080_b;
 extern void fn_1411AD080(void*);
 void sub_1411AD080();
 
+struct S_140A80720 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_140A80720[];
+extern void ctor_140A80720(void*);
+S_140A80720* sub_140A80720(S_140A80720* s);
+struct S_140A827F0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_140A827F0[];
+extern void ctor_140A827F0(void*);
+S_140A827F0* sub_140A827F0(S_140A827F0* s);
+struct S_140A864F0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_140A864F0[];
+extern void ctor_140A864F0(void*);
+S_140A864F0* sub_140A864F0(S_140A864F0* s);
+struct S_140ADB5A0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_140ADB5A0[];
+extern void ctor_140ADB5A0(void*);
+S_140ADB5A0* sub_140ADB5A0(S_140ADB5A0* s);
+struct S_140AE1550 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_140AE1550[];
+extern void ctor_140AE1550(void*);
+S_140AE1550* sub_140AE1550(S_140AE1550* s);
+struct S_140AE26C0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_140AE26C0[];
+extern void ctor_140AE26C0(void*);
+S_140AE26C0* sub_140AE26C0(S_140AE26C0* s);
+struct S_140AE8AD0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_140AE8AD0[];
+extern void ctor_140AE8AD0(void*);
+S_140AE8AD0* sub_140AE8AD0(S_140AE8AD0* s);
+struct S_140C1F600 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_140C1F600[];
+extern void ctor_140C1F600(void*);
+S_140C1F600* sub_140C1F600(S_140C1F600* s);
+struct S_1424C2360 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C2360[];
+extern void ctor_1424C2360(void*);
+S_1424C2360* sub_1424C2360(S_1424C2360* s);
+struct S_1424C2410 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C2410[];
+extern void ctor_1424C2410(void*);
+S_1424C2410* sub_1424C2410(S_1424C2410* s);
+struct S_1424C2640 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C2640[];
+extern void ctor_1424C2640(void*);
+S_1424C2640* sub_1424C2640(S_1424C2640* s);
+struct S_1424C26C0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C26C0[];
+extern void ctor_1424C26C0(void*);
+S_1424C26C0* sub_1424C26C0(S_1424C26C0* s);
+struct S_1424C2740 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C2740[];
+extern void ctor_1424C2740(void*);
+S_1424C2740* sub_1424C2740(S_1424C2740* s);
+struct S_1424C2850 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C2850[];
+extern void ctor_1424C2850(void*);
+S_1424C2850* sub_1424C2850(S_1424C2850* s);
+struct S_1424C28D0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C28D0[];
+extern void ctor_1424C28D0(void*);
+S_1424C28D0* sub_1424C28D0(S_1424C28D0* s);
+struct S_1424C33F0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C33F0[];
+extern void ctor_1424C33F0(void*);
+S_1424C33F0* sub_1424C33F0(S_1424C33F0* s);
+struct S_1424C34F0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C34F0[];
+extern void ctor_1424C34F0(void*);
+S_1424C34F0* sub_1424C34F0(S_1424C34F0* s);
+struct S_1424C36F0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C36F0[];
+extern void ctor_1424C36F0(void*);
+S_1424C36F0* sub_1424C36F0(S_1424C36F0* s);
+struct S_1424C3A90 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C3A90[];
+extern void ctor_1424C3A90(void*);
+S_1424C3A90* sub_1424C3A90(S_1424C3A90* s);
+struct S_1424C3B10 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C3B10[];
+extern void ctor_1424C3B10(void*);
+S_1424C3B10* sub_1424C3B10(S_1424C3B10* s);
+struct S_1424C3DE0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C3DE0[];
+extern void ctor_1424C3DE0(void*);
+S_1424C3DE0* sub_1424C3DE0(S_1424C3DE0* s);
+struct S_1424C3F90 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C3F90[];
+extern void ctor_1424C3F90(void*);
+S_1424C3F90* sub_1424C3F90(S_1424C3F90* s);
+struct S_1424C41C0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C41C0[];
+extern void ctor_1424C41C0(void*);
+S_1424C41C0* sub_1424C41C0(S_1424C41C0* s);
+struct S_1424C4240 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C4240[];
+extern void ctor_1424C4240(void*);
+S_1424C4240* sub_1424C4240(S_1424C4240* s);
+struct S_1424C43B0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C43B0[];
+extern void ctor_1424C43B0(void*);
+S_1424C43B0* sub_1424C43B0(S_1424C43B0* s);
+struct S_1424C4430 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C4430[];
+extern void ctor_1424C4430(void*);
+S_1424C4430* sub_1424C4430(S_1424C4430* s);
+struct S_1424C44B0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C44B0[];
+extern void ctor_1424C44B0(void*);
+S_1424C44B0* sub_1424C44B0(S_1424C44B0* s);
+struct S_1424C4530 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C4530[];
+extern void ctor_1424C4530(void*);
+S_1424C4530* sub_1424C4530(S_1424C4530* s);
+struct S_1424C45B0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C45B0[];
+extern void ctor_1424C45B0(void*);
+S_1424C45B0* sub_1424C45B0(S_1424C45B0* s);
+struct S_1424C4630 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C4630[];
+extern void ctor_1424C4630(void*);
+S_1424C4630* sub_1424C4630(S_1424C4630* s);
+struct S_1424C46B0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C46B0[];
+extern void ctor_1424C46B0(void*);
+S_1424C46B0* sub_1424C46B0(S_1424C46B0* s);
+struct S_1424C4730 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C4730[];
+extern void ctor_1424C4730(void*);
+S_1424C4730* sub_1424C4730(S_1424C4730* s);
+struct S_1424C47B0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C47B0[];
+extern void ctor_1424C47B0(void*);
+S_1424C47B0* sub_1424C47B0(S_1424C47B0* s);
+struct S_1424C4830 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C4830[];
+extern void ctor_1424C4830(void*);
+S_1424C4830* sub_1424C4830(S_1424C4830* s);
+struct S_1424C48B0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C48B0[];
+extern void ctor_1424C48B0(void*);
+S_1424C48B0* sub_1424C48B0(S_1424C48B0* s);
+struct S_1424C4930 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C4930[];
+extern void ctor_1424C4930(void*);
+S_1424C4930* sub_1424C4930(S_1424C4930* s);
+struct S_1424C49B0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C49B0[];
+extern void ctor_1424C49B0(void*);
+S_1424C49B0* sub_1424C49B0(S_1424C49B0* s);
+struct S_1424C4A30 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C4A30[];
+extern void ctor_1424C4A30(void*);
+S_1424C4A30* sub_1424C4A30(S_1424C4A30* s);
+struct S_1424C4AB0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C4AB0[];
+extern void ctor_1424C4AB0(void*);
+S_1424C4AB0* sub_1424C4AB0(S_1424C4AB0* s);
+struct S_1424C4B30 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C4B30[];
+extern void ctor_1424C4B30(void*);
+S_1424C4B30* sub_1424C4B30(S_1424C4B30* s);
+struct S_1424C4BB0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C4BB0[];
+extern void ctor_1424C4BB0(void*);
+S_1424C4BB0* sub_1424C4BB0(S_1424C4BB0* s);
+struct S_1424C4C30 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C4C30[];
+extern void ctor_1424C4C30(void*);
+S_1424C4C30* sub_1424C4C30(S_1424C4C30* s);
+struct S_1424C4CB0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C4CB0[];
+extern void ctor_1424C4CB0(void*);
+S_1424C4CB0* sub_1424C4CB0(S_1424C4CB0* s);
+struct S_1424C4E90 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C4E90[];
+extern void ctor_1424C4E90(void*);
+S_1424C4E90* sub_1424C4E90(S_1424C4E90* s);
+struct S_1424C4F10 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C4F10[];
+extern void ctor_1424C4F10(void*);
+S_1424C4F10* sub_1424C4F10(S_1424C4F10* s);
+struct S_1424C4F90 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424C4F90[];
+extern void ctor_1424C4F90(void*);
+S_1424C4F90* sub_1424C4F90(S_1424C4F90* s);
+struct S_1424D6C60 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424D6C60[];
+extern void ctor_1424D6C60(void*);
+S_1424D6C60* sub_1424D6C60(S_1424D6C60* s);
+struct S_1424D6FC0 { void* vt; u64 pad[2]; u32 m_18; u32 pad_1c; u8 m_20; };
+extern u8 g_vt_1424D6FC0[];
+extern void ctor_1424D6FC0(void*);
+S_1424D6FC0* sub_1424D6FC0(S_1424D6FC0* s);
+
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -13711,6 +13904,342 @@ void sub_14040C2B0(const u8* s) {
 void sub_1411AD080() {
     fn_1411AD080(&g_1411AD080_a);
     g_1411AD080_b = 0;
+}
+
+S_140A80720* sub_140A80720(S_140A80720* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_140A80720;
+    ctor_140A80720(&s->m_20);
+    return s;
+}
+
+S_140A827F0* sub_140A827F0(S_140A827F0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_140A827F0;
+    ctor_140A827F0(&s->m_20);
+    return s;
+}
+
+S_140A864F0* sub_140A864F0(S_140A864F0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_140A864F0;
+    ctor_140A864F0(&s->m_20);
+    return s;
+}
+
+S_140ADB5A0* sub_140ADB5A0(S_140ADB5A0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_140ADB5A0;
+    ctor_140ADB5A0(&s->m_20);
+    return s;
+}
+
+S_140AE1550* sub_140AE1550(S_140AE1550* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_140AE1550;
+    ctor_140AE1550(&s->m_20);
+    return s;
+}
+
+S_140AE26C0* sub_140AE26C0(S_140AE26C0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_140AE26C0;
+    ctor_140AE26C0(&s->m_20);
+    return s;
+}
+
+S_140AE8AD0* sub_140AE8AD0(S_140AE8AD0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_140AE8AD0;
+    ctor_140AE8AD0(&s->m_20);
+    return s;
+}
+
+S_140C1F600* sub_140C1F600(S_140C1F600* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_140C1F600;
+    ctor_140C1F600(&s->m_20);
+    return s;
+}
+
+S_1424C2360* sub_1424C2360(S_1424C2360* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C2360;
+    ctor_1424C2360(&s->m_20);
+    return s;
+}
+
+S_1424C2410* sub_1424C2410(S_1424C2410* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C2410;
+    ctor_1424C2410(&s->m_20);
+    return s;
+}
+
+S_1424C2640* sub_1424C2640(S_1424C2640* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C2640;
+    ctor_1424C2640(&s->m_20);
+    return s;
+}
+
+S_1424C26C0* sub_1424C26C0(S_1424C26C0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C26C0;
+    ctor_1424C26C0(&s->m_20);
+    return s;
+}
+
+S_1424C2740* sub_1424C2740(S_1424C2740* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C2740;
+    ctor_1424C2740(&s->m_20);
+    return s;
+}
+
+S_1424C2850* sub_1424C2850(S_1424C2850* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C2850;
+    ctor_1424C2850(&s->m_20);
+    return s;
+}
+
+S_1424C28D0* sub_1424C28D0(S_1424C28D0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C28D0;
+    ctor_1424C28D0(&s->m_20);
+    return s;
+}
+
+S_1424C33F0* sub_1424C33F0(S_1424C33F0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C33F0;
+    ctor_1424C33F0(&s->m_20);
+    return s;
+}
+
+S_1424C34F0* sub_1424C34F0(S_1424C34F0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C34F0;
+    ctor_1424C34F0(&s->m_20);
+    return s;
+}
+
+S_1424C36F0* sub_1424C36F0(S_1424C36F0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C36F0;
+    ctor_1424C36F0(&s->m_20);
+    return s;
+}
+
+S_1424C3A90* sub_1424C3A90(S_1424C3A90* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C3A90;
+    ctor_1424C3A90(&s->m_20);
+    return s;
+}
+
+S_1424C3B10* sub_1424C3B10(S_1424C3B10* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C3B10;
+    ctor_1424C3B10(&s->m_20);
+    return s;
+}
+
+S_1424C3DE0* sub_1424C3DE0(S_1424C3DE0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C3DE0;
+    ctor_1424C3DE0(&s->m_20);
+    return s;
+}
+
+S_1424C3F90* sub_1424C3F90(S_1424C3F90* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C3F90;
+    ctor_1424C3F90(&s->m_20);
+    return s;
+}
+
+S_1424C41C0* sub_1424C41C0(S_1424C41C0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C41C0;
+    ctor_1424C41C0(&s->m_20);
+    return s;
+}
+
+S_1424C4240* sub_1424C4240(S_1424C4240* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C4240;
+    ctor_1424C4240(&s->m_20);
+    return s;
+}
+
+S_1424C43B0* sub_1424C43B0(S_1424C43B0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C43B0;
+    ctor_1424C43B0(&s->m_20);
+    return s;
+}
+
+S_1424C4430* sub_1424C4430(S_1424C4430* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C4430;
+    ctor_1424C4430(&s->m_20);
+    return s;
+}
+
+S_1424C44B0* sub_1424C44B0(S_1424C44B0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C44B0;
+    ctor_1424C44B0(&s->m_20);
+    return s;
+}
+
+S_1424C4530* sub_1424C4530(S_1424C4530* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C4530;
+    ctor_1424C4530(&s->m_20);
+    return s;
+}
+
+S_1424C45B0* sub_1424C45B0(S_1424C45B0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C45B0;
+    ctor_1424C45B0(&s->m_20);
+    return s;
+}
+
+S_1424C4630* sub_1424C4630(S_1424C4630* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C4630;
+    ctor_1424C4630(&s->m_20);
+    return s;
+}
+
+S_1424C46B0* sub_1424C46B0(S_1424C46B0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C46B0;
+    ctor_1424C46B0(&s->m_20);
+    return s;
+}
+
+S_1424C4730* sub_1424C4730(S_1424C4730* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C4730;
+    ctor_1424C4730(&s->m_20);
+    return s;
+}
+
+S_1424C47B0* sub_1424C47B0(S_1424C47B0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C47B0;
+    ctor_1424C47B0(&s->m_20);
+    return s;
+}
+
+S_1424C4830* sub_1424C4830(S_1424C4830* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C4830;
+    ctor_1424C4830(&s->m_20);
+    return s;
+}
+
+S_1424C48B0* sub_1424C48B0(S_1424C48B0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C48B0;
+    ctor_1424C48B0(&s->m_20);
+    return s;
+}
+
+S_1424C4930* sub_1424C4930(S_1424C4930* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C4930;
+    ctor_1424C4930(&s->m_20);
+    return s;
+}
+
+S_1424C49B0* sub_1424C49B0(S_1424C49B0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C49B0;
+    ctor_1424C49B0(&s->m_20);
+    return s;
+}
+
+S_1424C4A30* sub_1424C4A30(S_1424C4A30* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C4A30;
+    ctor_1424C4A30(&s->m_20);
+    return s;
+}
+
+S_1424C4AB0* sub_1424C4AB0(S_1424C4AB0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C4AB0;
+    ctor_1424C4AB0(&s->m_20);
+    return s;
+}
+
+S_1424C4B30* sub_1424C4B30(S_1424C4B30* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C4B30;
+    ctor_1424C4B30(&s->m_20);
+    return s;
+}
+
+S_1424C4BB0* sub_1424C4BB0(S_1424C4BB0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C4BB0;
+    ctor_1424C4BB0(&s->m_20);
+    return s;
+}
+
+S_1424C4C30* sub_1424C4C30(S_1424C4C30* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C4C30;
+    ctor_1424C4C30(&s->m_20);
+    return s;
+}
+
+S_1424C4CB0* sub_1424C4CB0(S_1424C4CB0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C4CB0;
+    ctor_1424C4CB0(&s->m_20);
+    return s;
+}
+
+S_1424C4E90* sub_1424C4E90(S_1424C4E90* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C4E90;
+    ctor_1424C4E90(&s->m_20);
+    return s;
+}
+
+S_1424C4F10* sub_1424C4F10(S_1424C4F10* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C4F10;
+    ctor_1424C4F10(&s->m_20);
+    return s;
+}
+
+S_1424C4F90* sub_1424C4F90(S_1424C4F90* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424C4F90;
+    ctor_1424C4F90(&s->m_20);
+    return s;
+}
+
+S_1424D6C60* sub_1424D6C60(S_1424D6C60* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424D6C60;
+    ctor_1424D6C60(&s->m_20);
+    return s;
+}
+
+S_1424D6FC0* sub_1424D6FC0(S_1424D6FC0* s) {
+    s->m_18 = 0;
+    s->vt = &g_vt_1424D6FC0;
+    ctor_1424D6FC0(&s->m_20);
+    return s;
 }
 
 } // namespace wow
