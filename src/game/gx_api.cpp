@@ -113981,4 +113981,37 @@ u64 sub_141BB96C0() { return g_p_141BB96C0[6]; }
 extern u64* g_p_141BBAFB0;
 u64 sub_141BBAFB0() { return g_p_141BBAFB0[4]; }
 
+
+// Batch 423
+extern void* g_vtbl47c_1404DC930;
+struct Pair47_1404DC930 { void* vtbl; u64 val; };
+void fn47c_1404DC930(void*, void*, int, Pair47_1404DC930*);
+u32 sub_1404DC930(void* a, void* b) {
+    Pair47_1404DC930 pair;
+    pair.val = 0;
+    pair.vtbl = &g_vtbl47c_1404DC930;
+    fn47c_1404DC930(a, b, 0, &pair);
+    return (u32)pair.val;
+}
+extern void* g_vtbl47c_1404DC960;
+struct Pair47_1404DC960 { void* vtbl; u64 val; };
+void fn47c_1404DC960(void*, void*, int, Pair47_1404DC960*);
+u32 sub_1404DC960(void* a, void* b) {
+    Pair47_1404DC960 pair;
+    pair.val = 0;
+    pair.vtbl = &g_vtbl47c_1404DC960;
+    fn47c_1404DC960(a, b, 0, &pair);
+    return (u32)pair.val;
+}
+extern void* g_vtbl47c_1404DC990;
+struct Pair47_1404DC990 { void* vtbl; u64 val; };
+void fn47c_1404DC990(void*, void*, int, Pair47_1404DC990*);
+u32 sub_1404DC990(void* a, void* b) {
+    Pair47_1404DC990 pair;
+    pair.val = 0;
+    pair.vtbl = &g_vtbl47c_1404DC990;
+    fn47c_1404DC990(a, b, 0, &pair);
+    return (u32)pair.val;
+}
+
 } // namespace wow
