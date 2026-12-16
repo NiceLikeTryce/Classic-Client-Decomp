@@ -2189,6 +2189,20 @@ struct Elem_AC1C40 { u8 pad[0x20a8]; };
 extern "C" void h_AC1C40(void*, void*);
 extern u8 g_5DF080;
 extern "C" void h_5DF080(void*, u32, u32, u32*);
+struct Node_357300 {
+    u8 pad[0x490];
+    Node_357300* next;
+};
+extern Node_357300* g_357300_1;
+extern Node_357300* g_357300_2;
+extern u32 g_357300_3;
+extern Node_357300* g_357300_4;
+extern u32 g_357300_5;
+struct S_B1B640 {
+    u16 a;
+    u16 pad;
+    u64 b;
+};
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7164,6 +7178,18 @@ Elem_AC1C40* sub_140AC1C40(Elem_AC1C40* first, Elem_AC1C40* last, Elem_AC1C40* d
 void sub_1405DF080(u32* arr, u32 idx) {
     u32 tmp;
     h_5DF080(&g_5DF080, arr[idx], 0, &tmp);
+}
+
+
+void sub_140357300(Node_357300* n) {
+    if (!g_357300_1) {
+        g_357300_2 = n;
+    } else {
+        g_357300_1->next = n;
+    }
+    u32 c = g_357300_3 + 1;
+    g_357300_4 = n;
+    g_357300_5 = c;
 }
 
 } // namespace wow
