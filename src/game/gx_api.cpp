@@ -114543,4 +114543,41 @@ int sub_14235A420(void* L) {
     return 1;
 }
 
+
+// Batch 434
+extern void* g_L83_14095FF10;
+void fn83a_14095FF10(void*, double);
+void fn83b_14095FF10(void*, const char*);
+void fn83c_14095FF10(void*, int);
+void fn83d_14095FF10(void*, int);
+void sub_14095FF10(const char* s, int v) {
+    void* L = g_L83_14095FF10;
+    fn83a_14095FF10(L, (double)v);
+    fn83b_14095FF10(L, s);
+    fn83c_14095FF10(L, -2);
+    fn83d_14095FF10(L, -10002);
+}
+extern void* g_L75_14095FFC0;
+void fn75a_14095FFC0(void*);
+void fn75b_14095FFC0(void*, const char*);
+void fn75c_14095FFC0(void*, int);
+void fn75d_14095FFC0(void*, int);
+void sub_14095FFC0(const char* s) {
+    void* L = g_L75_14095FFC0;
+    fn75a_14095FFC0(L);
+    fn75b_14095FFC0(L, s);
+    fn75c_14095FFC0(L, -2);
+    fn75d_14095FFC0(L, -10002);
+}
+double lua_tonum78c_14235A3A0(void*, int);
+double fn78c_14235A3A0(double, double*);
+void lua_pushnum78c_14235A3A0(void*, double);
+int sub_14235A3A0(void* L) {
+    double out;
+    double a = fn78c_14235A3A0(lua_tonum78c_14235A3A0(L, 1), &out);
+    lua_pushnum78c_14235A3A0(L, out);
+    lua_pushnum78c_14235A3A0(L, a);
+    return 2;
+}
+
 } // namespace wow
