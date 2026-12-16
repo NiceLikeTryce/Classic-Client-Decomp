@@ -148147,4 +148147,16 @@ bool sub_1407EED70(void** a, void** b) { void* pb = *b; int ka = key_1407EED70(*
 extern int key_1407F2870(void*);
 bool sub_1407F2870(void** a, void** b) { void* pb = *b; int ka = key_1407F2870(*a); return ka < key_1407F2870(pb); }
 
+// Batch 531
+extern void t_1404FAD10(long long, char*, long long);
+void sub_1404FAD10(char* a, char* b, long long c) { long long d = b - a; t_1404FAD10(c - d, a, d); }
+extern u32 f1_1414C18B0(u64, u32);
+extern void f2_1414C18B0(u32);
+void sub_1414C18B0(u64 a) { f2_1414C18B0(f1_1414C18B0(a, 0)); }
+extern u32 f1_1414C18E0(u64, u32);
+extern void f2_1414C18E0(u32);
+void sub_1414C18E0(u64 a) { f2_1414C18E0(f1_1414C18E0(a, 0)); }
+extern void t_1423D1870(long long, char*, long long);
+void sub_1423D1870(char* a, char* b, long long c) { long long d = b - a; t_1423D1870(c - d, a, d); }
+
 } // namespace wow
