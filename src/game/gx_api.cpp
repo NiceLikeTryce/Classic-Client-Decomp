@@ -58602,4 +58602,26 @@ void sub_142549E20(Node124_T<40, 56>** head) {
     }
 }
 
+
+
+// Batch 361
+extern void* gv143_141D99930;
+extern const char s_arr143_141D99930[] = { (char)0x44, 'x', 0 };
+u8* fn_alloc143_141D99930(u32, u32, const char*, u32, u32);
+void fn_init143_141D99930(u8*);
+u8* sub_141D99930() {
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr143_141D99930 + 1;
+    u32 c = (u8)s_arr143_141D99930[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    u8* obj = fn_alloc143_141D99930(0x38, 0xb, s_arr143_141D99930, h, 0xb49);
+    if (obj) {
+        *(void**)obj = &gv143_141D99930;
+        fn_init143_141D99930(obj + 8);
+        *(u64*)(obj + 0x20) = 0; *(u64*)(obj + 0x28) = 0; *(u32*)(obj + 0x30) = 0; *(u64*)(obj + 0x10) = 0; *(u64*)(obj + 0x18) = 0;
+        return obj;
+    }
+    return nullptr;
+}
+
 } // namespace wow
