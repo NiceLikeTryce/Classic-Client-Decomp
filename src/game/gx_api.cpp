@@ -63928,4 +63928,731 @@ u32 sub_141C7ADD0(u8* p, u64 b, u64 c) {
     return 0x25;
 }
 
+
+
+// Batch 364
+struct Pool174 { void** items; int used; int count; int cap; };
+
+struct CodedStream175 { u64 f0; const u8* cur; const u8* end; u8 pad[0xc]; u8 ok_flag; u8 pad2[0x13]; int depth; int max_depth; };
+
+bool read_vi175_1403AB080(CodedStream175*, u32*);
+u32 push_lim175_1403AB080(CodedStream175*, u32);
+bool merge_msg175_1403AB080(void*, CodedStream175*);
+void pop_lim175_1403AB080(CodedStream175*, u32);
+bool sub_1403AB080(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_1403AB080(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_1403AB080(st, len);
+    if (!merge_msg175_1403AB080(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_1403AB080(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_1403AB130(CodedStream175*, u32*);
+u32 push_lim175_1403AB130(CodedStream175*, u32);
+bool merge_msg175_1403AB130(void*, CodedStream175*);
+void pop_lim175_1403AB130(CodedStream175*, u32);
+bool sub_1403AB130(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_1403AB130(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_1403AB130(st, len);
+    if (!merge_msg175_1403AB130(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_1403AB130(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_1403C6DB0(CodedStream175*, u32*);
+u32 push_lim175_1403C6DB0(CodedStream175*, u32);
+bool merge_msg175_1403C6DB0(void*, CodedStream175*);
+void pop_lim175_1403C6DB0(CodedStream175*, u32);
+bool sub_1403C6DB0(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_1403C6DB0(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_1403C6DB0(st, len);
+    if (!merge_msg175_1403C6DB0(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_1403C6DB0(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141D917C0(CodedStream175*, u32*);
+u32 push_lim175_141D917C0(CodedStream175*, u32);
+bool merge_msg175_141D917C0(void*, CodedStream175*);
+void pop_lim175_141D917C0(CodedStream175*, u32);
+bool sub_141D917C0(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141D917C0(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141D917C0(st, len);
+    if (!merge_msg175_141D917C0(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141D917C0(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141DA0770(CodedStream175*, u32*);
+u32 push_lim175_141DA0770(CodedStream175*, u32);
+bool merge_msg175_141DA0770(void*, CodedStream175*);
+void pop_lim175_141DA0770(CodedStream175*, u32);
+bool sub_141DA0770(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141DA0770(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141DA0770(st, len);
+    if (!merge_msg175_141DA0770(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141DA0770(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141DA0820(CodedStream175*, u32*);
+u32 push_lim175_141DA0820(CodedStream175*, u32);
+bool merge_msg175_141DA0820(void*, CodedStream175*);
+void pop_lim175_141DA0820(CodedStream175*, u32);
+bool sub_141DA0820(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141DA0820(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141DA0820(st, len);
+    if (!merge_msg175_141DA0820(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141DA0820(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141DA08D0(CodedStream175*, u32*);
+u32 push_lim175_141DA08D0(CodedStream175*, u32);
+bool merge_msg175_141DA08D0(void*, CodedStream175*);
+void pop_lim175_141DA08D0(CodedStream175*, u32);
+bool sub_141DA08D0(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141DA08D0(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141DA08D0(st, len);
+    if (!merge_msg175_141DA08D0(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141DA08D0(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141DA0980(CodedStream175*, u32*);
+u32 push_lim175_141DA0980(CodedStream175*, u32);
+bool merge_msg175_141DA0980(void*, CodedStream175*);
+void pop_lim175_141DA0980(CodedStream175*, u32);
+bool sub_141DA0980(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141DA0980(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141DA0980(st, len);
+    if (!merge_msg175_141DA0980(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141DA0980(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141DA0A30(CodedStream175*, u32*);
+u32 push_lim175_141DA0A30(CodedStream175*, u32);
+bool merge_msg175_141DA0A30(void*, CodedStream175*);
+void pop_lim175_141DA0A30(CodedStream175*, u32);
+bool sub_141DA0A30(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141DA0A30(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141DA0A30(st, len);
+    if (!merge_msg175_141DA0A30(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141DA0A30(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141DA0AE0(CodedStream175*, u32*);
+u32 push_lim175_141DA0AE0(CodedStream175*, u32);
+bool merge_msg175_141DA0AE0(void*, CodedStream175*);
+void pop_lim175_141DA0AE0(CodedStream175*, u32);
+bool sub_141DA0AE0(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141DA0AE0(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141DA0AE0(st, len);
+    if (!merge_msg175_141DA0AE0(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141DA0AE0(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141DC6810(CodedStream175*, u32*);
+u32 push_lim175_141DC6810(CodedStream175*, u32);
+bool merge_msg175_141DC6810(void*, CodedStream175*);
+void pop_lim175_141DC6810(CodedStream175*, u32);
+bool sub_141DC6810(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141DC6810(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141DC6810(st, len);
+    if (!merge_msg175_141DC6810(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141DC6810(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141DC68C0(CodedStream175*, u32*);
+u32 push_lim175_141DC68C0(CodedStream175*, u32);
+bool merge_msg175_141DC68C0(void*, CodedStream175*);
+void pop_lim175_141DC68C0(CodedStream175*, u32);
+bool sub_141DC68C0(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141DC68C0(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141DC68C0(st, len);
+    if (!merge_msg175_141DC68C0(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141DC68C0(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141DC6970(CodedStream175*, u32*);
+u32 push_lim175_141DC6970(CodedStream175*, u32);
+bool merge_msg175_141DC6970(void*, CodedStream175*);
+void pop_lim175_141DC6970(CodedStream175*, u32);
+bool sub_141DC6970(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141DC6970(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141DC6970(st, len);
+    if (!merge_msg175_141DC6970(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141DC6970(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141DC6A20(CodedStream175*, u32*);
+u32 push_lim175_141DC6A20(CodedStream175*, u32);
+bool merge_msg175_141DC6A20(void*, CodedStream175*);
+void pop_lim175_141DC6A20(CodedStream175*, u32);
+bool sub_141DC6A20(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141DC6A20(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141DC6A20(st, len);
+    if (!merge_msg175_141DC6A20(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141DC6A20(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141DC6AD0(CodedStream175*, u32*);
+u32 push_lim175_141DC6AD0(CodedStream175*, u32);
+bool merge_msg175_141DC6AD0(void*, CodedStream175*);
+void pop_lim175_141DC6AD0(CodedStream175*, u32);
+bool sub_141DC6AD0(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141DC6AD0(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141DC6AD0(st, len);
+    if (!merge_msg175_141DC6AD0(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141DC6AD0(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141DD7DD0(CodedStream175*, u32*);
+u32 push_lim175_141DD7DD0(CodedStream175*, u32);
+bool merge_msg175_141DD7DD0(void*, CodedStream175*);
+void pop_lim175_141DD7DD0(CodedStream175*, u32);
+bool sub_141DD7DD0(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141DD7DD0(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141DD7DD0(st, len);
+    if (!merge_msg175_141DD7DD0(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141DD7DD0(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141DD7E80(CodedStream175*, u32*);
+u32 push_lim175_141DD7E80(CodedStream175*, u32);
+bool merge_msg175_141DD7E80(void*, CodedStream175*);
+void pop_lim175_141DD7E80(CodedStream175*, u32);
+bool sub_141DD7E80(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141DD7E80(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141DD7E80(st, len);
+    if (!merge_msg175_141DD7E80(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141DD7E80(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141DD7F30(CodedStream175*, u32*);
+u32 push_lim175_141DD7F30(CodedStream175*, u32);
+bool merge_msg175_141DD7F30(void*, CodedStream175*);
+void pop_lim175_141DD7F30(CodedStream175*, u32);
+bool sub_141DD7F30(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141DD7F30(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141DD7F30(st, len);
+    if (!merge_msg175_141DD7F30(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141DD7F30(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141DD7FE0(CodedStream175*, u32*);
+u32 push_lim175_141DD7FE0(CodedStream175*, u32);
+bool merge_msg175_141DD7FE0(void*, CodedStream175*);
+void pop_lim175_141DD7FE0(CodedStream175*, u32);
+bool sub_141DD7FE0(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141DD7FE0(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141DD7FE0(st, len);
+    if (!merge_msg175_141DD7FE0(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141DD7FE0(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141DE8D00(CodedStream175*, u32*);
+u32 push_lim175_141DE8D00(CodedStream175*, u32);
+bool merge_msg175_141DE8D00(void*, CodedStream175*);
+void pop_lim175_141DE8D00(CodedStream175*, u32);
+bool sub_141DE8D00(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141DE8D00(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141DE8D00(st, len);
+    if (!merge_msg175_141DE8D00(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141DE8D00(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141E00DF0(CodedStream175*, u32*);
+u32 push_lim175_141E00DF0(CodedStream175*, u32);
+bool merge_msg175_141E00DF0(void*, CodedStream175*);
+void pop_lim175_141E00DF0(CodedStream175*, u32);
+bool sub_141E00DF0(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141E00DF0(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141E00DF0(st, len);
+    if (!merge_msg175_141E00DF0(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141E00DF0(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141E00EA0(CodedStream175*, u32*);
+u32 push_lim175_141E00EA0(CodedStream175*, u32);
+bool merge_msg175_141E00EA0(void*, CodedStream175*);
+void pop_lim175_141E00EA0(CodedStream175*, u32);
+bool sub_141E00EA0(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141E00EA0(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141E00EA0(st, len);
+    if (!merge_msg175_141E00EA0(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141E00EA0(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141E00F50(CodedStream175*, u32*);
+u32 push_lim175_141E00F50(CodedStream175*, u32);
+bool merge_msg175_141E00F50(void*, CodedStream175*);
+void pop_lim175_141E00F50(CodedStream175*, u32);
+bool sub_141E00F50(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141E00F50(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141E00F50(st, len);
+    if (!merge_msg175_141E00F50(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141E00F50(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141E01000(CodedStream175*, u32*);
+u32 push_lim175_141E01000(CodedStream175*, u32);
+bool merge_msg175_141E01000(void*, CodedStream175*);
+void pop_lim175_141E01000(CodedStream175*, u32);
+bool sub_141E01000(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141E01000(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141E01000(st, len);
+    if (!merge_msg175_141E01000(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141E01000(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141E3E260(CodedStream175*, u32*);
+u32 push_lim175_141E3E260(CodedStream175*, u32);
+bool merge_msg175_141E3E260(void*, CodedStream175*);
+void pop_lim175_141E3E260(CodedStream175*, u32);
+bool sub_141E3E260(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141E3E260(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141E3E260(st, len);
+    if (!merge_msg175_141E3E260(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141E3E260(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141E6DE70(CodedStream175*, u32*);
+u32 push_lim175_141E6DE70(CodedStream175*, u32);
+bool merge_msg175_141E6DE70(void*, CodedStream175*);
+void pop_lim175_141E6DE70(CodedStream175*, u32);
+bool sub_141E6DE70(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141E6DE70(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141E6DE70(st, len);
+    if (!merge_msg175_141E6DE70(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141E6DE70(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141E8AE90(CodedStream175*, u32*);
+u32 push_lim175_141E8AE90(CodedStream175*, u32);
+bool merge_msg175_141E8AE90(void*, CodedStream175*);
+void pop_lim175_141E8AE90(CodedStream175*, u32);
+bool sub_141E8AE90(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141E8AE90(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141E8AE90(st, len);
+    if (!merge_msg175_141E8AE90(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141E8AE90(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141EA9440(CodedStream175*, u32*);
+u32 push_lim175_141EA9440(CodedStream175*, u32);
+bool merge_msg175_141EA9440(void*, CodedStream175*);
+void pop_lim175_141EA9440(CodedStream175*, u32);
+bool sub_141EA9440(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141EA9440(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141EA9440(st, len);
+    if (!merge_msg175_141EA9440(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141EA9440(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141EE3000(CodedStream175*, u32*);
+u32 push_lim175_141EE3000(CodedStream175*, u32);
+bool merge_msg175_141EE3000(void*, CodedStream175*);
+void pop_lim175_141EE3000(CodedStream175*, u32);
+bool sub_141EE3000(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141EE3000(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141EE3000(st, len);
+    if (!merge_msg175_141EE3000(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141EE3000(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141EE8270(CodedStream175*, u32*);
+u32 push_lim175_141EE8270(CodedStream175*, u32);
+bool merge_msg175_141EE8270(void*, CodedStream175*);
+void pop_lim175_141EE8270(CodedStream175*, u32);
+bool sub_141EE8270(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141EE8270(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141EE8270(st, len);
+    if (!merge_msg175_141EE8270(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141EE8270(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141F134E0(CodedStream175*, u32*);
+u32 push_lim175_141F134E0(CodedStream175*, u32);
+bool merge_msg175_141F134E0(void*, CodedStream175*);
+void pop_lim175_141F134E0(CodedStream175*, u32);
+bool sub_141F134E0(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141F134E0(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141F134E0(st, len);
+    if (!merge_msg175_141F134E0(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141F134E0(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141F13590(CodedStream175*, u32*);
+u32 push_lim175_141F13590(CodedStream175*, u32);
+bool merge_msg175_141F13590(void*, CodedStream175*);
+void pop_lim175_141F13590(CodedStream175*, u32);
+bool sub_141F13590(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141F13590(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141F13590(st, len);
+    if (!merge_msg175_141F13590(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141F13590(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141F137D0(CodedStream175*, u32*);
+u32 push_lim175_141F137D0(CodedStream175*, u32);
+bool merge_msg175_141F137D0(void*, CodedStream175*);
+void pop_lim175_141F137D0(CodedStream175*, u32);
+bool sub_141F137D0(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141F137D0(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141F137D0(st, len);
+    if (!merge_msg175_141F137D0(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141F137D0(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141F13880(CodedStream175*, u32*);
+u32 push_lim175_141F13880(CodedStream175*, u32);
+bool merge_msg175_141F13880(void*, CodedStream175*);
+void pop_lim175_141F13880(CodedStream175*, u32);
+bool sub_141F13880(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141F13880(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141F13880(st, len);
+    if (!merge_msg175_141F13880(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141F13880(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141F13930(CodedStream175*, u32*);
+u32 push_lim175_141F13930(CodedStream175*, u32);
+bool merge_msg175_141F13930(void*, CodedStream175*);
+void pop_lim175_141F13930(CodedStream175*, u32);
+bool sub_141F13930(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141F13930(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141F13930(st, len);
+    if (!merge_msg175_141F13930(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141F13930(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
+bool read_vi175_141F20CA0(CodedStream175*, u32*);
+u32 push_lim175_141F20CA0(CodedStream175*, u32);
+bool merge_msg175_141F20CA0(void*, CodedStream175*);
+void pop_lim175_141F20CA0(CodedStream175*, u32);
+bool sub_141F20CA0(CodedStream175* st, void* msg) {
+    u32 len;
+    if (st->cur < st->end && *st->cur < 0x80) {
+        len = *st->cur++;
+    } else {
+        if (!read_vi175_141F20CA0(st, &len)) return false;
+    }
+    if (++st->depth > st->max_depth) return false;
+    u32 old = push_lim175_141F20CA0(st, len);
+    if (!merge_msg175_141F20CA0(msg, st)) return false;
+    if (!st->ok_flag) return false;
+    pop_lim175_141F20CA0(st, old);
+    if (st->depth > 0) --st->depth;
+    return true;
+}
+
 } // namespace wow
