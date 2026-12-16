@@ -3549,6 +3549,27 @@ extern u8 g_vt_14047E780[];
 extern void dtor_base_14047E780(void*);
 void sub_14047E780(u8* s);
 
+extern void free_14036E880(void*, u32);
+void* sub_14036E880(u8* s, u32 flags);
+extern void free_140380110(void*, u32);
+void* sub_140380110(u8* s, u32 flags);
+extern void free_1405AB190(void*, u32);
+void* sub_1405AB190(u8* s, u32 flags);
+extern void free_1405AB2D0(void*, u32);
+void* sub_1405AB2D0(u8* s, u32 flags);
+extern void fn_1406E7FA0(void*);
+void sub_1406E7FA0(u8* s, u32 a2);
+extern void fn_1406E7FD0(void*);
+void sub_1406E7FD0(u8* s, u32 a2);
+extern void fn_1406E8000(void*);
+void sub_1406E8000(u8* s, u32 a2);
+extern void fn_1406E8030(void*);
+void sub_1406E8030(u8* s, u32 a2);
+extern void fn_1406E8060(void*);
+void sub_1406E8060(u8* s, u32 a2);
+extern void fn_1406E8090(void*);
+void sub_1406E8090(u8* s, u32 a2);
+
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -14282,6 +14303,98 @@ void sub_14047E780(u8* s) {
         *(u64*)(s + 0x30) = 0;
     }
     dtor_base_14047E780(s);
+}
+
+void* sub_14036E880(u8* s, u32 flags) {
+    u8* p = *(u8**)(s + 0x10);
+    if (p && _InterlockedExchangeAdd((volatile long*)(p + 0xc), -1) == 1) {
+        ((void (*)(void*))(*(void***)p)[3])(p);
+    }
+    if (flags & 1) {
+        free_14036E880(s, 32);
+    }
+    return s;
+}
+
+void* sub_140380110(u8* s, u32 flags) {
+    u8* p = *(u8**)(s + 0x18);
+    if (p && _InterlockedExchangeAdd((volatile long*)(p + 0xc), -1) == 1) {
+        ((void (*)(void*))(*(void***)p)[3])(p);
+    }
+    if (flags & 1) {
+        free_140380110(s, 32);
+    }
+    return s;
+}
+
+void* sub_1405AB190(u8* s, u32 flags) {
+    u8* p = *(u8**)(s + 0x10);
+    if (p && _InterlockedExchangeAdd((volatile long*)(p + 0xc), -1) == 1) {
+        ((void (*)(void*))(*(void***)p)[3])(p);
+    }
+    if (flags & 1) {
+        free_1405AB190(s, 56);
+    }
+    return s;
+}
+
+void* sub_1405AB2D0(u8* s, u32 flags) {
+    u8* p = *(u8**)(s + 0x10);
+    if (p && _InterlockedExchangeAdd((volatile long*)(p + 0xc), -1) == 1) {
+        ((void (*)(void*))(*(void***)p)[3])(p);
+    }
+    if (flags & 1) {
+        free_1405AB2D0(s, 24);
+    }
+    return s;
+}
+
+void sub_1406E7FA0(u8* s, u32 a2) {
+    if (*(u32*)(s + 0x44) != a2) {
+        fn_1406E7FA0(s);
+        (**(void (***)(void*))s)(s);
+        *(u32*)(s + 0x44) = a2;
+    }
+}
+
+void sub_1406E7FD0(u8* s, u32 a2) {
+    if (*(u32*)(s + 0x44) != a2) {
+        fn_1406E7FD0(s);
+        (**(void (***)(void*))s)(s);
+        *(u32*)(s + 0x44) = a2;
+    }
+}
+
+void sub_1406E8000(u8* s, u32 a2) {
+    if (*(u32*)(s + 0x44) != a2) {
+        fn_1406E8000(s);
+        (**(void (***)(void*))s)(s);
+        *(u32*)(s + 0x44) = a2;
+    }
+}
+
+void sub_1406E8030(u8* s, u32 a2) {
+    if (*(u32*)(s + 0x44) != a2) {
+        fn_1406E8030(s);
+        (**(void (***)(void*))s)(s);
+        *(u32*)(s + 0x44) = a2;
+    }
+}
+
+void sub_1406E8060(u8* s, u32 a2) {
+    if (*(u32*)(s + 0x44) != a2) {
+        fn_1406E8060(s);
+        (**(void (***)(void*))s)(s);
+        *(u32*)(s + 0x44) = a2;
+    }
+}
+
+void sub_1406E8090(u8* s, u32 a2) {
+    if (*(u32*)(s + 0x44) != a2) {
+        fn_1406E8090(s);
+        (**(void (***)(void*))s)(s);
+        *(u32*)(s + 0x44) = a2;
+    }
 }
 
 } // namespace wow
