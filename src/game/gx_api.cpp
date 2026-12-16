@@ -2234,6 +2234,11 @@ struct S_2CEA10 {
     u8 pad[0x3e8];
     Sub_2CEA10* sub;
 };
+extern "C" void h_200_fam1(void*, u32);
+extern "C" void h_200_fam2(void*, void*, i32, i32);
+extern u8 g_200_fam2;
+extern "C" i32 h_200_fam3_1(void*, void**);
+extern "C" void h_200_fam3_2(void*, void*);
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7279,4 +7284,113 @@ u32 sub_1402CEA10(void* a, S_2CEA10* b) {
     return 0;
 }
 
+u8 sub_140A73320(void*, void* b) { h_200_fam1(b, 0x36c3u); return 1; }
+u8 sub_140A76840(void*, void* b) { h_200_fam1(b, 0x3736u); return 1; }
+u8 sub_140A76860(void*, void* b) { h_200_fam1(b, 0x3606u); return 1; }
+u8 sub_140A7A280(void*, void* b) { h_200_fam1(b, 0x36d0u); return 1; }
+u8 sub_140A7A2A0(void*, void* b) { h_200_fam1(b, 0x35e4u); return 1; }
+u8 sub_140A7A2C0(void*, void* b) { h_200_fam1(b, 0x366au); return 1; }
+u8 sub_140A7A2E0(void*, void* b) { h_200_fam1(b, 0x372fu); return 1; }
+u8 sub_140A7C4C0(void*, void* b) { h_200_fam1(b, 0x370fu); return 1; }
+u8 sub_140A90580(void*, void* b) { h_200_fam1(b, 0x3190u); return 1; }
+u8 sub_140A946E0(void*, void* b) { h_200_fam1(b, 0x3187u); return 1; }
+u8 sub_140A94740(void*, void* b) { h_200_fam1(b, 0x3202u); return 1; }
+u8 sub_140A96370(void*, void* b) { h_200_fam1(b, 0x316fu); return 1; }
+u8 sub_140A96390(void*, void* b) { h_200_fam1(b, 0x3163u); return 1; }
+u8 sub_140A963B0(void*, void* b) { h_200_fam1(b, 0x3162u); return 1; }
+u8 sub_140A96850(void*, void* b) { h_200_fam1(b, 0x315bu); return 1; }
+u8 sub_140A96870(void*, void* b) { h_200_fam1(b, 0x31e7u); return 1; }
+u8 sub_140AA2110(void*, void* b) { h_200_fam1(b, 0x34d2u); return 1; }
+u8 sub_140AA2A30(void*, void* b) { h_200_fam1(b, 0x3519u); return 1; }
+u8 sub_1424CC100(void*, void* b) { h_200_fam1(b, 0x3076u); return 1; }
+void sub_140A431F0(u8* s) {
+    if (*(long long*)(s + 0x38) >= 0) {
+        h_200_fam2(*(void**)(s + 0x28), &g_200_fam2, -6, 0);
+        *(void**)(s + 0x28) = nullptr;
+    }
+}
+void sub_140A43230(u8* s) {
+    if (*(long long*)(s + 0x58) >= 0) {
+        h_200_fam2(*(void**)(s + 0x48), &g_200_fam2, -6, 0);
+        *(void**)(s + 0x48) = nullptr;
+    }
+}
+void sub_140A43F00(u8* s) {
+    if (*(long long*)(s + 0x50) >= 0) {
+        h_200_fam2(*(void**)(s + 0x40), &g_200_fam2, -6, 0);
+        *(void**)(s + 0x40) = nullptr;
+    }
+}
+void sub_140A44270(u8* s) {
+    if (*(long long*)(s + 0x30) >= 0) {
+        h_200_fam2(*(void**)(s + 0x20), &g_200_fam2, -6, 0);
+        *(void**)(s + 0x20) = nullptr;
+    }
+}
+void sub_140A44DF0(u8* s) {
+    if (*(long long*)(s + 0x38) >= 0) {
+        h_200_fam2(*(void**)(s + 0x28), &g_200_fam2, -6, 0);
+        *(void**)(s + 0x28) = nullptr;
+    }
+}
+void sub_1414ADB90(u8* s) {
+    if (*(long long*)(s + 0x40) >= 0) {
+        h_200_fam2(*(void**)(s + 0x30), &g_200_fam2, -6, 0);
+        *(void**)(s + 0x30) = nullptr;
+    }
+}
+void sub_141C74690(void* a, void* b) {
+    void* tmp;
+    if (!h_200_fam3_1(a, &tmp)) {
+        h_200_fam3_2(tmp, b);
+    }
+}
+void sub_141C746C0(void* a, void* b) {
+    void* tmp;
+    if (!h_200_fam3_1(a, &tmp)) {
+        h_200_fam3_2(tmp, b);
+    }
+}
+void sub_141C746F0(void* a, void* b) {
+    void* tmp;
+    if (!h_200_fam3_1(a, &tmp)) {
+        h_200_fam3_2(tmp, b);
+    }
+}
+void sub_141C756D0(void* a, void* b) {
+    void* tmp;
+    if (!h_200_fam3_1(a, &tmp)) {
+        h_200_fam3_2(tmp, b);
+    }
+}
+void sub_141C7B030(void* a, void* b) {
+    void* tmp;
+    if (!h_200_fam3_1(a, &tmp)) {
+        h_200_fam3_2(tmp, b);
+    }
+}
+void sub_141C7B1A0(void* a, void* b) {
+    void* tmp;
+    if (!h_200_fam3_1(a, &tmp)) {
+        h_200_fam3_2(tmp, b);
+    }
+}
+void sub_141C7B1D0(void* a, void* b) {
+    void* tmp;
+    if (!h_200_fam3_1(a, &tmp)) {
+        h_200_fam3_2(tmp, b);
+    }
+}
+void sub_141C7B200(void* a, void* b) {
+    void* tmp;
+    if (!h_200_fam3_1(a, &tmp)) {
+        h_200_fam3_2(tmp, b);
+    }
+}
+void sub_141C7B230(void* a, void* b) {
+    void* tmp;
+    if (!h_200_fam3_1(a, &tmp)) {
+        h_200_fam3_2(tmp, b);
+    }
+}
 } // namespace wow
