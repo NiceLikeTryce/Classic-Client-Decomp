@@ -151067,4 +151067,25 @@ void sub_14244BE40(char* p) {
     *(u32*)(p + 744) |= 1024u;
 }
 
+// Batch 618
+struct S16_141818100 { u64 a, b; };
+void g1_141818100(S16_141818100*);
+static char g_s_141818100;
+void g2_141818100(u32, char*, u32, S16_141818100*);
+void sub_141818100(u32 a) {
+    S16_141818100 s;
+    g1_141818100(&s);
+    g2_141818100(a, &g_s_141818100, 0, &s);
+}
+void g1_14233CC40(void*, void*, void*, void*, u32*);
+u32 sub_14233CC40(void* a, void* b, void* c, void* d, u32* e) {
+    g1_14233CC40(a, b, c, d, e);
+    return *e;
+}
+void g1_14233CC60(void*, void*, void*, void*, u32*);
+u32 sub_14233CC60(void* a, void* b, void* c, void* d, u32* e) {
+    g1_14233CC60(a, b, c, d, e);
+    return *e;
+}
+
 } // namespace wow
