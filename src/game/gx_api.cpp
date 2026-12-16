@@ -150855,4 +150855,42 @@ void sub_141A7B920(char* p) {
     *(void**)(p + 56) = nullptr;
 }
 
+// Batch 611
+void g1_141B30440(char*);
+void sub_141B30440(char* p) {
+    g1_141B30440(p + (24));
+    *(u64*)(p + 16) = 0;
+}
+u32 g1_141B3B260(void*);
+void sub_141B3B260(char* p) {
+    *(u32*)(p + 232) = g1_141B3B260(*(void**)p);
+}
+void g1_141BACA50(char*);
+char* sub_141BACA50(char* p) {
+    g1_141BACA50(p + (*(u32*)(p + 316) ? 24 : 168));
+    return p;
+}
+void g1_141BE9B50(char*);
+char* sub_141BE9B50(char* p) {
+    *(u8*)(p + 32) = 1;
+    g1_141BE9B50(p);
+    *(u8*)(p + 80) = 0;
+    return p;
+}
+static char* g_p_141BEDFA0;
+void g1_141BEDFA0(void*, void*, char*);
+void* sub_141BEDFA0(void* a, void* b, char* c) {
+    char* q = *(char**)(c + 80);
+    if (!q) q = *(char**)(g_p_141BEDFA0 + 80);
+    g1_141BEDFA0(a, b, q + (24));
+    return b;
+}
+void g1_142526760(char*);
+void g2_142526760(char*);
+char* sub_142526760(char* p) {
+    g1_142526760(p);
+    g2_142526760(p);
+    return p;
+}
+
 } // namespace wow
