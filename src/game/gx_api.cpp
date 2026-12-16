@@ -127948,4 +127948,253 @@ void* sub_141F1D3E0(char* p) {
     return r;
 }
 
+// Batch 488
+extern char* g112a_141589C20;
+extern const char g112s_141589C20[];
+extern char* g112b_141589C20;
+void fn112a_141589C20(u64, const char*, int, int);
+void fn112b_141589C20(char*, u32);
+struct VT112_141589C20 { void (*dtor)(char*, u32); };
+void sub_141589C20(char* p) {
+    char* b = *(char**)(p + 24);
+    if (b != g112a_141589C20 && b) {
+        if (*(long long*)(b + 16) >= 0) {
+            fn112a_141589C20(*(u64*)b, g112s_141589C20, -6, 0);
+        }
+        fn112b_141589C20(b, 0x28u);
+    }
+    if (p != g112b_141589C20) {
+        char* c = *(char**)(p + 32);
+        if (c) (*(VT112_141589C20**)c)->dtor(c, 0x1u);
+    }
+}
+extern char* g112a_141D9BF40;
+extern const char g112s_141D9BF40[];
+extern char* g112b_141D9BF40;
+void fn112a_141D9BF40(u64, const char*, int, int);
+void fn112b_141D9BF40(char*, u32);
+struct VT112_141D9BF40 { void (*dtor)(char*, u32); };
+void sub_141D9BF40(char* p) {
+    char* b = *(char**)(p + 64);
+    if (b != g112a_141D9BF40 && b) {
+        if (*(long long*)(b + 16) >= 0) {
+            fn112a_141D9BF40(*(u64*)b, g112s_141D9BF40, -6, 0);
+        }
+        fn112b_141D9BF40(b, 0x28u);
+    }
+    if (p != g112b_141D9BF40) {
+        char* c = *(char**)(p + 24);
+        if (c) (*(VT112_141D9BF40**)c)->dtor(c, 0x1u);
+    }
+}
+extern char* g112a_141DD3970;
+extern const char g112s_141DD3970[];
+extern char* g112b_141DD3970;
+void fn112a_141DD3970(u64, const char*, int, int);
+void fn112b_141DD3970(char*, u32);
+struct VT112_141DD3970 { void (*dtor)(char*, u32); };
+void sub_141DD3970(char* p) {
+    char* b = *(char**)(p + 24);
+    if (b != g112a_141DD3970 && b) {
+        if (*(long long*)(b + 16) >= 0) {
+            fn112a_141DD3970(*(u64*)b, g112s_141DD3970, -6, 0);
+        }
+        fn112b_141DD3970(b, 0x28u);
+    }
+    if (p != g112b_141DD3970) {
+        char* c = *(char**)(p + 56);
+        if (c) (*(VT112_141DD3970**)c)->dtor(c, 0x1u);
+    }
+}
+extern char* g112a_141DD39E0;
+extern const char g112s_141DD39E0[];
+extern char* g112b_141DD39E0;
+void fn112a_141DD39E0(u64, const char*, int, int);
+void fn112b_141DD39E0(char*, u32);
+struct VT112_141DD39E0 { void (*dtor)(char*, u32); };
+void sub_141DD39E0(char* p) {
+    char* b = *(char**)(p + 24);
+    if (b != g112a_141DD39E0 && b) {
+        if (*(long long*)(b + 16) >= 0) {
+            fn112a_141DD39E0(*(u64*)b, g112s_141DD39E0, -6, 0);
+        }
+        fn112b_141DD39E0(b, 0x28u);
+    }
+    if (p != g112b_141DD39E0) {
+        char* c = *(char**)(p + 32);
+        if (c) (*(VT112_141DD39E0**)c)->dtor(c, 0x1u);
+    }
+}
+extern char* g112a_141DE5160;
+extern const char g112s_141DE5160[];
+extern char* g112b_141DE5160;
+void fn112a_141DE5160(u64, const char*, int, int);
+void fn112b_141DE5160(char*, u32);
+struct VT112_141DE5160 { void (*dtor)(char*, u32); };
+void sub_141DE5160(char* p) {
+    char* b = *(char**)(p + 24);
+    if (b != g112a_141DE5160 && b) {
+        if (*(long long*)(b + 16) >= 0) {
+            fn112a_141DE5160(*(u64*)b, g112s_141DE5160, -6, 0);
+        }
+        fn112b_141DE5160(b, 0x28u);
+    }
+    if (p != g112b_141DE5160) {
+        char* c = *(char**)(p + 32);
+        if (c) (*(VT112_141DE5160**)c)->dtor(c, 0x1u);
+    }
+}
+extern char* g112a_141E2CDC0;
+extern const char g112s_141E2CDC0[];
+extern char* g112b_141E2CDC0;
+void fn112a_141E2CDC0(u64, const char*, int, int);
+void fn112b_141E2CDC0(char*, u32);
+struct VT112_141E2CDC0 { void (*dtor)(char*, u32); };
+void sub_141E2CDC0(char* p) {
+    char* b = *(char**)(p + 40);
+    if (b != g112a_141E2CDC0 && b) {
+        if (*(long long*)(b + 16) >= 0) {
+            fn112a_141E2CDC0(*(u64*)b, g112s_141E2CDC0, -6, 0);
+        }
+        fn112b_141E2CDC0(b, 0x28u);
+    }
+    if (p != g112b_141E2CDC0) {
+        char* c = *(char**)(p + 24);
+        if (c) (*(VT112_141E2CDC0**)c)->dtor(c, 0x1u);
+    }
+}
+extern char* g112a_141E2D290;
+extern const char g112s_141E2D290[];
+extern char* g112b_141E2D290;
+void fn112a_141E2D290(u64, const char*, int, int);
+void fn112b_141E2D290(char*, u32);
+struct VT112_141E2D290 { void (*dtor)(char*, u32); };
+void sub_141E2D290(char* p) {
+    char* b = *(char**)(p + 24);
+    if (b != g112a_141E2D290 && b) {
+        if (*(long long*)(b + 16) >= 0) {
+            fn112a_141E2D290(*(u64*)b, g112s_141E2D290, -6, 0);
+        }
+        fn112b_141E2D290(b, 0x28u);
+    }
+    if (p != g112b_141E2D290) {
+        char* c = *(char**)(p + 32);
+        if (c) (*(VT112_141E2D290**)c)->dtor(c, 0x1u);
+    }
+}
+extern char* g112a_141E56290;
+extern const char g112s_141E56290[];
+extern char* g112b_141E56290;
+void fn112a_141E56290(u64, const char*, int, int);
+void fn112b_141E56290(char*, u32);
+struct VT112_141E56290 { void (*dtor)(char*, u32); };
+void sub_141E56290(char* p) {
+    char* b = *(char**)(p + 24);
+    if (b != g112a_141E56290 && b) {
+        if (*(long long*)(b + 16) >= 0) {
+            fn112a_141E56290(*(u64*)b, g112s_141E56290, -6, 0);
+        }
+        fn112b_141E56290(b, 0x28u);
+    }
+    if (p != g112b_141E56290) {
+        char* c = *(char**)(p + 32);
+        if (c) (*(VT112_141E56290**)c)->dtor(c, 0x1u);
+    }
+}
+extern char* g112a_141E6C9C0;
+extern const char g112s_141E6C9C0[];
+extern char* g112b_141E6C9C0;
+void fn112a_141E6C9C0(u64, const char*, int, int);
+void fn112b_141E6C9C0(char*, u32);
+struct VT112_141E6C9C0 { void (*dtor)(char*, u32); };
+void sub_141E6C9C0(char* p) {
+    char* b = *(char**)(p + 56);
+    if (b != g112a_141E6C9C0 && b) {
+        if (*(long long*)(b + 16) >= 0) {
+            fn112a_141E6C9C0(*(u64*)b, g112s_141E6C9C0, -6, 0);
+        }
+        fn112b_141E6C9C0(b, 0x28u);
+    }
+    if (p != g112b_141E6C9C0) {
+        char* c = *(char**)(p + 24);
+        if (c) (*(VT112_141E6C9C0**)c)->dtor(c, 0x1u);
+    }
+}
+extern char* g112a_141F0E290;
+extern const char g112s_141F0E290[];
+extern char* g112b_141F0E290;
+void fn112a_141F0E290(u64, const char*, int, int);
+void fn112b_141F0E290(char*, u32);
+struct VT112_141F0E290 { void (*dtor)(char*, u32); };
+void sub_141F0E290(char* p) {
+    char* b = *(char**)(p + 24);
+    if (b != g112a_141F0E290 && b) {
+        if (*(long long*)(b + 16) >= 0) {
+            fn112a_141F0E290(*(u64*)b, g112s_141F0E290, -6, 0);
+        }
+        fn112b_141F0E290(b, 0x28u);
+    }
+    if (p != g112b_141F0E290) {
+        char* c = *(char**)(p + 32);
+        if (c) (*(VT112_141F0E290**)c)->dtor(c, 0x1u);
+    }
+}
+extern char* g112a_142248EC0;
+extern const char g112s_142248EC0[];
+extern char* g112b_142248EC0;
+void fn112a_142248EC0(u64, const char*, int, int);
+void fn112b_142248EC0(char*, u32);
+struct VT112_142248EC0 { void (*dtor)(char*, u32); };
+void sub_142248EC0(char* p) {
+    char* b = *(char**)(p + 24);
+    if (b != g112a_142248EC0 && b) {
+        if (*(long long*)(b + 16) >= 0) {
+            fn112a_142248EC0(*(u64*)b, g112s_142248EC0, -6, 0);
+        }
+        fn112b_142248EC0(b, 0x28u);
+    }
+    if (p != g112b_142248EC0) {
+        char* c = *(char**)(p + 56);
+        if (c) (*(VT112_142248EC0**)c)->dtor(c, 0x1u);
+    }
+}
+extern char* g112a_142248F30;
+extern const char g112s_142248F30[];
+extern char* g112b_142248F30;
+void fn112a_142248F30(u64, const char*, int, int);
+void fn112b_142248F30(char*, u32);
+struct VT112_142248F30 { void (*dtor)(char*, u32); };
+void sub_142248F30(char* p) {
+    char* b = *(char**)(p + 24);
+    if (b != g112a_142248F30 && b) {
+        if (*(long long*)(b + 16) >= 0) {
+            fn112a_142248F30(*(u64*)b, g112s_142248F30, -6, 0);
+        }
+        fn112b_142248F30(b, 0x28u);
+    }
+    if (p != g112b_142248F30) {
+        char* c = *(char**)(p + 32);
+        if (c) (*(VT112_142248F30**)c)->dtor(c, 0x1u);
+    }
+}
+extern char* g112a_142249380;
+extern const char g112s_142249380[];
+extern char* g112b_142249380;
+void fn112a_142249380(u64, const char*, int, int);
+void fn112b_142249380(char*, u32);
+struct VT112_142249380 { void (*dtor)(char*, u32); };
+void sub_142249380(char* p) {
+    char* b = *(char**)(p + 24);
+    if (b != g112a_142249380 && b) {
+        if (*(long long*)(b + 16) >= 0) {
+            fn112a_142249380(*(u64*)b, g112s_142249380, -6, 0);
+        }
+        fn112b_142249380(b, 0x28u);
+    }
+    if (p != g112b_142249380) {
+        char* c = *(char**)(p + 56);
+        if (c) (*(VT112_142249380**)c)->dtor(c, 0x1u);
+    }
+}
+
 } // namespace wow
