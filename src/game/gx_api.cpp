@@ -151190,4 +151190,25 @@ void sub_1405289AC(void* a, void** b, u32 c) {
     g1_1405289AC(0, &tmp, c, 0);
 }
 
+// Batch 621
+void g1_14054D578(void*, u32, u32, u32, void*, u32);
+void sub_14054D578(void* a, void* b, u32 c, u32 d, u32 e) {
+    g1_14054D578(b, c, d, e, a, 1);
+}
+void g1_14054DA04(void*, u32, u32, u32, void*, u32);
+void sub_14054DA04(void* a, void* b, u32 c, u32 d, u32 e) {
+    g1_14054DA04(b, c, d, e, a, 1);
+}
+static char g_s_1406CDA90;
+void g1_1406CDA90(u32, u32, u8, char*, void*, u32);
+void sub_1406CDA90(void* a, u32 b, u32 c) {
+    g1_1406CDA90(b, c, 1, &g_s_1406CDA90, a, 0);
+}
+void* g1_140965A10();
+void g2_140965A10(void*, double);
+int sub_140965A10(float x) {
+    g2_140965A10(g1_140965A10(), (double)x);
+    return 1;
+}
+
 } // namespace wow
