@@ -54382,4 +54382,87 @@ u8* sub_1424D6F70(u8* self, u64 f8, u64 f10, u64 a4, u32 f18) {
     return self;
 }
 
+
+
+// Batch 349
+struct S12_41 { u64 a; u32 b; };
+
+void* q25_1_1413B6E50(void*); int q25_2_1413B6E50(void*); void q25_3_1413B6E50(void*, int, int);
+void q25_4_1413B6E50(void*, void*); void q25_5_1413B6E50(void*, void*);
+void q25_6_1413B6E50(void*, int); void q25_7_1413B6E50(void*, int);
+void sub_1413B6E50(void* a, void* b, void* c) {
+    void* p = q25_1_1413B6E50(a);
+    q25_3_1413B6E50(p, -10000, q25_2_1413B6E50(a));
+    q25_4_1413B6E50(p, b);
+    q25_5_1413B6E50(p, c);
+    q25_6_1413B6E50(p, -3);
+    q25_7_1413B6E50(p, -2);
+}
+
+void* q25_1_14143DB90(void*); int q25_2_14143DB90(void*); void q25_3_14143DB90(void*, int, int);
+void q25_4_14143DB90(void*, void*); void q25_5_14143DB90(void*, void*);
+void q25_6_14143DB90(void*, int); void q25_7_14143DB90(void*, int);
+void sub_14143DB90(void* a, void* b, void* c) {
+    void* p = q25_1_14143DB90(a);
+    q25_3_14143DB90(p, -10000, q25_2_14143DB90(a));
+    q25_4_14143DB90(p, b);
+    q25_5_14143DB90(p, c);
+    q25_6_14143DB90(p, -3);
+    q25_7_14143DB90(p, -2);
+}
+
+void* q25_1_141477F90(void*); int q25_2_141477F90(void*); void q25_3_141477F90(void*, int, int);
+void q25_4_141477F90(void*, void*); void q25_5_141477F90(void*, void*);
+void q25_6_141477F90(void*, int); void q25_7_141477F90(void*, int);
+void sub_141477F90(void* a, void* b, void* c) {
+    void* p = q25_1_141477F90(a);
+    q25_3_141477F90(p, -10000, q25_2_141477F90(a));
+    q25_4_141477F90(p, b);
+    q25_5_141477F90(p, c);
+    q25_6_141477F90(p, -3);
+    q25_7_141477F90(p, -2);
+}
+
+void fn29_14050691C(S12_41*, void*);
+S12_41* sub_14050691C(const S12_41* src, S12_41* dst, void* c) {
+    dst->a = src->a;
+    dst->b = src->b;
+    fn29_14050691C(dst, c);
+    return dst;
+}
+
+void fn29_140506948(S12_41*, void*);
+S12_41* sub_140506948(const S12_41* src, S12_41* dst, void* c) {
+    dst->a = src->a;
+    dst->b = src->b;
+    fn29_140506948(dst, c);
+    return dst;
+}
+
+void fn29_1405069A0(S12_41*, void*);
+S12_41* sub_1405069A0(const S12_41* src, S12_41* dst, void* c) {
+    dst->a = src->a;
+    dst->b = src->b;
+    fn29_1405069A0(dst, c);
+    return dst;
+}
+
+u32 fn31_1_1412CF6C0();
+void fn31_2_1412CF6C0(u32, u32);
+void sub_1412CF6C0(u32 a) {
+    fn31_2_1412CF6C0(a, fn31_1_1412CF6C0());
+}
+
+u32 fn31_1_1423749D0();
+void fn31_2_1423749D0(u32, u32);
+void sub_1423749D0(u32 a) {
+    fn31_2_1423749D0(a, fn31_1_1423749D0());
+}
+
+u32 fn31_1_142374A00();
+void fn31_2_142374A00(u32, u32);
+void sub_142374A00(u32 a) {
+    fn31_2_142374A00(a, fn31_1_142374A00());
+}
+
 } // namespace wow
