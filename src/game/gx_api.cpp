@@ -51506,4 +51506,96 @@ void sub_1414AC560(u8* self) {
     fn3_1414AC560(self);
 }
 
+extern u64 g_1404080A0;
+extern void fn_1404080A0(u64, u64);
+void sub_1404080A0(const u64* cur, const u64* end);
+
+extern u64 g_1404080E0;
+extern void fn_1404080E0(u64, u64);
+void sub_1404080E0(const u64* cur, const u64* end);
+
+extern u64 g_140408120;
+extern void fn_140408120(u64, u64);
+void sub_140408120(const u64* cur, const u64* end);
+
+struct Obj_1411C1D30 { void (**vtbl)(Obj_1411C1D30*); };
+extern Obj_1411C1D30** ga_1411C1D30;
+extern u32 gn_1411C1D30;
+void sub_1411C1D30();
+
+struct Obj_1411C1D70 { void (**vtbl)(Obj_1411C1D70*); };
+extern Obj_1411C1D70** ga_1411C1D70;
+extern u32 gn_1411C1D70;
+void sub_1411C1D70();
+
+struct Obj_1411C2A00 { void (**vtbl)(Obj_1411C2A00*); };
+extern Obj_1411C2A00** ga_1411C2A00;
+extern u32 gn_1411C2A00;
+void sub_1411C2A00();
+
+struct Obj_1411C2A40 { void (**vtbl)(Obj_1411C2A40*); };
+extern Obj_1411C2A40** ga_1411C2A40;
+extern u32 gn_1411C2A40;
+void sub_1411C2A40();
+
+void sub_1404080A0(const u64* cur, const u64* end) {
+    for (; cur != end; ++cur) {
+        if (*cur) {
+            fn_1404080A0(g_1404080A0, *cur);
+        }
+    }
+}
+
+void sub_1404080E0(const u64* cur, const u64* end) {
+    for (; cur != end; ++cur) {
+        if (*cur) {
+            fn_1404080E0(g_1404080E0, *cur);
+        }
+    }
+}
+
+void sub_140408120(const u64* cur, const u64* end) {
+    for (; cur != end; ++cur) {
+        if (*cur) {
+            fn_140408120(g_140408120, *cur);
+        }
+    }
+}
+
+void sub_1411C1D30() {
+    Obj_1411C1D30** cur = ga_1411C1D30;
+    Obj_1411C1D30** end = cur + gn_1411C1D30;
+    for (; cur != end; ++cur) {
+        Obj_1411C1D30* p = *cur;
+        p->vtbl[14](p);
+    }
+}
+
+void sub_1411C1D70() {
+    Obj_1411C1D70** cur = ga_1411C1D70;
+    Obj_1411C1D70** end = cur + gn_1411C1D70;
+    for (; cur != end; ++cur) {
+        Obj_1411C1D70* p = *cur;
+        p->vtbl[15](p);
+    }
+}
+
+void sub_1411C2A00() {
+    Obj_1411C2A00** cur = ga_1411C2A00;
+    Obj_1411C2A00** end = cur + gn_1411C2A00;
+    for (; cur != end; ++cur) {
+        Obj_1411C2A00* p = *cur;
+        p->vtbl[14](p);
+    }
+}
+
+void sub_1411C2A40() {
+    Obj_1411C2A40** cur = ga_1411C2A40;
+    Obj_1411C2A40** end = cur + gn_1411C2A40;
+    for (; cur != end; ++cur) {
+        Obj_1411C2A40* p = *cur;
+        p->vtbl[15](p);
+    }
+}
+
 } // namespace wow

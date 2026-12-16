@@ -26140,7 +26140,10 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140407DE2,0x00407DE2,39,sub_140407DE2,wip,src/game/block_016.cpp,0x029AF504
 0x0000000140407E40,0x00407E40,204,sub_140407E40,wip,src/game/block_016.cpp,0x029AF164
 0x0000000140407F0C,0x00407F0C,452,sub_140407F0C,todo,src/game/block_016.cpp,0x029AF244
+0x1404080a0,0x4080a0,61,sub_1404080A0,matched,src/game/gx_api.cpp,
 0x00000001404080D0,0x004080D0,88,sub_1404080D0,wip,src/game/block_016.cpp,0x029AF258
+0x1404080e0,0x4080e0,61,sub_1404080E0,matched,src/game/gx_api.cpp,
+0x140408120,0x408120,61,sub_140408120,matched,src/game/gx_api.cpp,
 0x0000000140408130,0x00408130,204,sub_140408130,todo,src/game/block_016.cpp,0x029AF164
 0x00000001404081FC,0x004081FC,452,sub_1404081FC,wip,src/game/block_016.cpp,0x029AF174
 0x00000001404083C0,0x004083C0,88,sub_1404083C0,wip,src/game/block_016.cpp,0x029AF188
@@ -109296,6 +109299,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001411C1CD0,0x011C1CD0,365,sub_1411C1CD0,wip,src/game/block_071.cpp,0x02A5C07C
 0x00000001411C1CE5,0x011C1CE5,16,sub_1411C1CE5,wip,src/game/block_071.cpp,0x02A5C090
 0x00000001411C1D00,0x011C1D00,253,sub_1411C1D00,wip,src/game/block_071.cpp,0x02A5C034
+0x1411c1d30,0x11c1d30,61,sub_1411C1D30,matched,src/game/gx_api.cpp,
+0x1411c1d70,0x11c1d70,61,sub_1411C1D70,matched,src/game/gx_api.cpp,
 0x00000001411C1E00,0x011C1E00,61,sub_1411C1E00,todo,src/game/block_071.cpp,0x0298F608
 0x00000001411C1E40,0x011C1E40,236,sub_1411C1E40,wip,src/game/block_071.cpp,0x0298F608
 0x00000001411C1E80,0x011C1E80,172,sub_1411C1E80,wip,src/game/block_071.cpp,0x02A5C0B8
@@ -109319,6 +109324,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001411C2650,0x011C2650,236,sub_1411C2650,wip,src/game/block_071.cpp,
 0x00000001411C2740,0x011C2740,414,sub_1411C2740,todo,src/game/block_071.cpp,0x02992CB8
 0x00000001411C28E0,0x011C28E0,366,sub_1411C28E0,wip,src/game/block_071.cpp,
+0x1411c2a00,0x11c2a00,61,sub_1411C2A00,matched,src/game/gx_api.cpp,
+0x1411c2a40,0x11c2a40,61,sub_1411C2A40,matched,src/game/gx_api.cpp,
 0x00000001411C2A70,0x011C2A70,122,sub_1411C2A70,wip,src/game/block_071.cpp,0x0298F84C
 0x00000001411C2AF0,0x011C2AF0,150,sub_1411C2AF0,wip,src/game/block_071.cpp,0x0298F84C
 0x00000001411C2B10,0x011C2B10,417,sub_1411C2B10,wip,src/game/block_071.cpp,0x0298F73C
