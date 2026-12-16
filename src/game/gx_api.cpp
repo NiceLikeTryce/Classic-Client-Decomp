@@ -148479,4 +148479,62 @@ void* sub_140533530(u16** p, u16* a, u64 b) {
     return p;
 }
 
+// Batch 544
+void sub_14053567C(char* p) {
+    *(u32*)(p + 20) = 0;
+    *(u16*)(p + 24) = 0;
+    *(u8*)(p + 26) = 0;
+    *(u64*)(p + 32) = 0;
+    *(u32*)(p + 40) = 0;
+    *(u8*)(p + 44) = 0;
+    *(u32*)(p + 48) = 0;
+}
+void* sub_1408DA240(char* p) {
+    __m128 z = _mm_setzero_ps();
+    _mm_storeu_ps((float*)(p + 0), z);
+    _mm_storeu_ps((float*)(p + 16), z);
+    _mm_storeu_ps((float*)(p + 32), z);
+    _mm_storeu_ps((float*)(p + 48), z);
+    _mm_storeu_ps((float*)(p + 64), z);
+    _mm_storeu_ps((float*)(p + 80), z);
+    _mm_storeu_ps((float*)(p + 96), z);
+    _mm_storeu_ps((float*)(p + 112), z);
+    _mm_storeu_ps((float*)(p + 128), z);
+    return p;
+}
+void sub_140BE2030(char* p) {
+    *(u32*)(p + 0) = 0;
+    *(u8*)(p + 6) = 0;
+    *(u16*)(p + 8) = 0;
+    *(u8*)(p + 12) = 0;
+    *(u8*)(p + 17) = 0;
+    *(u8*)(p + 19) = 0;
+    *(u8*)(p + 21) = 0;
+    *(u8*)(p + 28) = 0;
+    *(u64*)(p + 32) = 0;
+    *(u8*)(p + 40) = 0;
+    *(u64*)(p + 48) = 0;
+    *(u8*)(p + 56) = 0;
+    *(u64*)(p + 72) = 0;
+}
+void sub_140C22820(char* p) {
+    *(u32*)(p + 0) = 0;
+    *(u16*)(p + 4) = 0;
+    *(u64*)(p + 8) = 0;
+    *(u64*)(p + 16) = 0;
+    *(u32*)(p + 24) = 0;
+    *(u8*)(p + 28) = 0;
+    *(u64*)(p + 296) = 0;
+}
+void sub_140C70F60(char* p) {
+    *(u64*)(p + 8) = 0;
+    *(u64*)(p + 32) = 0;
+    *(u64*)(p + 48) = 0;
+}
+void sub_141DE4FB0(char* p) {
+    *(u64*)(p + 16) = 0;
+    *(u64*)(p + 48) = 0;
+    *(u32*)(p + 56) = 0;
+}
+
 } // namespace wow
