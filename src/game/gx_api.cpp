@@ -149967,4 +149967,30 @@ int sub_142499EE0(const char* a, const char* b) {
     return x > y;
 }
 
+// Batch 589
+u32 sub_140539730(u16 v) {
+    return v < (u16)0x80;
+}
+extern u64 g_v_1405BB5F0;
+u32 sub_1405BB5F0() {
+    return g_v_1405BB5F0 == 0;
+}
+u32 sub_1405F48D0(const char* p, int idx) {
+    return *(const u32*)(p + (__int64)idx * 4 + 40) != 0;
+}
+bool sub_140BA2210(char* a, const char* b) {
+    if (a == b) return false;
+    *(u8*)a = *(const u8*)b;
+    *(__m128*)(a + 8) = *(const __m128*)(b + 8);
+    *(u8*)(a + 24) = *(const u8*)(b + 24);
+    return true;
+}
+bool sub_140BA6660(char* a, const char* b) {
+    if (a == b) return false;
+    *(__m128*)(a + 8) = *(const __m128*)(b + 8);
+    *(__m128*)(a + 24) = *(const __m128*)(b + 24);
+    *(u32*)(a + 0) = *(const u32*)(b + 0);
+    return true;
+}
+
 } // namespace wow
