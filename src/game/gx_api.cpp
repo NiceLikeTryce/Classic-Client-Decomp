@@ -149014,4 +149014,19 @@ void* sub_14109B6E0(char* p, u64 a, u64 b, u32 c, u32 d, u32 e, u8 f, u8 g) {
     return p;
 }
 
+// Batch 563
+struct BF_14118E4A0 { u64 lo : 35; u64 mid : 26; u64 hi : 3; };
+void sub_14118E4A0(char* p, u64 v) { *(u64*)(p + 80) = v; ((BF_14118E4A0*)p)->mid = (u32)v >> 4; }
+u32 sub_1418511C0(char* p) { u64 x = *(u64*)(p + 8); return ((u8)(x >> 58) == 0xBu) ? (u32)((x >> 6) & 0x7FFFFFu) : 0; }
+struct S16_141FC7F90 { u64 a, b; };
+char* sub_141FC7F90(S16_141FC7F90* a, S16_141FC7F90* b) { *a = *b; return (char*)(a + 1); }
+void sub_1422BDCC0(char* p, char* d, long long n) {
+    *(char**)(p + 32) = d;
+    *(char**)(p + 40) = d + n;
+    *(u32*)(p + 16) = 0;
+    *(u64*)(p + 8) = 0;
+    *(u64*)p = 0;
+    *(char**)(p + 24) = d;
+}
+
 } // namespace wow
