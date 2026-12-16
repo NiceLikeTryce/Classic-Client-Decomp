@@ -114428,4 +114428,13 @@ u8 sub_141A65360(void*, void*, void* c) {
     return 1;
 }
 
+
+// Batch 432
+void* sub_1404DECB0(char* p) {
+    std::memset(p, 0, 592u);
+    *(long long*)(p + 592) = -1;
+    std::memset(p + 600, 0, 260u);
+    return p;
+}
+
 } // namespace wow
