@@ -2292,6 +2292,14 @@ extern void* g_1425CF710_dst;
 extern u8 g_1425CF710_fn[];
 void sub_1425CF710();
 
+struct S_141743D40 { u64 pad; u8* m_08; };
+void sub_141743D40(S_141743D40* a1, const u64* a2);
+void sub_142362FD0(u8* s, u8 a2);
+struct V_140390860 { void (*f0)(); u64 (*f1)(void*, u64*); };
+struct I_140390860 { V_140390860* vt; };
+struct S_140390860 { u64 pad0[2]; I_140390860* m_10; u8 pad1[0xe8]; u64 m_100; };
+u64* sub_140390860(const S_140390860* s, u64* out);
+
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -10866,6 +10874,22 @@ S_142526BD0* sub_142526BD0(S_142526BD0* s, u64 a2, u64 a3) {
 
 void sub_1425CF710() {
     g_1425CF710_dst = &g_1425CF710_fn;
+}
+
+void sub_141743D40(S_141743D40* a1, const u64* a2) {
+    *(u64*)(a1->m_08 + 0xb90) = *a2;
+}
+
+void sub_142362FD0(u8* s, u8 a2) {
+    s[0x13] = (s[0x13] & 0xf3u) | ((a2 & 3u) << 2);
+}
+
+u64* sub_140390860(const S_140390860* s, u64* out) {
+    u64 base = s->m_100;
+    u64 tmp;
+    s->m_10->vt->f1(s->m_10, &tmp);
+    *out = tmp - base;
+    return out;
 }
 
 } // namespace wow
