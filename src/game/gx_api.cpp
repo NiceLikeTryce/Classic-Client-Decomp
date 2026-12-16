@@ -149855,4 +149855,28 @@ E16_1425795D0* sub_1425795D0(E16_1425795D0* first, E16_1425795D0* last, E16_1425
     return dst;
 }
 
+// Batch 585
+u64* sub_1409506D0(u64* first, u64* last, const u64* val) {
+    if (first != last) {
+        u64 v = *val;
+        for (; first != last; ++first) {
+            if (*first == v) break;
+        }
+    }
+    u64* out = first;
+    if (first != last) {
+        for (; first != last; ++first) {
+            if (*first != *val) *out++ = *first;
+        }
+    }
+    return out;
+}
+void sub_1409D1BC0(char* p, const u64* q) {
+    char* r = *(char**)(p + 80);
+    if (!r) return;
+    if (*(u64*)(r + 128) == q[0] && *(u64*)(r + 136) == q[1]) return;
+    *(__m128*)(r + 128) = *(const __m128*)q;
+    *(u32*)(p + 4) |= (*(u8*)(p + 8) & 0x7) != 0;
+}
+
 } // namespace wow
