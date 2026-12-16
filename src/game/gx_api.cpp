@@ -2206,6 +2206,10 @@ struct S_B1B640 {
 extern u8 g_1D8E881;
 extern u8 g_1D8E899;
 
+struct S_1BAE5A0 {
+    void* p;
+    u32 v;
+};
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7212,6 +7216,13 @@ u8 sub_14192D030(u64* a, u64* b) {
 
 u32 sub_141151E90(u32 a1, u32 a2, u32 a3, u32 a4, u8 a5, u8 a6, u8 a7, u32 a8, u8 a9, u32 a10, u8 a11) {
     return (((((a1 * a3 + a2) * a5 + a4) * a7 + a6) * a9 + a8) * a11) + a10;
+}
+
+
+S_1BAE5A0* sub_141BAE5A0(S_1BAE5A0* s, void* b, void*, void*, void*, void*, u32* a7) {
+    s->p = b;
+    s->v = *a7;
+    return s;
 }
 
 } // namespace wow
