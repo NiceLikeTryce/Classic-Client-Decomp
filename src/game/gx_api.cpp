@@ -150741,4 +150741,11 @@ void sub_141420790(void** p) {
     }
 }
 
+// Batch 607
+void g1_1414A5CF0(char*);
+void sub_1414A5CF0(char* p) {
+    g1_1414A5CF0(*(char**)(p + 8));
+    *(char**)(p + 8) += 144;
+}
+
 } // namespace wow
