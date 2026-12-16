@@ -21267,4 +21267,119 @@ void sub_14250DC80(u8* self, u32 a2) {
     fn2_14250DC80(p, a2);
 }
 
+extern u8 ga_1401D05B0, gb_1401D05B0;
+extern void fn1_1401D05B0(u8*, u32, u32);
+extern void fn2_1401D05B0(u8*);
+void sub_1401D05B0();
+
+extern u8 ga_1401D9C10, gb_1401D9C10;
+extern void fn1_1401D9C10(u8*, u32, u32);
+extern void fn2_1401D9C10(u8*);
+void sub_1401D9C10();
+
+extern u8 ga_1401DDCB0, gb_1401DDCB0;
+extern void fn1_1401DDCB0(u8*, u32, u32);
+extern void fn2_1401DDCB0(u8*);
+void sub_1401DDCB0();
+
+extern u8 ga_1401DDCE0, gb_1401DDCE0;
+extern void fn1_1401DDCE0(u8*, u32, u32);
+extern void fn2_1401DDCE0(u8*);
+void sub_1401DDCE0();
+
+extern u8 ga_1401DE040, gb_1401DE040;
+extern void fn1_1401DE040(u8*, u32, u32);
+extern void fn2_1401DE040(u8*);
+void sub_1401DE040();
+
+extern void* g_1424C2800;
+extern void fn1_1424C2800(u8*);
+extern void fn2_1424C2800(u8*, u64);
+u8* sub_1424C2800(u8* self, u64 a2);
+
+extern void* g_1424C33A0;
+extern void fn1_1424C33A0(u8*);
+extern void fn2_1424C33A0(u8*, u64);
+u8* sub_1424C33A0(u8* self, u64 a2);
+
+extern void* g_1424C3A40;
+extern void fn1_1424C3A40(u8*);
+extern void fn2_1424C3A40(u8*, u64);
+u8* sub_1424C3A40(u8* self, u64 a2);
+
+extern void* g_1424C3AC0;
+extern void fn1_1424C3AC0(u8*);
+extern void fn2_1424C3AC0(u8*, u64);
+u8* sub_1424C3AC0(u8* self, u64 a2);
+
+extern void* g_1424C3D90;
+extern void fn1_1424C3D90(u8*);
+extern void fn2_1424C3D90(u8*, u64);
+u8* sub_1424C3D90(u8* self, u64 a2);
+
+void sub_1401D05B0() {
+    fn1_1401D05B0(&ga_1401D05B0, 0x80u, 0x80u);
+    fn2_1401D05B0(&gb_1401D05B0);
+}
+
+void sub_1401D9C10() {
+    fn1_1401D9C10(&ga_1401D9C10, 0x20u, 0x20u);
+    fn2_1401D9C10(&gb_1401D9C10);
+}
+
+void sub_1401DDCB0() {
+    fn1_1401DDCB0(&ga_1401DDCB0, 0x20u, 0x20u);
+    fn2_1401DDCB0(&gb_1401DDCB0);
+}
+
+void sub_1401DDCE0() {
+    fn1_1401DDCE0(&ga_1401DDCE0, 0x20u, 0x20u);
+    fn2_1401DDCE0(&gb_1401DDCE0);
+}
+
+void sub_1401DE040() {
+    fn1_1401DE040(&ga_1401DE040, 0x20u, 0x20u);
+    fn2_1401DE040(&gb_1401DE040);
+}
+
+u8* sub_1424C2800(u8* self, u64 a2) {
+    *(void**)self = &g_1424C2800;
+    *(u32*)(self + 0x18) = 0;
+    fn1_1424C2800(self + 0x20);
+    fn2_1424C2800(self + 0x20, a2);
+    return self;
+}
+
+u8* sub_1424C33A0(u8* self, u64 a2) {
+    *(void**)self = &g_1424C33A0;
+    *(u32*)(self + 0x18) = 0;
+    fn1_1424C33A0(self + 0x20);
+    fn2_1424C33A0(self + 0x20, a2);
+    return self;
+}
+
+u8* sub_1424C3A40(u8* self, u64 a2) {
+    *(void**)self = &g_1424C3A40;
+    *(u32*)(self + 0x18) = 0;
+    fn1_1424C3A40(self + 0x20);
+    fn2_1424C3A40(self + 0x20, a2);
+    return self;
+}
+
+u8* sub_1424C3AC0(u8* self, u64 a2) {
+    *(void**)self = &g_1424C3AC0;
+    *(u32*)(self + 0x18) = 0;
+    fn1_1424C3AC0(self + 0x20);
+    fn2_1424C3AC0(self + 0x20, a2);
+    return self;
+}
+
+u8* sub_1424C3D90(u8* self, u64 a2) {
+    *(void**)self = &g_1424C3D90;
+    *(u32*)(self + 0x18) = 0;
+    fn1_1424C3D90(self + 0x20);
+    fn2_1424C3D90(self + 0x20, a2);
+    return self;
+}
+
 } // namespace wow
