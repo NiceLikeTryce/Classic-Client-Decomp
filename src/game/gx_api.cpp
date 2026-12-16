@@ -113293,4 +113293,357 @@ void sub_141F83AD0(u8* p, u8 v) { p[5] = v; }
 void sub_141F83B10(u8* p, u8 v) { p[3] = v; }
 u64 sub_14238AF50(u64* p) { return p[901]; }
 
+
+// Batch 416
+extern char g_s124a_14039C660[];
+extern char g_s124b_14039C660[];
+void free124_14039C660(void*, const char*, int, int);
+struct Node124_14039C660 {
+    void* f00;
+    Node124_14039C660* left;
+    Node124_14039C660* right;
+    void* f18;
+    void* key;
+    void* f28;
+    long long f30;
+};
+void sub_14039C660(void* self, Node124_14039C660* n) {
+    while (n) {
+        sub_14039C660(self, n->left);
+        Node124_14039C660* r = n->right;
+        if (n->f30 >= 0) {
+            free124_14039C660(n->key, g_s124a_14039C660, -6, 0);
+        }
+        free124_14039C660(n, g_s124b_14039C660, -6, 0);
+        n = r;
+    }
+}
+struct S46_140949340 { char pad[448]; float val; };
+S46_140949340* fn46a_140949340(void*, int);
+void fn46b_140949340(void*, double);
+int sub_140949340(void* p) {
+    S46_140949340* s = fn46a_140949340(p, 0);
+    fn46b_140949340(p, (double)s->val);
+    return 1;
+}
+struct S46_140955640 { char pad[172]; float val; };
+S46_140955640* fn46a_140955640(void*, int);
+void fn46b_140955640(void*, double);
+int sub_140955640(void* p) {
+    S46_140955640* s = fn46a_140955640(p, 0);
+    fn46b_140955640(p, (double)s->val);
+    return 1;
+}
+struct S46_1418DB400 { char pad[884]; float val; };
+S46_1418DB400* fn46a_1418DB400(void*, int);
+void fn46b_1418DB400(void*, double);
+int sub_1418DB400(void* p) {
+    S46_1418DB400* s = fn46a_1418DB400(p, 0);
+    fn46b_1418DB400(p, (double)s->val);
+    return 1;
+}
+struct S46_1418DB4B0 { char pad[888]; float val; };
+S46_1418DB4B0* fn46a_1418DB4B0(void*, int);
+void fn46b_1418DB4B0(void*, double);
+int sub_1418DB4B0(void* p) {
+    S46_1418DB4B0* s = fn46a_1418DB4B0(p, 0);
+    fn46b_1418DB4B0(p, (double)s->val);
+    return 1;
+}
+struct S46_1418DB510 { char pad[840]; float val; };
+S46_1418DB510* fn46a_1418DB510(void*, int);
+void fn46b_1418DB510(void*, double);
+int sub_1418DB510(void* p) {
+    S46_1418DB510* s = fn46a_1418DB510(p, 0);
+    fn46b_1418DB510(p, (double)s->val);
+    return 1;
+}
+struct S46_1418DB600 { char pad[844]; float val; };
+S46_1418DB600* fn46a_1418DB600(void*, int);
+void fn46b_1418DB600(void*, double);
+int sub_1418DB600(void* p) {
+    S46_1418DB600* s = fn46a_1418DB600(p, 0);
+    fn46b_1418DB600(p, (double)s->val);
+    return 1;
+}
+struct S46_1418DD1A0 { char pad[128]; float val; };
+S46_1418DD1A0* fn46a_1418DD1A0(void*, int);
+void fn46b_1418DD1A0(void*, double);
+int sub_1418DD1A0(void* p) {
+    S46_1418DD1A0* s = fn46a_1418DD1A0(p, 0);
+    fn46b_1418DD1A0(p, (double)s->val);
+    return 1;
+}
+struct S46_1418DD4F0 { char pad[132]; float val; };
+S46_1418DD4F0* fn46a_1418DD4F0(void*, int);
+void fn46b_1418DD4F0(void*, double);
+int sub_1418DD4F0(void* p) {
+    S46_1418DD4F0* s = fn46a_1418DD4F0(p, 0);
+    fn46b_1418DD4F0(p, (double)s->val);
+    return 1;
+}
+struct S46_1418DD5A0 { char pad[136]; float val; };
+S46_1418DD5A0* fn46a_1418DD5A0(void*, int);
+void fn46b_1418DD5A0(void*, double);
+int sub_1418DD5A0(void* p) {
+    S46_1418DD5A0* s = fn46a_1418DD5A0(p, 0);
+    fn46b_1418DD5A0(p, (double)s->val);
+    return 1;
+}
+extern char g_s124a_141C3ED50[];
+extern char g_s124b_141C3ED50[];
+void free124_141C3ED50(void*, const char*, int, int);
+struct Node124_141C3ED50 {
+    void* f00;
+    Node124_141C3ED50* left;
+    Node124_141C3ED50* right;
+    void* f18;
+    void* key;
+    void* f28;
+    long long f30;
+};
+void sub_141C3ED50(void* self, Node124_141C3ED50* n) {
+    while (n) {
+        sub_141C3ED50(self, n->left);
+        Node124_141C3ED50* r = n->right;
+        if (n->f30 >= 0) {
+            free124_141C3ED50(n->key, g_s124a_141C3ED50, -6, 0);
+        }
+        free124_141C3ED50(n, g_s124b_141C3ED50, -6, 0);
+        n = r;
+    }
+}
+extern char g_s124a_1421D9FB0[];
+extern char g_s124b_1421D9FB0[];
+void free124_1421D9FB0(void*, const char*, int, int);
+struct Node124_1421D9FB0 {
+    void* f00;
+    Node124_1421D9FB0* left;
+    Node124_1421D9FB0* right;
+    void* f18;
+    void* key;
+    void* f28;
+    long long f30;
+};
+void sub_1421D9FB0(void* self, Node124_1421D9FB0* n) {
+    while (n) {
+        sub_1421D9FB0(self, n->left);
+        Node124_1421D9FB0* r = n->right;
+        if (n->f30 >= 0) {
+            free124_1421D9FB0(n->key, g_s124a_1421D9FB0, -6, 0);
+        }
+        free124_1421D9FB0(n, g_s124b_1421D9FB0, -6, 0);
+        n = r;
+    }
+}
+extern char g_s124a_14220AFD0[];
+extern char g_s124b_14220AFD0[];
+void free124_14220AFD0(void*, const char*, int, int);
+struct Node124_14220AFD0 {
+    void* f00;
+    Node124_14220AFD0* left;
+    Node124_14220AFD0* right;
+    void* f18;
+    void* key;
+    void* f28;
+    long long f30;
+};
+void sub_14220AFD0(void* self, Node124_14220AFD0* n) {
+    while (n) {
+        sub_14220AFD0(self, n->left);
+        Node124_14220AFD0* r = n->right;
+        if (n->f30 >= 0) {
+            free124_14220AFD0(n->key, g_s124a_14220AFD0, -6, 0);
+        }
+        free124_14220AFD0(n, g_s124b_14220AFD0, -6, 0);
+        n = r;
+    }
+}
+extern char g_s124a_142252470[];
+extern char g_s124b_142252470[];
+void free124_142252470(void*, const char*, int, int);
+struct Node124_142252470 {
+    void* f00;
+    Node124_142252470* left;
+    Node124_142252470* right;
+    void* f18;
+    void* key;
+    void* f28;
+    long long f30;
+};
+void sub_142252470(void* self, Node124_142252470* n) {
+    while (n) {
+        sub_142252470(self, n->left);
+        Node124_142252470* r = n->right;
+        if (n->f30 >= 0) {
+            free124_142252470(n->key, g_s124a_142252470, -6, 0);
+        }
+        free124_142252470(n, g_s124b_142252470, -6, 0);
+        n = r;
+    }
+}
+extern char g_s124a_1422524F0[];
+extern char g_s124b_1422524F0[];
+void free124_1422524F0(void*, const char*, int, int);
+struct Node124_1422524F0 {
+    void* f00;
+    Node124_1422524F0* left;
+    Node124_1422524F0* right;
+    void* f18;
+    void* key;
+    void* f28;
+    long long f30;
+};
+void sub_1422524F0(void* self, Node124_1422524F0* n) {
+    while (n) {
+        sub_1422524F0(self, n->left);
+        Node124_1422524F0* r = n->right;
+        if (n->f30 >= 0) {
+            free124_1422524F0(n->key, g_s124a_1422524F0, -6, 0);
+        }
+        free124_1422524F0(n, g_s124b_1422524F0, -6, 0);
+        n = r;
+    }
+}
+extern char g_s124a_142252570[];
+extern char g_s124b_142252570[];
+void free124_142252570(void*, const char*, int, int);
+struct Node124_142252570 {
+    void* f00;
+    Node124_142252570* left;
+    Node124_142252570* right;
+    void* f18;
+    void* key;
+    void* f28;
+    long long f30;
+};
+void sub_142252570(void* self, Node124_142252570* n) {
+    while (n) {
+        sub_142252570(self, n->left);
+        Node124_142252570* r = n->right;
+        if (n->f30 >= 0) {
+            free124_142252570(n->key, g_s124a_142252570, -6, 0);
+        }
+        free124_142252570(n, g_s124b_142252570, -6, 0);
+        n = r;
+    }
+}
+extern char g_s124a_1422525F0[];
+extern char g_s124b_1422525F0[];
+void free124_1422525F0(void*, const char*, int, int);
+struct Node124_1422525F0 {
+    void* f00;
+    Node124_1422525F0* left;
+    Node124_1422525F0* right;
+    void* f18;
+    void* key;
+    void* f28;
+    long long f30;
+};
+void sub_1422525F0(void* self, Node124_1422525F0* n) {
+    while (n) {
+        sub_1422525F0(self, n->left);
+        Node124_1422525F0* r = n->right;
+        if (n->f30 >= 0) {
+            free124_1422525F0(n->key, g_s124a_1422525F0, -6, 0);
+        }
+        free124_1422525F0(n, g_s124b_1422525F0, -6, 0);
+        n = r;
+    }
+}
+struct S46_14244FF60 { char pad[1012]; float val; };
+S46_14244FF60* fn46a_14244FF60(void*, int);
+void fn46b_14244FF60(void*, double);
+int sub_14244FF60(void* p) {
+    S46_14244FF60* s = fn46a_14244FF60(p, 0);
+    fn46b_14244FF60(p, (double)s->val);
+    return 1;
+}
+struct S46_142450020 { char pad[1016]; float val; };
+S46_142450020* fn46a_142450020(void*, int);
+void fn46b_142450020(void*, double);
+int sub_142450020(void* p) {
+    S46_142450020* s = fn46a_142450020(p, 0);
+    fn46b_142450020(p, (double)s->val);
+    return 1;
+}
+struct S46_142478030 { char pad[836]; float val; };
+S46_142478030* fn46a_142478030(void*, int);
+void fn46b_142478030(void*, double);
+int sub_142478030(void* p) {
+    S46_142478030* s = fn46a_142478030(p, 0);
+    fn46b_142478030(p, (double)s->val);
+    return 1;
+}
+struct S46_1424780F0 { char pad[840]; float val; };
+S46_1424780F0* fn46a_1424780F0(void*, int);
+void fn46b_1424780F0(void*, double);
+int sub_1424780F0(void* p) {
+    S46_1424780F0* s = fn46a_1424780F0(p, 0);
+    fn46b_1424780F0(p, (double)s->val);
+    return 1;
+}
+struct S46_14247E8E0 { char pad[776]; float val; };
+S46_14247E8E0* fn46a_14247E8E0(void*, int);
+void fn46b_14247E8E0(void*, double);
+int sub_14247E8E0(void* p) {
+    S46_14247E8E0* s = fn46a_14247E8E0(p, 0);
+    fn46b_14247E8E0(p, (double)s->val);
+    return 1;
+}
+struct S46_14247F0D0 { char pad[780]; float val; };
+S46_14247F0D0* fn46a_14247F0D0(void*, int);
+void fn46b_14247F0D0(void*, double);
+int sub_14247F0D0(void* p) {
+    S46_14247F0D0* s = fn46a_14247F0D0(p, 0);
+    fn46b_14247F0D0(p, (double)s->val);
+    return 1;
+}
+extern char g_s124a_142554F70[];
+extern char g_s124b_142554F70[];
+void free124_142554F70(void*, const char*, int, int);
+struct Node124_142554F70 {
+    void* f00;
+    Node124_142554F70* left;
+    Node124_142554F70* right;
+    void* f18;
+    void* key;
+    void* f28;
+    long long f30;
+};
+void sub_142554F70(void* self, Node124_142554F70* n) {
+    while (n) {
+        sub_142554F70(self, n->left);
+        Node124_142554F70* r = n->right;
+        if (n->f30 >= 0) {
+            free124_142554F70(n->key, g_s124a_142554F70, -6, 0);
+        }
+        free124_142554F70(n, g_s124b_142554F70, -6, 0);
+        n = r;
+    }
+}
+extern char g_s124a_142554FF0[];
+extern char g_s124b_142554FF0[];
+void free124_142554FF0(void*, const char*, int, int);
+struct Node124_142554FF0 {
+    void* f00;
+    Node124_142554FF0* left;
+    Node124_142554FF0* right;
+    void* f18;
+    void* key;
+    void* f28;
+    long long f30;
+};
+void sub_142554FF0(void* self, Node124_142554FF0* n) {
+    while (n) {
+        sub_142554FF0(self, n->left);
+        Node124_142554FF0* r = n->right;
+        if (n->f30 >= 0) {
+            free124_142554FF0(n->key, g_s124a_142554FF0, -6, 0);
+        }
+        free124_142554FF0(n, g_s124b_142554FF0, -6, 0);
+        n = r;
+    }
+}
+
 } // namespace wow
