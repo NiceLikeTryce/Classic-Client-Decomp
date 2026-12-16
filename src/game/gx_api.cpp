@@ -116872,4 +116872,1425 @@ void sub_141F55280(char* p) {
     *(void**)(p + 24) = fn24b_141F55280(p);
 }
 
+// Batch 444
+u8 fn36c_1402945F0(void*);
+void fn36d_1402945F0(void*, u8);
+int sub_1402945F0(void* p) {
+    fn36d_1402945F0(p, fn36c_1402945F0(p));
+    return 1;
+}
+void* fn34_1402A4FE0(void*);
+void sub_1402A4FE0(char* p) {
+    *(void**)(p + 304) = fn34_1402A4FE0(*(void**)(p + 304));
+}
+struct V58c_1403BB5F0 { void (*dtor)(void*, int); };
+extern void* g_58ca_1403BB5F0;
+extern void* g_58cb_1403BB5F0;
+void sub_1403BB5F0() {
+    void* a = g_58ca_1403BB5F0;
+    if (a) (*(V58c_1403BB5F0**)a)->dtor(a, 1);
+    void* b = g_58cb_1403BB5F0;
+    if (b) (*(V58c_1403BB5F0**)b)->dtor(b, 1);
+}
+struct V58c_1403C2410 { void (*dtor)(void*, int); };
+extern void* g_58ca_1403C2410;
+extern void* g_58cb_1403C2410;
+void sub_1403C2410() {
+    void* a = g_58ca_1403C2410;
+    if (a) (*(V58c_1403C2410**)a)->dtor(a, 1);
+    void* b = g_58cb_1403C2410;
+    if (b) (*(V58c_1403C2410**)b)->dtor(b, 1);
+}
+struct V58c_1403C9280 { void (*dtor)(void*, int); };
+extern void* g_58ca_1403C9280;
+extern void* g_58cb_1403C9280;
+void sub_1403C9280() {
+    void* a = g_58ca_1403C9280;
+    if (a) (*(V58c_1403C9280**)a)->dtor(a, 1);
+    void* b = g_58cb_1403C9280;
+    if (b) (*(V58c_1403C9280**)b)->dtor(b, 1);
+}
+struct V58c_1403CC010 { void (*dtor)(void*, int); };
+extern void* g_58ca_1403CC010;
+extern void* g_58cb_1403CC010;
+void sub_1403CC010() {
+    void* a = g_58ca_1403CC010;
+    if (a) (*(V58c_1403CC010**)a)->dtor(a, 1);
+    void* b = g_58cb_1403CC010;
+    if (b) (*(V58c_1403CC010**)b)->dtor(b, 1);
+}
+u8 fn36c_140A02B60(void*);
+void fn36d_140A02B60(void*, u8);
+int sub_140A02B60(void* p) {
+    fn36d_140A02B60(p, fn36c_140A02B60(p));
+    return 1;
+}
+u8 fn36c_140A03800(void*);
+void fn36d_140A03800(void*, u8);
+int sub_140A03800(void* p) {
+    fn36d_140A03800(p, fn36c_140A03800(p));
+    return 1;
+}
+u8 fn36c_140A03830(void*);
+void fn36d_140A03830(void*, u8);
+int sub_140A03830(void* p) {
+    fn36d_140A03830(p, fn36c_140A03830(p));
+    return 1;
+}
+u8 fn36c_140A07880(void*);
+void fn36d_140A07880(void*, u8);
+int sub_140A07880(void* p) {
+    fn36d_140A07880(p, fn36c_140A07880(p));
+    return 1;
+}
+u8 fn36c_140A0DC60(void*);
+void fn36d_140A0DC60(void*, u8);
+int sub_140A0DC60(void* p) {
+    fn36d_140A0DC60(p, fn36c_140A0DC60(p));
+    return 1;
+}
+u8 fn36c_140A0EED0(void*);
+void fn36d_140A0EED0(void*, u8);
+int sub_140A0EED0(void* p) {
+    fn36d_140A0EED0(p, fn36c_140A0EED0(p));
+    return 1;
+}
+void fn32x_140A895D0(char*, char*);
+u8 sub_140A895D0(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140A895D0(a + 48, b + 48);
+    return 1;
+}
+void fn32x_140B1DD20(char*, char*);
+u8 sub_140B1DD20(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140B1DD20(a + 48, b + 48);
+    return 1;
+}
+void fn32x_140B1DD40(char*, char*);
+u8 sub_140B1DD40(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140B1DD40(a + 48, b + 48);
+    return 1;
+}
+void fn32x_140B1E7A0(char*, char*);
+u8 sub_140B1E7A0(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140B1E7A0(a + 48, b + 48);
+    return 1;
+}
+void fn32x_140B1F040(char*, char*);
+u8 sub_140B1F040(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140B1F040(a + 48, b + 48);
+    return 1;
+}
+void fn32x_140B1F440(char*, char*);
+u8 sub_140B1F440(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140B1F440(a + 48, b + 48);
+    return 1;
+}
+void fn32x_140B20400(char*, char*);
+u8 sub_140B20400(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140B20400(a + 48, b + 48);
+    return 1;
+}
+void fn32x_140B20420(char*, char*);
+u8 sub_140B20420(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140B20420(a + 48, b + 48);
+    return 1;
+}
+void fn32x_140B20780(char*, char*);
+u8 sub_140B20780(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140B20780(a + 48, b + 48);
+    return 1;
+}
+void fn32x_140B20820(char*, char*);
+u8 sub_140B20820(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140B20820(a + 48, b + 48);
+    return 1;
+}
+void fn32x_140B21260(char*, char*);
+u8 sub_140B21260(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140B21260(a + 48, b + 48);
+    return 1;
+}
+void fn32x_140B214E0(char*, char*);
+u8 sub_140B214E0(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140B214E0(a + 48, b + 48);
+    return 1;
+}
+void fn32x_140B21DD0(char*, char*);
+u8 sub_140B21DD0(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140B21DD0(a + 48, b + 48);
+    return 1;
+}
+void fn32x_140B21DF0(char*, char*);
+u8 sub_140B21DF0(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140B21DF0(a + 48, b + 48);
+    return 1;
+}
+void fn32x_140B21E10(char*, char*);
+u8 sub_140B21E10(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140B21E10(a + 48, b + 48);
+    return 1;
+}
+void fn32x_140B22440(char*, char*);
+u8 sub_140B22440(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140B22440(a + 48, b + 48);
+    return 1;
+}
+void fn32x_140B22710(char*, char*);
+u8 sub_140B22710(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_140B22710(a + 48, b + 48);
+    return 1;
+}
+struct V58c_141587000 { void (*dtor)(void*, int); };
+extern void* g_58ca_141587000;
+extern void* g_58cb_141587000;
+void sub_141587000() {
+    void* a = g_58ca_141587000;
+    if (a) (*(V58c_141587000**)a)->dtor(a, 1);
+    void* b = g_58cb_141587000;
+    if (b) (*(V58c_141587000**)b)->dtor(b, 1);
+}
+extern void* vtbl54b_141587090[];
+void fn54b_141587090(char*);
+char* sub_141587090(char* p) {
+    *(void**)p = vtbl54b_141587090;
+    fn54b_141587090(p + 8);
+    *(void**)(p + 16) = nullptr;
+    *(u32*)(p + 40) = 0;
+    *(void**)(p + 24) = nullptr;
+    *(void**)(p + 32) = nullptr;
+    return p;
+}
+extern void* g_68a_141587A80;
+struct V68a_141587A80 { void (*dtor)(void*, int); };
+void sub_141587A80(char* p) {
+    if (p != g_68a_141587A80) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141587A80**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141587A80**)b)->dtor(b, 1);
+    }
+}
+struct V58c_1415880F0 { void (*dtor)(void*, int); };
+extern void* g_58ca_1415880F0;
+extern void* g_58cb_1415880F0;
+void sub_1415880F0() {
+    void* a = g_58ca_1415880F0;
+    if (a) (*(V58c_1415880F0**)a)->dtor(a, 1);
+    void* b = g_58cb_1415880F0;
+    if (b) (*(V58c_1415880F0**)b)->dtor(b, 1);
+}
+extern void* vtbl54b_141588180[];
+void fn54b_141588180(char*);
+char* sub_141588180(char* p) {
+    *(void**)p = vtbl54b_141588180;
+    fn54b_141588180(p + 8);
+    *(void**)(p + 16) = nullptr;
+    *(u32*)(p + 40) = 0;
+    *(void**)(p + 24) = nullptr;
+    *(void**)(p + 32) = nullptr;
+    return p;
+}
+extern void* g_68a_141588AB0;
+struct V68a_141588AB0 { void (*dtor)(void*, int); };
+void sub_141588AB0(char* p) {
+    if (p != g_68a_141588AB0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141588AB0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141588AB0**)b)->dtor(b, 1);
+    }
+}
+struct V58c_14158A180 { void (*dtor)(void*, int); };
+extern void* g_58ca_14158A180;
+extern void* g_58cb_14158A180;
+void sub_14158A180() {
+    void* a = g_58ca_14158A180;
+    if (a) (*(V58c_14158A180**)a)->dtor(a, 1);
+    void* b = g_58cb_14158A180;
+    if (b) (*(V58c_14158A180**)b)->dtor(b, 1);
+}
+u8 fn36c_141746930(void*);
+void fn36d_141746930(void*, u8);
+int sub_141746930(void* p) {
+    fn36d_141746930(p, fn36c_141746930(p));
+    return 1;
+}
+u8 fn36c_141746980(void*);
+void fn36d_141746980(void*, u8);
+int sub_141746980(void* p) {
+    fn36d_141746980(p, fn36c_141746980(p));
+    return 1;
+}
+u8 fn36c_1418C3AE0(void*);
+void fn36d_1418C3AE0(void*, u8);
+int sub_1418C3AE0(void* p) {
+    fn36d_1418C3AE0(p, fn36c_1418C3AE0(p));
+    return 1;
+}
+u8 fn36c_141909630(void*);
+void fn36d_141909630(void*, u8);
+int sub_141909630(void* p) {
+    fn36d_141909630(p, fn36c_141909630(p));
+    return 1;
+}
+u8 fn36c_1419EA5C0(void*);
+void fn36d_1419EA5C0(void*, u8);
+int sub_1419EA5C0(void* p) {
+    fn36d_1419EA5C0(p, fn36c_1419EA5C0(p));
+    return 1;
+}
+u8 fn36c_1419EB370(void*);
+void fn36d_1419EB370(void*, u8);
+int sub_1419EB370(void* p) {
+    fn36d_1419EB370(p, fn36c_1419EB370(p));
+    return 1;
+}
+struct V58c_141D91670 { void (*dtor)(void*, int); };
+extern void* g_58ca_141D91670;
+extern void* g_58cb_141D91670;
+void sub_141D91670() {
+    void* a = g_58ca_141D91670;
+    if (a) (*(V58c_141D91670**)a)->dtor(a, 1);
+    void* b = g_58cb_141D91670;
+    if (b) (*(V58c_141D91670**)b)->dtor(b, 1);
+}
+extern void* vtbl58b_141D92120[];
+void fn58ba_141D92120(char*);
+void fn58bb_141D92120(char*);
+char* sub_141D92120(char* p) {
+    *(void**)p = vtbl58b_141D92120;
+    fn58ba_141D92120(p + 8);
+    *(void**)(p + 32) = nullptr;
+    *(void**)(p + 40) = nullptr;
+    *(u32*)(p + 48) = 0;
+    fn58bb_141D92120(p);
+    return p;
+}
+extern void* vtbl58b_141D921C0[];
+void fn58ba_141D921C0(char*);
+void fn58bb_141D921C0(char*);
+char* sub_141D921C0(char* p) {
+    *(void**)p = vtbl58b_141D921C0;
+    fn58ba_141D921C0(p + 8);
+    *(void**)(p + 24) = nullptr;
+    *(void**)(p + 32) = nullptr;
+    *(u32*)(p + 40) = 0;
+    fn58bb_141D921C0(p);
+    return p;
+}
+extern void* g_68a_141D9C060;
+struct V68a_141D9C060 { void (*dtor)(void*, int); };
+void sub_141D9C060(char* p) {
+    if (p != g_68a_141D9C060) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141D9C060**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141D9C060**)b)->dtor(b, 1);
+    }
+}
+extern void* vtbl58b_141DA1AF0[];
+void fn58ba_141DA1AF0(char*);
+void fn58bb_141DA1AF0(char*);
+char* sub_141DA1AF0(char* p) {
+    *(void**)p = vtbl58b_141DA1AF0;
+    fn58ba_141DA1AF0(p + 8);
+    *(void**)(p + 24) = nullptr;
+    *(void**)(p + 32) = nullptr;
+    *(u32*)(p + 40) = 0;
+    fn58bb_141DA1AF0(p);
+    return p;
+}
+extern void* g_68a_141DBA020;
+struct V68a_141DBA020 { void (*dtor)(void*, int); };
+void sub_141DBA020(char* p) {
+    if (p != g_68a_141DBA020) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141DBA020**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141DBA020**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141DBA0E0;
+struct V68a_141DBA0E0 { void (*dtor)(void*, int); };
+void sub_141DBA0E0(char* p) {
+    if (p != g_68a_141DBA0E0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141DBA0E0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141DBA0E0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141DBA180;
+struct V68a_141DBA180 { void (*dtor)(void*, int); };
+void sub_141DBA180(char* p) {
+    if (p != g_68a_141DBA180) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141DBA180**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 48);
+        if (b) (*(V68a_141DBA180**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141DBA290;
+struct V68a_141DBA290 { void (*dtor)(void*, int); };
+void sub_141DBA290(char* p) {
+    if (p != g_68a_141DBA290) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141DBA290**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141DBA290**)b)->dtor(b, 1);
+    }
+}
+struct V58c_141DC1A80 { void (*dtor)(void*, int); };
+extern void* g_58ca_141DC1A80;
+extern void* g_58cb_141DC1A80;
+void sub_141DC1A80() {
+    void* a = g_58ca_141DC1A80;
+    if (a) (*(V58c_141DC1A80**)a)->dtor(a, 1);
+    void* b = g_58cb_141DC1A80;
+    if (b) (*(V58c_141DC1A80**)b)->dtor(b, 1);
+}
+extern void* vtbl58b_141DC7210[];
+void fn58ba_141DC7210(char*);
+void fn58bb_141DC7210(char*);
+char* sub_141DC7210(char* p) {
+    *(void**)p = vtbl58b_141DC7210;
+    fn58ba_141DC7210(p + 8);
+    *(void**)(p + 24) = nullptr;
+    *(void**)(p + 32) = nullptr;
+    *(u32*)(p + 40) = 0;
+    fn58bb_141DC7210(p);
+    return p;
+}
+extern void* vtbl58b_141DC7360[];
+void fn58ba_141DC7360(char*);
+void fn58bb_141DC7360(char*);
+char* sub_141DC7360(char* p) {
+    *(void**)p = vtbl58b_141DC7360;
+    fn58ba_141DC7360(p + 8);
+    *(void**)(p + 40) = nullptr;
+    *(void**)(p + 48) = nullptr;
+    *(u32*)(p + 56) = 0;
+    fn58bb_141DC7360(p);
+    return p;
+}
+extern void* vtbl58b_141DC78C0[];
+void fn58ba_141DC78C0(char*);
+void fn58bb_141DC78C0(char*);
+char* sub_141DC78C0(char* p) {
+    *(void**)p = vtbl58b_141DC78C0;
+    fn58ba_141DC78C0(p + 8);
+    *(void**)(p + 32) = nullptr;
+    *(void**)(p + 40) = nullptr;
+    *(u32*)(p + 48) = 0;
+    fn58bb_141DC78C0(p);
+    return p;
+}
+extern void* vtbl58b_141DC7960[];
+void fn58ba_141DC7960(char*);
+void fn58bb_141DC7960(char*);
+char* sub_141DC7960(char* p) {
+    *(void**)p = vtbl58b_141DC7960;
+    fn58ba_141DC7960(p + 8);
+    *(void**)(p + 24) = nullptr;
+    *(void**)(p + 32) = nullptr;
+    *(u32*)(p + 40) = 0;
+    fn58bb_141DC7960(p);
+    return p;
+}
+extern void* vtbl58b_141DD8640[];
+void fn58ba_141DD8640(char*);
+void fn58bb_141DD8640(char*);
+char* sub_141DD8640(char* p) {
+    *(void**)p = vtbl58b_141DD8640;
+    fn58ba_141DD8640(p + 8);
+    *(void**)(p + 32) = nullptr;
+    *(void**)(p + 40) = nullptr;
+    *(u32*)(p + 48) = 0;
+    fn58bb_141DD8640(p);
+    return p;
+}
+extern void* vtbl58b_141DD86E0[];
+void fn58ba_141DD86E0(char*);
+void fn58bb_141DD86E0(char*);
+char* sub_141DD86E0(char* p) {
+    *(void**)p = vtbl58b_141DD86E0;
+    fn58ba_141DD86E0(p + 8);
+    *(void**)(p + 72) = nullptr;
+    *(void**)(p + 80) = nullptr;
+    *(u32*)(p + 88) = 0;
+    fn58bb_141DD86E0(p);
+    return p;
+}
+extern void* vtbl58b_141DE91A0[];
+void fn58ba_141DE91A0(char*);
+void fn58bb_141DE91A0(char*);
+char* sub_141DE91A0(char* p) {
+    *(void**)p = vtbl58b_141DE91A0;
+    fn58ba_141DE91A0(p + 8);
+    *(void**)(p + 56) = nullptr;
+    *(void**)(p + 64) = nullptr;
+    *(u32*)(p + 72) = 0;
+    fn58bb_141DE91A0(p);
+    return p;
+}
+extern void* g_68a_141DEEB10;
+struct V68a_141DEEB10 { void (*dtor)(void*, int); };
+void sub_141DEEB10(char* p) {
+    if (p != g_68a_141DEEB10) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141DEEB10**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141DEEB10**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141DEEB60;
+struct V68a_141DEEB60 { void (*dtor)(void*, int); };
+void sub_141DEEB60(char* p) {
+    if (p != g_68a_141DEEB60) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141DEEB60**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141DEEB60**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141DF5CC0;
+struct V68a_141DF5CC0 { void (*dtor)(void*, int); };
+void sub_141DF5CC0(char* p) {
+    if (p != g_68a_141DF5CC0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141DF5CC0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141DF5CC0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141DF5D10;
+struct V68a_141DF5D10 { void (*dtor)(void*, int); };
+void sub_141DF5D10(char* p) {
+    if (p != g_68a_141DF5D10) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141DF5D10**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141DF5D10**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141DF5D60;
+struct V68a_141DF5D60 { void (*dtor)(void*, int); };
+void sub_141DF5D60(char* p) {
+    if (p != g_68a_141DF5D60) {
+        char* a = *(char**)(p + 72);
+        if (a) (*(V68a_141DF5D60**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 80);
+        if (b) (*(V68a_141DF5D60**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141DFF1A0;
+struct V68a_141DFF1A0 { void (*dtor)(void*, int); };
+void sub_141DFF1A0(char* p) {
+    if (p != g_68a_141DFF1A0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141DFF1A0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141DFF1A0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2CA00;
+struct V68a_141E2CA00 { void (*dtor)(void*, int); };
+void sub_141E2CA00(char* p) {
+    if (p != g_68a_141E2CA00) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2CA00**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2CA00**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2CA50;
+struct V68a_141E2CA50 { void (*dtor)(void*, int); };
+void sub_141E2CA50(char* p) {
+    if (p != g_68a_141E2CA50) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2CA50**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2CA50**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2CB00;
+struct V68a_141E2CB00 { void (*dtor)(void*, int); };
+void sub_141E2CB00(char* p) {
+    if (p != g_68a_141E2CB00) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2CB00**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2CB00**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2CB50;
+struct V68a_141E2CB50 { void (*dtor)(void*, int); };
+void sub_141E2CB50(char* p) {
+    if (p != g_68a_141E2CB50) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2CB50**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 48);
+        if (b) (*(V68a_141E2CB50**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2CBC0;
+struct V68a_141E2CBC0 { void (*dtor)(void*, int); };
+void sub_141E2CBC0(char* p) {
+    if (p != g_68a_141E2CBC0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2CBC0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141E2CBC0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2CC10;
+struct V68a_141E2CC10 { void (*dtor)(void*, int); };
+void sub_141E2CC10(char* p) {
+    if (p != g_68a_141E2CC10) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2CC10**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2CC10**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2CC60;
+struct V68a_141E2CC60 { void (*dtor)(void*, int); };
+void sub_141E2CC60(char* p) {
+    if (p != g_68a_141E2CC60) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2CC60**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2CC60**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2CD10;
+struct V68a_141E2CD10 { void (*dtor)(void*, int); };
+void sub_141E2CD10(char* p) {
+    if (p != g_68a_141E2CD10) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2CD10**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 48);
+        if (b) (*(V68a_141E2CD10**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2CEB0;
+struct V68a_141E2CEB0 { void (*dtor)(void*, int); };
+void sub_141E2CEB0(char* p) {
+    if (p != g_68a_141E2CEB0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2CEB0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2CEB0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2CF40;
+struct V68a_141E2CF40 { void (*dtor)(void*, int); };
+void sub_141E2CF40(char* p) {
+    if (p != g_68a_141E2CF40) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2CF40**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2CF40**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2CF90;
+struct V68a_141E2CF90 { void (*dtor)(void*, int); };
+void sub_141E2CF90(char* p) {
+    if (p != g_68a_141E2CF90) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2CF90**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141E2CF90**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2D0E0;
+struct V68a_141E2D0E0 { void (*dtor)(void*, int); };
+void sub_141E2D0E0(char* p) {
+    if (p != g_68a_141E2D0E0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2D0E0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2D0E0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2D170;
+struct V68a_141E2D170 { void (*dtor)(void*, int); };
+void sub_141E2D170(char* p) {
+    if (p != g_68a_141E2D170) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2D170**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 48);
+        if (b) (*(V68a_141E2D170**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2D1C0;
+struct V68a_141E2D1C0 { void (*dtor)(void*, int); };
+void sub_141E2D1C0(char* p) {
+    if (p != g_68a_141E2D1C0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2D1C0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 48);
+        if (b) (*(V68a_141E2D1C0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2D430;
+struct V68a_141E2D430 { void (*dtor)(void*, int); };
+void sub_141E2D430(char* p) {
+    if (p != g_68a_141E2D430) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2D430**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2D430**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2D480;
+struct V68a_141E2D480 { void (*dtor)(void*, int); };
+void sub_141E2D480(char* p) {
+    if (p != g_68a_141E2D480) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2D480**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 48);
+        if (b) (*(V68a_141E2D480**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2D4D0;
+struct V68a_141E2D4D0 { void (*dtor)(void*, int); };
+void sub_141E2D4D0(char* p) {
+    if (p != g_68a_141E2D4D0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2D4D0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2D4D0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2D5B0;
+struct V68a_141E2D5B0 { void (*dtor)(void*, int); };
+void sub_141E2D5B0(char* p) {
+    if (p != g_68a_141E2D5B0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2D5B0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2D5B0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2D620;
+struct V68a_141E2D620 { void (*dtor)(void*, int); };
+void sub_141E2D620(char* p) {
+    if (p != g_68a_141E2D620) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2D620**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2D620**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2D670;
+struct V68a_141E2D670 { void (*dtor)(void*, int); };
+void sub_141E2D670(char* p) {
+    if (p != g_68a_141E2D670) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2D670**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2D670**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2D760;
+struct V68a_141E2D760 { void (*dtor)(void*, int); };
+void sub_141E2D760(char* p) {
+    if (p != g_68a_141E2D760) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2D760**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2D760**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2D7F0;
+struct V68a_141E2D7F0 { void (*dtor)(void*, int); };
+void sub_141E2D7F0(char* p) {
+    if (p != g_68a_141E2D7F0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2D7F0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2D7F0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2D840;
+struct V68a_141E2D840 { void (*dtor)(void*, int); };
+void sub_141E2D840(char* p) {
+    if (p != g_68a_141E2D840) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2D840**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2D840**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2D8F0;
+struct V68a_141E2D8F0 { void (*dtor)(void*, int); };
+void sub_141E2D8F0(char* p) {
+    if (p != g_68a_141E2D8F0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2D8F0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 48);
+        if (b) (*(V68a_141E2D8F0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E2D940;
+struct V68a_141E2D940 { void (*dtor)(void*, int); };
+void sub_141E2D940(char* p) {
+    if (p != g_68a_141E2D940) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E2D940**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E2D940**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E3D760;
+struct V68a_141E3D760 { void (*dtor)(void*, int); };
+void sub_141E3D760(char* p) {
+    if (p != g_68a_141E3D760) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E3D760**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141E3D760**)b)->dtor(b, 1);
+    }
+}
+extern void* vtbl54b_141E3E820[];
+void fn54b_141E3E820(char*);
+char* sub_141E3E820(char* p) {
+    *(void**)p = vtbl54b_141E3E820;
+    fn54b_141E3E820(p + 8);
+    *(void**)(p + 16) = nullptr;
+    *(u32*)(p + 40) = 0;
+    *(void**)(p + 24) = nullptr;
+    *(void**)(p + 32) = nullptr;
+    return p;
+}
+extern void* g_68a_141E5A6B0;
+struct V68a_141E5A6B0 { void (*dtor)(void*, int); };
+void sub_141E5A6B0(char* p) {
+    if (p != g_68a_141E5A6B0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E5A6B0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141E5A6B0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E62580;
+struct V68a_141E62580 { void (*dtor)(void*, int); };
+void sub_141E62580(char* p) {
+    if (p != g_68a_141E62580) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E62580**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 56);
+        if (b) (*(V68a_141E62580**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E625D0;
+struct V68a_141E625D0 { void (*dtor)(void*, int); };
+void sub_141E625D0(char* p) {
+    if (p != g_68a_141E625D0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E625D0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141E625D0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E62640;
+struct V68a_141E62640 { void (*dtor)(void*, int); };
+void sub_141E62640(char* p) {
+    if (p != g_68a_141E62640) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E62640**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141E62640**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E62690;
+struct V68a_141E62690 { void (*dtor)(void*, int); };
+void sub_141E62690(char* p) {
+    if (p != g_68a_141E62690) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E62690**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 56);
+        if (b) (*(V68a_141E62690**)b)->dtor(b, 1);
+    }
+}
+struct V58c_141E66BE0 { void (*dtor)(void*, int); };
+extern void* g_58ca_141E66BE0;
+extern void* g_58cb_141E66BE0;
+void sub_141E66BE0() {
+    void* a = g_58ca_141E66BE0;
+    if (a) (*(V58c_141E66BE0**)a)->dtor(a, 1);
+    void* b = g_58cb_141E66BE0;
+    if (b) (*(V58c_141E66BE0**)b)->dtor(b, 1);
+}
+extern void* vtbl58b_141E6AAE0[];
+void fn58ba_141E6AAE0(char*);
+void fn58bb_141E6AAE0(char*);
+char* sub_141E6AAE0(char* p) {
+    *(void**)p = vtbl58b_141E6AAE0;
+    fn58ba_141E6AAE0(p + 8);
+    *(void**)(p + 32) = nullptr;
+    *(void**)(p + 40) = nullptr;
+    *(u32*)(p + 48) = 0;
+    fn58bb_141E6AAE0(p);
+    return p;
+}
+extern void* vtbl58b_141E6AB80[];
+void fn58ba_141E6AB80(char*);
+void fn58bb_141E6AB80(char*);
+char* sub_141E6AB80(char* p) {
+    *(void**)p = vtbl58b_141E6AB80;
+    fn58ba_141E6AB80(p + 8);
+    *(void**)(p + 48) = nullptr;
+    *(void**)(p + 56) = nullptr;
+    *(u32*)(p + 64) = 0;
+    fn58bb_141E6AB80(p);
+    return p;
+}
+struct V58c_141E77FB0 { void (*dtor)(void*, int); };
+extern void* g_58ca_141E77FB0;
+extern void* g_58cb_141E77FB0;
+void sub_141E77FB0() {
+    void* a = g_58ca_141E77FB0;
+    if (a) (*(V58c_141E77FB0**)a)->dtor(a, 1);
+    void* b = g_58cb_141E77FB0;
+    if (b) (*(V58c_141E77FB0**)b)->dtor(b, 1);
+}
+extern void* g_68a_141E86120;
+struct V68a_141E86120 { void (*dtor)(void*, int); };
+void sub_141E86120(char* p) {
+    if (p != g_68a_141E86120) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E86120**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E86120**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E86210;
+struct V68a_141E86210 { void (*dtor)(void*, int); };
+void sub_141E86210(char* p) {
+    if (p != g_68a_141E86210) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E86210**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E86210**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E86260;
+struct V68a_141E86260 { void (*dtor)(void*, int); };
+void sub_141E86260(char* p) {
+    if (p != g_68a_141E86260) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E86260**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E86260**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E862B0;
+struct V68a_141E862B0 { void (*dtor)(void*, int); };
+void sub_141E862B0(char* p) {
+    if (p != g_68a_141E862B0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E862B0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E862B0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E86370;
+struct V68a_141E86370 { void (*dtor)(void*, int); };
+void sub_141E86370(char* p) {
+    if (p != g_68a_141E86370) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E86370**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 48);
+        if (b) (*(V68a_141E86370**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E86550;
+struct V68a_141E86550 { void (*dtor)(void*, int); };
+void sub_141E86550(char* p) {
+    if (p != g_68a_141E86550) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E86550**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141E86550**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E903E0;
+struct V68a_141E903E0 { void (*dtor)(void*, int); };
+void sub_141E903E0(char* p) {
+    if (p != g_68a_141E903E0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E903E0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141E903E0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E90450;
+struct V68a_141E90450 { void (*dtor)(void*, int); };
+void sub_141E90450(char* p) {
+    if (p != g_68a_141E90450) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E90450**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141E90450**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E904C0;
+struct V68a_141E904C0 { void (*dtor)(void*, int); };
+void sub_141E904C0(char* p) {
+    if (p != g_68a_141E904C0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E904C0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141E904C0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E90550;
+struct V68a_141E90550 { void (*dtor)(void*, int); };
+void sub_141E90550(char* p) {
+    if (p != g_68a_141E90550) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E90550**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141E90550**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E96BF0;
+struct V68a_141E96BF0 { void (*dtor)(void*, int); };
+void sub_141E96BF0(char* p) {
+    if (p != g_68a_141E96BF0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E96BF0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141E96BF0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E96C40;
+struct V68a_141E96C40 { void (*dtor)(void*, int); };
+void sub_141E96C40(char* p) {
+    if (p != g_68a_141E96C40) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E96C40**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141E96C40**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E96C90;
+struct V68a_141E96C90 { void (*dtor)(void*, int); };
+void sub_141E96C90(char* p) {
+    if (p != g_68a_141E96C90) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E96C90**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141E96C90**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E96D00;
+struct V68a_141E96D00 { void (*dtor)(void*, int); };
+void sub_141E96D00(char* p) {
+    if (p != g_68a_141E96D00) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E96D00**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141E96D00**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E96D50;
+struct V68a_141E96D50 { void (*dtor)(void*, int); };
+void sub_141E96D50(char* p) {
+    if (p != g_68a_141E96D50) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E96D50**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141E96D50**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141E96DC0;
+struct V68a_141E96DC0 { void (*dtor)(void*, int); };
+void sub_141E96DC0(char* p) {
+    if (p != g_68a_141E96DC0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141E96DC0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141E96DC0**)b)->dtor(b, 1);
+    }
+}
+extern void* vtbl58b_141EA9990[];
+void fn58ba_141EA9990(char*);
+void fn58bb_141EA9990(char*);
+char* sub_141EA9990(char* p) {
+    *(void**)p = vtbl58b_141EA9990;
+    fn58ba_141EA9990(p + 8);
+    *(void**)(p + 40) = nullptr;
+    *(void**)(p + 48) = nullptr;
+    *(u32*)(p + 56) = 0;
+    fn58bb_141EA9990(p);
+    return p;
+}
+extern void* g_68a_141EC39D0;
+struct V68a_141EC39D0 { void (*dtor)(void*, int); };
+void sub_141EC39D0(char* p) {
+    if (p != g_68a_141EC39D0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141EC39D0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141EC39D0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141EC3A60;
+struct V68a_141EC3A60 { void (*dtor)(void*, int); };
+void sub_141EC3A60(char* p) {
+    if (p != g_68a_141EC3A60) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141EC3A60**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141EC3A60**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141EC3AB0;
+struct V68a_141EC3AB0 { void (*dtor)(void*, int); };
+void sub_141EC3AB0(char* p) {
+    if (p != g_68a_141EC3AB0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141EC3AB0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141EC3AB0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141EC3B60;
+struct V68a_141EC3B60 { void (*dtor)(void*, int); };
+void sub_141EC3B60(char* p) {
+    if (p != g_68a_141EC3B60) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141EC3B60**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141EC3B60**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141EC3C80;
+struct V68a_141EC3C80 { void (*dtor)(void*, int); };
+void sub_141EC3C80(char* p) {
+    if (p != g_68a_141EC3C80) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141EC3C80**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141EC3C80**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141EDB490;
+struct V68a_141EDB490 { void (*dtor)(void*, int); };
+void sub_141EDB490(char* p) {
+    if (p != g_68a_141EDB490) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141EDB490**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141EDB490**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141EDB4E0;
+struct V68a_141EDB4E0 { void (*dtor)(void*, int); };
+void sub_141EDB4E0(char* p) {
+    if (p != g_68a_141EDB4E0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141EDB4E0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141EDB4E0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141EDB550;
+struct V68a_141EDB550 { void (*dtor)(void*, int); };
+void sub_141EDB550(char* p) {
+    if (p != g_68a_141EDB550) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141EDB550**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141EDB550**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141EDB5E0;
+struct V68a_141EDB5E0 { void (*dtor)(void*, int); };
+void sub_141EDB5E0(char* p) {
+    if (p != g_68a_141EDB5E0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141EDB5E0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141EDB5E0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141EDB720;
+struct V68a_141EDB720 { void (*dtor)(void*, int); };
+void sub_141EDB720(char* p) {
+    if (p != g_68a_141EDB720) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141EDB720**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141EDB720**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141EDB7D0;
+struct V68a_141EDB7D0 { void (*dtor)(void*, int); };
+void sub_141EDB7D0(char* p) {
+    if (p != g_68a_141EDB7D0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141EDB7D0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141EDB7D0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141EDB870;
+struct V68a_141EDB870 { void (*dtor)(void*, int); };
+void sub_141EDB870(char* p) {
+    if (p != g_68a_141EDB870) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141EDB870**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141EDB870**)b)->dtor(b, 1);
+    }
+}
+extern void* vtbl58b_141EE32D0[];
+void fn58ba_141EE32D0(char*);
+void fn58bb_141EE32D0(char*);
+char* sub_141EE32D0(char* p) {
+    *(void**)p = vtbl58b_141EE32D0;
+    fn58ba_141EE32D0(p + 8);
+    *(void**)(p + 48) = nullptr;
+    *(void**)(p + 56) = nullptr;
+    *(u32*)(p + 64) = 0;
+    fn58bb_141EE32D0(p);
+    return p;
+}
+extern void* g_68a_141EE6CD0;
+struct V68a_141EE6CD0 { void (*dtor)(void*, int); };
+void sub_141EE6CD0(char* p) {
+    if (p != g_68a_141EE6CD0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141EE6CD0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141EE6CD0**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141EEDD90;
+struct V68a_141EEDD90 { void (*dtor)(void*, int); };
+void sub_141EEDD90(char* p) {
+    if (p != g_68a_141EEDD90) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141EEDD90**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141EEDD90**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141EEDEE0;
+struct V68a_141EEDEE0 { void (*dtor)(void*, int); };
+void sub_141EEDEE0(char* p) {
+    if (p != g_68a_141EEDEE0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141EEDEE0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141EEDEE0**)b)->dtor(b, 1);
+    }
+}
+extern void* vtbl58b_141EF0270[];
+void fn58ba_141EF0270(char*);
+void fn58bb_141EF0270(char*);
+char* sub_141EF0270(char* p) {
+    *(void**)p = vtbl58b_141EF0270;
+    fn58ba_141EF0270(p + 8);
+    *(void**)(p + 48) = nullptr;
+    *(void**)(p + 56) = nullptr;
+    *(u32*)(p + 64) = 0;
+    fn58bb_141EF0270(p);
+    return p;
+}
+struct V58c_141EF3500 { void (*dtor)(void*, int); };
+extern void* g_58ca_141EF3500;
+extern void* g_58cb_141EF3500;
+void sub_141EF3500() {
+    void* a = g_58ca_141EF3500;
+    if (a) (*(V58c_141EF3500**)a)->dtor(a, 1);
+    void* b = g_58cb_141EF3500;
+    if (b) (*(V58c_141EF3500**)b)->dtor(b, 1);
+}
+extern void* vtbl58b_141EF64A0[];
+void fn58ba_141EF64A0(char*);
+void fn58bb_141EF64A0(char*);
+char* sub_141EF64A0(char* p) {
+    *(void**)p = vtbl58b_141EF64A0;
+    fn58ba_141EF64A0(p + 8);
+    *(void**)(p + 40) = nullptr;
+    *(void**)(p + 48) = nullptr;
+    *(u32*)(p + 56) = 0;
+    fn58bb_141EF64A0(p);
+    return p;
+}
+extern void* vtbl58b_141EF6740[];
+void fn58ba_141EF6740(char*);
+void fn58bb_141EF6740(char*);
+char* sub_141EF6740(char* p) {
+    *(void**)p = vtbl58b_141EF6740;
+    fn58ba_141EF6740(p + 8);
+    *(void**)(p + 32) = nullptr;
+    *(void**)(p + 40) = nullptr;
+    *(u32*)(p + 48) = 0;
+    fn58bb_141EF6740(p);
+    return p;
+}
+extern void* g_68a_141F005C0;
+struct V68a_141F005C0 { void (*dtor)(void*, int); };
+void sub_141F005C0(char* p) {
+    if (p != g_68a_141F005C0) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141F005C0**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141F005C0**)b)->dtor(b, 1);
+    }
+}
+extern void* vtbl58b_141F01200[];
+void fn58ba_141F01200(char*);
+void fn58bb_141F01200(char*);
+char* sub_141F01200(char* p) {
+    *(void**)p = vtbl58b_141F01200;
+    fn58ba_141F01200(p + 8);
+    *(void**)(p + 40) = nullptr;
+    *(void**)(p + 48) = nullptr;
+    *(u32*)(p + 56) = 0;
+    fn58bb_141F01200(p);
+    return p;
+}
+extern void* g_68a_141F03B90;
+struct V68a_141F03B90 { void (*dtor)(void*, int); };
+void sub_141F03B90(char* p) {
+    if (p != g_68a_141F03B90) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141F03B90**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 40);
+        if (b) (*(V68a_141F03B90**)b)->dtor(b, 1);
+    }
+}
+struct V58c_141F07500 { void (*dtor)(void*, int); };
+extern void* g_58ca_141F07500;
+extern void* g_58cb_141F07500;
+void sub_141F07500() {
+    void* a = g_58ca_141F07500;
+    if (a) (*(V58c_141F07500**)a)->dtor(a, 1);
+    void* b = g_58cb_141F07500;
+    if (b) (*(V58c_141F07500**)b)->dtor(b, 1);
+}
+struct V58c_141F12D80 { void (*dtor)(void*, int); };
+extern void* g_58ca_141F12D80;
+extern void* g_58cb_141F12D80;
+void sub_141F12D80() {
+    void* a = g_58ca_141F12D80;
+    if (a) (*(V58c_141F12D80**)a)->dtor(a, 1);
+    void* b = g_58cb_141F12D80;
+    if (b) (*(V58c_141F12D80**)b)->dtor(b, 1);
+}
+extern void* g_68a_141F27690;
+struct V68a_141F27690 { void (*dtor)(void*, int); };
+void sub_141F27690(char* p) {
+    if (p != g_68a_141F27690) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141F27690**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141F27690**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141F41B70;
+struct V68a_141F41B70 { void (*dtor)(void*, int); };
+void sub_141F41B70(char* p) {
+    if (p != g_68a_141F41B70) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141F41B70**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141F41B70**)b)->dtor(b, 1);
+    }
+}
+extern void* g_68a_141F41D40;
+struct V68a_141F41D40 { void (*dtor)(void*, int); };
+void sub_141F41D40(char* p) {
+    if (p != g_68a_141F41D40) {
+        char* a = *(char**)(p + 24);
+        if (a) (*(V68a_141F41D40**)a)->dtor(a, 1);
+        char* b = *(char**)(p + 32);
+        if (b) (*(V68a_141F41D40**)b)->dtor(b, 1);
+    }
+}
+extern void* vtbl58b_142235A50[];
+void fn58ba_142235A50(char*);
+void fn58bb_142235A50(char*);
+char* sub_142235A50(char* p) {
+    *(void**)p = vtbl58b_142235A50;
+    fn58ba_142235A50(p + 8);
+    *(void**)(p + 32) = nullptr;
+    *(void**)(p + 40) = nullptr;
+    *(u32*)(p + 48) = 0;
+    fn58bb_142235A50(p);
+    return p;
+}
+extern void* vtbl58b_1422362E0[];
+void fn58ba_1422362E0(char*);
+void fn58bb_1422362E0(char*);
+char* sub_1422362E0(char* p) {
+    *(void**)p = vtbl58b_1422362E0;
+    fn58ba_1422362E0(p + 8);
+    *(void**)(p + 32) = nullptr;
+    *(void**)(p + 40) = nullptr;
+    *(u32*)(p + 48) = 0;
+    fn58bb_1422362E0(p);
+    return p;
+}
+extern void* vtbl58b_142236560[];
+void fn58ba_142236560(char*);
+void fn58bb_142236560(char*);
+char* sub_142236560(char* p) {
+    *(void**)p = vtbl58b_142236560;
+    fn58ba_142236560(p + 8);
+    *(void**)(p + 24) = nullptr;
+    *(void**)(p + 32) = nullptr;
+    *(u32*)(p + 40) = 0;
+    fn58bb_142236560(p);
+    return p;
+}
+void fn32x_1424D7ED0(char*, char*);
+u8 sub_1424D7ED0(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_1424D7ED0(a + 48, b + 48);
+    return 1;
+}
+void fn32x_1424F27F0(char*, char*);
+u8 sub_1424F27F0(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_1424F27F0(a + 48, b + 48);
+    return 1;
+}
+void fn32x_1424F2830(char*, char*);
+u8 sub_1424F2830(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_1424F2830(a + 48, b + 48);
+    return 1;
+}
+void fn32x_1424F2850(char*, char*);
+u8 sub_1424F2850(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn32x_1424F2850(a + 48, b + 48);
+    return 1;
+}
+
 } // namespace wow
