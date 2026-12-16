@@ -114644,4 +114644,17 @@ u32 sub_140211A70(S61d_140211A70* p) {
     return 0;
 }
 
+
+// Batch 438
+void lock59_140371CC0(char*);
+void fn59_140371CC0(char*);
+void unlock59_140371CC0(char*);
+void sub_140371CC0(char* p) {
+    char* lk = p + 128;
+    lock59_140371CC0(lk);
+    p[176] = 1;
+    fn59_140371CC0(p);
+    unlock59_140371CC0(lk);
+}
+
 } // namespace wow
