@@ -51454,4 +51454,56 @@ u8* sub_141EECC20() {
     return nullptr;
 }
 
+extern void* gv_1406ED800;
+extern void fn1_1406ED800(u8*);
+extern void fn2_1406ED800(u8*);
+extern void fn3_1406ED800(u8*);
+void sub_1406ED800(u8* self);
+
+extern void* gv_1406F7F90;
+extern void fn1_1406F7F90(u8*);
+extern void fn2_1406F7F90(u8*);
+extern void fn3_1406F7F90(u8*);
+void sub_1406F7F90(u8* self);
+
+extern void* gv_1406FD280;
+extern void fn1_1406FD280(u8*);
+extern void fn2_1406FD280(u8*);
+extern void fn3_1406FD280(u8*);
+void sub_1406FD280(u8* self);
+
+extern void* gv_1414AC560;
+extern void fn1_1414AC560(u8*);
+extern void fn2_1414AC560(u8*);
+extern void fn3_1414AC560(u8*);
+void sub_1414AC560(u8* self);
+
+void sub_1406ED800(u8* self) {
+    *(void**)self = &gv_1406ED800;
+    fn1_1406ED800(self + 0x38);
+    fn2_1406ED800(self + 0x38);
+    fn3_1406ED800(self);
+}
+
+void sub_1406F7F90(u8* self) {
+    *(void**)self = &gv_1406F7F90;
+    fn1_1406F7F90(self + 0x38);
+    fn2_1406F7F90(self + 0x38);
+    fn3_1406F7F90(self);
+}
+
+void sub_1406FD280(u8* self) {
+    *(void**)self = &gv_1406FD280;
+    fn1_1406FD280(self + 0x38);
+    fn2_1406FD280(self + 0x38);
+    fn3_1406FD280(self);
+}
+
+void sub_1414AC560(u8* self) {
+    *(void**)self = &gv_1414AC560;
+    fn1_1414AC560(self + 0x28);
+    fn2_1414AC560(self + 0x28);
+    fn3_1414AC560(self);
+}
+
 } // namespace wow
