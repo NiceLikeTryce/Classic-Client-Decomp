@@ -2214,6 +2214,16 @@ struct S_238B830 {
     u8 pad[0x310];
     u8 flag;
 };
+struct S_217E730 {
+    u64 m_00;
+    u64 m_08;
+    u8 m_10;
+    u8 pad11[7];
+    u64 m_18;
+    u64 m_20;
+    u64 m_28;
+    u64 m_30;
+};
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7233,6 +7243,18 @@ S_1BAE5A0* sub_141BAE5A0(S_1BAE5A0* s, void* b, void*, void*, void*, void*, u32*
 f32 sub_14238B830(const u8** a, const S_238B830* b) {
     u64 off = !b->flag ? 0xa98 : 0xf10;
     return *(const f32*)(*a + off);
+}
+
+
+S_217E730* sub_14217E730(S_217E730* s) {
+    s->m_00 = 0;
+    s->m_08 = 0;
+    s->m_10 = 0;
+    s->m_18 = 0;
+    s->m_20 = 0;
+    s->m_28 = 0;
+    s->m_30 = 0;
+    return s;
 }
 
 } // namespace wow
