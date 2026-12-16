@@ -148210,4 +148210,22 @@ void sub_140528980(void* a, void** b, u64 r8) {
     f1_140528980(0, &pr, r8, 0x1u);
 }
 
+// Batch 533
+extern u8 g1_1418FCE00;
+extern u8 g2_1418FCE00;
+extern void f1_1418FCE00(u64, u8*);
+void sub_1418FCE00(u64 a) { u8 b = 0x1u; f1_1418FCE00(a, &b); g2_1418FCE00 = b ? 0 : g1_1418FCE00; }
+extern u8 g1_1418FCE30;
+extern u8 g2_1418FCE30;
+extern void f1_1418FCE30(u64, u8*);
+void sub_1418FCE30(u64 a) { u8 b = 0x1u; f1_1418FCE30(a, &b); g2_1418FCE30 = b ? 0 : g1_1418FCE30; }
+extern u8 g1_1418FCF20;
+extern u8 g2_1418FCF20;
+extern void f1_1418FCF20(u64, u8*);
+void sub_1418FCF20(u64 a) { u8 b = 0x1u; f1_1418FCF20(a, &b); g2_1418FCF20 = b ? 0 : g1_1418FCF20; }
+extern u8 g1_1418FCF60;
+extern u8 g2_1418FCF60;
+extern void f1_1418FCF60(u64, u8*);
+void sub_1418FCF60(u64 a) { u8 b = 0x1u; f1_1418FCF60(a, &b); g2_1418FCF60 = b ? 0 : g1_1418FCF60; }
+
 } // namespace wow
