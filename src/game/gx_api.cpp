@@ -3536,6 +3536,15 @@ extern u8 g_vt_1424D6FC0[];
 extern void ctor_1424D6FC0(void*);
 S_1424D6FC0* sub_1424D6FC0(S_1424D6FC0* s);
 
+extern void fn1_1403718F0(void*);
+extern u8 fn2_1403718F0(void*);
+extern void fn3_1403718F0(void*);
+u8 sub_1403718F0(u8* s);
+extern void fn1_140371930(void*);
+extern u8 fn2_140371930(void*);
+extern void fn3_140371930(void*);
+u8 sub_140371930(u8* s);
+
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -14240,6 +14249,20 @@ S_1424D6FC0* sub_1424D6FC0(S_1424D6FC0* s) {
     s->vt = &g_vt_1424D6FC0;
     ctor_1424D6FC0(&s->m_20);
     return s;
+}
+
+u8 sub_1403718F0(u8* s) {
+    fn1_1403718F0(s + 0x80);
+    u8 r = fn2_1403718F0(s);
+    fn3_1403718F0(s + 0x80);
+    return r;
+}
+
+u8 sub_140371930(u8* s) {
+    fn1_140371930(s + 0x80);
+    u8 r = fn2_140371930(s);
+    fn3_140371930(s + 0x80);
+    return r;
 }
 
 } // namespace wow
