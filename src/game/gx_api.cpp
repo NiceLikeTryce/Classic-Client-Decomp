@@ -148107,4 +148107,36 @@ void sub_141A6C8D0(char* p, float v) { *(float*)(p + 2080) = t_141A6C8D0(v); }
 extern float t_141A6C900(float);
 void sub_141A6C900(char* p, float v) { *(float*)(p + 2092) = t_141A6C900(v); }
 
+// Batch 529
+struct Msg_1406F08F0 { u8 pad[32]; u32* ptr; u8 pad2[8]; };
+extern void ctor_1406F08F0(Msg_1406F08F0*);
+extern void send_1406F08F0(Msg_1406F08F0*);
+void sub_1406F08F0(u32* p) { Msg_1406F08F0 m; ctor_1406F08F0(&m); *m.ptr = *p; send_1406F08F0(&m); }
+struct Msg_1406F1AD0 { u8 pad[32]; u32* ptr; u8 pad2[8]; };
+extern void ctor_1406F1AD0(Msg_1406F1AD0*);
+extern void send_1406F1AD0(Msg_1406F1AD0*);
+void sub_1406F1AD0(u32* p) { Msg_1406F1AD0 m; ctor_1406F1AD0(&m); *m.ptr = *p; send_1406F1AD0(&m); }
+struct Msg_140710190 { u8 pad[32]; u32* ptr; u8 pad2[8]; };
+extern void ctor_140710190(Msg_140710190*);
+extern void send_140710190(Msg_140710190*);
+void sub_140710190(u32* p) { Msg_140710190 m; ctor_140710190(&m); *m.ptr = *p; send_140710190(&m); }
+extern void dtor_142169020(void*);
+extern void del_142169020(void*, u64);
+void sub_142169020(char* p) {
+    void* q = *(void**)(p + 16);
+    if (q) { dtor_142169020(q); del_142169020(q, 0x48ULL); }
+}
+extern void dtor_142548380(void*);
+extern void del_142548380(void*, u64);
+void sub_142548380(char* p) {
+    void* q = *(void**)(p + 16);
+    if (q) { dtor_142548380(q); del_142548380(q, 0x590ULL); }
+}
+extern void dtor_14255ED70(void*);
+extern void del_14255ED70(void*, u64);
+void sub_14255ED70(char* p) {
+    void* q = *(void**)(p + 16);
+    if (q) { dtor_14255ED70(q); del_14255ED70(q, 0x110ULL); }
+}
+
 } // namespace wow
