@@ -151889,4 +151889,11 @@ bool sub_140C66A60(char* a, char* b) {
     return true;
 }
 
+// Batch 645
+u8 g1_1410D4590(void*, void*, u64*, u64*);
+bool sub_1410D4590(void* a, void* b) {
+    u64 x, y;
+    return g1_1410D4590(a, b, &x, &y) != 0;
+}
+
 } // namespace wow
