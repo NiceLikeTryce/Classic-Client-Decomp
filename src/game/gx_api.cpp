@@ -2203,6 +2203,8 @@ struct S_B1B640 {
     u16 pad;
     u64 b;
 };
+extern u8 g_1D8E881;
+extern u8 g_1D8E899;
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7190,6 +7192,20 @@ void sub_140357300(Node_357300* n) {
     u32 c = g_357300_3 + 1;
     g_357300_4 = n;
     g_357300_5 = c;
+}
+
+
+void* sub_141D8E881() { return &g_1D8E881; }
+void* sub_141D8E899() { return &g_1D8E899; }
+
+u32 sub_1412C9240(void*, u32* b) {
+    if (b) *b = 0;
+    return 0;
+}
+
+u8 sub_14192D030(u64* a, u64* b) {
+    if (a[0] != b[0]) return a[0] < b[0];
+    return a[1] < b[1];
 }
 
 } // namespace wow
