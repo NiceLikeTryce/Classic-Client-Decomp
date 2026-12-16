@@ -113830,4 +113830,127 @@ void sub_141F08320(S140_141F08320* p) {
     dtor140b_141F08320(p);
 }
 
+
+// Batch 420
+extern char g_file76_1412C0390[];
+char* get76_1412C0390(char*, u32, const char*, u32);
+void fn76_1412C0390(char*, u32, u32, float);
+void sub_1412C0390(char* p) {
+    char* o = get76_1412C0390(p + 0x20, 8, g_file76_1412C0390, 9120);
+    if (o) {
+        fn76_1412C0390(o + 5600, *(u32*)(p + 0x18), *(u32*)(p + 0x30), *(float*)(p + 0x34));
+    }
+}
+extern char g_file76_1412C0520[];
+char* get76_1412C0520(char*, u32, const char*, u32);
+void fn76_1412C0520(char*, u32, u32, float);
+void sub_1412C0520(char* p) {
+    char* o = get76_1412C0520(p + 0x20, 8, g_file76_1412C0520, 10037);
+    if (o) {
+        fn76_1412C0520(o + 5600, *(u32*)(p + 0x18), *(u32*)(p + 0x30), *(float*)(p + 0x34));
+    }
+}
+extern char g_file76_1412C05C0[];
+char* get76_1412C05C0(char*, u32, const char*, u32);
+void fn76_1412C05C0(char*, u32, u32, float);
+void sub_1412C05C0(char* p) {
+    char* o = get76_1412C05C0(p + 0x20, 8, g_file76_1412C05C0, 9177);
+    if (o) {
+        fn76_1412C05C0(o + 5600, *(u32*)(p + 0x18), *(u32*)(p + 0x30), *(float*)(p + 0x34));
+    }
+}
+extern char g_file76_1412C0610[];
+char* get76_1412C0610(char*, u32, const char*, u32);
+void fn76_1412C0610(char*, u32, u32, float);
+void sub_1412C0610(char* p) {
+    char* o = get76_1412C0610(p + 0x20, 8, g_file76_1412C0610, 9044);
+    if (o) {
+        fn76_1412C0610(o + 5600, *(u32*)(p + 0x18), *(u32*)(p + 0x30), *(float*)(p + 0x34));
+    }
+}
+extern char g_file76_1412C0700[];
+char* get76_1412C0700(char*, u32, const char*, u32);
+void fn76_1412C0700(char*, u32, u32, float);
+void sub_1412C0700(char* p) {
+    char* o = get76_1412C0700(p + 0x20, 8, g_file76_1412C0700, 9063);
+    if (o) {
+        fn76_1412C0700(o + 5600, *(u32*)(p + 0x18), *(u32*)(p + 0x30), *(float*)(p + 0x34));
+    }
+}
+extern char g_file76_1412C07F0[];
+char* get76_1412C07F0(char*, u32, const char*, u32);
+void fn76_1412C07F0(char*, u32, u32, float);
+void sub_1412C07F0(char* p) {
+    char* o = get76_1412C07F0(p + 0x20, 8, g_file76_1412C07F0, 9139);
+    if (o) {
+        fn76_1412C07F0(o + 5600, *(u32*)(p + 0x18), *(u32*)(p + 0x30), *(float*)(p + 0x34));
+    }
+}
+struct S77b_141473940 { char pad[176]; u32 flags; };
+int fn77ba_141473940(void*, void*, u8*);
+int sub_141473940(void* a, void* b, S77b_141473940* c) {
+    u8 flag = 0;
+    if (fn77ba_141473940(a, b, &flag)) {
+        if (flag) c->flags |= (1u << 9);
+        else c->flags &= ~(1u << 9);
+        return 1;
+    }
+    return 0;
+}
+struct S77b_141473990 { char pad[176]; u32 flags; };
+int fn77ba_141473990(void*, void*, u8*);
+int sub_141473990(void* a, void* b, S77b_141473990* c) {
+    u8 flag = 0;
+    if (fn77ba_141473990(a, b, &flag)) {
+        if (flag) c->flags |= (1u << 10);
+        else c->flags &= ~(1u << 10);
+        return 1;
+    }
+    return 0;
+}
+struct S77b_1414739E0 { char pad[176]; u32 flags; };
+int fn77ba_1414739E0(void*, void*, u8*);
+int sub_1414739E0(void* a, void* b, S77b_1414739E0* c) {
+    u8 flag = 0;
+    if (fn77ba_1414739E0(a, b, &flag)) {
+        if (flag) c->flags |= (1u << 13);
+        else c->flags &= ~(1u << 13);
+        return 1;
+    }
+    return 0;
+}
+struct S77b_141473A80 { char pad[176]; u32 flags; };
+int fn77ba_141473A80(void*, void*, u8*);
+int sub_141473A80(void* a, void* b, S77b_141473A80* c) {
+    u8 flag = 0;
+    if (fn77ba_141473A80(a, b, &flag)) {
+        if (flag) c->flags |= (1u << 14);
+        else c->flags &= ~(1u << 14);
+        return 1;
+    }
+    return 0;
+}
+struct S77b_141473BC0 { char pad[176]; u32 flags; };
+int fn77ba_141473BC0(void*, void*, u8*);
+int sub_141473BC0(void* a, void* b, S77b_141473BC0* c) {
+    u8 flag = 0;
+    if (fn77ba_141473BC0(a, b, &flag)) {
+        if (flag) c->flags |= (1u << 8);
+        else c->flags &= ~(1u << 8);
+        return 1;
+    }
+    return 0;
+}
+struct S77b_141473C10 { char pad[176]; u32 flags; };
+int fn77ba_141473C10(void*, void*, u8*);
+int sub_141473C10(void* a, void* b, S77b_141473C10* c) {
+    u8 flag = 0;
+    if (fn77ba_141473C10(a, b, &flag)) {
+        if (flag) c->flags |= (1u << 7);
+        else c->flags &= ~(1u << 7);
+        return 1;
+    }
+    return 0;
+}
+
 } // namespace wow
