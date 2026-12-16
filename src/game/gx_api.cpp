@@ -147228,4 +147228,425 @@ void sub_141A57FB0(BF_141A57FB0* p, bool v) { p->f = v; }
 struct BF_141A58050 { u8 pad[940]; u32 lo : 10; u32 f : 1; };
 void sub_141A58050(BF_141A58050* p, bool v) { p->f = v; }
 
+// Batch 524
+extern void* vt_140A3D920;
+void* sub_140A3D920(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A3D920;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A3DAB0;
+void* sub_140A3DAB0(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A3DAB0;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A53F80;
+void* sub_140A53F80(char* p, u64 a) {
+    *(void**)p = &vt_140A53F80;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u64*)q = a;
+    return p;
+}
+extern void* vt_140A54BE0;
+void* sub_140A54BE0(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A54BE0;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A55430;
+void* sub_140A55430(char* p, u64 a) {
+    *(void**)p = &vt_140A55430;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u64*)q = a;
+    return p;
+}
+extern void* vt_140A55E80;
+void* sub_140A55E80(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A55E80;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A56F80;
+void* sub_140A56F80(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A56F80;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A57990;
+void* sub_140A57990(char* p, u64 a) {
+    *(void**)p = &vt_140A57990;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u64*)q = a;
+    return p;
+}
+extern void* vt_140A579D0;
+void* sub_140A579D0(char* p, u64 a) {
+    *(void**)p = &vt_140A579D0;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u64*)q = a;
+    return p;
+}
+extern void* vt_140A58240;
+void* sub_140A58240(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A58240;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A58290;
+void* sub_140A58290(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A58290;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A5A230;
+void* sub_140A5A230(char* p, u64 a) {
+    *(void**)p = &vt_140A5A230;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u64*)q = a;
+    return p;
+}
+extern void* vt_140A5B010;
+void* sub_140A5B010(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A5B010;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A5B100;
+void* sub_140A5B100(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A5B100;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A5B190;
+void* sub_140A5B190(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A5B190;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A7FC20;
+void* sub_140A7FC20(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A7FC20;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A81860;
+void* sub_140A81860(char* p, u64 a) {
+    *(void**)p = &vt_140A81860;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u64*)q = a;
+    return p;
+}
+extern void* vt_140A81B20;
+void* sub_140A81B20(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A81B20;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A81B70;
+void* sub_140A81B70(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A81B70;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A82D20;
+void* sub_140A82D20(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A82D20;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A84000;
+void* sub_140A84000(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A84000;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A84210;
+void* sub_140A84210(char* p, u64 a) {
+    *(void**)p = &vt_140A84210;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u64*)q = a;
+    return p;
+}
+extern void* vt_140A84340;
+void* sub_140A84340(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A84340;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A84ED0;
+void* sub_140A84ED0(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A84ED0;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A84F20;
+void* sub_140A84F20(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A84F20;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A85110;
+void* sub_140A85110(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A85110;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A851F0;
+void* sub_140A851F0(char* p, u64 a, u32 b) {
+    *(void**)p = &vt_140A851F0;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u64*)q = a;
+    *(u32*)(q + 8) = b;
+    return p;
+}
+extern void* vt_140A855B0;
+void* sub_140A855B0(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A855B0;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A856D0;
+void* sub_140A856D0(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A856D0;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A85740;
+void* sub_140A85740(char* p, u64 a) {
+    *(void**)p = &vt_140A85740;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u64*)q = a;
+    return p;
+}
+extern void* vt_140A99A50;
+void* sub_140A99A50(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A99A50;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A99BF0;
+void* sub_140A99BF0(char* p, u64 a) {
+    *(void**)p = &vt_140A99BF0;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u64*)q = a;
+    return p;
+}
+extern void* vt_140A9BAA0;
+void* sub_140A9BAA0(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A9BAA0;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A9BF40;
+void* sub_140A9BF40(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A9BF40;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A9C1A0;
+void* sub_140A9C1A0(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A9C1A0;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A9C370;
+void* sub_140A9C370(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A9C370;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140A9C510;
+void* sub_140A9C510(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140A9C510;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140ACAF00;
+void* sub_140ACAF00(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_140ACAF00;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_140ACDFF0;
+void* sub_140ACDFF0(char* p, u64 a, u32 b) {
+    *(void**)p = &vt_140ACDFF0;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u64*)q = a;
+    *(u32*)(q + 8) = b;
+    return p;
+}
+extern void* vt_140ACE340;
+void* sub_140ACE340(char* p, u64 a) {
+    *(void**)p = &vt_140ACE340;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u64*)q = a;
+    return p;
+}
+extern void* vt_1424C50A0;
+void* sub_1424C50A0(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_1424C50A0;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_1424C50F0;
+void* sub_1424C50F0(char* p, u32 a, u32 b) {
+    *(void**)p = &vt_1424C50F0;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u32*)q = a;
+    *(u32*)(q + 4) = b;
+    return p;
+}
+extern void* vt_1424C9CE0;
+void* sub_1424C9CE0(char* p, u64 a) {
+    *(void**)p = &vt_1424C9CE0;
+    *(u32*)(p + 24) = 0;
+    char* q = p + 40;
+    *(char**)(p + 32) = q;
+    *(u64*)q = a;
+    return p;
+}
+
 } // namespace wow
