@@ -54655,4 +54655,32 @@ void sub_1425127A0() {
     cc_1425127A0_0(); cc_1425127A0_1(); cc_1425127A0_2(); cc_1425127A0_3();
 }
 
+
+
+// Batch 352
+struct Sub18_78c { u8 d[0x18]; };
+struct S78_c { u32 f0, f4; Sub18_78c s8, s20; u8 s38[1]; };
+
+void cpy18_140BE4590(Sub18_78c*, const Sub18_78c*);
+void cpy38_140BE4590(u8*, const u8*);
+bool sub_140BE4590(S78_c* dst, const S78_c* src) {
+    dst->f0 = src->f0;
+    dst->f4 = src->f4;
+    cpy18_140BE4590(&dst->s8, &src->s8);
+    cpy18_140BE4590(&dst->s20, &src->s20);
+    cpy38_140BE4590(dst->s38, src->s38);
+    return true;
+}
+
+void cpy18_140BE4C10(Sub18_78c*, const Sub18_78c*);
+void cpy38_140BE4C10(u8*, const u8*);
+bool sub_140BE4C10(S78_c* dst, const S78_c* src) {
+    dst->f0 = src->f0;
+    dst->f4 = src->f4;
+    cpy18_140BE4C10(&dst->s8, &src->s8);
+    cpy18_140BE4C10(&dst->s20, &src->s20);
+    cpy38_140BE4C10(dst->s38, src->s38);
+    return true;
+}
+
 } // namespace wow
