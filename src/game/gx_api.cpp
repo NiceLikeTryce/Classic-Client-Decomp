@@ -145099,4 +145099,19 @@ struct S16_38_1417DB150 { u64 a, b; };
 void fn38_1417DB150(u32*, u32*, long long, S16_38_1417DB150);
 void sub_1417DB150(u32* a, u32* b, S16_38_1417DB150* c) { fn38_1417DB150(a, b, b - a, *c); }
 
+// Batch 509
+extern u32 g32_140311490;
+void sub_140311490(u64, u64, u64, const char* s) {
+    g32_140311490 = (s && *s == 0x31) ? 1 : 0;
+}
+void sub_140420870(char* p, u64, char** out) { if (out) *out = p + 8; }
+void sub_140420880(char* p, u64, char** out) { if (out) *out = p + 16; }
+void sub_140420890(char* p, u64, char** out) { if (out) *out = p + 24; }
+void sub_1420DDE80(char* p, u32 v) { if (p) *(u32*)(p + 476) = v; }
+void sub_1420DDE90(char* p, u32 v) { if (p) *(u32*)(p + 488) = v; }
+void sub_1420DE150(char* p, u32 v) { if (p) *(u32*)(p + 496) = v; }
+void sub_1420DE160(char* p, u32 v) { if (p) *(u32*)(p + 508) = v; }
+void sub_1420DE1B0(char* p, u32 v) { if (p) *(u32*)(p + 512) = v; }
+void sub_1420EC640(char* p, u32 v) { if (p) *(u32*)(p + 1092) = v; }
+
 } // namespace wow
