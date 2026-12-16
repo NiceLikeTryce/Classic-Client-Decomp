@@ -149680,4 +149680,44 @@ float sub_14250FCE0(u32 i) {
     return g_tbl_14250FCE0[i];
 }
 
+// Batch 580
+struct E8_142056A50 { u32 a, b; };
+void sub_142056A50(u64, const char* p, u16 i, u32 v) {
+    *(u32*)((char*)(*(E8_142056A50* const*)(p + 16) + i) + 4) += v;
+}
+extern void (*g_fn_1420D6340)(void*);
+void sub_1420D6340(void* p) {
+    if (p) g_fn_1420D6340(p);
+}
+void sub_1420EA4B0(char* p) {
+    if (p && *(u8*)(p + 648) < 8) {
+        *(u32*)(p + 364) |= 0x4U;
+        *(u8*)(p + 649) = 0x8;
+    }
+}
+void g_fn_1421D3C30(u64, u8*, u64);
+void sub_1421D3C30(u64 a, u8* b, u64 c) {
+    if (c) {
+        *b = 0;
+        g_fn_1421D3C30(a, b, c);
+    }
+}
+int sub_1422A30E0(const char* p, int d, int x) {
+    int lo = *(const int*)(p + 8) - d;
+    if (x < lo) return lo;
+    int hi = *(const int*)(p + 12) - d - 1;
+    return x > hi ? hi : x;
+}
+u32 sub_142308F50(char* p, const u32* v) {
+    u32 x = *v;
+    char* q = *(char**)(p + 248);
+    *(u32*)(p + 452) = x;
+    if (q) *(u32*)(q + 18392) = x;
+    return 0;
+}
+extern u32 g_cnt_142516550, g_val_142516550;
+void sub_142516550() {
+    if (g_cnt_142516550++ == 0) g_val_142516550 = 0x12U;
+}
+
 } // namespace wow
