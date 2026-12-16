@@ -113062,4 +113062,193 @@ void sub_14252EFF0(void* a, void* b, void* c, void* d) {
     fn30b_14252EFF0(0, a, b, c, d);
 }
 
+
+// Batch 413
+void fn_140256920(void*);
+void sub_140256920(char* p) { fn_140256920(*(void**)(p + 8)); }
+void fn5_14027DEC0();
+void sub_14027DEC0() { fn5_14027DEC0(); }
+void fn5_1402C40E5();
+void sub_1402C40E5() { fn5_1402C40E5(); }
+void fn_14037CB40(void*);
+void sub_14037CB40(char* p) { fn_14037CB40(*(void**)(p + 8)); }
+void fn5_1403900F0();
+void sub_1403900F0() { fn5_1403900F0(); }
+void fn_140412820(void*);
+void sub_140412820(char* p) { fn_140412820(*(void**)(p + 1104)); }
+void fn_140491130(void*);
+void sub_140491130(char* p) { fn_140491130(*(void**)(p + 40)); }
+void* sub_1404A0120(void* p) { return p; }
+void fn_1404B87A0(void*, void*);
+void sub_1404B87A0(void* a, char* b) { fn_1404B87A0(a, *(void**)(b + 8)); }
+void fn5_1404E9EB0();
+void sub_1404E9EB0() { fn5_1404E9EB0(); }
+void* sub_1404F9080(void* p) { return p; }
+void fn5_14053DF90();
+void sub_14053DF90() { fn5_14053DF90(); }
+void fn5_14053DFD0();
+void sub_14053DFD0() { fn5_14053DFD0(); }
+void fn_1406C4770(void*);
+void sub_1406C4770(char* p) { fn_1406C4770(*(void**)(p + 376)); }
+void* sub_1406D9AE0(void* p) { return p; }
+void* sub_14099C730(void* p) { return p; }
+void fn5_1409F6ED0();
+void sub_1409F6ED0() { fn5_1409F6ED0(); }
+void fn5_140A3F040();
+void sub_140A3F040() { fn5_140A3F040(); }
+void* sub_140A583D0(void* p) { return p; }
+void* sub_140AA8F18(void* p) { return p; }
+void* sub_140ADAC80(void* p) { return p; }
+void* sub_140AEDE60(void* p) { return p; }
+void fn5_140B4AFB0();
+void sub_140B4AFB0() { fn5_140B4AFB0(); }
+void* sub_140B85230(void* p) { return p; }
+void* sub_140BDCEA0(void* p) { return p; }
+void* sub_1411225E0(void* p) { return p; }
+void fn_14113E7E0(void*);
+void sub_14113E7E0(char* p) { fn_14113E7E0(*(void**)(p + 976)); }
+void fn5_141169550();
+void sub_141169550() { fn5_141169550(); }
+void fn_141196530(void*);
+void sub_141196530(char* p) { fn_141196530(*(void**)(p + 216)); }
+void fn5_1411C313E();
+void sub_1411C313E() { fn5_1411C313E(); }
+void fn5_1411DA801();
+void sub_1411DA801() { fn5_1411DA801(); }
+void fn_1412D1160(void*);
+void sub_1412D1160(char* p) { fn_1412D1160(*(void**)(p + 59424)); }
+void fn_1412D45D0(void*);
+void sub_1412D45D0(char* p) { fn_1412D45D0(*(void**)(p + 8)); }
+void* sub_14130B970(void* p) { return p; }
+void fn_14131ACA0(void*);
+void sub_14131ACA0(char* p) { fn_14131ACA0(*(void**)(p + 8)); }
+void fn_141336640(void*);
+void sub_141336640(char* p) { fn_141336640(*(void**)(p + 16)); }
+void fn_14133AFE0(void*);
+void sub_14133AFE0(char* p) { fn_14133AFE0(*(void**)(p + 8)); }
+void fn_141392FF0(void*);
+void sub_141392FF0(char* p) { fn_141392FF0(*(void**)(p + 24)); }
+void fn_141396E70(void*);
+void sub_141396E70(char* p) { fn_141396E70(*(void**)(p + 296)); }
+void fn_141412500(void*);
+void sub_141412500(char* p) { fn_141412500(*(void**)(p + 8)); }
+void fn_1414A1730(void*);
+void sub_1414A1730(char* p) { fn_1414A1730(*(void**)(p + 936)); }
+void fn_1414CA0C0(void*);
+void sub_1414CA0C0(char* p) { fn_1414CA0C0(*(void**)(p + 80)); }
+void fn_1414CA530(void*);
+void sub_1414CA530(char* p) { fn_1414CA530(*(void**)(p + 16)); }
+void fn_1414CA5B0(void*);
+void sub_1414CA5B0(char* p) { fn_1414CA5B0(*(void**)(p + 80)); }
+void fn_1414CA8F0(void*);
+void sub_1414CA8F0(char* p) { fn_1414CA8F0(*(void**)(p + 80)); }
+void fn_1414CAB00(void*);
+void sub_1414CAB00(char* p) { fn_1414CAB00(*(void**)(p + 16)); }
+void fn_1414CAC00(void*);
+void sub_1414CAC00(char* p) { fn_1414CAC00(*(void**)(p + 16)); }
+void* sub_1414EE822(void* p) { return p; }
+void fn5_141539F40();
+void sub_141539F40() { fn5_141539F40(); }
+void fn5_1416C9270();
+void sub_1416C9270() { fn5_1416C9270(); }
+void fn5_1416F8010();
+void sub_1416F8010() { fn5_1416F8010(); }
+void fn_141743CC0(void*);
+void sub_141743CC0(char* p) { fn_141743CC0(*(void**)(p + 8)); }
+void fn5_14177FFC0();
+void sub_14177FFC0() { fn5_14177FFC0(); }
+void fn5_141848470();
+void sub_141848470() { fn5_141848470(); }
+void fn5_14190F4B0();
+void sub_14190F4B0() { fn5_14190F4B0(); }
+void fn_14194B850(void*);
+void sub_14194B850(char* p) { fn_14194B850(*(void**)(p + 224)); }
+void fn_141A56320(void*);
+void sub_141A56320(char* p) { fn_141A56320(*(void**)(p + 80)); }
+void fn_141A563A0(void*, void*);
+void sub_141A563A0(void* a, char* b) { fn_141A563A0(a, *(void**)(b + 80)); }
+void fn_141A58350(void*);
+void sub_141A58350(char* p) { fn_141A58350(*(void**)(p + 80)); }
+void fn_141A583C0(void*);
+void sub_141A583C0(char* p) { fn_141A583C0(*(void**)(p + 80)); }
+void fn5_141A7FF90();
+void sub_141A7FF90() { fn5_141A7FF90(); }
+void fn_141AD7160(void*);
+void sub_141AD7160(char* p) { fn_141AD7160(*(void**)(p + 16)); }
+void fn_141AEB770(void*);
+void sub_141AEB770(char* p) { fn_141AEB770(*(void**)(p + 200)); }
+void fn_141AEBA20(void*);
+void sub_141AEBA20(char* p) { fn_141AEBA20(*(void**)(p + 200)); }
+void fn_141AEBBA0(void*);
+void sub_141AEBBA0(char* p) { fn_141AEBBA0(*(void**)(p + 200)); }
+void fn_141AECD50(void*);
+void sub_141AECD50(char* p) { fn_141AECD50(*(void**)(p + 200)); }
+void fn_141AEDCD0(void*);
+void sub_141AEDCD0(char* p) { fn_141AEDCD0(*(void**)(p + 200)); }
+void fn_141B1B620(void*);
+void sub_141B1B620(char* p) { fn_141B1B620(*(void**)(p + 160)); }
+void fn_141B9F930(void*);
+void sub_141B9F930(char* p) { fn_141B9F930(*(void**)(p + 14560)); }
+void fn_141C465D0(void*);
+void sub_141C465D0(char* p) { fn_141C465D0(*(void**)(p + 16)); }
+void fn_141C99220(void*);
+void sub_141C99220(char* p) { fn_141C99220(*(void**)(p + 8)); }
+void fn_141CCE340(void*);
+void sub_141CCE340(char* p) { fn_141CCE340(*(void**)(p + 520)); }
+void fn_141F57630(void*);
+void sub_141F57630(char* p) { fn_141F57630(*(void**)(p + 16)); }
+void fn_141F576B0(void*);
+void sub_141F576B0(char* p) { fn_141F576B0(*(void**)(p + 16)); }
+void fn_141F6D190(void*);
+void sub_141F6D190(char* p) { fn_141F6D190(*(void**)(p + 128)); }
+void fn_141F8E680(void*);
+void sub_141F8E680(char* p) { fn_141F8E680(*(void**)(p + 8)); }
+void fn_14209E870(void*);
+void sub_14209E870(char* p) { fn_14209E870(*(void**)(p + 16)); }
+void fn_14217A3D0(void*);
+void sub_14217A3D0(char* p) { fn_14217A3D0(*(void**)(p + 16)); }
+void fn_142187E90(void*);
+void sub_142187E90(char* p) { fn_142187E90(*(void**)(p + 16)); }
+void* sub_1421A3649(void* p) { return p; }
+void fn_1421BA290(void*);
+void sub_1421BA290(char* p) { fn_1421BA290(*(void**)(p + 24)); }
+void fn_142214610(void*);
+void sub_142214610(char* p) { fn_142214610(*(void**)(p + 64)); }
+void fn5_1422AE180();
+void sub_1422AE180() { fn5_1422AE180(); }
+void* sub_14236DB10(void* p) { return p; }
+void* sub_1424C9150(void* p) { return p; }
+void* sub_1424C92D0(void* p) { return p; }
+void* sub_1424CDC20(void* p) { return p; }
+void fn_1425146D0(void*);
+void sub_1425146D0(char* p) { fn_1425146D0(*(void**)(p + 32)); }
+void fn_142547910(void*);
+void sub_142547910(char* p) { fn_142547910(*(void**)(p + 32)); }
+void fn_1425482B0(void*);
+void sub_1425482B0(char* p) { fn_1425482B0(*(void**)(p + 32)); }
+void fn_14255EA20(void*);
+void sub_14255EA20(char* p) { fn_14255EA20(*(void**)(p + 24)); }
+void fn_14255ED30(void*);
+void sub_14255ED30(char* p) { fn_14255ED30(*(void**)(p + 24)); }
+void fn_14255ED50(void*);
+void sub_14255ED50(char* p) { fn_14255ED50(*(void**)(p + 24)); }
+void fn_14256F0E0(void*);
+void sub_14256F0E0(char* p) { fn_14256F0E0(*(void**)(p + 24)); }
+void fn_14256F330(void*);
+void sub_14256F330(char* p) { fn_14256F330(*(void**)(p + 24)); }
+void fn_14256F380(void*);
+void sub_14256F380(char* p) { fn_14256F380(*(void**)(p + 24)); }
+void fn_142570A40(void*);
+void sub_142570A40(char* p) { fn_142570A40(*(void**)(p + 24)); }
+void fn_142570D80(void*);
+void sub_142570D80(char* p) { fn_142570D80(*(void**)(p + 24)); }
+void fn_1425711A0(void*);
+void sub_1425711A0(char* p) { fn_1425711A0(*(void**)(p + 24)); }
+void fn_1425713F0(void*);
+void sub_1425713F0(char* p) { fn_1425713F0(*(void**)(p + 24)); }
+void fn_1425827E0(void*);
+void sub_1425827E0(char* p) { fn_1425827E0(*(void**)(p + 16)); }
+void fn5_1425C93D8();
+void sub_1425C93D8() { fn5_1425C93D8(); }
+
 } // namespace wow
