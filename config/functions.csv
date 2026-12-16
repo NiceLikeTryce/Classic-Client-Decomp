@@ -29517,6 +29517,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014047E4D0,0x0047E4D0,17,sub_14047E4D0,todo,src/game/block_017.cpp,0x029B74C4
 0x000000014047E4E1,0x0047E4E1,175,sub_14047E4E1,wip,src/game/block_017.cpp,0x029B74D4
 0x000000014047E590,0x0047E590,99,sub_14047E590,matched,src/game/sweep_templates_28.cpp,
+0x000000014047E780,0x0047E780,78,sub_14047E780,matched,src/game/gx_api.cpp,
 0x000000014047EBF2,0x0047EBF2,43,sub_14047EBF2,wip,src/game/block_017.cpp,0x029B74F0
 0x000000014047EC20,0x0047EC20,9,sub_14047EC20,wip,src/game/block_017.cpp,0x029B74F0
 0x000000014047EC50,0x0047EC50,9,sub_14047EC50,wip,src/game/block_017.cpp,0x029B74F0
