@@ -148776,4 +148776,57 @@ extern void* vt2_142170EC0;
 extern void d1_142170EC0(void*);
 void sub_142170EC0(char* p) { *(void**)p = &vt1_142170EC0; d1_142170EC0(p + 0x10); *(void**)p = &vt2_142170EC0; }
 
+// Batch 551
+extern void* vt1_140254C40;
+extern void* vt2_140254C40;
+extern void f1_140254C40(int, void*);
+extern void f2_140254C40(void*);
+void sub_140254C40(char* p) {
+    *(void**)p = &vt1_140254C40;
+    int id = *(int*)(p + 40);
+    if (id != -1) f1_140254C40(id, *(void**)(p + 48));
+    *(void**)p = &vt2_140254C40;
+    f2_140254C40(p);
+}
+extern void* vt1_1411D4A40;
+extern void fn_1411D4A40_0(void*);
+extern void fn_1411D4A40_tail(void*);
+void sub_1411D4A40(char* p) {
+    *(void**)p = &vt1_1411D4A40;
+    fn_1411D4A40_0(p + 0x20);
+    fn_1411D4A40_tail(p + 0x8);
+}
+extern void* vt1_141B271A0;
+extern void fn_141B271A0_0(void*);
+extern void fn_141B271A0_tail(void*);
+void sub_141B271A0(char* p) {
+    *(void**)p = &vt1_141B271A0;
+    fn_141B271A0_0(p + 0x108);
+    fn_141B271A0_0(p + 0xF0);
+    fn_141B271A0_0(p + 0xD8);
+    fn_141B271A0_tail(p);
+}
+extern void* vt1_141F338B0;
+extern void fn_141F338B0_0(void*);
+extern void fn_141F338B0_1(void*);
+extern void fn_141F338B0_tail(void*);
+void sub_141F338B0(char* p) {
+    *(void**)p = &vt1_141F338B0;
+    fn_141F338B0_0(p + 0xA8);
+    fn_141F338B0_1(p + 0x80);
+    fn_141F338B0_1(p + 0x58);
+    fn_141F338B0_0(p + 0x30);
+    fn_141F338B0_tail(p + 0x8);
+}
+extern void* vt1_14225D060;
+extern void fn_14225D060_0(void*);
+extern void fn_14225D060_1(void*);
+extern void fn_14225D060_tail(void*);
+void sub_14225D060(char* p) {
+    *(void**)p = &vt1_14225D060;
+    fn_14225D060_0(p + 0x20);
+    fn_14225D060_1(p + 0x8);
+    fn_14225D060_tail(p);
+}
+
 } // namespace wow
