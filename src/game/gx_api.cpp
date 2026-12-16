@@ -125969,4 +125969,174 @@ u32 sub_1425126B0(void* p) {
     return *(u8*)(fn21ab_1425126B0(p) + 1864);
 }
 
+// Batch 472
+char* fn45ba_140949A80(void*, u32);
+void fn45bb_140949A80(void*, u32);
+int sub_140949A80(void* p) {
+    fn45bb_140949A80(p, *(u8*)(fn45ba_140949A80(p, 0) + 460) & 1);
+    return 1;
+}
+char* fn45ba_14094C2F0(void*, u32);
+void fn45bb_14094C2F0(void*, u32);
+int sub_14094C2F0(void* p) {
+    fn45bb_14094C2F0(p, *(u8*)(fn45ba_14094C2F0(p, 0) + 495) & 1);
+    return 1;
+}
+char* fn47ba_1409542F0(void*, u32);
+void fn47bb_1409542F0(void*, u32);
+int sub_1409542F0(void* p) {
+    fn47bb_1409542F0(p, *(u8*)(fn47ba_1409542F0(p, 0) + 155) == 3u);
+    return 1;
+}
+char* fn47ba_1409543C0(void*, u32);
+void fn47bb_1409543C0(void*, u32);
+int sub_1409543C0(void* p) {
+    fn47bb_1409543C0(p, *(u8*)(fn47ba_1409543C0(p, 0) + 155) == 1u);
+    return 1;
+}
+char* fn47ba_1409543F0(void*, u32);
+void fn47bb_1409543F0(void*, u32);
+int sub_1409543F0(void* p) {
+    fn47bb_1409543F0(p, *(u8*)(fn47ba_1409543F0(p, 0) + 155) == 2u);
+    return 1;
+}
+void fn31h_14098FC20(char*, char*);
+u8 sub_14098FC20(char* a, char* b) {
+    *(u32*)(a + 184) |= 0x4u;
+    *(u32*)(a + 112) = (u32)(*(char**)(b + 8) - a);
+    fn31h_14098FC20(a, b);
+    return 1;
+}
+void fn31h_14098FC90(char*, char*);
+u8 sub_14098FC90(char* a, char* b) {
+    *(u32*)(a + 184) |= 0x10u;
+    *(u32*)(a + 112) = (u32)(*(char**)(b + 8) - a);
+    fn31h_14098FC90(a, b);
+    return 1;
+}
+void fn31h_14098FCB0(char*, char*);
+u8 sub_14098FCB0(char* a, char* b) {
+    *(u32*)(a + 184) |= 0x20u;
+    *(u32*)(a + 112) = (u32)(*(char**)(b + 8) - a);
+    fn31h_14098FCB0(a, b);
+    return 1;
+}
+void fn40c_140A88B80(char*, char*);
+u8 sub_140A88B80(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    _mm_storeu_ps((float*)(a + 48), _mm_loadu_ps((const float*)(b + 48)));
+    fn40c_140A88B80(a + 64, b + 64);
+    return 1;
+}
+extern void* vtbl48_140AD1420[];
+void fn48_140AD1420(char*);
+char* sub_140AD1420(char* p) {
+    *(u32*)(p + 24) = 0;
+    *(void**)p = vtbl48_140AD1420;
+    fn48_140AD1420(p + 32);
+    *(u8*)(p + 120) = 0;
+    return p;
+}
+extern void* vtbl48_140AE1950[];
+void fn48_140AE1950(char*);
+char* sub_140AE1950(char* p) {
+    *(u32*)(p + 24) = 0;
+    *(void**)p = vtbl48_140AE1950;
+    fn48_140AE1950(p + 32);
+    *(u8*)(p + 80) = 0;
+    return p;
+}
+void fn40c_140B1FBF0(char*, char*);
+u8 sub_140B1FBF0(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    _mm_storeu_ps((float*)(a + 48), _mm_loadu_ps((const float*)(b + 48)));
+    fn40c_140B1FBF0(a + 64, b + 64);
+    return 1;
+}
+extern void* vtbl48_140C1F810[];
+void fn48_140C1F810(char*);
+char* sub_140C1F810(char* p) {
+    *(u32*)(p + 24) = 0;
+    *(void**)p = vtbl48_140C1F810;
+    fn48_140C1F810(p + 64);
+    *(u8*)(p + 59) = 0;
+    return p;
+}
+int fn16_1411F41E0(void*);
+int sub_1411F41E0(void* p) {
+    return fn16_1411F41E0(p) + 1;
+}
+int fn16_1411F5AD0(void*);
+int sub_1411F5AD0(void* p) {
+    return fn16_1411F5AD0(p) + 1;
+}
+int fn16_1411F6EA0(void*);
+int sub_1411F6EA0(void* p) {
+    return fn16_1411F6EA0(p) + 1;
+}
+void fn30g_141237520(void*);
+void* sub_141237520(char* a, void* b) {
+    fn30g_141237520(*(void**)(a + 408));
+    return b;
+}
+void fn30g_141237540(void*);
+void* sub_141237540(char* a, void* b) {
+    fn30g_141237540(*(void**)(a + 408));
+    return b;
+}
+void fn30g_141237560(void*);
+void* sub_141237560(char* a, void* b) {
+    fn30g_141237560(*(void**)(a + 408));
+    return b;
+}
+struct V24_141298E70 {
+    void* pad0;
+    void (*fn)(void*);
+};
+void* sub_141298E70(void* a, void* b) {
+    (*(V24_141298E70**)a)->fn(a);
+    return b;
+}
+struct V24_141298EE0 {
+    void* pad0;
+    void* pad1;
+    void (*fn)(void*);
+};
+void* sub_141298EE0(void* a, void* b) {
+    (*(V24_141298EE0**)a)->fn(a);
+    return b;
+}
+void* fn29ac_1414A6420(u32);
+void sub_1414A6420(char* p) {
+    *(void**)(p + 8) = fn29ac_1414A6420(2u);
+}
+char* fn45ba_1418DD900(void*, u32);
+void fn45bb_1418DD900(void*, u32);
+int sub_1418DD900(void* p) {
+    fn45bb_1418DD900(p, *(u8*)(fn45ba_1418DD900(p, 0) + 188) & 1);
+    return 1;
+}
+struct V24_14222DCE0 {
+    void* pad0;
+    void* pad1;
+    void* pad2;
+    void* pad3;
+    void* pad4;
+    void* pad5;
+    void* pad6;
+    void* pad7;
+    void (*fn)(void*);
+};
+void* sub_14222DCE0(void* a, void* b) {
+    (*(V24_14222DCE0**)a)->fn(a);
+    return b;
+}
+void fn40c_1424B5F30(char*, char*);
+u8 sub_1424B5F30(char* a, char* b) {
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    _mm_storeu_ps((float*)(a + 48), _mm_loadu_ps((const float*)(b + 48)));
+    fn40c_1424B5F30(a + 64, b + 64);
+    return 1;
+}
+
 } // namespace wow
