@@ -121448,4 +121448,347 @@ void* sub_1425235A0(void* p, char flags) {
     return p;
 }
 
+// Batch 452
+u32 fn20ca_1402BBD90(void*);
+void fn20cb_1402BBD90(u32);
+void sub_1402BBD90(void* p) {
+    fn20cb_1402BBD90(fn20ca_1402BBD90(p));
+}
+extern char g_obj23_14030FCA0[];
+void fn23b_14030FCA0(void*);
+u32 sub_14030FCA0() {
+    fn23b_14030FCA0(g_obj23_14030FCA0);
+    return 0;
+}
+extern char g_obj23_14034EDC0[];
+void fn23b_14034EDC0(void*);
+u32 sub_14034EDC0() {
+    fn23b_14034EDC0(g_obj23_14034EDC0);
+    return 0;
+}
+u32 fn20d_140361800(void*);
+u32 sub_140361800(void* p) {
+    return (fn20d_140361800(p) >> 11) & 1;
+}
+u32 fn20d_140361840(void*);
+u32 sub_140361840(void* p) {
+    return (fn20d_140361840(p) >> 4) & 1;
+}
+u32 fn20d_140361860(void*);
+u32 sub_140361860(void* p) {
+    return (fn20d_140361860(p) >> 5) & 1;
+}
+u32 fn20d_140361880(void*);
+u32 sub_140361880(void* p) {
+    return (fn20d_140361880(p) >> 6) & 1;
+}
+u32 fn20d_1403618A0(void*);
+u32 sub_1403618A0(void* p) {
+    return (fn20d_1403618A0(p) >> 7) & 1;
+}
+u32 fn20d_1403618C0(void*);
+u32 sub_1403618C0(void* p) {
+    return (fn20d_1403618C0(p) >> 8) & 1;
+}
+void* fn26d_14036EA10(void*);
+void** sub_14036EA10(void** p) {
+    *p = fn26d_14036EA10(p);
+    return p;
+}
+void fn27c_1404BB3F0(void*);
+void* sub_1404BB3F0(char* a, void* b) {
+    fn27c_1404BB3F0(*(void**)(a + 32));
+    return b;
+}
+void fn27c_1404BB410(void*);
+void* sub_1404BB410(char* a, void* b) {
+    fn27c_1404BB410(*(void**)(a + 40));
+    return b;
+}
+void** fn17b_1404CDCB0(void*);
+void* sub_1404CDCB0(void* p) {
+    return *fn17b_1404CDCB0(p);
+}
+u32 fn20ca_1404FE470(void*);
+void fn20cb_1404FE470(u32);
+void sub_1404FE470(void* p) {
+    fn20cb_1404FE470(fn20ca_1404FE470(p));
+}
+u32 fn20ca_1404FE4E0(void*);
+void fn20cb_1404FE4E0(u32);
+void sub_1404FE4E0(void* p) {
+    fn20cb_1404FE4E0(fn20ca_1404FE4E0(p));
+}
+u32 fn20ca_1404FE508(void*);
+void fn20cb_1404FE508(u32);
+void sub_1404FE508(void* p) {
+    fn20cb_1404FE508(fn20ca_1404FE508(p));
+}
+u32 fn20ca_14055D2C0(void*);
+void fn20cb_14055D2C0(u32);
+void sub_14055D2C0(void* p) {
+    fn20cb_14055D2C0(fn20ca_14055D2C0(p));
+}
+void fn24d_140AAA160(char*, char*);
+u8 sub_140AAA160(char* a, char* b) {
+    fn24d_140AAA160(a + 8, b + 8);
+    return 1;
+}
+void fn24d_140AAA180(char*, char*);
+u8 sub_140AAA180(char* a, char* b) {
+    fn24d_140AAA180(a + 8, b + 8);
+    return 1;
+}
+void fn24d_140AAA1A0(char*, char*);
+u8 sub_140AAA1A0(char* a, char* b) {
+    fn24d_140AAA1A0(a + 8, b + 8);
+    return 1;
+}
+void fn24d_140AAA1E0(char*, char*);
+u8 sub_140AAA1E0(char* a, char* b) {
+    fn24d_140AAA1E0(a + 8, b + 8);
+    return 1;
+}
+void fn24d_140AAA330(char*, char*);
+u8 sub_140AAA330(char* a, char* b) {
+    fn24d_140AAA330(a + 8, b + 8);
+    return 1;
+}
+u32 fn20ca_1410CFD30(void*);
+void fn20cb_1410CFD30(u32);
+void sub_1410CFD30(void* p) {
+    fn20cb_1410CFD30(fn20ca_1410CFD30(p));
+}
+extern char g_obj23_141274670[];
+void fn23b_141274670(void*);
+u32 sub_141274670() {
+    fn23b_141274670(g_obj23_141274670);
+    return 0;
+}
+u32 fn20ca_141287050(void*);
+void fn20cb_141287050(u32);
+void sub_141287050(void* p) {
+    fn20cb_141287050(fn20ca_141287050(p));
+}
+void fn27c_141415500(void*);
+void* sub_141415500(char* a, void* b) {
+    fn27c_141415500(*(void**)(a + 8));
+    return b;
+}
+float fn40a_1415C5E70();
+void lua_pushnum40a_1415C5E70(void*, double);
+int sub_1415C5E70(void* L) {
+    lua_pushnum40a_1415C5E70(L, (double)fn40a_1415C5E70());
+    return 1;
+}
+float fn40a_1415C7F90();
+void lua_pushnum40a_1415C7F90(void*, double);
+int sub_1415C7F90(void* L) {
+    lua_pushnum40a_1415C7F90(L, (double)fn40a_1415C7F90());
+    return 1;
+}
+float fn40a_1415C7FC0();
+void lua_pushnum40a_1415C7FC0(void*, double);
+int sub_1415C7FC0(void* L) {
+    lua_pushnum40a_1415C7FC0(L, (double)fn40a_1415C7FC0());
+    return 1;
+}
+extern char g_obj23_1415CBCA0[];
+void fn23b_1415CBCA0(void*);
+u32 sub_1415CBCA0() {
+    fn23b_1415CBCA0(g_obj23_1415CBCA0);
+    return 0;
+}
+u32 fn20ca_1415DD430(void*);
+void fn20cb_1415DD430(u32);
+void sub_1415DD430(void* p) {
+    fn20cb_1415DD430(fn20ca_1415DD430(p));
+}
+extern double g_dbl27_14161D250;
+void lua_pushnum27d_14161D250(void*, double);
+int sub_14161D250(void* L) {
+    lua_pushnum27d_14161D250(L, g_dbl27_14161D250);
+    return 1;
+}
+extern double g_dbl27_14169A510;
+void lua_pushnum27d_14169A510(void*, double);
+int sub_14169A510(void* L) {
+    lua_pushnum27d_14169A510(L, g_dbl27_14169A510);
+    return 1;
+}
+u32 fn43a_141728680();
+void lua_pushnum43a_141728680(void*, double);
+int sub_141728680(void* L) {
+    lua_pushnum43a_141728680(L, (double)fn43a_141728680());
+    return 1;
+}
+float fn40a_141729670();
+void lua_pushnum40a_141729670(void*, double);
+int sub_141729670(void* L) {
+    lua_pushnum40a_141729670(L, (double)fn40a_141729670());
+    return 1;
+}
+extern double g_dbl27_1417296A0;
+void lua_pushnum27d_1417296A0(void*, double);
+int sub_1417296A0(void* L) {
+    lua_pushnum27d_1417296A0(L, g_dbl27_1417296A0);
+    return 1;
+}
+extern double g_dbl27_141763D10;
+void lua_pushnum27d_141763D10(void*, double);
+int sub_141763D10(void* L) {
+    lua_pushnum27d_141763D10(L, g_dbl27_141763D10);
+    return 1;
+}
+extern double g_dbl27_141763D50;
+void lua_pushnum27d_141763D50(void*, double);
+int sub_141763D50(void* L) {
+    lua_pushnum27d_141763D50(L, g_dbl27_141763D50);
+    return 1;
+}
+void fn27c_1417AB9A0(void*);
+void* sub_1417AB9A0(char* a, void* b) {
+    fn27c_1417AB9A0(*(void**)(a + 16));
+    return b;
+}
+u32 fn20ca_141832C10(void*);
+void fn20cb_141832C10(u32);
+void sub_141832C10(void* p) {
+    fn20cb_141832C10(fn20ca_141832C10(p));
+}
+u32 fn43a_14184C360();
+void lua_pushnum43a_14184C360(void*, double);
+int sub_14184C360(void* L) {
+    lua_pushnum43a_14184C360(L, (double)fn43a_14184C360());
+    return 1;
+}
+u32 fn43a_14184C390();
+void lua_pushnum43a_14184C390(void*, double);
+int sub_14184C390(void* L) {
+    lua_pushnum43a_14184C390(L, (double)fn43a_14184C390());
+    return 1;
+}
+u32 fn43a_14186D1F0();
+void lua_pushnum43a_14186D1F0(void*, double);
+int sub_14186D1F0(void* L) {
+    lua_pushnum43a_14186D1F0(L, (double)fn43a_14186D1F0());
+    return 1;
+}
+u32 fn43a_141874850();
+void lua_pushnum43a_141874850(void*, double);
+int sub_141874850(void* L) {
+    lua_pushnum43a_141874850(L, (double)fn43a_141874850());
+    return 1;
+}
+extern double g_dbl27_141882450;
+void lua_pushnum27d_141882450(void*, double);
+int sub_141882450(void* L) {
+    lua_pushnum27d_141882450(L, g_dbl27_141882450);
+    return 1;
+}
+u32 fn43a_1419EAF70();
+void lua_pushnum43a_1419EAF70(void*, double);
+int sub_1419EAF70(void* L) {
+    lua_pushnum43a_1419EAF70(L, (double)fn43a_1419EAF70());
+    return 1;
+}
+float fn40a_1419ED530();
+void lua_pushnum40a_1419ED530(void*, double);
+int sub_1419ED530(void* L) {
+    lua_pushnum40a_1419ED530(L, (double)fn40a_1419ED530());
+    return 1;
+}
+float fn40a_1419ED560();
+void lua_pushnum40a_1419ED560(void*, double);
+int sub_1419ED560(void* L) {
+    lua_pushnum40a_1419ED560(L, (double)fn40a_1419ED560());
+    return 1;
+}
+void fn32w_141A566A0(void*, void*);
+void* sub_141A566A0(void* a, void* b) {
+    fn32w_141A566A0(b, a);
+    return a;
+}
+void fn32w_141A568B0(void*, void*);
+void* sub_141A568B0(void* a, void* b) {
+    fn32w_141A568B0(b, a);
+    return a;
+}
+void fn32w_141A56AA0(void*, void*);
+void* sub_141A56AA0(void* a, void* b) {
+    fn32w_141A56AA0(b, a);
+    return a;
+}
+void fn32w_141A56D70(void*, void*);
+void* sub_141A56D70(void* a, void* b) {
+    fn32w_141A56D70(b, a);
+    return a;
+}
+void fn32w_141A56DC0(void*, void*);
+void* sub_141A56DC0(void* a, void* b) {
+    fn32w_141A56DC0(b, a);
+    return a;
+}
+void fn32w_141A57000(void*, void*);
+void* sub_141A57000(void* a, void* b) {
+    fn32w_141A57000(b, a);
+    return a;
+}
+extern void* vtbl46_141DA1A60[];
+void fn46_141DA1A60(char*);
+char* sub_141DA1A60(char* p) {
+    *(void**)p = vtbl46_141DA1A60;
+    fn46_141DA1A60(p + 8);
+    *(void**)(p + 20) = nullptr;
+    *(u32*)(p + 16) = 0;
+    return p;
+}
+extern void* vtbl46_141DD8470[];
+void fn46_141DD8470(char*);
+char* sub_141DD8470(char* p) {
+    *(void**)p = vtbl46_141DD8470;
+    fn46_141DD8470(p + 8);
+    *(void**)(p + 20) = nullptr;
+    *(u32*)(p + 16) = 0;
+    return p;
+}
+extern void* vtbl46_141E3E9E0[];
+void fn46_141E3E9E0(char*);
+char* sub_141E3E9E0(char* p) {
+    *(void**)p = vtbl46_141E3E9E0;
+    fn46_141E3E9E0(p + 8);
+    *(void**)(p + 20) = nullptr;
+    *(u32*)(p + 16) = 0;
+    return p;
+}
+u32 fn20ca_141E4FD60(void*);
+void fn20cb_141E4FD60(u32);
+void sub_141E4FD60(void* p) {
+    fn20cb_141E4FD60(fn20ca_141E4FD60(p));
+}
+extern void* vtbl46_141F21420[];
+void fn46_141F21420(char*);
+char* sub_141F21420(char* p) {
+    *(void**)p = vtbl46_141F21420;
+    fn46_141F21420(p + 8);
+    *(void**)(p + 20) = nullptr;
+    *(u32*)(p + 16) = 0;
+    return p;
+}
+void fn27c_1421716F0(void*);
+void* sub_1421716F0(char* a, void* b) {
+    fn27c_1421716F0(*(void**)(a + 16));
+    return b;
+}
+void* fn26d_1423F6730(void*);
+void** sub_1423F6730(void** p) {
+    *p = fn26d_1423F6730(p);
+    return p;
+}
+void fn24d_1424DF680(char*, char*);
+u8 sub_1424DF680(char* a, char* b) {
+    fn24d_1424DF680(a + 8, b + 8);
+    return 1;
+}
+
 } // namespace wow
