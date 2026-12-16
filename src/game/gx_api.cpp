@@ -149879,4 +149879,21 @@ void sub_1409D1BC0(char* p, const u64* q) {
     *(u32*)(p + 4) |= (*(u8*)(p + 8) & 0x7) != 0;
 }
 
+// Batch 586
+u32* sub_141BF6520(u32* first, u32* last, const u32* val) {
+    if (first != last) {
+        u32 v = *val;
+        for (; first != last; ++first) {
+            if (*first == v) break;
+        }
+    }
+    u32* out = first;
+    if (first != last) {
+        for (; first != last; ++first) {
+            if (*first != *val) *out++ = *first;
+        }
+    }
+    return out;
+}
+
 } // namespace wow
