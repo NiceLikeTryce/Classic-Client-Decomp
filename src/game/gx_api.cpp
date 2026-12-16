@@ -150066,4 +150066,32 @@ u32 sub_141D14C40(char* p) {
     return 0;
 }
 
+// Batch 591
+int g_fn_141D4FEC0(void*);
+u32 sub_141D4FEC0(const char* p) {
+    const char* q = *(const char* const*)(p + 8);
+    return g_fn_141D4FEC0(*(void* const*)(q + 112)) != 0;
+}
+__int64 g_fn_141F7A5E0();
+__int64 sub_141F7A5E0() {
+    return g_fn_141F7A5E0() / 1000000000LL;
+}
+char** g_fn_142049570();
+char* sub_142049570() {
+    char* p = *g_fn_142049570();
+    return p ? (p + 8) : nullptr;
+}
+bool g_fn_1421463F0(void*);
+int sub_1421463F0(void*, void* b) {
+    return g_fn_1421463F0(b) ? 0 : 0xF;
+}
+void g_fn_1424B51D0(char*, const char*);
+u8 sub_1424B51D0(char* a, const char* b) {
+    *(__m128*)(a + 32) = *(const __m128*)(b + 32);
+    *(__m128*)(a + 48) = *(const __m128*)(b + 48);
+    *(u32*)(a + 64) = *(const u32*)(b + 64);
+    g_fn_1424B51D0(a + 72, b + 72);
+    return 1;
+}
+
 } // namespace wow
