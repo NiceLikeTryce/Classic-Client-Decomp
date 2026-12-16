@@ -80478,4 +80478,85 @@ void fn74_1422DA160(u64, u64, u64, u64, int, int, int, void*, void*, int, int);
 void sub_1422DA160(u64 a, u64 b, u64 c, u64 d, int e) {
     fn74_1422DA160(a, b, c, d, 32, 32, 2, s74a_1422DA160, s74a_1422DA160, 0, e);
 }
+// Batch 386: 49B sub-rsp-0x40 callbacks
+struct Obj49e_1410749D0 { char pad[0x1008]; void (*fn)(u64, void*); };
+void* fn49e_1410749D0(void*);
+void sub_1410749D0(Obj49e_1410749D0* p) {
+    if (auto* fn = p->fn) {
+        u64 buf[4];
+        fn(0x6277fdd941112908ULL, fn49e_1410749D0(buf));
+    }
+}
+
+struct Obj49e_141074A60 { char pad[0x1018]; void (*fn)(u64, void*); };
+void* fn49e_141074A60(void*);
+void sub_141074A60(Obj49e_141074A60* p) {
+    if (auto* fn = p->fn) {
+        u64 buf[4];
+        fn(0x4916245920f9c1f0ULL, fn49e_141074A60(buf));
+    }
+}
+
+struct Obj49e_141075290 { char pad[0x3518]; void (*fn)(u64, void*); };
+void* fn49e_141075290(void*);
+void sub_141075290(Obj49e_141075290* p) {
+    if (auto* fn = p->fn) {
+        u64 buf[4];
+        fn(0x4e017b01afb95c0aULL, fn49e_141075290(buf));
+    }
+}
+
+struct Obj49e_141075920 { char pad[0x3dc8]; void (*fn)(u64, void*); };
+void* fn49e_141075920(void*);
+void sub_141075920(Obj49e_141075920* p) {
+    if (auto* fn = p->fn) {
+        u64 buf[4];
+        fn(0x5b63385a10d37f2dULL, fn49e_141075920(buf));
+    }
+}
+
+struct Obj49e_141079240 { char pad[0x6d30]; void (*fn)(u64, void*); };
+void* fn49e_141079240(void*);
+void sub_141079240(Obj49e_141079240* p) {
+    if (auto* fn = p->fn) {
+        u64 buf[4];
+        fn(0xb09a1e252a354997ULL, fn49e_141079240(buf));
+    }
+}
+
+struct Obj49e_1410794A0 { char pad[0x6d88]; void (*fn)(u64, void*); };
+void* fn49e_1410794A0(void*);
+void sub_1410794A0(Obj49e_1410794A0* p) {
+    if (auto* fn = p->fn) {
+        u64 buf[4];
+        fn(0x5471f807fe01a4a0ULL, fn49e_1410794A0(buf));
+    }
+}
+
+struct Obj49e_14107DE10 { char pad[0x8ec0]; void (*fn)(u64, void*); };
+void* fn49e_14107DE10(void*);
+void sub_14107DE10(Obj49e_14107DE10* p) {
+    if (auto* fn = p->fn) {
+        u64 buf[4];
+        fn(0xfbe981002ba95267ULL, fn49e_14107DE10(buf));
+    }
+}
+
+struct Obj49e_14107EEB0 { char pad[0x9798]; void (*fn)(u64, void*); };
+void* fn49e_14107EEB0(void*);
+void sub_14107EEB0(Obj49e_14107EEB0* p) {
+    if (auto* fn = p->fn) {
+        u64 buf[4];
+        fn(0x8dfb0327bdaab832ULL, fn49e_14107EEB0(buf));
+    }
+}
+
+struct Obj49e_141080030 { char pad[0xbbb0]; void (*fn)(u64, void*); };
+void* fn49e_141080030(void*);
+void sub_141080030(Obj49e_141080030* p) {
+    if (auto* fn = p->fn) {
+        u64 buf[4];
+        fn(0x70bce1eaaea9da03ULL, fn49e_141080030(buf));
+    }
+}
 } // namespace wow
