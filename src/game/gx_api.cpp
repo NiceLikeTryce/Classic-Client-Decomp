@@ -1560,6 +1560,7 @@ struct Elem_205_c90 {
     u8 m_c70[0x20];
 };
 extern "C" void h_205_elem(void*);
+
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7582,4 +7583,10 @@ void sub_140C85250(Arr_204<Elem_205_c90>* a) {
     }
 }
 
+void sub_140A42E10(u8* s) {
+    if (*(long long*)(s + 0x10) >= 0) {
+        h_204_free(*(void**)s, &g_204_s, -6, 0);
+        *(void**)s = nullptr;
+    }
+}
 } // namespace wow
