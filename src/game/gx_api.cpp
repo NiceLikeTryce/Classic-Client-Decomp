@@ -149778,4 +149778,50 @@ bool sub_140B43ED0(char* a, const char* b) {
     return true;
 }
 
+// Batch 583
+bool sub_140BD6890(char* a, const char* b) {
+    if (a == b) return false;
+    *(u8*)(a + 32) = *(const u8*)(b + 32);
+    *(u32*)(a + 36) = *(const u32*)(b + 36);
+    *(u32*)(a + 40) = *(const u32*)(b + 40);
+    *(u8*)(a + 44) = *(const u8*)(b + 44);
+    *(u8*)(a + 45) = *(const u8*)(b + 45);
+    return true;
+}
+bool sub_140C51D10(char* a, const char* b) {
+    if (a == b) return false;
+    *(u32*)a = *(const u32*)b;
+    *(u16*)(a + 4) = *(const u16*)(b + 4);
+    *(u16*)(a + 6) = *(const u16*)(b + 6);
+    *(u8*)(a + 8) = *(const u8*)(b + 8);
+    *(u8*)(a + 9) = *(const u8*)(b + 9);
+    return true;
+}
+u32* sub_140D42640(u32* first, u32* last, u32* dst) {
+    for (; first != last; ++first, ++dst) {
+        u32 t = *first;
+        *first = *dst;
+        *dst = t;
+    }
+    return dst;
+}
+struct E_1418A3CD0 { u32 k; char pad[172]; };
+extern u32 g_n_1418A3CD0;
+extern E_1418A3CD0* g_arr_1418A3CD0;
+u32 sub_1418A3CD0(u32 key) {
+    for (u32 i = 0; i < g_n_1418A3CD0; ++i) {
+        if (g_arr_1418A3CD0[i].k == key) return i;
+    }
+    return -1U;
+}
+struct E_141914290 { u32 k; char pad[128]; };
+extern u32 g_n_141914290;
+extern E_141914290 g_arr_141914290[];
+u32 sub_141914290(u32 key) {
+    for (u32 i = 0; i < g_n_141914290; ++i) {
+        if (g_arr_141914290[i].k == key) return i;
+    }
+    return -1U;
+}
+
 } // namespace wow
