@@ -151604,4 +151604,24 @@ void sub_14181AAC0() {
     g2_14181AAC0(&buf);
 }
 
+// Batch 632
+struct S64_1411CD2C0 { u32 sz; u32 val; u32 pad[14]; };
+static void (*g_fn_1411CD2C0)(S64_1411CD2C0*);
+u32 sub_1411CD2C0() {
+    S64_1411CD2C0 s;
+    s.sz = 64;
+    g_fn_1411CD2C0(&s);
+    return s.val;
+}
+struct B_1416C0040 { u64 d[6]; };
+void g1_1416C0040(B_1416C0040*);
+void g2_1416C0040(B_1416C0040*);
+static float g_a_1416C0040, g_b_1416C0040;
+void sub_1416C0040() {
+    B_1416C0040 buf;
+    g1_1416C0040(&buf);
+    g2_1416C0040(&buf);
+    g_b_1416C0040 = g_a_1416C0040;
+}
+
 } // namespace wow
