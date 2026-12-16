@@ -2814,6 +2814,232 @@ extern u8 g_1425CF700[];
 extern void fn_1425CF700(void*);
 void sub_1425CF700();
 
+extern u8 g_140196810_a[], g_140196810_b[];
+extern void fn_140196810(void*, void*);
+void sub_140196810();
+extern u8 g_1401968D0_a[], g_1401968D0_b[];
+extern void fn_1401968D0(void*, void*);
+void sub_1401968D0();
+extern u8 g_1401968F0_a[], g_1401968F0_b[];
+extern void fn_1401968F0(void*, void*);
+void sub_1401968F0();
+extern u8 g_140196910_a[], g_140196910_b[];
+extern void fn_140196910(void*, void*);
+void sub_140196910();
+extern u8 g_140196930_a[], g_140196930_b[];
+extern void fn_140196930(void*, void*);
+void sub_140196930();
+extern u8 g_140196950_a[], g_140196950_b[];
+extern void fn_140196950(void*, void*);
+void sub_140196950();
+extern u8 g_140196970_a[], g_140196970_b[];
+extern void fn_140196970(void*, void*);
+void sub_140196970();
+extern u8 g_140196990_a[], g_140196990_b[];
+extern void fn_140196990(void*, void*);
+void sub_140196990();
+extern u8 g_1401969B0_a[], g_1401969B0_b[];
+extern void fn_1401969B0(void*, void*);
+void sub_1401969B0();
+extern u8 g_1401969D0_a[], g_1401969D0_b[];
+extern void fn_1401969D0(void*, void*);
+void sub_1401969D0();
+extern u8 g_1401969F0_a[], g_1401969F0_b[];
+extern void fn_1401969F0(void*, void*);
+void sub_1401969F0();
+extern u8 g_140196A10_a[], g_140196A10_b[];
+extern void fn_140196A10(void*, void*);
+void sub_140196A10();
+extern u8 g_140196A30_a[], g_140196A30_b[];
+extern void fn_140196A30(void*, void*);
+void sub_140196A30();
+extern u8 g_140196A50_a[], g_140196A50_b[];
+extern void fn_140196A50(void*, void*);
+void sub_140196A50();
+extern u8 g_1401DFDB0_a[], g_1401DFDB0_b[];
+extern void fn_1401DFDB0(void*, void*);
+void sub_1401DFDB0();
+extern u8 g_1401DFDD0_a[], g_1401DFDD0_b[];
+extern void fn_1401DFDD0(void*, void*);
+void sub_1401DFDD0();
+extern u8 g_1401DFDF0_a[], g_1401DFDF0_b[];
+extern void fn_1401DFDF0(void*, void*);
+void sub_1401DFDF0();
+extern u8 g_1401DFE10_a[], g_1401DFE10_b[];
+extern void fn_1401DFE10(void*, void*);
+void sub_1401DFE10();
+extern u8 g_1401DFE30_a[], g_1401DFE30_b[];
+extern void fn_1401DFE30(void*, void*);
+void sub_1401DFE30();
+extern u8 g_1401F70B0_a[], g_1401F70B0_b[];
+extern void fn_1401F70B0(void*, void*);
+void sub_1401F70B0();
+extern u8 g_1401F70F0_a[], g_1401F70F0_b[];
+extern void fn_1401F70F0(void*, void*);
+void sub_1401F70F0();
+extern u8 g_1401F7150_a[], g_1401F7150_b[];
+extern void fn_1401F7150(void*, void*);
+void sub_1401F7150();
+extern u8 g_1401F7190_a[], g_1401F7190_b[];
+extern void fn_1401F7190(void*, void*);
+void sub_1401F7190();
+extern u8 g_1401F71D0_a[], g_1401F71D0_b[];
+extern void fn_1401F71D0(void*, void*);
+void sub_1401F71D0();
+extern u8 g_1401F71F0_a[], g_1401F71F0_b[];
+extern void fn_1401F71F0(void*, void*);
+void sub_1401F71F0();
+extern u8 g_1401F7210_a[], g_1401F7210_b[];
+extern void fn_1401F7210(void*, void*);
+void sub_1401F7210();
+extern u8 g_1401F7250_a[], g_1401F7250_b[];
+extern void fn_1401F7250(void*, void*);
+void sub_1401F7250();
+extern u8 g_1401F72F0_a[], g_1401F72F0_b[];
+extern void fn_1401F72F0(void*, void*);
+void sub_1401F72F0();
+extern u8 g_1401F7310_a[], g_1401F7310_b[];
+extern void fn_1401F7310(void*, void*);
+void sub_1401F7310();
+extern u8 g_1401F7330_a[], g_1401F7330_b[];
+extern void fn_1401F7330(void*, void*);
+void sub_1401F7330();
+extern u8 g_1401F7390_a[], g_1401F7390_b[];
+extern void fn_1401F7390(void*, void*);
+void sub_1401F7390();
+extern u8 g_1401F73B0_a[], g_1401F73B0_b[];
+extern void fn_1401F73B0(void*, void*);
+void sub_1401F73B0();
+extern u8 g_1401F73F0_a[], g_1401F73F0_b[];
+extern void fn_1401F73F0(void*, void*);
+void sub_1401F73F0();
+extern u8 g_1401F7410_a[], g_1401F7410_b[];
+extern void fn_1401F7410(void*, void*);
+void sub_1401F7410();
+extern u8 g_1401F7430_a[], g_1401F7430_b[];
+extern void fn_1401F7430(void*, void*);
+void sub_1401F7430();
+extern u8 g_1401F7450_a[], g_1401F7450_b[];
+extern void fn_1401F7450(void*, void*);
+void sub_1401F7450();
+extern u8 g_1401F7470_a[], g_1401F7470_b[];
+extern void fn_1401F7470(void*, void*);
+void sub_1401F7470();
+extern u8 g_1401F74D0_a[], g_1401F74D0_b[];
+extern void fn_1401F74D0(void*, void*);
+void sub_1401F74D0();
+extern u8 g_1401F74F0_a[], g_1401F74F0_b[];
+extern void fn_1401F74F0(void*, void*);
+void sub_1401F74F0();
+extern u8 g_1401F7510_a[], g_1401F7510_b[];
+extern void fn_1401F7510(void*, void*);
+void sub_1401F7510();
+extern u8 g_1401F75B0_a[], g_1401F75B0_b[];
+extern void fn_1401F75B0(void*, void*);
+void sub_1401F75B0();
+extern u8 g_1401F7690_a[], g_1401F7690_b[];
+extern void fn_1401F7690(void*, void*);
+void sub_1401F7690();
+extern u8 g_1401F76B0_a[], g_1401F76B0_b[];
+extern void fn_1401F76B0(void*, void*);
+void sub_1401F76B0();
+extern u8 g_1401F76D0_a[], g_1401F76D0_b[];
+extern void fn_1401F76D0(void*, void*);
+void sub_1401F76D0();
+extern u8 g_1401F7730_a[], g_1401F7730_b[];
+extern void fn_1401F7730(void*, void*);
+void sub_1401F7730();
+extern u8 g_1401F7750_a[], g_1401F7750_b[];
+extern void fn_1401F7750(void*, void*);
+void sub_1401F7750();
+extern u8 g_1401F7770_a[], g_1401F7770_b[];
+extern void fn_1401F7770(void*, void*);
+void sub_1401F7770();
+extern u8 g_1401F7790_a[], g_1401F7790_b[];
+extern void fn_1401F7790(void*, void*);
+void sub_1401F7790();
+extern u8 g_1401F77B0_a[], g_1401F77B0_b[];
+extern void fn_1401F77B0(void*, void*);
+void sub_1401F77B0();
+extern u8 g_1401F77D0_a[], g_1401F77D0_b[];
+extern void fn_1401F77D0(void*, void*);
+void sub_1401F77D0();
+extern u8 g_1401F77F0_a[], g_1401F77F0_b[];
+extern void fn_1401F77F0(void*, void*);
+void sub_1401F77F0();
+extern u8 g_1401F7810_a[], g_1401F7810_b[];
+extern void fn_1401F7810(void*, void*);
+void sub_1401F7810();
+extern u8 g_1401F7830_a[], g_1401F7830_b[];
+extern void fn_1401F7830(void*, void*);
+void sub_1401F7830();
+extern u8 g_1401F7850_a[], g_1401F7850_b[];
+extern void fn_1401F7850(void*, void*);
+void sub_1401F7850();
+extern u8 g_1401F7870_a[], g_1401F7870_b[];
+extern void fn_1401F7870(void*, void*);
+void sub_1401F7870();
+extern u8 g_1401F7890_a[], g_1401F7890_b[];
+extern void fn_1401F7890(void*, void*);
+void sub_1401F7890();
+extern u8 g_1401F78B0_a[], g_1401F78B0_b[];
+extern void fn_1401F78B0(void*, void*);
+void sub_1401F78B0();
+extern u8 g_1401F78D0_a[], g_1401F78D0_b[];
+extern void fn_1401F78D0(void*, void*);
+void sub_1401F78D0();
+extern u8 g_1401F78F0_a[], g_1401F78F0_b[];
+extern void fn_1401F78F0(void*, void*);
+void sub_1401F78F0();
+extern u8 g_1401F7910_a[], g_1401F7910_b[];
+extern void fn_1401F7910(void*, void*);
+void sub_1401F7910();
+extern u8 g_1401F7930_a[], g_1401F7930_b[];
+extern void fn_1401F7930(void*, void*);
+void sub_1401F7930();
+extern u8 g_1401F7B20_a[], g_1401F7B20_b[];
+extern void fn_1401F7B20(void*, void*);
+void sub_1401F7B20();
+extern u8 g_1401F7BA0_a[], g_1401F7BA0_b[];
+extern void fn_1401F7BA0(void*, void*);
+void sub_1401F7BA0();
+extern u8 g_1401F7BC0_a[], g_1401F7BC0_b[];
+extern void fn_1401F7BC0(void*, void*);
+void sub_1401F7BC0();
+extern u8 g_1401F7C20_a[], g_1401F7C20_b[];
+extern void fn_1401F7C20(void*, void*);
+void sub_1401F7C20();
+extern u8 g_1401F7DE0_a[], g_1401F7DE0_b[];
+extern void fn_1401F7DE0(void*, void*);
+void sub_1401F7DE0();
+extern u8 g_1401F8030_a[], g_1401F8030_b[];
+extern void fn_1401F8030(void*, void*);
+void sub_1401F8030();
+extern u8 g_1401F8110_a[], g_1401F8110_b[];
+extern void fn_1401F8110(void*, void*);
+void sub_1401F8110();
+extern u8 g_1401F9390_a[], g_1401F9390_b[];
+extern void fn_1401F9390(void*, void*);
+void sub_1401F9390();
+extern u8 g_1401F93F0_a[], g_1401F93F0_b[];
+extern void fn_1401F93F0(void*, void*);
+void sub_1401F93F0();
+extern u8 g_1409BB6E0_a[], g_1409BB6E0_b[];
+extern void fn_1409BB6E0(void*, void*);
+void sub_1409BB6E0();
+extern u8 g_140A06710_a[], g_140A06710_b[];
+extern void fn_140A06710(void*, void*);
+void sub_140A06710();
+extern u8 g_140A09EE0_a[], g_140A09EE0_b[];
+extern void fn_140A09EE0(void*, void*);
+void sub_140A09EE0();
+extern u8 g_141628830_a[], g_141628830_b[];
+extern void fn_141628830(void*, void*);
+void sub_141628830();
+extern u8 g_141799A20_a[], g_141799A20_b[];
+extern void fn_141799A20(void*, void*);
+void sub_141799A20();
+
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -12438,6 +12664,306 @@ void sub_1425CF6F0() {
 
 void sub_1425CF700() {
     fn_1425CF700(&g_1425CF700);
+}
+
+void sub_140196810() {
+    fn_140196810(&g_140196810_a, &g_140196810_b);
+}
+
+void sub_1401968D0() {
+    fn_1401968D0(&g_1401968D0_a, &g_1401968D0_b);
+}
+
+void sub_1401968F0() {
+    fn_1401968F0(&g_1401968F0_a, &g_1401968F0_b);
+}
+
+void sub_140196910() {
+    fn_140196910(&g_140196910_a, &g_140196910_b);
+}
+
+void sub_140196930() {
+    fn_140196930(&g_140196930_a, &g_140196930_b);
+}
+
+void sub_140196950() {
+    fn_140196950(&g_140196950_a, &g_140196950_b);
+}
+
+void sub_140196970() {
+    fn_140196970(&g_140196970_a, &g_140196970_b);
+}
+
+void sub_140196990() {
+    fn_140196990(&g_140196990_a, &g_140196990_b);
+}
+
+void sub_1401969B0() {
+    fn_1401969B0(&g_1401969B0_a, &g_1401969B0_b);
+}
+
+void sub_1401969D0() {
+    fn_1401969D0(&g_1401969D0_a, &g_1401969D0_b);
+}
+
+void sub_1401969F0() {
+    fn_1401969F0(&g_1401969F0_a, &g_1401969F0_b);
+}
+
+void sub_140196A10() {
+    fn_140196A10(&g_140196A10_a, &g_140196A10_b);
+}
+
+void sub_140196A30() {
+    fn_140196A30(&g_140196A30_a, &g_140196A30_b);
+}
+
+void sub_140196A50() {
+    fn_140196A50(&g_140196A50_a, &g_140196A50_b);
+}
+
+void sub_1401DFDB0() {
+    fn_1401DFDB0(&g_1401DFDB0_a, &g_1401DFDB0_b);
+}
+
+void sub_1401DFDD0() {
+    fn_1401DFDD0(&g_1401DFDD0_a, &g_1401DFDD0_b);
+}
+
+void sub_1401DFDF0() {
+    fn_1401DFDF0(&g_1401DFDF0_a, &g_1401DFDF0_b);
+}
+
+void sub_1401DFE10() {
+    fn_1401DFE10(&g_1401DFE10_a, &g_1401DFE10_b);
+}
+
+void sub_1401DFE30() {
+    fn_1401DFE30(&g_1401DFE30_a, &g_1401DFE30_b);
+}
+
+void sub_1401F70B0() {
+    fn_1401F70B0(&g_1401F70B0_a, &g_1401F70B0_b);
+}
+
+void sub_1401F70F0() {
+    fn_1401F70F0(&g_1401F70F0_a, &g_1401F70F0_b);
+}
+
+void sub_1401F7150() {
+    fn_1401F7150(&g_1401F7150_a, &g_1401F7150_b);
+}
+
+void sub_1401F7190() {
+    fn_1401F7190(&g_1401F7190_a, &g_1401F7190_b);
+}
+
+void sub_1401F71D0() {
+    fn_1401F71D0(&g_1401F71D0_a, &g_1401F71D0_b);
+}
+
+void sub_1401F71F0() {
+    fn_1401F71F0(&g_1401F71F0_a, &g_1401F71F0_b);
+}
+
+void sub_1401F7210() {
+    fn_1401F7210(&g_1401F7210_a, &g_1401F7210_b);
+}
+
+void sub_1401F7250() {
+    fn_1401F7250(&g_1401F7250_a, &g_1401F7250_b);
+}
+
+void sub_1401F72F0() {
+    fn_1401F72F0(&g_1401F72F0_a, &g_1401F72F0_b);
+}
+
+void sub_1401F7310() {
+    fn_1401F7310(&g_1401F7310_a, &g_1401F7310_b);
+}
+
+void sub_1401F7330() {
+    fn_1401F7330(&g_1401F7330_a, &g_1401F7330_b);
+}
+
+void sub_1401F7390() {
+    fn_1401F7390(&g_1401F7390_a, &g_1401F7390_b);
+}
+
+void sub_1401F73B0() {
+    fn_1401F73B0(&g_1401F73B0_a, &g_1401F73B0_b);
+}
+
+void sub_1401F73F0() {
+    fn_1401F73F0(&g_1401F73F0_a, &g_1401F73F0_b);
+}
+
+void sub_1401F7410() {
+    fn_1401F7410(&g_1401F7410_a, &g_1401F7410_b);
+}
+
+void sub_1401F7430() {
+    fn_1401F7430(&g_1401F7430_a, &g_1401F7430_b);
+}
+
+void sub_1401F7450() {
+    fn_1401F7450(&g_1401F7450_a, &g_1401F7450_b);
+}
+
+void sub_1401F7470() {
+    fn_1401F7470(&g_1401F7470_a, &g_1401F7470_b);
+}
+
+void sub_1401F74D0() {
+    fn_1401F74D0(&g_1401F74D0_a, &g_1401F74D0_b);
+}
+
+void sub_1401F74F0() {
+    fn_1401F74F0(&g_1401F74F0_a, &g_1401F74F0_b);
+}
+
+void sub_1401F7510() {
+    fn_1401F7510(&g_1401F7510_a, &g_1401F7510_b);
+}
+
+void sub_1401F75B0() {
+    fn_1401F75B0(&g_1401F75B0_a, &g_1401F75B0_b);
+}
+
+void sub_1401F7690() {
+    fn_1401F7690(&g_1401F7690_a, &g_1401F7690_b);
+}
+
+void sub_1401F76B0() {
+    fn_1401F76B0(&g_1401F76B0_a, &g_1401F76B0_b);
+}
+
+void sub_1401F76D0() {
+    fn_1401F76D0(&g_1401F76D0_a, &g_1401F76D0_b);
+}
+
+void sub_1401F7730() {
+    fn_1401F7730(&g_1401F7730_a, &g_1401F7730_b);
+}
+
+void sub_1401F7750() {
+    fn_1401F7750(&g_1401F7750_a, &g_1401F7750_b);
+}
+
+void sub_1401F7770() {
+    fn_1401F7770(&g_1401F7770_a, &g_1401F7770_b);
+}
+
+void sub_1401F7790() {
+    fn_1401F7790(&g_1401F7790_a, &g_1401F7790_b);
+}
+
+void sub_1401F77B0() {
+    fn_1401F77B0(&g_1401F77B0_a, &g_1401F77B0_b);
+}
+
+void sub_1401F77D0() {
+    fn_1401F77D0(&g_1401F77D0_a, &g_1401F77D0_b);
+}
+
+void sub_1401F77F0() {
+    fn_1401F77F0(&g_1401F77F0_a, &g_1401F77F0_b);
+}
+
+void sub_1401F7810() {
+    fn_1401F7810(&g_1401F7810_a, &g_1401F7810_b);
+}
+
+void sub_1401F7830() {
+    fn_1401F7830(&g_1401F7830_a, &g_1401F7830_b);
+}
+
+void sub_1401F7850() {
+    fn_1401F7850(&g_1401F7850_a, &g_1401F7850_b);
+}
+
+void sub_1401F7870() {
+    fn_1401F7870(&g_1401F7870_a, &g_1401F7870_b);
+}
+
+void sub_1401F7890() {
+    fn_1401F7890(&g_1401F7890_a, &g_1401F7890_b);
+}
+
+void sub_1401F78B0() {
+    fn_1401F78B0(&g_1401F78B0_a, &g_1401F78B0_b);
+}
+
+void sub_1401F78D0() {
+    fn_1401F78D0(&g_1401F78D0_a, &g_1401F78D0_b);
+}
+
+void sub_1401F78F0() {
+    fn_1401F78F0(&g_1401F78F0_a, &g_1401F78F0_b);
+}
+
+void sub_1401F7910() {
+    fn_1401F7910(&g_1401F7910_a, &g_1401F7910_b);
+}
+
+void sub_1401F7930() {
+    fn_1401F7930(&g_1401F7930_a, &g_1401F7930_b);
+}
+
+void sub_1401F7B20() {
+    fn_1401F7B20(&g_1401F7B20_a, &g_1401F7B20_b);
+}
+
+void sub_1401F7BA0() {
+    fn_1401F7BA0(&g_1401F7BA0_a, &g_1401F7BA0_b);
+}
+
+void sub_1401F7BC0() {
+    fn_1401F7BC0(&g_1401F7BC0_a, &g_1401F7BC0_b);
+}
+
+void sub_1401F7C20() {
+    fn_1401F7C20(&g_1401F7C20_a, &g_1401F7C20_b);
+}
+
+void sub_1401F7DE0() {
+    fn_1401F7DE0(&g_1401F7DE0_a, &g_1401F7DE0_b);
+}
+
+void sub_1401F8030() {
+    fn_1401F8030(&g_1401F8030_a, &g_1401F8030_b);
+}
+
+void sub_1401F8110() {
+    fn_1401F8110(&g_1401F8110_a, &g_1401F8110_b);
+}
+
+void sub_1401F9390() {
+    fn_1401F9390(&g_1401F9390_a, &g_1401F9390_b);
+}
+
+void sub_1401F93F0() {
+    fn_1401F93F0(&g_1401F93F0_a, &g_1401F93F0_b);
+}
+
+void sub_1409BB6E0() {
+    fn_1409BB6E0(&g_1409BB6E0_a, &g_1409BB6E0_b);
+}
+
+void sub_140A06710() {
+    fn_140A06710(&g_140A06710_a, &g_140A06710_b);
+}
+
+void sub_140A09EE0() {
+    fn_140A09EE0(&g_140A09EE0_a, &g_140A09EE0_b);
+}
+
+void sub_141628830() {
+    fn_141628830(&g_141628830_a, &g_141628830_b);
+}
+
+void sub_141799A20() {
+    fn_141799A20(&g_141799A20_a, &g_141799A20_b);
 }
 
 } // namespace wow
