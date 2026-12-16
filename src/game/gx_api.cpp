@@ -1686,6 +1686,19 @@ extern "C" void h_A07C40(void*, double);
 extern "C" void h_A07E00();
 extern "C" void* h_956840_1(void*, u32);
 extern "C" void h_956840_2(void*);
+extern u8 g_15C1240;
+extern "C" void h_15C1240(void*, void*);
+extern "C" void h_15C8C60();
+extern "C" void h_16BA280(u32);
+extern "C" void h_17D5FE0();
+extern u8 g_186CA80;
+extern "C" u8 h_186CA80_1(u32);
+extern "C" void h_186CA80_2();
+struct S_1D05760 { u8 pad[0x65c]; u32 m_65c; };
+extern "C" void h_1D05760(void*, u32, u32, u32);
+extern "C" void h_20978D0(void*, void*, void*);
+extern void (*g_229D640_fn)();
+struct V_2542040 { void* pad; void (*fn)(void*, void*, void*, u32*); };
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7947,6 +7960,49 @@ u32 sub_140A07E00() {
 
 u32 sub_140956840(void* a) {
     h_956840_2(h_956840_1(a, 0));
+    return 0;
+}
+
+
+u32 sub_1415C1240(void* a) {
+    h_15C1240(a, &g_15C1240);
+    return 0;
+}
+
+u32 sub_1415C8C60() {
+    h_15C8C60();
+    return 0;
+}
+
+u32 sub_1416BA280() {
+    h_16BA280(0);
+    return 0;
+}
+
+u32 sub_1417D5FE0() {
+    h_17D5FE0();
+    return 0;
+}
+
+u32 sub_14186CA80() {
+    if (g_186CA80 && h_186CA80_1(0x25)) {
+        h_186CA80_2();
+    }
+    return 0;
+}
+
+u32 sub_141D05760(S_1D05760* a1, void* a2) {
+    h_1D05760(a2, 0, 0x80, a1->m_65c);
+    return 0;
+}
+
+u32 sub_1420978D0(void* a1, void* a2, void* a3) {
+    h_20978D0(a3, a1, a2);
+    return 0;
+}
+
+u32 sub_14229D640() {
+    g_229D640_fn();
     return 0;
 }
 
