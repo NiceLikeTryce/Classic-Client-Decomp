@@ -146776,4 +146776,22 @@ int sub_1415DD9B0() {
     return 0;
 }
 
+// Batch 518
+u32 fn13d_140335680();
+u32 sub_140335680(u32* p) { return p ? *p : fn13d_140335680(); }
+extern void* g29_140A15680;
+u32 fn29_140A15680(u64, void*, u64, u32);
+u32 sub_140A15680(u64 a, u64 b, u32 c) {
+    void* g = g29_140A15680;
+    if (!g) return 0;
+    return fn29_140A15680(a, g, b, c);
+}
+extern void* g29_140A156A0;
+u32 fn29_140A156A0(u64, void*, u64, u32);
+u32 sub_140A156A0(u64 a, u64 b, u32 c) {
+    void* g = g29_140A156A0;
+    if (!g) return 0;
+    return fn29_140A156A0(a, g, b, c);
+}
+
 } // namespace wow
