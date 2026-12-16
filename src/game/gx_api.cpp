@@ -151952,4 +151952,21 @@ int sub_1412A6C60(V_1412A6C60** p) {
     return 1;
 }
 
+// Batch 648
+void g1_1412F7F00(void*);
+int sub_1412F7F00(char* p) {
+    if (p) g1_1412F7F00(*(void**)(p + 8));
+    return 1;
+}
+u32* g1_14132BD80(char*, u32);
+u32 sub_14132BD80(char* p) {
+    return *g1_14132BD80(p + (2344), 7);
+}
+struct V_141354CB0 { void (*fn[28])(void*); };
+int sub_141354CB0(char* p) {
+    V_141354CB0** o = *(V_141354CB0***)(p + 1136);
+    (*o)->fn[27](o);
+    return 1;
+}
+
 } // namespace wow
