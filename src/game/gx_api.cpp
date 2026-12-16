@@ -58269,4 +58269,65 @@ void sub_1422016F0() {
     fn_atexit118_1422016F0(&g_at118_1422016F0);
 }
 
+
+
+// Batch 357
+struct G141_174 { void* ptr; u32 f8; u8 f0b; u8 f0c; u8 f0d; };
+
+extern G141_174 g141_1401E60D0;
+extern u8 g_at141_1401E60D0;
+extern const char s_arr141_1401E60D0[] = { (char)0x44, 'x', 0 };
+void* fn_alloc141_1401E60D0(u32, u32, const char*, u32, u32);
+void fn_free141_1401E60D0(void*);
+void fn_atexit141_1401E60D0(void*);
+void sub_1401E60D0() {
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr141_1401E60D0 + 1;
+    u32 c = (u8)s_arr141_1401E60D0[0];
+    if (c) {
+        do {
+            h = (h ^ c) * 0x1000193u;
+            c = (u8)*p++;
+        } while (c);
+    }
+    void* buf = fn_alloc141_1401E60D0(0x40, 0x1, s_arr141_1401E60D0, h, 0xf9);
+    if (g141_1401E60D0.f0c && g141_1401E60D0.f0d) {
+        fn_free141_1401E60D0(g141_1401E60D0.ptr);
+    }
+    g141_1401E60D0.ptr = buf;
+    g141_1401E60D0.f8 = 0x200;
+    g141_1401E60D0.f0b = 1;
+    g141_1401E60D0.f0c = 1;
+    std::memset(buf, 0, 0x40);
+    fn_atexit141_1401E60D0(&g_at141_1401E60D0);
+}
+
+extern G141_174 g141_1401E62E0;
+extern u8 g_at141_1401E62E0;
+extern const char s_arr141_1401E62E0[] = { (char)0x44, 'x', 0 };
+void* fn_alloc141_1401E62E0(u32, u32, const char*, u32, u32);
+void fn_free141_1401E62E0(void*);
+void fn_atexit141_1401E62E0(void*);
+void sub_1401E62E0() {
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr141_1401E62E0 + 1;
+    u32 c = (u8)s_arr141_1401E62E0[0];
+    if (c) {
+        do {
+            h = (h ^ c) * 0x1000193u;
+            c = (u8)*p++;
+        } while (c);
+    }
+    void* buf = fn_alloc141_1401E62E0(0x40, 0x1, s_arr141_1401E62E0, h, 0xf9);
+    if (g141_1401E62E0.f0c && g141_1401E62E0.f0d) {
+        fn_free141_1401E62E0(g141_1401E62E0.ptr);
+    }
+    g141_1401E62E0.ptr = buf;
+    g141_1401E62E0.f8 = 0x200;
+    g141_1401E62E0.f0b = 1;
+    g141_1401E62E0.f0c = 1;
+    std::memset(buf, 0, 0x40);
+    fn_atexit141_1401E62E0(&g_at141_1401E62E0);
+}
+
 } // namespace wow
