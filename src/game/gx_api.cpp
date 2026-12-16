@@ -58417,4 +58417,25 @@ void sub_1401F54F0() {
     fn_atexit116_1401F54F0(&g_at116_1401F54F0);
 }
 
+
+
+// Batch 359
+extern const char s_arr28_1402A4660[] = { (char)0x44, 'x', 0 };
+void* fn_alloc28_1402A4660(u32, u32, const char*, u32, u32, u32);
+void* fn_ctor28_1402A4660(void*, void*);
+void* sub_1402A4660(void** out) {
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr28_1402A4660 + 1;
+    u32 c = (u8)s_arr28_1402A4660[0];
+    if (c) {
+        do {
+            h = (h ^ c) * 0x1000193u;
+            c = (u8)*p++;
+        } while (c);
+    }
+    void* mem = fn_alloc28_1402A4660(0x508, 0x13, s_arr28_1402A4660, h, 0x965, 0);
+    *out = fn_ctor28_1402A4660(mem, out);
+    return out;
+}
+
 } // namespace wow
