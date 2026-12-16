@@ -145114,4 +145114,46 @@ void sub_1420DE160(char* p, u32 v) { if (p) *(u32*)(p + 508) = v; }
 void sub_1420DE1B0(char* p, u32 v) { if (p) *(u32*)(p + 512) = v; }
 void sub_1420EC640(char* p, u32 v) { if (p) *(u32*)(p + 1092) = v; }
 
+// Batch 510
+char* sub_1405E09A0(char* p) {
+    *(u8*)(p + 4) = 0x1u;
+    *(u32*)p = 0x3u;
+    return p;
+}
+char* sub_1405E0A10(char* p) {
+    *(u8*)(p + 4) = 0x1u;
+    *(u32*)p = 0x10u;
+    return p;
+}
+char* sub_1405E0AD0(char* p) {
+    *(u8*)(p + 4) = 0x1u;
+    *(u32*)p = 0x0u;
+    return p;
+}
+char* sub_1405E0B40(char* p) {
+    *(u8*)(p + 4) = 0x1u;
+    *(u32*)p = 0x9u;
+    return p;
+}
+char* sub_1405E0D00(char* p) {
+    *(u8*)(p + 4) = 0x1u;
+    *(u32*)p = 0x0u;
+    return p;
+}
+char* sub_1405E0D70(char* p) {
+    *(u8*)(p + 4) = 0x1u;
+    *(u32*)p = 0x8u;
+    return p;
+}
+char* sub_1405E0E30(char* p) {
+    *(u8*)(p + 4) = 0x1u;
+    *(u32*)p = 0x2u;
+    return p;
+}
+char* sub_1405E0EA0(char* p) {
+    *(u8*)(p + 4) = 0x1u;
+    *(u32*)p = 0xAu;
+    return p;
+}
+
 } // namespace wow
