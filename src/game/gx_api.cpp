@@ -148965,4 +148965,17 @@ void sub_1415976A0(char* a, float* b) {
     *(float*)(a + 56) += b[2];
 }
 
+// Batch 560
+extern volatile long long g_140500A54;
+long long sub_140500A54(long long v) { return _InterlockedExchange64(&g_140500A54, v); }
+bool sub_140501438(char* a, char* b) { return *(u32*)(a + 8) != *(u32*)(b + 8); }
+void* sub_14050618C(char* p, u64 a2, u64* a3) { *(u64*)p = *a3; *(u8*)(p + 8) = 0x1u; return p; }
+extern u32 g_140506668;
+void* sub_140506668(void* p) { ++g_140506668; return p; }
+struct Sp_1405069F8 { char* p; int len; };
+Sp_1405069F8* sub_1405069F8(Sp_1405069F8* s, Sp_1405069F8* out, int n) { out->p = s->p + n; out->len = s->len - n; return out; }
+u32 sub_14050E2B8(char* p) { return *(signed char*)(p + 8) <= 1; }
+extern u64 g_14050F048;
+u64 sub_14050F048(u64 x) { u64 k = g_14050F048; return _rotr64(x, 64 - ((int)k & 0x3F)) ^ k; }
+
 } // namespace wow
