@@ -149385,4 +149385,46 @@ void* sub_141A4EDF0(const char* p) {
     return *(void* const*)(*(const char* const*)(p + 120) + 1288);
 }
 
+// Batch 576
+u64 sub_1403159F0(const u64* p) {
+    if (!p) return 0;
+    return *p;
+}
+u64 sub_140511C40(const char* p) {
+    if (!*(const u64*)(p + 1032)) return 0x200ULL;
+    return *(const u64*)(p + 1024) >> 1;
+}
+void sub_140532FD0(u8* p, u64 a2) {
+    if (a2 != -1ULL) *p = 0;
+}
+long* sub_1405B83D0(volatile long* p, const long* q) {
+    *p = 0;
+    _InterlockedExchange(p, *q);
+    return (long*)p;
+}
+u32 sub_1406C37E0(const char* p, u8 i) {
+    return *(const u32*)(*(const char* const*)(p + 368) + (u64)i * 4 + 84);
+}
+u32 sub_1409ABBB0(const char* p) {
+    if (*(const u8*)(p + 4)) return 0;
+    return *(const u32*)p;
+}
+bool sub_140A64F80(u32* a, const u32* b) {
+    if (a == b) return false;
+    *a = *b;
+    return true;
+}
+bool sub_140B52B10(u8* a, const u8* b) {
+    if (a == b) return false;
+    a[0] = b[0];
+    a[1] = b[1];
+    a[2] = b[2];
+    return true;
+}
+char* sub_140B86ED0(char* p, u32 a, const __m128* b) {
+    *(u32*)p = a;
+    *(__m128*)(p + 8) = *b;
+    return p;
+}
+
 } // namespace wow
