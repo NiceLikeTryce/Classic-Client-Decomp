@@ -69406,4 +69406,74 @@ void sub_14134CFE0(Obj206_14134CFE0* self) {
     self->f470 = s;
 }
 
+
+
+// Batch 373
+template <int N> struct ElemS1_T { u8 d[N]; };
+
+void fn51_140213B90(ElemS1_T<40>*, ElemS1_T<40>*, long long, u8);
+void sub_140213B90(ElemS1_T<40>* a, ElemS1_T<40>* b, u8 c) {
+    fn51_140213B90(a, b, b - a, c);
+}
+
+void fn51_1402739A0(ElemS1_T<40>*, ElemS1_T<40>*, long long, u8);
+void sub_1402739A0(ElemS1_T<40>* a, ElemS1_T<40>* b, u8 c) {
+    fn51_1402739A0(a, b, b - a, c);
+}
+
+void fn51_1408CDAA0(ElemS1_T<48>*, ElemS1_T<48>*, long long, u8);
+void sub_1408CDAA0(ElemS1_T<48>* a, ElemS1_T<48>* b, u8 c) {
+    fn51_1408CDAA0(a, b, b - a, c);
+}
+
+void fn51_1409A5B80(ElemS1_T<80>*, ElemS1_T<80>*, long long, u8);
+void sub_1409A5B80(ElemS1_T<80>* a, ElemS1_T<80>* b, u8 c) {
+    fn51_1409A5B80(a, b, b - a, c);
+}
+
+void fn51_1411718F0(ElemS1_T<24>*, ElemS1_T<24>*, long long, u8);
+void sub_1411718F0(ElemS1_T<24>* a, ElemS1_T<24>* b, u8 c) {
+    fn51_1411718F0(a, b, b - a, c);
+}
+
+void fn51_141288E90(ElemS1_T<44>*, ElemS1_T<44>*, long long, u8);
+void sub_141288E90(ElemS1_T<44>* a, ElemS1_T<44>* b, u8 c) {
+    fn51_141288E90(a, b, b - a, c);
+}
+
+void fn51_1414F4500(ElemS1_T<144>*, ElemS1_T<144>*, long long, u8);
+void sub_1414F4500(ElemS1_T<144>* a, ElemS1_T<144>* b, u8 c) {
+    fn51_1414F4500(a, b, b - a, c);
+}
+
+void fn51_141555C00(ElemS1_T<20>*, ElemS1_T<20>*, long long, u8);
+void sub_141555C00(ElemS1_T<20>* a, ElemS1_T<20>* b, u8 c) {
+    fn51_141555C00(a, b, b - a, c);
+}
+
+void fn51_141B61E40(ElemS1_T<88>*, ElemS1_T<88>*, long long, u8);
+void sub_141B61E40(ElemS1_T<88>* a, ElemS1_T<88>* b, u8 c) {
+    fn51_141B61E40(a, b, b - a, c);
+}
+
+void fn51_141B928A0(ElemS1_T<40>*, ElemS1_T<40>*, long long, u8);
+void sub_141B928A0(ElemS1_T<40>* a, ElemS1_T<40>* b, u8 c) {
+    fn51_141B928A0(a, b, b - a, c);
+}
+
+void fn51_141B928E0(ElemS1_T<40>*, ElemS1_T<40>*, long long, u8);
+void sub_141B928E0(ElemS1_T<40>* a, ElemS1_T<40>* b, u8 c) {
+    fn51_141B928E0(a, b, b - a, c);
+}
+
+void fn51_142179C80(ElemS1_T<40>*, ElemS1_T<40>*, long long, u8);
+void sub_142179C80(ElemS1_T<40>* a, ElemS1_T<40>* b, u8 c) {
+    fn51_142179C80(a, b, b - a, c);
+}
+
+void fn51_14242DAE0(ElemS1_T<48>*, ElemS1_T<48>*, long long, u8);
+void sub_14242DAE0(ElemS1_T<48>* a, ElemS1_T<48>* b, u8 c) {
+    fn51_14242DAE0(a, b, b - a, c);
+}
+
 } // namespace wow
