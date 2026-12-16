@@ -79666,4 +79666,95 @@ int sub_141C97920(void* a, float b) {
     if (r == 0) r = fn49b_141C97920(out, b);
     return r;
 }
+// Batch 384: 67B 10-arg forwarders
+extern char fn67d5_1422CDC70[];
+extern char fn67d6_1422CDC70[];
+void fn67d_1422CDC70(u64, u64, u64, u64, int, int, int, void*, void*, int);
+void sub_1422CDC70(u64 a, u64 b, u64 c, u64 d) {
+    fn67d_1422CDC70(a, b, c, d, 4, 8, 0, fn67d5_1422CDC70, fn67d6_1422CDC70, 0);
+}
+
+extern char fn67d5_1422CDF30[];
+extern char fn67d6_1422CDF30[];
+void fn67d_1422CDF30(u64, u64, u64, u64, int, int, int, void*, void*, int);
+void sub_1422CDF30(u64 a, u64 b, u64 c, u64 d) {
+    fn67d_1422CDF30(a, b, c, d, 4, 8, 0, fn67d5_1422CDF30, fn67d6_1422CDF30, 0);
+}
+
+extern char fn67d5_1422CE200[];
+extern char fn67d6_1422CE200[];
+void fn67d_1422CE200(u64, u64, u64, u64, int, int, int, void*, void*, int);
+void sub_1422CE200(u64 a, u64 b, u64 c, u64 d) {
+    fn67d_1422CE200(a, b, c, d, 4, 8, 0, fn67d5_1422CE200, fn67d6_1422CE200, 0);
+}
+
+extern char fn67d5_1422CEB10[];
+extern char fn67d6_1422CEB10[];
+void fn67d_1422CEB10(u64, u64, u64, u64, int, int, int, void*, void*, int);
+void sub_1422CEB10(u64 a, u64 b, u64 c, u64 d) {
+    fn67d_1422CEB10(a, b, c, d, 4, 8, 0, fn67d5_1422CEB10, fn67d6_1422CEB10, 0);
+}
+
+extern char fn67d5_1422CF650[];
+extern char fn67d6_1422CF650[];
+void fn67d_1422CF650(u64, u64, u64, u64, int, int, int, void*, void*, int);
+void sub_1422CF650(u64 a, u64 b, u64 c, u64 d) {
+    fn67d_1422CF650(a, b, c, d, 4, 8, 0, fn67d5_1422CF650, fn67d6_1422CF650, 0);
+}
+
+extern char fn67d5_1422CF920[];
+extern char fn67d6_1422CF920[];
+void fn67d_1422CF920(u64, u64, u64, u64, int, int, int, void*, void*, int);
+void sub_1422CF920(u64 a, u64 b, u64 c, u64 d) {
+    fn67d_1422CF920(a, b, c, d, 4, 8, 0, fn67d5_1422CF920, fn67d6_1422CF920, 0);
+}
+
+extern char fn67d5_1422CFBF0[];
+extern char fn67d6_1422CFBF0[];
+void fn67d_1422CFBF0(u64, u64, u64, u64, int, int, int, void*, void*, int);
+void sub_1422CFBF0(u64 a, u64 b, u64 c, u64 d) {
+    fn67d_1422CFBF0(a, b, c, d, 4, 8, 0, fn67d5_1422CFBF0, fn67d6_1422CFBF0, 0);
+}
+
+extern char fn67d5_1422CFEA0[];
+extern char fn67d6_1422CFEA0[];
+void fn67d_1422CFEA0(u64, u64, u64, u64, int, int, int, void*, void*, int);
+void sub_1422CFEA0(u64 a, u64 b, u64 c, u64 d) {
+    fn67d_1422CFEA0(a, b, c, d, 4, 8, 0, fn67d5_1422CFEA0, fn67d6_1422CFEA0, 0);
+}
+
+extern char fn67d5_1422D0110[];
+extern char fn67d6_1422D0110[];
+void fn67d_1422D0110(u64, u64, u64, u64, int, int, int, void*, void*, int);
+void sub_1422D0110(u64 a, u64 b, u64 c, u64 d) {
+    fn67d_1422D0110(a, b, c, d, 4, 8, 0, fn67d5_1422D0110, fn67d6_1422D0110, 0);
+}
+
+extern char fn67d5_1422D0390[];
+extern char fn67d6_1422D0390[];
+void fn67d_1422D0390(u64, u64, u64, u64, int, int, int, void*, void*, int);
+void sub_1422D0390(u64 a, u64 b, u64 c, u64 d) {
+    fn67d_1422D0390(a, b, c, d, 4, 8, 0, fn67d5_1422D0390, fn67d6_1422D0390, 0);
+}
+
+extern char fn67d5_1422D0660[];
+extern char fn67d6_1422D0660[];
+void fn67d_1422D0660(u64, u64, u64, u64, int, int, int, void*, void*, int);
+void sub_1422D0660(u64 a, u64 b, u64 c, u64 d) {
+    fn67d_1422D0660(a, b, c, d, 4, 8, 0, fn67d5_1422D0660, fn67d6_1422D0660, 0);
+}
+
+extern char fn67d5_1422D08E0[];
+extern char fn67d6_1422D08E0[];
+void fn67d_1422D08E0(u64, u64, u64, u64, int, int, int, void*, void*, int);
+void sub_1422D08E0(u64 a, u64 b, u64 c, u64 d) {
+    fn67d_1422D08E0(a, b, c, d, 4, 8, 0, fn67d5_1422D08E0, fn67d6_1422D08E0, 0);
+}
+
+extern char fn67d5_1422D0CC0[];
+extern char fn67d6_1422D0CC0[];
+void fn67d_1422D0CC0(u64, u64, u64, u64, int, int, int, void*, void*, int);
+void sub_1422D0CC0(u64 a, u64 b, u64 c, u64 d) {
+    fn67d_1422D0CC0(a, b, c, d, 4, 8, 0, fn67d5_1422D0CC0, fn67d6_1422D0CC0, 0);
+}
 } // namespace wow
