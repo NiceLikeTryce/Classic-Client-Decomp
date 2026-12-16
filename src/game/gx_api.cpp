@@ -2123,6 +2123,18 @@ extern "C" void h_242_250E190(void*, u32);
 extern "C" void h_242_2529C10(void*, u32, u32);
 extern u8 g_242_25C49D0;
 extern "C" void h_242_25C49D0(void*);
+template <int N>
+struct Vt_243 { void* pad[N]; void (*fn)(void*); };
+template <int N>
+struct Obj_243 { Vt_243<N>* vt; };
+struct Vt_243_0 { void (*fn)(void*, u32); };
+struct Obj_243_0 { Vt_243_0* vt; };
+struct Vt_243_b8_2 { void* pad[0x17]; void (*fn)(void*, u32); };
+struct Obj_243_b8_2 { Vt_243_b8_2* vt; };
+struct Vt_243_c8_3 { void* pad[0x19]; void (*fn)(void*, u8, void*); };
+struct Obj_243_c8_3 { Vt_243_c8_3* vt; };
+struct S_243_3F0360 { Vt_243<0x51>* vt; u8 m_08, m_09; };
+struct S_243_12A3FF0 { Vt_243<0x2a>* vt; u8 pad[0x1c]; u32 m_24; };
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -10009,6 +10021,113 @@ void sub_142529C10(void* a1) {
 
 void sub_1425C49D0() {
     h_242_25C49D0(&g_242_25C49D0);
+}
+
+
+void sub_1403F0360(S_243_3F0360* s) {
+    s->m_09 = 0;
+    s->vt->fn(s);
+}
+
+void sub_14086A770(Obj_243<0x14>* s) {
+    s->vt->fn(s);
+}
+
+void sub_1411C0F60(Obj_243<2>* s) {
+    s->vt->fn(s);
+}
+
+void sub_141244CE0(u8* s) {
+    Obj_243<0x10>* p = *(Obj_243<0x10>**)(s + 0x30);
+    p->vt->fn(p);
+}
+
+void sub_14124CF40(Obj_243<0x61>* s) {
+    s->vt->fn(s);
+}
+
+void sub_14124CF90(Obj_243<0x41>* s) {
+    s->vt->fn(s);
+}
+
+void sub_14124CFC0(Obj_243<0x3b>* s) {
+    s->vt->fn(s);
+}
+
+void sub_14124D010(Obj_243<0x4e>* s) {
+    s->vt->fn(s);
+}
+
+void sub_1412A3FF0(S_243_12A3FF0* s) {
+    s->m_24 = 0;
+    s->vt->fn(s);
+}
+
+void sub_1413544F0(u8* s, u32 a2) {
+    Obj_243_b8_2* p = *(Obj_243_b8_2**)(s + 0x470);
+    p->vt->fn(p, a2 + 2);
+}
+
+void sub_1413642F0(Obj_243<0x17>* s) {
+    s->vt->fn(s);
+}
+
+void sub_1416B42E0(Obj_243_0* s) {
+    s->vt->fn(s, 0);
+}
+
+void sub_141A48030(u8* s) {
+    Obj_243<1>* p = *(Obj_243<1>**)(s + 0x18);
+    p->vt->fn(p);
+}
+
+void sub_141C38950(Obj_243<0x1e>* s) {
+    s->vt->fn(s);
+}
+
+void sub_141C38B30(u8* s) {
+    Obj_243_c8_3* p = *(Obj_243_c8_3**)(s + 8);
+    p->vt->fn(p, s[0x20], s + 0x28);
+}
+
+void sub_141C38BA0(u8* s) {
+    Obj_243<0x1e>* p = *(Obj_243<0x1e>**)(s + 8);
+    p->vt->fn(p);
+}
+
+void sub_141C38BB0(u8* s) {
+    Obj_243<0x1c>* p = *(Obj_243<0x1c>**)(s + 8);
+    p->vt->fn(p);
+}
+
+void sub_141F8B270(u8* s) {
+    Obj_243<0xf>* p = *(Obj_243<0xf>**)(s + 0x48);
+    p->vt->fn(p);
+}
+
+void sub_141F8B280(u8* s) {
+    Obj_243<0xe>* p = *(Obj_243<0xe>**)(s + 0x48);
+    p->vt->fn(p);
+}
+
+void sub_141F8B290(u8* s) {
+    Obj_243<0xb>* p = *(Obj_243<0xb>**)(s + 0x48);
+    p->vt->fn(p);
+}
+
+void sub_141F8B2A0(u8* s) {
+    Obj_243<0xc>* p = *(Obj_243<0xc>**)(s + 0x48);
+    p->vt->fn(p);
+}
+
+void sub_141F8B2B0(u8* s) {
+    Obj_243<0xd>* p = *(Obj_243<0xd>**)(s + 0x48);
+    p->vt->fn(p);
+}
+
+void sub_141F8B2C0(u8* s) {
+    Obj_243<1>* p = *(Obj_243<1>**)(s + 0x48);
+    p->vt->fn(p);
 }
 
 } // namespace wow
