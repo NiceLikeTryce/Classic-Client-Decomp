@@ -151408,4 +151408,23 @@ void sub_142364FA0() {
     g1_142364FA0(&g_a_142364FA0, &g_b_142364FA0, 5, 0, 0);
 }
 
+// Batch 628
+void g1_140567604(void*, void*, void*, void*, void*, void*, u32);
+void sub_140567604(void* a, void* b, void* c, void* d, void* e, void* f) {
+    g1_140567604(a, b, c, d, e, f, 1);
+}
+void g1_1405B49F0(void*, void*, u32, void*, void*, u32, u32);
+void sub_1405B49F0(void* a, void* b, void* c, void* d, u32 e, u32 f) {
+    g1_1405B49F0(a, b, 16, c, d, e, f);
+}
+void g1_1405B4A20(void*, u64, u32, void*, void*, u32, u32);
+void sub_1405B4A20(void* a, u64 b, void* c, void* d, u32 e, u32 f) {
+    g1_1405B4A20(a, b + 1, 16, c, d, e, f);
+}
+static char g_s_1409DA980;
+void g1_1409DA980(char*, void*, u32, u32, u32, u64, u64);
+void sub_1409DA980(void* a) {
+    g1_1409DA980(&g_s_1409DA980, a, 0, 0, 0, 0, 0);
+}
+
 } // namespace wow
