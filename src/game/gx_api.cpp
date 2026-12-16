@@ -52116,4 +52116,58 @@ void sub_14252F3F0() {
     fn3_14252F3F0(&gc_14252F3F0, 0);
 }
 
+extern void* gv_141E047B0;
+extern u8* gs_141E047B0;
+extern void fn1_141E047B0(u64);
+extern void fn2_141E047B0(u8*);
+extern void fn3_141E047B0(u8*);
+void sub_141E047B0(u8* self);
+
+extern void* gv_141E06080;
+extern u8* gs_141E06080;
+extern void fn1_141E06080(u64);
+extern void fn2_141E06080(u8*);
+extern void fn3_141E06080(u8*);
+void sub_141E06080(u8* self);
+
+extern void* gv_141E06180;
+extern u8* gs_141E06180;
+extern void fn1_141E06180(u64);
+extern void fn2_141E06180(u8*);
+extern void fn3_141E06180(u8*);
+void sub_141E06180(u8* self);
+
+void sub_141E047B0(u8* self) {
+    *(void**)self = &gv_141E047B0;
+    if (self != gs_141E047B0) {
+        Elem78* p = *(Elem78**)(self + 0x18);
+        if (p) delete p;
+    }
+    fn1_141E047B0(*(const u64*)(self + 0x30));
+    fn2_141E047B0(self + 8);
+    fn3_141E047B0(self);
+}
+
+void sub_141E06080(u8* self) {
+    *(void**)self = &gv_141E06080;
+    if (self != gs_141E06080) {
+        Elem78* p = *(Elem78**)(self + 0x18);
+        if (p) delete p;
+    }
+    fn1_141E06080(*(const u64*)(self + 0x28));
+    fn2_141E06080(self + 8);
+    fn3_141E06080(self);
+}
+
+void sub_141E06180(u8* self) {
+    *(void**)self = &gv_141E06180;
+    if (self != gs_141E06180) {
+        Elem78* p = *(Elem78**)(self + 0x18);
+        if (p) delete p;
+    }
+    fn1_141E06180(*(const u64*)(self + 0x28));
+    fn2_141E06180(self + 8);
+    fn3_141E06180(self);
+}
+
 } // namespace wow
