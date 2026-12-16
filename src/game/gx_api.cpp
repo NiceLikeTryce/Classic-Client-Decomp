@@ -77447,4 +77447,1313 @@ bool sub_1424DC810(void* self, void* arg) {
     fn24_1424DC810(arg, 0x3127u);
     return true;
 }
+// Batch 382: 65B & 68B atexit cleanup dtors
+struct G68_1425A9E50 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425A9E50 g68_1425A9E50;
+extern const char s68_1425A9E50[];
+void free68_1425A9E50(void*, const char*, int, int);
+void sub_1425A9E50() {
+    if (g68_1425A9E50.state == 3 && g68_1425A9E50.ptr) {
+        free68_1425A9E50(g68_1425A9E50.ptr, s68_1425A9E50, 0x25, 0);
+    }
+    std::memset(&g68_1425A9E50, 0, 24);
+}
+
+struct G68_1425AA2B0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425AA2B0 g68_1425AA2B0;
+extern const char s68_1425AA2B0[];
+void free68_1425AA2B0(void*, const char*, int, int);
+void sub_1425AA2B0() {
+    if (g68_1425AA2B0.state == 3 && g68_1425AA2B0.ptr) {
+        free68_1425AA2B0(g68_1425AA2B0.ptr, s68_1425AA2B0, 0x25, 0);
+    }
+    std::memset(&g68_1425AA2B0, 0, 24);
+}
+
+struct G68_1425AABA0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425AABA0 g68_1425AABA0;
+extern const char s68_1425AABA0[];
+void free68_1425AABA0(void*, const char*, int, int);
+void sub_1425AABA0() {
+    if (g68_1425AABA0.state == 3 && g68_1425AABA0.ptr) {
+        free68_1425AABA0(g68_1425AABA0.ptr, s68_1425AABA0, 0x25, 0);
+    }
+    std::memset(&g68_1425AABA0, 0, 24);
+}
+
+struct G68_1425AACF0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425AACF0 g68_1425AACF0;
+extern const char s68_1425AACF0[];
+void free68_1425AACF0(void*, const char*, int, int);
+void sub_1425AACF0() {
+    if (g68_1425AACF0.state == 3 && g68_1425AACF0.ptr) {
+        free68_1425AACF0(g68_1425AACF0.ptr, s68_1425AACF0, 0x25, 0);
+    }
+    std::memset(&g68_1425AACF0, 0, 24);
+}
+
+struct G68_1425AAE00 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425AAE00 g68_1425AAE00;
+extern const char s68_1425AAE00[];
+void free68_1425AAE00(void*, const char*, int, int);
+void sub_1425AAE00() {
+    if (g68_1425AAE00.state == 3 && g68_1425AAE00.ptr) {
+        free68_1425AAE00(g68_1425AAE00.ptr, s68_1425AAE00, 0x25, 0);
+    }
+    std::memset(&g68_1425AAE00, 0, 24);
+}
+
+struct G68_1425AAE60 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425AAE60 g68_1425AAE60;
+extern const char s68_1425AAE60[];
+void free68_1425AAE60(void*, const char*, int, int);
+void sub_1425AAE60() {
+    if (g68_1425AAE60.state == 3 && g68_1425AAE60.ptr) {
+        free68_1425AAE60(g68_1425AAE60.ptr, s68_1425AAE60, 0x25, 0);
+    }
+    std::memset(&g68_1425AAE60, 0, 24);
+}
+
+struct G68_1425AAEC0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425AAEC0 g68_1425AAEC0;
+extern const char s68_1425AAEC0[];
+void free68_1425AAEC0(void*, const char*, int, int);
+void sub_1425AAEC0() {
+    if (g68_1425AAEC0.state == 3 && g68_1425AAEC0.ptr) {
+        free68_1425AAEC0(g68_1425AAEC0.ptr, s68_1425AAEC0, 0x25, 0);
+    }
+    std::memset(&g68_1425AAEC0, 0, 24);
+}
+
+struct G68_1425AAF30 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425AAF30 g68_1425AAF30;
+extern const char s68_1425AAF30[];
+void free68_1425AAF30(void*, const char*, int, int);
+void sub_1425AAF30() {
+    if (g68_1425AAF30.state == 3 && g68_1425AAF30.ptr) {
+        free68_1425AAF30(g68_1425AAF30.ptr, s68_1425AAF30, 0x25, 0);
+    }
+    std::memset(&g68_1425AAF30, 0, 24);
+}
+
+struct G68_1425AB220 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425AB220 g68_1425AB220;
+extern const char s68_1425AB220[];
+void free68_1425AB220(void*, const char*, int, int);
+void sub_1425AB220() {
+    if (g68_1425AB220.state == 3 && g68_1425AB220.ptr) {
+        free68_1425AB220(g68_1425AB220.ptr, s68_1425AB220, 0x25, 0);
+    }
+    std::memset(&g68_1425AB220, 0, 24);
+}
+
+struct G68_1425ABB80 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425ABB80 g68_1425ABB80;
+extern const char s68_1425ABB80[];
+void free68_1425ABB80(void*, const char*, int, int);
+void sub_1425ABB80() {
+    if (g68_1425ABB80.state == 3 && g68_1425ABB80.ptr) {
+        free68_1425ABB80(g68_1425ABB80.ptr, s68_1425ABB80, 0x25, 0);
+    }
+    std::memset(&g68_1425ABB80, 0, 24);
+}
+
+struct G68_1425ABD60 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425ABD60 g68_1425ABD60;
+extern const char s68_1425ABD60[];
+void free68_1425ABD60(void*, const char*, int, int);
+void sub_1425ABD60() {
+    if (g68_1425ABD60.state == 3 && g68_1425ABD60.ptr) {
+        free68_1425ABD60(g68_1425ABD60.ptr, s68_1425ABD60, 0x25, 0);
+    }
+    std::memset(&g68_1425ABD60, 0, 24);
+}
+
+struct G68_1425ABDC0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425ABDC0 g68_1425ABDC0;
+extern const char s68_1425ABDC0[];
+void free68_1425ABDC0(void*, const char*, int, int);
+void sub_1425ABDC0() {
+    if (g68_1425ABDC0.state == 3 && g68_1425ABDC0.ptr) {
+        free68_1425ABDC0(g68_1425ABDC0.ptr, s68_1425ABDC0, 0x25, 0);
+    }
+    std::memset(&g68_1425ABDC0, 0, 24);
+}
+
+struct G68_1425ABF80 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425ABF80 g68_1425ABF80;
+extern const char s68_1425ABF80[];
+void free68_1425ABF80(void*, const char*, int, int);
+void sub_1425ABF80() {
+    if (g68_1425ABF80.state == 3 && g68_1425ABF80.ptr) {
+        free68_1425ABF80(g68_1425ABF80.ptr, s68_1425ABF80, 0x25, 0);
+    }
+    std::memset(&g68_1425ABF80, 0, 24);
+}
+
+struct G68_1425B3EC0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B3EC0 g68_1425B3EC0;
+extern const char s68_1425B3EC0[];
+void free68_1425B3EC0(void*, const char*, int, int);
+void sub_1425B3EC0() {
+    if (g68_1425B3EC0.state == 3 && g68_1425B3EC0.ptr) {
+        free68_1425B3EC0(g68_1425B3EC0.ptr, s68_1425B3EC0, 0x25, 0);
+    }
+    std::memset(&g68_1425B3EC0, 0, 24);
+}
+
+struct G68_1425B4A80 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B4A80 g68_1425B4A80;
+extern const char s68_1425B4A80[];
+void free68_1425B4A80(void*, const char*, int, int);
+void sub_1425B4A80() {
+    if (g68_1425B4A80.state == 3 && g68_1425B4A80.ptr) {
+        free68_1425B4A80(g68_1425B4A80.ptr, s68_1425B4A80, 0x25, 0);
+    }
+    std::memset(&g68_1425B4A80, 0, 24);
+}
+
+struct G68_1425B5190 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B5190 g68_1425B5190;
+extern const char s68_1425B5190[];
+void free68_1425B5190(void*, const char*, int, int);
+void sub_1425B5190() {
+    if (g68_1425B5190.state == 3 && g68_1425B5190.ptr) {
+        free68_1425B5190(g68_1425B5190.ptr, s68_1425B5190, 0x25, 0);
+    }
+    std::memset(&g68_1425B5190, 0, 24);
+}
+
+struct G68_1425B55D0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B55D0 g68_1425B55D0;
+extern const char s68_1425B55D0[];
+void free68_1425B55D0(void*, const char*, int, int);
+void sub_1425B55D0() {
+    if (g68_1425B55D0.state == 3 && g68_1425B55D0.ptr) {
+        free68_1425B55D0(g68_1425B55D0.ptr, s68_1425B55D0, 0x25, 0);
+    }
+    std::memset(&g68_1425B55D0, 0, 24);
+}
+
+struct G68_1425B5CA0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B5CA0 g68_1425B5CA0;
+extern const char s68_1425B5CA0[];
+void free68_1425B5CA0(void*, const char*, int, int);
+void sub_1425B5CA0() {
+    if (g68_1425B5CA0.state == 3 && g68_1425B5CA0.ptr) {
+        free68_1425B5CA0(g68_1425B5CA0.ptr, s68_1425B5CA0, 0x25, 0);
+    }
+    std::memset(&g68_1425B5CA0, 0, 24);
+}
+
+struct G68_1425B5D50 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B5D50 g68_1425B5D50;
+extern const char s68_1425B5D50[];
+void free68_1425B5D50(void*, const char*, int, int);
+void sub_1425B5D50() {
+    if (g68_1425B5D50.state == 3 && g68_1425B5D50.ptr) {
+        free68_1425B5D50(g68_1425B5D50.ptr, s68_1425B5D50, 0x25, 0);
+    }
+    std::memset(&g68_1425B5D50, 0, 24);
+}
+
+struct G68_1425B6140 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B6140 g68_1425B6140;
+extern const char s68_1425B6140[];
+void free68_1425B6140(void*, const char*, int, int);
+void sub_1425B6140() {
+    if (g68_1425B6140.state == 3 && g68_1425B6140.ptr) {
+        free68_1425B6140(g68_1425B6140.ptr, s68_1425B6140, 0x25, 0);
+    }
+    std::memset(&g68_1425B6140, 0, 24);
+}
+
+struct G68_1425B6200 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B6200 g68_1425B6200;
+extern const char s68_1425B6200[];
+void free68_1425B6200(void*, const char*, int, int);
+void sub_1425B6200() {
+    if (g68_1425B6200.state == 3 && g68_1425B6200.ptr) {
+        free68_1425B6200(g68_1425B6200.ptr, s68_1425B6200, 0x25, 0);
+    }
+    std::memset(&g68_1425B6200, 0, 24);
+}
+
+struct G68_1425B62C0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B62C0 g68_1425B62C0;
+extern const char s68_1425B62C0[];
+void free68_1425B62C0(void*, const char*, int, int);
+void sub_1425B62C0() {
+    if (g68_1425B62C0.state == 3 && g68_1425B62C0.ptr) {
+        free68_1425B62C0(g68_1425B62C0.ptr, s68_1425B62C0, 0x25, 0);
+    }
+    std::memset(&g68_1425B62C0, 0, 24);
+}
+
+struct G68_1425B6380 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B6380 g68_1425B6380;
+extern const char s68_1425B6380[];
+void free68_1425B6380(void*, const char*, int, int);
+void sub_1425B6380() {
+    if (g68_1425B6380.state == 3 && g68_1425B6380.ptr) {
+        free68_1425B6380(g68_1425B6380.ptr, s68_1425B6380, 0x25, 0);
+    }
+    std::memset(&g68_1425B6380, 0, 24);
+}
+
+struct G68_1425B6870 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B6870 g68_1425B6870;
+extern const char s68_1425B6870[];
+void free68_1425B6870(void*, const char*, int, int);
+void sub_1425B6870() {
+    if (g68_1425B6870.state == 3 && g68_1425B6870.ptr) {
+        free68_1425B6870(g68_1425B6870.ptr, s68_1425B6870, 0x25, 0);
+    }
+    std::memset(&g68_1425B6870, 0, 24);
+}
+
+struct G68_1425B6940 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B6940 g68_1425B6940;
+extern const char s68_1425B6940[];
+void free68_1425B6940(void*, const char*, int, int);
+void sub_1425B6940() {
+    if (g68_1425B6940.state == 3 && g68_1425B6940.ptr) {
+        free68_1425B6940(g68_1425B6940.ptr, s68_1425B6940, 0x25, 0);
+    }
+    std::memset(&g68_1425B6940, 0, 24);
+}
+
+struct G68_1425B69A0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B69A0 g68_1425B69A0;
+extern const char s68_1425B69A0[];
+void free68_1425B69A0(void*, const char*, int, int);
+void sub_1425B69A0() {
+    if (g68_1425B69A0.state == 3 && g68_1425B69A0.ptr) {
+        free68_1425B69A0(g68_1425B69A0.ptr, s68_1425B69A0, 0x25, 0);
+    }
+    std::memset(&g68_1425B69A0, 0, 24);
+}
+
+struct G68_1425B6AA0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B6AA0 g68_1425B6AA0;
+extern const char s68_1425B6AA0[];
+void free68_1425B6AA0(void*, const char*, int, int);
+void sub_1425B6AA0() {
+    if (g68_1425B6AA0.state == 3 && g68_1425B6AA0.ptr) {
+        free68_1425B6AA0(g68_1425B6AA0.ptr, s68_1425B6AA0, 0x25, 0);
+    }
+    std::memset(&g68_1425B6AA0, 0, 24);
+}
+
+struct G68_1425B6B50 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B6B50 g68_1425B6B50;
+extern const char s68_1425B6B50[];
+void free68_1425B6B50(void*, const char*, int, int);
+void sub_1425B6B50() {
+    if (g68_1425B6B50.state == 3 && g68_1425B6B50.ptr) {
+        free68_1425B6B50(g68_1425B6B50.ptr, s68_1425B6B50, 0x25, 0);
+    }
+    std::memset(&g68_1425B6B50, 0, 24);
+}
+
+struct G68_1425B6BB0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B6BB0 g68_1425B6BB0;
+extern const char s68_1425B6BB0[];
+void free68_1425B6BB0(void*, const char*, int, int);
+void sub_1425B6BB0() {
+    if (g68_1425B6BB0.state == 3 && g68_1425B6BB0.ptr) {
+        free68_1425B6BB0(g68_1425B6BB0.ptr, s68_1425B6BB0, 0x25, 0);
+    }
+    std::memset(&g68_1425B6BB0, 0, 24);
+}
+
+struct G68_1425B7030 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B7030 g68_1425B7030;
+extern const char s68_1425B7030[];
+void free68_1425B7030(void*, const char*, int, int);
+void sub_1425B7030() {
+    if (g68_1425B7030.state == 3 && g68_1425B7030.ptr) {
+        free68_1425B7030(g68_1425B7030.ptr, s68_1425B7030, 0x25, 0);
+    }
+    std::memset(&g68_1425B7030, 0, 24);
+}
+
+struct G68_1425B7870 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B7870 g68_1425B7870;
+extern const char s68_1425B7870[];
+void free68_1425B7870(void*, const char*, int, int);
+void sub_1425B7870() {
+    if (g68_1425B7870.state == 3 && g68_1425B7870.ptr) {
+        free68_1425B7870(g68_1425B7870.ptr, s68_1425B7870, 0x25, 0);
+    }
+    std::memset(&g68_1425B7870, 0, 24);
+}
+
+struct G68_1425B8180 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8180 g68_1425B8180;
+extern const char s68_1425B8180[];
+void free68_1425B8180(void*, const char*, int, int);
+void sub_1425B8180() {
+    if (g68_1425B8180.state == 3 && g68_1425B8180.ptr) {
+        free68_1425B8180(g68_1425B8180.ptr, s68_1425B8180, 0x25, 0);
+    }
+    std::memset(&g68_1425B8180, 0, 24);
+}
+
+struct G68_1425B8280 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8280 g68_1425B8280;
+extern const char s68_1425B8280[];
+void free68_1425B8280(void*, const char*, int, int);
+void sub_1425B8280() {
+    if (g68_1425B8280.state == 3 && g68_1425B8280.ptr) {
+        free68_1425B8280(g68_1425B8280.ptr, s68_1425B8280, 0x25, 0);
+    }
+    std::memset(&g68_1425B8280, 0, 24);
+}
+
+struct G68_1425B83B0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B83B0 g68_1425B83B0;
+extern const char s68_1425B83B0[];
+void free68_1425B83B0(void*, const char*, int, int);
+void sub_1425B83B0() {
+    if (g68_1425B83B0.state == 3 && g68_1425B83B0.ptr) {
+        free68_1425B83B0(g68_1425B83B0.ptr, s68_1425B83B0, 0x25, 0);
+    }
+    std::memset(&g68_1425B83B0, 0, 24);
+}
+
+struct G68_1425B8400 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8400 g68_1425B8400;
+extern const char s68_1425B8400[];
+void free68_1425B8400(void*, const char*, int, int);
+void sub_1425B8400() {
+    if (g68_1425B8400.state == 3 && g68_1425B8400.ptr) {
+        free68_1425B8400(g68_1425B8400.ptr, s68_1425B8400, 0x25, 0);
+    }
+    std::memset(&g68_1425B8400, 0, 24);
+}
+
+struct G68_1425B8460 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8460 g68_1425B8460;
+extern const char s68_1425B8460[];
+void free68_1425B8460(void*, const char*, int, int);
+void sub_1425B8460() {
+    if (g68_1425B8460.state == 3 && g68_1425B8460.ptr) {
+        free68_1425B8460(g68_1425B8460.ptr, s68_1425B8460, 0x25, 0);
+    }
+    std::memset(&g68_1425B8460, 0, 24);
+}
+
+struct G68_1425B84C0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B84C0 g68_1425B84C0;
+extern const char s68_1425B84C0[];
+void free68_1425B84C0(void*, const char*, int, int);
+void sub_1425B84C0() {
+    if (g68_1425B84C0.state == 3 && g68_1425B84C0.ptr) {
+        free68_1425B84C0(g68_1425B84C0.ptr, s68_1425B84C0, 0x25, 0);
+    }
+    std::memset(&g68_1425B84C0, 0, 24);
+}
+
+struct G68_1425B8520 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8520 g68_1425B8520;
+extern const char s68_1425B8520[];
+void free68_1425B8520(void*, const char*, int, int);
+void sub_1425B8520() {
+    if (g68_1425B8520.state == 3 && g68_1425B8520.ptr) {
+        free68_1425B8520(g68_1425B8520.ptr, s68_1425B8520, 0x25, 0);
+    }
+    std::memset(&g68_1425B8520, 0, 24);
+}
+
+struct G68_1425B8580 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8580 g68_1425B8580;
+extern const char s68_1425B8580[];
+void free68_1425B8580(void*, const char*, int, int);
+void sub_1425B8580() {
+    if (g68_1425B8580.state == 3 && g68_1425B8580.ptr) {
+        free68_1425B8580(g68_1425B8580.ptr, s68_1425B8580, 0x25, 0);
+    }
+    std::memset(&g68_1425B8580, 0, 24);
+}
+
+struct G68_1425B85E0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B85E0 g68_1425B85E0;
+extern const char s68_1425B85E0[];
+void free68_1425B85E0(void*, const char*, int, int);
+void sub_1425B85E0() {
+    if (g68_1425B85E0.state == 3 && g68_1425B85E0.ptr) {
+        free68_1425B85E0(g68_1425B85E0.ptr, s68_1425B85E0, 0x25, 0);
+    }
+    std::memset(&g68_1425B85E0, 0, 24);
+}
+
+struct G68_1425B8630 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8630 g68_1425B8630;
+extern const char s68_1425B8630[];
+void free68_1425B8630(void*, const char*, int, int);
+void sub_1425B8630() {
+    if (g68_1425B8630.state == 3 && g68_1425B8630.ptr) {
+        free68_1425B8630(g68_1425B8630.ptr, s68_1425B8630, 0x25, 0);
+    }
+    std::memset(&g68_1425B8630, 0, 24);
+}
+
+struct G68_1425B8690 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8690 g68_1425B8690;
+extern const char s68_1425B8690[];
+void free68_1425B8690(void*, const char*, int, int);
+void sub_1425B8690() {
+    if (g68_1425B8690.state == 3 && g68_1425B8690.ptr) {
+        free68_1425B8690(g68_1425B8690.ptr, s68_1425B8690, 0x25, 0);
+    }
+    std::memset(&g68_1425B8690, 0, 24);
+}
+
+struct G68_1425B86E0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B86E0 g68_1425B86E0;
+extern const char s68_1425B86E0[];
+void free68_1425B86E0(void*, const char*, int, int);
+void sub_1425B86E0() {
+    if (g68_1425B86E0.state == 3 && g68_1425B86E0.ptr) {
+        free68_1425B86E0(g68_1425B86E0.ptr, s68_1425B86E0, 0x25, 0);
+    }
+    std::memset(&g68_1425B86E0, 0, 24);
+}
+
+struct G68_1425B8730 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8730 g68_1425B8730;
+extern const char s68_1425B8730[];
+void free68_1425B8730(void*, const char*, int, int);
+void sub_1425B8730() {
+    if (g68_1425B8730.state == 3 && g68_1425B8730.ptr) {
+        free68_1425B8730(g68_1425B8730.ptr, s68_1425B8730, 0x25, 0);
+    }
+    std::memset(&g68_1425B8730, 0, 24);
+}
+
+struct G68_1425B87F0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B87F0 g68_1425B87F0;
+extern const char s68_1425B87F0[];
+void free68_1425B87F0(void*, const char*, int, int);
+void sub_1425B87F0() {
+    if (g68_1425B87F0.state == 3 && g68_1425B87F0.ptr) {
+        free68_1425B87F0(g68_1425B87F0.ptr, s68_1425B87F0, 0x25, 0);
+    }
+    std::memset(&g68_1425B87F0, 0, 24);
+}
+
+struct G68_1425B8840 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8840 g68_1425B8840;
+extern const char s68_1425B8840[];
+void free68_1425B8840(void*, const char*, int, int);
+void sub_1425B8840() {
+    if (g68_1425B8840.state == 3 && g68_1425B8840.ptr) {
+        free68_1425B8840(g68_1425B8840.ptr, s68_1425B8840, 0x25, 0);
+    }
+    std::memset(&g68_1425B8840, 0, 24);
+}
+
+struct G68_1425B88A0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B88A0 g68_1425B88A0;
+extern const char s68_1425B88A0[];
+void free68_1425B88A0(void*, const char*, int, int);
+void sub_1425B88A0() {
+    if (g68_1425B88A0.state == 3 && g68_1425B88A0.ptr) {
+        free68_1425B88A0(g68_1425B88A0.ptr, s68_1425B88A0, 0x25, 0);
+    }
+    std::memset(&g68_1425B88A0, 0, 24);
+}
+
+struct G68_1425B8900 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8900 g68_1425B8900;
+extern const char s68_1425B8900[];
+void free68_1425B8900(void*, const char*, int, int);
+void sub_1425B8900() {
+    if (g68_1425B8900.state == 3 && g68_1425B8900.ptr) {
+        free68_1425B8900(g68_1425B8900.ptr, s68_1425B8900, 0x25, 0);
+    }
+    std::memset(&g68_1425B8900, 0, 24);
+}
+
+struct G68_1425B8960 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8960 g68_1425B8960;
+extern const char s68_1425B8960[];
+void free68_1425B8960(void*, const char*, int, int);
+void sub_1425B8960() {
+    if (g68_1425B8960.state == 3 && g68_1425B8960.ptr) {
+        free68_1425B8960(g68_1425B8960.ptr, s68_1425B8960, 0x25, 0);
+    }
+    std::memset(&g68_1425B8960, 0, 24);
+}
+
+struct G68_1425B89C0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B89C0 g68_1425B89C0;
+extern const char s68_1425B89C0[];
+void free68_1425B89C0(void*, const char*, int, int);
+void sub_1425B89C0() {
+    if (g68_1425B89C0.state == 3 && g68_1425B89C0.ptr) {
+        free68_1425B89C0(g68_1425B89C0.ptr, s68_1425B89C0, 0x25, 0);
+    }
+    std::memset(&g68_1425B89C0, 0, 24);
+}
+
+struct G68_1425B8A20 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8A20 g68_1425B8A20;
+extern const char s68_1425B8A20[];
+void free68_1425B8A20(void*, const char*, int, int);
+void sub_1425B8A20() {
+    if (g68_1425B8A20.state == 3 && g68_1425B8A20.ptr) {
+        free68_1425B8A20(g68_1425B8A20.ptr, s68_1425B8A20, 0x25, 0);
+    }
+    std::memset(&g68_1425B8A20, 0, 24);
+}
+
+struct G68_1425B8A70 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8A70 g68_1425B8A70;
+extern const char s68_1425B8A70[];
+void free68_1425B8A70(void*, const char*, int, int);
+void sub_1425B8A70() {
+    if (g68_1425B8A70.state == 3 && g68_1425B8A70.ptr) {
+        free68_1425B8A70(g68_1425B8A70.ptr, s68_1425B8A70, 0x25, 0);
+    }
+    std::memset(&g68_1425B8A70, 0, 24);
+}
+
+struct G68_1425B8AD0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8AD0 g68_1425B8AD0;
+extern const char s68_1425B8AD0[];
+void free68_1425B8AD0(void*, const char*, int, int);
+void sub_1425B8AD0() {
+    if (g68_1425B8AD0.state == 3 && g68_1425B8AD0.ptr) {
+        free68_1425B8AD0(g68_1425B8AD0.ptr, s68_1425B8AD0, 0x25, 0);
+    }
+    std::memset(&g68_1425B8AD0, 0, 24);
+}
+
+struct G68_1425B8B30 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8B30 g68_1425B8B30;
+extern const char s68_1425B8B30[];
+void free68_1425B8B30(void*, const char*, int, int);
+void sub_1425B8B30() {
+    if (g68_1425B8B30.state == 3 && g68_1425B8B30.ptr) {
+        free68_1425B8B30(g68_1425B8B30.ptr, s68_1425B8B30, 0x25, 0);
+    }
+    std::memset(&g68_1425B8B30, 0, 24);
+}
+
+struct G68_1425B8B90 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8B90 g68_1425B8B90;
+extern const char s68_1425B8B90[];
+void free68_1425B8B90(void*, const char*, int, int);
+void sub_1425B8B90() {
+    if (g68_1425B8B90.state == 3 && g68_1425B8B90.ptr) {
+        free68_1425B8B90(g68_1425B8B90.ptr, s68_1425B8B90, 0x25, 0);
+    }
+    std::memset(&g68_1425B8B90, 0, 24);
+}
+
+struct G68_1425B8CF0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8CF0 g68_1425B8CF0;
+extern const char s68_1425B8CF0[];
+void free68_1425B8CF0(void*, const char*, int, int);
+void sub_1425B8CF0() {
+    if (g68_1425B8CF0.state == 3 && g68_1425B8CF0.ptr) {
+        free68_1425B8CF0(g68_1425B8CF0.ptr, s68_1425B8CF0, 0x25, 0);
+    }
+    std::memset(&g68_1425B8CF0, 0, 24);
+}
+
+struct G68_1425B8D40 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8D40 g68_1425B8D40;
+extern const char s68_1425B8D40[];
+void free68_1425B8D40(void*, const char*, int, int);
+void sub_1425B8D40() {
+    if (g68_1425B8D40.state == 3 && g68_1425B8D40.ptr) {
+        free68_1425B8D40(g68_1425B8D40.ptr, s68_1425B8D40, 0x25, 0);
+    }
+    std::memset(&g68_1425B8D40, 0, 24);
+}
+
+struct G68_1425B8DA0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8DA0 g68_1425B8DA0;
+extern const char s68_1425B8DA0[];
+void free68_1425B8DA0(void*, const char*, int, int);
+void sub_1425B8DA0() {
+    if (g68_1425B8DA0.state == 3 && g68_1425B8DA0.ptr) {
+        free68_1425B8DA0(g68_1425B8DA0.ptr, s68_1425B8DA0, 0x25, 0);
+    }
+    std::memset(&g68_1425B8DA0, 0, 24);
+}
+
+struct G68_1425B8E00 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8E00 g68_1425B8E00;
+extern const char s68_1425B8E00[];
+void free68_1425B8E00(void*, const char*, int, int);
+void sub_1425B8E00() {
+    if (g68_1425B8E00.state == 3 && g68_1425B8E00.ptr) {
+        free68_1425B8E00(g68_1425B8E00.ptr, s68_1425B8E00, 0x25, 0);
+    }
+    std::memset(&g68_1425B8E00, 0, 24);
+}
+
+struct G68_1425B8E50 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8E50 g68_1425B8E50;
+extern const char s68_1425B8E50[];
+void free68_1425B8E50(void*, const char*, int, int);
+void sub_1425B8E50() {
+    if (g68_1425B8E50.state == 3 && g68_1425B8E50.ptr) {
+        free68_1425B8E50(g68_1425B8E50.ptr, s68_1425B8E50, 0x25, 0);
+    }
+    std::memset(&g68_1425B8E50, 0, 24);
+}
+
+struct G68_1425B8F10 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B8F10 g68_1425B8F10;
+extern const char s68_1425B8F10[];
+void free68_1425B8F10(void*, const char*, int, int);
+void sub_1425B8F10() {
+    if (g68_1425B8F10.state == 3 && g68_1425B8F10.ptr) {
+        free68_1425B8F10(g68_1425B8F10.ptr, s68_1425B8F10, 0x25, 0);
+    }
+    std::memset(&g68_1425B8F10, 0, 24);
+}
+
+struct G68_1425B9BA0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425B9BA0 g68_1425B9BA0;
+extern const char s68_1425B9BA0[];
+void free68_1425B9BA0(void*, const char*, int, int);
+void sub_1425B9BA0() {
+    if (g68_1425B9BA0.state == 3 && g68_1425B9BA0.ptr) {
+        free68_1425B9BA0(g68_1425B9BA0.ptr, s68_1425B9BA0, 0x25, 0);
+    }
+    std::memset(&g68_1425B9BA0, 0, 24);
+}
+
+struct G68_1425BA130 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BA130 g68_1425BA130;
+extern const char s68_1425BA130[];
+void free68_1425BA130(void*, const char*, int, int);
+void sub_1425BA130() {
+    if (g68_1425BA130.state == 3 && g68_1425BA130.ptr) {
+        free68_1425BA130(g68_1425BA130.ptr, s68_1425BA130, 0x25, 0);
+    }
+    std::memset(&g68_1425BA130, 0, 24);
+}
+
+struct G68_1425BA2C0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BA2C0 g68_1425BA2C0;
+extern const char s68_1425BA2C0[];
+void free68_1425BA2C0(void*, const char*, int, int);
+void sub_1425BA2C0() {
+    if (g68_1425BA2C0.state == 3 && g68_1425BA2C0.ptr) {
+        free68_1425BA2C0(g68_1425BA2C0.ptr, s68_1425BA2C0, 0x25, 0);
+    }
+    std::memset(&g68_1425BA2C0, 0, 24);
+}
+
+struct G68_1425BA450 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BA450 g68_1425BA450;
+extern const char s68_1425BA450[];
+void free68_1425BA450(void*, const char*, int, int);
+void sub_1425BA450() {
+    if (g68_1425BA450.state == 3 && g68_1425BA450.ptr) {
+        free68_1425BA450(g68_1425BA450.ptr, s68_1425BA450, 0x25, 0);
+    }
+    std::memset(&g68_1425BA450, 0, 24);
+}
+
+struct G68_1425BA4C0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BA4C0 g68_1425BA4C0;
+extern const char s68_1425BA4C0[];
+void free68_1425BA4C0(void*, const char*, int, int);
+void sub_1425BA4C0() {
+    if (g68_1425BA4C0.state == 3 && g68_1425BA4C0.ptr) {
+        free68_1425BA4C0(g68_1425BA4C0.ptr, s68_1425BA4C0, 0x25, 0);
+    }
+    std::memset(&g68_1425BA4C0, 0, 24);
+}
+
+struct G68_1425BA680 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BA680 g68_1425BA680;
+extern const char s68_1425BA680[];
+void free68_1425BA680(void*, const char*, int, int);
+void sub_1425BA680() {
+    if (g68_1425BA680.state == 3 && g68_1425BA680.ptr) {
+        free68_1425BA680(g68_1425BA680.ptr, s68_1425BA680, 0x25, 0);
+    }
+    std::memset(&g68_1425BA680, 0, 24);
+}
+
+struct G68_1425BA8C0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BA8C0 g68_1425BA8C0;
+extern const char s68_1425BA8C0[];
+void free68_1425BA8C0(void*, const char*, int, int);
+void sub_1425BA8C0() {
+    if (g68_1425BA8C0.state == 3 && g68_1425BA8C0.ptr) {
+        free68_1425BA8C0(g68_1425BA8C0.ptr, s68_1425BA8C0, 0x25, 0);
+    }
+    std::memset(&g68_1425BA8C0, 0, 24);
+}
+
+struct G68_1425BA910 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BA910 g68_1425BA910;
+extern const char s68_1425BA910[];
+void free68_1425BA910(void*, const char*, int, int);
+void sub_1425BA910() {
+    if (g68_1425BA910.state == 3 && g68_1425BA910.ptr) {
+        free68_1425BA910(g68_1425BA910.ptr, s68_1425BA910, 0x25, 0);
+    }
+    std::memset(&g68_1425BA910, 0, 24);
+}
+
+struct G68_1425BA960 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BA960 g68_1425BA960;
+extern const char s68_1425BA960[];
+void free68_1425BA960(void*, const char*, int, int);
+void sub_1425BA960() {
+    if (g68_1425BA960.state == 3 && g68_1425BA960.ptr) {
+        free68_1425BA960(g68_1425BA960.ptr, s68_1425BA960, 0x25, 0);
+    }
+    std::memset(&g68_1425BA960, 0, 24);
+}
+
+struct G68_1425BA9B0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BA9B0 g68_1425BA9B0;
+extern const char s68_1425BA9B0[];
+void free68_1425BA9B0(void*, const char*, int, int);
+void sub_1425BA9B0() {
+    if (g68_1425BA9B0.state == 3 && g68_1425BA9B0.ptr) {
+        free68_1425BA9B0(g68_1425BA9B0.ptr, s68_1425BA9B0, 0x25, 0);
+    }
+    std::memset(&g68_1425BA9B0, 0, 24);
+}
+
+struct G68_1425BAAF0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BAAF0 g68_1425BAAF0;
+extern const char s68_1425BAAF0[];
+void free68_1425BAAF0(void*, const char*, int, int);
+void sub_1425BAAF0() {
+    if (g68_1425BAAF0.state == 3 && g68_1425BAAF0.ptr) {
+        free68_1425BAAF0(g68_1425BAAF0.ptr, s68_1425BAAF0, 0x25, 0);
+    }
+    std::memset(&g68_1425BAAF0, 0, 24);
+}
+
+struct G68_1425BAB40 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BAB40 g68_1425BAB40;
+extern const char s68_1425BAB40[];
+void free68_1425BAB40(void*, const char*, int, int);
+void sub_1425BAB40() {
+    if (g68_1425BAB40.state == 3 && g68_1425BAB40.ptr) {
+        free68_1425BAB40(g68_1425BAB40.ptr, s68_1425BAB40, 0x25, 0);
+    }
+    std::memset(&g68_1425BAB40, 0, 24);
+}
+
+struct G68_1425BAB90 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BAB90 g68_1425BAB90;
+extern const char s68_1425BAB90[];
+void free68_1425BAB90(void*, const char*, int, int);
+void sub_1425BAB90() {
+    if (g68_1425BAB90.state == 3 && g68_1425BAB90.ptr) {
+        free68_1425BAB90(g68_1425BAB90.ptr, s68_1425BAB90, 0x25, 0);
+    }
+    std::memset(&g68_1425BAB90, 0, 24);
+}
+
+struct G68_1425BABE0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BABE0 g68_1425BABE0;
+extern const char s68_1425BABE0[];
+void free68_1425BABE0(void*, const char*, int, int);
+void sub_1425BABE0() {
+    if (g68_1425BABE0.state == 3 && g68_1425BABE0.ptr) {
+        free68_1425BABE0(g68_1425BABE0.ptr, s68_1425BABE0, 0x25, 0);
+    }
+    std::memset(&g68_1425BABE0, 0, 24);
+}
+
+struct G68_1425BAC30 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BAC30 g68_1425BAC30;
+extern const char s68_1425BAC30[];
+void free68_1425BAC30(void*, const char*, int, int);
+void sub_1425BAC30() {
+    if (g68_1425BAC30.state == 3 && g68_1425BAC30.ptr) {
+        free68_1425BAC30(g68_1425BAC30.ptr, s68_1425BAC30, 0x25, 0);
+    }
+    std::memset(&g68_1425BAC30, 0, 24);
+}
+
+struct G68_1425BAC80 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BAC80 g68_1425BAC80;
+extern const char s68_1425BAC80[];
+void free68_1425BAC80(void*, const char*, int, int);
+void sub_1425BAC80() {
+    if (g68_1425BAC80.state == 3 && g68_1425BAC80.ptr) {
+        free68_1425BAC80(g68_1425BAC80.ptr, s68_1425BAC80, 0x25, 0);
+    }
+    std::memset(&g68_1425BAC80, 0, 24);
+}
+
+struct G68_1425BACD0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BACD0 g68_1425BACD0;
+extern const char s68_1425BACD0[];
+void free68_1425BACD0(void*, const char*, int, int);
+void sub_1425BACD0() {
+    if (g68_1425BACD0.state == 3 && g68_1425BACD0.ptr) {
+        free68_1425BACD0(g68_1425BACD0.ptr, s68_1425BACD0, 0x25, 0);
+    }
+    std::memset(&g68_1425BACD0, 0, 24);
+}
+
+struct G68_1425BD1C0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BD1C0 g68_1425BD1C0;
+extern const char s68_1425BD1C0[];
+void free68_1425BD1C0(void*, const char*, int, int);
+void sub_1425BD1C0() {
+    if (g68_1425BD1C0.state == 3 && g68_1425BD1C0.ptr) {
+        free68_1425BD1C0(g68_1425BD1C0.ptr, s68_1425BD1C0, 0x25, 0);
+    }
+    std::memset(&g68_1425BD1C0, 0, 24);
+}
+
+struct G68_1425BDBE0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BDBE0 g68_1425BDBE0;
+extern const char s68_1425BDBE0[];
+void free68_1425BDBE0(void*, const char*, int, int);
+void sub_1425BDBE0() {
+    if (g68_1425BDBE0.state == 3 && g68_1425BDBE0.ptr) {
+        free68_1425BDBE0(g68_1425BDBE0.ptr, s68_1425BDBE0, 0x25, 0);
+    }
+    std::memset(&g68_1425BDBE0, 0, 24);
+}
+
+struct G68_1425BF140 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425BF140 g68_1425BF140;
+extern const char s68_1425BF140[];
+void free68_1425BF140(void*, const char*, int, int);
+void sub_1425BF140() {
+    if (g68_1425BF140.state == 3 && g68_1425BF140.ptr) {
+        free68_1425BF140(g68_1425BF140.ptr, s68_1425BF140, 0x25, 0);
+    }
+    std::memset(&g68_1425BF140, 0, 24);
+}
+
+struct G68_1425C0830 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425C0830 g68_1425C0830;
+extern const char s68_1425C0830[];
+void free68_1425C0830(void*, const char*, int, int);
+void sub_1425C0830() {
+    if (g68_1425C0830.state == 3 && g68_1425C0830.ptr) {
+        free68_1425C0830(g68_1425C0830.ptr, s68_1425C0830, 0x25, 0);
+    }
+    std::memset(&g68_1425C0830, 0, 24);
+}
+
+struct G68_1425C1870 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425C1870 g68_1425C1870;
+extern const char s68_1425C1870[];
+void free68_1425C1870(void*, const char*, int, int);
+void sub_1425C1870() {
+    if (g68_1425C1870.state == 3 && g68_1425C1870.ptr) {
+        free68_1425C1870(g68_1425C1870.ptr, s68_1425C1870, 0x25, 0);
+    }
+    std::memset(&g68_1425C1870, 0, 24);
+}
+
+struct G68_1425C5E10 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425C5E10 g68_1425C5E10;
+extern const char s68_1425C5E10[];
+void free68_1425C5E10(void*, const char*, int, int);
+void sub_1425C5E10() {
+    if (g68_1425C5E10.state == 3 && g68_1425C5E10.ptr) {
+        free68_1425C5E10(g68_1425C5E10.ptr, s68_1425C5E10, 0x25, 0);
+    }
+    std::memset(&g68_1425C5E10, 0, 24);
+}
+
+struct G68_1425C5E60 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425C5E60 g68_1425C5E60;
+extern const char s68_1425C5E60[];
+void free68_1425C5E60(void*, const char*, int, int);
+void sub_1425C5E60() {
+    if (g68_1425C5E60.state == 3 && g68_1425C5E60.ptr) {
+        free68_1425C5E60(g68_1425C5E60.ptr, s68_1425C5E60, 0x25, 0);
+    }
+    std::memset(&g68_1425C5E60, 0, 24);
+}
+
+struct G68_1425C8010 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425C8010 g68_1425C8010;
+extern const char s68_1425C8010[];
+void free68_1425C8010(void*, const char*, int, int);
+void sub_1425C8010() {
+    if (g68_1425C8010.state == 3 && g68_1425C8010.ptr) {
+        free68_1425C8010(g68_1425C8010.ptr, s68_1425C8010, 0x25, 0);
+    }
+    std::memset(&g68_1425C8010, 0, 24);
+}
+
+struct G68_1425C8400 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425C8400 g68_1425C8400;
+extern const char s68_1425C8400[];
+void free68_1425C8400(void*, const char*, int, int);
+void sub_1425C8400() {
+    if (g68_1425C8400.state == 3 && g68_1425C8400.ptr) {
+        free68_1425C8400(g68_1425C8400.ptr, s68_1425C8400, 0x25, 0);
+    }
+    std::memset(&g68_1425C8400, 0, 24);
+}
+
+struct G68_1425C8B30 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425C8B30 g68_1425C8B30;
+extern const char s68_1425C8B30[];
+void free68_1425C8B30(void*, const char*, int, int);
+void sub_1425C8B30() {
+    if (g68_1425C8B30.state == 3 && g68_1425C8B30.ptr) {
+        free68_1425C8B30(g68_1425C8B30.ptr, s68_1425C8B30, 0x25, 0);
+    }
+    std::memset(&g68_1425C8B30, 0, 24);
+}
+
+struct G68_1425C8E00 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425C8E00 g68_1425C8E00;
+extern const char s68_1425C8E00[];
+void free68_1425C8E00(void*, const char*, int, int);
+void sub_1425C8E00() {
+    if (g68_1425C8E00.state == 3 && g68_1425C8E00.ptr) {
+        free68_1425C8E00(g68_1425C8E00.ptr, s68_1425C8E00, 0x25, 0);
+    }
+    std::memset(&g68_1425C8E00, 0, 24);
+}
+
+struct G68_1425C8E60 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425C8E60 g68_1425C8E60;
+extern const char s68_1425C8E60[];
+void free68_1425C8E60(void*, const char*, int, int);
+void sub_1425C8E60() {
+    if (g68_1425C8E60.state == 3 && g68_1425C8E60.ptr) {
+        free68_1425C8E60(g68_1425C8E60.ptr, s68_1425C8E60, 0x25, 0);
+    }
+    std::memset(&g68_1425C8E60, 0, 24);
+}
+
+struct G68_1425C8EC0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425C8EC0 g68_1425C8EC0;
+extern const char s68_1425C8EC0[];
+void free68_1425C8EC0(void*, const char*, int, int);
+void sub_1425C8EC0() {
+    if (g68_1425C8EC0.state == 3 && g68_1425C8EC0.ptr) {
+        free68_1425C8EC0(g68_1425C8EC0.ptr, s68_1425C8EC0, 0x25, 0);
+    }
+    std::memset(&g68_1425C8EC0, 0, 24);
+}
+
+struct G68_1425C8F50 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425C8F50 g68_1425C8F50;
+extern const char s68_1425C8F50[];
+void free68_1425C8F50(void*, const char*, int, int);
+void sub_1425C8F50() {
+    if (g68_1425C8F50.state == 3 && g68_1425C8F50.ptr) {
+        free68_1425C8F50(g68_1425C8F50.ptr, s68_1425C8F50, 0x25, 0);
+    }
+    std::memset(&g68_1425C8F50, 0, 24);
+}
+
+struct G68_1425C92F0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425C92F0 g68_1425C92F0;
+extern const char s68_1425C92F0[];
+void free68_1425C92F0(void*, const char*, int, int);
+void sub_1425C92F0() {
+    if (g68_1425C92F0.state == 3 && g68_1425C92F0.ptr) {
+        free68_1425C92F0(g68_1425C92F0.ptr, s68_1425C92F0, 0x25, 0);
+    }
+    std::memset(&g68_1425C92F0, 0, 24);
+}
+
+struct G68_1425C9350 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425C9350 g68_1425C9350;
+extern const char s68_1425C9350[];
+void free68_1425C9350(void*, const char*, int, int);
+void sub_1425C9350() {
+    if (g68_1425C9350.state == 3 && g68_1425C9350.ptr) {
+        free68_1425C9350(g68_1425C9350.ptr, s68_1425C9350, 0x25, 0);
+    }
+    std::memset(&g68_1425C9350, 0, 24);
+}
+
+struct G68_1425CA320 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CA320 g68_1425CA320;
+extern const char s68_1425CA320[];
+void free68_1425CA320(void*, const char*, int, int);
+void sub_1425CA320() {
+    if (g68_1425CA320.state == 3 && g68_1425CA320.ptr) {
+        free68_1425CA320(g68_1425CA320.ptr, s68_1425CA320, 0x25, 0);
+    }
+    std::memset(&g68_1425CA320, 0, 24);
+}
+
+struct G68_1425CC820 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CC820 g68_1425CC820;
+extern const char s68_1425CC820[];
+void free68_1425CC820(void*, const char*, int, int);
+void sub_1425CC820() {
+    if (g68_1425CC820.state == 3 && g68_1425CC820.ptr) {
+        free68_1425CC820(g68_1425CC820.ptr, s68_1425CC820, 0x25, 0);
+    }
+    std::memset(&g68_1425CC820, 0, 24);
+}
+
+struct G68_1425CC920 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CC920 g68_1425CC920;
+extern const char s68_1425CC920[];
+void free68_1425CC920(void*, const char*, int, int);
+void sub_1425CC920() {
+    if (g68_1425CC920.state == 3 && g68_1425CC920.ptr) {
+        free68_1425CC920(g68_1425CC920.ptr, s68_1425CC920, 0x25, 0);
+    }
+    std::memset(&g68_1425CC920, 0, 24);
+}
+
+struct G68_1425CCE60 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CCE60 g68_1425CCE60;
+extern const char s68_1425CCE60[];
+void free68_1425CCE60(void*, const char*, int, int);
+void sub_1425CCE60() {
+    if (g68_1425CCE60.state == 3 && g68_1425CCE60.ptr) {
+        free68_1425CCE60(g68_1425CCE60.ptr, s68_1425CCE60, 0x25, 0);
+    }
+    std::memset(&g68_1425CCE60, 0, 24);
+}
+
+struct G68_1425CCF10 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CCF10 g68_1425CCF10;
+extern const char s68_1425CCF10[];
+void free68_1425CCF10(void*, const char*, int, int);
+void sub_1425CCF10() {
+    if (g68_1425CCF10.state == 3 && g68_1425CCF10.ptr) {
+        free68_1425CCF10(g68_1425CCF10.ptr, s68_1425CCF10, 0x25, 0);
+    }
+    std::memset(&g68_1425CCF10, 0, 24);
+}
+
+struct G68_1425CCFD0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CCFD0 g68_1425CCFD0;
+extern const char s68_1425CCFD0[];
+void free68_1425CCFD0(void*, const char*, int, int);
+void sub_1425CCFD0() {
+    if (g68_1425CCFD0.state == 3 && g68_1425CCFD0.ptr) {
+        free68_1425CCFD0(g68_1425CCFD0.ptr, s68_1425CCFD0, 0x25, 0);
+    }
+    std::memset(&g68_1425CCFD0, 0, 24);
+}
+
+struct G68_1425CD120 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CD120 g68_1425CD120;
+extern const char s68_1425CD120[];
+void free68_1425CD120(void*, const char*, int, int);
+void sub_1425CD120() {
+    if (g68_1425CD120.state == 3 && g68_1425CD120.ptr) {
+        free68_1425CD120(g68_1425CD120.ptr, s68_1425CD120, 0x25, 0);
+    }
+    std::memset(&g68_1425CD120, 0, 24);
+}
+
+struct G68_1425CD210 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CD210 g68_1425CD210;
+extern const char s68_1425CD210[];
+void free68_1425CD210(void*, const char*, int, int);
+void sub_1425CD210() {
+    if (g68_1425CD210.state == 3 && g68_1425CD210.ptr) {
+        free68_1425CD210(g68_1425CD210.ptr, s68_1425CD210, 0x25, 0);
+    }
+    std::memset(&g68_1425CD210, 0, 24);
+}
+
+struct G68_1425CD360 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CD360 g68_1425CD360;
+extern const char s68_1425CD360[];
+void free68_1425CD360(void*, const char*, int, int);
+void sub_1425CD360() {
+    if (g68_1425CD360.state == 3 && g68_1425CD360.ptr) {
+        free68_1425CD360(g68_1425CD360.ptr, s68_1425CD360, 0x25, 0);
+    }
+    std::memset(&g68_1425CD360, 0, 24);
+}
+
+struct G68_1425CD6B0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CD6B0 g68_1425CD6B0;
+extern const char s68_1425CD6B0[];
+void free68_1425CD6B0(void*, const char*, int, int);
+void sub_1425CD6B0() {
+    if (g68_1425CD6B0.state == 3 && g68_1425CD6B0.ptr) {
+        free68_1425CD6B0(g68_1425CD6B0.ptr, s68_1425CD6B0, 0x25, 0);
+    }
+    std::memset(&g68_1425CD6B0, 0, 24);
+}
+
+struct G68_1425CD750 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CD750 g68_1425CD750;
+extern const char s68_1425CD750[];
+void free68_1425CD750(void*, const char*, int, int);
+void sub_1425CD750() {
+    if (g68_1425CD750.state == 3 && g68_1425CD750.ptr) {
+        free68_1425CD750(g68_1425CD750.ptr, s68_1425CD750, 0x25, 0);
+    }
+    std::memset(&g68_1425CD750, 0, 24);
+}
+
+struct G68_1425CD7F0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CD7F0 g68_1425CD7F0;
+extern const char s68_1425CD7F0[];
+void free68_1425CD7F0(void*, const char*, int, int);
+void sub_1425CD7F0() {
+    if (g68_1425CD7F0.state == 3 && g68_1425CD7F0.ptr) {
+        free68_1425CD7F0(g68_1425CD7F0.ptr, s68_1425CD7F0, 0x25, 0);
+    }
+    std::memset(&g68_1425CD7F0, 0, 24);
+}
+
+struct G68_1425CD950 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CD950 g68_1425CD950;
+extern const char s68_1425CD950[];
+void free68_1425CD950(void*, const char*, int, int);
+void sub_1425CD950() {
+    if (g68_1425CD950.state == 3 && g68_1425CD950.ptr) {
+        free68_1425CD950(g68_1425CD950.ptr, s68_1425CD950, 0x25, 0);
+    }
+    std::memset(&g68_1425CD950, 0, 24);
+}
+
+struct G68_1425CDA00 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CDA00 g68_1425CDA00;
+extern const char s68_1425CDA00[];
+void free68_1425CDA00(void*, const char*, int, int);
+void sub_1425CDA00() {
+    if (g68_1425CDA00.state == 3 && g68_1425CDA00.ptr) {
+        free68_1425CDA00(g68_1425CDA00.ptr, s68_1425CDA00, 0x25, 0);
+    }
+    std::memset(&g68_1425CDA00, 0, 24);
+}
+
+struct G68_1425CDB90 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CDB90 g68_1425CDB90;
+extern const char s68_1425CDB90[];
+void free68_1425CDB90(void*, const char*, int, int);
+void sub_1425CDB90() {
+    if (g68_1425CDB90.state == 3 && g68_1425CDB90.ptr) {
+        free68_1425CDB90(g68_1425CDB90.ptr, s68_1425CDB90, 0x25, 0);
+    }
+    std::memset(&g68_1425CDB90, 0, 24);
+}
+
+struct G68_1425CDC40 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CDC40 g68_1425CDC40;
+extern const char s68_1425CDC40[];
+void free68_1425CDC40(void*, const char*, int, int);
+void sub_1425CDC40() {
+    if (g68_1425CDC40.state == 3 && g68_1425CDC40.ptr) {
+        free68_1425CDC40(g68_1425CDC40.ptr, s68_1425CDC40, 0x25, 0);
+    }
+    std::memset(&g68_1425CDC40, 0, 24);
+}
+
+struct G68_1425CDD90 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CDD90 g68_1425CDD90;
+extern const char s68_1425CDD90[];
+void free68_1425CDD90(void*, const char*, int, int);
+void sub_1425CDD90() {
+    if (g68_1425CDD90.state == 3 && g68_1425CDD90.ptr) {
+        free68_1425CDD90(g68_1425CDD90.ptr, s68_1425CDD90, 0x25, 0);
+    }
+    std::memset(&g68_1425CDD90, 0, 24);
+}
+
+struct G68_1425CDE90 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CDE90 g68_1425CDE90;
+extern const char s68_1425CDE90[];
+void free68_1425CDE90(void*, const char*, int, int);
+void sub_1425CDE90() {
+    if (g68_1425CDE90.state == 3 && g68_1425CDE90.ptr) {
+        free68_1425CDE90(g68_1425CDE90.ptr, s68_1425CDE90, 0x25, 0);
+    }
+    std::memset(&g68_1425CDE90, 0, 24);
+}
+
+struct G68_1425CDF20 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CDF20 g68_1425CDF20;
+extern const char s68_1425CDF20[];
+void free68_1425CDF20(void*, const char*, int, int);
+void sub_1425CDF20() {
+    if (g68_1425CDF20.state == 3 && g68_1425CDF20.ptr) {
+        free68_1425CDF20(g68_1425CDF20.ptr, s68_1425CDF20, 0x25, 0);
+    }
+    std::memset(&g68_1425CDF20, 0, 24);
+}
+
+struct G68_1425CE040 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CE040 g68_1425CE040;
+extern const char s68_1425CE040[];
+void free68_1425CE040(void*, const char*, int, int);
+void sub_1425CE040() {
+    if (g68_1425CE040.state == 3 && g68_1425CE040.ptr) {
+        free68_1425CE040(g68_1425CE040.ptr, s68_1425CE040, 0x25, 0);
+    }
+    std::memset(&g68_1425CE040, 0, 24);
+}
+
+struct G68_1425CE0A0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CE0A0 g68_1425CE0A0;
+extern const char s68_1425CE0A0[];
+void free68_1425CE0A0(void*, const char*, int, int);
+void sub_1425CE0A0() {
+    if (g68_1425CE0A0.state == 3 && g68_1425CE0A0.ptr) {
+        free68_1425CE0A0(g68_1425CE0A0.ptr, s68_1425CE0A0, 0x25, 0);
+    }
+    std::memset(&g68_1425CE0A0, 0, 24);
+}
+
+struct G68_1425CE180 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CE180 g68_1425CE180;
+extern const char s68_1425CE180[];
+void free68_1425CE180(void*, const char*, int, int);
+void sub_1425CE180() {
+    if (g68_1425CE180.state == 3 && g68_1425CE180.ptr) {
+        free68_1425CE180(g68_1425CE180.ptr, s68_1425CE180, 0x25, 0);
+    }
+    std::memset(&g68_1425CE180, 0, 24);
+}
+
+struct G68_1425CF520 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CF520 g68_1425CF520;
+extern const char s68_1425CF520[];
+void free68_1425CF520(void*, const char*, int, int);
+void sub_1425CF520() {
+    if (g68_1425CF520.state == 3 && g68_1425CF520.ptr) {
+        free68_1425CF520(g68_1425CF520.ptr, s68_1425CF520, 0x25, 0);
+    }
+    std::memset(&g68_1425CF520, 0, 24);
+}
+
+struct G68_1425CF820 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CF820 g68_1425CF820;
+extern const char s68_1425CF820[];
+void free68_1425CF820(void*, const char*, int, int);
+void sub_1425CF820() {
+    if (g68_1425CF820.state == 3 && g68_1425CF820.ptr) {
+        free68_1425CF820(g68_1425CF820.ptr, s68_1425CF820, 0x25, 0);
+    }
+    std::memset(&g68_1425CF820, 0, 24);
+}
+
+struct G68_1425CF8C0 { void* ptr; u64 a; u64 b; int state; };
+extern G68_1425CF8C0 g68_1425CF8C0;
+extern const char s68_1425CF8C0[];
+void free68_1425CF8C0(void*, const char*, int, int);
+void sub_1425CF8C0() {
+    if (g68_1425CF8C0.state == 3 && g68_1425CF8C0.ptr) {
+        free68_1425CF8C0(g68_1425CF8C0.ptr, s68_1425CF8C0, 0x25, 0);
+    }
+    std::memset(&g68_1425CF8C0, 0, 24);
+}
 } // namespace wow
