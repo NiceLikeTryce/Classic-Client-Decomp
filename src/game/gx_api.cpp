@@ -58330,4 +58330,91 @@ void sub_1401E62E0() {
     fn_atexit141_1401E62E0(&g_at141_1401E62E0);
 }
 
+
+
+// Batch 358
+void* fn_alloc103_1401EB640(u32, u32, const char*, u32, u32);
+void fn_atexit103_1401EB640(void*);
+extern void* g_ptr103_1401EB640;
+extern u8 g_at103_1401EB640;
+extern const char s_arr103_1401EB640[] = { (char)0x44, 'x', 0 };
+void sub_1401EB640() {
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr103_1401EB640 + 1;
+    u32 c = (u8)s_arr103_1401EB640[0];
+    if (c) {
+        do {
+            h = (h ^ c) * 0x1000193u;
+            c = (u8)*p++;
+        } while (c);
+    }
+    void* mem = fn_alloc103_1401EB640(0x1, 0xb, s_arr103_1401EB640, h, 0x1e7);
+    g_ptr103_1401EB640 = mem;
+    fn_atexit103_1401EB640(&g_at103_1401EB640);
+}
+
+void* fn_alloc103_1401EB6D0(u32, u32, const char*, u32, u32);
+void fn_atexit103_1401EB6D0(void*);
+extern void* g_ptr103_1401EB6D0;
+extern u8 g_at103_1401EB6D0;
+extern const char s_arr103_1401EB6D0[] = { (char)0x44, 'x', 0 };
+void sub_1401EB6D0() {
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr103_1401EB6D0 + 1;
+    u32 c = (u8)s_arr103_1401EB6D0[0];
+    if (c) {
+        do {
+            h = (h ^ c) * 0x1000193u;
+            c = (u8)*p++;
+        } while (c);
+    }
+    void* mem = fn_alloc103_1401EB6D0(0x1, 0xb, s_arr103_1401EB6D0, h, 0x1e7);
+    g_ptr103_1401EB6D0 = mem;
+    fn_atexit103_1401EB6D0(&g_at103_1401EB6D0);
+}
+
+void* fn_alloc116_1401EB740(u32, u32, const char*, u32, u32);
+void* fn_ctor116_1401EB740(void*);
+void fn_atexit116_1401EB740(void*);
+extern void* g_ptr116_1401EB740;
+extern u8 g_at116_1401EB740;
+extern const char s_arr116_1401EB740[] = { (char)0x44, 'x', 0 };
+void sub_1401EB740() {
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr116_1401EB740 + 1;
+    u32 c = (u8)s_arr116_1401EB740[0];
+    if (c) {
+        do {
+            h = (h ^ c) * 0x1000193u;
+            c = (u8)*p++;
+        } while (c);
+    }
+    void* mem = fn_alloc116_1401EB740(0x20, 0xb, s_arr116_1401EB740, h, 0x1e7);
+    void* obj = mem ? fn_ctor116_1401EB740(mem) : nullptr;
+    g_ptr116_1401EB740 = obj;
+    fn_atexit116_1401EB740(&g_at116_1401EB740);
+}
+
+void* fn_alloc116_1401F54F0(u32, u32, const char*, u32, u32);
+void* fn_ctor116_1401F54F0(void*);
+void fn_atexit116_1401F54F0(void*);
+extern void* g_ptr116_1401F54F0;
+extern u8 g_at116_1401F54F0;
+extern const char s_arr116_1401F54F0[] = { (char)0x44, 'x', 0 };
+void sub_1401F54F0() {
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr116_1401F54F0 + 1;
+    u32 c = (u8)s_arr116_1401F54F0[0];
+    if (c) {
+        do {
+            h = (h ^ c) * 0x1000193u;
+            c = (u8)*p++;
+        } while (c);
+    }
+    void* mem = fn_alloc116_1401F54F0(0x70, 0xb, s_arr116_1401F54F0, h, 0x1e7);
+    void* obj = mem ? fn_ctor116_1401F54F0(mem) : nullptr;
+    g_ptr116_1401F54F0 = obj;
+    fn_atexit116_1401F54F0(&g_at116_1401F54F0);
+}
+
 } // namespace wow
