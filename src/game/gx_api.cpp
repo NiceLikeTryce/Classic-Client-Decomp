@@ -114037,4 +114037,9 @@ float sub_141ADB6C0() { return g_flt_141ADB6C0; }
 float sub_1423CDCB0(float* p) { return p[13]; }
 void sub_142526B80(float* p, float v) { p[86] = v; }
 
+
+// Batch 425
+bool sub_14036C7F0(u64* p) { return p[4] != 0; }
+bool sub_141393080(u64* p) { return p[6] != 0; }
+
 } // namespace wow
