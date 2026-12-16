@@ -114611,4 +114611,23 @@ void sub_14221E0A0(char* a, void* b) {
     fn15_14221E0A0(b, *(void**)(a + 8));
 }
 
+
+// Batch 436
+void* fn79a_14163CFB0();
+u32 fn79b_14163CFB0(void*);
+void lua_pushnum79_14163CFB0(void*, double);
+void lua_pushnil79_14163CFB0(void*);
+int sub_14163CFB0(void* L) {
+    void* p = fn79a_14163CFB0();
+    if (p) {
+        u32 v = fn79b_14163CFB0(p);
+        if (v) {
+            lua_pushnum79_14163CFB0(L, (double)v);
+            return 1;
+        }
+    }
+    lua_pushnil79_14163CFB0(L);
+    return 1;
+}
+
 } // namespace wow
