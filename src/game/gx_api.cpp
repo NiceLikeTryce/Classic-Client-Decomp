@@ -151211,4 +151211,41 @@ int sub_140965A10(float x) {
     return 1;
 }
 
+// Batch 622
+static void* g_p_140A0D120;
+static char g_s_140A0D120;
+void g1_140A0D120(void*, char*, u8, u32, u8, u8);
+u32 sub_140A0D120() {
+    g1_140A0D120(g_p_140A0D120, &g_s_140A0D120, 1, 0, 0, 1);
+    return 0;
+}
+static char g_s_140A26D50;
+static void* g_out_140A26D50;
+void* g1_140A26D50(u8, u32, u32, u32, char*);
+void sub_140A26D50() {
+    g_out_140A26D50 = g1_140A26D50(1, 0, 2, 3072u, &g_s_140A26D50);
+}
+struct R16_14103F730 { char pad[12]; u8 flag; };
+R16_14103F730* g1_14103F730(R16_14103F730*, void*, u32);
+bool sub_14103F730(void* a, u32 b) {
+    R16_14103F730 r;
+    return g1_14103F730(&r, a, b)->flag != 0;
+}
+struct S16_14109C5C0 { __m128 v; };
+void g1_14109C5C0(void*, void*, S16_14109C5C0*);
+void sub_14109C5C0(void* a, void* b, const S16_14109C5C0* c) {
+    S16_14109C5C0 tmp;
+    tmp.v = c->v;
+    g1_14109C5C0(a, b, &tmp);
+}
+static char g_s_1412F1D60;
+void g1_1412F1D60(char*, u32, u32, u32, u8, u8);
+void sub_1412F1D60(void*, u32 b) {
+    g1_1412F1D60(&g_s_1412F1D60, 4194304u, 1, b, 0, 1);
+}
+void g1_1413B6740(void*, void*, u32, u8, u8, void*);
+void sub_1413B6740(void* a, void* b, u8 c, void* d) {
+    g1_1413B6740(a, b, 0, c, 0, d);
+}
+
 } // namespace wow
