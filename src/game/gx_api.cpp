@@ -113646,4 +113646,79 @@ void sub_142554FF0(void* self, Node124_142554FF0* n) {
     }
 }
 
+
+// Batch 417
+struct S47b_14094A230 { char pad[492]; u32 flags; };
+S47b_14094A230* fn47ba_14094A230(void*, int);
+void fn47bb_14094A230(void*, u32);
+int sub_14094A230(void* p) {
+    S47b_14094A230* s = fn47ba_14094A230(p, 0);
+    fn47bb_14094A230(p, (s->flags >> 10) & 1);
+    return 1;
+}
+struct S47b_14094A2D0 { char pad[492]; u32 flags; };
+S47b_14094A2D0* fn47ba_14094A2D0(void*, int);
+void fn47bb_14094A2D0(void*, u32);
+int sub_14094A2D0(void* p) {
+    S47b_14094A2D0* s = fn47ba_14094A2D0(p, 0);
+    fn47bb_14094A2D0(p, (s->flags >> 2) & 1);
+    return 1;
+}
+struct S47b_14094B4F0 { char pad[492]; u32 flags; };
+S47b_14094B4F0* fn47ba_14094B4F0(void*, int);
+void fn47bb_14094B4F0(void*, u32);
+int sub_14094B4F0(void* p) {
+    S47b_14094B4F0* s = fn47ba_14094B4F0(p, 0);
+    fn47bb_14094B4F0(p, (s->flags >> 4) & 1);
+    return 1;
+}
+struct S47b_14094BA50 { char pad[508]; u32 flags; };
+S47b_14094BA50* fn47ba_14094BA50(void*, int);
+void fn47bb_14094BA50(void*, u32);
+int sub_14094BA50(void* p) {
+    S47b_14094BA50* s = fn47ba_14094BA50(p, 0);
+    fn47bb_14094BA50(p, (s->flags >> 4) & 1);
+    return 1;
+}
+struct S47b_14094BB10 { char pad[508]; u32 flags; };
+S47b_14094BB10* fn47ba_14094BB10(void*, int);
+void fn47bb_14094BB10(void*, u32);
+int sub_14094BB10(void* p) {
+    S47b_14094BB10* s = fn47ba_14094BB10(p, 0);
+    fn47bb_14094BB10(p, (s->flags >> 5) & 1);
+    return 1;
+}
+struct S47b_14094BBD0 { char pad[508]; u32 flags; };
+S47b_14094BBD0* fn47ba_14094BBD0(void*, int);
+void fn47bb_14094BBD0(void*, u32);
+int sub_14094BBD0(void* p) {
+    S47b_14094BBD0* s = fn47ba_14094BBD0(p, 0);
+    fn47bb_14094BBD0(p, (s->flags >> 6) & 1);
+    return 1;
+}
+struct S47b_14094BD80 { char pad[760]; u32 flags; };
+S47b_14094BD80* fn47ba_14094BD80(void*, int);
+void fn47bb_14094BD80(void*, u32);
+int sub_14094BD80(void* p) {
+    S47b_14094BD80* s = fn47ba_14094BD80(p, 0);
+    fn47bb_14094BD80(p, (s->flags >> 13) & 1);
+    return 1;
+}
+struct S47b_14094C370 { char pad[492]; u32 flags; };
+S47b_14094C370* fn47ba_14094C370(void*, int);
+void fn47bb_14094C370(void*, u32);
+int sub_14094C370(void* p) {
+    S47b_14094C370* s = fn47ba_14094C370(p, 0);
+    fn47bb_14094C370(p, (s->flags >> 25) & 1);
+    return 1;
+}
+struct S47b_14247EB40 { char pad[784]; u32 flags; };
+S47b_14247EB40* fn47ba_14247EB40(void*, int);
+void fn47bb_14247EB40(void*, u32);
+int sub_14247EB40(void* p) {
+    S47b_14247EB40* s = fn47ba_14247EB40(p, 0);
+    fn47bb_14247EB40(p, (s->flags >> 14) & 1);
+    return 1;
+}
+
 } // namespace wow
