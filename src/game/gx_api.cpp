@@ -1630,6 +1630,44 @@ extern "C" void* h_211_24();
 extern "C" void h_211_26(void*, void*);
 extern u8 g_211_26;
 extern "C" i32 h_211_19(void*);
+template <int Id>
+struct C_212_59 {
+    u64 m_08, m_10, m_18, m_20, m_28, m_30;
+    virtual void dtor() {}
+    __forceinline C_212_59() { h_210_51c(&m_08); m_10 = 0; m_18 = 0; m_20 = 0; m_28 = 0; m_30 = 0; }
+};
+struct C_212_50 {
+    u64 m_08, m_10, m_18;
+    u32 m_20;
+    virtual void dtor() {}
+    __forceinline C_212_50() { h_210_51c(&m_08); m_10 = 0; m_18 = 0; m_20 = 0; }
+};
+struct C_212_46 {
+    u64 m_08;
+    u32 m_10, m_14;
+    virtual void dtor() {}
+    __forceinline C_212_46() { h_210_51c(&m_08); m_14 = 0; m_10 = 0; }
+};
+extern "C" void h_212_post(void*);
+struct C_212_58a {
+    u64 m_08, pad10, pad18, m_20, m_28;
+    u32 m_30;
+    virtual void dtor() {}
+    __forceinline C_212_58a() { h_210_51c(&m_08); m_20 = 0; m_28 = 0; m_30 = 0; h_212_post(this); }
+};
+struct C_212_58b {
+    u64 m_08, pad10, m_18, m_20;
+    u32 m_28;
+    virtual void dtor() {}
+    __forceinline C_212_58b() { h_210_51c(&m_08); m_18 = 0; m_20 = 0; m_28 = 0; h_212_post(this); }
+};
+struct C_212_66 {
+    u64 m_08, pad10, pad18, pad20, m_28, m_30, pad38, m_40, m_48, m_50;
+    virtual void dtor() {}
+    __forceinline C_212_66() { h_210_51c(&m_08); m_28 = 0; m_30 = 0; m_40 = 0; m_48 = 0; m_50 = 0; h_212_post(this); }
+};
+struct Vec4_212 { f32 x, y, z, w; };
+extern void (*g_3F0440_fn)(i32);
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7800,4 +7838,41 @@ u8 sub_140B91890(u8* a, u8* b) { *(u32*)a = *(u32*)b; h_209_24(a + 8, b + 8); re
 u8 sub_140B929A0(u8* a, u8* b) { *(u32*)a = *(u32*)b; h_209_24(a + 8, b + 8); return 1; }
 u8 sub_1424947D0(void* a) { return h_211_19(a) != 0; }
 u8 sub_142494810(void* a) { return h_211_19(a) != 0; }
+
+C_212_59<0>* sub_141E04440(C_212_59<0>* s) { return new (s) C_212_59<0>(); }
+C_212_59<1>* sub_141E79590(C_212_59<1>* s) { return new (s) C_212_59<1>(); }
+C_212_59<2>* sub_141F07B10(C_212_59<2>* s) { return new (s) C_212_59<2>(); }
+C_212_50* sub_141E57340(C_212_50* s) { return new (s) C_212_50(); }
+C_212_58a* sub_141DD8970(C_212_58a* s) { return new (s) C_212_58a(); }
+C_212_58b* sub_141DD8A10(C_212_58b* s) { return new (s) C_212_58b(); }
+
+u8 sub_140A894D0(u8* a, u8* b) {
+    *(Vec4_212*)(a + 0x38) = *(Vec4_212*)(b + 0x38);
+    h_209_24(a + 0x20, b + 0x20);
+    return 1;
+}
+
+u8 sub_140A89C40(u8* a, u8* b) {
+    a[0x20] = b[0x20];
+    a[0x21] = b[0x21];
+    *(Vec4_212*)(a + 0x28) = *(Vec4_212*)(b + 0x28);
+    h_209_24(a + 0x38, b + 0x38);
+    return 1;
+}
+
+u8 sub_140B24730(u8* a, u8* b) {
+    a[0x20] = b[0x20];
+    *(u32*)(a + 0x24) = *(u32*)(b + 0x24);
+    h_209_24(a + 0x28, b + 0x28);
+    return 1;
+}
+
+u8 sub_140C18060(u8* a, u8* b) {
+    *(u32*)(a + 0x20) = *(u32*)(b + 0x20);
+    a[0x38] = b[0x38];
+    *(Vec4_212*)(a + 0x28) = *(Vec4_212*)(b + 0x28);
+    h_209_24(a + 0x40, b + 0x40);
+    return 1;
+}
+
 } // namespace wow
