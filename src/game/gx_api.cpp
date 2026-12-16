@@ -151334,4 +151334,33 @@ void sub_141879D40() {
     g1_141879D40(&tmp);
 }
 
+// Batch 625
+void* g1_1418BF400();
+static char g_s_1418BF400;
+void g2_1418BF400(void*, u32, u8, char*, u64);
+void sub_1418BF400() {
+    g2_1418BF400(g1_1418BF400(), 96, 5, &g_s_1418BF400, 0);
+}
+void g1_1418F0960(void*, u32, void*, void*, char*);
+float sub_1418F0960(char* p, void*, void* r8p, void* r9p, void* e) {
+    g1_1418F0960(e, *(u32*)(p + 48), r8p, r9p, p);
+    return 0.0f;
+}
+struct S16_1419E3E40 { __m128 v; };
+void g1_1419E3E40(S16_1419E3E40*);
+u32 sub_1419E3E40(const S16_1419E3E40* p) {
+    S16_1419E3E40 tmp;
+    tmp.v = p->v;
+    g1_1419E3E40(&tmp);
+    return 1;
+}
+void g1_141A84920(u32, u32, u32, u32, u8);
+void sub_141A84920(u32 a, u8 b) {
+    g1_141A84920(0, 0, 0, a, b);
+}
+struct S_141BD8A20 { void* pad; void (*fn)(void*, void*, void*, u32, void*, void*); };
+void sub_141BD8A20(char* p, void** b, void* c, u32* d, void* e) {
+    ((S_141BD8A20*)p)->fn(*(void**)(p + 88), *b, c, *d, e, p + 16);
+}
+
 } // namespace wow
