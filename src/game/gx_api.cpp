@@ -50904,4 +50904,120 @@ void sub_14221ED30(Node94** head) {
     }
 }
 
+struct Node102 { u64 f0; Node102* next; u8 pad10[0x10]; u8 f20[0x18]; void (*fn)(u64, u8*, u64, u8); u64 f40; };
+struct Sub94 { u64 f0; u64 f8; };
+struct S94 { void* vtbl; Sub94* f8; u8 flags; u64 p18; };
+
+extern S94* gd_141DF5530;
+extern void fn1_141DF5530(u32, u64, u64);
+extern void fn2_141DF5530(Sub94**, u64);
+void sub_141DF5530(S94* self, u64 a2);
+
+extern S94* gd_141DF5590;
+extern void fn1_141DF5590(u32, u64, u64);
+extern void fn2_141DF5590(Sub94**, u64);
+void sub_141DF5590(S94* self, u64 a2);
+
+extern S94* gd_141DF55F0;
+extern void fn1_141DF55F0(u32, u64, u64);
+extern void fn2_141DF55F0(Sub94**, u64);
+void sub_141DF55F0(S94* self, u64 a2);
+
+extern S94* gd_141E8FC70;
+extern void fn1_141E8FC70(u32, u64, u64);
+extern void fn2_141E8FC70(Sub94**, u64);
+void sub_141E8FC70(S94* self, u64 a2);
+
+extern S94* gd_141EA2CA0;
+extern void fn1_141EA2CA0(u32, u64, u64);
+extern void fn2_141EA2CA0(Sub94**, u64);
+void sub_141EA2CA0(S94* self, u64 a2);
+
+extern S94* gd_141EC22A0;
+extern void fn1_141EC22A0(u32, u64, u64);
+extern void fn2_141EC22A0(Sub94**, u64);
+void sub_141EC22A0(S94* self, u64 a2);
+
+extern S94* gd_141EC2740;
+extern void fn1_141EC2740(u32, u64, u64);
+extern void fn2_141EC2740(Sub94**, u64);
+void sub_141EC2740(S94* self, u64 a2);
+
+void sub_141DF5530(S94* self, u64 a2) {
+    if (self->flags & 1) {
+        u64 v = self->p18;
+        if (!v) v = gd_141DF5530->p18;
+        fn1_141DF5530(1, v, a2);
+    }
+    if (self->f8 && self->f8->f8) {
+        fn2_141DF5530(&self->f8, a2);
+    }
+}
+
+void sub_141DF5590(S94* self, u64 a2) {
+    if (self->flags & 1) {
+        u64 v = self->p18;
+        if (!v) v = gd_141DF5590->p18;
+        fn1_141DF5590(1, v, a2);
+    }
+    if (self->f8 && self->f8->f8) {
+        fn2_141DF5590(&self->f8, a2);
+    }
+}
+
+void sub_141DF55F0(S94* self, u64 a2) {
+    if (self->flags & 1) {
+        u64 v = self->p18;
+        if (!v) v = gd_141DF55F0->p18;
+        fn1_141DF55F0(1, v, a2);
+    }
+    if (self->f8 && self->f8->f8) {
+        fn2_141DF55F0(&self->f8, a2);
+    }
+}
+
+void sub_141E8FC70(S94* self, u64 a2) {
+    if (self->flags & 1) {
+        u64 v = self->p18;
+        if (!v) v = gd_141E8FC70->p18;
+        fn1_141E8FC70(1, v, a2);
+    }
+    if (self->f8 && self->f8->f8) {
+        fn2_141E8FC70(&self->f8, a2);
+    }
+}
+
+void sub_141EA2CA0(S94* self, u64 a2) {
+    if (self->flags & 1) {
+        u64 v = self->p18;
+        if (!v) v = gd_141EA2CA0->p18;
+        fn1_141EA2CA0(1, v, a2);
+    }
+    if (self->f8 && self->f8->f8) {
+        fn2_141EA2CA0(&self->f8, a2);
+    }
+}
+
+void sub_141EC22A0(S94* self, u64 a2) {
+    if (self->flags & 1) {
+        u64 v = self->p18;
+        if (!v) v = gd_141EC22A0->p18;
+        fn1_141EC22A0(1, v, a2);
+    }
+    if (self->f8 && self->f8->f8) {
+        fn2_141EC22A0(&self->f8, a2);
+    }
+}
+
+void sub_141EC2740(S94* self, u64 a2) {
+    if (self->flags & 1) {
+        u64 v = self->p18;
+        if (!v) v = gd_141EC2740->p18;
+        fn1_141EC2740(1, v, a2);
+    }
+    if (self->f8 && self->f8->f8) {
+        fn2_141EC2740(&self->f8, a2);
+    }
+}
+
 } // namespace wow
