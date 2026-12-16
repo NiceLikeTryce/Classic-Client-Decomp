@@ -150748,4 +150748,44 @@ void sub_1414A5CF0(char* p) {
     *(char**)(p + 8) += 144;
 }
 
+// Batch 608
+void* g1_1414A6030(char*);
+void sub_1414A6030(char* p) {
+    void* r = g1_1414A6030(*(char**)(p + 8));
+    *(char**)(p + 8) += 64;
+    (*(void***)(p + 16))[*(u32*)(p + 40)] = r;
+    (*(u32*)(p + 40))++;
+}
+void* g1_1414A6180(char*);
+void sub_1414A6180(char* p) {
+    void* r = g1_1414A6180(*(char**)(p + 8));
+    *(char**)(p + 8) += 112;
+    (*(void***)(p + 24))[*(u32*)(p + 44)] = r;
+    (*(u32*)(p + 44))++;
+}
+void* g1_1414A61B0(char*);
+void sub_1414A61B0(char* p) {
+    void* r = g1_1414A61B0(*(char**)(p + 8));
+    *(char**)(p + 8) += 112;
+    (*(void***)(p + 24))[*(u32*)(p + 44)] = r;
+    (*(u32*)(p + 44))++;
+}
+static char g_s_1416D69F0;
+void g1_1416D69F0(void*, char*);
+void* sub_1416D69F0(void* p) {
+    g1_1416D69F0(p, &g_s_1416D69F0);
+    return p;
+}
+void g1_1416D8F60(void*, u32);
+void* sub_1416D8F60(void* p) {
+    g1_1416D8F60(p, 32);
+    return p;
+}
+static char g_s_1416D9040;
+void g1_1416D9040(void*, char*);
+void* sub_1416D9040(void* p) {
+    g1_1416D9040(p, &g_s_1416D9040);
+    return p;
+}
+
 } // namespace wow
