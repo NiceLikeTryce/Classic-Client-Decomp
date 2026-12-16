@@ -144460,4 +144460,593 @@ long long sub_1424CC3B0(E31_1424CC3B0* a, E31_1424CC3B0* b) { return b - a; }
 struct E31_1424F46E0 { u8 b[344]; };
 long long sub_1424F46E0(E31_1424F46E0* a, E31_1424F46E0* b) { return b - a; }
 
+// Batch 507
+extern void* g35a_1401EED50;
+extern u32 g35b_1401EED50;
+extern void* g35c_1401EED50;
+extern void* g35d_1401EED50;
+extern void* g35e_1401EED50;
+void sub_1401EED50() {
+    void* p = g35a_1401EED50;
+    ++g35b_1401EED50;
+    g35c_1401EED50 = p;
+    g35d_1401EED50 = &g35e_1401EED50;
+}
+extern void* g35a_1401EED80;
+extern u32 g35b_1401EED80;
+extern void* g35c_1401EED80;
+extern void* g35d_1401EED80;
+extern void* g35e_1401EED80;
+void sub_1401EED80() {
+    void* p = g35a_1401EED80;
+    ++g35b_1401EED80;
+    g35c_1401EED80 = p;
+    g35d_1401EED80 = &g35e_1401EED80;
+}
+extern void* g35a_1401EEDB0;
+extern u32 g35b_1401EEDB0;
+extern void* g35c_1401EEDB0;
+extern void* g35d_1401EEDB0;
+extern void* g35e_1401EEDB0;
+void sub_1401EEDB0() {
+    void* p = g35a_1401EEDB0;
+    ++g35b_1401EEDB0;
+    g35c_1401EEDB0 = p;
+    g35d_1401EEDB0 = &g35e_1401EEDB0;
+}
+extern void* g35a_1401EEDE0;
+extern u32 g35b_1401EEDE0;
+extern void* g35c_1401EEDE0;
+extern void* g35d_1401EEDE0;
+extern void* g35e_1401EEDE0;
+void sub_1401EEDE0() {
+    void* p = g35a_1401EEDE0;
+    ++g35b_1401EEDE0;
+    g35c_1401EEDE0 = p;
+    g35d_1401EEDE0 = &g35e_1401EEDE0;
+}
+extern void* g35a_1401EEE10;
+extern u32 g35b_1401EEE10;
+extern void* g35c_1401EEE10;
+extern void* g35d_1401EEE10;
+extern void* g35e_1401EEE10;
+void sub_1401EEE10() {
+    void* p = g35a_1401EEE10;
+    ++g35b_1401EEE10;
+    g35c_1401EEE10 = p;
+    g35d_1401EEE10 = &g35e_1401EEE10;
+}
+extern void* g35a_1401EEE40;
+extern u32 g35b_1401EEE40;
+extern void* g35c_1401EEE40;
+extern void* g35d_1401EEE40;
+extern void* g35e_1401EEE40;
+void sub_1401EEE40() {
+    void* p = g35a_1401EEE40;
+    ++g35b_1401EEE40;
+    g35c_1401EEE40 = p;
+    g35d_1401EEE40 = &g35e_1401EEE40;
+}
+extern void* g35a_1401EEE70;
+extern u32 g35b_1401EEE70;
+extern void* g35c_1401EEE70;
+extern void* g35d_1401EEE70;
+extern void* g35e_1401EEE70;
+void sub_1401EEE70() {
+    void* p = g35a_1401EEE70;
+    ++g35b_1401EEE70;
+    g35c_1401EEE70 = p;
+    g35d_1401EEE70 = &g35e_1401EEE70;
+}
+extern void* g35a_1401EEEA0;
+extern u32 g35b_1401EEEA0;
+extern void* g35c_1401EEEA0;
+extern void* g35d_1401EEEA0;
+extern void* g35e_1401EEEA0;
+void sub_1401EEEA0() {
+    void* p = g35a_1401EEEA0;
+    ++g35b_1401EEEA0;
+    g35c_1401EEEA0 = p;
+    g35d_1401EEEA0 = &g35e_1401EEEA0;
+}
+extern void* g35a_1401EEED0;
+extern u32 g35b_1401EEED0;
+extern void* g35c_1401EEED0;
+extern void* g35d_1401EEED0;
+extern void* g35e_1401EEED0;
+void sub_1401EEED0() {
+    void* p = g35a_1401EEED0;
+    ++g35b_1401EEED0;
+    g35c_1401EEED0 = p;
+    g35d_1401EEED0 = &g35e_1401EEED0;
+}
+extern void* g35a_1401EEF00;
+extern u32 g35b_1401EEF00;
+extern void* g35c_1401EEF00;
+extern void* g35d_1401EEF00;
+extern void* g35e_1401EEF00;
+void sub_1401EEF00() {
+    void* p = g35a_1401EEF00;
+    ++g35b_1401EEF00;
+    g35c_1401EEF00 = p;
+    g35d_1401EEF00 = &g35e_1401EEF00;
+}
+extern void* g35a_1401EEF30;
+extern u32 g35b_1401EEF30;
+extern void* g35c_1401EEF30;
+extern void* g35d_1401EEF30;
+extern void* g35e_1401EEF30;
+void sub_1401EEF30() {
+    void* p = g35a_1401EEF30;
+    ++g35b_1401EEF30;
+    g35c_1401EEF30 = p;
+    g35d_1401EEF30 = &g35e_1401EEF30;
+}
+extern void* g35a_1401EEF60;
+extern u32 g35b_1401EEF60;
+extern void* g35c_1401EEF60;
+extern void* g35d_1401EEF60;
+extern void* g35e_1401EEF60;
+void sub_1401EEF60() {
+    void* p = g35a_1401EEF60;
+    ++g35b_1401EEF60;
+    g35c_1401EEF60 = p;
+    g35d_1401EEF60 = &g35e_1401EEF60;
+}
+extern void* g35a_1401EEF90;
+extern u32 g35b_1401EEF90;
+extern void* g35c_1401EEF90;
+extern void* g35d_1401EEF90;
+extern void* g35e_1401EEF90;
+void sub_1401EEF90() {
+    void* p = g35a_1401EEF90;
+    ++g35b_1401EEF90;
+    g35c_1401EEF90 = p;
+    g35d_1401EEF90 = &g35e_1401EEF90;
+}
+extern void* g35a_1401EEFC0;
+extern u32 g35b_1401EEFC0;
+extern void* g35c_1401EEFC0;
+extern void* g35d_1401EEFC0;
+extern void* g35e_1401EEFC0;
+void sub_1401EEFC0() {
+    void* p = g35a_1401EEFC0;
+    ++g35b_1401EEFC0;
+    g35c_1401EEFC0 = p;
+    g35d_1401EEFC0 = &g35e_1401EEFC0;
+}
+extern void* g35a_1401EF050;
+extern u32 g35b_1401EF050;
+extern void* g35c_1401EF050;
+extern void* g35d_1401EF050;
+extern void* g35e_1401EF050;
+void sub_1401EF050() {
+    void* p = g35a_1401EF050;
+    ++g35b_1401EF050;
+    g35c_1401EF050 = p;
+    g35d_1401EF050 = &g35e_1401EF050;
+}
+extern void* g35a_1401EF080;
+extern u32 g35b_1401EF080;
+extern void* g35c_1401EF080;
+extern void* g35d_1401EF080;
+extern void* g35e_1401EF080;
+void sub_1401EF080() {
+    void* p = g35a_1401EF080;
+    ++g35b_1401EF080;
+    g35c_1401EF080 = p;
+    g35d_1401EF080 = &g35e_1401EF080;
+}
+extern void* g35a_1401EF200;
+extern u32 g35b_1401EF200;
+extern void* g35c_1401EF200;
+extern void* g35d_1401EF200;
+extern void* g35e_1401EF200;
+void sub_1401EF200() {
+    void* p = g35a_1401EF200;
+    ++g35b_1401EF200;
+    g35c_1401EF200 = p;
+    g35d_1401EF200 = &g35e_1401EF200;
+}
+extern void* g35a_1401EF230;
+extern u32 g35b_1401EF230;
+extern void* g35c_1401EF230;
+extern void* g35d_1401EF230;
+extern void* g35e_1401EF230;
+void sub_1401EF230() {
+    void* p = g35a_1401EF230;
+    ++g35b_1401EF230;
+    g35c_1401EF230 = p;
+    g35d_1401EF230 = &g35e_1401EF230;
+}
+extern void* g35a_1401EF260;
+extern u32 g35b_1401EF260;
+extern void* g35c_1401EF260;
+extern void* g35d_1401EF260;
+extern void* g35e_1401EF260;
+void sub_1401EF260() {
+    void* p = g35a_1401EF260;
+    ++g35b_1401EF260;
+    g35c_1401EF260 = p;
+    g35d_1401EF260 = &g35e_1401EF260;
+}
+extern void* g35a_1401EF290;
+extern u32 g35b_1401EF290;
+extern void* g35c_1401EF290;
+extern void* g35d_1401EF290;
+extern void* g35e_1401EF290;
+void sub_1401EF290() {
+    void* p = g35a_1401EF290;
+    ++g35b_1401EF290;
+    g35c_1401EF290 = p;
+    g35d_1401EF290 = &g35e_1401EF290;
+}
+extern void* g35a_1401EF2C0;
+extern u32 g35b_1401EF2C0;
+extern void* g35c_1401EF2C0;
+extern void* g35d_1401EF2C0;
+extern void* g35e_1401EF2C0;
+void sub_1401EF2C0() {
+    void* p = g35a_1401EF2C0;
+    ++g35b_1401EF2C0;
+    g35c_1401EF2C0 = p;
+    g35d_1401EF2C0 = &g35e_1401EF2C0;
+}
+extern void* g35a_1401EF2F0;
+extern u32 g35b_1401EF2F0;
+extern void* g35c_1401EF2F0;
+extern void* g35d_1401EF2F0;
+extern void* g35e_1401EF2F0;
+void sub_1401EF2F0() {
+    void* p = g35a_1401EF2F0;
+    ++g35b_1401EF2F0;
+    g35c_1401EF2F0 = p;
+    g35d_1401EF2F0 = &g35e_1401EF2F0;
+}
+extern void* g35a_1401EF320;
+extern u32 g35b_1401EF320;
+extern void* g35c_1401EF320;
+extern void* g35d_1401EF320;
+extern void* g35e_1401EF320;
+void sub_1401EF320() {
+    void* p = g35a_1401EF320;
+    ++g35b_1401EF320;
+    g35c_1401EF320 = p;
+    g35d_1401EF320 = &g35e_1401EF320;
+}
+extern void* g35a_1401EF350;
+extern u32 g35b_1401EF350;
+extern void* g35c_1401EF350;
+extern void* g35d_1401EF350;
+extern void* g35e_1401EF350;
+void sub_1401EF350() {
+    void* p = g35a_1401EF350;
+    ++g35b_1401EF350;
+    g35c_1401EF350 = p;
+    g35d_1401EF350 = &g35e_1401EF350;
+}
+extern void* g35a_1401EF380;
+extern u32 g35b_1401EF380;
+extern void* g35c_1401EF380;
+extern void* g35d_1401EF380;
+extern void* g35e_1401EF380;
+void sub_1401EF380() {
+    void* p = g35a_1401EF380;
+    ++g35b_1401EF380;
+    g35c_1401EF380 = p;
+    g35d_1401EF380 = &g35e_1401EF380;
+}
+extern void* g35a_1401EF4B0;
+extern u32 g35b_1401EF4B0;
+extern void* g35c_1401EF4B0;
+extern void* g35d_1401EF4B0;
+extern void* g35e_1401EF4B0;
+void sub_1401EF4B0() {
+    void* p = g35a_1401EF4B0;
+    ++g35b_1401EF4B0;
+    g35c_1401EF4B0 = p;
+    g35d_1401EF4B0 = &g35e_1401EF4B0;
+}
+extern void* g35a_1401EF520;
+extern u32 g35b_1401EF520;
+extern void* g35c_1401EF520;
+extern void* g35d_1401EF520;
+extern void* g35e_1401EF520;
+void sub_1401EF520() {
+    void* p = g35a_1401EF520;
+    ++g35b_1401EF520;
+    g35c_1401EF520 = p;
+    g35d_1401EF520 = &g35e_1401EF520;
+}
+extern void* g35a_1401EF550;
+extern u32 g35b_1401EF550;
+extern void* g35c_1401EF550;
+extern void* g35d_1401EF550;
+extern void* g35e_1401EF550;
+void sub_1401EF550() {
+    void* p = g35a_1401EF550;
+    ++g35b_1401EF550;
+    g35c_1401EF550 = p;
+    g35d_1401EF550 = &g35e_1401EF550;
+}
+extern void* g35a_1401EF580;
+extern u32 g35b_1401EF580;
+extern void* g35c_1401EF580;
+extern void* g35d_1401EF580;
+extern void* g35e_1401EF580;
+void sub_1401EF580() {
+    void* p = g35a_1401EF580;
+    ++g35b_1401EF580;
+    g35c_1401EF580 = p;
+    g35d_1401EF580 = &g35e_1401EF580;
+}
+extern void* g35a_1401EF5B0;
+extern u32 g35b_1401EF5B0;
+extern void* g35c_1401EF5B0;
+extern void* g35d_1401EF5B0;
+extern void* g35e_1401EF5B0;
+void sub_1401EF5B0() {
+    void* p = g35a_1401EF5B0;
+    ++g35b_1401EF5B0;
+    g35c_1401EF5B0 = p;
+    g35d_1401EF5B0 = &g35e_1401EF5B0;
+}
+extern void* g35a_1401EF5E0;
+extern u32 g35b_1401EF5E0;
+extern void* g35c_1401EF5E0;
+extern void* g35d_1401EF5E0;
+extern void* g35e_1401EF5E0;
+void sub_1401EF5E0() {
+    void* p = g35a_1401EF5E0;
+    ++g35b_1401EF5E0;
+    g35c_1401EF5E0 = p;
+    g35d_1401EF5E0 = &g35e_1401EF5E0;
+}
+extern void* g35a_1401EF610;
+extern u32 g35b_1401EF610;
+extern void* g35c_1401EF610;
+extern void* g35d_1401EF610;
+extern void* g35e_1401EF610;
+void sub_1401EF610() {
+    void* p = g35a_1401EF610;
+    ++g35b_1401EF610;
+    g35c_1401EF610 = p;
+    g35d_1401EF610 = &g35e_1401EF610;
+}
+extern void* g35a_1401EF640;
+extern u32 g35b_1401EF640;
+extern void* g35c_1401EF640;
+extern void* g35d_1401EF640;
+extern void* g35e_1401EF640;
+void sub_1401EF640() {
+    void* p = g35a_1401EF640;
+    ++g35b_1401EF640;
+    g35c_1401EF640 = p;
+    g35d_1401EF640 = &g35e_1401EF640;
+}
+extern void* g35a_1401EF670;
+extern u32 g35b_1401EF670;
+extern void* g35c_1401EF670;
+extern void* g35d_1401EF670;
+extern void* g35e_1401EF670;
+void sub_1401EF670() {
+    void* p = g35a_1401EF670;
+    ++g35b_1401EF670;
+    g35c_1401EF670 = p;
+    g35d_1401EF670 = &g35e_1401EF670;
+}
+extern void* g35a_1401EF6A0;
+extern u32 g35b_1401EF6A0;
+extern void* g35c_1401EF6A0;
+extern void* g35d_1401EF6A0;
+extern void* g35e_1401EF6A0;
+void sub_1401EF6A0() {
+    void* p = g35a_1401EF6A0;
+    ++g35b_1401EF6A0;
+    g35c_1401EF6A0 = p;
+    g35d_1401EF6A0 = &g35e_1401EF6A0;
+}
+extern void* g35a_1401EF6D0;
+extern u32 g35b_1401EF6D0;
+extern void* g35c_1401EF6D0;
+extern void* g35d_1401EF6D0;
+extern void* g35e_1401EF6D0;
+void sub_1401EF6D0() {
+    void* p = g35a_1401EF6D0;
+    ++g35b_1401EF6D0;
+    g35c_1401EF6D0 = p;
+    g35d_1401EF6D0 = &g35e_1401EF6D0;
+}
+extern void* g35a_1401EF700;
+extern u32 g35b_1401EF700;
+extern void* g35c_1401EF700;
+extern void* g35d_1401EF700;
+extern void* g35e_1401EF700;
+void sub_1401EF700() {
+    void* p = g35a_1401EF700;
+    ++g35b_1401EF700;
+    g35c_1401EF700 = p;
+    g35d_1401EF700 = &g35e_1401EF700;
+}
+extern void* g35a_1401EF730;
+extern u32 g35b_1401EF730;
+extern void* g35c_1401EF730;
+extern void* g35d_1401EF730;
+extern void* g35e_1401EF730;
+void sub_1401EF730() {
+    void* p = g35a_1401EF730;
+    ++g35b_1401EF730;
+    g35c_1401EF730 = p;
+    g35d_1401EF730 = &g35e_1401EF730;
+}
+extern void* g35a_1401EF760;
+extern u32 g35b_1401EF760;
+extern void* g35c_1401EF760;
+extern void* g35d_1401EF760;
+extern void* g35e_1401EF760;
+void sub_1401EF760() {
+    void* p = g35a_1401EF760;
+    ++g35b_1401EF760;
+    g35c_1401EF760 = p;
+    g35d_1401EF760 = &g35e_1401EF760;
+}
+extern void* g35a_1401EF790;
+extern u32 g35b_1401EF790;
+extern void* g35c_1401EF790;
+extern void* g35d_1401EF790;
+extern void* g35e_1401EF790;
+void sub_1401EF790() {
+    void* p = g35a_1401EF790;
+    ++g35b_1401EF790;
+    g35c_1401EF790 = p;
+    g35d_1401EF790 = &g35e_1401EF790;
+}
+extern void* g35a_1401EF800;
+extern u32 g35b_1401EF800;
+extern void* g35c_1401EF800;
+extern void* g35d_1401EF800;
+extern void* g35e_1401EF800;
+void sub_1401EF800() {
+    void* p = g35a_1401EF800;
+    ++g35b_1401EF800;
+    g35c_1401EF800 = p;
+    g35d_1401EF800 = &g35e_1401EF800;
+}
+extern void* g35a_1401EF830;
+extern u32 g35b_1401EF830;
+extern void* g35c_1401EF830;
+extern void* g35d_1401EF830;
+extern void* g35e_1401EF830;
+void sub_1401EF830() {
+    void* p = g35a_1401EF830;
+    ++g35b_1401EF830;
+    g35c_1401EF830 = p;
+    g35d_1401EF830 = &g35e_1401EF830;
+}
+extern void* g35a_1401EF860;
+extern u32 g35b_1401EF860;
+extern void* g35c_1401EF860;
+extern void* g35d_1401EF860;
+extern void* g35e_1401EF860;
+void sub_1401EF860() {
+    void* p = g35a_1401EF860;
+    ++g35b_1401EF860;
+    g35c_1401EF860 = p;
+    g35d_1401EF860 = &g35e_1401EF860;
+}
+extern void* g35a_1401EF890;
+extern u32 g35b_1401EF890;
+extern void* g35c_1401EF890;
+extern void* g35d_1401EF890;
+extern void* g35e_1401EF890;
+void sub_1401EF890() {
+    void* p = g35a_1401EF890;
+    ++g35b_1401EF890;
+    g35c_1401EF890 = p;
+    g35d_1401EF890 = &g35e_1401EF890;
+}
+extern void* g35a_1401EF900;
+extern u32 g35b_1401EF900;
+extern void* g35c_1401EF900;
+extern void* g35d_1401EF900;
+extern void* g35e_1401EF900;
+void sub_1401EF900() {
+    void* p = g35a_1401EF900;
+    ++g35b_1401EF900;
+    g35c_1401EF900 = p;
+    g35d_1401EF900 = &g35e_1401EF900;
+}
+extern void* g35a_1401EF930;
+extern u32 g35b_1401EF930;
+extern void* g35c_1401EF930;
+extern void* g35d_1401EF930;
+extern void* g35e_1401EF930;
+void sub_1401EF930() {
+    void* p = g35a_1401EF930;
+    ++g35b_1401EF930;
+    g35c_1401EF930 = p;
+    g35d_1401EF930 = &g35e_1401EF930;
+}
+extern void* g35a_1401EF960;
+extern u32 g35b_1401EF960;
+extern void* g35c_1401EF960;
+extern void* g35d_1401EF960;
+extern void* g35e_1401EF960;
+void sub_1401EF960() {
+    void* p = g35a_1401EF960;
+    ++g35b_1401EF960;
+    g35c_1401EF960 = p;
+    g35d_1401EF960 = &g35e_1401EF960;
+}
+extern void* g35a_1401EF990;
+extern u32 g35b_1401EF990;
+extern void* g35c_1401EF990;
+extern void* g35d_1401EF990;
+extern void* g35e_1401EF990;
+void sub_1401EF990() {
+    void* p = g35a_1401EF990;
+    ++g35b_1401EF990;
+    g35c_1401EF990 = p;
+    g35d_1401EF990 = &g35e_1401EF990;
+}
+extern void* g35a_1401EF9C0;
+extern u32 g35b_1401EF9C0;
+extern void* g35c_1401EF9C0;
+extern void* g35d_1401EF9C0;
+extern void* g35e_1401EF9C0;
+void sub_1401EF9C0() {
+    void* p = g35a_1401EF9C0;
+    ++g35b_1401EF9C0;
+    g35c_1401EF9C0 = p;
+    g35d_1401EF9C0 = &g35e_1401EF9C0;
+}
+extern void* g35a_1401EF9F0;
+extern u32 g35b_1401EF9F0;
+extern void* g35c_1401EF9F0;
+extern void* g35d_1401EF9F0;
+extern void* g35e_1401EF9F0;
+void sub_1401EF9F0() {
+    void* p = g35a_1401EF9F0;
+    ++g35b_1401EF9F0;
+    g35c_1401EF9F0 = p;
+    g35d_1401EF9F0 = &g35e_1401EF9F0;
+}
+extern void* g35a_1401EFA20;
+extern u32 g35b_1401EFA20;
+extern void* g35c_1401EFA20;
+extern void* g35d_1401EFA20;
+extern void* g35e_1401EFA20;
+void sub_1401EFA20() {
+    void* p = g35a_1401EFA20;
+    ++g35b_1401EFA20;
+    g35c_1401EFA20 = p;
+    g35d_1401EFA20 = &g35e_1401EFA20;
+}
+extern void* g35a_1401EFA50;
+extern u32 g35b_1401EFA50;
+extern void* g35c_1401EFA50;
+extern void* g35d_1401EFA50;
+extern void* g35e_1401EFA50;
+void sub_1401EFA50() {
+    void* p = g35a_1401EFA50;
+    ++g35b_1401EFA50;
+    g35c_1401EFA50 = p;
+    g35d_1401EFA50 = &g35e_1401EFA50;
+}
+extern void* g35a_1401EFA80;
+extern u32 g35b_1401EFA80;
+extern void* g35c_1401EFA80;
+extern void* g35d_1401EFA80;
+extern void* g35e_1401EFA80;
+void sub_1401EFA80() {
+    void* p = g35a_1401EFA80;
+    ++g35b_1401EFA80;
+    g35c_1401EFA80 = p;
+    g35d_1401EFA80 = &g35e_1401EFA80;
+}
+void sub_14037FE70(u64, char* p) {
+    *(u32*)(p + 16) = (u32)(u64)p;
+    *(char**)(p + 8) = p;
+}
+
 } // namespace wow
