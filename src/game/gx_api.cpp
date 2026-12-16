@@ -114263,4 +114263,20 @@ void* sub_14242EB00(char* p, u32 flags) {
     return p;
 }
 
+
+// Batch 429
+extern char g_s81_14041D1B0[];
+void fn81_14041D1B0(char*, void*);
+void free81a_14041D1B0(void*, const char*, int, int);
+void free81b_14041D1B0(void*, u64);
+struct Elem81_14041D1B0 { char pad[0x18]; void* f18; u64 f20; void* buf; u64 f30; long long cap; };
+void sub_14041D1B0(char* a, Elem81_14041D1B0* b) {
+    fn81_14041D1B0(a + 13592, b->f18);
+    if (b->cap >= 0) {
+        free81a_14041D1B0(b->buf, g_s81_14041D1B0, -6, 0);
+        b->buf = nullptr;
+    }
+    free81b_14041D1B0(b, 72u);
+}
+
 } // namespace wow
