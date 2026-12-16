@@ -1545,6 +1545,21 @@ extern "C" void h_204_free(void*, void*, i32, i32);
 extern u8 g_204_s;
 extern void* g_204_ctx;
 extern "C" void h_204_elem8(void*, void*);
+struct Elem_205_96 {
+    u8 pad0[0x38];
+    void* p;
+    u32 pad40;
+    u8 flag;
+    u8 pad45[0x1b];
+};
+struct Elem_205_c90 {
+    u8 pad0[0xc28];
+    u8 m_c28[0x18];
+    u8 m_c40[0x18];
+    u8 m_c58[0x18];
+    u8 m_c70[0x20];
+};
+extern "C" void h_205_elem(void*);
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7527,6 +7542,38 @@ void sub_14040BFF0(Arr_204<void*>* a) {
         if (*it) {
             h_204_elem8(g_204_ctx, *it);
         }
+        ++it;
+    }
+    if (a->cap >= 0) {
+        h_204_free(a->data, &g_204_s, -6, 0);
+        a->data = nullptr;
+    }
+}
+
+
+void sub_140B679A0(Arr_204<Elem_205_96>* a) {
+    Elem_205_96* it = a->data;
+    Elem_205_96* end = it + a->count;
+    while (it != end) {
+        if (it->p && it->flag) {
+            h_204_free(it->p, &g_204_s, 0x82, 0);
+        }
+        ++it;
+    }
+    if (a->cap >= 0) {
+        h_204_free(a->data, &g_204_s, -6, 0);
+        a->data = nullptr;
+    }
+}
+
+void sub_140C85250(Arr_204<Elem_205_c90>* a) {
+    Elem_205_c90* it = a->data;
+    Elem_205_c90* end = it + a->count;
+    while (it != end) {
+        h_205_elem(it->m_c70);
+        h_205_elem(it->m_c58);
+        h_205_elem(it->m_c40);
+        h_205_elem(it->m_c28);
         ++it;
     }
     if (a->cap >= 0) {
