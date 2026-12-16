@@ -149002,4 +149002,16 @@ extern double g_140960AF0;
 double sub_140960AF0() { return g_140960AF0; }
 u32 sub_142526B50(u32 x) { return x & 0xFFFFFFu; }
 
+// Batch 562
+void* sub_140ADB7B0(char* p, u32 a, u32 b, u64 c, u8 d, u8 e, u32 f, u32 g) {
+    *(u8*)(p+0x10)=d; *(u8*)(p+0x11)=e; *(u32*)(p+0x14)=f; *(u32*)(p+0x18)=g;
+    *(u32*)p=a; *(u32*)(p+4)=b; *(u64*)(p+8)=c;
+    return p;
+}
+void* sub_14109B6E0(char* p, u64 a, u64 b, u32 c, u32 d, u32 e, u8 f, u8 g) {
+    *(u32*)(p+0x14)=d; *(u32*)(p+0x18)=e; *(u8*)(p+0x1c)=f; *(u8*)(p+0x1d)=g;
+    *(u64*)p=a; *(u64*)(p+8)=b; *(u32*)(p+0x10)=c;
+    return p;
+}
+
 } // namespace wow
