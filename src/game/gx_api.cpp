@@ -114580,4 +114580,35 @@ int sub_14235A3A0(void* L) {
     return 2;
 }
 
+
+// Batch 435
+void fn15_1403D20D0(void*, void*);
+void sub_1403D20D0(char* a, void* b) {
+    fn15_1403D20D0(b, *(void**)(a + 8));
+}
+struct Pair29_140520A00 { void* p; u8 flag; };
+void fn29e_140520A00(void*, Pair29_140520A00*);
+void sub_140520A00(void* a, void* b) {
+    Pair29_140520A00 pair = { b, 0 };
+    fn29e_140520A00(a, &pair);
+}
+struct Pair29_140520A40 { void* p; u8 flag; };
+void fn29e_140520A40(void*, Pair29_140520A40*);
+void sub_140520A40(void* a, void* b) {
+    Pair29_140520A40 pair = { b, 0 };
+    fn29e_140520A40(a, &pair);
+}
+void fn15_141393B20(void*, void*);
+void sub_141393B20(char* a, void* b) {
+    fn15_141393B20(b, *(void**)(a + 24));
+}
+void fn15_1421C9E70(void*, void*);
+void sub_1421C9E70(char* a, void* b) {
+    fn15_1421C9E70(b, *(void**)(a + 16));
+}
+void fn15_14221E0A0(void*, void*);
+void sub_14221E0A0(char* a, void* b) {
+    fn15_14221E0A0(b, *(void**)(a + 8));
+}
+
 } // namespace wow
