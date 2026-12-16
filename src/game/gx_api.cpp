@@ -127649,4 +127649,81 @@ char* sub_141F2C5B0(char* p) {
     return p;
 }
 
+// Batch 486
+extern volatile long g_cnt14_1402343E0;
+long sub_1402343E0() { return _InterlockedExchangeAdd(&g_cnt14_1402343E0, 1); }
+extern volatile long g_cnt14_1402343F0;
+long sub_1402343F0() { return _InterlockedExchangeAdd(&g_cnt14_1402343F0, -1); }
+extern volatile long g_cnt14_1403E49C0;
+long sub_1403E49C0() { return _InterlockedExchangeAdd(&g_cnt14_1403E49C0, 1); }
+char* sub_1403F3C20(char* p) {
+    *(u64*)p = 0;
+    *(u32*)(p + 8) = 0;
+    *(u64*)(p + 16) = 0;
+    return p;
+}
+void sub_14043A2C0(char* p, u64 b, u8 c) {
+    *(u64*)(p + 8288) = b;
+    *(u32*)(p + 8296) = (c == 0x1u) ? 0x39u : 0x2Au;
+}
+void sub_14043A2E0(char* p, u64 b, u8 c) {
+    *(u64*)(p + 784) = b;
+    *(u32*)(p + 792) = (c == 0x1u) ? 0x39u : 0x2Au;
+}
+extern volatile long g_cnt14_1405B5940;
+long sub_1405B5940() { return _InterlockedExchangeAdd(&g_cnt14_1405B5940, 1); }
+extern void* vtbl32f_140ACEB80[];
+char* sub_140ACEB80(char* p, u32 b, u32 c, u64 d) {
+    *(u32*)(p + 24) = 0;
+    *(void**)p = vtbl32f_140ACEB80;
+    *(u32*)(p + 32) = b;
+    *(u32*)(p + 36) = c;
+    *(u64*)(p + 40) = d;
+    return p;
+}
+void sub_140B85E20(char* p) {
+    *(u8*)(p + 13356) = 0x0u;
+    *(u8*)(p + 13364) = 0x0u;
+}
+char* sub_140C6FAC0(char* p) {
+    *(u64*)p = 0;
+    *(u32*)(p + 8) = 0;
+    *(u64*)(p + 40) = 0;
+    return p;
+}
+void sub_140C71020(char* p) {
+    *(u8*)(p + 128) = 0x0u;
+    *(u8*)(p + 456) = 0x0u;
+}
+void sub_1414FD8D0(char* p, float v) {
+    *(float*)(p + 1984) = v;
+    *(u8*)(p + 2245) = 0x1u;
+}
+void sub_1414FD8E0(char* p, float v) {
+    *(float*)(p + 1972) = v;
+    *(u8*)(p + 2245) = 0x1u;
+}
+void sub_1414FD8F0(char* p, float v) {
+    *(float*)(p + 1976) = v;
+    *(u8*)(p + 2245) = 0x1u;
+}
+void sub_1414FD900(char* p, float v) {
+    *(float*)(p + 1980) = v;
+    *(u8*)(p + 2245) = 0x1u;
+}
+void sub_1414FD9C0(char* p, float v) {
+    *(float*)(p + 1668) = v;
+    *(u8*)(p + 2244) = 0x1u;
+}
+void sub_141FFBA5B(char* p) {
+    *(u8*)(p + 233) = 0x2u;
+    *(u8*)(p + 235) = 0x0u;
+}
+char* sub_14218B360(char* p) {
+    *(u64*)p = 0;
+    *(u32*)(p + 8) = 0;
+    *(u64*)(p + 24) = 0;
+    return p;
+}
+
 } // namespace wow
