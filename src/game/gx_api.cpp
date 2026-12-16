@@ -149166,4 +149166,27 @@ void* sub_14215F8F0(const char* p) {
     return q ? *(void* const*)(q + 8) : nullptr;
 }
 
+// Batch 569
+int g_key_1407270F0(void*);
+bool sub_1407270F0(void** a, void** b) {
+    void* pa = *a;
+    void* pb = *b;
+    int kb = g_key_1407270F0(pb);
+    return g_key_1407270F0(pa) < kb;
+}
+int g_key_1407F1F30(void*);
+bool sub_1407F1F30(void** a, void** b) {
+    void* pa = *a;
+    void* pb = *b;
+    int kb = g_key_1407F1F30(pb);
+    return g_key_1407F1F30(pa) < kb;
+}
+int g_key_14081D050(void*);
+bool sub_14081D050(void** a, void** b) {
+    void* pa = *a;
+    void* pb = *b;
+    int kb = g_key_14081D050(pb);
+    return g_key_14081D050(pa) < kb;
+}
+
 } // namespace wow
