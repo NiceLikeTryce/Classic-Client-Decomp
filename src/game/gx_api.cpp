@@ -1967,6 +1967,10 @@ extern "C" void h_232_1CDF060(void*, void*, void*, u32);
 struct S_232_2447110 { u8 pad[0x300]; void* m_300; };
 extern "C" void* h_232_2447110_1(u32, u32, u8);
 extern "C" void h_232_2447110_2(void*, u32, u8);
+struct S_233_86C060 { u64 m_0; u8 pad[0x18]; f32 m_20; };
+extern "C" void h_233_86C060(void*, u32);
+extern "C" void h_233_86C0E0(void*, u32);
+extern "C" void h_233_86C160(void*, u32);
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -9168,6 +9172,31 @@ void* sub_142447110(S_232_2447110* s) {
         return s->m_300;
     }
     return p;
+}
+
+
+u8 sub_14086C060(S_233_86C060* s, u64 a2) {
+    if (((f32)a2 / (f32)s->m_0) > s->m_20) {
+        h_233_86C060(s, 0);
+        return 1;
+    }
+    return 0;
+}
+
+u8 sub_14086C0E0(S_233_86C060* s, u64 a2) {
+    if (((f32)a2 / (f32)s->m_0) > s->m_20) {
+        h_233_86C0E0(s, 0);
+        return 1;
+    }
+    return 0;
+}
+
+u8 sub_14086C160(S_233_86C060* s, u64 a2) {
+    if (((f32)a2 / (f32)s->m_0) > s->m_20) {
+        h_233_86C160(s, 0);
+        return 1;
+    }
+    return 0;
 }
 
 } // namespace wow
