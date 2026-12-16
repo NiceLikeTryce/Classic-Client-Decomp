@@ -123506,4 +123506,46 @@ void sub_142514810() {
     fn41d_142514810(g_obj41a_142514810, 0u, g_str41a_142514810, 0xFFFFFFFEu, 1);
 }
 
+// Batch 462
+extern void* g_src15_1401B1330;
+extern void* g_dst15_1401B1330;
+void sub_1401B1330() {
+    g_dst15_1401B1330 = g_src15_1401B1330;
+}
+extern u32 g_src13_1401B1430;
+extern u32 g_dst13_1401B1430;
+void sub_1401B1430() {
+    g_dst13_1401B1430 = g_src13_1401B1430;
+}
+extern u32 g_src13_1401E2490;
+extern u32 g_dst13_1401E2490;
+void sub_1401E2490() {
+    g_dst13_1401E2490 = g_src13_1401E2490;
+}
+extern u32 g_src13_1401E4170;
+extern u32 g_dst13_1401E4170;
+void sub_1401E4170() {
+    g_dst13_1401E4170 = g_src13_1401E4170;
+}
+extern u32 g_src13_1401E5C90;
+extern u32 g_dst13_1401E5C90;
+void sub_1401E5C90() {
+    g_dst13_1401E5C90 = g_src13_1401E5C90;
+}
+extern u32 g_src13_1401EFF80;
+extern u32 g_dst13_1401EFF80;
+void sub_1401EFF80() {
+    g_dst13_1401EFF80 = g_src13_1401EFF80;
+}
+extern u32 g_u12_14024E800;
+u32* sub_14024E800(u32* p) {
+    *p = g_u12_14024E800;
+    return p;
+}
+extern u32 g_src13_14097BAA0;
+extern u32 g_dst13_14097BAA0;
+void sub_14097BAA0() {
+    g_dst13_14097BAA0 = g_src13_14097BAA0;
+}
+
 } // namespace wow
