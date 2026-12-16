@@ -148139,4 +148139,12 @@ void sub_14255ED70(char* p) {
     if (q) { dtor_14255ED70(q); del_14255ED70(q, 0x110ULL); }
 }
 
+// Batch 530
+extern int key_1407AE390(void*);
+bool sub_1407AE390(void** a, void** b) { void* pb = *b; int ka = key_1407AE390(*a); return ka < key_1407AE390(pb); }
+extern int key_1407EED70(void*);
+bool sub_1407EED70(void** a, void** b) { void* pb = *b; int ka = key_1407EED70(*a); return ka < key_1407EED70(pb); }
+extern int key_1407F2870(void*);
+bool sub_1407F2870(void** a, void** b) { void* pb = *b; int ka = key_1407F2870(*a); return ka < key_1407F2870(pb); }
+
 } // namespace wow
