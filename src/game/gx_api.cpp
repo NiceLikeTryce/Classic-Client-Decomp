@@ -68869,4 +68869,37 @@ void sub_14103D1D0(u64 key, void* arg) {
     unlock223_14103D1D0(&g);
 }
 
+
+
+// Batch 368
+struct Node86 { Node86* next; int key; };
+template <int OCap>
+struct HashTab86_T { u8 pad0[OCap]; u64 cap; Node86** buckets; u64 count; };
+
+extern const char gs86_1408635B0[];
+void fn_dtor86_1408635B0(Node86*, int);
+void fn_free86_1408635B0(Node86*, const char*, int, int);
+void sub_1408635B0(HashTab86_T<0xd0>* self, int key) {
+    Node86** b = self->buckets;
+    if (!b) return;
+    u64 k = (u64)(long long)key;
+    u64 h = k ^ (k >> 33);
+    h *= 0xff51afd7ed558ccdULL;
+    h ^= h >> 33;
+    h *= 0xc4ceb9fe1a85ec53ULL;
+    h ^= h >> 33;
+    Node86** slot = &b[h & (self->cap - 1)];
+    for (Node86* cur = *slot; cur && key != cur->key; cur = cur->next) {
+        slot = &cur->next;
+    }
+    Node86* hit = *slot;
+    if (hit) {
+        Node86* nxt = hit->next;
+        fn_dtor86_1408635B0(hit, 0);
+        fn_free86_1408635B0(hit, gs86_1408635B0, -6, 0);
+        *slot = nxt;
+        self->count--;
+    }
+}
+
 } // namespace wow
