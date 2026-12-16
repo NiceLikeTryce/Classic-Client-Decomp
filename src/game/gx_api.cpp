@@ -112941,4 +112941,125 @@ u8 sub_1424B51B0(char* a, char* b) {
     return 1;
 }
 
+
+// Batch 412
+void fn28_1405B4AD0(void*, void*, u32, void*, void*);
+void sub_1405B4AD0(void* a, void* b, void* c, void* d) {
+    fn28_1405B4AD0(a, b, 16u, c, d);
+}
+void fn30b_140A0AC40(u32, void*, void*, void*, void*);
+void sub_140A0AC40(void* a, void* b, void* c, void* d) {
+    fn30b_140A0AC40(0, a, b, c, d);
+}
+void fn44c_140A672E0(char*, char*);
+u8 sub_140A672E0(char* a, char* b) {
+    if (a == b) return 0;
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn44c_140A672E0(a + 48, b + 48);
+    return 1;
+}
+void fn44c_140A8B770(char*, char*);
+u8 sub_140A8B770(char* a, char* b) {
+    if (a == b) return 0;
+    _mm_storeu_ps((float*)(a + 56), _mm_loadu_ps((const float*)(b + 56)));
+    fn44c_140A8B770(a + 32, b + 32);
+    return 1;
+}
+void fn44c_140A8B880(char*, char*);
+u8 sub_140A8B880(char* a, char* b) {
+    if (a == b) return 0;
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn44c_140A8B880(a + 48, b + 48);
+    return 1;
+}
+void fn44c_140B46710(char*, char*);
+u8 sub_140B46710(char* a, char* b) {
+    if (a == b) return 0;
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn44c_140B46710(a + 48, b + 48);
+    return 1;
+}
+void fn44c_140B49130(char*, char*);
+u8 sub_140B49130(char* a, char* b) {
+    if (a == b) return 0;
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn44c_140B49130(a + 48, b + 48);
+    return 1;
+}
+void fn44c_140B4BF80(char*, char*);
+u8 sub_140B4BF80(char* a, char* b) {
+    if (a == b) return 0;
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn44c_140B4BF80(a + 48, b + 48);
+    return 1;
+}
+void fn44c_140B4C810(char*, char*);
+u8 sub_140B4C810(char* a, char* b) {
+    if (a == b) return 0;
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn44c_140B4C810(a + 48, b + 48);
+    return 1;
+}
+void fn44c_140B50950(char*, char*);
+u8 sub_140B50950(char* a, char* b) {
+    if (a == b) return 0;
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn44c_140B50950(a + 48, b + 48);
+    return 1;
+}
+void fn44c_140B509B0(char*, char*);
+u8 sub_140B509B0(char* a, char* b) {
+    if (a == b) return 0;
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn44c_140B509B0(a + 48, b + 48);
+    return 1;
+}
+void fn30b_14171EC00(u32, void*, void*, void*, void*);
+void sub_14171EC00(void* a, void* b, void* c, void* d) {
+    fn30b_14171EC00(0, a, b, c, d);
+}
+void fn30b_142321480(u32, void*, void*, void*, void*);
+void sub_142321480(void* a, void* b, void* c, void* d) {
+    fn30b_142321480(0, a, b, c, d);
+}
+void fn28_142336010(void*, void*, u32, void*, void*);
+void sub_142336010(void* a, void* b, void* c, void* d) {
+    fn28_142336010(a, b, 16u, c, d);
+}
+void fn28_142336160(void*, void*, u32, void*, void*);
+void sub_142336160(void* a, void* b, void* c, void* d) {
+    fn28_142336160(a, b, 8u, c, d);
+}
+void fn28_142336430(void*, void*, u32, void*, void*);
+void sub_142336430(void* a, void* b, void* c, void* d) {
+    fn28_142336430(a, b, 8u, c, d);
+}
+void fn28_142336540(void*, void*, u32, void*, void*);
+void sub_142336540(void* a, void* b, void* c, void* d) {
+    fn28_142336540(a, b, 8u, c, d);
+}
+void fn28_142336B50(void*, void*, u32, void*, void*);
+void sub_142336B50(void* a, void* b, void* c, void* d) {
+    fn28_142336B50(a, b, 8u, c, d);
+}
+void fn28_142336C80(void*, void*, u32, void*, void*);
+void sub_142336C80(void* a, void* b, void* c, void* d) {
+    fn28_142336C80(a, b, 8u, c, d);
+}
+void fn30b_142446900(u32, void*, void*, void*, void*);
+void sub_142446900(void* a, void* b, void* c, void* d) {
+    fn30b_142446900(0, a, b, c, d);
+}
+void fn44c_1424F2E90(char*, char*);
+u8 sub_1424F2E90(char* a, char* b) {
+    if (a == b) return 0;
+    _mm_storeu_ps((float*)(a + 32), _mm_loadu_ps((const float*)(b + 32)));
+    fn44c_1424F2E90(a + 48, b + 48);
+    return 1;
+}
+void fn30b_14252EFF0(u32, void*, void*, void*, void*);
+void sub_14252EFF0(void* a, void* b, void* c, void* d) {
+    fn30b_14252EFF0(0, a, b, c, d);
+}
+
 } // namespace wow
