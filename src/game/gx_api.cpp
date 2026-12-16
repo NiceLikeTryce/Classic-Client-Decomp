@@ -2185,6 +2185,8 @@ struct S_B13FD0 {
     u64 pad38;
     long long m_40;
 };
+struct Elem_AC1C40 { u8 pad[0x20a8]; };
+extern "C" void h_AC1C40(void*, void*);
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7144,6 +7146,16 @@ S_B13FD0* sub_140B13FD0(S_B13FD0* s, u32 flags) {
         h_B13F10_2(s, 0x48);
     }
     return s;
+}
+
+
+Elem_AC1C40* sub_140AC1C40(Elem_AC1C40* first, Elem_AC1C40* last, Elem_AC1C40* dst) {
+    while (first != last) {
+        h_AC1C40(dst, first);
+        ++dst;
+        ++first;
+    }
+    return dst;
 }
 
 } // namespace wow
