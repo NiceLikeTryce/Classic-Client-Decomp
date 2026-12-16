@@ -2171,6 +2171,8 @@ extern u8 g_246_14097CC50;
 extern u8 g_246_14097CC60;
 extern u8 g_246_14097CC70;
 extern u8 g_246_1415CEC50;
+struct Vt_247_10_u32 { void* pad[2]; void (*fn)(void*, u32); };
+struct Obj_247_10_u32 { Vt_247_10_u32* vt; };
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -10342,6 +10344,22 @@ void sub_14097CC70(void* a1, u8 a2) {
 
 void sub_1415CEC50(void* a1, u8 a2) {
     h_246_97CC30(a1, &g_246_1415CEC50, a2);
+}
+
+
+void sub_141F8EA70(u8* s, u32* a2) {
+    Obj_247_10_u32* p = *(Obj_247_10_u32**)(s + 8);
+    p->vt->fn(p, *a2);
+}
+
+void sub_141F91C30(u8* s) {
+    Obj_243<6>* p = *(Obj_243<6>**)(s + 0x1f8);
+    p->vt->fn(p);
+}
+
+void sub_141FA2820(u8* s) {
+    Obj_243<5>* p = *(Obj_243<5>**)(s + 0xf18);
+    p->vt->fn(p);
 }
 
 } // namespace wow
