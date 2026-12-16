@@ -114630,4 +114630,18 @@ int sub_14163CFB0(void* L) {
     return 1;
 }
 
+
+// Batch 437
+extern void (*g_wait61_140211A70)(void*, u32);
+extern void (*g_rel61_140211A70)(void*);
+void free61_140211A70(void*, u64);
+struct S61d_140211A70 { void (*fn)(void*); void* arg; void* sem; };
+u32 sub_140211A70(S61d_140211A70* p) {
+    g_wait61_140211A70(p->sem, 0xFFFFFFFFu);
+    p->fn(p->arg);
+    g_rel61_140211A70(p->sem);
+    free61_140211A70(p, 32u);
+    return 0;
+}
+
 } // namespace wow
