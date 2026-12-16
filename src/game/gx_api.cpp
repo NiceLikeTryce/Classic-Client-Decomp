@@ -113953,4 +113953,21 @@ int sub_141473C10(void* a, void* b, S77b_141473C10* c) {
     return 0;
 }
 
+
+// Batch 421
+void* sub_140AA8FB0(long long* p) { p[13] = 0LL; return p; }
+void* sub_140B86600(long long* p) { p[1] = -1LL; return p; }
+void sub_1412D4A43(u32* p) { p[14876] = 0u; }
+void sub_141A98E85(u32* p) { p[1124] = 186226u; }
+void sub_141F89910(u32* p) { p[62] = 5u; }
+void* sub_1421690E0(long long* p) { p[6] = 0LL; return p; }
+void* sub_14218C970(long long* p) { p[37] = 0LL; return p; }
+void* sub_14218EB40(long long* p) { p[16] = 0LL; return p; }
+void* sub_14218F560(long long* p) { p[47] = 0LL; return p; }
+void* sub_1421903F0(long long* p) { p[33] = 0LL; return p; }
+void* sub_142194830(long long* p) { p[14] = 0LL; return p; }
+void* sub_1421A8820(long long* p) { p[73] = 0LL; return p; }
+void* sub_1421AA890(long long* p) { p[24] = 0LL; return p; }
+void* sub_14258A760(long long* p) { p[8] = 0LL; return p; }
+
 } // namespace wow
