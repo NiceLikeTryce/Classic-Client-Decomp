@@ -51980,4 +51980,68 @@ void sub_1412C0750(u8* self) {
     }
 }
 
+extern u32 gc_1408F5D50;
+u32 sub_1408F5D50();
+
+extern u32 gc_14093BC70;
+u32 sub_14093BC70();
+
+extern u32 gc_140941570;
+u32 sub_140941570();
+
+extern u32 gc_141851540;
+u32 sub_141851540();
+
+extern u32 gc_1418C3D60;
+u32 sub_1418C3D60();
+
+extern u32 gc_1418D4830;
+u32 sub_1418D4830();
+
+extern u32 gc_14242FFE0;
+u32 sub_14242FFE0();
+
+extern u32 gc_142457510;
+u32 sub_142457510();
+
+u32 sub_1408F5D50() {
+    static const u32 s = ++gc_1408F5D50;
+    return s;
+}
+
+u32 sub_14093BC70() {
+    static const u32 s = ++gc_14093BC70;
+    return s;
+}
+
+u32 sub_140941570() {
+    static const u32 s = ++gc_140941570;
+    return s;
+}
+
+u32 sub_141851540() {
+    static const u32 s = ++gc_141851540;
+    return s;
+}
+
+u32 sub_1418C3D60() {
+    static const u32 s = ++gc_1418C3D60;
+    return s;
+}
+
+u32 sub_1418D4830() {
+    static const u32 s = ++gc_1418D4830;
+    return s;
+}
+
+u32 sub_14242FFE0() {
+    static const u32 s = ++gc_14242FFE0;
+    return s;
+}
+
+u32 sub_142457510() {
+    static const u32 s = ++gc_142457510;
+    return s;
+}
+
 } // namespace wow
