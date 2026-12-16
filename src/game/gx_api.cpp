@@ -149052,4 +149052,50 @@ u32 sub_140527260(double x) {
     return (u32)((bits >> 48) & 0x8000U);
 }
 
+// Batch 567
+extern u64 g_v_1402BDA50;
+u32 sub_1402BDA50(u64 x) {
+    return x == g_v_1402BDA50;
+}
+void sub_1410E7790(char* p, u64 a, u64 b) {
+    *(u64*)(p + 232) = a;
+    *(u64*)(p + 240) = b;
+}
+void sub_141A50E80(char* p, u64 a, u64 b) {
+    *(u64*)(p + 192) = a;
+    *(u64*)(p + 200) = b;
+}
+void sub_141B89760(char* p, u64 a, u64 b) {
+    *(u64*)(p + 136) = a;
+    *(u64*)(p + 144) = b;
+}
+void sub_141C5CAF0(char* p, u64 a, u64 b) {
+    *(u64*)(p + 144) = a;
+    *(u64*)(p + 152) = b;
+}
+void sub_141C5CCC0(char* p, u64 a, u64 b) {
+    *(u64*)(p + 248) = a;
+    *(u64*)(p + 488) = b;
+}
+u32 sub_141D14E70(char* p, u64* out) {
+    char* q = p ? (p - 56) : nullptr;
+    *out = *(u64*)(q + 1232);
+    return 0;
+}
+u32 sub_141D15810(char* p, u64* out) {
+    char* q = p ? (p - 56) : nullptr;
+    *out = *(u64*)(q + 880);
+    return 0;
+}
+u32 sub_141D3F280(char* p, u64* out) {
+    char* q = p ? (p - 56) : nullptr;
+    *out = *(u64*)(q + 584);
+    return 0;
+}
+u32 sub_141D48670(char* p, u64* out) {
+    char* q = p ? (p - 56) : nullptr;
+    *out = *(u64*)(q + 952);
+    return 0;
+}
+
 } // namespace wow
