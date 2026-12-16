@@ -150604,4 +150604,17 @@ void* sub_141C41310(void** p) {
     return r;
 }
 
+// Batch 602
+struct V_1406DF3D0 { void (*fn[1])(void*); };
+void g1_1406DF3D0(V_1406DF3D0**);
+void sub_1406DF3D0(V_1406DF3D0** p) {
+    g1_1406DF3D0(p);
+    (*p)->fn[0](p);
+    *(u8*)((char*)p + 48) = 0;
+}
+u8 g1_1407BF8C0(char*);
+bool sub_1407BF8C0(char* p, u8 mask) {
+    return (mask & g1_1407BF8C0(p + (4))) != 0;
+}
+
 } // namespace wow
