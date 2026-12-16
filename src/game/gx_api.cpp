@@ -148159,4 +148159,55 @@ void sub_1414C18E0(u64 a) { f2_1414C18E0(f1_1414C18E0(a, 0)); }
 extern void t_1423D1870(long long, char*, long long);
 void sub_1423D1870(char* a, char* b, long long c) { long long d = b - a; t_1423D1870(c - d, a, d); }
 
+// Batch 532
+extern char g1_1401903C0;
+extern char g2_1401903C0;
+extern u8 fl_1401903C0;
+extern void f1_1401903C0(void*);
+extern void f2_1401903C0(void*);
+void sub_1401903C0() { f1_1401903C0(&g1_1401903C0); fl_1401903C0 = 0; f2_1401903C0(&g2_1401903C0); }
+extern char g1_1401CEBE0;
+extern char g2_1401CEBE0;
+extern u8 fl_1401CEBE0;
+extern void f1_1401CEBE0(void*);
+extern void f2_1401CEBE0(void*);
+void sub_1401CEBE0() { f1_1401CEBE0(&g1_1401CEBE0); fl_1401CEBE0 = 0; f2_1401CEBE0(&g2_1401CEBE0); }
+extern void f1_14041D120(char*, void*);
+extern void f2_14041D120(void*, u64);
+void sub_14041D120(char* p, char* d) { f1_14041D120(p + 0x32B8, *(void**)(d + 24)); f2_14041D120(d, 0x28ULL); }
+extern void f1_14041D150(char*, void*);
+extern void f2_14041D150(void*, u64);
+void sub_14041D150(char* p, char* d) { f1_14041D150(p + 0x32B8, *(void**)(d + 16)); f2_14041D150(d, 0x20ULL); }
+extern void f1_14041D180(char*, void*);
+extern void f2_14041D180(void*, u64);
+void sub_14041D180(char* p, char* d) { f1_14041D180(p + 0x32B8, *(void**)(d + 16)); f2_14041D180(d, 0x20ULL); }
+struct Pr_140528878 { void* a; void** b; };
+extern void f1_140528878(u32, Pr_140528878*, u64, u8);
+void sub_140528878(void* a, void** b, u64 r8) {
+    Pr_140528878 pr = { a, b };
+    if (b) *b = a;
+    f1_140528878(0, &pr, r8, 0x1u);
+}
+struct Pr_1405288D0 { void* a; void** b; };
+extern void f1_1405288D0(u32, Pr_1405288D0*, u64, u8);
+void sub_1405288D0(void* a, void** b, u64 r8) {
+    Pr_1405288D0 pr = { a, b };
+    if (b) *b = a;
+    f1_1405288D0(0, &pr, r8, 0x1u);
+}
+struct Pr_140528928 { void* a; void** b; };
+extern void f1_140528928(u32, Pr_140528928*, u64, u8);
+void sub_140528928(void* a, void** b, u64 r8) {
+    Pr_140528928 pr = { a, b };
+    if (b) *b = a;
+    f1_140528928(0, &pr, r8, 0x1u);
+}
+struct Pr_140528980 { void* a; void** b; };
+extern void f1_140528980(u32, Pr_140528980*, u64, u8);
+void sub_140528980(void* a, void** b, u64 r8) {
+    Pr_140528980 pr = { a, b };
+    if (b) *b = a;
+    f1_140528980(0, &pr, r8, 0x1u);
+}
+
 } // namespace wow
