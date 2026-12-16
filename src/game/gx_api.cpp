@@ -1566,6 +1566,31 @@ extern "C" void h_207_a1(void*);
 extern "C" void h_207_a2(void*);
 extern "C" void* h_207_b1(void*);
 extern "C" void* h_207_b2();
+extern "C" void h_209_24(void*, void*);
+struct V_209_50 {
+    void* pad0;
+    void (*fn)(void*, u32);
+};
+struct S_209_50 {
+    V_209_50* vt;
+    u8 flag;
+    u8 pad9[0x3c7];
+    u8* m_3d0;
+};
+struct Sub_21A36F0 {
+    u8 pad[0xd08];
+    u32 cnt;
+};
+struct Obj_21A36F0 {
+    Obj_21A36F0* next;
+    u8 pad[0x58];
+    Sub_21A36F0* sub;
+};
+extern u8 g_21A36F0_lock;
+extern Obj_21A36F0* g_21A36F0_head;
+extern "C" void h_21A36F0_lock(void*);
+extern "C" void h_21A36F0_unlock(void*);
+extern "C" void h_21A36F0_init(Obj_21A36F0**);
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7654,4 +7679,36 @@ void sub_141F0A0C0(u8* s) {
     *(void**)(s + 0x18) = h_207_b1(s);
     *(void**)(s + 0x20) = h_207_b2();
 }
+u8 sub_140A89470(u8* a, u8* b) { h_209_24(a + 0x20, b + 0x20); return 1; }
+u8 sub_140A89520(u8* a, u8* b) { h_209_24(a + 0x20, b + 0x20); return 1; }
+u8 sub_140B241C0(u8* a, u8* b) { h_209_24(a + 0x20, b + 0x20); return 1; }
+u8 sub_140B24320(u8* a, u8* b) { h_209_24(a + 0x20, b + 0x20); return 1; }
+u8 sub_140B24680(u8* a, u8* b) { h_209_24(a + 0x20, b + 0x20); return 1; }
+u8 sub_140C229A0(u8* a, u8* b) { h_209_24(a + 0x20, b + 0x20); return 1; }
+u8 sub_1424B5FA0(u8* a, u8* b) { h_209_24(a + 0x20, b + 0x20); return 1; }
+u8 sub_1424CA350(u8* a, u8* b) { h_209_24(a + 0x20, b + 0x20); return 1; }
+u16 sub_14113E900(S_209_50* s) {
+    if (!(s->flag & 1)) s->vt->fn(s, 0);
+    u8* p = *(u8**)(s->m_3d0 + 0x1d8);
+    return *(u16*)(p + 0xd8);
+}
+u16 sub_14113E940(S_209_50* s) {
+    if (!(s->flag & 1)) s->vt->fn(s, 0);
+    u8* p = *(u8**)(s->m_3d0 + 0x1d8);
+    return *(u16*)(p + 0xe0);
+}
+
+Obj_21A36F0* sub_1421A36F0() {
+    h_21A36F0_lock(&g_21A36F0_lock);
+    Obj_21A36F0* p = g_21A36F0_head;
+    if (!p) {
+        h_21A36F0_init(&g_21A36F0_head);
+        p = g_21A36F0_head;
+    }
+    g_21A36F0_head = p->next;
+    if (p->sub) ++p->sub->cnt;
+    h_21A36F0_unlock(&g_21A36F0_lock);
+    return p;
+}
+
 } // namespace wow
