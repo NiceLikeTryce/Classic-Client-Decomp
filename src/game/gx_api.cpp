@@ -3040,6 +3040,119 @@ extern u8 g_141799A20_a[], g_141799A20_b[];
 extern void fn_141799A20(void*, void*);
 void sub_141799A20();
 
+extern u8 g_140196AF0_a[], g_140196AF0_b[], g_140196AF0_c[], g_140196AF0_d[];
+extern void fn1_140196AF0(void*, void*, void*);
+extern void fn2_140196AF0(void*);
+void sub_140196AF0();
+extern u8 g_1401AD760_a[], g_1401AD760_b[];
+extern void fn1_1401AD760(void*, u32, u32);
+extern void fn2_1401AD760(void*);
+void sub_1401AD760();
+extern u8 g_1401B6A20_a[], g_1401B6A20_b[], g_1401B6A20_c[];
+extern void fn1_1401B6A20(void*, void*, u32);
+extern void fn2_1401B6A20(void*);
+void sub_1401B6A20();
+extern u8 g_1401E07D0_arg[];
+extern f32 g_1401E07D0_out;
+extern f32 fn_1401E07D0(void*);
+void sub_1401E07D0();
+extern u8 g_1401E07F0_arg[];
+extern f32 g_1401E07F0_out;
+extern f32 fn_1401E07F0(void*);
+void sub_1401E07F0();
+struct T_140295150 { u8 d[216]; };
+long long sub_140295150(const T_140295150* a1, const T_140295150* a2);
+struct T_1402951A0 { u8 d[160]; };
+long long sub_1402951A0(const T_1402951A0* a1, const T_1402951A0* a2);
+struct T_1402951E0 { u8 d[208]; };
+long long sub_1402951E0(const T_1402951E0* a1, const T_1402951E0* a2);
+extern void (*g_imp_1402CD3C0)(void*);
+void sub_1402CD3C0(u8* s);
+struct T_140A52C30 { u8 d[1088]; };
+long long sub_140A52C30(const T_140A52C30* a1, const T_140A52C30* a2);
+struct T_140A52C50 { u8 d[68]; };
+long long sub_140A52C50(const T_140A52C50* a1, const T_140A52C50* a2);
+struct T_140A52C70 { u8 d[132]; };
+long long sub_140A52C70(const T_140A52C70* a1, const T_140A52C70* a2);
+struct T_140A7F740 { u8 d[166]; };
+long long sub_140A7F740(const T_140A7F740* a1, const T_140A7F740* a2);
+struct T_140AA85C0 { u8 d[320]; };
+long long sub_140AA85C0(const T_140AA85C0* a1, const T_140AA85C0* a2);
+struct T_140AB25F0 { u8 d[20]; };
+long long sub_140AB25F0(const T_140AB25F0* a1, const T_140AB25F0* a2);
+struct T_140AB2610 { u8 d[272]; };
+long long sub_140AB2610(const T_140AB2610* a1, const T_140AB2610* a2);
+struct T_140AB2630 { u8 d[144]; };
+long long sub_140AB2630(const T_140AB2630* a1, const T_140AB2630* a2);
+struct T_140AB2650 { u8 d[176]; };
+long long sub_140AB2650(const T_140AB2650* a1, const T_140AB2650* a2);
+struct T_140AB2740 { u8 d[148]; };
+long long sub_140AB2740(const T_140AB2740* a1, const T_140AB2740* a2);
+struct T_140AB2760 { u8 d[52]; };
+long long sub_140AB2760(const T_140AB2760* a1, const T_140AB2760* a2);
+struct T_140AB2780 { u8 d[648]; };
+long long sub_140AB2780(const T_140AB2780* a1, const T_140AB2780* a2);
+struct T_140AB27A0 { u8 d[2280]; };
+long long sub_140AB27A0(const T_140AB27A0* a1, const T_140AB27A0* a2);
+struct T_140AB2810 { u8 d[1120]; };
+long long sub_140AB2810(const T_140AB2810* a1, const T_140AB2810* a2);
+struct T_140AB28D0 { u8 d[21536]; };
+long long sub_140AB28D0(const T_140AB28D0* a1, const T_140AB28D0* a2);
+struct T_140AB2970 { u8 d[96]; };
+long long sub_140AB2970(const T_140AB2970* a1, const T_140AB2970* a2);
+struct T_140AB2990 { u8 d[292]; };
+long long sub_140AB2990(const T_140AB2990* a1, const T_140AB2990* a2);
+struct T_140AB29B0 { u8 d[632]; };
+long long sub_140AB29B0(const T_140AB29B0* a1, const T_140AB29B0* a2);
+struct T_140AB2A00 { u8 d[576]; };
+long long sub_140AB2A00(const T_140AB2A00* a1, const T_140AB2A00* a2);
+struct T_140AB2A20 { u8 d[192]; };
+long long sub_140AB2A20(const T_140AB2A20* a1, const T_140AB2A20* a2);
+struct T_140AB2A40 { u8 d[832]; };
+long long sub_140AB2A40(const T_140AB2A40* a1, const T_140AB2A40* a2);
+struct T_140AB2A60 { u8 d[2088]; };
+long long sub_140AB2A60(const T_140AB2A60* a1, const T_140AB2A60* a2);
+struct T_140AB2A80 { u8 d[448]; };
+long long sub_140AB2A80(const T_140AB2A80* a1, const T_140AB2A80* a2);
+struct T_140AB2AA0 { u8 d[257]; };
+long long sub_140AB2AA0(const T_140AB2AA0* a1, const T_140AB2AA0* a2);
+struct T_140AB2AC0 { u8 d[152]; };
+long long sub_140AB2AC0(const T_140AB2AC0* a1, const T_140AB2AC0* a2);
+struct T_140AB2AE0 { u8 d[284]; };
+long long sub_140AB2AE0(const T_140AB2AE0* a1, const T_140AB2AE0* a2);
+struct T_140AB2B00 { u8 d[224]; };
+long long sub_140AB2B00(const T_140AB2B00* a1, const T_140AB2B00* a2);
+struct T_140AB2B20 { u8 d[1304]; };
+long long sub_140AB2B20(const T_140AB2B20* a1, const T_140AB2B20* a2);
+struct T_140AB2B40 { u8 d[520]; };
+long long sub_140AB2B40(const T_140AB2B40* a1, const T_140AB2B40* a2);
+struct T_140AB2B60 { u8 d[600]; };
+long long sub_140AB2B60(const T_140AB2B60* a1, const T_140AB2B60* a2);
+struct T_140AB2B80 { u8 d[664]; };
+long long sub_140AB2B80(const T_140AB2B80* a1, const T_140AB2B80* a2);
+struct T_140B82000 { u8 d[264]; };
+long long sub_140B82000(const T_140B82000* a1, const T_140B82000* a2);
+struct T_140BD8E10 { u8 d[3088]; };
+long long sub_140BD8E10(const T_140BD8E10* a1, const T_140BD8E10* a2);
+struct T_140C2E750 { u8 d[384]; };
+long long sub_140C2E750(const T_140C2E750* a1, const T_140C2E750* a2);
+struct T_140C2E790 { u8 d[328]; };
+long long sub_140C2E790(const T_140C2E790* a1, const T_140C2E790* a2);
+struct T_140C2E7B0 { u8 d[304]; };
+long long sub_140C2E7B0(const T_140C2E7B0* a1, const T_140C2E7B0* a2);
+struct T_140C2E7D0 { u8 d[1168]; };
+long long sub_140C2E7D0(const T_140C2E7D0* a1, const T_140C2E7D0* a2);
+struct T_140C2E7F0 { u8 d[1200]; };
+long long sub_140C2E7F0(const T_140C2E7F0* a1, const T_140C2E7F0* a2);
+struct T_140C2E810 { u8 d[1128]; };
+long long sub_140C2E810(const T_140C2E810* a1, const T_140C2E810* a2);
+struct T_140C7C9B0 { u8 d[140]; };
+long long sub_140C7C9B0(const T_140C7C9B0* a1, const T_140C7C9B0* a2);
+struct T_140C7C9D0 { u8 d[616]; };
+long long sub_140C7C9D0(const T_140C7C9D0* a1, const T_140C7C9D0* a2);
+struct T_14167BA90 { u8 d[432]; };
+long long sub_14167BA90(const T_14167BA90* a1, const T_14167BA90* a2);
+
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -12964,6 +13077,215 @@ void sub_141628830() {
 
 void sub_141799A20() {
     fn_141799A20(&g_141799A20_a, &g_141799A20_b);
+}
+
+void sub_140196AF0() {
+    fn1_140196AF0(&g_140196AF0_c, &g_140196AF0_b, &g_140196AF0_a);
+    fn2_140196AF0(&g_140196AF0_d);
+}
+
+void sub_1401AD760() {
+    fn1_1401AD760(&g_1401AD760_a, 0, 0);
+    fn2_1401AD760(&g_1401AD760_b);
+}
+
+void sub_1401B6A20() {
+    fn1_1401B6A20(&g_1401B6A20_b, &g_1401B6A20_a, 1);
+    fn2_1401B6A20(&g_1401B6A20_c);
+}
+
+void sub_1401E07D0() {
+    g_1401E07D0_out = fn_1401E07D0(&g_1401E07D0_arg);
+}
+
+void sub_1401E07F0() {
+    g_1401E07F0_out = fn_1401E07F0(&g_1401E07F0_arg);
+}
+
+long long sub_140295150(const T_140295150* a1, const T_140295150* a2) {
+    return a2 - a1;
+}
+
+long long sub_1402951A0(const T_1402951A0* a1, const T_1402951A0* a2) {
+    return a2 - a1;
+}
+
+long long sub_1402951E0(const T_1402951E0* a1, const T_1402951E0* a2) {
+    return a2 - a1;
+}
+
+void sub_1402CD3C0(u8* s) {
+    void* h = *(void**)(s + 0x108);
+    if (h) g_imp_1402CD3C0(h);
+    *(u64*)(s + 0x108) = 0;
+}
+
+long long sub_140A52C30(const T_140A52C30* a1, const T_140A52C30* a2) {
+    return a2 - a1;
+}
+
+long long sub_140A52C50(const T_140A52C50* a1, const T_140A52C50* a2) {
+    return a2 - a1;
+}
+
+long long sub_140A52C70(const T_140A52C70* a1, const T_140A52C70* a2) {
+    return a2 - a1;
+}
+
+long long sub_140A7F740(const T_140A7F740* a1, const T_140A7F740* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AA85C0(const T_140AA85C0* a1, const T_140AA85C0* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB25F0(const T_140AB25F0* a1, const T_140AB25F0* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2610(const T_140AB2610* a1, const T_140AB2610* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2630(const T_140AB2630* a1, const T_140AB2630* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2650(const T_140AB2650* a1, const T_140AB2650* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2740(const T_140AB2740* a1, const T_140AB2740* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2760(const T_140AB2760* a1, const T_140AB2760* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2780(const T_140AB2780* a1, const T_140AB2780* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB27A0(const T_140AB27A0* a1, const T_140AB27A0* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2810(const T_140AB2810* a1, const T_140AB2810* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB28D0(const T_140AB28D0* a1, const T_140AB28D0* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2970(const T_140AB2970* a1, const T_140AB2970* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2990(const T_140AB2990* a1, const T_140AB2990* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB29B0(const T_140AB29B0* a1, const T_140AB29B0* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2A00(const T_140AB2A00* a1, const T_140AB2A00* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2A20(const T_140AB2A20* a1, const T_140AB2A20* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2A40(const T_140AB2A40* a1, const T_140AB2A40* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2A60(const T_140AB2A60* a1, const T_140AB2A60* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2A80(const T_140AB2A80* a1, const T_140AB2A80* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2AA0(const T_140AB2AA0* a1, const T_140AB2AA0* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2AC0(const T_140AB2AC0* a1, const T_140AB2AC0* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2AE0(const T_140AB2AE0* a1, const T_140AB2AE0* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2B00(const T_140AB2B00* a1, const T_140AB2B00* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2B20(const T_140AB2B20* a1, const T_140AB2B20* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2B40(const T_140AB2B40* a1, const T_140AB2B40* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2B60(const T_140AB2B60* a1, const T_140AB2B60* a2) {
+    return a2 - a1;
+}
+
+long long sub_140AB2B80(const T_140AB2B80* a1, const T_140AB2B80* a2) {
+    return a2 - a1;
+}
+
+long long sub_140B82000(const T_140B82000* a1, const T_140B82000* a2) {
+    return a2 - a1;
+}
+
+long long sub_140BD8E10(const T_140BD8E10* a1, const T_140BD8E10* a2) {
+    return a2 - a1;
+}
+
+long long sub_140C2E750(const T_140C2E750* a1, const T_140C2E750* a2) {
+    return a2 - a1;
+}
+
+long long sub_140C2E790(const T_140C2E790* a1, const T_140C2E790* a2) {
+    return a2 - a1;
+}
+
+long long sub_140C2E7B0(const T_140C2E7B0* a1, const T_140C2E7B0* a2) {
+    return a2 - a1;
+}
+
+long long sub_140C2E7D0(const T_140C2E7D0* a1, const T_140C2E7D0* a2) {
+    return a2 - a1;
+}
+
+long long sub_140C2E7F0(const T_140C2E7F0* a1, const T_140C2E7F0* a2) {
+    return a2 - a1;
+}
+
+long long sub_140C2E810(const T_140C2E810* a1, const T_140C2E810* a2) {
+    return a2 - a1;
+}
+
+long long sub_140C7C9B0(const T_140C7C9B0* a1, const T_140C7C9B0* a2) {
+    return a2 - a1;
+}
+
+long long sub_140C7C9D0(const T_140C7C9D0* a1, const T_140C7C9D0* a2) {
+    return a2 - a1;
+}
+
+long long sub_14167BA90(const T_14167BA90* a1, const T_14167BA90* a2) {
+    return a2 - a1;
 }
 
 } // namespace wow
