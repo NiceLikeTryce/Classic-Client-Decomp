@@ -51020,4 +51020,33 @@ void sub_141EC2740(S94* self, u64 a2) {
     }
 }
 
+struct Obj140 { void* vtbl; u64 f8, f10, f18, f20, f28; };
+
+extern const char sf_141D9A000[];
+extern void* gv_141D9A000;
+extern Obj140* fa_141D9A000(u32, u32, const char*, u32, u32);
+extern void fi_141D9A000(u64*);
+Obj140* sub_141D9A000();
+
+Obj140* sub_141D9A000() {
+    u32 h = 0x811c9dc5u;
+    const char* p = sf_141D9A000;
+    u32 c = 0x44u;
+    do {
+        h = (c ^ h) * 0x1000193u;
+        c = (u8)*p++;
+    } while (c);
+    Obj140* o = fa_141D9A000(0x38, 0xb, sf_141D9A000, h, 0xd70u);
+    if (o) {
+        o->vtbl = &gv_141D9A000;
+        fi_141D9A000(&o->f8);
+        o->f20 = 0;
+        o->f28 = 0;
+        o->f10 = 0;
+        o->f18 = 0;
+        return o;
+    }
+    return nullptr;
+}
+
 } // namespace wow
