@@ -2300,6 +2300,27 @@ struct I_140390860 { V_140390860* vt; };
 struct S_140390860 { u64 pad0[2]; I_140390860* m_10; u8 pad1[0xe8]; u64 m_100; };
 u64* sub_140390860(const S_140390860* s, u64* out);
 
+void sub_1406DECA0(void*** a1);
+void sub_1408695E0(void*** a1);
+void sub_1411DD3D0(void*** a1);
+void sub_1411DD3E0(void*** a1);
+void sub_1411DD3F0(void*** a1);
+void sub_141A56500(void*** a1);
+void sub_141A58170(void*** a1);
+void sub_140874500(void*** a1);
+void sub_14124CEB0(void*** a1);
+void sub_14124D030(void*** a1);
+void sub_14124D040(void*** a1);
+void sub_14124D050(void*** a1);
+void sub_14124D060(void*** a1);
+void sub_14124D070(void*** a1);
+void sub_1412607E0(void*** a1);
+void sub_141362580(void*** a1);
+void sub_1411EBF10(u8* a1);
+void sub_1411EF290(u8* a1);
+void sub_1411F6750(u8* a1);
+void sub_141296C80(u8* a1);
+
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -10890,6 +10911,90 @@ u64* sub_140390860(const S_140390860* s, u64* out) {
     s->m_10->vt->f1(s->m_10, &tmp);
     *out = tmp - base;
     return out;
+}
+
+void sub_1406DECA0(void*** a1) {
+    ((void (*)(void*))(*a1)[0])(a1);
+}
+
+void sub_1408695E0(void*** a1) {
+    ((void (*)(void*))(*a1)[8])(a1);
+}
+
+void sub_1411DD3D0(void*** a1) {
+    ((void (*)(void*))(*a1)[12])(a1);
+}
+
+void sub_1411DD3E0(void*** a1) {
+    ((void (*)(void*))(*a1)[14])(a1);
+}
+
+void sub_1411DD3F0(void*** a1) {
+    ((void (*)(void*))(*a1)[13])(a1);
+}
+
+void sub_141A56500(void*** a1) {
+    ((void (*)(void*))(*a1)[11])(a1);
+}
+
+void sub_141A58170(void*** a1) {
+    ((void (*)(void*))(*a1)[5])(a1);
+}
+
+void sub_140874500(void*** a1) {
+    ((void (*)(void*))(*a1)[16])(a1);
+}
+
+void sub_14124CEB0(void*** a1) {
+    ((void (*)(void*))(*a1)[100])(a1);
+}
+
+void sub_14124D030(void*** a1) {
+    ((void (*)(void*))(*a1)[63])(a1);
+}
+
+void sub_14124D040(void*** a1) {
+    ((void (*)(void*))(*a1)[66])(a1);
+}
+
+void sub_14124D050(void*** a1) {
+    ((void (*)(void*))(*a1)[94])(a1);
+}
+
+void sub_14124D060(void*** a1) {
+    ((void (*)(void*))(*a1)[93])(a1);
+}
+
+void sub_14124D070(void*** a1) {
+    ((void (*)(void*))(*a1)[73])(a1);
+}
+
+void sub_1412607E0(void*** a1) {
+    ((void (*)(void*))(*a1)[58])(a1);
+}
+
+void sub_141362580(void*** a1) {
+    ((void (*)(void*))(*a1)[57])(a1);
+}
+
+void sub_1411EBF10(u8* a1) {
+    void*** p = (void***)(*(u8**)(a1 + 0x10) + 0x40);
+    ((void (*)(void*))(*p)[2])(p);
+}
+
+void sub_1411EF290(u8* a1) {
+    void*** p = (void***)(*(u8**)(a1 + 0x10) + 0x60);
+    ((void (*)(void*))(*p)[2])(p);
+}
+
+void sub_1411F6750(u8* a1) {
+    void*** p = (void***)(*(u8**)(a1 + 0x8) + 0x20);
+    ((void (*)(void*))(*p)[2])(p);
+}
+
+void sub_141296C80(u8* a1) {
+    void*** p = *(void****)(a1 + 0x30);
+    ((void (*)(void*))(*p)[6])(p);
 }
 
 } // namespace wow
