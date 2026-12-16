@@ -1761,6 +1761,15 @@ extern "C" S_1A3A330_ret* h_1A3A330(void*);
 struct Sub_1B29460 { u8 pad[0x58]; void* m_58; };
 struct S_1B29460 { u8 pad0[0x18]; Sub_1B29460* m_18; u8 pad20[0x28]; u32 m_48; u8 pad4c[0x55]; u8 m_a1; };
 extern "C" u8* h_1B29460(void*, u8, u32, u32);
+extern "C" void h_219_13C93F0(void*, void*);
+extern "C" void h_219_13FF3C0(void*, void*);
+struct S_219_wrap { S_13FF3C0* inner; };
+extern "C" void h_219_1500DA0(void*);
+extern "C" void* h_219_17436F0_1();
+extern "C" void h_219_17436F0_2(void*, i32, i32);
+extern i32 g_219_17436F0;
+extern "C" void h_219_1BAE6C0(void*, void*);
+extern "C" void* h_219_1C43950(void*, u32, u32);
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -8200,6 +8209,63 @@ void sub_141A3A330(u8* s, void* a2) {
     S_1A3A330_ret* r = h_1A3A330(s + 0x38);
     r->m_00 = 3;
     r->m_10 = a2;
+}
+
+
+void sub_1413C93F0(void* a1, void*** a2) {
+    h_219_13C93F0(a1, a2);
+    **a2 = nullptr;
+}
+
+void sub_1413FF3C0(void* a1, S_219_wrap** a2) {
+    S_219_wrap* p = *a2;
+    if (p) {
+        S_13FF3C0* q = p->inner;
+        if (q) {
+            h_219_13FF3C0(a1, a2);
+            q->m_1990 = nullptr;
+        }
+    }
+}
+
+void sub_141400CD0(void* a1, S_219_wrap** a2) {
+    S_219_wrap* p = *a2;
+    if (p) {
+        S_13FF3C0* q = p->inner;
+        if (q) {
+            h_219_13FF3C0(a1, a2);
+            q->m_1980 = nullptr;
+        }
+    }
+}
+
+void sub_141500DA0(void** a1) {
+    void* p = *a1;
+    if (p) {
+        void* tmp = p;
+        h_219_1500DA0(&tmp);
+    }
+}
+
+u32 sub_1415F50C0() {
+    return h_15F50C0(g_15F50C0);
+}
+
+void sub_1417436F0() {
+    void* p = h_219_17436F0_1();
+    h_219_17436F0_2(p, -10000, g_219_17436F0);
+    g_219_17436F0 = -2;
+}
+
+void* sub_141BAE6C0(void** a1, void** a2, void*, void* a4) {
+    *a1 = *a2;
+    h_219_1BAE6C0((u8*)a1 + 0x10, a4);
+    return a1;
+}
+
+void sub_141C43950(u8* a1, u32 a2, void* a3) {
+    *(u32*)(a1 + 0x10) = a2;
+    *(void**)(a1 + 0x18) = h_219_1C43950(a3, 0, 0);
 }
 
 } // namespace wow
