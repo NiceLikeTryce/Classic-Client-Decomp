@@ -1924,6 +1924,26 @@ extern void* g_229_1EFF420;
 extern "C" void h_229_1EFF420();
 extern "C" i32 h_229_24471E0(void*);
 extern "C" void h_229_24FDD10(void*, void*);
+struct S_230_357340 { u64 m_0; void* m_8; u32 m_10; u32 pad14; u64 m_18; u8* m_20; };
+extern "C" void h_230_357340_1(void*);
+extern "C" void h_230_357340_2(void*);
+extern "C" void h_230_357340_3(void*);
+extern "C" void h_230_357340_4(void*);
+extern void* g_230_4A0D10_vt0;
+extern void* g_230_4A0D10_vt1;
+extern void* g_230_4A0D10_vt2;
+struct S_230_4A0D10 { void* vt; u8 pad[0x20]; u64 m_28; u8 pad2[0x28]; u64 m_58; u8 pad3[0x58]; Obj_480F80* m_b8; };
+extern "C" void h_230_4A0D10_1(void*);
+extern "C" void h_230_4A0D10_2(void*);
+extern "C" void h_230_4A0D10_3(void*);
+extern "C" void h_230_C26020(void*, void*);
+extern void* g_230_C32D70_vt;
+struct S_230_C32D70 {
+    void* vt; void* m_08; void* m_10; u32 m_18; u8 pad1c[0x38]; u32 m_54;
+    u8 pad58[0x64]; u32 m_bc; u64 m_c0; u64 m_c8; u8 padd0[0x64];
+    u32 m_134; u64 m_138; u64 m_140;
+};
+extern "C" void h_230_C32D70(void*, void*, u8);
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -9006,6 +9026,68 @@ u8 sub_1424FDD10(u8* a1, u8* a2) {
     *(u32*)(a1 + 0x2c) = *(u32*)(a2 + 0x2c);
     h_229_24FDD10(a1 + 0x30, a2 + 0x30);
     return 1;
+}
+
+
+void sub_140357340(S_230_357340* s) {
+    if (s->m_20) {
+        h_230_357340_1(s->m_8);
+        u8* p = s->m_20;
+        s->m_8 = nullptr;
+        s->m_10 = 0;
+        if (p[0x18]) {
+            h_230_357340_2(s);
+        } else {
+            h_230_357340_3(s);
+        }
+        h_230_357340_4(s->m_20);
+        s->m_20 = nullptr;
+    }
+}
+
+void sub_1404A0D10(S_230_4A0D10* s) {
+    s->vt = &g_230_4A0D10_vt2;
+    h_230_4A0D10_1(s);
+    if (s->m_b8) {
+        s->m_b8->vt->fn(s->m_b8);
+        s->m_b8 = nullptr;
+    }
+    s->vt = &g_230_4A0D10_vt1;
+    h_230_4A0D10_1(s);
+    h_230_4A0D10_2(&s->m_28);
+    h_230_4A0D10_3(&s->m_58);
+    s->vt = &g_230_4A0D10_vt0;
+}
+
+u8 sub_140C26020(u8* a1, u8* a2) {
+    if (a1 == a2) return 0;
+    *(u32*)(a1 + 0x20) = *(u32*)(a2 + 0x20);
+    *(u32*)(a1 + 0x24) = *(u32*)(a2 + 0x24);
+    *(u64*)(a1 + 0x28) = *(u64*)(a2 + 0x28);
+    *(u32*)(a1 + 0x30) = *(u32*)(a2 + 0x30);
+    *(u32*)(a1 + 0x34) = *(u32*)(a2 + 0x34);
+    a1[0x38] = a2[0x38];
+    a1[0x39] = a2[0x39];
+    a1[0x3a] = a2[0x3a];
+    a1[0x3b] = a2[0x3b];
+    h_230_C26020(a1 + 0x40, a2 + 0x40);
+    return 1;
+}
+
+void* sub_140C32D70(S_230_C32D70* s, void* a2, void* a3, void* a4, u32 a5) {
+    s->m_18 = a5;
+    s->vt = &g_230_C32D70_vt;
+    s->m_08 = a2;
+    s->m_10 = a3;
+    s->m_54 = 0;
+    s->m_bc = 0;
+    s->m_c0 = 0;
+    s->m_c8 = 0;
+    s->m_134 = 0;
+    s->m_138 = 0;
+    s->m_140 = 0;
+    h_230_C32D70(s, a4, 1);
+    return s;
 }
 
 } // namespace wow
