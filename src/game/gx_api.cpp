@@ -149339,4 +149339,26 @@ u64 sub_141C991B0(u32 a, void* b, u32 c) {
     return (*(Obj_141C991B0**)(g_p_141C991B0 + 8))->fn(a, b, c, 0, 0);
 }
 
+// Batch 574
+struct R4_1403FDC10 { u32 a, b, c, d; };
+struct V_1403FDC10 { void (*fn[52])(void*, void*, const R4_1403FDC10*); };
+extern u8 g_f_1403FDC10;
+void sub_1403FDC10(char* p, char* q, u32 v) {
+    if (g_f_1403FDC10) {
+        void* obj = *(void**)(p + 1088);
+        R4_1403FDC10 r = { v, v, v, v };
+        (*(V_1403FDC10**)obj)->fn[51](obj, *(void**)(q + 32), &r);
+    }
+}
+struct R4_1403FDC50 { u32 a, b, c, d; };
+struct V_1403FDC50 { void (*fn[52])(void*, void*, const R4_1403FDC50*); };
+extern u8 g_f_1403FDC50;
+void sub_1403FDC50(char* p, char* q, u32 v) {
+    if (g_f_1403FDC50) {
+        void* obj = *(void**)(p + -1744);
+        R4_1403FDC50 r = { v, v, v, v };
+        (*(V_1403FDC50**)obj)->fn[51](obj, *(void**)(q + 32), &r);
+    }
+}
+
 } // namespace wow
