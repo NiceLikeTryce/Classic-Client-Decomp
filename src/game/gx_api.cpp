@@ -113251,4 +113251,26 @@ void sub_1425827E0(char* p) { fn_1425827E0(*(void**)(p + 16)); }
 void fn5_1425C93D8();
 void sub_1425C93D8() { fn5_1425C93D8(); }
 
+
+// Batch 414
+void sub_1402451E0(char* p) { (*(void(**)(void*))(p + 56))(*(void**)(p + 64)); }
+struct S17_1403CF5F0 { void* f0; u32 f8; };
+void fn17_1403CF5F0(void*, u32, void*);
+void sub_1403CF5F0(void* a, S17_1403CF5F0* b) { fn17_1403CF5F0(b->f0, b->f8, a); }
+struct S17_1403CF7D0 { void* f0; u32 f8; };
+void fn17_1403CF7D0(void*, u32, void*);
+void sub_1403CF7D0(void* a, S17_1403CF7D0* b) { fn17_1403CF7D0(b->f0, b->f8, a); }
+struct S11_1403E1380 { void* f0; void (*fn)(void*); void* arg; };
+void sub_1403E1380(S11_1403E1380* p) { p->fn(p->arg); }
+void fn14_140512FA4(void*, void*, u32);
+void sub_140512FA4(void** a, void** b, u32* c) { fn14_140512FA4(*a, *b, *c); }
+void fn14_140512FB4(void*, void*, u32);
+void sub_140512FB4(void** a, void** b, u32* c) { fn14_140512FB4(*a, *b, *c); }
+void fn14_140533148(void*, void*, u32);
+void sub_140533148(void** a, void** b, u32* c) { fn14_140533148(*a, *b, *c); }
+void fn14_140533158(void*, void*, u32);
+void sub_140533158(void** a, void** b, u32* c) { fn14_140533158(*a, *b, *c); }
+void sub_140A02220(char* p) { (*(void(**)(void*))(p + 8))(*(void**)(p + 24)); }
+void sub_141A47AA0(char* p) { (*(void(**)(void*))(p + 32))(*(void**)(p + 24)); }
+
 } // namespace wow
