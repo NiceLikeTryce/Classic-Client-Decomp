@@ -114014,4 +114014,27 @@ u32 sub_1404DC990(void* a, void* b) {
     return (u32)pair.val;
 }
 
+
+// Batch 424
+void sub_14029A910(float* p, float v) { p[2] = v; }
+void sub_140A0C5E0(float* p, float v) { p[1266] = v; }
+void sub_1410E76B0(float* p, float v) { p[64] = v; }
+void sub_14114E3E0(float* p, float v) { p[388] = v; }
+float sub_141244510(float* p) { return p[68]; }
+extern float g_flt_141334F80;
+float sub_141334F80() { return g_flt_141334F80; }
+extern float g_flt_1414CF570;
+float sub_1414CF570() { return g_flt_1414CF570; }
+void sub_141531320(float* p, float v) { p[89] = v; }
+extern float g_flt_141A4EE60;
+float sub_141A4EE60() { return g_flt_141A4EE60; }
+extern float g_flt_141A4F220;
+float sub_141A4F220() { return g_flt_141A4F220; }
+void sub_141A57FA0(float* p, float v) { p[342] = v; }
+float sub_141A99270(float* p) { return p[1156]; }
+extern float g_flt_141ADB6C0;
+float sub_141ADB6C0() { return g_flt_141ADB6C0; }
+float sub_1423CDCB0(float* p) { return p[13]; }
+void sub_142526B80(float* p, float v) { p[86] = v; }
+
 } // namespace wow
