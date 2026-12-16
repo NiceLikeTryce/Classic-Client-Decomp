@@ -146794,4 +146794,36 @@ u32 sub_140A156A0(u64 a, u64 b, u32 c) {
     return fn29_140A156A0(a, g, b, c);
 }
 
+// Batch 519
+extern void (*g_fn39_140257E10)(u64, u8*, u32, u32);
+void sub_140257E10(char* p) { u8 x = 0x1u; g_fn39_140257E10(*(u64*)(p + 3256), &x, 1, 0); }
+extern void (*g_fn39_1402A68E0)(u64, u8*, u32, u32);
+void sub_1402A68E0(char* p) { u8 x = 0x1u; g_fn39_1402A68E0(*(u64*)(p + 1080), &x, 1, 0); }
+extern char g45b_1402FD9B0[];
+void fn45b_1402FD9B0(char*, u64, u64, u64, u64, u64);
+void sub_1402FD9B0(u64 a, u64 b, u64 c, u64 d, u64 e) { fn45b_1402FD9B0(g45b_1402FD9B0, a, b, c, d, e); }
+extern char g45b_1402FD9E0[];
+void fn45b_1402FD9E0(char*, u64, u64, u64, u64, u64);
+void sub_1402FD9E0(u64 a, u64 b, u64 c, u64 d, u64 e) { fn45b_1402FD9E0(g45b_1402FD9E0, a, b, c, d, e); }
+u32 sub_14034FA2B(u32 a) {
+    u32 x = (a == 0x8u) ? 0x6910671u : a;
+    return (x >> 16) & 0xFu;
+}
+u32 sub_14034FADB(u32 a) {
+    u32 x = (a == 0x8u) ? 0x6910671u : a;
+    return (x >> 24) & 0xFu;
+}
+u32 sub_14034FB3B(u32 a) {
+    u32 x = (a == 0x8u) ? 0x6910671u : a;
+    return (x >> 8) & 0xFu;
+}
+u32 sub_14034FB9B(u32 a) {
+    u32 x = (a == 0x8u) ? 0x6910671u : a;
+    return (x >> 20) & 0xFu;
+}
+u32 sub_14034FBFB(u32 a) {
+    u32 x = (a == 0x8u) ? 0x6910671u : a;
+    return (x >> 4) & 0xFu;
+}
+
 } // namespace wow
