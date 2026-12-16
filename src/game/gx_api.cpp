@@ -148272,4 +148272,8 @@ void sub_141697DE0(void** a, void** b) { t_141697DE0(*a, *b); }
 extern void t_14234B364(void*, void*);
 void sub_14234B364(void** a, void** b) { t_14234B364(*a, *b); }
 
+// Batch 535
+char* sub_1405F4520(char* p) { if (!p) return 0; ++*(u32*)(p + 56); return p; }
+void sub_14096A3D0(char* p, u64 v) { if (!*(u64*)(p + 24)) *(u64*)(p + 24) = v; }
+
 } // namespace wow
