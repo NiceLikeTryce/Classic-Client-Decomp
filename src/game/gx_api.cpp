@@ -147095,4 +147095,137 @@ void sub_141E74AC0(char* p) {
     *(u32*)(p + 40) = 0;
 }
 
+// Batch 523
+u32 sub_140336850(u64 a1, u32 a2) { return a2 == 0x8u; }
+u32 sub_1403374F0(u64 a1, u32 a2) { return a2 == 0x4u; }
+u32 sub_140338960(u64 a1, u32 a2) { return a2 == 0x7u; }
+u32 sub_14033A070(u64 a1, u32 a2) { return a2 == 0x9u; }
+u32 sub_14033DD00(u64 a1, u32 a2) { return a2 == 0x2u; }
+void sub_1406CF3C0(char* p, u8 v) {
+    u32 x = *(u32*)(p + 60);
+    *(u32*)(p + 60) = v ? (x | 0x4u) : (x & ~0x4u);
+}
+void sub_14118E680(char* p, u8 v) {
+    u32 x = *(u32*)(p + 28);
+    *(u32*)(p + 28) = v ? (x | 0x80u) : (x & ~0x80u);
+}
+void sub_141191840(char* p, u8 v) {
+    u32 x = *(u32*)(p + 88);
+    *(u32*)(p + 88) = v ? (x | 0x8000000u) : (x & ~0x8000000u);
+}
+void sub_141194DA0(char* p, u8 v) {
+    u32 x = *(u32*)(p + 92);
+    *(u32*)(p + 92) = v ? (x | 0x10u) : (x & ~0x10u);
+}
+void sub_141194DE0(char* p, u8 v) {
+    u32 x = *(u32*)(p + 92);
+    *(u32*)(p + 92) = v ? (x | 0x40u) : (x & ~0x40u);
+}
+void sub_141194F30(char* p, u8 v) {
+    u32 x = *(u32*)(p + 92);
+    *(u32*)(p + 92) = v ? (x | 0x8u) : (x & ~0x8u);
+}
+void sub_141194F50(char* p, u8 v) {
+    u32 x = *(u32*)(p + 92);
+    *(u32*)(p + 92) = v ? (x | 0x4u) : (x & ~0x4u);
+}
+void sub_141194F70(char* p, u8 v) {
+    u32 x = *(u32*)(p + 92);
+    *(u32*)(p + 92) = v ? (x | 0x2u) : (x & ~0x2u);
+}
+void sub_1411952A0(char* p, u8 v) {
+    u32 x = *(u32*)(p + 92);
+    *(u32*)(p + 92) = v ? (x | 0x1u) : (x & ~0x1u);
+}
+void sub_141195310(char* p, u8 v) {
+    u32 x = *(u32*)(p + 92);
+    *(u32*)(p + 92) = v ? (x | 0x80u) : (x & ~0x80u);
+}
+void sub_141195330(char* p, u8 v) {
+    u32 x = *(u32*)(p + 92);
+    *(u32*)(p + 92) = v ? (x | 0x20u) : (x & ~0x20u);
+}
+void sub_1411A4D70(char* p, u8 v) {
+    u32 x = *(u32*)(p + 92);
+    *(u32*)(p + 92) = v ? (x | 0x1000u) : (x & ~0x1000u);
+}
+void sub_1411A4E40(char* p, u8 v) {
+    u32 x = *(u32*)(p + 92);
+    *(u32*)(p + 92) = v ? (x | 0x100u) : (x & ~0x100u);
+}
+void sub_1411A4E90(char* p, u8 v) {
+    u32 x = *(u32*)(p + 92);
+    *(u32*)(p + 92) = v ? (x | 0x400u) : (x & ~0x400u);
+}
+void sub_1411A95E0(char* p, u8 v) {
+    u32 x = *(u32*)(p + 92);
+    *(u32*)(p + 92) = v ? (x | 0x100000u) : (x & ~0x100000u);
+}
+void sub_141255D40(char* p, u8 v) {
+    u32 x = *(u32*)(p + 92);
+    *(u32*)(p + 92) = v ? (x | 0x40000000u) : (x & ~0x40000000u);
+}
+void sub_14129E3B0(char* p, u8 v) {
+    u32 x = *(u32*)(p + 40);
+    *(u32*)(p + 40) = v ? (x | 0x20u) : (x & ~0x20u);
+}
+void sub_14129E940(char* p, u8 v) {
+    u32 x = *(u32*)(p + 40);
+    *(u32*)(p + 40) = v ? (x | 0x400u) : (x & ~0x400u);
+}
+void sub_1412A6710(char* p, u32 v) {
+    u32 x = *(u32*)(p + 332);
+    *(u32*)(p + 332) = v ? (x | 0x100000u) : (x & ~0x100000u);
+}
+void sub_1413BA220(char* p, u8 v) {
+    u32 x = *(u32*)(p + 84);
+    *(u32*)(p + 84) = v ? (x | 0x800u) : (x & ~0x800u);
+}
+void sub_1413BB2F0(char* p, u8 v) {
+    u32 x = *(u32*)(p + 84);
+    *(u32*)(p + 84) = v ? (x | 0x10000u) : (x & ~0x10000u);
+}
+void sub_1413BB660(char* p, u8 v) {
+    u32 x = *(u32*)(p + 84);
+    *(u32*)(p + 84) = v ? (x | 0x8000u) : (x & ~0x8000u);
+}
+void sub_1413BB680(char* p, u8 v) {
+    u32 x = *(u32*)(p + 84);
+    *(u32*)(p + 84) = v ? (x | 0x80u) : (x & ~0x80u);
+}
+void sub_1413BC0F0(char* p, u8 v) {
+    u32 x = *(u32*)(p + 84);
+    *(u32*)(p + 84) = v ? (x | 0x1000u) : (x & ~0x1000u);
+}
+void sub_1413F1DB0(char* p, u32 v) {
+    u32 x = *(u32*)(p + 464);
+    *(u32*)(p + 464) = v ? (x | 0x800000u) : (x & ~0x800000u);
+}
+void sub_1413F3A00(char* p, u32 v) {
+    u32 x = *(u32*)(p + 464);
+    *(u32*)(p + 464) = v ? (x | 0x200000u) : (x & ~0x200000u);
+}
+struct BF_141A56590 { u8 pad[936]; u32 lo : 15; u32 f : 1; };
+void sub_141A56590(BF_141A56590* p, bool v) { p->f = v; }
+struct BF_141A57A20 { u8 pad[936]; u32 lo : 29; u32 f : 1; };
+void sub_141A57A20(BF_141A57A20* p, bool v) { p->f = v; }
+struct BF_141A57C00 { u8 pad[940]; u32 lo : 9; u32 f : 1; };
+void sub_141A57C00(BF_141A57C00* p, bool v) { p->f = v; }
+struct BF_141A57D90 { u8 pad[936]; u32 lo : 9; u32 f : 1; };
+void sub_141A57D90(BF_141A57D90* p, bool v) { p->f = v; }
+struct BF_141A57DB0 { u8 pad[936]; u32 lo : 21; u32 f : 1; };
+void sub_141A57DB0(BF_141A57DB0* p, bool v) { p->f = v; }
+struct BF_141A57DD0 { u8 pad[936]; u32 lo : 8; u32 f : 1; };
+void sub_141A57DD0(BF_141A57DD0* p, bool v) { p->f = v; }
+struct BF_141A57DF0 { u8 pad[936]; u32 lo : 22; u32 f : 1; };
+void sub_141A57DF0(BF_141A57DF0* p, bool v) { p->f = v; }
+struct BF_141A57F60 { u8 pad[940]; u32 lo : 14; u32 f : 1; };
+void sub_141A57F60(BF_141A57F60* p, bool v) { p->f = v; }
+struct BF_141A57F80 { u8 pad[936]; u32 lo : 16; u32 f : 1; };
+void sub_141A57F80(BF_141A57F80* p, bool v) { p->f = v; }
+struct BF_141A57FB0 { u8 pad[936]; u32 lo : 27; u32 f : 1; };
+void sub_141A57FB0(BF_141A57FB0* p, bool v) { p->f = v; }
+struct BF_141A58050 { u8 pad[940]; u32 lo : 10; u32 f : 1; };
+void sub_141A58050(BF_141A58050* p, bool v) { p->f = v; }
+
 } // namespace wow
