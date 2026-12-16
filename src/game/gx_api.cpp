@@ -2250,6 +2250,26 @@ void sub_140C39370(u8* s);
 u8* sub_140C4E960(u8* s);
 u8* sub_140C4EE50(u8* s);
 
+struct S_14109A7B0 { u32 m_00; u32 pad_04; u64 m_08; u32 m_10; u32 m_14; u32 m_18; };
+S_14109A7B0* sub_14109A7B0(S_14109A7B0* s, u32 a2, u64 a3, u32 a4, u32 a5, u32 a6);
+u8* sub_14118A690(const u8* s, u32 a2);
+struct S_1411D11A0 { u32 x; u32 y; };
+u64 sub_1411D11A0(S_1411D11A0* a1, const S_1411D11A0* a2);
+struct E_1411EC040 { u32 a; u32 b; };
+u32 sub_1411EC040(const u8* a1, u32 a2);
+u32 sub_1411EF2C0(const u8* a1, u32 a2);
+void sub_141A57E50(u8* s, u64 a2, u64 a3);
+void sub_141A91DA0(u8* s);
+struct S_141B05820 { void* vt; u32 m_08; u16 m_0c; u16 pad_0e; u32 m_10; };
+extern u8 g_vt_141B05820[];
+S_141B05820* sub_141B05820(S_141B05820* s);
+struct E_141C3F9F0 { u64 d[5]; };
+E_141C3F9F0* sub_141C3F9F0(E_141C3F9F0* const* s, u64 a2);
+void sub_141C5CB00(u8* s, u64 a2);
+void sub_141C5CB10(u8* s, u64 a2);
+void sub_141C5CB20(u8* s, u64 a2, u64 a3);
+void sub_141C5CC20(u8* s, u64 a2, u64 a3);
+
 template <const char* Str, u64 Scale, u32 Arg2, u32 Arg5>
 inline void fnv_reg_custom(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -10680,6 +10700,77 @@ u8* sub_140C4EE50(u8* s) {
     *(u32*)(s + 0x14) = 0;
     *(u16*)(s + 0x18) = 0;
     return s;
+}
+
+S_14109A7B0* sub_14109A7B0(S_14109A7B0* s, u32 a2, u64 a3, u32 a4, u32 a5, u32 a6) {
+    s->m_14 = a5;
+    s->m_18 = a6;
+    s->m_00 = a2;
+    s->m_08 = a3;
+    s->m_10 = a4;
+    return s;
+}
+
+u8* sub_14118A690(const u8* s, u32 a2) {
+    return *(u8* const*)(s + 0x90) + ((u64)a2 << 6);
+}
+
+u64 sub_1411D11A0(S_1411D11A0* a1, const S_1411D11A0* a2) {
+    a1->x -= a2->x;
+    a1->y -= a2->y;
+    return *(u64*)a1;
+}
+
+u32 sub_1411EC040(const u8* a1, u32 a2) {
+    return (*(const E_1411EC040* const*)(*(const u8* const*)(a1 + 0x10) + 0x18))[a2].b;
+}
+
+u32 sub_1411EF2C0(const u8* a1, u32 a2) {
+    return (*(const u32* const*)(*(const u8* const*)(a1 + 0x10) + 0x58))[a2];
+}
+
+void sub_141A57E50(u8* s, u64 a2, u64 a3) {
+    *(u64*)(s + 0x318) = a2;
+    *(u64*)(s + 0x320) = a3;
+}
+
+void sub_141A91DA0(u8* s) {
+    *(u64*)(s + 0x1c8) = 0;
+    *(u64*)(s + 0x1d0) = 0;
+    *(u64*)(s + 0x1d8) = 0;
+    *(u64*)(s + 0x1e0) = 0;
+}
+
+S_141B05820* sub_141B05820(S_141B05820* s) {
+    s->m_08 = 1;
+    s->vt = &g_vt_141B05820;
+    s->m_0c = 0;
+    s->m_10 = 0;
+    return s;
+}
+
+E_141C3F9F0* sub_141C3F9F0(E_141C3F9F0* const* s, u64 a2) {
+    return &(*s)[a2];
+}
+
+void sub_141C5CB00(u8* s, u64 a2) {
+    *(u64*)(s + 0xa0) = a2;
+    s[0x248] = 0;
+}
+
+void sub_141C5CB10(u8* s, u64 a2) {
+    *(u64*)(s + 0xa0) = a2;
+    s[0x248] = 1;
+}
+
+void sub_141C5CB20(u8* s, u64 a2, u64 a3) {
+    *(u64*)(s + 0xa8) = a2;
+    *(u64*)(s + 0xb0) = a3;
+}
+
+void sub_141C5CC20(u8* s, u64 a2, u64 a3) {
+    *(u64*)(s + 0xc8) = a2;
+    *(u64*)(s + 0xd0) = a3;
 }
 
 } // namespace wow
