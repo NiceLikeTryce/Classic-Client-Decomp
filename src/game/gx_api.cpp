@@ -141688,4 +141688,317 @@ void sub_1425AC050() { g11_1425AC050 = 0x0u; }
 extern u32 g11_1425AC060;
 void sub_1425AC060() { g11_1425AC060 = 0x0u; }
 
+// Batch 496
+struct E34_140215E10 { u8 b[48]; };
+long long sub_140215E10(E34_140215E10** a, E34_140215E10** b) { return *a - *b; }
+struct E34_140294890 { u8 b[216]; };
+long long sub_140294890(E34_140294890** a, E34_140294890** b) { return *a - *b; }
+struct E34_1402948D0 { u8 b[104]; };
+long long sub_1402948D0(E34_1402948D0** a, E34_1402948D0** b) { return *a - *b; }
+struct E34_140294900 { u8 b[160]; };
+long long sub_140294900(E34_140294900** a, E34_140294900** b) { return *a - *b; }
+struct E34_140294960 { u8 b[208]; };
+long long sub_140294960(E34_140294960** a, E34_140294960** b) { return *a - *b; }
+struct E34_1402A3780 { u8 b[40]; };
+long long sub_1402A3780(E34_1402A3780** a, E34_1402A3780** b) { return *a - *b; }
+struct E34_1403A1690 { u8 b[56]; };
+long long sub_1403A1690(E34_1403A1690** a, E34_1403A1690** b) { return *a - *b; }
+struct E34_1403F1230 { u8 b[24]; };
+long long sub_1403F1230(E34_1403F1230** a, E34_1403F1230** b) { return *a - *b; }
+struct E37_140468FA0 { u8 b[248]; };
+long long sub_140468FA0(E37_140468FA0* a, E37_140468FA0* b) { return b - a; }
+struct E34_140A52A20 { u8 b[88]; };
+long long sub_140A52A20(E34_140A52A20** a, E34_140A52A20** b) { return *a - *b; }
+struct E34_140A52A80 { u8 b[68]; };
+long long sub_140A52A80(E34_140A52A80** a, E34_140A52A80** b) { return *a - *b; }
+struct E34_140A52AB0 { u8 b[132]; };
+long long sub_140A52AB0(E34_140A52AB0** a, E34_140A52AB0** b) { return *a - *b; }
+struct S16_36_140A54E00 { u64 a, b; };
+extern void* vtbl36_140A54E00[];
+char* sub_140A54E00(char* p, S16_36_140A54E00* b, u32 c, u32 d) {
+    *(u32*)(p + 24) = 0;
+    *(void**)p = vtbl36_140A54E00;
+    S16_36_140A54E00 tmp = *b;
+    *(u32*)(p + 48) = c;
+    *(u32*)(p + 52) = d;
+    *(S16_36_140A54E00*)(p + 32) = tmp;
+    return p;
+}
+struct S16_36_140A56140 { u64 a, b; };
+extern void* vtbl36_140A56140[];
+char* sub_140A56140(char* p, S16_36_140A56140* b, u32 c, u32 d) {
+    *(u32*)(p + 24) = 0;
+    *(void**)p = vtbl36_140A56140;
+    S16_36_140A56140 tmp = *b;
+    *(u32*)(p + 48) = c;
+    *(u32*)(p + 52) = d;
+    *(S16_36_140A56140*)(p + 32) = tmp;
+    return p;
+}
+struct E34_140A7F650 { u8 b[166]; };
+long long sub_140A7F650(E34_140A7F650** a, E34_140A7F650** b) { return *a - *b; }
+struct S16_36_140A80000 { u64 a, b; };
+extern void* vtbl36_140A80000[];
+char* sub_140A80000(char* p, S16_36_140A80000* b, u32 c, u32 d) {
+    *(u32*)(p + 24) = 0;
+    *(void**)p = vtbl36_140A80000;
+    S16_36_140A80000 tmp = *b;
+    *(u32*)(p + 48) = c;
+    *(u32*)(p + 52) = d;
+    *(S16_36_140A80000*)(p + 32) = tmp;
+    return p;
+}
+struct S16_36_140A80FA0 { u64 a, b; };
+extern void* vtbl36_140A80FA0[];
+char* sub_140A80FA0(char* p, S16_36_140A80FA0* b, u32 c, u32 d) {
+    *(u32*)(p + 24) = 0;
+    *(void**)p = vtbl36_140A80FA0;
+    S16_36_140A80FA0 tmp = *b;
+    *(u32*)(p + 48) = c;
+    *(u32*)(p + 52) = d;
+    *(S16_36_140A80FA0*)(p + 32) = tmp;
+    return p;
+}
+struct S16_36_140A81030 { u64 a, b; };
+extern void* vtbl36_140A81030[];
+char* sub_140A81030(char* p, S16_36_140A81030* b, u32 c, u32 d) {
+    *(u32*)(p + 24) = 0;
+    *(void**)p = vtbl36_140A81030;
+    S16_36_140A81030 tmp = *b;
+    *(u32*)(p + 48) = c;
+    *(u32*)(p + 52) = d;
+    *(S16_36_140A81030*)(p + 32) = tmp;
+    return p;
+}
+struct S16_36_140A81130 { u64 a, b; };
+extern void* vtbl36_140A81130[];
+char* sub_140A81130(char* p, S16_36_140A81130* b, u32 c, u32 d) {
+    *(u32*)(p + 24) = 0;
+    *(void**)p = vtbl36_140A81130;
+    S16_36_140A81130 tmp = *b;
+    *(u32*)(p + 48) = c;
+    *(u32*)(p + 52) = d;
+    *(S16_36_140A81130*)(p + 32) = tmp;
+    return p;
+}
+struct S16_36_140A81470 { u64 a, b; };
+extern void* vtbl36_140A81470[];
+char* sub_140A81470(char* p, S16_36_140A81470* b, u32 c, u32 d) {
+    *(u32*)(p + 24) = 0;
+    *(void**)p = vtbl36_140A81470;
+    S16_36_140A81470 tmp = *b;
+    *(u32*)(p + 48) = c;
+    *(u32*)(p + 52) = d;
+    *(S16_36_140A81470*)(p + 32) = tmp;
+    return p;
+}
+struct S16_36_140A9AB20 { u64 a, b; };
+extern void* vtbl36_140A9AB20[];
+char* sub_140A9AB20(char* p, S16_36_140A9AB20* b, u32 c, u32 d) {
+    *(u32*)(p + 24) = 0;
+    *(void**)p = vtbl36_140A9AB20;
+    S16_36_140A9AB20 tmp = *b;
+    *(u32*)(p + 48) = c;
+    *(u32*)(p + 52) = d;
+    *(S16_36_140A9AB20*)(p + 32) = tmp;
+    return p;
+}
+struct S16_36_140A9C8A0 { u64 a, b; };
+extern void* vtbl36_140A9C8A0[];
+char* sub_140A9C8A0(char* p, S16_36_140A9C8A0* b, u32 c, u32 d) {
+    *(u32*)(p + 24) = 0;
+    *(void**)p = vtbl36_140A9C8A0;
+    S16_36_140A9C8A0 tmp = *b;
+    *(u32*)(p + 48) = c;
+    *(u32*)(p + 52) = d;
+    *(S16_36_140A9C8A0*)(p + 32) = tmp;
+    return p;
+}
+struct E34_140AA8400 { u8 b[112]; };
+long long sub_140AA8400(E34_140AA8400** a, E34_140AA8400** b) { return *a - *b; }
+struct E34_140AA8430 { u8 b[320]; };
+long long sub_140AA8430(E34_140AA8430** a, E34_140AA8430** b) { return *a - *b; }
+struct E34_140AAEE10 { u8 b[176]; };
+long long sub_140AAEE10(E34_140AAEE10** a, E34_140AAEE10** b) { return *a - *b; }
+struct E34_140AAEE70 { u8 b[72]; };
+long long sub_140AAEE70(E34_140AAEE70** a, E34_140AAEE70** b) { return *a - *b; }
+struct E34_140AAEEA0 { u8 b[44]; };
+long long sub_140AAEEA0(E34_140AAEEA0** a, E34_140AAEEA0** b) { return *a - *b; }
+struct E34_140AAEF10 { u8 b[288]; };
+long long sub_140AAEF10(E34_140AAEF10** a, E34_140AAEF10** b) { return *a - *b; }
+struct E34_140AAEF40 { u8 b[148]; };
+long long sub_140AAEF40(E34_140AAEF40** a, E34_140AAEF40** b) { return *a - *b; }
+struct E34_140AAEF80 { u8 b[52]; };
+long long sub_140AAEF80(E34_140AAEF80** a, E34_140AAEF80** b) { return *a - *b; }
+struct E34_140AAEFB0 { u8 b[648]; };
+long long sub_140AAEFB0(E34_140AAEFB0** a, E34_140AAEFB0** b) { return *a - *b; }
+struct E34_140AAEFE0 { u8 b[2280]; };
+long long sub_140AAEFE0(E34_140AAEFE0** a, E34_140AAEFE0** b) { return *a - *b; }
+struct E34_140AAF070 { u8 b[20]; };
+long long sub_140AAF070(E34_140AAF070** a, E34_140AAF070** b) { return *a - *b; }
+struct E34_140AAF0A0 { u8 b[1120]; };
+long long sub_140AAF0A0(E34_140AAF0A0** a, E34_140AAF0A0** b) { return *a - *b; }
+struct E34_140AAF130 { u8 b[21936]; };
+long long sub_140AAF130(E34_140AAF130** a, E34_140AAF130** b) { return *a - *b; }
+struct E34_140AAF190 { u8 b[296]; };
+long long sub_140AAF190(E34_140AAF190** a, E34_140AAF190** b) { return *a - *b; }
+struct E34_140AAF1C0 { u8 b[21536]; };
+long long sub_140AAF1C0(E34_140AAF1C0** a, E34_140AAF1C0** b) { return *a - *b; }
+struct E34_140AAF1F0 { u8 b[528]; };
+long long sub_140AAF1F0(E34_140AAF1F0** a, E34_140AAF1F0** b) { return *a - *b; }
+struct E34_140AAF300 { u8 b[8360]; };
+long long sub_140AAF300(E34_140AAF300** a, E34_140AAF300** b) { return *a - *b; }
+struct E34_140AAF360 { u8 b[292]; };
+long long sub_140AAF360(E34_140AAF360** a, E34_140AAF360** b) { return *a - *b; }
+struct E34_140AAF390 { u8 b[632]; };
+long long sub_140AAF390(E34_140AAF390** a, E34_140AAF390** b) { return *a - *b; }
+struct E34_140AAF3D0 { u8 b[136]; };
+long long sub_140AAF3D0(E34_140AAF3D0** a, E34_140AAF3D0** b) { return *a - *b; }
+struct E34_140AAF400 { u8 b[576]; };
+long long sub_140AAF400(E34_140AAF400** a, E34_140AAF400** b) { return *a - *b; }
+struct E34_140AAF430 { u8 b[4224]; };
+long long sub_140AAF430(E34_140AAF430** a, E34_140AAF430** b) { return *a - *b; }
+struct E34_140AAF460 { u8 b[192]; };
+long long sub_140AAF460(E34_140AAF460** a, E34_140AAF460** b) { return *a - *b; }
+struct E34_140AAF490 { u8 b[832]; };
+long long sub_140AAF490(E34_140AAF490** a, E34_140AAF490** b) { return *a - *b; }
+struct E34_140AAF4C0 { u8 b[2088]; };
+long long sub_140AAF4C0(E34_140AAF4C0** a, E34_140AAF4C0** b) { return *a - *b; }
+struct E34_140AAF4F0 { u8 b[144]; };
+long long sub_140AAF4F0(E34_140AAF4F0** a, E34_140AAF4F0** b) { return *a - *b; }
+struct E34_140AAF520 { u8 b[80]; };
+long long sub_140AAF520(E34_140AAF520** a, E34_140AAF520** b) { return *a - *b; }
+struct E34_140AAF550 { u8 b[448]; };
+long long sub_140AAF550(E34_140AAF550** a, E34_140AAF550** b) { return *a - *b; }
+struct E34_140AAF580 { u8 b[257]; };
+long long sub_140AAF580(E34_140AAF580** a, E34_140AAF580** b) { return *a - *b; }
+struct E34_140AAF5B0 { u8 b[152]; };
+long long sub_140AAF5B0(E34_140AAF5B0** a, E34_140AAF5B0** b) { return *a - *b; }
+struct E34_140AAF5E0 { u8 b[284]; };
+long long sub_140AAF5E0(E34_140AAF5E0** a, E34_140AAF5E0** b) { return *a - *b; }
+struct E34_140AAF610 { u8 b[224]; };
+long long sub_140AAF610(E34_140AAF610** a, E34_140AAF610** b) { return *a - *b; }
+struct E34_140AAF640 { u8 b[1304]; };
+long long sub_140AAF640(E34_140AAF640** a, E34_140AAF640** b) { return *a - *b; }
+struct E34_140AAF670 { u8 b[520]; };
+long long sub_140AAF670(E34_140AAF670** a, E34_140AAF670** b) { return *a - *b; }
+struct E34_140AAF6A0 { u8 b[600]; };
+long long sub_140AAF6A0(E34_140AAF6A0** a, E34_140AAF6A0** b) { return *a - *b; }
+struct E34_140AAF6D0 { u8 b[664]; };
+long long sub_140AAF6D0(E34_140AAF6D0** a, E34_140AAF6D0** b) { return *a - *b; }
+struct E37_140AB24E0 { u8 b[21552]; };
+long long sub_140AB24E0(E37_140AB24E0* a, E37_140AB24E0* b) { return b - a; }
+struct E37_140AB2550 { u8 b[240]; };
+long long sub_140AB2550(E37_140AB2550* a, E37_140AB2550* b) { return b - a; }
+struct E37_140AB2580 { u8 b[200]; };
+long long sub_140AB2580(E37_140AB2580* a, E37_140AB2580* b) { return b - a; }
+struct E37_140AB26A0 { u8 b[168]; };
+long long sub_140AB26A0(E37_140AB26A0* a, E37_140AB26A0* b) { return b - a; }
+struct E37_140AB26F0 { u8 b[336]; };
+long long sub_140AB26F0(E37_140AB26F0* a, E37_140AB26F0* b) { return b - a; }
+struct E37_140AB27C0 { u8 b[120]; };
+long long sub_140AB27C0(E37_140AB27C0* a, E37_140AB27C0* b) { return b - a; }
+struct E37_140AB2830 { u8 b[21856]; };
+long long sub_140AB2830(E37_140AB2830* a, E37_140AB2830* b) { return b - a; }
+struct E37_140AB2880 { u8 b[21608]; };
+long long sub_140AB2880(E37_140AB2880* a, E37_140AB2880* b) { return b - a; }
+struct E37_140AB28F0 { u8 b[368]; };
+long long sub_140AB28F0(E37_140AB28F0* a, E37_140AB28F0* b) { return b - a; }
+struct E37_140AB2920 { u8 b[408]; };
+long long sub_140AB2920(E37_140AB2920* a, E37_140AB2920* b) { return b - a; }
+struct S16_36_140ACBB20 { u64 a, b; };
+extern void* vtbl36_140ACBB20[];
+char* sub_140ACBB20(char* p, S16_36_140ACBB20* b, u32 c, u32 d) {
+    *(u32*)(p + 24) = 0;
+    *(void**)p = vtbl36_140ACBB20;
+    S16_36_140ACBB20 tmp = *b;
+    *(u32*)(p + 48) = c;
+    *(u32*)(p + 52) = d;
+    *(S16_36_140ACBB20*)(p + 32) = tmp;
+    return p;
+}
+struct E34_140B81350 { u8 b[1040]; };
+long long sub_140B81350(E34_140B81350** a, E34_140B81350** b) { return *a - *b; }
+struct E34_140B81380 { u8 b[264]; };
+long long sub_140B81380(E34_140B81380** a, E34_140B81380** b) { return *a - *b; }
+struct E34_140B81450 { u8 b[848]; };
+long long sub_140B81450(E34_140B81450** a, E34_140B81450** b) { return *a - *b; }
+struct E37_140B81F50 { u8 b[184]; };
+long long sub_140B81F50(E37_140B81F50* a, E37_140B81F50* b) { return b - a; }
+struct E37_140B81F80 { u8 b[2688]; };
+long long sub_140B81F80(E37_140B81F80* a, E37_140B81F80* b) { return b - a; }
+struct E37_140B81FB0 { u8 b[204]; };
+long long sub_140B81FB0(E37_140B81FB0* a, E37_140B81FB0* b) { return b - a; }
+struct E37_140B82020 { u8 b[936]; };
+long long sub_140B82020(E37_140B82020* a, E37_140B82020* b) { return b - a; }
+struct E37_140B82060 { u8 b[1552]; };
+long long sub_140B82060(E37_140B82060* a, E37_140B82060* b) { return b - a; }
+struct E37_140BD1C50 { u8 b[100]; };
+long long sub_140BD1C50(E37_140BD1C50* a, E37_140BD1C50* b) { return b - a; }
+struct E34_140BD81E0 { u8 b[3008]; };
+long long sub_140BD81E0(E34_140BD81E0** a, E34_140BD81E0** b) { return *a - *b; }
+struct E34_140BD8210 { u8 b[3088]; };
+long long sub_140BD8210(E34_140BD8210** a, E34_140BD8210** b) { return *a - *b; }
+struct E37_140BD8DC0 { u8 b[1320]; };
+long long sub_140BD8DC0(E37_140BD8DC0* a, E37_140BD8DC0* b) { return b - a; }
+struct E37_140BD8E30 { u8 b[330]; };
+long long sub_140BD8E30(E37_140BD8E30* a, E37_140BD8E30* b) { return b - a; }
+struct E34_140C14600 { u8 b[4016]; };
+long long sub_140C14600(E34_140C14600** a, E34_140C14600** b) { return *a - *b; }
+struct E34_140C1D360 { u8 b[544]; };
+long long sub_140C1D360(E34_140C1D360** a, E34_140C1D360** b) { return *a - *b; }
+struct E34_140C1D390 { u8 b[312]; };
+long long sub_140C1D390(E34_140C1D390** a, E34_140C1D390** b) { return *a - *b; }
+struct E37_140C1D520 { u8 b[6056]; };
+long long sub_140C1D520(E37_140C1D520* a, E37_140C1D520* b) { return b - a; }
+struct E34_140C2E0D0 { u8 b[384]; };
+long long sub_140C2E0D0(E34_140C2E0D0** a, E34_140C2E0D0** b) { return *a - *b; }
+struct E34_140C2E130 { u8 b[328]; };
+long long sub_140C2E130(E34_140C2E130** a, E34_140C2E130** b) { return *a - *b; }
+struct E34_140C2E160 { u8 b[304]; };
+long long sub_140C2E160(E34_140C2E160** a, E34_140C2E160** b) { return *a - *b; }
+struct E34_140C2E190 { u8 b[1168]; };
+long long sub_140C2E190(E34_140C2E190** a, E34_140C2E190** b) { return *a - *b; }
+struct E34_140C2E1C0 { u8 b[1200]; };
+long long sub_140C2E1C0(E34_140C2E1C0** a, E34_140C2E1C0** b) { return *a - *b; }
+struct E34_140C2E1F0 { u8 b[1128]; };
+long long sub_140C2E1F0(E34_140C2E1F0** a, E34_140C2E1F0** b) { return *a - *b; }
+struct E34_140C7C7A0 { u8 b[140]; };
+long long sub_140C7C7A0(E34_140C7C7A0** a, E34_140C7C7A0** b) { return *a - *b; }
+struct E34_140C7C7D0 { u8 b[616]; };
+long long sub_140C7C7D0(E34_140C7C7D0** a, E34_140C7C7D0** b) { return *a - *b; }
+struct E37_140C7C9F0 { u8 b[3216]; };
+long long sub_140C7C9F0(E37_140C7C9F0* a, E37_140C7C9F0* b) { return b - a; }
+struct E34_140D38D60 { u8 b[232]; };
+long long sub_140D38D60(E34_140D38D60** a, E34_140D38D60** b) { return *a - *b; }
+struct E34_140D38DC0 { u8 b[1032]; };
+long long sub_140D38DC0(E34_140D38DC0** a, E34_140D38DC0** b) { return *a - *b; }
+struct E37_140D41E80 { u8 b[496]; };
+long long sub_140D41E80(E37_140D41E80* a, E37_140D41E80* b) { return b - a; }
+struct E37_140D41ED0 { u8 b[760]; };
+long long sub_140D41ED0(E37_140D41ED0* a, E37_140D41ED0* b) { return b - a; }
+struct E34_140F3E460 { u8 b[156]; };
+long long sub_140F3E460(E34_140F3E460** a, E34_140F3E460** b) { return *a - *b; }
+struct E34_14167B740 { u8 b[432]; };
+long long sub_14167B740(E34_14167B740** a, E34_14167B740** b) { return *a - *b; }
+struct E34_141BC7F10 { u8 b[440]; };
+long long sub_141BC7F10(E34_141BC7F10** a, E34_141BC7F10** b) { return *a - *b; }
+struct E37_141F8C340 { u8 b[672]; };
+long long sub_141F8C340(E37_141F8C340* a, E37_141F8C340* b) { return b - a; }
+struct S16_36_1424C4CE0 { u64 a, b; };
+extern void* vtbl36_1424C4CE0[];
+char* sub_1424C4CE0(char* p, S16_36_1424C4CE0* b, u32 c, u32 d) {
+    *(u32*)(p + 24) = 0;
+    *(void**)p = vtbl36_1424C4CE0;
+    S16_36_1424C4CE0 tmp = *b;
+    *(u32*)(p + 48) = c;
+    *(u32*)(p + 52) = d;
+    *(S16_36_1424C4CE0*)(p + 32) = tmp;
+    return p;
+}
+struct E34_1424CC380 { u8 b[17]; };
+long long sub_1424CC380(E34_1424CC380** a, E34_1424CC380** b) { return *a - *b; }
+struct E34_1424F41D0 { u8 b[344]; };
+long long sub_1424F41D0(E34_1424F41D0** a, E34_1424F41D0** b) { return *a - *b; }
+
 } // namespace wow

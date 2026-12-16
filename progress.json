@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 256847,
-  "matched_functions": 50899,
-  "wip_functions": 166835,
-  "total_bytes": 40632344,
-  "matched_bytes": 1928277,
-  "wip_bytes": 30387923,
-  "matched_percent_bytes": 4.7457,
-  "matched_percent_functions": 19.8169,
+  "total_functions": 256945,
+  "matched_functions": 51005,
+  "wip_functions": 166829,
+  "total_bytes": 40635425,
+  "matched_bytes": 1931975,
+  "wip_bytes": 30387353,
+  "matched_percent_bytes": 4.7544,
+  "matched_percent_functions": 19.8506,
   "units": {
     "": {
       "total_f": 1611,
@@ -81,11 +81,11 @@
       "wip_f": 945
     },
     "src/game/block_010.cpp": {
-      "total_f": 1475,
-      "total_b": 241274,
+      "total_f": 1474,
+      "total_b": 241252,
       "matched_f": 45,
       "matched_b": 981,
-      "wip_f": 1184
+      "wip_f": 1183
     },
     "src/game/block_011.cpp": {
       "total_f": 1338,
@@ -305,11 +305,11 @@
       "wip_f": 1325
     },
     "src/game/block_042.cpp": {
-      "total_f": 2181,
-      "total_b": 194160,
+      "total_f": 2176,
+      "total_b": 194037,
       "matched_f": 75,
       "matched_b": 2825,
-      "wip_f": 1794
+      "wip_f": 1791
     },
     "src/game/block_043.cpp": {
       "total_f": 2165,
@@ -347,11 +347,11 @@
       "wip_f": 1292
     },
     "src/game/block_048.cpp": {
-      "total_f": 1589,
-      "total_b": 265187,
+      "total_f": 1587,
+      "total_b": 264715,
       "matched_f": 11,
       "matched_b": 413,
-      "wip_f": 1302
+      "wip_f": 1300
     },
     "src/game/block_049.cpp": {
       "total_f": 1422,
@@ -1075,10 +1075,10 @@
       "wip_f": 417
     },
     "src/game/gx_api.cpp": {
-      "total_f": 23374,
-      "total_b": 835115,
-      "matched_f": 23374,
-      "matched_b": 835115,
+      "total_f": 23480,
+      "total_b": 838813,
+      "matched_f": 23480,
+      "matched_b": 838813,
       "wip_f": 0
     },
     "src/game/rtti_classes.cpp": {
