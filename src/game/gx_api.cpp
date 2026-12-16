@@ -149332,4 +149332,11 @@ void sub_1419E3210(u32 a1, u32 a2, u32 a3, u32 a4) {
     if (!a4) g_fn_1419E3210(a3);
 }
 
+// Batch 573
+struct Obj_141C991B0 { u64 fn(u32, void*, u32, u32, u8); };
+extern char* g_p_141C991B0;
+u64 sub_141C991B0(u32 a, void* b, u32 c) {
+    return (*(Obj_141C991B0**)(g_p_141C991B0 + 8))->fn(a, b, c, 0, 0);
+}
+
 } // namespace wow
