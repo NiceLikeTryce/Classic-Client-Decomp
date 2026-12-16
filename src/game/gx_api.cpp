@@ -150552,4 +150552,56 @@ void sub_1414DC940(char* p) {
     }
 }
 
+// Batch 601
+static u32 (*g_fn_140502850)();
+u32* sub_140502850(u32* p) {
+    *p = g_fn_140502850();
+    return p;
+}
+void g1_140504D4C(void*);
+char* sub_140504D4C(char* p) {
+    g1_140504D4C(*(void**)p);
+    (*(u32*)(p + 8))++;
+    return p;
+}
+void g1_140504D74(void*, void*);
+char* sub_140504D74(char* p) {
+    g1_140504D74(*(void**)p, p + 8);
+    return p;
+}
+void* g1_140514238();
+void* sub_140514238(void** p) {
+    void* r = *p;
+    if (!r) {
+        r = g1_140514238();
+        *p = r;
+    }
+    return r;
+}
+static char g_s_14051E990;
+void* g1_14051E990(void**, char*);
+void sub_14051E990(void*, void** p) {
+    if (*p != &g_s_14051E990) *p = g1_14051E990(p, &g_s_14051E990);
+}
+void g1_140522C30(char*, u32, const char*, u64);
+char* sub_140522C30(char* dst, const char* src) {
+    *(u32*)dst = *(const u32*)src;
+    g1_140522C30(dst + 4, 460, src + 4, (u64)(*(const u32*)src) << 2);
+    return dst;
+}
+static u32 (*g_fn_140554BB4)();
+u32* sub_140554BB4(u32* p) {
+    *p = g_fn_140554BB4();
+    return p;
+}
+void* g1_141C41310();
+void* sub_141C41310(void** p) {
+    void* r = *p;
+    if (!r) {
+        r = g1_141C41310();
+        *p = r;
+    }
+    return r;
+}
+
 } // namespace wow
