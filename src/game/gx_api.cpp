@@ -148857,4 +148857,36 @@ u8 sub_141247410(char* p) { return (*(u32*)(*(char**)(p + 8) + 7980) >> 1) & 1; 
 bool sub_14124AC20(char* p) { return (*(u8*)(*(char**)(p + 24) + 88) & 0xFu) != 0; }
 bool sub_14124B2A0(char* p) { return (*(u8*)(*(char**)(p + 24) + 88) & 0x30u) != 0; }
 
+// Batch 554
+u32 sub_1412C98D0(char* p) { return *(u8*)(*(char**)(p + 392) + 428); }
+u32 sub_1412CA0B0(char* p) { return *(u8*)(*(char**)(p + 392) + 183); }
+void sub_1413F5360(u64 a, u64 b, u32* c, u32* d) { *c = 0xFFFFFFFFu; *d = 0x1u; }
+extern const u16 tbl_141502BB0[];
+u32 sub_141502BB0(u32 i) { return tbl_141502BB0[i]; }
+extern char* g_141629AB0;
+bool sub_141629AB0() { return *(u32*)(g_141629AB0 + 92) != 0; }
+extern char* g_141629AC0;
+bool sub_141629AC0() { return *(u32*)(g_141629AC0 + 92) != 0; }
+extern u32* g_1416502D0;
+u32 sub_1416502D0(u32 i) { return g_1416502D0[i]; }
+struct E_1416A22D0 { u8 d[1304]; };
+struct V_1416A22D0 { E_1416A22D0* p; u64 n; };
+E_1416A22D0* sub_1416A22D0(V_1416A22D0* v) { return *(E_1416A22D0**)(v) + *(u64*)((char*)v + 8); }
+extern u32* g_1416D6A10;
+u32 sub_1416D6A10(u32 i) { return g_1416D6A10[i]; }
+double sub_141A39A00(char* p) { return *(double*)(p + 8) - *(double*)p; }
+bool sub_141A57550(char* a, char* b) { return *(u64*)(a + 24) == *(u64*)(b + 24); }
+struct BF_141A57C20 { u8 pad[936]; u32 f : 1; };
+void sub_141A57C20(BF_141A57C20* p, bool v) { p->f = v; }
+struct BF_141A57E20 { u8 pad[940]; u32 f : 1; };
+void sub_141A57E20(BF_141A57E20* p, bool v) { p->f = v; }
+struct E_141BE8D70 { u8 d[1016]; };
+struct V_141BE8D70 { E_141BE8D70* p; u64 n; };
+E_141BE8D70* sub_141BE8D70(V_141BE8D70* v) { return *(E_141BE8D70**)(v) + *(u64*)((char*)v + 8); }
+u32 sub_141C416B0(char* p, u32 i) { return *(u8*)(p + (u64)i * 24 + 1256); }
+long long sub_14216CE10(char* p) { return _InterlockedExchangeAdd64((volatile long long*)(p + 8), 1); }
+bool sub_14236CF60(u16 x) { return (u16)(x | 0x3u) == 0x3u; }
+bool sub_14236CFA0(u16 x) { return (u16)(x | 0x7u) == 0x7u; }
+float sub_142518250(char* p, u32 i) { return *(float*)(p + (u64)i * 4 + 1788); }
+
 } // namespace wow
