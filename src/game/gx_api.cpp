@@ -21382,4 +21382,2406 @@ u8* sub_1424C3D90(u8* self, u64 a2) {
     return self;
 }
 
+extern void fn_140983D40(u8*, u8**);
+void sub_140983D40(u8* a1, u8** a2);
+
+extern void fn_140983EF0(u8*, u8**);
+void sub_140983EF0(u8* a1, u8** a2);
+
+extern void fn_140984230(u8*, u8**);
+void sub_140984230(u8* a1, u8** a2);
+
+extern void fn_1409842F0(u8*, u8**);
+void sub_1409842F0(u8* a1, u8** a2);
+
+extern void fn_140984590(u8*, u8**);
+void sub_140984590(u8* a1, u8** a2);
+
+extern void fn_140984730(u8*, u8**);
+void sub_140984730(u8* a1, u8** a2);
+
+extern void fn_140984880(u8*, u8**);
+void sub_140984880(u8* a1, u8** a2);
+
+extern void fn_140984950(u8*, u8**);
+void sub_140984950(u8* a1, u8** a2);
+
+extern void fn_140984AF0(u8*, u8**);
+void sub_140984AF0(u8* a1, u8** a2);
+
+extern void fn_140984B70(u8*, u8**);
+void sub_140984B70(u8* a1, u8** a2);
+
+extern void fn_1409850F0(u8*, u8**);
+void sub_1409850F0(u8* a1, u8** a2);
+
+extern void fn_140985110(u8*, u8**);
+void sub_140985110(u8* a1, u8** a2);
+
+extern void fn_140985560(u8*, u8**);
+void sub_140985560(u8* a1, u8** a2);
+
+extern void fn_140985580(u8*, u8**);
+void sub_140985580(u8* a1, u8** a2);
+
+extern void fn_1409856E0(u8*, u8**);
+void sub_1409856E0(u8* a1, u8** a2);
+
+extern void fn_140985B30(u8*, u8**);
+void sub_140985B30(u8* a1, u8** a2);
+
+extern void fn_140986170(u8*, u8**);
+void sub_140986170(u8* a1, u8** a2);
+
+extern void fn_140986190(u8*, u8**);
+void sub_140986190(u8* a1, u8** a2);
+
+extern void fn_1409861B0(u8*, u8**);
+void sub_1409861B0(u8* a1, u8** a2);
+
+extern void fn_140986250(u8*, u8**);
+void sub_140986250(u8* a1, u8** a2);
+
+extern void fn_140986270(u8*, u8**);
+void sub_140986270(u8* a1, u8** a2);
+
+extern void fn_140986290(u8*, u8**);
+void sub_140986290(u8* a1, u8** a2);
+
+extern void fn_1409862B0(u8*, u8**);
+void sub_1409862B0(u8* a1, u8** a2);
+
+extern void fn_1409862D0(u8*, u8**);
+void sub_1409862D0(u8* a1, u8** a2);
+
+extern void fn_140986310(u8*, u8**);
+void sub_140986310(u8* a1, u8** a2);
+
+extern void fn_140986390(u8*, u8**);
+void sub_140986390(u8* a1, u8** a2);
+
+extern void fn_140986650(u8*, u8**);
+void sub_140986650(u8* a1, u8** a2);
+
+extern void fn_140986670(u8*, u8**);
+void sub_140986670(u8* a1, u8** a2);
+
+extern void fn_140986800(u8*, u8**);
+void sub_140986800(u8* a1, u8** a2);
+
+extern void fn_140987180(u8*, u8**);
+void sub_140987180(u8* a1, u8** a2);
+
+extern void fn_1409871A0(u8*, u8**);
+void sub_1409871A0(u8* a1, u8** a2);
+
+extern void fn_140987280(u8*, u8**);
+void sub_140987280(u8* a1, u8** a2);
+
+struct S_141D95280 { void* a; void* b; u8 c; };
+struct Out_141D95280 { u64 x; u64 y; };
+extern volatile u64 gs_141D95280;
+extern u8 gi_141D95280;
+extern u8 ga_141D95280, gb_141D95280;
+extern u64 gx_141D95280, gy_141D95280;
+extern void fn1_141D95280(u8*, S_141D95280*);
+extern void fn2_141D95280(S_141D95280*);
+Out_141D95280* sub_141D95280(u64 a1, Out_141D95280* out);
+
+struct S_141D952F0 { void* a; void* b; u8 c; };
+struct Out_141D952F0 { u64 x; u64 y; };
+extern volatile u64 gs_141D952F0;
+extern u8 gi_141D952F0;
+extern u8 ga_141D952F0, gb_141D952F0;
+extern u64 gx_141D952F0, gy_141D952F0;
+extern void fn1_141D952F0(u8*, S_141D952F0*);
+extern void fn2_141D952F0(S_141D952F0*);
+Out_141D952F0* sub_141D952F0(u64 a1, Out_141D952F0* out);
+
+struct S_141D953D0 { void* a; void* b; u8 c; };
+struct Out_141D953D0 { u64 x; u64 y; };
+extern volatile u64 gs_141D953D0;
+extern u8 gi_141D953D0;
+extern u8 ga_141D953D0, gb_141D953D0;
+extern u64 gx_141D953D0, gy_141D953D0;
+extern void fn1_141D953D0(u8*, S_141D953D0*);
+extern void fn2_141D953D0(S_141D953D0*);
+Out_141D953D0* sub_141D953D0(u64 a1, Out_141D953D0* out);
+
+struct S_141D95440 { void* a; void* b; u8 c; };
+struct Out_141D95440 { u64 x; u64 y; };
+extern volatile u64 gs_141D95440;
+extern u8 gi_141D95440;
+extern u8 ga_141D95440, gb_141D95440;
+extern u64 gx_141D95440, gy_141D95440;
+extern void fn1_141D95440(u8*, S_141D95440*);
+extern void fn2_141D95440(S_141D95440*);
+Out_141D95440* sub_141D95440(u64 a1, Out_141D95440* out);
+
+struct S_141DDC670 { void* a; void* b; u8 c; };
+struct Out_141DDC670 { u64 x; u64 y; };
+extern volatile u64 gs_141DDC670;
+extern u8 gi_141DDC670;
+extern u8 ga_141DDC670, gb_141DDC670;
+extern u64 gx_141DDC670, gy_141DDC670;
+extern void fn1_141DDC670(u8*, S_141DDC670*);
+extern void fn2_141DDC670(S_141DDC670*);
+Out_141DDC670* sub_141DDC670(u64 a1, Out_141DDC670* out);
+
+struct S_141E0EE40 { void* a; void* b; u8 c; };
+struct Out_141E0EE40 { u64 x; u64 y; };
+extern volatile u64 gs_141E0EE40;
+extern u8 gi_141E0EE40;
+extern u8 ga_141E0EE40, gb_141E0EE40;
+extern u64 gx_141E0EE40, gy_141E0EE40;
+extern void fn1_141E0EE40(u8*, S_141E0EE40*);
+extern void fn2_141E0EE40(S_141E0EE40*);
+Out_141E0EE40* sub_141E0EE40(u64 a1, Out_141E0EE40* out);
+
+struct S_141E0EEB0 { void* a; void* b; u8 c; };
+struct Out_141E0EEB0 { u64 x; u64 y; };
+extern volatile u64 gs_141E0EEB0;
+extern u8 gi_141E0EEB0;
+extern u8 ga_141E0EEB0, gb_141E0EEB0;
+extern u64 gx_141E0EEB0, gy_141E0EEB0;
+extern void fn1_141E0EEB0(u8*, S_141E0EEB0*);
+extern void fn2_141E0EEB0(S_141E0EEB0*);
+Out_141E0EEB0* sub_141E0EEB0(u64 a1, Out_141E0EEB0* out);
+
+struct S_141E0EF20 { void* a; void* b; u8 c; };
+struct Out_141E0EF20 { u64 x; u64 y; };
+extern volatile u64 gs_141E0EF20;
+extern u8 gi_141E0EF20;
+extern u8 ga_141E0EF20, gb_141E0EF20;
+extern u64 gx_141E0EF20, gy_141E0EF20;
+extern void fn1_141E0EF20(u8*, S_141E0EF20*);
+extern void fn2_141E0EF20(S_141E0EF20*);
+Out_141E0EF20* sub_141E0EF20(u64 a1, Out_141E0EF20* out);
+
+struct S_141E0EF90 { void* a; void* b; u8 c; };
+struct Out_141E0EF90 { u64 x; u64 y; };
+extern volatile u64 gs_141E0EF90;
+extern u8 gi_141E0EF90;
+extern u8 ga_141E0EF90, gb_141E0EF90;
+extern u64 gx_141E0EF90, gy_141E0EF90;
+extern void fn1_141E0EF90(u8*, S_141E0EF90*);
+extern void fn2_141E0EF90(S_141E0EF90*);
+Out_141E0EF90* sub_141E0EF90(u64 a1, Out_141E0EF90* out);
+
+struct S_141E0F000 { void* a; void* b; u8 c; };
+struct Out_141E0F000 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F000;
+extern u8 gi_141E0F000;
+extern u8 ga_141E0F000, gb_141E0F000;
+extern u64 gx_141E0F000, gy_141E0F000;
+extern void fn1_141E0F000(u8*, S_141E0F000*);
+extern void fn2_141E0F000(S_141E0F000*);
+Out_141E0F000* sub_141E0F000(u64 a1, Out_141E0F000* out);
+
+struct S_141E0F070 { void* a; void* b; u8 c; };
+struct Out_141E0F070 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F070;
+extern u8 gi_141E0F070;
+extern u8 ga_141E0F070, gb_141E0F070;
+extern u64 gx_141E0F070, gy_141E0F070;
+extern void fn1_141E0F070(u8*, S_141E0F070*);
+extern void fn2_141E0F070(S_141E0F070*);
+Out_141E0F070* sub_141E0F070(u64 a1, Out_141E0F070* out);
+
+struct S_141E0F0E0 { void* a; void* b; u8 c; };
+struct Out_141E0F0E0 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F0E0;
+extern u8 gi_141E0F0E0;
+extern u8 ga_141E0F0E0, gb_141E0F0E0;
+extern u64 gx_141E0F0E0, gy_141E0F0E0;
+extern void fn1_141E0F0E0(u8*, S_141E0F0E0*);
+extern void fn2_141E0F0E0(S_141E0F0E0*);
+Out_141E0F0E0* sub_141E0F0E0(u64 a1, Out_141E0F0E0* out);
+
+struct S_141E0F150 { void* a; void* b; u8 c; };
+struct Out_141E0F150 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F150;
+extern u8 gi_141E0F150;
+extern u8 ga_141E0F150, gb_141E0F150;
+extern u64 gx_141E0F150, gy_141E0F150;
+extern void fn1_141E0F150(u8*, S_141E0F150*);
+extern void fn2_141E0F150(S_141E0F150*);
+Out_141E0F150* sub_141E0F150(u64 a1, Out_141E0F150* out);
+
+struct S_141E0F1C0 { void* a; void* b; u8 c; };
+struct Out_141E0F1C0 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F1C0;
+extern u8 gi_141E0F1C0;
+extern u8 ga_141E0F1C0, gb_141E0F1C0;
+extern u64 gx_141E0F1C0, gy_141E0F1C0;
+extern void fn1_141E0F1C0(u8*, S_141E0F1C0*);
+extern void fn2_141E0F1C0(S_141E0F1C0*);
+Out_141E0F1C0* sub_141E0F1C0(u64 a1, Out_141E0F1C0* out);
+
+struct S_141E0F230 { void* a; void* b; u8 c; };
+struct Out_141E0F230 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F230;
+extern u8 gi_141E0F230;
+extern u8 ga_141E0F230, gb_141E0F230;
+extern u64 gx_141E0F230, gy_141E0F230;
+extern void fn1_141E0F230(u8*, S_141E0F230*);
+extern void fn2_141E0F230(S_141E0F230*);
+Out_141E0F230* sub_141E0F230(u64 a1, Out_141E0F230* out);
+
+struct S_141E0F2A0 { void* a; void* b; u8 c; };
+struct Out_141E0F2A0 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F2A0;
+extern u8 gi_141E0F2A0;
+extern u8 ga_141E0F2A0, gb_141E0F2A0;
+extern u64 gx_141E0F2A0, gy_141E0F2A0;
+extern void fn1_141E0F2A0(u8*, S_141E0F2A0*);
+extern void fn2_141E0F2A0(S_141E0F2A0*);
+Out_141E0F2A0* sub_141E0F2A0(u64 a1, Out_141E0F2A0* out);
+
+struct S_141E0F310 { void* a; void* b; u8 c; };
+struct Out_141E0F310 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F310;
+extern u8 gi_141E0F310;
+extern u8 ga_141E0F310, gb_141E0F310;
+extern u64 gx_141E0F310, gy_141E0F310;
+extern void fn1_141E0F310(u8*, S_141E0F310*);
+extern void fn2_141E0F310(S_141E0F310*);
+Out_141E0F310* sub_141E0F310(u64 a1, Out_141E0F310* out);
+
+struct S_141E0F380 { void* a; void* b; u8 c; };
+struct Out_141E0F380 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F380;
+extern u8 gi_141E0F380;
+extern u8 ga_141E0F380, gb_141E0F380;
+extern u64 gx_141E0F380, gy_141E0F380;
+extern void fn1_141E0F380(u8*, S_141E0F380*);
+extern void fn2_141E0F380(S_141E0F380*);
+Out_141E0F380* sub_141E0F380(u64 a1, Out_141E0F380* out);
+
+struct S_141E0F3F0 { void* a; void* b; u8 c; };
+struct Out_141E0F3F0 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F3F0;
+extern u8 gi_141E0F3F0;
+extern u8 ga_141E0F3F0, gb_141E0F3F0;
+extern u64 gx_141E0F3F0, gy_141E0F3F0;
+extern void fn1_141E0F3F0(u8*, S_141E0F3F0*);
+extern void fn2_141E0F3F0(S_141E0F3F0*);
+Out_141E0F3F0* sub_141E0F3F0(u64 a1, Out_141E0F3F0* out);
+
+struct S_141E0F460 { void* a; void* b; u8 c; };
+struct Out_141E0F460 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F460;
+extern u8 gi_141E0F460;
+extern u8 ga_141E0F460, gb_141E0F460;
+extern u64 gx_141E0F460, gy_141E0F460;
+extern void fn1_141E0F460(u8*, S_141E0F460*);
+extern void fn2_141E0F460(S_141E0F460*);
+Out_141E0F460* sub_141E0F460(u64 a1, Out_141E0F460* out);
+
+struct S_141E0F4D0 { void* a; void* b; u8 c; };
+struct Out_141E0F4D0 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F4D0;
+extern u8 gi_141E0F4D0;
+extern u8 ga_141E0F4D0, gb_141E0F4D0;
+extern u64 gx_141E0F4D0, gy_141E0F4D0;
+extern void fn1_141E0F4D0(u8*, S_141E0F4D0*);
+extern void fn2_141E0F4D0(S_141E0F4D0*);
+Out_141E0F4D0* sub_141E0F4D0(u64 a1, Out_141E0F4D0* out);
+
+struct S_141E0F540 { void* a; void* b; u8 c; };
+struct Out_141E0F540 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F540;
+extern u8 gi_141E0F540;
+extern u8 ga_141E0F540, gb_141E0F540;
+extern u64 gx_141E0F540, gy_141E0F540;
+extern void fn1_141E0F540(u8*, S_141E0F540*);
+extern void fn2_141E0F540(S_141E0F540*);
+Out_141E0F540* sub_141E0F540(u64 a1, Out_141E0F540* out);
+
+struct S_141E0F5B0 { void* a; void* b; u8 c; };
+struct Out_141E0F5B0 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F5B0;
+extern u8 gi_141E0F5B0;
+extern u8 ga_141E0F5B0, gb_141E0F5B0;
+extern u64 gx_141E0F5B0, gy_141E0F5B0;
+extern void fn1_141E0F5B0(u8*, S_141E0F5B0*);
+extern void fn2_141E0F5B0(S_141E0F5B0*);
+Out_141E0F5B0* sub_141E0F5B0(u64 a1, Out_141E0F5B0* out);
+
+struct S_141E0F620 { void* a; void* b; u8 c; };
+struct Out_141E0F620 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F620;
+extern u8 gi_141E0F620;
+extern u8 ga_141E0F620, gb_141E0F620;
+extern u64 gx_141E0F620, gy_141E0F620;
+extern void fn1_141E0F620(u8*, S_141E0F620*);
+extern void fn2_141E0F620(S_141E0F620*);
+Out_141E0F620* sub_141E0F620(u64 a1, Out_141E0F620* out);
+
+struct S_141E0F690 { void* a; void* b; u8 c; };
+struct Out_141E0F690 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F690;
+extern u8 gi_141E0F690;
+extern u8 ga_141E0F690, gb_141E0F690;
+extern u64 gx_141E0F690, gy_141E0F690;
+extern void fn1_141E0F690(u8*, S_141E0F690*);
+extern void fn2_141E0F690(S_141E0F690*);
+Out_141E0F690* sub_141E0F690(u64 a1, Out_141E0F690* out);
+
+struct S_141E0F700 { void* a; void* b; u8 c; };
+struct Out_141E0F700 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F700;
+extern u8 gi_141E0F700;
+extern u8 ga_141E0F700, gb_141E0F700;
+extern u64 gx_141E0F700, gy_141E0F700;
+extern void fn1_141E0F700(u8*, S_141E0F700*);
+extern void fn2_141E0F700(S_141E0F700*);
+Out_141E0F700* sub_141E0F700(u64 a1, Out_141E0F700* out);
+
+struct S_141E0F770 { void* a; void* b; u8 c; };
+struct Out_141E0F770 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F770;
+extern u8 gi_141E0F770;
+extern u8 ga_141E0F770, gb_141E0F770;
+extern u64 gx_141E0F770, gy_141E0F770;
+extern void fn1_141E0F770(u8*, S_141E0F770*);
+extern void fn2_141E0F770(S_141E0F770*);
+Out_141E0F770* sub_141E0F770(u64 a1, Out_141E0F770* out);
+
+struct S_141E0F7E0 { void* a; void* b; u8 c; };
+struct Out_141E0F7E0 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F7E0;
+extern u8 gi_141E0F7E0;
+extern u8 ga_141E0F7E0, gb_141E0F7E0;
+extern u64 gx_141E0F7E0, gy_141E0F7E0;
+extern void fn1_141E0F7E0(u8*, S_141E0F7E0*);
+extern void fn2_141E0F7E0(S_141E0F7E0*);
+Out_141E0F7E0* sub_141E0F7E0(u64 a1, Out_141E0F7E0* out);
+
+struct S_141E0F850 { void* a; void* b; u8 c; };
+struct Out_141E0F850 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F850;
+extern u8 gi_141E0F850;
+extern u8 ga_141E0F850, gb_141E0F850;
+extern u64 gx_141E0F850, gy_141E0F850;
+extern void fn1_141E0F850(u8*, S_141E0F850*);
+extern void fn2_141E0F850(S_141E0F850*);
+Out_141E0F850* sub_141E0F850(u64 a1, Out_141E0F850* out);
+
+struct S_141E0F8C0 { void* a; void* b; u8 c; };
+struct Out_141E0F8C0 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F8C0;
+extern u8 gi_141E0F8C0;
+extern u8 ga_141E0F8C0, gb_141E0F8C0;
+extern u64 gx_141E0F8C0, gy_141E0F8C0;
+extern void fn1_141E0F8C0(u8*, S_141E0F8C0*);
+extern void fn2_141E0F8C0(S_141E0F8C0*);
+Out_141E0F8C0* sub_141E0F8C0(u64 a1, Out_141E0F8C0* out);
+
+struct S_141E0F930 { void* a; void* b; u8 c; };
+struct Out_141E0F930 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F930;
+extern u8 gi_141E0F930;
+extern u8 ga_141E0F930, gb_141E0F930;
+extern u64 gx_141E0F930, gy_141E0F930;
+extern void fn1_141E0F930(u8*, S_141E0F930*);
+extern void fn2_141E0F930(S_141E0F930*);
+Out_141E0F930* sub_141E0F930(u64 a1, Out_141E0F930* out);
+
+struct S_141E0F9A0 { void* a; void* b; u8 c; };
+struct Out_141E0F9A0 { u64 x; u64 y; };
+extern volatile u64 gs_141E0F9A0;
+extern u8 gi_141E0F9A0;
+extern u8 ga_141E0F9A0, gb_141E0F9A0;
+extern u64 gx_141E0F9A0, gy_141E0F9A0;
+extern void fn1_141E0F9A0(u8*, S_141E0F9A0*);
+extern void fn2_141E0F9A0(S_141E0F9A0*);
+Out_141E0F9A0* sub_141E0F9A0(u64 a1, Out_141E0F9A0* out);
+
+struct S_141E0FA10 { void* a; void* b; u8 c; };
+struct Out_141E0FA10 { u64 x; u64 y; };
+extern volatile u64 gs_141E0FA10;
+extern u8 gi_141E0FA10;
+extern u8 ga_141E0FA10, gb_141E0FA10;
+extern u64 gx_141E0FA10, gy_141E0FA10;
+extern void fn1_141E0FA10(u8*, S_141E0FA10*);
+extern void fn2_141E0FA10(S_141E0FA10*);
+Out_141E0FA10* sub_141E0FA10(u64 a1, Out_141E0FA10* out);
+
+struct S_141E0FA80 { void* a; void* b; u8 c; };
+struct Out_141E0FA80 { u64 x; u64 y; };
+extern volatile u64 gs_141E0FA80;
+extern u8 gi_141E0FA80;
+extern u8 ga_141E0FA80, gb_141E0FA80;
+extern u64 gx_141E0FA80, gy_141E0FA80;
+extern void fn1_141E0FA80(u8*, S_141E0FA80*);
+extern void fn2_141E0FA80(S_141E0FA80*);
+Out_141E0FA80* sub_141E0FA80(u64 a1, Out_141E0FA80* out);
+
+struct S_141E0FAF0 { void* a; void* b; u8 c; };
+struct Out_141E0FAF0 { u64 x; u64 y; };
+extern volatile u64 gs_141E0FAF0;
+extern u8 gi_141E0FAF0;
+extern u8 ga_141E0FAF0, gb_141E0FAF0;
+extern u64 gx_141E0FAF0, gy_141E0FAF0;
+extern void fn1_141E0FAF0(u8*, S_141E0FAF0*);
+extern void fn2_141E0FAF0(S_141E0FAF0*);
+Out_141E0FAF0* sub_141E0FAF0(u64 a1, Out_141E0FAF0* out);
+
+struct S_141E0FB60 { void* a; void* b; u8 c; };
+struct Out_141E0FB60 { u64 x; u64 y; };
+extern volatile u64 gs_141E0FB60;
+extern u8 gi_141E0FB60;
+extern u8 ga_141E0FB60, gb_141E0FB60;
+extern u64 gx_141E0FB60, gy_141E0FB60;
+extern void fn1_141E0FB60(u8*, S_141E0FB60*);
+extern void fn2_141E0FB60(S_141E0FB60*);
+Out_141E0FB60* sub_141E0FB60(u64 a1, Out_141E0FB60* out);
+
+struct S_141E0FBD0 { void* a; void* b; u8 c; };
+struct Out_141E0FBD0 { u64 x; u64 y; };
+extern volatile u64 gs_141E0FBD0;
+extern u8 gi_141E0FBD0;
+extern u8 ga_141E0FBD0, gb_141E0FBD0;
+extern u64 gx_141E0FBD0, gy_141E0FBD0;
+extern void fn1_141E0FBD0(u8*, S_141E0FBD0*);
+extern void fn2_141E0FBD0(S_141E0FBD0*);
+Out_141E0FBD0* sub_141E0FBD0(u64 a1, Out_141E0FBD0* out);
+
+struct S_141E0FC40 { void* a; void* b; u8 c; };
+struct Out_141E0FC40 { u64 x; u64 y; };
+extern volatile u64 gs_141E0FC40;
+extern u8 gi_141E0FC40;
+extern u8 ga_141E0FC40, gb_141E0FC40;
+extern u64 gx_141E0FC40, gy_141E0FC40;
+extern void fn1_141E0FC40(u8*, S_141E0FC40*);
+extern void fn2_141E0FC40(S_141E0FC40*);
+Out_141E0FC40* sub_141E0FC40(u64 a1, Out_141E0FC40* out);
+
+struct S_141E0FCB0 { void* a; void* b; u8 c; };
+struct Out_141E0FCB0 { u64 x; u64 y; };
+extern volatile u64 gs_141E0FCB0;
+extern u8 gi_141E0FCB0;
+extern u8 ga_141E0FCB0, gb_141E0FCB0;
+extern u64 gx_141E0FCB0, gy_141E0FCB0;
+extern void fn1_141E0FCB0(u8*, S_141E0FCB0*);
+extern void fn2_141E0FCB0(S_141E0FCB0*);
+Out_141E0FCB0* sub_141E0FCB0(u64 a1, Out_141E0FCB0* out);
+
+struct S_141E0FD20 { void* a; void* b; u8 c; };
+struct Out_141E0FD20 { u64 x; u64 y; };
+extern volatile u64 gs_141E0FD20;
+extern u8 gi_141E0FD20;
+extern u8 ga_141E0FD20, gb_141E0FD20;
+extern u64 gx_141E0FD20, gy_141E0FD20;
+extern void fn1_141E0FD20(u8*, S_141E0FD20*);
+extern void fn2_141E0FD20(S_141E0FD20*);
+Out_141E0FD20* sub_141E0FD20(u64 a1, Out_141E0FD20* out);
+
+struct S_141E0FD90 { void* a; void* b; u8 c; };
+struct Out_141E0FD90 { u64 x; u64 y; };
+extern volatile u64 gs_141E0FD90;
+extern u8 gi_141E0FD90;
+extern u8 ga_141E0FD90, gb_141E0FD90;
+extern u64 gx_141E0FD90, gy_141E0FD90;
+extern void fn1_141E0FD90(u8*, S_141E0FD90*);
+extern void fn2_141E0FD90(S_141E0FD90*);
+Out_141E0FD90* sub_141E0FD90(u64 a1, Out_141E0FD90* out);
+
+struct S_141E0FE00 { void* a; void* b; u8 c; };
+struct Out_141E0FE00 { u64 x; u64 y; };
+extern volatile u64 gs_141E0FE00;
+extern u8 gi_141E0FE00;
+extern u8 ga_141E0FE00, gb_141E0FE00;
+extern u64 gx_141E0FE00, gy_141E0FE00;
+extern void fn1_141E0FE00(u8*, S_141E0FE00*);
+extern void fn2_141E0FE00(S_141E0FE00*);
+Out_141E0FE00* sub_141E0FE00(u64 a1, Out_141E0FE00* out);
+
+struct S_141E0FE70 { void* a; void* b; u8 c; };
+struct Out_141E0FE70 { u64 x; u64 y; };
+extern volatile u64 gs_141E0FE70;
+extern u8 gi_141E0FE70;
+extern u8 ga_141E0FE70, gb_141E0FE70;
+extern u64 gx_141E0FE70, gy_141E0FE70;
+extern void fn1_141E0FE70(u8*, S_141E0FE70*);
+extern void fn2_141E0FE70(S_141E0FE70*);
+Out_141E0FE70* sub_141E0FE70(u64 a1, Out_141E0FE70* out);
+
+struct S_141E0FEE0 { void* a; void* b; u8 c; };
+struct Out_141E0FEE0 { u64 x; u64 y; };
+extern volatile u64 gs_141E0FEE0;
+extern u8 gi_141E0FEE0;
+extern u8 ga_141E0FEE0, gb_141E0FEE0;
+extern u64 gx_141E0FEE0, gy_141E0FEE0;
+extern void fn1_141E0FEE0(u8*, S_141E0FEE0*);
+extern void fn2_141E0FEE0(S_141E0FEE0*);
+Out_141E0FEE0* sub_141E0FEE0(u64 a1, Out_141E0FEE0* out);
+
+struct S_141E0FF50 { void* a; void* b; u8 c; };
+struct Out_141E0FF50 { u64 x; u64 y; };
+extern volatile u64 gs_141E0FF50;
+extern u8 gi_141E0FF50;
+extern u8 ga_141E0FF50, gb_141E0FF50;
+extern u64 gx_141E0FF50, gy_141E0FF50;
+extern void fn1_141E0FF50(u8*, S_141E0FF50*);
+extern void fn2_141E0FF50(S_141E0FF50*);
+Out_141E0FF50* sub_141E0FF50(u64 a1, Out_141E0FF50* out);
+
+struct S_141E0FFC0 { void* a; void* b; u8 c; };
+struct Out_141E0FFC0 { u64 x; u64 y; };
+extern volatile u64 gs_141E0FFC0;
+extern u8 gi_141E0FFC0;
+extern u8 ga_141E0FFC0, gb_141E0FFC0;
+extern u64 gx_141E0FFC0, gy_141E0FFC0;
+extern void fn1_141E0FFC0(u8*, S_141E0FFC0*);
+extern void fn2_141E0FFC0(S_141E0FFC0*);
+Out_141E0FFC0* sub_141E0FFC0(u64 a1, Out_141E0FFC0* out);
+
+struct S_141E10030 { void* a; void* b; u8 c; };
+struct Out_141E10030 { u64 x; u64 y; };
+extern volatile u64 gs_141E10030;
+extern u8 gi_141E10030;
+extern u8 ga_141E10030, gb_141E10030;
+extern u64 gx_141E10030, gy_141E10030;
+extern void fn1_141E10030(u8*, S_141E10030*);
+extern void fn2_141E10030(S_141E10030*);
+Out_141E10030* sub_141E10030(u64 a1, Out_141E10030* out);
+
+struct S_141E100A0 { void* a; void* b; u8 c; };
+struct Out_141E100A0 { u64 x; u64 y; };
+extern volatile u64 gs_141E100A0;
+extern u8 gi_141E100A0;
+extern u8 ga_141E100A0, gb_141E100A0;
+extern u64 gx_141E100A0, gy_141E100A0;
+extern void fn1_141E100A0(u8*, S_141E100A0*);
+extern void fn2_141E100A0(S_141E100A0*);
+Out_141E100A0* sub_141E100A0(u64 a1, Out_141E100A0* out);
+
+struct S_141E10110 { void* a; void* b; u8 c; };
+struct Out_141E10110 { u64 x; u64 y; };
+extern volatile u64 gs_141E10110;
+extern u8 gi_141E10110;
+extern u8 ga_141E10110, gb_141E10110;
+extern u64 gx_141E10110, gy_141E10110;
+extern void fn1_141E10110(u8*, S_141E10110*);
+extern void fn2_141E10110(S_141E10110*);
+Out_141E10110* sub_141E10110(u64 a1, Out_141E10110* out);
+
+struct S_141E10180 { void* a; void* b; u8 c; };
+struct Out_141E10180 { u64 x; u64 y; };
+extern volatile u64 gs_141E10180;
+extern u8 gi_141E10180;
+extern u8 ga_141E10180, gb_141E10180;
+extern u64 gx_141E10180, gy_141E10180;
+extern void fn1_141E10180(u8*, S_141E10180*);
+extern void fn2_141E10180(S_141E10180*);
+Out_141E10180* sub_141E10180(u64 a1, Out_141E10180* out);
+
+struct S_141E101F0 { void* a; void* b; u8 c; };
+struct Out_141E101F0 { u64 x; u64 y; };
+extern volatile u64 gs_141E101F0;
+extern u8 gi_141E101F0;
+extern u8 ga_141E101F0, gb_141E101F0;
+extern u64 gx_141E101F0, gy_141E101F0;
+extern void fn1_141E101F0(u8*, S_141E101F0*);
+extern void fn2_141E101F0(S_141E101F0*);
+Out_141E101F0* sub_141E101F0(u64 a1, Out_141E101F0* out);
+
+struct S_141E106C0 { void* a; void* b; u8 c; };
+struct Out_141E106C0 { u64 x; u64 y; };
+extern volatile u64 gs_141E106C0;
+extern u8 gi_141E106C0;
+extern u8 ga_141E106C0, gb_141E106C0;
+extern u64 gx_141E106C0, gy_141E106C0;
+extern void fn1_141E106C0(u8*, S_141E106C0*);
+extern void fn2_141E106C0(S_141E106C0*);
+Out_141E106C0* sub_141E106C0(u64 a1, Out_141E106C0* out);
+
+struct S_141E41EB0 { void* a; void* b; u8 c; };
+struct Out_141E41EB0 { u64 x; u64 y; };
+extern volatile u64 gs_141E41EB0;
+extern u8 gi_141E41EB0;
+extern u8 ga_141E41EB0, gb_141E41EB0;
+extern u64 gx_141E41EB0, gy_141E41EB0;
+extern void fn1_141E41EB0(u8*, S_141E41EB0*);
+extern void fn2_141E41EB0(S_141E41EB0*);
+Out_141E41EB0* sub_141E41EB0(u64 a1, Out_141E41EB0* out);
+
+struct S_141E41F20 { void* a; void* b; u8 c; };
+struct Out_141E41F20 { u64 x; u64 y; };
+extern volatile u64 gs_141E41F20;
+extern u8 gi_141E41F20;
+extern u8 ga_141E41F20, gb_141E41F20;
+extern u64 gx_141E41F20, gy_141E41F20;
+extern void fn1_141E41F20(u8*, S_141E41F20*);
+extern void fn2_141E41F20(S_141E41F20*);
+Out_141E41F20* sub_141E41F20(u64 a1, Out_141E41F20* out);
+
+struct S_141E5E3C0 { void* a; void* b; u8 c; };
+struct Out_141E5E3C0 { u64 x; u64 y; };
+extern volatile u64 gs_141E5E3C0;
+extern u8 gi_141E5E3C0;
+extern u8 ga_141E5E3C0, gb_141E5E3C0;
+extern u64 gx_141E5E3C0, gy_141E5E3C0;
+extern void fn1_141E5E3C0(u8*, S_141E5E3C0*);
+extern void fn2_141E5E3C0(S_141E5E3C0*);
+Out_141E5E3C0* sub_141E5E3C0(u64 a1, Out_141E5E3C0* out);
+
+struct S_141E5E430 { void* a; void* b; u8 c; };
+struct Out_141E5E430 { u64 x; u64 y; };
+extern volatile u64 gs_141E5E430;
+extern u8 gi_141E5E430;
+extern u8 ga_141E5E430, gb_141E5E430;
+extern u64 gx_141E5E430, gy_141E5E430;
+extern void fn1_141E5E430(u8*, S_141E5E430*);
+extern void fn2_141E5E430(S_141E5E430*);
+Out_141E5E430* sub_141E5E430(u64 a1, Out_141E5E430* out);
+
+struct S_141E5E510 { void* a; void* b; u8 c; };
+struct Out_141E5E510 { u64 x; u64 y; };
+extern volatile u64 gs_141E5E510;
+extern u8 gi_141E5E510;
+extern u8 ga_141E5E510, gb_141E5E510;
+extern u64 gx_141E5E510, gy_141E5E510;
+extern void fn1_141E5E510(u8*, S_141E5E510*);
+extern void fn2_141E5E510(S_141E5E510*);
+Out_141E5E510* sub_141E5E510(u64 a1, Out_141E5E510* out);
+
+struct S_141E5E580 { void* a; void* b; u8 c; };
+struct Out_141E5E580 { u64 x; u64 y; };
+extern volatile u64 gs_141E5E580;
+extern u8 gi_141E5E580;
+extern u8 ga_141E5E580, gb_141E5E580;
+extern u64 gx_141E5E580, gy_141E5E580;
+extern void fn1_141E5E580(u8*, S_141E5E580*);
+extern void fn2_141E5E580(S_141E5E580*);
+Out_141E5E580* sub_141E5E580(u64 a1, Out_141E5E580* out);
+
+struct S_141E70240 { void* a; void* b; u8 c; };
+struct Out_141E70240 { u64 x; u64 y; };
+extern volatile u64 gs_141E70240;
+extern u8 gi_141E70240;
+extern u8 ga_141E70240, gb_141E70240;
+extern u64 gx_141E70240, gy_141E70240;
+extern void fn1_141E70240(u8*, S_141E70240*);
+extern void fn2_141E70240(S_141E70240*);
+Out_141E70240* sub_141E70240(u64 a1, Out_141E70240* out);
+
+struct S_141E702B0 { void* a; void* b; u8 c; };
+struct Out_141E702B0 { u64 x; u64 y; };
+extern volatile u64 gs_141E702B0;
+extern u8 gi_141E702B0;
+extern u8 ga_141E702B0, gb_141E702B0;
+extern u64 gx_141E702B0, gy_141E702B0;
+extern void fn1_141E702B0(u8*, S_141E702B0*);
+extern void fn2_141E702B0(S_141E702B0*);
+Out_141E702B0* sub_141E702B0(u64 a1, Out_141E702B0* out);
+
+struct S_141E8CCC0 { void* a; void* b; u8 c; };
+struct Out_141E8CCC0 { u64 x; u64 y; };
+extern volatile u64 gs_141E8CCC0;
+extern u8 gi_141E8CCC0;
+extern u8 ga_141E8CCC0, gb_141E8CCC0;
+extern u64 gx_141E8CCC0, gy_141E8CCC0;
+extern void fn1_141E8CCC0(u8*, S_141E8CCC0*);
+extern void fn2_141E8CCC0(S_141E8CCC0*);
+Out_141E8CCC0* sub_141E8CCC0(u64 a1, Out_141E8CCC0* out);
+
+struct S_141E8CD30 { void* a; void* b; u8 c; };
+struct Out_141E8CD30 { u64 x; u64 y; };
+extern volatile u64 gs_141E8CD30;
+extern u8 gi_141E8CD30;
+extern u8 ga_141E8CD30, gb_141E8CD30;
+extern u64 gx_141E8CD30, gy_141E8CD30;
+extern void fn1_141E8CD30(u8*, S_141E8CD30*);
+extern void fn2_141E8CD30(S_141E8CD30*);
+Out_141E8CD30* sub_141E8CD30(u64 a1, Out_141E8CD30* out);
+
+struct S_141E8CDA0 { void* a; void* b; u8 c; };
+struct Out_141E8CDA0 { u64 x; u64 y; };
+extern volatile u64 gs_141E8CDA0;
+extern u8 gi_141E8CDA0;
+extern u8 ga_141E8CDA0, gb_141E8CDA0;
+extern u64 gx_141E8CDA0, gy_141E8CDA0;
+extern void fn1_141E8CDA0(u8*, S_141E8CDA0*);
+extern void fn2_141E8CDA0(S_141E8CDA0*);
+Out_141E8CDA0* sub_141E8CDA0(u64 a1, Out_141E8CDA0* out);
+
+struct S_141E93BD0 { void* a; void* b; u8 c; };
+struct Out_141E93BD0 { u64 x; u64 y; };
+extern volatile u64 gs_141E93BD0;
+extern u8 gi_141E93BD0;
+extern u8 ga_141E93BD0, gb_141E93BD0;
+extern u64 gx_141E93BD0, gy_141E93BD0;
+extern void fn1_141E93BD0(u8*, S_141E93BD0*);
+extern void fn2_141E93BD0(S_141E93BD0*);
+Out_141E93BD0* sub_141E93BD0(u64 a1, Out_141E93BD0* out);
+
+struct S_141E93C40 { void* a; void* b; u8 c; };
+struct Out_141E93C40 { u64 x; u64 y; };
+extern volatile u64 gs_141E93C40;
+extern u8 gi_141E93C40;
+extern u8 ga_141E93C40, gb_141E93C40;
+extern u64 gx_141E93C40, gy_141E93C40;
+extern void fn1_141E93C40(u8*, S_141E93C40*);
+extern void fn2_141E93C40(S_141E93C40*);
+Out_141E93C40* sub_141E93C40(u64 a1, Out_141E93C40* out);
+
+struct S_141E93D20 { void* a; void* b; u8 c; };
+struct Out_141E93D20 { u64 x; u64 y; };
+extern volatile u64 gs_141E93D20;
+extern u8 gi_141E93D20;
+extern u8 ga_141E93D20, gb_141E93D20;
+extern u64 gx_141E93D20, gy_141E93D20;
+extern void fn1_141E93D20(u8*, S_141E93D20*);
+extern void fn2_141E93D20(S_141E93D20*);
+Out_141E93D20* sub_141E93D20(u64 a1, Out_141E93D20* out);
+
+struct S_141E93D90 { void* a; void* b; u8 c; };
+struct Out_141E93D90 { u64 x; u64 y; };
+extern volatile u64 gs_141E93D90;
+extern u8 gi_141E93D90;
+extern u8 ga_141E93D90, gb_141E93D90;
+extern u64 gx_141E93D90, gy_141E93D90;
+extern void fn1_141E93D90(u8*, S_141E93D90*);
+extern void fn2_141E93D90(S_141E93D90*);
+Out_141E93D90* sub_141E93D90(u64 a1, Out_141E93D90* out);
+
+struct S_141EABC40 { void* a; void* b; u8 c; };
+struct Out_141EABC40 { u64 x; u64 y; };
+extern volatile u64 gs_141EABC40;
+extern u8 gi_141EABC40;
+extern u8 ga_141EABC40, gb_141EABC40;
+extern u64 gx_141EABC40, gy_141EABC40;
+extern void fn1_141EABC40(u8*, S_141EABC40*);
+extern void fn2_141EABC40(S_141EABC40*);
+Out_141EABC40* sub_141EABC40(u64 a1, Out_141EABC40* out);
+
+struct S_141EBAB20 { void* a; void* b; u8 c; };
+struct Out_141EBAB20 { u64 x; u64 y; };
+extern volatile u64 gs_141EBAB20;
+extern u8 gi_141EBAB20;
+extern u8 ga_141EBAB20, gb_141EBAB20;
+extern u64 gx_141EBAB20, gy_141EBAB20;
+extern void fn1_141EBAB20(u8*, S_141EBAB20*);
+extern void fn2_141EBAB20(S_141EBAB20*);
+Out_141EBAB20* sub_141EBAB20(u64 a1, Out_141EBAB20* out);
+
+struct S_141EBADC0 { void* a; void* b; u8 c; };
+struct Out_141EBADC0 { u64 x; u64 y; };
+extern volatile u64 gs_141EBADC0;
+extern u8 gi_141EBADC0;
+extern u8 ga_141EBADC0, gb_141EBADC0;
+extern u64 gx_141EBADC0, gy_141EBADC0;
+extern void fn1_141EBADC0(u8*, S_141EBADC0*);
+extern void fn2_141EBADC0(S_141EBADC0*);
+Out_141EBADC0* sub_141EBADC0(u64 a1, Out_141EBADC0* out);
+
+struct S_141EBAE30 { void* a; void* b; u8 c; };
+struct Out_141EBAE30 { u64 x; u64 y; };
+extern volatile u64 gs_141EBAE30;
+extern u8 gi_141EBAE30;
+extern u8 ga_141EBAE30, gb_141EBAE30;
+extern u64 gx_141EBAE30, gy_141EBAE30;
+extern void fn1_141EBAE30(u8*, S_141EBAE30*);
+extern void fn2_141EBAE30(S_141EBAE30*);
+Out_141EBAE30* sub_141EBAE30(u64 a1, Out_141EBAE30* out);
+
+struct S_141EBAFF0 { void* a; void* b; u8 c; };
+struct Out_141EBAFF0 { u64 x; u64 y; };
+extern volatile u64 gs_141EBAFF0;
+extern u8 gi_141EBAFF0;
+extern u8 ga_141EBAFF0, gb_141EBAFF0;
+extern u64 gx_141EBAFF0, gy_141EBAFF0;
+extern void fn1_141EBAFF0(u8*, S_141EBAFF0*);
+extern void fn2_141EBAFF0(S_141EBAFF0*);
+Out_141EBAFF0* sub_141EBAFF0(u64 a1, Out_141EBAFF0* out);
+
+struct S_141EBB0D0 { void* a; void* b; u8 c; };
+struct Out_141EBB0D0 { u64 x; u64 y; };
+extern volatile u64 gs_141EBB0D0;
+extern u8 gi_141EBB0D0;
+extern u8 ga_141EBB0D0, gb_141EBB0D0;
+extern u64 gx_141EBB0D0, gy_141EBB0D0;
+extern void fn1_141EBB0D0(u8*, S_141EBB0D0*);
+extern void fn2_141EBB0D0(S_141EBB0D0*);
+Out_141EBB0D0* sub_141EBB0D0(u64 a1, Out_141EBB0D0* out);
+
+struct S_141EBB140 { void* a; void* b; u8 c; };
+struct Out_141EBB140 { u64 x; u64 y; };
+extern volatile u64 gs_141EBB140;
+extern u8 gi_141EBB140;
+extern u8 ga_141EBB140, gb_141EBB140;
+extern u64 gx_141EBB140, gy_141EBB140;
+extern void fn1_141EBB140(u8*, S_141EBB140*);
+extern void fn2_141EBB140(S_141EBB140*);
+Out_141EBB140* sub_141EBB140(u64 a1, Out_141EBB140* out);
+
+struct S_141EEA3E0 { void* a; void* b; u8 c; };
+struct Out_141EEA3E0 { u64 x; u64 y; };
+extern volatile u64 gs_141EEA3E0;
+extern u8 gi_141EEA3E0;
+extern u8 ga_141EEA3E0, gb_141EEA3E0;
+extern u64 gx_141EEA3E0, gy_141EEA3E0;
+extern void fn1_141EEA3E0(u8*, S_141EEA3E0*);
+extern void fn2_141EEA3E0(S_141EEA3E0*);
+Out_141EEA3E0* sub_141EEA3E0(u64 a1, Out_141EEA3E0* out);
+
+struct S_141EEA450 { void* a; void* b; u8 c; };
+struct Out_141EEA450 { u64 x; u64 y; };
+extern volatile u64 gs_141EEA450;
+extern u8 gi_141EEA450;
+extern u8 ga_141EEA450, gb_141EEA450;
+extern u64 gx_141EEA450, gy_141EEA450;
+extern void fn1_141EEA450(u8*, S_141EEA450*);
+extern void fn2_141EEA450(S_141EEA450*);
+Out_141EEA450* sub_141EEA450(u64 a1, Out_141EEA450* out);
+
+struct S_141EF83D0 { void* a; void* b; u8 c; };
+struct Out_141EF83D0 { u64 x; u64 y; };
+extern volatile u64 gs_141EF83D0;
+extern u8 gi_141EF83D0;
+extern u8 ga_141EF83D0, gb_141EF83D0;
+extern u64 gx_141EF83D0, gy_141EF83D0;
+extern void fn1_141EF83D0(u8*, S_141EF83D0*);
+extern void fn2_141EF83D0(S_141EF83D0*);
+Out_141EF83D0* sub_141EF83D0(u64 a1, Out_141EF83D0* out);
+
+struct S_141EF8440 { void* a; void* b; u8 c; };
+struct Out_141EF8440 { u64 x; u64 y; };
+extern volatile u64 gs_141EF8440;
+extern u8 gi_141EF8440;
+extern u8 ga_141EF8440, gb_141EF8440;
+extern u64 gx_141EF8440, gy_141EF8440;
+extern void fn1_141EF8440(u8*, S_141EF8440*);
+extern void fn2_141EF8440(S_141EF8440*);
+Out_141EF8440* sub_141EF8440(u64 a1, Out_141EF8440* out);
+
+struct S_141EF8600 { void* a; void* b; u8 c; };
+struct Out_141EF8600 { u64 x; u64 y; };
+extern volatile u64 gs_141EF8600;
+extern u8 gi_141EF8600;
+extern u8 ga_141EF8600, gb_141EF8600;
+extern u64 gx_141EF8600, gy_141EF8600;
+extern void fn1_141EF8600(u8*, S_141EF8600*);
+extern void fn2_141EF8600(S_141EF8600*);
+Out_141EF8600* sub_141EF8600(u64 a1, Out_141EF8600* out);
+
+struct S_141EF8670 { void* a; void* b; u8 c; };
+struct Out_141EF8670 { u64 x; u64 y; };
+extern volatile u64 gs_141EF8670;
+extern u8 gi_141EF8670;
+extern u8 ga_141EF8670, gb_141EF8670;
+extern u64 gx_141EF8670, gy_141EF8670;
+extern void fn1_141EF8670(u8*, S_141EF8670*);
+extern void fn2_141EF8670(S_141EF8670*);
+Out_141EF8670* sub_141EF8670(u64 a1, Out_141EF8670* out);
+
+struct S_141F23150 { void* a; void* b; u8 c; };
+struct Out_141F23150 { u64 x; u64 y; };
+extern volatile u64 gs_141F23150;
+extern u8 gi_141F23150;
+extern u8 ga_141F23150, gb_141F23150;
+extern u64 gx_141F23150, gy_141F23150;
+extern void fn1_141F23150(u8*, S_141F23150*);
+extern void fn2_141F23150(S_141F23150*);
+Out_141F23150* sub_141F23150(u64 a1, Out_141F23150* out);
+
+extern u8* fn1_142456890(u64, u32);
+extern void fn2_142456890(u64, u64);
+void sub_142456890(u64 a1);
+
+extern u8* fn1_1424569D0(u64, u32);
+extern void fn2_1424569D0(u64, u64);
+void sub_1424569D0(u64 a1);
+
+extern u8* fn1_142457930(u64, u32);
+extern void fn2_142457930(u64, u64);
+void sub_142457930(u64 a1);
+
+extern u8* fn1_14247DFD0(u64, u32);
+extern void fn2_14247DFD0(u64, u64);
+void sub_14247DFD0(u64 a1);
+
+extern u8* fn1_14247E430(u64, u32);
+extern void fn2_14247E430(u64, u64);
+void sub_14247E430(u64 a1);
+
+void sub_140983D40(u8* a1, u8** a2) {
+    u8* p = a1 + 0x130;
+    *(u32*)(a1 + 0x98) = 0x93u;
+    a2[1] = p;
+    fn_140983D40(a1, a2);
+}
+
+void sub_140983EF0(u8* a1, u8** a2) {
+    u8* p = a1 + 0x110;
+    *(u32*)(a1 + 0x98) = 0xa6u;
+    a2[1] = p;
+    fn_140983EF0(a1, a2);
+}
+
+void sub_140984230(u8* a1, u8** a2) {
+    u8* p = a1 + 0x188;
+    *(u32*)(a1 + 0x128) = 0x78u;
+    a2[1] = p;
+    fn_140984230(a1, a2);
+}
+
+void sub_1409842F0(u8* a1, u8** a2) {
+    u8* p = a1 + 0x188;
+    *(u32*)(a1 + 0x128) = 0x65u;
+    a2[1] = p;
+    fn_1409842F0(a1, a2);
+}
+
+void sub_140984590(u8* a1, u8** a2) {
+    u8* p = a1 + 0x170;
+    *(u32*)(a1 + 0x98) = 0x87u;
+    a2[1] = p;
+    *(u32*)(a1 + 0x70) = (u32)(p - a1);
+    fn_140984590(a1, a2);
+}
+
+void sub_140984730(u8* a1, u8** a2) {
+    u8* p = a1 + 0x168;
+    *(u32*)(a1 + 0x128) = 0x68u;
+    a2[1] = p;
+    fn_140984730(a1, a2);
+}
+
+void sub_140984880(u8* a1, u8** a2) {
+    u8* p = a1 + 0x180;
+    *(u32*)(a1 + 0x128) = 0x6au;
+    a2[1] = p;
+    fn_140984880(a1, a2);
+}
+
+void sub_140984950(u8* a1, u8** a2) {
+    u8* p = a1 + 0xf0;
+    *(u32*)(a1 + 0x98) = 0x51u;
+    a2[1] = p;
+    fn_140984950(a1, a2);
+}
+
+void sub_140984AF0(u8* a1, u8** a2) {
+    u8* p = a1 + 0x158;
+    *(u32*)(a1 + 0x98) = 0x6bu;
+    a2[1] = p;
+    fn_140984AF0(a1, a2);
+}
+
+void sub_140984B70(u8* a1, u8** a2) {
+    u8* p = a1 + 0x160;
+    *(u32*)(a1 + 0x128) = 0x52u;
+    a2[1] = p;
+    fn_140984B70(a1, a2);
+}
+
+void sub_1409850F0(u8* a1, u8** a2) {
+    u8* p = a1 + 0x178;
+    *(u32*)(a1 + 0x128) = 0xd2u;
+    a2[1] = p;
+    fn_1409850F0(a1, a2);
+}
+
+void sub_140985110(u8* a1, u8** a2) {
+    u8* p = a1 + 0x178;
+    *(u32*)(a1 + 0x98) = 0xd2u;
+    a2[1] = p;
+    fn_140985110(a1, a2);
+}
+
+void sub_140985560(u8* a1, u8** a2) {
+    u8* p = a1 + 0x218;
+    *(u32*)(a1 + 0x128) = 0x6eu;
+    a2[1] = p;
+    fn_140985560(a1, a2);
+}
+
+void sub_140985580(u8* a1, u8** a2) {
+    u8* p = a1 + 0x180;
+    *(u32*)(a1 + 0x128) = 0x6fu;
+    a2[1] = p;
+    fn_140985580(a1, a2);
+}
+
+void sub_1409856E0(u8* a1, u8** a2) {
+    u8* p = a1 + 0xe8;
+    *(u32*)(a1 + 0x98) = 0x71u;
+    a2[1] = p;
+    fn_1409856E0(a1, a2);
+}
+
+void sub_140985B30(u8* a1, u8** a2) {
+    u8* p = a1 + 0xe8;
+    *(u32*)(a1 + 0x98) = 0x4du;
+    a2[1] = p;
+    *(u32*)(a1 + 0x70) = (u32)(p - a1);
+    fn_140985B30(a1, a2);
+}
+
+void sub_140986170(u8* a1, u8** a2) {
+    u8* p = a1 + 0xe8;
+    *(u32*)(a1 + 0x98) = 0x5u;
+    a2[1] = p;
+    *(u32*)(a1 + 0x70) = (u32)(p - a1);
+    fn_140986170(a1, a2);
+}
+
+void sub_140986190(u8* a1, u8** a2) {
+    u8* p = a1 + 0xe8;
+    *(u32*)(a1 + 0x98) = 0x2du;
+    a2[1] = p;
+    *(u32*)(a1 + 0x70) = (u32)(p - a1);
+    fn_140986190(a1, a2);
+}
+
+void sub_1409861B0(u8* a1, u8** a2) {
+    u8* p = a1 + 0xe8;
+    *(u32*)(a1 + 0x98) = 0x30u;
+    a2[1] = p;
+    *(u32*)(a1 + 0x70) = (u32)(p - a1);
+    fn_1409861B0(a1, a2);
+}
+
+void sub_140986250(u8* a1, u8** a2) {
+    u8* p = a1 + 0xe8;
+    *(u32*)(a1 + 0x98) = 0x7u;
+    a2[1] = p;
+    *(u32*)(a1 + 0x70) = (u32)(p - a1);
+    fn_140986250(a1, a2);
+}
+
+void sub_140986270(u8* a1, u8** a2) {
+    u8* p = a1 + 0xe8;
+    *(u32*)(a1 + 0x98) = 0xfu;
+    a2[1] = p;
+    *(u32*)(a1 + 0x70) = (u32)(p - a1);
+    fn_140986270(a1, a2);
+}
+
+void sub_140986290(u8* a1, u8** a2) {
+    u8* p = a1 + 0xe8;
+    *(u32*)(a1 + 0x98) = 0x10u;
+    a2[1] = p;
+    *(u32*)(a1 + 0x70) = (u32)(p - a1);
+    fn_140986290(a1, a2);
+}
+
+void sub_1409862B0(u8* a1, u8** a2) {
+    u8* p = a1 + 0xe8;
+    *(u32*)(a1 + 0x98) = 0xbu;
+    a2[1] = p;
+    *(u32*)(a1 + 0x70) = (u32)(p - a1);
+    fn_1409862B0(a1, a2);
+}
+
+void sub_1409862D0(u8* a1, u8** a2) {
+    u8* p = a1 + 0xe8;
+    *(u32*)(a1 + 0x98) = 0xdu;
+    a2[1] = p;
+    *(u32*)(a1 + 0x70) = (u32)(p - a1);
+    fn_1409862D0(a1, a2);
+}
+
+void sub_140986310(u8* a1, u8** a2) {
+    u8* p = a1 + 0xe8;
+    *(u32*)(a1 + 0x98) = 0xau;
+    a2[1] = p;
+    *(u32*)(a1 + 0x70) = (u32)(p - a1);
+    fn_140986310(a1, a2);
+}
+
+void sub_140986390(u8* a1, u8** a2) {
+    u8* p = a1 + 0xe8;
+    *(u32*)(a1 + 0x98) = 0x9cu;
+    a2[1] = p;
+    *(u32*)(a1 + 0x70) = (u32)(p - a1);
+    fn_140986390(a1, a2);
+}
+
+void sub_140986650(u8* a1, u8** a2) {
+    u8* p = a1 + 0xb0;
+    *(u32*)(a1 + 0x98) = 0xb3u;
+    a2[1] = p;
+    fn_140986650(a1, a2);
+}
+
+void sub_140986670(u8* a1, u8** a2) {
+    u8* p = a1 + 0xb8;
+    *(u32*)(a1 + 0x98) = 0xafu;
+    a2[1] = p;
+    fn_140986670(a1, a2);
+}
+
+void sub_140986800(u8* a1, u8** a2) {
+    u8* p = a1 + 0x130;
+    *(u32*)(a1 + 0x98) = 0xb9u;
+    a2[1] = p;
+    fn_140986800(a1, a2);
+}
+
+void sub_140987180(u8* a1, u8** a2) {
+    u8* p = a1 + 0x170;
+    *(u32*)(a1 + 0x128) = 0x82u;
+    a2[1] = p;
+    fn_140987180(a1, a2);
+}
+
+void sub_1409871A0(u8* a1, u8** a2) {
+    u8* p = a1 + 0x170;
+    *(u32*)(a1 + 0x98) = 0x82u;
+    a2[1] = p;
+    fn_1409871A0(a1, a2);
+}
+
+void sub_140987280(u8* a1, u8** a2) {
+    u8* p = a1 + 0x120;
+    *(u32*)(a1 + 0x98) = 0xa8u;
+    a2[1] = p;
+    fn_140987280(a1, a2);
+}
+
+Out_141D95280* sub_141D95280(u64 a1, Out_141D95280* out) {
+    (void)a1;
+    if (gs_141D95280 != 2) {
+        S_141D95280 s;
+        s.c = 0;
+        s.a = &ga_141D95280;
+        s.b = &gb_141D95280;
+        fn1_141D95280(&gi_141D95280, &s);
+        fn2_141D95280(&s);
+    }
+    out->x = gx_141D95280;
+    out->y = gy_141D95280;
+    return out;
+}
+
+Out_141D952F0* sub_141D952F0(u64 a1, Out_141D952F0* out) {
+    (void)a1;
+    if (gs_141D952F0 != 2) {
+        S_141D952F0 s;
+        s.c = 0;
+        s.a = &ga_141D952F0;
+        s.b = &gb_141D952F0;
+        fn1_141D952F0(&gi_141D952F0, &s);
+        fn2_141D952F0(&s);
+    }
+    out->x = gx_141D952F0;
+    out->y = gy_141D952F0;
+    return out;
+}
+
+Out_141D953D0* sub_141D953D0(u64 a1, Out_141D953D0* out) {
+    (void)a1;
+    if (gs_141D953D0 != 2) {
+        S_141D953D0 s;
+        s.c = 0;
+        s.a = &ga_141D953D0;
+        s.b = &gb_141D953D0;
+        fn1_141D953D0(&gi_141D953D0, &s);
+        fn2_141D953D0(&s);
+    }
+    out->x = gx_141D953D0;
+    out->y = gy_141D953D0;
+    return out;
+}
+
+Out_141D95440* sub_141D95440(u64 a1, Out_141D95440* out) {
+    (void)a1;
+    if (gs_141D95440 != 2) {
+        S_141D95440 s;
+        s.c = 0;
+        s.a = &ga_141D95440;
+        s.b = &gb_141D95440;
+        fn1_141D95440(&gi_141D95440, &s);
+        fn2_141D95440(&s);
+    }
+    out->x = gx_141D95440;
+    out->y = gy_141D95440;
+    return out;
+}
+
+Out_141DDC670* sub_141DDC670(u64 a1, Out_141DDC670* out) {
+    (void)a1;
+    if (gs_141DDC670 != 2) {
+        S_141DDC670 s;
+        s.c = 0;
+        s.a = &ga_141DDC670;
+        s.b = &gb_141DDC670;
+        fn1_141DDC670(&gi_141DDC670, &s);
+        fn2_141DDC670(&s);
+    }
+    out->x = gx_141DDC670;
+    out->y = gy_141DDC670;
+    return out;
+}
+
+Out_141E0EE40* sub_141E0EE40(u64 a1, Out_141E0EE40* out) {
+    (void)a1;
+    if (gs_141E0EE40 != 2) {
+        S_141E0EE40 s;
+        s.c = 0;
+        s.a = &ga_141E0EE40;
+        s.b = &gb_141E0EE40;
+        fn1_141E0EE40(&gi_141E0EE40, &s);
+        fn2_141E0EE40(&s);
+    }
+    out->x = gx_141E0EE40;
+    out->y = gy_141E0EE40;
+    return out;
+}
+
+Out_141E0EEB0* sub_141E0EEB0(u64 a1, Out_141E0EEB0* out) {
+    (void)a1;
+    if (gs_141E0EEB0 != 2) {
+        S_141E0EEB0 s;
+        s.c = 0;
+        s.a = &ga_141E0EEB0;
+        s.b = &gb_141E0EEB0;
+        fn1_141E0EEB0(&gi_141E0EEB0, &s);
+        fn2_141E0EEB0(&s);
+    }
+    out->x = gx_141E0EEB0;
+    out->y = gy_141E0EEB0;
+    return out;
+}
+
+Out_141E0EF20* sub_141E0EF20(u64 a1, Out_141E0EF20* out) {
+    (void)a1;
+    if (gs_141E0EF20 != 2) {
+        S_141E0EF20 s;
+        s.c = 0;
+        s.a = &ga_141E0EF20;
+        s.b = &gb_141E0EF20;
+        fn1_141E0EF20(&gi_141E0EF20, &s);
+        fn2_141E0EF20(&s);
+    }
+    out->x = gx_141E0EF20;
+    out->y = gy_141E0EF20;
+    return out;
+}
+
+Out_141E0EF90* sub_141E0EF90(u64 a1, Out_141E0EF90* out) {
+    (void)a1;
+    if (gs_141E0EF90 != 2) {
+        S_141E0EF90 s;
+        s.c = 0;
+        s.a = &ga_141E0EF90;
+        s.b = &gb_141E0EF90;
+        fn1_141E0EF90(&gi_141E0EF90, &s);
+        fn2_141E0EF90(&s);
+    }
+    out->x = gx_141E0EF90;
+    out->y = gy_141E0EF90;
+    return out;
+}
+
+Out_141E0F000* sub_141E0F000(u64 a1, Out_141E0F000* out) {
+    (void)a1;
+    if (gs_141E0F000 != 2) {
+        S_141E0F000 s;
+        s.c = 0;
+        s.a = &ga_141E0F000;
+        s.b = &gb_141E0F000;
+        fn1_141E0F000(&gi_141E0F000, &s);
+        fn2_141E0F000(&s);
+    }
+    out->x = gx_141E0F000;
+    out->y = gy_141E0F000;
+    return out;
+}
+
+Out_141E0F070* sub_141E0F070(u64 a1, Out_141E0F070* out) {
+    (void)a1;
+    if (gs_141E0F070 != 2) {
+        S_141E0F070 s;
+        s.c = 0;
+        s.a = &ga_141E0F070;
+        s.b = &gb_141E0F070;
+        fn1_141E0F070(&gi_141E0F070, &s);
+        fn2_141E0F070(&s);
+    }
+    out->x = gx_141E0F070;
+    out->y = gy_141E0F070;
+    return out;
+}
+
+Out_141E0F0E0* sub_141E0F0E0(u64 a1, Out_141E0F0E0* out) {
+    (void)a1;
+    if (gs_141E0F0E0 != 2) {
+        S_141E0F0E0 s;
+        s.c = 0;
+        s.a = &ga_141E0F0E0;
+        s.b = &gb_141E0F0E0;
+        fn1_141E0F0E0(&gi_141E0F0E0, &s);
+        fn2_141E0F0E0(&s);
+    }
+    out->x = gx_141E0F0E0;
+    out->y = gy_141E0F0E0;
+    return out;
+}
+
+Out_141E0F150* sub_141E0F150(u64 a1, Out_141E0F150* out) {
+    (void)a1;
+    if (gs_141E0F150 != 2) {
+        S_141E0F150 s;
+        s.c = 0;
+        s.a = &ga_141E0F150;
+        s.b = &gb_141E0F150;
+        fn1_141E0F150(&gi_141E0F150, &s);
+        fn2_141E0F150(&s);
+    }
+    out->x = gx_141E0F150;
+    out->y = gy_141E0F150;
+    return out;
+}
+
+Out_141E0F1C0* sub_141E0F1C0(u64 a1, Out_141E0F1C0* out) {
+    (void)a1;
+    if (gs_141E0F1C0 != 2) {
+        S_141E0F1C0 s;
+        s.c = 0;
+        s.a = &ga_141E0F1C0;
+        s.b = &gb_141E0F1C0;
+        fn1_141E0F1C0(&gi_141E0F1C0, &s);
+        fn2_141E0F1C0(&s);
+    }
+    out->x = gx_141E0F1C0;
+    out->y = gy_141E0F1C0;
+    return out;
+}
+
+Out_141E0F230* sub_141E0F230(u64 a1, Out_141E0F230* out) {
+    (void)a1;
+    if (gs_141E0F230 != 2) {
+        S_141E0F230 s;
+        s.c = 0;
+        s.a = &ga_141E0F230;
+        s.b = &gb_141E0F230;
+        fn1_141E0F230(&gi_141E0F230, &s);
+        fn2_141E0F230(&s);
+    }
+    out->x = gx_141E0F230;
+    out->y = gy_141E0F230;
+    return out;
+}
+
+Out_141E0F2A0* sub_141E0F2A0(u64 a1, Out_141E0F2A0* out) {
+    (void)a1;
+    if (gs_141E0F2A0 != 2) {
+        S_141E0F2A0 s;
+        s.c = 0;
+        s.a = &ga_141E0F2A0;
+        s.b = &gb_141E0F2A0;
+        fn1_141E0F2A0(&gi_141E0F2A0, &s);
+        fn2_141E0F2A0(&s);
+    }
+    out->x = gx_141E0F2A0;
+    out->y = gy_141E0F2A0;
+    return out;
+}
+
+Out_141E0F310* sub_141E0F310(u64 a1, Out_141E0F310* out) {
+    (void)a1;
+    if (gs_141E0F310 != 2) {
+        S_141E0F310 s;
+        s.c = 0;
+        s.a = &ga_141E0F310;
+        s.b = &gb_141E0F310;
+        fn1_141E0F310(&gi_141E0F310, &s);
+        fn2_141E0F310(&s);
+    }
+    out->x = gx_141E0F310;
+    out->y = gy_141E0F310;
+    return out;
+}
+
+Out_141E0F380* sub_141E0F380(u64 a1, Out_141E0F380* out) {
+    (void)a1;
+    if (gs_141E0F380 != 2) {
+        S_141E0F380 s;
+        s.c = 0;
+        s.a = &ga_141E0F380;
+        s.b = &gb_141E0F380;
+        fn1_141E0F380(&gi_141E0F380, &s);
+        fn2_141E0F380(&s);
+    }
+    out->x = gx_141E0F380;
+    out->y = gy_141E0F380;
+    return out;
+}
+
+Out_141E0F3F0* sub_141E0F3F0(u64 a1, Out_141E0F3F0* out) {
+    (void)a1;
+    if (gs_141E0F3F0 != 2) {
+        S_141E0F3F0 s;
+        s.c = 0;
+        s.a = &ga_141E0F3F0;
+        s.b = &gb_141E0F3F0;
+        fn1_141E0F3F0(&gi_141E0F3F0, &s);
+        fn2_141E0F3F0(&s);
+    }
+    out->x = gx_141E0F3F0;
+    out->y = gy_141E0F3F0;
+    return out;
+}
+
+Out_141E0F460* sub_141E0F460(u64 a1, Out_141E0F460* out) {
+    (void)a1;
+    if (gs_141E0F460 != 2) {
+        S_141E0F460 s;
+        s.c = 0;
+        s.a = &ga_141E0F460;
+        s.b = &gb_141E0F460;
+        fn1_141E0F460(&gi_141E0F460, &s);
+        fn2_141E0F460(&s);
+    }
+    out->x = gx_141E0F460;
+    out->y = gy_141E0F460;
+    return out;
+}
+
+Out_141E0F4D0* sub_141E0F4D0(u64 a1, Out_141E0F4D0* out) {
+    (void)a1;
+    if (gs_141E0F4D0 != 2) {
+        S_141E0F4D0 s;
+        s.c = 0;
+        s.a = &ga_141E0F4D0;
+        s.b = &gb_141E0F4D0;
+        fn1_141E0F4D0(&gi_141E0F4D0, &s);
+        fn2_141E0F4D0(&s);
+    }
+    out->x = gx_141E0F4D0;
+    out->y = gy_141E0F4D0;
+    return out;
+}
+
+Out_141E0F540* sub_141E0F540(u64 a1, Out_141E0F540* out) {
+    (void)a1;
+    if (gs_141E0F540 != 2) {
+        S_141E0F540 s;
+        s.c = 0;
+        s.a = &ga_141E0F540;
+        s.b = &gb_141E0F540;
+        fn1_141E0F540(&gi_141E0F540, &s);
+        fn2_141E0F540(&s);
+    }
+    out->x = gx_141E0F540;
+    out->y = gy_141E0F540;
+    return out;
+}
+
+Out_141E0F5B0* sub_141E0F5B0(u64 a1, Out_141E0F5B0* out) {
+    (void)a1;
+    if (gs_141E0F5B0 != 2) {
+        S_141E0F5B0 s;
+        s.c = 0;
+        s.a = &ga_141E0F5B0;
+        s.b = &gb_141E0F5B0;
+        fn1_141E0F5B0(&gi_141E0F5B0, &s);
+        fn2_141E0F5B0(&s);
+    }
+    out->x = gx_141E0F5B0;
+    out->y = gy_141E0F5B0;
+    return out;
+}
+
+Out_141E0F620* sub_141E0F620(u64 a1, Out_141E0F620* out) {
+    (void)a1;
+    if (gs_141E0F620 != 2) {
+        S_141E0F620 s;
+        s.c = 0;
+        s.a = &ga_141E0F620;
+        s.b = &gb_141E0F620;
+        fn1_141E0F620(&gi_141E0F620, &s);
+        fn2_141E0F620(&s);
+    }
+    out->x = gx_141E0F620;
+    out->y = gy_141E0F620;
+    return out;
+}
+
+Out_141E0F690* sub_141E0F690(u64 a1, Out_141E0F690* out) {
+    (void)a1;
+    if (gs_141E0F690 != 2) {
+        S_141E0F690 s;
+        s.c = 0;
+        s.a = &ga_141E0F690;
+        s.b = &gb_141E0F690;
+        fn1_141E0F690(&gi_141E0F690, &s);
+        fn2_141E0F690(&s);
+    }
+    out->x = gx_141E0F690;
+    out->y = gy_141E0F690;
+    return out;
+}
+
+Out_141E0F700* sub_141E0F700(u64 a1, Out_141E0F700* out) {
+    (void)a1;
+    if (gs_141E0F700 != 2) {
+        S_141E0F700 s;
+        s.c = 0;
+        s.a = &ga_141E0F700;
+        s.b = &gb_141E0F700;
+        fn1_141E0F700(&gi_141E0F700, &s);
+        fn2_141E0F700(&s);
+    }
+    out->x = gx_141E0F700;
+    out->y = gy_141E0F700;
+    return out;
+}
+
+Out_141E0F770* sub_141E0F770(u64 a1, Out_141E0F770* out) {
+    (void)a1;
+    if (gs_141E0F770 != 2) {
+        S_141E0F770 s;
+        s.c = 0;
+        s.a = &ga_141E0F770;
+        s.b = &gb_141E0F770;
+        fn1_141E0F770(&gi_141E0F770, &s);
+        fn2_141E0F770(&s);
+    }
+    out->x = gx_141E0F770;
+    out->y = gy_141E0F770;
+    return out;
+}
+
+Out_141E0F7E0* sub_141E0F7E0(u64 a1, Out_141E0F7E0* out) {
+    (void)a1;
+    if (gs_141E0F7E0 != 2) {
+        S_141E0F7E0 s;
+        s.c = 0;
+        s.a = &ga_141E0F7E0;
+        s.b = &gb_141E0F7E0;
+        fn1_141E0F7E0(&gi_141E0F7E0, &s);
+        fn2_141E0F7E0(&s);
+    }
+    out->x = gx_141E0F7E0;
+    out->y = gy_141E0F7E0;
+    return out;
+}
+
+Out_141E0F850* sub_141E0F850(u64 a1, Out_141E0F850* out) {
+    (void)a1;
+    if (gs_141E0F850 != 2) {
+        S_141E0F850 s;
+        s.c = 0;
+        s.a = &ga_141E0F850;
+        s.b = &gb_141E0F850;
+        fn1_141E0F850(&gi_141E0F850, &s);
+        fn2_141E0F850(&s);
+    }
+    out->x = gx_141E0F850;
+    out->y = gy_141E0F850;
+    return out;
+}
+
+Out_141E0F8C0* sub_141E0F8C0(u64 a1, Out_141E0F8C0* out) {
+    (void)a1;
+    if (gs_141E0F8C0 != 2) {
+        S_141E0F8C0 s;
+        s.c = 0;
+        s.a = &ga_141E0F8C0;
+        s.b = &gb_141E0F8C0;
+        fn1_141E0F8C0(&gi_141E0F8C0, &s);
+        fn2_141E0F8C0(&s);
+    }
+    out->x = gx_141E0F8C0;
+    out->y = gy_141E0F8C0;
+    return out;
+}
+
+Out_141E0F930* sub_141E0F930(u64 a1, Out_141E0F930* out) {
+    (void)a1;
+    if (gs_141E0F930 != 2) {
+        S_141E0F930 s;
+        s.c = 0;
+        s.a = &ga_141E0F930;
+        s.b = &gb_141E0F930;
+        fn1_141E0F930(&gi_141E0F930, &s);
+        fn2_141E0F930(&s);
+    }
+    out->x = gx_141E0F930;
+    out->y = gy_141E0F930;
+    return out;
+}
+
+Out_141E0F9A0* sub_141E0F9A0(u64 a1, Out_141E0F9A0* out) {
+    (void)a1;
+    if (gs_141E0F9A0 != 2) {
+        S_141E0F9A0 s;
+        s.c = 0;
+        s.a = &ga_141E0F9A0;
+        s.b = &gb_141E0F9A0;
+        fn1_141E0F9A0(&gi_141E0F9A0, &s);
+        fn2_141E0F9A0(&s);
+    }
+    out->x = gx_141E0F9A0;
+    out->y = gy_141E0F9A0;
+    return out;
+}
+
+Out_141E0FA10* sub_141E0FA10(u64 a1, Out_141E0FA10* out) {
+    (void)a1;
+    if (gs_141E0FA10 != 2) {
+        S_141E0FA10 s;
+        s.c = 0;
+        s.a = &ga_141E0FA10;
+        s.b = &gb_141E0FA10;
+        fn1_141E0FA10(&gi_141E0FA10, &s);
+        fn2_141E0FA10(&s);
+    }
+    out->x = gx_141E0FA10;
+    out->y = gy_141E0FA10;
+    return out;
+}
+
+Out_141E0FA80* sub_141E0FA80(u64 a1, Out_141E0FA80* out) {
+    (void)a1;
+    if (gs_141E0FA80 != 2) {
+        S_141E0FA80 s;
+        s.c = 0;
+        s.a = &ga_141E0FA80;
+        s.b = &gb_141E0FA80;
+        fn1_141E0FA80(&gi_141E0FA80, &s);
+        fn2_141E0FA80(&s);
+    }
+    out->x = gx_141E0FA80;
+    out->y = gy_141E0FA80;
+    return out;
+}
+
+Out_141E0FAF0* sub_141E0FAF0(u64 a1, Out_141E0FAF0* out) {
+    (void)a1;
+    if (gs_141E0FAF0 != 2) {
+        S_141E0FAF0 s;
+        s.c = 0;
+        s.a = &ga_141E0FAF0;
+        s.b = &gb_141E0FAF0;
+        fn1_141E0FAF0(&gi_141E0FAF0, &s);
+        fn2_141E0FAF0(&s);
+    }
+    out->x = gx_141E0FAF0;
+    out->y = gy_141E0FAF0;
+    return out;
+}
+
+Out_141E0FB60* sub_141E0FB60(u64 a1, Out_141E0FB60* out) {
+    (void)a1;
+    if (gs_141E0FB60 != 2) {
+        S_141E0FB60 s;
+        s.c = 0;
+        s.a = &ga_141E0FB60;
+        s.b = &gb_141E0FB60;
+        fn1_141E0FB60(&gi_141E0FB60, &s);
+        fn2_141E0FB60(&s);
+    }
+    out->x = gx_141E0FB60;
+    out->y = gy_141E0FB60;
+    return out;
+}
+
+Out_141E0FBD0* sub_141E0FBD0(u64 a1, Out_141E0FBD0* out) {
+    (void)a1;
+    if (gs_141E0FBD0 != 2) {
+        S_141E0FBD0 s;
+        s.c = 0;
+        s.a = &ga_141E0FBD0;
+        s.b = &gb_141E0FBD0;
+        fn1_141E0FBD0(&gi_141E0FBD0, &s);
+        fn2_141E0FBD0(&s);
+    }
+    out->x = gx_141E0FBD0;
+    out->y = gy_141E0FBD0;
+    return out;
+}
+
+Out_141E0FC40* sub_141E0FC40(u64 a1, Out_141E0FC40* out) {
+    (void)a1;
+    if (gs_141E0FC40 != 2) {
+        S_141E0FC40 s;
+        s.c = 0;
+        s.a = &ga_141E0FC40;
+        s.b = &gb_141E0FC40;
+        fn1_141E0FC40(&gi_141E0FC40, &s);
+        fn2_141E0FC40(&s);
+    }
+    out->x = gx_141E0FC40;
+    out->y = gy_141E0FC40;
+    return out;
+}
+
+Out_141E0FCB0* sub_141E0FCB0(u64 a1, Out_141E0FCB0* out) {
+    (void)a1;
+    if (gs_141E0FCB0 != 2) {
+        S_141E0FCB0 s;
+        s.c = 0;
+        s.a = &ga_141E0FCB0;
+        s.b = &gb_141E0FCB0;
+        fn1_141E0FCB0(&gi_141E0FCB0, &s);
+        fn2_141E0FCB0(&s);
+    }
+    out->x = gx_141E0FCB0;
+    out->y = gy_141E0FCB0;
+    return out;
+}
+
+Out_141E0FD20* sub_141E0FD20(u64 a1, Out_141E0FD20* out) {
+    (void)a1;
+    if (gs_141E0FD20 != 2) {
+        S_141E0FD20 s;
+        s.c = 0;
+        s.a = &ga_141E0FD20;
+        s.b = &gb_141E0FD20;
+        fn1_141E0FD20(&gi_141E0FD20, &s);
+        fn2_141E0FD20(&s);
+    }
+    out->x = gx_141E0FD20;
+    out->y = gy_141E0FD20;
+    return out;
+}
+
+Out_141E0FD90* sub_141E0FD90(u64 a1, Out_141E0FD90* out) {
+    (void)a1;
+    if (gs_141E0FD90 != 2) {
+        S_141E0FD90 s;
+        s.c = 0;
+        s.a = &ga_141E0FD90;
+        s.b = &gb_141E0FD90;
+        fn1_141E0FD90(&gi_141E0FD90, &s);
+        fn2_141E0FD90(&s);
+    }
+    out->x = gx_141E0FD90;
+    out->y = gy_141E0FD90;
+    return out;
+}
+
+Out_141E0FE00* sub_141E0FE00(u64 a1, Out_141E0FE00* out) {
+    (void)a1;
+    if (gs_141E0FE00 != 2) {
+        S_141E0FE00 s;
+        s.c = 0;
+        s.a = &ga_141E0FE00;
+        s.b = &gb_141E0FE00;
+        fn1_141E0FE00(&gi_141E0FE00, &s);
+        fn2_141E0FE00(&s);
+    }
+    out->x = gx_141E0FE00;
+    out->y = gy_141E0FE00;
+    return out;
+}
+
+Out_141E0FE70* sub_141E0FE70(u64 a1, Out_141E0FE70* out) {
+    (void)a1;
+    if (gs_141E0FE70 != 2) {
+        S_141E0FE70 s;
+        s.c = 0;
+        s.a = &ga_141E0FE70;
+        s.b = &gb_141E0FE70;
+        fn1_141E0FE70(&gi_141E0FE70, &s);
+        fn2_141E0FE70(&s);
+    }
+    out->x = gx_141E0FE70;
+    out->y = gy_141E0FE70;
+    return out;
+}
+
+Out_141E0FEE0* sub_141E0FEE0(u64 a1, Out_141E0FEE0* out) {
+    (void)a1;
+    if (gs_141E0FEE0 != 2) {
+        S_141E0FEE0 s;
+        s.c = 0;
+        s.a = &ga_141E0FEE0;
+        s.b = &gb_141E0FEE0;
+        fn1_141E0FEE0(&gi_141E0FEE0, &s);
+        fn2_141E0FEE0(&s);
+    }
+    out->x = gx_141E0FEE0;
+    out->y = gy_141E0FEE0;
+    return out;
+}
+
+Out_141E0FF50* sub_141E0FF50(u64 a1, Out_141E0FF50* out) {
+    (void)a1;
+    if (gs_141E0FF50 != 2) {
+        S_141E0FF50 s;
+        s.c = 0;
+        s.a = &ga_141E0FF50;
+        s.b = &gb_141E0FF50;
+        fn1_141E0FF50(&gi_141E0FF50, &s);
+        fn2_141E0FF50(&s);
+    }
+    out->x = gx_141E0FF50;
+    out->y = gy_141E0FF50;
+    return out;
+}
+
+Out_141E0FFC0* sub_141E0FFC0(u64 a1, Out_141E0FFC0* out) {
+    (void)a1;
+    if (gs_141E0FFC0 != 2) {
+        S_141E0FFC0 s;
+        s.c = 0;
+        s.a = &ga_141E0FFC0;
+        s.b = &gb_141E0FFC0;
+        fn1_141E0FFC0(&gi_141E0FFC0, &s);
+        fn2_141E0FFC0(&s);
+    }
+    out->x = gx_141E0FFC0;
+    out->y = gy_141E0FFC0;
+    return out;
+}
+
+Out_141E10030* sub_141E10030(u64 a1, Out_141E10030* out) {
+    (void)a1;
+    if (gs_141E10030 != 2) {
+        S_141E10030 s;
+        s.c = 0;
+        s.a = &ga_141E10030;
+        s.b = &gb_141E10030;
+        fn1_141E10030(&gi_141E10030, &s);
+        fn2_141E10030(&s);
+    }
+    out->x = gx_141E10030;
+    out->y = gy_141E10030;
+    return out;
+}
+
+Out_141E100A0* sub_141E100A0(u64 a1, Out_141E100A0* out) {
+    (void)a1;
+    if (gs_141E100A0 != 2) {
+        S_141E100A0 s;
+        s.c = 0;
+        s.a = &ga_141E100A0;
+        s.b = &gb_141E100A0;
+        fn1_141E100A0(&gi_141E100A0, &s);
+        fn2_141E100A0(&s);
+    }
+    out->x = gx_141E100A0;
+    out->y = gy_141E100A0;
+    return out;
+}
+
+Out_141E10110* sub_141E10110(u64 a1, Out_141E10110* out) {
+    (void)a1;
+    if (gs_141E10110 != 2) {
+        S_141E10110 s;
+        s.c = 0;
+        s.a = &ga_141E10110;
+        s.b = &gb_141E10110;
+        fn1_141E10110(&gi_141E10110, &s);
+        fn2_141E10110(&s);
+    }
+    out->x = gx_141E10110;
+    out->y = gy_141E10110;
+    return out;
+}
+
+Out_141E10180* sub_141E10180(u64 a1, Out_141E10180* out) {
+    (void)a1;
+    if (gs_141E10180 != 2) {
+        S_141E10180 s;
+        s.c = 0;
+        s.a = &ga_141E10180;
+        s.b = &gb_141E10180;
+        fn1_141E10180(&gi_141E10180, &s);
+        fn2_141E10180(&s);
+    }
+    out->x = gx_141E10180;
+    out->y = gy_141E10180;
+    return out;
+}
+
+Out_141E101F0* sub_141E101F0(u64 a1, Out_141E101F0* out) {
+    (void)a1;
+    if (gs_141E101F0 != 2) {
+        S_141E101F0 s;
+        s.c = 0;
+        s.a = &ga_141E101F0;
+        s.b = &gb_141E101F0;
+        fn1_141E101F0(&gi_141E101F0, &s);
+        fn2_141E101F0(&s);
+    }
+    out->x = gx_141E101F0;
+    out->y = gy_141E101F0;
+    return out;
+}
+
+Out_141E106C0* sub_141E106C0(u64 a1, Out_141E106C0* out) {
+    (void)a1;
+    if (gs_141E106C0 != 2) {
+        S_141E106C0 s;
+        s.c = 0;
+        s.a = &ga_141E106C0;
+        s.b = &gb_141E106C0;
+        fn1_141E106C0(&gi_141E106C0, &s);
+        fn2_141E106C0(&s);
+    }
+    out->x = gx_141E106C0;
+    out->y = gy_141E106C0;
+    return out;
+}
+
+Out_141E41EB0* sub_141E41EB0(u64 a1, Out_141E41EB0* out) {
+    (void)a1;
+    if (gs_141E41EB0 != 2) {
+        S_141E41EB0 s;
+        s.c = 0;
+        s.a = &ga_141E41EB0;
+        s.b = &gb_141E41EB0;
+        fn1_141E41EB0(&gi_141E41EB0, &s);
+        fn2_141E41EB0(&s);
+    }
+    out->x = gx_141E41EB0;
+    out->y = gy_141E41EB0;
+    return out;
+}
+
+Out_141E41F20* sub_141E41F20(u64 a1, Out_141E41F20* out) {
+    (void)a1;
+    if (gs_141E41F20 != 2) {
+        S_141E41F20 s;
+        s.c = 0;
+        s.a = &ga_141E41F20;
+        s.b = &gb_141E41F20;
+        fn1_141E41F20(&gi_141E41F20, &s);
+        fn2_141E41F20(&s);
+    }
+    out->x = gx_141E41F20;
+    out->y = gy_141E41F20;
+    return out;
+}
+
+Out_141E5E3C0* sub_141E5E3C0(u64 a1, Out_141E5E3C0* out) {
+    (void)a1;
+    if (gs_141E5E3C0 != 2) {
+        S_141E5E3C0 s;
+        s.c = 0;
+        s.a = &ga_141E5E3C0;
+        s.b = &gb_141E5E3C0;
+        fn1_141E5E3C0(&gi_141E5E3C0, &s);
+        fn2_141E5E3C0(&s);
+    }
+    out->x = gx_141E5E3C0;
+    out->y = gy_141E5E3C0;
+    return out;
+}
+
+Out_141E5E430* sub_141E5E430(u64 a1, Out_141E5E430* out) {
+    (void)a1;
+    if (gs_141E5E430 != 2) {
+        S_141E5E430 s;
+        s.c = 0;
+        s.a = &ga_141E5E430;
+        s.b = &gb_141E5E430;
+        fn1_141E5E430(&gi_141E5E430, &s);
+        fn2_141E5E430(&s);
+    }
+    out->x = gx_141E5E430;
+    out->y = gy_141E5E430;
+    return out;
+}
+
+Out_141E5E510* sub_141E5E510(u64 a1, Out_141E5E510* out) {
+    (void)a1;
+    if (gs_141E5E510 != 2) {
+        S_141E5E510 s;
+        s.c = 0;
+        s.a = &ga_141E5E510;
+        s.b = &gb_141E5E510;
+        fn1_141E5E510(&gi_141E5E510, &s);
+        fn2_141E5E510(&s);
+    }
+    out->x = gx_141E5E510;
+    out->y = gy_141E5E510;
+    return out;
+}
+
+Out_141E5E580* sub_141E5E580(u64 a1, Out_141E5E580* out) {
+    (void)a1;
+    if (gs_141E5E580 != 2) {
+        S_141E5E580 s;
+        s.c = 0;
+        s.a = &ga_141E5E580;
+        s.b = &gb_141E5E580;
+        fn1_141E5E580(&gi_141E5E580, &s);
+        fn2_141E5E580(&s);
+    }
+    out->x = gx_141E5E580;
+    out->y = gy_141E5E580;
+    return out;
+}
+
+Out_141E70240* sub_141E70240(u64 a1, Out_141E70240* out) {
+    (void)a1;
+    if (gs_141E70240 != 2) {
+        S_141E70240 s;
+        s.c = 0;
+        s.a = &ga_141E70240;
+        s.b = &gb_141E70240;
+        fn1_141E70240(&gi_141E70240, &s);
+        fn2_141E70240(&s);
+    }
+    out->x = gx_141E70240;
+    out->y = gy_141E70240;
+    return out;
+}
+
+Out_141E702B0* sub_141E702B0(u64 a1, Out_141E702B0* out) {
+    (void)a1;
+    if (gs_141E702B0 != 2) {
+        S_141E702B0 s;
+        s.c = 0;
+        s.a = &ga_141E702B0;
+        s.b = &gb_141E702B0;
+        fn1_141E702B0(&gi_141E702B0, &s);
+        fn2_141E702B0(&s);
+    }
+    out->x = gx_141E702B0;
+    out->y = gy_141E702B0;
+    return out;
+}
+
+Out_141E8CCC0* sub_141E8CCC0(u64 a1, Out_141E8CCC0* out) {
+    (void)a1;
+    if (gs_141E8CCC0 != 2) {
+        S_141E8CCC0 s;
+        s.c = 0;
+        s.a = &ga_141E8CCC0;
+        s.b = &gb_141E8CCC0;
+        fn1_141E8CCC0(&gi_141E8CCC0, &s);
+        fn2_141E8CCC0(&s);
+    }
+    out->x = gx_141E8CCC0;
+    out->y = gy_141E8CCC0;
+    return out;
+}
+
+Out_141E8CD30* sub_141E8CD30(u64 a1, Out_141E8CD30* out) {
+    (void)a1;
+    if (gs_141E8CD30 != 2) {
+        S_141E8CD30 s;
+        s.c = 0;
+        s.a = &ga_141E8CD30;
+        s.b = &gb_141E8CD30;
+        fn1_141E8CD30(&gi_141E8CD30, &s);
+        fn2_141E8CD30(&s);
+    }
+    out->x = gx_141E8CD30;
+    out->y = gy_141E8CD30;
+    return out;
+}
+
+Out_141E8CDA0* sub_141E8CDA0(u64 a1, Out_141E8CDA0* out) {
+    (void)a1;
+    if (gs_141E8CDA0 != 2) {
+        S_141E8CDA0 s;
+        s.c = 0;
+        s.a = &ga_141E8CDA0;
+        s.b = &gb_141E8CDA0;
+        fn1_141E8CDA0(&gi_141E8CDA0, &s);
+        fn2_141E8CDA0(&s);
+    }
+    out->x = gx_141E8CDA0;
+    out->y = gy_141E8CDA0;
+    return out;
+}
+
+Out_141E93BD0* sub_141E93BD0(u64 a1, Out_141E93BD0* out) {
+    (void)a1;
+    if (gs_141E93BD0 != 2) {
+        S_141E93BD0 s;
+        s.c = 0;
+        s.a = &ga_141E93BD0;
+        s.b = &gb_141E93BD0;
+        fn1_141E93BD0(&gi_141E93BD0, &s);
+        fn2_141E93BD0(&s);
+    }
+    out->x = gx_141E93BD0;
+    out->y = gy_141E93BD0;
+    return out;
+}
+
+Out_141E93C40* sub_141E93C40(u64 a1, Out_141E93C40* out) {
+    (void)a1;
+    if (gs_141E93C40 != 2) {
+        S_141E93C40 s;
+        s.c = 0;
+        s.a = &ga_141E93C40;
+        s.b = &gb_141E93C40;
+        fn1_141E93C40(&gi_141E93C40, &s);
+        fn2_141E93C40(&s);
+    }
+    out->x = gx_141E93C40;
+    out->y = gy_141E93C40;
+    return out;
+}
+
+Out_141E93D20* sub_141E93D20(u64 a1, Out_141E93D20* out) {
+    (void)a1;
+    if (gs_141E93D20 != 2) {
+        S_141E93D20 s;
+        s.c = 0;
+        s.a = &ga_141E93D20;
+        s.b = &gb_141E93D20;
+        fn1_141E93D20(&gi_141E93D20, &s);
+        fn2_141E93D20(&s);
+    }
+    out->x = gx_141E93D20;
+    out->y = gy_141E93D20;
+    return out;
+}
+
+Out_141E93D90* sub_141E93D90(u64 a1, Out_141E93D90* out) {
+    (void)a1;
+    if (gs_141E93D90 != 2) {
+        S_141E93D90 s;
+        s.c = 0;
+        s.a = &ga_141E93D90;
+        s.b = &gb_141E93D90;
+        fn1_141E93D90(&gi_141E93D90, &s);
+        fn2_141E93D90(&s);
+    }
+    out->x = gx_141E93D90;
+    out->y = gy_141E93D90;
+    return out;
+}
+
+Out_141EABC40* sub_141EABC40(u64 a1, Out_141EABC40* out) {
+    (void)a1;
+    if (gs_141EABC40 != 2) {
+        S_141EABC40 s;
+        s.c = 0;
+        s.a = &ga_141EABC40;
+        s.b = &gb_141EABC40;
+        fn1_141EABC40(&gi_141EABC40, &s);
+        fn2_141EABC40(&s);
+    }
+    out->x = gx_141EABC40;
+    out->y = gy_141EABC40;
+    return out;
+}
+
+Out_141EBAB20* sub_141EBAB20(u64 a1, Out_141EBAB20* out) {
+    (void)a1;
+    if (gs_141EBAB20 != 2) {
+        S_141EBAB20 s;
+        s.c = 0;
+        s.a = &ga_141EBAB20;
+        s.b = &gb_141EBAB20;
+        fn1_141EBAB20(&gi_141EBAB20, &s);
+        fn2_141EBAB20(&s);
+    }
+    out->x = gx_141EBAB20;
+    out->y = gy_141EBAB20;
+    return out;
+}
+
+Out_141EBADC0* sub_141EBADC0(u64 a1, Out_141EBADC0* out) {
+    (void)a1;
+    if (gs_141EBADC0 != 2) {
+        S_141EBADC0 s;
+        s.c = 0;
+        s.a = &ga_141EBADC0;
+        s.b = &gb_141EBADC0;
+        fn1_141EBADC0(&gi_141EBADC0, &s);
+        fn2_141EBADC0(&s);
+    }
+    out->x = gx_141EBADC0;
+    out->y = gy_141EBADC0;
+    return out;
+}
+
+Out_141EBAE30* sub_141EBAE30(u64 a1, Out_141EBAE30* out) {
+    (void)a1;
+    if (gs_141EBAE30 != 2) {
+        S_141EBAE30 s;
+        s.c = 0;
+        s.a = &ga_141EBAE30;
+        s.b = &gb_141EBAE30;
+        fn1_141EBAE30(&gi_141EBAE30, &s);
+        fn2_141EBAE30(&s);
+    }
+    out->x = gx_141EBAE30;
+    out->y = gy_141EBAE30;
+    return out;
+}
+
+Out_141EBAFF0* sub_141EBAFF0(u64 a1, Out_141EBAFF0* out) {
+    (void)a1;
+    if (gs_141EBAFF0 != 2) {
+        S_141EBAFF0 s;
+        s.c = 0;
+        s.a = &ga_141EBAFF0;
+        s.b = &gb_141EBAFF0;
+        fn1_141EBAFF0(&gi_141EBAFF0, &s);
+        fn2_141EBAFF0(&s);
+    }
+    out->x = gx_141EBAFF0;
+    out->y = gy_141EBAFF0;
+    return out;
+}
+
+Out_141EBB0D0* sub_141EBB0D0(u64 a1, Out_141EBB0D0* out) {
+    (void)a1;
+    if (gs_141EBB0D0 != 2) {
+        S_141EBB0D0 s;
+        s.c = 0;
+        s.a = &ga_141EBB0D0;
+        s.b = &gb_141EBB0D0;
+        fn1_141EBB0D0(&gi_141EBB0D0, &s);
+        fn2_141EBB0D0(&s);
+    }
+    out->x = gx_141EBB0D0;
+    out->y = gy_141EBB0D0;
+    return out;
+}
+
+Out_141EBB140* sub_141EBB140(u64 a1, Out_141EBB140* out) {
+    (void)a1;
+    if (gs_141EBB140 != 2) {
+        S_141EBB140 s;
+        s.c = 0;
+        s.a = &ga_141EBB140;
+        s.b = &gb_141EBB140;
+        fn1_141EBB140(&gi_141EBB140, &s);
+        fn2_141EBB140(&s);
+    }
+    out->x = gx_141EBB140;
+    out->y = gy_141EBB140;
+    return out;
+}
+
+Out_141EEA3E0* sub_141EEA3E0(u64 a1, Out_141EEA3E0* out) {
+    (void)a1;
+    if (gs_141EEA3E0 != 2) {
+        S_141EEA3E0 s;
+        s.c = 0;
+        s.a = &ga_141EEA3E0;
+        s.b = &gb_141EEA3E0;
+        fn1_141EEA3E0(&gi_141EEA3E0, &s);
+        fn2_141EEA3E0(&s);
+    }
+    out->x = gx_141EEA3E0;
+    out->y = gy_141EEA3E0;
+    return out;
+}
+
+Out_141EEA450* sub_141EEA450(u64 a1, Out_141EEA450* out) {
+    (void)a1;
+    if (gs_141EEA450 != 2) {
+        S_141EEA450 s;
+        s.c = 0;
+        s.a = &ga_141EEA450;
+        s.b = &gb_141EEA450;
+        fn1_141EEA450(&gi_141EEA450, &s);
+        fn2_141EEA450(&s);
+    }
+    out->x = gx_141EEA450;
+    out->y = gy_141EEA450;
+    return out;
+}
+
+Out_141EF83D0* sub_141EF83D0(u64 a1, Out_141EF83D0* out) {
+    (void)a1;
+    if (gs_141EF83D0 != 2) {
+        S_141EF83D0 s;
+        s.c = 0;
+        s.a = &ga_141EF83D0;
+        s.b = &gb_141EF83D0;
+        fn1_141EF83D0(&gi_141EF83D0, &s);
+        fn2_141EF83D0(&s);
+    }
+    out->x = gx_141EF83D0;
+    out->y = gy_141EF83D0;
+    return out;
+}
+
+Out_141EF8440* sub_141EF8440(u64 a1, Out_141EF8440* out) {
+    (void)a1;
+    if (gs_141EF8440 != 2) {
+        S_141EF8440 s;
+        s.c = 0;
+        s.a = &ga_141EF8440;
+        s.b = &gb_141EF8440;
+        fn1_141EF8440(&gi_141EF8440, &s);
+        fn2_141EF8440(&s);
+    }
+    out->x = gx_141EF8440;
+    out->y = gy_141EF8440;
+    return out;
+}
+
+Out_141EF8600* sub_141EF8600(u64 a1, Out_141EF8600* out) {
+    (void)a1;
+    if (gs_141EF8600 != 2) {
+        S_141EF8600 s;
+        s.c = 0;
+        s.a = &ga_141EF8600;
+        s.b = &gb_141EF8600;
+        fn1_141EF8600(&gi_141EF8600, &s);
+        fn2_141EF8600(&s);
+    }
+    out->x = gx_141EF8600;
+    out->y = gy_141EF8600;
+    return out;
+}
+
+Out_141EF8670* sub_141EF8670(u64 a1, Out_141EF8670* out) {
+    (void)a1;
+    if (gs_141EF8670 != 2) {
+        S_141EF8670 s;
+        s.c = 0;
+        s.a = &ga_141EF8670;
+        s.b = &gb_141EF8670;
+        fn1_141EF8670(&gi_141EF8670, &s);
+        fn2_141EF8670(&s);
+    }
+    out->x = gx_141EF8670;
+    out->y = gy_141EF8670;
+    return out;
+}
+
+Out_141F23150* sub_141F23150(u64 a1, Out_141F23150* out) {
+    (void)a1;
+    if (gs_141F23150 != 2) {
+        S_141F23150 s;
+        s.c = 0;
+        s.a = &ga_141F23150;
+        s.b = &gb_141F23150;
+        fn1_141F23150(&gi_141F23150, &s);
+        fn2_141F23150(&s);
+    }
+    out->x = gx_141F23150;
+    out->y = gy_141F23150;
+    return out;
+}
+
+void sub_142456890(u64 a1) {
+    u8* r = fn1_142456890(a1, 0);
+    fn2_142456890(a1, *(const u64*)(r + 0x320));
+}
+
+void sub_1424569D0(u64 a1) {
+    u8* r = fn1_1424569D0(a1, 0);
+    fn2_1424569D0(a1, *(const u64*)(r + 0x350));
+}
+
+void sub_142457930(u64 a1) {
+    u8* r = fn1_142457930(a1, 0);
+    fn2_142457930(a1, *(const u64*)(r + 0x308));
+}
+
+void sub_14247DFD0(u64 a1) {
+    u8* r = fn1_14247DFD0(a1, 0);
+    fn2_14247DFD0(a1, *(const u64*)(r + 0x308));
+}
+
+void sub_14247E430(u64 a1) {
+    u8* r = fn1_14247E430(a1, 0);
+    fn2_14247E430(a1, *(const u64*)(r + 0x318));
+}
+
 } // namespace wow
