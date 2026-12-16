@@ -103052,4 +103052,168 @@ void sub_1425C7850() {
     }
     free90_1425C7850(g_arr90_1425C7850, s90b_1425C7850, -6, 0);
 }
+// Batch 396: 112B & 127B non-deleting destructors
+struct V112_392 { virtual void dtor(int); };
+struct Str112_392 { void* ptr; u64 len; int64_t cap; };
+struct Obj112_392 { void* vtbl; char pad[0x10]; V112_392* f18; Str112_392* f20; };
+
+extern Obj112_392* g_obj112_141D9BE90;
+extern Str112_392* g_empty112_141D9BE90;
+extern const char s112_141D9BE90[];
+void free112s_141D9BE90(void*, const char*, int, int);
+void free112_141D9BE90(void*, u64);
+void sub_141D9BE90(Obj112_392* p) {
+    Str112_392* s = p->f20;
+    if (s != g_empty112_141D9BE90 && s) {
+        if (s->cap >= 0) free112s_141D9BE90(s->ptr, s112_141D9BE90, -6, 0);
+        free112_141D9BE90(s, 0x28ULL);
+    }
+    if (p != g_obj112_141D9BE90 && p->f18) {
+        p->f18->dtor(1);
+    }
+}
+
+extern Obj112_392* g_obj112_141E2D380;
+extern Str112_392* g_empty112_141E2D380;
+extern const char s112_141E2D380[];
+void free112s_141E2D380(void*, const char*, int, int);
+void free112_141E2D380(void*, u64);
+void sub_141E2D380(Obj112_392* p) {
+    Str112_392* s = p->f20;
+    if (s != g_empty112_141E2D380 && s) {
+        if (s->cap >= 0) free112s_141E2D380(s->ptr, s112_141E2D380, -6, 0);
+        free112_141E2D380(s, 0x28ULL);
+    }
+    if (p != g_obj112_141E2D380 && p->f18) {
+        p->f18->dtor(1);
+    }
+}
+
+extern Obj112_392* g_obj112_141E2D540;
+extern Str112_392* g_empty112_141E2D540;
+extern const char s112_141E2D540[];
+void free112s_141E2D540(void*, const char*, int, int);
+void free112_141E2D540(void*, u64);
+void sub_141E2D540(Obj112_392* p) {
+    Str112_392* s = p->f20;
+    if (s != g_empty112_141E2D540 && s) {
+        if (s->cap >= 0) free112s_141E2D540(s->ptr, s112_141E2D540, -6, 0);
+        free112_141E2D540(s, 0x28ULL);
+    }
+    if (p != g_obj112_141E2D540 && p->f18) {
+        p->f18->dtor(1);
+    }
+}
+
+extern Obj112_392* g_obj112_141E4A360;
+extern Str112_392* g_empty112_141E4A360;
+extern const char s112_141E4A360[];
+void free112s_141E4A360(void*, const char*, int, int);
+void free112_141E4A360(void*, u64);
+void sub_141E4A360(Obj112_392* p) {
+    Str112_392* s = p->f20;
+    if (s != g_empty112_141E4A360 && s) {
+        if (s->cap >= 0) free112s_141E4A360(s->ptr, s112_141E4A360, -6, 0);
+        free112_141E4A360(s, 0x28ULL);
+    }
+    if (p != g_obj112_141E4A360 && p->f18) {
+        p->f18->dtor(1);
+    }
+}
+
+extern Obj112_392* g_obj112_141EE6C60;
+extern Str112_392* g_empty112_141EE6C60;
+extern const char s112_141EE6C60[];
+void free112s_141EE6C60(void*, const char*, int, int);
+void free112_141EE6C60(void*, u64);
+void sub_141EE6C60(Obj112_392* p) {
+    Str112_392* s = p->f20;
+    if (s != g_empty112_141EE6C60 && s) {
+        if (s->cap >= 0) free112s_141EE6C60(s->ptr, s112_141EE6C60, -6, 0);
+        free112_141EE6C60(s, 0x28ULL);
+    }
+    if (p != g_obj112_141EE6C60 && p->f18) {
+        p->f18->dtor(1);
+    }
+}
+
+extern Obj112_392* g_obj112_141EF1F00;
+extern Str112_392* g_empty112_141EF1F00;
+extern const char s112_141EF1F00[];
+void free112s_141EF1F00(void*, const char*, int, int);
+void free112_141EF1F00(void*, u64);
+void sub_141EF1F00(Obj112_392* p) {
+    Str112_392* s = p->f20;
+    if (s != g_empty112_141EF1F00 && s) {
+        if (s->cap >= 0) free112s_141EF1F00(s->ptr, s112_141EF1F00, -6, 0);
+        free112_141EF1F00(s, 0x28ULL);
+    }
+    if (p != g_obj112_141EF1F00 && p->f18) {
+        p->f18->dtor(1);
+    }
+}
+
+extern Obj112_392* g_obj112_141EF1F70;
+extern Str112_392* g_empty112_141EF1F70;
+extern const char s112_141EF1F70[];
+void free112s_141EF1F70(void*, const char*, int, int);
+void free112_141EF1F70(void*, u64);
+void sub_141EF1F70(Obj112_392* p) {
+    Str112_392* s = p->f20;
+    if (s != g_empty112_141EF1F70 && s) {
+        if (s->cap >= 0) free112s_141EF1F70(s->ptr, s112_141EF1F70, -6, 0);
+        free112_141EF1F70(s, 0x28ULL);
+    }
+    if (p != g_obj112_141EF1F70 && p->f18) {
+        p->f18->dtor(1);
+    }
+}
+
+extern Obj112_392* g_obj112_141EFCB20;
+extern Str112_392* g_empty112_141EFCB20;
+extern const char s112_141EFCB20[];
+void free112s_141EFCB20(void*, const char*, int, int);
+void free112_141EFCB20(void*, u64);
+void sub_141EFCB20(Obj112_392* p) {
+    Str112_392* s = p->f20;
+    if (s != g_empty112_141EFCB20 && s) {
+        if (s->cap >= 0) free112s_141EFCB20(s->ptr, s112_141EFCB20, -6, 0);
+        free112_141EFCB20(s, 0x28ULL);
+    }
+    if (p != g_obj112_141EFCB20 && p->f18) {
+        p->f18->dtor(1);
+    }
+}
+
+extern Obj112_392* g_obj112_141EFCB90;
+extern Str112_392* g_empty112_141EFCB90;
+extern const char s112_141EFCB90[];
+void free112s_141EFCB90(void*, const char*, int, int);
+void free112_141EFCB90(void*, u64);
+void sub_141EFCB90(Obj112_392* p) {
+    Str112_392* s = p->f20;
+    if (s != g_empty112_141EFCB90 && s) {
+        if (s->cap >= 0) free112s_141EFCB90(s->ptr, s112_141EFCB90, -6, 0);
+        free112_141EFCB90(s, 0x28ULL);
+    }
+    if (p != g_obj112_141EFCB90 && p->f18) {
+        p->f18->dtor(1);
+    }
+}
+
+extern Obj112_392* g_obj112_141EFCC00;
+extern Str112_392* g_empty112_141EFCC00;
+extern const char s112_141EFCC00[];
+void free112s_141EFCC00(void*, const char*, int, int);
+void free112_141EFCC00(void*, u64);
+void sub_141EFCC00(Obj112_392* p) {
+    Str112_392* s = p->f20;
+    if (s != g_empty112_141EFCC00 && s) {
+        if (s->cap >= 0) free112s_141EFCC00(s->ptr, s112_141EFCC00, -6, 0);
+        free112_141EFCC00(s, 0x28ULL);
+    }
+    if (p != g_obj112_141EFCC00 && p->f18) {
+        p->f18->dtor(1);
+    }
+}
 } // namespace wow
