@@ -68902,4 +68902,61 @@ void sub_1408635B0(HashTab86_T<0xd0>* self, int key) {
     }
 }
 
+
+
+// Batch 369
+struct Node208 { Node208* next; u64 key; u8 val[1]; };
+template <int OCap>
+struct HashTab208_T { u8 pad0[OCap]; u64 cap; Node208** buckets; u64 count; };
+
+extern const char gs208_141F37CF0[];
+void fn_dtor208_141F37CF0(u8*);
+void fn_free208_141F37CF0(Node208*, const char*, int, int);
+void sub_141F37CF0(HashTab208_T<0x8>* self, u64 key) {
+    Node208** b = self->buckets;
+    if (!b) return;
+    u64 h = key ^ (key >> 33);
+    h *= 0xff51afd7ed558ccdULL;
+    h ^= h >> 33;
+    h *= 0xc4ceb9fe1a85ec53ULL;
+    h ^= h >> 33;
+    Node208** slot = &b[h & (self->cap - 1)];
+    for (Node208* cur = *slot; cur && key != cur->key; cur = cur->next) {
+        slot = &cur->next;
+    }
+    Node208* hit = *slot;
+    if (hit) {
+        Node208* nxt = hit->next;
+        fn_dtor208_141F37CF0(hit->val);
+        fn_free208_141F37CF0(hit, gs208_141F37CF0, -6, 0);
+        *slot = nxt;
+        self->count--;
+    }
+}
+
+extern const char gs208_141F37DC0[];
+void fn_dtor208_141F37DC0(u8*);
+void fn_free208_141F37DC0(Node208*, const char*, int, int);
+void sub_141F37DC0(HashTab208_T<0x8>* self, u64 key) {
+    Node208** b = self->buckets;
+    if (!b) return;
+    u64 h = key ^ (key >> 33);
+    h *= 0xff51afd7ed558ccdULL;
+    h ^= h >> 33;
+    h *= 0xc4ceb9fe1a85ec53ULL;
+    h ^= h >> 33;
+    Node208** slot = &b[h & (self->cap - 1)];
+    for (Node208* cur = *slot; cur && key != cur->key; cur = cur->next) {
+        slot = &cur->next;
+    }
+    Node208* hit = *slot;
+    if (hit) {
+        Node208* nxt = hit->next;
+        fn_dtor208_141F37DC0(hit->val);
+        fn_free208_141F37DC0(hit, gs208_141F37DC0, -6, 0);
+        *slot = nxt;
+        self->count--;
+    }
+}
+
 } // namespace wow
