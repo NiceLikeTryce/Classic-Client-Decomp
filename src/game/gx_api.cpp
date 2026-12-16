@@ -148430,4 +148430,28 @@ void sub_140465ED0(D_140465ED0* d, u32 idx, u32 val) {
     d->map[(i >> 3) & (d->map_sz - 1)][i & 7].v = val;
 }
 
+// Batch 541
+extern u32 g0_1401D0D40;
+extern char g1_1401D0D40, g2_1401D0D40;
+extern void init_1401D0D40(void*, u32, u32);
+extern void ax_1401D0D40(void*);
+void sub_1401D0D40() { init_1401D0D40(&g1_1401D0D40, 0x208u, g0_1401D0D40); ax_1401D0D40(&g2_1401D0D40); }
+extern u32 g0_1401D36D0;
+extern char g1_1401D36D0, g2_1401D36D0;
+extern void init_1401D36D0(void*, u32, u32);
+extern void ax_1401D36D0(void*);
+void sub_1401D36D0() { init_1401D36D0(&g1_1401D36D0, 0xA0u, g0_1401D36D0); ax_1401D36D0(&g2_1401D36D0); }
+extern char g1_1401E4470, g2_1401E4470, g3_1401E4470;
+extern void init_1401E4470(void*, void*);
+extern void ax_1401E4470(void*);
+void sub_1401E4470() { init_1401E4470(&g1_1401E4470, &g2_1401E4470); ax_1401E4470(&g3_1401E4470); }
+extern char g1_1401F6620, g2_1401F6620, g3_1401F6620;
+extern void init_1401F6620(void*, void*, u32);
+extern void ax_1401F6620(void*);
+void sub_1401F6620() { init_1401F6620(&g1_1401F6620, &g2_1401F6620, 0); ax_1401F6620(&g3_1401F6620); }
+extern char g1_1401FEDC0, g2_1401FEDC0;
+extern void (*init_1401FEDC0)(void*);
+extern void ax_1401FEDC0(void*);
+void sub_1401FEDC0() { init_1401FEDC0(&g1_1401FEDC0); ax_1401FEDC0(&g2_1401FEDC0); }
+
 } // namespace wow
