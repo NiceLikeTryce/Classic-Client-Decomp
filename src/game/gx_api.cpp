@@ -64655,4 +64655,847 @@ bool sub_141F20CA0(CodedStream175* st, void* msg) {
     return true;
 }
 
+
+
+// Batch 365
+extern const char s_arr174_140385340[] = { (char)0x44, 'x', 0 };
+void grow174_140385340(Pool174*, int);
+void* fn_alloc174_140385340(u32, u32, const char*, u32, u32);
+void* fn_ctor174_140385340(void*);
+void* sub_140385340(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_140385340(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_140385340 + 1;
+    u32 c = (u8)s_arr174_140385340[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_140385340(0x48, 0xb, s_arr174_140385340, h, 0x16c);
+    void* obj = mem ? fn_ctor174_140385340(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_14191B550[] = { (char)0x44, 'x', 0 };
+void grow174_14191B550(Pool174*, int);
+void* fn_alloc174_14191B550(u32, u32, const char*, u32, u32);
+void* fn_ctor174_14191B550(void*);
+void* sub_14191B550(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_14191B550(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_14191B550 + 1;
+    u32 c = (u8)s_arr174_14191B550[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_14191B550(0x28, 0xb, s_arr174_14191B550, h, 0x16c);
+    void* obj = mem ? fn_ctor174_14191B550(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_14191B600[] = { (char)0x44, 'x', 0 };
+void grow174_14191B600(Pool174*, int);
+void* fn_alloc174_14191B600(u32, u32, const char*, u32, u32);
+void* fn_ctor174_14191B600(void*);
+void* sub_14191B600(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_14191B600(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_14191B600 + 1;
+    u32 c = (u8)s_arr174_14191B600[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_14191B600(0x28, 0xb, s_arr174_14191B600, h, 0x16c);
+    void* obj = mem ? fn_ctor174_14191B600(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_14191B6B0[] = { (char)0x44, 'x', 0 };
+void grow174_14191B6B0(Pool174*, int);
+void* fn_alloc174_14191B6B0(u32, u32, const char*, u32, u32);
+void* fn_ctor174_14191B6B0(void*);
+void* sub_14191B6B0(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_14191B6B0(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_14191B6B0 + 1;
+    u32 c = (u8)s_arr174_14191B6B0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_14191B6B0(0x28, 0xb, s_arr174_14191B6B0, h, 0x16c);
+    void* obj = mem ? fn_ctor174_14191B6B0(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141BACA80[] = { (char)0x44, 'x', 0 };
+void grow174_141BACA80(Pool174*, int);
+void* fn_alloc174_141BACA80(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141BACA80(void*);
+void* sub_141BACA80(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141BACA80(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141BACA80 + 1;
+    u32 c = (u8)s_arr174_141BACA80[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141BACA80(0x28, 0xb, s_arr174_141BACA80, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141BACA80(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141BACB30[] = { (char)0x44, 'x', 0 };
+void grow174_141BACB30(Pool174*, int);
+void* fn_alloc174_141BACB30(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141BACB30(void*);
+void* sub_141BACB30(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141BACB30(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141BACB30 + 1;
+    u32 c = (u8)s_arr174_141BACB30[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141BACB30(0x28, 0xb, s_arr174_141BACB30, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141BACB30(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141BC1440[] = { (char)0x44, 'x', 0 };
+void grow174_141BC1440(Pool174*, int);
+void* fn_alloc174_141BC1440(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141BC1440(void*);
+void* sub_141BC1440(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141BC1440(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141BC1440 + 1;
+    u32 c = (u8)s_arr174_141BC1440[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141BC1440(0x48, 0xb, s_arr174_141BC1440, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141BC1440(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141BC14F0[] = { (char)0x44, 'x', 0 };
+void grow174_141BC14F0(Pool174*, int);
+void* fn_alloc174_141BC14F0(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141BC14F0(void*);
+void* sub_141BC14F0(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141BC14F0(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141BC14F0 + 1;
+    u32 c = (u8)s_arr174_141BC14F0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141BC14F0(0x50, 0xb, s_arr174_141BC14F0, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141BC14F0(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141BC15A0[] = { (char)0x44, 'x', 0 };
+void grow174_141BC15A0(Pool174*, int);
+void* fn_alloc174_141BC15A0(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141BC15A0(void*);
+void* sub_141BC15A0(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141BC15A0(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141BC15A0 + 1;
+    u32 c = (u8)s_arr174_141BC15A0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141BC15A0(0x28, 0xb, s_arr174_141BC15A0, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141BC15A0(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141BC1650[] = { (char)0x44, 'x', 0 };
+void grow174_141BC1650(Pool174*, int);
+void* fn_alloc174_141BC1650(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141BC1650(void*);
+void* sub_141BC1650(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141BC1650(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141BC1650 + 1;
+    u32 c = (u8)s_arr174_141BC1650[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141BC1650(0x28, 0xb, s_arr174_141BC1650, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141BC1650(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141E3E040[] = { (char)0x44, 'x', 0 };
+void grow174_141E3E040(Pool174*, int);
+void* fn_alloc174_141E3E040(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141E3E040(void*);
+void* sub_141E3E040(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141E3E040(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141E3E040 + 1;
+    u32 c = (u8)s_arr174_141E3E040[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141E3E040(0x28, 0xb, s_arr174_141E3E040, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141E3E040(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141E5B9D0[] = { (char)0x44, 'x', 0 };
+void grow174_141E5B9D0(Pool174*, int);
+void* fn_alloc174_141E5B9D0(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141E5B9D0(void*);
+void* sub_141E5B9D0(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141E5B9D0(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141E5B9D0 + 1;
+    u32 c = (u8)s_arr174_141E5B9D0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141E5B9D0(0x28, 0xb, s_arr174_141E5B9D0, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141E5B9D0(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141E5BA80[] = { (char)0x44, 'x', 0 };
+void grow174_141E5BA80(Pool174*, int);
+void* fn_alloc174_141E5BA80(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141E5BA80(void*);
+void* sub_141E5BA80(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141E5BA80(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141E5BA80 + 1;
+    u32 c = (u8)s_arr174_141E5BA80[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141E5BA80(0x30, 0xb, s_arr174_141E5BA80, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141E5BA80(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141E77FF0[] = { (char)0x44, 'x', 0 };
+void grow174_141E77FF0(Pool174*, int);
+void* fn_alloc174_141E77FF0(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141E77FF0(void*);
+void* sub_141E77FF0(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141E77FF0(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141E77FF0 + 1;
+    u32 c = (u8)s_arr174_141E77FF0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141E77FF0(0x28, 0xb, s_arr174_141E77FF0, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141E77FF0(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141E780A0[] = { (char)0x44, 'x', 0 };
+void grow174_141E780A0(Pool174*, int);
+void* fn_alloc174_141E780A0(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141E780A0(void*);
+void* sub_141E780A0(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141E780A0(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141E780A0 + 1;
+    u32 c = (u8)s_arr174_141E780A0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141E780A0(0x50, 0xb, s_arr174_141E780A0, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141E780A0(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141E78150[] = { (char)0x44, 'x', 0 };
+void grow174_141E78150(Pool174*, int);
+void* fn_alloc174_141E78150(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141E78150(void*);
+void* sub_141E78150(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141E78150(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141E78150 + 1;
+    u32 c = (u8)s_arr174_141E78150[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141E78150(0x38, 0xb, s_arr174_141E78150, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141E78150(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141E78200[] = { (char)0x44, 'x', 0 };
+void grow174_141E78200(Pool174*, int);
+void* fn_alloc174_141E78200(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141E78200(void*);
+void* sub_141E78200(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141E78200(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141E78200 + 1;
+    u32 c = (u8)s_arr174_141E78200[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141E78200(0x28, 0xb, s_arr174_141E78200, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141E78200(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141E782B0[] = { (char)0x44, 'x', 0 };
+void grow174_141E782B0(Pool174*, int);
+void* fn_alloc174_141E782B0(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141E782B0(void*);
+void* sub_141E782B0(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141E782B0(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141E782B0 + 1;
+    u32 c = (u8)s_arr174_141E782B0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141E782B0(0x30, 0xb, s_arr174_141E782B0, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141E782B0(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141E78360[] = { (char)0x44, 'x', 0 };
+void grow174_141E78360(Pool174*, int);
+void* fn_alloc174_141E78360(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141E78360(void*);
+void* sub_141E78360(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141E78360(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141E78360 + 1;
+    u32 c = (u8)s_arr174_141E78360[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141E78360(0x30, 0xb, s_arr174_141E78360, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141E78360(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141E8AA50[] = { (char)0x44, 'x', 0 };
+void grow174_141E8AA50(Pool174*, int);
+void* fn_alloc174_141E8AA50(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141E8AA50(void*);
+void* sub_141E8AA50(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141E8AA50(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141E8AA50 + 1;
+    u32 c = (u8)s_arr174_141E8AA50[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141E8AA50(0x58, 0xb, s_arr174_141E8AA50, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141E8AA50(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141E8AB00[] = { (char)0x44, 'x', 0 };
+void grow174_141E8AB00(Pool174*, int);
+void* fn_alloc174_141E8AB00(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141E8AB00(void*);
+void* sub_141E8AB00(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141E8AB00(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141E8AB00 + 1;
+    u32 c = (u8)s_arr174_141E8AB00[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141E8AB00(0x28, 0xb, s_arr174_141E8AB00, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141E8AB00(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141EB5DA0[] = { (char)0x44, 'x', 0 };
+void grow174_141EB5DA0(Pool174*, int);
+void* fn_alloc174_141EB5DA0(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141EB5DA0(void*);
+void* sub_141EB5DA0(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141EB5DA0(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141EB5DA0 + 1;
+    u32 c = (u8)s_arr174_141EB5DA0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141EB5DA0(0x30, 0xb, s_arr174_141EB5DA0, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141EB5DA0(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141EB5E50[] = { (char)0x44, 'x', 0 };
+void grow174_141EB5E50(Pool174*, int);
+void* fn_alloc174_141EB5E50(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141EB5E50(void*);
+void* sub_141EB5E50(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141EB5E50(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141EB5E50 + 1;
+    u32 c = (u8)s_arr174_141EB5E50[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141EB5E50(0x50, 0xb, s_arr174_141EB5E50, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141EB5E50(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141EDF530[] = { (char)0x44, 'x', 0 };
+void grow174_141EDF530(Pool174*, int);
+void* fn_alloc174_141EDF530(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141EDF530(void*);
+void* sub_141EDF530(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141EDF530(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141EDF530 + 1;
+    u32 c = (u8)s_arr174_141EDF530[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141EDF530(0x38, 0xb, s_arr174_141EDF530, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141EDF530(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141EE7EE0[] = { (char)0x44, 'x', 0 };
+void grow174_141EE7EE0(Pool174*, int);
+void* fn_alloc174_141EE7EE0(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141EE7EE0(void*);
+void* sub_141EE7EE0(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141EE7EE0(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141EE7EE0 + 1;
+    u32 c = (u8)s_arr174_141EE7EE0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141EE7EE0(0x50, 0xb, s_arr174_141EE7EE0, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141EE7EE0(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_141F07540[] = { (char)0x44, 'x', 0 };
+void grow174_141F07540(Pool174*, int);
+void* fn_alloc174_141F07540(u32, u32, const char*, u32, u32);
+void* fn_ctor174_141F07540(void*);
+void* sub_141F07540(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_141F07540(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_141F07540 + 1;
+    u32 c = (u8)s_arr174_141F07540[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_141F07540(0x60, 0xb, s_arr174_141F07540, h, 0x16c);
+    void* obj = mem ? fn_ctor174_141F07540(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_1421EA6E0[] = { (char)0x44, 'x', 0 };
+void grow174_1421EA6E0(Pool174*, int);
+void* fn_alloc174_1421EA6E0(u32, u32, const char*, u32, u32);
+void* fn_ctor174_1421EA6E0(void*);
+void* sub_1421EA6E0(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_1421EA6E0(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_1421EA6E0 + 1;
+    u32 c = (u8)s_arr174_1421EA6E0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_1421EA6E0(0xb8, 0xb, s_arr174_1421EA6E0, h, 0x16c);
+    void* obj = mem ? fn_ctor174_1421EA6E0(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_1421EA790[] = { (char)0x44, 'x', 0 };
+void grow174_1421EA790(Pool174*, int);
+void* fn_alloc174_1421EA790(u32, u32, const char*, u32, u32);
+void* fn_ctor174_1421EA790(void*);
+void* sub_1421EA790(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_1421EA790(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_1421EA790 + 1;
+    u32 c = (u8)s_arr174_1421EA790[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_1421EA790(0x20, 0xb, s_arr174_1421EA790, h, 0x16c);
+    void* obj = mem ? fn_ctor174_1421EA790(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_1421EA840[] = { (char)0x44, 'x', 0 };
+void grow174_1421EA840(Pool174*, int);
+void* fn_alloc174_1421EA840(u32, u32, const char*, u32, u32);
+void* fn_ctor174_1421EA840(void*);
+void* sub_1421EA840(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_1421EA840(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_1421EA840 + 1;
+    u32 c = (u8)s_arr174_1421EA840[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_1421EA840(0x40, 0xb, s_arr174_1421EA840, h, 0x16c);
+    void* obj = mem ? fn_ctor174_1421EA840(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_1421EA8F0[] = { (char)0x44, 'x', 0 };
+void grow174_1421EA8F0(Pool174*, int);
+void* fn_alloc174_1421EA8F0(u32, u32, const char*, u32, u32);
+void* fn_ctor174_1421EA8F0(void*);
+void* sub_1421EA8F0(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_1421EA8F0(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_1421EA8F0 + 1;
+    u32 c = (u8)s_arr174_1421EA8F0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_1421EA8F0(0x30, 0xb, s_arr174_1421EA8F0, h, 0x16c);
+    void* obj = mem ? fn_ctor174_1421EA8F0(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_1421EA9A0[] = { (char)0x44, 'x', 0 };
+void grow174_1421EA9A0(Pool174*, int);
+void* fn_alloc174_1421EA9A0(u32, u32, const char*, u32, u32);
+void* fn_ctor174_1421EA9A0(void*);
+void* sub_1421EA9A0(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_1421EA9A0(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_1421EA9A0 + 1;
+    u32 c = (u8)s_arr174_1421EA9A0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_1421EA9A0(0x50, 0xb, s_arr174_1421EA9A0, h, 0x16c);
+    void* obj = mem ? fn_ctor174_1421EA9A0(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_1421EAA50[] = { (char)0x44, 'x', 0 };
+void grow174_1421EAA50(Pool174*, int);
+void* fn_alloc174_1421EAA50(u32, u32, const char*, u32, u32);
+void* fn_ctor174_1421EAA50(void*);
+void* sub_1421EAA50(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_1421EAA50(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_1421EAA50 + 1;
+    u32 c = (u8)s_arr174_1421EAA50[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_1421EAA50(0x38, 0xb, s_arr174_1421EAA50, h, 0x16c);
+    void* obj = mem ? fn_ctor174_1421EAA50(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_1421EAB00[] = { (char)0x44, 'x', 0 };
+void grow174_1421EAB00(Pool174*, int);
+void* fn_alloc174_1421EAB00(u32, u32, const char*, u32, u32);
+void* fn_ctor174_1421EAB00(void*);
+void* sub_1421EAB00(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_1421EAB00(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_1421EAB00 + 1;
+    u32 c = (u8)s_arr174_1421EAB00[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_1421EAB00(0x20, 0xb, s_arr174_1421EAB00, h, 0x16c);
+    void* obj = mem ? fn_ctor174_1421EAB00(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_1421EABB0[] = { (char)0x44, 'x', 0 };
+void grow174_1421EABB0(Pool174*, int);
+void* fn_alloc174_1421EABB0(u32, u32, const char*, u32, u32);
+void* fn_ctor174_1421EABB0(void*);
+void* sub_1421EABB0(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_1421EABB0(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_1421EABB0 + 1;
+    u32 c = (u8)s_arr174_1421EABB0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_1421EABB0(0x40, 0xb, s_arr174_1421EABB0, h, 0x16c);
+    void* obj = mem ? fn_ctor174_1421EABB0(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
+extern const char s_arr174_142233AF0[] = { (char)0x44, 'x', 0 };
+void grow174_142233AF0(Pool174*, int);
+void* fn_alloc174_142233AF0(u32, u32, const char*, u32, u32);
+void* fn_ctor174_142233AF0(void*);
+void* sub_142233AF0(Pool174* self) {
+    if (self->used < self->count) {
+        return self->items[self->used++];
+    }
+    if (self->count == self->cap) {
+        grow174_142233AF0(self, self->cap + 1);
+    }
+    u32 h = 0x811c9dc5u;
+    const char* p = s_arr174_142233AF0 + 1;
+    u32 c = (u8)s_arr174_142233AF0[0];
+    if (c) { do { h = (h ^ c) * 0x1000193u; c = (u8)*p++; } while (c); }
+    void* mem = fn_alloc174_142233AF0(0xd0, 0xb, s_arr174_142233AF0, h, 0x16c);
+    void* obj = mem ? fn_ctor174_142233AF0(mem) : nullptr;
+    int idx = self->used;
+    self->count++;
+    self->items[idx] = obj;
+    self->used++;
+    return obj;
+}
+
 } // namespace wow
