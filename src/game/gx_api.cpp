@@ -148323,4 +148323,10 @@ u32 sub_14229D6F0() { fn_14229D6F0(); return 0; }
 extern void (*fn_14229D710)();
 u32 sub_14229D710() { fn_14229D710(); return 0; }
 
+// Batch 538
+extern void fn_14053E088(void*);
+void sub_14053E088(char* p) { if (*(u8*)(p + 40)) { fn_14053E088(*(void**)(p + 16)); *(u8*)(p + 40) = 0; } }
+extern void fn_140561AB8(void*);
+void sub_140561AB8(char* p) { if (*(u8*)(p + 40)) { fn_140561AB8(*(void**)(p + 16)); *(u8*)(p + 40) = 0; } }
+
 } // namespace wow
