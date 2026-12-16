@@ -2210,6 +2210,10 @@ struct S_1BAE5A0 {
     void* p;
     u32 v;
 };
+struct S_238B830 {
+    u8 pad[0x310];
+    u8 flag;
+};
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7223,6 +7227,12 @@ S_1BAE5A0* sub_141BAE5A0(S_1BAE5A0* s, void* b, void*, void*, void*, void*, u32*
     s->p = b;
     s->v = *a7;
     return s;
+}
+
+
+f32 sub_14238B830(const u8** a, const S_238B830* b) {
+    u64 off = !b->flag ? 0xa98 : 0xf10;
+    return *(const f32*)(*a + off);
 }
 
 } // namespace wow
