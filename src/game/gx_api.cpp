@@ -148839,4 +148839,22 @@ u64 sub_1404FE5A0() { return __readgsqword(0x30); }
 bool sub_140504DA0(char* a, char* b) { return *(u32*)(a + 8) < *(u32*)(b + 8); }
 void sub_14051E8F0(char*** p) { *(u32*)(**p + 936) &= 0xFFFFFFEFu; }
 
+// Batch 553
+void sub_140876B10(char* p, u32 idx, u32 val) { (*(u32**)(p + 120))[idx - *(u32*)(p + 56)] = val; }
+u16* sub_1408DE440(u16* out, u16* a, u16* b) { *out = *a & *b; return out; }
+u16* sub_140B87FD0(u16* p, u16 a, u16 b) { p[0] = a; p[1] = b; return p; }
+bool sub_140C6B780(char* p) { return *(u64*)(p + 32) <= 0x100ULL; }
+bool sub_140C770A0(char* p) { return *(u64*)(p + 16) <= 0xFFFFULL; }
+extern u32 g_1410C5210;
+bool sub_1410C5210() { return (g_1410C5210 & 0x8600u) == 0; }
+u32 sub_141126FE0(char* p, u32 i) { return *(u32*)(p + (u64)i * 72 + 664); }
+extern const u8 tbl_14115AC00[];
+u32 sub_14115AC00(u16 i) { return tbl_14115AC00[i]; }
+extern const u8 tbl_14115AC10[];
+u32 sub_14115AC10(u16 i) { return tbl_14115AC10[i]; }
+u32 sub_1411DB830(char* p) { return *(long long*)(p + 192) == -1LL; }
+u8 sub_141247410(char* p) { return (*(u32*)(*(char**)(p + 8) + 7980) >> 1) & 1; }
+bool sub_14124AC20(char* p) { return (*(u8*)(*(char**)(p + 24) + 88) & 0xFu) != 0; }
+bool sub_14124B2A0(char* p) { return (*(u8*)(*(char**)(p + 24) + 88) & 0x30u) != 0; }
+
 } // namespace wow
