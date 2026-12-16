@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 260131,
-  "matched_functions": 54320,
+  "total_functions": 260135,
+  "matched_functions": 54324,
   "wip_functions": 166713,
-  "total_bytes": 40662647,
-  "matched_bytes": 1983671,
+  "total_bytes": 40662769,
+  "matched_bytes": 1983793,
   "wip_bytes": 30367244,
-  "matched_percent_bytes": 4.8784,
-  "matched_percent_functions": 20.8818,
+  "matched_percent_bytes": 4.8786,
+  "matched_percent_functions": 20.883,
   "units": {
     "": {
       "total_f": 1611,
@@ -1075,10 +1075,10 @@
       "wip_f": 414
     },
     "src/game/gx_api.cpp": {
-      "total_f": 26795,
-      "total_b": 890509,
-      "matched_f": 26795,
-      "matched_b": 890509,
+      "total_f": 26799,
+      "total_b": 890631,
+      "matched_f": 26799,
+      "matched_b": 890631,
       "wip_f": 0
     },
     "src/game/rtti_classes.cpp": {
