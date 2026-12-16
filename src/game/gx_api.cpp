@@ -2158,6 +2158,13 @@ extern "C" void h_A84140(S183_48*);
 extern "C" void h_A57E90(S183_48*);
 extern "C" void h_24C9300(S183_48*);
 extern "C" void h_9BCED0(S183_48*);
+extern "C" i32 h_591440(void*, u32);
+extern "C" void h_9639E0(u8);
+extern "C" void h_109BA60();
+extern "C" void h_109BA80();
+extern u32 g_16C9EF0_n;
+extern u32* g_16C9EF0_arr;
+extern u32 g_16C9EF0_key;
 template <const char* Str, u64 Scale = 2>
 inline void fnv_reg_11(u64 idx) {
     u32 h = 0x811c9dc5u;
@@ -7060,4 +7067,34 @@ u32 sub_141917B10() {
     h_9BCED0(&s);
     return 0;
 }
+
+u32 sub_1415C9190(void* a) {
+    i32 r = h_591440(a, 1);
+    h_9639E0(r != 0);
+    return 0;
+}
+
+void sub_1416C08E0(void*, void*, void*, u32 d) {
+    if (!d) {
+        h_109BA60();
+        h_109BA80();
+    }
+}
+
+u32 sub_1416C9EF0(void* a) {
+    u32 n = g_16C9EF0_n;
+    u32 i = 0;
+    if (n) {
+        u32* arr = g_16C9EF0_arr;
+        u32 key = g_16C9EF0_key;
+        for (; i < n; ++i) {
+            if (arr[i] == key) goto found;
+        }
+    }
+    i = -1;
+found:
+    h_5907F0(a, (i32)(i + 1));
+    return 1;
+}
+
 } // namespace wow
