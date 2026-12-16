@@ -149040,4 +149040,16 @@ u32 sub_140507D84() {
     return (g_v_140507D84 & 0x60U) != 0x60U;
 }
 
+// Batch 566
+struct BF_1403E28B0 { u32 a : 3; u32 b : 10; u32 c : 5; };
+void sub_1403E28B0(char* p, u8 a, u32 c) {
+    BF_1403E28B0* bf = (BF_1403E28B0*)(p + 20);
+    bf->a = a;
+    bf->c = c;
+}
+u32 sub_140527260(double x) {
+    u64 bits = *(u64*)&x;
+    return (u32)((bits >> 48) & 0x8000U);
+}
+
 } // namespace wow
