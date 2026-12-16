@@ -114279,4 +114279,84 @@ void sub_14041D1B0(char* a, Elem81_14041D1B0* b) {
     free81b_14041D1B0(b, 72u);
 }
 
+
+// Batch 430
+extern char g_46a_1408B59E0[];
+extern char g_46b_1408B59E0[];
+extern char g_46c_1408B59E0[];
+void fn46ca_1408B59E0(void*);
+void fn46cb_1408B59E0(void*, u8);
+void fn46cc_1408B59E0(void*);
+void sub_1408B59E0() {
+    fn46ca_1408B59E0(g_46a_1408B59E0);
+    fn46cb_1408B59E0(g_46b_1408B59E0, 1);
+    fn46cc_1408B59E0(g_46c_1408B59E0);
+}
+void* fn46da_140948C30(void*, int);
+u8 fn46db_140948C30(void*);
+void fn46dc_140948C30(void*, u32);
+int sub_140948C30(void* p) {
+    void* s = fn46da_140948C30(p, 0);
+    fn46dc_140948C30(p, fn46db_140948C30(s));
+    return 1;
+}
+void* fn46da_140954450(void*, int);
+u8 fn46db_140954450(void*);
+void fn46dc_140954450(void*, u32);
+int sub_140954450(void* p) {
+    void* s = fn46da_140954450(p, 0);
+    fn46dc_140954450(p, fn46db_140954450(s));
+    return 1;
+}
+void* fn29a_14126DAC0();
+void fn29b_14126DAC0();
+int sub_14126DAC0() {
+    if (fn29a_14126DAC0()) fn29b_14126DAC0();
+    return 1;
+}
+void* fn29a_14126EB20();
+void fn29b_14126EB20();
+int sub_14126EB20() {
+    if (fn29a_14126EB20()) fn29b_14126EB20();
+    return 1;
+}
+void fn54a_1413A1DC0(void*, void*, u32*);
+void fn54b_1413A1DC0(void*, u32);
+int fn54c_1413A1DC0(void*, int);
+int sub_1413A1DC0(void* a, void* b, u32* c) {
+    fn54a_1413A1DC0(a, b, c);
+    fn54b_1413A1DC0(a, *c);
+    return fn54c_1413A1DC0(a, 4294967293);
+}
+void* fn29a_1417C4780();
+void fn29b_1417C4780();
+int sub_1417C4780() {
+    if (fn29a_1417C4780()) fn29b_1417C4780();
+    return 1;
+}
+void* fn46da_1418DDA30(void*, int);
+u8 fn46db_1418DDA30(void*);
+void fn46dc_1418DDA30(void*, u32);
+int sub_1418DDA30(void* p) {
+    void* s = fn46da_1418DDA30(p, 0);
+    fn46dc_1418DDA30(p, fn46db_1418DDA30(s));
+    return 1;
+}
+void* fn46da_1424511E0(void*, int);
+u8 fn46db_1424511E0(void*);
+void fn46dc_1424511E0(void*, u32);
+int sub_1424511E0(void* p) {
+    void* s = fn46da_1424511E0(p, 0);
+    fn46dc_1424511E0(p, fn46db_1424511E0(s));
+    return 1;
+}
+void* fn46da_14247ECF0(void*, int);
+u8 fn46db_14247ECF0(void*);
+void fn46dc_14247ECF0(void*, u32);
+int sub_14247ECF0(void* p) {
+    void* s = fn46da_14247ECF0(p, 0);
+    fn46dc_14247ECF0(p, fn46db_14247ECF0(s));
+    return 1;
+}
+
 } // namespace wow
