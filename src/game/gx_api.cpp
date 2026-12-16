@@ -126679,4 +126679,186 @@ void sub_1423ADE90(char* a, void* b) {
     fn18ja_1423ADE90(b, a + 7224);
 }
 
+// Batch 479
+extern void* vtbl81c_140AC9E70[];
+void fn81ca_140AC9E70(char*, u64*, u32);
+char* sub_140AC9E70(char* p, void* a, void* b, char* c, u32 d) {
+    *(u32*)(p + 24) = d;
+    *(void**)p = vtbl81c_140AC9E70;
+    *(char**)(p + 32) = p + 40;
+    *(void**)(p + 8) = a;
+    *(void**)(p + 16) = b;
+    u64 out;
+    fn81ca_140AC9E70(c, &out, *(u32*)(c + 24) - *(u32*)(c + 28));
+    *(u64*)(p + 32) = out;
+    return p;
+}
+extern void* vtbl81c_140ACC6D0[];
+void fn81ca_140ACC6D0(char*, u64*, u32);
+char* sub_140ACC6D0(char* p, void* a, void* b, char* c, u32 d) {
+    *(u32*)(p + 24) = d;
+    *(void**)p = vtbl81c_140ACC6D0;
+    *(char**)(p + 32) = p + 40;
+    *(void**)(p + 8) = a;
+    *(void**)(p + 16) = b;
+    u64 out;
+    fn81ca_140ACC6D0(c, &out, *(u32*)(c + 24) - *(u32*)(c + 28));
+    *(u64*)(p + 32) = out;
+    return p;
+}
+extern void* vtbl81c_140ACDA40[];
+void fn81ca_140ACDA40(char*, u64*, u32);
+char* sub_140ACDA40(char* p, void* a, void* b, char* c, u32 d) {
+    *(u32*)(p + 24) = d;
+    *(void**)p = vtbl81c_140ACDA40;
+    *(char**)(p + 32) = p + 40;
+    *(void**)(p + 8) = a;
+    *(void**)(p + 16) = b;
+    u64 out;
+    fn81ca_140ACDA40(c, &out, *(u32*)(c + 24) - *(u32*)(c + 28));
+    *(u64*)(p + 32) = out;
+    return p;
+}
+extern void* vtbl81c_140ACDF70[];
+void fn81ca_140ACDF70(char*, u64*, u32);
+char* sub_140ACDF70(char* p, void* a, void* b, char* c, u32 d) {
+    *(u32*)(p + 24) = d;
+    *(void**)p = vtbl81c_140ACDF70;
+    *(char**)(p + 32) = p + 40;
+    *(void**)(p + 8) = a;
+    *(void**)(p + 16) = b;
+    u64 out;
+    fn81ca_140ACDF70(c, &out, *(u32*)(c + 24) - *(u32*)(c + 28));
+    *(u64*)(p + 32) = out;
+    return p;
+}
+extern void* vtbl81c_140ADC8A0[];
+void fn81ca_140ADC8A0(char*, u64*, u32);
+char* sub_140ADC8A0(char* p, void* a, void* b, char* c, u32 d) {
+    *(u32*)(p + 24) = d;
+    *(void**)p = vtbl81c_140ADC8A0;
+    *(char**)(p + 32) = p + 40;
+    *(void**)(p + 8) = a;
+    *(void**)(p + 16) = b;
+    u64 out;
+    fn81ca_140ADC8A0(c, &out, *(u32*)(c + 24) - *(u32*)(c + 28));
+    *(u64*)(p + 32) = out;
+    return p;
+}
+extern void* vtbl81c_140AE5AE0[];
+void fn81ca_140AE5AE0(char*, u64*, u32);
+char* sub_140AE5AE0(char* p, void* a, void* b, char* c, u32 d) {
+    *(u32*)(p + 24) = d;
+    *(void**)p = vtbl81c_140AE5AE0;
+    *(char**)(p + 32) = p + 40;
+    *(void**)(p + 8) = a;
+    *(void**)(p + 16) = b;
+    u64 out;
+    fn81ca_140AE5AE0(c, &out, *(u32*)(c + 24) - *(u32*)(c + 28));
+    *(u64*)(p + 32) = out;
+    return p;
+}
+extern void* vtbl81c_140AE5B60[];
+void fn81ca_140AE5B60(char*, u64*, u32);
+char* sub_140AE5B60(char* p, void* a, void* b, char* c, u32 d) {
+    *(u32*)(p + 24) = d;
+    *(void**)p = vtbl81c_140AE5B60;
+    *(char**)(p + 32) = p + 40;
+    *(void**)(p + 8) = a;
+    *(void**)(p + 16) = b;
+    u64 out;
+    fn81ca_140AE5B60(c, &out, *(u32*)(c + 24) - *(u32*)(c + 28));
+    *(u64*)(p + 32) = out;
+    return p;
+}
+extern void* vtbl81c_140AE8420[];
+void fn81ca_140AE8420(char*, u64*, u32);
+char* sub_140AE8420(char* p, void* a, void* b, char* c, u32 d) {
+    *(u32*)(p + 24) = d;
+    *(void**)p = vtbl81c_140AE8420;
+    *(char**)(p + 32) = p + 40;
+    *(void**)(p + 8) = a;
+    *(void**)(p + 16) = b;
+    u64 out;
+    fn81ca_140AE8420(c, &out, *(u32*)(c + 24) - *(u32*)(c + 28));
+    *(u64*)(p + 32) = out;
+    return p;
+}
+extern void* vtbl81c_140C31FF0[];
+void fn81ca_140C31FF0(char*, u64*, u32);
+char* sub_140C31FF0(char* p, void* a, void* b, char* c, u32 d) {
+    *(u32*)(p + 24) = d;
+    *(void**)p = vtbl81c_140C31FF0;
+    *(char**)(p + 32) = p + 40;
+    *(void**)(p + 8) = a;
+    *(void**)(p + 16) = b;
+    u64 out;
+    fn81ca_140C31FF0(c, &out, *(u32*)(c + 24) - *(u32*)(c + 28));
+    *(u64*)(p + 32) = out;
+    return p;
+}
+extern u64 g_u64_75_1415B34A0;
+void lua_pushnum75_1415B34A0(void*, double);
+int sub_1415B34A0(void* L) {
+    lua_pushnum75_1415B34A0(L, (double)g_u64_75_1415B34A0);
+    return 1;
+}
+extern u64 g_u64_75_1416BA560;
+void lua_pushnum75_1416BA560(void*, double);
+int sub_1416BA560(void* L) {
+    lua_pushnum75_1416BA560(L, (double)g_u64_75_1416BA560);
+    return 1;
+}
+extern u64 g_u64_75_1416BA650;
+void lua_pushnum75_1416BA650(void*, double);
+int sub_1416BA650(void* L) {
+    lua_pushnum75_1416BA650(L, (double)g_u64_75_1416BA650);
+    return 1;
+}
+extern u64 g_u64_75_1418189A0;
+void lua_pushnum75_1418189A0(void*, double);
+int sub_1418189A0(void* L) {
+    lua_pushnum75_1418189A0(L, (double)g_u64_75_1418189A0);
+    return 1;
+}
+extern u64 g_u64_75_14183E640;
+void lua_pushnum75_14183E640(void*, double);
+int sub_14183E640(void* L) {
+    lua_pushnum75_14183E640(L, (double)g_u64_75_14183E640);
+    return 1;
+}
+extern u64 g_u64_75_14183E690;
+void lua_pushnum75_14183E690(void*, double);
+int sub_14183E690(void* L) {
+    lua_pushnum75_14183E690(L, (double)g_u64_75_14183E690);
+    return 1;
+}
+extern u64 g_u64_75_14183E6E0;
+void lua_pushnum75_14183E6E0(void*, double);
+int sub_14183E6E0(void* L) {
+    lua_pushnum75_14183E6E0(L, (double)g_u64_75_14183E6E0);
+    return 1;
+}
+void fn66d_1422E8B80(void*, void*, void*, void*, u32, u32, u32, u32, u32);
+void sub_1422E8B80(void* a, void* b, void* c, void* d, u32 e, u32 f, u32 g, u32 h) {
+    fn66d_1422E8B80(a, b, c, d, e, f, g, 0u, h);
+}
+void fn77d_1422EABB0(void*, void*, void*, void*, u32, u32, u32, u32, u32, u32);
+void sub_1422EABB0(void* a, void* b, void* c, void* d, u32 e, u32 f, u32 g, u32 h, u32 i) {
+    fn77d_1422EABB0(a, b, c, d, e, f, g, h, 0u, i);
+}
+extern void* vtbl81c_1424C83C0[];
+void fn81ca_1424C83C0(char*, u64*, u32);
+char* sub_1424C83C0(char* p, void* a, void* b, char* c, u32 d) {
+    *(u32*)(p + 24) = d;
+    *(void**)p = vtbl81c_1424C83C0;
+    *(char**)(p + 32) = p + 40;
+    *(void**)(p + 8) = a;
+    *(void**)(p + 16) = b;
+    u64 out;
+    fn81ca_1424C83C0(c, &out, *(u32*)(c + 24) - *(u32*)(c + 28));
+    *(u64*)(p + 32) = out;
+    return p;
+}
+
 } // namespace wow
