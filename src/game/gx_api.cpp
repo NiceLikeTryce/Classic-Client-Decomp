@@ -149304,4 +149304,32 @@ u32 sub_14215FA10(const char* p) {
     return q ? *(const u8*)(q + 4) : 0;
 }
 
+// Batch 572
+void g_fn_141798B90(u32);
+void sub_141798B90(u32 a1, u32 a2, u32 a3, u32 a4) {
+    if (!a4) g_fn_141798B90(a3);
+}
+extern void* g_p_1417EBB90;
+extern u8 g_f_1417EBB90;
+void g_fn_1417EBB90(void*, u32);
+void sub_1417EBB90(u32 a1) {
+    if (g_p_1417EBB90 && g_f_1417EBB90) g_fn_1417EBB90(g_p_1417EBB90, a1);
+}
+extern void* g_p_1417EC7F0;
+extern u8 g_f_1417EC7F0;
+void g_fn_1417EC7F0(void*, u32);
+void sub_1417EC7F0(u32 a1) {
+    if (g_p_1417EC7F0 && g_f_1417EC7F0) g_fn_1417EC7F0(g_p_1417EC7F0, a1);
+}
+extern void* g_p_1417EDEA0;
+extern u8 g_f_1417EDEA0;
+void g_fn_1417EDEA0(void*, u32);
+void sub_1417EDEA0(u32 a1) {
+    if (g_p_1417EDEA0 && g_f_1417EDEA0) g_fn_1417EDEA0(g_p_1417EDEA0, a1);
+}
+void g_fn_1419E3210(u32);
+void sub_1419E3210(u32 a1, u32 a2, u32 a3, u32 a4) {
+    if (!a4) g_fn_1419E3210(a3);
+}
+
 } // namespace wow
