@@ -148295,4 +148295,32 @@ u64 sub_141B89D80(u64 a, u64 b, u64 c) { return c; }
 u64 sub_141BE8A10(u64 a, u64 b, u64 c) { return c; }
 u64 sub_142572490(u64 a, u64 b, u64 c) { return c; }
 
+// Batch 537
+extern void (*fn_14035ED80)();
+u32 sub_14035ED80() { fn_14035ED80(); return 0; }
+extern void* f_1404FE934(void*);
+int sub_1404FE934(void* p) { return f_1404FE934(p) ? 0 : -1; }
+extern void mset_1404FF804(void*, int, u64);
+void* sub_1404FF804(void* p) { mset_1404FF804(p, 0, 40ULL); return p; }
+extern void (*fn_1404FFB4C)();
+u32 sub_1404FFB4C() { fn_1404FFB4C(); return 0; }
+extern void (*fn_1404FFC84)();
+u32 sub_1404FFC84() { fn_1404FFC84(); return 0; }
+extern void (*fn_141CA1190)();
+u32 sub_141CA1190() { fn_141CA1190(); return 0; }
+extern void (*fn_141CA15B0)();
+u32 sub_141CA15B0() { fn_141CA15B0(); return 0; }
+extern void (*fn_141CA1670)();
+u32 sub_141CA1670() { fn_141CA1670(); return 0; }
+extern void (*fn_14229D660)();
+u32 sub_14229D660() { fn_14229D660(); return 0; }
+extern void (*fn_14229D680)();
+u32 sub_14229D680() { fn_14229D680(); return 0; }
+extern void (*fn_14229D6D0)();
+u32 sub_14229D6D0() { fn_14229D6D0(); return 0; }
+extern void (*fn_14229D6F0)();
+u32 sub_14229D6F0() { fn_14229D6F0(); return 0; }
+extern void (*fn_14229D710)();
+u32 sub_14229D710() { fn_14229D710(); return 0; }
+
 } // namespace wow
