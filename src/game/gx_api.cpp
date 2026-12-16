@@ -51930,4 +51930,54 @@ void sub_1424D73E0(u8* self) {
     }
 }
 
+struct S95 { void* vtbl; u8 m8[0x28]; u64 f30; };
+
+extern const char sf_1412C03E0[];
+extern u8* fn1_1412C03E0(u8*, u32, const char*, u32);
+extern void fn2_1412C03E0(u8*, u32, u32, f32);
+void sub_1412C03E0(u8* self);
+
+extern const char sf_1412C0660[];
+extern u8* fn1_1412C0660(u8*, u32, const char*, u32);
+extern void fn2_1412C0660(u8*, u32, u32, f32);
+void sub_1412C0660(u8* self);
+
+extern const char sf_1412C06B0[];
+extern u8* fn1_1412C06B0(u8*, u32, const char*, u32);
+extern void fn2_1412C06B0(u8*, u32, u32, f32);
+void sub_1412C06B0(u8* self);
+
+extern const char sf_1412C0750[];
+extern u8* fn1_1412C0750(u8*, u32, const char*, u32);
+extern void fn2_1412C0750(u8*, u32, u32, f32);
+void sub_1412C0750(u8* self);
+
+void sub_1412C03E0(u8* self) {
+    u8* p = fn1_1412C03E0(self + 0x20, 8, sf_1412C03E0, 0x238du);
+    if (p) {
+        fn2_1412C03E0(p + 0x15e0, *(const u32*)(self + 0x18), *(const u32*)(self + 0x30), *(const f32*)(self + 0x34));
+    }
+}
+
+void sub_1412C0660(u8* self) {
+    u8* p = fn1_1412C0660(self + 0x20, 8, sf_1412C0660, 0x2341u);
+    if (p) {
+        fn2_1412C0660(p + 0x15e0, *(const u32*)(self + 0x18), *(const u32*)(self + 0x30), *(const f32*)(self + 0x34));
+    }
+}
+
+void sub_1412C06B0(u8* self) {
+    u8* p = fn1_1412C06B0(self + 0x20, 8, sf_1412C06B0, 0x237au);
+    if (p) {
+        fn2_1412C06B0(p + 0x15e0, *(const u32*)(self + 0x18), *(const u32*)(self + 0x30), *(const f32*)(self + 0x34));
+    }
+}
+
+void sub_1412C0750(u8* self) {
+    u8* p = fn1_1412C0750(self + 0x20, 8, sf_1412C0750, 0x23c6u);
+    if (p) {
+        fn2_1412C0750(p + 0x15e0, *(const u32*)(self + 0x18), *(const u32*)(self + 0x30), *(const f32*)(self + 0x34));
+    }
+}
+
 } // namespace wow
