@@ -152120,4 +152120,42 @@ void sub_1405E1060() {
     if (p) g2_1405E1060(p);
 }
 
+// Batch 650
+int g1_1407270C0(void*);
+bool sub_1407270C0(void* a, void* b) {
+    return g1_1407270C0(a) < g1_1407270C0(b);
+}
+u32 g1_140788020(void*);
+bool sub_140788020(void* a, void* b) {
+    return g1_140788020(a) < g1_140788020(b);
+}
+int g1_1407AE360(void*);
+bool sub_1407AE360(void* a, void* b) {
+    return g1_1407AE360(a) < g1_1407AE360(b);
+}
+int g1_1407EED40(void*);
+bool sub_1407EED40(void* a, void* b) {
+    return g1_1407EED40(a) < g1_1407EED40(b);
+}
+int g1_1407F1F00(void*);
+bool sub_1407F1F00(void* a, void* b) {
+    return g1_1407F1F00(a) < g1_1407F1F00(b);
+}
+int g1_1407F2840(void*);
+bool sub_1407F2840(void* a, void* b) {
+    return g1_1407F2840(a) < g1_1407F2840(b);
+}
+int g1_14081D020(void*);
+bool sub_14081D020(void* a, void* b) {
+    return g1_14081D020(a) < g1_14081D020(b);
+}
+u32 g1_140829490(void*);
+bool sub_140829490(void* a, void* b) {
+    return g1_140829490(a) < g1_140829490(b);
+}
+u32 g1_14082EA20(void*);
+bool sub_14082EA20(void* a, void* b) {
+    return g1_14082EA20(a) < g1_14082EA20(b);
+}
+
 } // namespace wow
