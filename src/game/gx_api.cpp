@@ -152218,4 +152218,34 @@ __int64 sub_1422C5F60(__int64 a, __int64 b, __int64 c, __int64 d, int e, int f, 
     return g1_1422C5F60(a, b, c, d, e, f, g, 1, 1);
 }
 
+// Batch 650
+__int64 g1_1422EAC70(__int64, __int64, __int64, __int64, int, int, int, int, int, int);
+__int64 sub_1422EAC70(__int64 a, __int64 b, __int64 c, __int64 d, int e, int f, int g, int h, int i) {
+    return g1_1422EAC70(a, b, c, d, e, f, g, h, 8, i);
+}
+__int64 g1_1422EAD30(__int64, __int64, __int64, __int64, int, int, int, int, int, int);
+__int64 sub_1422EAD30(__int64 a, __int64 b, __int64 c, __int64 d, int e, int f, int g, int h, int i) {
+    return g1_1422EAD30(a, b, c, d, e, f, g, h, 4, i);
+}
+__int64 g1_1422EB260(__int64, __int64, __int64, __int64, int, int, int, int, int, int);
+__int64 sub_1422EB260(__int64 a, __int64 b, __int64 c, __int64 d, int e, int f, int g, int h, int i) {
+    return g1_1422EB260(a, b, c, d, e, f, g, h, 2, i);
+}
+__int64 g1_1422EB390(__int64, __int64, __int64, __int64, int, int, int, int, int, int);
+__int64 sub_1422EB390(__int64 a, __int64 b, __int64 c, __int64 d, int e, int f, int g, int h, int i) {
+    return g1_1422EB390(a, b, c, d, e, f, g, h, 6, i);
+}
+__int64 g1_1422EB450(__int64, __int64, __int64, __int64, int, int, int, int, int, int);
+__int64 sub_1422EB450(__int64 a, __int64 b, __int64 c, __int64 d, int e, int f, int g, int h, int i) {
+    return g1_1422EB450(a, b, c, d, e, f, g, h, 5, i);
+}
+__int64 g1_1422EB4A0(__int64, __int64, __int64, __int64, int, int, int, int, int, int);
+__int64 sub_1422EB4A0(__int64 a, __int64 b, __int64 c, __int64 d, int e, int f, int g, int h, int i) {
+    return g1_1422EB4A0(a, b, c, d, e, f, g, h, 1, i);
+}
+__int64 g1_1422EB5D0(__int64, __int64, __int64, __int64, int, int, int, int, int, int);
+__int64 sub_1422EB5D0(__int64 a, __int64 b, __int64 c, __int64 d, int e, int f, int g, int h, int i) {
+    return g1_1422EB5D0(a, b, c, d, e, f, g, h, 9, i);
+}
+
 } // namespace wow
