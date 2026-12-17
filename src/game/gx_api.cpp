@@ -152084,4 +152084,32 @@ int sub_1417A4D00(void* L) {
     return 1;
 }
 
+// Batch 650
+void g1_141683F70(void*, __int64*, __int64*);
+__int64 sub_141683F70(void* a) {
+    __int64 b, c;
+    g1_141683F70(a, &c, &b);
+    return b;
+}
+static __int64 g_a_1416FFDD0;
+static u8 g_b_1416FFDD0;
+void g1_1416FFDD0();
+void sub_1416FFDD0() {
+    g1_1416FFDD0();
+    g_a_1416FFDD0 = 0;
+    g_b_1416FFDD0 = 0;
+}
+static int g_a_141763CF0;
+void g1_141763CF0(void*, int);
+int sub_141763CF0(void* L) {
+    g1_141763CF0(L, g_a_141763CF0 >= 0);
+    return 1;
+}
+static u32 g_a_141763D30;
+void g1_141763D30(void*, u32);
+int sub_141763D30(void* L) {
+    g1_141763D30(L, (g_a_141763D30 >> 1) & 1);
+    return 1;
+}
+
 } // namespace wow
