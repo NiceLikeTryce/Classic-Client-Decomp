@@ -152445,4 +152445,14 @@ int sub_1418DBEE0(void* L) {
     return 3;
 }
 
+// Batch 650
+static int g_a_140940F30;
+void* g1_140940F30();
+void g2_140940F30(void*, int, int);
+void sub_140940F30() {
+    void* p = g1_140940F30();
+    g2_140940F30(p, -10000, g_a_140940F30);
+    g_a_140940F30 = -2;
+}
+
 } // namespace wow
