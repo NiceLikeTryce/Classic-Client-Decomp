@@ -152248,4 +152248,18 @@ __int64 sub_1422EB5D0(__int64 a, __int64 b, __int64 c, __int64 d, int e, int f, 
     return g1_1422EB5D0(a, b, c, d, e, f, g, h, 9, i);
 }
 
+// Batch 650
+__int64 g1_1422BEF60(__int64, __int64, __int64, __int64, int, int, int, int, int, int, int, int);
+__int64 sub_1422BEF60(__int64 a, __int64 b, __int64 c, __int64 d, int e, int f, int g, int h, int i, int j) {
+    return g1_1422BEF60(a, b, c, d, 4, 4, e, f, g, h, i, j);
+}
+__int64 g1_1422BEFC0(__int64, __int64, __int64, __int64, int, int, int, int, int, int, int, int);
+__int64 sub_1422BEFC0(__int64 a, __int64 b, __int64 c, __int64 d, int e, int f, int g, int h, int i, int j) {
+    return g1_1422BEFC0(a, b, c, d, 4, 8, e, f, g, h, i, j);
+}
+__int64 g1_1422BF020(__int64, __int64, __int64, __int64, int, int, int, int, int, int, int, int);
+__int64 sub_1422BF020(__int64 a, __int64 b, __int64 c, __int64 d, int e, int f, int g, int h, int i, int j) {
+    return g1_1422BF020(a, b, c, d, 8, 8, e, f, g, h, i, j);
+}
+
 } // namespace wow
