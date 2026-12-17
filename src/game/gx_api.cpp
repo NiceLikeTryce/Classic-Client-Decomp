@@ -152503,4 +152503,16 @@ int sub_1418672B0(void* L) {
     return 1;
 }
 
+// Batch 650
+struct R_140558F08 { u32 pad[5]; u32 val; };
+struct S_140558F08 { u8 pad[0x90]; R_140558F08* p; };
+S_140558F08* g1_140558F08();
+void g2_140558F08(S_140558F08*, R_140558F08**);
+u32 sub_140558F08() {
+    S_140558F08* s = g1_140558F08();
+    R_140558F08* r = s->p;
+    g2_140558F08(s, &r);
+    return r->val;
+}
+
 } // namespace wow
