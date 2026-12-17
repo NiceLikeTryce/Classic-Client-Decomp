@@ -152483,4 +152483,24 @@ int sub_141D14E40(void* a, void* b, void* c, int d) {
     return 0;
 }
 
+// Batch 650
+static int g_a_141844AF0;
+void g1_141844AF0(void*, double);
+int sub_141844AF0(void* L) {
+    g1_141844AF0(L, (double)g_a_141844AF0);
+    return 1;
+}
+static int g_a_141866680;
+void g1_141866680(void*, double);
+int sub_141866680(void* L) {
+    g1_141866680(L, (double)g_a_141866680);
+    return 1;
+}
+static int g_a_1418672B0;
+void g1_1418672B0(void*, double);
+int sub_1418672B0(void* L) {
+    g1_1418672B0(L, (double)g_a_1418672B0);
+    return 1;
+}
+
 } // namespace wow
