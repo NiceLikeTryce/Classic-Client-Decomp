@@ -152377,4 +152377,10 @@ void sub_14099CB60(void* a, void* b) {
     g1_14099CB60(b, 3, &g_a_14099CB60, 0, 0xfb, 0);
 }
 
+// Batch 650
+int g1_1402E6BE0();
+__int64 sub_1402E6BE0() {
+    return g1_1402E6BE0();
+}
+
 } // namespace wow
