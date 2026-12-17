@@ -152204,4 +152204,18 @@ bool sub_140C712A0(u8* a, u8* b) {
     return true;
 }
 
+// Batch 650
+__int64 g1_1422C3F10(__int64, __int64, __int64, __int64, int, int, int, int, int);
+__int64 sub_1422C3F10(__int64 a, __int64 b, __int64 c, __int64 d, int e, int f, int g) {
+    return g1_1422C3F10(a, b, c, d, e, f, g, 1, 1);
+}
+__int64 g1_1422C3F50(__int64, __int64, __int64, __int64, int, int, int, int, int);
+__int64 sub_1422C3F50(__int64 a, __int64 b, __int64 c, __int64 d, int e, int f, int g) {
+    return g1_1422C3F50(a, b, c, d, e, f, g, 1, 0);
+}
+__int64 g1_1422C5F60(__int64, __int64, __int64, __int64, int, int, int, int, int);
+__int64 sub_1422C5F60(__int64 a, __int64 b, __int64 c, __int64 d, int e, int f, int g) {
+    return g1_1422C5F60(a, b, c, d, e, f, g, 1, 1);
+}
+
 } // namespace wow
