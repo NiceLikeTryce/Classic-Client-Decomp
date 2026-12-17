@@ -152383,4 +152383,11 @@ __int64 sub_1402E6BE0() {
     return g1_1402E6BE0();
 }
 
+// Batch 650
+struct V_14109BD30 { float x, y, z, w; };
+void g1_14109BD30(void*, void*, void*, void*, u8, u8, V_14109BD30);
+void sub_14109BD30(void* a, void* b, void* c, void* d, u8 e, u8 f, V_14109BD30* g) {
+    g1_14109BD30(a, b, c, d, e, f, *g);
+}
+
 } // namespace wow
