@@ -152549,4 +152549,18 @@ void sub_14201B810(void* a, u32* b, u32 c) {
         *b = c;
 }
 
+// Batch 650
+void g1_1403F5E10(u8*);
+void g2_1403F5E10(void*);
+void g3_1403F5E10(void*);
+void g4_1403F5E10(void*);
+void sub_1403F5E10(u8* a, u8* b) {
+    g1_1403F5E10(b - 0xb10);
+    u8* p = a + 0x5e8;
+    g2_1403F5E10(p);
+    int r = --*(int*)(p + 0x10);
+    g3_1403F5E10(p);
+    if (r == 0) g4_1403F5E10(p + 8);
+}
+
 } // namespace wow
