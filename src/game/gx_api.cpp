@@ -152529,4 +152529,17 @@ void sub_141255F70(u32** a, u32* b) {
     *a = b + n;
 }
 
+// Batch 650
+struct V_14093DA50 { void* pad; void (*f)(void*); };
+struct O_14093DA50 { V_14093DA50* v; u8 pad[0x74]; u32 flags; };
+O_14093DA50* g1_14093DA50(void*, int, int, int);
+void* g2_14093DA50(u32);
+void g3_14093DA50(void*, void*);
+int sub_14093DA50(void* L) {
+    O_14093DA50* o = g1_14093DA50(L, 1, 0, 0);
+    o->v->f(o);
+    g3_14093DA50(L, g2_14093DA50(o->flags & 7));
+    return 1;
+}
+
 } // namespace wow
