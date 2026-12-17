@@ -152164,4 +152164,44 @@ bool sub_14083AC50(void* a, void* b) {
     return g1_14083AC50(a) > g1_14083AC50(b);
 }
 
+// Batch 650
+struct R_140558ED8 { u32 pad[3]; u32 val; };
+struct S_140558ED8 { u8 pad[0x90]; R_140558ED8* p; };
+S_140558ED8* g1_140558ED8();
+void g2_140558ED8(S_140558ED8*, R_140558ED8**);
+u32 sub_140558ED8() {
+    S_140558ED8* s = g1_140558ED8();
+    R_140558ED8* r = s->p;
+    g2_140558ED8(s, &r);
+    return r->val;
+}
+void g1_140BE3790(void*, void*);
+void g2_140BE3790(void*, void*);
+bool sub_140BE3790(u8* a, u8* b) {
+    g1_140BE3790(a, b);
+    g2_140BE3790(a + 0x18, b + 0x18);
+    return true;
+}
+void g1_140C50610(void*, void*);
+void g2_140C50610(void*, void*);
+bool sub_140C50610(u8* a, u8* b) {
+    g1_140C50610(a, b);
+    g2_140C50610(a + 0x18, b + 0x18);
+    return true;
+}
+void g1_140C5C500(void*, void*);
+void g2_140C5C500(void*, void*);
+bool sub_140C5C500(u8* a, u8* b) {
+    g1_140C5C500(a, b);
+    g2_140C5C500(a + 0x18, b + 0x18);
+    return true;
+}
+void g1_140C712A0(void*, void*);
+void g2_140C712A0(void*, void*);
+bool sub_140C712A0(u8* a, u8* b) {
+    g1_140C712A0(a, b);
+    g2_140C712A0(a + 0x18, b + 0x18);
+    return true;
+}
+
 } // namespace wow
