@@ -152542,4 +152542,11 @@ int sub_14093DA50(void* L) {
     return 1;
 }
 
+// Batch 650
+bool g1_14201B810(void*, bool);
+void sub_14201B810(void* a, u32* b, u32 c) {
+    if (g1_14201B810(a, *b == c))
+        *b = c;
+}
+
 } // namespace wow
