@@ -152112,4 +152112,12 @@ int sub_141763D30(void* L) {
     return 1;
 }
 
+// Batch 650
+void* g1_1405E1060();
+void g2_1405E1060(void*);
+void sub_1405E1060() {
+    void* p = g1_1405E1060();
+    if (p) g2_1405E1060(p);
+}
+
 } // namespace wow
