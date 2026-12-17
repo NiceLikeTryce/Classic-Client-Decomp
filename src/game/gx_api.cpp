@@ -152285,4 +152285,51 @@ void sub_140B36F90(S_140B36F90* s, void* a) {
     s->val = b >> 6;
 }
 
+// Batch 650
+static char g_a_1422CDC30;
+__int64 g1_1422CDC30(__int64, __int64, __int64, __int64, int, int, int, char*, char*, int);
+__int64 sub_1422CDC30(__int64 a, __int64 b, __int64 c, __int64 d) {
+    return g1_1422CDC30(a, b, c, d, 4, 4, 0, &g_a_1422CDC30, &g_a_1422CDC30, 0);
+}
+static char g_a_1422CEE20;
+__int64 g1_1422CEE20(__int64, __int64, __int64, __int64, int, int, int, char*, char*, int);
+__int64 sub_1422CEE20(__int64 a, __int64 b, __int64 c, __int64 d) {
+    return g1_1422CEE20(a, b, c, d, 32, 32, 2, &g_a_1422CEE20, &g_a_1422CEE20, 1);
+}
+static char g_a_1422CEF50;
+__int64 g1_1422CEF50(__int64, __int64, __int64, __int64, int, int, int, char*, char*, int);
+__int64 sub_1422CEF50(__int64 a, __int64 b, __int64 c, __int64 d) {
+    return g1_1422CEF50(a, b, c, d, 4, 4, 0, &g_a_1422CEF50, &g_a_1422CEF50, 1);
+}
+static char g_a_1422CFD30;
+__int64 g1_1422CFD30(__int64, __int64, __int64, __int64, int, int, int, char*, char*, int);
+__int64 sub_1422CFD30(__int64 a, __int64 b, __int64 c, __int64 d) {
+    return g1_1422CFD30(a, b, c, d, 16, 16, 2, &g_a_1422CFD30, &g_a_1422CFD30, 0);
+}
+static char g_a_1422CFE60;
+__int64 g1_1422CFE60(__int64, __int64, __int64, __int64, int, int, int, char*, char*, int);
+__int64 sub_1422CFE60(__int64 a, __int64 b, __int64 c, __int64 d) {
+    return g1_1422CFE60(a, b, c, d, 4, 4, 0, &g_a_1422CFE60, &g_a_1422CFE60, 0);
+}
+static char g_a_1422D0A20;
+__int64 g1_1422D0A20(__int64, __int64, __int64, __int64, int, int, int, char*, char*, int);
+__int64 sub_1422D0A20(__int64 a, __int64 b, __int64 c, __int64 d) {
+    return g1_1422D0A20(a, b, c, d, 16, 16, 2, &g_a_1422D0A20, &g_a_1422D0A20, 0);
+}
+static char g_a_1422D0BA0;
+__int64 g1_1422D0BA0(__int64, __int64, __int64, __int64, int, int, int, char*, char*, int);
+__int64 sub_1422D0BA0(__int64 a, __int64 b, __int64 c, __int64 d) {
+    return g1_1422D0BA0(a, b, c, d, 32, 32, 2, &g_a_1422D0BA0, &g_a_1422D0BA0, 0);
+}
+static char g_a_1422D0C80;
+__int64 g1_1422D0C80(__int64, __int64, __int64, __int64, int, int, int, char*, char*, int);
+__int64 sub_1422D0C80(__int64 a, __int64 b, __int64 c, __int64 d) {
+    return g1_1422D0C80(a, b, c, d, 4, 4, 0, &g_a_1422D0C80, &g_a_1422D0C80, 0);
+}
+static char g_a_1422D0E00;
+__int64 g1_1422D0E00(__int64, __int64, __int64, __int64, int, int, int, char*, char*, int);
+__int64 sub_1422D0E00(__int64 a, __int64 b, __int64 c, __int64 d) {
+    return g1_1422D0E00(a, b, c, d, 8, 8, 1, &g_a_1422D0E00, &g_a_1422D0E00, 0);
+}
+
 } // namespace wow
