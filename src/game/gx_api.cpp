@@ -151969,4 +151969,44 @@ int sub_141354CB0(char* p) {
     return 1;
 }
 
+// Batch 649
+struct V_141432DB0 { void (*fn[1])(void*, u32); };
+static V_141432DB0** g_p_141432DB0;
+static u32 g_d_141432DB0;
+void sub_141432DB0() {
+    if (g_p_141432DB0) {
+        (*g_p_141432DB0)->fn[0](g_p_141432DB0, 1);
+        g_p_141432DB0 = nullptr;
+        g_d_141432DB0 = 0;
+    }
+}
+static char g_s_141485B70;
+static u32 g_a_141485B70, g_b_141485B70;
+static u8 g_c_141485B70;
+void g1_141485B70(char*);
+u32 g2_141485B70();
+void sub_141485B70() {
+    g1_141485B70(&g_s_141485B70);
+    u32 v = g2_141485B70();
+    g_a_141485B70 = v;
+    g_b_141485B70 = v;
+    g_c_141485B70 = 1;
+}
+u8 g1_1414BF5D0(void*, void*, u32);
+u32 sub_1414BF5D0(void* a, void* b) {
+    return g1_1414BF5D0(a, b, 1) != 0;
+}
+void g1_141525AC0(void*, u32*);
+u32 sub_141525AC0(void* p) {
+    u32 v = 0;
+    g1_141525AC0(p, &v);
+    return v;
+}
+float g1_14157DBE0(void*);
+void g2_14157DBE0(u32, float);
+bool sub_14157DBE0(void*, void*, void* c) {
+    g2_14157DBE0(0, g1_14157DBE0(c));
+    return true;
+}
+
 } // namespace wow
