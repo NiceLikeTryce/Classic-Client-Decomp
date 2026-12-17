@@ -152348,4 +152348,20 @@ void sub_14109CA20(V_14109CA20* a, void* b, void* c, void* d, V_14109CA20* e, u8
     g1_14109CA20(v1, b, c, d, v2, f, g);
 }
 
+// Batch 650
+struct S_141A0F7A0 {
+    u64 pad;
+    u64 a, b, c;
+    u64 d, e, f, g;
+    u8 h; u8 pad2[3];
+    u32 i, j, k, l;
+    u32 pad3;
+    u64 m;
+};
+void g1_141A0F7A0(void*, u64, u64, u64, u64, u64, u64, u64, u8, u8, u32, u32, u32, u32, u64);
+bool sub_141A0F7A0(S_141A0F7A0* s, void* p) {
+    g1_141A0F7A0(p, s->a, s->b, s->c, s->d, s->e, s->f, s->g, 0, s->h, s->i, s->j, s->k, s->l, s->m);
+    return true;
+}
+
 } // namespace wow
