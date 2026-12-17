@@ -152423,4 +152423,26 @@ void sub_141B2EA30(S_141B2EA30* s) {
     s->a = 0;
 }
 
+// Batch 650
+struct S_1418DB7C0 { u8 pad[0x338]; float x, y, z; };
+S_1418DB7C0* g1_1418DB7C0(void*, int);
+void g2_1418DB7C0(void*, double);
+int sub_1418DB7C0(void* L) {
+    S_1418DB7C0* s = g1_1418DB7C0(L, 0);
+    g2_1418DB7C0(L, s->x);
+    g2_1418DB7C0(L, s->y);
+    g2_1418DB7C0(L, s->z);
+    return 3;
+}
+struct S_1418DBEE0 { u8 pad[0x328]; float x, y, z; };
+S_1418DBEE0* g1_1418DBEE0(void*, int);
+void g2_1418DBEE0(void*, double);
+int sub_1418DBEE0(void* L) {
+    S_1418DBEE0* s = g1_1418DBEE0(L, 0);
+    g2_1418DBEE0(L, s->x);
+    g2_1418DBEE0(L, s->y);
+    g2_1418DBEE0(L, s->z);
+    return 3;
+}
+
 } // namespace wow
