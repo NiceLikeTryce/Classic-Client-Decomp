@@ -260184,3 +260184,4 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001415C9A70,0x015C9A70,30,sub_1415C9A70,matched,src/game/gx_api.cpp,
 0x00000001415CD710,0x015CD710,31,sub_1415CD710,matched,src/game/gx_api.cpp,
 0x00000001416FFF70,0x016FFF70,32,sub_1416FFF70,matched,src/game/gx_api.cpp,
+0x00000001417A4D00,0x017A4D00,31,sub_1417A4D00,matched,src/game/gx_api.cpp,

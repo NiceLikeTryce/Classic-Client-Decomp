@@ -152076,4 +152076,12 @@ void sub_1416FFF70() {
     }
 }
 
+// Batch 650
+static int g_a_1417A4D00;
+void g1_1417A4D00(void*, double);
+int sub_1417A4D00(void* L) {
+    g1_1417A4D00(L, (double)g_a_1417A4D00);
+    return 1;
+}
+
 } // namespace wow
