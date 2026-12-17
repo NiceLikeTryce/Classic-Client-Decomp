@@ -152065,4 +152065,15 @@ u32 sub_1415CD710() {
     return 0;
 }
 
+// Batch 650
+static u8 g_a_1416FFF70;
+u8 g1_1416FFF70();
+void g2_1416FFF70(u32);
+void sub_1416FFF70() {
+    if (g1_1416FFF70()) {
+        g2_1416FFF70(0);
+        g_a_1416FFF70 = 0;
+    }
+}
+
 } // namespace wow
