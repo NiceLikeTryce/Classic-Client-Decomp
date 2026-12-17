@@ -152158,4 +152158,10 @@ bool sub_14082EA20(void* a, void* b) {
     return g1_14082EA20(a) < g1_14082EA20(b);
 }
 
+// Batch 650
+int g1_14083AC50(void*);
+bool sub_14083AC50(void* a, void* b) {
+    return g1_14083AC50(a) > g1_14083AC50(b);
+}
+
 } // namespace wow
