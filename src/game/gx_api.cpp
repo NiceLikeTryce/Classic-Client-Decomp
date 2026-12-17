@@ -152370,4 +152370,11 @@ void sub_140A2DC60(void* a, int b, void* c, void* d, void* e, void* f, void* g, 
     g1_140A2DC60(0, a, b, c, d, e, f, g, h, i, j, k);
 }
 
+// Batch 650
+static char g_a_14099CB60;
+void g1_14099CB60(void*, int, char*, int, int, int);
+void sub_14099CB60(void* a, void* b) {
+    g1_14099CB60(b, 3, &g_a_14099CB60, 0, 0xfb, 0);
+}
+
 } // namespace wow
