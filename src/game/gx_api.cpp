@@ -152332,4 +152332,20 @@ __int64 sub_1422D0E00(__int64 a, __int64 b, __int64 c, __int64 d) {
     return g1_1422D0E00(a, b, c, d, 8, 8, 1, &g_a_1422D0E00, &g_a_1422D0E00, 0);
 }
 
+// Batch 650
+struct V_14109C9D0 { float x, y, z, w; };
+void g1_14109C9D0(V_14109C9D0, void*, void*, void*, V_14109C9D0, u8, u8);
+void sub_14109C9D0(V_14109C9D0* a, void* b, void* c, void* d, V_14109C9D0* e, u8 f, u8 g) {
+    V_14109C9D0 v1 = *a;
+    V_14109C9D0 v2 = *e;
+    g1_14109C9D0(v1, b, c, d, v2, f, g);
+}
+struct V_14109CA20 { float x, y, z, w; };
+void g1_14109CA20(V_14109CA20, void*, void*, void*, V_14109CA20, u8, u8);
+void sub_14109CA20(V_14109CA20* a, void* b, void* c, void* d, V_14109CA20* e, u8 f, u8 g) {
+    V_14109CA20 v1 = *a;
+    V_14109CA20 v2 = *e;
+    g1_14109CA20(v1, b, c, d, v2, f, g);
+}
+
 } // namespace wow
