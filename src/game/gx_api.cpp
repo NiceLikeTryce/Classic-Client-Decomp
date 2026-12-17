@@ -152364,4 +152364,10 @@ bool sub_141A0F7A0(S_141A0F7A0* s, void* p) {
     return true;
 }
 
+// Batch 650
+void g1_140A2DC60(int, void*, int, void*, void*, void*, void*, void*, u32, float, float, double);
+void sub_140A2DC60(void* a, int b, void* c, void* d, void* e, void* f, void* g, u32 h, float i, float j, double k) {
+    g1_140A2DC60(0, a, b, c, d, e, f, g, h, i, j, k);
+}
+
 } // namespace wow
