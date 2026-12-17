@@ -152522,4 +152522,11 @@ void sub_14020B740(void* a, void** b) {
     b[1] = a;
 }
 
+// Batch 650
+u32 g1_141255F70(void*);
+void sub_141255F70(u32** a, u32* b) {
+    u32 n = g1_141255F70(a);
+    *a = b + n;
+}
+
 } // namespace wow
