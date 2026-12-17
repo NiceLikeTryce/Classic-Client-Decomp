@@ -152390,4 +152390,13 @@ void sub_14109BD30(void* a, void* b, void* c, void* d, u8 e, u8 f, V_14109BD30* 
     g1_14109BD30(a, b, c, d, e, f, *g);
 }
 
+// Batch 650
+struct S_140AC47A0 { u8 pad[0x120]; };
+void g1_140AC47A0(void*, void*, u64);
+S_140AC47A0* sub_140AC47A0(S_140AC47A0* first, S_140AC47A0* last, S_140AC47A0* dst) {
+    u64 n = (u64)(last - first) * sizeof(S_140AC47A0);
+    g1_140AC47A0(dst, first, n);
+    return (S_140AC47A0*)((u8*)dst + n);
+}
+
 } // namespace wow
