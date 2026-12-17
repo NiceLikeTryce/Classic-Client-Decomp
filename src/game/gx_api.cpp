@@ -152515,4 +152515,11 @@ u32 sub_140558F08() {
     return r->val;
 }
 
+// Batch 650
+void g1_14020B740(void*, int, int);
+void sub_14020B740(void* a, void** b) {
+    g1_14020B740(b, 0, 0x140);
+    b[1] = a;
+}
+
 } // namespace wow
