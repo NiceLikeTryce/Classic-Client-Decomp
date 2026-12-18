@@ -153944,4 +153944,41 @@ u32 __fastcall sub_142457E40(__int64 a1)
     return 3;
 }
 
+__int64 __fastcall sub_1418DC810(__int64, u32);
+__int64 __fastcall sub_1409807D0(u32);
+void __fastcall sub_140590810(__int64, __int64);
+void __fastcall sub_140590700(__int64, int);
+u32 __fastcall sub_1418DBFA0(__int64 a1)
+{
+    __int64 obj = sub_1418DC810(a1, 0);
+    __int64 s = sub_1409807D0(*(u32 *)(obj + 0x4A0) & 0xF);
+    sub_140590810(a1, s);
+    sub_140590700(a1, 0);
+    return 2;
+}
+
+u32 __fastcall sub_1408A5DD0(u32);
+__int64 __fastcall sub_1408A5FD0(u32);
+void __fastcall sub_140590810(__int64, __int64);
+u32 __fastcall sub_1419EA4E0(__int64 a1)
+{
+    u32 v = sub_1408A5DD0(0);
+    __int64 s = sub_1408A5FD0(v);
+    sub_140590810(a1, s);
+    return 1;
+}
+
+__int64 __fastcall sub_1424513B0(__int64, u32);
+__int64 __fastcall sub_1409807D0(u32);
+void __fastcall sub_140590810(__int64, __int64);
+void __fastcall sub_140590700(__int64, int);
+u32 __fastcall sub_142450EA0(__int64 a1)
+{
+    __int64 obj = sub_1424513B0(a1, 0);
+    __int64 s = sub_1409807D0(*(u32 *)(obj + 0x3E8) & 0xF);
+    sub_140590810(a1, s);
+    sub_140590700(a1, 0);
+    return 2;
+}
+
 } // namespace wow
