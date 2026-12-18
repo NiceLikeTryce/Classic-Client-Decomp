@@ -155397,4 +155397,34 @@ u8 __fastcall sub_1416DA510(u32 a1)
     return p && (sub_1416D16A0(p + 0x10) & 0x20) != 0;
 }
 
+extern int dword_142BB90B8;
+extern const char unk_142802A80[];
+extern int dword_142BB910C;
+void __fastcall sub_140592120(__int64, const char *);
+void __fastcall sub_1405907F0(__int64, double);
+int __fastcall sub_14171B240(__int64 a1)
+{
+    if (dword_142BB90B8 != 2)
+    {
+        sub_140592120(a1, unk_142802A80);
+        return 0;
+    }
+    sub_1405907F0(a1, (double)dword_142BB910C);
+    return 1;
+}
+
+extern const char unk_1426A0570[];
+const char *__fastcall sub_1409825D0(const char *, const char *);
+u32 __fastcall sub_140529E84(const char *);
+u32 __fastcall sub_14171D3A0(__int64 a1, const char *a2)
+{
+    if (*(int *)(a1 + 8) == 2 && *(__int64 *)(a1 + 0x40) && a2)
+    {
+        const char *p = sub_1409825D0(a2, unk_1426A0570);
+        if (p)
+            return sub_140529E84(p);
+    }
+    return 0;
+}
+
 } // namespace wow
