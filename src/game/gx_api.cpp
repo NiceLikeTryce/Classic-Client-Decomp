@@ -154835,4 +154835,49 @@ u8 __fastcall sub_140BA5E40(char *a1, char *a2)
     return 1;
 }
 
+void __fastcall sub_140BDF3B0(char *, char *);
+u8 __fastcall sub_140BF3D50(char *a1, char *a2)
+{
+    if (a1 == a2)
+        return 0;
+    *a1 = *a2;
+    *(u32 *)(a1 + 4) = *(u32 *)(a2 + 4);
+    sub_140BDF3B0(a1 + 8, a2 + 8);
+    return 1;
+}
+
+struct S_140C18090 { u64 a, b; };
+void __fastcall sub_1404FFE30(__int64, __int64, __int64);
+u8 __fastcall sub_140C18090(char *a1, char *a2)
+{
+    *(u8 *)(a1 + 0x20) = *(u8 *)(a2 + 0x20);
+    *(S_140C18090 *)(a1 + 0x28) = *(S_140C18090 *)(a2 + 0x28);
+    sub_1404FFE30((__int64)(a1 + 0x38), (__int64)(a2 + 0x38), 0x1f41);
+    return 1;
+}
+
+void __fastcall sub_140C17250(char *, char *);
+u8 __fastcall sub_140C180C0(char *a1, char *a2)
+{
+    *(u32 *)(a1 + 0x20) = *(u32 *)(a2 + 0x20);
+    u8 b = *(u8 *)(a2 + 0x24);
+    *(u8 *)(a1 + 0x24) = b;
+    if (b)
+        sub_140C17250(a1 + 0x28, a2 + 0x28);
+    return 1;
+}
+
+void __fastcall sub_1404FFE30(__int64, __int64, __int64);
+u8 __fastcall sub_140C1A320(char *a1, char *a2)
+{
+    if (a1 == a2)
+        return 0;
+    *(u32 *)(a1 + 0x20) = *(u32 *)(a2 + 0x20);
+    u8 b = *(u8 *)(a2 + 0x24);
+    *(u8 *)(a1 + 0x24) = b;
+    if (b)
+        sub_1404FFE30((__int64)(a1 + 0x28), (__int64)(a2 + 0x28), 0x1350);
+    return 1;
+}
+
 } // namespace wow
