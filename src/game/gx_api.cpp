@@ -154923,4 +154923,23 @@ u8 __fastcall sub_140C50460(char *a1, char *a2)
     return 1;
 }
 
+u8 __fastcall sub_140BB8750(char *);
+u8 __fastcall sub_140C6BA00(char *a1)
+{
+    if (*(u8 *)(a1 + 0x2a0) && !sub_140BB8750(a1 + 0x1b0))
+        return 0;
+    return 1;
+}
+
+void __fastcall sub_140C5AC40(char *, char *);
+u8 __fastcall sub_140C736D0(char *a1, char *a2)
+{
+    if (a1 == a2)
+        return 0;
+    *(u32 *)a1 = *(u32 *)a2;
+    *(u32 *)(a1 + 4) = *(u32 *)(a2 + 4);
+    sub_140C5AC40(a1 + 8, a2 + 8);
+    return 1;
+}
+
 } // namespace wow
