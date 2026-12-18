@@ -154441,4 +154441,13 @@ void __fastcall sub_1406DF780()
     byte_142B8EB50 = 0;
 }
 
+__int64 __fastcall sub_1408F44E0(__int64, u8);
+u32 __fastcall sub_1408CE9B0(__int64);
+u8 __fastcall sub_1405AB920(u32);
+u8 __fastcall sub_1408F4C40(__int64 a1)
+{
+    __int64 p = sub_1408F44E0(a1, 1);
+    return p && sub_1405AB920(sub_1408CE9B0(p));
+}
+
 } // namespace wow
