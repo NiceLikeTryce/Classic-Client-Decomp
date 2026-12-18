@@ -153391,4 +153391,45 @@ u8 __fastcall sub_140C4C6F0(__int64 a1, __int64 a2)
     return 1;
 }
 
+void __fastcall sub_1405B9DB0(__int64, u32);
+void __fastcall sub_1405B9C70(__int64, u8);
+void __fastcall sub_1402AB790(__int64, __int64);
+u8 __fastcall sub_140C6B0D0(__int64 a1, __int64 a2)
+{
+    sub_1405B9DB0(a2, *(u32 *)a1);
+    sub_1405B9C70(a2, *(u8 *)(a1 + 4));
+    sub_1402AB790(a2, a1 + 8);
+    return 1;
+}
+
+void __fastcall sub_140A5C660(__int64, __int64);
+u8 __fastcall sub_1424B55D0(__int64 a1, __int64 a2)
+{
+    *(u8 *)(a1 + 0x20) = *(u8 *)(a2 + 0x20);
+    sub_140A5C660(a1 + 0x28, a2 + 0x28);
+    sub_140A5C660(a1 + 0x40, a2 + 0x40);
+    return 1;
+}
+
+void __fastcall sub_1405B9DB0(__int64, u32);
+void __fastcall sub_1405B9E50(__int64, float);
+u8 __fastcall sub_1424BBF70(__int64 a1, __int64 a2)
+{
+    sub_1405B9DB0(a2, *(u32 *)a1);
+    sub_1405B9DB0(a2, *(u32 *)(a1 + 4));
+    sub_1405B9E50(a2, *(float *)(a1 + 8));
+    return 1;
+}
+
+void __fastcall sub_1405B9DB0(__int64, u32);
+void __fastcall sub_1405B9D10(__int64, u16);
+void __fastcall sub_1405B9C70(__int64, u8);
+u8 __fastcall sub_1424CF920(__int64 a1, __int64 a2)
+{
+    sub_1405B9DB0(a2, *(u32 *)(a1 + 0x20));
+    sub_1405B9D10(a2, *(u16 *)(a1 + 0x28));
+    sub_1405B9C70(a2, *(u8 *)(a1 + 0x24));
+    return 1;
+}
+
 } // namespace wow
