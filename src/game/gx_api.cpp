@@ -152958,4 +152958,16 @@ bool sub_140A7C320(S_140A7C320* s, void* ds) {
     return true;
 }
 
+// Batch 650
+struct S_140A6DD90 { u8 pad[0x20]; u32 a; u32 pad2; u8 b[0x10]; u64 c; };
+void g1_140A6DD90(void*, u32);
+void g2_140A6DD90(void*, u8*);
+void g3_140A6DD90(void*, u64);
+bool sub_140A6DD90(S_140A6DD90* s, void* ds) {
+    g1_140A6DD90(ds, s->a);
+    g2_140A6DD90(ds, s->b);
+    g3_140A6DD90(ds, s->c);
+    return true;
+}
+
 } // namespace wow
