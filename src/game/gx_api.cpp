@@ -152743,4 +152743,15 @@ S_140398710* sub_140398710(S_140398710* s, char c) {
     return s;
 }
 
+// Batch 650
+struct R_1404B3CC0 { u32 a, b, c, d; };
+struct V_1404B3CC0 { void* pad[0xc]; void (*f)(void*, u32, u32, u32, u32); };
+struct C_1404B3CC0 { V_1404B3CC0* v; };
+struct S_1404B3CC0 { u8 pad[0x30]; C_1404B3CC0* c; };
+void g1_1404B3CC0(S_1404B3CC0*, R_1404B3CC0*);
+void sub_1404B3CC0(S_1404B3CC0* s, R_1404B3CC0* r) {
+    g1_1404B3CC0(s, r);
+    s->c->v->f(s->c, r->a, r->b, r->c, r->d);
+}
+
 } // namespace wow
