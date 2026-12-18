@@ -152597,4 +152597,23 @@ void sub_140569B88() {
         g_a_140569B88 = g1_140569B88(g_a_140569B88);
 }
 
+// Batch 650
+__declspec(dllimport) int g1_14031F290(void*, int);
+int sub_14031F290() {
+    int hr = g1_14031F290(0, 2);
+    if (hr == (int)0x80010106)
+        hr = g1_14031F290(0, 0);
+    return hr == 1 ? 0 : hr;
+}
+static void* g_p_14033FCB0;
+static u8 g_b_14033FCB0;
+__declspec(dllimport) void g1_14033FCB0(void*);
+int sub_14033FCB0() {
+    if (g_p_14033FCB0)
+        g1_14033FCB0(g_p_14033FCB0);
+    g_p_14033FCB0 = 0;
+    g_b_14033FCB0 = 0;
+    return 0;
+}
+
 } // namespace wow
