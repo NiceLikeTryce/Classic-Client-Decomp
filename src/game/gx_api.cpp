@@ -155557,4 +155557,14 @@ void __fastcall sub_1417EE840(u8 a1)
     }
 }
 
+extern char unk_142CFEB80[];
+extern char unk_142B8EDF0[];
+int __fastcall sub_140864390(char *, int, u32);
+void __fastcall sub_1406E0BF0(char *);
+void __fastcall sub_1418344F0(u32 a1)
+{
+    if (sub_140864390(unk_142CFEB80, 0, a1) > 0)
+        sub_1406E0BF0(unk_142B8EDF0);
+}
+
 } // namespace wow
