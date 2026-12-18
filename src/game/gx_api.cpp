@@ -153031,4 +153031,10 @@ u32 __fastcall sub_141746960(__int64 a1)
     return 1;
 }
 
+u8 __fastcall sub_14070ADB0(__int64);
+int __fastcall sub_1417AB930(__int64 a1)
+{
+    return (signed char)sub_14070ADB0(*(__int64 *)(a1 + 0x18));
+}
+
 } // namespace wow
