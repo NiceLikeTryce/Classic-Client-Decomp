@@ -152658,4 +152658,18 @@ void sub_1403270B0() {
     }
 }
 
+// Batch 650
+static int g_a_14186B5F0;
+int g1_14186B5F0();
+void sub_14186B5F0() {
+    int v = g1_14186B5F0();
+    if (v) g_a_14186B5F0 = v;
+}
+static int g_a_141883D10;
+void g1_141883D10(void*, double);
+int sub_141883D10(void* L) {
+    g1_141883D10(L, (double)g_a_141883D10);
+    return 1;
+}
+
 } // namespace wow
