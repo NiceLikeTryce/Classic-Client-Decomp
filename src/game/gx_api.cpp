@@ -154259,4 +154259,55 @@ u16 __fastcall sub_14030F8C0(__int64 a1)
     return _byteswap_ushort(v);
 }
 
+extern const char unk_142616F00[];
+extern __int64 qword_142CADCD0;
+extern int dword_142B7BEB8;
+int __fastcall sub_14031C150(const char *, int);
+void __fastcall sub_1403194A0()
+{
+    if (sub_14031C150(unk_142616F00, 1))
+    {
+        dword_142B7BEB8 = 1;
+        if (!qword_142CADCD0)
+            return;
+    }
+    dword_142B7BEB8 = 0;
+}
+
+extern void (__fastcall *qword_142B7BF20)(__int64);
+extern char unk_142B7BF28[];
+void __fastcall sub_140326430(char *, int);
+void __fastcall sub_14031CA70(__int64 a1)
+{
+    if (a1)
+    {
+        qword_142B7BF20(a1);
+        sub_140326430(unk_142B7BF28, -1);
+    }
+}
+
+extern const char unk_14269FCC0[];
+void __fastcall sub_14031F950(const char *, ...);
+int __fastcall sub_14032F3D0(int *a1)
+{
+    if (!a1)
+    {
+        sub_14031F950(unk_14269FCC0);
+        return -1;
+    }
+    return *a1;
+}
+
+extern const char unk_14269FCC0[];
+void __fastcall sub_14031F950(const char *, ...);
+__int64 __fastcall sub_14032F400(__int64 *a1)
+{
+    if (!a1)
+    {
+        sub_14031F950(unk_14269FCC0);
+        return 0;
+    }
+    return a1[1];
+}
+
 } // namespace wow
