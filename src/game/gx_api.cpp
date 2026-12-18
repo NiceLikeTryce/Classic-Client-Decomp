@@ -154069,4 +154069,36 @@ u32 __fastcall sub_142457240(__int64 a1)
     return 0;
 }
 
+__int64 __fastcall sub_14247F900(__int64, u32);
+void __fastcall sub_140966A70(__int64, u32, u32 *);
+u32 __fastcall sub_14247F6E0(__int64 a1)
+{
+    using fn_t = void (__fastcall *)(__int64, u32 *);
+    __int64 obj = sub_14247F900(a1, 0);
+    u32 v = 0;
+    sub_140966A70(a1, 2, &v);
+    (*(fn_t **)obj)[0x44](obj, &v);
+    return 0;
+}
+
+__int64 __fastcall sub_14247F900(__int64, u32);
+u32 __fastcall sub_140591440(__int64, u32);
+void __fastcall sub_14244D940(__int64, u32);
+u32 __fastcall sub_14247F7E0(__int64 a1)
+{
+    __int64 obj = sub_14247F900(a1, 0);
+    u32 v = sub_140591440(a1, 2);
+    sub_14244D940(obj, v != 0 ? 3 : 0);
+    return 0;
+}
+
+struct G16_14252AE90 { u64 lo, hi; };
+u16 __fastcall sub_14252A270(__int64, u32);
+G16_14252AE90 *__fastcall sub_14252AE90(__int64 a1, G16_14252AE90 *a2)
+{
+    *(u16 *)(a1 + 8) = sub_14252A270(a1, 0);
+    *a2 = *(G16_14252AE90 *)a1;
+    return a2;
+}
+
 } // namespace wow
