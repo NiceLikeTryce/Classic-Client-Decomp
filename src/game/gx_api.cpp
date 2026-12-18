@@ -152648,4 +152648,14 @@ void sub_1403448C0() {
     }
 }
 
+// Batch 650
+static u8 g_a_1403270B0[0x200];
+void g1_1403270B0(u8, int, int);
+void sub_1403270B0() {
+    for (int i = 0; i < 0x200; ++i) {
+        if (g_a_1403270B0[i] == 1)
+            g1_1403270B0(1, 0, i);
+    }
+}
+
 } // namespace wow
