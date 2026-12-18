@@ -153807,4 +153807,21 @@ __int64 __fastcall sub_141F8B9C0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
     return a1;
 }
 
+__int64 __fastcall sub_141C03F80(__int64 (__fastcall *fn)(__int64, __int64, __int64, u32, __int64), __int64 *a2, __int64 *a3, __int64 a4, u32 *a5, __int64 a6)
+{
+    return fn(*a2, *a3, a4, *a5, a6);
+}
+
+__int64 __fastcall sub_140495A50(__int64, u32, u32);
+void __fastcall sub_1404814B0(__int64 a1, __int64 a2, u8 a3, float a4, u8 a5)
+{
+    __int64 p = sub_140495A50(a1 + 0x40, 0x20, 8);
+    *(u32 *)p = 8;
+    *(u32 *)(p + 4) = 0x20;
+    *(__int64 *)(p + 8) = *(__int64 *)(a2 + 0x18);
+    *(float *)(p + 0x14) = a4;
+    *(u8 *)(p + 0x18) = a5;
+    *(u32 *)(p + 0x10) = a3;
+}
+
 } // namespace wow
