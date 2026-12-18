@@ -153846,4 +153846,19 @@ __int64 __fastcall sub_14103E0C0(__int64 a1)
     return (__int64)v;
 }
 
+struct Vec3_1418DB190 { float x, y, z; };
+__int64 __fastcall sub_1418DC810(__int64, u32);
+void __fastcall sub_141151600(__int64, Vec3_1418DB190 *);
+void __fastcall sub_1405907F0(__int64, double);
+u32 __fastcall sub_1418DB190(__int64 a1)
+{
+    Vec3_1418DB190 v;
+    __int64 obj = sub_1418DC810(a1, 0);
+    sub_141151600(obj + 0x408, &v);
+    sub_1405907F0(a1, v.x);
+    sub_1405907F0(a1, v.y);
+    sub_1405907F0(a1, v.z);
+    return 3;
+}
+
 } // namespace wow
