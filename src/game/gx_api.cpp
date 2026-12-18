@@ -153552,4 +153552,10 @@ void __fastcall sub_1421C1300(__int64 a1, __int64 a2, __int64 a3)
     *(u32 *)(a1 + 0x114) = *(u32 *)(a3 + 0xFC);
 }
 
+void __fastcall sub_14030FAE0(__int64 a1, u64 a2)
+{
+    u64 v = a2;
+    (*(void (__fastcall **)(__int64, u64 *, u32, u32))(a1 + 0x18))(a1, &v, 8, 1);
+}
+
 } // namespace wow
