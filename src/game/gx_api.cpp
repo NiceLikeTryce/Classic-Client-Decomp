@@ -155771,4 +155771,52 @@ u8 sub_140A9F000(char* dst, char* src) {
 extern float g_142CA6074;
 extern float g_142CA6078;
 void sub_1401906A0() { g_142CA6074 = g_142CA6078 * g_142CA6078; }
+extern unsigned char unk_1425E5420[];
+extern unsigned char unk_1425E68A0[];
+extern unsigned char unk_1426A5318[];
+extern unsigned char unk_14276E4D0[];
+extern unsigned char unk_14276F738[];
+extern unsigned char unk_1427B78B0[];
+extern unsigned char unk_1427BDA40[];
+extern unsigned char unk_1427DA400[];
+extern unsigned char unk_1427FE7E0[];
+extern unsigned char unk_1427FE870[];
+extern unsigned char unk_1427FFBB8[];
+extern unsigned char unk_1427FFC08[];
+extern unsigned char unk_142807178[];
+extern unsigned char unk_142807F88[];
+extern unsigned char unk_14280B7F0[];
+extern unsigned char unk_14280E8D8[];
+extern unsigned char unk_142811D48[];
+extern unsigned char unk_142811F08[];
+extern unsigned char unk_142811F68[];
+extern unsigned char unk_142811F98[];
+extern unsigned char unk_142831678[];
+extern unsigned char unk_1428B9498[];
+extern unsigned char unk_142925888[];
+extern unsigned char unk_142967DC8[];
+__int64 sub_140215300(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_1425E5420; return (__int64)a2; } return 0; }
+__int64 sub_140226460(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_1425E68A0; return (__int64)a2; } return 0; }
+__int64 sub_14036B4B0(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_1426A5318; return (__int64)a2; } return 0; }
+__int64 sub_1408A8980(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_14276E4D0; return (__int64)a2; } return 0; }
+__int64 sub_1408C15E0(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_14276F738; return (__int64)a2; } return 0; }
+__int64 sub_1410BE6B0(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_1427B78B0; return (__int64)a2; } return 0; }
+__int64 sub_1411E1F70(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_1427BDA40; return (__int64)a2; } return 0; }
+__int64 sub_1415153E0(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_1427DA400; return (__int64)a2; } return 0; }
+__int64 sub_1416A35D0(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_1427FE7E0; return (__int64)a2; } return 0; }
+__int64 sub_1416A36D0(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_1427FE870; return (__int64)a2; } return 0; }
+__int64 sub_1416BC860(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_1427FFBB8; return (__int64)a2; } return 0; }
+__int64 sub_1416BC8C0(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_1427FFC08; return (__int64)a2; } return 0; }
+__int64 sub_14177AD90(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_142807178; return (__int64)a2; } return 0; }
+__int64 sub_1417A6A70(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_142807F88; return (__int64)a2; } return 0; }
+__int64 sub_1418075D0(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_14280B7F0; return (__int64)a2; } return 0; }
+__int64 sub_141847180(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_14280E8D8; return (__int64)a2; } return 0; }
+__int64 sub_14188FE00(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_142811D48; return (__int64)a2; } return 0; }
+__int64 sub_141898240(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_142811F08; return (__int64)a2; } return 0; }
+__int64 sub_141898330(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_142811F68; return (__int64)a2; } return 0; }
+__int64 sub_141898350(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_142811F98; return (__int64)a2; } return 0; }
+__int64 sub_141AA4FF0(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_142831678; return (__int64)a2; } return 0; }
+__int64 sub_141F4E740(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_1428B9498; return (__int64)a2; } return 0; }
+__int64 sub_142278650(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_142925888; return (__int64)a2; } return 0; }
+__int64 sub_1423987D0(__int64 a1, __int64* a2) { if (a2) { *a2 = (__int64)unk_142967DC8; return (__int64)a2; } return 0; }
 } // namespace wow
