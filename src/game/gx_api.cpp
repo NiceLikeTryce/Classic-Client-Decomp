@@ -153683,4 +153683,26 @@ __int64 __fastcall sub_1403E19A0(__int64 a1, __int64 a2, __int64 a3)
     return sub_14020D130(a3, a2, *(__int64 *)(a1 + 0x10), *(__int64 *)(a1 + 0x20), *(u16 *)(a1 + 0x1A), *(u16 *)(a1 + 0x18));
 }
 
+struct P16_1409ECB60 { u64 a, b; };
+__int64 __fastcall sub_1419E88D0(__int64, __int64, __int64, P16_1409ECB60 *);
+__int64 __fastcall sub_1409ECB60(__int64 a1, __int64 a2, __int64 a3)
+{
+    P16_1409ECB60 p = { 0, 0 };
+    return sub_1419E88D0(a1, a2, a3, &p);
+}
+
+__int64 __fastcall sub_1416AB8E0(u32, u32, __int64, __int64, __int64, u8);
+__int64 __fastcall sub_1416A8DD0(__int64 a1)
+{
+    return sub_1416AB8E0(*(u32 *)(a1 + 0x20), *(u32 *)(a1 + 0x24), *(__int64 *)(a1 + 0x28), a1 + 0x30, a1 + 0x70, *(u8 *)(a1 + 0xC9));
+}
+
+struct G16_1416B5C90 { u64 lo, hi; };
+__int64 __fastcall sub_141860410(G16_1416B5C90 *);
+__int64 __fastcall sub_1416B5C90(__int64 a1)
+{
+    G16_1416B5C90 g = *(G16_1416B5C90 *)(a1 + 0x10);
+    return sub_141860410(&g);
+}
+
 } // namespace wow
