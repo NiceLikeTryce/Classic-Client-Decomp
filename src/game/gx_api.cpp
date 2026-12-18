@@ -153634,4 +153634,28 @@ u32 __fastcall sub_140956B90(__int64 a1)
     return 1;
 }
 
+void __fastcall sub_1405B9080(__int64, u8 *);
+void __fastcall sub_140A64C00(__int64 a1, __int64 a2)
+{
+    u8 v = 0;
+    sub_1405B9080(a2, &v);
+    *(u8 *)a1 = v >> 7;
+}
+
+void __fastcall sub_1405B9080(__int64, u8 *);
+void __fastcall sub_140B2BA40(__int64 a1, __int64 a2)
+{
+    u8 v = 0;
+    sub_1405B9080(a2, &v);
+    *(u8 *)(a1 + 0x20) = v >> 7;
+}
+
+void __fastcall sub_1405B90D0(__int64, u16 *);
+void __fastcall sub_140B9DA80(__int64 a1, __int64 a2)
+{
+    u16 v = 0;
+    sub_1405B90D0(a2, &v);
+    *(u16 *)a1 = v;
+}
+
 } // namespace wow
