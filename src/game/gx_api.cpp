@@ -155179,4 +155179,46 @@ void __fastcall sub_141423900()
     byte_142FA6C54 = 0;
 }
 
+extern const char unk_1427D3220[];
+__int64 __fastcall sub_141485370(char *, int, const char *, int);
+void __fastcall sub_141406710(__int64);
+int __fastcall sub_141425770(char *a1)
+{
+    __int64 p = sub_141485370(a1, 0x10, unk_1427D3220, 0x1a7);
+    if (p && *(__int64 *)(p + 0x1998))
+        sub_141406710(p);
+    return 1;
+}
+
+extern __int64 qword_142FA7300;
+void __fastcall sub_14020AE60(__int64, u64);
+void __fastcall sub_1414363E0()
+{
+    if (qword_142FA7300)
+        sub_14020AE60(qword_142FA7300, 0x128);
+    qword_142FA7300 = 0;
+}
+
+extern u8 byte_14311EB59;
+extern __int64 qword_142FD4250[11];
+void __fastcall sub_141480FE0()
+{
+    if (byte_14311EB59)
+    {
+        for (int i = 0; i < 11; ++i)
+        {
+            if (qword_142FD4250[i])
+                (*(void (__fastcall **)(__int64, int))(*(__int64 *)qword_142FD4250[i]))(qword_142FD4250[i], 1);
+        }
+        byte_14311EB59 = 0;
+    }
+}
+
+extern __int64 qword_142FD42A8;
+u8 __fastcall sub_14020B7D0(__int64, int, u8);
+u8 __fastcall sub_141485220(u8 a1)
+{
+    return qword_142FD42A8 && sub_14020B7D0(qword_142FD42A8, 0x200, a1);
+}
+
 } // namespace wow
