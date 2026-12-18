@@ -152572,4 +152572,15 @@ void sub_141C77EE0(void* a, u32 b, void* c, u32 d) {
         g2_141C77EE0(p, b, c, d, 1);
 }
 
+// Batch 650
+static u8 g_init_140245300;
+static char g_a_140245300, g_b_140245300;
+void g1_140245300(char*, char*, int, int, u64);
+void sub_140245300() {
+    if (!g_init_140245300) {
+        g_init_140245300 = 1;
+        g1_140245300(&g_a_140245300, &g_b_140245300, 1, 0, 0);
+    }
+}
+
 } // namespace wow
