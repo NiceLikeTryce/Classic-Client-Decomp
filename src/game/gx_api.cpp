@@ -152691,4 +152691,20 @@ void sub_14135B530(S_14135B530* s, u32 b, u32 c, void* d, u32 e, u64 f) {
     g1_14135B530(b, c, d, e, a->b->f20, &s->sub, f, a->f10);
 }
 
+// Batch 650
+static u8 g_a_1409F2DE0;
+void g1_1409F2DE0(void*, int);
+int sub_1409F2DE0(void* L) {
+    g1_1409F2DE0(L, g_a_1409F2DE0 == 0);
+    return 1;
+}
+static char g_a_140A31220;
+static u64 g_b_140A31220;
+__declspec(dllimport) void* g1_140A31220(int);
+__declspec(dllimport) void g2_140A31220(char*, void*);
+void sub_140A31220() {
+    g2_140A31220(&g_a_140A31220, g1_140A31220(0));
+    g_b_140A31220 = 0;
+}
+
 } // namespace wow
