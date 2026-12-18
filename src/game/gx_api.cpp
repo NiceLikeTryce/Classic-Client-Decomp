@@ -155755,4 +155755,17 @@ __int64 sub_141CC9B40(__int64 a1, __int64 a2) { return sub_141CC9B60(a1 ? a1 - 0
 __int64 sub_141D47170(__int64 a1, __int64 a2) { return sub_141D46D30(a1 ? a1 - 0x38 : 0, a2); }
 __int64 sub_141D47530(__int64 a1, __int64 a2) { return sub_141D65450(a1 ? a1 - 0x38 : 0, a2); }
 __int64 sub_141D475B0(__int64 a1, __int64 a2) { return sub_141D65820(a1 ? a1 - 0x38 : 0, a2); }
+struct S16 { u64 a, b; };
+extern void sub_140A9CC70(char*, char*);
+u8 sub_140A9F000(char* dst, char* src) {
+    if (dst == src) return 0;
+    *(S16*)(dst + 0x20) = *(S16*)(src + 0x20);
+    if (dst[0x58] != src[0x58]) dst[0x58] = src[0x58];
+    *(u32*)(dst + 0x60) = *(u32*)(src + 0x60);
+    *(u32*)(dst + 0x64) = *(u32*)(src + 0x64);
+    *(u32*)(dst + 0x68) = *(u32*)(src + 0x68);
+    *(u32*)(dst + 0x6c) = *(u32*)(src + 0x6c);
+    sub_140A9CC70(dst + 0x30, src + 0x30);
+    return 1;
+}
 } // namespace wow
