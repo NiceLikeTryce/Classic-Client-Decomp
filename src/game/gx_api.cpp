@@ -155743,4 +155743,16 @@ u8 __fastcall sub_1424FBAA0(char *a1, char *a2)
     return 1;
 }
 
+extern __int64 sub_141CBADA0(__int64, __int64);
+extern __int64 sub_141CBE930(__int64, __int64);
+extern __int64 sub_141CC9B60(__int64, __int64);
+extern __int64 sub_141D46D30(__int64, __int64);
+extern __int64 sub_141D65450(__int64, __int64);
+extern __int64 sub_141D65820(__int64, __int64);
+__int64 sub_141CBAD80(__int64 a1, __int64 a2) { return sub_141CBADA0(a1 ? a1 - 0x38 : 0, a2); }
+__int64 sub_141CBE910(__int64 a1, __int64 a2) { return sub_141CBE930(a1 ? a1 - 0x38 : 0, a2); }
+__int64 sub_141CC9B40(__int64 a1, __int64 a2) { return sub_141CC9B60(a1 ? a1 - 0x38 : 0, a2); }
+__int64 sub_141D47170(__int64 a1, __int64 a2) { return sub_141D46D30(a1 ? a1 - 0x38 : 0, a2); }
+__int64 sub_141D47530(__int64 a1, __int64 a2) { return sub_141D65450(a1 ? a1 - 0x38 : 0, a2); }
+__int64 sub_141D475B0(__int64 a1, __int64 a2) { return sub_141D65820(a1 ? a1 - 0x38 : 0, a2); }
 } // namespace wow
