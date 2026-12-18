@@ -155768,4 +155768,7 @@ u8 sub_140A9F000(char* dst, char* src) {
     sub_140A9CC70(dst + 0x30, src + 0x30);
     return 1;
 }
+extern float g_142CA6074;
+extern float g_142CA6078;
+void sub_1401906A0() { g_142CA6074 = g_142CA6078 * g_142CA6078; }
 } // namespace wow
