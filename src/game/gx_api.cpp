@@ -154389,4 +154389,12 @@ void __fastcall sub_1403F8750(__int64 a1)
     }
 }
 
+extern __int64 qword_142B83930;
+extern char unk_142B83910[];
+void __fastcall sub_140420920()
+{
+    (*(void (__fastcall **)(__int64))(*(__int64 *)qword_142B83930 + 0xb8))(qword_142B83930);
+    qword_142B83930 = (__int64)unk_142B83910;
+}
+
 } // namespace wow
