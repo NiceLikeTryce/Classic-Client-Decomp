@@ -152831,4 +152831,25 @@ S_140AC49D0* sub_140AC49D0(S_140AC49D0* first, S_140AC49D0* last, S_140AC49D0* d
     return (S_140AC49D0*)((u8*)dst + n);
 }
 
+// Batch 650
+struct S_140B241E0 {
+    u8 pad[0x20];
+    u32 a, b, c;
+    u8 d;
+    u8 pad2[3];
+    u8 sub1[0x18];
+    u8 sub2;
+};
+void g1_140B241E0(u8*, u8*);
+void g2_140B241E0(u8*, u8*);
+bool sub_140B241E0(S_140B241E0* dst, S_140B241E0* src) {
+    dst->a = src->a;
+    dst->b = src->b;
+    dst->c = src->c;
+    dst->d = src->d;
+    g1_140B241E0(dst->sub1, src->sub1);
+    g2_140B241E0(&dst->sub2, &src->sub2);
+    return true;
+}
+
 } // namespace wow
