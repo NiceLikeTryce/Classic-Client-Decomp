@@ -155142,4 +155142,12 @@ int __fastcall sub_141360990(char *a1)
     return 1;
 }
 
+__int64 __fastcall sub_141312700(__int64, int);
+int __fastcall sub_141314850(__int64);
+u8 __fastcall sub_1413EB0F0(__int64 a1)
+{
+    __int64 p = sub_141312700(*(__int64 *)(a1 + 0x1b8), 0xc);
+    return p && sub_141314850(p) == 0;
+}
+
 } // namespace wow
