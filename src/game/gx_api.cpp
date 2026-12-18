@@ -155013,4 +155013,12 @@ void __fastcall sub_1411042B0()
         sub_1406CF520(qword_142F412F0);
 }
 
+extern __int64 qword_142F42D68;
+void __fastcall sub_1411C7C50()
+{
+    if (qword_142F42D68)
+        (*(void (__fastcall **)(__int64, int))(*(__int64 *)qword_142F42D68))(qword_142F42D68, 1);
+    qword_142F42D68 = 0;
+}
+
 } // namespace wow
