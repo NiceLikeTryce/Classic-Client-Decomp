@@ -153745,4 +153745,40 @@ __int64 __fastcall sub_140A14D50(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
     return sub_140A1B740(a1, a2, a3, a4, a5, a6, a10, a7, a8, 0, 0, 0);
 }
 
+int __fastcall sub_1404DC960(__int64, __int64);
+void __fastcall sub_142296970(__int64, __int64);
+void __fastcall sub_1404DCFA0(__int64, __int64, __int64, __int64);
+void __fastcall sub_1422965D0(__int64 a1, __int64 a2, __int64 a3)
+{
+    __int64 n = (int)sub_1404DC960(a2, a3);
+    sub_142296970(a1, n);
+    sub_1404DCFA0(*(__int64 *)a1, n + 1, a2, a3);
+    (*(u16 **)a1)[n] = 0;
+    *(__int64 *)(a1 + 8) = n;
+}
+
+int __fastcall sub_1404DC990(__int64, __int64);
+void __fastcall sub_142296A90(__int64, __int64);
+void __fastcall sub_1404DD030(__int64, __int64, __int64, __int64);
+void __fastcall sub_142296640(__int64 a1, __int64 a2, __int64 a3)
+{
+    __int64 n = (int)sub_1404DC990(a2, a3);
+    sub_142296A90(a1, n);
+    sub_1404DD030(*(__int64 *)a1, n + 1, a2, a3);
+    (*(u32 **)a1)[n] = 0;
+    *(__int64 *)(a1 + 8) = n;
+}
+
+int __fastcall sub_1404DC960(__int64, __int64);
+void __fastcall sub_14038D5D0(__int64, __int64);
+void __fastcall sub_1404DCFA0(__int64, __int64, __int64, __int64);
+void __fastcall sub_1422966B0(__int64 a1, __int64 a2, __int64 a3)
+{
+    __int64 n = (int)sub_1404DC960(a2, a3);
+    sub_14038D5D0(a1, n);
+    sub_1404DCFA0(*(__int64 *)a1, n + 1, a2, a3);
+    (*(u16 **)a1)[n] = 0;
+    *(__int64 *)(a1 + 8) = n;
+}
+
 } // namespace wow
