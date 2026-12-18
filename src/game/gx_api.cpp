@@ -156028,4 +156028,6 @@ __int64 sub_141FC66A0(char* a1, char* a2) { if (a2) { *(void* volatile*)a2 = unk
 __int64 sub_142274850(char* a1, char* a2) { if (a2) { *(void* volatile*)a2 = unk_1425E5320;  *(SD2*)(a2 + 0x8) = *(SD2*)(a1 + 0x8); *(void* volatile*)a2 = unk_1429253A8; return (__int64)a2; } return 0; }
 __int64 sub_142274B00(char* a1, char* a2) { if (a2) { *(void* volatile*)a2 = unk_1425E5320;  *(SD2*)(a2 + 0x8) = *(SD2*)(a1 + 0x8); *(void* volatile*)a2 = unk_142925408; return (__int64)a2; } return 0; }
 __int64 sub_142543620(char* a1, char* a2) { if (a2) { *(void* volatile*)a2 = unk_1425E5320;  *(SD2*)(a2 + 0x8) = *(SD2*)(a1 + 0x8); *(void* volatile*)a2 = unk_142979988; return (__int64)a2; } return 0; }
+void sub_1402175D0(__int64* a1, __int64* a2) { *a1 = *a2; }
+__int64 sub_140224470(char** a1, char** a2) { return (*a1 - *a2) >> 3; }
 } // namespace wow
