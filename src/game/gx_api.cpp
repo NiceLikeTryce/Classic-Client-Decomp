@@ -153320,4 +153320,14 @@ u8 __fastcall sub_140B57310(__int64 a1, __int64 a2)
     return 1;
 }
 
+void __fastcall sub_1405B9F90(__int64, u64);
+void __fastcall sub_1405B9DB0(__int64, u32);
+u8 __fastcall sub_140BAA1E0(__int64 a1, __int64 a2)
+{
+    sub_1405B9F90(a2, *(u64 *)a1);
+    sub_1405B9F90(a2, *(u64 *)(a1 + 8));
+    sub_1405B9DB0(a2, *(u32 *)(a1 + 0x10));
+    return 1;
+}
+
 } // namespace wow
