@@ -154040,4 +154040,33 @@ void __fastcall sub_141F8B820(__int64 a1, u8 a2, __int64 a3, u32 a4, __int64 a5,
     *(u32 *)(a1 + 0x288) = a6;
 }
 
+u8 __fastcall sub_142387300(__int64);
+u8 __fastcall sub_142386E20(__int64 a1, __int64 a2)
+{
+    u8 a = sub_142387300(a1);
+    return a > sub_142387300(a2);
+}
+
+__int64 __fastcall sub_142457280(__int64, u32);
+__int64 __fastcall sub_140591520(__int64, u32, __int64);
+void __fastcall sub_142435410(__int64, __int64);
+u32 __fastcall sub_1424568C0(__int64 a1)
+{
+    __int64 obj = sub_142457280(a1, 0);
+    __int64 s = sub_140591520(a1, 2, 0);
+    sub_142435410(obj, s);
+    return 0;
+}
+
+__int64 __fastcall sub_142457280(__int64, u32);
+u32 __fastcall sub_140591440(__int64, u32);
+u32 __fastcall sub_142457240(__int64 a1)
+{
+    using fn_t = void (__fastcall *)(__int64, u32);
+    __int64 obj = sub_142457280(a1, 0);
+    u32 v = sub_140591440(a1, 2);
+    (*(fn_t **)obj)[0x47](obj, v);
+    return 0;
+}
+
 } // namespace wow
