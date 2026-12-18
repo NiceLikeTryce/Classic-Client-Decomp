@@ -154408,4 +154408,37 @@ u64 *__fastcall sub_14059D180(__int64 a1)
     return p;
 }
 
+extern char unk_142B8E6F0[];
+__int64 __fastcall sub_1406D1BF0(char *, __int64);
+u8 __fastcall sub_1406D0430(__int64 a1)
+{
+    if (!a1)
+        return 1;
+    return sub_1406D1BF0(unk_142B8E6F0, a1) != 0;
+}
+
+__int64 __fastcall sub_1404E35E0();
+u8 __fastcall sub_1406D5F80()
+{
+    return (*(u8 *)(sub_1404E35E0() + 0x20) & 0x20) == 0;
+}
+
+__int64 __fastcall sub_1403E4190();
+u8 __fastcall sub_1406D5FA0()
+{
+    return *(u32 *)(sub_1403E4190() + 8) == 0;
+}
+
+extern __int64 qword_142B8EB20;
+extern u8 byte_142B8EB50;
+void __fastcall sub_1406E6AB0(__int64 *);
+void __fastcall sub_1406DDB40(__int64 *);
+void __fastcall sub_1406DF780()
+{
+    sub_1406E6AB0(&qword_142B8EB20);
+    sub_1406DDB40(&qword_142B8EB20);
+    (*(void (__fastcall **)(__int64 *))qword_142B8EB20)(&qword_142B8EB20);
+    byte_142B8EB50 = 0;
+}
+
 } // namespace wow
