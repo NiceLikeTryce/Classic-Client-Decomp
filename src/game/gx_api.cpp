@@ -152921,4 +152921,17 @@ bool sub_140C75A80(S_140C75A80* s, void* ds) {
     return true;
 }
 
+// Batch 650
+struct V_14093DB80 { void* pad; void (*f)(void*); };
+struct O_14093DB80 { V_14093DB80* v; u8 pad[0x74]; u32 flags; };
+O_14093DB80* g1_14093DB80(void*, int, int, int);
+void* g2_14093DB80(u32);
+void g3_14093DB80(void*, void*);
+int sub_14093DB80(void* L) {
+    O_14093DB80* o = g1_14093DB80(L, 1, 0, 0);
+    o->v->f(o);
+    g3_14093DB80(L, g2_14093DB80(o->flags & 0x38));
+    return 1;
+}
+
 } // namespace wow
