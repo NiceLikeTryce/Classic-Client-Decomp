@@ -155221,4 +155221,49 @@ u8 __fastcall sub_141485220(u8 a1)
     return qword_142FD42A8 && sub_14020B7D0(qword_142FD42A8, 0x200, a1);
 }
 
+extern u8 byte_14316BD51;
+extern int dword_142BAC844;
+extern int dword_142BAC840;
+extern int dword_14316BD58;
+extern int dword_14316BD54;
+void __fastcall sub_1414C1100();
+void __fastcall sub_1414C62A0()
+{
+    if (byte_14316BD51)
+    {
+        dword_142BAC840 = dword_142BAC844;
+        dword_14316BD54 = dword_14316BD58;
+        sub_1414C1100();
+        byte_14316BD51 = 0;
+    }
+}
+
+extern __int64 qword_14316BD90;
+void __fastcall sub_14020AE60(__int64, u64);
+void __fastcall sub_1414C7A00(int a1)
+{
+    if (qword_14316BD90 && *(int *)(qword_14316BD90 + 0x128) == a1)
+    {
+        sub_14020AE60(qword_14316BD90, 0x148);
+        qword_14316BD90 = 0;
+    }
+}
+
+void __fastcall sub_141A56B80(__int64);
+int __fastcall sub_1414DC690(__int64 a1)
+{
+    __int64 p = *(__int64 *)(a1 + 8);
+    if (p)
+        sub_141A56B80(p);
+    return 0;
+}
+
+extern char unk_142D17520[];
+__int64 __fastcall sub_1408644B0(char *, u32, int, __int64 *);
+__int64 __fastcall sub_1414DC6B0(__int64 a1)
+{
+    __int64 tmp;
+    return sub_1408644B0(unk_142D17520, *(u32 *)(a1 + 4), 0, &tmp);
+}
+
 } // namespace wow
