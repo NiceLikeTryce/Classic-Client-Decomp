@@ -152731,4 +152731,16 @@ void sub_14031E120(void* a, void* b, void* c) {
     g2_14031E120(*p, a, -1ULL, b, 0, c);
 }
 
+// Batch 650
+struct S_140398710 { char* p; u64 len; };
+void g1_140398710(S_140398710*, u64);
+S_140398710* sub_140398710(S_140398710* s, char c) {
+    u64 n = s->len + 1;
+    g1_140398710(s, n);
+    s->p[s->len] = c;
+    s->p[n] = 0;
+    s->len = n;
+    return s;
+}
+
 } // namespace wow
