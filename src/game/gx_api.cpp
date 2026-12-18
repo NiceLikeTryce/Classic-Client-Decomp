@@ -153991,4 +153991,22 @@ u32 __fastcall sub_14247EF40(__int64 a1)
     return 2;
 }
 
+struct G16_1412048D0 { u64 lo, hi; };
+void __fastcall sub_141204774(__int64, __int64);
+__int64 __fastcall sub_1412048D0(__int64 a1, __int64 a2)
+{
+    *(u32 *)a1 = *(u32 *)a2;
+    sub_141204774(a1 + 8, a2 + 8);
+    *(G16_1412048D0 *)(a1 + 0x120) = *(G16_1412048D0 *)(a2 + 0x120);
+    return a1;
+}
+
+void __fastcall sub_140200E10(__int64, __int64, __int64);
+__int64 __fastcall sub_14167E040(__int64 a1, __int64 a2)
+{
+    sub_140200E10(a1, *(__int64 *)a2, *(__int64 *)(a2 + 8));
+    *(u32 *)(a1 + 0x28) = *(u32 *)(a2 + 0x28);
+    return a1;
+}
+
 } // namespace wow
