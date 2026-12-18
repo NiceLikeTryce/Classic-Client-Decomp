@@ -155610,4 +155610,137 @@ void __fastcall sub_141901150(u32 a1)
     }
 }
 
+void __fastcall sub_140A3DDE0(char *, char *);
+void __fastcall sub_140A5C280(char *, char *);
+void __fastcall sub_140AF26F0(char *, char *);
+void __fastcall sub_140AF79B0(char *, char *);
+void __fastcall sub_140AFA810(char *, char *);
+void __fastcall sub_140AFC1A0(char *, char *);
+void __fastcall sub_140BE4F50(char *, char *);
+void __fastcall sub_140C65C80(char *, char *);
+void __fastcall sub_1424B15B0(char *, char *);
+void __fastcall sub_1424B2680(char *, char *);
+void __fastcall sub_1424B3810(char *, char *);
+void __fastcall sub_1424FAB40(char *, char *);
+u8 __fastcall sub_140A61220(char *a1, char *a2)
+{
+    *(u32 *)(a1 + 0x38) = *(u32 *)(a2 + 0x38);
+    *(u16 *)(a1 + 0x3c) = *(u16 *)(a2 + 0x3c);
+    sub_140A3DDE0(a1 + 0x20, a2 + 0x20);
+    return 1;
+}
+
+struct S_140A9E6A0 { u64 a, b; };
+u8 __fastcall sub_140A9E6A0(char *a1, char *a2)
+{
+    *(S_140A9E6A0 *)(a1 + 0x20) = *(S_140A9E6A0 *)(a2 + 0x20);
+    *(u32 *)(a1 + 0x30) = *(u32 *)(a2 + 0x30);
+    sub_140BE4F50(a1 + 0x38, a2 + 0x38);
+    return 1;
+}
+
+u8 __fastcall sub_140B1F830(char *a1, char *a2)
+{
+    *(u8 *)(a1 + 0x20) = *(u8 *)(a2 + 0x20);
+    *(u32 *)(a1 + 0x24) = *(u32 *)(a2 + 0x24);
+    *(u32 *)(a1 + 0x28) = *(u32 *)(a2 + 0x28);
+    *(u32 *)(a1 + 0x48) = *(u32 *)(a2 + 0x48);
+    sub_140AF79B0(a1 + 0x30, a2 + 0x30);
+    return 1;
+}
+
+u8 __fastcall sub_140B1FC40(char *a1, char *a2)
+{
+    *(u32 *)(a1 + 0x20) = *(u32 *)(a2 + 0x20);
+    *(u32 *)(a1 + 0x24) = *(u32 *)(a2 + 0x24);
+    *(u32 *)(a1 + 0x28) = *(u32 *)(a2 + 0x28);
+    sub_140AFC1A0(a1 + 0x30, a2 + 0x30);
+    return 1;
+}
+
+struct S_140B21230 { u64 a, b; };
+u8 __fastcall sub_140B21230(char *a1, char *a2)
+{
+    *(S_140B21230 *)(a1 + 0x20) = *(S_140B21230 *)(a2 + 0x20);
+    *(u8 *)(a1 + 0x48) = *(u8 *)(a2 + 0x48);
+    sub_140AF26F0(a1 + 0x30, a2 + 0x30);
+    return 1;
+}
+
+struct S_140B22FE0 { u64 a, b; };
+u8 __fastcall sub_140B22FE0(char *a1, char *a2)
+{
+    *(S_140B22FE0 *)(a1 + 0x20) = *(S_140B22FE0 *)(a2 + 0x20);
+    *(u8 *)(a1 + 0x30) = *(u8 *)(a2 + 0x30);
+    sub_140AFA810(a1 + 0x38, a2 + 0x38);
+    return 1;
+}
+
+u8 __fastcall sub_140C66830(char *a1, char *a2)
+{
+    *(u8 *)(a1 + 0x0) = *(u8 *)(a2 + 0x0);
+    *(u8 *)(a1 + 0x1) = *(u8 *)(a2 + 0x1);
+    sub_140A5C280(a1 + 0x8, a2 + 0x8);
+    return 1;
+}
+
+u8 __fastcall sub_140C66A90(char *a1, char *a2)
+{
+    *(u8 *)(a1 + 0x0) = *(u8 *)(a2 + 0x0);
+    *(u32 *)(a1 + 0x4) = *(u32 *)(a2 + 0x4);
+    *(u32 *)(a1 + 0x8) = *(u32 *)(a2 + 0x8);
+    *(u32 *)(a1 + 0xc) = *(u32 *)(a2 + 0xc);
+    *(u32 *)(a1 + 0x10) = *(u32 *)(a2 + 0x10);
+    *(u32 *)(a1 + 0x14) = *(u32 *)(a2 + 0x14);
+    *(u32 *)(a1 + 0x18) = *(u32 *)(a2 + 0x18);
+    *(u32 *)(a1 + 0x1c) = *(u32 *)(a2 + 0x1c);
+    *(u32 *)(a1 + 0x20) = *(u32 *)(a2 + 0x20);
+    *(u32 *)(a1 + 0x24) = *(u32 *)(a2 + 0x24);
+    *(u32 *)(a1 + 0x28) = *(u32 *)(a2 + 0x28);
+    *(u32 *)(a1 + 0x2c) = *(u32 *)(a2 + 0x2c);
+    *(u32 *)(a1 + 0x30) = *(u32 *)(a2 + 0x30);
+    *(u32 *)(a1 + 0x34) = *(u32 *)(a2 + 0x34);
+    *(u32 *)(a1 + 0x38) = *(u32 *)(a2 + 0x38);
+    *(u32 *)(a1 + 0x3c) = *(u32 *)(a2 + 0x3c);
+    sub_140C65C80(a1 + 0x40, a2 + 0x40);
+    return 1;
+}
+
+struct S_1424B5160 { u64 a, b; };
+u8 __fastcall sub_1424B5160(char *a1, char *a2)
+{
+    *(u8 *)(a1 + 0x20) = *(u8 *)(a2 + 0x20);
+    *(S_1424B5160 *)(a1 + 0x28) = *(S_1424B5160 *)(a2 + 0x28);
+    sub_1424B2680(a1 + 0x38, a2 + 0x38);
+    return 1;
+}
+
+struct S_1424B57C0 { u64 a, b; };
+u8 __fastcall sub_1424B57C0(char *a1, char *a2)
+{
+    *(S_1424B57C0 *)(a1 + 0x20) = *(S_1424B57C0 *)(a2 + 0x20);
+    *(u8 *)(a1 + 0x30) = *(u8 *)(a2 + 0x30);
+    sub_1424B15B0(a1 + 0x38, a2 + 0x38);
+    return 1;
+}
+
+struct S_1424B5CD0 { u64 a, b; };
+u8 __fastcall sub_1424B5CD0(char *a1, char *a2)
+{
+    *(u32 *)(a1 + 0x20) = *(u32 *)(a2 + 0x20);
+    *(S_1424B5CD0 *)(a1 + 0x28) = *(S_1424B5CD0 *)(a2 + 0x28);
+    sub_1424B3810(a1 + 0x38, a2 + 0x38);
+    return 1;
+}
+
+u8 __fastcall sub_1424FBAA0(char *a1, char *a2)
+{
+    *(u32 *)(a1 + 0x20) = *(u32 *)(a2 + 0x20);
+    *(u32 *)(a1 + 0x24) = *(u32 *)(a2 + 0x24);
+    *(u32 *)(a1 + 0x28) = *(u32 *)(a2 + 0x28);
+    *(u32 *)(a1 + 0x2c) = *(u32 *)(a2 + 0x2c);
+    sub_1424FAB40(a1 + 0x30, a2 + 0x30);
+    return 1;
+}
+
 } // namespace wow
