@@ -156030,4 +156030,13 @@ __int64 sub_142274B00(char* a1, char* a2) { if (a2) { *(void* volatile*)a2 = unk
 __int64 sub_142543620(char* a1, char* a2) { if (a2) { *(void* volatile*)a2 = unk_1425E5320;  *(SD2*)(a2 + 0x8) = *(SD2*)(a1 + 0x8); *(void* volatile*)a2 = unk_142979988; return (__int64)a2; } return 0; }
 void sub_1402175D0(__int64* a1, __int64* a2) { *a1 = *a2; }
 __int64 sub_140224470(char** a1, char** a2) { return (*a1 - *a2) >> 3; }
+extern unsigned char unk_14278DF28[];
+extern unsigned char unk_1427BEFE8[];
+extern unsigned char unk_14284F550[];
+extern unsigned char unk_1429081B0[];
+char* sub_140AA8EE0(char* a1) { *(__int64*)a1 = (__int64)unk_14278DF28; *(__int64*)(a1 + 8) = (__int64)(a1 + 0x10); return a1; }
+char* sub_1411EE800(char* a1) { *(__int64*)a1 = (__int64)unk_1427BEFE8; *(__int64*)(a1 + 8) = 0; *(__int64*)(a1 + 0x18) = 0; *(int*)(a1 + 0x10) = 0; return a1; }
+char* sub_141C49A90(char* a1) { *(__int64*)a1 = (__int64)unk_14284F550; *(__int64*)(a1 + 8) = 0; *(__int64*)(a1 + 0x10) = 0; return a1; }
+char* sub_141C4CAA2(char* a1) { *(__int64*)a1 = (__int64)unk_14284F550; *(__int64*)(a1 + 8) = 0; *(__int64*)(a1 + 0x10) = 0; return a1; }
+char* sub_142109E30(char* a1) { *(__int64*)a1 = (__int64)unk_1429081B0; *(__int64*)(a1 + 8) = 0; *(__int64*)(a1 + 0x10) = 0; *(__int64*)(a1 + 0x18) = 0; *(__int64*)(a1 + 0x20) = 0; *(__int64*)(a1 + 0x28) = 0; return a1; }
 } // namespace wow
