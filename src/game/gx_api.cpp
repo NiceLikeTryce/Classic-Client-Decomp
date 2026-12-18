@@ -152681,4 +152681,14 @@ int sub_14208AB20(S_14208AB20* s) {
     return 0;
 }
 
+// Batch 650
+struct B_14135B530 { u8 pad[0x20]; u32 f20; };
+struct A_14135B530 { u8 pad[0x10]; u64 f10; u8 pad2[0x168]; B_14135B530* b; };
+struct S_14135B530 { u64 pad; A_14135B530* a; u64 pad2; u8 sub; };
+void g1_14135B530(u32, u32, void*, u32, u32, u8*, u64, u64);
+void sub_14135B530(S_14135B530* s, u32 b, u32 c, void* d, u32 e, u64 f) {
+    A_14135B530* a = s->a;
+    g1_14135B530(b, c, d, e, a->b->f20, &s->sub, f, a->f10);
+}
+
 } // namespace wow
