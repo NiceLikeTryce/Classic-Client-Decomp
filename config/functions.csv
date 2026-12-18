@@ -260308,3 +260308,4 @@ address,rva,size,name,status,unit,unwind_rva
 0x140fb2470,0xfb2470,109,sub_140FB2470,matched,src/game/gx_api.cpp,
 0x140fb32a0,0xfb32a0,109,sub_140FB32A0,matched,src/game/gx_api.cpp,
 0x140a6ef40,0xa6ef40,60,sub_140A6EF40,matched,src/game/gx_api.cpp,
+0x140a70cc0,0xa70cc0,60,sub_140A70CC0,matched,src/game/gx_api.cpp,
