@@ -154450,4 +154450,16 @@ u8 __fastcall sub_1408F4C40(__int64 a1)
     return p && sub_1405AB920(sub_1408CE9B0(p));
 }
 
+void __fastcall sub_1409403E0(__int64 a1, float a2)
+{
+    __int64 p = *(__int64 *)(a1 + 0x48);
+    if (p)
+    {
+        float v[2];
+        v[0] = *(float *)(a1 + 0xa0) * a2;
+        v[1] = *(float *)(a1 + 0xa4) * a2;
+        (*(void (__fastcall **)(__int64, float *))(*(__int64 *)p + 0x50))(p, v);
+    }
+}
+
 } // namespace wow
