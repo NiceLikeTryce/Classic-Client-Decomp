@@ -152616,4 +152616,36 @@ int sub_14033FCB0() {
     return 0;
 }
 
+// Batch 650
+struct V_140342FA0 { void* pad[2]; void (*Release)(void*); };
+struct O_140342FA0 { V_140342FA0* v; };
+static O_140342FA0* g_p_140342FA0;
+static u32 g_init_140342FA0;
+void g1_140342FA0();
+void sub_140342FA0() {
+    if (g_p_140342FA0) {
+        g_p_140342FA0->v->Release(g_p_140342FA0);
+        g_p_140342FA0 = 0;
+    }
+    if (g_init_140342FA0) {
+        g1_140342FA0();
+        g_init_140342FA0 = 0;
+    }
+}
+struct V_1403448C0 { void* pad[2]; void (*Release)(void*); };
+struct O_1403448C0 { V_1403448C0* v; };
+static O_1403448C0* g_p_1403448C0;
+static u32 g_init_1403448C0;
+void g1_1403448C0();
+void sub_1403448C0() {
+    if (g_p_1403448C0) {
+        g_p_1403448C0->v->Release(g_p_1403448C0);
+        g_p_1403448C0 = 0;
+    }
+    if (g_init_1403448C0) {
+        g1_1403448C0();
+        g_init_1403448C0 = 0;
+    }
+}
+
 } // namespace wow
