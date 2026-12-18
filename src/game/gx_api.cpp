@@ -154397,4 +154397,15 @@ void __fastcall sub_140420920()
     qword_142B83930 = (__int64)unk_142B83910;
 }
 
+u64 *__fastcall sub_1405A0B10(__int64, int, int, int);
+u64 *__fastcall sub_14059D180(__int64 a1)
+{
+    u64 *p = sub_1405A0B10(a1, 0, 0, 0x20);
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+    return p;
+}
+
 } // namespace wow
