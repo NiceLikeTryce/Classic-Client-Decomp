@@ -152754,4 +152754,36 @@ void sub_1404B3CC0(S_1404B3CC0* s, R_1404B3CC0* r) {
     s->c->v->f(s->c, r->a, r->b, r->c, r->d);
 }
 
+// Batch 650
+struct S_140A6CA60 { u8 pad[0x20]; u8 a[0x10]; u64 b, c, d; };
+void g1_140A6CA60(void*, u8*);
+void g2_140A6CA60(void*, u64);
+bool sub_140A6CA60(S_140A6CA60* s, void* ds) {
+    g1_140A6CA60(ds, s->a);
+    g2_140A6CA60(ds, s->b);
+    g2_140A6CA60(ds, s->c);
+    g2_140A6CA60(ds, s->d);
+    return true;
+}
+struct D_140A6CBC0 { u32 a; float b, c; };
+struct S_140A6CBC0 { u8 pad[0x20]; D_140A6CBC0* d; };
+void g1_140A6CBC0(void*, u32);
+void g2_140A6CBC0(void*, float);
+bool sub_140A6CBC0(S_140A6CBC0* s, void* ds) {
+    g1_140A6CBC0(ds, s->d->a);
+    g2_140A6CBC0(ds, s->d->b);
+    g2_140A6CBC0(ds, s->d->c);
+    return true;
+}
+struct D_140A70050 { float a, b; u8 c; };
+struct S_140A70050 { u8 pad[0x20]; D_140A70050* d; };
+void g1_140A70050(void*, float);
+void g2_140A70050(void*, u8);
+bool sub_140A70050(S_140A70050* s, void* ds) {
+    g1_140A70050(ds, s->d->a);
+    g1_140A70050(ds, s->d->b);
+    g2_140A70050(ds, s->d->c);
+    return true;
+}
+
 } // namespace wow
