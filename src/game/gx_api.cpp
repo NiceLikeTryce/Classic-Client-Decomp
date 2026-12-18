@@ -155266,4 +155266,71 @@ __int64 __fastcall sub_1414DC6B0(__int64 a1)
     return sub_1408644B0(unk_142D17520, *(u32 *)(a1 + 4), 0, &tmp);
 }
 
+__int64 __fastcall sub_141526B60();
+u32 __fastcall sub_141526940()
+{
+    __int64 p = sub_141526B60();
+    if (p)
+    {
+        __int64 q = *(__int64 *)(p + 0xe0);
+        if (q)
+            return *(u32 *)(q + 0x2c);
+    }
+    return 0;
+}
+
+extern __int64 qword_143170150;
+extern int dword_142BAD560;
+void __fastcall sub_141C73E80(__int64);
+void __fastcall sub_141C75270(__int64);
+void __fastcall sub_141532B00()
+{
+    if (qword_143170150)
+    {
+        sub_141C73E80(qword_143170150);
+        sub_141C75270(qword_143170150);
+        qword_143170150 = 0;
+    }
+    dword_142BAD560 = 0x1c;
+}
+
+extern __int64 qword_143170158;
+extern u32 dword_143170160;
+u8 __fastcall sub_1408AA980(__int64, u32);
+void __fastcall sub_1415336F0()
+{
+    if (qword_143170158)
+    {
+        if (sub_1408AA980(qword_143170158, dword_143170160))
+            qword_143170158 = 0;
+    }
+}
+
+extern __int64 qword_143172418;
+void __fastcall sub_1405907F0(__int64, double);
+int __fastcall sub_1415C8030(__int64 a1)
+{
+    int v = qword_143172418 ? *(int *)(qword_143172418 + 0x5c) : 400;
+    sub_1405907F0(a1, (double)v);
+    return 1;
+}
+
+extern char unk_142CFB1B0[];
+extern char unk_142CFA420[];
+__int64 __fastcall sub_1408644B0(char *, u32, int, __int64 *);
+u16 __fastcall sub_1415CEFA0(__int64, int);
+__int64 __fastcall sub_1409FF520(__int64);
+__int64 __fastcall sub_1415DCCA0(u32 a1)
+{
+    __int64 tmp;
+    __int64 p = sub_1408644B0(unk_142CFB1B0, a1, 0, &tmp);
+    if (p)
+    {
+        __int64 q = sub_1408644B0(unk_142CFA420, sub_1415CEFA0(p, 0), 0, &tmp);
+        if (q)
+            return sub_1409FF520(q + 0xc);
+    }
+    return 0;
+}
+
 } // namespace wow
