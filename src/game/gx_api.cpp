@@ -155050,4 +155050,53 @@ __int64 __fastcall sub_14126A710(__int64 a1)
     return (__int64)sub_14085B5C0(0x1a81, (float)*(u8 *)(p + 0x1f33));
 }
 
+extern const char unk_1427C3D70[];
+__int64 __fastcall sub_141485370(char *, int, const char *, int);
+void __fastcall sub_1413C4810(__int64);
+void __fastcall sub_1412872E0(__int64 a1, char *a2)
+{
+    u64 t = *(u64 *)(a2 + 8) >> 0x3a;
+    if ((u32)t == 9 || (u32)t == 2)
+    {
+        __int64 p = sub_141485370(a2, 8, unk_1427C3D70, 0xf4);
+        if (p)
+        {
+            __int64 v = *(__int64 *)(p + 0xe810);
+            if (v)
+                sub_1413C4810(v);
+        }
+    }
+}
+
+void __fastcall sub_14138A7E0(__int64);
+int __fastcall sub_1412A6C10(__int64 a1)
+{
+    if (a1 && *(__int64 *)(a1 + 8))
+    {
+        __int64 p = *(__int64 *)(*(__int64 *)(a1 + 8) + 0x198);
+        if (p)
+            sub_14138A7E0(p);
+    }
+    return 1;
+}
+
+extern const char unk_1427C52D0[];
+__int64 __fastcall sub_141485370(char *, int, const char *, int);
+int __fastcall sub_1412D45F0(char *a1)
+{
+    __int64 p = sub_141485370(a1, 8, unk_1427C52D0, 0x775);
+    if (p)
+        *(u32 *)(p + 0x16ac) = *(u32 *)(*(__int64 *)(p + 0x188) + 0x2f4);
+    return 1;
+}
+
+u8 __fastcall sub_1412B8940(__int64);
+u8 __fastcall sub_1412D7EA0(__int64 a1)
+{
+    __int64 p = *(__int64 *)(a1 + 0x188);
+    if (*(int *)(p + 0x130) > 0 && *(int *)(p + 0x134) > 0 && !sub_1412B8940(a1))
+        return 1;
+    return 0;
+}
+
 } // namespace wow
