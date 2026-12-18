@@ -153894,4 +153894,54 @@ u32 __fastcall sub_14235A580(__int64 a1)
     return 2;
 }
 
+struct Vec2_140955B30 { float x, y; };
+__int64 __fastcall sub_140957BD0(__int64, u32);
+void __fastcall sub_140941760(__int64, Vec2_140955B30 *);
+void __fastcall sub_1405907F0(__int64, double);
+u32 __fastcall sub_140955B30(__int64 a1)
+{
+    Vec2_140955B30 v;
+    __int64 obj = sub_140957BD0(a1, 0);
+    sub_140941760(obj, &v);
+    sub_1405907F0(a1, v.x);
+    sub_1405907F0(a1, v.y);
+    return 2;
+}
+
+void __fastcall sub_1405907D0(__int64);
+void __fastcall sub_1405907F0(__int64, double);
+u32 __fastcall sub_141A12450(__int64 a1)
+{
+    sub_1405907D0(a1);
+    sub_1405907D0(a1);
+    sub_1405907F0(a1, 0.0);
+    return 3;
+}
+
+struct Vec3_1418DB050 { float x, y, z; };
+__int64 __fastcall sub_1418DC810(__int64, u32);
+void __fastcall sub_1405907F0(__int64, double);
+u32 __fastcall sub_1418DB050(__int64 a1)
+{
+    __int64 obj = sub_1418DC810(a1, 0);
+    Vec3_1418DB050 v = *(Vec3_1418DB050 *)(obj + 0x43C);
+    sub_1405907F0(a1, v.x);
+    sub_1405907F0(a1, v.y);
+    sub_1405907F0(a1, v.z);
+    return 3;
+}
+
+struct Vec3_142457E40 { float x, y, z; };
+__int64 __fastcall sub_142457FD0(__int64, u32);
+void __fastcall sub_1405907F0(__int64, double);
+u32 __fastcall sub_142457E40(__int64 a1)
+{
+    __int64 obj = sub_142457FD0(a1, 0);
+    Vec3_142457E40 v = *(Vec3_142457E40 *)(obj + 0x328);
+    sub_1405907F0(a1, v.x);
+    sub_1405907F0(a1, v.y);
+    sub_1405907F0(a1, v.z);
+    return 3;
+}
+
 } // namespace wow
