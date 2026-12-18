@@ -152852,4 +152852,23 @@ bool sub_140B241E0(S_140B241E0* dst, S_140B241E0* src) {
     return true;
 }
 
+// Batch 650
+struct S_140B23C20 {
+    u32 a, b, c;
+    u8 d, e, f;
+    u8 pad;
+    u8 sub;
+};
+void g1_140B23C20(u8*, u8*);
+bool sub_140B23C20(S_140B23C20* dst, S_140B23C20* src) {
+    dst->a = src->a;
+    dst->b = src->b;
+    dst->c = src->c;
+    dst->f = src->f;
+    g1_140B23C20(&dst->sub, &src->sub);
+    dst->d = src->d;
+    dst->e = src->e;
+    return true;
+}
+
 } // namespace wow
