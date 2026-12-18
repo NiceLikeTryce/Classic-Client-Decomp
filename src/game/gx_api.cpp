@@ -152563,4 +152563,13 @@ void sub_1403F5E10(u8* a, u8* b) {
     if (r == 0) g4_1403F5E10(p + 8);
 }
 
+// Batch 650
+int g1_141C77EE0(void*, void**);
+void g2_141C77EE0(void*, u32, void*, u32, u8);
+void sub_141C77EE0(void* a, u32 b, void* c, u32 d) {
+    void* p;
+    if (g1_141C77EE0(a, &p) == 0)
+        g2_141C77EE0(p, b, c, d, 1);
+}
+
 } // namespace wow
