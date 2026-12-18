@@ -155469,4 +155469,45 @@ u8 __fastcall sub_14178A4D0()
     return 0;
 }
 
+int __fastcall sub_1417AD430(__int64, u32 *, int);
+void __fastcall sub_1417ADEA0(u32);
+int __fastcall sub_1417AA540(__int64 a1)
+{
+    u32 v = 0;
+    if (sub_1417AD430(a1, &v, 1))
+        sub_1417ADEA0(v);
+    return 0;
+}
+
+extern u32 dword_1431B7C04;
+extern u32 dword_1431B7C20[];
+extern char unk_142BBB2F8[];
+u8 *__fastcall sub_1417B6B10(char *, u32 *);
+u8 __fastcall sub_1417C3810(u32 a1)
+{
+    if (a1 >= dword_1431B7C04)
+        return 0;
+    return sub_1417B6B10(unk_142BBB2F8, &dword_1431B7C20[a1])[1];
+}
+
+struct S_1417C5D50 {
+    signed char flag;
+    u8 pad[11];
+};
+extern u32 dword_1431B7C00;
+extern S_1417C5D50 unk_1431B7DC8[];
+void __fastcall sub_140590700(__int64, int);
+int __fastcall sub_1417C5D50(__int64 a1)
+{
+    int cnt = 0;
+    u32 n = dword_1431B7C00;
+    for (u32 i = 0; i < n; ++i)
+    {
+        if (unk_1431B7DC8[i].flag < 0)
+            ++cnt;
+    }
+    sub_140590700(a1, cnt);
+    return 1;
+}
+
 } // namespace wow
