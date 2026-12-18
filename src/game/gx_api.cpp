@@ -155121,4 +155121,25 @@ int __fastcall sub_1412DBD10(char *a1)
     return 1;
 }
 
+__int64 __fastcall sub_1412696F0(__int64);
+u8 __fastcall sub_14126CE70(__int64);
+u8 __fastcall sub_141356020(__int64 a1)
+{
+    __int64 p = sub_1412696F0(a1);
+    return p && !sub_14126CE70(p);
+}
+
+extern const char unk_1427CB340[];
+__int64 __fastcall sub_141485370(char *, int, const char *, int);
+int __fastcall sub_141360990(char *a1)
+{
+    __int64 p = sub_141485370(a1, 0x40, unk_1427CB340, 0x1b77);
+    if (p)
+    {
+        __int64 q = *(__int64 *)(p + 0x470);
+        (*(void (__fastcall **)(__int64))(*(__int64 *)q + 0xc8))(q);
+    }
+    return 1;
+}
+
 } // namespace wow
