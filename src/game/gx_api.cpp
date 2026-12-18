@@ -152717,4 +152717,18 @@ int sub_1415CB920(void* L) {
     return 0;
 }
 
+// Batch 650
+void g1_140295B70(void*, void*, u64);
+u8* sub_140295B70(u8* first, u8* last, u8* dst) {
+    u64 n = (u64)(last - first);
+    g1_140295B70(dst, first, n);
+    return dst + n;
+}
+void** g1_14031E120();
+void g2_14031E120(void*, void*, u64, void*, u64, void*);
+void sub_14031E120(void* a, void* b, void* c) {
+    void** p = g1_14031E120();
+    g2_14031E120(*p, a, -1ULL, b, 0, c);
+}
+
 } // namespace wow
