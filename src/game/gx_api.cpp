@@ -155510,4 +155510,21 @@ int __fastcall sub_1417C5D50(__int64 a1)
     return 1;
 }
 
+extern u8 unk_1431B816C[];
+extern char unk_1431BA0E0[];
+void __fastcall sub_1417CFB30(char *, int);
+void __fastcall sub_1417CD700();
+void __fastcall sub_1417CFFD0();
+void __fastcall sub_1417CCE40(__int64 a1)
+{
+    __int64 idx = **(int **)(a1 + 0x20);
+    if (unk_1431B816C[idx * 16] & 1)
+    {
+        unk_1431B816C[idx * 16] &= ~1u;
+        sub_1417CFB30(unk_1431BA0E0, 0);
+        sub_1417CD700();
+        sub_1417CFFD0();
+    }
+}
+
 } // namespace wow
