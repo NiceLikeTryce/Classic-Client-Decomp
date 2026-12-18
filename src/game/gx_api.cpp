@@ -152707,4 +152707,14 @@ void sub_140A31220() {
     g_b_140A31220 = 0;
 }
 
+// Batch 650
+static char g_a_1415CB920;
+int g1_1415CB920(void*, int);
+void g2_1415CB920(char*, int, u8);
+int sub_1415CB920(void* L) {
+    int v = g1_1415CB920(L, 1);
+    g2_1415CB920(&g_a_1415CB920, 0x40, v != 0);
+    return 0;
+}
+
 } // namespace wow
