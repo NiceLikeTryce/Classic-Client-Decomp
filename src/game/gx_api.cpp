@@ -152672,4 +152672,13 @@ int sub_141883D10(void* L) {
     return 1;
 }
 
+// Batch 650
+struct V_14208AB20 { void* pad[2]; void (*f)(void*, int, int); };
+struct A_14208AB20 { u8 pad[0x60]; V_14208AB20* v; };
+struct S_14208AB20 { u8 pad[0x18]; A_14208AB20* a; u8 pad2[0x40]; void* c; };
+int sub_14208AB20(S_14208AB20* s) {
+    s->a->v->f(s->c, 0, 0);
+    return 0;
+}
+
 } // namespace wow
