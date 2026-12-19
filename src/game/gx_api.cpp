@@ -156080,4 +156080,13 @@ extern int g_142BA4820;
 extern int g_142CAE650;
 int sub_140324AE0() { return g_142CAE650; }
 int sub_140A08F20() { return g_142BA4820; }
+extern unsigned char unk_142BA8018[];
+extern unsigned char unk_142BC5790[];
+extern unsigned char unk_143172A08[];
+extern __int64 sub_140256BC0(void*);
+extern __int64 sub_140256CA0(void*);
+extern __int64 sub_1404E1F50(void*);
+__int64 sub_1425BAF70() { return sub_140256BC0(unk_142BA8018); }
+__int64 sub_1425C0A80() { return sub_1404E1F50(unk_143172A08); }
+__int64 sub_1425CB810() { return sub_140256CA0(unk_142BC5790); }
 } // namespace wow
