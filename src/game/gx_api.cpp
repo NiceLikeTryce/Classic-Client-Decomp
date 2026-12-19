@@ -156324,4 +156324,7 @@ void sub_142102DD0(char* a1) { memset(a1 + 0x1f0, 0, 16); }
 bool sub_1408D1750(char* a1) { return *(__int64*)(a1 + 0x8) != 0; }
 bool sub_141F692A0(char* a1) { return *(__int64*)(a1 + 0x48) != 0; }
 bool sub_142545620(char* a1) { return *(__int64*)(a1 + 0x78) != 0; }
+bool sub_1406C3C40(char* a1) { return *(int*)(a1 + 0x158) != (int)(14); }
+bool sub_140941D10(char* a1) { return *(unsigned int*)(a1 + 0xb8) > (unsigned int)(0); }
+bool sub_1410FF7A0(char* a1) { return *(int*)(a1 + 0x458) != (int)(0); }
 } // namespace wow
