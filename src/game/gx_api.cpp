@@ -156373,4 +156373,10 @@ extern void sub_140C5BDA0(void*);
 void sub_1424EF5F0(char* a1) { sub_140C5BDA0(a1); *(unsigned int*)(a1 + 0xe8) = 0; *(unsigned int*)(a1 + 0xf0) = 0; }
 extern unsigned char g_142D28824;
 void sub_1425B75A0() { g_142D28824 = 0; }
+extern unsigned char g_142BACA55;
+extern unsigned char g_1431A6831;
+extern unsigned char g_14325506C;
+bool sub_141673210() { return g_1431A6831 == 0; }
+bool sub_141BB5370() { return g_14325506C == 0; }
+bool sub_14252F430() { return g_142BACA55 != 0; }
 } // namespace wow
