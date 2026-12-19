@@ -156371,4 +156371,6 @@ extern void (*g_142B7B1A8)(void*);
 void sub_1402DB570(__int64* a1) { g_142B7B1A8((void*)*a1); a1[0] = 0; a1[2] = 0; a1[1] = 0; }
 extern void sub_140C5BDA0(void*);
 void sub_1424EF5F0(char* a1) { sub_140C5BDA0(a1); *(unsigned int*)(a1 + 0xe8) = 0; *(unsigned int*)(a1 + 0xf0) = 0; }
+extern unsigned char g_142D28824;
+void sub_1425B75A0() { g_142D28824 = 0; }
 } // namespace wow
