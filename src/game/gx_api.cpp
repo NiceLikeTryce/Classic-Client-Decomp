@@ -156234,4 +156234,67 @@ char* sub_1421E0CF0(char* a1, char* a2, __int64 a3) { *(__int64*)(a1 + 0x0) = (_
 char* sub_142228470(char* a1) { *(__int64*)(a1 + 0x0) = 0; *(__int64*)(a1 + 0x8) = 0; *(__int64*)(a1 + 0x10) = 0; *(unsigned int*)(a1 + 0x18) = 0; *(unsigned short*)(a1 + 0x1c) = 0; *(unsigned char*)(a1 + 0x1e) = 0; return a1; }
 char* sub_14236DBE0(char* a1, char* a2) { *(unsigned short*)(a1 + 0x0) = (unsigned short)a2; *(unsigned char*)(a1 + 0x2) = (unsigned char)(0); return a1; }
 void sub_1424D7D70(char* a1) { *(unsigned short*)(a1 + 0x0) = 0; *(unsigned int*)(a1 + 0x4) = 0; *(unsigned char*)(a1 + 0xc) = 0; *(unsigned char*)(a1 + 0x20) = 0; *(unsigned char*)(a1 + 0x28) = 0; *(unsigned char*)(a1 + 0x38) = 0; *(unsigned char*)(a1 + 0x80) = 0; *(unsigned char*)(a1 + 0x98) = 0; *(unsigned char*)(a1 + 0xb0) = 0; *(unsigned char*)(a1 + 0xbc) = 0; }
+extern unsigned char unk_1425F0D28[];
+extern unsigned char unk_1425F0D40[];
+extern unsigned char unk_1425F4BB8[];
+extern unsigned char unk_1426A6E68[];
+extern unsigned char unk_1426BBF38[];
+extern unsigned char unk_1426D2BA0[];
+extern unsigned char unk_1426D6600[];
+extern unsigned char unk_142783F80[];
+extern unsigned char unk_142785098[];
+extern unsigned char unk_1427850B8[];
+extern unsigned char unk_142786638[];
+extern unsigned char unk_1427899C8[];
+extern unsigned char unk_14278B1E0[];
+extern unsigned char unk_14278B3E0[];
+extern unsigned char unk_14278B7E0[];
+extern unsigned char unk_14278C480[];
+extern unsigned char unk_14278E230[];
+extern unsigned char unk_14278F670[];
+extern unsigned char unk_1427BDC48[];
+extern unsigned char unk_1427BDC78[];
+extern unsigned char unk_1427BDC98[];
+extern unsigned char unk_1427C3E30[];
+extern unsigned char unk_1427CB560[];
+extern unsigned char unk_1427CCCD0[];
+extern unsigned char unk_1427CD5C0[];
+extern unsigned char unk_1427CE288[];
+extern unsigned char unk_1427CEDC0[];
+extern unsigned char unk_1427D62C8[];
+extern unsigned char unk_14282A388[];
+extern unsigned char unk_142859AD8[];
+extern unsigned char unk_14285E6E0[];
+extern unsigned char unk_1429073A0[];
+extern unsigned char unk_142976790[];
+extern unsigned char unk_142979A60[];
+char* sub_1402A1340(char* a1) { *(__int64*)(a1 + 0x8) = (__int64)unk_1425F0D40; *(__int64*)(a1 + 0x0) = (__int64)unk_1425F0D28; return a1; }
+char* sub_140382920(char* a1, char* a2) { *(__int64*)(a1 + 0x0) = (__int64)unk_1426A6E68; *(__int64*)(a1 + 0x8) = *(__int64*)(a2 + 0xc8); *(__int64*)(a1 + 0x10) = *(__int64*)(a2 + 0x1e0); *(__int64*)(a1 + 0x18) = *(__int64*)(a2 + 0x1e8); return a1; }
+char* sub_140463500(char* a1, char* a2) { *(unsigned int*)(a1 + 0x8) = (unsigned int)a2; *(__int64*)(a1 + 0x0) = (__int64)unk_1426BBF38; *(__int64*)(a1 + 0x10) = 0; *(__int64*)(a1 + 0x18) = 0; *(__int64*)(a1 + 0x20) = 0; *(__int64*)(a1 + 0x28) = 0; return a1; }
+char* sub_1404F9190(char* a1) { *(__int64*)(a1 + 0x10) = (__int64)(0); *(__int64*)(a1 + 0x8) = (__int64)unk_1425F4BB8; *(__int64*)(a1 + 0x0) = (__int64)unk_1426D2BA0; return a1; }
+char* sub_1405060B0(char* a1, char* a2, __int64 a3) { *(__int64*)(a1 + 0x8) = (__int64)a2; *(__int64*)(a1 + 0x0) = (__int64)unk_1426D6600; *(unsigned int*)(a1 + 0x10) = (unsigned int)a3; return a1; }
+char* sub_140A317B0(char* a1) { *(unsigned int*)(a1 + 0x18) = (unsigned int)(3); *(__int64*)(a1 + 0x0) = (__int64)unk_142783F80; *(__int64*)(a1 + 0x10) = 0; *(__int64*)(a1 + 0x20) = 0; *(__int64*)(a1 + 0x28) = 0; *(__int64*)(a1 + 0x30) = 0; *(unsigned int*)(a1 + 0x38) = 0; return a1; }
+char* sub_140A588D0(char* a1) { *(unsigned int*)(a1 + 0x18) = (unsigned int)(0); *(__int64*)(a1 + 0x0) = (__int64)unk_1427850B8; return a1; }
+char* sub_140A59330(char* a1) { *(unsigned int*)(a1 + 0x18) = (unsigned int)(0); *(__int64*)(a1 + 0x0) = (__int64)unk_142785098; return a1; }
+char* sub_140A593F0(char* a1) { *(unsigned int*)(a1 + 0x18) = (unsigned int)(0); *(__int64*)(a1 + 0x0) = (__int64)unk_142786638; return a1; }
+char* sub_140A82AC0(char* a1) { *(unsigned int*)(a1 + 0x18) = (unsigned int)(0); *(__int64*)(a1 + 0x0) = (__int64)unk_1427899C8; return a1; }
+char* sub_140A9A670(char* a1) { *(unsigned int*)(a1 + 0x18) = (unsigned int)(0); *(__int64*)(a1 + 0x0) = (__int64)unk_14278B1E0; return a1; }
+char* sub_140A9A9E0(char* a1) { *(unsigned int*)(a1 + 0x18) = (unsigned int)(0); *(__int64*)(a1 + 0x0) = (__int64)unk_14278B3E0; return a1; }
+char* sub_140A9AD20(char* a1) { *(unsigned int*)(a1 + 0x18) = (unsigned int)(0); *(__int64*)(a1 + 0x0) = (__int64)unk_14278B7E0; return a1; }
+char* sub_140A9BD70(char* a1) { *(unsigned int*)(a1 + 0x18) = (unsigned int)(0); *(__int64*)(a1 + 0x0) = (__int64)unk_14278C480; *(unsigned char*)(a1 + 0x38) = (unsigned char)(0); *(unsigned char*)(a1 + 0x48) = (unsigned char)(0); *(unsigned char*)(a1 + 0x54) = (unsigned char)(0); *(unsigned char*)(a1 + 0x59) = (unsigned char)(0); *(unsigned char*)(a1 + 0x5b) = (unsigned char)(0); *(unsigned char*)(a1 + 0x60) = (unsigned char)(0); *(unsigned char*)(a1 + 0x68) = (unsigned char)(0); *(unsigned char*)(a1 + 0x70) = (unsigned char)(0); *(unsigned char*)(a1 + 0x78) = (unsigned char)(0); *(unsigned char*)(a1 + 0x80) = (unsigned char)(0); *(unsigned char*)(a1 + 0x30) = (unsigned char)(1); return a1; }
+char* sub_140ADBAE0(char* a1) { *(unsigned int*)(a1 + 0x24) = (unsigned int)(4294967295); *(unsigned int*)(a1 + 0x18) = 0; *(__int64*)(a1 + 0x0) = (__int64)unk_14278F670; *(__int64*)(a1 + 0x28) = 0; *(__int64*)(a1 + 0x30) = 0; *(__int64*)(a1 + 0x38) = 0; *(unsigned int*)(a1 + 0x20) = 0; return a1; }
+char* sub_140ADEB20(char* a1) { *(unsigned int*)(a1 + 0x24) = (unsigned int)(4294967295); *(unsigned int*)(a1 + 0x18) = 0; *(__int64*)(a1 + 0x0) = (__int64)unk_14278E230; *(unsigned char*)(a1 + 0x20) = 0; *(unsigned int*)(a1 + 0x28) = 0; return a1; }
+char* sub_1411E7DA0(char* a1) { *(unsigned int*)(a1 + 0x18) = (unsigned int)(1); *(__int64*)(a1 + 0x0) = (__int64)unk_1427BDC48; *(__int64*)(a1 + 0x8) = (__int64)unk_1427BDC78; *(__int64*)(a1 + 0x10) = (__int64)unk_1427BDC98; return a1; }
+char* sub_141289780(char* a1) { *(__int64*)(a1 + 0x8) = (__int64)(0); *(__int64*)(a1 + 0x0) = (__int64)unk_1427C3E30; return a1; }
+char* sub_14134D5B0(char* a1, char* a2) { *(__int64*)(a1 + 0x8) = (__int64)a2; *(__int64*)(a1 + 0x20) = 0; *(__int64*)(a1 + 0x28) = 0; *(__int64*)(a1 + 0x30) = 0; *(__int64*)(a1 + 0x38) = 0; *(__int64*)(a1 + 0x0) = (__int64)unk_1427CB560; *(__int64*)(a1 + 0x14) = (__int64)(1084227584); *(unsigned int*)(a1 + 0x40) = (unsigned int)(157); *(unsigned int*)(a1 + 0x10) = (unsigned int)(259); return a1; }
+char* sub_14134D840(char* a1, char* a2) { *(__int64*)(a1 + 0x8) = (__int64)a2; *(__int64*)(a1 + 0x20) = 0; *(__int64*)(a1 + 0x28) = 0; *(__int64*)(a1 + 0x30) = 0; *(__int64*)(a1 + 0x38) = 0; *(__int64*)(a1 + 0x0) = (__int64)unk_1427CD5C0; *(unsigned int*)(a1 + 0x10) = (unsigned int)(257); *(__int64*)(a1 + 0x14) = (__int64)(1120403456); *(unsigned int*)(a1 + 0x40) = (unsigned int)(157); return a1; }
+char* sub_14134DBC0(char* a1, char* a2) { *(__int64*)(a1 + 0x8) = (__int64)a2; *(__int64*)(a1 + 0x0) = (__int64)unk_1427CEDC0; *(unsigned int*)(a1 + 0x14) = (unsigned int)(1084227584); *(unsigned int*)(a1 + 0x10) = (unsigned int)(257); *(__int64*)(a1 + 0x18) = (__int64)(0); return a1; }
+char* sub_14134DC30(char* a1, char* a2) { *(__int64*)(a1 + 0x8) = (__int64)a2; *(__int64*)(a1 + 0x20) = 0; *(__int64*)(a1 + 0x28) = 0; *(__int64*)(a1 + 0x30) = 0; *(__int64*)(a1 + 0x38) = 0; *(__int64*)(a1 + 0x0) = (__int64)unk_1427CCCD0; *(unsigned int*)(a1 + 0x10) = (unsigned int)(257); *(__int64*)(a1 + 0x14) = (__int64)(1085392668); *(unsigned int*)(a1 + 0x40) = (unsigned int)(157); return a1; }
+char* sub_14134DEE0(char* a1, char* a2) { *(__int64*)(a1 + 0x8) = (__int64)a2; *(__int64*)(a1 + 0x20) = 0; *(__int64*)(a1 + 0x28) = 0; *(__int64*)(a1 + 0x30) = 0; *(__int64*)(a1 + 0x38) = 0; *(__int64*)(a1 + 0x0) = (__int64)unk_1427CE288; *(unsigned int*)(a1 + 0x10) = (unsigned int)(257); *(__int64*)(a1 + 0x14) = (__int64)(1085392668); *(unsigned int*)(a1 + 0x40) = (unsigned int)(157); return a1; }
+char* sub_1414A2150(char* a1) { *(__int64*)(a1 + 0x0) = (__int64)unk_1427D62C8; *(__int64*)(a1 + 0x8) = 0; *(__int64*)(a1 + 0x18) = 0; *(__int64*)(a1 + 0x20) = 0; *(__int64*)(a1 + 0x28) = 0; *(__int64*)(a1 + 0x30) = 0; *(__int64*)(a1 + 0x38) = 0; *(__int64*)(a1 + 0x40) = 0; *(__int64*)(a1 + 0x48) = 0; *(__int64*)(a1 + 0x50) = 0; *(__int64*)(a1 + 0x58) = 0; return a1; }
+char* sub_141A3B3F0(char* a1, char* a2) { *(unsigned int*)(a1 + 0x8) = (unsigned int)a2; *(__int64*)(a1 + 0x0) = (__int64)unk_14282A388; return a1; }
+void sub_141CE0C40(char* a1) { *(__int64*)(a1 + 0x0) = (__int64)unk_14285E6E0; *(__int64*)(a1 + 0x20) = (__int64)unk_142859AD8; }
+char* sub_1420FAA00(char* a1) { *(__int64*)(a1 + 0x8) = (__int64)(18); *(__int64*)(a1 + 0x0) = (__int64)unk_1429073A0; return a1; }
+char* sub_1424E5130(char* a1) { *(unsigned char*)(a1 + 0x70) = (unsigned char)(2); *(unsigned int*)(a1 + 0x18) = 0; *(__int64*)(a1 + 0x0) = (__int64)unk_142976790; *(__int64*)(a1 + 0x40) = 0; *(__int64*)(a1 + 0x48) = 0; *(__int64*)(a1 + 0x50) = 0; return a1; }
+char* sub_142546470(char* a1) { *(__int64*)(a1 + 0x8) = (__int64)(0); *(__int64*)(a1 + 0x0) = (__int64)unk_142979A60; return a1; }
 } // namespace wow
