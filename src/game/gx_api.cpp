@@ -156399,4 +156399,8 @@ char* sub_141B0DA60(char* a1) { *(volatile unsigned int*)(a1 + 0xa8) = (unsigned
 void sub_141D6F080(char* a1, char* a2, __int64 a3) { *(volatile __int64*)(a1 + 0x0) = 0; *(volatile unsigned int*)(a1 + 0x1c) = 0; *(volatile __int64*)(a1 + 0x10) = (__int64)a2; *(volatile __int64*)(a1 + 0x8) = (__int64)a2; *(volatile unsigned int*)(a1 + 0x18) = (unsigned int)a3; }
 void sub_141EFCAC0(char* a1) { *(volatile __int64*)(a1 + 0x10) = 0; *(volatile __int64*)(a1 + 0x18) = 0; *(volatile unsigned int*)(a1 + 0x20) = (unsigned int)(1); }
 void sub_141F275C0(char* a1) { *(volatile __int64*)(a1 + 0x10) = 0; *(volatile __int64*)(a1 + 0x18) = 0; *(volatile __int64*)(a1 + 0x20) = 0; *(volatile unsigned char*)(a1 + 0x28) = (unsigned char)(1); }
+char* sub_140A98EA0(char* a1, char* a2, __int64 a3) { *(S16*)(a1 + 0x0) = *(S16*)(a2 + 0x0); *(unsigned int*)(a1 + 0x10) = (unsigned int)a3; return a1; }
+void sub_1414FD840(char* a1, char* a2) { *(S16*)(a1 + 0x714) = *(S16*)(a2 + 0x0); *(unsigned char*)(a1 + 0x8c4) = (unsigned char)(1); }
+void sub_1414FD8B0(char* a1, char* a2) { *(S16*)(a1 + 0x7b4) = *(S16*)(a2 + 0x0); *(unsigned char*)(a1 + 0x8c5) = (unsigned char)(1); }
+void sub_142529370(char* a1, char* a2) { *(S16*)(a1 + 0x0) = *(S16*)(a2 + 0x0); *(unsigned int*)(a1 + 0x10) = (unsigned int)(1); }
 } // namespace wow
