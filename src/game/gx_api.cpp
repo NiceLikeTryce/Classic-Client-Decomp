@@ -156403,4 +156403,6 @@ char* sub_140A98EA0(char* a1, char* a2, __int64 a3) { *(S16*)(a1 + 0x0) = *(S16*
 void sub_1414FD840(char* a1, char* a2) { *(S16*)(a1 + 0x714) = *(S16*)(a2 + 0x0); *(unsigned char*)(a1 + 0x8c4) = (unsigned char)(1); }
 void sub_1414FD8B0(char* a1, char* a2) { *(S16*)(a1 + 0x7b4) = *(S16*)(a2 + 0x0); *(unsigned char*)(a1 + 0x8c5) = (unsigned char)(1); }
 void sub_142529370(char* a1, char* a2) { *(S16*)(a1 + 0x0) = *(S16*)(a2 + 0x0); *(unsigned int*)(a1 + 0x10) = (unsigned int)(1); }
+char* sub_1402764D0(char* a1) { *(u32*)(a1+0x94) = 0; *(u32*)(a1+0x98) = 0; return a1; }
+char* sub_14029A450(char* a1) { *(u32*)a1 = 0x3f800000; *(u32*)(a1+4) = 0; *(u32*)(a1+8) = 0; *(u32*)(a1+12) = 0; return a1; }
 } // namespace wow
