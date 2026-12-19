@@ -156332,4 +156332,6 @@ void sub_14036DCA0(char* a1) { *(unsigned int*)(a1 + 0x58) |= 2; }
 void sub_1406047D0(char* a1) { *(unsigned char*)(a1 + 0x1) &= 0xfc; }
 void sub_14116F380(char* a1) { *(unsigned int*)(a1 + 0x8) |= 1; }
 void sub_1413CB500(char* a1) { *(unsigned int*)(a1 + 0x18) &= -9; }
+extern unsigned int g_1431D24C4;
+void sub_141910F60() { g_1431D24C4++; }
 } // namespace wow
