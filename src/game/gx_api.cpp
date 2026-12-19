@@ -156076,4 +156076,8 @@ bool sub_14212E830() { return false; }
 bool sub_14248E770() { return false; }
 extern __int64 sub_14250E470(void*);
 __int64 sub_14250BA00(char* a1) { return sub_14250E470(a1 + (48)); }
+extern int g_142BA4820;
+extern int g_142CAE650;
+int sub_140324AE0() { return g_142CAE650; }
+int sub_140A08F20() { return g_142BA4820; }
 } // namespace wow
