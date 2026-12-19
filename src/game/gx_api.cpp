@@ -156379,4 +156379,8 @@ extern unsigned char g_14325506C;
 bool sub_141673210() { return g_1431A6831 == 0; }
 bool sub_141BB5370() { return g_14325506C == 0; }
 bool sub_14252F430() { return g_142BACA55 != 0; }
+extern unsigned char g_142C931BC;
+extern unsigned char g_142F35A4C;
+bool sub_140229A10() { return (g_142C931BC & 0x3) != 0; }
+bool sub_1410C5640() { return (g_142F35A4C & 0x60) != 0; }
 } // namespace wow
