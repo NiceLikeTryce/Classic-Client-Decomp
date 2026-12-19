@@ -156334,4 +156334,10 @@ void sub_14116F380(char* a1) { *(unsigned int*)(a1 + 0x8) |= 1; }
 void sub_1413CB500(char* a1) { *(unsigned int*)(a1 + 0x18) &= -9; }
 extern unsigned int g_1431D24C4;
 void sub_141910F60() { g_1431D24C4++; }
+__int64 sub_140335690(char* a1) { return a1 ? *(__int64*)(a1 + 0xa0) : 0; }
+int sub_140A14CD0(char* a1) { return a1 ? *(int*)(a1 + 0x1c8) : 0; }
+__int64 sub_1420EB070(char* a1) { return a1 ? *(__int64*)(a1 + 0x448) : 0; }
+int sub_1420EBA40(char* a1) { return a1 ? *(int*)(a1 + 0x440) : 0; }
+int sub_1420EBA50(char* a1) { return a1 ? *(int*)(a1 + 0x43c) : 0; }
+int sub_142308170(char* a1) { return a1 ? *(int*)(a1 + 0xc) : 0; }
 } // namespace wow
