@@ -156588,3 +156588,13 @@ extern "C" bool sub_1413EAF50(unsigned char* self) {
     VObj_1413EAF50* obj = *(VObj_1413EAF50**)(self + 0x200);
     return obj->f7() != nullptr;
 }
+
+// Batch 860: 1 exact-match 33B struct-copy helper (33B)
+extern "C" bool sub_140B1DFB0(unsigned char* dst, const unsigned char* src) {
+    _mm_storeu_ps((float*)(dst + 0x20), _mm_loadu_ps((const float*)(src + 0x20)));
+    unsigned int a = *(const unsigned int*)(src + 0x38);
+    _mm_store_sd((double*)(dst + 0x30), _mm_load_sd((const double*)(src + 0x30)));
+    *(unsigned int*)(dst + 0x38) = a;
+    *(unsigned int*)(dst + 0x3C) = *(const unsigned int*)(src + 0x3C);
+    return true;
+}
