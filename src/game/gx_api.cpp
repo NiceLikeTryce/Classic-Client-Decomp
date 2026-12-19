@@ -156327,4 +156327,9 @@ bool sub_142545620(char* a1) { return *(__int64*)(a1 + 0x78) != 0; }
 bool sub_1406C3C40(char* a1) { return *(int*)(a1 + 0x158) != (int)(14); }
 bool sub_140941D10(char* a1) { return *(unsigned int*)(a1 + 0xb8) > (unsigned int)(0); }
 bool sub_1410FF7A0(char* a1) { return *(int*)(a1 + 0x458) != (int)(0); }
+void sub_14036D830(char* a1) { *(unsigned int*)(a1 + 0x58) |= 4; }
+void sub_14036DCA0(char* a1) { *(unsigned int*)(a1 + 0x58) |= 2; }
+void sub_1406047D0(char* a1) { *(unsigned char*)(a1 + 0x1) &= 0xfc; }
+void sub_14116F380(char* a1) { *(unsigned int*)(a1 + 0x8) |= 1; }
+void sub_1413CB500(char* a1) { *(unsigned int*)(a1 + 0x18) &= -9; }
 } // namespace wow
