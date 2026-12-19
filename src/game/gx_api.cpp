@@ -156359,4 +156359,11 @@ bool sub_1403955F0(__int64* a1, __int64* a2) { return *a1 == *a2; }
 bool sub_141095700(int* a1, int* a2) { return *a1 == *a2; }
 bool sub_140B8E9B0(char* a1, char* a2) { return *(int*)(a1 + 0x0) == *(int*)(a2 + 0x0) && *(int*)(a1 + 0x4) == *(int*)(a2 + 0x4); }
 bool sub_141F74050(char* a1, char* a2) { return *(int*)(a1 + 0x18) == *(int*)(a2 + 0x18) && *(int*)(a1 + 0x1c) == *(int*)(a2 + 0x1c) && *(int*)(a1 + 0x28) == *(int*)(a2 + 0x28); }
+void sub_1404C4430(char* a1, char* a2) { *(unsigned int*)(a2 + 0xac) = *(unsigned int*)(a1 + 0x2a0); *(unsigned int*)(a2 + 0xb0) = *(unsigned int*)(a1 + 0x2a4); }
+char* sub_1409CD1C0(char* a1, char* a2) { *(S16*)(a2 + 0x0) = *(S16*)(a1 + 0x10); return a2; }
+char* sub_141245200(char* a1, char* a2) { *(S16*)(a2 + 0x0) = *(S16*)(a1 + 0x70); return a2; }
+char* sub_141956650(char* a1, char* a2) { *(unsigned int*)(a2 + 0x0) = *(unsigned int*)(a1 + 0x34); *(unsigned int*)(a2 + 0x4) = *(unsigned int*)(a1 + 0x38); *(unsigned int*)(a2 + 0x8) = *(unsigned int*)(a1 + 0x3c); return a2; }
+char* sub_1421D4150(char* a1, char* a2) { *(__int64*)(a2 + 0x0) = *(__int64*)(a1 + 0x0); return a2; }
+void sub_142314D30(char* a1, char* a2) { *(unsigned int*)(a2 + 0x0) = *(unsigned int*)(a1 + 0x0); *(unsigned int*)(a2 + 0x4) = *(unsigned int*)(a1 + 0x4); }
+char* sub_142508A30(char* a1, char* a2) { *(__int64*)(a2 + 0x0) = *(__int64*)(a1 + 0x0); *(__int64*)(a2 + 0x8) = *(__int64*)(a1 + 0x8); return a2; }
 } // namespace wow
