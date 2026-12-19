@@ -156366,4 +156366,5 @@ char* sub_141956650(char* a1, char* a2) { *(unsigned int*)(a2 + 0x0) = *(unsigne
 char* sub_1421D4150(char* a1, char* a2) { *(__int64*)(a2 + 0x0) = *(__int64*)(a1 + 0x0); return a2; }
 void sub_142314D30(char* a1, char* a2) { *(unsigned int*)(a2 + 0x0) = *(unsigned int*)(a1 + 0x0); *(unsigned int*)(a2 + 0x4) = *(unsigned int*)(a1 + 0x4); }
 char* sub_142508A30(char* a1, char* a2) { *(__int64*)(a2 + 0x0) = *(__int64*)(a1 + 0x0); *(__int64*)(a2 + 0x8) = *(__int64*)(a1 + 0x8); return a2; }
+unsigned int sub_1411EB7A0(char* a1) { return *(unsigned int*)(a1 + 0xc) << 2; }
 } // namespace wow

@@ -260910,3 +260910,4 @@ address,rva,size,name,status,unit,unwind_rva
 0x1421d4150,0x21d4150,10,sub_1421D4150,matched,src/game/gx_api.cpp,
 0x142314d30,0x2314d30,11,sub_142314D30,matched,src/game/gx_api.cpp,
 0x142508a30,0x2508a30,18,sub_142508A30,matched,src/game/gx_api.cpp,
+0x1411eb7a0,0x11eb7a0,7,sub_1411EB7A0,matched,src/game/gx_api.cpp,
