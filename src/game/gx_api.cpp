@@ -156464,3 +156464,110 @@ char* sub_14236D910(char* a1) { *(unsigned char*)(a1 + 0x0) = 33; *(unsigned cha
 char* sub_1424DB670(char* a1) { *(unsigned int*)(a1 + 0x18) = (unsigned int)(0); *(__int64*)(a1 + 0x0) = (__int64)unk_142975B58; *(unsigned char*)(a1 + 0x24) = 0; *(unsigned char*)(a1 + 0x25) = 0; return a1; }
 void sub_140B1B640(char* a1) { *(unsigned char*)(a1 + 0x0) = 0; *(unsigned char*)(a1 + 0x1) = 0; *(unsigned int*)(a1 + 0x4) = 0; *(unsigned int*)(a1 + 0x8) = 0; }
 } // namespace wow
+
+// Batch 858: 7 exact-match 60B constructors (420B)
+extern "C" void* unk_1427CCB08[];
+extern "C" void* sub_14134D500(void* self, void* arg) {
+    unsigned char* p = (unsigned char*)self;
+    *(void**)(p + 0x08) = arg;
+    *(volatile unsigned int*)(p + 0x18) = 0;
+    *(unsigned long long*)(p + 0x20) = 0;
+    *(unsigned long long*)(p + 0x28) = 0;
+    *(unsigned long long*)(p + 0x30) = 0;
+    *(unsigned long long*)(p + 0x38) = 0;
+    *(void***)(p + 0x00) = unk_1427CCB08;
+    *(float*)(p + 0x14) = 5.0f;
+    *(unsigned int*)(p + 0x10) = 0x00000101u;
+    *(unsigned int*)(p + 0x40) = 0x0000009Du;
+    return self;
+}
+extern "C" void* unk_1427CB560[];
+extern "C" void* sub_14134D670(void* self, void* arg) {
+    unsigned char* p = (unsigned char*)self;
+    *(void**)(p + 0x08) = arg;
+    *(volatile unsigned int*)(p + 0x18) = 0;
+    *(unsigned long long*)(p + 0x20) = 0;
+    *(unsigned long long*)(p + 0x28) = 0;
+    *(unsigned long long*)(p + 0x30) = 0;
+    *(unsigned long long*)(p + 0x38) = 0;
+    *(void***)(p + 0x00) = unk_1427CB560;
+    *(float*)(p + 0x14) = 5.0f;
+    *(unsigned int*)(p + 0x10) = 0x00000101u;
+    *(unsigned int*)(p + 0x40) = 0x0000009Du;
+    return self;
+}
+extern "C" void* unk_1427CE630[];
+extern "C" void* sub_14134D6B0(void* self, void* arg) {
+    unsigned char* p = (unsigned char*)self;
+    *(void**)(p + 0x08) = arg;
+    *(volatile unsigned int*)(p + 0x18) = 0;
+    *(unsigned long long*)(p + 0x20) = 0;
+    *(unsigned long long*)(p + 0x28) = 0;
+    *(unsigned long long*)(p + 0x30) = 0;
+    *(unsigned long long*)(p + 0x38) = 0;
+    *(void***)(p + 0x00) = unk_1427CE630;
+    *(float*)(p + 0x14) = 5.0f;
+    *(unsigned int*)(p + 0x10) = 0x00000101u;
+    *(unsigned int*)(p + 0x40) = 0x0000009Du;
+    return self;
+}
+extern "C" void* unk_1427CEBF8[];
+extern "C" void* sub_14134D940(void* self, void* arg) {
+    unsigned char* p = (unsigned char*)self;
+    *(void**)(p + 0x08) = arg;
+    *(volatile unsigned int*)(p + 0x18) = 0;
+    *(unsigned long long*)(p + 0x20) = 0;
+    *(unsigned long long*)(p + 0x28) = 0;
+    *(unsigned long long*)(p + 0x30) = 0;
+    *(unsigned long long*)(p + 0x38) = 0;
+    *(void***)(p + 0x00) = unk_1427CEBF8;
+    *(float*)(p + 0x14) = 5.0f;
+    *(unsigned int*)(p + 0x10) = 0x00000101u;
+    *(unsigned int*)(p + 0x40) = 0x0000009Du;
+    return self;
+}
+extern "C" void* unk_1427CD950[];
+extern "C" void* sub_14134D980(void* self, void* arg) {
+    unsigned char* p = (unsigned char*)self;
+    *(void**)(p + 0x08) = arg;
+    *(volatile unsigned int*)(p + 0x18) = 0;
+    *(unsigned long long*)(p + 0x20) = 0;
+    *(unsigned long long*)(p + 0x28) = 0;
+    *(unsigned long long*)(p + 0x30) = 0;
+    *(unsigned long long*)(p + 0x38) = 0;
+    *(void***)(p + 0x00) = unk_1427CD950;
+    *(float*)(p + 0x14) = 5.0f;
+    *(unsigned int*)(p + 0x10) = 0x00000101u;
+    *(unsigned int*)(p + 0x40) = 0x0000009Du;
+    return self;
+}
+extern "C" void* unk_1427CDEA8[];
+extern "C" void* sub_14134DB50(void* self, void* arg) {
+    unsigned char* p = (unsigned char*)self;
+    *(void**)(p + 0x08) = arg;
+    *(volatile unsigned int*)(p + 0x18) = 0;
+    *(unsigned long long*)(p + 0x20) = 0;
+    *(unsigned long long*)(p + 0x28) = 0;
+    *(unsigned long long*)(p + 0x30) = 0;
+    *(unsigned long long*)(p + 0x38) = 0;
+    *(void***)(p + 0x00) = unk_1427CDEA8;
+    *(float*)(p + 0x14) = 5.0f;
+    *(unsigned int*)(p + 0x10) = 0x00000101u;
+    *(unsigned int*)(p + 0x40) = 0x0000009Du;
+    return self;
+}
+extern "C" void* unk_1427CDCE0[];
+extern "C" void* sub_14134DEA0(void* self, void* arg) {
+    unsigned char* p = (unsigned char*)self;
+    *(void**)(p + 0x08) = arg;
+    *(volatile unsigned int*)(p + 0x18) = 0;
+    *(unsigned long long*)(p + 0x20) = 0;
+    *(unsigned long long*)(p + 0x28) = 0;
+    *(unsigned long long*)(p + 0x30) = 0;
+    *(unsigned long long*)(p + 0x38) = 0;
+    *(void***)(p + 0x00) = unk_1427CDCE0;
+    *(float*)(p + 0x14) = 5.0f;
+    *(unsigned int*)(p + 0x10) = 0x00000101u;
+    *(unsigned int*)(p + 0x40) = 0x0000009Du;
+    return self;
+}
