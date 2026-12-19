@@ -69369,7 +69369,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140A64010,0x00A64010,30,sub_140A64010,wip,src/game/block_041.cpp,
 0x0000000140A64030,0x00A64030,168,sub_140A64030,wip,src/game/block_041.cpp,0x02998410
 0x0000000140A640E0,0x00A640E0,207,sub_140A640E0,wip,src/game/block_041.cpp,0x0299D39C
-0x0000000140A641B0,0x00A641B0,13,sub_140A641B0,todo,src/game/block_006.cpp,
+0x0000000140A641B0,0x00A641B0,13,sub_140A641B0,matched,src/game/gx_api.cpp,
 0x0000000140A642B0,0x00A642B0,30,sub_140A642B0,matched,src/game/sweep_templates_52.cpp,0x0298F6CC
 0x0000000140A642D0,0x00A642D0,32,sub_140A642D0,wip,src/game/block_041.cpp,
 0x0000000140A64390,0x00A64390,127,sub_140A64390,wip,src/game/block_041.cpp,0x0298F608

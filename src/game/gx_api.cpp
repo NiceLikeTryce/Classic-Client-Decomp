@@ -156383,4 +156383,5 @@ extern unsigned char g_142C931BC;
 extern unsigned char g_142F35A4C;
 bool sub_140229A10() { return (g_142C931BC & 0x3) != 0; }
 bool sub_1410C5640() { return (g_142F35A4C & 0x60) != 0; }
+bool sub_140A641B0(char* a1, char* a2) { float t = *(volatile float*)(a2+0x20); *(float*)(a1+0x20) = t; return true; }
 } // namespace wow
