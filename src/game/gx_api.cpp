@@ -156571,3 +156571,20 @@ extern "C" void* sub_14134DEA0(void* self, void* arg) {
     *(unsigned int*)(p + 0x40) = 0x0000009Du;
     return self;
 }
+
+// Batch 859: 1 exact-match 28B virtual-call helper (28B)
+struct VObj_1413EAF50 {
+    virtual void* f0() = 0;
+    virtual void* f1() = 0;
+    virtual void* f2() = 0;
+    virtual void* f3() = 0;
+    virtual void* f4() = 0;
+    virtual void* f5() = 0;
+    virtual void* f6() = 0;
+    virtual void* f7() = 0;
+};
+
+extern "C" bool sub_1413EAF50(unsigned char* self) {
+    VObj_1413EAF50* obj = *(VObj_1413EAF50**)(self + 0x200);
+    return obj->f7() != nullptr;
+}
