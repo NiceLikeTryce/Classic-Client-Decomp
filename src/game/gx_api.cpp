@@ -164174,3 +164174,66 @@ extern "C" uint64_t sub_140874B00(struct s_140874b00_1 *rcx, uint32_t *rdx) {
 extern "C" uint64_t sub_140875710(uint64_t *rcx) {
     return (rcx[0x10] + 9) << 4;
 }
+
+// Zword Queue Wave (off=8000): 7 exact-match functions (343B)
+extern "C" void sub_140884B50(uint64_t rcx, uint64_t rdx) {
+    if (rcx == rdx) return;
+    uint64_t v1 = rcx;
+    do {
+        if (v1 != 0) {
+            *(uint32_t*)v1 = 0;
+            *(uint16_t*)(v1 + 4) = 0;
+        }
+        v1 = v1 + 6;
+    } while (v1 != rdx);
+}
+extern "C" uint64_t sub_140885FF0(uint64_t *rcx, uint32_t rdx) {
+    uint64_t v1 = rdx;
+    return *(uint32_t*)(rcx[0x25] + (v1 + v1 * 4) * 8 + 0x14);
+}
+extern "C" uint64_t sub_1408A6AD0(uint64_t *rcx, uint64_t rdx, uint32_t r8) {
+    *(uint64_t*)rdx = *(uint64_t*)(((uint64_t)(int32_t)r8 << 6) + *rcx + 0x20);
+    return rdx;
+}
+extern "C" uint64_t sub_1408CAA00(...);
+extern "C" uint64_t sub_1408CBC20(uint16_t *rcx, uint16_t rdx) {
+    uint64_t v1 = rcx[0xd0];
+    if ((rcx[0xd0] & 0x90) != 0) return v1;
+    rcx[0xd0] = (rcx[0xd0] & 0xffdf) | rdx | 0x80;
+    sub_1408CAA00(rcx) ;
+    rcx[0xd0] = rcx[0xd0] & 0xff7f;
+    return 0xff7f;
+}
+extern "C" uint64_t sub_14152BC20(...);
+struct s_1408d2070_1 {
+    uint8_t pad_0[0xc];
+    uint32_t field_c;
+    uint8_t pad_10[4];
+    uint8_t field_14;
+};
+extern "C" uint64_t sub_1408D2070(struct s_1408d2070_1 *rcx, uint8_t rdx) {
+    uint64_t v1 = sub_14152BC20(rcx->field_c) ;
+    rcx->field_14 = rdx;
+    return v1;
+}
+extern "C" uint64_t sub_1405ACBE0(...);
+extern "C" uint64_t sub_1408CFC60(...);
+extern "C" uint64_t sub_1408D1560(...);
+extern "C" uint64_t sub_1408D2770(uint8_t *rcx, uint64_t rdx, uint8_t r8, uint32_t r9) {
+    *(uint64_t*)(rcx + 0x394) = 0xffffffffffffffff;
+    *(uint32_t*)(rcx + 0x390) = 0;
+    *(uint32_t*)(rcx + 0x39c) = 0xffffffff;
+    *(uint64_t*)(rcx + 0x3a8) = 0;
+    rcx[0x3b0] = r8;
+    uint32_t v1 = sub_1405ACBE0(rdx, 1) ;
+    if (v1 == 0) return 2;
+    rcx[0x384] = 1;
+    uint64_t v2 = (uint64_t)(r9 > 2 ? 0 : r9);
+    uint64_t v3 = sub_1408D1560(rcx, v1, v2) ;
+    if ((uint32_t)v3 != 0) return v3;
+    return sub_1408CFC60(rcx, v2) ;
+}
+extern "C" uint64_t sub_1408E06B0(uint64_t rcx, uint64_t rdx, uint64_t r8, uint8_t *r9) {
+    *r9 = 0;
+    return 0;
+}
