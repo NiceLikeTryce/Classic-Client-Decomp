@@ -160555,3 +160555,81 @@ extern "C" ItemF8_AC2E30* sub_140AC2E30(const ItemF8_AC2E30* first, const ItemF8
     }
     return dst;
 }
+
+// Zword Queue Wave (off=900): 7 exact-match functions (336B)
+extern "C" uint64_t sub_1404D6F30(uint64_t *rcx, uint64_t rdx, uint64_t r8) {
+    *rcx = r8;
+    return 3;
+}
+struct s_141d0c4e0_1 {
+    uint8_t pad_0[0x2d4];
+    uint8_t field_2d4;
+    uint8_t pad_2d5[7];
+    uint32_t field_2dc;
+};
+struct s_141d0c4e0_2 {
+    struct s_141d0c4e0_1 *field_0;
+    uint8_t pad_8[0x381];
+    uint8_t field_389;
+};
+extern "C" uint64_t sub_141D0C4E0(struct s_141d0c4e0_2 *rcx) {
+    uint8_t v1 = rcx->field_389;
+    uint8_t v2 = v1;
+    struct s_141d0c4e0_1 *v3 = rcx->field_0;
+    if ((v1 & 0xf) == 0) {
+        v3->field_2dc = v3->field_2dc + ((uint32_t)v1 >> 4);
+        v2 = rcx->field_389;
+    }
+    uint8_t v4 = v2;
+    if ((v4 & 0xf0) == 0) v3->field_2dc = v3->field_2dc - (v4 & 0xf);
+    if ((int32_t)v3->field_2dc > 0x40) {
+        v3->field_2d4 = v3->field_2d4 | 2;
+        v3->field_2dc = 0x40;
+        return 0;
+    }
+    if ((int32_t)v3->field_2dc < 0) v3->field_2dc = 0;
+    v3->field_2d4 = v3->field_2d4 | 2;
+    return 0;
+}
+extern "C" uint64_t sub_1420886B0(...);
+extern "C" uint64_t sub_142088E80(...);
+extern "C" void sub_142088F20(uint32_t *rcx, uint32_t rdx, uint32_t r8, uint32_t r9, uint32_t stack_28) {
+    if (rdx != rcx[0x33] || r9 != rcx[0x34]) {
+        rcx[0x33] = rdx;
+        rcx[0x34] = r9;
+        sub_142088E80(rcx, 0) ;
+    }
+    uint32_t v1 = stack_28;
+    if (r8 == rcx[0x66] && v1 == rcx[0x67]) return;
+    rcx[0x66] = r8;
+    rcx[0x67] = v1;
+    sub_142088E80(rcx, 1) ;
+    sub_1420886B0(rcx + 0x68 , r8, v1) ;
+}
+extern "C" uint64_t sub_141C996B0(...);
+extern "C" uint64_t sub_141C9B000(...);
+extern "C" uint64_t sub_141C7AF40(uint64_t rcx, uint64_t rdx, uint64_t r8) {
+    uint64_t local_res20;
+    uint64_t v1 = sub_141C9B000(rcx, &local_res20) ;
+    if ((uint32_t)v1 != 0) return v1;
+    return sub_141C996B0(local_res20, rdx, r8) ;
+}
+extern "C" uint64_t sub_1414FE430(uint64_t rcx, uint32_t rdx) {
+    return rcx + 0x18 + (uint64_t)rdx * 0x98;
+}
+extern "C" void sub_1411932A0(uint32_t *rcx) {
+    rcx[0x17] = rcx[0x17] | 0x10000;
+}
+extern "C" uint64_t sub_140A12E10(uint32_t rcx, uint64_t rdx, uint32_t r8) {
+    return (uint32_t)(rdx + rcx * r8);
+}
+
+// Batch 944b: sub_140AC7180 (81B, 100.0% exact match via Zword blueprint)
+extern "C" void sub_140B0FE50(void*, const void*);
+struct ItemF8_AC7180 { unsigned char b[0xf8]; };
+extern "C" ItemF8_AC7180* sub_140AC7180(const ItemF8_AC7180* first, const ItemF8_AC7180* last, ItemF8_AC7180* dst) {
+    for (; first != last; ++dst, ++first) {
+        sub_140B0FE50(dst, first);
+    }
+    return dst;
+}
