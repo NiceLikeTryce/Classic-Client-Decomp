@@ -156829,3 +156829,32 @@ extern "C" bool sub_140B5A7D0(const unsigned char* self) {
     return true;
 }
 #pragma float_control(pop)
+
+// Batch 877: 1 exact-match 481B 22-float validator (481B; CSV size corrected 62->481)
+#pragma float_control(precise, off, push)
+extern "C" bool sub_140B5B650(const unsigned char* self) {
+    if (sub_1405271E0((double)*(const float*)(self + 0x4)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x8)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0xC)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x10)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x14)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x18)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x1C)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x20)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x24)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x28)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x2C)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x30)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x34)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x38)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x3C)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x40)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x44)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x48)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x4C)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x50)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x54)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x58)) > 0) return false;
+    return true;
+}
+#pragma float_control(pop)
