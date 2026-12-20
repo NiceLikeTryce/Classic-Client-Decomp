@@ -167955,3 +167955,73 @@ extern "C" uint64_t sub_1414C4E00(...);
 extern "C" uint64_t sub_1423A5BC0(uint64_t *rcx) {
     return (uint8_t)sub_1414C4E00(rcx[5]) ;
 }
+
+// Zword Queue Wave (off=43000): 4 exact-match functions (205B)
+extern "C" uint64_t sub_1423C6280(...);
+struct s_1423e0d50_1 {
+    uint64_t field_0;
+    uint8_t pad_8[0x18];
+    uint8_t field_20;
+};
+extern "C" void sub_1423E0D50(struct s_1423e0d50_1 *rcx) {
+    if (rcx->field_20 != 0) {
+        sub_1423C6280(rcx->field_0) ;
+        rcx->field_0 = 0;
+    }
+}
+struct s_1423e1ec0_1 {
+    uint64_t field_0;
+    uint32_t field_8;
+    uint32_t field_c;
+    uint32_t field_10;
+    uint32_t field_14;
+    uint32_t field_18;
+    uint32_t field_1c;
+    uint8_t field_20;
+};
+struct s_1423e1ec0_2 {
+    uint64_t field_0;
+    uint32_t field_8;
+    uint32_t field_c;
+    uint32_t field_10;
+};
+extern "C" uint64_t sub_1423E1EC0(struct s_1423e1ec0_1 *rcx, struct s_1423e1ec0_2 *rdx, uint8_t r8) {
+    if (rcx->field_20 != 0) {
+        sub_1423C6280(rcx->field_0) ;
+        rcx->field_0 = 0;
+    }
+    rcx->field_20 = r8;
+    rcx->field_14 = rdx->field_c;
+    rcx->field_8 = rdx->field_8;
+    rcx->field_c = rdx->field_8;
+    rcx->field_0 = rdx->field_0;
+    rcx->field_10 = 0xffffffff;
+    uint32_t v1 = rdx->field_10;
+    rcx->field_18 = v1;
+    rcx->field_1c = 0;
+    return v1;
+}
+struct s_1423f12a0_1 {
+    uint8_t pad_0[4];
+    uint32_t field_4;
+    uint8_t pad_8[0x10];
+    uint64_t field_18;
+};
+extern "C" uint64_t sub_1423F12A0(struct s_1423f12a0_1 *rcx, int32_t rdx) {
+    uint32_t v1 = (uint32_t)(rdx >> 1);
+    uint32_t v2 = (uint32_t)((int32_t)(uint64_t)v1 / (int32_t)((uint32_t)(rcx->field_4 - 1)));
+    return *(uint16_t*)(rcx->field_18 + (uint64_t)(int32_t)(v2 + v1) * 8 + 4);
+}
+struct s_142409c90_1 {
+    uint8_t pad_0[8];
+    uint32_t field_8;
+    uint8_t pad_c[0xa];
+    uint8_t field_16;
+};
+extern "C" void sub_142409C90(struct s_142409c90_1 *rcx, uint8_t rdx, uint8_t r8) {
+    if (rdx != 2 || r8 != rdx) {
+        rcx->field_8 = 0xffffffff;
+        return;
+    }
+    rcx->field_16 = 0;
+}
