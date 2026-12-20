@@ -156875,3 +156875,16 @@ extern "C" bool sub_140C77880(const unsigned char* self) {
     return true;
 }
 #pragma float_control(pop)
+
+// Batch 879: 2 exact-match 45B float-check helpers
+#pragma float_control(precise, off, push)
+extern "C" bool sub_140C00510(const unsigned char* self) {
+    float f = *(const float*)(self + 0x8);
+    return f == 3.675045352538265e-41f || sub_1405271E0((double)f) <= 0;
+}
+
+extern "C" bool sub_140C6B9D0(const unsigned char* self) {
+    float f = *(const float*)(self + 0xC);
+    return f == 3.675045352538265e-41f || sub_1405271E0((double)f) <= 0;
+}
+#pragma float_control(pop)
