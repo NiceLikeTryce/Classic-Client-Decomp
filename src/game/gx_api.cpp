@@ -156685,3 +156685,10 @@ extern "C" int sub_1409E8CC0() {
 extern "C" void sub_141260F90(unsigned char* self, float dt) {
     *(long long*)(self + 0x1E0) += _mm_cvt_ss2si(_mm_set_ss(dt * 4.590513639281668e-41f));
 }
+
+// Batch 867: 1 exact-match 29B flag-check helper (29B; CSV size corrected 277->29)
+extern "C" unsigned int sub_141CE9510(unsigned char* self) {
+    if (*(unsigned long long*)(self + 0x1F0) != 0 || *(unsigned long long*)(self + 0x200) != 0)
+        return 0x2C;
+    return 0;
+}
