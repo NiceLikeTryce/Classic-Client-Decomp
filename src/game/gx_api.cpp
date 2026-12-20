@@ -156669,3 +156669,14 @@ extern "C" Elem4_14136B210* sub_14136B210(Elem4_14136B210* first, Elem4_14136B21
     }
     return dst;
 }
+
+// Batch 865: 1 exact-match 45B getter helper (45B; CSV size corrected 108->45)
+extern "C" unsigned int g_142BA43F4;
+extern "C" unsigned char** sub_1409F5D40(unsigned int);
+
+extern "C" int sub_1409E8CC0() {
+    unsigned char** p = sub_1409F5D40(g_142BA43F4);
+    if (p)
+        return *(*p + 0x27D);
+    return -1;
+}
