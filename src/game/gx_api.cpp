@@ -157402,3 +157402,31 @@ extern "C" bool sub_1424E7F40(unsigned char* dst, const unsigned char* src) {
     sub_1409A6350(dst + 0x40, src + 0x40);
     return true;
 }
+
+// Batch 898: 2 exact-match wide-offset struct-copy helpers (143B)
+extern "C" void sub_140AFA410(void*, const void*);
+extern "C" bool sub_140B1F8F0(unsigned char* dst, const unsigned char* src) {
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    *(uint32_t*)(dst + 0x24) = *(const uint32_t*)(src + 0x24);
+    *(uint32_t*)(dst + 0x40) = *(const uint32_t*)(src + 0x40);
+    sub_140AFA410(dst + 0x28, src + 0x28);
+    return true;
+}
+extern "C" void sub_140BDF1A0(void*, const void*);
+extern "C" bool sub_140BE4AB0(unsigned char* dst, const unsigned char* src) {
+    *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+    *(uint32_t*)(dst + 0x04) = *(const uint32_t*)(src + 0x04);
+    *(uint32_t*)(dst + 0x08) = *(const uint32_t*)(src + 0x08);
+    *(uint32_t*)(dst + 0x0c) = *(const uint32_t*)(src + 0x0c);
+    *(uint32_t*)(dst + 0x10) = *(const uint32_t*)(src + 0x10);
+    *(uint32_t*)(dst + 0x14) = *(const uint32_t*)(src + 0x14);
+    *(uint32_t*)(dst + 0x18) = *(const uint32_t*)(src + 0x18);
+    *(uint32_t*)(dst + 0x1c) = *(const uint32_t*)(src + 0x1c);
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    *(uint32_t*)(dst + 0x24) = *(const uint32_t*)(src + 0x24);
+    *(uint32_t*)(dst + 0x28) = *(const uint32_t*)(src + 0x28);
+    *(uint32_t*)(dst + 0x2c) = *(const uint32_t*)(src + 0x2c);
+    dst[0x48] = src[0x48];
+    sub_140BDF1A0(dst + 0x30, src + 0x30);
+    return true;
+}
