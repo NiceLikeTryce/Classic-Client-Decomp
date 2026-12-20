@@ -157069,3 +157069,17 @@ extern "C" bool sub_140C6B5B0(unsigned char* self) {
     if (self[0x2A0] != 0 && !sub_140BB8750(self + 0x1B0)) return false;
     return true;
 }
+
+// Batch 891: 1 exact-match 103B float+optional-3-float validator
+#pragma float_control(precise, off, push)
+extern "C" bool sub_140C61670(void* self_v) {
+    const unsigned char* self = (const unsigned char*)self_v;
+    if (sub_1405271E0((double)*(const float*)(self + 0x04)) > 0) return false;
+    if (self[0x14] != 0) {
+        if (sub_1405271E0((double)*(const float*)(self + 0x0C)) > 0) return false;
+        if (sub_1405271E0((double)*(const float*)(self + 0x08)) > 0) return false;
+        if (sub_1405271E0((double)*(const float*)(self + 0x10)) > 0) return false;
+    }
+    return true;
+}
+#pragma float_control(pop)
