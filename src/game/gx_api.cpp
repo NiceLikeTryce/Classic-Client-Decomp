@@ -157100,3 +157100,12 @@ extern "C" void sub_140BE3200(unsigned char* self) {
     sub_140C4A6E0(self + 8);
     *(unsigned int*)(self + 0x80) = 0;
 }
+
+// Batch 893: 1 exact-match copy-and-call helpers
+extern "C" void sub_140AFA060(void*, const void*);
+extern "C" bool sub_140B21840(unsigned char* dst, const unsigned char* src) {
+    dst[0x20] = src[0x20];
+    *(unsigned int*)(dst + 0x24) = *(const unsigned int*)(src + 0x24);
+    sub_140AFA060(dst + 0x28, src + 0x28);
+    return true;
+}
