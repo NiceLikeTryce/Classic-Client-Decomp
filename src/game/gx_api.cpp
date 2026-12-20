@@ -159347,3 +159347,35 @@ extern "C" ItemA8_ABF240* sub_140ABF240(const ItemA8_ABF240* first, const ItemA8
     }
     return dst;
 }
+
+// Zword Factory Wave: 3 exact-match functions (42B)
+extern "C" uint64_t sub_141437E30(uint64_t *rcx) {
+    *(uint32_t*)(rcx[1] + 8) = 0;
+    uint64_t v1 = rcx[1];
+    *(uint32_t*)(v1 + 0xc) = 0xffffffff;
+    return v1;
+}
+extern "C" uint64_t sub_1414A1D60(uint32_t *rcx) {
+    uint32_t v1 = rcx[0x15] - 1;
+    rcx[0x15] = v1;
+    return v1;
+}
+extern "C" uint64_t sub_14105D8B0(...);
+extern "C" void sub_1417AC830(uint64_t rcx, uint64_t rdx, uint64_t r8, uint32_t r9) {
+    if (r9 != 0) return;
+    sub_14105D8B0(); return; 
+}
+
+// Batch 931: sub_1411BD1F0 (86B, 100.0% exact match via Zword blueprint)
+extern "C" void sub_1411BD8B0(uint32_t*, uint32_t, uint32_t, uint64_t);
+extern "C" uint32_t sub_14119E3C0();
+extern "C" void sub_1411AA5D0(uint32_t*);
+extern "C" uint64_t sub_14119F1E0(uint32_t*);
+extern "C" uint64_t sub_1411BD1F0(uint32_t* self, uint32_t a, uint64_t b) {
+    uint32_t t = sub_14119E3C0();
+    sub_1411BD8B0(self, a, t, b);
+    sub_1411AA5D0(self);
+    uint32_t v = self[0x16] >> 11;
+    if ((v & 1) == 0) return v;
+    return sub_14119F1E0(self);
+}
