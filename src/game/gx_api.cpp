@@ -156752,3 +156752,12 @@ extern "C" Big_141BE8D80* sub_141BE8D80(Big_141BE8D80* cur, Big_141BE8D80* end, 
     }
     return cur;
 }
+
+// Batch 871: 1 exact-match 54B wmemcmp helper (54B; CSV size corrected 915->54)
+extern "C" int sub_1411E3EA0(const unsigned short* a, const unsigned short* b, unsigned long long n) {
+    for (; n != 0; --n, ++a, ++b) {
+        if (*a != *b)
+            return *a < *b ? -1 : 1;
+    }
+    return 0;
+}
