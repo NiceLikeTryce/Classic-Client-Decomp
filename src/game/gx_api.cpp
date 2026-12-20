@@ -156816,3 +156816,16 @@ extern "C" bool sub_140B5AE30(const unsigned char* self) {
     return true;
 }
 #pragma float_control(pop)
+
+// Batch 876: 1 exact-match 112B 3-float validator (112B; CSV size corrected 86->112)
+#pragma float_control(precise, off, push)
+extern "C" bool sub_140B5A7D0(const unsigned char* self) {
+    float a = *(const float*)(self + 0x08);
+    if (a != 0.0f && sub_1405271E0((double)a) > 0) return false;
+    float b = *(const float*)(self + 0x0C);
+    if (b != 0.0f && sub_1405271E0((double)b) > 0) return false;
+    float c = *(const float*)(self + 0x10);
+    if (c != 0.0f && sub_1405271E0((double)c) > 0) return false;
+    return true;
+}
+#pragma float_control(pop)
