@@ -159148,3 +159148,17 @@ extern "C" bool sub_140B43730(unsigned char* dst, const unsigned char* src) {
     }
     return true;
 }
+
+// Batch 914: 4 exact-match bool-cmp helpers (36B)
+extern "C" bool sub_14036C7E0(const unsigned char* self) {
+    return *(const uint64_t*)(self + 0x18) != 0;
+}
+extern "C" bool sub_14036C800(const unsigned char* self) {
+    return *(const uint64_t*)(self + 0x28) != 0;
+}
+extern "C" bool sub_1414C4E20(const unsigned char* self) {
+    return *(const uint64_t*)(self + 0x40) != 0;
+}
+extern "C" bool sub_141B3AC00(const unsigned char* self) {
+    return *(const uint64_t*)(self + 0x38) != 0;
+}
