@@ -165660,3 +165660,110 @@ extern "C" uint64_t sub_14195EEA0(uint32_t *rcx) {
     rcx[0x2a] = rcx[0x2a] & 0xffffafff;
     return v1;
 }
+
+// Zword Queue Wave (off=31000): 17 exact-match functions (358B)
+struct s_141a13990_1 {
+    uint64_t field_0;
+    uint64_t field_8;
+};
+struct s_141a13990_2 {
+    uint64_t field_0;
+    uint64_t field_8;
+};
+extern "C" uint64_t sub_141A13990(uint64_t *rcx, struct s_141a13990_2 *rdx) {
+    struct s_141a13990_1 *v1 = (struct s_141a13990_1 *)rcx[2];
+    if (rdx->field_0 != v1->field_0 || rdx->field_8 != v1->field_8) return 0;
+    return 1;
+}
+extern "C" uint64_t sub_141A4E970(...);
+extern "C" uint64_t sub_141A4EBD0(uint64_t rcx, uint64_t rdx, uint64_t r8, uint64_t r9) {
+    return sub_141A4E970(rcx, rdx, rdx, r8,  r9) ;
+}
+extern "C" uint64_t sub_141A50CF0(uint32_t *rcx, uint8_t rdx) {
+    rcx[0xf] = rcx[0xf] & 0xffefffff;
+    uint32_t v1 = (uint32_t)rdx << 0x14;
+    rcx[0xf] = rcx[0xf] | v1;
+    return v1;
+}
+struct s_141a52210_1 {
+    uint8_t pad_0[0x3c];
+    uint32_t field_3c;
+    uint8_t pad_40[0x40];
+    uint32_t field_80;
+    uint8_t pad_84[0x78];
+    uint16_t field_fc;
+};
+extern "C" uint64_t sub_141A52210(struct s_141a52210_1 *rcx, uint32_t *rdx, uint32_t *r8, uint32_t *r9) {
+    if (rcx == 0 || (rcx->field_3c & 0x100) == 0) return 0;
+    *r8 = rcx->field_80;
+    *rdx = rcx->field_fc;
+    *r9 = 0;
+    return 1;
+}
+extern "C" uint64_t sub_141A52240(uint32_t *rcx, uint32_t *rdx, uint32_t *r8) {
+    if (rcx == 0 || !((rcx[0xf] >> 8) & 1)) return 0;
+    *rdx = (rcx[0xf] >> 0xd) & 1;
+    *r8 = (rcx[0xf] >> 0xe) & 1;
+    return 1;
+}
+extern "C" void sub_141A53490(uint8_t rcx, uint8_t *rdx) {
+    rdx[0x3b2] = rcx;
+}
+extern "C" void sub_141A56540(uint32_t *rcx) {
+    rcx[0xea] = rcx[0xea] & 0xffefffff;
+}
+extern "C" void sub_141A565F0(uint8_t *rcx, uint8_t rdx) {
+    rcx[0xc] = rcx[0xc] & 0xfe;
+    rcx[0xc] = rcx[0xc] | rdx;
+}
+extern "C" uint64_t sub_141A57900(uint32_t *rcx, uint8_t rdx) {
+    rcx[2] = rcx[2] & 0xffff7fff;
+    uint32_t v1 = (uint32_t)rdx << 0xf;
+    rcx[2] = rcx[2] | v1;
+    return v1;
+}
+extern "C" uint64_t sub_141A579E0(uint32_t *rcx, uint8_t rdx) {
+    rcx[0xeb] = rcx[0xeb] & 0xfffffffd;
+    uint32_t v1 = rdx;
+    uint32_t v2 = v1 + v1;
+    rcx[0xeb] = rcx[0xeb] | v2;
+    return v2;
+}
+extern "C" uint64_t sub_141A57EF0(uint32_t *rcx, uint8_t rdx) {
+    rcx[0xeb] = rcx[0xeb] & 0xffffffbf;
+    uint32_t v1 = (uint32_t)rdx << 6;
+    rcx[0xeb] = rcx[0xeb] | v1;
+    return v1;
+}
+extern "C" uint64_t sub_141A57FE0(uint32_t *rcx, uint8_t rdx) {
+    rcx[2] = rcx[2] & 0xffbfffff;
+    uint32_t v1 = (uint32_t)rdx << 0x16;
+    rcx[2] = rcx[2] | v1;
+    return v1;
+}
+extern "C" uint64_t sub_141A580A0(uint32_t *rcx, uint8_t rdx) {
+    rcx[0xeb] = rcx[0xeb] & 0xfffffffb;
+    uint32_t v1 = (uint32_t)rdx << 2;
+    rcx[0xeb] = rcx[0xeb] | v1;
+    return v1;
+}
+extern "C" uint64_t sub_141A580E0(uint64_t *rcx, uint8_t rdx) {
+    uint64_t v1 = rcx[3];
+    *(uint8_t*)(v1 + 0xdab0) = rdx;
+    return v1;
+}
+extern "C" uint64_t sub_141A58340(uint64_t *rcx) {
+    uint64_t v1 = rcx[0xa];
+    *(uint64_t*)(v1 + 0xd6e0) = 0;
+    return v1;
+}
+extern "C" uint64_t sub_141A58390(uint64_t *rcx) {
+    return rcx[0xa] + 0xd6e0;
+}
+extern "C" uint64_t sub_14238AB10(...);
+extern "C" void sub_141A67FC0(uint64_t *rcx) {
+    if (rcx[5] != 0) {
+        sub_14238AB10(rcx[5]) ;
+        rcx[5] = 0;
+    }
+}
