@@ -158934,3 +158934,11 @@ extern "C" bool sub_1424C5DC0(unsigned char* dst, const unsigned char* src) {
     sub_1424EF740(dst + 0x20, src + 0x20);
     return true;
 }
+
+// Batch 906: 1 exact-match wide self-check copy helpers (36B)
+extern "C" void sub_1424EF780(void*, const void*);
+extern "C" bool sub_1424C5DF0(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    sub_1424EF780(dst + 0x20, src + 0x20);
+    return true;
+}
