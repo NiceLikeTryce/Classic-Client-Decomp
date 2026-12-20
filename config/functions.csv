@@ -261699,3 +261699,4 @@ address,rva,size,name,status,unit,unwind_rva
 0x141500D50,0x01500D50,23,sub_141500D50,matched,src/game/gx_api.cpp,
 0x1415064B0,0x015064B0,36,sub_1415064B0,matched,src/game/gx_api.cpp,
 0x14150CC90,0x0150CC90,18,sub_14150CC90,matched,src/game/gx_api.cpp,
+0x141524E30,0x01524E30,46,sub_141524E30,matched,src/game/gx_api.cpp,
