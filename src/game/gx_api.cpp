@@ -168538,3 +168538,57 @@ extern "C" uint64_t sub_14238B260(uint64_t rcx, uint8_t *rdx) {
     if (*(uint8_t*)(rcx + 0x1331) == 0) return rcx + 0x2c4;
     return rcx + 0x35c;
 }
+
+// Zword Queue Wave (off=81000): 2 exact-match functions (154B)
+extern "C" uint64_t sub_14041BC90(uint64_t rcx, uint64_t rdx) {
+    return rdx + 0x108;
+}
+struct s_14191e090_1 {
+    uint8_t pad_0[0x40];
+    uint8_t field_40;
+    uint8_t pad_41[7];
+    uint64_t field_48;
+    uint8_t pad_50[0x10];
+    uint32_t field_60;
+    uint8_t pad_64[0x24];
+    uint64_t field_88;
+    uint8_t pad_90[0x10];
+    uint32_t field_a0;
+    uint8_t pad_a4[4];
+    uint64_t field_a8;
+    uint8_t pad_b0[0x10];
+    uint32_t field_c0;
+    uint8_t pad_c4[4];
+    uint64_t field_c8;
+    uint8_t pad_d0[0x10];
+    uint32_t field_e0;
+    uint8_t pad_e4[0xc];
+    uint64_t field_f0;
+    uint8_t pad_f8[0x10];
+    uint32_t field_108;
+    uint8_t pad_10c[4];
+    uint64_t field_110;
+    uint8_t pad_118[0x10];
+    uint32_t field_128;
+    uint8_t pad_12c[0x1f4c];
+    uint64_t field_2078;
+    uint8_t pad_2080[0x10];
+    uint32_t field_2090;
+};
+extern "C" void sub_14191E090(struct s_14191e090_1 *rcx) {
+    rcx->field_40 = 0;
+    rcx->field_48 = 8;
+    rcx->field_60 = 0x3f800000;
+    rcx->field_88 = 8;
+    rcx->field_a0 = 0x3f800000;
+    rcx->field_a8 = 8;
+    rcx->field_c0 = 0x3f800000;
+    rcx->field_c8 = 8;
+    rcx->field_e0 = 0x3f800000;
+    rcx->field_f0 = 8;
+    rcx->field_108 = 0x3f800000;
+    rcx->field_110 = 8;
+    rcx->field_128 = 0x3f800000;
+    rcx->field_2078 = 8;
+    rcx->field_2090 = 0x3f800000;
+}
