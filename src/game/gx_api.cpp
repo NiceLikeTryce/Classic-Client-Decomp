@@ -156898,3 +156898,15 @@ extern "C" bool sub_140BB5AA0(const unsigned char* self) {
     return true;
 }
 #pragma float_control(pop)
+
+// Batch 881: 1 exact-match 109B tag+4-float validator (109B; CSV row corrected from 0x140BB5D6C/92B)
+#pragma float_control(precise, off, push)
+extern "C" bool sub_140BB5D70(const unsigned char* self) {
+    if ((*(const unsigned long long*)(self + 0x08) >> 58) >= 0x35) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x10)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x1C)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x18)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x14)) > 0) return false;
+    return true;
+}
+#pragma float_control(pop)
