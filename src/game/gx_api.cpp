@@ -156598,3 +156598,18 @@ extern "C" bool sub_140B1DFB0(unsigned char* dst, const unsigned char* src) {
     *(unsigned int*)(dst + 0x3C) = *(const unsigned int*)(src + 0x3C);
     return true;
 }
+
+// Batch 861: 1 exact-match 62B sort-wrapper helper (62B)
+struct Item16_1403EBBF0 { unsigned long long a, b; };
+struct Vec_1403EBBF0 { Item16_1403EBBF0* data; unsigned long long size; };
+extern "C" void sub_1403F0DB0(void*);
+extern "C" void sub_1403EA500(Item16_1403EBBF0*, Item16_1403EBBF0*, long long, void*);
+extern "C" char unk_1403EC6A0;
+
+extern "C" bool sub_1403EBBF0(void* a, Vec_1403EBBF0* b) {
+    sub_1403F0DB0(a);
+    Item16_1403EBBF0* begin = b->data;
+    Item16_1403EBBF0* end = b->data + b->size;
+    sub_1403EA500(begin, end, end - begin, &unk_1403EC6A0);
+    return b->size == 0;
+}

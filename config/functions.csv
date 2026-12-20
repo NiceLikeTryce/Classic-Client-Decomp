@@ -25357,7 +25357,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001403EBB30,0x003EBB30,80,sub_1403EBB30,wip,src/game/block_015.cpp,0x029A1D20
 0x00000001403EBB80,0x003EBB80,5,sub_1403EBB80,matched,src/game/sweep_templates_42.cpp,
 0x00000001403EBB90,0x003EBB90,56,sub_1403EBB90,matched,src/game/gx_api.cpp,
-0x00000001403EBBF0,0x003EBBF0,62,sub_1403EBBF0,wip,src/game/block_012.cpp,
+0x00000001403EBBF0,0x003EBBF0,62,sub_1403EBBF0,matched,src/game/block_012.cpp,
 0x00000001403EBC30,0x003EBC30,19,sub_1403EBC30,matched,src/game/gx_api.cpp,
 0x00000001403EBC90,0x003EBC90,45,sub_1403EBC90,matched,src/game/gx_api.cpp,
 0x00000001403EC200,0x003EC200,992,sub_1403EC200,wip,src/game/block_015.cpp,0x029ABE1C
