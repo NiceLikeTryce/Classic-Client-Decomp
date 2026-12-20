@@ -159100,3 +159100,13 @@ extern "C" bool sub_140B1DCE0(unsigned char* dst, const unsigned char* src) {
     sub_140AF17B0(dst + 0x50, src + 0x50);
     return true;
 }
+
+// Batch 911: 1 exact-match unaligned copy helpers (57B)
+extern "C" bool sub_140C1A020(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    dst[0x38] = src[0x38];
+    _mm_storeu_ps((float*)(dst + 0x28), _mm_loadu_ps((const float*)(src + 0x28)));
+    sub_1405B8E40(dst + 0x40, src + 0x40);
+    return true;
+}
