@@ -161170,3 +161170,73 @@ extern "C" Item3F8_1BE8DC0* sub_141BE8DC0(const Item3F8_1BE8DC0* first, const It
     }
     return dst;
 }
+
+// Zword Queue Wave (off=3900): 6 exact-match functions (180B)
+extern "C" uint64_t sub_1414FA260(uint64_t rcx, uint64_t rdx) {
+    return rcx + (rdx + rdx) * 8;
+}
+extern "C" uint64_t sub_140B877A0(...);
+extern "C" void sub_140AB0F90(uint64_t rcx, uint64_t rdx) {
+    if (rcx == rdx) return;
+    uint64_t v1 = rcx;
+    do {
+        if (v1 != 0) sub_140B877A0(v1) ;
+        v1 = v1 + 0x128;
+    } while (v1 != rdx);
+}
+struct s_140536810_1 {
+    uint64_t field_0;
+    uint64_t field_8;
+    uint64_t field_10;
+};
+extern "C" uint64_t sub_140536810(struct s_140536810_1 *rcx, uint32_t rdx) {
+    uint64_t v1 = rcx->field_10;
+    if (v1 == rcx->field_0) return v1;
+    if (v1 == rcx->field_8 && rdx == 0xffffffff) return v1;
+    v1 = v1 - 1;
+    rcx->field_10 = v1;
+    return v1;
+}
+struct s_141165230_1 {
+    uint8_t pad_0[0xd658];
+    uint64_t field_d658;
+    uint64_t field_d660;
+};
+extern "C" uint64_t sub_141165230(struct s_141165230_1 *rcx, uint64_t rdx, uint64_t r8) {
+    rcx->field_d658 = rdx;
+    uint64_t v1 = rdx != 0 ? r8 : 0;
+    rcx->field_d660 = v1;
+    return v1;
+}
+struct s_141e751b0_1 {
+    uint8_t pad_0[8];
+    uint64_t field_8;
+    uint8_t pad_10[4];
+    uint32_t field_14;
+};
+struct s_141e751b0_2 {
+    uint8_t pad_0[8];
+    uint64_t field_8;
+    uint8_t pad_10[4];
+    uint32_t field_14;
+};
+extern "C" void sub_141E751B0(struct s_141e751b0_2 *rcx, struct s_141e751b0_1 *rdx) {
+    if ((uint64_t)rdx != (uint64_t)rcx) {
+        uint64_t v1 = rcx->field_8;
+        rcx->field_8 = rdx->field_8;
+        rdx->field_8 = v1;
+        uint32_t v2 = rcx->field_14;
+        rcx->field_14 = rdx->field_14;
+        rdx->field_14 = v2;
+    }
+}
+struct s_1421a49a0_1 {
+    uint64_t field_0;
+    uint64_t field_8;
+    uint8_t pad_10[8];
+    uint64_t field_18;
+};
+extern "C" uint64_t sub_1421A49A0(struct s_1421a49a0_1 *rcx) {
+    if (rcx->field_8 <= 1 && *(uint32_t*)(rcx->field_0) <= 0) return 0xffffffffffffffff;
+    return rcx->field_18;
+}
