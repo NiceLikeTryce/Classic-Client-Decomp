@@ -157109,3 +157109,10 @@ extern "C" bool sub_140B21840(unsigned char* dst, const unsigned char* src) {
     sub_140AFA060(dst + 0x28, src + 0x28);
     return true;
 }
+
+// Batch 894: 1 exact-match helpers (38B)
+extern "C" bool sub_140BB7880(void*);
+extern "C" bool sub_140BB56E0(unsigned char* self) {
+    if (self[0x5440] != 0 && !sub_140BB7880(self + 0x40)) return false;
+    return true;
+}
