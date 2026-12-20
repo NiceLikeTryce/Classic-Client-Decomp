@@ -261700,3 +261700,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x1415064B0,0x015064B0,36,sub_1415064B0,matched,src/game/gx_api.cpp,
 0x14150CC90,0x0150CC90,18,sub_14150CC90,matched,src/game/gx_api.cpp,
 0x141524E30,0x01524E30,46,sub_141524E30,matched,src/game/gx_api.cpp,
+0x1415853A0,0x015853A0,122,sub_1415853A0,matched,src/game/gx_api.cpp,
+0x1415C7320,0x015C7320,26,sub_1415C7320,matched,src/game/gx_api.cpp,
+0x1415D7700,0x015D7700,25,sub_1415D7700,matched,src/game/gx_api.cpp,
+0x1415D8440,0x015D8440,23,sub_1415D8440,matched,src/game/gx_api.cpp,

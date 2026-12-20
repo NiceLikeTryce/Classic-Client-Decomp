@@ -165326,3 +165326,78 @@ extern "C" void sub_141524E30(uint64_t *rcx) {
         rcx[8] = 0;
     }
 }
+
+// Zword Queue Wave (off=25000): 4 exact-match functions (196B)
+struct s_1415853a0_1 {
+    uint8_t pad_0[8];
+    uint64_t field_8;
+    uint32_t field_10;
+    uint32_t field_14;
+    uint32_t field_18;
+    uint32_t field_1c;
+    uint32_t field_20;
+    uint32_t field_24;
+    uint32_t field_28;
+};
+struct s_1415853a0_2 {
+    uint8_t pad_0[8];
+    uint64_t field_8;
+    uint32_t field_10;
+    uint32_t field_14;
+    uint32_t field_18;
+    uint32_t field_1c;
+    uint32_t field_20;
+    uint32_t field_24;
+    uint32_t field_28;
+};
+extern "C" void sub_1415853A0(struct s_1415853a0_1 *rcx, struct s_1415853a0_2 *rdx) {
+    if ((uint64_t)rdx != (uint64_t)rcx) {
+        uint32_t v1 = rcx->field_18;
+        rcx->field_18 = rdx->field_18;
+        rdx->field_18 = v1;
+        uint32_t v2 = rcx->field_1c;
+        rcx->field_1c = rdx->field_1c;
+        rdx->field_1c = v2;
+        uint32_t v3 = rcx->field_20;
+        rcx->field_20 = rdx->field_20;
+        rdx->field_20 = v3;
+        uint32_t v4 = rcx->field_24;
+        rcx->field_24 = rdx->field_24;
+        rdx->field_24 = v4;
+        uint32_t v5 = rcx->field_28;
+        rcx->field_28 = rdx->field_28;
+        rdx->field_28 = v5;
+        uint32_t v6 = rcx->field_10;
+        rcx->field_10 = rdx->field_10;
+        rdx->field_10 = v6;
+        uint64_t v7 = rcx->field_8;
+        rcx->field_8 = rdx->field_8;
+        rdx->field_8 = v7;
+        uint32_t v8 = rcx->field_14;
+        rcx->field_14 = rdx->field_14;
+        rdx->field_14 = v8;
+    }
+}
+extern "C" uint64_t sub_1415D7720(...);
+extern "C" uint64_t sub_1415C7320() {
+    sub_1415D7720(1, 1) ;
+    return 1;
+}
+extern "C" uint64_t sub_1410C63F0(...);
+extern "C" uint64_t sub_1415D7700() {
+    sub_1415D7720(1, 1) ;
+    return sub_1410C63F0(); 
+}
+extern "C" uint64_t sub_14109B160(...);
+struct s_1415d8440_1 {
+    uint8_t pad_0[0x20];
+    uint8_t field_20;
+    uint8_t field_21;
+};
+extern "C" void sub_1415D8440(struct s_1415d8440_1 *rcx) {
+    if (rcx->field_20 != 0) {
+        sub_14109B160(1) ; return; 
+    }
+    if (rcx->field_21 == 0) return;
+    sub_14109B160(1) ; return; 
+}
