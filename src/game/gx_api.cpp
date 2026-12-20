@@ -156910,3 +156910,15 @@ extern "C" bool sub_140BB5D70(const unsigned char* self) {
     return true;
 }
 #pragma float_control(pop)
+
+// Batch 882: 1 exact-match 67B call+float+call validator
+extern "C" bool sub_140C61AB0(void*);
+extern "C" bool sub_140C61380(void*);
+
+#pragma float_control(precise, off, push)
+extern "C" bool sub_1424EF870(unsigned char* self) {
+    return sub_140C61AB0(self)
+        && sub_1405271E0((double)*(const float*)(self + 0xF0)) <= 0
+        && sub_140C61380(self);
+}
+#pragma float_control(pop)
