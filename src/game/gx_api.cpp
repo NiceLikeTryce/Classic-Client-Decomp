@@ -158984,3 +158984,78 @@ extern "C" void sub_141045380(unsigned char* self) {
     self[0x09] = 0x00;
     self[0x04] = 0x00;
 }
+
+// Batch 908: 8 exact-match vtable zero-init constructors (255B)
+extern "C" const void* g_vtbl_142784070;
+extern "C" unsigned char* sub_140A32F60(unsigned char* self) {
+    *(const void**)self = &g_vtbl_142784070;
+    *(uint64_t*)(self + 0x08) = 0;
+    *(uint64_t*)(self + 0x10) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    *(uint32_t*)(self + 0x20) = 0;
+    *(uint64_t*)(self + 0x28) = 0;
+    *(uint64_t*)(self + 0x30) = 0;
+    *(uint64_t*)(self + 0x38) = 0;
+    *(uint32_t*)(self + 0x40) = 0;
+    *(uint64_t*)(self + 0x48) = 0;
+    return self;
+}
+extern "C" const void* g_vtbl_14278DE98;
+extern "C" unsigned char* sub_140AA8F00(unsigned char* self) {
+    *(const void**)self = &g_vtbl_14278DE98;
+    *(uint64_t*)(self + 0x08) = 0;
+    *(uint64_t*)(self + 0x10) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    return self;
+}
+extern "C" const void* g_vtbl_1427D6BB0;
+extern "C" unsigned char* sub_1414AC390(unsigned char* self) {
+    *(const void**)self = &g_vtbl_1427D6BB0;
+    *(uint64_t*)(self + 0x08) = 0;
+    *(uint64_t*)(self + 0x10) = 0;
+    *(uint32_t*)(self + 0x18) = 0;
+    return self;
+}
+extern "C" const void* g_vtbl_14284EEF8;
+extern "C" unsigned char* sub_141C3FBC0(unsigned char* self) {
+    *(const void**)self = &g_vtbl_14284EEF8;
+    *(uint64_t*)(self + 0x20) = 0;
+    *(uint64_t*)(self + 0x28) = 0;
+    *(uint64_t*)(self + 0x08) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    *(uint64_t*)(self + 0x10) = 0;
+    return self;
+}
+extern "C" const void* g_vtbl_14285E518;
+extern "C" unsigned char* sub_141CDE8E0(unsigned char* self) {
+    *(const void**)self = &g_vtbl_14285E518;
+    *(uint64_t*)(self + 0x10) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    return self;
+}
+extern "C" const void* g_vtbl_14285E5A8;
+extern "C" unsigned char* sub_141CDEC30(unsigned char* self) {
+    *(const void**)self = &g_vtbl_14285E5A8;
+    *(uint64_t*)(self + 0x0c) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    *(uint64_t*)(self + 0x20) = 0;
+    return self;
+}
+extern "C" const void* g_vtbl_142967F60;
+extern "C" unsigned char* sub_1423A56B0(unsigned char* self) {
+    *(const void**)self = &g_vtbl_142967F60;
+    *(uint64_t*)(self + 0x08) = 0;
+    *(uint32_t*)(self + 0x10) = 0;
+    self[0x14] = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    *(uint64_t*)(self + 0x20) = 0;
+    return self;
+}
+extern "C" const void* g_vtbl_142976640;
+extern "C" unsigned char* sub_1424DE680(unsigned char* self) {
+    *(const void**)self = &g_vtbl_142976640;
+    *(uint64_t*)(self + 0x08) = 0;
+    *(uint64_t*)(self + 0x10) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    return self;
+}
