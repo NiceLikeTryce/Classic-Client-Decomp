@@ -159134,3 +159134,17 @@ extern "C" unsigned char* sub_1421D1267(unsigned char* self) {
     *(uint64_t*)(self + 0x18) = 0;
     return self;
 }
+
+// Batch 913: exact-match copy helper sub_140B43730 (67B) - hits 55,500!
+extern "C" bool sub_140B43730(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    dst += 0x20;
+    src += 0x20;
+    if (dst != src) {
+        *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+        *(uint32_t*)(dst + 0x04) = *(const uint32_t*)(src + 0x04);
+        _mm_storeu_ps((float*)(dst + 0x08), _mm_loadu_ps((const float*)(src + 0x08)));
+        sub_140C4A9D0(dst + 0x18, src + 0x18);
+    }
+    return true;
+}
