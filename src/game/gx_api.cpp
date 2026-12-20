@@ -156772,3 +156772,11 @@ extern "C" bool sub_140BFFD30(unsigned char* self) {
     return (f == 0.0f || sub_1405271E0((double)f) <= 0) && sub_140C00B40(self);
 }
 #pragma float_control(pop)
+
+// Batch 873: 1 exact-match 45B float-check helper (45B; CSV size corrected 48->45)
+#pragma float_control(precise, off, push)
+extern "C" bool sub_140C00540(const unsigned char* self) {
+    float f = *(const float*)(self + 0x28);
+    return f == 3.675045352538265e-41f || sub_1405271E0((double)f) <= 0;
+}
+#pragma float_control(pop)
