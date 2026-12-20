@@ -158646,3 +158646,70 @@ extern "C" void sub_1421AEA90(unsigned char* self) {
     _mm_storeu_ps((float*)(self + 0x20), _mm_setzero_ps());
     _mm_storeu_ps((float*)(self + 0x30), _mm_setzero_ps());
 }
+
+// Batch 904: 10 exact-match pure-copy helpers (260B)
+extern "C" unsigned char* sub_141203000(unsigned char* dst, const unsigned char* src) {
+    *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+    *(uint32_t*)(dst + 0x04) = *(const uint32_t*)(src + 0x04);
+    return dst;
+}
+extern "C" void sub_141495350(unsigned char* dst, const unsigned char* src) {
+    *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+    *(uint64_t*)(dst + 0x08) = *(const uint64_t*)(src + 0x08);
+}
+extern "C" unsigned char* sub_141578200(unsigned char* dst, const unsigned char* src) {
+    *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+    *(uint32_t*)(dst + 0x04) = *(const uint32_t*)(src + 0x04);
+    *(uint32_t*)(dst + 0x08) = *(const uint32_t*)(src + 0x08);
+    *(uint32_t*)(dst + 0x0c) = *(const uint32_t*)(src + 0x0c);
+    *(uint32_t*)(dst + 0x10) = *(const uint32_t*)(src + 0x10);
+    *(uint32_t*)(dst + 0x14) = *(const uint32_t*)(src + 0x14);
+    *(uint32_t*)(dst + 0x18) = *(const uint32_t*)(src + 0x18);
+    *(uint32_t*)(dst + 0x1c) = *(const uint32_t*)(src + 0x1c);
+    return dst;
+}
+extern "C" void sub_14157B010(unsigned char* dst, const unsigned char* src) {
+    *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+    dst[0x04] = src[0x04];
+}
+extern "C" unsigned char* sub_14159B130(unsigned char* dst, const unsigned char* src) {
+    *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+    *(uint32_t*)(dst + 0x04) = *(const uint32_t*)(src + 0x04);
+    *(uint32_t*)(dst + 0x08) = *(const uint32_t*)(src + 0x08);
+    return dst;
+}
+extern "C" unsigned char* sub_1415A0220(unsigned char* dst, const unsigned char* src) {
+    *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+    *(uint32_t*)(dst + 0x04) = *(const uint32_t*)(src + 0x04);
+    *(uint32_t*)(dst + 0x08) = *(const uint32_t*)(src + 0x08);
+    *(uint32_t*)(dst + 0x0c) = *(const uint32_t*)(src + 0x0c);
+    *(uint32_t*)(dst + 0x10) = *(const uint32_t*)(src + 0x10);
+    *(uint32_t*)(dst + 0x14) = *(const uint32_t*)(src + 0x14);
+    *(uint32_t*)(dst + 0x18) = *(const uint32_t*)(src + 0x18);
+    *(uint32_t*)(dst + 0x1c) = *(const uint32_t*)(src + 0x1c);
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    return dst;
+}
+extern "C" void sub_141BE8980(unsigned char* dst, const unsigned char* src) {
+    *(uint64_t*)(dst + 0x00) = *(const uint64_t*)(src + 0x00);
+    *(uint64_t*)(dst + 0x08) = *(const uint64_t*)(src + 0x08);
+    *(uint64_t*)(dst + 0x10) = *(const uint64_t*)(src + 0x10);
+    *(uint64_t*)(dst + 0x18) = *(const uint64_t*)(src + 0x18);
+}
+extern "C" void sub_1421ECBF0(unsigned char* dst, const unsigned char* src) {
+    *(uint64_t*)(dst + 0x00) = *(const uint64_t*)(src + 0x00);
+    *(uint32_t*)(dst + 0x08) = *(const uint32_t*)(src + 0x08);
+}
+extern "C" unsigned char* sub_1424952D0(unsigned char* dst, const unsigned char* src) {
+    *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+    *(uint32_t*)(dst + 0x08) = *(const uint32_t*)(src + 0x08);
+    *(uint32_t*)(dst + 0x04) = *(const uint32_t*)(src + 0x04);
+    dst[0x0c] = src[0x0c];
+    return dst;
+}
+extern "C" void sub_142528240(unsigned char* dst, const unsigned char* src) {
+    *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+    *(uint32_t*)(dst + 0x04) = *(const uint32_t*)(src + 0x04);
+    *(uint32_t*)(dst + 0x08) = *(const uint32_t*)(src + 0x08);
+    dst[0x0c] = src[0x0c];
+}
