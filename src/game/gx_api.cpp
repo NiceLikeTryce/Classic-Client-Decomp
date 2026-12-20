@@ -164706,3 +164706,67 @@ extern "C" uint64_t sub_14119C5E0(uint64_t *rcx) {
     if (v1 != 0) v1[6] = v1[6] & 0xfdffffff;
     return (uint64_t)v1;
 }
+
+// Zword Queue Wave (off=20000): 9 exact-match functions (265B)
+extern "C" uint64_t sub_1411A9D60(uint64_t *rcx) {
+    uint32_t *v1 = *(uint32_t **)(rcx + 0x1b );
+    if (v1 != 0) v1[6] = v1[6] | 0x2000000;
+    return (uint64_t)v1;
+}
+extern "C" uint64_t sub_1411C6560(uint64_t rcx, uint64_t *rdx, uint64_t r8, uint32_t *r9) {
+    *rdx = rcx + 0x20;
+    *r9 = 0x40;
+    return rcx + 0x20;
+}
+struct s_1411c71c0_1 {
+    uint8_t pad_0[0x180];
+    uint32_t field_180;
+    uint32_t field_184;
+    uint32_t field_188;
+};
+extern "C" void sub_1411C71C0(struct s_1411c71c0_1 *rcx, uint32_t rdx, uint32_t r8, uint32_t r9) {
+    rcx->field_180 = rdx;
+    rcx->field_184 = r8;
+    rcx->field_188 = r9;
+}
+extern "C" uint64_t sub_1411D5D80(...);
+extern "C" uint64_t sub_1411DB0C0(...);
+struct s_1411d5c40_1 {
+    uint8_t pad_0[0x28];
+    uint32_t field_28;
+    uint8_t pad_2c[4];
+    uint64_t field_30;
+};
+struct s_1411d5c40_2 {
+    uint8_t pad_0[8];
+    uint32_t field_8;
+    uint8_t pad_c[0xbc];
+    uint64_t field_c8;
+};
+extern "C" uint64_t sub_1411D5C40(struct s_1411d5c40_2 *rcx, uint64_t rdx) {
+    uint32_t v1 = rcx->field_8;
+    struct s_1411d5c40_1 *v2 = (struct s_1411d5c40_1 *)sub_1411DB0C0(rdx + 0x620, v1, 0, 0) ;
+    v2->field_28 = v1;
+    v2->field_30 = (uint64_t)rcx;
+    sub_1411D5D80(rdx, rcx, 0) ;
+    uint64_t v3 = rcx->field_c8;
+    if ((v3 & 1) != 0 || v3 == 0) return v3;
+    return sub_1411D5D80(rdx, rcx, 1) ;
+}
+extern "C" uint64_t sub_1411DCFD0(uint32_t *rcx, uint32_t *rdx) {
+    if (rcx[1] == rdx[1] || rcx[1] == 0x7f000001 || rdx[1] == 0x7f000001) return 1;
+    return 0;
+}
+extern "C" uint64_t sub_1411E4960(uint64_t rcx, uint64_t rdx, uint32_t *r8) {
+    *r8 = 8;
+    return 1;
+}
+extern "C" uint64_t sub_1411EC050(uint64_t *rcx, uint32_t rdx) {
+    return *(uint32_t*)(rcx[3] + (uint64_t)rdx * 4);
+}
+extern "C" uint64_t sub_1411EC170(uint64_t rcx, uint64_t rdx) {
+    return *(uint32_t*)(rcx * 0x64 + rdx + 0x60);
+}
+extern "C" uint64_t sub_1411EF7D0(uint64_t *rcx, uint32_t rdx, uint32_t r8) {
+    return (uint64_t)(*(uint32_t*)(*(uint64_t*)(((uint64_t)(int32_t)rdx << 5) + rcx[2] + 0x1d8) + (uint64_t)r8 * 4));
+}
