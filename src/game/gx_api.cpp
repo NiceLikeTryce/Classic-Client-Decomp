@@ -167250,3 +167250,72 @@ extern "C" void sub_141F5C250(uint64_t rcx, uint64_t rdx) {
         v1 = v1 + 0xe0;
     } while (v1 != rdx);
 }
+
+// Zword Queue Wave (off=37500): 6 exact-match functions (199B)
+extern "C" uint64_t sub_141F7A890(uint64_t rcx, uint64_t *rdx) {
+    *(uint64_t*)rcx = *rdx * 0x3e8;
+    return rcx;
+}
+extern "C" uint64_t sub_141F7E6C0(...);
+extern "C" uint64_t sub_141F7A8B0(uint64_t rcx, uint8_t *rdx) {
+    uint32_t v1 = sub_141F7E6C0(rcx) ;
+    if (v1 != 0xffffffff) *rdx = v1;
+    return rcx;
+}
+struct s_141f80400_1 {
+    uint64_t field_0;
+    uint32_t field_8;
+    uint8_t pad_c[4];
+    uint64_t field_10;
+    uint8_t field_18;
+    uint8_t pad_19[7];
+    uint64_t field_20;
+    uint8_t field_28;
+    uint8_t pad_29[1];
+    uint16_t field_2a;
+    uint8_t pad_2c[4];
+    uint64_t field_30;
+    uint8_t field_38;
+};
+extern "C" struct s_141f80400_1 *sub_141F80400(struct s_141f80400_1 *rcx, uint64_t rdx, uint8_t r8, uint64_t r9) {
+    rcx->field_10 = rdx;
+    rcx->field_0 = (uint64_t)"min_wait" ;
+    rcx->field_8 = 0;
+    rcx->field_28 = 0;
+    rcx->field_2a = 0;
+    rcx->field_30 = 0;
+    rcx->field_38 = 0;
+    rcx->field_18 = r8;
+    rcx->field_20 = r9;
+    return rcx;
+}
+struct s_141f8e630_1 {
+    uint32_t field_0;
+    uint32_t field_4;
+};
+struct s_141f8e630_2 {
+    uint32_t field_0;
+    uint32_t field_4;
+    uint32_t field_8;
+    uint32_t field_c;
+};
+extern "C" struct s_141f8e630_2 *sub_141F8E630(uint32_t *rcx, struct s_141f8e630_2 *rdx, struct s_141f8e630_1 *r8) {
+    uint32_t v1 = r8->field_4 - rcx[0x1e];
+    rdx->field_8 = r8->field_0;
+    rdx->field_c = v1;
+    rdx->field_0 = 0;
+    rdx->field_4 = 0x64;
+    return rdx;
+}
+extern "C" uint64_t sub_141F9BC50(...);
+extern "C" void sub_141FA6580(uint64_t rcx, uint64_t rdx) {
+    if (rcx == rdx) return;
+    uint64_t v1 = rcx;
+    do {
+        sub_141F9BC50(v1) ;
+        v1 = v1 + 0xb0;
+    } while (v1 != rdx);
+}
+extern "C" uint64_t sub_141FC7C70(uint32_t rcx) {
+    return (uint64_t)(rcx != 0 ? rcx : 2);
+}
