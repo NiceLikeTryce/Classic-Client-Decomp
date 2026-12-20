@@ -158619,3 +158619,30 @@ extern "C" unsigned char* sub_1421B92A0(unsigned char* self) {
     *(uint32_t*)(self + 0x14) = 0;
     return self;
 }
+
+// Batch 903: 3 exact-match xmm-zero helpers (109B)
+extern "C" void sub_140B91270(unsigned char* self) {
+    self[0x00] = 0x00;
+    *(uint64_t*)(self + 0x04) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    *(uint64_t*)(self + 0x30) = 0;
+    _mm_storeu_ps((float*)(self + 0x40), _mm_setzero_ps());
+    _mm_storeu_ps((float*)(self + 0x50), _mm_setzero_ps());
+    _mm_storeu_ps((float*)(self + 0x60), _mm_setzero_ps());
+    _mm_storeu_ps((float*)(self + 0x70), _mm_setzero_ps());
+    _mm_storeu_ps((float*)(self + 0x80), _mm_setzero_ps());
+    _mm_storeu_ps((float*)(self + 0x90), _mm_setzero_ps());
+    _mm_storeu_ps((float*)(self + 0xa0), _mm_setzero_ps());
+    _mm_storeu_ps((float*)(self + 0xb0), _mm_setzero_ps());
+}
+extern "C" void sub_1413E49A0(unsigned char* self) {
+    _mm_storeu_ps((float*)(self + 0xb8), _mm_setzero_ps());
+    _mm_storeu_ps((float*)(self + 0xc8), _mm_setzero_ps());
+    _mm_storeu_ps((float*)(self + 0xd8), _mm_setzero_ps());
+}
+extern "C" void sub_1421AEA90(unsigned char* self) {
+    _mm_storeu_ps((float*)(self + 0x00), _mm_setzero_ps());
+    _mm_storeu_ps((float*)(self + 0x10), _mm_setzero_ps());
+    _mm_storeu_ps((float*)(self + 0x20), _mm_setzero_ps());
+    _mm_storeu_ps((float*)(self + 0x30), _mm_setzero_ps());
+}
