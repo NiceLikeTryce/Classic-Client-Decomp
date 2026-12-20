@@ -157052,3 +157052,20 @@ extern "C" bool sub_140B5AFD0(unsigned char* self) {
     if (self[0xD8] != 0 && !sub_140B5B430(self + 0x98)) return false;
     return true;
 }
+
+// Batch 890: 2 exact-match hidden validators
+extern "C" bool sub_140C61FD0(void*);
+extern "C" bool sub_140C611C0(unsigned char* self) {
+    if (!sub_140C61FD0(self)) return false;
+    if (*(const unsigned long long*)(self + 0x20) > 0xFFFF) return false;
+    if (*(const unsigned long long*)(self + 0x190) > 0xFFFF) return false;
+    return true;
+}
+
+extern "C" bool sub_140C6BB20(void*);
+extern "C" bool sub_140BB8750(void*);
+extern "C" bool sub_140C6B5B0(unsigned char* self) {
+    if (!sub_140C6BB20(self)) return false;
+    if (self[0x2A0] != 0 && !sub_140BB8750(self + 0x1B0)) return false;
+    return true;
+}
