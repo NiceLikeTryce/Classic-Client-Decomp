@@ -169265,3 +169265,41 @@ extern "C" uint64_t sub_10A3DCAD0(...);
 extern "C" uint64_t sub_141B9BBCA() {
     return sub_10A3DCAD0(); 
 }
+
+// Zword Queue Wave (off=49000): 9 exact-match functions (45B)
+extern "C" uint64_t sub_130CE3DDC(...);
+extern "C" uint64_t sub_14080C1EF() {
+    return sub_130CE3DDC(); 
+}
+extern "C" uint64_t sub_128591B7C(...);
+extern "C" uint64_t sub_140893F8F() {
+    return sub_128591B7C(); 
+}
+extern "C" uint64_t sub_1417FE0D0(...);
+extern "C" uint64_t sub_1417FE1DD(uint64_t rcx, uint64_t rdx, uint64_t r8, uint64_t r9) {
+    return sub_1417FE0D0( rcx, rdx, r8, r9) ; 
+}
+extern "C" uint64_t sub_13EF20BDC(...);
+extern "C" uint64_t sub_140728FEF() {
+    return sub_13EF20BDC(); 
+}
+extern "C" uint64_t sub_13E12EBDC(...);
+extern "C" uint64_t sub_140736FEF() {
+    return sub_13E12EBDC(); 
+}
+extern "C" uint64_t sub_134E017EC(...);
+extern "C" uint64_t sub_1407CABFF() {
+    return sub_134E017EC(); 
+}
+extern "C" uint64_t sub_12FD8848C(...);
+extern "C" uint64_t sub_14081B89F() {
+    return sub_12FD8848C(); 
+}
+extern "C" uint64_t sub_128AF152C(...);
+extern "C" uint64_t sub_14088E93F() {
+    return sub_128AF152C(); 
+}
+extern "C" uint64_t sub_128489C0C(...);
+extern "C" uint64_t sub_14089501F() {
+    return sub_128489C0C(); 
+}
