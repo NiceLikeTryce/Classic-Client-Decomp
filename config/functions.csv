@@ -125975,7 +125975,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001413B6B70,0x013B6B70,208,sub_1413B6B70,wip,src/game/block_078.cpp,0x0298F6CC
 0x00000001413B6C40,0x013B6C40,167,sub_1413B6C40,todo,src/game/block_078.cpp,0x0298F84C
 0x00000001413B6CF0,0x013B6CF0,25,sub_1413B6CF0,wip,src/game/block_078.cpp,0x029B6FCC
-0x00000001413B6D09,0x013B6D09,23,sub_1413B6D09,wip,src/game/block_078.cpp,0x02A76558
+0x1413B6D09,0x013B6D09,20,sub_1413B6D09,matched,src/game/block_078.cpp,0x02A76558
 0x00000001413B6D20,0x013B6D20,10,sub_1413B6D20,matched,src/game/sweep_templates_46.cpp,
 0x00000001413B6D30,0x013B6D30,7,sub_1413B6D30,matched,src/game/sweep_templates_83.cpp,
 0x00000001413B6D40,0x013B6D40,10,sub_1413B6D40,matched,src/game/sweep_templates_46.cpp,
