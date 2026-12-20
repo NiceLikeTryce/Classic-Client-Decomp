@@ -159273,3 +159273,77 @@ extern "C" void sub_1406C3780(struct s_1406c3780_1 *rcx) {
     rcx->field_168 = rcx->field_168 & 0xdf;
     rcx->field_170 = 0;
 }
+
+// Zword Factory Wave: 2 exact-match functions (115B)
+struct s_14109bf40_1 {
+    uint8_t field_0;
+    uint8_t field_1;
+    uint8_t pad_2[2];
+    uint32_t field_4;
+    uint8_t field_8;
+};
+struct s_14109bf40_2 {
+    uint32_t field_0;
+    uint8_t field_4;
+};
+extern "C" struct s_14109bf40_1 *sub_14109BF40(struct s_14109bf40_1 *rcx, uint8_t *rdx, struct s_14109bf40_2 *r8) {
+    uint8_t v1 = rdx[1];
+    rcx->field_1 = v1;
+    if (v1 != 0) rcx->field_0 = *rdx;
+    uint8_t v2 = r8->field_4;
+    rcx->field_8 = v2;
+    if (v2 != 0) rcx->field_4 = r8->field_0;
+    return rcx;
+}
+extern "C" void sub_1411AD0A0(uint64_t rcx, uint64_t *rdx) {
+    uint64_t v5;
+    uint64_t *v1;
+    v1 = (rdx != 0) ? rdx : (uint64_t *)(rcx + 8);
+    uint64_t v2 = *v1;
+    if (v2 == 0) return;
+    uint64_t *v3 = v1 + 1 ;
+    uint64_t v4 = *v3;
+    v5 = ((v4 & 1) != 0 || v4 == 0) ? v4 & 0xfffffffffffffffe : (uint64_t)(int32_t)((uint32_t)(uint64_t)v1 - *(uint32_t*)(v2 + 8)) + v4;
+    *(uint64_t*)v5 = v2;
+    *(uint64_t*)(*v1 + 8) = *v3;
+    *v1 = 0;
+    *v3 = 0;
+}
+
+// Batch 930: sub_140ABF240 (222B, 100.0% exact match via Zword blueprint)
+extern "C" void sub_140AEB600(void*, const void*);
+struct ItemA8_ABF240 {
+    uint32_t f00;
+    uint32_t f04;
+    unsigned char inner[0x78];
+    uint32_t f80;
+    uint32_t pad84;
+    uint64_t f88;
+    uint32_t f90;
+    uint32_t f94;
+    uint32_t f98;
+    uint32_t f9c;
+    uint8_t fa0;
+    uint8_t fa1;
+    uint8_t fa2;
+    uint8_t pad[5];
+};
+extern "C" ItemA8_ABF240* sub_140ABF240(const ItemA8_ABF240* first, const ItemA8_ABF240* last, ItemA8_ABF240* dst) {
+    for (; first != last; ++first, ++dst) {
+        if (dst) {
+            dst->f00 = first->f00;
+            dst->f04 = first->f04;
+            sub_140AEB600(dst->inner, first->inner);
+            dst->f80 = first->f80;
+            dst->f88 = first->f88;
+            dst->f90 = first->f90;
+            dst->f94 = first->f94;
+            dst->f98 = first->f98;
+            dst->f9c = first->f9c;
+            dst->fa0 = first->fa0;
+            dst->fa1 = first->fa1;
+            dst->fa2 = first->fa2;
+        }
+    }
+    return dst;
+}
