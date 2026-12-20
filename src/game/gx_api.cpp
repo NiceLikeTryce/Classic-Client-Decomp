@@ -157037,3 +157037,18 @@ extern "C" bool sub_140BB8EC0(const unsigned char* self) {
     return true;
 }
 #pragma float_control(pop)
+
+// Batch 889: 2 exact-match hidden validators
+extern "C" bool sub_140C61670(void*);
+extern "C" bool sub_140C612A0(void*);
+extern "C" bool sub_140C60B10(unsigned char* self) {
+    return sub_140C61670(self) && sub_140C612A0(self);
+}
+
+extern "C" bool sub_140C4AC90(void*);
+extern "C" bool sub_140B5B430(void*);
+extern "C" bool sub_140B5AFD0(unsigned char* self) {
+    if (!sub_140C4AC90(self + 8)) return false;
+    if (self[0xD8] != 0 && !sub_140B5B430(self + 0x98)) return false;
+    return true;
+}
