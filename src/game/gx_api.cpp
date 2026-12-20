@@ -164316,3 +164316,14 @@ extern "C" uint64_t sub_140994770(struct s_140994770_2 *rcx, struct s_140994770_
     rcx->field_c = r8 - rdx->field_c;
     return v1;
 }
+
+// Zword Queue Wave (off=9500): 2 exact-match functions (57B)
+extern "C" void sub_1409B4580(uint32_t *rcx) {
+    if (rcx != 0) rcx[0xc] = rcx[0xc] | 1;
+}
+extern "C" uint64_t sub_141A574E0(...);
+extern "C" void sub_1409CC920(uint32_t *rcx, uint64_t rdx, uint32_t r8) {
+    if (rdx == 0) return;
+    uint8_t v1 = sub_141A574E0(rdx) ;
+    if (v1 == 0) rcx[1] = rcx[1] | r8;
+}
