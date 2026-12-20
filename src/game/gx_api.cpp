@@ -157326,3 +157326,79 @@ extern "C" bool sub_140BE4CA0(unsigned char* dst, const unsigned char* src) {
     sub_140B06180(dst + 0x08, src + 0x08);
     return true;
 }
+
+// Batch 897: 8 exact-match struct-copy-and-call helpers (426B)
+extern "C" void sub_140A5C660(void*, const void*);
+extern "C" bool sub_140A62440(unsigned char* dst, const unsigned char* src) {
+    dst[0x20] = src[0x20];
+    dst[0x21] = src[0x21];
+    *(uint32_t*)(dst + 0x24) = *(const uint32_t*)(src + 0x24);
+    dst[0x28] = src[0x28];
+    sub_140A5C660(dst + 0x30, src + 0x30);
+    return true;
+}
+extern "C" void sub_140A3DDE0(void*, const void*);
+extern "C" bool sub_140A88B40(unsigned char* dst, const unsigned char* src) {
+    *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+    *(uint32_t*)(dst + 0x04) = *(const uint32_t*)(src + 0x04);
+    sub_140A3DDE0(dst + 0x08, src + 0x08);
+    return true;
+}
+extern "C" void sub_140A871E0(void*, const void*);
+extern "C" bool sub_140A890D0(unsigned char* dst, const unsigned char* src) {
+    dst[0x20] = src[0x20];
+    *(uint32_t*)(dst + 0x24) = *(const uint32_t*)(src + 0x24);
+    *(uint32_t*)(dst + 0x28) = *(const uint32_t*)(src + 0x28);
+    *(uint32_t*)(dst + 0x2c) = *(const uint32_t*)(src + 0x2c);
+    *(uint32_t*)(dst + 0x30) = *(const uint32_t*)(src + 0x30);
+    *(uint32_t*)(dst + 0x34) = *(const uint32_t*)(src + 0x34);
+    *(uint32_t*)(dst + 0x38) = *(const uint32_t*)(src + 0x38);
+    *(uint32_t*)(dst + 0x3c) = *(const uint32_t*)(src + 0x3c);
+    dst[0x40] = src[0x40];
+    sub_140A871E0(dst + 0x48, src + 0x48);
+    return true;
+}
+extern "C" bool sub_140A89A00(unsigned char* dst, const unsigned char* src) {
+    dst[0x24] = src[0x24];
+    dst[0x25] = src[0x25];
+    dst[0x26] = src[0x26];
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    *(uint32_t*)(dst + 0x28) = *(const uint32_t*)(src + 0x28);
+    sub_140A5C660(dst + 0x30, src + 0x30);
+    return true;
+}
+extern "C" bool sub_140A9DEC0(unsigned char* dst, const unsigned char* src) {
+    _mm_storeu_ps((float*)(dst + 0x20), _mm_loadu_ps((const float*)(src + 0x20)));
+    *(uint32_t*)(dst + 0x30) = *(const uint32_t*)(src + 0x30);
+    sub_140A5C660(dst + 0x38, src + 0x38);
+    return true;
+}
+extern "C" void sub_140C5B720(void*, const void*);
+extern "C" bool sub_140C710C0(unsigned char* dst, const unsigned char* src) {
+    *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+    *(uint32_t*)(dst + 0x04) = *(const uint32_t*)(src + 0x04);
+    sub_140C5B720(dst + 0x08, src + 0x08);
+    return true;
+}
+extern "C" void sub_1424B2850(void*, const void*);
+extern "C" bool sub_1424B5890(unsigned char* dst, const unsigned char* src) {
+    dst[0x20] = src[0x20];
+    dst[0x21] = src[0x21];
+    _mm_storeu_ps((float*)(dst + 0x28), _mm_loadu_ps((const float*)(src + 0x28)));
+    _mm_storeu_ps((float*)(dst + 0x38), _mm_loadu_ps((const float*)(src + 0x38)));
+    *(uint32_t*)(dst + 0x48) = *(const uint32_t*)(src + 0x48);
+    sub_1424B2850(dst + 0x50, src + 0x50);
+    return true;
+}
+extern "C" void sub_1409A6350(void*, const void*);
+extern "C" bool sub_1424E7F40(unsigned char* dst, const unsigned char* src) {
+    _mm_storeu_ps((float*)(dst + 0x20), _mm_loadu_ps((const float*)(src + 0x20)));
+    *(uint32_t*)(dst + 0x30) = *(const uint32_t*)(src + 0x30);
+    dst[0x34] = src[0x34];
+    *(uint32_t*)(dst + 0x38) = *(const uint32_t*)(src + 0x38);
+    dst[0x3c] = src[0x3c];
+    dst[0x3d] = src[0x3d];
+    dst[0x3e] = src[0x3e];
+    sub_1409A6350(dst + 0x40, src + 0x40);
+    return true;
+}
