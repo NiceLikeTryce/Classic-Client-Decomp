@@ -159074,3 +159074,29 @@ extern "C" unsigned char* sub_141CA1D80(unsigned char* self) {
     *(uint64_t*)(self + 0x140) = 0;
     return self;
 }
+
+// Batch 910: 3 exact-match copy helpers (139B)
+extern "C" void sub_140B068E0(void*, const void*);
+extern "C" bool sub_140B22E50(unsigned char* dst, const unsigned char* src) {
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    *(uint32_t*)(dst + 0x24) = *(const uint32_t*)(src + 0x24);
+    _mm_storeu_ps((float*)(dst + 0x28), _mm_loadu_ps((const float*)(src + 0x28)));
+    sub_140B068E0(dst + 0x38, src + 0x38);
+    return true;
+}
+extern "C" bool sub_140B23920(unsigned char* dst, const unsigned char* src) {
+    *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+    *(uint64_t*)(dst + 0x08) = *(const uint64_t*)(src + 0x08);
+    sub_140C4A730(dst + 0x10, src + 0x10);
+    return true;
+}
+extern "C" void sub_140AF17B0(void*, const void*);
+extern "C" bool sub_140B1DCE0(unsigned char* dst, const unsigned char* src) {
+    _mm_storeu_ps((float*)(dst + 0x20), _mm_loadu_ps((const float*)(src + 0x20)));
+    _mm_storeu_ps((float*)(dst + 0x30), _mm_loadu_ps((const float*)(src + 0x30)));
+    *(uint32_t*)(dst + 0x40) = *(const uint32_t*)(src + 0x40);
+    *(uint32_t*)(dst + 0x44) = *(const uint32_t*)(src + 0x44);
+    dst[0x48] = src[0x48];
+    sub_140AF17B0(dst + 0x50, src + 0x50);
+    return true;
+}
