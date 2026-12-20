@@ -159830,3 +159830,31 @@ extern "C" uint64_t sub_1413BF470(uint64_t *rcx) {
     sub_1413CB9C0(v1) ;
     return 1;
 }
+
+// Batch 938: 1 exact-match Zword-polished helpers (123B)
+extern "C" void sub_1402AB370(void*, void*);
+extern "C" void sub_1405B9120(void*, uint32_t*);
+extern "C" void sub_140B28B30(uint32_t* self, void* stream) {
+    sub_1402AB370(stream, self + 8);
+    uint32_t v = 0;
+    sub_1405B9120(stream, &v);
+    self[0xc] = v;
+    v = 0;
+    sub_1405B9120(stream, &v);
+    self[0xd] = v;
+    v = 0;
+    sub_1405B9120(stream, &v);
+    self[0xe] = v;
+}
+
+// Batch 938b: sub_140C7B230 (57B, 100.0%)
+extern "C" void sub_1423645C0(void*);
+extern "C" void sub_140C7B230(unsigned char* self) {
+    self[0] = 0;
+    *(uint64_t*)(self + 0x08) = 0;
+    *(uint64_t*)(self + 0x10) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    sub_1423645C0(self + 0x20);
+    *(uint32_t*)(self + 0x30) = 0;
+    self[0x34] = 2;
+}
