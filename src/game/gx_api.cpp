@@ -157116,3 +157116,57 @@ extern "C" bool sub_140BB56E0(unsigned char* self) {
     if (self[0x5440] != 0 && !sub_140BB7880(self + 0x40)) return false;
     return true;
 }
+
+// Batch 895: 5 exact-match struct-copy-and-call helpers (299B)
+extern "C" void sub_1405B8E40(void*, const void*);
+extern "C" bool sub_140B22A90(unsigned char* dst, const unsigned char* src) {
+    _mm_storeu_ps((float*)(dst + 0x20), _mm_loadu_ps((const float*)(src + 0x20)));
+    *(uint64_t*)(dst + 0x30) = *(const uint64_t*)(src + 0x30);
+    *(uint32_t*)(dst + 0x38) = *(const uint32_t*)(src + 0x38);
+    dst[0x3c] = src[0x3c];
+    sub_1405B8E40(dst + 0x40, src + 0x40);
+    return true;
+}
+extern "C" void sub_140C4A730(void*, const void*);
+extern "C" bool sub_140B238F0(unsigned char* dst, const unsigned char* src) {
+    *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+    *(uint32_t*)(dst + 0x04) = *(const uint32_t*)(src + 0x04);
+    _mm_storeu_ps((float*)(dst + 0x08), _mm_loadu_ps((const float*)(src + 0x08)));
+    sub_140C4A730(dst + 0x18, src + 0x18);
+    return true;
+}
+extern "C" void sub_140B087D0(void*, const void*);
+extern "C" bool sub_140B248C0(unsigned char* dst, const unsigned char* src) {
+    *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+    *(uint32_t*)(dst + 0x04) = *(const uint32_t*)(src + 0x04);
+    *(uint32_t*)(dst + 0x08) = *(const uint32_t*)(src + 0x08);
+    *(uint32_t*)(dst + 0x0c) = *(const uint32_t*)(src + 0x0c);
+    *(uint32_t*)(dst + 0x10) = *(const uint32_t*)(src + 0x10);
+    *(uint32_t*)(dst + 0x14) = *(const uint32_t*)(src + 0x14);
+    *(uint32_t*)(dst + 0x30) = *(const uint32_t*)(src + 0x30);
+    *(uint32_t*)(dst + 0x34) = *(const uint32_t*)(src + 0x34);
+    *(uint32_t*)(dst + 0x38) = *(const uint32_t*)(src + 0x38);
+    *(uint32_t*)(dst + 0x3c) = *(const uint32_t*)(src + 0x3c);
+    sub_140B087D0(dst + 0x18, src + 0x18);
+    return true;
+}
+extern "C" void sub_140A9CDA0(void*, const void*);
+extern "C" bool sub_140BA6F60(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+    _mm_storeu_ps((float*)(dst + 0xa0), _mm_loadu_ps((const float*)(src + 0xa0)));
+    sub_140A9CDA0(dst + 0x08, src + 0x08);
+    return true;
+}
+extern "C" void sub_1409A6350(void*, const void*);
+extern "C" bool sub_140BE44A0(unsigned char* dst, const unsigned char* src) {
+    dst[0x00] = src[0x00];
+    dst[0x01] = src[0x01];
+    dst[0x0c] = src[0x0c];
+    dst[0x30] = src[0x30];
+    *(uint32_t*)(dst + 0x04) = *(const uint32_t*)(src + 0x04);
+    *(uint32_t*)(dst + 0x08) = *(const uint32_t*)(src + 0x08);
+    *(uint32_t*)(dst + 0x10) = *(const uint32_t*)(src + 0x10);
+    sub_1409A6350(dst + 0x18, src + 0x18);
+    return true;
+}
