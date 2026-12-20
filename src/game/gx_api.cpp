@@ -156719,3 +156719,14 @@ extern "C" void sub_141381160(unsigned char* self) {
         }
     }
 }
+
+// Batch 869: 1 exact-match 30B linked-list find helper (30B; CSV size corrected 171->30)
+struct Node_1408C79F0 { unsigned long long a; Node_1408C79F0* next; unsigned long long key; };
+extern "C" Node_1408C79F0** sub_1408C79F0(Node_1408C79F0** out, Node_1408C79F0* cur, Node_1408C79F0* end, const unsigned long long* key) {
+    for (; cur != end; cur = cur->next) {
+        if (cur->key == *key)
+            break;
+    }
+    *out = cur;
+    return out;
+}
