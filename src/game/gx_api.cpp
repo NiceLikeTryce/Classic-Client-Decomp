@@ -164543,3 +164543,69 @@ extern "C" struct s_14109a560_1 *sub_14109A560(struct s_14109a560_1 *rcx, uint8_
     rcx->field_8 = r9;
     return rcx;
 }
+
+// Zword Queue Wave (off=19000): 6 exact-match functions (218B)
+extern "C" uint64_t sub_1411234C0(uint32_t *rcx) {
+    uint32_t v1 = rcx[1] + 1;
+    rcx[1] = v1;
+    return v1;
+}
+extern "C" uint64_t sub_141125360(...);
+extern "C" uint64_t sub_1411261B0(...);
+extern "C" uint64_t sub_1411279D0(...);
+struct s_14112a8b0_1 {
+    uint8_t pad_0[0x1c0];
+    uint64_t field_1c0;
+    uint8_t pad_1c8[0x240];
+    uint64_t field_408;
+};
+extern "C" uint64_t sub_14112A8B0(struct s_14112a8b0_1 *rcx, uint64_t rdx) {
+    uint32_t v1 = sub_1411279D0(rcx, rdx) ;
+    if (v1 == 0 || (uint32_t)sub_141125360(rcx)  == 0) {
+        uint32_t *v2 = (uint32_t *)(rcx->field_408 + 0x10);
+        *v2 = *v2 | 0x40;
+    }
+    if ((rcx->field_1c0 & 1) != 0) {
+        return sub_1411261B0(rcx) ; 
+    }
+    if (rcx->field_1c0 != 0) return rcx->field_1c0;
+    return sub_1411261B0(rcx) ; 
+}
+extern "C" uint64_t sub_14112B2F0(uint32_t *rcx) {
+    uint32_t v1 = rcx[1] - 1;
+    rcx[1] = v1;
+    return v1;
+}
+extern "C" uint64_t sub_1411498A0(...);
+struct s_141135ee0_1 {
+    uint8_t pad_0[0x3ac];
+    uint32_t field_3ac;
+    uint8_t pad_3b0[0x280];
+    struct s_141135ee0_1 *field_630;
+};
+extern "C" void sub_141135EE0(uint64_t *rcx) {
+    struct s_141135ee0_1 *v1 = (struct s_141135ee0_1 *)rcx[0xc4];
+    while (v1 != 0) {
+        uint32_t v2 = v1->field_3ac;
+        if (!!((v2 >> 11) & 1) && !((v2 >> 12) & 1)) sub_1411498A0(v1) ;
+        v1 = v1->field_630;
+    }
+}
+struct s_141139a20_1 {
+    uint8_t pad_0[2];
+    uint16_t field_2;
+    uint32_t field_4;
+};
+extern "C" uint64_t sub_141139A20(uint64_t *rcx, uint32_t rdx) {
+    struct s_141139a20_1 *v1 = (struct s_141139a20_1 *)*(uint64_t*)(rcx[0xc0] + 0x20);
+    uint64_t v2 = rdx;
+    return (uint64_t)(*(uint16_t*)((((uint64_t)v1->field_2 << 0x20) | v1->field_4) + (v2 + v2 * 4) * 8 + 4));
+}
+struct s_141139a70_1 {
+    uint8_t pad_0[2];
+    uint16_t field_2;
+    uint32_t field_4;
+};
+extern "C" uint64_t sub_141139A70(uint64_t rcx, uint32_t rdx, struct s_141139a70_1 *r8) {
+    return *(uint16_t*)((((uint64_t)r8->field_2 << 0x20) | r8->field_4) + (uint64_t)rdx * 2);
+}
