@@ -156657,3 +156657,15 @@ extern "C" void sub_140AAFB20(Elem_140AAFB20* cur, Elem_140AAFB20* end) {
             new (cur) Elem_140AAFB20();
     }
 }
+
+// Batch 864: 1 exact-match 43B uninitialized_copy loop (43B; CSV size corrected 128->43)
+struct Elem4_14136B210 { unsigned short a, b; };
+extern "C" Elem4_14136B210* sub_14136B210(Elem4_14136B210* first, Elem4_14136B210* last, Elem4_14136B210* dst) {
+    for (; first != last; ++first, ++dst) {
+        if (dst) {
+            dst->a = first->a;
+            dst->b = first->b;
+        }
+    }
+    return dst;
+}
