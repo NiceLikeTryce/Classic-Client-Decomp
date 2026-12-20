@@ -158381,3 +158381,241 @@ extern "C" void sub_1424B50C0(unsigned char* self) {
     *(uint64_t*)(self + 0x70) = 0;
     *(uint64_t*)(self + 0x88) = 0;
 }
+
+// Batch 902: 19 exact-match wide zero-init helpers (998B)
+extern "C" void sub_140604540(unsigned char* self) {
+    *(uint64_t*)(self + 0x28) = 0;
+    *(uint64_t*)(self + 0x30) = 0;
+    *(uint64_t*)(self + 0x38) = 0;
+    _mm_storeu_ps((float*)(self + 0x08), _mm_setzero_ps());
+}
+extern "C" unsigned char* sub_140AEB090(unsigned char* self) {
+    *(uint64_t*)(self + 0x50) = 0;
+    *(uint64_t*)(self + 0x58) = 0;
+    *(uint64_t*)(self + 0x60) = 0;
+    *(uint64_t*)(self + 0x74) = 0;
+    *(uint32_t*)(self + 0x7c) = 0;
+    *(uint64_t*)(self + 0x80) = 0;
+    *(uint64_t*)(self + 0x88) = 0;
+    *(uint64_t*)(self + 0xc8) = 0;
+    *(uint64_t*)(self + 0xd0) = 0;
+    *(uint64_t*)(self + 0xd8) = 0;
+    *(uint64_t*)(self + 0xe0) = 0;
+    *(uint64_t*)(self + 0xe8) = 0;
+    *(uint64_t*)(self + 0xf0) = 0;
+    *(uint16_t*)(self + 0xac) = 0;
+    *(uint64_t*)(self + 0xc0) = 0;
+    *(uint32_t*)(self + 0xf8) = 0;
+    return self;
+}
+extern "C" void sub_140B1B850(unsigned char* self) {
+    *(uint32_t*)(self + 0x00) = 0;
+    self[0x04] = 0;
+    self[0x84] = 0;
+    *(uint64_t*)(self + 0x214) = 0;
+    *(uint64_t*)(self + 0x21c) = 0;
+    *(uint64_t*)(self + 0x224) = 0;
+    *(uint64_t*)(self + 0x22c) = 0;
+    *(uint64_t*)(self + 0x234) = 0;
+    *(uint64_t*)(self + 0x248) = 0;
+}
+extern "C" unsigned char* sub_140B85240(unsigned char* self) {
+    self[0x10] = 0x00;
+    *(uint64_t*)(self + 0x18) = 0;
+    *(uint64_t*)(self + 0x20) = 0;
+    *(uint64_t*)(self + 0x28) = 0;
+    *(uint64_t*)(self + 0x30) = 0;
+    *(uint64_t*)(self + 0x38) = 0;
+    *(uint64_t*)(self + 0x40) = 0;
+    *(uint64_t*)(self + 0x48) = 0;
+    *(uint64_t*)(self + 0x50) = 0;
+    *(uint64_t*)(self + 0x58) = 0;
+    *(uint64_t*)(self + 0x60) = 0;
+    *(uint64_t*)(self + 0x68) = 0;
+    *(uint64_t*)(self + 0x70) = 0;
+    *(uint64_t*)(self + 0x78) = 0;
+    *(uint64_t*)(self + 0x80) = 0;
+    *(uint64_t*)(self + 0x88) = 0;
+    *(uint64_t*)(self + 0x90) = 0;
+    *(uint64_t*)(self + 0x98) = 0;
+    *(uint64_t*)(self + 0xa0) = 0;
+    self[0xa9] = 0;
+    self[0xb0] = 0;
+    self[0xb8] = 0;
+    *(uint32_t*)(self + 0xbc) = 0;
+    self[0xc0] = 0;
+    return self;
+}
+extern "C" unsigned char* sub_140B87CB0(unsigned char* self) {
+    *(uint32_t*)(self + 0x08) = 0;
+    self[0x0c] = 0;
+    *(uint64_t*)(self + 0x10) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    *(uint32_t*)(self + 0x20) = 0;
+    *(uint32_t*)(self + 0x00) = 0;
+    return self;
+}
+extern "C" unsigned char* sub_140BDCAD0(unsigned char* self) {
+    self[0x38] = 0x00;
+    *(uint32_t*)(self + 0x40) = 0;
+    self[0x44] = 0;
+    self[0x4c] = 0;
+    self[0x51] = 0;
+    self[0x58] = 0;
+    *(uint64_t*)(self + 0x60) = 0;
+    *(uint64_t*)(self + 0x68) = 0;
+    *(uint64_t*)(self + 0x70) = 0;
+    self[0x90] = 0;
+    self[0xa8] = 0;
+    self[0xc0] = 0;
+    self[0xd8] = 0;
+    self[0x474] = 0;
+    *(uint64_t*)(self + 0xe0) = 0;
+    self[0xe8] = 0;
+    self[0x2e9] = 0;
+    self[0x3ea] = 0;
+    *(uint16_t*)(self + 0x46b) = 0;
+    self[0x46d] = 0;
+    *(uint32_t*)(self + 0x20) = 0;
+    *(uint16_t*)(self + 0x78) = 0;
+    *(uint32_t*)(self + 0x484) = 0;
+    *(uint16_t*)(self + 0x488) = 0;
+    self[0x48a] = 0;
+    return self;
+}
+extern "C" void sub_140BE2BA0(unsigned char* self) {
+    *(uint64_t*)(self + 0x08) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    *(uint64_t*)(self + 0x20) = 0;
+    *(uint64_t*)(self + 0x30) = 0;
+    *(uint64_t*)(self + 0x48) = 0;
+}
+extern "C" unsigned char* sub_141186970(unsigned char* self) {
+    *(uint64_t*)(self + 0x00) = 0;
+    *(uint64_t*)(self + 0x08) = 0;
+    *(uint64_t*)(self + 0x10) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    *(uint64_t*)(self + 0x20) = 0;
+    *(uint64_t*)(self + 0x28) = 0;
+    *(uint64_t*)(self + 0x30) = 0;
+    *(uint64_t*)(self + 0x38) = 0;
+    *(uint64_t*)(self + 0x40) = 0;
+    *(uint64_t*)(self + 0x48) = 0;
+    *(uint64_t*)(self + 0x50) = 0;
+    *(uint64_t*)(self + 0x58) = 0;
+    *(uint64_t*)(self + 0x60) = 0;
+    *(uint64_t*)(self + 0x68) = 0;
+    *(uint64_t*)(self + 0x70) = 0;
+    *(uint64_t*)(self + 0x78) = 0;
+    *(uint64_t*)(self + 0x80) = 0;
+    *(uint64_t*)(self + 0x88) = 0;
+    *(uint32_t*)(self + 0x90) = 0;
+    return self;
+}
+extern "C" unsigned char* sub_1411BF000(unsigned char* self) {
+    *(uint64_t*)(self + 0x28) = 0;
+    *(uint64_t*)(self + 0x30) = 0;
+    *(uint64_t*)(self + 0x38) = 0;
+    *(uint64_t*)(self + 0x40) = 0;
+    *(uint64_t*)(self + 0x48) = 0;
+    *(uint64_t*)(self + 0x50) = 0;
+    *(uint64_t*)(self + 0x78) = 0;
+    *(uint64_t*)(self + 0x08) = 0;
+    *(uint64_t*)(self + 0x10) = 0;
+    *(uint32_t*)(self + 0x18) = 0;
+    *(uint64_t*)(self + 0x20) = 0;
+    *(uint32_t*)(self + 0x00) = 0;
+    _mm_storeu_ps((float*)(self + 0x58), _mm_setzero_ps());
+    _mm_storeu_ps((float*)(self + 0x68), _mm_setzero_ps());
+    *(uint64_t*)(self + 0x80) = 0;
+    *(uint64_t*)(self + 0x88) = 0;
+    *(uint32_t*)(self + 0x90) = 0;
+    return self;
+}
+extern "C" unsigned char* sub_14147B140(unsigned char* self) {
+    *(uint32_t*)(self + 0x20) = 0xffffffffu;
+    *(uint64_t*)(self + 0x00) = 0;
+    *(uint64_t*)(self + 0x08) = 0;
+    *(uint64_t*)(self + 0x10) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    return self;
+}
+extern "C" unsigned char* sub_1414B2CC0(unsigned char* self) {
+    *(uint32_t*)(self + 0x380) = 0x1fu;
+    *(uint64_t*)(self + 0x448) = 0;
+    *(uint64_t*)(self + 0x450) = 0;
+    *(uint32_t*)(self + 0x444) = 0;
+    *(uint64_t*)(self + 0x458) = 0;
+    return self;
+}
+extern "C" unsigned char* sub_1416050A0(unsigned char* self) {
+    _mm_storeu_ps((float*)(self + 0x80), _mm_setzero_ps());
+    _mm_storeu_ps((float*)(self + 0x90), _mm_setzero_ps());
+    _mm_storeu_ps((float*)(self + 0xa0), _mm_setzero_ps());
+    *(uint16_t*)(self + 0xb0) = 0;
+    self[0xb2] = 0;
+    *(uint32_t*)(self + 0xb8) = 0;
+    *(uint64_t*)(self + 0xc0) = 0;
+    *(uint32_t*)(self + 0xc8) = 0;
+    *(uint32_t*)(self + 0xd0) = 0;
+    *(uint32_t*)(self + 0xd8) = 0;
+    *(uint64_t*)(self + 0xe0) = 0;
+    *(uint32_t*)(self + 0xe8) = 0;
+    *(uint32_t*)(self + 0xf0) = 0;
+    *(uint32_t*)(self + 0xfc) = 0;
+    *(uint64_t*)(self + 0x114) = 0;
+    *(uint64_t*)(self + 0x120) = 0;
+    return self;
+}
+extern "C" unsigned char* sub_1416DF9C0(unsigned char* self) {
+    *(uint32_t*)(self + 0x00) = 0;
+    *(uint64_t*)(self + 0x08) = 0;
+    *(uint32_t*)(self + 0x10) = 0;
+    *(uint32_t*)(self + 0x18) = 0;
+    *(uint32_t*)(self + 0x20) = 0;
+    *(uint64_t*)(self + 0x28) = 0;
+    *(uint32_t*)(self + 0x30) = 0;
+    *(uint32_t*)(self + 0x38) = 0;
+    *(uint64_t*)(self + 0x40) = 0;
+    return self;
+}
+extern "C" unsigned char* sub_141B06930(unsigned char* self) {
+    *(uint64_t*)(self + 0x08) = 0;
+    *(uint64_t*)(self + 0x10) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    return self;
+}
+extern "C" void sub_141DB9980(unsigned char* self) {
+    *(uint64_t*)(self + 0x14) = 0;
+    *(uint64_t*)(self + 0x1c) = 0;
+    *(uint32_t*)(self + 0x24) = 0;
+    *(uint32_t*)(self + 0x10) = 0;
+}
+extern "C" void sub_141DB9A60(unsigned char* self) {
+    *(uint64_t*)(self + 0x10) = 0;
+    *(uint32_t*)(self + 0x20) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    *(uint16_t*)(self + 0x24) = 0;
+    self[0x26] = 0;
+    *(uint64_t*)(self + 0x28) = 0;
+    *(uint64_t*)(self + 0x30) = 0;
+}
+extern "C" void sub_141DD3950(unsigned char* self) {
+    *(uint64_t*)(self + 0x10) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    *(uint32_t*)(self + 0x28) = 0;
+    *(uint64_t*)(self + 0x20) = 0;
+}
+extern "C" void sub_141DEE950(unsigned char* self) {
+    *(uint64_t*)(self + 0x10) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    *(uint32_t*)(self + 0x40) = 0;
+    *(uint64_t*)(self + 0x38) = 0;
+}
+extern "C" unsigned char* sub_1421B92A0(unsigned char* self) {
+    *(uint64_t*)(self + 0x00) = 0;
+    _mm_storeu_ps((float*)(self + 0x08), _mm_setzero_ps());
+    *(uint64_t*)(self + 0x0c) = 0;
+    *(uint32_t*)(self + 0x14) = 0;
+    return self;
+}
