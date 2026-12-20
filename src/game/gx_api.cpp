@@ -163969,3 +163969,64 @@ extern "C" uint64_t sub_1405206A0(uint8_t rcx, uint32_t *rdx) {
     *rdx = v1;
     return v1;
 }
+
+// Zword Queue Wave (off=4500): 9 exact-match functions (196B)
+extern "C" uint64_t sub_1405206F0(uint8_t rcx, uint32_t rdx, uint32_t r8, uint32_t *r9) {
+    *r9 = (((rdx + 0x7f) << 0x17) & 0x7f800000) | ((uint32_t)rcx << 0x1f) | (r8 & 0x7fffff);
+    return 0;
+}
+extern "C" uint64_t sub_140527000(uint64_t rcx) {
+    if ((uint32_t)(rcx - 0x41) <= 0x19 || (uint32_t)(rcx - 0x61) <= 0x19) return 1;
+    return 0;
+}
+extern "C" uint64_t sub_14055E720(...);
+struct s_140533dd0_1 {
+    uint64_t field_0;
+    uint64_t field_8;
+};
+extern "C" uint64_t sub_140533DD0(struct s_140533dd0_1 *rcx) {
+    uint64_t v1 = sub_14055E720(rcx->field_0) ;
+    if ((uint32_t)v1 != 0xffffffff) rcx->field_8 = rcx->field_8 + 1;
+    return v1;
+}
+extern "C" uint64_t sub_14055E328(...);
+struct s_140533df0_1 {
+    uint64_t field_0;
+    uint64_t field_8;
+};
+extern "C" uint64_t sub_140533DF0(struct s_140533df0_1 *rcx) {
+    uint64_t v1 = sub_14055E328(rcx->field_0) ;
+    if ((uint16_t)v1 != 0xffff) rcx->field_8 = rcx->field_8 + 1;
+    return v1;
+}
+struct s_140535e50_1 {
+    uint8_t pad_0[8];
+    uint64_t field_8;
+    uint8_t pad_10[0x18];
+    uint32_t field_28;
+};
+extern "C" uint64_t sub_140535E50(struct s_140535e50_1 *rcx, uint64_t rdx, uint64_t r8) {
+    rcx->field_28 = 5;
+    rcx->field_8 = r8 + 1;
+    return r8 + 1;
+}
+extern "C" void sub_140540EF0(uint8_t *rcx) {
+    if (rcx[0x28] != 0) rcx[0x28] = 0;
+}
+extern "C" uint64_t sub_14053FD10(...);
+struct s_14054db30_1 {
+    uint64_t field_0;
+    uint8_t pad_8[0x10];
+    uint32_t field_18;
+};
+extern "C" uint64_t sub_14054DB30(struct s_14054db30_1 *rcx) {
+    uint64_t v1 = rcx->field_18;
+    return sub_14053FD10(v1, rcx->field_0, 0) ; 
+}
+extern "C" uint64_t sub_1405579F0(uint64_t *rcx) {
+    return *rcx >> 0x3f;
+}
+extern "C" uint64_t sub_14056E0A0(...);
+extern "C" uint64_t sub_14055EEC0() {
+    return (uint32_t)sub_14056E0A0() & 0x3f;
+}
