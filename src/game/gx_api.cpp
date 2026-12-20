@@ -156888,3 +156888,13 @@ extern "C" bool sub_140C6B9D0(const unsigned char* self) {
     return f == 3.675045352538265e-41f || sub_1405271E0((double)f) <= 0;
 }
 #pragma float_control(pop)
+
+// Batch 880: 1 exact-match 78B 3-float validator (78B; CSV row corrected from 0x140BB5A9E/2B)
+#pragma float_control(precise, off, push)
+extern "C" bool sub_140BB5AA0(const unsigned char* self) {
+    if (sub_1405271E0((double)*(const float*)(self + 0x08)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x04)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x00)) > 0) return false;
+    return true;
+}
+#pragma float_control(pop)
