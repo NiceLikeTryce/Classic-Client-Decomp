@@ -226414,7 +226414,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014236CF8F,0x0236CF8F,1,sub_14236CF8F,todo,src/game/block_006.cpp,
 0x000000014236CF90,0x0236CF90,15,sub_14236CF90,matched,src/game/gx_api.cpp,
 0x000000014236CF9F,0x0236CF9F,13,sub_14236CF9F,todo,src/game/block_006.cpp,
-0x0000000142372D40,0x02372D40,33,sub_142372D40,wip,src/game/block_141.cpp,0x0298F634
+0x142372D40,0x02372D40,4,sub_142372D40,matched,src/game/block_141.cpp,0x0298F634
 0x0000000142372D70,0x02372D70,12,sub_142372D70,wip,src/game/block_141.cpp,0x0298F634
 0x0000000142372D80,0x02372D80,10,sub_142372D80,matched,src/game/gx_api.cpp,0x0298F634
 0x0000000142372DA0,0x02372DA0,35,sub_142372DA0,wip,src/game/block_141.cpp,0x0298F634
