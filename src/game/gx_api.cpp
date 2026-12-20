@@ -163604,3 +163604,81 @@ extern "C" uint64_t sub_140347E60(uint32_t *rcx, struct s_140347e60_1 *rdx) {
     if (rdx->field_0 != 0x200 || (uint8_t)(rdx->field_c - 5) > 1 || rdx->field_8 != rcx[2]) return 1;
     return 0;
 }
+
+// Zword Queue Wave (off=2000): 7 exact-match functions (342B)
+struct s_1403748a0_1 {
+    uint64_t field_0;
+    uint64_t field_8;
+};
+struct s_1403748a0_2 {
+    uint64_t field_0;
+    uint64_t field_8;
+};
+extern "C" void sub_1403748A0(struct s_1403748a0_1 *rcx, struct s_1403748a0_2 *rdx) {
+    if (rcx != 0) {
+        rcx->field_0 = rdx->field_0;
+        rcx->field_8 = rdx->field_8;
+    }
+}
+extern "C" uint64_t sub_140375170(uint64_t rcx, uint64_t rdx, uint64_t r8, uint64_t r9, uint64_t stack_28) {
+    uint64_t v3;
+    if (r9 > rdx) return 0xffffffffffffffff;
+    uint64_t v1 = stack_28;
+    if (v1 == 0) return r9;
+    if (r9 >= rdx) return 0xffffffffffffffff;
+    uint64_t v2 = r9;
+    do {
+        v3 = 0;
+        while (true) {
+            if (v3 >= v1) return v2;
+            if (*(uint8_t*)(v2 + rcx) == *(uint8_t*)(v3 + r8)) break;
+            v3 = v3 + 1;
+        }
+        v2 = v2 + 1;
+    } while (v2 < rdx);
+    return 0xffffffffffffffff;
+}
+extern "C" uint64_t sub_140395220(...);
+extern "C" void sub_14037D3E0(uint64_t rcx, uint64_t rdx, uint64_t r8) {
+    if (rcx == rcx + 0x410) return;
+    uint64_t v1 = rcx;
+    while (v1 != rcx + 0x410) {
+        sub_140395220(v1, rdx, r8) ;
+        v1 = v1 + 0x208;
+    }
+}
+extern "C" uint64_t sub_140382780(uint64_t *rcx, uint64_t rdx, uint64_t r8, uint64_t r9) {
+    *rcx = r9;
+    if (rdx == r8) return (uint64_t)rcx;
+    uint64_t v1 = rdx;
+    do {
+        uint64_t v2 = *(uint64_t*)v1;
+        v1 = v1 + 8;
+        *rcx = *rcx + v2;
+    } while (v1 != r8);
+    return (uint64_t)rcx;
+}
+extern "C" uint64_t sub_14038A5B0(...);
+extern "C" uint64_t sub_14038A720(uint64_t rcx, uint64_t rdx) {
+    sub_14038A5B0(rcx, rdx, "0.14.4" ) ;
+    sub_14038A5B0(rcx + 0x28, rdx, "3.11.6" ) ;
+    if (*(uint64_t*)(rcx + 8) == 0 || *(uint64_t*)(rcx + 0x30) == 0) {
+        *(uint8_t*)(rcx + 0x50) = 0;
+        return rcx;
+    }
+    *(uint8_t*)(rcx + 0x50) = 1;
+    return rcx;
+}
+extern "C" void sub_1403A9BE0(uint32_t *rcx) {
+    *rcx = 0x10;
+}
+struct s_1403a9c90_1 {
+    uint32_t field_0;
+    uint8_t pad_4[4];
+    uint64_t field_8;
+};
+extern "C" struct s_1403a9c90_1 *sub_1403A9C90(struct s_1403a9c90_1 *rcx, uint32_t rdx) {
+    rcx->field_8 = (int32_t)rdx;
+    rcx->field_0 = 0xb;
+    return rcx;
+}
