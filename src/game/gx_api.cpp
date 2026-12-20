@@ -163521,3 +163521,19 @@ extern "C" uint64_t sub_140211E20(...);
 extern "C" uint64_t sub_140212450(uint64_t rcx, uint64_t rdx, uint64_t r8, uint64_t r9, uint64_t stack_28) {
     return sub_140211E20(0, rcx, rdx, 4,  r8,  stack_28) ;
 }
+
+// Zword Queue Wave (off=500): 3 exact-match functions (38B)
+extern "C" uint64_t sub_140295170(uint64_t rcx, uint64_t rdx) {
+    return (uint64_t)((int64_t)(rdx - rcx) >> 4);
+}
+extern "C" uint64_t sub_140295200(uint64_t rcx, uint64_t rdx) {
+    return rdx - rcx;
+}
+struct s_14029e480_1 {
+    uint32_t field_0;
+    uint8_t pad_4[1];
+    uint8_t field_5;
+};
+extern "C" void sub_14029E480(uint64_t rcx, struct s_14029e480_1 *rdx, uint32_t r8) {
+    if (rdx->field_5 != 0) *(uint32_t*)(*(uint64_t*)(rcx + (uint64_t)(rdx->field_0 - 1) * 8 + 8) + 0x1c) = r8;
+}
