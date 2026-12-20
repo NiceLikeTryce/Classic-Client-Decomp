@@ -261587,3 +261587,5 @@ address,rva,size,name,status,unit,unwind_rva
 0x140A24B40,0x00A24B40,67,sub_140A24B40,matched,src/game/gx_api.cpp,
 0x140A31A10,0x00A31A10,32,sub_140A31A10,matched,src/game/gx_api.cpp,
 0x140A33950,0x00A33950,18,sub_140A33950,matched,src/game/gx_api.cpp,
+0x140A60480,0x00A60480,4,sub_140A60480,matched,src/game/gx_api.cpp,
+0x140A7F640,0x00A7F640,10,sub_140A7F640,matched,src/game/gx_api.cpp,
