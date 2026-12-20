@@ -159162,3 +159162,22 @@ extern "C" bool sub_1414C4E20(const unsigned char* self) {
 extern "C" bool sub_141B3AC00(const unsigned char* self) {
     return *(const uint64_t*)(self + 0x38) != 0;
 }
+
+// Batch 917: 4 exact-match scalar deleting dtors (132B)
+extern "C" void sub_14020AE60(void*, uint64_t);
+extern "C" void* sub_140213D90(void* self, uint32_t flags) {
+    if (flags & 1) sub_14020AE60(self, 0x8u);
+    return self;
+}
+extern "C" void* sub_140214960(void* self, uint32_t flags) {
+    if (flags & 1) sub_14020AE60(self, 0x8u);
+    return self;
+}
+extern "C" void* sub_140A5F330(void* self, uint32_t flags) {
+    if (flags & 1) sub_14020AE60(self, 0x4d0u);
+    return self;
+}
+extern "C" void* sub_140B15A40(void* self, uint32_t flags) {
+    if (flags & 1) sub_14020AE60(self, 0x2a8u);
+    return self;
+}
