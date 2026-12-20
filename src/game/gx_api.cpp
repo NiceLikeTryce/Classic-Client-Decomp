@@ -156613,3 +156613,32 @@ extern "C" bool sub_1403EBBF0(void* a, Vec_1403EBBF0* b) {
     sub_1403EA500(begin, end, end - begin, &unk_1403EC6A0);
     return b->size == 0;
 }
+
+// Batch 862: 1 exact-match 93B placement-new array loop (93B)
+extern "C" void sub_1401FF120();
+extern "C" void* unk_142CB8300[];
+
+struct Inner_1403F14E0 {
+    unsigned long long f10;
+    unsigned long long f18;
+    unsigned long long f20;
+    unsigned long long f28;
+    unsigned long long f30;
+    unsigned long long f38;
+    void** f40;
+    Inner_1403F14E0() : f10(0), f18(0), f20(0), f28(0), f30(0), f38(0), f40(unk_142CB8300) {}
+};
+
+struct Elem_1403F14E0 {
+    unsigned long long f00;
+    void (*f08)();
+    Inner_1403F14E0 inner;
+    Elem_1403F14E0() : f00(0x10000), f08(&sub_1401FF120), inner() {}
+};
+
+extern "C" void sub_1403F14E0(Elem_1403F14E0* cur, Elem_1403F14E0* end) {
+    for (; cur != end; ++cur) {
+        if (cur)
+            new (cur) Elem_1403F14E0();
+    }
+}
