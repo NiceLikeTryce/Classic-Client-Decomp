@@ -159554,3 +159554,56 @@ extern "C" void sub_141DD4230(struct s_141dd4230_1 *rcx, struct s_141dd4230_2 *r
         rdx->field_14 = v11;
     }
 }
+
+// Zword Factory Wave: 4 exact-match functions (200B)
+struct s_142034080_1 {
+    uint8_t pad_0[0x18];
+    uint32_t field_18;
+    uint8_t pad_1c[4];
+    uint64_t field_20;
+    uint8_t pad_28[8];
+    uint64_t field_30;
+    uint64_t field_38;
+};
+extern "C" uint64_t sub_142034080(struct s_142034080_1 *rcx, uint16_t rdx) {
+    uint64_t v1 = rdx;
+    if (v1 >= (uint64_t)(int32_t)rcx->field_18) return rcx->field_38;
+    uint16_t v2 = *(uint16_t*)(rcx->field_20 + v1 * 2);
+    if (v2 == 0xffff) return rcx->field_38;
+    return rcx->field_30 + (v2 + (uint64_t)v2 * 4) * 8;
+}
+extern "C" uint64_t sub_1420DA690(...);
+extern "C" uint64_t sub_1420DAA40(...);
+extern "C" void sub_1420ED8B0(uint64_t rcx, uint64_t rdx) {
+    if (rcx == 0) return;
+    if (rdx != 0) {
+        sub_1420DA690(rcx, rdx + 0x34) ;
+        sub_1420DAA40(rcx, rdx) ;
+    }
+}
+struct s_1422a3100_1 {
+    uint32_t field_0;
+    uint32_t field_4;
+};
+extern "C" uint64_t sub_1422A3100(struct s_1422a3100_1 *rcx, uint32_t rdx, uint64_t r8, uint32_t r9) {
+    uint32_t v1 = rcx->field_0 - rdx;
+    uint64_t v2 = v1;
+    if ((int32_t)r9 < (int32_t)v1) return v2;
+    uint32_t v3 = rcx->field_4 - rdx - 1;
+    return (uint64_t)((int32_t)r9 > (int32_t)v3 ? v3 : r9);
+}
+extern "C" uint64_t sub_1404E9D70(...);
+extern "C" uint64_t sub_142309A90(...);
+struct s_142309c10_1 {
+    uint8_t pad_0[0x1168];
+    uint64_t field_1168;
+    uint64_t field_1170;
+};
+extern "C" uint64_t sub_142309C10(struct s_142309c10_1 *rcx) {
+    sub_142309A90(rcx) ;
+    sub_1404E9D70(rcx->field_1168) ;
+    rcx->field_1168 = 0;
+    uint64_t v1 = sub_1404E9D70(rcx->field_1170) ;
+    rcx->field_1170 = 0;
+    return v1;
+}
