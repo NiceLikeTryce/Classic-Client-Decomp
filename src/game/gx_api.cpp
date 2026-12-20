@@ -156973,3 +156973,21 @@ extern "C" bool sub_140BFF580(const unsigned char* self) {
     return true;
 }
 #pragma float_control(pop)
+
+// Batch 886: 1 exact-match 192B 6-float+tag+float validator
+#pragma float_control(precise, off, push)
+extern "C" bool sub_140C61730(const unsigned char* self) {
+    if (sub_1405271E0((double)*(const float*)(self + 0x18)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x14)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x10)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x24)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x20)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x1C)) > 0) return false;
+    if (*(const unsigned long long*)(self + 0x00) != 0 || *(const unsigned long long*)(self + 0x08) != 0) {
+        if ((*(const unsigned long long*)(self + 0x08) >> 58) >= 0x35) return false;
+    }
+    float d = *(const float*)(self + 0x30);
+    if (d != 0.0f && sub_1405271E0((double)d) > 0) return false;
+    return true;
+}
+#pragma float_control(pop)
