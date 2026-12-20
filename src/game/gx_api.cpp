@@ -165235,3 +165235,83 @@ extern "C" void sub_1414A6460(uint64_t *rcx) {
         rcx[1] = 0;
     }
 }
+
+// Zword Queue Wave (off=24000): 16 exact-match functions (568B)
+extern "C" void sub_1414C4B70(uint32_t *rcx, uint8_t *rdx) {
+    *rdx = 7;
+    *rcx = 0;
+}
+struct s_1414d2040_1 {
+    uint8_t pad_0[0x2c];
+    uint8_t field_2c;
+    uint8_t pad_2d[0x79b];
+    uint64_t field_7c8;
+    uint8_t pad_7d0[0xc];
+    uint32_t field_7dc;
+};
+extern "C" void sub_1414D2040(struct s_1414d2040_1 *rcx, uint32_t rdx) {
+    rcx->field_7dc = rdx;
+    if (rcx->field_7c8 != 0) rcx->field_2c = 1;
+}
+extern "C" uint64_t sub_1414F0350(uint32_t rcx, uint32_t rdx, uint32_t r8, uint16_t r9, uint16_t stack_28) {
+    return r9 + (rcx * r8 + rdx) * stack_28;
+}
+extern "C" uint64_t sub_1414C4840(...);
+extern "C" uint64_t sub_1414F82B0(uint64_t rcx) {
+    if (rcx != 0) return *(uint64_t*)rcx;
+    return sub_1414C4840(); 
+}
+extern "C" uint64_t sub_1414F9590(uint32_t rcx, uint32_t rdx, uint32_t r8, uint8_t r9, uint8_t stack_28, uint32_t stack_30, uint8_t stack_38) {
+    return (uint64_t)((stack_38 * ((rcx * r8 + rdx) * stack_28 + r9)) + stack_30);
+}
+extern "C" uint64_t sub_1414F95F0(uint32_t rcx, uint32_t rdx, uint32_t r8, uint32_t r9, uint8_t stack_28, uint8_t stack_30, uint8_t stack_38, uint8_t stack_40, uint8_t stack_48) {
+    uint32_t v1 = stack_30;
+    return (uint64_t)(stack_40 + (((rcx * r8 + rdx) * stack_28 + r9) * stack_38 + v1) * stack_48);
+}
+extern "C" uint64_t sub_1414F9620(uint32_t rcx, uint32_t rdx, uint32_t r8, uint32_t r9, uint8_t stack_28, uint16_t stack_30, uint8_t stack_38, uint8_t stack_40, uint8_t stack_48, uint32_t stack_50, uint8_t stack_58) {
+    uint32_t v1 = stack_30;
+    uint32_t v2 = ((rcx * r8 + rdx) * stack_28 + r9) * stack_38 + v1;
+    return (uint64_t)(stack_58 * (v2 * stack_48 + stack_40) + stack_50);
+}
+extern "C" uint64_t sub_1414F9660(uint32_t rcx, uint32_t rdx, uint32_t r8, uint32_t r9, uint8_t stack_28, uint32_t stack_30, uint8_t stack_38, uint16_t stack_40, uint8_t stack_48, uint8_t stack_50, uint8_t stack_58, uint32_t stack_60, uint8_t stack_68) {
+    uint32_t v1 = stack_30;
+    uint32_t v2 = ((rcx * r8 + rdx) * stack_28 + r9) * stack_38 + v1;
+    uint32_t v3 = stack_50;
+    return (uint64_t)(stack_68 * ((v2 * stack_48 + stack_40) * stack_58 + v3) + stack_60);
+}
+extern "C" uint64_t sub_1414F97C0(uint32_t rcx, uint32_t rdx, uint32_t r8, uint32_t r9, uint8_t stack_28, uint32_t stack_30, uint8_t stack_38, uint8_t stack_40, uint8_t stack_48, uint8_t stack_50, uint8_t stack_58, uint32_t stack_60, uint8_t stack_68) {
+    uint32_t v1 = stack_30;
+    uint32_t v2 = ((rcx * r8 + rdx) * stack_28 + r9) * stack_38 + v1;
+    uint32_t v3 = stack_50;
+    return (uint64_t)(stack_68 * ((v2 * stack_48 + stack_40) * stack_58 + v3) + stack_60);
+}
+extern "C" uint64_t sub_1414F9870(uint32_t rcx, uint32_t rdx, uint32_t r8, uint8_t r9, uint8_t stack_28, uint8_t stack_30, uint8_t stack_38) {
+    return (uint64_t)(stack_30 + (((rcx * r8 + rdx) * stack_28 + r9) * stack_38));
+}
+extern "C" uint64_t sub_1414F9BE0(uint32_t rcx, uint32_t rdx, uint32_t r8, uint8_t r9, uint8_t stack_28, uint32_t stack_30, uint8_t stack_38, uint32_t stack_40, uint8_t stack_48, uint8_t stack_50, uint8_t stack_58, uint8_t stack_60, uint8_t stack_68, uint32_t stack_70, uint8_t stack_78) {
+    uint32_t v1 = ((rcx * r8 + rdx) * stack_28 + r9) * stack_38;
+    uint32_t v2 = stack_50;
+    uint32_t v3 = ((v1 + stack_30) * stack_48 + stack_40) * stack_58 + v2;
+    return (uint64_t)(stack_78 * (v3 * stack_68 + stack_60) + stack_70);
+}
+extern "C" void sub_1414FA040(uint64_t *rcx, uint64_t rdx) {
+    *rcx = *rcx + (rdx << 5);
+}
+extern "C" uint64_t sub_141500AB0(uint32_t rcx) {
+    return rcx >= 3;
+}
+extern "C" uint64_t sub_141500D50(uint64_t rcx) {
+    *(uint64_t*)rcx = 0;
+    *(uint16_t*)(rcx + 4) = 0x8002;
+    *(uint8_t*)rcx = 1;
+    return rcx;
+}
+extern "C" uint64_t sub_1415064B0(uint32_t rcx, uint32_t rdx, uint32_t r8, uint32_t r9, uint32_t stack_28, uint32_t stack_30, uint8_t stack_38, uint32_t stack_40, uint32_t stack_48) {
+    uint32_t v1 = stack_30;
+    return (uint64_t)((stack_38 * ((rcx * r8 + rdx) * stack_28 + r9) + v1) * stack_48 + stack_40);
+}
+extern "C" uint64_t sub_14020B000(...);
+extern "C" void sub_14150CC90(uint64_t rcx) {
+    if (rcx == 0) return;
+    sub_14020B000(rcx - *(uint8_t*)(rcx - 1)) ; return; 
+}
