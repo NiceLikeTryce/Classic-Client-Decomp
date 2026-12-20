@@ -158713,3 +158713,224 @@ extern "C" void sub_142528240(unsigned char* dst, const unsigned char* src) {
     *(uint32_t*)(dst + 0x08) = *(const uint32_t*)(src + 0x08);
     dst[0x0c] = src[0x0c];
 }
+
+// Batch 905: 28 exact-match self-check copy helpers (1377B)
+extern "C" void sub_140A5E0B0(void*, const void*);
+extern "C" bool sub_140A690B0(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    dst[0x20] = src[0x20];
+    sub_140A5E0B0(dst + 0x28, src + 0x28);
+    return true;
+}
+extern "C" void sub_1405B8E40(void*, const void*);
+extern "C" bool sub_140A69FF0(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    _mm_storeu_ps((float*)(dst + 0x20), _mm_loadu_ps((const float*)(src + 0x20)));
+    *(uint64_t*)(dst + 0x30) = *(const uint64_t*)(src + 0x30);
+    *(uint32_t*)(dst + 0x38) = *(const uint32_t*)(src + 0x38);
+    dst[0x3c] = src[0x3c];
+    sub_1405B8E40(dst + 0x40, src + 0x40);
+    return true;
+}
+extern "C" bool sub_140A6A190(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    sub_1405B8E40(dst + 0x28, src + 0x28);
+    return true;
+}
+extern "C" void sub_140BF3620(void*, const void*);
+extern "C" bool sub_140A9FA50(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    _mm_storeu_ps((float*)(dst + 0x20), _mm_loadu_ps((const float*)(src + 0x20)));
+    *(uint32_t*)(dst + 0x30) = *(const uint32_t*)(src + 0x30);
+    *(uint32_t*)(dst + 0x34) = *(const uint32_t*)(src + 0x34);
+    sub_140BF3620(dst + 0x38, src + 0x38);
+    return true;
+}
+extern "C" void sub_140AF8180(void*, const void*);
+extern "C" bool sub_140B43510(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x38) = *(const uint32_t*)(src + 0x38);
+    dst[0x3c] = src[0x3c];
+    *(uint32_t*)(dst + 0x40) = *(const uint32_t*)(src + 0x40);
+    sub_140AF8180(dst + 0x20, src + 0x20);
+    return true;
+}
+extern "C" bool sub_140B436E0(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    *(uint32_t*)(dst + 0x24) = *(const uint32_t*)(src + 0x24);
+    *(uint32_t*)(dst + 0x28) = *(const uint32_t*)(src + 0x28);
+    *(uint32_t*)(dst + 0x2c) = *(const uint32_t*)(src + 0x2c);
+    *(uint32_t*)(dst + 0x30) = *(const uint32_t*)(src + 0x30);
+    sub_140AF8180(dst + 0x38, src + 0x38);
+    return true;
+}
+extern "C" void sub_140AF6E20(void*, const void*);
+extern "C" bool sub_140B43DB0(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    sub_140AF6E20(dst + 0x28, src + 0x28);
+    return true;
+}
+extern "C" void sub_140AFABA0(void*, const void*);
+extern "C" bool sub_140B43F60(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    dst[0x38] = src[0x38];
+    sub_140AFABA0(dst + 0x20, src + 0x20);
+    return true;
+}
+extern "C" void sub_140AF1260(void*, const void*);
+extern "C" bool sub_140B45480(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    *(uint32_t*)(dst + 0x24) = *(const uint32_t*)(src + 0x24);
+    dst[0x28] = src[0x28];
+    sub_140AF1260(dst + 0x30, src + 0x30);
+    return true;
+}
+extern "C" bool sub_140B455E0(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    dst[0x24] = src[0x24];
+    sub_1405B8E40(dst + 0x28, src + 0x28);
+    return true;
+}
+extern "C" void sub_140AFCB60(void*, const void*);
+extern "C" bool sub_140B46370(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    sub_140AFCB60(dst + 0x28, src + 0x28);
+    return true;
+}
+extern "C" void sub_140A86D00(void*, const void*);
+extern "C" bool sub_140B464B0(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    sub_140A86D00(dst + 0x28, src + 0x28);
+    return true;
+}
+extern "C" bool sub_140B47D20(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    _mm_storeu_ps((float*)(dst + 0x20), _mm_loadu_ps((const float*)(src + 0x20)));
+    *(uint32_t*)(dst + 0x30) = *(const uint32_t*)(src + 0x30);
+    sub_140BF3620(dst + 0x38, src + 0x38);
+    return true;
+}
+extern "C" void sub_140AF1D90(void*, const void*);
+extern "C" bool sub_140B47DD0(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    *(uint32_t*)(dst + 0x24) = *(const uint32_t*)(src + 0x24);
+    *(uint32_t*)(dst + 0x28) = *(const uint32_t*)(src + 0x28);
+    sub_140AF1D90(dst + 0x30, src + 0x30);
+    return true;
+}
+extern "C" void sub_140AF7850(void*, const void*);
+extern "C" bool sub_140B49AE0(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    dst[0x20] = src[0x20];
+    *(uint32_t*)(dst + 0x24) = *(const uint32_t*)(src + 0x24);
+    *(uint32_t*)(dst + 0x28) = *(const uint32_t*)(src + 0x28);
+    *(uint32_t*)(dst + 0x48) = *(const uint32_t*)(src + 0x48);
+    sub_140AF7850(dst + 0x30, src + 0x30);
+    return true;
+}
+extern "C" void sub_140A9D4C0(void*, const void*);
+extern "C" bool sub_140B4B800(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    *(uint32_t*)(dst + 0x24) = *(const uint32_t*)(src + 0x24);
+    sub_140A9D4C0(dst + 0x28, src + 0x28);
+    return true;
+}
+extern "C" void sub_140BF5040(void*, const void*);
+extern "C" bool sub_140B51CB0(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    sub_140BF5040(dst + 0x28, src + 0x28);
+    return true;
+}
+extern "C" void sub_140C4A9D0(void*, const void*);
+extern "C" bool sub_140B52D40(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x00) = *(const uint32_t*)(src + 0x00);
+    *(uint32_t*)(dst + 0x04) = *(const uint32_t*)(src + 0x04);
+    _mm_storeu_ps((float*)(dst + 0x08), _mm_loadu_ps((const float*)(src + 0x08)));
+    sub_140C4A9D0(dst + 0x18, src + 0x18);
+    return true;
+}
+extern "C" void sub_140BA35F0(void*, const void*);
+extern "C" bool sub_140B54070(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    *(uint32_t*)(dst + 0x24) = *(const uint32_t*)(src + 0x24);
+    sub_140BA35F0(dst + 0x28, src + 0x28);
+    return true;
+}
+extern "C" void sub_140BA3810(void*, const void*);
+extern "C" bool sub_140B54AA0(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    *(uint32_t*)(dst + 0x24) = *(const uint32_t*)(src + 0x24);
+    dst[0x28] = src[0x28];
+    dst[0x29] = src[0x29];
+    sub_140BA3810(dst + 0x30, src + 0x30);
+    return true;
+}
+extern "C" void sub_140BA64E0(void*, const void*);
+extern "C" bool sub_140BD6A00(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    sub_140BA64E0(dst + 0x28, src + 0x28);
+    return true;
+}
+extern "C" bool sub_140C19E00(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(uint32_t*)(dst + 0x20) = *(const uint32_t*)(src + 0x20);
+    *(uint32_t*)(dst + 0x24) = *(const uint32_t*)(src + 0x24);
+    *(uint32_t*)(dst + 0x28) = *(const uint32_t*)(src + 0x28);
+    *(uint32_t*)(dst + 0x2c) = *(const uint32_t*)(src + 0x2c);
+    sub_1405B8E40(dst + 0x30, src + 0x30);
+    return true;
+}
+extern "C" bool sub_140C3F660(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    dst[0x20] = src[0x20];
+    sub_1405B8E40(dst + 0x28, src + 0x28);
+    return true;
+}
+extern "C" void sub_140C35000(void*, const void*);
+extern "C" bool sub_140C3F6D0(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    _mm_storeu_ps((float*)(dst + 0x20), _mm_loadu_ps((const float*)(src + 0x20)));
+    *(uint32_t*)(dst + 0x30) = *(const uint32_t*)(src + 0x30);
+    sub_140C35000(dst + 0x38, src + 0x38);
+    return true;
+}
+extern "C" bool sub_140C69170(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    dst[0x00] = src[0x00];
+    dst[0x01] = src[0x01];
+    sub_140A86D00(dst + 0x08, src + 0x08);
+    return true;
+}
+extern "C" void sub_140A5C420(void*, const void*);
+extern "C" bool sub_1424BA1B0(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    dst[0x38] = src[0x38];
+    sub_140A5C420(dst + 0x20, src + 0x20);
+    return true;
+}
+extern "C" void sub_140C5E520(void*, const void*);
+extern "C" bool sub_1424C5D30(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    sub_140C5E520(dst + 0x20, src + 0x20);
+    return true;
+}
+extern "C" void sub_1424EF740(void*, const void*);
+extern "C" bool sub_1424C5DC0(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    sub_1424EF740(dst + 0x20, src + 0x20);
+    return true;
+}
