@@ -159110,3 +159110,27 @@ extern "C" bool sub_140C1A020(unsigned char* dst, const unsigned char* src) {
     sub_1405B8E40(dst + 0x40, src + 0x40);
     return true;
 }
+
+// Batch 912: 4 exact-match unaligned zero-init helpers (61B)
+extern "C" unsigned char* sub_14186A2D4(unsigned char* self) {
+    *(uint64_t*)(self + 0x00) = 0;
+    *(uint64_t*)(self + 0x08) = 0;
+    return self;
+}
+extern "C" void sub_141D7250C(unsigned char* self) {
+    *(uint64_t*)(self + 0x0c) = 0;
+    *(uint64_t*)(self + 0x14) = 0;
+    *(uint32_t*)(self + 0x1c) = 0;
+}
+extern "C" unsigned char* sub_141FEB03D(unsigned char* self) {
+    *(uint64_t*)(self + 0x00) = 0;
+    *(uint64_t*)(self + 0x08) = 0;
+    return self;
+}
+extern "C" unsigned char* sub_1421D1267(unsigned char* self) {
+    *(uint64_t*)(self + 0x00) = 0;
+    *(uint64_t*)(self + 0x08) = 0;
+    *(uint64_t*)(self + 0x10) = 0;
+    *(uint64_t*)(self + 0x18) = 0;
+    return self;
+}
