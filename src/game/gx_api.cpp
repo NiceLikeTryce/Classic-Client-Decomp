@@ -159216,3 +159216,17 @@ extern "C" void sub_142535B60(unsigned char* self) {
     sub_142535B90(self + 0x50);
     sub_142535DE0(self + 0x110);
 }
+
+// Batch 922: 3 exact-match tail-call thunks (30B)
+extern "C" void sub_1409ABBB0(void*);
+extern "C" void sub_1417AB9E0(unsigned char* self) {
+    sub_1409ABBB0(self + 0x20);
+}
+extern "C" void sub_1408CBD70(void*);
+extern "C" void sub_1418B4720(unsigned char* self) {
+    sub_1408CBD70(self + 0x28);
+}
+extern "C" void sub_140B04740(void*);
+extern "C" void sub_141C38AA0(unsigned char* self) {
+    sub_140B04740(self + 0x3b8);
+}
