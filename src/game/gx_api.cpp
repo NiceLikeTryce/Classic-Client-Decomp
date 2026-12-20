@@ -160633,3 +160633,14 @@ extern "C" ItemF8_AC7180* sub_140AC7180(const ItemF8_AC7180* first, const ItemF8
     }
     return dst;
 }
+
+// Zword Queue Wave (off=1400): 2 exact-match functions (39B)
+extern "C" uint64_t sub_14124B320(uint32_t *rcx) {
+    return (int32_t)*rcx > 0;
+}
+extern "C" uint64_t sub_14027FB90(...);
+extern "C" uint64_t sub_140A14130(uint64_t rcx) {
+    if (rcx == 0) return 0;
+    sub_14027FB90(rcx) ;
+    return 1;
+}
