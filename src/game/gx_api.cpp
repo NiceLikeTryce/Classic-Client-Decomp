@@ -158942,3 +158942,45 @@ extern "C" bool sub_1424C5DF0(unsigned char* dst, const unsigned char* src) {
     sub_1424EF780(dst + 0x20, src + 0x20);
     return true;
 }
+
+// Batch 907: 9 exact-match bool-check & imm-store helpers (115B)
+extern "C" bool sub_1415F5450(const unsigned char* self) {
+    return self[0x08] == 0;
+}
+extern "C" bool sub_14258C180(const unsigned char* self) {
+    return self[0x38] == 0;
+}
+extern "C" bool sub_14258DBE0(const unsigned char* self) {
+    return self[0x28] == 0;
+}
+extern "C" void sub_141150E80(unsigned char* self) {
+    *(uint32_t*)(self + 0x78) = 0x3f000000u;
+    *(uint32_t*)(self + 0x7c) = 0x3f800000u;
+}
+extern "C" void sub_14134DBB0(unsigned char* self) {
+    *(uint32_t*)(self + 0x18) = 0x0u;
+    self[0x20] = 0x00;
+}
+extern "C" void sub_140B8F840(unsigned char* self) {
+    self[0x0c] = 0x00;
+    self[0x20] = 0x00;
+    self[0x38] = 0x00;
+    self[0x44] = 0x00;
+    self[0x4c] = 0x00;
+    self[0x54] = 0x00;
+    self[0x59] = 0x00;
+}
+extern "C" void sub_1410452D0(unsigned char* self) {
+    self[0x19] = 0x00;
+    self[0x10] = 0x00;
+    self[0x04] = 0x00;
+}
+extern "C" void sub_141045310(unsigned char* self) {
+    self[0x09] = 0x00;
+    self[0x04] = 0x00;
+}
+extern "C" void sub_141045380(unsigned char* self) {
+    self[0x0b] = 0x00;
+    self[0x09] = 0x00;
+    self[0x04] = 0x00;
+}
