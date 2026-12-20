@@ -167842,3 +167842,53 @@ extern "C" uint64_t sub_14222EEB0(uint64_t rcx, uint64_t rdx, uint64_t r8) {
     sub_14225B780(rdx, r8) ;
     return rdx;
 }
+
+// Zword Queue Wave (off=41500): 8 exact-match functions (572B)
+extern "C" uint64_t sub_14229E4F0(...);
+struct s_14229e840_1 {
+    uint64_t field_0;
+    uint64_t field_8;
+    uint64_t field_10;
+    uint64_t field_18;
+};
+extern "C" uint64_t sub_14229E840(struct s_14229e840_1 *rcx, uint64_t rdx) {
+    uint64_t v1 = sub_14229E4F0((uint64_t)(uint32_t)(rdx != 0 ? 0x3604 : 0x3600)) ;
+    rcx->field_0 = v1;
+    if (v1 == 0) return 0xfffffff4;
+    uint64_t v2 = *(uint64_t*)v1;
+    rcx->field_8 = v2;
+    if (rdx != 0) {
+        rcx->field_18 = v2 + 0x3600;
+        *(uint32_t*)(v2 + 0x3600) = 0;
+        rcx->field_10 = rdx;
+    }
+    return 0;
+}
+extern "C" uint64_t sub_1422BDFB0(...);
+extern "C" uint64_t sub_1422BDE90(uint8_t *rcx, uint64_t rdx, uint64_t r8, uint64_t r9, uint32_t stack_28, uint32_t stack_30, uint32_t stack_38, uint32_t stack_40, uint32_t stack_48) {
+    return sub_1422BDFB0(rcx, rdx, r8, r9,  4,  4,  stack_28,  stack_30,  stack_38,  stack_40,  stack_48) ;
+}
+extern "C" uint64_t sub_1422C0230(...);
+extern "C" uint64_t sub_1422C0080(uint64_t rcx, uint64_t rdx, uint64_t r8, uint64_t r9, uint32_t stack_28, uint64_t stack_30, uint64_t stack_38, uint32_t stack_40, uint32_t stack_48, uint64_t stack_50, uint64_t stack_58, uint32_t stack_60, uint32_t stack_68) {
+    return sub_1422C0230(rcx, rdx, r8, r9,  stack_28,  stack_30, stack_38,  stack_40,  stack_48, stack_50, stack_58,  stack_60,  stack_68,  1,  1) ;
+}
+extern "C" uint64_t sub_1422C20E0(...);
+extern "C" uint64_t sub_1422C1F00(uint64_t rcx, uint64_t rdx, uint64_t r8, uint64_t r9, uint32_t stack_28, uint64_t stack_30, uint64_t stack_38, uint32_t stack_40, uint32_t stack_48, uint64_t stack_50, uint64_t stack_58, uint32_t stack_60, uint32_t stack_68, uint32_t stack_70) {
+    return sub_1422C20E0(rcx, rdx, r8, r9,  stack_28,  stack_30, stack_38,  stack_40,  stack_48, stack_50, stack_58,  stack_60,  stack_68,  1,  1,  stack_70) ;
+}
+extern "C" uint64_t sub_1422C88C0(...);
+extern "C" uint64_t sub_1422CD400(uint64_t rcx, uint64_t rdx, uint64_t r8, uint64_t r9) {
+    return sub_1422C88C0(rcx, rdx, r9 * 0x1e + r8, 0 - r9) ; 
+}
+extern "C" uint64_t sub_1422C9460(...);
+extern "C" uint64_t sub_1422CD440(uint64_t rcx, uint64_t rdx, uint64_t r8, uint64_t r9) {
+    return sub_1422C9460(rcx, rdx, r9 * 0xe + r8, 0 - r9) ; 
+}
+extern "C" uint64_t sub_1422D19A0(...);
+extern "C" uint64_t sub_1422D63C0(uint64_t rcx, uint64_t rdx, uint64_t r8, uint64_t r9) {
+    return sub_1422D19A0(rcx, rdx, r9 * 0x3c + r8, 0 - r9) ; 
+}
+extern "C" uint64_t sub_1422D2510(...);
+extern "C" uint64_t sub_1422D6400(uint64_t rcx, uint64_t rdx, uint64_t r8, uint64_t r9) {
+    return sub_1422D2510(rcx, rdx, r9 * 0x1c + r8, 0 - r9) ; 
+}
