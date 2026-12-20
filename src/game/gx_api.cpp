@@ -156730,3 +156730,25 @@ extern "C" Node_1408C79F0** sub_1408C79F0(Node_1408C79F0** out, Node_1408C79F0* 
     *out = cur;
     return out;
 }
+
+// Batch 870: 3 exact-match goldmine helpers (58B; CSV sizes corrected 80->10, 445->22, 537->26)
+extern "C" unsigned int sub_1411EF0E0(const unsigned char* self) {
+    return *(const unsigned int*)(self + 0x0C) * 12;
+}
+
+extern "C" bool sub_1412978B0(const unsigned char* self, unsigned char bit) {
+    unsigned char mask = (unsigned char)(1 << bit);
+    return (*(const unsigned char*)(self + 0x18) & mask) == mask;
+}
+
+struct Big_141BE8D80 {
+    unsigned long long key;
+    unsigned char pad[0x3F8 - 8];
+};
+extern "C" Big_141BE8D80* sub_141BE8D80(Big_141BE8D80* cur, Big_141BE8D80* end, unsigned long long key) {
+    for (; cur != end; ++cur) {
+        if (key == cur->key)
+            break;
+    }
+    return cur;
+}
