@@ -261930,3 +261930,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x142447070,0x02447070,10,sub_142447070,matched,src/game/gx_api.cpp,
 0x142452790,0x02452790,34,sub_142452790,matched,src/game/gx_api.cpp,
 0x1424975A0,0x024975A0,130,sub_1424975A0,matched,src/game/gx_api.cpp,
+0x1424DD470,0x024DD470,34,sub_1424DD470,matched,src/game/gx_api.cpp,
+0x1424E2A00,0x024E2A00,52,sub_1424E2A00,matched,src/game/gx_api.cpp,
+0x1424F88A0,0x024F88A0,38,sub_1424F88A0,matched,src/game/gx_api.cpp,
+0x142514450,0x02514450,16,sub_142514450,matched,src/game/gx_api.cpp,
