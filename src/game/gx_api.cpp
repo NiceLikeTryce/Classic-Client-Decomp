@@ -157083,3 +157083,20 @@ extern "C" bool sub_140C61670(void* self_v) {
     return true;
 }
 #pragma float_control(pop)
+
+// Batch 892: 2 exact-match helpers
+extern "C" void sub_140AF8180(void*, const void*);
+extern "C" bool sub_140B43470(unsigned char* dst, const unsigned char* src) {
+    if (dst == src) return false;
+    *(unsigned int*)(dst + 0x38) = *(const unsigned int*)(src + 0x38);
+    *(unsigned int*)(dst + 0x3C) = *(const unsigned int*)(src + 0x3C);
+    sub_140AF8180(dst + 0x20, src + 0x20);
+    return true;
+}
+
+extern "C" void sub_140C4A6E0(void*);
+extern "C" void sub_140BE3200(unsigned char* self) {
+    *(unsigned int*)self = 0;
+    sub_140C4A6E0(self + 8);
+    *(unsigned int*)(self + 0x80) = 0;
+}
