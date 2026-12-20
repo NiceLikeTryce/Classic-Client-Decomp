@@ -156761,3 +156761,14 @@ extern "C" int sub_1411E3EA0(const unsigned short* a, const unsigned short* b, u
     }
     return 0;
 }
+
+// Batch 872: 1 exact-match 62B float-check helper (62B; CSV size corrected 179->62)
+extern "C" short sub_1405271E0(double);
+extern "C" bool sub_140C00B40(void*);
+
+#pragma float_control(precise, off, push)
+extern "C" bool sub_140BFFD30(unsigned char* self) {
+    float f = *(const float*)self;
+    return (f == 0.0f || sub_1405271E0((double)f) <= 0) && sub_140C00B40(self);
+}
+#pragma float_control(pop)
