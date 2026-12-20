@@ -163892,3 +163892,80 @@ extern "C" void sub_1404CD350(struct s_1404cd350_1 *rcx, uint64_t rdx, uint64_t 
     rcx->field_8 = rdx;
     rcx->field_10 = r9;
 }
+
+// Zword Queue Wave (off=4000): 11 exact-match functions (172B)
+extern "C" uint64_t sub_1404D6E70(uint64_t *rcx, uint64_t rdx) {
+    *rcx = rdx;
+    return 3;
+}
+extern "C" uint64_t sub_1404DFD90(uint64_t rcx, uint64_t rdx, uint64_t r8, uint64_t r9) {
+    return r9;
+}
+struct s_1404e0aa0_1 {
+    uint32_t field_0;
+    uint8_t pad_4[4];
+    uint64_t field_8;
+    uint64_t field_10;
+};
+struct s_1404e0aa0_2 {
+    uint32_t field_0;
+    uint8_t pad_4[4];
+    uint64_t field_8;
+    uint64_t field_10;
+};
+extern "C" struct s_1404e0aa0_2 *sub_1404E0AA0(struct s_1404e0aa0_2 *rcx, struct s_1404e0aa0_1 *rdx) {
+    uint32_t v1 = rdx->field_0;
+    rdx->field_0 = 0;
+    rcx->field_0 = v1;
+    uint64_t v2 = rdx->field_8;
+    rdx->field_8 = 0;
+    rcx->field_8 = v2;
+    uint64_t v3 = rdx->field_10;
+    rdx->field_10 = 0;
+    rcx->field_10 = v3;
+    return rcx;
+}
+extern "C" uint64_t sub_1404FF0A0(...);
+extern "C" uint64_t sub_1404FF080(uint64_t rcx, uint64_t rdx, uint64_t r8, uint64_t *r9) {
+    sub_1404FF0A0(rdx, r9, r9[7]) ;
+    return 1;
+}
+extern "C" void sub_140500740(uint8_t *rcx, uint64_t rdx) {
+    *(uint64_t*)(rcx - 0xf) = rdx;
+    *(uint32_t*)(rcx - 7) = rdx;
+    *(uint16_t*)(rcx - 3) = rdx;
+    rcx[-1] = rdx;
+}
+extern "C" void sub_140500750(uint32_t *rcx, uint64_t rdx) {
+    *(uint64_t*)(rcx - 3 ) = rdx;
+    rcx[-1] = rdx;
+}
+extern "C" void sub_140500760(uint8_t *rcx, uint64_t rdx) {
+    *(uint64_t*)(rcx - 0xd) = rdx;
+    *(uint32_t*)(rcx - 5) = rdx;
+    rcx[-1] = rdx;
+}
+extern "C" void sub_14050F820(uint32_t *rcx, uint32_t rdx) {
+    rcx[0xea] = rcx[0xea] & (rdx ^ 0xffffffff);
+}
+struct s_140510220_1 {
+    uint64_t field_0;
+    uint64_t field_8;
+    uint64_t field_10;
+    uint64_t field_18;
+};
+extern "C" struct s_140510220_1 *sub_140510220(struct s_140510220_1 *rcx, uint64_t rdx, uint64_t r8, uint64_t r9, uint64_t stack_28) {
+    rcx->field_18 = stack_28;
+    rcx->field_0 = rdx;
+    rcx->field_8 = r8;
+    rcx->field_10 = r9;
+    return rcx;
+}
+extern "C" uint64_t sub_140511C50(uint64_t *rcx) {
+    return rcx[0x80] >> 1;
+}
+extern "C" uint64_t sub_1405206A0(uint8_t rcx, uint32_t *rdx) {
+    uint32_t v1 = ((uint32_t)rcx << 0x1f) | 0x7fffffff;
+    *rdx = v1;
+    return v1;
+}
