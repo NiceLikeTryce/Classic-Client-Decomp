@@ -159261,3 +159261,15 @@ extern "C" uint64_t sub_140468460(uint64_t *rcx) {
 extern "C" uint64_t sub_140501DF0(uint64_t rcx, uint32_t rdx) {
     return (uint64_t)(int32_t)rdx + rcx;
 }
+
+// Zword Factory Wave: 1 exact-match functions (19B)
+struct s_1406c3780_1 {
+    uint8_t pad_0[0x168];
+    uint8_t field_168;
+    uint8_t pad_169[7];
+    uint64_t field_170;
+};
+extern "C" void sub_1406C3780(struct s_1406c3780_1 *rcx) {
+    rcx->field_168 = rcx->field_168 & 0xdf;
+    rcx->field_170 = 0;
+}
