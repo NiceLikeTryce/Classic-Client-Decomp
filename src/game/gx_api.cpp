@@ -157008,3 +157008,32 @@ extern "C" bool sub_140C77570(const unsigned char* self) {
     return true;
 }
 #pragma float_control(pop)
+
+// Batch 888: 2 exact-match hidden validators
+#pragma float_control(precise, off, push)
+extern "C" bool sub_140B5A620(const unsigned char* self) {
+    if (sub_1405271E0((double)*(const float*)(self + 0x24)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x28)) > 0) return false;
+    bool has_null = false;
+    for (unsigned int i = 0; !has_null && i < 0x1E; ++i, ++self) {
+        has_null |= (*self == 0);
+    }
+    if (!has_null)
+        return false;
+    return true;
+}
+#pragma float_control(pop)
+
+#pragma float_control(precise, off, push)
+extern "C" bool sub_140BB8EC0(const unsigned char* self) {
+    if (sub_1405271E0((double)*(const float*)(self + 0x128)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x124)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x120)) > 0) return false;
+    float d = *(const float*)(self + 0x08);
+    if (d != 0.0f && sub_1405271E0((double)d) > 0) return false;
+    if (*(const unsigned long long*)(self + 0x110) != 0 || *(const unsigned long long*)(self + 0x118) != 0) {
+        if ((*(const unsigned long long*)(self + 0x118) >> 58) >= 0x35) return false;
+    }
+    return true;
+}
+#pragma float_control(pop)
