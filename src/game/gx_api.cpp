@@ -159197,3 +159197,22 @@ extern "C" void sub_140A436F0(unsigned char* self) {
     sub_140A42640(self + 0x54b0);
     sub_140A45750(self + 0x48);
 }
+
+// Batch 921: 3 exact-match 2-member cleanup helpers (108B)
+extern "C" void sub_140A42CC0(void*);
+extern "C" void sub_1406DB640(void*);
+extern "C" void sub_141819380(unsigned char* self) {
+    sub_140A42CC0(self + 0xa0);
+    sub_1406DB640(self + 0x08);
+}
+extern "C" void sub_1403073B0(void*);
+extern "C" void sub_140302CB0(unsigned char* self) {
+    sub_1403073B0(self + 0x4b8);
+    sub_1403073B0(self + 0x530);
+}
+extern "C" void sub_142535B90(void*);
+extern "C" void sub_142535DE0(void*);
+extern "C" void sub_142535B60(unsigned char* self) {
+    sub_142535B90(self + 0x50);
+    sub_142535DE0(self + 0x110);
+}
