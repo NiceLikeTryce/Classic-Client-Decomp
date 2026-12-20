@@ -168274,3 +168274,60 @@ extern "C" uint64_t sub_14256C2D0(struct s_14256c2d0_1 *rcx, uint64_t *rdx) {
     *rdx = rcx->field_118;
     return rcx->field_110;
 }
+
+// Zword Queue Wave (off=45500): 2 exact-match functions (121B)
+extern "C" uint64_t sub_142575740(...);
+extern "C" uint64_t sub_142577BD0(...);
+struct s_1425809d0_1 {
+    uint8_t pad_0[0x60];
+    uint64_t field_60;
+    uint64_t field_68;
+    uint8_t pad_70[9];
+    uint8_t field_79;
+};
+extern "C" uint64_t sub_1425809D0(struct s_1425809d0_1 *rcx, uint64_t rdx, uint64_t r8, uint64_t r9, uint64_t stack_28) {
+    uint64_t v1 = rcx->field_60;
+    if (rcx->field_68 == 0xffffffffffffffff || rcx->field_79 == 0) {
+        uint64_t v2 = stack_28;
+        *(uint32_t*)r9 = 3;
+        return sub_142575740(v1, v2) ; 
+    }
+    return sub_142577BD0(v1, rcx->field_68, rdx, r8,  r9,  stack_28) ;
+}
+extern "C" uint64_t sub_1421D2A70(...);
+extern "C" uint64_t sub_14258A420(uint64_t rcx, uint32_t rdx, uint64_t r8) {
+    *(uint32_t*)rcx = rdx;
+    sub_1421D2A70(r8, rcx + 8) ;
+    *(uint8_t*)(rcx + 0x30) = 1;
+    return rcx;
+}
+
+// Zword Queue Wave (off=500): 5 exact-match functions (73B)
+extern "C" uint64_t sub_C4067B06(...);
+extern "C" uint64_t sub_140A10700() {
+    return sub_C4067B06(); 
+}
+extern "C" uint64_t sub_140927B90(...);
+extern "C" uint64_t sub_140927CF0(uint64_t rcx, uint64_t rdx, uint64_t r8) {
+    return sub_140927B90(rcx, rdx, r8) ; 
+}
+extern "C" uint64_t sub_113C72105(...);
+extern "C" uint64_t sub_1421111F0() {
+    return sub_113C72105(); 
+}
+extern "C" uint64_t sub_113C73605(...);
+extern "C" uint64_t sub_1421126F0() {
+    return sub_113C73605(); 
+}
+extern "C" uint64_t sub_141F803B0(...);
+struct s_141f7bbe0_1 {
+    uint64_t field_0;
+    uint8_t pad_8[0x38];
+    uint16_t field_40;
+};
+extern "C" struct s_141f7bbe0_1 *sub_141F7BBE0(struct s_141f7bbe0_1 *rcx, uint16_t *rdx) {
+    sub_141F803B0(rcx, rdx) ;
+    rcx->field_0 = (uint64_t)"ERROR_REGISTRY_ENCRYPT_ERROR" ;
+    rcx->field_40 = rdx[0x20];
+    return rcx;
+}
