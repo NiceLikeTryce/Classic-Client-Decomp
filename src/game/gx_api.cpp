@@ -159240,3 +159240,24 @@ extern "C" void sub_1423F0880(void*);
 extern "C" void sub_1423BA202(unsigned char* self) {
     sub_1423F0880(self + 0xf0);
 }
+
+// Zword Factory Wave: 5 exact-match functions (79B)
+extern "C" uint64_t sub_140326220(uint32_t rcx) {
+    if (rcx == 0x20 || rcx == 9) return 1;
+    return 0;
+}
+extern "C" uint64_t sub_14041BCC0(uint64_t rcx, uint64_t rdx) {
+    return rdx + 0x70;
+}
+extern "C" uint64_t sub_140449790(uint64_t rcx, uint64_t *rdx) {
+    return rdx[4];
+}
+extern "C" uint64_t sub_140431300(...);
+extern "C" uint64_t sub_140468460(uint64_t *rcx) {
+    if (rcx[0xbd] <= rcx[0x8cf]) return rcx[0xbd];
+    rcx[0x8cf] = rcx[0xbd];
+    return sub_140431300(rcx + 0xa4 , rcx + 0xba ) ; 
+}
+extern "C" uint64_t sub_140501DF0(uint64_t rcx, uint32_t rdx) {
+    return (uint64_t)(int32_t)rdx + rcx;
+}
