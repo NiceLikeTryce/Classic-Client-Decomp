@@ -159059,3 +159059,18 @@ extern "C" unsigned char* sub_1424DE680(unsigned char* self) {
     *(uint64_t*)(self + 0x18) = 0;
     return self;
 }
+
+// Batch 909: 1 exact-match vtable setters & constructors (70B)
+extern "C" const void* g_vtbl_142859AD8;
+extern "C" unsigned char* sub_141CA1D80(unsigned char* self) {
+    *(const void**)self = &g_vtbl_142859AD8;
+    *(uint64_t*)(self + 0x110) = 0;
+    self[0x118] = 0;
+    *(uint64_t*)(self + 0x128) = 0;
+    *(uint64_t*)(self + 0x120) = 0;
+    *(uint64_t*)(self + 0x130) = 0;
+    *(uint64_t*)(self + 0x138) = 0;
+    *(uint32_t*)(self + 0x148) = 0;
+    *(uint64_t*)(self + 0x140) = 0;
+    return self;
+}
