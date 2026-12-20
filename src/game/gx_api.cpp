@@ -156858,3 +156858,20 @@ extern "C" bool sub_140B5B650(const unsigned char* self) {
     return true;
 }
 #pragma float_control(pop)
+
+// Batch 878: 2 exact-match float validators
+#pragma float_control(precise, off, push)
+extern "C" bool sub_140C61010(const unsigned char* self) {
+    if (sub_1405271E0((double)*(const float*)(self + 0x1C)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x24)) > 0) return false;
+    return true;
+}
+
+extern "C" bool sub_140C77880(const unsigned char* self) {
+    if (sub_1405271E0((double)*(const float*)(self + 0x8)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x4)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x0)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0xC)) > 0) return false;
+    return true;
+}
+#pragma float_control(pop)
