@@ -168913,3 +168913,35 @@ extern "C" uint64_t sub_109AF7CE6(...);
 extern "C" uint64_t sub_1417C34C0() {
     return sub_109AF7CE6(); 
 }
+
+// Zword Queue Wave (off=92000): 4 exact-match functions (97B)
+extern "C" uint64_t sub_FA2F35D8(...);
+extern "C" uint64_t sub_141D14AD0() {
+    return sub_FA2F35D8(); 
+}
+extern "C" uint64_t sub_14213A1D0(...);
+extern "C" uint64_t sub_14213A3A0(uint64_t rcx, uint64_t rdx) {
+    if (rcx != rdx) sub_14213A1D0(rcx + 0x100, rdx + 0x100) ;
+    return rcx;
+}
+struct s_140475070_1 {
+    uint8_t pad_0[0x10];
+    uint64_t field_10;
+    uint64_t field_18;
+};
+struct s_140475070_2 {
+    uint64_t field_0;
+    uint64_t field_8;
+    uint64_t field_10;
+    uint64_t field_18;
+};
+extern "C" struct s_140475070_2 *sub_140475070(struct s_140475070_2 *rcx, struct s_140475070_1 *rdx) {
+    rcx->field_8 = (uint64_t)rdx;
+    rcx->field_0 = (uint64_t)"resourceHeapTier: %u" ;
+    rcx->field_10 = rdx->field_10;
+    rcx->field_18 = rdx->field_18;
+    return rcx;
+}
+extern "C" uint64_t sub_1417AB9D0(uint64_t *rcx, uint32_t rdx) {
+    return (uint32_t)(int8_t)*(uint8_t*)(rcx[2] + (uint64_t)(int32_t)rdx + 0x151);
+}
