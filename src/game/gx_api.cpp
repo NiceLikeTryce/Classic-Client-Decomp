@@ -159230,3 +159230,13 @@ extern "C" void sub_140B04740(void*);
 extern "C" void sub_141C38AA0(unsigned char* self) {
     sub_140B04740(self + 0x3b8);
 }
+
+// Batch 923: 2 exact-match unaligned tail-call thunks (24B)
+extern "C" void sub_1403D6010(void*);
+extern "C" void sub_1420DC7C9(unsigned char* self) {
+    sub_1403D6010(self + 0x178);
+}
+extern "C" void sub_1423F0880(void*);
+extern "C" void sub_1423BA202(unsigned char* self) {
+    sub_1423F0880(self + 0xf0);
+}
