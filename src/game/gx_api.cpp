@@ -159181,3 +159181,11 @@ extern "C" void* sub_140B15A40(void* self, uint32_t flags) {
     if (flags & 1) sub_14020AE60(self, 0x2a8u);
     return self;
 }
+
+// Batch 919: exact-match 51B cleanup helper sub_1402D1DC0
+extern "C" void sub_1402E9CE0(void*, void*, int);
+extern "C" void sub_1402D1DC0(unsigned char* self) {
+    unsigned char* p = *(unsigned char**)(self + 0x18);
+    if (p) sub_1402E9CE0(p + 0x478, self + 0x38, 0);
+    *(uint64_t*)(self + 0x18) = 0;
+}
