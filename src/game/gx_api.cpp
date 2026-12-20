@@ -165413,3 +165413,48 @@ extern "C" uint64_t sub_1410D04D0(...);
 extern "C" uint64_t sub_141638C30(uint64_t rcx, uint8_t rdx, uint8_t r8) {
     return sub_1410D04D0(rcx, rdx, r8) ; 
 }
+
+// Zword Queue Wave (off=26000): 3 exact-match functions (191B)
+struct s_141679310_1 {
+    uint64_t field_0;
+    uint64_t field_8;
+};
+struct s_141679310_2 {
+    uint64_t field_0;
+    uint64_t field_8;
+};
+extern "C" uint64_t sub_141679310(struct s_141679310_1 *rcx, struct s_141679310_2 *rdx, uint64_t r8) {
+    uint64_t v4;
+    uint64_t v1 = rcx->field_8;
+    if (r8 > v1) return 0xffffffffffffffff;
+    uint64_t v2 = rdx->field_8;
+    if (v2 == 0) return r8;
+    if (v2 + r8 > v1) return 0xffffffffffffffff;
+    uint64_t v3 = r8;
+    do {
+        v4 = 0;
+        while (true) {
+            if (v4 >= v2) return v3;
+            if (*(uint8_t*)(rcx->field_0 + v4 + v3) != *(uint8_t*)(v4 + rdx->field_0)) break;
+            v4 = v4 + 1;
+        }
+        v3 = v3 + 1;
+    } while (v3 + v2 <= v1);
+    return 0xffffffffffffffff;
+}
+extern "C" uint64_t sub_141684960(...);
+extern "C" uint64_t sub_141689040(uint64_t rcx, uint64_t rdx, uint64_t r8, uint64_t r9) {
+    uint64_t v1 = sub_141684960(rcx, rdx, r8, r9) ;
+    uint64_t v2 = v1 + 0x60;
+    while (v1 != v2) {
+        *(uint32_t*)(v1 + 0x28) = 0;
+        v1 = v1 + 0x30;
+    }
+    return v1;
+}
+extern "C" uint64_t sub_1410627F0(...);
+extern "C" uint64_t sub_1416A8E00(uint64_t rcx) {
+    uint64_t v1 = *(uint64_t*)(rcx + 0x20);
+    if (*(uint32_t*)(v1 + 8) == 0) return v1;
+    return sub_1410627F0(); 
+}
