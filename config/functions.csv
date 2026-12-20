@@ -104976,7 +104976,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141095BE0,0x01095BE0,5,sub_141095BE0,matched,src/game/sweep_templates_42.cpp,
 0x0000000141095BF0,0x01095BF0,5,sub_141095BF0,matched,src/game/sweep_templates_42.cpp,
 0x0000000141095C70,0x01095C70,187,sub_141095C70,wip,src/game/block_066.cpp,0x029BB8B4
-0x0000000141095D30,0x01095D30,32,sub_141095D30,wip,src/game/block_066.cpp,0x029BB8B4
+0x141095D30,0x01095D30,8,sub_141095D30,matched,src/game/block_066.cpp,0x029BB8B4
 0x0000000141095D50,0x01095D50,5,sub_141095D50,matched,src/game/sweep_templates_42.cpp,
 0x0000000141095D60,0x01095D60,5,sub_141095D60,matched,src/game/sweep_templates_42.cpp,
 0x0000000141095D70,0x01095D70,5,sub_141095D70,matched,src/game/sweep_templates_42.cpp,
