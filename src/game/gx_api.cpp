@@ -163682,3 +163682,99 @@ extern "C" struct s_1403a9c90_1 *sub_1403A9C90(struct s_1403a9c90_1 *rcx, uint32
     rcx->field_0 = 0xb;
     return rcx;
 }
+
+// Zword Queue Wave (off=2500): 10 exact-match functions (321B)
+extern "C" uint64_t sub_140200E90(...);
+struct s_1403cd7f0_1 {
+    uint64_t field_0;
+    uint64_t field_8;
+};
+extern "C" uint64_t sub_1403CD7F0(uint64_t rcx, struct s_1403cd7f0_1 *rdx) {
+    sub_140200E90(rcx + 0x18, rdx->field_0, rdx->field_8) ;
+    return rcx;
+}
+struct s_1403d34f0_1 {
+    uint8_t pad_0[0x18];
+    uint64_t field_18;
+    uint8_t pad_20[0xc];
+    uint32_t field_2c;
+};
+extern "C" uint64_t sub_1403D34F0(struct s_1403d34f0_1 *rcx) {
+    return (uint64_t)(int32_t)rcx->field_2c + rcx->field_18;
+}
+extern "C" uint64_t sub_1403DB8F0(uint32_t *rcx) {
+    uint8_t v1;
+    if ((int32_t)rcx[0x5c5] > 8) {
+        *(uint8_t*)(rcx[0xa] + *(uint64_t*)(rcx + 4 )) = *(uint8_t*)(rcx + 0x5c4 );
+        rcx[0xa] = rcx[0xa] + 1;
+        v1 = *(uint8_t*)((uint64_t)rcx + 0x1711);
+        *(uint8_t*)(rcx[0xa] + *(uint64_t*)(rcx + 4 )) = v1;
+        rcx[0xa] = rcx[0xa] + 1;
+    } else if ((int32_t)rcx[0x5c5] > 0) {
+        v1 = *(uint8_t*)(rcx + 0x5c4 );
+        *(uint8_t*)(rcx[0xa] + *(uint64_t*)(rcx + 4 )) = v1;
+        rcx[0xa] = rcx[0xa] + 1;
+    }
+    *(uint16_t*)(rcx + 0x5c4 ) = 0;
+    rcx[0x5c5] = 0;
+    return 0;
+}
+struct s_1403ead10_1 {
+    uint64_t field_0;
+    uint64_t field_8;
+};
+struct s_1403ead10_2 {
+    uint64_t field_0;
+    uint64_t field_8;
+};
+extern "C" void sub_1403EAD10(struct s_1403ead10_1 *rcx, struct s_1403ead10_2 *rdx) {
+    if (rcx != 0) {
+        uint64_t v1 = rdx->field_0;
+        rdx->field_0 = 0;
+        rcx->field_0 = v1;
+        rcx->field_8 = rdx->field_8;
+    }
+}
+extern "C" uint64_t sub_1403EB540(uint64_t *rcx) {
+    rcx[1] = 0;
+    *rcx = (uint64_t)(rcx + 3 );
+    rcx[2] = 0x8000000000000010;
+    return (uint64_t)rcx;
+}
+extern "C" void sub_1403F1540(uint64_t *rcx, uint64_t rdx) {
+    if ((uint64_t)rcx == rdx) return;
+    uint64_t *v1 = rcx;
+    do {
+        if (v1 != 0) {
+            *v1 = 0;
+            v1[1] = 0;
+            v1[2] = 0;
+        }
+        v1 = v1 + 3 ;
+    } while ((uint64_t)v1 != rdx);
+}
+extern "C" uint64_t sub_1404025C0(...);
+extern "C" void sub_1403F1650(uint64_t rcx, uint64_t rdx) {
+    if (rcx == rdx) return;
+    uint64_t v1 = rcx;
+    do {
+        sub_1404025C0(v1) ;
+        v1 = v1 + 0x18;
+    } while (v1 != rdx);
+}
+extern "C" void sub_1403F17E0(uint64_t *rcx, uint64_t *rdx) {
+    if (rcx == 0) return;
+    *rcx = 0;
+    if ((uint64_t)rcx == (uint64_t)rdx) return;
+    *rcx = *rdx;
+    *rdx = 0;
+}
+extern "C" uint64_t sub_1403F87A0(uint64_t rcx, uint64_t *rdx) {
+    return *rdx;
+}
+extern "C" uint64_t sub_14040A740(uint64_t rcx, uint64_t *rdx) {
+    uint64_t v1 = *rdx;
+    *rdx = 0;
+    *(uint64_t*)rcx = v1;
+    return rcx;
+}
