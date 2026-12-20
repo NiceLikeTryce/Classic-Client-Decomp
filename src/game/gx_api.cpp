@@ -156692,3 +156692,30 @@ extern "C" unsigned int sub_141CE9510(unsigned char* self) {
         return 0x2C;
     return 0;
 }
+
+// Batch 868: 2 exact-match helpers (91B; CSV sizes corrected 223->45, 265->46)
+struct VObj_1421B55C0 {
+    virtual void v0() = 0;
+    virtual void v1() = 0;
+    virtual void v2() = 0;
+    virtual bool v3() = 0;
+};
+
+extern "C" bool sub_1421B55C0(unsigned char* self) {
+    if (*(unsigned long long*)(self + 0x1B8) == 0 && (*(VObj_1421B55C0**)(self + 0x98))->v3())
+        return true;
+    return false;
+}
+
+extern "C" void* sub_141102D00(void*);
+extern "C" void sub_141101940(void*);
+
+extern "C" void sub_141381160(unsigned char* self) {
+    if (*(int*)(self + 0x68)) {
+        void* p = sub_141102D00(self + 0x58);
+        if (p) {
+            sub_141101940(p);
+            --(*(int*)(self + 0x68));
+        }
+    }
+}
