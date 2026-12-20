@@ -160644,3 +160644,119 @@ extern "C" uint64_t sub_140A14130(uint64_t rcx) {
     sub_14027FB90(rcx) ;
     return 1;
 }
+
+// Zword Queue Wave (off=1900): 12 exact-match functions (380B)
+struct s_141ac1b80_1 {
+    uint32_t field_0;
+    uint32_t field_4;
+    uint32_t field_8;
+};
+extern "C" void sub_141AC1B80(uint64_t rcx, struct s_141ac1b80_1 *rdx) {
+    rdx->field_0 = 0x10000;
+    rdx->field_4 = 0x20002;
+    rdx->field_8 = 0x30001;
+}
+extern "C" uint64_t sub_1409B7CF0(...);
+extern "C" uint64_t sub_1409B99F0(...);
+struct s_141349c70_1 {
+    uint8_t pad_0[0x68];
+    uint32_t field_68;
+    uint8_t pad_6c[0x20];
+    uint32_t field_8c;
+    uint32_t field_90;
+};
+extern "C" void sub_141349C70(struct s_141349c70_1 *rcx) {
+    if ((rcx->field_68 & 0x10000000) == 0) return;
+    uint32_t v1 = rcx->field_8c;
+    if (v1 == 0) return;
+    sub_1409B99F0(v1) ;
+    uint32_t v2 = rcx->field_90;
+    if (v2 != 0) {
+        sub_1409B7CF0(v2) ;
+        rcx->field_90 = 0;
+    }
+    rcx->field_8c = 0;
+}
+struct s_14256c320_1 {
+    uint8_t pad_0[0x110];
+    uint64_t field_110;
+    uint64_t field_118;
+};
+extern "C" uint64_t sub_14256C320(struct s_14256c320_1 *rcx, uint64_t *rdx) {
+    *rdx = rcx->field_118;
+    return rcx->field_110;
+}
+extern "C" uint64_t sub_1415332A0(...);
+extern "C" uint64_t sub_141321960(uint32_t *rcx) {
+    uint64_t v1 = sub_1415332A0(rcx[0x22e], 0) ;
+    rcx[0x22e] = 0;
+    return v1;
+}
+extern "C" uint64_t sub_141C2D150(...);
+extern "C" uint64_t sub_141C2EB90(...);
+extern "C" uint64_t sub_141C2D1E0(uint8_t *rcx, uint64_t rdx) {
+    sub_141C2EB90(rcx, rdx) ;
+    uint64_t v1 = sub_141C2D150(rcx + 0x20) ;
+    rcx[0x18] = 0;
+    return v1;
+}
+extern "C" uint64_t sub_1412A42B0(uint64_t *rcx, uint32_t rdx) {
+    return *(uint32_t*)(rcx[2] + (uint64_t)rdx * 4);
+}
+extern "C" uint64_t sub_1418E63B0(...);
+extern "C" uint64_t sub_1418E6640(uint64_t rcx, uint64_t rdx, uint32_t r8) {
+    uint64_t v1 = sub_1418E63B0(rcx, rdx) ;
+    if (v1 != 0) *(uint32_t*)v1 = r8;
+    return v1;
+}
+struct s_1414797d0_1 {
+    uint8_t pad_0[0x10];
+    uint64_t field_10;
+    uint64_t field_18;
+};
+extern "C" void sub_1414797D0(struct s_1414797d0_1 *rcx, uint64_t rdx, uint64_t r8) {
+    rcx->field_10 = rdx;
+    rcx->field_18 = r8;
+    if (r8 != 0) *(uint64_t*)(r8 + 0x10) = (uint64_t)rcx;
+}
+extern "C" uint64_t sub_141F5A0B0(...);
+extern "C" uint64_t sub_141F576C0(uint64_t rcx, uint64_t rdx, uint32_t r8, uint32_t r9, uint32_t stack_28, uint32_t stack_30, uint64_t stack_38) {
+    return sub_141F5A0B0(rdx, r8, r9, stack_28,  stack_30,  stack_38) ;
+}
+struct s_141c07780_1 {
+    uint32_t field_0;
+    uint32_t field_4;
+    uint32_t field_8;
+};
+struct s_141c07780_2 {
+    uint32_t field_0;
+    uint32_t field_4;
+    uint32_t field_8;
+};
+extern "C" void sub_141C07780(struct s_141c07780_1 *rcx, struct s_141c07780_2 *rdx) {
+    if (rcx != 0) {
+        rcx->field_0 = rdx->field_0;
+        rcx->field_4 = rdx->field_4;
+        rcx->field_8 = rdx->field_8;
+    }
+}
+extern "C" uint64_t sub_1402BB9F0(...);
+extern "C" uint64_t sub_141952E70(...);
+extern "C" uint64_t sub_1415C1D60() {
+    sub_141952E70(sub_1402BB9F0()) ;
+    return 0;
+}
+extern "C" uint64_t sub_141315C60(...);
+struct s_1413107c0_1 {
+    uint32_t field_0;
+    uint32_t field_4;
+    uint8_t pad_8[4];
+    uint32_t field_c;
+    uint8_t pad_10[8];
+    uint64_t field_18;
+    uint8_t pad_20[8];
+    uint32_t field_28;
+};
+extern "C" void sub_1413107C0(uint64_t rcx, struct s_1413107c0_1 *rdx) {
+    if (rdx->field_18 != 0) sub_141315C60(rdx->field_18, rdx->field_0, rdx->field_4, rdx->field_c,  rdx->field_28) ;
+}
