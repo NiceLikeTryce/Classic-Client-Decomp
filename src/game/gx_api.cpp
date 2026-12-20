@@ -159607,3 +159607,37 @@ extern "C" uint64_t sub_142309C10(struct s_142309c10_1 *rcx) {
     rcx->field_1170 = 0;
     return v1;
 }
+
+// Zword Factory Wave: 3 exact-match functions (163B)
+extern "C" uint64_t sub_140214740(...);
+extern "C" void sub_1403CD170(uint32_t *rcx, uint32_t *rdx) {
+    if ((uint64_t)rdx != (uint64_t)rcx) {
+        uint32_t v1 = rcx[0x10];
+        rcx[0x10] = rdx[0x10];
+        rdx[0x10] = v1;
+        uint64_t v2 = *(uint64_t*)(rcx + 0xe );
+        *(uint64_t*)(rcx + 0xe ) = *(uint64_t*)(rdx + 0xe );
+        *(uint64_t*)(rdx + 0xe ) = v2;
+        uint32_t v3 = rcx[0xc];
+        rcx[0xc] = rdx[0xc];
+        rdx[0xc] = v3;
+        sub_140214740(rcx + 2 , rdx + 2 , v2) ;
+        uint32_t v4 = rcx[0xd];
+        rcx[0xd] = rdx[0xd];
+        rdx[0xd] = v4;
+    }
+}
+extern "C" uint64_t sub_1404C9EB0(...);
+struct s_140492a90_1 {
+    uint8_t pad_0[0x20];
+    uint64_t field_20;
+    uint8_t pad_28[0x2a8];
+    uint32_t field_2d0;
+};
+extern "C" uint64_t sub_140492A90(struct s_140492a90_1 *rcx, uint64_t rdx, uint64_t r8, uint64_t r9, uint64_t stack_28) {
+    sub_1404C9EB0(*(uint64_t*)(rcx->field_20 + 0x28), rdx, rcx->field_2d0, r8,  r9,  stack_28) ;
+    return rdx;
+}
+extern "C" void sub_140A21320(uint32_t *rcx) {
+    rcx[0x3b] = rcx[0x3b] & 0xfffffffe;
+}
