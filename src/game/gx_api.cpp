@@ -168368,3 +168368,99 @@ extern "C" uint64_t sub_1420EBB30(uint64_t rcx, struct s_1420ebb30_1 *rdx) {
     if (rcx == 0 || rdx == 0 || (rdx->field_8 & 0x100) == 0 || rdx->field_dc != 0) return 0;
     return rdx->field_d4;
 }
+
+// Zword Queue Wave (off=50000): 3 exact-match functions (256B)
+extern "C" uint64_t sub_109F2B2B0(...);
+extern "C" uint64_t sub_140BFB310() {
+    return sub_109F2B2B0(); 
+}
+extern "C" void sub_141DBAEC0(uint32_t rcx, uint32_t *rdx) {
+    rdx[5] = rcx;
+}
+struct s_141e4a4b0_1 {
+    uint8_t pad_0[8];
+    uint64_t field_8;
+    uint32_t field_10;
+    uint32_t field_14;
+    uint64_t field_18;
+    uint64_t field_20;
+    uint64_t field_28;
+    uint64_t field_30;
+    uint64_t field_38;
+    uint32_t field_40;
+    uint8_t field_44;
+    uint8_t field_45;
+    uint8_t pad_46[2];
+    uint64_t field_48;
+    uint64_t field_50;
+    uint64_t field_58;
+    uint64_t field_60;
+};
+struct s_141e4a4b0_2 {
+    uint8_t pad_0[8];
+    uint64_t field_8;
+    uint32_t field_10;
+    uint32_t field_14;
+    uint64_t field_18;
+    uint64_t field_20;
+    uint64_t field_28;
+    uint64_t field_30;
+    uint64_t field_38;
+    uint32_t field_40;
+    uint8_t field_44;
+    uint8_t field_45;
+    uint8_t pad_46[2];
+    uint64_t field_48;
+    uint64_t field_50;
+    uint64_t field_58;
+    uint64_t field_60;
+};
+extern "C" void sub_141E4A4B0(struct s_141e4a4b0_1 *rcx, struct s_141e4a4b0_2 *rdx) {
+    if ((uint64_t)rdx != (uint64_t)rcx) {
+        uint64_t v1 = rcx->field_18;
+        rcx->field_18 = rdx->field_18;
+        rdx->field_18 = v1;
+        uint64_t v2 = rcx->field_20;
+        rcx->field_20 = rdx->field_20;
+        rdx->field_20 = v2;
+        uint64_t v3 = rcx->field_28;
+        rcx->field_28 = rdx->field_28;
+        rdx->field_28 = v3;
+        uint64_t v4 = rcx->field_30;
+        rcx->field_30 = rdx->field_30;
+        rdx->field_30 = v4;
+        uint64_t v5 = rcx->field_38;
+        rcx->field_38 = rdx->field_38;
+        rdx->field_38 = v5;
+        uint32_t v6 = rcx->field_40;
+        rcx->field_40 = rdx->field_40;
+        rdx->field_40 = v6;
+        uint8_t v7 = rcx->field_44;
+        rcx->field_44 = rdx->field_44;
+        rdx->field_44 = v7;
+        uint8_t v8 = rcx->field_45;
+        rcx->field_45 = rdx->field_45;
+        rdx->field_45 = v8;
+        uint64_t v9 = rcx->field_48;
+        rcx->field_48 = rdx->field_48;
+        rdx->field_48 = v9;
+        uint64_t v10 = rcx->field_50;
+        rcx->field_50 = rdx->field_50;
+        rdx->field_50 = v10;
+        uint64_t v11 = rcx->field_58;
+        rcx->field_58 = rdx->field_58;
+        rdx->field_58 = v11;
+        uint64_t v12 = rcx->field_60;
+        rcx->field_60 = rdx->field_60;
+        rdx->field_60 = v12;
+        uint32_t v13 = rcx->field_10;
+        rcx->field_10 = rdx->field_10;
+        rdx->field_10 = v13;
+        uint64_t v14 = rcx->field_8;
+        rcx->field_8 = rdx->field_8;
+        rdx->field_8 = v14;
+        uint32_t v15 = rcx->field_14;
+        rcx->field_14 = rdx->field_14;
+        rdx->field_14 = v15;
+    }
+}
