@@ -156642,3 +156642,18 @@ extern "C" void sub_1403F14E0(Elem_1403F14E0* cur, Elem_1403F14E0* end) {
             new (cur) Elem_1403F14E0();
     }
 }
+
+// Batch 863: 1 exact-match 57B placement-new array loop (57B)
+extern "C" void sub_140A539A0(void*);
+
+struct Elem_140AAFB20 {
+    unsigned char pad[0x288];
+    Elem_140AAFB20() { sub_140A539A0(this); }
+};
+
+extern "C" void sub_140AAFB20(Elem_140AAFB20* cur, Elem_140AAFB20* end) {
+    for (; cur != end; ++cur) {
+        if (cur)
+            new (cur) Elem_140AAFB20();
+    }
+}
