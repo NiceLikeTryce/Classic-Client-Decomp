@@ -156947,3 +156947,29 @@ extern "C" bool sub_140BFFC00(const unsigned char* self) {
     return true;
 }
 #pragma float_control(pop)
+
+// Batch 885: 2 exact-match hidden validators
+extern "C" bool sub_140C618D0(const void*);
+#pragma float_control(precise, off, push)
+extern "C" bool sub_140C61860(const unsigned char* self) {
+    if (sub_1405271E0((double)*(const float*)(self + 0x0C)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x08)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x04)) > 0) return false;
+    if (self[0x218] != 0 && !sub_140C618D0(self + 0x10)) return false;
+    return true;
+}
+#pragma float_control(pop)
+
+#pragma float_control(precise, off, push)
+extern "C" bool sub_140BFF580(const unsigned char* self) {
+    if (sub_1405271E0((double)*(const float*)(self + 0x28)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x24)) > 0) return false;
+    if (sub_1405271E0((double)*(const float*)(self + 0x20)) > 0) return false;
+    if (*(const unsigned long long*)(self + 0x10) != 0 || *(const unsigned long long*)(self + 0x18) != 0) {
+        if ((*(const unsigned long long*)(self + 0x18) >> 58) >= 0x35) return false;
+    }
+    float d = *(const float*)(self + 0x2C);
+    if (d != 0.0f && sub_1405271E0((double)d) > 0) return false;
+    return true;
+}
+#pragma float_control(pop)
