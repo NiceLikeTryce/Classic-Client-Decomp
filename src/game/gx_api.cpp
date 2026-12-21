@@ -172185,3 +172185,64 @@ u64 sub_140CC4120(u64 a1) {
 }
 
 } // namespace wow
+
+// --- Bulk 5-arg packet ctor+deserializer sweep (4 functions, 425 bytes, 100.0%) ---
+namespace wow {
+extern u8 gv_sub_140ACA4F0[]; extern void f1_sub_140ACA4F0(void*, void*, u8);
+u8* sub_140ACA4F0(u8* self, u64 a2, u64 a3, void* ds, u32 a5) { *reinterpret_cast<u32*>(self + 0x18) = a5; *reinterpret_cast<u64*>(self + 0x08) = a2; *reinterpret_cast<void**>(self) = gv_sub_140ACA4F0; *reinterpret_cast<u64*>(self + 0x10) = a3; *reinterpret_cast<u64*>(self + 0xa58) = 0; *reinterpret_cast<u64*>(self + 0xa60) = 0; *reinterpret_cast<u64*>(self + 0xa68) = 0; *reinterpret_cast<u64*>(self + 0xa70) = 0; *reinterpret_cast<u64*>(self + 0xa78) = 0; *reinterpret_cast<u64*>(self + 0xa80) = 0; f1_sub_140ACA4F0(self, ds, 1); return self; }
+extern u8 gv_sub_140AD0F90[]; extern void f1_sub_140AD0F90(void*, void*, u8);
+u8* sub_140AD0F90(u8* self, u64 a2, u64 a3, void* ds, u32 a5) { *reinterpret_cast<u32*>(self + 0x18) = a5; *reinterpret_cast<u64*>(self + 0x08) = a2; *reinterpret_cast<void**>(self) = gv_sub_140AD0F90; *reinterpret_cast<u64*>(self + 0x10) = a3; *reinterpret_cast<u64*>(self + 0x4e0) = 0; *reinterpret_cast<u64*>(self + 0x4e8) = 0; *reinterpret_cast<u64*>(self + 0x4f0) = 0; f1_sub_140AD0F90(self, ds, 1); return self; }
+extern u8 gv_sub_140AD7C10[]; extern void f1_sub_140AD7C10(void*, void*, u8);
+u8* sub_140AD7C10(u8* self, u64 a2, u64 a3, void* ds, u32 a5) { *reinterpret_cast<u32*>(self + 0x18) = a5; *reinterpret_cast<u64*>(self + 0x08) = a2; *reinterpret_cast<void**>(self) = gv_sub_140AD7C10; *reinterpret_cast<u64*>(self + 0x10) = a3; *reinterpret_cast<u64*>(self + 0x28) = 0; *reinterpret_cast<u64*>(self + 0x30) = 0; *reinterpret_cast<u64*>(self + 0x38) = 0; *reinterpret_cast<u8*>(self + 0x4c) = 0; *reinterpret_cast<u64*>(self + 0x58) = 0; *reinterpret_cast<u64*>(self + 0x60) = 0; *reinterpret_cast<u64*>(self + 0x68) = 0; *reinterpret_cast<u64*>(self + 0x70) = 0; *reinterpret_cast<u64*>(self + 0x78) = 0; *reinterpret_cast<u64*>(self + 0x80) = 0; *reinterpret_cast<u64*>(self + 0x40) = 0; *reinterpret_cast<u8*>(self + 0x50) = 0; f1_sub_140AD7C10(self, ds, 1); return self; }
+extern u8 gv_sub_140AEC080[]; extern void f1_sub_140AEC080(void*); extern void f2_sub_140AEC080(void*, u32*); extern void f3_sub_140AEC080(void*, u32*); extern void f4_sub_140AEC080(void*, void*, u8);
+u8* sub_140AEC080(u8* self, u64 a2, u64 a3, void* ds, u32 a5) { *reinterpret_cast<u32*>(self + 0x18) = a5; *reinterpret_cast<u64*>(self + 0x08) = a2; *reinterpret_cast<void**>(self) = gv_sub_140AEC080; *reinterpret_cast<u64*>(self + 0x10) = a3; f1_sub_140AEC080(self + 0x28); a5 = 0; f2_sub_140AEC080(ds, &a5); *reinterpret_cast<u32*>(self + 0x20) = a5; a5 = 0; f3_sub_140AEC080(ds, &a5); *reinterpret_cast<u32*>(self + 0x24) = a5; f4_sub_140AEC080(self + 0x28, ds, 1); return self; }
+} // namespace wow
+
+// --- Bulk CDataStore Get/Put sweep (5 functions, 1,033 bytes, 100.0%) ---
+namespace wow {
+extern void g1_sub_140B60C50(void*, u64*); extern void g2_sub_140B60C50(void*, u32*); extern void g3_sub_140B60C50(void*, u32*);
+bool sub_140B60C50(u8* self, void* ds) { union { u32 u; u64 q; u16 w; u8 b; float f; } tmp; tmp.q = 0; g1_sub_140B60C50(ds, &tmp.q); *reinterpret_cast<u64*>(self + 0x0) = tmp.q; tmp.u = 0; g2_sub_140B60C50(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0x8) = tmp.u; tmp.u = 0; g3_sub_140B60C50(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0xc) = tmp.u; return *reinterpret_cast<u32*>(reinterpret_cast<u8*>(ds) + 0x1c) <= *reinterpret_cast<u32*>(reinterpret_cast<u8*>(ds) + 0x18); }
+extern void g1_sub_140B616D0(void*, u32*); extern void g2_sub_140B616D0(void*, u32*); extern void g3_sub_140B616D0(void*, u32*); extern void g4_sub_140B616D0(void*, u32*); extern void g5_sub_140B616D0(void*, u32*); extern void g6_sub_140B616D0(void*, u32*);
+bool sub_140B616D0(u8* self, void* ds) { union { u32 u; u64 q; u16 w; u8 b; float f; } tmp; tmp.u = 0; g1_sub_140B616D0(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0x0) = tmp.u; tmp.u = 0; g2_sub_140B616D0(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0x4) = tmp.u; tmp.u = 0; g3_sub_140B616D0(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0x8) = tmp.u; tmp.u = 0; g4_sub_140B616D0(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0xc) = tmp.u; tmp.u = 0; g5_sub_140B616D0(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0x10) = tmp.u; tmp.u = 0; g6_sub_140B616D0(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0x14) = tmp.u; return *reinterpret_cast<u32*>(reinterpret_cast<u8*>(ds) + 0x1c) <= *reinterpret_cast<u32*>(reinterpret_cast<u8*>(ds) + 0x18); }
+extern void g1_sub_140BC5950(void*, u32*); extern void g2_sub_140BC5950(void*, u64*); extern void g3_sub_140BC5950(void*, u64*); extern void g4_sub_140BC5950(void*, u32*); extern void g5_sub_140BC5950(void*, u8*);
+bool sub_140BC5950(u8* self, void* ds) { union { u32 u; u64 q; u16 w; u8 b; float f; } tmp; tmp.u = 0; g1_sub_140BC5950(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0x0) = tmp.u; tmp.q = 0; g2_sub_140BC5950(ds, &tmp.q); *reinterpret_cast<u64*>(self + 0x8) = tmp.q; tmp.q = 0; g3_sub_140BC5950(ds, &tmp.q); *reinterpret_cast<u64*>(self + 0x10) = tmp.q; tmp.u = 0; g4_sub_140BC5950(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0x18) = tmp.u; tmp.b = 0; g5_sub_140BC5950(ds, &tmp.b); *reinterpret_cast<u8*>(self + 0x4) = static_cast<u8>(tmp.b >> 7); return *reinterpret_cast<u32*>(reinterpret_cast<u8*>(ds) + 0x1c) <= *reinterpret_cast<u32*>(reinterpret_cast<u8*>(ds) + 0x18); }
+extern void g1_sub_1424B8EA0(void*, float*); extern void g2_sub_1424B8EA0(void*, float*); extern void g3_sub_1424B8EA0(void*, float*); extern void g4_sub_1424B8EA0(void*, float*); extern void g5_sub_1424B8EA0(void*, float*); extern void g6_sub_1424B8EA0(void*, float*); extern void g7_sub_1424B8EA0(void*, float*); extern void g8_sub_1424B8EA0(void*, float*); extern void g9_sub_1424B8EA0(void*, float*); extern void g10_sub_1424B8EA0(void*, float*);
+void sub_1424B8EA0(u8* self, void* ds) { float tmp; tmp = 0; g1_sub_1424B8EA0(ds, &tmp); *reinterpret_cast<float*>(self + 0x0) = tmp; tmp = 0; g2_sub_1424B8EA0(ds, &tmp); *reinterpret_cast<float*>(self + 0x4) = tmp; tmp = 0; g3_sub_1424B8EA0(ds, &tmp); *reinterpret_cast<float*>(self + 0x8) = tmp; tmp = 0; g4_sub_1424B8EA0(ds, &tmp); *reinterpret_cast<float*>(self + 0xc) = tmp; tmp = 0; g5_sub_1424B8EA0(ds, &tmp); *reinterpret_cast<float*>(self + 0x10) = tmp; tmp = 0; g6_sub_1424B8EA0(ds, &tmp); *reinterpret_cast<float*>(self + 0x14) = tmp; tmp = 0; g7_sub_1424B8EA0(ds, &tmp); *reinterpret_cast<float*>(self + 0x18) = tmp; tmp = 0; g8_sub_1424B8EA0(ds, &tmp); *reinterpret_cast<float*>(self + 0x1c) = tmp; tmp = 0; g9_sub_1424B8EA0(ds, &tmp); *reinterpret_cast<float*>(self + 0x20) = tmp; tmp = 0; g10_sub_1424B8EA0(ds, &tmp); *reinterpret_cast<float*>(self + 0x24) = tmp; }
+extern void g1_sub_1424D8560(void*, void*); extern void g2_sub_1424D8560(void*, u32*); extern void g3_sub_1424D8560(void*, float*); extern void g4_sub_1424D8560(void*, float*); extern void g5_sub_1424D8560(void*, u8*); extern void g6_sub_1424D8560(void*, u32*); extern void g7_sub_1424D8560(void*, u32*);
+void sub_1424D8560(u8* self, void* ds) { union { u32 u; u64 q; u16 w; u8 b; float f; } tmp; g1_sub_1424D8560(ds, self + 0x20); tmp.u = 0; g2_sub_1424D8560(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0x30) = tmp.u; tmp.f = 0; g3_sub_1424D8560(ds, &tmp.f); *reinterpret_cast<float*>(self + 0x34) = tmp.f; tmp.f = 0; g4_sub_1424D8560(ds, &tmp.f); *reinterpret_cast<float*>(self + 0x38) = tmp.f; tmp.b = 0; g5_sub_1424D8560(ds, &tmp.b); *reinterpret_cast<u8*>(self + 0x3c) = tmp.b; tmp.u = 0; g6_sub_1424D8560(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0x40) = tmp.u; tmp.u = 0; g7_sub_1424D8560(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0x44) = tmp.u; }
+} // namespace wow
+
+// --- Batch 1307: 16-arg Vec16 forwarders & string-tail deserializer (4 functions, 785 bytes, 100.0%) ---
+namespace wow {
+struct Vec16_b1307 { float x, y, z, w; };
+extern void ext_fwd16_1410979B0(u64, u64, u64, u64, u64, u64, u32, u32, u64, u32, u32, Vec16_b1307, u32, u8, u8, u8, u8);
+extern void ext_fwd16_141097E30(u64, u64, u64, u64, u64, u64, u32, u32, u64, u32, u32, Vec16_b1307, u32, u8, u8, u8, u8);
+extern void ext_fwd16_141098730(u64, u64, u64, u64, u64, u64, u32, u32, u64, u32, u32, Vec16_b1307, u32, u8, u8, u8, u8);
+extern void ds_get_u8_140B405F0(void*, u8*);
+extern void ds_get_u32_140B405F0(void*, u32*);
+extern void ds_get_u64_140B405F0(void*, u64*);
+extern void ds_get_bytes_140B405F0(void*, void*, u32);
+
+void sub_1410979B0(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u32 a7, u32 a8, u64 a9, u32 a10, u32 a11, Vec16_b1307 a12, u32 a13, u8 a14, u8 a15, u8 a16, u8 a17) {
+    ext_fwd16_1410979B0(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17);
+}
+void sub_141097E30(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u32 a7, u32 a8, u64 a9, u32 a10, u32 a11, Vec16_b1307 a12, u32 a13, u8 a14, u8 a15, u8 a16, u8 a17) {
+    ext_fwd16_141097E30(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17);
+}
+void sub_141098730(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u32 a7, u32 a8, u64 a9, u32 a10, u32 a11, Vec16_b1307 a12, u32 a13, u8 a14, u8 a15, u8 a16, u8 a17) {
+    ext_fwd16_141098730(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17);
+}
+void sub_140B405F0(u8* self, void* ds) {
+    union { u8 b; u32 u; u64 q; } tmp;
+    tmp.b = 0; ds_get_u8_140B405F0(ds, &tmp.b);
+    *reinterpret_cast<u32*>(self + 0x20) = static_cast<u32>(tmp.b) >> 2;
+    tmp.u = 0; ds_get_u32_140B405F0(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0x54) = tmp.u;
+    tmp.u = 0; ds_get_u32_140B405F0(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0x58) = tmp.u;
+    tmp.u = 0; ds_get_u32_140B405F0(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0x5c) = tmp.u;
+    tmp.q = 0; ds_get_u64_140B405F0(ds, &tmp.q); *reinterpret_cast<u64*>(self + 0x60) = tmp.q;
+    tmp.u = 0; ds_get_u32_140B405F0(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0x68) = tmp.u;
+    u32 len = *reinterpret_cast<u32*>(self + 0x20);
+    ds_get_bytes_140B405F0(ds, self + 0x20, len);
+    self[static_cast<u64>(len) + 0x20] = 0;
+}
+} // namespace wow

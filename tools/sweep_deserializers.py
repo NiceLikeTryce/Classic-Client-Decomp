@@ -21,6 +21,7 @@ GX_PATH = ROOT / "src" / "game" / "gx_api.cpp"
 
 PREF_GET_RSI = b"\x48\x89\x5c\x24\x10\x48\x89\x74\x24\x18\x57\x48\x83\xec\x20"
 PREF_GET_1R = b"\x48\x89\x5c\x24\x10\x57\x48\x83\xec\x20"
+PREF_GET_RBP = b"\x48\x89\x5c\x24\x10\x48\x89\x7c\x24\x18\x55\x48\x8b\xec\x48\x83\xec\x20"
 PREF_PUT_1R = b"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20"
 
 
@@ -38,6 +39,8 @@ def synth_deser_2arg(name: str, ins: list) -> tuple[str, str] | None:
 
     # Check prologue variants
     has_rsi = False
+    is_rbp = False
+    slot_str = "[rsp + 0x30]"
     if (
         ins[0].op_str == "qword ptr [rsp + 0x10], rbx"
         and ins[1].op_str == "qword ptr [rsp + 0x18], rsi"
@@ -53,6 +56,16 @@ def synth_deser_2arg(name: str, ins: list) -> tuple[str, str] | None:
     ):
         has_rsi = False
         idx = 3
+    elif (
+        ins[0].op_str == "qword ptr [rsp + 0x10], rbx"
+        and ins[1].op_str == "qword ptr [rsp + 0x18], rdi"
+        and ins[2].op_str == "rbp"
+        and ins[3].op_str == "rbp, rsp"
+        and ins[4].op_str == "rsp, 0x20"
+    ):
+        is_rbp = True
+        slot_str = "[rbp + 0x10]"
+        idx = 5
     else:
         return None
 
@@ -60,7 +73,7 @@ def synth_deser_2arg(name: str, ins: list) -> tuple[str, str] | None:
     self_reg = ds_reg = None
     # Scan initial movs (and optional xor esi, esi / mov [rsp+0x30], 0 interleaved!)
     pre_zero_ty = None
-    while idx < min(len(ins), 9):
+    while idx < min(len(ins), 10):
         x = ins[idx]
         if x.mnemonic == "mov" and x.op_str == "rbx, rdx":
             ds_reg = "rbx"
@@ -73,10 +86,10 @@ def synth_deser_2arg(name: str, ins: list) -> tuple[str, str] | None:
         elif has_rsi and x.mnemonic == "xor" and x.op_str == "esi, esi":
             pass
         elif not has_rsi and x.mnemonic == "mov" and x.op_str in (
-            "dword ptr [rsp + 0x30], 0",
-            "qword ptr [rsp + 0x30], 0",
-            "word ptr [rsp + 0x30], 0",
-            "byte ptr [rsp + 0x30], 0",
+            f"dword ptr {slot_str}, 0",
+            f"qword ptr {slot_str}, 0",
+            f"word ptr {slot_str}, 0",
+            f"byte ptr {slot_str}, 0",
         ):
             pre_zero_ty = x.op_str.split(" ", 1)[0]
         else:
@@ -85,40 +98,53 @@ def synth_deser_2arg(name: str, ins: list) -> tuple[str, str] | None:
     if not self_reg or not ds_reg:
         return None
 
-    if ins[-2].op_str != "rdi" or ins[-3].op_str != "rsp, 0x20":
+    pop_reg = "rbp" if is_rbp else "rdi"
+    if ins[-2].op_str != pop_reg or ins[-3].op_str != "rsp, 0x20":
         return None
     end_i = len(ins) - 3
     ret_bool = False
+    ret_isvalid = False
     while end_i > idx:
         x = ins[end_i - 1]
-        if x.mnemonic == "mov" and x.op_str in ("rbx, qword ptr [rsp + 0x38]", "rsi, qword ptr [rsp + 0x40]"):
+        if x.mnemonic == "mov" and x.op_str in ("rbx, qword ptr [rsp + 0x38]", "rsi, qword ptr [rsp + 0x40]", "rdi, qword ptr [rsp + 0x40]"):
             end_i -= 1
             continue
         if x.mnemonic == "mov" and x.op_str == "al, 1":
             ret_bool = True
             end_i -= 1
             continue
+        if x.mnemonic == "setbe" and x.op_str == "al":
+            ret_isvalid = True
+            end_i -= 1
+            continue
         break
 
     body = ins[idx:end_i]
     decls = []
-    stmts = ["union { u32 u; u64 q; u16 w; u8 b; } tmp;"]
+    stmts = []
+    used_tys = set()
     call_i = 0
     pending_get_ty = None
     pending_shr7 = False
     i = 0
     sz_to_ty = {"dword": "u32", "qword": "u64", "word": "u16", "byte": "u8"}
-    ty_to_fld = {"u32": "u", "u64": "q", "u16": "w", "u8": "b"}
+    ty_to_fld = {"u32": "u", "u64": "q", "u16": "w", "u8": "b", "float": "f"}
 
     while i < len(body):
         x = body[i]
         mn, op = x.mnemonic, x.op_str
 
-        if mn == "mov" and op in ("rbx, qword ptr [rsp + 0x38]", "rsi, qword ptr [rsp + 0x40]"):
+        if mn == "mov" and op in ("rbx, qword ptr [rsp + 0x38]", "rsi, qword ptr [rsp + 0x40]", "rdi, qword ptr [rsp + 0x40]"):
             i += 1
             continue
         if mn == "mov" and op == "al, 1":
             ret_bool = True
+            i += 1
+            continue
+        if ret_isvalid and (
+            (mn == "mov" and op == f"eax, dword ptr [{ds_reg} + 0x18]")
+            or (mn == "cmp" and op == f"dword ptr [{ds_reg} + 0x1c], eax")
+        ):
             i += 1
             continue
 
@@ -128,13 +154,18 @@ def synth_deser_2arg(name: str, ins: list) -> tuple[str, str] | None:
             continue
 
         if pending_get_ty is not None:
-            if mn == "mov":
+            if mn in ("mov", "movss"):
                 parts = op.split(", ", 1)
                 if len(parts) == 2:
                     off = parse_disp(parts[0], self_reg)
                     if off is not None:
                         if pending_get_ty == "u32" and parts[1] == "eax":
                             stmts.append(f"*reinterpret_cast<u32*>(self + 0x{off:x}) = tmp.u;")
+                            pending_get_ty = None
+                            i += 1
+                            continue
+                        if pending_get_ty == "float" and parts[1] == "xmm0":
+                            stmts.append(f"*reinterpret_cast<float*>(self + 0x{off:x}) = tmp.f;")
                             pending_get_ty = None
                             i += 1
                             continue
@@ -156,26 +187,35 @@ def synth_deser_2arg(name: str, ins: list) -> tuple[str, str] | None:
                             i += 1
                             continue
 
-        if mn == "mov" and op == "eax, dword ptr [rsp + 0x30]":
+        if mn == "mov" and op == f"eax, dword ptr {slot_str}":
             pending_get_ty = "u32"
             i += 1
             continue
-        if mn == "mov" and op == "rax, qword ptr [rsp + 0x30]":
+        if mn == "movss" and op == f"xmm0, dword ptr {slot_str}":
+            pending_get_ty = "float"
+            if decls and stmts and stmts[-1].endswith("&tmp.u);"):
+                decls[-1] = decls[-1].replace("u32*)", "float*)")
+                stmts[-1] = stmts[-1].replace("tmp.u = 0;", "tmp.f = 0;").replace("&tmp.u);", "&tmp.f);")
+                used_tys.discard("u32")
+                used_tys.add("float")
+            i += 1
+            continue
+        if mn == "mov" and op == f"rax, qword ptr {slot_str}":
             pending_get_ty = "u64"
             i += 1
             continue
-        if mn == "movzx" and op == "eax, word ptr [rsp + 0x30]":
+        if mn == "movzx" and op == f"eax, word ptr {slot_str}":
             pending_get_ty = "u16"
             i += 1
             continue
-        if mn == "movzx" and op == "eax, byte ptr [rsp + 0x30]":
+        if mn == "movzx" and op == f"eax, byte ptr {slot_str}":
             pending_get_ty = "u8"
             pending_shr7 = False
             i += 1
             continue
 
-        # Pattern: lea rdx, [rsp+0x30]; ... call get_*
-        if mn == "lea" and op == "rdx, [rsp + 0x30]":
+        # Pattern: lea rdx, [rsp+0x30] / [rbp+0x10]; ... call get_*
+        if mn == "lea" and op == f"rdx, {slot_str}":
             j = i + 1
             zero_ty = sz_to_ty[pre_zero_ty] if pre_zero_ty else None
             pre_zero_ty = None
@@ -185,18 +225,18 @@ def synth_deser_2arg(name: str, ins: list) -> tuple[str, str] | None:
                 y = body[j]
                 if y.mnemonic == "mov" and y.op_str == f"rcx, {ds_reg}":
                     saw_rcx = True
-                elif y.mnemonic == "mov" and y.op_str in ("dword ptr [rsp + 0x30], esi", "dword ptr [rsp + 0x30], 0"):
+                elif y.mnemonic == "mov" and y.op_str in (f"dword ptr {slot_str}, esi", f"dword ptr {slot_str}, 0"):
                     zero_ty = "u32"
-                elif y.mnemonic == "mov" and y.op_str in ("qword ptr [rsp + 0x30], rsi", "qword ptr [rsp + 0x30], 0"):
+                elif y.mnemonic == "mov" and y.op_str in (f"qword ptr {slot_str}, rsi", f"qword ptr {slot_str}, 0"):
                     zero_ty = "u64"
-                elif y.mnemonic == "mov" and y.op_str in ("word ptr [rsp + 0x30], si", "word ptr [rsp + 0x30], 0"):
+                elif y.mnemonic == "mov" and y.op_str in (f"word ptr {slot_str}, si", f"word ptr {slot_str}, 0"):
                     zero_ty = "u16"
-                elif y.mnemonic == "mov" and y.op_str in ("byte ptr [rsp + 0x30], sil", "byte ptr [rsp + 0x30], 0"):
+                elif y.mnemonic == "mov" and y.op_str in (f"byte ptr {slot_str}, sil", f"byte ptr {slot_str}, 0"):
                     zero_ty = "u8"
-                elif pending_get_ty is not None and y.mnemonic == "mov":
+                elif pending_get_ty is not None and y.mnemonic in ("mov", "movss"):
                     dst_s, src_s = y.op_str.split(", ", 1)
                     off = parse_disp(dst_s, self_reg)
-                    if off is not None and src_s in ("eax", "rax", "ax", "al"):
+                    if off is not None and src_s in ("eax", "rax", "ax", "al", "xmm0"):
                         saw_store = (pending_get_ty, off)
                         pending_get_ty = None
                     else:
@@ -213,6 +253,7 @@ def synth_deser_2arg(name: str, ins: list) -> tuple[str, str] | None:
                 stmts.append(f"*reinterpret_cast<{ty_s}*>(self + 0x{off_s:x}) = tmp.{ty_to_fld[ty_s]};")
             call_i += 1
             fld = ty_to_fld[zero_ty]
+            used_tys.add(zero_ty)
             decls.append(f"extern void g{call_i}_{name}(void*, {zero_ty}*);")
             stmts.append(f"tmp.{fld} = 0; g{call_i}_{name}(ds, &tmp.{fld});")
             i = j + 1
@@ -257,9 +298,19 @@ def synth_deser_2arg(name: str, ins: list) -> tuple[str, str] | None:
 
     if pending_get_ty is not None or call_i < 2:
         return None
-    ret_ty = "bool" if ret_bool else "void"
-    ret_stmt = " return true;" if ret_bool else ""
-    code = f"{ret_ty} {name}(u8* self, void* ds) {{ {' '.join(stmts)}{ret_stmt} }}"
+    if used_tys == {"float"}:
+        decl_tmp = "float tmp;"
+        stmts = [s.replace("tmp.f", "tmp") for s in stmts]
+    else:
+        decl_tmp = "union { u32 u; u64 q; u16 w; u8 b; float f; } tmp;"
+    ret_ty = "bool" if (ret_bool or ret_isvalid) else "void"
+    if ret_isvalid:
+        ret_stmt = " return *reinterpret_cast<u32*>(reinterpret_cast<u8*>(ds) + 0x1c) <= *reinterpret_cast<u32*>(reinterpret_cast<u8*>(ds) + 0x18);"
+    elif ret_bool:
+        ret_stmt = " return true;"
+    else:
+        ret_stmt = ""
+    code = f"{ret_ty} {name}(u8* self, void* ds) {{ {decl_tmp} {' '.join(stmts)}{ret_stmt} }}"
     return " ".join(decls), code
 
 
@@ -413,8 +464,8 @@ def main() -> int:
         off = va - base
         if off < 16 or off + 500 >= len(data):
             continue
-        head = data[off : off + 16]
-        is_get = head.startswith(PREF_GET_RSI) or head.startswith(PREF_GET_1R)
+        head = data[off : off + 20]
+        is_get = head.startswith(PREF_GET_RSI) or head.startswith(PREF_GET_1R) or head.startswith(PREF_GET_RBP)
         is_put = head.startswith(PREF_PUT_1R)
         if not (is_get or is_put):
             continue
