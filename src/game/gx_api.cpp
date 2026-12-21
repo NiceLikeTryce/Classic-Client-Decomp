@@ -170580,3 +170580,33 @@ extern "C" uint64_t sub_14095A450(...);
 extern "C" uint64_t sub_14095A5B0(uint64_t rcx, uint64_t rdx) {
     return sub_14095A450(rcx, rdx) ; 
 }
+
+// Zword Queue Wave (off=114000): 4 exact-match functions (76B)
+extern "C" uint64_t sub_10AA24DD6(...);
+extern "C" uint64_t sub_1406F05B0() {
+    return sub_10AA24DD6(); 
+}
+extern "C" void sub_140994820(uint32_t *rcx, uint32_t *rdx, uint32_t r8) {
+    rdx[3] = r8 - rcx[3];
+}
+struct s_140a9c9e0_1 {
+    uint8_t pad_0[0x30];
+    uint32_t field_30;
+    uint32_t field_34;
+};
+extern "C" void sub_140A9C9E0(struct s_140a9c9e0_1 *rcx, uint64_t rdx, uint32_t r8, uint32_t r9) {
+    rcx->field_30 = r8;
+    rcx->field_34 = r9;
+}
+extern "C" uint64_t sub_1411D4C80(...);
+extern "C" uint64_t sub_1411DB960(...);
+struct s_1411d53b0_1 {
+    uint64_t field_0;
+    uint8_t pad_8[0xa8];
+    uint64_t field_b0;
+};
+extern "C" uint64_t sub_1411D53B0(struct s_1411d53b0_1 *rcx) {
+    rcx->field_0 = (uint64_t)"Win 10" ;
+    sub_1411DB960(rcx->field_b0, rcx, 4) ;
+    return sub_1411D4C80(rcx) ; 
+}
