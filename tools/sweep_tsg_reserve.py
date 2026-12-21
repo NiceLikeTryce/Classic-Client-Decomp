@@ -103,9 +103,12 @@ def parse_res(cs: capstone.Cs, data: bytes, base: int, va: int):
     # Must contain `call 0x14020bd90`
     if not any(x.mnemonic == "call" and x.op_str == "0x14020bd90" for x in ins[alloc_idx:end_idx]):
         return None
-    # Determine element size from shift/lea before alloc
-    pre = " ".join(x.mnemonic + " " + x.op_str for x in ins[alloc_idx - 8 : alloc_idx])
-    if "shl rcx, 5" in pre:
+    # Determine element size from shift/lea/imul before or after alloc
+    pre = " ".join(x.mnemonic + " " + x.op_str for x in ins[alloc_idx - 8 : alloc_idx + 4])
+    m_im = re.search(r"imul r(?:10|cx|8), (?:qword ptr \[rbx \+ 8\]|r(?:cx|8|dx|10)), (0x[0-9a-f]+|\d+)", pre)
+    if m_im:
+        elem_sz = int(m_im.group(1), 0)
+    elif "shl rcx, 5" in pre:
         elem_sz = 32
     elif "shl rcx, 4" in pre and "lea rcx, [rcx + rcx*2]" in pre:
         elem_sz = 48
@@ -119,12 +122,15 @@ def parse_res(cs: capstone.Cs, data: bytes, base: int, va: int):
         elem_sz = 4
     else:
         return None
+    if elem_sz < 1 or elem_sz > 0x10000:
+        return None
     return (va, sz, elem_sz, align, line_no)
 
 
 def make_fn(nm: str, elem_sz: int, align: int, line_no: int) -> str:
-    tname = f"Elem{elem_sz}"
+    tname = f"ER_{nm}"
     return (
+        f"struct {tname} {{ unsigned char raw[0x{elem_sz:x}]; }};\n"
         f"void {nm}(TSGRes<{tname}>* self, unsigned long long min_cap) {{\n"
         f"    if (min_cap > self->cap) {{\n"
         f"        unsigned long long nc = self->cap + (self->cap >> 1);\n"
@@ -181,20 +187,24 @@ def main() -> int:
 
     cands = []
     seen = set()
-    pat = bytes.fromhex("48895c2410564883ec304c8b411048beffffffffffffff7f")
-    pos = 0
-    while True:
-        i = data.find(pat, pos)
-        if i < 0:
-            break
-        pos = i + 1
-        va = base + i
-        if va in seen:
-            continue
-        parsed = parse_res(cs, data, base, va)
-        if parsed and not ov_matched(va, parsed[1]):
-            seen.add(va)
-            cands.append(parsed)
+    for pat_hex in [
+        "48895c2410564883ec304c8b411048beffffffffffffff7f",
+        "48895c2410564883ec30488bd948beffffffffffffff7f",
+    ]:
+        pat = bytes.fromhex(pat_hex)
+        pos = 0
+        while True:
+            i = data.find(pat, pos)
+            if i < 0:
+                break
+            pos = i + 1
+            va = base + i
+            if va in seen:
+                continue
+            parsed = parse_res(cs, data, base, va)
+            if parsed and not ov_matched(va, parsed[1]):
+                seen.add(va)
+                cands.append(parsed)
 
     print(f"Parsed {len(cands)} candidate TSGRes::Reserve functions")
     if not cands:
@@ -296,11 +306,12 @@ def main() -> int:
         w.writeheader()
         w.writerows(kept_rows)
 
-    lines = [HDR, "namespace wow {"]
+    existing = OUT_PATH.read_text(encoding="utf-8") if OUT_PATH.exists() else HDR
+    add_lines = ["\nnamespace wow {"]
     for va, _sz, elem_sz, align, line_no in applied:
-        lines.append(make_fn(f"sub_{va:X}", elem_sz, align, line_no))
-    lines.append("} // namespace wow\n")
-    OUT_PATH.write_text("\n".join(lines), encoding="utf-8")
+        add_lines.append(make_fn(f"sub_{va:X}", elem_sz, align, line_no))
+    add_lines.append("} // namespace wow\n")
+    OUT_PATH.write_text(existing + "\n".join(add_lines), encoding="utf-8")
     print(f"APPLIED {len(applied)} exact matches ({sum(x[1] for x in applied):,} bytes!)")
     return 0
 
