@@ -1,18 +1,18 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 263671,
-  "matched_functions": 59210,
-  "wip_functions": 165491,
-  "total_bytes": 40694113,
-  "matched_bytes": 2449610,
-  "wip_bytes": 30037748,
-  "matched_percent_bytes": 6.0196,
-  "matched_percent_functions": 22.456,
+  "total_functions": 263761,
+  "matched_functions": 59320,
+  "wip_functions": 165471,
+  "total_bytes": 40695410,
+  "matched_bytes": 2460233,
+  "wip_bytes": 30029976,
+  "matched_percent_bytes": 6.0455,
+  "matched_percent_functions": 22.4901,
   "units": {
     "": {
-      "total_f": 1708,
-      "total_b": 331289,
+      "total_f": 1710,
+      "total_b": 331072,
       "matched_f": 3,
       "matched_b": 102,
       "wip_f": 0
@@ -298,18 +298,18 @@
       "wip_f": 1428
     },
     "src/game/block_041.cpp": {
-      "total_f": 1678,
-      "total_b": 203712,
+      "total_f": 1674,
+      "total_b": 200239,
       "matched_f": 110,
       "matched_b": 3718,
-      "wip_f": 1290
+      "wip_f": 1286
     },
     "src/game/block_042.cpp": {
-      "total_f": 2141,
-      "total_b": 189258,
+      "total_f": 2122,
+      "total_b": 183916,
       "matched_f": 88,
       "matched_b": 3301,
-      "wip_f": 1748
+      "wip_f": 1730
     },
     "src/game/block_043.cpp": {
       "total_f": 2140,
@@ -1040,11 +1040,11 @@
       "wip_f": 1197
     },
     "src/game/block_147.cpp": {
-      "total_f": 1947,
-      "total_b": 226568,
+      "total_f": 1948,
+      "total_b": 226274,
       "matched_f": 94,
       "matched_b": 4703,
-      "wip_f": 1541
+      "wip_f": 1543
     },
     "src/game/block_148.cpp": {
       "total_f": 1404,
@@ -1075,10 +1075,10 @@
       "wip_f": 384
     },
     "src/game/gx_api.cpp": {
-      "total_f": 31109,
-      "total_b": 1340145,
-      "matched_f": 31109,
-      "matched_b": 1340145,
+      "total_f": 31219,
+      "total_b": 1350768,
+      "matched_f": 31219,
+      "matched_b": 1350768,
       "wip_f": 0
     },
     "src/game/rtti_classes.cpp": {
