@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Bulk sweeper for Protobuf non-deleting destructors with 1..N std::string fields (Flavor 3):
+   *this = vtbl;
+   for each str_off: if (s && s != empty) { if (s->cap >= 0) mem_free(s->ptr, file, -6, 0); op_delete(s, 0x28); }
+   unk_dtor(this + 8);
+   base_dtor(this);
+"""
+from __future__ import annotations
+
+import csv
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+import capstone
+import pefile
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import match as match_mod
+
+ROOT = Path(__file__).resolve().parent.parent
+CSV_PATH = ROOT / "config" / "functions.csv"
+GX_PATH = ROOT / "src" / "game" / "gx_api.cpp"
+
+
+def parse_pb_str_dtor(ins, va, nm):
+    # Prologue: mov [rsp+8], rbx; push rdi; sub rsp, 0x20
+    if len(ins) < 25:
+        return None
+    if (
+        ins[0].op_str != "qword ptr [rsp + 8], rbx"
+        or ins[1].op_str != "rdi"
+        or ins[2].op_str != "rsp, 0x20"
+    ):
+        return None
+    # Find unk_dtor (0x142210380) and base_dtor (0x14220ec20)
+    idx_base = None
+    for idx, i in enumerate(ins):
+        if i.mnemonic == "jmp" and i.op_str == "0x14220ec20":
+            idx_base = idx
+            break
+    if idx_base is None or idx_base < 16:
+        return None
+    # Walk string-free blocks; grab every `[rcx/rdi + OFF]` right before `cmp rbx, rax` OR `cmp rbx, qword ptr [rip`
+    str_offs = []
+    for idx, i in enumerate(ins[:idx_base]):
+        if i.mnemonic == "cmp" and (i.op_str == "rbx, rax" or i.op_str.startswith("rbx, qword ptr [rip")):
+            for back in range(1, 7):
+                if idx - back < 0:
+                    break
+                m = re.fullmatch(r"rbx, qword ptr \[(?:rcx|rdi) \+ (0x[0-9a-f]+|\d+)\]", ins[idx - back].op_str)
+                if m:
+                    str_offs.append(int(m.group(1), 0))
+                    break
+    if not str_offs:
+        return None
+    # Must match the number of 0x14020ae60 calls
+    ae60_cnt = sum(1 for i in ins[:idx_base] if i.mnemonic == "call" and i.op_str == "0x14020ae60")
+    if ae60_cnt != len(str_offs):
+        return None
+    # Ensure no extra branches/calls we don't know about (only 0x14020bd90, 0x14020ae60, 0x142210380)
+    for i in ins[:idx_base]:
+        if i.mnemonic == "call" and i.op_str not in ("0x14020bd90", "0x14020ae60", "0x142210380"):
+            return None
+
+    tsz = (ins[idx_base].address + ins[idx_base].size) - va
+    decls = (
+        f"struct S_{nm} {{ void* ptr; u64 len; int64_t cap; }};\n"
+        f"extern void* vt_{nm}; extern S_{nm}* empty_{nm}; extern const char file_{nm}[];\n"
+        f"extern void free6_{nm}(void*, const char*, int, u32);\n"
+        f"extern void del_{nm}(void*, u64);\n"
+        f"extern void unk_{nm}(void*); extern void base_{nm}(void*);"
+    )
+    stmts = [f"    *reinterpret_cast<void**>(self) = &vt_{nm};"]
+    for so in str_offs:
+        stmts.append(
+            f"    if (S_{nm}* s = *reinterpret_cast<S_{nm}**>(self + 0x{so:x}); s != empty_{nm} && s) {{\n"
+            f"        if (s->cap >= 0) free6_{nm}(s->ptr, file_{nm}, -6, 0);\n"
+            f"        del_{nm}(s, 0x28);\n"
+            f"    }}"
+        )
+    stmts.append(f"    unk_{nm}(self + 8);")
+    stmts.append(f"    base_{nm}(self);")
+    code = f"void {nm}(u8* self) {{\n" + "\n".join(stmts) + "\n}"
+    return tsz, decls, code
+
+
+def main() -> int:
+    apply_changes = "--apply" in sys.argv
+    exe = match_mod.find_unpacked_exe()
+    vcvars = match_mod.find_vcvars()
+    pe = pefile.PE(str(exe), fast_load=True)
+    text_sec = next(s for s in pe.sections if s.Name.startswith(b".text"))
+    data = text_sec.get_data()
+    base = 0x140000000 + text_sec.VirtualAddress
+    cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+
+    with CSV_PATH.open("r", newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        fieldnames = list(reader.fieldnames or [])
+        rows = list(reader)
+
+    cands = []
+    for row in rows:
+        if row["status"].strip().lower() == "matched":
+            continue
+        va = int(row["address"], 16)
+        if va % 16 != 0:
+            continue
+        off = va - base
+        if off < 0 or off + 500 >= len(data):
+            continue
+        if data[off : off + 10] != b"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20":
+            continue
+        ins = list(cs.disasm(data[off : off + 500], va))
+        res = parse_pb_str_dtor(ins, va, row["name"])
+        if res:
+            tsz, decls, code = res
+            cands.append((row, tsz, data[off : off + tsz], decls, code))
+
+    print(f"Synthesized {len(cands)} pb_str_dtor candidates.")
+    if not cands:
+        return 0
+
+    exact = []
+    src_lines = [
+        "#include <cstdint>",
+        "using u8 = std::uint8_t; using u32 = std::uint32_t; using u64 = std::uint64_t; using int64_t = std::int64_t;",
+    ]
+    for _r, _tsz, _tb, decls, code in cands:
+        src_lines.append(decls)
+        src_lines.append(code)
+    with tempfile.TemporaryDirectory() as td:
+        cpp = Path(td) / "pb_str_dtors.cpp"
+        obj = Path(td) / "pb_str_dtors.obj"
+        cpp.write_text("\n".join(src_lines) + "\n", encoding="utf-8")
+        match_mod.compile_obj(cpp, obj, vcvars)
+        comp = {}
+        for nm, cb, rels in match_mod.extract_coff_functions(obj):
+            m = re.search(r"(sub_14[0-9A-Fa-f]{7})", nm)
+            if m:
+                comp[m.group(1).upper()] = (cb, rels)
+
+    for row, tsz, tb, decls, code in cands:
+        key = row["name"].upper()
+        if key not in comp:
+            continue
+        cb, rels = comp[key]
+        if len(cb) == len(tb):
+            same, tot = match_mod.compare_bytes(cb, rels, tb)
+            if same == tot:
+                exact.append((row, tsz, decls, code))
+        else:
+            same, tot = match_mod.compare_bytes(cb, rels, tb)
+            if len(exact) < 3:
+                print(f"  near {row['name']}: {len(tb)}B vs {len(cb)}B ({same}/{tot})")
+
+    tot_bytes = sum(x[1] for x in exact)
+    print(f"100.0% EXACT matches: {len(exact)} functions ({tot_bytes:,} bytes)")
+    for row, tsz, _, _ in exact[:25]:
+        print(f"  {row['name']}  csv={row['size']}B  true={tsz}B")
+
+    if apply_changes and exact:
+        gx = GX_PATH.read_text(encoding="utf-8")
+        add_lines = [f"\n// --- Bulk pb_str_dtors sweep ({len(exact)} functions, {tot_bytes:,} bytes, 100.0%) ---", "namespace wow {"]
+        for row, tsz, decls, code in exact:
+            add_lines.append(decls)
+            add_lines.append(code)
+            row["size"] = str(tsz)
+            row["status"] = "matched"
+            row["unit"] = "src/game/gx_api.cpp"
+        add_lines.append("} // namespace wow")
+        GX_PATH.write_text(gx + "\n".join(add_lines) + "\n", encoding="utf-8")
+        with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=fieldnames)
+            w.writeheader()
+            w.writerows(rows)
+        print(f"Stamped {len(exact)} exact matches ({tot_bytes:,} bytes) into gx_api.cpp & functions.csv!")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

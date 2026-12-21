@@ -173424,3 +173424,258 @@ u8* sub_141EE9360(u8* self, u32 flags) {
     return self;
 }
 } // namespace wow
+
+// --- Bulk pb_dtors sweep (2 functions, 148 bytes, 100.0%) ---
+namespace wow {
+struct E_sub_141E05090 { void (**vtbl)(void*, u32); };
+extern void* vt_sub_141E05090; extern u8* def_sub_141E05090; extern void unk_sub_141E05090(void*); extern void base_sub_141E05090(void*);
+void sub_141E05090(u8* self) {
+    *reinterpret_cast<void**>(self) = &vt_sub_141E05090;
+    if (self != def_sub_141E05090) {
+        if (E_sub_141E05090* m = *reinterpret_cast<E_sub_141E05090**>(self + 0x18)) m->vtbl[0](m, 1);
+        if (E_sub_141E05090* m = *reinterpret_cast<E_sub_141E05090**>(self + 0x20)) m->vtbl[0](m, 1);
+        if (E_sub_141E05090* m = *reinterpret_cast<E_sub_141E05090**>(self + 0x28)) m->vtbl[0](m, 1);
+    }
+    unk_sub_141E05090(self + 8);
+    base_sub_141E05090(self);
+}
+extern void* vt_sub_141E575A0; extern void unk_sub_141E575A0(void*); extern void base_sub_141E575A0(void*);
+void sub_141E575A0(u8* self) { *reinterpret_cast<void**>(self) = &vt_sub_141E575A0; unk_sub_141E575A0(self + 8); base_sub_141E575A0(self); }
+} // namespace wow
+
+// --- Bulk pb_str_dtors sweep (1 functions, 176 bytes, 100.0%) ---
+namespace wow {
+struct S_sub_141DA36E0 { void* ptr; u64 len; int64_t cap; };
+extern void* vt_sub_141DA36E0; extern S_sub_141DA36E0* empty_sub_141DA36E0; extern const char file_sub_141DA36E0[];
+extern void free6_sub_141DA36E0(void*, const char*, int, u32);
+extern void del_sub_141DA36E0(void*, u64);
+extern void unk_sub_141DA36E0(void*); extern void base_sub_141DA36E0(void*);
+void sub_141DA36E0(u8* self) {
+    *reinterpret_cast<void**>(self) = &vt_sub_141DA36E0;
+    if (S_sub_141DA36E0* s = *reinterpret_cast<S_sub_141DA36E0**>(self + 0x18); s != empty_sub_141DA36E0 && s) {
+        if (s->cap >= 0) free6_sub_141DA36E0(s->ptr, file_sub_141DA36E0, -6, 0);
+        del_sub_141DA36E0(s, 0x28);
+    }
+    if (S_sub_141DA36E0* s = *reinterpret_cast<S_sub_141DA36E0**>(self + 0x20); s != empty_sub_141DA36E0 && s) {
+        if (s->cap >= 0) free6_sub_141DA36E0(s->ptr, file_sub_141DA36E0, -6, 0);
+        del_sub_141DA36E0(s, 0x28);
+    }
+    unk_sub_141DA36E0(self + 8);
+    base_sub_141DA36E0(self);
+}
+} // namespace wow
+
+// --- Bulk pb_dtors_all sweep (10 functions, 1,181 bytes, 100.0%) ---
+namespace wow {
+extern void* vt_sub_141DF1FB0; extern void freea_sub_141DF1FB0(void*); extern void unk_sub_141DF1FB0(void*); extern void base_sub_141DF1FB0(void*); extern void freeo_sub_141DF1FB0(void*, u64);
+u8* sub_141DF1FB0(u8* self, u32 flags) {
+    *reinterpret_cast<void**>(self) = &vt_sub_141DF1FB0;
+    freea_sub_141DF1FB0(*reinterpret_cast<void**>(self + 0x18));
+    unk_sub_141DF1FB0(self + 8);
+    base_sub_141DF1FB0(self);
+    if (flags & 1) freeo_sub_141DF1FB0(self, 0x30);
+    return self;
+}
+struct E_sub_141E7A370 { void (**vtbl)(void*, u32); };
+extern void* vt_sub_141E7A370; extern u8* def_sub_141E7A370; extern void unk_sub_141E7A370(void*); extern void base_sub_141E7A370(void*); extern void freeo_sub_141E7A370(void*, u64);
+u8* sub_141E7A370(u8* self, u32 flags) {
+    *reinterpret_cast<void**>(self) = &vt_sub_141E7A370;
+    if (self != def_sub_141E7A370) {
+        if (E_sub_141E7A370* m = *reinterpret_cast<E_sub_141E7A370**>(self + 0x18)) m->vtbl[0](m, 1);
+        if (E_sub_141E7A370* m = *reinterpret_cast<E_sub_141E7A370**>(self + 0x28)) m->vtbl[0](m, 1);
+    }
+    unk_sub_141E7A370(self + 8);
+    base_sub_141E7A370(self);
+    if (flags & 1) freeo_sub_141E7A370(self, 0x30);
+    return self;
+}
+struct E_sub_141E7A860 { void (**vtbl)(void*, u32); };
+extern void* vt_sub_141E7A860; extern u8* def_sub_141E7A860; extern void unk_sub_141E7A860(void*); extern void base_sub_141E7A860(void*); extern void freeo_sub_141E7A860(void*, u64);
+u8* sub_141E7A860(u8* self, u32 flags) {
+    *reinterpret_cast<void**>(self) = &vt_sub_141E7A860;
+    if (self != def_sub_141E7A860) {
+        if (E_sub_141E7A860* m = *reinterpret_cast<E_sub_141E7A860**>(self + 0x18)) m->vtbl[0](m, 1);
+        if (E_sub_141E7A860* m = *reinterpret_cast<E_sub_141E7A860**>(self + 0x28)) m->vtbl[0](m, 1);
+    }
+    unk_sub_141E7A860(self + 8);
+    base_sub_141E7A860(self);
+    if (flags & 1) freeo_sub_141E7A860(self, 0x30);
+    return self;
+}
+struct E_sub_141E8BCD0 { void (**vtbl)(void*, u32); };
+extern void* vt_sub_141E8BCD0; extern u8* def_sub_141E8BCD0; extern void unk_sub_141E8BCD0(void*); extern void base_sub_141E8BCD0(void*); extern void freeo_sub_141E8BCD0(void*, u64);
+u8* sub_141E8BCD0(u8* self, u32 flags) {
+    *reinterpret_cast<void**>(self) = &vt_sub_141E8BCD0;
+    if (self != def_sub_141E8BCD0) {
+        if (E_sub_141E8BCD0* m = *reinterpret_cast<E_sub_141E8BCD0**>(self + 0x18)) m->vtbl[0](m, 1);
+        if (E_sub_141E8BCD0* m = *reinterpret_cast<E_sub_141E8BCD0**>(self + 0x20)) m->vtbl[0](m, 1);
+    }
+    unk_sub_141E8BCD0(self + 8);
+    base_sub_141E8BCD0(self);
+    if (flags & 1) freeo_sub_141E8BCD0(self, 0x28);
+    return self;
+}
+struct E_sub_141E8BD50 { void (**vtbl)(void*, u32); };
+extern void* vt_sub_141E8BD50; extern u8* def_sub_141E8BD50; extern void unk_sub_141E8BD50(void*); extern void base_sub_141E8BD50(void*); extern void freeo_sub_141E8BD50(void*, u64);
+u8* sub_141E8BD50(u8* self, u32 flags) {
+    *reinterpret_cast<void**>(self) = &vt_sub_141E8BD50;
+    if (self != def_sub_141E8BD50) {
+        if (E_sub_141E8BD50* m = *reinterpret_cast<E_sub_141E8BD50**>(self + 0x18)) m->vtbl[0](m, 1);
+    }
+    unk_sub_141E8BD50(self + 8);
+    base_sub_141E8BD50(self);
+    if (flags & 1) freeo_sub_141E8BD50(self, 0x20);
+    return self;
+}
+struct E_sub_141E92EA0 { void (**vtbl)(void*, u32); };
+extern void* vt_sub_141E92EA0; extern u8* def_sub_141E92EA0; extern void unk_sub_141E92EA0(void*); extern void base_sub_141E92EA0(void*); extern void freeo_sub_141E92EA0(void*, u64);
+u8* sub_141E92EA0(u8* self, u32 flags) {
+    *reinterpret_cast<void**>(self) = &vt_sub_141E92EA0;
+    if (self != def_sub_141E92EA0) {
+        if (E_sub_141E92EA0* m = *reinterpret_cast<E_sub_141E92EA0**>(self + 0x18)) m->vtbl[0](m, 1);
+        if (E_sub_141E92EA0* m = *reinterpret_cast<E_sub_141E92EA0**>(self + 0x20)) m->vtbl[0](m, 1);
+    }
+    unk_sub_141E92EA0(self + 8);
+    base_sub_141E92EA0(self);
+    if (flags & 1) freeo_sub_141E92EA0(self, 0x28);
+    return self;
+}
+struct E_sub_141EB7C40 { void (**vtbl)(void*, u32); };
+extern void* vt_sub_141EB7C40; extern u8* def_sub_141EB7C40; extern void unk_sub_141EB7C40(void*); extern void base_sub_141EB7C40(void*); extern void freeo_sub_141EB7C40(void*, u64);
+u8* sub_141EB7C40(u8* self, u32 flags) {
+    *reinterpret_cast<void**>(self) = &vt_sub_141EB7C40;
+    if (self != def_sub_141EB7C40) {
+        if (E_sub_141EB7C40* m = *reinterpret_cast<E_sub_141EB7C40**>(self + 0x18)) m->vtbl[0](m, 1);
+        if (E_sub_141EB7C40* m = *reinterpret_cast<E_sub_141EB7C40**>(self + 0x28)) m->vtbl[0](m, 1);
+    }
+    unk_sub_141EB7C40(self + 8);
+    base_sub_141EB7C40(self);
+    if (flags & 1) freeo_sub_141EB7C40(self, 0x38);
+    return self;
+}
+struct E_sub_141EB7E70 { void (**vtbl)(void*, u32); };
+extern void* vt_sub_141EB7E70; extern u8* def_sub_141EB7E70; extern void unk_sub_141EB7E70(void*); extern void base_sub_141EB7E70(void*); extern void freeo_sub_141EB7E70(void*, u64);
+u8* sub_141EB7E70(u8* self, u32 flags) {
+    *reinterpret_cast<void**>(self) = &vt_sub_141EB7E70;
+    if (self != def_sub_141EB7E70) {
+        if (E_sub_141EB7E70* m = *reinterpret_cast<E_sub_141EB7E70**>(self + 0x18)) m->vtbl[0](m, 1);
+        if (E_sub_141EB7E70* m = *reinterpret_cast<E_sub_141EB7E70**>(self + 0x28)) m->vtbl[0](m, 1);
+    }
+    unk_sub_141EB7E70(self + 8);
+    base_sub_141EB7E70(self);
+    if (flags & 1) freeo_sub_141EB7E70(self, 0x38);
+    return self;
+}
+struct E_sub_141ED1FA0 { void (**vtbl)(void*, u32); };
+extern void* vt_sub_141ED1FA0; extern u8* def_sub_141ED1FA0; extern void unk_sub_141ED1FA0(void*); extern void base_sub_141ED1FA0(void*); extern void freeo_sub_141ED1FA0(void*, u64);
+u8* sub_141ED1FA0(u8* self, u32 flags) {
+    *reinterpret_cast<void**>(self) = &vt_sub_141ED1FA0;
+    if (self != def_sub_141ED1FA0) {
+        if (E_sub_141ED1FA0* m = *reinterpret_cast<E_sub_141ED1FA0**>(self + 0x18)) m->vtbl[0](m, 1);
+        if (E_sub_141ED1FA0* m = *reinterpret_cast<E_sub_141ED1FA0**>(self + 0x28)) m->vtbl[0](m, 1);
+    }
+    unk_sub_141ED1FA0(self + 8);
+    base_sub_141ED1FA0(self);
+    if (flags & 1) freeo_sub_141ED1FA0(self, 0x30);
+    return self;
+}
+struct E_sub_141ED2500 { void (**vtbl)(void*, u32); };
+extern void* vt_sub_141ED2500; extern u8* def_sub_141ED2500; extern void unk_sub_141ED2500(void*); extern void base_sub_141ED2500(void*); extern void freeo_sub_141ED2500(void*, u64);
+u8* sub_141ED2500(u8* self, u32 flags) {
+    *reinterpret_cast<void**>(self) = &vt_sub_141ED2500;
+    if (self != def_sub_141ED2500) {
+        if (E_sub_141ED2500* m = *reinterpret_cast<E_sub_141ED2500**>(self + 0x18)) m->vtbl[0](m, 1);
+        if (E_sub_141ED2500* m = *reinterpret_cast<E_sub_141ED2500**>(self + 0x20)) m->vtbl[0](m, 1);
+        if (E_sub_141ED2500* m = *reinterpret_cast<E_sub_141ED2500**>(self + 0x28)) m->vtbl[0](m, 1);
+    }
+    unk_sub_141ED2500(self + 8);
+    base_sub_141ED2500(self);
+    if (flags & 1) freeo_sub_141ED2500(self, 0x30);
+    return self;
+}
+} // namespace wow
+
+// --- Batch 1317 finishers (3 functions, 517B, 100.0%) ---
+namespace wow {
+using u8 = std::uint8_t;
+using u32 = std::uint32_t;
+using u64 = std::uint64_t;
+using i32 = std::int32_t;
+using i64 = std::int64_t;
+
+struct S_141E6E900 { void* ptr; u64 len; i64 cap; };
+struct E_141E6E900 { void (**vtbl)(void*, u32); };
+extern void* vt_141E6E900;
+extern S_141E6E900* empty_141E6E900;
+extern const char file_141E6E900[];
+extern u8* def_141E6E900;
+extern void free6_141E6E900(void*, const char*, int, u32);
+extern void del_141E6E900(void*, u64);
+extern void unk_141E6E900(void*);
+extern void base_141E6E900(void*);
+
+void sub_141E6E900(u8* self) {
+    *reinterpret_cast<void**>(self) = &vt_141E6E900;
+    if (S_141E6E900* s = *reinterpret_cast<S_141E6E900**>(self + 0x40); s != empty_141E6E900 && s) {
+        if (s->cap >= 0) free6_141E6E900(s->ptr, file_141E6E900, -6, 0);
+        del_141E6E900(s, 0x28);
+    }
+    if (S_141E6E900* s = *reinterpret_cast<S_141E6E900**>(self + 0x48); s != empty_141E6E900 && s) {
+        if (s->cap >= 0) free6_141E6E900(s->ptr, file_141E6E900, -6, 0);
+        del_141E6E900(s, 0x28);
+    }
+    if (self != def_141E6E900) {
+        if (E_141E6E900* m = *reinterpret_cast<E_141E6E900**>(self + 0x38)) m->vtbl[0](m, 1);
+    }
+    unk_141E6E900(self + 8);
+    base_141E6E900(self);
+}
+
+struct S_141DC85A0 { void* ptr; u64 len; i64 cap; };
+struct E_141DC85A0 { void (**vtbl)(void*, u32); };
+extern void* vt_141DC85A0;
+extern S_141DC85A0* empty_141DC85A0;
+extern const char file_141DC85A0[];
+extern u8* def_141DC85A0;
+extern void free6_141DC85A0(void*, const char*, int, u32);
+extern void del_141DC85A0(void*, u64);
+extern void freea_141DC85A0(void*);
+extern void unk_141DC85A0(void*);
+extern void base_141DC85A0(void*);
+
+u8* sub_141DC85A0(u8* self, u32 flags) {
+    *reinterpret_cast<void**>(self) = &vt_141DC85A0;
+    if (S_141DC85A0* s = *reinterpret_cast<S_141DC85A0**>(self + 0x18); s != empty_141DC85A0 && s) {
+        if (s->cap >= 0) free6_141DC85A0(s->ptr, file_141DC85A0, -6, 0);
+        del_141DC85A0(s, 0x28);
+    }
+    if (self != def_141DC85A0) {
+        if (E_141DC85A0* m = *reinterpret_cast<E_141DC85A0**>(self + 0x38)) m->vtbl[0](m, 1);
+    }
+    for (int i = 0; i < *reinterpret_cast<i32*>(self + 0x2c); ++i) {
+        E_141DC85A0* e = (*reinterpret_cast<E_141DC85A0***>(self + 0x20))[i];
+        if (e) e->vtbl[0](e, 1);
+    }
+    freea_141DC85A0(*reinterpret_cast<void**>(self + 0x20));
+    unk_141DC85A0(self + 8);
+    base_141DC85A0(self);
+    if (flags & 1) del_141DC85A0(self, 0x48);
+    return self;
+}
+
+extern void* vt_141DFA460;
+extern void base_141DFA460(void*);
+extern void shared_141DFA460(void*);
+
+u8* sub_141DFA460(u8* self) {
+    *reinterpret_cast<void**>(self) = &vt_141DFA460;
+    base_141DFA460(self + 8);
+    *reinterpret_cast<u64*>(self + 0x18) = 0;
+    *reinterpret_cast<u64*>(self + 0x20) = 0;
+    *reinterpret_cast<u32*>(self + 0x28) = 0;
+    *reinterpret_cast<u64*>(self + 0x30) = 0;
+    *reinterpret_cast<u64*>(self + 0x38) = 0;
+    shared_141DFA460(self);
+    return self;
+}
+} // namespace wow
