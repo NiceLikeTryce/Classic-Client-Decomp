@@ -70808,7 +70808,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140A856B0,0x00A856B0,29,sub_140A856B0,matched,src/game/sweep_templates_40.cpp,
 0x0000000140A85700,0x00A85700,29,sub_140A85700,matched,src/game/sweep_templates_40.cpp,
 0x0000000140A85720,0x00A85720,29,sub_140A85720,matched,src/game/sweep_templates_40.cpp,
-0x0000000140A85780,0x00A85780,13,sub_140A85780,wip,src/game/block_042.cpp,0x0298F85C
+0x140A85780,0x00A85780,11,sub_140A85780,matched,src/game/block_042.cpp,0x0298F85C
 0x0000000140A85790,0x00A85790,29,sub_140A85790,matched,src/game/sweep_templates_40.cpp,
 0x0000000140A85800,0x00A85800,24,sub_140A85800,matched,src/game/gx_api.cpp,
 0x0000000140A85818,0x00A85818,8,sub_140A85818,todo,src/game/block_042.cpp,0x0298F634
