@@ -190336,3 +190336,426 @@ unsigned char* sub_141EDAB60(PbGMsg* self, unsigned char* dst) {
     return dst;
 }
 } // namespace wow
+
+// --- Bulk pb_bytesize sweep (21 functions, 4,998 bytes, 100.0%) ---
+namespace wow {
+struct Pb238Unk { unsigned long long pad; unsigned long long size; };
+struct Pb238Def { unsigned long long p[3]; void* d1; unsigned long long p4; void* d3; };
+extern Pb238Def* g_pb238_def;
+extern int pb238_sz1(void* p);
+extern int pb238_sz2(void* p);
+extern int pb238_sz3(void* p);
+extern int pb238_varint_sz(unsigned int v);
+extern int pb238_unk_sz(Pb238Unk** unk);
+struct Pb238 {
+    unsigned long long vtbl;
+    Pb238Unk* unk;
+    unsigned int has_bits[1];
+    int cached_size;
+    void* f1;
+    void* f2;
+    void* f3;
+    bool has_b(unsigned int bit) const { return (has_bits[0] & (1u << bit)) != 0; }
+};
+}
+namespace wow {
+int sub_141E08D80(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E08E70(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E091C0(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E09580(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E09670(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E09EA0(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0A180(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0A810(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0B830(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0BA30(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0BC70(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0BE00(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0BEF0(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0C3B0(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0C610(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0C700(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0CA30(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E7AFC0(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E7B550(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E7B640(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E7B730(Pb238* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb238_def->d1;
+            int s = pb238_sz1(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb238_sz2(self->f2);
+        if (self->has_b(2)) {
+            void* p = self->f3 ? self->f3 : g_pb238_def->d3;
+            int s = pb238_sz3(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb238_varint_sz(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pb238_unk_sz(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+} // namespace wow
