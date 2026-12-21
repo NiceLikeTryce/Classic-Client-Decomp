@@ -170043,3 +170043,9 @@ extern "C" uint64_t sub_1411D1001(struct s_1411d1001_1 *rcx, uint32_t *rdx) {
     rcx->field_8 = 0;
     return v1;
 }
+
+// Zword Queue Wave (off=184000): 1 exact-match functions (5B)
+extern "C" uint64_t sub_C4854A71(...);
+extern "C" uint64_t sub_1412AD66B() {
+    return sub_C4854A71(); 
+}
