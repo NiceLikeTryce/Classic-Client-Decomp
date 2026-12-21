@@ -209,8 +209,8 @@ def main() -> int:
 
     cands = []
     for mode, pathex in [
-        ("ser", "48895c2408574883ec20f6411001488b"),
-        ("arr", "40534883ec20f6411001488bd9742748"),
+        ("ser", "48895c2408574883ec20f64110"),
+        ("arr", "40534883ec20f64110"),
     ]:
         pat = bytes.fromhex(pathex)
         pos = 0
