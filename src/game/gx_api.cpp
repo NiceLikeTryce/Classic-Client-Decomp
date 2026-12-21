@@ -200191,3 +200191,867 @@ bool sub_141F3D230(PbI36* self) {
     return true;
 }
 } // namespace wow
+
+// --- Bulk reset_r353 sweep (95 functions, 5,035 bytes, 100.0%) ---
+namespace wow {
+struct ArrR353 { unsigned int count; unsigned int pad; void* data; unsigned int cap; };
+extern void r353_sub(void* self, int flag);
+extern void r353_clear(void* a);
+}
+namespace wow {
+void sub_14026B1C0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14027C250(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14027C430(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14027C620(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14027C7E0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14027C990(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1406CAAB0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1406CFBE0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1407020E0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1408BE9D0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1408E5FD0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1408EAB50(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14097C550(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14097C700(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_140996EA0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14099E560(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14099E730(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1409BDAD0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1409C29D0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_140A13860(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_140A138A0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_140A1D780(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_140A22F80(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14109D1B0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1411129D0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1411D8BF0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141241CB0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141241CF0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1412C64C0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141305100(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14130B6E0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1413279E0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14139BB20(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141488D40(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1414C9370(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1415198E0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1415199A0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141519DE0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141539B00(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141539CD0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14155BC00(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14157DDE0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1415F6E50(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141604820(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14162C1F0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141639910(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14163A0D0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14163B120(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1416678A0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141667A50(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14168E030(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141694C00(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141699570(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141699720(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1416C4610(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1416F7ED0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1416F9400(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141748170(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141748350(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141748530(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141748720(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14177CC70(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141786950(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141786990(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1417AF3A0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14180E390(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141811E00(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1418B9A20(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1418B9C10(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1418D7430(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1418F9C60(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14190CD80(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14190CF30(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14194AC90(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14194D7D0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14194D980(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14194FEB0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1419E5380(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_1419E5540(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141A78350(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141A79870(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141A7D1E0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141A89370(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141AA9FA0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141AAA160(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141AAEB80(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141AAEBC0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141AAEC00(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141AD0610(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141AF7AF0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141B106D0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_141B4F730(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_14249F0C0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_142514A00(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+void sub_142516EB0(unsigned char* self) {
+    r353_sub(self, 1);
+    *reinterpret_cast<int*>(self + 0x48) = -1;
+    ArrR353* a = reinterpret_cast<ArrR353*>(self + 0x28);
+    r353_clear(a);
+    a->cap = 0;
+    a->count = 0;
+    a->data = nullptr;
+}
+} // namespace wow
