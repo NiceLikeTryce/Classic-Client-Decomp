@@ -4909,3 +4909,1537 @@ void sub_14223FC70(PbMBase* self, const PbMBase* from) {
     pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
 }
 } // namespace wow
+
+// --- sweep_pb_arr2 exact matches ---
+namespace wow {
+struct PbA2Unk { unsigned long long pad; unsigned long long size; };
+struct PbA2Def { unsigned char pad[0x100]; };
+extern PbA2Def* g_pba2_def;
+extern unsigned char* pba2_sub(int fnum, const void* p, unsigned char* dst);
+extern unsigned char* pba2_u8(int fnum, unsigned char v, unsigned char* dst);
+extern unsigned char* pba2_u32(int fnum, unsigned int v, unsigned char* dst);
+extern unsigned char* pba2_u64(int fnum, unsigned long long v, unsigned char* dst);
+extern unsigned char* pba2_flt(int fnum, float v, unsigned char* dst);
+extern unsigned char* pba2_varint32(unsigned int v, unsigned char* dst);
+extern unsigned char* pba2_varint64(unsigned long long v, unsigned char* dst);
+extern unsigned char* pba2_unk(PbA2Unk** unk, unsigned char* dst);
+struct PbA2 {
+    unsigned char raw[0x100];
+    unsigned int hb_at(int off) const { return *reinterpret_cast<const unsigned int*>(raw + off); }
+    bool has_b(int off, unsigned int bit) const { return (hb_at(off) & (1u << bit)) != 0; }
+    const void* ptr_at(int off) const { return *reinterpret_cast<const void* const*>(raw + off); }
+    const void* def_at(int off) const { return *reinterpret_cast<const void* const*>(g_pba2_def->pad + off); }
+    unsigned char u8_at(int off) const { return *(raw + off); }
+    unsigned int u32_at(int off) const { return *reinterpret_cast<const unsigned int*>(raw + off); }
+    unsigned long long u64_at(int off) const { return *reinterpret_cast<const unsigned long long*>(raw + off); }
+    float flt_at(int off) const { return *reinterpret_cast<const float*>(raw + off); }
+    PbA2Unk* unk() { return *reinterpret_cast<PbA2Unk**>(raw + 8); }
+    PbA2Unk** unk_ptr() { return reinterpret_cast<PbA2Unk**>(raw + 8); }
+};
+}
+namespace wow {
+unsigned char* sub_141D9B200(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        unsigned int v = self->u32_at(0x20);
+        *target++ = 0x10u;
+        if (v < 0x80u) *target++ = static_cast<unsigned char>(v);
+        else target = pba2_varint32(v, target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141D9B510(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u64(1, self->u64_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u8(2, self->u8_at(0x24), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u32(3, self->u32_at(0x20), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        target = pba2_u8(4, self->u8_at(0x25), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141D9B5C0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u64(1, self->u64_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u8(3, self->u8_at(0x2c), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        target = pba2_u32(4, self->u32_at(0x28), target);
+    }
+    if (self->has_b(0x10, 4)) {
+        target = pba2_u8(5, self->u8_at(0x2d), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141D9B8D0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u8(2, self->u8_at(0x28), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x20);
+        target = pba2_sub(3, p ? p : self->def_at(0x20), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141DB7AB0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u32(1, self->u32_at(0x28), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x18), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x20);
+        target = pba2_sub(3, p ? p : self->def_at(0x20), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        target = pba2_u64(4, self->u64_at(0x30), target);
+    }
+    if (self->has_b(0x10, 4)) {
+        target = pba2_u64(5, self->u64_at(0x38), target);
+    }
+    if (self->has_b(0x10, 5)) {
+        unsigned int v = self->u32_at(0x2c);
+        *target++ = 0x50u;
+        if (v < 0x80u) *target++ = static_cast<unsigned char>(v);
+        else target = pba2_varint32(v, target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141DB81E0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u8(1, self->u8_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u8(2, self->u8_at(0x19), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u8(3, self->u8_at(0x1a), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        target = pba2_u8(4, self->u8_at(0x1b), target);
+    }
+    if (self->has_b(0x10, 4)) {
+        target = pba2_u8(5, self->u8_at(0x1c), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141DB82B0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u32(2, self->u32_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u32(3, self->u32_at(0x1c), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u32(4, self->u32_at(0x20), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        target = pba2_u32(5, self->u32_at(0x24), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141DB8360(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u32(1, self->u32_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u32(2, self->u32_at(0x1c), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        unsigned int v = self->u32_at(0x20);
+        *target++ = 0x18u;
+        if (v < 0x80u) *target++ = static_cast<unsigned char>(v);
+        else target = pba2_varint32(v, target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141DB8E70(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u8(3, self->u8_at(0x20), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(5, self->u64_at(0x18), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u8(6, self->u8_at(0x21), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        target = pba2_u8(7, self->u8_at(0x22), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141DB90E0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u64(1, self->u64_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        unsigned int v = self->u32_at(0x20);
+        *target++ = 0x10u;
+        if (v < 0x80u) *target++ = static_cast<unsigned char>(v);
+        else target = pba2_varint32(v, target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141DB93D0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u8(3, self->u8_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u8(4, self->u8_at(0x19), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u8(5, self->u8_at(0x1a), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        target = pba2_u32(6, self->u32_at(0x1c), target);
+    }
+    if (self->has_b(0x10, 4)) {
+        target = pba2_u8(7, self->u8_at(0x1b), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141DD2F20(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u64(1, self->u64_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(3, p ? p : self->def_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141DD3590(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u32(2, self->u32_at(0x28), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x20), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141DD3630(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u64(1, self->u64_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(3, p ? p : self->def_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141DE3B00(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        unsigned int v = self->u32_at(0x18);
+        *target++ = 0x8u;
+        if (v < 0x80u) *target++ = static_cast<unsigned char>(v);
+        else target = pba2_varint32(v, target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141DE3B60(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u64(1, self->u64_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        const void* p = self->ptr_at(0x20);
+        target = pba2_sub(2, p ? p : self->def_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E291C0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E29260(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E293E0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(3, p ? p : self->def_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E29510(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E296B0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(3, p ? p : self->def_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E29760(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        const void* p = self->ptr_at(0x30);
+        target = pba2_sub(4, p ? p : self->def_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E29BC0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E29C60(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E29D00(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        const void* p = self->ptr_at(0x30);
+        target = pba2_sub(4, p ? p : self->def_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E29EB0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E29F50(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E29FF0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        const void* p = self->ptr_at(0x30);
+        target = pba2_sub(4, p ? p : self->def_at(0x30), target);
+    }
+    if (self->has_b(0x10, 4)) {
+        const void* p = self->ptr_at(0x38);
+        target = pba2_sub(5, p ? p : self->def_at(0x38), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2A160(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(3, p ? p : self->def_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2A270(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2A3E0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(3, p ? p : self->def_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2A790(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2A890(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2AA00(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(3, p ? p : self->def_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2AB10(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(4, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2AC80(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        const void* p = self->ptr_at(0x30);
+        target = pba2_sub(4, p ? p : self->def_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2AE20(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        const void* p = self->ptr_at(0x30);
+        target = pba2_sub(4, p ? p : self->def_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2AF50(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2B050(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        unsigned int v = self->u32_at(0x30);
+        *target++ = 0x20u;
+        if (v < 0x80u) *target++ = static_cast<unsigned char>(v);
+        else target = pba2_varint32(v, target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2B1D0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2B390(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2B490(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2B6E0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2B850(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(3, p ? p : self->def_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2B900(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        const void* p = self->ptr_at(0x30);
+        target = pba2_sub(4, p ? p : self->def_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2B9D0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(3, p ? p : self->def_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2BB80(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(3, p ? p : self->def_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E2BC30(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E492C0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        unsigned int v = self->u32_at(0x20);
+        *target++ = 0x8u;
+        if (v < 0x80u) *target++ = static_cast<unsigned char>(v);
+        else target = pba2_varint32(v, target);
+    }
+    if (self->has_b(0x10, 1)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(2, p ? p : self->def_at(0x18), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E49820(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E499B0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u32(2, self->u32_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        unsigned int v = self->u32_at(0x1c);
+        *target++ = 0x18u;
+        if (v < 0x80u) *target++ = static_cast<unsigned char>(v);
+        else target = pba2_varint32(v, target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E49A90(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        unsigned int v = self->u32_at(0x20);
+        *target++ = 0x8u;
+        if (v < 0x80u) *target++ = static_cast<unsigned char>(v);
+        else target = pba2_varint32(v, target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x18), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u8(3, self->u8_at(0x24), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        target = pba2_u64(4, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E622A0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        unsigned int v = self->u32_at(0x20);
+        *target++ = 0x10u;
+        if (v < 0x80u) *target++ = static_cast<unsigned char>(v);
+        else target = pba2_varint32(v, target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E62330(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        const void* p = self->ptr_at(0x20);
+        target = pba2_sub(2, p ? p : self->def_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E74270(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u64(1, self->u64_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E74A40(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        unsigned int v = self->u32_at(0x18);
+        *target++ = 0x8u;
+        if (v < 0x80u) *target++ = static_cast<unsigned char>(v);
+        else target = pba2_varint32(v, target);
+    }
+    if (self->has_b(0x10, 1)) {
+        unsigned int v = self->u32_at(0x1c);
+        *target++ = 0x10u;
+        if (v < 0x80u) *target++ = static_cast<unsigned char>(v);
+        else target = pba2_varint32(v, target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E77730(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u64(1, self->u64_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        target = pba2_u32(4, self->u32_at(0x30), target);
+    }
+    if (self->has_b(0x10, 4)) {
+        target = pba2_u32(5, self->u32_at(0x34), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E84ED0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(3, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(4, self->u64_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        target = pba2_u32(5, self->u32_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E856E0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(3, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(4, self->u64_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        const void* p = self->ptr_at(0x30);
+        target = pba2_sub(5, p ? p : self->def_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E857B0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(3, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(4, self->u64_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        const void* p = self->ptr_at(0x30);
+        target = pba2_sub(5, p ? p : self->def_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E85880(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(3, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(4, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E85FC0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(3, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(4, self->u64_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        target = pba2_u32(5, self->u32_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141E966C0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        const void* p = self->ptr_at(0x20);
+        target = pba2_sub(3, p ? p : self->def_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(4, self->u64_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        target = pba2_u32(5, self->u32_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141EA2FF0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        const void* p = self->ptr_at(0x20);
+        target = pba2_sub(3, p ? p : self->def_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(5, p ? p : self->def_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        const void* p = self->ptr_at(0x30);
+        target = pba2_sub(7, p ? p : self->def_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141EA30F0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        const void* p = self->ptr_at(0x20);
+        target = pba2_sub(3, p ? p : self->def_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(4, p ? p : self->def_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        const void* p = self->ptr_at(0x30);
+        target = pba2_sub(5, p ? p : self->def_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141EAFD30(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        unsigned int v = self->u32_at(0x18);
+        *target++ = 0x8u;
+        if (v < 0x80u) *target++ = static_cast<unsigned char>(v);
+        else target = pba2_varint32(v, target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u32(2, self->u32_at(0x1c), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141EC2BB0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(3, p ? p : self->def_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        target = pba2_u8(4, self->u8_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141EC3370(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        const void* p = self->ptr_at(0x20);
+        target = pba2_sub(2, p ? p : self->def_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141EDB010(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        unsigned int v = self->u32_at(0x28);
+        *target++ = 0x18u;
+        if (v < 0x80u) *target++ = static_cast<unsigned char>(v);
+        else target = pba2_varint32(v, target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141EED800(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        const void* p = self->ptr_at(0x20);
+        target = pba2_sub(2, p ? p : self->def_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(3, p ? p : self->def_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141EED8D0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        const void* p = self->ptr_at(0x20);
+        target = pba2_sub(2, p ? p : self->def_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(3, p ? p : self->def_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141EED9A0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        unsigned int v = self->u32_at(0x20);
+        *target++ = 0x10u;
+        if (v < 0x80u) *target++ = static_cast<unsigned char>(v);
+        else target = pba2_varint32(v, target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141EF2FD0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u32(1, self->u32_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u32(2, self->u32_at(0x1c), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u32(3, self->u32_at(0x20), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141F037F0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u64(1, self->u64_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u32(3, self->u32_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        target = pba2_u32(4, self->u32_at(0x2c), target);
+    }
+    if (self->has_b(0x10, 4)) {
+        const void* p = self->ptr_at(0x30);
+        target = pba2_sub(5, p ? p : self->def_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141F06E40(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u32(1, self->u32_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u32(2, self->u32_at(0x1c), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        unsigned long long v = self->u64_at(0x20);
+        *target++ = 0x1au;
+        target = pba2_varint64(v, target);
+    }
+    if (self->has_b(0x10, 3)) {
+        unsigned long long v = self->u64_at(0x28);
+        *target++ = 0x22u;
+        target = pba2_varint64(v, target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141F0DAB0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        const void* p = self->ptr_at(0x20);
+        target = pba2_sub(2, p ? p : self->def_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141F0DB60(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        const void* p = self->ptr_at(0x20);
+        target = pba2_sub(2, p ? p : self->def_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141F0DC10(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u64(1, self->u64_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        const void* p = self->ptr_at(0x20);
+        target = pba2_sub(2, p ? p : self->def_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u32(5, self->u32_at(0x28), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141F0DD60(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        target = pba2_sub(1, p ? p : self->def_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        const void* p = self->ptr_at(0x20);
+        target = pba2_sub(3, p ? p : self->def_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(4, p ? p : self->def_at(0x28), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        const void* p = self->ptr_at(0x30);
+        target = pba2_sub(5, p ? p : self->def_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141F19A00(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u32(1, self->u32_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u8(2, self->u8_at(0x1c), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u8(3, self->u8_at(0x1d), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        target = pba2_u8(4, self->u8_at(0x1e), target);
+    }
+    if (self->has_b(0x10, 4)) {
+        target = pba2_u64(5, self->u64_at(0x20), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141F27470(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u64(1, self->u64_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u8(2, self->u8_at(0x38), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u64(3, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        const void* p = self->ptr_at(0x28);
+        target = pba2_sub(4, p ? p : self->def_at(0x28), target);
+    }
+    if (self->has_b(0x10, 4)) {
+        target = pba2_u64(5, self->u64_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141F4C6F0(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u8(1, self->u8_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u8(2, self->u8_at(0x19), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u8(3, self->u8_at(0x1a), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_141F54070(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u64(1, self->u64_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(2, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        unsigned long long v = self->u64_at(0x28);
+        *target++ = 0x1au;
+        target = pba2_varint64(v, target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+unsigned char* sub_1421E9050(PbA2* self, unsigned char* target) {
+    if (self->has_b(0x10, 0)) {
+        target = pba2_u64(1, self->u64_at(0x18), target);
+    }
+    if (self->has_b(0x10, 1)) {
+        target = pba2_u64(100, self->u64_at(0x20), target);
+    }
+    if (self->has_b(0x10, 2)) {
+        target = pba2_u8(200, self->u8_at(0x38), target);
+    }
+    if (self->has_b(0x10, 3)) {
+        target = pba2_u64(300, self->u64_at(0x28), target);
+    }
+    if (self->has_b(0x10, 4)) {
+        target = pba2_u64(400, self->u64_at(0x30), target);
+    }
+    if (self->unk() && self->unk()->size) {
+        return pba2_unk(self->unk_ptr(), target);
+    }
+    return target;
+}
+} // namespace wow
