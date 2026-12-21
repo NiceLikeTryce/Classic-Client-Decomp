@@ -179,6 +179,22 @@ def synth_leaf(name: str, ins: list) -> tuple[str, str] | None:
 
     if len(stmts) < 2:
         return None
+    # Blizzard's base-class constructor idiom: zero field stores emitted BEFORE vtbl store
+    # produces `xor edx, edx; lea rax, [rip+vtbl]; mov [rcx], rax; mov rax, rcx; ...`
+    if (
+        len(ins) >= 6
+        and ins[0].mnemonic == "xor"
+        and ins[0].op_str == "edx, edx"
+        and ins[1].mnemonic == "lea"
+        and ins[1].op_str.startswith("rax, [rip")
+        and ins[2].mnemonic == "mov"
+        and ins[2].op_str == "qword ptr [rcx], rax"
+        and ins[3].mnemonic == "mov"
+        and ins[3].op_str == "rax, rcx"
+        and stmts[0].startswith("*reinterpret_cast<void**>(a0 + 0x0) = ")
+        and stmts[1].endswith("= 0;")
+    ):
+        stmts[0], stmts[1] = stmts[1], stmts[0]
     max_p = max(used_params)
     for k in range(max_p + 1):
         if k not in param_types:
