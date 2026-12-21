@@ -171209,3 +171209,9 @@ extern "C" uint64_t sub_141CA4510(struct s_141ca4510_1 *rcx, uint32_t rdx) {
     if (rcx->field_28 + rdx > rcx->field_2c) rcx->field_24 = rcx->field_2c - rdx;
     return 0;
 }
+
+// Zword Queue Wave (off=48500): 1 exact-match functions (5B)
+extern "C" uint64_t sub_C5216146(...);
+extern "C" uint64_t sub_14212ED40() {
+    return sub_C5216146(); 
+}
