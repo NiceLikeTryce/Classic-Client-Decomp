@@ -1,8 +1,8 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions**: 56565 / 261947 (21.59%)
-- **Matched bytes**: 2073053 / 40682572 (5.10%)
+- **Matched functions**: 56566 / 261947 (21.59%)
+- **Matched bytes**: 2073058 / 40681449 (5.10%)
 - **Work in progress**: 166375 functions (30306957 bytes)
 
 ## Top Modules / Blocks
@@ -33,7 +33,7 @@
 | `src/game/block_021.cpp` | 873 | 219361 | 14 | 671 |
 | `src/game/block_022.cpp` | 1303 | 274115 | 46 | 1011 |
 | `src/game/block_023.cpp` | 1822 | 309633 | 20 | 1587 |
-| `src/game/block_024.cpp` | 1550 | 287395 | 6 | 1226 |
+| `src/game/block_024.cpp` | 1550 | 286272 | 7 | 1226 |
 | `src/game/block_025.cpp` | 695 | 303270 | 0 | 391 |
 | `src/game/block_026.cpp` | 657 | 290130 | 1 | 508 |
 | `src/game/block_027.cpp` | 2072 | 255328 | 55 | 1673 |
