@@ -190759,3 +190759,521 @@ int sub_141E7B730(Pb238* self) {
     return total;
 }
 } // namespace wow
+
+// --- Bulk ht142_dtors sweep (39 functions, 5,538 bytes, 100.0%) ---
+namespace wow {
+struct HT142Node { HT142Node* next; };
+struct HT142Table { unsigned long long cap; HT142Node** buckets; };
+extern void ht142_free(void* p, const char* file, int line, int flags);
+extern const char ht142_node_file[];
+extern const char ht142_bkt_file[];
+}
+namespace wow {
+void sub_14036AFE0(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1404C4E30(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1405C4AC0(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1406C5C80(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140884E90(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1408C0C50(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1409F4110(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140A22150(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1410ADD60(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_141112E20(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14117EE50(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1413845E0(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1413A8F80(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1414CBDB0(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1414CBF20(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1414F10D0(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1414FA8F0(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1415363D0(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14166DE30(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1416C5870(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1416F3080(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1417EAEF0(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1417EB120(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1418041F0(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14182F800(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14185FE20(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1418C4C10(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_141AABA40(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_141B9ACA0(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_141BF27E0(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_141C2D150(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_141C48310(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_141C58000(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_141E64790(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1421ED660(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1421EDA90(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14221ECA0(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_142253180(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1422674A0(HT142Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT142Node* n = self->buckets[i];
+        while (n) {
+            HT142Node* nxt = n->next;
+            ht142_free(n, ht142_node_file, -6, 0);
+            n = nxt;
+        }
+    }
+    ht142_free(self->buckets, ht142_bkt_file, -6, 0);
+    self->buckets = nullptr;
+}
+} // namespace wow
