@@ -182,11 +182,11 @@ def main() -> int:
         if va % 16 != 0:
             continue
         off = va - base
-        if off < 0 or off + 500 >= len(data):
+        if off < 0 or off + 2500 >= len(data):
             continue
         if data[off : off + 10] != b"\x48\x89\x5c\x24\x08\x57\x48\x83\xec\x20":
             continue
-        ins = list(cs.disasm(data[off : off + 500], va))
+        ins = list(cs.disasm(data[off : off + 2500], va))
         res = parse_dtor(ins, va, row["name"])
         if res:
             tsz, decls, code = res

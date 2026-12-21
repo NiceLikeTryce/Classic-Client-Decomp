@@ -173945,3 +173945,215 @@ void sub_14166DBA0(u8* self) {
     *reinterpret_cast<void**>(self) = &vt_166dba0_b;
 }
 } // namespace wow
+
+// --- Bulk sso_free6 sweep (5 functions, 601 bytes, 100.0%) ---
+namespace wow {
+extern const char file_sso[]; extern void free6_sso(void*, const char*, int, u32);
+void sub_140A43A90(u8* self) {
+    if (*reinterpret_cast<i64*>(self + 0x48) >= 0) {
+        free6_sso(*reinterpret_cast<void**>(self + 0x38), file_sso, -6, 0);
+        *reinterpret_cast<void**>(self + 0x38) = nullptr;
+    }
+    if (*reinterpret_cast<i64*>(self + 0x30) >= 0) {
+        free6_sso(*reinterpret_cast<void**>(self + 0x20), file_sso, -6, 0);
+        *reinterpret_cast<void**>(self + 0x20) = nullptr;
+    }
+}
+void sub_140A43D70(u8* self) {
+    if (*reinterpret_cast<i64*>(self + 0x58) >= 0) {
+        free6_sso(*reinterpret_cast<void**>(self + 0x48), file_sso, -6, 0);
+        *reinterpret_cast<void**>(self + 0x48) = nullptr;
+    }
+    if (*reinterpret_cast<i64*>(self + 0x38) >= 0) {
+        free6_sso(*reinterpret_cast<void**>(self + 0x28), file_sso, -6, 0);
+        *reinterpret_cast<void**>(self + 0x28) = nullptr;
+    }
+}
+void sub_140A440E0(u8* self) {
+    if (*reinterpret_cast<i64*>(self + 0x58) >= 0) {
+        free6_sso(*reinterpret_cast<void**>(self + 0x48), file_sso, -6, 0);
+        *reinterpret_cast<void**>(self + 0x48) = nullptr;
+    }
+    if (*reinterpret_cast<i64*>(self + 0x40) >= 0) {
+        free6_sso(*reinterpret_cast<void**>(self + 0x30), file_sso, -6, 0);
+        *reinterpret_cast<void**>(self + 0x30) = nullptr;
+    }
+}
+void sub_140FB2580(u8* self) {
+    if (*reinterpret_cast<i64*>(self + 0xe8) >= 0) {
+        free6_sso(*reinterpret_cast<void**>(self + 0xd8), file_sso, -6, 0);
+    }
+    if (*reinterpret_cast<i64*>(self + 0xb8) >= 0) {
+        free6_sso(*reinterpret_cast<void**>(self + 0xa8), file_sso, -6, 0);
+    }
+    if (*reinterpret_cast<i64*>(self + 0x90) >= 0) {
+        free6_sso(*reinterpret_cast<void**>(self + 0x80), file_sso, -6, 0);
+    }
+    if (*reinterpret_cast<i64*>(self + 0x68) >= 0) {
+        free6_sso(*reinterpret_cast<void**>(self + 0x58), file_sso, -6, 0);
+    }
+    if (*reinterpret_cast<i64*>(self + 0x40) >= 0) {
+        free6_sso(*reinterpret_cast<void**>(self + 0x30), file_sso, -6, 0);
+    }
+    if (*reinterpret_cast<i64*>(self + 0x18) >= 0) {
+        free6_sso(*reinterpret_cast<void**>(self + 0x8), file_sso, -6, 0);
+    }
+}
+void sub_140FB2780(u8* self) {
+    if (*reinterpret_cast<i64*>(self + 0x68) >= 0) {
+        free6_sso(*reinterpret_cast<void**>(self + 0x58), file_sso, -6, 0);
+    }
+    if (*reinterpret_cast<i64*>(self + 0x40) >= 0) {
+        free6_sso(*reinterpret_cast<void**>(self + 0x30), file_sso, -6, 0);
+    }
+    if (*reinterpret_cast<i64*>(self + 0x18) >= 0) {
+        free6_sso(*reinterpret_cast<void**>(self + 0x8), file_sso, -6, 0);
+    }
+}
+} // namespace wow
+
+// --- Bulk pb_shareddtor sweep (6 functions, 1,289 bytes, 100.0%) ---
+namespace wow {
+struct S_sd { void* ptr; u64 len; i64 cap; };
+struct E_sd { void (**vtbl)(void*, u32); };
+extern S_sd* empty_sd; extern const char file_sd[];
+extern void free6_sd(void*, const char*, int, u32); extern void del_sd(void*, u64);
+extern u8* def_sub_1403CB670;
+void sub_1403CB670(u8* self) {
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x38); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x40); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x48); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (self != def_sub_1403CB670) {
+        if (E_sd* m = *reinterpret_cast<E_sd**>(self + 0x90)) m->vtbl[0](m, 1);
+        if (E_sd* m = *reinterpret_cast<E_sd**>(self + 0xa0)) m->vtbl[0](m, 1);
+        if (E_sd* m = *reinterpret_cast<E_sd**>(self + 0xa8)) m->vtbl[0](m, 1);
+        if (E_sd* m = *reinterpret_cast<E_sd**>(self + 0xb0)) m->vtbl[0](m, 1);
+    }
+}
+extern u8* def_sub_141DD3A50;
+void sub_141DD3A50(u8* self) {
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x30); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x38); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (self != def_sub_141DD3A50) {
+        if (E_sd* m = *reinterpret_cast<E_sd**>(self + 0x40)) m->vtbl[0](m, 1);
+    }
+}
+extern u8* def_sub_141DD3B10;
+void sub_141DD3B10(u8* self) {
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x40); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x48); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (self != def_sub_141DD3B10) {
+        if (E_sd* m = *reinterpret_cast<E_sd**>(self + 0x50)) m->vtbl[0](m, 1);
+    }
+}
+extern u8* def_sub_141DE5670;
+void sub_141DE5670(u8* self) {
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x30); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x38); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x58); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (self != def_sub_141DE5670) {
+        if (E_sd* m = *reinterpret_cast<E_sd**>(self + 0x40)) m->vtbl[0](m, 1);
+        if (E_sd* m = *reinterpret_cast<E_sd**>(self + 0x48)) m->vtbl[0](m, 1);
+        if (E_sd* m = *reinterpret_cast<E_sd**>(self + 0x50)) m->vtbl[0](m, 1);
+    }
+}
+extern u8* def_sub_141EC3D10;
+void sub_141EC3D10(u8* self) {
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x28); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (self != def_sub_141EC3D10) {
+        if (E_sd* m = *reinterpret_cast<E_sd**>(self + 0x18)) m->vtbl[0](m, 1);
+        if (E_sd* m = *reinterpret_cast<E_sd**>(self + 0x20)) m->vtbl[0](m, 1);
+    }
+}
+void sub_1422491A0(u8* self) {
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x40); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x48); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x58); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+}
+} // namespace wow
+
+// --- Bulk pb_shareddtor sweep (1 functions, 591 bytes, 100.0%) ---
+namespace wow {
+extern S_sd* empty_sd; extern const char file_sd[];
+extern void free6_sd(void*, const char*, int, u32); extern void del_sd(void*, u64);
+void sub_141E49EE0(u8* self) {
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x18); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x20); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x28); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x30); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x38); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x48); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x50); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x58); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+    if (S_sd* s = *reinterpret_cast<S_sd**>(self + 0x60); s != empty_sd && s) {
+        if (s->cap >= 0) free6_sd(s->ptr, file_sd, -6, 0);
+        del_sd(s, 0x28);
+    }
+}
+} // namespace wow
