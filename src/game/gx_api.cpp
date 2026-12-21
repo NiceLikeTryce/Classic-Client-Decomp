@@ -171084,3 +171084,27 @@ extern "C" uint64_t sub_C44FDC84(...);
 extern "C" uint64_t sub_1413E6870() {
     return sub_C44FDC84(); 
 }
+
+// Zword Queue Wave (off=40500): 4 exact-match functions (25B)
+extern "C" uint64_t sub_14055B9C0(...);
+extern "C" uint64_t sub_14055BAB0(uint64_t rcx, uint64_t rdx) {
+    return sub_14055B9C0( rcx, rdx) ; 
+}
+extern "C" uint64_t sub_C3B75D46(...);
+extern "C" uint64_t sub_1405DE940() {
+    return sub_C3B75D46(); 
+}
+extern "C" uint64_t sub_1413FEEC0(uint16_t *rcx) {
+    rcx[0x7434] = 0;
+    return 0;
+}
+extern "C" uint64_t sub_1410AB1F0(...);
+extern "C" uint64_t sub_1410AB350(uint64_t rcx, uint64_t rdx, uint64_t r8, uint64_t r9) {
+    return sub_1410AB1F0(rcx, rdx, r8, r9) ; 
+}
+
+// Zword Queue Wave (off=41000): 1 exact-match functions (5B)
+extern "C" uint64_t sub_141708F60(...);
+extern "C" uint64_t sub_1417090C0(uint64_t rcx, uint64_t rdx, uint64_t r8, uint64_t r9) {
+    return sub_141708F60( rcx, rdx, r8, r9) ; 
+}
