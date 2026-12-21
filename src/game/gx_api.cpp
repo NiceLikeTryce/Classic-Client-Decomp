@@ -192870,3 +192870,736 @@ bool sub_141F02030(PbI52* self) {
     return true;
 }
 } // namespace wow
+
+// --- Bulk pb_arr164 sweep (1 functions, 164 bytes, 100.0%) ---
+namespace wow {
+struct Pb114Unk { unsigned long long pad; unsigned long long size; };
+struct Pb114Sub { unsigned char pad[0x14]; int cached_size; };
+struct Pb114Def { unsigned long long p[3]; Pb114Sub* d1; };
+extern Pb114Def* g_pb114_def;
+extern unsigned char* pb114_write_varint(unsigned int v, unsigned char* dst);
+extern unsigned char* pb114_write_sub(Pb114Sub* s, unsigned char* dst);
+extern unsigned char* pb114_write_str(void* s, unsigned char* dst);
+extern unsigned char* pb114_write_unk(Pb114Unk** unk, unsigned char* dst);
+struct Pb114 {
+    unsigned long long vtbl;
+    Pb114Unk* unk;
+    unsigned int has_bits[1];
+    unsigned int pad;
+    Pb114Sub* f1;
+    void* f2;
+    bool has_b(unsigned int bit) const { return (has_bits[0] & (1u << bit)) != 0; }
+};
+}
+namespace wow {
+unsigned char* sub_141D910B0(Pb114* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        Pb114Sub* s = self->f1 ? self->f1 : g_pb114_def->d1;
+        *dst = 0x0a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pb114_write_varint(sz, p);
+        dst = pb114_write_sub(s, p);
+    }
+    if (self->has_b(1)) {
+        void* v = self->f2;
+        *dst = 0x10;
+        dst = pb114_write_str(v, dst + 1);
+    }
+    if (self->unk && self->unk->size) return pb114_write_unk(&self->unk, dst);
+    return dst;
+}
+} // namespace wow
+
+// --- Bulk pb_arr_gen sweep (36 functions, 7,424 bytes, 100.0%) ---
+namespace wow {
+struct PbAGUnk { unsigned long long pad; unsigned long long size; };
+struct PbAGSub { unsigned char pad[0x14]; int cached_size; };
+struct PbAGDef { unsigned char pad[0x90]; };
+extern PbAGDef* g_pbag_def;
+extern unsigned char* pbag_varint(unsigned int v, unsigned char* dst);
+extern unsigned char* pbag_isub(PbAGSub* s, unsigned char* dst);
+extern unsigned char* pbag_sub(int fnum, void* p, unsigned char* dst);
+extern unsigned char* pbag_str(int fnum, void* p, unsigned char* dst);
+extern unsigned char* pbag_istr(void* p, unsigned char* dst);
+extern unsigned char* pbag_unk(PbAGUnk** unk, unsigned char* dst);
+struct PbAG {
+    unsigned long long vtbl;
+    PbAGUnk* unk;
+    unsigned int has_bits[1];
+    unsigned int pad;
+    unsigned char body[0x78];
+    bool has_b(unsigned int bit) const { return (has_bits[0] & (1u << bit)) != 0; }
+    void* ptr_at(int off) { return *reinterpret_cast<void**>(body + (off - 0x18)); }
+    PbAGSub* sub_at(int off) { return *reinterpret_cast<PbAGSub**>(body + (off - 0x18)); }
+    void* def_at(int off) { return *reinterpret_cast<void**>(g_pbag_def->pad + off); }
+};
+}
+namespace wow {
+unsigned char* sub_141DB7FD0(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        PbAGSub* s = self->sub_at(0x18) ? self->sub_at(0x18) : reinterpret_cast<PbAGSub*>(self->def_at(0x18));
+        *dst = 0x0a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->has_b(1)) {
+        void* p = self->ptr_at(0x20) ? self->ptr_at(0x20) : self->def_at(0x20);
+        dst = pbag_sub(2, p, dst);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141DB8750(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        PbAGSub* s = self->sub_at(0x18) ? self->sub_at(0x18) : reinterpret_cast<PbAGSub*>(self->def_at(0x18));
+        *dst = 0x0a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->has_b(1)) {
+        void* p = self->ptr_at(0x20) ? self->ptr_at(0x20) : self->def_at(0x20);
+        dst = pbag_sub(2, p, dst);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141DE4B40(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) dst = pbag_str(1, self->ptr_at(0x18), dst);
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141DF5650(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141DF5710(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E29300(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbag_str(2, self->ptr_at(0x20), dst);
+    if (self->has_b(2)) {
+        PbAGSub* s = self->sub_at(0x28) ? self->sub_at(0x28) : reinterpret_cast<PbAGSub*>(self->def_at(0x28));
+        *dst = 0x1a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E29890(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E299A0(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbag_str(2, self->ptr_at(0x20), dst);
+    if (self->has_b(2)) {
+        PbAGSub* s = self->sub_at(0x28) ? self->sub_at(0x28) : reinterpret_cast<PbAGSub*>(self->def_at(0x28));
+        *dst = 0x1a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E29A80(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbag_str(2, self->ptr_at(0x20), dst);
+    if (self->has_b(2)) {
+        PbAGSub* s = self->sub_at(0x28) ? self->sub_at(0x28) : reinterpret_cast<PbAGSub*>(self->def_at(0x28));
+        *dst = 0x1a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E2A570(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->has_b(2)) {
+        PbAGSub* s = self->sub_at(0x28) ? self->sub_at(0x28) : reinterpret_cast<PbAGSub*>(self->def_at(0x28));
+        *dst = 0x1a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E2B120(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) dst = pbag_str(1, self->ptr_at(0x18), dst);
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E2BDB0(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbag_str(2, self->ptr_at(0x20), dst);
+    if (self->has_b(2)) {
+        PbAGSub* s = self->sub_at(0x28) ? self->sub_at(0x28) : reinterpret_cast<PbAGSub*>(self->def_at(0x28));
+        *dst = 0x1a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E2C500(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbag_str(2, self->ptr_at(0x20), dst);
+    if (self->has_b(2)) {
+        PbAGSub* s = self->sub_at(0x28) ? self->sub_at(0x28) : reinterpret_cast<PbAGSub*>(self->def_at(0x28));
+        *dst = 0x1a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E2C7F0(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbag_str(2, self->ptr_at(0x20), dst);
+    if (self->has_b(2)) {
+        PbAGSub* s = self->sub_at(0x28) ? self->sub_at(0x28) : reinterpret_cast<PbAGSub*>(self->def_at(0x28));
+        *dst = 0x1a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E55E10(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) dst = pbag_str(1, self->ptr_at(0x18), dst);
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E5A2A0(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E84DF0(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbag_str(3, self->ptr_at(0x20), dst);
+    if (self->has_b(2)) {
+        PbAGSub* s = self->sub_at(0x28) ? self->sub_at(0x28) : reinterpret_cast<PbAGSub*>(self->def_at(0x28));
+        *dst = 0x22;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E85430(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbag_str(3, self->ptr_at(0x20), dst);
+    if (self->has_b(2)) {
+        PbAGSub* s = self->sub_at(0x28) ? self->sub_at(0x28) : reinterpret_cast<PbAGSub*>(self->def_at(0x28));
+        *dst = 0x2a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E85920(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbag_str(3, self->ptr_at(0x20), dst);
+    if (self->has_b(2)) dst = pbag_str(4, self->ptr_at(0x28), dst);
+    if (self->has_b(3)) {
+        PbAGSub* s = self->sub_at(0x30) ? self->sub_at(0x30) : reinterpret_cast<PbAGSub*>(self->def_at(0x30));
+        *dst = 0x2a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E85B30(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbag_str(3, self->ptr_at(0x20), dst);
+    if (self->has_b(2)) {
+        PbAGSub* s = self->sub_at(0x28) ? self->sub_at(0x28) : reinterpret_cast<PbAGSub*>(self->def_at(0x28));
+        *dst = 0x22;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->has_b(3)) {
+        void* p = self->ptr_at(0x30) ? self->ptr_at(0x30) : self->def_at(0x30);
+        dst = pbag_sub(5, p, dst);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E85EE0(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbag_str(3, self->ptr_at(0x20), dst);
+    if (self->has_b(2)) {
+        PbAGSub* s = self->sub_at(0x28) ? self->sub_at(0x28) : reinterpret_cast<PbAGSub*>(self->def_at(0x28));
+        *dst = 0x22;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E8FDC0(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E90160(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E902E0(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E96600(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x1a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E96790(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x1a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E96930(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x22;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E969F0(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x1a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E96B30(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x1a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141EC2AF0(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141EC30D0(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) {
+        void* p = self->ptr_at(0x20) ? self->ptr_at(0x20) : self->def_at(0x20);
+        dst = pbag_sub(2, p, dst);
+    }
+    if (self->has_b(2)) {
+        PbAGSub* s = self->sub_at(0x28) ? self->sub_at(0x28) : reinterpret_cast<PbAGSub*>(self->def_at(0x28));
+        *dst = 0x52;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->has_b(3)) {
+        void* p = self->ptr_at(0x30) ? self->ptr_at(0x30) : self->def_at(0x30);
+        dst = pbag_sub(11, p, dst);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141EDAF50(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_at(0x18);
+        dst = pbag_sub(1, p, dst);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141EE6970(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        PbAGSub* s = self->sub_at(0x18) ? self->sub_at(0x18) : reinterpret_cast<PbAGSub*>(self->def_at(0x18));
+        *dst = 0x0a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141F004C0(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        PbAGSub* s = self->sub_at(0x18) ? self->sub_at(0x18) : reinterpret_cast<PbAGSub*>(self->def_at(0x18));
+        *dst = 0x0a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141F41550(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        PbAGSub* s = self->sub_at(0x18) ? self->sub_at(0x18) : reinterpret_cast<PbAGSub*>(self->def_at(0x18));
+        *dst = 0x0a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141F41900(PbAG* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        PbAGSub* s = self->sub_at(0x18) ? self->sub_at(0x18) : reinterpret_cast<PbAGSub*>(self->def_at(0x18));
+        *dst = 0x0a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->has_b(1)) {
+        PbAGSub* s = self->sub_at(0x20) ? self->sub_at(0x20) : reinterpret_cast<PbAGSub*>(self->def_at(0x20));
+        *dst = 0x12;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->has_b(2)) {
+        PbAGSub* s = self->sub_at(0x28) ? self->sub_at(0x28) : reinterpret_cast<PbAGSub*>(self->def_at(0x28));
+        *dst = 0x1a;
+        unsigned char* p = dst + 1;
+        unsigned int sz = static_cast<unsigned int>(s->cached_size);
+        if (sz < 0x80u) { *p = static_cast<unsigned char>(sz); ++p; }
+        else p = pbag_varint(sz, p);
+        dst = pbag_isub(s, p);
+    }
+    if (self->unk && self->unk->size) return pbag_unk(&self->unk, dst);
+    return dst;
+}
+} // namespace wow
