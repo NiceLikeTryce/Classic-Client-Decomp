@@ -174641,3 +174641,161 @@ void sub_1425B8BF0() {
     g_b8b.ty = 0; g_b8b.b = 0;
 }
 } // namespace wow
+
+// --- Bulk lua_bool sweep (1 functions, 50 bytes, 100.0%) ---
+namespace wow {
+extern void lua_pushbool_b(void*, int);
+extern u8* sub_14094B6F0_get(void*, u32);
+u32 sub_14094B6F0(void* L) { u8* o = sub_14094B6F0_get(L, 0); lua_pushbool_b(L, (o[0x1fc] & 0x3) != 0); return 1; }
+} // namespace wow
+
+// --- Batch 1322 (4 exact, 100.0%) ---
+namespace wow {
+using u8 = std::uint8_t;
+using u32 = std::uint32_t;
+using u64 = std::uint64_t;
+
+extern u8* get_9578d0(void*, u32);
+extern void lua_pushbool_22(void*, int);
+u32 sub_140956970(void* L) {
+    u8* o = get_9578d0(L, 0);
+    if (o[0x69] != 0 && (o[0x70] & 4) == 0) {
+        lua_pushbool_22(L, 1);
+        return 1;
+    }
+    lua_pushbool_22(L, 0);
+    return 1;
+}
+
+extern void* get_346810();
+extern void get_346820(u32*, u32*);
+extern void call_347d80(void*, u32, u32);
+void sub_14032BCE0(void* self) {
+    if (self == get_346810()) {
+        u32 a, b;
+        get_346820(&a, &b);
+        call_347d80(self, a, b);
+    }
+}
+
+extern void assign_14ca550(void*, void*);
+u8* sub_1408E1F10(u8* self, u8* out) {
+    void* p = *reinterpret_cast<void**>(self + 0x270);
+    if (p) {
+        assign_14ca550(out, p);
+        return out;
+    }
+    *out = 0;
+    return out;
+}
+} // namespace wow
+
+// --- Batch 1322 Lua getters (4 functions, 259B, 100.0%) ---
+namespace wow {
+using u8 = std::uint8_t;
+using u32 = std::uint32_t;
+using i32 = std::int32_t;
+
+extern void lua_pushnumber_22(void*, double);
+extern void lua_pushbool_22(void*, int);
+extern void lua_pushint_22(void*, i32);
+
+struct V_93d { void (**vtbl)(void*); };
+extern u8* get_93dca0(void*, u32, u32, u32);
+extern float g_inv255_22;
+u32 sub_14093D350(void* L) {
+    u8* o = get_93dca0(L, 1, 0, 0);
+    reinterpret_cast<V_93d*>(o)->vtbl[1](o);
+    lua_pushnumber_22(L, static_cast<float>(o[0x83]) * g_inv255_22);
+    return 1;
+}
+
+extern void* get_957bd0(void*, u32);
+extern void get_941720(void*, float*);
+u32 sub_140955A20(void* L) {
+    void* o = get_957bd0(L, 0);
+    float v[2];
+    get_941720(o, v);
+    lua_pushnumber_22(L, v[0]);
+    lua_pushnumber_22(L, v[1]);
+    return 2;
+}
+
+extern int check_9bceb0();
+extern int get_16c60c0(u32);
+u32 sub_1416D0170(void* L) {
+    if (!check_9bceb0()) {
+        lua_pushbool_22(L, get_16c60c0(0x6dc7) != 0);
+    }
+    return 1;
+}
+
+extern const char g_cvar_186[];
+extern i32 get_994670(const char*);
+u32 sub_14186D170(void* L) {
+    lua_pushint_22(L, get_994670(g_cvar_186));
+    return 1;
+}
+} // namespace wow
+
+// --- Bulk pb_copyctor2 sweep (17 functions, 1,270 bytes, 100.0%) ---
+namespace wow {
+struct PbC_sub_141DA2420 { void* v; u64 m; u64 f[2]; }; extern void* sub_141DA2420_vtbl; extern void sub_141DA2420_meta(u64*); extern void sub_141DA2420_copy(PbC_sub_141DA2420*, const PbC_sub_141DA2420*);
+PbC_sub_141DA2420* sub_141DA2420(PbC_sub_141DA2420* self, const PbC_sub_141DA2420* from) { self->v = &sub_141DA2420_vtbl; sub_141DA2420_meta(&self->m); self->f[0] = 0; self->f[1] = 0; sub_141DA2420_copy(self, from); return self; }
+struct PbC_sub_141E01990 { void* v; u64 m; u64 f[4]; }; extern void* sub_141E01990_vtbl; extern void sub_141E01990_meta(u64*); extern void sub_141E01990_copy(PbC_sub_141E01990*, const PbC_sub_141E01990*);
+PbC_sub_141E01990* sub_141E01990(PbC_sub_141E01990* self, const PbC_sub_141E01990* from) { self->v = &sub_141E01990_vtbl; sub_141E01990_meta(&self->m); self->f[0] = 0; self->f[1] = 0; self->f[2] = 0; self->f[3] = 0; sub_141E01990_copy(self, from); return self; }
+struct PbC_sub_141E01D80 { void* v; u64 m; u64 f[4]; }; extern void* sub_141E01D80_vtbl; extern void sub_141E01D80_meta(u64*); extern void sub_141E01D80_copy(PbC_sub_141E01D80*, const PbC_sub_141E01D80*);
+PbC_sub_141E01D80* sub_141E01D80(PbC_sub_141E01D80* self, const PbC_sub_141E01D80* from) { self->v = &sub_141E01D80_vtbl; sub_141E01D80_meta(&self->m); self->f[0] = 0; self->f[1] = 0; self->f[2] = 0; self->f[3] = 0; sub_141E01D80_copy(self, from); return self; }
+struct PbC_sub_141E02390 { void* v; u64 m; u64 f[6]; }; extern void* sub_141E02390_vtbl; extern void sub_141E02390_meta(u64*); extern void sub_141E02390_copy(PbC_sub_141E02390*, const PbC_sub_141E02390*);
+PbC_sub_141E02390* sub_141E02390(PbC_sub_141E02390* self, const PbC_sub_141E02390* from) { self->v = &sub_141E02390_vtbl; sub_141E02390_meta(&self->m); self->f[0] = 0; self->f[1] = 0; self->f[2] = 0; self->f[3] = 0; self->f[4] = 0; self->f[5] = 0; sub_141E02390_copy(self, from); return self; }
+struct PbC_sub_141E02430 { void* v; u64 m; u64 f[2]; }; extern void* sub_141E02430_vtbl; extern void sub_141E02430_meta(u64*); extern void sub_141E02430_copy(PbC_sub_141E02430*, const PbC_sub_141E02430*);
+PbC_sub_141E02430* sub_141E02430(PbC_sub_141E02430* self, const PbC_sub_141E02430* from) { self->v = &sub_141E02430_vtbl; sub_141E02430_meta(&self->m); self->f[0] = 0; self->f[1] = 0; sub_141E02430_copy(self, from); return self; }
+struct PbC_sub_141E02AC0 { void* v; u64 m; u64 f[2]; }; extern void* sub_141E02AC0_vtbl; extern void sub_141E02AC0_meta(u64*); extern void sub_141E02AC0_copy(PbC_sub_141E02AC0*, const PbC_sub_141E02AC0*);
+PbC_sub_141E02AC0* sub_141E02AC0(PbC_sub_141E02AC0* self, const PbC_sub_141E02AC0* from) { self->v = &sub_141E02AC0_vtbl; sub_141E02AC0_meta(&self->m); self->f[0] = 0; self->f[1] = 0; sub_141E02AC0_copy(self, from); return self; }
+struct PbC_sub_141E02B40 { void* v; u64 m; u64 f[4]; }; extern void* sub_141E02B40_vtbl; extern void sub_141E02B40_meta(u64*); extern void sub_141E02B40_copy(PbC_sub_141E02B40*, const PbC_sub_141E02B40*);
+PbC_sub_141E02B40* sub_141E02B40(PbC_sub_141E02B40* self, const PbC_sub_141E02B40* from) { self->v = &sub_141E02B40_vtbl; sub_141E02B40_meta(&self->m); self->f[0] = 0; self->f[1] = 0; self->f[2] = 0; self->f[3] = 0; sub_141E02B40_copy(self, from); return self; }
+struct PbC_sub_141E02D80 { void* v; u64 m; u64 f[4]; }; extern void* sub_141E02D80_vtbl; extern void sub_141E02D80_meta(u64*); extern void sub_141E02D80_copy(PbC_sub_141E02D80*, const PbC_sub_141E02D80*);
+PbC_sub_141E02D80* sub_141E02D80(PbC_sub_141E02D80* self, const PbC_sub_141E02D80* from) { self->v = &sub_141E02D80_vtbl; sub_141E02D80_meta(&self->m); self->f[0] = 0; self->f[1] = 0; self->f[2] = 0; self->f[3] = 0; sub_141E02D80_copy(self, from); return self; }
+struct PbC_sub_141E03590 { void* v; u64 m; u64 f[4]; }; extern void* sub_141E03590_vtbl; extern void sub_141E03590_meta(u64*); extern void sub_141E03590_copy(PbC_sub_141E03590*, const PbC_sub_141E03590*);
+PbC_sub_141E03590* sub_141E03590(PbC_sub_141E03590* self, const PbC_sub_141E03590* from) { self->v = &sub_141E03590_vtbl; sub_141E03590_meta(&self->m); self->f[0] = 0; self->f[1] = 0; self->f[2] = 0; self->f[3] = 0; sub_141E03590_copy(self, from); return self; }
+struct PbC_sub_141E03D70 { void* v; u64 m; u64 f[4]; }; extern void* sub_141E03D70_vtbl; extern void sub_141E03D70_meta(u64*); extern void sub_141E03D70_copy(PbC_sub_141E03D70*, const PbC_sub_141E03D70*);
+PbC_sub_141E03D70* sub_141E03D70(PbC_sub_141E03D70* self, const PbC_sub_141E03D70* from) { self->v = &sub_141E03D70_vtbl; sub_141E03D70_meta(&self->m); self->f[0] = 0; self->f[1] = 0; self->f[2] = 0; self->f[3] = 0; sub_141E03D70_copy(self, from); return self; }
+struct PbC_sub_141E03E00 { void* v; u64 m; u64 f[4]; }; extern void* sub_141E03E00_vtbl; extern void sub_141E03E00_meta(u64*); extern void sub_141E03E00_copy(PbC_sub_141E03E00*, const PbC_sub_141E03E00*);
+PbC_sub_141E03E00* sub_141E03E00(PbC_sub_141E03E00* self, const PbC_sub_141E03E00* from) { self->v = &sub_141E03E00_vtbl; sub_141E03E00_meta(&self->m); self->f[0] = 0; self->f[1] = 0; self->f[2] = 0; self->f[3] = 0; sub_141E03E00_copy(self, from); return self; }
+struct PbC_sub_141E3EEB0 { void* v; u64 m; u64 f[2]; }; extern void* sub_141E3EEB0_vtbl; extern void sub_141E3EEB0_meta(u64*); extern void sub_141E3EEB0_copy(PbC_sub_141E3EEB0*, const PbC_sub_141E3EEB0*);
+PbC_sub_141E3EEB0* sub_141E3EEB0(PbC_sub_141E3EEB0* self, const PbC_sub_141E3EEB0* from) { self->v = &sub_141E3EEB0_vtbl; sub_141E3EEB0_meta(&self->m); self->f[0] = 0; self->f[1] = 0; sub_141E3EEB0_copy(self, from); return self; }
+struct PbC_sub_141E78D60 { void* v; u64 m; u64 f[4]; }; extern void* sub_141E78D60_vtbl; extern void sub_141E78D60_meta(u64*); extern void sub_141E78D60_copy(PbC_sub_141E78D60*, const PbC_sub_141E78D60*);
+PbC_sub_141E78D60* sub_141E78D60(PbC_sub_141E78D60* self, const PbC_sub_141E78D60* from) { self->v = &sub_141E78D60_vtbl; sub_141E78D60_meta(&self->m); self->f[0] = 0; self->f[1] = 0; self->f[2] = 0; self->f[3] = 0; sub_141E78D60_copy(self, from); return self; }
+struct PbC_sub_141E8B150 { void* v; u64 m; u64 f[2]; }; extern void* sub_141E8B150_vtbl; extern void sub_141E8B150_meta(u64*); extern void sub_141E8B150_copy(PbC_sub_141E8B150*, const PbC_sub_141E8B150*);
+PbC_sub_141E8B150* sub_141E8B150(PbC_sub_141E8B150* self, const PbC_sub_141E8B150* from) { self->v = &sub_141E8B150_vtbl; sub_141E8B150_meta(&self->m); self->f[0] = 0; self->f[1] = 0; sub_141E8B150_copy(self, from); return self; }
+struct PbC_sub_141EB6BD0 { void* v; u64 m; u64 f[2]; }; extern void* sub_141EB6BD0_vtbl; extern void sub_141EB6BD0_meta(u64*); extern void sub_141EB6BD0_copy(PbC_sub_141EB6BD0*, const PbC_sub_141EB6BD0*);
+PbC_sub_141EB6BD0* sub_141EB6BD0(PbC_sub_141EB6BD0* self, const PbC_sub_141EB6BD0* from) { self->v = &sub_141EB6BD0_vtbl; sub_141EB6BD0_meta(&self->m); self->f[0] = 0; self->f[1] = 0; sub_141EB6BD0_copy(self, from); return self; }
+struct PbC_sub_141EB6EF0 { void* v; u64 m; u64 f[2]; }; extern void* sub_141EB6EF0_vtbl; extern void sub_141EB6EF0_meta(u64*); extern void sub_141EB6EF0_copy(PbC_sub_141EB6EF0*, const PbC_sub_141EB6EF0*);
+PbC_sub_141EB6EF0* sub_141EB6EF0(PbC_sub_141EB6EF0* self, const PbC_sub_141EB6EF0* from) { self->v = &sub_141EB6EF0_vtbl; sub_141EB6EF0_meta(&self->m); self->f[0] = 0; self->f[1] = 0; sub_141EB6EF0_copy(self, from); return self; }
+struct PbC_sub_141EFF450 { void* v; u64 m; u64 f[2]; }; extern void* sub_141EFF450_vtbl; extern void sub_141EFF450_meta(u64*); extern void sub_141EFF450_copy(PbC_sub_141EFF450*, const PbC_sub_141EFF450*);
+PbC_sub_141EFF450* sub_141EFF450(PbC_sub_141EFF450* self, const PbC_sub_141EFF450* from) { self->v = &sub_141EFF450_vtbl; sub_141EFF450_meta(&self->m); self->f[0] = 0; self->f[1] = 0; sub_141EFF450_copy(self, from); return self; }
+} // namespace wow
+
+// --- Bulk pb_isinit sweep (10 functions, 520 bytes, 100.0%) ---
+namespace wow {
+struct PbI_sub_141D90C70 { u8 pad[0x18]; void* f; }; extern PbI_sub_141D90C70* sub_141D90C70_def;
+struct PbIv_sub_141D90C70 { virtual bool m0() = 0; virtual bool m1() = 0; virtual bool m2() = 0; virtual bool m3() = 0; virtual bool m4() = 0; }; bool sub_141D90C70(const u8* self) { if (self[0x10] & 1) { void* p = *reinterpret_cast<void* const*>(self + 0x18); if (!p) p = sub_141D90C70_def->f; if (!reinterpret_cast<PbIv_sub_141D90C70*>(p)->m4()) return false; } return true; }
+struct PbI_sub_141D956B0 { u8 pad[0x18]; void* f; }; extern PbI_sub_141D956B0* sub_141D956B0_def;
+struct PbIv_sub_141D956B0 { virtual bool m0() = 0; virtual bool m1() = 0; virtual bool m2() = 0; virtual bool m3() = 0; virtual bool m4() = 0; }; bool sub_141D956B0(const u8* self) { if (self[0x10] & 1) { void* p = *reinterpret_cast<void* const*>(self + 0x18); if (!p) p = sub_141D956B0_def->f; if (!reinterpret_cast<PbIv_sub_141D956B0*>(p)->m4()) return false; } return true; }
+struct PbI_sub_141E11730 { u8 pad[0x18]; void* f; }; extern PbI_sub_141E11730* sub_141E11730_def;
+struct PbIv_sub_141E11730 { virtual bool m0() = 0; virtual bool m1() = 0; virtual bool m2() = 0; virtual bool m3() = 0; virtual bool m4() = 0; }; bool sub_141E11730(const u8* self) { if (self[0x10] & 1) { void* p = *reinterpret_cast<void* const*>(self + 0x18); if (!p) p = sub_141E11730_def->f; if (!reinterpret_cast<PbIv_sub_141E11730*>(p)->m4()) return false; } return true; }
+struct PbI_sub_141E11770 { u8 pad[0x18]; void* f; }; extern PbI_sub_141E11770* sub_141E11770_def;
+struct PbIv_sub_141E11770 { virtual bool m0() = 0; virtual bool m1() = 0; virtual bool m2() = 0; virtual bool m3() = 0; virtual bool m4() = 0; }; bool sub_141E11770(const u8* self) { if (self[0x10] & 1) { void* p = *reinterpret_cast<void* const*>(self + 0x18); if (!p) p = sub_141E11770_def->f; if (!reinterpret_cast<PbIv_sub_141E11770*>(p)->m4()) return false; } return true; }
+struct PbI_sub_141E11BA0 { u8 pad[0x18]; void* f; }; extern PbI_sub_141E11BA0* sub_141E11BA0_def;
+struct PbIv_sub_141E11BA0 { virtual bool m0() = 0; virtual bool m1() = 0; virtual bool m2() = 0; virtual bool m3() = 0; virtual bool m4() = 0; }; bool sub_141E11BA0(const u8* self) { if (self[0x10] & 1) { void* p = *reinterpret_cast<void* const*>(self + 0x18); if (!p) p = sub_141E11BA0_def->f; if (!reinterpret_cast<PbIv_sub_141E11BA0*>(p)->m4()) return false; } return true; }
+struct PbI_sub_141E11E80 { u8 pad[0x18]; void* f; }; extern PbI_sub_141E11E80* sub_141E11E80_def;
+struct PbIv_sub_141E11E80 { virtual bool m0() = 0; virtual bool m1() = 0; virtual bool m2() = 0; virtual bool m3() = 0; virtual bool m4() = 0; }; bool sub_141E11E80(const u8* self) { if (self[0x10] & 1) { void* p = *reinterpret_cast<void* const*>(self + 0x18); if (!p) p = sub_141E11E80_def->f; if (!reinterpret_cast<PbIv_sub_141E11E80*>(p)->m4()) return false; } return true; }
+struct PbI_sub_141E11EC0 { u8 pad[0x18]; void* f; }; extern PbI_sub_141E11EC0* sub_141E11EC0_def;
+struct PbIv_sub_141E11EC0 { virtual bool m0() = 0; virtual bool m1() = 0; virtual bool m2() = 0; virtual bool m3() = 0; virtual bool m4() = 0; }; bool sub_141E11EC0(const u8* self) { if (self[0x10] & 1) { void* p = *reinterpret_cast<void* const*>(self + 0x18); if (!p) p = sub_141E11EC0_def->f; if (!reinterpret_cast<PbIv_sub_141E11EC0*>(p)->m4()) return false; } return true; }
+struct PbI_sub_141E12B30 { u8 pad[0x18]; void* f; }; extern PbI_sub_141E12B30* sub_141E12B30_def;
+struct PbIv_sub_141E12B30 { virtual bool m0() = 0; virtual bool m1() = 0; virtual bool m2() = 0; virtual bool m3() = 0; virtual bool m4() = 0; }; bool sub_141E12B30(const u8* self) { if (self[0x10] & 1) { void* p = *reinterpret_cast<void* const*>(self + 0x18); if (!p) p = sub_141E12B30_def->f; if (!reinterpret_cast<PbIv_sub_141E12B30*>(p)->m4()) return false; } return true; }
+struct PbI_sub_141E94150 { u8 pad[0x18]; void* f; }; extern PbI_sub_141E94150* sub_141E94150_def;
+struct PbIv_sub_141E94150 { virtual bool m0() = 0; virtual bool m1() = 0; virtual bool m2() = 0; virtual bool m3() = 0; virtual bool m4() = 0; }; bool sub_141E94150(const u8* self) { if (self[0x10] & 1) { void* p = *reinterpret_cast<void* const*>(self + 0x18); if (!p) p = sub_141E94150_def->f; if (!reinterpret_cast<PbIv_sub_141E94150*>(p)->m4()) return false; } return true; }
+struct PbI_sub_141EF8890 { u8 pad[0x18]; void* f; }; extern PbI_sub_141EF8890* sub_141EF8890_def;
+struct PbIv_sub_141EF8890 { virtual bool m0() = 0; virtual bool m1() = 0; virtual bool m2() = 0; virtual bool m3() = 0; virtual bool m4() = 0; }; bool sub_141EF8890(const u8* self) { if (self[0x10] & 1) { void* p = *reinterpret_cast<void* const*>(self + 0x18); if (!p) p = sub_141EF8890_def->f; if (!reinterpret_cast<PbIv_sub_141EF8890*>(p)->m4()) return false; } return true; }
+} // namespace wow
