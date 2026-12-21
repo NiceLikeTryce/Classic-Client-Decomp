@@ -1417,3 +1417,350 @@ void sub_1406F3140(void*, void* ctx, LiList* list) {
     }
 }
 } // namespace wow
+
+// --- sweep_jam_ptr exact matches ---
+namespace wow {
+extern void jp_put_opc(void* ds, unsigned int v);
+extern void jp_put_guid(void* ds, void* p);
+extern void jp_put_u64(void* ds, unsigned long long v);
+extern void jp_put_u32(void* ds, unsigned int v);
+extern void jp_put_u16(void* ds, unsigned short v);
+extern void jp_put_u8(void* ds, unsigned char v);
+}
+namespace wow {
+bool sub_140A72FB0(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x36ecu);
+    jp_put_u64(ds, *reinterpret_cast<unsigned long long*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u64(ds, *reinterpret_cast<unsigned long long*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x8));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x10));
+    return true;
+}
+bool sub_140A73F00(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x3673u);
+    jp_put_u64(ds, *reinterpret_cast<unsigned long long*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u8(ds, *(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x8));
+    jp_put_u8(ds, *(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x9));
+    jp_put_u8(ds, *(*reinterpret_cast<unsigned char**>(self + 0x20) + 0xa));
+    return true;
+}
+bool sub_140A73FC0(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x367au);
+    jp_put_u64(ds, *reinterpret_cast<unsigned long long*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u64(ds, *reinterpret_cast<unsigned long long*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x8));
+    jp_put_u64(ds, *reinterpret_cast<unsigned long long*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x10));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x18));
+    return true;
+}
+bool sub_140A74CE0(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x373bu);
+    jp_put_u64(ds, *reinterpret_cast<unsigned long long*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x8));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0xc));
+    return true;
+}
+bool sub_140A75FD0(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x36f2u);
+    jp_put_u64(ds, *reinterpret_cast<unsigned long long*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x8));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0xc));
+    return true;
+}
+bool sub_140A78BB0(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x361fu);
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x4));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x8));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0xc));
+    return true;
+}
+bool sub_140A7ACA0(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x36c5u);
+    jp_put_u64(ds, *reinterpret_cast<unsigned long long*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x8));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0xc));
+    return true;
+}
+bool sub_140A7AFD0(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x3698u);
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u8(ds, *(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x4));
+    jp_put_u8(ds, *(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x5));
+    return true;
+}
+bool sub_140A8F090(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x32dau);
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x4));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x8));
+    return true;
+}
+bool sub_140A8F390(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x32f9u);
+    jp_put_u64(ds, *reinterpret_cast<unsigned long long*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u64(ds, *reinterpret_cast<unsigned long long*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x8));
+    jp_put_u64(ds, *reinterpret_cast<unsigned long long*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x10));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x18));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x1c));
+    return true;
+}
+bool sub_140A91290(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x328bu);
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u8(ds, *(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x4));
+    jp_put_u8(ds, *(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x5));
+    return true;
+}
+bool sub_140A92610(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x3220u);
+    jp_put_u16(ds, *reinterpret_cast<unsigned short*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    return true;
+}
+bool sub_140A928F0(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x31edu);
+    jp_put_u8(ds, *(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u8(ds, *(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x1));
+    return true;
+}
+bool sub_140A93180(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x32beu);
+    jp_put_u8(ds, *(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u8(ds, *(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x1));
+    return true;
+}
+bool sub_140A94E60(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x3240u);
+    jp_put_u64(ds, *reinterpret_cast<unsigned long long*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u64(ds, *reinterpret_cast<unsigned long long*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x8));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x10));
+    return true;
+}
+bool sub_140A95B70(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x315du);
+    jp_put_u8(ds, *(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u8(ds, *(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x1));
+    jp_put_u8(ds, *(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x2));
+    return true;
+}
+bool sub_140AA4640(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x3551u);
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u16(ds, *reinterpret_cast<unsigned short*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x4));
+    return true;
+}
+bool sub_140AA5F30(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x3502u);
+    jp_put_u64(ds, *reinterpret_cast<unsigned long long*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u64(ds, *reinterpret_cast<unsigned long long*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x8));
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x10));
+    return true;
+}
+bool sub_140AA6190(unsigned char* self, void* ds) {
+    jp_put_opc(ds, 0x34ffu);
+    jp_put_u32(ds, *reinterpret_cast<unsigned int*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x0));
+    jp_put_u16(ds, *reinterpret_cast<unsigned short*>(*reinterpret_cast<unsigned char**>(self + 0x20) + 0x4));
+    return true;
+}
+} // namespace wow
+
+// --- sweep_jam_bit2 exact matches ---
+namespace wow {
+struct JamBitW4 {
+    void* ds;
+    unsigned char bits;
+    unsigned char count;
+    __forceinline void write_bit(unsigned int b) {
+        if (b == (b & 1u)) {
+            bits = static_cast<unsigned char>((bits << 1) | b);
+            unsigned char prev = count;
+            count = static_cast<unsigned char>(prev + 1);
+            if (prev == 7) {
+                jb4_put_u8(ds, bits);
+                bits = 0;
+                count = 0;
+            }
+        }
+    }
+    static void jb4_put_u8(void* ds, unsigned char v);
+};
+extern void jb4_put_opc(void* ds, unsigned int v);
+extern void jb4_put_guid(void* ds, void* p);
+extern void jb4_put_u64(void* ds, unsigned long long v);
+extern void jb4_put_u32(void* ds, unsigned int v);
+extern void jb4_put_u16(void* ds, unsigned short v);
+extern void jb4_put_u8_ex(void* ds, unsigned char v);
+extern void jb4_flush(JamBitW4* bw);
+}
+namespace wow {
+bool sub_140A6EB70(unsigned char* self, void* ds) {
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x20));
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x24));
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x28));
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x2c));
+    bw.write_bit(*(self + 0x2d));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_140A70F90(unsigned char* self, void* ds) {
+    jb4_put_u8_ex(ds, *(self + 0x20));
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x24));
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x28));
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x2c));
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x30));
+    bw.write_bit(*(self + 0x31));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_140A73150(unsigned char* self, void* ds) {
+    jb4_put_opc(ds, 0x373du);
+    jb4_put_u64(ds, *reinterpret_cast<unsigned long long*>(self + 0x20));
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x28));
+    bw.write_bit(*(self + 0x29));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_140A76BF0(unsigned char* self, void* ds) {
+    jb4_put_opc(ds, 0x366du);
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x20));
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x24));
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x28));
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x2c));
+    bw.write_bit(*(self + 0x2d));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_140A7AF00(unsigned char* self, void* ds) {
+    jb4_put_opc(ds, 0x3697u);
+    jb4_put_u8_ex(ds, *(self + 0x20));
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x24));
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x28));
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x2c));
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x30));
+    bw.write_bit(*(self + 0x31));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_140A7B030(unsigned char* self, void* ds) {
+    jb4_put_opc(ds, 0x3696u);
+    jb4_put_u8_ex(ds, *(self + 0x20));
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x24));
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x28));
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x2c));
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x30));
+    bw.write_bit(*(self + 0x31));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_140A8CCF0(unsigned char* self, void* ds) {
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x20));
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x24));
+    bw.write_bit(*(self + 0x25));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_140A8D790(unsigned char* self, void* ds) {
+    jb4_put_u8_ex(ds, *(self + 0x20));
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x21));
+    bw.write_bit(*(self + 0x22));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_140A8F560(unsigned char* self, void* ds) {
+    jb4_put_opc(ds, 0x31d7u);
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x20));
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x24));
+    bw.write_bit(*(self + 0x25));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_140A906C0(unsigned char* self, void* ds) {
+    jb4_put_opc(ds, 0x3278u);
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x20));
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x28));
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x24));
+    bw.write_bit(*(self + 0x25));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_140A91910(unsigned char* self, void* ds) {
+    jb4_put_opc(ds, 0x31f9u);
+    jb4_put_u8_ex(ds, *(self + 0x20));
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x21));
+    bw.write_bit(*(self + 0x22));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_140A91CE0(unsigned char* self, void* ds) {
+    jb4_put_opc(ds, 0x32c8u);
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x20));
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x24));
+    bw.write_bit(*(self + 0x25));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_140A96220(unsigned char* self, void* ds) {
+    jb4_put_opc(ds, 0x31fbu);
+    jb4_put_u32(ds, *reinterpret_cast<unsigned int*>(self + 0x20));
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x24));
+    bw.write_bit(*(self + 0x25));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_140AA0480(unsigned char* self, void* ds) {
+    jb4_put_guid(ds, self + 0x20);
+    jb4_put_u8_ex(ds, *(self + 0x31));
+    jb4_put_u8_ex(ds, *(self + 0x32));
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x30));
+    bw.write_bit(*(self + 0x33));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_140AA0830(unsigned char* self, void* ds) {
+    jb4_put_guid(ds, self + 0x20);
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x30));
+    bw.write_bit(*(self + 0x31));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_140AA2610(unsigned char* self, void* ds) {
+    jb4_put_opc(ds, 0x3521u);
+    jb4_put_guid(ds, self + 0x20);
+    jb4_put_u8_ex(ds, *(self + 0x31));
+    jb4_put_u8_ex(ds, *(self + 0x32));
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x30));
+    bw.write_bit(*(self + 0x33));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_140AA43E0(unsigned char* self, void* ds) {
+    jb4_put_opc(ds, 0x34f1u);
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x20));
+    bw.write_bit(*(self + 0x21));
+    jb4_flush(&bw);
+    return true;
+}
+bool sub_1424FEAD0(unsigned char* self, void* ds) {
+    jb4_put_guid(ds, self);
+    JamBitW4 bw{ ds, 0, 0 };
+    bw.write_bit(*(self + 0x10));
+    bw.write_bit(*(self + 0x11));
+    jb4_flush(&bw);
+    return true;
+}
+} // namespace wow
