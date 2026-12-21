@@ -1764,3 +1764,63 @@ bool sub_1424FEAD0(unsigned char* self, void* ds) {
     return true;
 }
 } // namespace wow
+
+// --- sweep_dtor2 exact matches ---
+namespace wow {
+extern void c41_a(void* p);
+extern void c41_lock(void* p);
+extern void c41_unlock(void* p);
+extern void c41_destroy(void* p);
+
+extern void (*g_c2c_free1)(void*);
+extern void (*g_c2c_fn2)(void*);
+extern void (*g_c2c_fn3)(void*);
+}
+namespace wow {
+void sub_140410320(unsigned char* self, unsigned char* other) {
+    c41_a(other - 0x24d8);
+    unsigned char* s = self + 0x780;
+    c41_lock(s);
+    int n = --*reinterpret_cast<int*>(s + 0x10);
+    c41_unlock(s);
+    if (n == 0) {
+        c41_destroy(s + 8);
+    }
+}
+void sub_1404103C0(unsigned char* self, unsigned char* other) {
+    c41_a(other - 0x2508);
+    unsigned char* s = self + 0x8b0;
+    c41_lock(s);
+    int n = --*reinterpret_cast<int*>(s + 0x10);
+    c41_unlock(s);
+    if (n == 0) {
+        c41_destroy(s + 8);
+    }
+}
+void sub_14042A5E0(unsigned char* self, unsigned char* other) {
+    c41_a(other - 0xfc8);
+    unsigned char* s = self + 0xa98;
+    c41_lock(s);
+    int n = --*reinterpret_cast<int*>(s + 0x10);
+    c41_unlock(s);
+    if (n == 0) {
+        c41_destroy(s + 8);
+    }
+}
+void sub_1402CACC0(unsigned char* self) {
+    void* p = *reinterpret_cast<void**>(self + 0x48);
+    if (p) {
+        g_c2c_free1(p);
+        *reinterpret_cast<void**>(self + 0x48) = nullptr;
+    }
+    void* h = *reinterpret_cast<void**>(self + 0x30);
+    if (h) {
+        *reinterpret_cast<unsigned long long*>(self + 0x100) = 0;
+        *reinterpret_cast<unsigned long long*>(self + 0x108) = 0;
+        *reinterpret_cast<unsigned int*>(self + 0x110) = 0;
+        g_c2c_fn2(h);
+        g_c2c_fn3(*reinterpret_cast<void**>(self + 0x30));
+        *reinterpret_cast<void**>(self + 0x30) = nullptr;
+    }
+}
+} // namespace wow
