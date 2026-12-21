@@ -203073,3 +203073,483 @@ bool sub_140AA10D0(unsigned char* self, void* ds) {
     return true;
 }
 } // namespace wow
+
+// --- sweep_pb_merge_gen exact matches ---
+namespace wow {
+struct PbMBase {
+    unsigned int hb_at(int off) const { return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(this) + off); }
+    bool has_b(int off, unsigned int bit) const { return (hb_at(off) & (1u << bit)) != 0; }
+    void set_b(int off, unsigned int bit) { *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(this) + off) |= (1u << bit); }
+};
+}
+
+namespace wow {
+void sub_1403B8340(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x3a4) << pb_check_text);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x38, reinterpret_cast<const unsigned char*>(from) + 0x38);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x58, reinterpret_cast<const unsigned char*>(from) + 0x58);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x30) & 0x1feu) {
+        if (from->has_b(0x30, 1)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x50);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x2u;
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x50) = v;
+        }
+        if (from->has_b(0x30, 3)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x70);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x8u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x70) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_1403C7C40(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x12b) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x30) & 0xffu) {
+        if (from->has_b(0x30, 0)) {
+            float v = *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x1u;
+            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x38) = v;
+        }
+        if (from->has_b(0x30, 1)) {
+            float v = *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(from) + 0x3c);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x2u;
+            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x3c) = v;
+        }
+        if (from->has_b(0x30, 2)) {
+            float v = *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(from) + 0x40);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x4u;
+            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x40) = v;
+        }
+        if (from->has_b(0x30, 3)) {
+            float v = *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(from) + 0x44);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x8u;
+            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x44) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_1403CA410(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x12b) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x30) & 0xffu) {
+        if (from->has_b(0x30, 0)) {
+            float v = *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x1u;
+            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x38) = v;
+        }
+        if (from->has_b(0x30, 1)) {
+            float v = *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(from) + 0x3c);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x2u;
+            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x3c) = v;
+        }
+        if (from->has_b(0x30, 2)) {
+            float v = *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(from) + 0x40);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x4u;
+            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x40) = v;
+        }
+        if (from->has_b(0x30, 3)) {
+            float v = *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(from) + 0x44);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x8u;
+            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x44) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141584880(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1dc) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x1c);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x1c) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x24);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x8u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x24) = v;
+        }
+        if (from->has_b(0x10, 4)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x10u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x28) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_1415849F0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x31c) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x24);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x24) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141DAA2B0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xe72) << pb_check_text);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x20, reinterpret_cast<const unsigned char*>(from) + 0x20);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x38, reinterpret_cast<const unsigned char*>(from) + 0x38);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x58, reinterpret_cast<const unsigned char*>(from) + 0x58);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x1c);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x1c) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x50);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x50) = v;
+        }
+        if (from->has_b(0x10, 6)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x54);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x40u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x54) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141DAB680(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x132e) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x19);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x19) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x1a);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x1a) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x1b);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x8u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x1b) = v;
+        }
+        if (from->has_b(0x10, 4)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x1c);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x10u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x1c) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141DAB950(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x7a7) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x1c);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x1c) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141DAC8A0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x20ad) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x21);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x21) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x22);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x8u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x22) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141DACA00(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x220b) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x1c);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x1c) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x24);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x8u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x24) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141DAD5D0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1a14) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x19);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x19) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x1a);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x1a) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x1c);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x8u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x1c) = v;
+        }
+        if (from->has_b(0x10, 4)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x1b);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x10u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x1b) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141DADB70(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x2c4b) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x19);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x19) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x1a);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x1a) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x1b);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x8u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x1b) = v;
+        }
+        if (from->has_b(0x10, 4)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x1c);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x10u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x1c) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141DDDE20(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1646) << pb_check_text);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x18, reinterpret_cast<const unsigned char*>(from) + 0x18);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x30, reinterpret_cast<const unsigned char*>(from) + 0x30);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0x1feu) {
+        if (from->has_b(0x10, 1)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x48);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x48) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x49);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x8u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x49) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141E42F80(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xf8e) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x28) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141E58BA0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x36e) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x1c);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x1c) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x28) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x8u;
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141E58F80(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x213) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x1c);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x1c) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141EF2C10(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x17d) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x1c);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x1c) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141F4BB80(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x393) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x19);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x19) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x1a);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x1a) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_14223E930(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1730) << pb_check_text);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x40, reinterpret_cast<const unsigned char*>(from) + 0x40);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x38) & 0xffu) {
+        if (from->has_b(0x38, 0)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x58);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x38) |= 0x1u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x58) = v;
+        }
+        if (from->has_b(0x38, 1)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x59);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x38) |= 0x2u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x59) = v;
+        }
+        if (from->has_b(0x38, 2)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x5a);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x38) |= 0x4u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x5a) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x30, reinterpret_cast<const unsigned char*>(from) + 0x30);
+}
+} // namespace wow
