@@ -6772,3 +6772,254 @@ void sub_1403C5330(PbD* self) {
     pbd_msg_dtor(self);
 }
 } // namespace wow
+
+// --- sweep_pb_dtor4 exact matches ---
+namespace wow { extern void pbd_free_arr(void* p); }
+namespace wow {
+void sub_141DA3330(PbD* self) {
+    PbDStr* s0 = self->str_at(0x18);
+    self->vtbl = g_pbd_vtbl;
+    pbd_del_str(s0);
+    pbd_free_arr(*reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(self) + 0x20));
+    pbd_unk_dtor(self->unk_ptr());
+    pbd_msg_dtor(self);
+}
+void sub_141DA39E0(PbD* self) {
+    PbDStr* s0 = self->str_at(0x18);
+    self->vtbl = g_pbd_vtbl;
+    pbd_del_str(s0);
+    pbd_free_arr(*reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(self) + 0x28));
+    pbd_unk_dtor(self->unk_ptr());
+    pbd_msg_dtor(self);
+}
+void sub_141DA3A60(PbD* self) {
+    PbDStr* s0 = self->str_at(0x28);
+    self->vtbl = g_pbd_vtbl;
+    pbd_del_str(s0);
+    pbd_free_arr(*reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(self) + 0x18));
+    pbd_unk_dtor(self->unk_ptr());
+    pbd_msg_dtor(self);
+}
+} // namespace wow
+
+// --- sweep_pb_dtor4 exact matches ---
+namespace wow {
+void sub_141D92950(PbD* self) {
+    PbDStr* s0 = self->str_at(0x40);
+    self->vtbl = g_pbd_vtbl;
+    pbd_del_str(s0);
+    if (self != g_pbd_default) {
+        if (PbDVirt* p = self->sub_at(0x18)) p->dtor(1);
+    }
+    for (int i = 0; i < *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(self) + 0x2c); ++i) {
+        PbDVirt** arr = *reinterpret_cast<PbDVirt***>(reinterpret_cast<unsigned char*>(self) + 0x20);
+        if (arr[i]) arr[i]->dtor(1);
+    }
+    pbd_free_arr(*reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(self) + 0x20));
+    pbd_unk_dtor(self->unk_ptr());
+    pbd_msg_dtor(self);
+}
+void sub_141DC7B40(PbD* self) {
+    PbDStr* s0 = self->str_at(0x18);
+    self->vtbl = g_pbd_vtbl;
+    pbd_del_str(s0);
+    if (self != g_pbd_default) {
+        if (PbDVirt* p = self->sub_at(0x38)) p->dtor(1);
+    }
+    for (int i = 0; i < *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(self) + 0x2c); ++i) {
+        PbDVirt** arr = *reinterpret_cast<PbDVirt***>(reinterpret_cast<unsigned char*>(self) + 0x20);
+        if (arr[i]) arr[i]->dtor(1);
+    }
+    pbd_free_arr(*reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(self) + 0x20));
+    pbd_unk_dtor(self->unk_ptr());
+    pbd_msg_dtor(self);
+}
+void sub_141DE95A0(PbD* self) {
+    PbDStr* s0 = self->str_at(0x18);
+    self->vtbl = g_pbd_vtbl;
+    pbd_del_str(s0);
+    if (self != g_pbd_default) {
+        if (PbDVirt* p = self->sub_at(0x20)) p->dtor(1);
+        if (PbDVirt* p = self->sub_at(0x28)) p->dtor(1);
+        if (PbDVirt* p = self->sub_at(0x30)) p->dtor(1);
+    }
+    for (int i = 0; i < *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(self) + 0x44); ++i) {
+        PbDVirt** arr = *reinterpret_cast<PbDVirt***>(reinterpret_cast<unsigned char*>(self) + 0x38);
+        if (arr[i]) arr[i]->dtor(1);
+    }
+    pbd_free_arr(*reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(self) + 0x38));
+    pbd_unk_dtor(self->unk_ptr());
+    pbd_msg_dtor(self);
+}
+void sub_141E6ABC0(PbD* self) {
+    PbDStr* s0 = self->str_at(0x38);
+    self->vtbl = g_pbd_vtbl;
+    pbd_del_str(s0);
+    if (self != g_pbd_default) {
+        if (PbDVirt* p = self->sub_at(0x18)) p->dtor(1);
+    }
+    for (int i = 0; i < *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(self) + 0x2c); ++i) {
+        PbDVirt** arr = *reinterpret_cast<PbDVirt***>(reinterpret_cast<unsigned char*>(self) + 0x20);
+        if (arr[i]) arr[i]->dtor(1);
+    }
+    pbd_free_arr(*reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(self) + 0x20));
+    pbd_unk_dtor(self->unk_ptr());
+    pbd_msg_dtor(self);
+}
+void sub_141EF0350(PbD* self) {
+    PbDStr* s0 = self->str_at(0x20);
+    self->vtbl = g_pbd_vtbl;
+    pbd_del_str(s0);
+    if (self != g_pbd_default) {
+        if (PbDVirt* p = self->sub_at(0x18)) p->dtor(1);
+    }
+    for (int i = 0; i < *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(self) + 0x3c); ++i) {
+        PbDVirt** arr = *reinterpret_cast<PbDVirt***>(reinterpret_cast<unsigned char*>(self) + 0x30);
+        if (arr[i]) arr[i]->dtor(1);
+    }
+    pbd_free_arr(*reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(self) + 0x30));
+    pbd_unk_dtor(self->unk_ptr());
+    pbd_msg_dtor(self);
+}
+void sub_142236880(PbD* self) {
+    PbDStr* s0 = self->str_at(0x18);
+    self->vtbl = g_pbd_vtbl;
+    pbd_del_str(s0);
+    if (self != g_pbd_default) {
+        if (PbDVirt* p = self->sub_at(0x38)) p->dtor(1);
+    }
+    for (int i = 0; i < *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(self) + 0x2c); ++i) {
+        PbDVirt** arr = *reinterpret_cast<PbDVirt***>(reinterpret_cast<unsigned char*>(self) + 0x20);
+        if (arr[i]) arr[i]->dtor(1);
+    }
+    pbd_free_arr(*reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(self) + 0x20));
+    pbd_unk_dtor(self->unk_ptr());
+    pbd_msg_dtor(self);
+}
+void sub_1422373D0(PbD* self) {
+    PbDStr* s0 = self->str_at(0x18);
+    self->vtbl = g_pbd_vtbl;
+    pbd_del_str(s0);
+    if (self != g_pbd_default) {
+        if (PbDVirt* p = self->sub_at(0x38)) p->dtor(1);
+    }
+    for (int i = 0; i < *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(self) + 0x2c); ++i) {
+        PbDVirt** arr = *reinterpret_cast<PbDVirt***>(reinterpret_cast<unsigned char*>(self) + 0x20);
+        if (arr[i]) arr[i]->dtor(1);
+    }
+    pbd_free_arr(*reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(self) + 0x20));
+    pbd_unk_dtor(self->unk_ptr());
+    pbd_msg_dtor(self);
+}
+} // namespace wow
+
+// --- sweep_pb_shdtor exact matches ---
+namespace wow {
+void sub_1403A9870(PbD* self) {
+    pbd_del_str(self->str_at(0x38));
+    pbd_del_str(self->str_at(0x48));
+    pbd_del_str(self->str_at(0x50));
+}
+void sub_1403B51F0(PbD* self) {
+    pbd_del_str(self->str_at(0x38));
+    pbd_del_str(self->str_at(0x40));
+    pbd_del_str(self->str_at(0x48));
+    pbd_del_str(self->str_at(0x50));
+}
+void sub_1403B5530(PbD* self) {
+    pbd_del_str(self->str_at(0x38));
+    pbd_del_str(self->str_at(0x40));
+    pbd_del_str(self->str_at(0x48));
+}
+void sub_1403B56B0(PbD* self) {
+    pbd_del_str(self->str_at(0x38));
+    pbd_del_str(self->str_at(0x40));
+    pbd_del_str(self->str_at(0x48));
+    pbd_del_str(self->str_at(0x50));
+    pbd_del_str(self->str_at(0x58));
+    pbd_del_str(self->str_at(0x60));
+    pbd_del_str(self->str_at(0x68));
+}
+void sub_1403BF460(PbD* self) {
+    pbd_del_str(self->str_at(0x38));
+    pbd_del_str(self->str_at(0x40));
+    pbd_del_str(self->str_at(0x50));
+    pbd_del_str(self->str_at(0x58));
+    pbd_del_str(self->str_at(0x60));
+    pbd_del_str(self->str_at(0x68));
+}
+void sub_1403C1E50(PbD* self) {
+    pbd_del_str(self->str_at(0x38));
+    pbd_del_str(self->str_at(0x40));
+    pbd_del_str(self->str_at(0x50));
+    pbd_del_str(self->str_at(0x58));
+    pbd_del_str(self->str_at(0x68));
+    pbd_del_str(self->str_at(0x70));
+    pbd_del_str(self->str_at(0x90));
+}
+void sub_1403C39B0(PbD* self) {
+    pbd_del_str(self->str_at(0x38));
+    pbd_del_str(self->str_at(0x40));
+    pbd_del_str(self->str_at(0x48));
+    pbd_del_str(self->str_at(0x50));
+    pbd_del_str(self->str_at(0x60));
+}
+void sub_1403C6900(PbD* self) {
+    pbd_del_str(self->str_at(0x38));
+    pbd_del_str(self->str_at(0x40));
+    pbd_del_str(self->str_at(0x48));
+    pbd_del_str(self->str_at(0x50));
+    pbd_del_str(self->str_at(0x68));
+}
+void sub_141DB9D40(PbD* self) {
+    pbd_del_str(self->str_at(0x30));
+    pbd_del_str(self->str_at(0x40));
+    pbd_del_str(self->str_at(0x48));
+    pbd_del_str(self->str_at(0x58));
+    pbd_del_str(self->str_at(0x68));
+}
+void sub_141DBA1D0(PbD* self) {
+    pbd_del_str(self->str_at(0x18));
+    pbd_del_str(self->str_at(0x20));
+}
+void sub_141E74CD0(PbD* self) {
+    pbd_del_str(self->str_at(0x70));
+    pbd_del_str(self->str_at(0xb0));
+    pbd_del_str(self->str_at(0xb8));
+    pbd_del_str(self->str_at(0xc0));
+}
+void sub_141E77890(PbD* self) {
+    pbd_del_str(self->str_at(0x18));
+    pbd_del_str(self->str_at(0x20));
+    pbd_del_str(self->str_at(0x28));
+}
+void sub_141EB0A90(PbD* self) {
+    pbd_del_str(self->str_at(0x18));
+    pbd_del_str(self->str_at(0x20));
+    pbd_del_str(self->str_at(0x58));
+}
+void sub_141F06F70(PbD* self) {
+    pbd_del_str(self->str_at(0x20));
+    pbd_del_str(self->str_at(0x28));
+}
+void sub_141F4C830(PbD* self) {
+    pbd_del_str(self->str_at(0x18));
+    pbd_del_str(self->str_at(0x20));
+    pbd_del_str(self->str_at(0x30));
+}
+void sub_1421E93E0(PbD* self) {
+    pbd_del_str(self->str_at(0x18));
+    pbd_del_str(self->str_at(0x20));
+    pbd_del_str(self->str_at(0x28));
+    pbd_del_str(self->str_at(0x30));
+}
+void sub_1422493F0(PbD* self) {
+    pbd_del_str(self->str_at(0x48));
+    pbd_del_str(self->str_at(0x50));
+}
+void sub_142249490(PbD* self) {
+    pbd_del_str(self->str_at(0x30));
+    pbd_del_str(self->str_at(0x50));
+    pbd_del_str(self->str_at(0x58));
+}
+} // namespace wow
