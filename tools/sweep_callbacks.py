@@ -196,6 +196,34 @@ def synth_getctx_2arg(name: str, ins: list, hash64: int) -> tuple[str, str] | No
     return decls, code
 
 
+def synth_self_vec16_51(name: str, ins: list) -> tuple[str, str] | None:
+    """Synthesize 51B self->cb(HASH, *a2, &out) dispatcher (sub_14107D290 family)."""
+    if len(ins) != 12:
+        return None
+    if ins[0].op_str != "rsp, 0x38" or ins[2].op_str != "rax, rax" or ins[3].mnemonic != "je":
+        return None
+    m_off = re.fullmatch(r"rax, qword ptr \[rcx \+ (0x[0-9a-f]+|\d+)\]", ins[1].op_str)
+    if not m_off:
+        return None
+    if ins[4].op_str != "xmm0, xmmword ptr [rdx]" or ins[5].op_str != "r8, [rsp + 0x40]":
+        return None
+    if ins[6].mnemonic != "movabs" or not ins[6].op_str.startswith("rcx, "):
+        return None
+    if ins[9].mnemonic != "call" or ins[9].op_str != "rax":
+        return None
+    off = int(m_off.group(1), 0)
+    h = int(ins[6].op_str.split(", ", 1)[1], 0)
+    decls = (
+        f"struct V16_{name} {{ u64 a, b; }}; "
+        f"struct Ctx_{name} {{ u8 pad[0x{off:x}]; void (*cb)(u64, V16_{name}, u64*); }};"
+    )
+    code = (
+        f"void {name}(Ctx_{name}* self, const V16_{name}* a2) {{ "
+        f"if (self->cb) {{ u64 out; self->cb(0x{h:x}ULL, *a2, &out); }} }}"
+    )
+    return decls, code
+
+
 def main() -> int:
     apply_changes = "--apply" in sys.argv
     exe = match_mod.find_unpacked_exe()
@@ -225,9 +253,20 @@ def main() -> int:
         b = data[off : off + sz]
         if not any(b.startswith(p) for p in VALID_START_BYTES):
             continue
+        if b"\x48\xb9" not in b:
+            continue
+        ins = list(cs.disasm(data[off : off + min(len(data) - off, 350)], va))
+        # Check 51B self->cb(HASH, *a2, &out) first
+        ret0 = next((i for i, x in enumerate(ins) if x.mnemonic == "ret"), None)
+        if ret0 is not None and ret0 + 1 == 12:
+            fn_ins = ins[: ret0 + 1]
+            res51 = synth_self_vec16_51(row["name"], fn_ins)
+            if res51:
+                true_sz = (fn_ins[-1].address + fn_ins[-1].size) - va
+                cands.append((row, true_sz, data[off : off + true_sz], res51[0], res51[1]))
+                continue
         if b"\x48\x8b\xd0\x48\xb9" not in b or b"\xff\xd3" not in b:
             continue
-        ins = list(cs.disasm(b, va))
         parsed = parse_hash_and_ret(ins)
         if not parsed:
             continue
@@ -286,13 +325,14 @@ def main() -> int:
 
     if apply_changes and exact:
         gx = GX_PATH.read_text(encoding="utf-8")
-        add_lines = ["\n// --- Bulk callback-dispatcher sweep ---"]
+        add_lines = [f"\n// --- Bulk callback-dispatcher sweep ({len(exact)} functions, {tot_bytes:,} bytes, 100.0%) ---", "namespace wow {"]
         for row, tsz, decls, code in exact:
             add_lines.append(decls)
             add_lines.append(code)
             row["size"] = str(tsz)
             row["status"] = "matched"
             row["unit"] = "src/game/gx_api.cpp"
+        add_lines.append("} // namespace wow")
         GX_PATH.write_text(gx + "\n".join(add_lines) + "\n", encoding="utf-8")
         with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=fieldnames)
