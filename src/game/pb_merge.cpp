@@ -7023,3 +7023,170 @@ void sub_142249490(PbD* self) {
     pbd_del_str(self->str_at(0x58));
 }
 } // namespace wow
+
+// --- sweep_pb_dtor5 exact matches ---
+namespace wow {
+struct PbD5Sub { struct Vt { void (*dtor)(PbD5Sub*, unsigned int); }; Vt* vtbl; };
+extern void pbd_base_dtor(void* self);
+struct PbD5 {
+    const void* const* vtbl;
+    void* unk_ptr;
+    unsigned long long unk_len;
+    long long unk_cap;
+    unsigned char body[0x1e0];
+    PbDStr* str_at(int off) { return *reinterpret_cast<PbDStr**>(reinterpret_cast<unsigned char*>(this) + off); }
+    PbD5Sub* sub_at(int off) { return *reinterpret_cast<PbD5Sub**>(reinterpret_cast<unsigned char*>(this) + off); }
+    PbD5Sub** arr_at(int off) { return *reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(this) + off); }
+    int cnt_at(int off) const { return *reinterpret_cast<const int*>(reinterpret_cast<const unsigned char*>(this) + off); }
+};
+}
+namespace wow { extern void pbd_arr_free(void* p); }
+namespace wow {
+void sub_1403AB950(PbD5* self) {
+    PbDStr* s0 = self->str_at(0x60);
+    self->vtbl = g_pbd_vtbl;
+    pbd_del_str(s0);
+    pbd_del_str(self->str_at(0x78));
+    if (self != g_pbd_default) {
+        if (PbD5Sub* p = self->sub_at(0x38)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x50)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x58)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x80)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x88)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x90)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x98)) p->vtbl->dtor(p, 1);
+    }
+    if (self->unk_cap >= 0) pbd_free(self->unk_ptr, g_pbd_file, -6, 0);
+    pbd_base_dtor(self);
+}
+void sub_1403ABCA0(PbD5* self) {
+    PbDStr* s0 = self->str_at(0x38);
+    self->vtbl = g_pbd_vtbl;
+    pbd_del_str(s0);
+    pbd_del_str(self->str_at(0x40));
+    pbd_del_str(self->str_at(0x48));
+    if (self != g_pbd_default) {
+        if (PbD5Sub* p = self->sub_at(0x50)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x58)) p->vtbl->dtor(p, 1);
+    }
+    if (self->unk_cap >= 0) pbd_free(self->unk_ptr, g_pbd_file, -6, 0);
+    pbd_base_dtor(self);
+}
+void sub_1403ABDE0(PbD5* self) {
+    PbDStr* s0 = self->str_at(0x38);
+    self->vtbl = g_pbd_vtbl;
+    pbd_del_str(s0);
+    pbd_del_str(self->str_at(0x40));
+    if (self != g_pbd_default) {
+        if (PbD5Sub* p = self->sub_at(0x48)) p->vtbl->dtor(p, 1);
+    }
+    if (self->unk_cap >= 0) pbd_free(self->unk_ptr, g_pbd_file, -6, 0);
+    pbd_base_dtor(self);
+}
+void sub_1403B9C80(PbD5* self) {
+    PbDStr* s0 = self->str_at(0x40);
+    self->vtbl = g_pbd_vtbl;
+    pbd_del_str(s0);
+    pbd_del_str(self->str_at(0x48));
+    pbd_del_str(self->str_at(0x50));
+    if (self != g_pbd_default) {
+        if (PbD5Sub* p = self->sub_at(0x38)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x58)) p->vtbl->dtor(p, 1);
+    }
+    if (self->unk_cap >= 0) pbd_free(self->unk_ptr, g_pbd_file, -6, 0);
+    pbd_base_dtor(self);
+}
+void sub_1403C6FB0(PbD5* self) {
+    PbDStr* s0 = self->str_at(0x38);
+    self->vtbl = g_pbd_vtbl;
+    pbd_del_str(s0);
+    pbd_del_str(self->str_at(0x40));
+    pbd_del_str(self->str_at(0x48));
+    if (self != g_pbd_default) {
+        if (PbD5Sub* p = self->sub_at(0x78)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x80)) p->vtbl->dtor(p, 1);
+    }
+    if (self->unk_cap >= 0) pbd_free(self->unk_ptr, g_pbd_file, -6, 0);
+    pbd_base_dtor(self);
+}
+void sub_1403B9650(PbD5* self) {
+    pbd_del_str(self->str_at(0x38));
+}
+void sub_141D9BFB0(PbD5* self) {
+    pbd_del_str(self->str_at(0x18));
+}
+void sub_141DBA130(PbD5* self) {
+    pbd_del_str(self->str_at(0x20));
+}
+void sub_141DBA370(PbD5* self) {
+    pbd_del_str(self->str_at(0x28));
+}
+void sub_141DFF1F0(PbD5* self) {
+    pbd_del_str(self->str_at(0x48));
+}
+void sub_141DA3C10(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    if (self != g_pbd_default) {
+        if (PbD5Sub* p = self->sub_at(0x20)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x28)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x30)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x38)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x40)) p->vtbl->dtor(p, 1);
+    }
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141DC8050(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    if (self != g_pbd_default) {
+        if (PbD5Sub* p = self->sub_at(0x28)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x30)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x38)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x40)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x48)) p->vtbl->dtor(p, 1);
+    }
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141E7A140(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    if (self != g_pbd_default) {
+        if (PbD5Sub* p = self->sub_at(0x18)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x28)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x30)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x38)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x40)) p->vtbl->dtor(p, 1);
+    }
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141E9EF50(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    if (self != g_pbd_default) {
+        if (PbD5Sub* p = self->sub_at(0x18)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x20)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x28)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x30)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x38)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x40)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x48)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x50)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x58)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x60)) p->vtbl->dtor(p, 1);
+    }
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141F217B0(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    if (self != g_pbd_default) {
+        if (PbD5Sub* p = self->sub_at(0x18)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x20)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x28)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x30)) p->vtbl->dtor(p, 1);
+        if (PbD5Sub* p = self->sub_at(0x48)) p->vtbl->dtor(p, 1);
+    }
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+} // namespace wow
