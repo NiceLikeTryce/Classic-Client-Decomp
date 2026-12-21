@@ -223,3 +223,73 @@ bool sub_140BF3ED0(CopyArr1* dst, const CopyArr1* src) {
     return true;
 }
 } // namespace wow
+
+namespace wow {
+struct CopyB28 {
+    unsigned char raw[0x400];
+    unsigned char& b8(int off) { return raw[off]; }
+    const unsigned char& b8(int off) const { return raw[off]; }
+    unsigned short& u16(int off) { return *reinterpret_cast<unsigned short*>(raw + off); }
+    const unsigned short& u16(int off) const { return *reinterpret_cast<const unsigned short*>(raw + off); }
+    unsigned int& u32(int off) { return *reinterpret_cast<unsigned int*>(raw + off); }
+    const unsigned int& u32(int off) const { return *reinterpret_cast<const unsigned int*>(raw + off); }
+    unsigned long long& u64(int off) { return *reinterpret_cast<unsigned long long*>(raw + off); }
+    const unsigned long long& u64(int off) const { return *reinterpret_cast<const unsigned long long*>(raw + off); }
+    void* ptr(int off) { return raw + off; }
+    const void* ptr(int off) const { return raw + off; }
+};
+extern void cb28_call(void* dst, const void* src);
+}
+
+namespace wow {
+bool sub_140A660F0(CopyB28* dst, const CopyB28* src) {
+    if (dst == src) return false;
+    dst->u32(0x38) = src->u32(0x38);
+    dst->u16(0x3c) = src->u16(0x3c);
+    cb28_call(dst->ptr(0x20), src->ptr(0x20));
+    return true;
+}
+bool sub_140B4A7C0(CopyB28* dst, const CopyB28* src) {
+    if (dst == src) return false;
+    dst->b8(0x38) = src->b8(0x38);
+    cb28_call(dst->ptr(0x20), src->ptr(0x20));
+    return true;
+}
+bool sub_140B52D80(CopyB28* dst, const CopyB28* src) {
+    if (dst == src) return false;
+    dst->u32(0x0) = src->u32(0x0);
+    dst->u64(0x8) = src->u64(0x8);
+    cb28_call(dst->ptr(0x10), src->ptr(0x10));
+    return true;
+}
+bool sub_140B53DB0(CopyB28* dst, const CopyB28* src) {
+    if (dst == src) return false;
+    dst->u16(0x0) = src->u16(0x0);
+    cb28_call(dst->ptr(0x8), src->ptr(0x8));
+    return true;
+}
+bool sub_140BA6F30(CopyB28* dst, const CopyB28* src) {
+    if (dst == src) return false;
+    dst->u32(0x0) = src->u32(0x0);
+    cb28_call(dst->ptr(0x8), src->ptr(0x8));
+    return true;
+}
+bool sub_140BF23C0(CopyB28* dst, const CopyB28* src) {
+    if (dst == src) return false;
+    dst->b8(0x0) = src->b8(0x0);
+    cb28_call(dst->ptr(0x8), src->ptr(0x8));
+    return true;
+}
+bool sub_140BF39F0(CopyB28* dst, const CopyB28* src) {
+    if (dst == src) return false;
+    dst->u32(0x0) = src->u32(0x0);
+    cb28_call(dst->ptr(0x8), src->ptr(0x8));
+    return true;
+}
+bool sub_140C408E0(CopyB28* dst, const CopyB28* src) {
+    if (dst == src) return false;
+    dst->u64(0x20) = src->u64(0x20);
+    cb28_call(dst->ptr(0x28), src->ptr(0x28));
+    return true;
+}
+} // namespace wow
