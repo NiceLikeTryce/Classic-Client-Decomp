@@ -28,8 +28,8 @@ OUT_PATH = ROOT / "src" / "game" / "pb_merge.cpp"
 HDR = r"""
 namespace wow {
 struct PbDStr { void* ptr; unsigned long long len; long long cap; };
-struct PbDSub {
-    struct Vt { void (*dtor)(PbDSub*, unsigned int); };
+struct PbD5Sub {
+    struct Vt { void (*dtor)(PbD5Sub*, unsigned int); };
     Vt* vtbl;
 };
 extern PbDStr* g_pbd_empty;
@@ -41,15 +41,15 @@ extern void pbd_delete(void* p, unsigned long long sz);
 extern void pbd_arr_free(void* p);
 extern void pbd_unk_dtor(void* unk);
 extern void pbd_base_dtor(void* self);
-struct PbD {
+struct PbD5 {
     const void* const* vtbl;
     void* unk_ptr;
     unsigned long long unk_len;
     long long unk_cap;
     unsigned char body[0x1e0];
     PbDStr* str_at(int off) { return *reinterpret_cast<PbDStr**>(reinterpret_cast<unsigned char*>(this) + off); }
-    PbDSub* sub_at(int off) { return *reinterpret_cast<PbDSub**>(reinterpret_cast<unsigned char*>(this) + off); }
-    PbDSub** arr_at(int off) { return *reinterpret_cast<PbDSub***>(reinterpret_cast<unsigned char*>(this) + off); }
+    PbD5Sub* sub_at(int off) { return *reinterpret_cast<PbD5Sub**>(reinterpret_cast<unsigned char*>(this) + off); }
+    PbD5Sub** arr_at(int off) { return *reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(this) + off); }
     int cnt_at(int off) const { return *reinterpret_cast<const int*>(reinterpret_cast<const unsigned char*>(this) + off); }
 };
 static __forceinline void pbd_del_str(PbDStr* s) {
@@ -209,11 +209,11 @@ def parse_rep_unk(cs: capstone.Cs, data: bytes, base: int, va: int):
 
 def make_fn(kind: str, nm: str, a: tuple, b: tuple) -> str:
     if kind == "shd1":
-        return f"void {nm}(PbD* self) {{\n    pbd_del_str(self->str_at(0x{a[0]:x}));\n}}"
+        return f"void {nm}(PbD5* self) {{\n    pbd_del_str(self->str_at(0x{a[0]:x}));\n}}"
     if kind == "prbx_def":
-        lines = [f"void {nm}(PbD* self) {{", "    self->vtbl = g_pbd_vtbl;", "    if (self != g_pbd_default) {"]
+        lines = [f"void {nm}(PbD5* self) {{", "    self->vtbl = g_pbd_vtbl;", "    if (self != g_pbd_default) {"]
         for sub in b:
-            lines.append(f"        if (PbDSub* p = self->sub_at(0x{sub:x})) p->vtbl->dtor(p, 1);")
+            lines.append(f"        if (PbD5Sub* p = self->sub_at(0x{sub:x})) p->vtbl->dtor(p, 1);")
         lines.append("    }")
         lines.append("    pbd_unk_dtor(&self->unk_ptr);")
         lines.append("    pbd_base_dtor(self);")
@@ -222,17 +222,18 @@ def make_fn(kind: str, nm: str, a: tuple, b: tuple) -> str:
     if kind == "rep_unk":
         arr_off, cnt_off = a
         return (
-            f"void {nm}(PbD* self) {{\n"
+            f"void {nm}(PbD5* self) {{\n"
             f"    self->vtbl = g_pbd_vtbl;\n"
+            f"    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x{arr_off:x});\n"
             f"    for (int i = 0; i < self->cnt_at(0x{cnt_off:x}); ++i) {{\n"
-            f"        if (PbDSub* p = self->arr_at(0x{arr_off:x})[i]) p->vtbl->dtor(p, 1);\n"
+            f"        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);\n"
             f"    }}\n"
-            f"    pbd_arr_free(self->arr_at(0x{arr_off:x}));\n"
+            f"    pbd_arr_free(*a);\n"
             f"    pbd_unk_dtor(&self->unk_ptr);\n"
             f"    pbd_base_dtor(self);\n"
             f"}}"
         )
-    lines = [f"void {nm}(PbD* self) {{"]
+    lines = [f"void {nm}(PbD5* self) {{"]
     lines.append(f"    PbDStr* s0 = self->str_at(0x{a[0]:x});")
     lines.append("    self->vtbl = g_pbd_vtbl;")
     lines.append("    pbd_del_str(s0);")
@@ -240,7 +241,7 @@ def make_fn(kind: str, nm: str, a: tuple, b: tuple) -> str:
         lines.append(f"    pbd_del_str(self->str_at(0x{so:x}));")
     lines.append("    if (self != g_pbd_default) {")
     for sub in b:
-        lines.append(f"        if (PbDSub* p = self->sub_at(0x{sub:x})) p->vtbl->dtor(p, 1);")
+        lines.append(f"        if (PbD5Sub* p = self->sub_at(0x{sub:x})) p->vtbl->dtor(p, 1);")
     lines.append("    }")
     lines.append("    if (self->unk_cap >= 0) pbd_free(self->unk_ptr, g_pbd_file, -6, 0);")
     lines.append("    pbd_base_dtor(self);")

@@ -7190,3 +7190,318 @@ void sub_141F217B0(PbD5* self) {
     pbd_base_dtor(self);
 }
 } // namespace wow
+
+// --- sweep_pb_dtor5 exact matches ---
+namespace wow { struct PbDSub { struct Vt { void (*dtor)(PbDSub*, unsigned int); }; Vt* vtbl; }; }
+namespace wow {
+void sub_141DA3470(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141DC1D70(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141DC7AC0(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141DF1930(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141DF1AA0(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141E05410(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141E054F0(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141E059A0(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141E05B50(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141E3EF30(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141E53A00(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141E5C8A0(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141E5CA60(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141E8B720(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141EB7580(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141EB7B40(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141EB7BC0(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141ED19C0(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141ED1F20(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141EE8C20(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141EE8CA0(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141EF3970(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141F07EE0(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141F08130(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141F08230(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141F083B0(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141F21850(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141F5D720(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_141F5D850(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_142236F70(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+void sub_142237530(PbD5* self) {
+    self->vtbl = g_pbd_vtbl;
+    PbD5Sub*** a = reinterpret_cast<PbD5Sub***>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    for (int i = 0; i < self->cnt_at(0x24); ++i) {
+        if ((*a)[i]) (*a)[i]->vtbl->dtor((*a)[i], 1);
+    }
+    pbd_arr_free(*a);
+    pbd_unk_dtor(&self->unk_ptr);
+    pbd_base_dtor(self);
+}
+} // namespace wow
