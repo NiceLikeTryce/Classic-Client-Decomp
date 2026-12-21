@@ -171529,3 +171529,13 @@ extern "C" uint64_t sub_1421A1CDA(...);
 extern "C" uint64_t sub_1421A1D6A(uint64_t rcx, uint64_t rdx, uint64_t r8) {
     return sub_1421A1CDA( rcx,  rdx, r8) ; 
 }
+
+// Zword Queue Wave (off=3000): 2 exact-match functions (44B)
+extern "C" uint64_t sub_142588AB7(uint64_t rcx, uint64_t rdx) {
+    uint64_t v1 = ((rdx >> 0x10) & 0xffff0000ffff) + (rdx & 0xffff0000ffff);
+    return (v1 >> 0x20) + (uint32_t)v1;
+}
+extern "C" uint64_t sub_10C8766A9(...);
+extern "C" uint64_t sub_142541E83() {
+    return sub_10C8766A9(); 
+}
