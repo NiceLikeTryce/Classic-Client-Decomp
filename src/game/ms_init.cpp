@@ -63,3 +63,989 @@ MsObjC* sub_141450A00() { static MsObjC s; s = MsObjC{}; return &s; }
 MsObjC* sub_141450BA0() { static MsObjC s; s = MsObjC{}; return &s; }
 MsObjC* sub_141450D40() { static MsObjC s; s = MsObjC{}; return &s; }
 } // namespace wow
+
+// --- sweep_ms417 exact matches ---
+namespace wow { extern const char g_ms_str[]; }
+namespace wow {
+MsObjC* sub_1413ABF90() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1413AC140() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1413AC2F0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1413AC4A0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1413AC650() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141450EE0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141451090() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141451240() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414513F0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414515A0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141451750() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141451900() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141451AB0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141451C60() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141451E10() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141451FC0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141452170() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141452320() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414524D0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141452680() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141452830() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414529E0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141452B90() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141452D40() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141452EF0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414530A0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141453250() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141453400() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414535B0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141453760() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141453910() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141453AC0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141453C70() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141453E20() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141453FD0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141454180() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141454330() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414544E0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141454690() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141454840() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414549F0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141454BA0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141454D50() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141454F00() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414550B0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141455260() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141455410() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414555C0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141455770() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145BE30() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145BFE0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145C190() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145C340() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145C4F0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145C6A0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145C850() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145CA00() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145CBB0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145CD60() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145CF10() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145D0C0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145D970() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145DB20() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145DCD0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145DE80() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145E030() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145E1E0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145E390() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145E540() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145E6F0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145E8A0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145EA50() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145EC00() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145EDB0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145EF60() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145F110() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145F2C0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145F470() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145F620() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145F7D0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145F980() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145FB30() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14145FCE0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141461720() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414618D0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141461A80() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141461C30() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141461DE0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141461F90() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141462140() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414622F0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414624A0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141462650() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141462800() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141467390() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141467540() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414676F0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414678A0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141467A50() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141467C00() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141467DB0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141467F60() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141468110() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414682C0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141468470() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141468620() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414687D0() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141468980() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141468B30() {
+    static MsObjC s;
+    s = MsObjC{};
+    const unsigned long long p = reinterpret_cast<unsigned long long>(g_ms_str);
+    s.s0.q10 = p;
+    s.s0.q18 = p;
+    s.s0.b0 = 1;
+    return &s;
+}
+} // namespace wow
