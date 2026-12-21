@@ -49,9 +49,10 @@ def synth_cb_builder(name: str, ins: list) -> tuple[str, str] | None:
     if len(ins) < 12 or ins[-1].mnemonic != "ret":
         return None
     jccs = [i for i, x in enumerate(ins) if x.mnemonic.startswith("j")]
-    if len(jccs) != 1 or ins[jccs[0]].mnemonic != "je":
+    if len(jccs) not in (1, 2) or ins[jccs[0]].mnemonic != "je":
         return None
     je_i = jccs[0]
+    has_free6 = len(jccs) == 2
 
     # Find call 0x1414bc240 (get_ctx)
     ctx_i = next((i for i, x in enumerate(ins[:je_i]) if x.mnemonic == "call" and x.op_str == "0x1414bc240"), None)
@@ -103,9 +104,16 @@ def synth_cb_builder(name: str, ins: list) -> tuple[str, str] | None:
 
     # Find builder call and movabs rcx, HASH; call rbx between je_i and epilogue
     calls_in_body = [i for i in range(je_i + 1, len(ins)) if ins[i].mnemonic == "call"]
-    if len(calls_in_body) != 2:
-        return None
-    bcall_i, cbcall_i = calls_in_body
+    if has_free6:
+        if len(calls_in_body) != 3:
+            return None
+        bcall_i, cbcall_i, fcall_i = calls_in_body
+        if ins[fcall_i].op_str != "0x14020bd90":
+            return None
+    else:
+        if len(calls_in_body) != 2:
+            return None
+        bcall_i, cbcall_i = calls_in_body
     if ins[cbcall_i].op_str != "rbx":
         return None
     # Expect mov rdx, rax and movabs rcx, HASH between bcall_i and cbcall_i
@@ -226,14 +234,33 @@ def synth_cb_builder(name: str, ins: list) -> tuple[str, str] | None:
         f"extern u8* ctx_{name}();",
         f"extern void* bld_{name}({b_sig});",
     ]
-    if buf_sz == 8:
+    cleanup = ""
+    if has_free6:
+        # Find cap_off and ptr_off relative to buf_off from cmp qword ptr [rsp + CAP], 0 and mov rcx, qword ptr [rsp + PTR]
+        cap_off = ptr_off = None
+        for x in ins[cbcall_i + 1 : fcall_i]:
+            mc = re.fullmatch(r"qword ptr \[rsp \+ (0x[0-9a-f]+|\d+)\], 0", x.op_str)
+            if x.mnemonic == "cmp" and mc:
+                cap_off = int(mc.group(1), 0) - buf_off
+            mp = re.fullmatch(r"rcx, qword ptr \[rsp \+ (0x[0-9a-f]+|\d+)\]", x.op_str)
+            if x.mnemonic == "mov" and mp:
+                ptr_off = int(mp.group(1), 0) - buf_off
+        if cap_off is None or ptr_off is None or cap_off < 0 or ptr_off < 0 or cap_off + 8 > buf_sz:
+            return None
+        decls.append(f"extern const char fstr_{name}[];")
+        decls.append(f"extern void free6_{name}(void*, const char*, int, u32);")
+        cleanup = (
+            f" if (*reinterpret_cast<long long*>(buf.d + 0x{cap_off:x}) >= 0) "
+            f"free6_{name}(*reinterpret_cast<void**>(buf.d + 0x{ptr_off:x}), fstr_{name}, -6, 0);"
+        )
+    if buf_sz == 8 and not has_free6:
         buf_decl = "u64 buf;"
     else:
         buf_decl = f"struct {{ u8 d[0x{buf_sz:x}]; }} buf;"
     code = (
         f"void {name}({p_sig}) {{ "
         f"auto cb = *reinterpret_cast<void (**)(u64, void*)>(ctx_{name}() + 0x{cb_off:x}); "
-        f"if (cb) {{ {buf_decl} cb(0x{hash_val:x}ULL, bld_{name}({b_call_args})); }} }}"
+        f"if (cb) {{ {buf_decl} cb(0x{hash_val:x}ULL, bld_{name}({b_call_args}));{cleanup} }} }}"
     )
     return " ".join(decls), code
 

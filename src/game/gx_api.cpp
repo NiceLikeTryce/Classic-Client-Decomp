@@ -172352,3 +172352,151 @@ void sub_141065CB0(u32 a0, u8 a1) { auto cb = *reinterpret_cast<void (**)(u64, v
 extern u8* ctx_sub_1410695B0(); extern void* bld_sub_1410695B0(void*, u32, u32, u32);
 void sub_1410695B0(u32 a0, u32 a1, u32 a2) { auto cb = *reinterpret_cast<void (**)(u64, void*)>(ctx_sub_1410695B0() + 0x15788); if (cb) { struct { u8 d[0x10]; } buf; cb(0x2b40a9515dc6c14fULL, bld_sub_1410695B0(&buf, a0, a1, a2)); } }
 } // namespace wow
+
+// --- Bulk ctx+builder callback sweep (3 functions, 336 bytes, 100.0%) ---
+namespace wow {
+extern u8* ctx_sub_14104A570(); extern void* bld_sub_14104A570(void*, u64, u64); extern const char fstr_sub_14104A570[]; extern void free6_sub_14104A570(void*, const char*, int, u32);
+void sub_14104A570(u64 a0, u64 a1) { auto cb = *reinterpret_cast<void (**)(u64, void*)>(ctx_sub_14104A570() + 0xb70); if (cb) { struct { u8 d[0x30]; } buf; cb(0x331f14bf2236a5b0ULL, bld_sub_14104A570(&buf, a0, a1)); if (*reinterpret_cast<long long*>(buf.d + 0x10) >= 0) free6_sub_14104A570(*reinterpret_cast<void**>(buf.d + 0x0), fstr_sub_14104A570, -6, 0); } }
+extern u8* ctx_sub_141052BB0(); extern void* bld_sub_141052BB0(void*, u64, u8); extern const char fstr_sub_141052BB0[]; extern void free6_sub_141052BB0(void*, const char*, int, u32);
+void sub_141052BB0(u64 a0, u8 a1) { auto cb = *reinterpret_cast<void (**)(u64, void*)>(ctx_sub_141052BB0() + 0x1028); if (cb) { struct { u8 d[0x30]; } buf; cb(0x35d82fe24ad0b5f4ULL, bld_sub_141052BB0(&buf, a0, a1)); if (*reinterpret_cast<long long*>(buf.d + 0x10) >= 0) free6_sub_141052BB0(*reinterpret_cast<void**>(buf.d + 0x0), fstr_sub_141052BB0, -6, 0); } }
+extern u8* ctx_sub_1410539A0(); extern void* bld_sub_1410539A0(void*, u64); extern const char fstr_sub_1410539A0[]; extern void free6_sub_1410539A0(void*, const char*, int, u32);
+void sub_1410539A0(u64 a0) { auto cb = *reinterpret_cast<void (**)(u64, void*)>(ctx_sub_1410539A0() + 0x3648); if (cb) { struct { u8 d[0x30]; } buf; cb(0xbe6ae80ce5b0738eULL, bld_sub_1410539A0(&buf, a0)); if (*reinterpret_cast<long long*>(buf.d + 0x10) >= 0) free6_sub_1410539A0(*reinterpret_cast<void**>(buf.d + 0x0), fstr_sub_1410539A0, -6, 0); } }
+} // namespace wow
+
+// --- Bulk GoogleOnceInit sweep (2 functions, 182 bytes, 100.0%) ---
+namespace wow {
+extern volatile u64 g_once_sub_141E56590; extern void* g_fn_sub_141E56590; extern void* g_arg_sub_141E56590; extern void call_once_sub_141E56590(volatile u64*, void*); extern void dtor_once_sub_141E56590(void*); extern u64 gp1_sub_141E56590;
+void* sub_141E56590() { if (g_once_sub_141E56590 != 2) { struct { void* a; void* b; u8 done; } o; o.done = 0; o.a = &g_fn_sub_141E56590; o.b = &g_arg_sub_141E56590; call_once_sub_141E56590(&g_once_sub_141E56590, &o); dtor_once_sub_141E56590(&o); } return reinterpret_cast<void*>(gp1_sub_141E56590); }
+extern volatile u64 g_once_sub_141EC3950; extern void* g_fn_sub_141EC3950; extern void* g_arg_sub_141EC3950; extern void call_once_sub_141EC3950(volatile u64*, void*); extern void dtor_once_sub_141EC3950(void*);
+u32 sub_141EC3950(u8* self) { if (g_once_sub_141EC3950 != 2) { struct { void* a; void* b; u8 done; } o; o.done = 0; o.a = &g_fn_sub_141EC3950; o.b = &g_arg_sub_141EC3950; call_once_sub_141EC3950(&g_once_sub_141EC3950, &o); dtor_once_sub_141EC3950(&o); } *reinterpret_cast<u64*>(self + 0x10) = 0; *reinterpret_cast<u64*>(self + 0x18) = 0; *reinterpret_cast<u8*>(self + 0x38) = 0; return 0; }
+} // namespace wow
+
+// --- Bulk JamCli string-serializer sweep (3 functions, 477 bytes, 100.0%) ---
+namespace wow {
+extern void p1_sub_140A6ADC0(void*, u32); extern void p2_sub_140A6ADC0(void*, u8); extern void p3_sub_140A6ADC0(void*, u8); extern void fl4_sub_140A6ADC0(void*); extern void pb5_sub_140A6ADC0(void*, const void*, u64);
+bool sub_140A6ADC0(u8* self, void* ds) { p1_sub_140A6ADC0(ds, *reinterpret_cast<u32*>(self + 0x0)); p2_sub_140A6ADC0(ds, *reinterpret_cast<u8*>(self + 0x4)); struct { void* ds; u8 buf; u8 bits; } bw; bw.ds = ds; const char* s0 = reinterpret_cast<const char*>(self + 0x5); u32 len2 = static_cast<u32>(std::strlen(s0)); p3_sub_140A6ADC0(ds, static_cast<u8>(len2 >> 1)); bw.bits = 1; bw.buf = static_cast<u8>(len2 & 0x1); fl4_sub_140A6ADC0(&bw); pb5_sub_140A6ADC0(ds, s0, std::strlen(s0)); return true; }
+extern void p1_sub_140A76E40(void*, u16); extern void p2_sub_140A76E40(void*, const void*); extern void p3_sub_140A76E40(void*, u32); extern void p4_sub_140A76E40(void*, u8); extern void fl5_sub_140A76E40(void*); extern void pb6_sub_140A76E40(void*, const void*, u64);
+bool sub_140A76E40(u8* self, void* ds) { p1_sub_140A76E40(ds, 0x36dc); p2_sub_140A76E40(ds, self + 0x20); p3_sub_140A76E40(ds, *reinterpret_cast<u32*>(self + 0x30)); struct { void* ds; u8 buf; u8 bits; } bw; bw.ds = ds; const char* s0 = reinterpret_cast<const char*>(self + 0x34); u32 len3 = static_cast<u32>(std::strlen(s0)); p4_sub_140A76E40(ds, static_cast<u8>(len3 >> 1)); bw.bits = 1; bw.buf = static_cast<u8>(len3 & 0x1); fl5_sub_140A76E40(&bw); pb6_sub_140A76E40(ds, s0, std::strlen(s0)); return true; }
+extern void p1_sub_140A8D830(void*, const void*); extern void p2_sub_140A8D830(void*, u8); extern void fl3_sub_140A8D830(void*); extern void pb4_sub_140A8D830(void*, const void*, u64);
+bool sub_140A8D830(u8* self, void* ds) { p1_sub_140A8D830(ds, self + 0x20); struct { void* ds; u8 buf; u8 bits; } bw; bw.ds = ds; const char* s0 = reinterpret_cast<const char*>(self + 0x30); u32 len1 = static_cast<u32>(std::strlen(s0)); p2_sub_140A8D830(ds, static_cast<u8>(len1 >> 1)); bw.bits = 1; bw.buf = static_cast<u8>(len1 & 0x1); fl3_sub_140A8D830(&bw); pb4_sub_140A8D830(ds, s0, std::strlen(s0)); return true; }
+} // namespace wow
+
+// --- Batch 1309: Mutex-locked helpers & packet deserializers (8 functions, 1,063 bytes, 100.0%) ---
+#include <intrin.h>
+namespace wow {
+extern void mtx_lock_b1309(void*);
+extern void mtx_unlock_b1309(void*);
+extern void do_work_140251130(void*);
+extern void* g_pool_140251130;
+extern void pool_free_140251130(void*, void*);
+extern void obj_dtor_140251130(void*);
+extern void obj_free_140251130(void*, u32);
+extern void guard_ctor_1403886B0(void*, void*, void*);
+extern void guard_dtor_1403886B0(void*);
+extern void* g_cb_1403F65D0;
+extern void* alloc_slot_b1309(void*, void*, u32, u32);
+extern u8 g_mtx_6c_b1309[0x40];
+extern void* g_cb_1406CB6A0;
+extern void* g_cb_1406CE920;
+extern u32 call_6cd260_b1309(u32, u32, u32, void*, void*, u32);
+extern void* g_cb_140419430;
+extern void* g_vtbl_1424F7E90;
+extern void sub_be9160_1424F7E90(void*, void*, u8);
+extern void ds_get_u8_b1309(void*, u8*);
+extern void ds_get_u32_b1309(void*, u32*);
+extern void ds_get_u64_b1309(void*, u64*);
+
+void sub_140251130(u8* self) {
+    _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(self), 1);
+    mtx_lock_b1309(self + 0x1e8);
+    if (*reinterpret_cast<u32*>(self + 0xd4) == 2) {
+        do_work_140251130(self);
+    }
+    mtx_unlock_b1309(self + 0x1e8);
+    if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(self), -1) - 1 <= 0) {
+        if (g_pool_140251130) {
+            pool_free_140251130(g_pool_140251130, self);
+            return;
+        }
+        obj_dtor_140251130(self);
+        obj_free_140251130(self, 0x250);
+    }
+}
+
+u64 sub_1403886B0(u8* self, u64 a2, u64 a3, u64 a4, u64 a5) {
+    struct Guard { u8 d[0x20]; } g;
+    guard_ctor_1403886B0(&g, self + 0x128, *reinterpret_cast<void**>(*reinterpret_cast<u8**>(self + 0x18) + 0x220));
+    mtx_lock_b1309(self + 0x28);
+    u8* obj = *reinterpret_cast<u8**>(self + 0x90);
+    (*reinterpret_cast<void (**)(u8*, u64, u64, u64, u64)>(*reinterpret_cast<u8**>(obj) + 0x48))(obj, a2, a3, a4, a5);
+    mtx_unlock_b1309(self + 0x28);
+    guard_dtor_1403886B0(&g);
+    return a2;
+}
+
+void sub_1403F65D0(u8* self, u8* arg) {
+    if (self[8]) {
+        u8* p = arg - 0xb10;
+        if (p) {
+            u8* q = *reinterpret_cast<u8**>(self + 0x5d8);
+            void* m = *reinterpret_cast<void**>(q + 0x40);
+            mtx_lock_b1309(m);
+            void** slot = reinterpret_cast<void**>(alloc_slot_b1309(q, &g_cb_1403F65D0, 8, 8));
+            mtx_unlock_b1309(m);
+            if (slot) *slot = p;
+        }
+    }
+}
+
+u32 sub_1406CB6A0(u32 a1, u32 a2) {
+    u32 out = 0;
+    mtx_lock_b1309(g_mtx_6c_b1309);
+    call_6cd260_b1309(a1, a2, 0, &g_cb_1406CB6A0, &out, 0);
+    mtx_unlock_b1309(g_mtx_6c_b1309);
+    return out;
+}
+
+u32 sub_1406CE920(void* a1, u32 a2, u32 a3, u32 a4) {
+    mtx_lock_b1309(g_mtx_6c_b1309);
+    u32 r = call_6cd260_b1309(a3, a4, 0, &g_cb_1406CE920, a1, a2);
+    mtx_unlock_b1309(g_mtx_6c_b1309);
+    return r;
+}
+
+void sub_140419430(u8* self, void* arg) {
+    if (arg) {
+        u8* q = *reinterpret_cast<u8**>(self + 0x670);
+        void* m = *reinterpret_cast<void**>(q + 0x40);
+        mtx_lock_b1309(m);
+        void** slot = reinterpret_cast<void**>(alloc_slot_b1309(q, &g_cb_140419430, 16, 8));
+        mtx_unlock_b1309(m);
+        if (slot) {
+            slot[0] = self;
+            slot[1] = arg;
+        }
+    }
+}
+
+u8* sub_1424F7E90(u8* self, u64 a2, u64 a3, void* ds, u32 a5) {
+    *reinterpret_cast<u32*>(self + 0x18) = a5;
+    *reinterpret_cast<u64*>(self + 8) = a2;
+    *reinterpret_cast<void**>(self) = &g_vtbl_1424F7E90;
+    *reinterpret_cast<u64*>(self + 0x10) = a3;
+    *reinterpret_cast<u64*>(self + 0x60) = 0;
+    sub_be9160_1424F7E90(self + 0x20, ds, 1);
+    sub_be9160_1424F7E90(self + 0x40, ds, 1);
+    u64 q = 0; ds_get_u64_b1309(ds, &q); *reinterpret_cast<u64*>(self + 0x60) = q;
+    *reinterpret_cast<u8*>(&a5) = 0; ds_get_u8_b1309(ds, reinterpret_cast<u8*>(&a5)); self[0x68] = *reinterpret_cast<u8*>(&a5);
+    *reinterpret_cast<u8*>(&a5) = 0; ds_get_u8_b1309(ds, reinterpret_cast<u8*>(&a5)); self[0x70] = *reinterpret_cast<u8*>(&a5);
+    *reinterpret_cast<u8*>(&a5) = 0; ds_get_u8_b1309(ds, reinterpret_cast<u8*>(&a5));
+    *reinterpret_cast<u32*>(self + 0x6c) = static_cast<u32>(*reinterpret_cast<u8*>(&a5)) >> 4;
+    return self;
+}
+
+void sub_140B27ED0(u8* self, void* ds) {
+    union { u8 b; u32 u; u64 q; } tmp;
+    tmp.b = 0; ds_get_u8_b1309(ds, &tmp.b); *reinterpret_cast<u32*>(self + 0x20) = static_cast<u32>(tmp.b) >> 5;
+    tmp.u = 0; ds_get_u32_b1309(ds, &tmp.u); *reinterpret_cast<u32*>(self + 0x24) = tmp.u;
+    tmp.q = 0; ds_get_u64_b1309(ds, &tmp.q); *reinterpret_cast<u64*>(self + 0x28) = tmp.q;
+}
+} // namespace wow
