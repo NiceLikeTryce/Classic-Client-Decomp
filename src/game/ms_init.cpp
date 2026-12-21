@@ -1166,3 +1166,254 @@ MsObjC* sub_141470BA0() {
     return &s;
 }
 } // namespace wow
+
+// --- sweep_li204 exact matches ---
+namespace wow {
+struct LiLink {
+    LiLink* next;
+    LiLink* prev;
+    __forceinline LiLink** prev_slot() {
+        LiLink* p = prev;
+        if ((reinterpret_cast<unsigned long long>(p) & 1) == 0 && p) {
+            int off = static_cast<int>(reinterpret_cast<unsigned long long>(this)) - *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(next) + 8);
+            return reinterpret_cast<LiLink**>(reinterpret_cast<unsigned char*>(p) + off);
+        }
+        return reinterpret_cast<LiLink**>(reinterpret_cast<unsigned long long>(p) & ~1ULL);
+    }
+    __forceinline void unlink() {
+        if (next) {
+            *prev_slot() = next;
+            next->prev = prev;
+            next = nullptr;
+            prev = nullptr;
+        }
+    }
+};
+struct LiNode {
+    LiNode* prev;
+    LiNode* next;
+    LiLink link;
+    unsigned char data[0x10];
+    void (*fn)(void*, void*);
+};
+struct LiList {
+    LiNode* tail;
+    LiNode* head;
+    unsigned long long count;
+    __forceinline LiNode* sentinel() { return reinterpret_cast<LiNode*>(this); }
+};
+extern void li_free(void* p, const char* file, int line, int flags);
+extern const char li_file[];
+}
+namespace wow {
+void sub_1406E5130(void*, void* ctx, LiList* list) {
+    for (LiNode* n = list->head; n != list->sentinel(); n = n->next) {
+        n->fn(ctx, n->data);
+    }
+    LiNode* cur = list->head;
+    list->head = list->sentinel();
+    list->tail = list->sentinel();
+    list->count = 0;
+    while (cur != list->sentinel()) {
+        LiNode* nxt = cur->next;
+        cur->link.unlink();
+        li_free(cur, li_file, -6, 0);
+        cur = nxt;
+    }
+}
+void sub_1406E5200(void*, void* ctx, LiList* list) {
+    for (LiNode* n = list->head; n != list->sentinel(); n = n->next) {
+        n->fn(ctx, n->data);
+    }
+    LiNode* cur = list->head;
+    list->head = list->sentinel();
+    list->tail = list->sentinel();
+    list->count = 0;
+    while (cur != list->sentinel()) {
+        LiNode* nxt = cur->next;
+        cur->link.unlink();
+        li_free(cur, li_file, -6, 0);
+        cur = nxt;
+    }
+}
+void sub_1406E52D0(void*, void* ctx, LiList* list) {
+    for (LiNode* n = list->head; n != list->sentinel(); n = n->next) {
+        n->fn(ctx, n->data);
+    }
+    LiNode* cur = list->head;
+    list->head = list->sentinel();
+    list->tail = list->sentinel();
+    list->count = 0;
+    while (cur != list->sentinel()) {
+        LiNode* nxt = cur->next;
+        cur->link.unlink();
+        li_free(cur, li_file, -6, 0);
+        cur = nxt;
+    }
+}
+void sub_1406E53A0(void*, void* ctx, LiList* list) {
+    for (LiNode* n = list->head; n != list->sentinel(); n = n->next) {
+        n->fn(ctx, n->data);
+    }
+    LiNode* cur = list->head;
+    list->head = list->sentinel();
+    list->tail = list->sentinel();
+    list->count = 0;
+    while (cur != list->sentinel()) {
+        LiNode* nxt = cur->next;
+        cur->link.unlink();
+        li_free(cur, li_file, -6, 0);
+        cur = nxt;
+    }
+}
+void sub_1406E5470(void*, void* ctx, LiList* list) {
+    for (LiNode* n = list->head; n != list->sentinel(); n = n->next) {
+        n->fn(ctx, n->data);
+    }
+    LiNode* cur = list->head;
+    list->head = list->sentinel();
+    list->tail = list->sentinel();
+    list->count = 0;
+    while (cur != list->sentinel()) {
+        LiNode* nxt = cur->next;
+        cur->link.unlink();
+        li_free(cur, li_file, -6, 0);
+        cur = nxt;
+    }
+}
+void sub_1406E5540(void*, void* ctx, LiList* list) {
+    for (LiNode* n = list->head; n != list->sentinel(); n = n->next) {
+        n->fn(ctx, n->data);
+    }
+    LiNode* cur = list->head;
+    list->head = list->sentinel();
+    list->tail = list->sentinel();
+    list->count = 0;
+    while (cur != list->sentinel()) {
+        LiNode* nxt = cur->next;
+        cur->link.unlink();
+        li_free(cur, li_file, -6, 0);
+        cur = nxt;
+    }
+}
+void sub_1406E5610(void*, void* ctx, LiList* list) {
+    for (LiNode* n = list->head; n != list->sentinel(); n = n->next) {
+        n->fn(ctx, n->data);
+    }
+    LiNode* cur = list->head;
+    list->head = list->sentinel();
+    list->tail = list->sentinel();
+    list->count = 0;
+    while (cur != list->sentinel()) {
+        LiNode* nxt = cur->next;
+        cur->link.unlink();
+        li_free(cur, li_file, -6, 0);
+        cur = nxt;
+    }
+}
+void sub_1406E56E0(void*, void* ctx, LiList* list) {
+    for (LiNode* n = list->head; n != list->sentinel(); n = n->next) {
+        n->fn(ctx, n->data);
+    }
+    LiNode* cur = list->head;
+    list->head = list->sentinel();
+    list->tail = list->sentinel();
+    list->count = 0;
+    while (cur != list->sentinel()) {
+        LiNode* nxt = cur->next;
+        cur->link.unlink();
+        li_free(cur, li_file, -6, 0);
+        cur = nxt;
+    }
+}
+void sub_1406E57B0(void*, void* ctx, LiList* list) {
+    for (LiNode* n = list->head; n != list->sentinel(); n = n->next) {
+        n->fn(ctx, n->data);
+    }
+    LiNode* cur = list->head;
+    list->head = list->sentinel();
+    list->tail = list->sentinel();
+    list->count = 0;
+    while (cur != list->sentinel()) {
+        LiNode* nxt = cur->next;
+        cur->link.unlink();
+        li_free(cur, li_file, -6, 0);
+        cur = nxt;
+    }
+}
+void sub_1406E5880(void*, void* ctx, LiList* list) {
+    for (LiNode* n = list->head; n != list->sentinel(); n = n->next) {
+        n->fn(ctx, n->data);
+    }
+    LiNode* cur = list->head;
+    list->head = list->sentinel();
+    list->tail = list->sentinel();
+    list->count = 0;
+    while (cur != list->sentinel()) {
+        LiNode* nxt = cur->next;
+        cur->link.unlink();
+        li_free(cur, li_file, -6, 0);
+        cur = nxt;
+    }
+}
+void sub_1406E5950(void*, void* ctx, LiList* list) {
+    for (LiNode* n = list->head; n != list->sentinel(); n = n->next) {
+        n->fn(ctx, n->data);
+    }
+    LiNode* cur = list->head;
+    list->head = list->sentinel();
+    list->tail = list->sentinel();
+    list->count = 0;
+    while (cur != list->sentinel()) {
+        LiNode* nxt = cur->next;
+        cur->link.unlink();
+        li_free(cur, li_file, -6, 0);
+        cur = nxt;
+    }
+}
+void sub_1406E5A20(void*, void* ctx, LiList* list) {
+    for (LiNode* n = list->head; n != list->sentinel(); n = n->next) {
+        n->fn(ctx, n->data);
+    }
+    LiNode* cur = list->head;
+    list->head = list->sentinel();
+    list->tail = list->sentinel();
+    list->count = 0;
+    while (cur != list->sentinel()) {
+        LiNode* nxt = cur->next;
+        cur->link.unlink();
+        li_free(cur, li_file, -6, 0);
+        cur = nxt;
+    }
+}
+void sub_1406E5AF0(void*, void* ctx, LiList* list) {
+    for (LiNode* n = list->head; n != list->sentinel(); n = n->next) {
+        n->fn(ctx, n->data);
+    }
+    LiNode* cur = list->head;
+    list->head = list->sentinel();
+    list->tail = list->sentinel();
+    list->count = 0;
+    while (cur != list->sentinel()) {
+        LiNode* nxt = cur->next;
+        cur->link.unlink();
+        li_free(cur, li_file, -6, 0);
+        cur = nxt;
+    }
+}
+void sub_1406F3140(void*, void* ctx, LiList* list) {
+    for (LiNode* n = list->head; n != list->sentinel(); n = n->next) {
+        n->fn(ctx, n->data);
+    }
+    LiNode* cur = list->head;
+    list->head = list->sentinel();
+    list->tail = list->sentinel();
+    list->count = 0;
+    while (cur != list->sentinel()) {
+        LiNode* nxt = cur->next;
+        cur->link.unlink();
+        li_free(cur, li_file, -6, 0);
+        cur = nxt;
+    }
+}
+} // namespace wow
