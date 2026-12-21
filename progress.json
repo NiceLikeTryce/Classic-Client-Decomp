@@ -2,13 +2,13 @@
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
   "total_functions": 261947,
-  "matched_functions": 56678,
-  "wip_functions": 166280,
-  "total_bytes": 40660275,
-  "matched_bytes": 2074817,
-  "wip_bytes": 30292377,
+  "matched_functions": 56679,
+  "wip_functions": 166279,
+  "total_bytes": 40660171,
+  "matched_bytes": 2074822,
+  "wip_bytes": 30292268,
   "matched_percent_bytes": 5.1028,
-  "matched_percent_functions": 21.6372,
+  "matched_percent_functions": 21.6376,
   "units": {
     "": {
       "total_f": 1608,
@@ -173,10 +173,10 @@
     },
     "src/game/block_023.cpp": {
       "total_f": 1822,
-      "total_b": 309466,
-      "matched_f": 24,
-      "matched_b": 395,
-      "wip_f": 1583
+      "total_b": 309362,
+      "matched_f": 25,
+      "matched_b": 400,
+      "wip_f": 1582
     },
     "src/game/block_024.cpp": {
       "total_f": 1550,
