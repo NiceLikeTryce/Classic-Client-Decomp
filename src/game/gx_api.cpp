@@ -173679,3 +173679,269 @@ u8* sub_141DFA460(u8* self) {
     return self;
 }
 } // namespace wow
+
+// --- Bulk ds_packet sweep (4 functions, 353 bytes, 100.0%) ---
+namespace wow {
+extern void ds_get_u8(void*, u8*); extern void ds_get_u16(void*, u16*);
+extern void ds_get_u32(void*, u32*); extern void ds_get_guid(void*, void*);
+void sub_140B275D0(u8* self, void* ds) {
+    union { u8 b; u16 w; u32 u; } t;
+    t.u = 0; ds_get_u32(ds, &t.u);
+    *reinterpret_cast<u32*>(self + 0x20) = t.u;
+    ds_get_guid(ds, self + 0x28);
+    t.u = 0; ds_get_u32(ds, &t.u);
+    *reinterpret_cast<u32*>(self + 0x38) = t.u;
+}
+void sub_140B28000(u8* self, void* ds) {
+    union { u8 b; u16 w; u32 u; } t;
+    t.b = 0; ds_get_u8(ds, &t.b);
+    *reinterpret_cast<u32*>(self + 0x20) = t.b >> 4;
+    t.u = 0; ds_get_u32(ds, &t.u);
+    *reinterpret_cast<u32*>(self + 0x24) = t.u;
+}
+void sub_140B33160(u8* self, void* ds) {
+    union { u8 b; u16 w; u32 u; } t;
+    t.b = 0; ds_get_u8(ds, &t.b);
+    self[0x20] = t.b;
+    ds_get_guid(ds, self + 0x28);
+    t.u = 0; ds_get_u32(ds, &t.u);
+    *reinterpret_cast<u32*>(self + 0x38) = t.u;
+}
+void sub_140BEC670(u8* self, void* ds) {
+    union { u8 b; u16 w; u32 u; } t;
+    t.w = 0; ds_get_u16(ds, &t.w);
+    *reinterpret_cast<u16*>(self + 0x0) = t.w;
+    t.b = 0; ds_get_u8(ds, &t.b);
+    self[0x2] = t.b;
+}
+} // namespace wow
+
+// --- Batch 1318 packet constructor (sub_1424F8EA0, 98B, 100.0%) ---
+namespace wow {
+extern void read_be9160(void*, void*, u8);
+extern void ds_get_u32_24f(void*, u32*);
+extern void* vt_24f8ea0;
+u8* sub_1424F8EA0(u8* self, void* a1, void* a2, void* ds, u32 a4) {
+    *reinterpret_cast<u32*>(self + 0x18) = a4;
+    *reinterpret_cast<void**>(self + 8) = a1;
+    *reinterpret_cast<void**>(self) = &vt_24f8ea0;
+    *reinterpret_cast<void**>(self + 0x10) = a2;
+    read_be9160(self + 0x20, ds, 1);
+    u32 v = 0;
+    ds_get_u32_24f(ds, &v);
+    *reinterpret_cast<u32*>(self + 0x40) = v;
+    return self;
+}
+} // namespace wow
+
+// --- Batch 1318 bnet destructors (3 functions, 599B, 100.0%) ---
+namespace wow {
+struct S_bnet18 { void* ptr; u64 len; i64 cap; };
+struct E_bnet18 { void (**vtbl)(void*, u32); };
+extern S_bnet18* empty_bnet18;
+extern const char file_bnet18[];
+extern void free6_bnet18(void*, const char*, int, u32);
+extern void del_bnet18(void*, u64);
+extern void freea_bnet18(void*);
+extern void base_cecb0_18(void*);
+
+extern void* vt_1403A8A60;
+void sub_1403A8A60(u8* self) {
+    *reinterpret_cast<void**>(self) = &vt_1403A8A60;
+    if (S_bnet18* s = *reinterpret_cast<S_bnet18**>(self + 0x38); s != empty_bnet18 && s) {
+        if (s->cap >= 0) free6_bnet18(s->ptr, file_bnet18, -6, 0);
+        del_bnet18(s, 0x28);
+    }
+    if (S_bnet18* s = *reinterpret_cast<S_bnet18**>(self + 0x48); s != empty_bnet18 && s) {
+        if (s->cap >= 0) free6_bnet18(s->ptr, file_bnet18, -6, 0);
+        del_bnet18(s, 0x28);
+    }
+    if (S_bnet18* s = *reinterpret_cast<S_bnet18**>(self + 0x50); s != empty_bnet18 && s) {
+        if (s->cap >= 0) free6_bnet18(s->ptr, file_bnet18, -6, 0);
+        del_bnet18(s, 0x28);
+    }
+    if (*reinterpret_cast<i64*>(self + 0x18) >= 0) {
+        free6_bnet18(*reinterpret_cast<void**>(self + 8), file_bnet18, -6, 0);
+    }
+    base_cecb0_18(self);
+}
+
+extern void* vt_1403CC970;
+void sub_1403CC970(u8* self) {
+    *reinterpret_cast<void**>(self) = &vt_1403CC970;
+    if (S_bnet18* s = *reinterpret_cast<S_bnet18**>(self + 0x38); s != empty_bnet18 && s) {
+        if (s->cap >= 0) free6_bnet18(s->ptr, file_bnet18, -6, 0);
+        del_bnet18(s, 0x28);
+    }
+    if (*reinterpret_cast<i64*>(self + 0x18) >= 0) {
+        free6_bnet18(*reinterpret_cast<void**>(self + 8), file_bnet18, -6, 0);
+    }
+    base_cecb0_18(self);
+}
+
+extern void* vt_1403B76C0;
+void sub_1403B76C0(u8* self) {
+    *reinterpret_cast<void**>(self) = &vt_1403B76C0;
+    for (int i = 0; i < *reinterpret_cast<i32*>(self + 0x64); ++i) {
+        E_bnet18* e = (*reinterpret_cast<E_bnet18***>(self + 0x58))[i];
+        if (e) e->vtbl[0](e, 1);
+    }
+    freea_bnet18(*reinterpret_cast<void**>(self + 0x58));
+    for (int i = 0; i < *reinterpret_cast<i32*>(self + 0x44); ++i) {
+        E_bnet18* e = (*reinterpret_cast<E_bnet18***>(self + 0x38))[i];
+        if (e) e->vtbl[0](e, 1);
+    }
+    freea_bnet18(*reinterpret_cast<void**>(self + 0x38));
+    if (*reinterpret_cast<i64*>(self + 0x18) >= 0) {
+        free6_bnet18(*reinterpret_cast<void**>(self + 8), file_bnet18, -6, 0);
+    }
+    base_cecb0_18(self);
+}
+} // namespace wow
+
+// --- Batch 1318 extra dtors (2 functions, 214B, 100.0%) ---
+namespace wow {
+extern void* vt_1f8d3b0_a; extern void* vt_1f8d3b0_b;
+extern void call_1f8cbb0(void*); extern void tail_1f92b30(void*, void*);
+void sub_141F8D3B0(u8* self) {
+    *reinterpret_cast<void**>(self) = &vt_1f8d3b0_a;
+    *reinterpret_cast<void**>(self + 0x10) = &vt_1f8d3b0_b;
+    call_1f8cbb0(self + 0x48);
+    tail_1f92b30(self + 0x20, *reinterpret_cast<void**>(self + 0x20));
+}
+
+struct S_1f08000 { void* ptr; u64 len; i64 cap; };
+struct E_1f08000 { void (**vtbl)(void*, u32); };
+extern void* vt_1f08000; extern S_1f08000* empty_1f08000; extern const char file_1f08000[];
+extern u8* def_1f08000;
+extern void free6_1f08000(void*, const char*, int, u32);
+extern void del_1f08000(void*, u64);
+extern void unk_1f08000(void*);
+extern void base_1f08000(void*);
+void sub_141F08000(u8* self) {
+    *reinterpret_cast<void**>(self) = &vt_1f08000;
+    if (S_1f08000* s = *reinterpret_cast<S_1f08000**>(self + 0x28); s != empty_1f08000 && s) {
+        if (s->cap >= 0) free6_1f08000(s->ptr, file_1f08000, -6, 0);
+        del_1f08000(s, 0x28);
+    }
+    if (self != def_1f08000) {
+        if (E_1f08000* m = *reinterpret_cast<E_1f08000**>(self + 0x18)) m->vtbl[0](m, 1);
+        if (E_1f08000* m = *reinterpret_cast<E_1f08000**>(self + 0x20)) m->vtbl[0](m, 1);
+    }
+    unk_1f08000(self + 8);
+    base_1f08000(self);
+}
+} // namespace wow
+
+// --- Batch 1318 finishers (100.0%) ---
+namespace wow {
+using u8 = std::uint8_t;
+using u32 = std::uint32_t;
+using u64 = std::uint64_t;
+using i64 = std::int64_t;
+
+struct S_18f { void* ptr; u64 len; i64 cap; };
+struct E_18f { void (**vtbl)(void*, u32); };
+extern S_18f* empty_18f;
+extern const char file_18f[];
+extern void free6_18f(void*, const char*, int, u32);
+extern void del_18f(void*, u64);
+extern void unk_18f(void*);
+extern void base_18f(void*);
+
+extern void* vt_1f07f60; extern u8* def_1f07f60;
+void sub_141F07F60(u8* self) {
+    *reinterpret_cast<void**>(self) = &vt_1f07f60;
+    if (S_18f* s = *reinterpret_cast<S_18f**>(self + 0x28); s != empty_18f && s) {
+        if (s->cap >= 0) free6_18f(s->ptr, file_18f, -6, 0);
+        del_18f(s, 0x28);
+    }
+    if (self != def_1f07f60) {
+        if (E_18f* m = *reinterpret_cast<E_18f**>(self + 0x18)) m->vtbl[0](m, 1);
+        if (E_18f* m = *reinterpret_cast<E_18f**>(self + 0x20)) m->vtbl[0](m, 1);
+    }
+    unk_18f(self + 8);
+    base_18f(self);
+}
+
+extern void* vt_2236b00; extern u8* def_2236b00;
+void sub_142236B00(u8* self) {
+    *reinterpret_cast<void**>(self) = &vt_2236b00;
+    if (S_18f* s = *reinterpret_cast<S_18f**>(self + 0x18); s != empty_18f && s) {
+        if (s->cap >= 0) free6_18f(s->ptr, file_18f, -6, 0);
+        del_18f(s, 0x28);
+    }
+    if (S_18f* s = *reinterpret_cast<S_18f**>(self + 0x28); s != empty_18f && s) {
+        if (s->cap >= 0) free6_18f(s->ptr, file_18f, -6, 0);
+        del_18f(s, 0x28);
+    }
+    if (S_18f* s = *reinterpret_cast<S_18f**>(self + 0x30); s != empty_18f && s) {
+        if (s->cap >= 0) free6_18f(s->ptr, file_18f, -6, 0);
+        del_18f(s, 0x28);
+    }
+    if (S_18f* s = *reinterpret_cast<S_18f**>(self + 0x40); s != empty_18f && s) {
+        if (s->cap >= 0) free6_18f(s->ptr, file_18f, -6, 0);
+        del_18f(s, 0x28);
+    }
+    if (self != def_2236b00) {
+        if (E_18f* m = *reinterpret_cast<E_18f**>(self + 0x48)) m->vtbl[0](m, 1);
+    }
+    unk_18f(self + 8);
+    base_18f(self);
+}
+} // namespace wow
+
+// --- Batch 1318 sub_1413041C0 (96B, 100.0%) ---
+namespace wow {
+using u8 = std::uint8_t;
+using u32 = std::uint32_t;
+using u64 = std::uint64_t;
+using i64 = std::int64_t;
+
+extern void* vt_13041c0; extern const char file_13041c0[];
+extern void free6_13041c0(void*, const char*, int, u32);
+extern void del_13041c0(void*, u64);
+
+u8* sub_1413041C0(u8* self, u32 flags) {
+    *reinterpret_cast<void**>(self) = &vt_13041c0;
+    if (*reinterpret_cast<i64*>(self + 0x20) >= 0) {
+        free6_13041c0(*reinterpret_cast<void**>(self + 0x10), file_13041c0, -6, 0);
+        *reinterpret_cast<void**>(self + 0x10) = nullptr;
+    }
+    if (flags & 1) del_13041c0(self, 0x138);
+    return self;
+}
+} // namespace wow
+
+// --- Batch 1318 final 2 vtable dtors (205B, 100.0%) ---
+namespace wow {
+extern void free6_b18(void*, const char*, int, u32);
+extern const char file_b18[];
+extern void* vt_4a0a10_a; extern void* vt_4a0a10_b; extern void* vt_4a0a10_c;
+extern void call_4a58c0(void*);
+void sub_1404A0A10(u8* self) {
+    *reinterpret_cast<void**>(self) = &vt_4a0a10_a;
+    *reinterpret_cast<void**>(self + 0x20) = &vt_4a0a10_b;
+    call_4a58c0(self);
+    if (*reinterpret_cast<i64*>(self + 0x48) >= 0) {
+        free6_b18(*reinterpret_cast<void**>(self + 0x38), file_b18, -6, 0);
+        *reinterpret_cast<void**>(self + 0x38) = nullptr;
+    }
+    *reinterpret_cast<void**>(self) = &vt_4a0a10_c;
+}
+extern void* vt_166dba0_a; extern void* vt_166dba0_b;
+extern void call_1670310(void*);
+void sub_14166DBA0(u8* self) {
+    *reinterpret_cast<void**>(self) = &vt_166dba0_a;
+    call_1670310(self);
+    if (*reinterpret_cast<i64*>(self + 0x38) >= 0) {
+        free6_b18(*reinterpret_cast<void**>(self + 0x28), file_b18, -6, 0);
+        *reinterpret_cast<void**>(self + 0x28) = nullptr;
+    }
+    if (*reinterpret_cast<i64*>(self + 0x20) >= 0) {
+        free6_b18(*reinterpret_cast<void**>(self + 0x10), file_b18, -6, 0);
+        *reinterpret_cast<void**>(self + 0x10) = nullptr;
+    }
+    *reinterpret_cast<void**>(self) = &vt_166dba0_b;
+}
+} // namespace wow
