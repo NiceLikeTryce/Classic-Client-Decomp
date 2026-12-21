@@ -174948,3 +174948,266 @@ void sub_1425C2E50() { if (sub_1425C2E50_p) sub_1425C2E50_fr(sub_1425C2E50_p, su
 extern void* sub_1425CA1B0_p; extern const char sub_1425CA1B0_f[]; extern void sub_1425CA1B0_fr(void*, const char*, int, int);
 void sub_1425CA1B0() { if (sub_1425CA1B0_p) sub_1425CA1B0_fr(sub_1425CA1B0_p, sub_1425CA1B0_f, -2, 0); }
 } // namespace wow
+
+// --- Batch 1324a: 3 exact 0x1425 atexit destructors (354B, 100.0%) ---
+namespace wow {
+extern void free4_b1324(void*, const char*, int, int);
+extern const char g_file_b1324[];
+
+struct SsoStr24 { void* ptr; i64 len; i64 cap; };
+struct ElemC7b80 {
+    u8 p0[0x18];
+    SsoStr24 a;
+    u8 p1[0x08];
+    SsoStr24 b;
+    SsoStr24 c;
+    u8 p3[0x10];
+};
+extern ElemC7b80 g_arr_c7b80[2];
+void sub_1425C7B80() {
+    u64 n = 2;
+    ElemC7b80* q = g_arr_c7b80 + 2;
+    do {
+        --n;
+        --q;
+        if (q->c.cap >= 0) { free4_b1324(q->c.ptr, g_file_b1324, -6, 0); q->c.ptr = nullptr; }
+        if (q->b.cap >= 0) { free4_b1324(q->b.ptr, g_file_b1324, -6, 0); q->b.ptr = nullptr; }
+        if (q->a.cap >= 0) { free4_b1324(q->a.ptr, g_file_b1324, -6, 0); q->a.ptr = nullptr; }
+    } while (n != 0);
+}
+
+struct ElemB5bb0 { SsoStr24 s; u8 pad[0x10]; };
+extern ElemB5bb0 g_arr_b5bb0[0x22];
+void sub_1425B5BB0() {
+    u64 n = 0x22;
+    ElemB5bb0* q = g_arr_b5bb0 + 0x22;
+    do {
+        --n;
+        --q;
+        if (q->s.cap >= 0) { free4_b1324(q->s.ptr, g_file_b1324, -6, 0); q->s.ptr = nullptr; }
+    } while (n != 0);
+}
+
+struct NodeBC7f0 { NodeBC7f0* prev; NodeBC7f0* next; u64 count; };
+extern NodeBC7f0 g_h_bc7f0;
+void sub_1425BC7F0() {
+    NodeBC7f0* p = g_h_bc7f0.next;
+    g_h_bc7f0.next = &g_h_bc7f0;
+    g_h_bc7f0.prev = &g_h_bc7f0;
+    g_h_bc7f0.count = 0;
+    while (p != &g_h_bc7f0) {
+        NodeBC7f0* nx = p->next;
+        free4_b1324(p, g_file_b1324, -6, 0);
+        p = nx;
+    }
+}
+} // namespace wow
+
+// --- Bulk list_sso_dtors sweep (1 functions, 91 bytes, 100.0%) ---
+namespace wow {
+struct S1E_sub_1425BC040 { void* ptr; i64 len; i64 cap; u8 pad[0x10]; }; extern S1E_sub_1425BC040 sub_1425BC040_a[4]; extern const char sub_1425BC040_f[]; extern void sub_1425BC040_fr(void*, const char*, int, int);
+void sub_1425BC040() { u64 k = 4; S1E_sub_1425BC040* q = sub_1425BC040_a + 4; do { --k; --q; if (q->cap >= 0) { sub_1425BC040_fr(q->ptr, sub_1425BC040_f, -6, 0); q->ptr = nullptr; } } while (k != 0); }
+} // namespace wow
+
+// --- Batch 1324b: sub_1425C5060 (78B, 100.0%) ---
+namespace wow {
+extern void free4_b1324b(void*, const char*, int, int);
+extern const char g_file_b1324b[];
+extern void* g_c5060_p;
+extern void* g_c5060_a;
+extern void* g_c5060_b;
+extern u32 g_c5060_f;
+extern u32 g_c5060_c;
+extern void* g_c5060_d;
+void sub_1425C5060() {
+    void* p = g_c5060_p;
+    g_c5060_a = nullptr;
+    g_c5060_b = nullptr;
+    if (p) free4_b1324b(p, g_file_b1324b, -2, 0);
+    g_c5060_f = 0;
+    g_c5060_c = 0;
+    g_c5060_d = nullptr;
+}
+} // namespace wow
+
+// --- Batch 1324c: sub_1425BD6E0 (46B) & sub_1425AE5C0 (107B) (153B, 100.0%) ---
+namespace wow {
+struct SubBD6e0 { u8 p[0x18]; void* q; };
+struct ObjBD6e0 { void* vtbl; u8 p[0x08]; SubBD6e0* s; };
+extern void* g_vtbl_bd6e0;
+extern ObjBD6e0 g_o_bd6e0;
+extern void fini_bd6e0(void*);
+void sub_1425BD6E0() {
+    g_o_bd6e0.vtbl = &g_vtbl_bd6e0;
+    if (g_o_bd6e0.s) g_o_bd6e0.s->q = nullptr;
+    fini_bd6e0(&g_o_bd6e0);
+}
+
+extern void* g_vtbl_ae5c0;
+extern void* g_fn_ae5c0;
+extern void fn_a_ae5c0(void*);
+extern void fn_b_ae5c0(void*);
+extern void fn_c_ae5c0(void*);
+struct ObjAE5c0 {
+    void* vtbl;
+    u8 p0[8];
+    void** fn_tab;
+    u8 p1[0x18];
+    bool init;
+};
+extern ObjAE5c0 g_o_ae5c0;
+void sub_1425AE5C0() {
+    g_o_ae5c0.vtbl = &g_vtbl_ae5c0;
+    if (g_o_ae5c0.init) {
+        fn_a_ae5c0(&g_o_ae5c0);
+        void (*f)(void*) = reinterpret_cast<void(*)(void*)>(*g_o_ae5c0.fn_tab);
+        if (f == reinterpret_cast<void(*)(void*)>(&g_fn_ae5c0)) {
+            fn_b_ae5c0(&g_o_ae5c0.fn_tab);
+        } else {
+            f(&g_o_ae5c0);
+        }
+        g_o_ae5c0.init = false;
+    }
+    fn_c_ae5c0(&g_o_ae5c0.fn_tab);
+}
+} // namespace wow
+
+// --- Bulk pb_scalardel sweep (5 functions, 865 bytes, 100.0%) ---
+namespace wow {
+struct PbSDs { void* ptr; i64 len; i64 cap; };
+struct PbSDv { virtual void d(int) = 0; };
+extern void pbsd_free(void*, const char*, int, int);
+extern void pbsd_del(void*, u64);
+extern const char pbsd_file[];
+struct PbSD_sub_141E06DA0 { void* v; u64 m; u8 p0[0x8]; PbSDv* sub; u8 p1[0x8]; PbSDs* str; }; extern void* sub_141E06DA0_vt; extern PbSDs* sub_141E06DA0_ds; extern PbSD_sub_141E06DA0* sub_141E06DA0_dself; extern void sub_141E06DA0_meta(u64*); extern void sub_141E06DA0_base(void*);
+PbSD_sub_141E06DA0* sub_141E06DA0(PbSD_sub_141E06DA0* self, int flags) { self->v = &sub_141E06DA0_vt; PbSDs* s = self->str; if (s != sub_141E06DA0_ds && s) { if (s->cap >= 0) pbsd_free(s->ptr, pbsd_file, -6, 0); pbsd_del(s, 0x28); } if (self != sub_141E06DA0_dself && self->sub) self->sub->d(1); sub_141E06DA0_meta(&self->m); sub_141E06DA0_base(self); if (flags & 1) pbsd_del(self, 0x30); return self; }
+struct PbSD_sub_141E07F60 { void* v; u64 m; u8 p0[0x8]; PbSDv* sub; PbSDs* str; }; extern void* sub_141E07F60_vt; extern PbSDs* sub_141E07F60_ds; extern PbSD_sub_141E07F60* sub_141E07F60_dself; extern void sub_141E07F60_meta(u64*); extern void sub_141E07F60_base(void*);
+PbSD_sub_141E07F60* sub_141E07F60(PbSD_sub_141E07F60* self, int flags) { self->v = &sub_141E07F60_vt; PbSDs* s = self->str; if (s != sub_141E07F60_ds && s) { if (s->cap >= 0) pbsd_free(s->ptr, pbsd_file, -6, 0); pbsd_del(s, 0x28); } if (self != sub_141E07F60_dself && self->sub) self->sub->d(1); sub_141E07F60_meta(&self->m); sub_141E07F60_base(self); if (flags & 1) pbsd_del(self, 0x28); return self; }
+struct PbSD_sub_141E3FE00 { void* v; u64 m; u8 p0[0x8]; PbSDv* sub; PbSDs* str; }; extern void* sub_141E3FE00_vt; extern PbSDs* sub_141E3FE00_ds; extern PbSD_sub_141E3FE00* sub_141E3FE00_dself; extern void sub_141E3FE00_meta(u64*); extern void sub_141E3FE00_base(void*);
+PbSD_sub_141E3FE00* sub_141E3FE00(PbSD_sub_141E3FE00* self, int flags) { self->v = &sub_141E3FE00_vt; PbSDs* s = self->str; if (s != sub_141E3FE00_ds && s) { if (s->cap >= 0) pbsd_free(s->ptr, pbsd_file, -6, 0); pbsd_del(s, 0x28); } if (self != sub_141E3FE00_dself && self->sub) self->sub->d(1); sub_141E3FE00_meta(&self->m); sub_141E3FE00_base(self); if (flags & 1) pbsd_del(self, 0x28); return self; }
+struct PbSD_sub_141EE38E0 { void* v; u64 m; u8 p0[0x8]; PbSDv* sub; PbSDs* str; }; extern void* sub_141EE38E0_vt; extern PbSDs* sub_141EE38E0_ds; extern PbSD_sub_141EE38E0* sub_141EE38E0_dself; extern void sub_141EE38E0_meta(u64*); extern void sub_141EE38E0_base(void*);
+PbSD_sub_141EE38E0* sub_141EE38E0(PbSD_sub_141EE38E0* self, int flags) { self->v = &sub_141EE38E0_vt; PbSDs* s = self->str; if (s != sub_141EE38E0_ds && s) { if (s->cap >= 0) pbsd_free(s->ptr, pbsd_file, -6, 0); pbsd_del(s, 0x28); } if (self != sub_141EE38E0_dself && self->sub) self->sub->d(1); sub_141EE38E0_meta(&self->m); sub_141EE38E0_base(self); if (flags & 1) pbsd_del(self, 0x28); return self; }
+struct PbSD_sub_141EF7080 { void* v; u64 m; u8 p0[0x8]; PbSDv* sub; PbSDs* str; }; extern void* sub_141EF7080_vt; extern PbSDs* sub_141EF7080_ds; extern PbSD_sub_141EF7080* sub_141EF7080_dself; extern void sub_141EF7080_meta(u64*); extern void sub_141EF7080_base(void*);
+PbSD_sub_141EF7080* sub_141EF7080(PbSD_sub_141EF7080* self, int flags) { self->v = &sub_141EF7080_vt; PbSDs* s = self->str; if (s != sub_141EF7080_ds && s) { if (s->cap >= 0) pbsd_free(s->ptr, pbsd_file, -6, 0); pbsd_del(s, 0x28); } if (self != sub_141EF7080_dself && self->sub) self->sub->d(1); sub_141EF7080_meta(&self->m); sub_141EF7080_base(self); if (flags & 1) pbsd_del(self, 0x28); return self; }
+} // namespace wow
+
+// --- Batch 1324d: sub_140382520 (39B, 100.0%) ---
+namespace wow {
+extern void* g_vt_382520;
+struct Obj382520 { void* v; u64 a; u64 b; u64 c; u64 d; u8 flag; };
+Obj382520* sub_140382520(Obj382520* s, u64 a, u64 b, u64 c, u64 d) {
+    s->v = &g_vt_382520;
+    s->a = a;
+    s->b = b;
+    s->c = c;
+    s->d = d;
+    s->flag = 0;
+    return s;
+}
+} // namespace wow
+
+// --- Batch 1324e: 4 exact big protobuf destructors (789B, 100.0%) ---
+namespace wow {
+extern void free4_b1324e(void*, const char*, int, int);
+extern void free1_b1324e(void*);
+extern void op_del_b1324e(void*, u64);
+extern const char g_file_b1324e[];
+extern void meta_dtor_b1324e(u64*);
+extern void base_dtor_b1324e(void*);
+struct VirtB1324e { virtual void d(int) = 0; };
+struct SsoB1324e { void* ptr; i64 len; i64 cap; };
+
+struct PbA_dfa540 {
+    void* v; u64 m; u64 pad;
+    VirtB1324e** arr; u32 cap; int n;
+    u64 pad2;
+    void* arr2;
+    u64 pad3[2];
+    SsoB1324e* str;
+};
+extern void* g_vt_dfa540;
+extern SsoB1324e* g_def_str_dfa540;
+void sub_141DFA540(PbA_dfa540* s) {
+    s->v = &g_vt_dfa540;
+    SsoB1324e* st = s->str;
+    if (st != g_def_str_dfa540 && st) {
+        if (st->cap >= 0) free4_b1324e(st->ptr, g_file_b1324e, -6, 0);
+        op_del_b1324e(st, 0x28);
+    }
+    free1_b1324e(s->arr2);
+    for (int i = 0; i < s->n; ++i) { if (s->arr[i]) s->arr[i]->d(1); }
+    free1_b1324e(s->arr);
+    meta_dtor_b1324e(&s->m);
+    base_dtor_b1324e(s);
+}
+
+struct PbB_e5cae0 {
+    void* v; u64 m; u64 pad;
+    VirtB1324e* s0; VirtB1324e* s1; u64 pad2;
+    void* arr2; u64 pad3;
+    VirtB1324e** arr; u32 cap; int n;
+};
+extern void* g_vt_e5cae0;
+extern PbB_e5cae0* g_def_e5cae0;
+void sub_141E5CAE0(PbB_e5cae0* s) {
+    s->v = &g_vt_e5cae0;
+    if (s != g_def_e5cae0) {
+        if (s->s0) s->s0->d(1);
+        if (s->s1) s->s1->d(1);
+    }
+    for (int i = 0; i < s->n; ++i) { if (s->arr[i]) s->arr[i]->d(1); }
+    free1_b1324e(s->arr);
+    free1_b1324e(s->arr2);
+    meta_dtor_b1324e(&s->m);
+    base_dtor_b1324e(s);
+}
+
+struct PbC_f07e10 {
+    void* v; u64 m; u64 pad;
+    VirtB1324e** arr; u32 cap; int n;
+    u64 pad2;
+    VirtB1324e* s0; VirtB1324e* s1; VirtB1324e* s2; VirtB1324e* s3;
+};
+extern void* g_vt_f07e10;
+extern PbC_f07e10* g_def_f07e10;
+void sub_141F07E10(PbC_f07e10* s) {
+    s->v = &g_vt_f07e10;
+    if (s != g_def_f07e10) {
+        if (s->s0) s->s0->d(1);
+        if (s->s1) s->s1->d(1);
+        if (s->s2) s->s2->d(1);
+        if (s->s3) s->s3->d(1);
+    }
+    for (int i = 0; i < s->n; ++i) { if (s->arr[i]) s->arr[i]->d(1); }
+    free1_b1324e(s->arr);
+    meta_dtor_b1324e(&s->m);
+    base_dtor_b1324e(s);
+}
+
+struct PbD_ef6bd0 {
+    void* v; u64 m; u64 pad;
+    SsoB1324e* str;
+    VirtB1324e** arr; u32 cap; int n;
+    u64 pad2;
+    VirtB1324e* s0; VirtB1324e* s1;
+};
+extern void* g_vt_ef6bd0;
+extern SsoB1324e* g_def_str_ef6bd0;
+extern PbD_ef6bd0* g_def_ef6bd0;
+void sub_141EF6BD0(PbD_ef6bd0* s) {
+    s->v = &g_vt_ef6bd0;
+    SsoB1324e* st = s->str;
+    if (st != g_def_str_ef6bd0 && st) {
+        if (st->cap >= 0) free4_b1324e(st->ptr, g_file_b1324e, -6, 0);
+        op_del_b1324e(st, 0x28);
+    }
+    if (s != g_def_ef6bd0) {
+        if (s->s0) s->s0->d(1);
+        if (s->s1) s->s1->d(1);
+    }
+    for (int i = 0; i < s->n; ++i) { if (s->arr[i]) s->arr[i]->d(1); }
+    free1_b1324e(s->arr);
+    meta_dtor_b1324e(&s->m);
+    base_dtor_b1324e(s);
+}
+} // namespace wow
