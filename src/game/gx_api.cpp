@@ -201055,3 +201055,98 @@ void sub_142516EB0(unsigned char* self) {
     a->data = nullptr;
 }
 } // namespace wow
+
+// --- Bulk pb_checkne sweep (17 functions, 2,234 bytes, 100.0%) ---
+namespace wow {
+struct PbLogMsg {
+    unsigned char buf[0x40];
+    PbLogMsg(int level, const char* file, int line);
+    ~PbLogMsg();
+    PbLogMsg& operator<<(const char* s);
+};
+struct PbLogFinisher { void operator=(PbLogMsg& m); };
+extern const char pb_check_file[];
+extern const char pb_check_text[];
+extern void pb_check_merge(void* dst, const void* src);
+}
+namespace wow {
+void sub_1403B0500(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xe8a) << pb_check_text);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+void sub_1403B0790(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xd16) << pb_check_text);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+void sub_141DCCB00(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x442) << pb_check_text);
+    pb_check_merge(self + 0x18, from + 0x18);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+void sub_141DF3580(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x3fb) << pb_check_text);
+    pb_check_merge(self + 0x18, from + 0x18);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+void sub_141DF38C0(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x31f) << pb_check_text);
+    pb_check_merge(self + 0x18, from + 0x18);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+void sub_141E5ED70(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xb18) << pb_check_text);
+    pb_check_merge(self + 0x18, from + 0x18);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+void sub_141E71660(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1fd) << pb_check_text);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+void sub_141E71760(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x5e1) << pb_check_text);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+void sub_141EBDCD0(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x740) << pb_check_text);
+    pb_check_merge(self + 0x18, from + 0x18);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+void sub_141EBDDE0(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x81c) << pb_check_text);
+    pb_check_merge(self + 0x18, from + 0x18);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+void sub_141EEB260(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xc93) << pb_check_text);
+    pb_check_merge(self + 0x18, from + 0x18);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+void sub_141EEB370(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xd6f) << pb_check_text);
+    pb_check_merge(self + 0x18, from + 0x18);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+void sub_141F0A690(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x445) << pb_check_text);
+    pb_check_merge(self + 0x18, from + 0x18);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+void sub_141F0B5F0(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x658) << pb_check_text);
+    pb_check_merge(self + 0x18, from + 0x18);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+void sub_141F0B700(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xf1d) << pb_check_text);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+void sub_141F24940(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xe6c) << pb_check_text);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+void sub_14223F4B0(unsigned char* self, const unsigned char* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x238d) << pb_check_text);
+    pb_check_merge(self + 0x18, from + 0x18);
+    pb_check_merge(self + 0x8, from + 0x8);
+}
+} // namespace wow
