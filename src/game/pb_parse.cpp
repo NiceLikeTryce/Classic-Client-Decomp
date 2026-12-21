@@ -1514,3 +1514,769 @@ bool sub_142244350(PbR* self, CodedInputR* input) {
     }
 }
 } // namespace wow
+
+// --- sweep_pb_parse_alloc exact matches ---
+namespace wow {
+struct CodedInputA {
+    void* pad0; const unsigned char* buf; const unsigned char* buf_end;
+    int total_bytes_read; int pad14; unsigned int last_tag; bool legitimate_message_end;
+    unsigned char pad25[3]; int current_limit; int buffer_size_after_limit;
+    int pad30; int pad34; int recursion_depth; int recursion_limit;
+    unsigned int read_tag_fallback(); bool read_varint32_fb(unsigned int* out);
+    int push_limit(int byte_limit); void pop_limit(int limit);
+    __forceinline TagPair rtwc(unsigned int cutoff) {
+        if (buf < buf_end) { unsigned char b = *buf; if (static_cast<signed char>(b) > 0) { ++buf; last_tag = b; return {b, true}; } }
+        unsigned int t = read_tag_fallback(); last_tag = t;
+        if (t - 1u < cutoff) return {t, true}; return {t, false};
+    }
+    __forceinline bool expect_at_end() { if (buf == buf_end && (buffer_size_after_limit != 0 || total_bytes_read == current_limit)) { last_tag = 0; legitimate_message_end = true; return true; } return false; }
+    __forceinline bool read_message(PbSubMsg* msg) {
+        unsigned int len;
+        if (buf < buf_end && *buf < 0x80u) { len = *buf++; } else { if (!read_varint32_fb(&len)) return false; }
+        ++recursion_depth; if (recursion_depth > recursion_limit) return false;
+        int limit = push_limit(static_cast<int>(len));
+        if (!msg->merge_partial(this)) return false;
+        if (!legitimate_message_end) return false;
+        pop_limit(limit); if (recursion_depth > 0) --recursion_depth; return true;
+    }
+};
+struct PbA { unsigned char raw[0x100]; void** unk_ptr() { return reinterpret_cast<void**>(raw + 8); } unsigned int& hb(int off) { return *reinterpret_cast<unsigned int*>(raw + off); } PbSubMsg*& sub_at(int off) { return *reinterpret_cast<PbSubMsg**>(raw + off); } };
+extern const char g_pba_file[];
+extern void* pba_alloc(unsigned int sz, int flags, const char* file, unsigned int hash, int line);
+extern PbSubMsg* pba_sub_ctor(void* mem);
+extern bool pb_skip_field(CodedInputA* input, unsigned int tag, void** unk);
+static __forceinline unsigned int pba_fnv1a(const char* s) {
+    unsigned int h = 0x811c9dc5u; const unsigned char* p = reinterpret_cast<const unsigned char*>(s); unsigned int c;
+    while ((c = *p++) != 0) { h = (c ^ h) * 0x1000193u; }
+    return h;
+}
+bool sub_141E1B420(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x58, 0xb, g_pba_file, pba_fnv1a("D"), 0x36db);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1BCC0(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x68, 0xb, g_pba_file, pba_fnv1a("D"), 0x2dd4);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1C340(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x58, 0xb, g_pba_file, pba_fnv1a("D"), 0x378e);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1CC00(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x58, 0xb, g_pba_file, pba_fnv1a("D"), 0x386a);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1CF30(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x58, 0xb, g_pba_file, pba_fnv1a("D"), 0x3192);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1DC30(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x70, 0xb, g_pba_file, pba_fnv1a("D"), 0x21f7);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1DF60(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x70, 0xb, g_pba_file, pba_fnv1a("D"), 0x2a59);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1F0A0(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x58, 0xb, g_pba_file, pba_fnv1a("D"), 0x3bcd);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1F3F0(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x68, 0xb, g_pba_file, pba_fnv1a("D"), 0x3478);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1FF90(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x68, 0xb, g_pba_file, pba_fnv1a("D"), 0x2ca2);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E20670(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x68, 0xb, g_pba_file, pba_fnv1a("D"), 0x2f84);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E47540(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x28, 0xb, g_pba_file, pba_fnv1a("D"), 0x127f);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E8E090(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x20, 0xb, g_pba_file, pba_fnv1a("D"), 0x64d);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E8E450(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x58, 0xb, g_pba_file, pba_fnv1a("D"), 0x4d7);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E8EDB0(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x58, 0xb, g_pba_file, pba_fnv1a("D"), 0x427);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E8EF70(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x20, 0xb, g_pba_file, pba_fnv1a("D"), 0x454);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141EA15D0(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x28, 0xb, g_pba_file, pba_fnv1a("D"), 0x635);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141EA1AD0(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x28, 0xb, g_pba_file, pba_fnv1a("D"), 0x662);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141EA1C90(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x28, 0xb, g_pba_file, pba_fnv1a("D"), 0x68f);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141EBF0E0(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x28, 0xb, g_pba_file, pba_fnv1a("D"), 0xf28);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141EBF2A0(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x28, 0xb, g_pba_file, pba_fnv1a("D"), 0xf55);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141EBF890(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x28, 0xb, g_pba_file, pba_fnv1a("D"), 0xdff);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141EBFE20(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x28, 0xb, g_pba_file, pba_fnv1a("D"), 0xefb);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141EC0460(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x20, 0xb, g_pba_file, pba_fnv1a("D"), 0xbbd);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141EF9D10(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x28, 0xb, g_pba_file, pba_fnv1a("D"), 0x872);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141EFA1F0(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x28, 0xb, g_pba_file, pba_fnv1a("D"), 0x845);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141EFFDF0(PbA* self, CodedInputA* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    self->hb(0x10) |= 1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba_alloc(0x58, 0xb, g_pba_file, pba_fnv1a("D"), 0xfb);
+                        sub = mem ? pba_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                    continue;
+                } else goto hu;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+} // namespace wow
