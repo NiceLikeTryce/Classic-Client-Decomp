@@ -7505,3 +7505,303 @@ void sub_142237530(PbD5* self) {
     pbd_base_dtor(self);
 }
 } // namespace wow
+
+// --- sweep_pb_new exact matches ---
+namespace wow {
+struct PbNUnk {
+    char* ptr;
+    unsigned long long len;
+    unsigned long long cap;
+    char sso[16];
+    __forceinline void init() {
+        len = 0;
+        ptr = sso;
+        cap = 0x800000000000000full;
+        *ptr = 0;
+    }
+};
+struct PbN {
+    const void* const* vtbl;
+    PbNUnk unk;
+    unsigned char body[0x100];
+};
+extern const void* const g_pbn_vtbl[];
+extern const char g_pbn_file[];
+extern void* pbn_alloc(unsigned int sz, int flags, const char* file, unsigned int hash, int line);
+extern void pbn_shared_ctor(PbN* self);
+static __forceinline unsigned int pbn_fnv1a(const char* s) {
+    unsigned int h = 0x811c9dc5u;
+    const unsigned char* p = reinterpret_cast<const unsigned char*>(s);
+    unsigned int c;
+    while ((c = *p++) != 0) {
+        h = (c ^ h) * 0x1000193u;
+    }
+    return h;
+}
+}
+namespace wow {
+PbN* sub_1403A8A10(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403AB240(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403AB3C0(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403AB470(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403AB520(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403AB5D0(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403AB680(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403AB7C0(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403AB900(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403B7670(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403B9B90(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403BDFA0(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403BFC80(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403C24B0(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403C3E30(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403C52E0(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403C6EC0(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403C9320(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403CC920(PbN* self) {
+    self->vtbl = g_pbn_vtbl;
+    self->unk.init();
+    pbn_shared_ctor(self);
+    return self;
+}
+PbN* sub_1403A9660() {
+    PbN* p = static_cast<PbN*>(pbn_alloc(0x58, 0xb, g_pbn_file, pbn_fnv1a("D"), 0x79));
+    if (p) {
+        p->vtbl = g_pbn_vtbl;
+        p->unk.init();
+        pbn_shared_ctor(p);
+        return p;
+    }
+    return nullptr;
+}
+PbN* sub_1403B3B30() {
+    PbN* p = static_cast<PbN*>(pbn_alloc(0x60, 0xb, g_pbn_file, pbn_fnv1a("D"), 0x73b));
+    if (p) {
+        p->vtbl = g_pbn_vtbl;
+        p->unk.init();
+        pbn_shared_ctor(p);
+        return p;
+    }
+    return nullptr;
+}
+PbN* sub_1403B3BD0() {
+    PbN* p = static_cast<PbN*>(pbn_alloc(0x60, 0xb, g_pbn_file, pbn_fnv1a("D"), 0x4d2));
+    if (p) {
+        p->vtbl = g_pbn_vtbl;
+        p->unk.init();
+        pbn_shared_ctor(p);
+        return p;
+    }
+    return nullptr;
+}
+PbN* sub_1403B3C70() {
+    PbN* p = static_cast<PbN*>(pbn_alloc(0x50, 0xb, g_pbn_file, pbn_fnv1a("D"), 0x289));
+    if (p) {
+        p->vtbl = g_pbn_vtbl;
+        p->unk.init();
+        pbn_shared_ctor(p);
+        return p;
+    }
+    return nullptr;
+}
+PbN* sub_1403B3D10() {
+    PbN* p = static_cast<PbN*>(pbn_alloc(0x50, 0xb, g_pbn_file, pbn_fnv1a("D"), 0x393));
+    if (p) {
+        p->vtbl = g_pbn_vtbl;
+        p->unk.init();
+        pbn_shared_ctor(p);
+        return p;
+    }
+    return nullptr;
+}
+PbN* sub_1403B3DB0() {
+    PbN* p = static_cast<PbN*>(pbn_alloc(0x50, 0xb, g_pbn_file, pbn_fnv1a("D"), 0x624));
+    if (p) {
+        p->vtbl = g_pbn_vtbl;
+        p->unk.init();
+        pbn_shared_ctor(p);
+        return p;
+    }
+    return nullptr;
+}
+PbN* sub_1403B3EF0() {
+    PbN* p = static_cast<PbN*>(pbn_alloc(0x48, 0xb, g_pbn_file, pbn_fnv1a("D"), 0xd6d));
+    if (p) {
+        p->vtbl = g_pbn_vtbl;
+        p->unk.init();
+        pbn_shared_ctor(p);
+        return p;
+    }
+    return nullptr;
+}
+PbN* sub_1403B4030() {
+    PbN* p = static_cast<PbN*>(pbn_alloc(0x70, 0xb, g_pbn_file, pbn_fnv1a("D"), 0xb4a));
+    if (p) {
+        p->vtbl = g_pbn_vtbl;
+        p->unk.init();
+        pbn_shared_ctor(p);
+        return p;
+    }
+    return nullptr;
+}
+PbN* sub_1403B9350() {
+    PbN* p = static_cast<PbN*>(pbn_alloc(0x48, 0xb, g_pbn_file, pbn_fnv1a("D"), 0x206));
+    if (p) {
+        p->vtbl = g_pbn_vtbl;
+        p->unk.init();
+        pbn_shared_ctor(p);
+        return p;
+    }
+    return nullptr;
+}
+PbN* sub_1403BAE90() {
+    PbN* p = static_cast<PbN*>(pbn_alloc(0x60, 0xb, g_pbn_file, pbn_fnv1a("D"), 0x17c));
+    if (p) {
+        p->vtbl = g_pbn_vtbl;
+        p->unk.init();
+        pbn_shared_ctor(p);
+        return p;
+    }
+    return nullptr;
+}
+PbN* sub_1403BF200() {
+    PbN* p = static_cast<PbN*>(pbn_alloc(0x78, 0xb, g_pbn_file, pbn_fnv1a("D"), 0x8a));
+    if (p) {
+        p->vtbl = g_pbn_vtbl;
+        p->unk.init();
+        pbn_shared_ctor(p);
+        return p;
+    }
+    return nullptr;
+}
+PbN* sub_1403C1A60() {
+    PbN* p = static_cast<PbN*>(pbn_alloc(0x48, 0xb, g_pbn_file, pbn_fnv1a("D"), 0x74));
+    if (p) {
+        p->vtbl = g_pbn_vtbl;
+        p->unk.init();
+        pbn_shared_ctor(p);
+        return p;
+    }
+    return nullptr;
+}
+PbN* sub_1403C3730() {
+    PbN* p = static_cast<PbN*>(pbn_alloc(0x78, 0xb, g_pbn_file, pbn_fnv1a("D"), 0x89));
+    if (p) {
+        p->vtbl = g_pbn_vtbl;
+        p->unk.init();
+        pbn_shared_ctor(p);
+        return p;
+    }
+    return nullptr;
+}
+PbN* sub_1403C4DB0() {
+    PbN* p = static_cast<PbN*>(pbn_alloc(0x68, 0xb, g_pbn_file, pbn_fnv1a("D"), 0x82));
+    if (p) {
+        p->vtbl = g_pbn_vtbl;
+        p->unk.init();
+        pbn_shared_ctor(p);
+        return p;
+    }
+    return nullptr;
+}
+PbN* sub_1403CD000() {
+    PbN* p = static_cast<PbN*>(pbn_alloc(0x48, 0xb, g_pbn_file, pbn_fnv1a("D"), 0x6f));
+    if (p) {
+        p->vtbl = g_pbn_vtbl;
+        p->unk.init();
+        pbn_shared_ctor(p);
+        return p;
+    }
+    return nullptr;
+}
+} // namespace wow

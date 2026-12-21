@@ -1,13 +1,8 @@
 #!/usr/bin/env python3
-"""General 100.0%-exact bulk sweeper for protobuf New() factory functions
-(40534883ec3041b9c59d..., 524 total in .text!).
-
-Parses:
-- line_no, alloc_sz
-- vtbl store at [rbx+0]
-- optional unk_ctor(&p->unk) at [rbx+8]
-- arbitrary sequence of zeroed qword / dword / word / byte stores
-- final init(p) call
+"""Bulk sweeper for Google Protobuf New() (FNV-1a alloc + vtbl + SSO unk init + SharedCtor)
+and protobuf default constructor (vtbl + SSO unk init + SharedCtor).
+(sub_1403A9660 / sub_1403A8A10 families!)
+Outputs to src/game/pb_merge.cpp.
 """
 from __future__ import annotations
 
@@ -26,21 +21,37 @@ import match as match_mod
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "config" / "functions.csv"
-GX_PATH = ROOT / "src" / "game" / "gx_api.cpp"
+OUT_PATH = ROOT / "src" / "game" / "pb_merge.cpp"
 
-TEMPLATE_HDR = r"""
+HDR = r"""
 namespace wow {
-extern void* pbnew_alloc(unsigned int size, unsigned int flags, const char* file, unsigned int hash, int line);
-extern const void* g_pbnew_vtbl[];
-extern void pbnew_unk_ctor(void* p);
-extern void pbnew_init(void* p);
-static __forceinline unsigned int pbnew_fnv(const char* fn) {
+struct PbNUnk {
+    char* ptr;
+    unsigned long long len;
+    unsigned long long cap;
+    char sso[16];
+    __forceinline void init() {
+        len = 0;
+        ptr = sso;
+        cap = 0x800000000000000full;
+        *ptr = 0;
+    }
+};
+struct PbN {
+    const void* const* vtbl;
+    PbNUnk unk;
+    unsigned char body[0x100];
+};
+extern const void* const g_pbn_vtbl[];
+extern const char g_pbn_file[];
+extern void* pbn_alloc(unsigned int sz, int flags, const char* file, unsigned int hash, int line);
+extern void pbn_shared_ctor(PbN* self);
+static __forceinline unsigned int pbn_fnv1a(const char* s) {
     unsigned int h = 0x811c9dc5u;
-    const char* s = fn + 1;
-    unsigned int c = static_cast<unsigned char>(fn[0]);
-    while (c) {
-        h = (c ^ h) * 0x01000193u;
-        c = static_cast<unsigned char>(*s++);
+    const unsigned char* p = reinterpret_cast<const unsigned char*>(s);
+    unsigned int c;
+    while ((c = *p++) != 0) {
+        h = (c ^ h) * 0x1000193u;
     }
     return h;
 }
@@ -48,84 +59,87 @@ static __forceinline unsigned int pbnew_fnv(const char* fn) {
 """
 
 
-def parse_pbnew(cs: capstone.Cs, data: bytes, base: int, va: int):
+def parse_ctor(cs: capstone.Cs, data: bytes, base: int, va: int):
     off = va - base
-    if off < 0 or off + 240 > len(data):
+    if off < 0 or off + 80 > len(data):
         return None
-    ins = list(cs.disasm(data[off : off + 240], va))
+    ins = list(cs.disasm(data[off : off + 80], va))
+    if len(ins) < 15:
+        return None
+    # push rbx; sub rsp, 0x20; mov rbx, rcx; mov [rcx+0x10], 0; lea rax, [rip+]; mov [rcx], rax; lea rax, [rcx+0x20]; mov [rcx+8], rax; movabs rcx, 0x800000000000000f; mov [rbx+0x18], rcx; mov rcx, rbx; mov byte [rax], 0; call; mov rax, rbx; add rsp, 0x20; pop rbx; ret
+    if (
+        ins[0].op_str == "rbx"
+        and ins[1].op_str == "rsp, 0x20"
+        and ins[2].op_str == "rbx, rcx"
+        and ins[3].op_str == "qword ptr [rcx + 0x10], 0"
+        and ins[4].mnemonic == "lea"
+        and ins[5].op_str == "qword ptr [rcx], rax"
+        and ins[6].op_str == "rax, [rcx + 0x20]"
+        and ins[7].op_str == "qword ptr [rcx + 8], rax"
+        and ins[8].op_str == "rcx, 0x800000000000000f"
+        and ins[9].op_str == "qword ptr [rbx + 0x18], rcx"
+        and ins[10].op_str == "rcx, rbx"
+        and ins[11].op_str == "byte ptr [rax], 0"
+        and ins[12].mnemonic == "call"
+        and ins[13].op_str == "rax, rbx"
+        and ins[14].op_str == "rsp, 0x20"
+        and ins[15].op_str == "rbx"
+        and ins[16].mnemonic == "ret"
+    ):
+        sz = (ins[16].address + ins[16].size) - va
+        return ("ctor", va, sz, 0, 0)
+    return None
+
+
+def parse_new(cs: capstone.Cs, data: bytes, base: int, va: int):
+    off = va - base
+    if off < 0 or off + 180 > len(data):
+        return None
+    ins = list(cs.disasm(data[off : off + 180], va))
     if len(ins) < 28:
         return None
-    # Find end: `ret` followed by `add rsp, 0x30; pop rbx; ret`
-    ret1 = next((k for k in range(20, len(ins)) if ins[k].mnemonic == "ret"), None)
-    if ret1 is None or ret1 + 3 >= len(ins) or ins[ret1 + 3].mnemonic != "ret":
+    if ins[0].op_str != "rbx" or ins[1].op_str != "rsp, 0x30" or ins[2].op_str != "r9d, 0x811c9dc5":
         return None
-    sz = (ins[ret1 + 3].address + ins[ret1 + 3].size) - va
-    if sz < 100 or sz > 230:
+    mln = next((m for x in ins[8:16] if x.mnemonic == "mov" and (m := re.fullmatch(r"dword ptr \[rsp \+ 0x20\], (0x[0-9a-f]+|\d+)", x.op_str))), None)
+    msz = next((m for x in ins[8:18] if x.mnemonic == "lea" and (m := re.fullmatch(r"ecx, \[rax \+ (0x[0-9a-f]+|\d+)\]", x.op_str))), None)
+    if not mln or not msz:
         return None
-    # line_no and alloc_sz
-    ln_i = next((x for x in ins[:25] if x.mnemonic == "mov" and x.op_str.startswith("dword ptr [rsp + 0x20], ")), None)
-    if not ln_i:
-        return None
-    line_no = int(ln_i.op_str.split(", ")[1], 0)
-    sz_i1 = next((x for x in ins[:25] if x.mnemonic == "lea" and x.op_str.startswith("ecx, [rax + ")), None)
-    sz_i2 = next((x for x in ins[:25] if x.mnemonic == "lea" and x.op_str.startswith("ecx, [rdx + ")), None)
-    if sz_i1:
-        alloc_sz = int(re.search(r"\[rax \+ (0x[0-9a-f]+|\d+)\]", sz_i1.op_str).group(1), 0)
-    elif sz_i2:
-        alloc_sz = 0x0B + int(re.search(r"\[rdx \+ (0x[0-9a-f]+|\d+)\]", sz_i2.op_str).group(1), 0)
-    else:
-        return None
-
-    # Find `mov qword ptr [rbx], rax` and `call init`
-    vt_idx = next((k for k in range(20, ret1) if ins[k].mnemonic == "mov" and ins[k].op_str == "qword ptr [rbx], rax"), None)
-    if vt_idx is None:
-        return None
-    # Find `call unk_ctor` right after vt_idx (within 3 insns)
-    has_unk = any(ins[k].mnemonic == "call" for k in range(vt_idx + 1, min(vt_idx + 3, ret1)))
-    start_z = vt_idx + 2 if has_unk else vt_idx + 1
-    # Last call before ret1 must be init(rbx)
-    init_idx = next((k for k in range(ret1 - 1, start_z - 1, -1) if ins[k].mnemonic == "call"), None)
-    if init_idx is None:
-        return None
-
-    stores = []
-    for k in range(start_z, init_idx):
-        x = ins[k]
-        if x.mnemonic in ("xor", "mov") and x.op_str in ("eax, eax", "rcx, rbx"):
-            continue
-        m = re.fullmatch(r"(qword|dword|word|byte) ptr \[rbx \+ (0x[0-9a-f]+|\d+)\], (?:eax|ax|al|0)", x.op_str)
-        if x.mnemonic == "mov" and m:
-            stores.append((m.group(1), int(m.group(2), 0)))
-        else:
-            return None
-    return (va, sz, alloc_sz, line_no, has_unk, tuple(stores))
+    line = int(mln.group(1), 0)
+    alloc_sz = int(msz.group(1), 0)
+    # Find tail `add rsp, 0x30; pop rbx; ret` (possibly followed by 6-byte `xor eax, eax; add rsp, 0x30; pop rbx; ret`)
+    for k in range(20, len(ins) - 2):
+        if ins[k].op_str == "rsp, 0x30" and ins[k+1].op_str == "rbx" and ins[k+2].mnemonic == "ret":
+            if any(x.op_str == "qword ptr [rbx + 0x18], rax" for x in ins[15:k]):
+                end_ins = ins[k+2]
+                if k + 5 < len(ins) and ins[k+3].op_str == "rsp, 0x30" and ins[k+4].op_str == "rbx" and ins[k+5].mnemonic == "ret":
+                    end_ins = ins[k+5]
+                sz = (end_ins.address + end_ins.size) - va
+                return ("new", va, sz, alloc_sz, line)
+    return None
 
 
-def make_fn_code(nm: str, alloc_sz: int, line_no: int, has_unk: bool, stores: tuple) -> str:
-    type_map = {
-        "qword": "unsigned long long",
-        "dword": "unsigned int",
-        "word": "unsigned short",
-        "byte": "unsigned char",
-    }
-    lines = [
-        f"void* {nm}() {{",
-        f'    const char* fn = "D:\\\\foo.cpp";',
-        f"    void* mem = pbnew_alloc(0x{alloc_sz:x}, 0x0B, fn, pbnew_fnv(fn), 0x{line_no:x});",
-        f"    if (mem) {{",
-        f"        unsigned char* p = static_cast<unsigned char*>(mem);",
-        f"        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;",
-    ]
-    if has_unk:
-        lines.append("        pbnew_unk_ctor(p + 8);")
-    for kind, foff in stores:
-        lines.append(f"        *reinterpret_cast<{type_map[kind]}*>(p + 0x{foff:x}) = 0;")
-    lines.append("        pbnew_init(p);")
-    lines.append("        return p;")
-    lines.append("    }")
-    lines.append("    return nullptr;")
-    lines.append("}")
-    return "\n".join(lines)
+def make_fn(kind: str, nm: str, alloc_sz: int, line: int) -> str:
+    if kind == "ctor":
+        return (
+            f"PbN* {nm}(PbN* self) {{\n"
+            f"    self->vtbl = g_pbn_vtbl;\n"
+            f"    self->unk.init();\n"
+            f"    pbn_shared_ctor(self);\n"
+            f"    return self;\n"
+            f"}}"
+        )
+    return (
+        f"PbN* {nm}() {{\n"
+        f"    PbN* p = static_cast<PbN*>(pbn_alloc(0x{alloc_sz:x}, 0xb, g_pbn_file, pbn_fnv1a(\"D\"), 0x{line:x}));\n"
+        f"    if (p) {{\n"
+        f"        p->vtbl = g_pbn_vtbl;\n"
+        f"        p->unk.init();\n"
+        f"        pbn_shared_ctor(p);\n"
+        f"        return p;\n"
+        f"    }}\n"
+        f"    return nullptr;\n"
+        f"}}"
+    )
 
 
 def main() -> int:
@@ -157,33 +171,40 @@ def main() -> int:
             return True
         return False
 
-    pat = bytes.fromhex("40534883ec3041b9c59d")
     cands = []
-    pos = 0
-    while True:
-        i = data.find(pat, pos)
-        if i < 0:
-            break
-        va = base + i
-        pos = i + 1
-        parsed = parse_pbnew(cs, data, base, va)
-        if not parsed:
-            continue
-        _, sz, alloc_sz, line_no, has_unk, stores = parsed
-        if ov_matched(va, sz):
-            continue
-        cands.append((va, sz, alloc_sz, line_no, has_unk, stores))
+    seen = set()
+    for ph, fn in (
+        ("40534883ec20488bd948c7411000000000", parse_ctor),
+        ("40534883ec3041b9c59d1c81", parse_new),
+    ):
+        pat = bytes.fromhex(ph)
+        pos = 0
+        while True:
+            i = data.find(pat, pos)
+            if i < 0:
+                break
+            va = base + i
+            pos = i + 1
+            if va in seen:
+                continue
+            p = fn(cs, data, base, va)
+            if p and not ov_matched(va, p[2]):
+                seen.add(va)
+                cands.append(p)
 
-    print(f"Parsed {len(cands)} candidate protobuf New() functions")
+    counts = {}
+    for c in cands:
+        counts[c[0]] = counts.get(c[0], 0) + 1
+    print(f"Parsed {len(cands)} candidates: {counts}")
     if not cands:
         return 0
 
     compiled = {}
-    for start in range(0, len(cands), 100):
-        chunk = cands[start : start + 100]
-        src_lines = [TEMPLATE_HDR, "namespace wow {"]
-        for offset, (_va, _sz, asz, ln, hunk, st) in enumerate(chunk):
-            src_lines.append(make_fn_code(f"pbn_t_{start + offset}", asz, ln, hunk, st))
+    for start in range(0, len(cands), 80):
+        chunk = cands[start : start + 80]
+        src_lines = [HDR, "namespace wow {"]
+        for off_i, (kind, _va, _sz, asz, ln) in enumerate(chunk):
+            src_lines.append(make_fn(kind, f"pbn_t_{start + off_i}", asz, ln))
         src_lines.append("} // namespace wow")
         with tempfile.TemporaryDirectory() as td:
             cpp = Path(td) / "pbn.cpp"
@@ -196,21 +217,25 @@ def main() -> int:
                     compiled[int(m.group(1))] = (cb, rels)
 
     exact = []
-    for idx, (va, sz, asz, ln, hunk, st) in enumerate(cands):
+    misses = 0
+    for idx, item in enumerate(cands):
+        kind, va, sz = item[0], item[1], item[2]
         if idx not in compiled:
             continue
         cb, rels = compiled[idx]
-        if len(cb) == sz:
-            tb = data[va - base : va - base + sz]
-            if match_mod.compare_bytes(cb, rels, tb)[0] == sz:
-                exact.append((va, sz, asz, ln, hunk, st))
+        mb, _ = match_mod.compare_bytes(cb, rels, data[va - base : va - base + sz])
+        if len(cb) == sz and mb == sz:
+            exact.append(item)
+        else:
+            misses += 1
+            if misses <= 4:
+                print(f"  MISS {kind} 0x{va:X}: len {len(cb)} vs {sz}, match {mb}/{sz}")
 
-    tot_bytes = sum(x[1] for x in exact)
-    print(f"100.0% EXACT matches: {len(exact)} of {len(cands)} ({tot_bytes:,} bytes!)")
-    if not exact:
+    print(f"100.0% EXACT matches: {len(exact)} of {len(cands)} ({sum(x[2] for x in exact):,} bytes!)")
+    if not apply_changes or not exact:
         return 0
 
-    hit_ranges = sorted([(va, va + sz) for va, sz, _, _, _, _ in exact])
+    hit_ranges = sorted([(x[1], x[1] + x[2]) for x in exact])
     hit_starts = [s for s, _ in hit_ranges]
 
     kept_rows = []
@@ -231,66 +256,54 @@ def main() -> int:
             kept_rows.append(row)
             continue
         if row["status"].strip().lower() == "matched":
-            for s, _ in ov:
-                skipped_hits.add(s)
+            for hs, _he in ov:
+                skipped_hits.add(hs)
             kept_rows.append(row)
             continue
-        segs = [(r_va, r_end)]
-        for s, e in ov:
-            new_segs = []
-            for a, b in segs:
-                if e <= a or s >= b:
-                    new_segs.append((a, b))
-                else:
-                    if a < s:
-                        new_segs.append((a, s))
-                    if e < b:
-                        new_segs.append((e, b))
-            segs = new_segs
-        for a, b in segs:
-            nr = dict(row)
-            nr["address"] = f"0x{a:016X}"
-            if "rva" in fieldnames:
-                nr["rva"] = f"0x{a - 0x140000000:08X}"
-            nr["name"] = f"sub_{a:X}"
-            nr["size"] = str(b - a)
-            kept_rows.append(nr)
+        cur = r_va
+        for hs, he in ov:
+            if hs > cur:
+                r2 = dict(row)
+                r2["address"] = f"0x{cur:016X}"
+                r2["rva"] = f"0x{cur - 0x140000000:08X}"
+                r2["size"] = str(hs - cur)
+                r2["name"] = f"sub_{cur:X}"
+                kept_rows.append(r2)
+            cur = max(cur, he)
+        if cur < r_end:
+            r2 = dict(row)
+            r2["address"] = f"0x{cur:016X}"
+            r2["rva"] = f"0x{cur - 0x140000000:08X}"
+            r2["size"] = str(r_end - cur)
+            r2["name"] = f"sub_{cur:X}"
+            kept_rows.append(r2)
 
-    seen_addrs = {int(r["address"], 16) for r in kept_rows}
-    final_exact = [x for x in exact if x[0] not in skipped_hits and x[0] not in seen_addrs]
-    final_bytes = sum(x[1] for x in final_exact)
-    print(f"Final stampable: {len(final_exact)} ({final_bytes:,} bytes, skipped_matched_ov={len(skipped_hits)})")
+    applied = [x for x in exact if x[1] not in skipped_hits]
+    for _kind, va, sz, *_ in applied:
+        kept_rows.append(
+            {k: (
+                f"0x{va:016X}" if k == "address" else
+                f"0x{va - 0x140000000:08X}" if k == "rva" else
+                f"sub_{va:X}" if k == "name" else
+                str(sz) if k == "size" else
+                "matched" if k == "status" else
+                "src/game/pb_merge.cpp" if k == "unit" else
+                ""
+            ) for k in fieldnames}
+        )
+    kept_rows.sort(key=lambda r: int(r["address"], 16))
+    with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w.writeheader()
+        w.writerows(kept_rows)
 
-    if apply_changes and final_exact:
-        gx = GX_PATH.read_text(encoding="utf-8")
-        add_lines = [
-            f"\n// --- Bulk pb_new sweep ({len(final_exact)} functions, {final_bytes:,} bytes, 100.0%) ---",
-        ]
-        if "pbnew_alloc" not in gx:
-            add_lines.append(TEMPLATE_HDR.strip())
-        add_lines.append("namespace wow {")
-        for va, sz, asz, ln, hunk, st in final_exact:
-            nm = f"sub_{va:X}"
-            add_lines.append(make_fn_code(nm, asz, ln, hunk, st))
-            kept_rows.append(
-                {k: (
-                    f"0x{va:016X}" if k == "address" else
-                    f"0x{va - 0x140000000:08X}" if k == "rva" else
-                    nm if k == "name" else
-                    str(sz) if k == "size" else
-                    "matched" if k == "status" else
-                    "src/game/gx_api.cpp" if k == "unit" else
-                    ""
-                ) for k in fieldnames}
-            )
-        add_lines.append("} // namespace wow")
-        GX_PATH.write_text(gx + "\n".join(add_lines) + "\n", encoding="utf-8")
-        kept_rows.sort(key=lambda r: int(r["address"], 16))
-        with CSV_PATH.open("w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=fieldnames)
-            w.writeheader()
-            w.writerows(kept_rows)
-        print(f"Stamped {len(final_exact)} exact matches ({final_bytes:,} bytes)!")
+    existing = OUT_PATH.read_text(encoding="utf-8")
+    add_lines = ["\n// --- sweep_pb_new exact matches ---", HDR.strip(), "namespace wow {"]
+    for kind, va, _sz, asz, ln in applied:
+        add_lines.append(make_fn(kind, f"sub_{va:X}", asz, ln))
+    add_lines.append("} // namespace wow\n")
+    OUT_PATH.write_text(existing + "\n".join(add_lines), encoding="utf-8")
+    print(f"APPLIED {len(applied)} exact matches ({sum(x[2] for x in applied):,} bytes)!")
     return 0
 
 
