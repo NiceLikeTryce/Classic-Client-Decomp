@@ -65,6 +65,12 @@ def parse_pbd3(cs: capstone.Cs, data: bytes, base: int, va: int):
                 str_offs.append(int(ms.group(1), 0))
                 k += 2
                 continue
+        if k + 1 < len(ins) and ins[k].mnemonic == "mov" and ins[k+1].mnemonic == "cmp" and "rip" in ins[k+1].op_str:
+            ms = re.fullmatch(r"rdi, qword ptr \[rbx \+ (0x[0-9a-f]+|\d+)\]", ins[k].op_str)
+            if ms:
+                str_offs.append(int(ms.group(1), 0))
+                k += 1
+                continue
         break
 
     # Check inline unknown_fields_ free: `cmp qword [rbx+0x18], 0; jl +; mov rcx, [rbx+8]; lea rdx, [rip+]; xor r9d, r9d; lea r8d, [r9-6]; call`
@@ -77,14 +83,15 @@ def parse_pbd3(cs: capstone.Cs, data: bytes, base: int, va: int):
     ):
         return None
     k += 7
-    # Expect: mov rcx, rbx; (call pbd_msg_dtor | jmp pbd_msg_dtor)
+    # Expect: mov rcx, rbx; (call pbd_msg_dtor | mov rbx, ...; add rsp, 0x20; pop rdi; jmp pbd_msg_dtor)
     if k + 1 >= len(ins) or ins[k].mnemonic != "mov" or ins[k].op_str != "rcx, rbx":
         return None
     obj_sz = 0
     if not is_del:
-        if ins[k+1].mnemonic != "jmp":
+        if k + 4 < len(ins) and ins[k+1].mnemonic == "mov" and ins[k+2].op_str == "rsp, 0x20" and ins[k+3].mnemonic == "pop" and ins[k+4].mnemonic == "jmp":
+            end_idx = k + 4
+        else:
             return None
-        end_idx = k + 1
     else:
         if ins[k+1].mnemonic != "call":
             return None
@@ -161,7 +168,9 @@ def main() -> int:
     seen = set()
     for pathex in (
         "48895c2408574883ec20488b79",
+        "48895c2410574883ec20488b79",
         "48895c24084889742410574883ec20488b79",
+        "48895c24104889742418574883ec20488b79",
     ):
         pat = bytes.fromhex(pathex)
         pos = 0
