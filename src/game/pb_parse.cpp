@@ -294,3 +294,859 @@ bool sub_141F0C4B0(PbP* self, CodedInput* input) {
     }
 }
 } // namespace wow
+
+// --- sweep_pb_parse2 exact matches ---
+namespace wow {
+struct PbP2 {
+    unsigned char raw[0x200];
+    void** unk_ptr() { return reinterpret_cast<void**>(raw + 8); }
+    unsigned int& hb(int off) { return *reinterpret_cast<unsigned int*>(raw + off); }
+    unsigned long long* u64_ptr(int off) { return reinterpret_cast<unsigned long long*>(raw + off); }
+    unsigned int* u32_ptr(int off) { return reinterpret_cast<unsigned int*>(raw + off); }
+    void* mut0(); void* mut1(); void* mut2(); void* mut3();
+    void* mut4(); void* mut5(); void* mut6(); void* mut7();
+};
+extern bool pb_read_u32(CodedInput* input, unsigned int* out);
+extern bool pb_read_vi64_fb(CodedInput* input, unsigned long long* out);
+extern bool pb_read_vi32_fb(CodedInput* input, unsigned int* out);
+static __forceinline bool pbp2_vi64(CodedInput* input, unsigned long long* out) {
+    if (input->buf < input->buf_end && *input->buf < 0x80u) { *out = *input->buf; ++input->buf; return true; }
+    return pb_read_vi64_fb(input, out);
+}
+static __forceinline bool pbp2_vi32(CodedInput* input, unsigned int* out) {
+    if (input->buf < input->buf_end && *input->buf < 0x80u) { *out = *input->buf; ++input->buf; return true; }
+    return pb_read_vi32_fb(input, out);
+}
+bool sub_141D980E0(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi32(input, self->u32_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1AAB0(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_tag(0x1au)) goto pf2;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x1au) {
+                  pf2:
+                    if (!pb_read_sub(input, self->mut1())) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1AC20(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1B0D0(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_tag(0x1au)) goto pf2;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x1au) {
+                  pf2:
+                    if (!pb_read_sub(input, self->mut1())) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1C500(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1CDC0(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_tag(0x1au)) goto pf2;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x1au) {
+                  pf2:
+                    if (!pb_read_sub(input, self->mut1())) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1D450(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_tag(0x1au)) goto pf2;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x1au) {
+                  pf2:
+                    if (!pb_read_sub(input, self->mut1())) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1DB00(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E1E480(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_tag(0x1au)) goto pf2;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x1au) {
+                  pf2:
+                    if (!pb_read_sub(input, self->mut1())) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E20B90(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_tag(0x1au)) goto pf2;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x1au) {
+                  pf2:
+                    if (!pb_read_sub(input, self->mut1())) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E20EE0(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_tag(0x1au)) goto pf2;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x1au) {
+                  pf2:
+                    if (!pb_read_sub(input, self->mut1())) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E21050(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E21340(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_tag(0x1au)) goto pf2;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x1au) {
+                  pf2:
+                    if (!pb_read_sub(input, self->mut1())) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E21FF0(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E22390(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_tag(0x1au)) goto pf2;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x1au) {
+                  pf2:
+                    if (!pb_read_sub(input, self->mut1())) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E22500(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E60A70(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi32(input, self->u32_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E60BA0(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x12u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  pf1:
+                    if (!pb_read_sub(input, self->mut1())) return false;
+                    if (input->expect_tag(0x18u)) goto pf2;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x18u) {
+                  pf2:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x28))) return false;
+                    self->hb(0x10) |= 0x4u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E732F0(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E83010(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x18u)) goto pf1;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x18u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141E95990(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x18u)) goto pf1;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x18u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141ED8790(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141ED88C0(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141EEBFB0(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x12u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  pf1:
+                    if (!pb_read_sub(input, self->mut1())) return false;
+                    if (input->expect_tag(0x1au)) goto pf2;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x1au) {
+                  pf2:
+                    if (!pb_read_sub(input, self->mut2())) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141EEC110(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi32(input, self->u32_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141EEC3C0(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+bool sub_141EEC930(PbP2* self, CodedInput* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb_read_sub(input, self->mut0())) return false;
+                    if (input->expect_tag(0x10u)) goto pf1;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x10u) {
+                  pf1:
+                    if (!pbp2_vi64(input, self->u64_ptr(0x20))) return false;
+                    self->hb(0x10) |= 0x2u;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+} // namespace wow
