@@ -198936,3 +198936,829 @@ void* sub_142245A20() {
     return nullptr;
 }
 } // namespace wow
+
+// --- Bulk pb_new2 sweep (51 functions, 7,444 bytes, 100.0%) ---
+namespace wow {
+void* sub_141D999C0() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x80, 0x0B, fn, pbnew_fnv(fn), 0x27c);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x40) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x48) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x50) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141D99D30() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x48, 0x0B, fn, pbnew_fnv(fn), 0x12eb);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x28) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141D99DC0() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x28, 0x0B, fn, pbnew_fnv(fn), 0x858);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned short*>(p + 0x24) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x20) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141D9A090() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x30, 0x0B, fn, pbnew_fnv(fn), 0x11af);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned char*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DB44F0() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x70, 0x0B, fn, pbnew_fnv(fn), 0xd25);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x38) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x40) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x48) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x58) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x60) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x68) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x14) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x1c) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x50) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x10) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DB4630() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x70, 0x0B, fn, pbnew_fnv(fn), 0x15b5);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x28) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DB48E0() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x30, 0x0B, fn, pbnew_fnv(fn), 0x3267);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DB4D60() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x50, 0x0B, fn, pbnew_fnv(fn), 0x1db0);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x38) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DB4DF0() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x38, 0x0B, fn, pbnew_fnv(fn), 0x2514);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned short*>(p + 0x24) = 0;
+        *reinterpret_cast<unsigned char*>(p + 0x26) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DB5300() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x40, 0x0B, fn, pbnew_fnv(fn), 0x1a99);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DB5390() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x30, 0x0B, fn, pbnew_fnv(fn), 0x1c8e);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DD0E20() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x48, 0x0B, fn, pbnew_fnv(fn), 0xce4);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x30) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DD0F40() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x50, 0x0B, fn, pbnew_fnv(fn), 0x4b2);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x28) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DD0FD0() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x48, 0x0B, fn, pbnew_fnv(fn), 0x972);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x38) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned short*>(p + 0x44) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DD1070() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x68, 0x0B, fn, pbnew_fnv(fn), 0x655);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x38) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DD1340() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x58, 0x0B, fn, pbnew_fnv(fn), 0x101d);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned char*>(p + 0x50) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x38) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x40) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x48) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DD1470() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x58, 0x0B, fn, pbnew_fnv(fn), 0xe50);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x38) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x40) = 0;
+        *reinterpret_cast<unsigned char*>(p + 0x50) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x48) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DD1630() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x50, 0x0B, fn, pbnew_fnv(fn), 0x16d7);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x28) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DE26B0() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x70, 0x0B, fn, pbnew_fnv(fn), 0x6a8);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x30) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DE2740() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x70, 0x0B, fn, pbnew_fnv(fn), 0xc58);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x48) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x50) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x58) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DE27D0() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x50, 0x0B, fn, pbnew_fnv(fn), 0x1559);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x38) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x40) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned short*>(p + 0x48) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DE29A0() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x70, 0x0B, fn, pbnew_fnv(fn), 0x1209);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x30) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DE2A30() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x68, 0x0B, fn, pbnew_fnv(fn), 0xfe1);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x28) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DED5C0() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x68, 0x0B, fn, pbnew_fnv(fn), 0xae9);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x38) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x40) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x48) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DFDEF0() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x30, 0x0B, fn, pbnew_fnv(fn), 0x91e);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned short*>(p + 0x2c) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141DFDF80() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x58, 0x0B, fn, pbnew_fnv(fn), 0xaa8);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x38) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141E25B70() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x38, 0x0B, fn, pbnew_fnv(fn), 0x517c);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned char*>(p + 0x30) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141E48170() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x80, 0x0B, fn, pbnew_fnv(fn), 0x95b);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x48) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x50) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141E59B10() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x40, 0x0B, fn, pbnew_fnv(fn), 0x739);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned char*>(p + 0x38) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141E61460() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x48, 0x0B, fn, pbnew_fnv(fn), 0x48d);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned char*>(p + 0x40) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x38) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141E6C340() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x40, 0x0B, fn, pbnew_fnv(fn), 0xdf);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x30) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141E6C3D0() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x58, 0x0B, fn, pbnew_fnv(fn), 0x22b);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x38) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x40) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141E8F4E0() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x30, 0x0B, fn, pbnew_fnv(fn), 0x7bf);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned char*>(p + 0x28) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141EA75C0() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x88, 0x0B, fn, pbnew_fnv(fn), 0xe6);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x38) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x40) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x58) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x60) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x70) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x78) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141EA7670() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x88, 0x0B, fn, pbnew_fnv(fn), 0x359);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x40) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x48) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x58) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x60) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x70) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x78) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141EAF250() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x50, 0x0B, fn, pbnew_fnv(fn), 0x392);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141EAF370() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x50, 0x0B, fn, pbnew_fnv(fn), 0x86a);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x38) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141EC0E30() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x38, 0x0B, fn, pbnew_fnv(fn), 0x19e1);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned char*>(p + 0x30) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141EC0EC0() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x30, 0x0B, fn, pbnew_fnv(fn), 0x58a);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned char*>(p + 0x28) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141EC1080() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x38, 0x0B, fn, pbnew_fnv(fn), 0x1b41);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned char*>(p + 0x30) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141EE5F90() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x70, 0x0B, fn, pbnew_fnv(fn), 0x4a1);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x38) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x40) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141EE6020() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x40, 0x0B, fn, pbnew_fnv(fn), 0x34d);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned char*>(p + 0x38) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141EF1880() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x40, 0x0B, fn, pbnew_fnv(fn), 0x26c);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141EF1910() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x50, 0x0B, fn, pbnew_fnv(fn), 0xe1);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x38) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x40) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141EFB570() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x40, 0x0B, fn, pbnew_fnv(fn), 0x408);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x38) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141EFB840() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x58, 0x0B, fn, pbnew_fnv(fn), 0xb9b);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x30) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141F03390() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x40, 0x0B, fn, pbnew_fnv(fn), 0x574);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x38) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_141F26310() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x50, 0x0B, fn, pbnew_fnv(fn), 0x415);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x10) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x38) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x30) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x40) = 0;
+        *reinterpret_cast<unsigned char*>(p + 0x3c) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x48) = 0;
+        return p;
+    }
+    return nullptr;
+}
+void* sub_142244FA0() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x40, 0x0B, fn, pbnew_fnv(fn), 0xdc7);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x30) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_142245730() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x40, 0x0B, fn, pbnew_fnv(fn), 0x105e);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x28) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x30) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+void* sub_142245990() {
+    const char* fn = "D:\\foo.cpp";
+    void* mem = pbnew_alloc(0x60, 0x0B, fn, pbnew_fnv(fn), 0x1f72);
+    if (mem) {
+        unsigned char* p = static_cast<unsigned char*>(mem);
+        *reinterpret_cast<const void***>(p) = g_pbnew_vtbl;
+        pbnew_unk_ctor(p + 8);
+        *reinterpret_cast<unsigned long long*>(p + 0x18) = 0;
+        *reinterpret_cast<unsigned long long*>(p + 0x20) = 0;
+        *reinterpret_cast<unsigned int*>(p + 0x28) = 0;
+        pbnew_init(p);
+        return p;
+    }
+    return nullptr;
+}
+} // namespace wow
