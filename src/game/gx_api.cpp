@@ -175581,3 +175581,6334 @@ void sub_14089E5F0(HT239Table* self) {
     self->buckets = nullptr;
 }
 } // namespace wow
+
+// --- Bulk ht239_clean sweep (333 functions, 79,587 bytes, 100.0%) ---
+namespace wow {
+void sub_140712CD0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140714C50(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140715380(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140718CF0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14071A110(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14071A840(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14071AF70(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14071B6A0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14071BDD0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14071C500(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14071CC30(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14071D360(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140722780(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140724860(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140724F90(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407266D0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140727E70(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407285A0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14072A490(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14072ABC0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14072B2F0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14072BA20(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14072C150(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14072C880(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14072DCD0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14072F860(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140731F60(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140734210(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140738490(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140738BC0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407392F0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140739A20(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14073C250(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14073D0B0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14073D7E0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14073DF10(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14073E640(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14073ED70(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14073F4A0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14073FBD0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407435A0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140743CD0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140744400(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140744B30(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140746A40(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140747170(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407487B0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140748EE0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140749610(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140749D60(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14074A490(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14074ABC0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14074B2F0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14074BA20(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14074C150(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14074C880(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14074D6E0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14074DE10(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14074EC70(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14074F3A0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407523B0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407537E0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140753F10(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140754640(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140754D70(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140756790(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140758830(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140758F60(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140759690(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140759DC0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14075A4F0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14075D670(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14075DDA0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14075E4D0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14075EC00(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14075F330(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140761430(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140761B60(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140762290(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407629C0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140766220(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140766950(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140768880(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14076A990(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14076B0C0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140771760(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140771E90(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407735E0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140773D10(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140774440(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140774B70(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407752A0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407773C0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140777AF0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140778220(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140778950(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140779080(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407797B0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140779EE0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14077A630(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14077AD60(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14077B490(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14077BBC0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14077C2F0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14077CA20(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14077D150(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14077D880(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14077DFB0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14077E6E0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14077EE10(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14077F540(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14077FC70(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407803A0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140780AD0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140784420(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140784B50(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140785280(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140785FD0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140789060(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140789EC0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14078A5F0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14078BBA0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14078D8A0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14078DFD0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14078E700(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14078EE30(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14078F580(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140791C10(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140792340(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140792A70(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407941F0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140794920(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140795070(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407989A0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407990D0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140799800(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140799F30(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14079A660(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14079CE50(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14079D580(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14079DCB0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14079E3E0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14079EB10(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407A0A70(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407A11C0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407A18F0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407A2020(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407A2750(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407A2E80(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407A5F30(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407A6660(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407A6D90(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407A74C0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407A7BF0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407A8320(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407B0190(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407B08C0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407B0FF0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407B1720(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407B1E50(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407B2580(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407B2CD0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407B42D0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407B4A00(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407B6A80(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407B71B0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407B7F00(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407B9E50(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407BA580(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407BACB0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407BB3E0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407BBB10(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C06B0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C0DE0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C1510(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C1C40(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C2370(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C2AA0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C31D0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C3900(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C4030(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C4760(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C4E90(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C55C0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C5CF0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C6440(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C7B30(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C8260(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407C8990(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407CC0A0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407CFD80(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407D04B0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407D0BE0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407D1310(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407D1A40(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407D2170(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407D4CC0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407D53F0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407D5B40(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407D6270(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407D69C0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407D7110(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407D7840(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407D7F70(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407D86A0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407D8DD0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407DAC60(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407DB390(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407DD2A0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407DD9D0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407DE100(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407E1880(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407E3B90(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407E49F0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407E5340(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407E6170(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407E89A0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407EB0E0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407EB810(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407EBF40(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407EC670(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407ECDA0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407ED4D0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407EDC00(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407EFB60(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407F0290(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407F3660(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407F3D90(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407F44C0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407F4BF0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407F5320(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407F5A50(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407F7B50(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407F8280(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407FD1C0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407FD8F0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1407FE750(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1408044A0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140804C10(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140805340(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1408061A0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1408068D0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140807020(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140807750(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140807EA0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14080D690(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14080DDC0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14080FEC0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1408105F0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140812560(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140813EB0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1408145E0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140817EF0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140818620(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14081A720(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14081AE50(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14081CD40(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14081E1D0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14081F1E0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14081F910(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140820040(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140820EA0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140822E80(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140824EC0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1408255F0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140825D20(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140826470(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140828370(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14082B510(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14082C370(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14082CAA0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14082D1D0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14082D900(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140830C20(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140833E60(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140837880(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140837FB0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14083E660(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140840710(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140840E40(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140841570(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140841CA0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1408423D0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140842B00(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140843230(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140843960(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140844090(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1408447C0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140844EF0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140845620(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140845D50(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140846480(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140846BB0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140847300(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140847A30(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14084A070(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14084C170(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14084C8C0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14084CFF0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14084D720(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14084DE50(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140888700(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140888E30(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14088A570(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14088ACA0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14088B3D0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14088BB00(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14088C230(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14088C960(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14088D090(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14088D7C0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14088DEF0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140892140(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140893540(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140897CA0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1408983D0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140898B00(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140899230(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_140899960(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14089A090(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14089AEF0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14089B620(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14089BD70(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14089C4A0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14089CBD0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1408A2F90(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1408A36C0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1408A3DF0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_142384770(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_142384EA0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_1423855D0(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_142385D00(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+void sub_14258F110(HT239Table* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HT239Node* n = self->buckets[i];
+        while (n) {
+            HT239Node* nxt = n->next;
+            HT239VObj* o = n->t.get();
+            if (o) {
+                o->vfn[0](o, 0);
+                if (n->t.is_heap()) ht239_free(reinterpret_cast<void*>(n->t.v & ~1ULL), nullptr, -6, 0);
+                n->t.v = 1;
+            }
+            ht239_free_node(n);
+            n = nxt;
+        }
+    }
+    ht239_free(self->buckets, ht239_file, -6, 0);
+    self->buckets = nullptr;
+}
+} // namespace wow
