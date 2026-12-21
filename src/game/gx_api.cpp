@@ -171988,3 +171988,200 @@ bool sub_140B22B70(u8* dst, u8* src) {
     return true;
 }
 } // namespace wow
+
+// --- Bulk 5-arg packet ctor+deserializer sweep (5 functions, 564 bytes, 100.0%) ---
+namespace wow {
+extern u8 gv_sub_140ACC780[]; extern void f1_sub_140ACC780(void*, void*); extern void f2_sub_140ACC780(void*, void*);
+u8* sub_140ACC780(u8* self, u64 a2, u64 a3, void* ds, u32 a5) { *reinterpret_cast<u32*>(self + 0x18) = a5; *reinterpret_cast<u64*>(self + 0x08) = a2; *reinterpret_cast<void**>(self) = gv_sub_140ACC780; *reinterpret_cast<u64*>(self + 0x10) = a3; f1_sub_140ACC780(ds, self + 0x20); f2_sub_140ACC780(ds, self + 0x30); return self; }
+extern u8 gv_sub_140AD13A0[]; extern void f1_sub_140AD13A0(void*); extern void f2_sub_140AD13A0(void*, void*, u8); extern void f3_sub_140AD13A0(void*, u8*);
+u8* sub_140AD13A0(u8* self, u64 a2, u64 a3, void* ds, u32 a5) { *reinterpret_cast<u32*>(self + 0x18) = a5; *reinterpret_cast<u64*>(self + 0x08) = a2; *reinterpret_cast<void**>(self) = gv_sub_140AD13A0; *reinterpret_cast<u64*>(self + 0x10) = a3; f1_sub_140AD13A0(self + 0x20); *reinterpret_cast<u8*>(self + 0x78) = 0; f2_sub_140AD13A0(self + 0x20, ds, 1); *reinterpret_cast<u8*>(&a5) = 0; f3_sub_140AD13A0(ds, reinterpret_cast<u8*>(&a5)); *reinterpret_cast<u8*>(self + 0x78) = static_cast<u8>((*reinterpret_cast<u8*>(&a5)) >> 7); return self; }
+extern u8 gv_sub_140AD9460[]; extern void f1_sub_140AD9460(void*, void*); extern void f2_sub_140AD9460(void*, u8*);
+u8* sub_140AD9460(u8* self, u64 a2, u64 a3, void* ds, u32 a5) { *reinterpret_cast<u32*>(self + 0x18) = a5; *reinterpret_cast<u64*>(self + 0x08) = a2; *reinterpret_cast<void**>(self) = gv_sub_140AD9460; *reinterpret_cast<u64*>(self + 0x10) = a3; f1_sub_140AD9460(ds, self + 0x20); *reinterpret_cast<u8*>(&a5) = 0; f2_sub_140AD9460(ds, reinterpret_cast<u8*>(&a5)); *reinterpret_cast<u8*>(self + 0x30) = *reinterpret_cast<u8*>(&a5); return self; }
+extern u8 gv_sub_140AE29D0[]; extern void f1_sub_140AE29D0(void*, void*); extern void f2_sub_140AE29D0(void*, void*); extern void f3_sub_140AE29D0(void*, u32*); extern void f4_sub_140AE29D0(void*, u32*); extern void f5_sub_140AE29D0(void*, u32*);
+u8* sub_140AE29D0(u8* self, u64 a2, u64 a3, void* ds, u32 a5) { *reinterpret_cast<u32*>(self + 0x18) = a5; *reinterpret_cast<u64*>(self + 0x08) = a2; *reinterpret_cast<void**>(self) = gv_sub_140AE29D0; *reinterpret_cast<u64*>(self + 0x10) = a3; f1_sub_140AE29D0(ds, self + 0x20); f2_sub_140AE29D0(ds, self + 0x30); a5 = 0; f3_sub_140AE29D0(ds, &a5); *reinterpret_cast<u32*>(self + 0x40) = a5; a5 = 0; f4_sub_140AE29D0(ds, &a5); *reinterpret_cast<u32*>(self + 0x44) = a5; a5 = 0; f5_sub_140AE29D0(ds, &a5); *reinterpret_cast<u32*>(self + 0x48) = a5; return self; }
+extern u8 gv_sub_1424AD520[]; extern void f1_sub_1424AD520(void*, void*); extern void f2_sub_1424AD520(void*, void*); extern void f3_sub_1424AD520(void*, u32*);
+u8* sub_1424AD520(u8* self, u64 a2, u64 a3, void* ds, u32 a5) { *reinterpret_cast<u32*>(self + 0x18) = a5; *reinterpret_cast<u64*>(self + 0x08) = a2; *reinterpret_cast<void**>(self) = gv_sub_1424AD520; *reinterpret_cast<u64*>(self + 0x10) = a3; f1_sub_1424AD520(ds, self + 0x20); f2_sub_1424AD520(ds, self + 0x30); a5 = 0; f3_sub_1424AD520(ds, &a5); *reinterpret_cast<u32*>(self + 0x40) = a5; return self; }
+} // namespace wow
+
+// --- Batch 1306: Big zero-branch UI registration, FMOD DSP & handler-init matches (10 functions, 1,823 bytes, 100.0%) ---
+namespace wow {
+
+// 1. sub_140F02C00 (359B)
+extern u8 ns_140F02C00[], s1_140F02C00[], s2_140F02C00[], s3_140F02C00[], h1_140F02C00[], h2_140F02C00[], h3_140F02C00[];
+extern u8 cb1_140F02C00[], cb2_140F02C00[], cb3_140F02C00[], cb4_140F02C00[], cb5_140F02C00[], cb6_140F02C00[], cb7_140F02C00[];
+extern u8 cb8_140F02C00[], cb9_140F02C00[], cb10_140F02C00[], cb11_140F02C00[], cb12_140F02C00[], cb13_140F02C00[], cb14_140F02C00[];
+extern u8 cb15_140F02C00[], cb16_140F02C00[], cb17_140F02C00[], cb18_140F02C00[], cb19_140F02C00[], cb20_140F02C00[], cb21_140F02C00[];
+extern void reg_140F02C00(u64*, void*, void*, void*);
+extern void r1_140F02C00(void*); extern void r2_140F02C00(void*); extern void r3_140F02C00(void*);
+extern void r4_140F02C00(void*); extern void r5_140F02C00(void*); extern void r6_140F02C00(void*);
+extern void r7_140F02C00(void*); extern void r8_140F02C00(void*); extern void r9_140F02C00(void*);
+extern void r10_140F02C00(void*); extern void r11_140F02C00(void*); extern void r12_140F02C00(void*);
+extern void r13_140F02C00(void*); extern void r14_140F02C00(void*); extern void r15_140F02C00(void*);
+extern void r16_140F02C00(void*); extern void r17_140F02C00(void*); extern void r18_140F02C00(void*);
+extern void r19_140F02C00(void*); extern void r20_140F02C00(void*); extern u64 r21_140F02C00(void*);
+u64 sub_140F02C00(u64 a1) {
+    u64 local = a1;
+    reg_140F02C00(&local, ns_140F02C00, s1_140F02C00, h1_140F02C00);
+    reg_140F02C00(&local, ns_140F02C00, s2_140F02C00, h2_140F02C00);
+    reg_140F02C00(&local, ns_140F02C00, s3_140F02C00, h3_140F02C00);
+    r1_140F02C00(cb1_140F02C00); r2_140F02C00(cb2_140F02C00); r3_140F02C00(cb3_140F02C00); r4_140F02C00(cb4_140F02C00); r5_140F02C00(cb5_140F02C00);
+    r6_140F02C00(cb6_140F02C00); r7_140F02C00(cb7_140F02C00); r8_140F02C00(cb8_140F02C00); r9_140F02C00(cb9_140F02C00); r10_140F02C00(cb10_140F02C00);
+    r11_140F02C00(cb11_140F02C00); r12_140F02C00(cb12_140F02C00); r13_140F02C00(cb13_140F02C00); r14_140F02C00(cb14_140F02C00); r15_140F02C00(cb15_140F02C00);
+    r16_140F02C00(cb16_140F02C00); r17_140F02C00(cb17_140F02C00); r18_140F02C00(cb18_140F02C00); r19_140F02C00(cb19_140F02C00); r20_140F02C00(cb20_140F02C00);
+    return r21_140F02C00(cb21_140F02C00);
+}
+
+// 2. sub_1413647A0 (296B)
+extern u64 g1_1413647A0, g2_1413647A0, g3_1413647A0, g4_1413647A0, g5_1413647A0, g6_1413647A0, g7_1413647A0, g8_1413647A0, g9_1413647A0;
+extern u8 f1_1413647A0[], f2_1413647A0[], f3_1413647A0[], f4_1413647A0[], f5_1413647A0[], f6_1413647A0[], f7_1413647A0[], f8_1413647A0[], f9_1413647A0[], f10_1413647A0[], f11_1413647A0[];
+extern void reg1_1413647A0(u8, u32, void*, u64);
+extern void reg2_1413647A0(u8, u32, void*, u64);
+void sub_1413647A0() {
+    g1_1413647A0 = 0; g2_1413647A0 = 0; g3_1413647A0 = 0; g4_1413647A0 = 0; g5_1413647A0 = 0; g6_1413647A0 = 0;
+    reg1_1413647A0(6, 0x20, f1_1413647A0, 0);
+    reg1_1413647A0(6, 0x40, f2_1413647A0, 0);
+    reg1_1413647A0(6, 0x24, f3_1413647A0, 0);
+    reg1_1413647A0(6, 0x42, f4_1413647A0, 0);
+    reg1_1413647A0(0, 0x14, f5_1413647A0, 0);
+    reg1_1413647A0(6, 0x4c, f6_1413647A0, 0);
+    reg1_1413647A0(6, 0x50, f7_1413647A0, 0);
+    reg1_1413647A0(6, 0x44, f8_1413647A0, 0);
+    reg1_1413647A0(6, 0x48, f9_1413647A0, 0);
+    reg1_1413647A0(6, 0x64, f10_1413647A0, 0);
+    reg2_1413647A0(6, 0, f11_1413647A0, 0);
+    g7_1413647A0 = 0; g8_1413647A0 = 0; g9_1413647A0 = 0;
+}
+
+// 3. sub_141D14040 (215B)
+struct DspDesc_141D14040 {
+    const char* name; u32 ver; u32 f_c;
+    void* f10; void* f18; void* f20; void* f28; void* f30;
+    u64 f38, f40; void* f48; void* f50; u64 f58, f60, f68, f70;
+    u32 f78; u32 f7c; u8 rest[0xb8];
+};
+extern DspDesc_141D14040 g_dsp_141D14040;
+extern const char g_n_141D14040[];
+extern u8 fn1_141D14040[], fn2_141D14040[], fn3_141D14040[], fn4_141D14040[], fn5_141D14040[], fn6_141D14040[], fn7_141D14040[];
+DspDesc_141D14040* sub_141D14040() {
+    std::memset(&g_dsp_141D14040, 0, sizeof(g_dsp_141D14040));
+    g_dsp_141D14040.ver = 0x10100;
+    g_dsp_141D14040.name = g_n_141D14040;
+    g_dsp_141D14040.f10 = fn1_141D14040;
+    g_dsp_141D14040.f18 = fn2_141D14040;
+    g_dsp_141D14040.f20 = fn3_141D14040;
+    g_dsp_141D14040.f28 = fn4_141D14040;
+    g_dsp_141D14040.f30 = fn5_141D14040;
+    g_dsp_141D14040.f48 = fn6_141D14040;
+    g_dsp_141D14040.f50 = fn7_141D14040;
+    g_dsp_141D14040.f_c = 1;
+    g_dsp_141D14040.f78 = 2;
+    g_dsp_141D14040.f7c = 0x3c0;
+    return &g_dsp_141D14040;
+}
+
+// 4. sub_140ED0580 (210B)
+extern u8 ns_140ED0580[], s1_140ED0580[], s2_140ED0580[], s3_140ED0580[], s4_140ED0580[];
+extern u8 h1_140ED0580[], h2_140ED0580[], h3_140ED0580[], h4_140ED0580[];
+extern u8 cb1_140ED0580[], cb2_140ED0580[], cb3_140ED0580[], cb4_140ED0580[], cb5_140ED0580[], cb6_140ED0580[];
+extern void reg_140ED0580(u64*, void*, void*, void*);
+extern void r1_140ED0580(void*); extern void r2_140ED0580(void*); extern void r3_140ED0580(void*);
+extern void r4_140ED0580(void*); extern void r5_140ED0580(void*); extern void r6_140ED0580(void*);
+void sub_140ED0580(u64 a1) {
+    u64 local = a1;
+    reg_140ED0580(&local, ns_140ED0580, s1_140ED0580, h1_140ED0580);
+    reg_140ED0580(&local, ns_140ED0580, s2_140ED0580, h2_140ED0580);
+    reg_140ED0580(&local, ns_140ED0580, s3_140ED0580, h3_140ED0580);
+    reg_140ED0580(&local, ns_140ED0580, s4_140ED0580, h4_140ED0580);
+    r1_140ED0580(cb1_140ED0580); r2_140ED0580(cb2_140ED0580); r3_140ED0580(cb3_140ED0580);
+    r4_140ED0580(cb4_140ED0580); r5_140ED0580(cb5_140ED0580); r6_140ED0580(cb6_140ED0580);
+}
+
+// 5. sub_140EF4080 (169B)
+extern u8 ns_140EF4080[], s1_140EF4080[], s2_140EF4080[], s3_140EF4080[], s4_140EF4080[], s5_140EF4080[];
+extern u8 h1_140EF4080[], h2_140EF4080[], h3_140EF4080[], h4_140EF4080[], h5_140EF4080[];
+extern u64 reg_140EF4080(u64*, void*, void*, void*);
+u64 sub_140EF4080(u64 a1) {
+    u64 local = a1;
+    reg_140EF4080(&local, ns_140EF4080, s1_140EF4080, h1_140EF4080);
+    reg_140EF4080(&local, ns_140EF4080, s2_140EF4080, h2_140EF4080);
+    reg_140EF4080(&local, ns_140EF4080, s3_140EF4080, h3_140EF4080);
+    reg_140EF4080(&local, ns_140EF4080, s4_140EF4080, h4_140EF4080);
+    return reg_140EF4080(&local, ns_140EF4080, s5_140EF4080, h5_140EF4080);
+}
+
+// 6. sub_140ED6610 (167B)
+extern u8 ns_140ED6610[], s1_140ED6610[], s2_140ED6610[], h1_140ED6610[], h2_140ED6610[];
+extern void reg_140ED6610(u64*, void*, void*, void*);
+extern void c1_140ED6610(u64); extern void c2_140ED6610(u64); extern void c3_140ED6610(u64); extern void c4_140ED6610(u64);
+extern void c5_140ED6610(u64); extern void c6_140ED6610(u64); extern void c7_140ED6610(u64); extern void c8_140ED6610(u64);
+extern void c9_140ED6610(u64); extern void c10_140ED6610(u64); extern void c11_140ED6610(u64); extern void c12_140ED6610(u64);
+extern void c13_140ED6610(u64);
+void sub_140ED6610(u64 a1) {
+    u64 local = a1;
+    reg_140ED6610(&local, ns_140ED6610, s1_140ED6610, h1_140ED6610);
+    reg_140ED6610(&local, ns_140ED6610, s2_140ED6610, h2_140ED6610);
+    c1_140ED6610(0); c2_140ED6610(0); c3_140ED6610(0); c4_140ED6610(0); c5_140ED6610(0); c6_140ED6610(0); c7_140ED6610(0);
+    c8_140ED6610(0); c9_140ED6610(0); c10_140ED6610(0); c11_140ED6610(0); c12_140ED6610(0); c13_140ED6610(0);
+}
+
+// 7. sub_141D05610 (160B)
+struct DspDesc_141D05610 {
+    const char* name; u32 ver; u32 pad_c; u32 channels; u32 pad_14;
+    void* f18; void* f20; void* f28; u64 f30; void* f38;
+    u8 pad40[0x38]; u32 f78; u32 f7c; u8 pad80[0x50]; void* fd0; u8 padd8[0x20];
+};
+extern DspDesc_141D05610 g_dsp_141D05610;
+extern const char g_n_141D05610[];
+extern u8 fn1_141D05610[], fn2_141D05610[], fn3_141D05610[], fn4_141D05610[], fn5_141D05610[];
+DspDesc_141D05610* sub_141D05610() {
+    std::memset(&g_dsp_141D05610, 0, 0xf8);
+    g_dsp_141D05610.ver = 0x10100;
+    g_dsp_141D05610.f18 = fn1_141D05610;
+    g_dsp_141D05610.name = g_n_141D05610;
+    g_dsp_141D05610.f20 = fn2_141D05610;
+    g_dsp_141D05610.channels = 2;
+    g_dsp_141D05610.f28 = fn3_141D05610;
+    g_dsp_141D05610.f38 = fn4_141D05610;
+    g_dsp_141D05610.fd0 = fn5_141D05610;
+    g_dsp_141D05610.f78 = 0xd;
+    g_dsp_141D05610.f7c = 0x660;
+    return &g_dsp_141D05610;
+}
+
+// 8. sub_140F9BA70 (100B)
+extern u8 ns_140F9BA70[], s1_140F9BA70[], s2_140F9BA70[], h1_140F9BA70[], h2_140F9BA70[], cb1_140F9BA70[], cb2_140F9BA70[];
+extern void reg_140F9BA70(u64*, void*, void*, void*);
+extern void r1_140F9BA70(void*);
+extern u64 r2_140F9BA70(void*);
+u64 sub_140F9BA70(u64 a1) {
+    u64 local = a1;
+    reg_140F9BA70(&local, ns_140F9BA70, s1_140F9BA70, h1_140F9BA70);
+    reg_140F9BA70(&local, ns_140F9BA70, s2_140F9BA70, h2_140F9BA70);
+    r1_140F9BA70(cb1_140F9BA70);
+    return r2_140F9BA70(cb2_140F9BA70);
+}
+
+// 9. sub_140E0A510 (90B)
+extern u8 ns_140E0A510[], s1_140E0A510[], s2_140E0A510[], h1_140E0A510[], h2_140E0A510[];
+extern void reg_140E0A510(u64*, void*, void*, void*);
+extern void c1_140E0A510(u64);
+extern u64 c2_140E0A510(u64);
+u64 sub_140E0A510(u64 a1) {
+    u64 local = a1;
+    reg_140E0A510(&local, ns_140E0A510, s1_140E0A510, h1_140E0A510);
+    reg_140E0A510(&local, ns_140E0A510, s2_140E0A510, h2_140E0A510);
+    c1_140E0A510(0);
+    return c2_140E0A510(0);
+}
+
+// 10. sub_140CC4120 (57B)
+extern u8 ns_140CC4120[], s1_140CC4120[], h1_140CC4120[], cb1_140CC4120[];
+extern void reg_140CC4120(u64*, void*, void*, void*);
+extern u64 r1_140CC4120(void*);
+u64 sub_140CC4120(u64 a1) {
+    u64 local = a1;
+    reg_140CC4120(&local, ns_140CC4120, s1_140CC4120, h1_140CC4120);
+    return r1_140CC4120(cb1_140CC4120);
+}
+
+} // namespace wow
