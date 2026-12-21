@@ -199762,3 +199762,432 @@ void* sub_142245990() {
     return nullptr;
 }
 } // namespace wow
+
+// --- Bulk pb_isinit_2f sweep (36 functions, 3,699 bytes, 100.0%) ---
+namespace wow {
+struct PbI36Sub {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual bool IsInitialized();
+};
+struct PbI36Def { unsigned char pad[0x90]; };
+extern PbI36Def* g_pbi36_def;
+struct PbI36 {
+    unsigned long long vtbl;
+    void* unk;
+    unsigned int has_bits[1];
+    unsigned int pad;
+    unsigned char body[0x78];
+    __forceinline bool has_b(unsigned int bit) const { return (has_bits[0] & (1u << bit)) != 0; }
+    __forceinline PbI36Sub* sub_at(int off) { return *reinterpret_cast<PbI36Sub**>(body + (off - 0x18)); }
+    __forceinline PbI36Sub* def_at(int off) { return *reinterpret_cast<PbI36Sub**>(g_pbi36_def->pad + off); }
+};
+}
+namespace wow {
+bool sub_141DA9F70(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141DF3180(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E117B0(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(2)) {
+        PbI36Sub* p = self->sub_at(0x28) ? self->sub_at(0x28) : self->def_at(0x28);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11820(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(2)) {
+        PbI36Sub* p = self->sub_at(0x28) ? self->sub_at(0x28) : self->def_at(0x28);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11950(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(2)) {
+        PbI36Sub* p = self->sub_at(0x28) ? self->sub_at(0x28) : self->def_at(0x28);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11D60(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(4)) {
+        PbI36Sub* p = self->sub_at(0x38) ? self->sub_at(0x38) : self->def_at(0x38);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11E10(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(2)) {
+        PbI36Sub* p = self->sub_at(0x28) ? self->sub_at(0x28) : self->def_at(0x28);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E120C0(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(2)) {
+        PbI36Sub* p = self->sub_at(0x28) ? self->sub_at(0x28) : self->def_at(0x28);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E124B0(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(2)) {
+        PbI36Sub* p = self->sub_at(0x28) ? self->sub_at(0x28) : self->def_at(0x28);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12520(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(3)) {
+        PbI36Sub* p = self->sub_at(0x30) ? self->sub_at(0x30) : self->def_at(0x30);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12590(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(2)) {
+        PbI36Sub* p = self->sub_at(0x28) ? self->sub_at(0x28) : self->def_at(0x28);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12680(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(2)) {
+        PbI36Sub* p = self->sub_at(0x28) ? self->sub_at(0x28) : self->def_at(0x28);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12730(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(2)) {
+        PbI36Sub* p = self->sub_at(0x28) ? self->sub_at(0x28) : self->def_at(0x28);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E127A0(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(2)) {
+        PbI36Sub* p = self->sub_at(0x28) ? self->sub_at(0x28) : self->def_at(0x28);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12950(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(2)) {
+        PbI36Sub* p = self->sub_at(0x28) ? self->sub_at(0x28) : self->def_at(0x28);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12AC0(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(2)) {
+        PbI36Sub* p = self->sub_at(0x28) ? self->sub_at(0x28) : self->def_at(0x28);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E3CD30(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E6B630(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(2)) {
+        PbI36Sub* p = self->sub_at(0x28) ? self->sub_at(0x28) : self->def_at(0x28);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E7D970(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(2)) {
+        PbI36Sub* p = self->sub_at(0x28) ? self->sub_at(0x28) : self->def_at(0x28);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E7DD50(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(3)) {
+        PbI36Sub* p = self->sub_at(0x30) ? self->sub_at(0x30) : self->def_at(0x30);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E7DDC0(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(3)) {
+        PbI36Sub* p = self->sub_at(0x30) ? self->sub_at(0x30) : self->def_at(0x30);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E7DFA0(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(2)) {
+        PbI36Sub* p = self->sub_at(0x28) ? self->sub_at(0x28) : self->def_at(0x28);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(5)) {
+        PbI36Sub* p = self->sub_at(0x40) ? self->sub_at(0x40) : self->def_at(0x40);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E8D010(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E8D140(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E94000(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E94070(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E940E0(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E941D0(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB640(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB770(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141ED4C00(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141ED4FA0(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EE4880(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EFFAF0(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141F23720(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141F3D230(PbI36* self) {
+    if (self->has_b(0)) {
+        PbI36Sub* p = self->sub_at(0x18) ? self->sub_at(0x18) : self->def_at(0x18);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(1)) {
+        PbI36Sub* p = self->sub_at(0x20) ? self->sub_at(0x20) : self->def_at(0x20);
+        if (!p->IsInitialized()) return false;
+    }
+    if (self->has_b(2)) {
+        PbI36Sub* p = self->sub_at(0x28) ? self->sub_at(0x28) : self->def_at(0x28);
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+} // namespace wow
