@@ -1824,3 +1824,642 @@ void sub_1402CACC0(unsigned char* self) {
     }
 }
 } // namespace wow
+
+// --- sweep_ms513 exact matches ---
+namespace wow {
+struct __declspec(align(8)) MsSub513 {
+    unsigned char b0; unsigned long long q8; unsigned long long q10; unsigned long long q18;
+    MsSub513() : b0(0), q8(0), q10(0), q18(0) {}
+};
+struct MsObj513 {
+    unsigned char b0; unsigned int d4; MsSub513 s0; MsSub513 s1; MsElem elems[8];
+    MsObj513() : b0(0) {}
+};
+extern void* ms513_get_ctx();
+extern unsigned long long ms513_get_name(void* ctx);
+extern unsigned long long ms513_get_handler(void* out_arg);
+MsObj513* sub_1413ACA40() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1413ACC50() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1413ACE60() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1413AD070() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1413AE8E0() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1413AEAF0() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1413AED00() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1413B04C0() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1413B1000() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1413B1850() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1413B1A60() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1413B1EB0() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1413B20C0() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1413B22D0() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1413B24E0() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1413B26F0() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141456050() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141456CC0() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141456ED0() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141460F40() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141461510() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141462DD0() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141463260() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141463470() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141463680() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141463B10() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141463D20() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141463F30() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141464140() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1414645B0() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1414647C0() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141464DF0() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141465210() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141465420() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141465840() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141465C60() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_1414660B0() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141466D90() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+MsObj513* sub_141467180() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].q10 = ms513_get_name(ms513_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    unsigned long long tmp_out;
+    tmp.elems[1].q10 = ms513_get_handler(&tmp_out);
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}
+} // namespace wow
