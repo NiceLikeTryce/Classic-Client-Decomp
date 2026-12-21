@@ -43,7 +43,9 @@ def parse_atexit_misc(ins, va, nm):
         code = (
             f"void {nm}() {{\n"
             f"    if ({nm}_s.ty == 3 && {nm}_s.p) free_am({nm}_s.p, file_am, 0x25, 0);\n"
-            f"    {nm}_s.p = nullptr; {nm}_s.a = 0; {nm}_s.ty = 0; {nm}_s.b = 0;\n"
+            f"    *reinterpret_cast<u64*>(&{nm}_s.p) = 0;\n"
+            f"    *reinterpret_cast<u64*>(&{nm}_s.a) = 0;\n"
+            f"    *reinterpret_cast<u64*>(&{nm}_s.ty) = 0;\n"
             f"}}"
         )
         return tsz, decls, code

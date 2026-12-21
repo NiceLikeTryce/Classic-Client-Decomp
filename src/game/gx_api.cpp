@@ -174403,3 +174403,241 @@ void sub_1425C39A0() {
     }
 }
 } // namespace wow
+
+// --- Bulk hashtable_dtor sweep (7 functions, 1,148 bytes, 100.0%) ---
+namespace wow {
+struct HTNode { HTNode* next; };
+extern const char file_ht[]; extern void free6_ht(void*, const char*, int, u32);
+extern HTNode** sub_1425B9600_b; extern u64 sub_1425B9600_n;
+void sub_1425B9600() {
+    if (!sub_1425B9600_b) return;
+    for (u64 i = 0; i < sub_1425B9600_n; ++i) {
+        HTNode* n = sub_1425B9600_b[i];
+        while (n) {
+            HTNode* nxt = n->next;
+            free6_ht(n, file_ht, -6, 0);
+            n = nxt;
+        }
+    }
+    free6_ht(sub_1425B9600_b, file_ht, -6, 0);
+    sub_1425B9600_b = nullptr;
+}
+extern HTNode** sub_1425BE3C0_b; extern u64 sub_1425BE3C0_n;
+void sub_1425BE3C0() {
+    if (!sub_1425BE3C0_b) return;
+    for (u64 i = 0; i < sub_1425BE3C0_n; ++i) {
+        HTNode* n = sub_1425BE3C0_b[i];
+        while (n) {
+            HTNode* nxt = n->next;
+            free6_ht(n, file_ht, -6, 0);
+            n = nxt;
+        }
+    }
+    free6_ht(sub_1425BE3C0_b, file_ht, -6, 0);
+    sub_1425BE3C0_b = nullptr;
+}
+extern HTNode** sub_1425BEB10_b; extern u64 sub_1425BEB10_n;
+void sub_1425BEB10() {
+    if (!sub_1425BEB10_b) return;
+    for (u64 i = 0; i < sub_1425BEB10_n; ++i) {
+        HTNode* n = sub_1425BEB10_b[i];
+        while (n) {
+            HTNode* nxt = n->next;
+            free6_ht(n, file_ht, -6, 0);
+            n = nxt;
+        }
+    }
+    free6_ht(sub_1425BEB10_b, file_ht, -6, 0);
+    sub_1425BEB10_b = nullptr;
+}
+extern HTNode** sub_1425C20B0_b; extern u64 sub_1425C20B0_n;
+void sub_1425C20B0() {
+    if (!sub_1425C20B0_b) return;
+    for (u64 i = 0; i < sub_1425C20B0_n; ++i) {
+        HTNode* n = sub_1425C20B0_b[i];
+        while (n) {
+            HTNode* nxt = n->next;
+            free6_ht(n, file_ht, -6, 0);
+            n = nxt;
+        }
+    }
+    free6_ht(sub_1425C20B0_b, file_ht, -6, 0);
+    sub_1425C20B0_b = nullptr;
+}
+extern HTNode** sub_1425C4AC0_b; extern u64 sub_1425C4AC0_n;
+void sub_1425C4AC0() {
+    if (!sub_1425C4AC0_b) return;
+    for (u64 i = 0; i < sub_1425C4AC0_n; ++i) {
+        HTNode* n = sub_1425C4AC0_b[i];
+        while (n) {
+            HTNode* nxt = n->next;
+            free6_ht(n, file_ht, -6, 0);
+            n = nxt;
+        }
+    }
+    free6_ht(sub_1425C4AC0_b, file_ht, -6, 0);
+    sub_1425C4AC0_b = nullptr;
+}
+extern HTNode** sub_1425C5390_b; extern u64 sub_1425C5390_n;
+void sub_1425C5390() {
+    if (!sub_1425C5390_b) return;
+    for (u64 i = 0; i < sub_1425C5390_n; ++i) {
+        HTNode* n = sub_1425C5390_b[i];
+        while (n) {
+            HTNode* nxt = n->next;
+            free6_ht(n, file_ht, -6, 0);
+            n = nxt;
+        }
+    }
+    free6_ht(sub_1425C5390_b, file_ht, -6, 0);
+    sub_1425C5390_b = nullptr;
+}
+extern HTNode** sub_1425C7F50_b; extern u64 sub_1425C7F50_n;
+void sub_1425C7F50() {
+    if (!sub_1425C7F50_b) return;
+    for (u64 i = 0; i < sub_1425C7F50_n; ++i) {
+        HTNode* n = sub_1425C7F50_b[i];
+        while (n) {
+            HTNode* nxt = n->next;
+            free6_ht(n, file_ht, -6, 0);
+            n = nxt;
+        }
+    }
+    free6_ht(sub_1425C7F50_b, file_ht, -6, 0);
+    sub_1425C7F50_b = nullptr;
+}
+} // namespace wow
+
+// --- Batch 1321 atexit dtors (100.0%) ---
+namespace wow {
+using u8 = std::uint8_t;
+using u32 = std::uint32_t;
+using u64 = std::uint64_t;
+using i64 = std::int64_t;
+
+extern u8 g_ba650_obj; extern void* g_ba650_p; extern u64 g_ba650_z;
+extern void d_11d3100(void*); extern void del_ba650(void*, u64);
+void sub_1425BA650() {
+    d_11d3100(&g_ba650_obj);
+    void* p = g_ba650_p;
+    g_ba650_z = 0;
+    del_ba650(p, 0x10);
+}
+
+extern void* g_bb1_0; extern void* g_bb1_1; extern void* g_bb1_2;
+extern const char file_b21[];
+extern void free6_b21(void*, const char*, int, u32);
+void sub_1425BB160() {
+    if (g_bb1_0) free6_b21(g_bb1_0, file_b21, -2, 0);
+    if (g_bb1_1) free6_b21(g_bb1_1, file_b21, -2, 0);
+    if (g_bb1_2) free6_b21(g_bb1_2, file_b21, -2, 0);
+}
+} // namespace wow
+
+// --- Batch 1321 atexit dtors (3 functions, 464B, 100.0%) ---
+namespace wow {
+using u8 = std::uint8_t;
+using u32 = std::uint32_t;
+using i64 = std::int64_t;
+
+extern u8 g_c67_o1; extern void d_166dec0(void*);
+extern u8 g_c67_o2; extern void d_18241a0(void*);
+extern void* vt_c67_a; extern void* vt_c67_b; extern void* g_c67_vt;
+extern void* g_c67_p1; extern i64 g_c67_c1;
+extern void* g_c67_p2; extern i64 g_c67_c2;
+extern void* g_c67_p3; extern i64 g_c67_c3;
+extern const char file_c67[]; extern void free6_c67(void*, const char*, int, u32);
+
+void sub_1425C67E0() {
+    d_166dec0(&g_c67_o1);
+    d_18241a0(&g_c67_o2);
+    g_c67_vt = &vt_c67_a;
+    if (g_c67_c1 >= 0) free6_c67(g_c67_p1, file_c67, -6, 0);
+    if (g_c67_c2 >= 0) free6_c67(g_c67_p2, file_c67, -6, 0);
+    if (g_c67_c3 >= 0) { free6_c67(g_c67_p3, file_c67, -6, 0); g_c67_p3 = nullptr; }
+    g_c67_vt = &vt_c67_b;
+}
+
+extern u32 g_c85_cnt;
+struct Arr_c85b { u8*** begin; u8*** end; };
+extern Arr_c85b g_c85b_arr;
+struct V_c85b { void (**vtbl)(void*); };
+extern "C" __declspec(dllimport) V_c85b* g_c85b_get(void*);
+extern "C" __declspec(dllimport) void g_c85b_fini(void*);
+void sub_1425C8510() {
+    if (g_c85_cnt != 0) {
+        for (u8*** p = g_c85b_arr.begin; p < g_c85b_arr.end; ++p) {
+            if (*p) {
+                u8** slot = reinterpret_cast<u8**>((*p)[4]);
+                if (*slot) {
+                    V_c85b* v = g_c85b_get(*slot);
+                    v->vtbl[2](v);
+                    *slot = nullptr;
+                }
+            }
+        }
+        g_c85b_fini(&g_c85b_arr);
+        g_c85_cnt = 0;
+    }
+}
+
+extern u32 g_c86_cnt;
+extern Arr_c85b g_c86b_arr;
+void sub_1425C86F0() {
+    if (g_c86_cnt != 0) {
+        for (u8*** p = g_c86b_arr.begin; p < g_c86b_arr.end; ++p) {
+            if (*p) {
+                u8** slot = reinterpret_cast<u8**>((*p)[4]);
+                if (*slot) {
+                    V_c85b* v = g_c85b_get(*slot);
+                    v->vtbl[2](v);
+                    *slot = nullptr;
+                }
+            }
+        }
+        g_c85b_fini(&g_c86b_arr);
+        g_c86_cnt = 0;
+    }
+}
+} // namespace wow
+
+// --- Bulk atexit_ehvec sweep (2 functions, 125 bytes, 100.0%) ---
+namespace wow {
+extern const char file_ev[]; extern void free6_ev(void*, const char*, int, u32);
+struct EV_sub_1425B5FB0 { u8 pad[0x78]; };
+extern EV_sub_1425B5FB0 sub_1425B5FB0_g[12]; extern void sub_1425B5FB0_d(void*);
+void sub_1425B5FB0() { u64 n = 12; EV_sub_1425B5FB0* p = sub_1425B5FB0_g + 12; do { --p; sub_1425B5FB0_d(p); --n; } while (n != 0); }
+struct EV_sub_1425C6F80 { u8 pad[0x88]; };
+extern EV_sub_1425C6F80 sub_1425C6F80_g[6]; extern void sub_1425C6F80_d(void*);
+void sub_1425C6F80() { u64 n = 6; EV_sub_1425C6F80* p = sub_1425C6F80_g + 6; do { --p; sub_1425C6F80_d(p); --n; } while (n != 0); }
+} // namespace wow
+
+// --- Batch 1321 sub_1425C1A00 (83B, 100.0%) ---
+namespace wow {
+struct E_c1a21 { void* p; u8 pad[0x18]; };
+extern E_c1a21 g_c1a21[2];
+void sub_1425C1A00() {
+    u64 n = 2; E_c1a21* p = g_c1a21 + 2;
+    do { --p; --n; if (p->p) free6_ev(p->p, file_ev, -2, 0); } while (n != 0);
+}
+} // namespace wow
+
+// --- Batch 1321 SSE zero atexit dtors (3 functions, 204B, 100.0%) ---
+
+#include <xmmintrin.h>
+namespace wow {
+using u8 = std::uint8_t; using u32 = std::uint32_t; using u64 = std::uint64_t;
+extern const char file_m21[]; extern void free6_m21(void*, const char*, int, u32);
+struct T_m21 { void* p; u64 a; u32 ty; u32 b; };
+extern T_m21 g_b87; extern T_m21 g_b8b; extern T_m21 g_ba68;
+void sub_1425B8790() {
+    if (g_b87.ty == 3 && g_b87.p) free6_m21(g_b87.p, file_m21, 0x25, 0);
+    _mm_storeu_ps(reinterpret_cast<float*>(&g_b87), _mm_setzero_ps());
+    g_b87.ty = 0; g_b87.b = 0;
+}
+void sub_1425B8BF0() {
+    if (g_b8b.ty == 3 && g_b8b.p) free6_m21(g_b8b.p, file_m21, 0x25, 0);
+    _mm_storeu_ps(reinterpret_cast<float*>(&g_b8b), _mm_setzero_ps());
+    g_b8b.ty = 0; g_b8b.b = 0;
+}
+} // namespace wow
