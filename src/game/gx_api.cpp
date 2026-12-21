@@ -191277,3 +191277,690 @@ void sub_1422674A0(HT142Table* self) {
     self->buckets = nullptr;
 }
 } // namespace wow
+
+// --- Bulk lock_wrap74 sweep (1 functions, 74 bytes, 100.0%) ---
+namespace wow {
+extern void wrapa_lock(void* l);
+extern void wrapa_unlock(void* l);
+}
+namespace wow {
+void* sub_140388A80(unsigned char* self, void* arg) {
+    wrapa_lock(self + 0x28);
+    void* inner = *reinterpret_cast<void**>(self + 0x90);
+    using fn_t = void(*)(void*, void*);
+    reinterpret_cast<fn_t>((*reinterpret_cast<void***>(inner))[3])(inner, arg);
+    wrapa_unlock(self + 0x28);
+    return arg;
+}
+} // namespace wow
+
+// --- Bulk pb_bs_gen sweep (33 functions, 7,895 bytes, 100.0%) ---
+namespace wow {
+struct PbBSUnk { unsigned long long pad; unsigned long long size; };
+struct PbBSDef { unsigned char pad[0x90]; };
+extern PbBSDef* g_pbbs_def;
+extern int pbbs_sz_sub(void* p);
+extern int pbbs_sz_str(void* p);
+extern int pbbs_sz_varint(unsigned int v);
+extern int pbbs_sz_unk(PbBSUnk** unk);
+struct PbBS {
+    unsigned long long vtbl;
+    PbBSUnk* unk;
+    unsigned int has_bits[1];
+    int cached_size;
+    unsigned char body[0x78];
+    bool has_b(unsigned int bit) const { return (has_bits[0] & (1u << bit)) != 0; }
+    void* ptr_at(int off) { return *reinterpret_cast<void**>(body + (off - 0x18)); }
+    unsigned int u32_at(int off) { return *reinterpret_cast<unsigned int*>(body + (off - 0x18)); }
+    void* def_ptr_at(int off) { return *reinterpret_cast<void**>(g_pbbs_def->pad + off); }
+};
+}
+namespace wow {
+int sub_141E092B0(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+        if (self->has_b(3)) {
+            void* p = self->ptr_at(0x30) ? self->ptr_at(0x30) : self->def_ptr_at(0x30);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E09920(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+        if (self->has_b(3)) {
+            void* p = self->ptr_at(0x30) ? self->ptr_at(0x30) : self->def_ptr_at(0x30);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E09CD0(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+        if (self->has_b(3)) {
+            void* p = self->ptr_at(0x30) ? self->ptr_at(0x30) : self->def_ptr_at(0x30);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(4)) {
+            void* p = self->ptr_at(0x38) ? self->ptr_at(0x38) : self->def_ptr_at(0x38);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0A350(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) {
+            void* p = self->ptr_at(0x20) ? self->ptr_at(0x20) : self->def_ptr_at(0x20);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(2)) {
+            void* p = self->ptr_at(0x28) ? self->ptr_at(0x28) : self->def_ptr_at(0x28);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0AAF0(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+        if (self->has_b(3)) {
+            void* p = self->ptr_at(0x30) ? self->ptr_at(0x30) : self->def_ptr_at(0x30);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0ACC0(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+        if (self->has_b(3)) {
+            void* p = self->ptr_at(0x30) ? self->ptr_at(0x30) : self->def_ptr_at(0x30);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0B920(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+        if (self->has_b(3)) {
+            void* p = self->ptr_at(0x30) ? self->ptr_at(0x30) : self->def_ptr_at(0x30);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0C7F0(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) {
+            void* p = self->ptr_at(0x28) ? self->ptr_at(0x28) : self->def_ptr_at(0x28);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(3)) {
+            void* p = self->ptr_at(0x30) ? self->ptr_at(0x30) : self->def_ptr_at(0x30);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0C920(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+        if (self->has_b(3)) {
+            void* p = self->ptr_at(0x30) ? self->ptr_at(0x30) : self->def_ptr_at(0x30);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E5DA80(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) {
+            void* p = self->ptr_at(0x20) ? self->ptr_at(0x20) : self->def_ptr_at(0x20);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E7B910(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+        if (self->has_b(3)) {
+            void* p = self->ptr_at(0x30) ? self->ptr_at(0x30) : self->def_ptr_at(0x30);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E7BA20(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+        if (self->has_b(3)) {
+            void* p = self->ptr_at(0x30) ? self->ptr_at(0x30) : self->def_ptr_at(0x30);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E7BBE0(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+        if (self->has_b(3)) {
+            void* p = self->ptr_at(0x30) ? self->ptr_at(0x30) : self->def_ptr_at(0x30);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E9F740(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) {
+            void* p = self->ptr_at(0x20) ? self->ptr_at(0x20) : self->def_ptr_at(0x20);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(2)) {
+            void* p = self->ptr_at(0x28) ? self->ptr_at(0x28) : self->def_ptr_at(0x28);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(3)) {
+            void* p = self->ptr_at(0x30) ? self->ptr_at(0x30) : self->def_ptr_at(0x30);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141EB9300(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) {
+            void* p = self->ptr_at(0x20) ? self->ptr_at(0x20) : self->def_ptr_at(0x20);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(2)) {
+            void* p = self->ptr_at(0x28) ? self->ptr_at(0x28) : self->def_ptr_at(0x28);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(3)) {
+            void* p = self->ptr_at(0x30) ? self->ptr_at(0x30) : self->def_ptr_at(0x30);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141ED2F20(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) {
+            unsigned int v = self->u32_at(0x28);
+            total += 1 + ((v < 0x80u) ? 1 : pbbs_sz_varint(v));
+        }
+        if (self->has_b(2)) {
+            void* p = self->ptr_at(0x20) ? self->ptr_at(0x20) : self->def_ptr_at(0x20);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141EE9730(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) {
+            void* p = self->ptr_at(0x20) ? self->ptr_at(0x20) : self->def_ptr_at(0x20);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(2)) {
+            void* p = self->ptr_at(0x28) ? self->ptr_at(0x28) : self->def_ptr_at(0x28);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141EE9850(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) {
+            void* p = self->ptr_at(0x20) ? self->ptr_at(0x20) : self->def_ptr_at(0x20);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(2)) {
+            void* p = self->ptr_at(0x28) ? self->ptr_at(0x28) : self->def_ptr_at(0x28);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141F09230(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) {
+            void* p = self->ptr_at(0x20) ? self->ptr_at(0x20) : self->def_ptr_at(0x20);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(2)) {
+            void* p = self->ptr_at(0x28) ? self->ptr_at(0x28) : self->def_ptr_at(0x28);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(3)) {
+            void* p = self->ptr_at(0x30) ? self->ptr_at(0x30) : self->def_ptr_at(0x30);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141F3B5F0(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) {
+            unsigned int v = self->u32_at(0x28);
+            total += 1 + ((v < 0x80u) ? 1 : pbbs_sz_varint(v));
+        }
+        if (self->has_b(2)) {
+            void* p = self->ptr_at(0x20) ? self->ptr_at(0x20) : self->def_ptr_at(0x20);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141F3C090(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) {
+            void* p = self->ptr_at(0x20) ? self->ptr_at(0x20) : self->def_ptr_at(0x20);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(2)) {
+            void* p = self->ptr_at(0x28) ? self->ptr_at(0x28) : self->def_ptr_at(0x28);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E08FF0(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E09B40(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0A010(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0A6A0(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0A980(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0AE50(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0B130(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0B410(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0B6C0(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0BFE0(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E40460(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            unsigned int v = self->u32_at(0x28);
+            total += 1 + ((v < 0x80u) ? 1 : pbbs_sz_varint(v));
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x18));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E7BB30(PbBS* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->ptr_at(0x18) ? self->ptr_at(0x18) : self->def_ptr_at(0x18);
+            int s = pbbs_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pbbs_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pbbs_sz_str(self->ptr_at(0x20));
+        if (self->has_b(2)) total += 1 + pbbs_sz_str(self->ptr_at(0x28));
+    }
+    if (self->unk && self->unk->size) total += pbbs_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+} // namespace wow
