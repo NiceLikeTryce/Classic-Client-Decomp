@@ -188661,3 +188661,738 @@ void sub_1423897F0(HT239Table* self) {
     self->buckets = nullptr;
 }
 } // namespace wow
+
+// --- Bulk tslink_arr202 sweep (88 functions, 17,776 bytes, 100.0%) ---
+namespace wow {
+struct TSLink24 {
+    TSLink24* next;
+    TSLink24* prev;
+    __forceinline TSLink24** prev_slot() {
+        TSLink24* p = prev;
+        if ((reinterpret_cast<unsigned long long>(p) & 1) == 0 && p) {
+            int off = static_cast<int>(reinterpret_cast<unsigned long long>(this)) - *reinterpret_cast<int*>(reinterpret_cast<unsigned char*>(next) + 8);
+            return reinterpret_cast<TSLink24**>(reinterpret_cast<unsigned char*>(p) + off);
+        }
+        return reinterpret_cast<TSLink24**>(reinterpret_cast<unsigned long long>(p) & ~1ULL);
+    }
+    __forceinline void unlink() {
+        if (next) {
+            *prev_slot() = next;
+            next->prev = prev;
+            next = nullptr;
+            prev = nullptr;
+        }
+    }
+};
+struct TSLink24Elem { unsigned long long v0; TSLink24 link; };
+struct TSLink24Arr { unsigned int count; unsigned int pad; TSLink24Elem* data; };
+extern void tslink24_elem_dtor(TSLink24Elem* e);
+extern void tslink24_free(void* p, const char* file, int line, int flags);
+extern const char tslink24_file[];
+}
+namespace wow {
+void sub_14026B270(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14027DED0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14027DFA0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14027E070(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14027E140(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1406CAEC0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1406CFC90(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_140705DD0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1408C0B00(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1408E61D0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1408E8C50(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14097CCB0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14097CD80(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_140996FC0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14099E7B0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14099E880(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1409BE050(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1409C3200(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_140A13170(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_140A1D800(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_140A22000(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1410ADC10(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141112CD0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1411D4870(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1412040B0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141204180(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1412AA590(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141302AE0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14130BAD0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141327F00(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14139B300(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14147E6C0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1414C9440(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14151AA10(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14151AAE0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14151ABB0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141539DB0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14155CAC0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14157DE60(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1416051F0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1416052C0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14162C270(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141645BC0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141645C90(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141645D60(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141667E80(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141667F50(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14168E0B0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141694C80(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14169A5F0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14169A6C0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1416C5720(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1416F8020(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14174AE00(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14174AED0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14174AFA0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14174B070(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14177CCF0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14177FE30(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1417B69C0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14180E510(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141812000(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1418B9CC0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1418B9D90(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1418D8C90(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1418FA2D0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14190F320(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14194AFD0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14194F080(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14194F150(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14194F220(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1419E55C0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_1419E5690(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141A78430(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141A79A80(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141A89490(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141AAA430(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141AAA500(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141AAB650(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141AAB720(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141AAB7F0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141AD0F90(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141AF6980(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141B10E90(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_141B4EF80(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_14249F390(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_142514FB0(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+void sub_142516F70(TSLink24Arr* self) {
+    for (unsigned int i = 0; i < self->count; ++i) {
+        TSLink24Elem* e = &self->data[i];
+        tslink24_elem_dtor(e);
+        e->link.unlink();
+    }
+    if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
+}
+} // namespace wow
