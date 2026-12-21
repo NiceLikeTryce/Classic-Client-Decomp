@@ -1049,3 +1049,120 @@ MsObjC* sub_141468B30() {
     return &s;
 }
 } // namespace wow
+
+// --- sweep_ms_eval exact matches ---
+namespace wow { extern unsigned long long ms_eval(void* arg); extern unsigned char g_ms_arg[]; }
+namespace wow {
+MsObjC* sub_1413B33D0() {
+    static MsObjC s;
+    s = MsObjC{};
+    s.s0.q10 = ms_eval(g_ms_arg);
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14143C360() {
+    static MsObjC s;
+    s = MsObjC{};
+    s.s0.q10 = ms_eval(g_ms_arg);
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14146F4E0() {
+    static MsObjC s;
+    s = MsObjC{};
+    s.s0.q10 = ms_eval(g_ms_arg);
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14146F6A0() {
+    static MsObjC s;
+    s = MsObjC{};
+    s.s0.q10 = ms_eval(g_ms_arg);
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14146F860() {
+    static MsObjC s;
+    s = MsObjC{};
+    s.s0.q10 = ms_eval(g_ms_arg);
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14146FA20() {
+    static MsObjC s;
+    s = MsObjC{};
+    s.s0.q10 = ms_eval(g_ms_arg);
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14146FBE0() {
+    static MsObjC s;
+    s = MsObjC{};
+    s.s0.q10 = ms_eval(g_ms_arg);
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14146FDA0() {
+    static MsObjC s;
+    s = MsObjC{};
+    s.s0.q10 = ms_eval(g_ms_arg);
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_14146FF60() {
+    static MsObjC s;
+    s = MsObjC{};
+    s.s0.q10 = ms_eval(g_ms_arg);
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414702E0() {
+    static MsObjC s;
+    s = MsObjC{};
+    s.s0.q10 = ms_eval(g_ms_arg);
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141470660() {
+    static MsObjC s;
+    s = MsObjC{};
+    s.s0.q10 = ms_eval(g_ms_arg);
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141470820() {
+    static MsObjC s;
+    s = MsObjC{};
+    s.s0.q10 = ms_eval(g_ms_arg);
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_1414709E0() {
+    static MsObjC s;
+    s = MsObjC{};
+    s.s0.q10 = ms_eval(g_ms_arg);
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObjC* sub_141470BA0() {
+    static MsObjC s;
+    s = MsObjC{};
+    s.s0.q10 = ms_eval(g_ms_arg);
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
+} // namespace wow
