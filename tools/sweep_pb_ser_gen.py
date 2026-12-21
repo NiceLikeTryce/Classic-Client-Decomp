@@ -58,9 +58,9 @@ struct PbGMsg {
 
 def parse_pb_func(cs: capstone.Cs, data: bytes, base: int, va: int, mode: str):
     off = va - base
-    if off < 0 or off + 280 > len(data):
+    if off < 0 or off + 440 > len(data):
         return None
-    ins = list(cs.disasm(data[off : off + 280], va))
+    ins = list(cs.disasm(data[off : off + 440], va))
     if len(ins) < 12:
         return None
     # Find tail unknown_fields call and ret
@@ -72,7 +72,7 @@ def parse_pb_func(cs: capstone.Cs, data: bytes, base: int, va: int, mode: str):
     if end_idx is None or end_idx < 10:
         return None
     sz = (ins[end_idx].address + ins[end_idx].size) - va
-    if sz < 70 or sz > 270:
+    if sz < 70 or sz > 430:
         return None
 
     # Slice before unknown_fields block: find `mov rax, qword ptr [rbx + 8]`
@@ -90,7 +90,7 @@ def parse_pb_func(cs: capstone.Cs, data: bytes, base: int, va: int, mode: str):
     fields = []
     # Find calls inside body
     call_indices = [idx for idx, i in enumerate(body) if i.mnemonic == "call"]
-    if not call_indices or len(call_indices) > 5:
+    if not call_indices or len(call_indices) > 8:
         return None
 
     prev_end = 0
@@ -122,21 +122,23 @@ def parse_pb_func(cs: capstone.Cs, data: bytes, base: int, va: int, mode: str):
                     break
         else:
             for i in seg:
-                m_u8 = re.search(r"movzx edx, byte ptr \[r(?:cx|bx) \+ (0x[0-9a-f]+|\d+)\]", i.op_str)
-                if m_u8:
-                    foff = int(m_u8.group(1), 0)
-                    kind = "bool"
-                    break
-                m_u32 = re.search(r"mov edx, dword ptr \[r(?:cx|bx) \+ (0x[0-9a-f]+|\d+)\]", i.op_str)
-                if m_u32:
-                    foff = int(m_u32.group(1), 0)
-                    kind = "u32"
-                    break
-                m_ptr = re.search(r"mov rdx, qword ptr \[r(?:cx|bx) \+ (0x[0-9a-f]+|\d+)\]", i.op_str)
-                if m_ptr:
-                    foff = int(m_ptr.group(1), 0)
-                    kind = "ptr"
-                    break
+                if i.mnemonic == "movzx":
+                    m_u8 = re.search(r"edx, byte ptr \[r(?:cx|bx) \+ (0x[0-9a-f]+|\d+)\]", i.op_str)
+                    if m_u8:
+                        foff = int(m_u8.group(1), 0)
+                        kind = "bool"
+                        break
+                if i.mnemonic == "mov":
+                    m_u32 = re.search(r"edx, dword ptr \[r(?:cx|bx) \+ (0x[0-9a-f]+|\d+)\]", i.op_str)
+                    if m_u32:
+                        foff = int(m_u32.group(1), 0)
+                        kind = "u32"
+                        break
+                    m_ptr = re.search(r"rdx, qword ptr \[r(?:cx|bx) \+ (0x[0-9a-f]+|\d+)\]", i.op_str)
+                    if m_ptr:
+                        foff = int(m_ptr.group(1), 0)
+                        kind = "ptr"
+                        break
         if kind is None or foff is None or foff < 0x18 or foff >= 0x90:
             return None
         fields.append((bit_idx, kind, fnum, foff))
@@ -327,9 +329,10 @@ def main() -> int:
         gx = GX_PATH.read_text(encoding="utf-8")
         add_lines = [
             f"\n// --- Bulk pb_ser_gen sweep ({len(final_exact)} functions, {final_bytes:,} bytes, 100.0%) ---",
-            TEMPLATE_HDR.strip(),
-            "namespace wow {",
         ]
+        if "struct PbGUnk" not in gx:
+            add_lines.append(TEMPLATE_HDR.strip())
+        add_lines.append("namespace wow {")
         for va, sz, mode, fields in final_exact:
             nm = f"sub_{va:X}"
             add_lines.append(make_fn_code(nm, mode, fields))

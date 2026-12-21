@@ -190051,3 +190051,288 @@ unsigned char* sub_141EED770(PbGMsg* self, unsigned char* dst) {
     return dst;
 }
 } // namespace wow
+
+// --- Bulk pb_ser_gen sweep (56 functions, 6,076 bytes, 100.0%) ---
+namespace wow {
+void sub_141D9A580(PbGMsg* self, void* out) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); pbg_w_ptr(1, p, out); }
+    if (self->has_b(1)) pbg_w_u32(2, self->u32_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141D9A600(PbGMsg* self, void* out) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); pbg_w_ptr(1, p, out); }
+    if (self->has_b(1)) pbg_w_u32(2, self->u32_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141D9AA10(PbGMsg* self, void* out) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); pbg_w_ptr(1, p, out); }
+    if (self->has_b(1)) pbg_w_u32(2, self->u32_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141DB5D90(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_u32(1, self->u32_at(0x20), out);
+    if (self->has_b(1)) pbg_w_ptr(2, self->ptr_at(0x18), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141DB6CC0(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(1, self->ptr_at(0x18), out);
+    if (self->has_b(1)) pbg_w_u32(2, self->u32_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141DB7050(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_u32(1, self->u32_at(0x18), out);
+    if (self->has_b(1)) pbg_w_u32(2, self->u32_at(0x1c), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141DB70C0(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(1, self->ptr_at(0x18), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141DC14C0(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(1, self->ptr_at(0x18), out);
+    if (self->has_b(1)) pbg_w_ptr(2, self->ptr_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141DC3B60(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(1, self->ptr_at(0x18), out);
+    if (self->has_b(1)) { void* p = self->ptr_at(0x20); if (!p) p = self->def_ptr_at(0x20); pbg_w_ptr(2, p, out); }
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141DD1950(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(2, self->ptr_at(0x18), out);
+    if (self->has_b(1)) { void* p = self->ptr_at(0x20); if (!p) p = self->def_ptr_at(0x20); pbg_w_ptr(3, p, out); }
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141DD1DE0(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(2, self->ptr_at(0x18), out);
+    if (self->has_b(1)) pbg_w_ptr(4, self->ptr_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141DE2D00(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_u32(1, self->u32_at(0x18), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141DE3950(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(1, self->ptr_at(0x18), out);
+    if (self->has_b(1)) { void* p = self->ptr_at(0x20); if (!p) p = self->def_ptr_at(0x20); pbg_w_ptr(2, p, out); }
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141DE39D0(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(1, self->ptr_at(0x18), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141DE3A20(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(1, self->ptr_at(0x18), out);
+    if (self->has_b(1)) pbg_w_u32(2, self->u32_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141DE3A90(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_u32(1, self->u32_at(0x20), out);
+    if (self->has_b(1)) pbg_w_ptr(2, self->ptr_at(0x18), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141E26970(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(1, self->ptr_at(0x18), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141E27400(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(2, self->ptr_at(0x18), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141E27D90(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(1, self->ptr_at(0x18), out);
+    if (self->has_b(1)) { void* p = self->ptr_at(0x20); if (!p) p = self->def_ptr_at(0x20); pbg_w_ptr(2, p, out); }
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141E28130(PbGMsg* self, void* out) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); pbg_w_ptr(1, p, out); }
+    if (self->has_b(1)) pbg_w_ptr(3, self->ptr_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141E28560(PbGMsg* self, void* out) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); pbg_w_ptr(1, p, out); }
+    if (self->has_b(1)) pbg_w_ptr(3, self->ptr_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141E3D560(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(1, self->ptr_at(0x18), out);
+    if (self->has_b(1)) pbg_w_ptr(2, self->ptr_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141E48940(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_u32(1, self->u32_at(0x20), out);
+    if (self->has_b(1)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); pbg_w_ptr(2, p, out); }
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141E489C0(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(1, self->ptr_at(0x18), out);
+    if (self->has_b(1)) pbg_w_ptr(2, self->ptr_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141E48F40(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_u32(1, self->u32_at(0x20), out);
+    if (self->has_b(1)) pbg_w_ptr(2, self->ptr_at(0x18), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141E48FB0(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_u32(2, self->u32_at(0x18), out);
+    if (self->has_b(1)) pbg_w_u32(3, self->u32_at(0x1c), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141E55C40(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(1, self->ptr_at(0x18), out);
+    if (self->has_b(1)) { void* p = self->ptr_at(0x20); if (!p) p = self->def_ptr_at(0x20); pbg_w_ptr(2, p, out); }
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141E5A080(PbGMsg* self, void* out) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); pbg_w_ptr(1, p, out); }
+    if (self->has_b(1)) pbg_w_u32(2, self->u32_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141E619B0(PbGMsg* self, void* out) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); pbg_w_ptr(1, p, out); }
+    if (self->has_b(1)) pbg_w_u32(2, self->u32_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141E74090(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_u32(1, self->u32_at(0x18), out);
+    if (self->has_b(1)) pbg_w_u32(2, self->u32_at(0x1c), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141E84D70(PbGMsg* self, void* out) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); pbg_w_ptr(1, p, out); }
+    if (self->has_b(1)) pbg_w_ptr(3, self->ptr_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141E964F0(PbGMsg* self, void* out) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); pbg_w_ptr(1, p, out); }
+    if (self->has_b(1)) pbg_w_ptr(3, self->ptr_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141EAF470(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_u32(1, self->u32_at(0x18), out);
+    if (self->has_b(1)) pbg_w_u32(2, self->u32_at(0x1c), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141EC27A0(PbGMsg* self, void* out) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); pbg_w_ptr(1, p, out); }
+    if (self->has_b(1)) pbg_w_bool(12, self->u8_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141ED9E50(PbGMsg* self, void* out) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); pbg_w_ptr(1, p, out); }
+    if (self->has_b(1)) pbg_w_ptr(3, self->ptr_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141ED9FC0(PbGMsg* self, void* out) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); pbg_w_ptr(1, p, out); }
+    if (self->has_b(1)) pbg_w_ptr(3, self->ptr_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141EED390(PbGMsg* self, void* out) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); pbg_w_ptr(1, p, out); }
+    if (self->has_b(1)) pbg_w_u32(2, self->u32_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141EF4750(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(1, self->ptr_at(0x18), out);
+    if (self->has_b(1)) pbg_w_ptr(2, self->ptr_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141EFBF20(PbGMsg* self, void* out) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); pbg_w_ptr(1, p, out); }
+    if (self->has_b(1)) pbg_w_u32(2, self->u32_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141F112C0(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_bool(1, self->u8_at(0x18), out);
+    if (self->has_b(1)) pbg_w_bool(2, self->u8_at(0x19), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141F19490(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_bool(1, self->u8_at(0x18), out);
+    if (self->has_b(1)) pbg_w_u32(2, self->u32_at(0x1c), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141F196A0(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_bool(1, self->u8_at(0x18), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141F26850(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_u32(1, self->u32_at(0x18), out);
+    if (self->has_b(1)) pbg_w_u32(2, self->u32_at(0x1c), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141F26AE0(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_u32(1, self->u32_at(0x20), out);
+    if (self->has_b(1)) pbg_w_ptr(2, self->ptr_at(0x18), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141F26C20(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(1, self->ptr_at(0x18), out);
+    if (self->has_b(1)) pbg_w_ptr(2, self->ptr_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141F40BC0(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(3, self->ptr_at(0x18), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_141F54000(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_ptr(1, self->ptr_at(0x18), out);
+    if (self->has_b(1)) pbg_w_bool(2, self->u8_at(0x20), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+void sub_142245C80(PbGMsg* self, void* out) {
+    if (self->has_b(0)) pbg_w_u32(1, self->u32_at(0x18), out);
+    if (self->has_b(1)) pbg_w_u32(2, self->u32_at(0x1c), out);
+    if (self->unk && self->unk->size) pbg_w_unk(&self->unk, out);
+}
+unsigned char* sub_141D9B180(PbGMsg* self, unsigned char* dst) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); dst = pbg_a_ptr(1, p, dst); }
+    if (self->has_b(1)) dst = pbg_a_u32(2, self->u32_at(0x20), dst);
+    if (self->unk && self->unk->size) return pbg_a_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141D9B690(PbGMsg* self, unsigned char* dst) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); dst = pbg_a_ptr(1, p, dst); }
+    if (self->has_b(1)) dst = pbg_a_u32(2, self->u32_at(0x20), dst);
+    if (self->unk && self->unk->size) return pbg_a_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E2B600(PbGMsg* self, unsigned char* dst) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); dst = pbg_a_ptr(1, p, dst); }
+    if (self->has_b(1)) dst = pbg_a_ptr(3, self->ptr_at(0x20), dst);
+    if (self->unk && self->unk->size) return pbg_a_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E2BB00(PbGMsg* self, unsigned char* dst) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); dst = pbg_a_ptr(1, p, dst); }
+    if (self->has_b(1)) dst = pbg_a_ptr(3, self->ptr_at(0x20), dst);
+    if (self->unk && self->unk->size) return pbg_a_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E86080(PbGMsg* self, unsigned char* dst) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); dst = pbg_a_ptr(1, p, dst); }
+    if (self->has_b(1)) dst = pbg_a_ptr(3, self->ptr_at(0x20), dst);
+    if (self->unk && self->unk->size) return pbg_a_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E96AB0(PbGMsg* self, unsigned char* dst) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); dst = pbg_a_ptr(1, p, dst); }
+    if (self->has_b(1)) dst = pbg_a_ptr(3, self->ptr_at(0x20), dst);
+    if (self->unk && self->unk->size) return pbg_a_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141EDA940(PbGMsg* self, unsigned char* dst) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); dst = pbg_a_ptr(1, p, dst); }
+    if (self->has_b(1)) dst = pbg_a_ptr(3, self->ptr_at(0x20), dst);
+    if (self->unk && self->unk->size) return pbg_a_unk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141EDAB60(PbGMsg* self, unsigned char* dst) {
+    if (self->has_b(0)) { void* p = self->ptr_at(0x18); if (!p) p = self->def_ptr_at(0x18); dst = pbg_a_ptr(1, p, dst); }
+    if (self->has_b(1)) dst = pbg_a_ptr(3, self->ptr_at(0x20), dst);
+    if (self->unk && self->unk->size) return pbg_a_unk(&self->unk, dst);
+    return dst;
+}
+} // namespace wow
