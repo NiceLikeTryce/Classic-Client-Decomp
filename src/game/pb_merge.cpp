@@ -3595,3 +3595,1317 @@ void sub_141F3E310(PbMBase* self, const PbMBase* from) {
     pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
 }
 } // namespace wow
+
+// --- sweep_pb_merge70 exact matches ---
+namespace wow {
+struct PbStrObj {
+    char* ptr;
+    unsigned long long len;
+    unsigned long long cap;
+    char sso[16];
+    __forceinline PbStrObj* init() {
+        len = 0;
+        ptr = sso;
+        cap = 0x800000000000000full;
+        sso[0] = 0;
+        return this;
+    }
+};
+extern PbStrObj* g_pb_empty_str;
+extern const char pb_str_fn[];
+extern void* pb_str_alloc(unsigned int sz, int flags, const char* fn, unsigned int hash, int line);
+extern void pb_str_assign(PbStrObj* dst, const char* s, unsigned long long len);
+}
+namespace wow {
+void sub_1403B00C0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x45b) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x30) & 0xffu) {
+        if (from->has_b(0x30, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x38) = v;
+        }
+        if (from->has_b(0x30, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x3c);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x2u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x3c) = v;
+        }
+        if (from->has_b(0x30, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x48);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x48) = v;
+        }
+        if (from->has_b(0x30, 3)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x40);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x40);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x8u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x9aa));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x40) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_1403B8410(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x196) << pb_check_text);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x58, reinterpret_cast<const unsigned char*>(from) + 0x58);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x30) & 0xffu) {
+        if (from->has_b(0x30, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x38);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x1c3));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x38) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x30, 1)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x40);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x2u;
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x40) = v;
+        }
+        if (from->has_b(0x30, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x50);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x50) = v;
+        }
+        if (from->has_b(0x30, 3)) {
+            double v = *reinterpret_cast<const double*>(reinterpret_cast<const unsigned char*>(from) + 0x48);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x8u;
+            *reinterpret_cast<double*>(reinterpret_cast<unsigned char*>(self) + 0x48) = v;
+        }
+        if (from->has_b(0x30, 5)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x54);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x20u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x54) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_1403C0B80(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x11c) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x30) & 0xffu) {
+        if (from->has_b(0x30, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x38);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x18b));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x38) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x30, 1)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x40);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x2u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x40) = v;
+        }
+        if (from->has_b(0x30, 2)) {
+            float v = *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(from) + 0x44);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) |= 0x4u;
+            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x44) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_1415860A0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1ac) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x30);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0xdc));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 2)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x20));
+        }
+        if (from->has_b(0x10, 3)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x28));
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_1415894F0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x182) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x28) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0xd0));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 2)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x20));
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141D95FE0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xd02) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x18));
+        }
+        if (from->has_b(0x10, 1)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0xabc));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141D96460(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x15d3) << pb_check_text);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x20, reinterpret_cast<const unsigned char*>(from) + 0x20);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x18));
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x38) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x3c);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x8u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x3c) = v;
+        }
+        if (from->has_b(0x10, 4)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x48);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x10u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x48) = v;
+        }
+        if (from->has_b(0x10, 5)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x40);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x40);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x20u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0xdd1));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x40) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141D966B0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x140d) << pb_check_text);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x18, reinterpret_cast<const unsigned char*>(from) + 0x18);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0x1feu) {
+        if (from->has_b(0x10, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x30);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x34);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x34) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x40);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x8u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x40) = v;
+        }
+        if (from->has_b(0x10, 4)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x38);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x10u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0xcf0));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x38) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141D96A40(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xad2) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x997));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x2c);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x2c) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x8u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x28) = v;
+        }
+        if (from->has_b(0x10, 4)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x2d);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x10u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x2d) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141DACCC0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x3575) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x23cf));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141DAD190(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1c0b) << pb_check_text);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x28, reinterpret_cast<const unsigned char*>(from) + 0x28);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x196a));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x24);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x24) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x8u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x38) = v;
+        }
+        if (from->has_b(0x10, 4)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x39);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x10u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x39) = v;
+        }
+        if (from->has_b(0x10, 6)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x3a);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x40u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x3a) = v;
+        }
+        if (from->has_b(0x10, 7)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x3b);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x80u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x3b) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141DC27D0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x375) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x2d6));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 1)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x20));
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141DCC0E0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xb92) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0xbb5));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 1)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x20));
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141DDEE20(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x61f) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x89d));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141E14A70(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x38aa) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x18));
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x28);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x2e45));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x28) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141E17F10(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x3ae2) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x18));
+        }
+        if (from->has_b(0x10, 1)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x2f37));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141E18B50(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x39c8) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x18));
+        }
+        if (from->has_b(0x10, 1)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x2ebe));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141E44360(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x3b4) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x18));
+        }
+        if (from->has_b(0x10, 1)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x8c1));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141E44560(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x5da) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x95d));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141E44CA0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1387) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x10c0));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x24);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x24) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x8u;
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x28) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141E547C0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x3f1) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x3ab));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 1)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x20));
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141E67EC0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x409) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x2e6));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x24);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x24) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141E680B0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1da) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x216));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x24);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x24) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141E6B6A0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1aa) << pb_check_text);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x20, reinterpret_cast<const unsigned char*>(from) + 0x20);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x18));
+        }
+        if (from->has_b(0x10, 2)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x38);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x196));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x38) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141EA69A0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x537) << pb_check_text);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x20, reinterpret_cast<const unsigned char*>(from) + 0x20);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x40, reinterpret_cast<const unsigned char*>(from) + 0x40);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x58, reinterpret_cast<const unsigned char*>(from) + 0x58);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x70, reinterpret_cast<const unsigned char*>(from) + 0x70);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x2ec));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x34);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x34) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x35);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x8u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x35) = v;
+        }
+        if (from->has_b(0x10, 4)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x10u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x38) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141EACF90(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x99d) << pb_check_text);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x28, reinterpret_cast<const unsigned char*>(from) + 0x28);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x7b7));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x40);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x40) = v;
+        }
+        if (from->has_b(0x10, 4)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x48);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x10u;
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x48) = v;
+        }
+        if (from->has_b(0x10, 5)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x44);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x20u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x44) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141EE4FC0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1c6) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x18));
+        }
+        if (from->has_b(0x10, 1)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x25c));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141EF9090(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x71f) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x18));
+        }
+        if (from->has_b(0x10, 1)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x706));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141EF9290(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x953) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x18));
+        }
+        if (from->has_b(0x10, 1)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x7f8));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141EF9490(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x839) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x18));
+        }
+        if (from->has_b(0x10, 1)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x77f));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141EF9690(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xcd7) << pb_check_text);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x20, reinterpret_cast<const unsigned char*>(from) + 0x20);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x8a2));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x50);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x50) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x38));
+        }
+        if (from->has_b(0x10, 4)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x40);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x40));
+        }
+        if (from->has_b(0x10, 5)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x48);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x20u;
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x48) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141F0AC00(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xb93) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x862));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 1)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x20));
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x28) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141F16790(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x309) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x1c);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x1c) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x1d);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x4u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x1d) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x1e);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x8u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x1e) = v;
+        }
+        if (from->has_b(0x10, 4)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x10u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x506));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141F24170(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xdb2) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x8b5));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141F24760(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xbc1) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x831));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x20) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141F53770(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x2c3) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x206));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_141F55320(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x2ac) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x179));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_1421E76E0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x4dd) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x40f));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_14223D520(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xfe6) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x1163));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x28) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            void* dst = pb_m_mut_sub(self);
+            const void* src = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            pb_check_merge(dst, src ? src : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x20));
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+void sub_14223FC70(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1ef4) << pb_check_text);
+    if (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            PbStrObj* dst = *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            const PbStrObj* src = *reinterpret_cast<const PbStrObj* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x1u;
+            if (dst == g_pb_empty_str) {
+                unsigned int h = 0x811c9dc5u;
+                const char* fn = "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-classic-patch-1_14_2-branch\\Protobuf";
+                const char* s = fn + 1;
+                unsigned int c = static_cast<unsigned char>(fn[0]);
+                while (c) { h = (c ^ h) * 0x01000193u; c = static_cast<unsigned char>(*s++); }
+                PbStrObj* ns = static_cast<PbStrObj*>(pb_str_alloc(0x28u, 0xb, fn, h, 0x17b4));
+                dst = ns ? ns->init() : nullptr;
+                *reinterpret_cast<PbStrObj**>(reinterpret_cast<unsigned char*>(self) + 0x18) = dst;
+            }
+            if (dst != src) pb_str_assign(dst, src->ptr, src->len);
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned char v = *(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x10) |= 0x2u;
+            *(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+} // namespace wow
