@@ -191964,3 +191964,909 @@ int sub_141E7BB30(PbBS* self) {
     return total;
 }
 } // namespace wow
+
+// --- Bulk pb_bs143 sweep (10 functions, 1,430 bytes, 100.0%) ---
+namespace wow {
+struct Pb47Unk { unsigned long long pad; unsigned long long size; };
+struct Pb47Def { unsigned long long p[3]; void* d1; };
+extern Pb47Def* g_pb47_def;
+extern int pb47_sz_sub(void* p);
+extern int pb47_sz_str(void* p);
+extern int pb47_sz_varint(unsigned int v);
+extern int pb47_sz_unk(Pb47Unk** unk);
+struct Pb47 {
+    unsigned long long vtbl;
+    Pb47Unk* unk;
+    unsigned int has_bits[1];
+    int cached_size;
+    void* f1;
+    void* f2;
+    bool has_b(unsigned int bit) const { return (has_bits[0] & (1u << bit)) != 0; }
+};
+}
+namespace wow {
+int sub_141D90AC0(Pb47* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb47_def->d1;
+            int s = pb47_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb47_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb47_sz_str(self->f2);
+    }
+    if (self->unk && self->unk->size) total += pb47_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E08F60(Pb47* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb47_def->d1;
+            int s = pb47_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb47_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb47_sz_str(self->f2);
+    }
+    if (self->unk && self->unk->size) total += pb47_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E09AB0(Pb47* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb47_def->d1;
+            int s = pb47_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb47_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb47_sz_str(self->f2);
+    }
+    if (self->unk && self->unk->size) total += pb47_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0A470(Pb47* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb47_def->d1;
+            int s = pb47_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb47_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb47_sz_str(self->f2);
+    }
+    if (self->unk && self->unk->size) total += pb47_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0BB20(Pb47* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb47_def->d1;
+            int s = pb47_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb47_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb47_sz_str(self->f2);
+    }
+    if (self->unk && self->unk->size) total += pb47_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0C240(Pb47* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb47_def->d1;
+            int s = pb47_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb47_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb47_sz_str(self->f2);
+    }
+    if (self->unk && self->unk->size) total += pb47_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E0C4A0(Pb47* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb47_def->d1;
+            int s = pb47_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb47_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb47_sz_str(self->f2);
+    }
+    if (self->unk && self->unk->size) total += pb47_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141E93600(Pb47* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb47_def->d1;
+            int s = pb47_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb47_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb47_sz_str(self->f2);
+    }
+    if (self->unk && self->unk->size) total += pb47_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141EE9AC0(Pb47* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb47_def->d1;
+            int s = pb47_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb47_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb47_sz_str(self->f2);
+    }
+    if (self->unk && self->unk->size) total += pb47_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+int sub_141EE9D20(Pb47* self) {
+    int total = 0;
+    if (self->has_bits[0] & 0xFFu) {
+        if (self->has_b(0)) {
+            void* p = self->f1 ? self->f1 : g_pb47_def->d1;
+            int s = pb47_sz_sub(p);
+            total += 1 + ((static_cast<unsigned int>(s) < 0x80u) ? 1 : pb47_sz_varint(s)) + s;
+        }
+        if (self->has_b(1)) total += 1 + pb47_sz_str(self->f2);
+    }
+    if (self->unk && self->unk->size) total += pb47_sz_unk(&self->unk);
+    self->cached_size = total;
+    return total;
+}
+} // namespace wow
+
+// --- Bulk pb_isinit52 sweep (103 functions, 5,356 bytes, 100.0%) ---
+namespace wow {
+struct PbI52Sub {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual bool IsInitialized();
+};
+struct PbI52Def { unsigned long long p[3]; PbI52Sub* d1; };
+extern PbI52Def* g_pbi52_def;
+struct PbI52 {
+    unsigned long long vtbl;
+    void* unk;
+    unsigned int has_bits[1];
+    unsigned int pad;
+    PbI52Sub* f1;
+    bool has_b(unsigned int bit) const { return (has_bits[0] & (1u << bit)) != 0; }
+};
+}
+namespace wow {
+bool sub_141D95670(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141D956F0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141D95730(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141D95770(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141D957B0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141D957F0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141D958F0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141DA9E00(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141DA9E50(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141DA9E90(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141DEB380(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141DEB3C0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141DF31F0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11890(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E118D0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11910(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11AE0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11B20(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11B60(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11BE0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11C20(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11C60(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11CA0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11CE0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11D20(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11DD0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11F00(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11F40(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11F80(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E11FC0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12000(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12040(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12080(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12130(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12170(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E121B0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E121F0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12230(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12270(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E122B0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E122F0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12330(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12370(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E123B0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E123F0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12430(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12470(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12600(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12640(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E126F0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12810(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12850(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E129C0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12A00(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12A40(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12A80(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E12B70(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E5E930(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E6B5F0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E7DCD0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E7DD10(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E7DE30(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E7DE70(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E7E120(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E7E160(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E8CFD0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E8D080(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E8D0C0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E8D100(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E8D1B0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E8D1F0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E8D230(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E94190(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E94240(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141E94280(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EABFB0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB440(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB480(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB4C0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB500(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB540(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB580(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB5C0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB600(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB6B0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB6F0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB730(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB7E0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB820(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB860(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EBB8A0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141ED4D20(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141ED4E80(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141ED4EC0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EE4840(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EEA950(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EEAA40(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EF88D0(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EF8910(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EF8950(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EF8990(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141EF8B40(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+bool sub_141F02030(PbI52* self) {
+    if (self->has_b(0)) {
+        PbI52Sub* p = self->f1 ? self->f1 : g_pbi52_def->d1;
+        if (!p->IsInitialized()) return false;
+    }
+    return true;
+}
+} // namespace wow
