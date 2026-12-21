@@ -169482,3 +169482,13 @@ extern "C" uint64_t sub_109597A42(...);
 extern "C" uint64_t sub_14126311C() {
     return sub_109597A42(); 
 }
+
+// Zword Queue Wave (off=68500): 2 exact-match functions (10B)
+extern "C" uint64_t sub_C46CA361(...);
+extern "C" uint64_t sub_141122F5B() {
+    return sub_C46CA361(); 
+}
+extern "C" uint64_t sub_1402B0D60(...);
+extern "C" uint64_t sub_141E4DC6E(uint64_t rcx, uint64_t rdx, uint64_t r8) {
+    return sub_1402B0D60(rcx,  rdx, r8) ; 
+}
