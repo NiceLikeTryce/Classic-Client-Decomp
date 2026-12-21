@@ -189396,3 +189396,324 @@ void sub_142516F70(TSLink24Arr* self) {
     if (self->data) tslink24_free(self->data, tslink24_file, -2, 0);
 }
 } // namespace wow
+
+// --- Bulk pb_ser2 sweep (35 functions, 4,232 bytes, 100.0%) ---
+namespace wow {
+struct PbSUnk { unsigned long long pad; unsigned long long size; };
+struct PbSDef { unsigned long long p0, p1, p2; void* d1; };
+extern PbSDef* g_pbs_def;
+extern void pbs_w1(int field_num, void* msg, void* out);
+extern void pbs_w2(int field_num, void* msg, void* out);
+extern void pbs_unk(PbSUnk** unk, void* out);
+extern unsigned char* pbs_a1(int field_num, void* msg, unsigned char* dst);
+extern unsigned char* pbs_a2(int field_num, void* msg, unsigned char* dst);
+extern unsigned char* pbs_aunk(PbSUnk** unk, unsigned char* dst);
+
+struct PbS2 {
+    unsigned long long vtbl;
+    PbSUnk* unk;
+    unsigned int has_bits[1];
+    unsigned int pad;
+    void* f1;
+    void* f2;
+    bool has_b(unsigned int bit) const { return (has_bits[0] & (1u << bit)) != 0; }
+};
+}
+namespace wow {
+void sub_141D91030(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+void sub_141D9A500(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+unsigned char* sub_141D9B100(PbS2* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        dst = pbs_a1(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbs_a2(2, self->f2, dst);
+    if (self->unk && self->unk->size) return pbs_aunk(&self->unk, dst);
+    return dst;
+}
+void sub_141E264D0(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+void sub_141E26DF0(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+void sub_141E275A0(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+void sub_141E284E0(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+void sub_141E28AB0(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+void sub_141E28CB0(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+unsigned char* sub_141E29490(PbS2* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        dst = pbs_a1(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbs_a2(2, self->f2, dst);
+    if (self->unk && self->unk->size) return pbs_aunk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E29E30(PbS2* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        dst = pbs_a1(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbs_a2(2, self->f2, dst);
+    if (self->unk && self->unk->size) return pbs_aunk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E2A680(PbS2* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        dst = pbs_a1(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbs_a2(2, self->f2, dst);
+    if (self->unk && self->unk->size) return pbs_aunk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E2BA80(PbS2* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        dst = pbs_a1(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbs_a2(2, self->f2, dst);
+    if (self->unk && self->unk->size) return pbs_aunk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141E2C0D0(PbS2* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        dst = pbs_a1(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbs_a2(2, self->f2, dst);
+    if (self->unk && self->unk->size) return pbs_aunk(&self->unk, dst);
+    return dst;
+}
+void sub_141E48EC0(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+unsigned char* sub_141E498C0(PbS2* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        dst = pbs_a1(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbs_a2(2, self->f2, dst);
+    if (self->unk && self->unk->size) return pbs_aunk(&self->unk, dst);
+    return dst;
+}
+void sub_141E74010(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+unsigned char* sub_141E749C0(PbS2* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        dst = pbs_a1(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbs_a2(2, self->f2, dst);
+    if (self->unk && self->unk->size) return pbs_aunk(&self->unk, dst);
+    return dst;
+}
+void sub_141EDA1E0(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+void sub_141EDA450(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+void sub_141EDA4D0(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+unsigned char* sub_141EDADC0(PbS2* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        dst = pbs_a1(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbs_a2(2, self->f2, dst);
+    if (self->unk && self->unk->size) return pbs_aunk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141EDB0C0(PbS2* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        dst = pbs_a1(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbs_a2(2, self->f2, dst);
+    if (self->unk && self->unk->size) return pbs_aunk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141EDB140(PbS2* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        dst = pbs_a1(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbs_a2(2, self->f2, dst);
+    if (self->unk && self->unk->size) return pbs_aunk(&self->unk, dst);
+    return dst;
+}
+void sub_141EE6470(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+unsigned char* sub_141EE68F0(PbS2* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        dst = pbs_a1(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbs_a2(2, self->f2, dst);
+    if (self->unk && self->unk->size) return pbs_aunk(&self->unk, dst);
+    return dst;
+}
+void sub_141EED410(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+void sub_141EED5E0(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+unsigned char* sub_141EEDAE0(PbS2* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        dst = pbs_a1(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbs_a2(2, self->f2, dst);
+    if (self->unk && self->unk->size) return pbs_aunk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141EEDCF0(PbS2* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        dst = pbs_a1(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbs_a2(2, self->f2, dst);
+    if (self->unk && self->unk->size) return pbs_aunk(&self->unk, dst);
+    return dst;
+}
+void sub_141EFBB80(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+void sub_141EFBC00(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+void sub_141EFBC80(PbS2* self, void* out) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        pbs_w1(1, p, out);
+    }
+    if (self->has_b(1)) pbs_w2(2, self->f2, out);
+    if (self->unk && self->unk->size) pbs_unk(&self->unk, out);
+}
+unsigned char* sub_141EFC140(PbS2* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        dst = pbs_a1(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbs_a2(2, self->f2, dst);
+    if (self->unk && self->unk->size) return pbs_aunk(&self->unk, dst);
+    return dst;
+}
+unsigned char* sub_141EFC240(PbS2* self, unsigned char* dst) {
+    if (self->has_b(0)) {
+        void* p = self->f1; if (!p) p = g_pbs_def->d1;
+        dst = pbs_a1(1, p, dst);
+    }
+    if (self->has_b(1)) dst = pbs_a2(2, self->f2, dst);
+    if (self->unk && self->unk->size) return pbs_aunk(&self->unk, dst);
+    return dst;
+}
+} // namespace wow
