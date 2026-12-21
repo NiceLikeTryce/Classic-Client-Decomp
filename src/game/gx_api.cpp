@@ -193603,3 +193603,4300 @@ unsigned char* sub_141F41900(PbAG* self, unsigned char* dst) {
     return dst;
 }
 } // namespace wow
+
+// --- Bulk pb_mutsub sweep (389 functions, 50,181 bytes, 100.0%) ---
+namespace wow {
+extern void* pbmut_alloc(unsigned int size, unsigned int flags, const char* file, unsigned int hash, int line);
+extern void* pbmut_ctor(void* p);
+static __forceinline unsigned int pbmut_fnv(const char* fn) {
+    unsigned int h = 0x811c9dc5u;
+    const char* s = fn + 1;
+    unsigned int c = static_cast<unsigned char>(fn[0]);
+    while (c) {
+        h = (c ^ h) * 0x01000193u;
+        c = static_cast<unsigned char>(*s++);
+    }
+    return h;
+}
+}
+namespace wow {
+void* sub_141586B00(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x30, 0x0B, fn, pbmut_fnv(fn), 0x125);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141586B90(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x14e);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141587BD0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x30, 0x0B, fn, pbmut_fnv(fn), 0xca);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141587C60(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xf3);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141588B90(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x30, 0x0B, fn, pbmut_fnv(fn), 0xca);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141588C20(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xf3);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141589D20(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x30, 0x0B, fn, pbmut_fnv(fn), 0x119);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141931F50(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x40);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x30, 0x0B, fn, pbmut_fnv(fn), 0x950);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x40) = p;
+    }
+    return p;
+}
+void* sub_141931FE0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0xa7);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141932070(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x371);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141932100(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x738);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141932220(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x39a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_1419322B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x31f);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141BBD8C0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3d5);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141BBD950(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x30, 0x0B, fn, pbmut_fnv(fn), 0x37f);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141BBD9E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x60, 0x0B, fn, pbmut_fnv(fn), 0x3a8);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141BC7100(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xcfc);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141BE6AA0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x31bf);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141BE6B30(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2a86);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141BE6BC0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x25ff);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141BE6C50(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x34a5);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141BE6CE0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2fb1);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141BE6D70(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xf12);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141C06F10(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x863);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141C12A30(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x362);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141C12AC0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x38b);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141C12B50(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x60, 0x0B, fn, pbmut_fnv(fn), 0x3f4);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141C18C40(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x10u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x36e);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141D9D100(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xa45);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141D9D190(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x6ba);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141D9D220(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xa90);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141D9D2B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x8e9);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141D9D340(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x8a3);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141D9D3D0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xb9f);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141D9D460(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x85e);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141D9D4F0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xd3d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141D9D580(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xb54);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141D9D610(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xb09);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141D9D6A0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xc17);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141DBC920(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x70, 0x0B, fn, pbmut_fnv(fn), 0x219a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141DBC9B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x70, 0x0B, fn, pbmut_fnv(fn), 0x15c4);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141DBCAF0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x1572);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141DBD3D0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x40u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x1e36);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141DD5100(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xe22);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141DD5190(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xd25);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141DD5220(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x122c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141DD52B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x40);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xd6c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x40) = p;
+    }
+    return p;
+}
+void* sub_141DD5340(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xfd7);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141DD53D0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x40u;
+    void* p = *reinterpret_cast<void**>(self + 0x40);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xe8c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x40) = p;
+    }
+    return p;
+}
+void* sub_141DD55E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x20u;
+    void* p = *reinterpret_cast<void**>(self + 0x38);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xe63);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x38) = p;
+    }
+    return p;
+}
+void* sub_141DD5750(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xdf9);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141DE6B40(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x83d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141DE6BD0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xeb6);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141DE7020(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x40u;
+    void* p = *reinterpret_cast<void**>(self + 0x50);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x30, 0x0B, fn, pbmut_fnv(fn), 0x1004);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x50) = p;
+    }
+    return p;
+}
+void* sub_141DEF3E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x70, 0x0B, fn, pbmut_fnv(fn), 0x4fa);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141DEF470(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x70, 0x0B, fn, pbmut_fnv(fn), 0x828);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141DEF500(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x7ff);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141DEF590(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x4d1);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141DEF620(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x4a8);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141DEFA20(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x694);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141DEFB40(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x66b);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141DEFBD0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x41c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141DEFC60(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x5c7);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141DF63B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x70, 0x0B, fn, pbmut_fnv(fn), 0x434);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141DF6650(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x40b);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141DF66E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x50);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x4c6);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x50) = p;
+    }
+    return p;
+}
+void* sub_141DF7CC0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0xc7);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141DFF890(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x50, 0x0B, fn, pbmut_fnv(fn), 0x84c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141E30BC0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x28e5);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E30C50(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2b8b);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E30CE0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3048);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E30D70(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x23d5);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E30E00(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3a42);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E30E90(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x39e5);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E30F20(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x396a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E30FB0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x279b);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31040(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3655);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E310D0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x20fb);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31160(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x331c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E311F0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2d66);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31280(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2942);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31310(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2be8);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E313A0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3708);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31430(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x216d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E314C0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x33be);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31550(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2e01);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E315E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x37bb);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31670(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3124);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31700(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3bfa);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31790(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2224);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31820(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x21b2);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E318B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x29fc);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31940(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2564);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E319D0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3a87);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31A60(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3b47);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31AF0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x341b);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31B80(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3c84);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31C10(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2c45);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31CA0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2ccf);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31D30(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2f0b);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31DC0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2443);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31E50(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3d72);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31EE0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x24f6);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E31F70(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x24b1);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32000(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2e92);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32090(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x30b6);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32120(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x299f);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E321B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2877);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32240(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2b1d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E322D0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3897);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32360(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x35e0);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E323F0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x38f4);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32480(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2071);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32510(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3256);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E325A0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2809);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32630(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x20b6);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E326C0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x32b9);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32750(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2367);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E327E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x22f9);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32870(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2696);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32900(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x355a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32990(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x272d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32A20(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x58, 0x0B, fn, pbmut_fnv(fn), 0x3192);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32AB0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x70, 0x0B, fn, pbmut_fnv(fn), 0x21f7);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32B40(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x38, 0x0B, fn, pbmut_fnv(fn), 0x3d45);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141E32BD0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x70, 0x0B, fn, pbmut_fnv(fn), 0x2a59);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32CF0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x25a5);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E32D80(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x26d7);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E32E10(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x58, 0x0B, fn, pbmut_fnv(fn), 0x36db);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32EA0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x58, 0x0B, fn, pbmut_fnv(fn), 0x378e);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32F30(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x58, 0x0B, fn, pbmut_fnv(fn), 0x386a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E32FC0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x58, 0x0B, fn, pbmut_fnv(fn), 0x3bcd);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E33050(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3761);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141E330E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3814);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141E33170(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3ba0);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141E33200(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x40, 0x0B, fn, pbmut_fnv(fn), 0x3089);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E33290(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x38, 0x0B, fn, pbmut_fnv(fn), 0x2416);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E33320(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x38, 0x0B, fn, pbmut_fnv(fn), 0x27dc);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E333B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x36ae);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141E33440(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x70, 0x0B, fn, pbmut_fnv(fn), 0x2124);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141E334D0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x50, 0x0B, fn, pbmut_fnv(fn), 0x335d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E33560(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x48, 0x0B, fn, pbmut_fnv(fn), 0x2da7);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E335F0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x10u;
+    void* p = *reinterpret_cast<void**>(self + 0x38);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x383d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x38) = p;
+    }
+    return p;
+}
+void* sub_141E33680(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x30, 0x0B, fn, pbmut_fnv(fn), 0x3c3b);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E33710(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x30, 0x0B, fn, pbmut_fnv(fn), 0x3ae0);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141E337A0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x38, 0x0B, fn, pbmut_fnv(fn), 0x2484);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E33830(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x40, 0x0B, fn, pbmut_fnv(fn), 0x28b8);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E338C0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x40, 0x0B, fn, pbmut_fnv(fn), 0x2b5e);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E33950(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x38, 0x0B, fn, pbmut_fnv(fn), 0x284a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E339E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x40, 0x0B, fn, pbmut_fnv(fn), 0x23a8);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E33A70(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x68, 0x0B, fn, pbmut_fnv(fn), 0x233a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E33B00(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x48, 0x0B, fn, pbmut_fnv(fn), 0x2700);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141E33B90(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x50, 0x0B, fn, pbmut_fnv(fn), 0x35b3);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141E33C20(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x276e);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E33CB0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x68, 0x0B, fn, pbmut_fnv(fn), 0x22cc);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E33D40(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x58, 0x0B, fn, pbmut_fnv(fn), 0x22a3);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141E33DD0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x68, 0x0B, fn, pbmut_fnv(fn), 0x3478);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E33E60(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x68, 0x0B, fn, pbmut_fnv(fn), 0x2ca2);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E33EF0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3165);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E33F80(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3dcb);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141E34010(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2537);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E340A0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x30f7);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E34130(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x68, 0x0B, fn, pbmut_fnv(fn), 0x2dd4);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E341C0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x68, 0x0B, fn, pbmut_fnv(fn), 0x2f84);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E34250(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x224d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141E342E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x227a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E4B290(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xcba);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E4B320(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x12c4);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E4B3B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x127f);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E4B440(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x30, 0x0B, fn, pbmut_fnv(fn), 0x116a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E4B4D0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x30, 0x0B, fn, pbmut_fnv(fn), 0x895);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E5AB90(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x466);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E5AC20(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x41b);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E62E90(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x63d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E62F20(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x743);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E62FB0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x38);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x5ee);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x38) = p;
+    }
+    return p;
+}
+void* sub_141E63040(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x403);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E630D0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x4ad);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E63160(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x38);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x57a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x38) = p;
+    }
+    return p;
+}
+void* sub_141E631F0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x5a7);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E63280(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x42c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141E63310(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x6dc);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E633A0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x4d6);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141E63430(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x51b);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E6CCD0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x258);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E6CD60(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x1e3);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E6CDF0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x14c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E872E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xd2c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87370(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xd9a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87400(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xb3d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87490(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xba0);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87520(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xcc9);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E875B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xc03);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87640(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xacf);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E876D0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xa61);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87760(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xef4);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E877F0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x1263);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87880(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x1045);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87910(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x10cb);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E879A0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xf62);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87A30(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xfbf);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87AC0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x1151);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87B50(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x11cc);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87BE0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x933);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87C70(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xc66);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87D00(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xe10);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87D90(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xe7e);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87E20(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xa1c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E87EB0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x38, 0x0B, fn, pbmut_fnv(fn), 0xb10);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E87F40(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x70, 0x0B, fn, pbmut_fnv(fn), 0xaa2);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E87FD0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x58, 0x0B, fn, pbmut_fnv(fn), 0x1018);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141E880F0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x120d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E88180(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x70, 0x0B, fn, pbmut_fnv(fn), 0xd6d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E882A0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x58, 0x0B, fn, pbmut_fnv(fn), 0x109e);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141E88330(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x58, 0x0B, fn, pbmut_fnv(fn), 0x1124);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141E883C0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x58, 0x0B, fn, pbmut_fnv(fn), 0x1236);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141E88450(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x10u;
+    void* p = *reinterpret_cast<void**>(self + 0x38);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x50, 0x0B, fn, pbmut_fnv(fn), 0x9c6);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x38) = p;
+    }
+    return p;
+}
+void* sub_141E884E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x68, 0x0B, fn, pbmut_fnv(fn), 0xf35);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E88570(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x68, 0x0B, fn, pbmut_fnv(fn), 0xe51);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141E88600(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x99d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141E90BB0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x64d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E90C40(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x481);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E90CD0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x55a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E90D60(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x602);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E90DF0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x3d1);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E90E80(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x454);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E90F10(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x504);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E90FA0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x30, 0x0B, fn, pbmut_fnv(fn), 0x4aa);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141E91030(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x30, 0x0B, fn, pbmut_fnv(fn), 0x583);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141E910C0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x30, 0x0B, fn, pbmut_fnv(fn), 0x3fa);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141E91150(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x52d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141E911E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x58, 0x0B, fn, pbmut_fnv(fn), 0x4d7);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E91270(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x58, 0x0B, fn, pbmut_fnv(fn), 0x427);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E97300(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x354);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E97390(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3aa);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E97420(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x431);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E974B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x487);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E97540(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x4e5);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E975D0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x53b);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E97660(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x5e7);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E976F0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x591);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141E97780(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x50e);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141E97810(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x70, 0x0B, fn, pbmut_fnv(fn), 0x45a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141E978A0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3d3);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141E97930(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x37d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141E979C0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x58, 0x0B, fn, pbmut_fnv(fn), 0x564);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141E97A50(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x5ba);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EA3EC0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x399);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141EA3F50(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x6bc);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EA3FE0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x635);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EA4070(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x4e5);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EA4100(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x58d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EA4190(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x662);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EA4220(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x68f);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EA42B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x370);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EA44C0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x608);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141EA4550(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x5b6);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EA45E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x347);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EA4670(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x560);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141EA4700(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x6e5);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EA4790(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x3c2);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141EA48E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x537);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141EA4970(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x5df);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141EA4B80(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x50e);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EB16C0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x47a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EB1750(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x52b);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC4E50(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0xbbd);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC4EE0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xc3a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC4F70(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xe82);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EC5090(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x70, 0x0B, fn, pbmut_fnv(fn), 0x1060);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141EC5120(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x38);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x70, 0x0B, fn, pbmut_fnv(fn), 0x1161);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x38) = p;
+    }
+    return p;
+}
+void* sub_141EC51B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xf55);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC5240(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xab8);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC52D0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xf82);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC5360(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xf28);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC53F0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xdff);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC5480(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xa17);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC5510(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x118e);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC55A0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xc63);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EC5630(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xe59);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC56C0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x38, 0x0B, fn, pbmut_fnv(fn), 0x10a5);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC5750(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x10e6);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141EC57E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xefb);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC5870(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x9ea);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC5900(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0xb11);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141EC5990(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0xc8c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141EC5A20(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x40, 0x0B, fn, pbmut_fnv(fn), 0x9a5);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC5AB0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x11b7);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EC5B40(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x38, 0x0B, fn, pbmut_fnv(fn), 0xe2c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC5C60(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x38, 0x0B, fn, pbmut_fnv(fn), 0xce2);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EC5CF0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x10u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x70, 0x0B, fn, pbmut_fnv(fn), 0xb3a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141EC5D80(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x70, 0x0B, fn, pbmut_fnv(fn), 0xb90);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EC5E10(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xcb5);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141EC5EA0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xd0b);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EC5F30(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xd38);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDC400(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xc51);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EDC490(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xd15);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EDC520(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xd42);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDC5B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xd98);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDC640(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xca7);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EDC6D0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x8fe);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDC760(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xbb4);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDC7F0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x96c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDC880(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xb65);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDC910(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x9b1);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDC9A0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x9f6);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDCA30(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xa4c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDCAC0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x8b9);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDCB50(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x7b0);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDCBE0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x7f5);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDCC70(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xaf1);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDCD00(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xa79);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDCD90(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x83a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDCE20(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x68, 0x0B, fn, pbmut_fnv(fn), 0xc7e);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDCEB0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x78, 0x0B, fn, pbmut_fnv(fn), 0xcd4);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDCF40(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x50, 0x0B, fn, pbmut_fnv(fn), 0xd6b);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EDCFD0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x93f);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141EDD060(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x50, 0x0B, fn, pbmut_fnv(fn), 0x88c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141EDD0F0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x68, 0x0B, fn, pbmut_fnv(fn), 0xc28);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EDD180(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xbdd);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EDD210(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xa1f);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EDD2A0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xb1a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EDD330(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0xaa2);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EE0B70(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x154);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EE0C00(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x109);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EE70C0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x2a9);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EE71E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x2d2);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EE73B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x31d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141EE7440(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x20u;
+    void* p = *reinterpret_cast<void**>(self + 0x50);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x447);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x50) = p;
+    }
+    return p;
+}
+void* sub_141EEE5F0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x6ce);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141EEE680(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x74d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141EEE710(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x546);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141EEE7A0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x5d0);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EEE830(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x58b);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EEE8C0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x45e);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EEE950(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x626);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EEE9E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x4e3);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EEEA70(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x6a5);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EEEB00(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x724);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EEEB90(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x40, 0x0B, fn, pbmut_fnv(fn), 0x67c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EEEC20(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x40, 0x0B, fn, pbmut_fnv(fn), 0x6fb);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EEECB0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x5f9);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EEED40(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x64f);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141EF2260(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x20c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EF22F0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x145);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EFDC50(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x38);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x921);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x38) = p;
+    }
+    return p;
+}
+void* sub_141EFDCE0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x10u;
+    void* p = *reinterpret_cast<void**>(self + 0x40);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x94a);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x40) = p;
+    }
+    return p;
+}
+void* sub_141EFDE90(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x872);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EFDF20(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x845);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EFDFB0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x6da);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EFE040(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x7cc);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EFE0D0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x753);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141EFE160(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x694);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F00730(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x128);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F007C0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x58, 0x0B, fn, pbmut_fnv(fn), 0xfb);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F00850(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x30, 0x0B, fn, pbmut_fnv(fn), 0x151);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141F04060(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x284);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F05C80(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0xdd);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F0EBF0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x38);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x535);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x38) = p;
+    }
+    return p;
+}
+void* sub_141F0EC80(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x6c5);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141F0ED10(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x8ab);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141F0EDA0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x20u;
+    void* p = *reinterpret_cast<void**>(self + 0x48);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x59f);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x48) = p;
+    }
+    return p;
+}
+void* sub_141F0EE30(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x40);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x55e);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x40) = p;
+    }
+    return p;
+}
+void* sub_141F0EEC0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x7bd);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F0EF50(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x71b);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F0EFE0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x69c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141F0F070(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x50c);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141F0F100(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x7e6);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141F0F190(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x744);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141F0F220(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x6ee);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141F0F2B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x624);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141F0F340(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x673);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F1B300(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x89e);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F1B390(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x808);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F1B420(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x853);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F1B900(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x6b8);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F1B990(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x8e9);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F28110(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x78, 0x0B, fn, pbmut_fnv(fn), 0x4cf);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141F28250(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x4a6);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F282E0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x55f);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141F28430(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x8u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x79d);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141F284C0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x536);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F42620(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x937);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F426B0(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x40u;
+    void* p = *reinterpret_cast<void**>(self + 0x30);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x38, 0x0B, fn, pbmut_fnv(fn), 0x575);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x30) = p;
+    }
+    return p;
+}
+void* sub_141F42740(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x5ee);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F42890(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x2u;
+    void* p = *reinterpret_cast<void**>(self + 0x20);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x960);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x20) = p;
+    }
+    return p;
+}
+void* sub_141F42920(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x8e1);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+void* sub_141F42A60(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x4u;
+    void* p = *reinterpret_cast<void**>(self + 0x28);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x20, 0x0B, fn, pbmut_fnv(fn), 0x989);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x28) = p;
+    }
+    return p;
+}
+void* sub_141F56150(unsigned char* self) {
+    *reinterpret_cast<unsigned int*>(self + 0x10) |= 0x1u;
+    void* p = *reinterpret_cast<void**>(self + 0x18);
+    if (!p) {
+        const char* fn = "D:\\foo.cpp";
+        void* mem = pbmut_alloc(0x28, 0x0B, fn, pbmut_fnv(fn), 0x113);
+        p = mem ? pbmut_ctor(mem) : nullptr;
+        *reinterpret_cast<void**>(self + 0x18) = p;
+    }
+    return p;
+}
+} // namespace wow
