@@ -171616,3 +171616,194 @@ struct s_141d34070_1 {
 extern "C" uint64_t sub_141D34070(struct s_141d34070_1 *rcx, uint32_t rdx) {
     return (uint64_t)(uint32_t)((uint64_t)((rcx->field_4 + rcx->field_8 * 4 + 0x818) * rdx) * 4 + 0x6c);
 }
+
+// --- Batch 1303: Zword big-chunk & callback-dispatcher sweep (15 functions, 2,222 bytes, 100.0%) ---
+namespace wow {
+struct V16_B1303 { u64 a, b; };
+
+// 1-4. Callback dispatchers (4x 243B = 972B)
+struct Ctx_141073470 { u8 pad[0xee0]; void (*cb)(u64, void*); };
+extern void* bd_141073470(void*, u64, u64, u64, u64, u64, u64, u32, u32, u64, u32, u32, V16_B1303, u32, u8, u8, u8, u8);
+void sub_141073470(Ctx_141073470* self, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7, u32 a8, u32 a9, u64 a10, u32 a11, u32 a12, V16_B1303 a13, u32 a14, u8 a15, u8 a16, u8 a17, u8 a18) {
+    if (self->cb) { u8 buf[0x60]; self->cb(0xf260db5d9310b1c7ULL, bd_141073470(buf, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18)); }
+}
+
+struct Ctx_141073570 { u8 pad[0xee8]; void (*cb)(u64, void*); };
+extern void* bd_141073570(void*, u64, u64, u64, u64, u64, u64, u32, u32, u64, u32, u32, V16_B1303, u32, u8, u8, u8, u8);
+void sub_141073570(Ctx_141073570* self, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7, u32 a8, u32 a9, u64 a10, u32 a11, u32 a12, V16_B1303 a13, u32 a14, u8 a15, u8 a16, u8 a17, u8 a18) {
+    if (self->cb) { u8 buf[0x60]; self->cb(0x9a651299e656fe7fULL, bd_141073570(buf, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18)); }
+}
+
+struct Ctx_141073670 { u8 pad[0xef0]; void (*cb)(u64, void*); };
+extern void* bd_141073670(void*, u64, u64, u64, u64, u64, u64, u32, u32, u64, u32, u32, V16_B1303, u32, u8, u8, u8, u8);
+void sub_141073670(Ctx_141073670* self, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7, u32 a8, u32 a9, u64 a10, u32 a11, u32 a12, V16_B1303 a13, u32 a14, u8 a15, u8 a16, u8 a17, u8 a18) {
+    if (self->cb) { u8 buf[0x60]; self->cb(0xd9f17a0e075d1fabULL, bd_141073670(buf, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18)); }
+}
+
+struct Ctx_141073770 { u8 pad[0xef8]; void (*cb)(u64, void*); };
+extern void* bd_141073770(void*, u64, u64, u64, u64, u64, u64, u32, u32, u64, u32, u32, V16_B1303, u32, u8, u8, u8, u8);
+void sub_141073770(Ctx_141073770* self, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7, u32 a8, u32 a9, u64 a10, u32 a11, u32 a12, V16_B1303 a13, u32 a14, u8 a15, u8 a16, u8 a17, u8 a18) {
+    if (self->cb) { u8 buf[0x60]; self->cb(0xb31fdf4c859cf7cULL, bd_141073770(buf, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18)); }
+}
+
+// 5-7. Additional callback dispatchers (151B + 75B + 62B = 288B)
+struct Ctx_141060DA0 { u8 pad[0x91b0]; void (*cb)(u64, void*); };
+extern Ctx_141060DA0* gc_141060DA0();
+extern void* bd_141060DA0(void*, u32, u32, u64, float, u32, u32, u32);
+void sub_141060DA0(u32 a1, u32 a2, u64 a3, float a4, u32 a5, u32 a6, u32 a7) {
+    auto cb = gc_141060DA0()->cb;
+    if (cb) { u8 buf[0x20]; cb(0x56d8ab88f371d8adULL, bd_141060DA0(buf, a1, a2, a3, a4, a5, a6, a7)); }
+}
+
+struct Ctx_1410874D0 { u8 pad[0x15730]; void (*cb)(u64, void*); };
+extern void* bd_1410874D0(void*, u64, u64, u64, u64, u64);
+void sub_1410874D0(Ctx_1410874D0* self, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6) {
+    if (self->cb) { u8 buf[0x30]; self->cb(0x455ccca62b29c927ULL, bd_1410874D0(buf, a2, a3, a4, a5, a6)); }
+}
+
+struct Ctx_14107DB40 { u8 pad[0x8668]; void (*cb)(u64, void*); };
+extern void* bd_14107DB40(void*, V16_B1303);
+void sub_14107DB40(Ctx_14107DB40* self, V16_B1303 a2) {
+    if (self->cb) { u8 buf[0x20]; self->cb(0xc54401fb10197e4cULL, bd_14107DB40(buf, a2)); }
+}
+
+// 8. sub_14142ADC0 (156B)
+struct CVar_14142ADC0 { u8 pad[0x5c]; u32 val; };
+struct Buf_14142ADC0 { u64 f0; u64 f8; };
+extern u8 g_name_14142ADC0[];
+extern u32 g_v2_14142ADC0;
+extern float g_v4_14142ADC0;
+extern CVar_14142ADC0* get_cvar_14142ADC0(u8*);
+extern u32 check_14142ADC0(void*, Buf_14142ADC0*);
+extern u32 get_v3_14142ADC0();
+extern bool do_14142ADC0(void*, Buf_14142ADC0*, float, u32, u32, i32);
+bool sub_14142ADC0(void* a1) {
+    CVar_14142ADC0* cv = get_cvar_14142ADC0(g_name_14142ADC0);
+    if (!cv || !cv->val) return true;
+    Buf_14142ADC0 buf; buf.f0 = 0; buf.f8 = 0;
+    if (check_14142ADC0(a1, &buf)) return true;
+    u32 v2 = g_v2_14142ADC0; u32 v3 = get_v3_14142ADC0(); float v4 = g_v4_14142ADC0;
+    buf.f0 = 0; buf.f8 = 0;
+    return do_14142ADC0(a1, &buf, v4, v3, v2, 1);
+}
+
+// 9. sub_14235C9E0 (143B)
+extern void lua_checktype_14235C9E0(void*, i32, i32);
+extern u64 lua_objlen_14235C9E0(void*, i32);
+extern i32 lua_getfield_14235C9E0(void*, i32, const char*);
+extern i32 lua_gettop_14235C9E0(void*, i32);
+extern void lua_pop_14235C9E0(void*, i32);
+extern void lua_helper_14235C9E0(void*, i32, u32);
+extern const char g_str_14235C9E0[];
+i32 sub_14235C9E0(void* L) {
+    lua_checktype_14235C9E0(L, 1, 5);
+    u64 n = lua_objlen_14235C9E0(L, 1);
+    if (lua_getfield_14235C9E0(L, 0x28, g_str_14235C9E0)) {
+        if (lua_gettop_14235C9E0(L, 2) > 0) {
+            lua_checktype_14235C9E0(L, 2, 6);
+        }
+        lua_pop_14235C9E0(L, 2);
+        lua_helper_14235C9E0(L, 1, static_cast<u32>(n));
+    }
+    return 0;
+}
+
+// 10-12. Protobuf destructors (140B + 122B + 122B = 384B)
+struct VDel_B1303 { virtual void dtor(i32) = 0; };
+struct Obj_141EB72D0 {
+    void* vtbl; u64 f8[2]; VDel_B1303** arr; u32 pad20; i32 count; u64 f28; u64 f30; VDel_B1303* p38;
+};
+extern u8 gv1_141EB72D0[];
+extern Obj_141EB72D0* gdef_141EB72D0;
+extern void free_arr_141EB72D0(void*);
+extern void cln_unk_141EB72D0(u64*);
+extern void base_dtor_141EB72D0(Obj_141EB72D0*);
+void sub_141EB72D0(Obj_141EB72D0* self) {
+    self->vtbl = gv1_141EB72D0;
+    if (self != gdef_141EB72D0) {
+        if (self->p38) self->p38->dtor(1);
+    }
+    for (i32 i = 0; i < self->count; ++i) {
+        if (self->arr[i]) self->arr[i]->dtor(1);
+    }
+    free_arr_141EB72D0(self->arr);
+    cln_unk_141EB72D0(self->f8);
+    base_dtor_141EB72D0(self);
+}
+
+struct Obj_141E06A00 { void* vtbl; u64 f8[2]; VDel_B1303* p18; u64 f20; VDel_B1303* p28; };
+extern u8 gv_141E06A00[];
+extern Obj_141E06A00* gdef_141E06A00;
+extern void cln1_141E06A00(u64*);
+extern void cln2_141E06A00(Obj_141E06A00*);
+extern void free_141E06A00(Obj_141E06A00*, u64);
+Obj_141E06A00* sub_141E06A00(Obj_141E06A00* self, u32 flags) {
+    self->vtbl = gv_141E06A00;
+    if (self != gdef_141E06A00) {
+        if (self->p18) self->p18->dtor(1);
+        if (self->p28) self->p28->dtor(1);
+    }
+    cln1_141E06A00(self->f8);
+    cln2_141E06A00(self);
+    if (flags & 1) free_141E06A00(self, 0x30);
+    return self;
+}
+
+struct Obj_141E07920 { void* vtbl; u64 f8[2]; VDel_B1303* p18; u64 f20; u64 f28; VDel_B1303* p30; };
+extern u8 gv_141E07920[];
+extern Obj_141E07920* gdef_141E07920;
+extern void cln1_141E07920(u64*);
+extern void cln2_141E07920(Obj_141E07920*);
+extern void free_141E07920(Obj_141E07920*, u64);
+Obj_141E07920* sub_141E07920(Obj_141E07920* self, u32 flags) {
+    self->vtbl = gv_141E07920;
+    if (self != gdef_141E07920) {
+        if (self->p18) self->p18->dtor(1);
+        if (self->p30) self->p30->dtor(1);
+    }
+    cln1_141E07920(self->f8);
+    cln2_141E07920(self);
+    if (flags & 1) free_141E07920(self, 0x38);
+    return self;
+}
+
+// 13. sub_140A8F450 (108B)
+struct Pkt_140A8F450 { u8 pad[0x20]; u32 f20; u32 f24; u8 f28; };
+struct BitW_140A8F450 { void* buf; u8 bits; u8 cnt; };
+extern void w16_140A8F450(void*, u16);
+extern void w32_140A8F450(void*, u32);
+extern void flush_140A8F450(BitW_140A8F450*);
+bool sub_140A8F450(Pkt_140A8F450* self, void* buf) {
+    w16_140A8F450(buf, 0x322d);
+    w32_140A8F450(buf, self->f20);
+    w32_140A8F450(buf, self->f24);
+    BitW_140A8F450 bw; bw.buf = buf; bw.bits = 0; bw.cnt = 0;
+    u32 v = self->f28;
+    if (v == (v & 1)) { bw.bits = static_cast<u8>(v); bw.cnt = 1; }
+    flush_140A8F450(&bw);
+    return true;
+}
+
+// 14. sub_141472E80 (90B)
+extern u8 gt_141472E80[];
+extern std::int8_t get_i8_141472E80();
+extern void* find_141472E80(void*, i32, u8*, u32);
+extern u8 chk_141472E80(void*, u32);
+bool sub_141472E80(u8* self, u32 a2) {
+    void* v = find_141472E80(self + 0x10, get_i8_141472E80(), gt_141472E80, 0x63e);
+    if (!v) return false;
+    if (!chk_141472E80(v, a2)) return false;
+    return true;
+}
+
+// 15. sub_141F51340 (81B)
+struct V_141F51340 {
+    virtual void f0() = 0; virtual void f1() = 0; virtual void f2() = 0; virtual void f3() = 0; virtual void f4() = 0;
+    virtual u64 call5(u32, u32, u32, u64, u64) = 0;
+};
+extern V_141F51340* get_141F51340();
+u64 sub_141F51340(u32 a1, u64 a2, u64 a3) {
+    V_141F51340* v = get_141F51340();
+    return v->call5(0x3fc1274du, 0xa, a1, a2, a3);
+}
+} // namespace wow
