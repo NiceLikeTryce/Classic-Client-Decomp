@@ -3562,6 +3562,16 @@ struct CodedInput3F {
         }
         return read_varint64_fb(out);
     }
+    __forceinline bool read_bool(bool* out) {
+        unsigned long long v;
+        if (buf < buf_end && *buf < 0x80u) {
+            v = *buf++;
+        } else {
+            if (!read_varint64_fb(&v)) return false;
+        }
+        *out = (v != 0);
+        return true;
+    }
 };
 struct Pb3F {
     unsigned char raw[0x100];
@@ -3575,6 +3585,9 @@ struct Pb3F {
     }
     unsigned int* u32_at(int off) {
         return reinterpret_cast<unsigned int*>(raw + off);
+    }
+    bool* b_at(int off) {
+        return reinterpret_cast<bool*>(raw + off);
     }
 };
 extern bool pb_3f_read_msg(CodedInput3F* input, void* msg);
@@ -4739,6 +4752,353 @@ bool sub_141DD0C00(Pb3F* self, CodedInput3F* input) {
             if (tag == 0x1au) {
             parse_f3:
                 if (!pb_3f_read_msg(input, self->mut_sub1())) return false;
+                if (input->expect_at_end()) return true;
+            } else goto handle_unusual;
+            break;
+        default:
+        handle_unusual:
+            if (tag == 0 || (tag & 7u) == 4u) return true;
+            if (!pb_3f_skip(input, tag, self->raw + 8)) return false;
+            break;
+        }
+    }
+}
+
+} // namespace wow
+
+namespace wow {
+
+// match: 0x141DB0C20 (403 bytes, Protobuf MergePartial f32+f32+f32+f32)
+
+bool sub_141DB0C20(Pb3F* self, CodedInput3F* input) {
+    while (true) {
+        TagPair3F p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto handle_unusual;
+        switch (static_cast<int>(tag >> 3)) {
+        case 2:
+            if (tag == 0x15u) {
+                if (!input->read_fixed32(self->u32_at(0x18))) return false;
+                self->set_hb(0x10, 0x1u);
+                if (input->expect_tag(0x1d)) goto parse_f1;
+            } else goto handle_unusual;
+            break;
+        case 3:
+            if (tag == 0x1du) {
+            parse_f1:
+                if (!input->read_fixed32(self->u32_at(0x1c))) return false;
+                self->set_hb(0x10, 0x2u);
+                if (input->expect_tag(0x25)) goto parse_f2;
+            } else goto handle_unusual;
+            break;
+        case 4:
+            if (tag == 0x25u) {
+            parse_f2:
+                if (!input->read_fixed32(self->u32_at(0x20))) return false;
+                self->set_hb(0x10, 0x4u);
+                if (input->expect_tag(0x2d)) goto parse_f3;
+            } else goto handle_unusual;
+            break;
+        case 5:
+            if (tag == 0x2du) {
+            parse_f3:
+                if (!input->read_fixed32(self->u32_at(0x24))) return false;
+                self->set_hb(0x10, 0x8u);
+                if (input->expect_at_end()) return true;
+            } else goto handle_unusual;
+            break;
+        default:
+        handle_unusual:
+            if (tag == 0 || (tag & 7u) == 4u) return true;
+            if (!pb_3f_skip(input, tag, self->raw + 8)) return false;
+            break;
+        }
+    }
+}
+
+// match: 0x141DC12E0 (329 bytes, Protobuf MergePartial v64+v64)
+
+bool sub_141DC12E0(Pb3F* self, CodedInput3F* input) {
+    while (true) {
+        TagPair3F p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto handle_unusual;
+        switch (static_cast<int>(tag >> 3)) {
+        case 1:
+            if (tag == 0x8u) {
+                if (!input->read_v64(self->u64_at(0x18))) return false;
+                self->set_hb(0x10, 0x1u);
+                if (input->expect_tag(0x10)) goto parse_f1;
+            } else goto handle_unusual;
+            break;
+        case 2:
+            if (tag == 0x10u) {
+            parse_f1:
+                if (!input->read_v64(self->u64_at(0x20))) return false;
+                self->set_hb(0x10, 0x2u);
+                if (input->expect_at_end()) return true;
+            } else goto handle_unusual;
+            break;
+        default:
+        handle_unusual:
+            if (tag == 0 || (tag & 7u) == 4u) return true;
+            if (!pb_3f_skip(input, tag, self->raw + 8)) return false;
+            break;
+        }
+    }
+}
+
+// match: 0x141E1C9E0 (544 bytes, Protobuf MergePartial sub+v64+v64+sub+sub)
+
+bool sub_141E1C9E0(Pb3F* self, CodedInput3F* input) {
+    while (true) {
+        TagPair3F p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto handle_unusual;
+        switch (static_cast<int>(tag >> 3)) {
+        case 1:
+            if (tag == 0xau) {
+                if (!pb_3f_read_msg(input, self->mut_sub1())) return false;
+                if (input->expect_tag(0x10)) goto parse_f1;
+            } else goto handle_unusual;
+            break;
+        case 2:
+            if (tag == 0x10u) {
+            parse_f1:
+                if (!input->read_v64(self->u64_at(0x20))) return false;
+                self->set_hb(0x10, 0x2u);
+                if (input->expect_tag(0x18)) goto parse_f2;
+            } else goto handle_unusual;
+            break;
+        case 3:
+            if (tag == 0x18u) {
+            parse_f2:
+                if (!input->read_v64(self->u64_at(0x28))) return false;
+                self->set_hb(0x10, 0x4u);
+                if (input->expect_tag(0x22)) goto parse_f3;
+            } else goto handle_unusual;
+            break;
+        case 4:
+            if (tag == 0x22u) {
+            parse_f3:
+                if (!pb_3f_read_msg(input, self->mut_sub4())) return false;
+                if (input->expect_tag(0x2a)) goto parse_f4;
+            } else goto handle_unusual;
+            break;
+        case 5:
+            if (tag == 0x2au) {
+            parse_f4:
+                if (!pb_3f_read_msg(input, self->mut_sub4())) return false;
+                if (input->expect_at_end()) return true;
+            } else goto handle_unusual;
+            break;
+        default:
+        handle_unusual:
+            if (tag == 0 || (tag & 7u) == 4u) return true;
+            if (!pb_3f_skip(input, tag, self->raw + 8)) return false;
+            break;
+        }
+    }
+}
+
+// match: 0x141E21BB0 (515 bytes, Protobuf MergePartial sub+v64+v64+bool)
+
+bool sub_141E21BB0(Pb3F* self, CodedInput3F* input) {
+    while (true) {
+        TagPair3F p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto handle_unusual;
+        switch (static_cast<int>(tag >> 3)) {
+        case 1:
+            if (tag == 0xau) {
+                if (!pb_3f_read_msg(input, self->mut_sub1())) return false;
+                if (input->expect_tag(0x10)) goto parse_f1;
+            } else goto handle_unusual;
+            break;
+        case 2:
+            if (tag == 0x10u) {
+            parse_f1:
+                if (!input->read_v64(self->u64_at(0x20))) return false;
+                self->set_hb(0x10, 0x2u);
+                if (input->expect_tag(0x18)) goto parse_f2;
+            } else goto handle_unusual;
+            break;
+        case 3:
+            if (tag == 0x18u) {
+            parse_f2:
+                if (!input->read_v64(self->u64_at(0x28))) return false;
+                self->set_hb(0x10, 0x4u);
+                if (input->expect_tag(0x20)) goto parse_f3;
+            } else goto handle_unusual;
+            break;
+        case 4:
+            if (tag == 0x20u) {
+            parse_f3:
+                if (!input->read_bool(self->b_at(0x30))) return false;
+                self->set_hb(0x10, 0x8u);
+                if (input->expect_at_end()) return true;
+            } else goto handle_unusual;
+            break;
+        default:
+        handle_unusual:
+            if (tag == 0 || (tag & 7u) == 4u) return true;
+            if (!pb_3f_skip(input, tag, self->raw + 8)) return false;
+            break;
+        }
+    }
+}
+
+// match: 0x141E3D030 (267 bytes, Protobuf MergePartial f64+f64)
+
+bool sub_141E3D030(Pb3F* self, CodedInput3F* input) {
+    while (true) {
+        TagPair3F p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto handle_unusual;
+        switch (static_cast<int>(tag >> 3)) {
+        case 1:
+            if (tag == 0x9u) {
+                if (!input->read_fixed64(self->u64_at(0x18))) return false;
+                self->set_hb(0x10, 0x1u);
+                if (input->expect_tag(0x11)) goto parse_f1;
+            } else goto handle_unusual;
+            break;
+        case 2:
+            if (tag == 0x11u) {
+            parse_f1:
+                if (!input->read_fixed64(self->u64_at(0x20))) return false;
+                self->set_hb(0x10, 0x2u);
+                if (input->expect_at_end()) return true;
+            } else goto handle_unusual;
+            break;
+        default:
+        handle_unusual:
+            if (tag == 0 || (tag & 7u) == 4u) return true;
+            if (!pb_3f_skip(input, tag, self->raw + 8)) return false;
+            break;
+        }
+    }
+}
+
+// match: 0x141EBDEF0 (491 bytes, Protobuf MergePartial sub+v64+sub+bool)
+
+bool sub_141EBDEF0(Pb3F* self, CodedInput3F* input) {
+    while (true) {
+        TagPair3F p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto handle_unusual;
+        switch (static_cast<int>(tag >> 3)) {
+        case 1:
+            if (tag == 0xau) {
+                if (!pb_3f_read_msg(input, self->mut_sub1())) return false;
+                if (input->expect_tag(0x10)) goto parse_f1;
+            } else goto handle_unusual;
+            break;
+        case 2:
+            if (tag == 0x10u) {
+            parse_f1:
+                if (!input->read_v64(self->u64_at(0x20))) return false;
+                self->set_hb(0x10, 0x2u);
+                if (input->expect_tag(0x1a)) goto parse_f2;
+            } else goto handle_unusual;
+            break;
+        case 3:
+            if (tag == 0x1au) {
+            parse_f2:
+                if (!pb_3f_read_msg(input, self->mut_sub4())) return false;
+                if (input->expect_tag(0x20)) goto parse_f3;
+            } else goto handle_unusual;
+            break;
+        case 4:
+            if (tag == 0x20u) {
+            parse_f3:
+                if (!input->read_bool(self->b_at(0x30))) return false;
+                self->set_hb(0x10, 0x8u);
+                if (input->expect_at_end()) return true;
+            } else goto handle_unusual;
+            break;
+        default:
+        handle_unusual:
+            if (tag == 0 || (tag & 7u) == 4u) return true;
+            if (!pb_3f_skip(input, tag, self->raw + 8)) return false;
+            break;
+        }
+    }
+}
+
+// match: 0x141EBE0E0 (414 bytes, Protobuf MergePartial sub+v64+bool)
+
+bool sub_141EBE0E0(Pb3F* self, CodedInput3F* input) {
+    while (true) {
+        TagPair3F p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto handle_unusual;
+        switch (static_cast<int>(tag >> 3)) {
+        case 1:
+            if (tag == 0xau) {
+                if (!pb_3f_read_msg(input, self->mut_sub1())) return false;
+                if (input->expect_tag(0x10)) goto parse_f1;
+            } else goto handle_unusual;
+            break;
+        case 2:
+            if (tag == 0x10u) {
+            parse_f1:
+                if (!input->read_v64(self->u64_at(0x20))) return false;
+                self->set_hb(0x10, 0x2u);
+                if (input->expect_tag(0x18)) goto parse_f2;
+            } else goto handle_unusual;
+            break;
+        case 3:
+            if (tag == 0x18u) {
+            parse_f2:
+                if (!input->read_bool(self->b_at(0x28))) return false;
+                self->set_hb(0x10, 0x4u);
+                if (input->expect_at_end()) return true;
+            } else goto handle_unusual;
+            break;
+        default:
+        handle_unusual:
+            if (tag == 0 || (tag & 7u) == 4u) return true;
+            if (!pb_3f_skip(input, tag, self->raw + 8)) return false;
+            break;
+        }
+    }
+}
+
+// match: 0x141EBE6A0 (491 bytes, Protobuf MergePartial sub+v64+sub+bool)
+
+bool sub_141EBE6A0(Pb3F* self, CodedInput3F* input) {
+    while (true) {
+        TagPair3F p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto handle_unusual;
+        switch (static_cast<int>(tag >> 3)) {
+        case 1:
+            if (tag == 0xau) {
+                if (!pb_3f_read_msg(input, self->mut_sub1())) return false;
+                if (input->expect_tag(0x10)) goto parse_f1;
+            } else goto handle_unusual;
+            break;
+        case 2:
+            if (tag == 0x10u) {
+            parse_f1:
+                if (!input->read_v64(self->u64_at(0x20))) return false;
+                self->set_hb(0x10, 0x2u);
+                if (input->expect_tag(0x1a)) goto parse_f2;
+            } else goto handle_unusual;
+            break;
+        case 3:
+            if (tag == 0x1au) {
+            parse_f2:
+                if (!pb_3f_read_msg(input, self->mut_sub4())) return false;
+                if (input->expect_tag(0x20)) goto parse_f3;
+            } else goto handle_unusual;
+            break;
+        case 4:
+            if (tag == 0x20u) {
+            parse_f3:
+                if (!input->read_bool(self->b_at(0x30))) return false;
+                self->set_hb(0x10, 0x8u);
                 if (input->expect_at_end()) return true;
             } else goto handle_unusual;
             break;
