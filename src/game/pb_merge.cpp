@@ -8063,3 +8063,145 @@ void sub_14223EF10(PbMBase* self, const PbMBase* from) {
 }
 
 } // namespace wow
+
+
+
+namespace wow {
+extern const char pb_rep_file[];
+extern const char pb_rep_text[];
+struct PbElem { void merge_from(const PbElem* src); };
+struct PbRepM {
+    PbElem** elems;
+    int size;
+    int cap;
+    void reserve(int n);
+    PbElem* add();
+};
+
+// match: 0x141E5F140 (312 bytes, Protobuf MergeFrom<RepeatedPtrField>)
+
+void sub_141E5F140(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x7a4) << pb_check_text);
+    PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+    (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+    dst->reserve(dst->size + src->size);
+    for (int i = 0; i < src->size; ++i) {
+        dst->add()->merge_from(src->elems[i]);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141EBD5A0 (312 bytes, Protobuf MergeFrom<RepeatedPtrField>)
+
+void sub_141EBD5A0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x11a4) << pb_check_text);
+    PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+    (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+    dst->reserve(dst->size + src->size);
+    for (int i = 0; i < src->size; ++i) {
+        dst->add()->merge_from(src->elems[i]);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141ED59C0 (312 bytes, Protobuf MergeFrom<RepeatedPtrField>)
+
+void sub_141ED59C0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1161) << pb_check_text);
+    PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+    (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+    dst->reserve(dst->size + src->size);
+    for (int i = 0; i < src->size; ++i) {
+        dst->add()->merge_from(src->elems[i]);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141ED6DB0 (312 bytes, Protobuf MergeFrom<RepeatedPtrField>)
+
+void sub_141ED6DB0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xe5f) << pb_check_text);
+    PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+    (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+    dst->reserve(dst->size + src->size);
+    for (int i = 0; i < src->size; ++i) {
+        dst->add()->merge_from(src->elems[i]);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141EF40A0 (312 bytes, Protobuf MergeFrom<RepeatedPtrField>)
+
+void sub_141EF40A0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x25b) << pb_check_text);
+    PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+    (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+    dst->reserve(dst->size + src->size);
+    for (int i = 0; i < src->size; ++i) {
+        dst->add()->merge_from(src->elems[i]);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141F0AE10 (312 bytes, Protobuf MergeFrom<RepeatedPtrField>)
+
+void sub_141F0AE10(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xc7d) << pb_check_text);
+    PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+    (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+    dst->reserve(dst->size + src->size);
+    for (int i = 0; i < src->size; ++i) {
+        dst->add()->merge_from(src->elems[i]);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141F23FB0 (312 bytes, Protobuf MergeFrom<RepeatedPtrField>)
+
+void sub_141F23FB0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x39c) << pb_check_text);
+    PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+    (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+    dst->reserve(dst->size + src->size);
+    for (int i = 0; i < src->size; ++i) {
+        dst->add()->merge_from(src->elems[i]);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141F5EBD0 (312 bytes, Protobuf MergeFrom<RepeatedPtrField>)
+
+void sub_141F5EBD0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x74d) << pb_check_text);
+    PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+    (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+    dst->reserve(dst->size + src->size);
+    for (int i = 0; i < src->size; ++i) {
+        dst->add()->merge_from(src->elems[i]);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x14223E360 (312 bytes, Protobuf MergeFrom<RepeatedPtrField>)
+
+void sub_14223E360(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x3bc) << pb_check_text);
+    PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x18);
+    const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+    (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+    dst->reserve(dst->size + src->size);
+    for (int i = 0; i < src->size; ++i) {
+        dst->add()->merge_from(src->elems[i]);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+} // namespace wow
