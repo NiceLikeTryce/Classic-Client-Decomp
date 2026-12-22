@@ -1,6 +1,7 @@
 // Auto-matched multi-SmallVec struct destructors
 namespace wow {
 extern void s_free(void* ptr, const char* file, int line, unsigned int flags);
+extern void sv_tail_dtor(void* ptr);
 extern const char k_sv_file[];
 struct SvNode {
     void* data;
@@ -14,6 +15,45 @@ struct SvNode {
         }
     }
 };
+struct SvNodeNz {
+    void* data;
+    unsigned long long size;
+    unsigned long long cap : 63;
+    unsigned long long is_inline : 1;
+    ~SvNodeNz() {
+        if (!is_inline) {
+            s_free(data, k_sv_file, -6, 0);
+        }
+    }
+};
+
+struct SvMulti_sub_14040ACB0 {
+    unsigned char pad_0[1088];
+    unsigned char tail;
+    unsigned char pad_1[135];
+    SvNode m_0;
+    unsigned char pad_2[16];
+    SvNode m_1;
+};
+void sub_14040ACB0(SvMulti_sub_14040ACB0* self) {
+    self->m_1.~SvNode();
+    self->m_0.~SvNode();
+    sv_tail_dtor(&self->tail);
+}
+
+struct SvMulti_sub_14040AD30 {
+    unsigned char pad_0[1088];
+    unsigned char tail;
+    unsigned char pad_1[231];
+    SvNode m_0;
+    unsigned char pad_2[16];
+    SvNode m_1;
+};
+void sub_14040AD30(SvMulti_sub_14040AD30* self) {
+    self->m_1.~SvNode();
+    self->m_0.~SvNode();
+    sv_tail_dtor(&self->tail);
+}
 
 struct SvMulti_sub_14040B620 {
     unsigned char pad_0[8];
@@ -73,6 +113,18 @@ void sub_1406DB640(SvMulti_sub_1406DB640* self) {
     self->m_2.~SvNode();
     self->m_1.~SvNode();
     self->m_0.~SvNode();
+}
+
+struct SvMulti_sub_1408CDF20 {
+    unsigned char tail;
+    unsigned char pad_1[159];
+    SvNode m_0;
+    SvNode m_1;
+};
+void sub_1408CDF20(SvMulti_sub_1408CDF20* self) {
+    self->m_1.~SvNode();
+    self->m_0.~SvNode();
+    sv_tail_dtor(&self->tail);
 }
 
 struct SvMulti_sub_140A439F0 {
@@ -240,6 +292,18 @@ void sub_140AEE890(SvMulti_sub_140AEE890* self) {
     self->m_0.~SvNode();
 }
 
+struct SvMulti_sub_140AEE9E0 {
+    unsigned char tail;
+    unsigned char pad_1[127];
+    SvNode m_0;
+    SvNode m_1;
+};
+void sub_140AEE9E0(SvMulti_sub_140AEE9E0* self) {
+    self->m_1.~SvNode();
+    self->m_0.~SvNode();
+    sv_tail_dtor(&self->tail);
+}
+
 struct SvMulti_sub_140AEEAD0 {
     SvNode m_0;
     SvNode m_1;
@@ -333,6 +397,19 @@ struct SvMulti_sub_141C597E0 {
 void sub_141C597E0(SvMulti_sub_141C597E0* self) {
     self->m_1.~SvNode();
     self->m_0.~SvNode();
+}
+
+struct SvMulti_sub_141F8D620 {
+    unsigned char pad_0[8];
+    unsigned char tail;
+    unsigned char pad_1[47];
+    SvNode m_0;
+    SvNode m_1;
+};
+void sub_141F8D620(SvMulti_sub_141F8D620* self) {
+    self->m_1.~SvNode();
+    self->m_0.~SvNode();
+    sv_tail_dtor(&self->tail);
 }
 
 struct SvMulti_sub_1424A8C10 {

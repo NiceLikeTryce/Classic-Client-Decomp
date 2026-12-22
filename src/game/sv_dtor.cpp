@@ -163,6 +163,31 @@ void sub_140B67E50(SvC_Vec_sub_140B67E50* self) {
     }
 }
 
+struct SvC_Elem_sub_140B680F0 {
+    unsigned char pad_0[8];
+    unsigned char m_8;
+    unsigned char pad_1[151];
+    unsigned char m_160;
+    unsigned char pad_end[63];
+};
+struct SvC_Vec_sub_140B680F0 {
+    SvC_Elem_sub_140B680F0* data;
+    unsigned long long size;
+    unsigned long long cap : 63;
+    unsigned long long is_inline : 1;
+};
+void sub_140B680F0(SvC_Vec_sub_140B680F0* self) {
+    SvC_Elem_sub_140B680F0* end = self->data + self->size;
+    for (SvC_Elem_sub_140B680F0* p = self->data; p != end; ++p) {
+        sv_elem_dtor(&p->m_160);
+        sv_elem_dtor(&p->m_8);
+    }
+    if (!self->is_inline) {
+        s_free(self->data, k_outer_file, -6, 0);
+        self->data = nullptr;
+    }
+}
+
 struct SvC_Elem_sub_140B68180 {
     unsigned char pad_0[48];
     unsigned char m_48;
@@ -202,6 +227,62 @@ void sub_140C0E3F0(SvC_Vec_sub_140C0E3F0* self) {
     SvC_Elem_sub_140C0E3F0* end = self->data + self->size;
     for (SvC_Elem_sub_140C0E3F0* p = self->data; p != end; ++p) {
         sv_elem_dtor(&p->m_88);
+        sv_elem_dtor(&p->m_8);
+    }
+    if (!self->is_inline) {
+        s_free(self->data, k_outer_file, -6, 0);
+        self->data = nullptr;
+    }
+}
+
+struct SvC_Elem_sub_140C2C900 {
+    unsigned char pad_0[3112];
+    unsigned char m_3112;
+    unsigned char pad_1[23];
+    unsigned char m_3136;
+    unsigned char pad_2[23];
+    unsigned char m_3160;
+    unsigned char pad_3[23];
+    unsigned char m_3184;
+    unsigned char pad_end[31];
+};
+struct SvC_Vec_sub_140C2C900 {
+    SvC_Elem_sub_140C2C900* data;
+    unsigned long long size;
+    unsigned long long cap : 63;
+    unsigned long long is_inline : 1;
+};
+void sub_140C2C900(SvC_Vec_sub_140C2C900* self) {
+    SvC_Elem_sub_140C2C900* end = self->data + self->size;
+    for (SvC_Elem_sub_140C2C900* p = self->data; p != end; ++p) {
+        sv_elem_dtor(&p->m_3184);
+        sv_elem_dtor(&p->m_3160);
+        sv_elem_dtor(&p->m_3136);
+        sv_elem_dtor(&p->m_3112);
+    }
+    if (!self->is_inline) {
+        s_free(self->data, k_outer_file, -6, 0);
+        self->data = nullptr;
+    }
+}
+
+struct SvC_Elem_sub_140C463A0 {
+    unsigned char pad_0[8];
+    unsigned char m_8;
+    unsigned char pad_1[135];
+    unsigned char m_144;
+    unsigned char pad_end[39];
+};
+struct SvC_Vec_sub_140C463A0 {
+    SvC_Elem_sub_140C463A0* data;
+    unsigned long long size;
+    unsigned long long cap : 63;
+    unsigned long long is_inline : 1;
+};
+void sub_140C463A0(SvC_Vec_sub_140C463A0* self) {
+    SvC_Elem_sub_140C463A0* end = self->data + self->size;
+    for (SvC_Elem_sub_140C463A0* p = self->data; p != end; ++p) {
+        sv_elem_dtor(&p->m_144);
         sv_elem_dtor(&p->m_8);
     }
     if (!self->is_inline) {
@@ -587,6 +668,233 @@ void sub_14193DCF0(SvN_Vec_sub_14193DCF0* self) {
         if (!p->is_inline) {
             s_free(p->data, k_inner_file, -6, 0);
         }
+    }
+    if (!self->is_inline) {
+        s_free(self->data, k_outer_file, -6, 0);
+        self->data = nullptr;
+    }
+}
+
+struct SvC_Elem_sub_1408A6520 {
+    unsigned char pad_0[24];
+    unsigned char m_24;
+    unsigned char pad_end[39];
+};
+struct SvC_Vec_sub_1408A6520 {
+    SvC_Elem_sub_1408A6520* data;
+    unsigned long long size;
+    unsigned long long cap : 63;
+    unsigned long long is_inline : 1;
+};
+void sub_1408A6520(SvC_Vec_sub_1408A6520* self) {
+    SvC_Elem_sub_1408A6520* end = self->data + self->size;
+    for (SvC_Elem_sub_1408A6520* p = self->data; p != end; ++p) {
+        sv_elem_dtor(&p->m_24);
+    }
+    if (!self->is_inline) {
+        s_free(self->data, k_outer_file, -6, 0);
+        self->data = nullptr;
+    }
+}
+
+struct SvC_Elem_sub_140A43020 {
+    unsigned char pad_0[16];
+    unsigned char m_16;
+    unsigned char pad_end[127];
+};
+struct SvC_Vec_sub_140A43020 {
+    SvC_Elem_sub_140A43020* data;
+    unsigned long long size;
+    unsigned long long cap : 63;
+    unsigned long long is_inline : 1;
+};
+void sub_140A43020(SvC_Vec_sub_140A43020* self) {
+    SvC_Elem_sub_140A43020* end = self->data + self->size;
+    for (SvC_Elem_sub_140A43020* p = self->data; p != end; ++p) {
+        sv_elem_dtor(&p->m_16);
+    }
+    if (!self->is_inline) {
+        s_free(self->data, k_outer_file, -6, 0);
+        self->data = nullptr;
+    }
+}
+
+struct SvC_Elem_sub_140AAD540 {
+    unsigned char pad_0[8];
+    unsigned char m_8;
+    unsigned char pad_end[23];
+};
+struct SvC_Vec_sub_140AAD540 {
+    SvC_Elem_sub_140AAD540* data;
+    unsigned long long size;
+    unsigned long long cap : 63;
+    unsigned long long is_inline : 1;
+};
+void sub_140AAD540(SvC_Vec_sub_140AAD540* self) {
+    SvC_Elem_sub_140AAD540* end = self->data + self->size;
+    for (SvC_Elem_sub_140AAD540* p = self->data; p != end; ++p) {
+        sv_elem_dtor(&p->m_8);
+    }
+    if (!self->is_inline) {
+        s_free(self->data, k_outer_file, -6, 0);
+        self->data = nullptr;
+    }
+}
+
+struct SvC_Elem_sub_140B681F0 {
+    unsigned char pad_0[8];
+    unsigned char m_8;
+    unsigned char pad_end[23];
+};
+struct SvC_Vec_sub_140B681F0 {
+    SvC_Elem_sub_140B681F0* data;
+    unsigned long long size;
+    unsigned long long cap : 63;
+    unsigned long long is_inline : 1;
+};
+void sub_140B681F0(SvC_Vec_sub_140B681F0* self) {
+    SvC_Elem_sub_140B681F0* end = self->data + self->size;
+    for (SvC_Elem_sub_140B681F0* p = self->data; p != end; ++p) {
+        sv_elem_dtor(&p->m_8);
+    }
+    if (!self->is_inline) {
+        s_free(self->data, k_outer_file, -6, 0);
+        self->data = nullptr;
+    }
+}
+
+struct SvC_Elem_sub_140B68420 {
+    unsigned char pad_0[8];
+    unsigned char m_8;
+    unsigned char pad_end[23];
+};
+struct SvC_Vec_sub_140B68420 {
+    SvC_Elem_sub_140B68420* data;
+    unsigned long long size;
+    unsigned long long cap : 63;
+    unsigned long long is_inline : 1;
+};
+void sub_140B68420(SvC_Vec_sub_140B68420* self) {
+    SvC_Elem_sub_140B68420* end = self->data + self->size;
+    for (SvC_Elem_sub_140B68420* p = self->data; p != end; ++p) {
+        sv_elem_dtor(&p->m_8);
+    }
+    if (!self->is_inline) {
+        s_free(self->data, k_outer_file, -6, 0);
+        self->data = nullptr;
+    }
+}
+
+struct SvC_Elem_sub_140BD6E20 {
+    unsigned char pad_0[280];
+    unsigned char m_280;
+    unsigned char pad_end[39];
+};
+struct SvC_Vec_sub_140BD6E20 {
+    SvC_Elem_sub_140BD6E20* data;
+    unsigned long long size;
+    unsigned long long cap : 63;
+    unsigned long long is_inline : 1;
+};
+void sub_140BD6E20(SvC_Vec_sub_140BD6E20* self) {
+    SvC_Elem_sub_140BD6E20* end = self->data + self->size;
+    for (SvC_Elem_sub_140BD6E20* p = self->data; p != end; ++p) {
+        sv_elem_dtor(&p->m_280);
+    }
+    if (!self->is_inline) {
+        s_free(self->data, k_outer_file, -6, 0);
+        self->data = nullptr;
+    }
+}
+
+struct SvC_Elem_sub_140C2AF20 {
+    unsigned char pad_0[8];
+    unsigned char m_8;
+    unsigned char pad_end[23];
+};
+struct SvC_Vec_sub_140C2AF20 {
+    SvC_Elem_sub_140C2AF20* data;
+    unsigned long long size;
+    unsigned long long cap : 63;
+    unsigned long long is_inline : 1;
+};
+void sub_140C2AF20(SvC_Vec_sub_140C2AF20* self) {
+    SvC_Elem_sub_140C2AF20* end = self->data + self->size;
+    for (SvC_Elem_sub_140C2AF20* p = self->data; p != end; ++p) {
+        sv_elem_dtor(&p->m_8);
+    }
+    if (!self->is_inline) {
+        s_free(self->data, k_outer_file, -6, 0);
+        self->data = nullptr;
+    }
+}
+
+struct SvN_Elem_sub_140F8AA90 {
+    
+    void* data;
+    unsigned long long size;
+    unsigned long long cap : 63;
+    unsigned long long is_inline : 1;
+    unsigned char pad1[104];
+};
+struct SvN_Vec_sub_140F8AA90 {
+    SvN_Elem_sub_140F8AA90* data;
+    unsigned long long size;
+    unsigned long long cap : 63;
+    unsigned long long is_inline : 1;
+};
+void sub_140F8AA90(SvN_Vec_sub_140F8AA90* self) {
+    SvN_Elem_sub_140F8AA90* end = self->data + self->size;
+    for (SvN_Elem_sub_140F8AA90* p = self->data; p != end; ++p) {
+        if (!p->is_inline) {
+            s_free(p->data, k_inner_file, -6, 0);
+        }
+    }
+    if (!self->is_inline) {
+        s_free(self->data, k_outer_file, -6, 0);
+        self->data = nullptr;
+    }
+}
+
+struct SvC_Elem_sub_142451D30 {
+    unsigned char m_0;
+    unsigned char pad_1[31];
+    unsigned char m_32;
+    unsigned char pad_end[31];
+};
+struct SvC_Vec_sub_142451D30 {
+    SvC_Elem_sub_142451D30* data;
+    unsigned long long size;
+    unsigned long long cap : 63;
+    unsigned long long is_inline : 1;
+};
+void sub_142451D30(SvC_Vec_sub_142451D30* self) {
+    SvC_Elem_sub_142451D30* end = self->data + self->size;
+    for (SvC_Elem_sub_142451D30* p = self->data; p != end; ++p) {
+        sv_elem_dtor(&p->m_0);
+        sv_elem_dtor(&p->m_32);
+    }
+    if (!self->is_inline) {
+        s_free(self->data, k_outer_file, -6, 0);
+        self->data = nullptr;
+    }
+}
+
+struct SvC_Elem_sub_1424E1C10 {
+    unsigned char pad_0[232];
+    unsigned char m_232;
+    unsigned char pad_end[23];
+};
+struct SvC_Vec_sub_1424E1C10 {
+    SvC_Elem_sub_1424E1C10* data;
+    unsigned long long size;
+    unsigned long long cap : 63;
+    unsigned long long is_inline : 1;
+};
+void sub_1424E1C10(SvC_Vec_sub_1424E1C10* self) {
+    SvC_Elem_sub_1424E1C10* end = self->data + self->size;
+    for (SvC_Elem_sub_1424E1C10* p = self->data; p != end; ++p) {
+        sv_elem_dtor(&p->m_232);
     }
     if (!self->is_inline) {
         s_free(self->data, k_outer_file, -6, 0);

@@ -24,6 +24,7 @@ OUT_PATH = ROOT / "src" / "game" / "sv_multi_dtor.cpp"
 HDR = r"""// Auto-matched multi-SmallVec struct destructors
 namespace wow {
 extern void s_free(void* ptr, const char* file, int line, unsigned int flags);
+extern void sv_tail_dtor(void* ptr);
 extern const char k_sv_file[];
 struct SvNode {
     void* data;
@@ -34,6 +35,17 @@ struct SvNode {
         if (!is_inline) {
             s_free(data, k_sv_file, -6, 0);
             data = nullptr;
+        }
+    }
+};
+struct SvNodeNz {
+    void* data;
+    unsigned long long size;
+    unsigned long long cap : 63;
+    unsigned long long is_inline : 1;
+    ~SvNodeNz() {
+        if (!is_inline) {
+            s_free(data, k_sv_file, -6, 0);
         }
     }
 };
@@ -51,30 +63,38 @@ def _parse_off(op: str, reg: str) -> int | None:
     return None
 
 
-def make_multi_sv_fn(nm: str, data_offs: tuple[int, ...]) -> str:
-    # `data_offs` is in destructor execution order (highest offset to lowest)
-    sorted_offs = sorted(data_offs)
+def make_multi_sv_fn(nm: str, spec: tuple) -> str:
+    # spec = (zero_data: bool, data_offs: tuple[int, ...], tail_off: int | None)
+    zero_data, data_offs, tail_off = spec
+    node_ty = "SvNode" if zero_data else "SvNodeNz"
+    items = [(off, 24, node_ty, f"m_{i}") for i, off in enumerate(sorted(data_offs))]
+    if tail_off is not None:
+        items.append((tail_off, 1, "unsigned char", "tail"))
+    items.sort(key=lambda x: x[0])
     fields = []
     cur = 0
-    for i, off in enumerate(sorted_offs):
+    for i, (off, sz, ty, fname) in enumerate(items):
         if off < cur:
             return ""
         if off > cur:
             fields.append(f"    unsigned char pad_{i}[{off - cur}];")
-        fields.append(f"    SvNode m_{i};")
-        cur = off + 24
-    calls = "\n".join(f"    self->m_{i}.~SvNode();" for i in range(len(sorted_offs) - 1, -1, -1))
+        fields.append(f"    {ty} {fname};")
+        cur = off + sz
+    n_sv = len(data_offs)
+    calls = [f"    self->m_{i}.~{node_ty}();" for i in range(n_sv - 1, -1, -1)]
+    if tail_off is not None:
+        calls.append("    sv_tail_dtor(&self->tail);")
     return f"""
 struct SvMulti_{nm} {{
 {chr(10).join(fields)}
 }};
 void {nm}(SvMulti_{nm}* self) {{
-{calls}
+{chr(10).join(calls)}
 }}
 """
 
 
-def parse_func(cs: capstone.Cs, code: bytes, va: int) -> tuple[int, ...] | None:
+def parse_func(cs: capstone.Cs, code: bytes, va: int) -> tuple | None:
     ins = list(cs.disasm(code, va))
     if len(ins) < 12:
         return None
@@ -83,7 +103,6 @@ def parse_func(cs: capstone.Cs, code: bytes, va: int) -> tuple[int, ...] | None:
     if ins[1].mnemonic != "sub" or ins[1].op_str != "rsp, 0x20":
         return None
     data_offs: list[int] = []
-    # First block: cmp qword ptr [rcx+cap], 0; mov rbx, rcx; jl ...; mov rcx, [rcx+data]; lea rdx, [rip+...]; xor r9d, r9d; lea r8d, [r9-6]; call ...; mov qword [rbx+data], 0
     if ins[2].mnemonic != "cmp" or not ins[2].op_str.endswith(", 0"):
         return None
     cap_off = _parse_off(ins[2].op_str, "rcx")
@@ -100,16 +119,29 @@ def parse_func(cs: capstone.Cs, code: bytes, va: int) -> tuple[int, ...] | None:
         return None
     if ins[6].mnemonic != "lea" or ins[7].mnemonic != "xor" or ins[8].mnemonic != "lea" or ins[9].mnemonic != "call":
         return None
-    if ins[10].mnemonic != "mov" or not ins[10].op_str.endswith(", 0"):
-        return None
+    if ins[10].mnemonic == "mov" and ins[10].op_str.endswith(", 0"):
+        zero_data = True
+        idx = 11
+    else:
+        zero_data = False
+        idx = 10
     data_offs.append(data_off)
-    idx = 11
+    tail_off: int | None = None
     while idx + 2 < len(ins):
         if ins[idx].mnemonic == "add" and ins[idx].op_str == "rsp, 0x20":
             if idx + 2 < len(ins) and ins[idx + 1].mnemonic == "pop" and ins[idx + 2].mnemonic == "ret":
                 break
             return None
-        if idx + 7 >= len(ins):
+        if ins[idx].mnemonic == "lea" and ins[idx].op_str.startswith("rcx,") and idx + 3 < len(ins) and ins[idx + 1].mnemonic == "add" and ins[idx + 2].mnemonic == "pop" and ins[idx + 3].mnemonic == "jmp":
+            tail_off = _parse_off(ins[idx].op_str, "rbx")
+            if tail_off is None:
+                return None
+            break
+        if ins[idx].mnemonic == "mov" and ins[idx].op_str == "rcx, rbx" and idx + 3 < len(ins) and ins[idx + 1].mnemonic == "add" and ins[idx + 2].mnemonic == "pop" and ins[idx + 3].mnemonic == "jmp":
+            tail_off = 0
+            break
+        step = 8 if zero_data else 7
+        if idx + step - 1 >= len(ins):
             return None
         if ins[idx].mnemonic != "cmp" or not ins[idx].op_str.endswith(", 0"):
             return None
@@ -121,16 +153,15 @@ def parse_func(cs: capstone.Cs, code: bytes, va: int) -> tuple[int, ...] | None:
             return None
         if ins[idx + 3].mnemonic != "lea" or ins[idx + 4].mnemonic != "xor" or ins[idx + 5].mnemonic != "lea" or ins[idx + 6].mnemonic != "call":
             return None
-        if ins[idx + 7].mnemonic != "mov" or not ins[idx + 7].op_str.endswith(", 0"):
+        if zero_data and (ins[idx + 7].mnemonic != "mov" or not ins[idx + 7].op_str.endswith(", 0")):
             return None
         data_offs.append(do)
-        idx += 8
+        idx += step
     if len(data_offs) < 2:
         return None
-    # Verify strictly decreasing order
     if any(data_offs[i] <= data_offs[i + 1] for i in range(len(data_offs) - 1)):
         return None
-    return tuple(data_offs)
+    return (zero_data, tuple(data_offs), tail_off)
 
 
 def main() -> int:
@@ -163,6 +194,7 @@ def main() -> int:
 
     pat = bytes.fromhex("40534883ec204883")
     tail = bytes.fromhex("4883c4205bc3")
+    tail2 = bytes.fromhex("4883c4205be9")
     needle_free = bytes.fromhex("458d41fa")
     cands = []
     seen = set()
@@ -172,10 +204,14 @@ def main() -> int:
         if i < 0:
             break
         pos = i + 1
-        e = data.find(tail, i, i + 480)
-        if e < 0:
+        e1 = data.find(tail, i, i + 480)
+        e2 = data.find(tail2, i, i + 480)
+        if e1 >= 0 and (e2 < 0 or e1 < e2):
+            sz = e1 + 6 - i
+        elif e2 >= 0:
+            sz = e2 + 10 - i
+        else:
             continue
-        sz = e + 6 - i
         if needle_free not in data[i : i + sz]:
             continue
         va = base + i

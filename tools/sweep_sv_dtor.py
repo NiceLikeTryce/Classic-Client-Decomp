@@ -122,26 +122,73 @@ def parse_func(cs: capstone.Cs, code: bytes, va: int) -> tuple | None:
     ins = list(cs.disasm(code, va))
     if len(ins) < 12:
         return None
-    # Expect ins[4] = imul rdi, qword ptr [rcx + (self_off+8)], STRIDE
-    if ins[4].mnemonic != "imul":
+    # Two prologue layouts:
+    # A: ins[4] = imul rdi, qword ptr [rcx + (self_off+8)], STRIDE   (body at ins[10])
+    # B: ins[4] = mov rbx, [rcx+self_off]; ins[5] = mov rsi, rcx; ins[6] = mov rdi, [rcx+self_off+8]; ins[7] = shl rdi, k
+    # C: ins[4] = mov rbx, [rcx+self_off]; ins[5] = mov rsi, rcx; ins[6] = mov rax, [rcx+self_off+8]; ins[7] = lea rdi, [rax+rax*m]; ins[8] = shl rdi, k
+    stride = None
+    self_off = 0
+    body_idx = 10
+    if ins[4].mnemonic == "imul":
+        parts = ins[4].op_str.split(",")
+        if len(parts) != 3:
+            return None
+        size_off = _parse_base_off(parts[1], "rcx")
+        if size_off is None or size_off < 8:
+            return None
+        self_off = size_off - 8
+        try:
+            stride = int(parts[2].strip(), 0)
+        except ValueError:
+            return None
+        body_idx = 10
+    elif (
+        ins[4].mnemonic == "mov"
+        and ins[4].op_str.startswith("rbx,")
+        and ins[5].mnemonic == "mov"
+        and ins[5].op_str == "rsi, rcx"
+        and ins[6].mnemonic == "mov"
+    ):
+        d_off = _parse_base_off(ins[4].op_str, "rcx")
+        s_off = _parse_base_off(ins[6].op_str, "rcx")
+        if d_off is None or s_off is None or s_off - d_off != 8:
+            return None
+        self_off = d_off
+        if ins[6].op_str.startswith("rdi,") and ins[7].mnemonic == "shl" and ins[7].op_str.startswith("rdi,"):
+            try:
+                sh = int(ins[7].op_str.split(",")[1].strip(), 0)
+            except ValueError:
+                return None
+            stride = 1 << sh
+            body_idx = 11
+        elif (
+            ins[6].op_str.startswith("rax,")
+            and ins[7].mnemonic == "lea"
+            and ins[7].op_str.startswith("rdi, [rax + rax*")
+            and ins[8].mnemonic == "shl"
+            and ins[8].op_str.startswith("rdi,")
+        ):
+            try:
+                mult = int(ins[7].op_str.split("*")[1].split("]")[0].strip(), 0)
+                sh = int(ins[8].op_str.split(",")[1].strip(), 0)
+            except ValueError:
+                return None
+            stride = (1 + mult) << sh
+            body_idx = 12
+        else:
+            return None
+    else:
         return None
-    parts = ins[4].op_str.split(",")
-    if len(parts) != 3:
+    if stride is None or stride <= 0 or stride > 0x4000:
         return None
-    size_off = _parse_base_off(parts[1], "rcx")
-    if size_off is None or size_off < 8:
-        return None
-    self_off = size_off - 8
-    try:
-        stride = int(parts[2].strip(), 0)
-    except ValueError:
-        return None
-    if stride <= 0 or stride > 0x4000:
-        return None
+
+    # Skip optional loop-alignment nop right before body
+    if body_idx < len(ins) and ins[body_idx].mnemonic == "nop":
+        body_idx += 1
 
     # Kind 1: 1..N call_dtor (lea rcx, [rbx+off] / mov rcx, rbx; call target; ...; add rbx, stride)
     member_offs: list[int] = []
-    idx = 10
+    idx = body_idx
     while idx + 1 < len(ins):
         i0, i1 = ins[idx], ins[idx + 1]
         if i0.mnemonic == "lea" and i0.op_str.startswith("rcx,") and i1.mnemonic == "call":
@@ -159,9 +206,9 @@ def parse_func(cs: capstone.Cs, code: bytes, va: int) -> tuple | None:
         return ("call", stride, self_off, tuple(member_offs))
 
     # Kind 2: nested (cmp qword ptr [rbx + cap_off], 0; jl ...; mov rcx, [rbx + inner_off]; ... call s_free)
-    if self_off == 0 and len(ins) >= 16 and ins[10].mnemonic == "cmp" and ins[11].mnemonic == "jl" and ins[12].mnemonic == "mov":
-        cap_off = _parse_base_off(ins[10].op_str, "rbx")
-        inner_off = _parse_base_off(ins[12].op_str, "rbx")
+    if self_off == 0 and idx + 5 < len(ins) and ins[idx].mnemonic == "cmp" and ins[idx + 1].mnemonic == "jl" and ins[idx + 2].mnemonic == "mov":
+        cap_off = _parse_base_off(ins[idx].op_str, "rbx")
+        inner_off = _parse_base_off(ins[idx + 2].op_str, "rbx")
         if cap_off is None or inner_off is None:
             return None
         if cap_off - inner_off != 0x10 or cap_off + 8 > stride:
@@ -202,7 +249,11 @@ def main() -> int:
     cands = []
     seen = set()
     tail = bytes.fromhex("4883c4205fc3")
-    for pat_h in ("48895c24084889742410574883ec204869", "48895c24084889742410574883ec20486b"):
+    for pat_h in (
+        "48895c24084889742410574883ec204869",
+        "48895c24084889742410574883ec20486b",
+        "48895c24084889742410574883ec20488b",
+    ):
         pat = bytes.fromhex(pat_h)
         pos = 0
         while True:
