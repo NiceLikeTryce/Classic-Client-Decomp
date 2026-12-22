@@ -105,13 +105,18 @@ def parse_res(cs: capstone.Cs, data: bytes, base: int, va: int):
         return None
     # Determine element size from shift/lea/imul before or after alloc
     pre = " ".join(x.mnemonic + " " + x.op_str for x in ins[alloc_idx - 8 : alloc_idx + 4])
+    post = " ".join(x.mnemonic + " " + x.op_str for x in ins[alloc_idx : min(alloc_idx + 12, end_idx)])
     m_im = re.search(r"imul r(?:10|cx|8), (?:qword ptr \[rbx \+ 8\]|r(?:cx|8|dx|10)), (0x[0-9a-f]+|\d+)", pre)
     if m_im:
         elem_sz = int(m_im.group(1), 0)
-    elif "shl rcx, 5" in pre:
-        elem_sz = 32
     elif "shl rcx, 4" in pre and "lea rcx, [rcx + rcx*2]" in pre:
         elem_sz = 48
+    elif ("lea rdx, [rcx + rcx*2]" in post or "lea rcx, [rcx + rcx*2]" in pre) and ("rdx*8" in post or "shl rcx, 3" in pre):
+        elem_sz = 24
+    elif "shl rcx, 3" in pre and ("lea rcx, [rcx + rcx*4]" in pre or "lea rdx, [rcx + rcx*4]" in post):
+        elem_sz = 40
+    elif "shl rcx, 5" in pre:
+        elem_sz = 32
     elif "shl rcx, 4" in pre:
         elem_sz = 16
     elif "shl rcx, 6" in pre:
@@ -129,8 +134,14 @@ def parse_res(cs: capstone.Cs, data: bytes, base: int, va: int):
 
 def make_fn(nm: str, elem_sz: int, align: int, line_no: int) -> str:
     tname = f"ER_{nm}"
+    if elem_sz % 8 == 0:
+        body_decl = f"unsigned long long raw[{elem_sz // 8}];"
+    elif elem_sz % 4 == 0:
+        body_decl = f"unsigned int raw[{elem_sz // 4}];"
+    else:
+        body_decl = f"unsigned char raw[0x{elem_sz:x}];"
     return (
-        f"struct {tname} {{ unsigned char raw[0x{elem_sz:x}]; }};\n"
+        f"struct {tname} {{ {body_decl} }};\n"
         f"void {nm}(TSGRes<{tname}>* self, unsigned long long min_cap) {{\n"
         f"    if (min_cap > self->cap) {{\n"
         f"        unsigned long long nc = self->cap + (self->cap >> 1);\n"
