@@ -314,52 +314,48 @@ def main() -> int:
             return True
         return False
 
-    pros = [
-        bytes.fromhex("4053574881ec8800000033c0"),
-        bytes.fromhex("4055574881ec8800000033c0"),
-        bytes.fromhex("405741564881ec8800000033c0"),
-        bytes.fromhex("4056574881ec8800000033c0"),
-        bytes.fromhex("4053564881ec8800000033c0"),
-        bytes.fromhex("48895c2410574883ec6033c0"),
-        bytes.fromhex("48895c2418574883ec7033c0"),
-        bytes.fromhex("405356574883ec7033c0488b"),
-        bytes.fromhex("48895c241048897424185748"),
-        bytes.fromhex("48895c241048896c24184889"),
-        bytes.fromhex("48895c241048897424185741"),
-        bytes.fromhex("4053555641574883ec784533"),
-        bytes.fromhex("48895c241048896c24185657"),
-    ]
     import struct
     jmp_target = 0x142211220
+    log_target = 0x1403CD540
+    # Find ALL 16B-aligned CC-preceded callers of PbLogMsg::PbLogMsg (0x1403CD540)!
+    starts = set()
+    pos = 0
+    while True:
+        i = data.find(b"\xE8", pos)
+        if i < 0:
+            break
+        pos = i + 1
+        rel = struct.unpack_from("<i", data, i + 1)[0]
+        if base + i + 5 + rel == log_target:
+            s = i
+            while s > 0 and data[s - 1] != 0xCC and (i - s) < 120:
+                s -= 1
+            if ((base + s) & 0xf) == 0:
+                starts.add(s)
+
     cands = []
     seen = set()
-    for pro in pros:
-        pos = 0
-        while True:
-            i = data.find(pro, pos)
-            if i < 0:
+    for i in sorted(starts):
+        va = base + i
+        if va in seen:
+            continue
+        sz = None
+        jpos = i + 40
+        while jpos < min(i + 2500, len(data) - 5):
+            j = data.find(b"\xE9", jpos, min(i + 2500, len(data) - 5))
+            if j < 0:
                 break
-            pos = i + 1
-            va = base + i
-            if va in seen:
-                continue
-            sz = None
-            jpos = i + 40
-            while jpos < min(i + 1500, len(data) - 5):
-                j = data.find(b"\xE9", jpos, min(i + 1500, len(data) - 5))
-                if j < 0:
-                    break
-                rel = struct.unpack_from("<i", data, j + 1)[0]
-                if base + j + 5 + rel == jmp_target:
-                    sz = j + 5 - i
-                    break
-                jpos = j + 1
-            if sz is None or sz < 160 or ov_matched(va, sz):
-                continue
-            it = parse_merge(cs, data, base, va, sz)
-            if it:
-                seen.add(va)
-                cands.append(it)
+            rel = struct.unpack_from("<i", data, j + 1)[0]
+            if base + j + 5 + rel == jmp_target:
+                sz = j + 5 - i
+                break
+            jpos = j + 1
+        if sz is None or sz < 160 or ov_matched(va, sz):
+            continue
+        it = parse_merge(cs, data, base, va, sz)
+        if it:
+            seen.add(va)
+            cands.append(it)
 
     print(f"Parsed {len(cands)} candidate generic PbMStr MergeFrom functions")
     if not cands:
