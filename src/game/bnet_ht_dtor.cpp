@@ -1,0 +1,855 @@
+// Auto-matched 415B double-hash-table destructors (Battle.net listener maps)
+namespace wow {
+extern void s_free(void* ptr, const char* file, int line, unsigned int flags);
+extern const char k_node_file[];
+extern const char k_inner_buckets_file[];
+extern const char k_inner_file[];
+extern const char k_outer_buckets_file[];
+
+struct HtCbVtbl {
+    void (*destroy)(void* self, int flag);
+};
+struct HtTaggedCb {
+    union {
+        unsigned char bytes[8];
+        unsigned long long raw;
+    };
+    ~HtTaggedCb() {
+        void* obj = (bytes[0] & 1) ? reinterpret_cast<void*>(raw & ~1ull) : static_cast<void*>(this);
+        if (obj) {
+            (*reinterpret_cast<HtCbVtbl**>(obj))->destroy(obj, 0);
+            if (bytes[0] & 1) {
+                s_free(reinterpret_cast<void*>(raw & ~1ull), nullptr, -6, 0);
+            }
+            raw = 1;
+        }
+    }
+};
+struct HtNode {
+    HtNode* next;
+    void* key;
+    HtTaggedCb cb;
+};
+struct HtMap {
+    unsigned long long cap;
+    HtNode** buckets;
+    ~HtMap() {
+        if (!buckets) return;
+        for (unsigned long long j = 0; j < cap; ++j) {
+            HtNode* n = buckets[j];
+            while (n) {
+                HtNode* next_n = n->next;
+                n->cb.~HtTaggedCb();
+                s_free(n, k_node_file, -6, 0);
+                n = next_n;
+            }
+        }
+        s_free(buckets, k_inner_buckets_file, -6, 0);
+        buckets = nullptr;
+    }
+};
+struct HtInner {
+    HtInner* next;
+    void* key;
+    HtMap map;
+};
+
+struct HtOuter_sub_141937390 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141937390(HtOuter_sub_141937390* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BB0540 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BB0540(HtOuter_sub_141BB0540* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BB06E0 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BB06E0(HtOuter_sub_141BB06E0* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BB0A20 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BB0A20(HtOuter_sub_141BB0A20* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BB0BC0 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BB0BC0(HtOuter_sub_141BB0BC0* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BB0D60 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BB0D60(HtOuter_sub_141BB0D60* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BB0FB0 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BB0FB0(HtOuter_sub_141BB0FB0* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BB1150 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BB1150(HtOuter_sub_141BB1150* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BCFE00 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BCFE00(HtOuter_sub_141BCFE00* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BCFFA0 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BCFFA0(HtOuter_sub_141BCFFA0* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD0140 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD0140(HtOuter_sub_141BD0140* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD02E0 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD02E0(HtOuter_sub_141BD02E0* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD0480 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD0480(HtOuter_sub_141BD0480* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD0620 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD0620(HtOuter_sub_141BD0620* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD07C0 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD07C0(HtOuter_sub_141BD07C0* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD0960 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD0960(HtOuter_sub_141BD0960* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD0B00 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD0B00(HtOuter_sub_141BD0B00* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD0CA0 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD0CA0(HtOuter_sub_141BD0CA0* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD0E40 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD0E40(HtOuter_sub_141BD0E40* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD0FE0 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD0FE0(HtOuter_sub_141BD0FE0* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD1180 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD1180(HtOuter_sub_141BD1180* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD1320 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD1320(HtOuter_sub_141BD1320* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD14C0 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD14C0(HtOuter_sub_141BD14C0* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD1660 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD1660(HtOuter_sub_141BD1660* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD1800 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD1800(HtOuter_sub_141BD1800* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD19A0 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD19A0(HtOuter_sub_141BD19A0* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD1B40 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD1B40(HtOuter_sub_141BD1B40* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD1CE0 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD1CE0(HtOuter_sub_141BD1CE0* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD1E80 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD1E80(HtOuter_sub_141BD1E80* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD2020 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD2020(HtOuter_sub_141BD2020* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD21C0 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD21C0(HtOuter_sub_141BD21C0* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD2360 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD2360(HtOuter_sub_141BD2360* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD2500 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD2500(HtOuter_sub_141BD2500* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD26A0 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD26A0(HtOuter_sub_141BD26A0* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BD2840 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BD2840(HtOuter_sub_141BD2840* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BF6C00 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BF6C00(HtOuter_sub_141BF6C00* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BF6DA0 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BF6DA0(HtOuter_sub_141BF6DA0* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BF6F40 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BF6F40(HtOuter_sub_141BF6F40* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BF70E0 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BF70E0(HtOuter_sub_141BF70E0* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141BF7280 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141BF7280(HtOuter_sub_141BF7280* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141C032D0 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141C032D0(HtOuter_sub_141C032D0* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+struct HtOuter_sub_141C30F70 {
+    unsigned long long cap;
+    HtInner** buckets;
+};
+void sub_141C30F70(HtOuter_sub_141C30F70* self) {
+    if (!self->buckets) return;
+    for (unsigned long long i = 0; i < self->cap; ++i) {
+        HtInner* cur = self->buckets[i];
+        while (cur) {
+            HtInner* next_in = cur->next;
+            cur->map.~HtMap();
+            s_free(cur, k_inner_file, -6, 0);
+            cur = next_in;
+        }
+    }
+    s_free(self->buckets, k_outer_buckets_file, -6, 0);
+    self->buckets = nullptr;
+}
+
+} // namespace wow
