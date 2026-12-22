@@ -1354,4 +1354,536 @@ void sub_142455DB0(RhResTbl_u64* self, unsigned long long requested) {
     }
 }
 
+
+struct WowGuid { unsigned long long lo; unsigned long long hi; void check_valid(); };
+struct RhGuidNode { RhGuidNode* next; WowGuid key; };
+struct RhGuidTbl { unsigned long long bucket_count; RhGuidNode** buckets; unsigned long long count; float load_factor; };
+static __forceinline unsigned long long hash_guid(WowGuid& g) { g.check_valid(); return g.hi * 0xa2aa033bULL + g.lo * 0xd6d018f5ULL; }
+// match: 0x1406EC1D0 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_1406EC1D0(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
+// match: 0x1406EC400 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_1406EC400(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
+// match: 0x1406EC860 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_1406EC860(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
+// match: 0x1406F9620 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_1406F9620(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
+// match: 0x1406FAA20 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_1406FAA20(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
+// match: 0x1407004C0 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_1407004C0(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
+// match: 0x1409FED60 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_1409FED60(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
+// match: 0x1411056B0 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_1411056B0(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
+// match: 0x1412A2920 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_1412A2920(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
+// match: 0x141679730 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_141679730(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
+// match: 0x14179C500 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_14179C500(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
+// match: 0x141806300 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_141806300(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
+// match: 0x141860720 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_141860720(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
+// match: 0x1418625A0 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_1418625A0(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
+// match: 0x141882130 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_141882130(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
+// match: 0x1418E7030 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_1418E7030(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
+// match: 0x1418E7260 (559 bytes, RhHashTable::Reserve<WowGuid>)
+void sub_1418E7260(RhGuidTbl* self, unsigned long long requested) {
+    float lf = self->load_factor;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_b = static_cast<unsigned long long>(fc / lf);
+    if (fc > static_cast<float>(min_b) * lf) ++min_b;
+    if (min_b < requested) min_b = requested;
+    unsigned long long nb = 8;
+    while (nb < min_b) nb <<= 1;
+    if (nb != self->bucket_count || !self->buckets) {
+        unsigned int h = fnv1a_g(g_rh_file);
+        RhGuidNode** new_buckets = static_cast<RhGuidNode**>(s_mem_alloc_r(nb * sizeof(RhGuidNode*), 11, g_rh_file, h, -6, 0));
+        for (unsigned long long i = 0; i < nb; ++i) new_buckets[i] = nullptr;
+        if (self->buckets) {
+            for (unsigned long long i = 0; i < self->bucket_count; ++i) {
+                RhGuidNode* n = self->buckets[i];
+                while (n) {
+                    unsigned long long idx = hash_guid(n->key) & (nb - 1);
+                    RhGuidNode* next = n->next;
+                    n->next = new_buckets[idx];
+                    new_buckets[idx] = n;
+                    n = next;
+                }
+            }
+        }
+        s_mem_free_r(self->buckets, g_rh_file, -6, 0);
+        self->buckets = new_buckets;
+        self->bucket_count = nb;
+    }
+}
+
 } // namespace wow
