@@ -109,26 +109,30 @@ def parse_3f(cs: capstone.Cs, data: bytes, base: int, va: int, sz: int):
     ors = [(int(m.group(1), 0), int(m.group(2), 0)) for x in ins if x.mnemonic == "or" and (m := re.fullmatch(r"dword ptr \[rdi \+ (0x[0-9a-f]+|\d+)\], (0x[0-9a-f]+|\d+)", x.op_str))]
     if len(ors) < 2:
         return None
+    tags = [int(m.group(1), 0) for x in ins if x.mnemonic == "cmp" and (m := re.fullmatch(r"byte ptr \[rax\], (0x[0-9a-f]+|\d+)", x.op_str))]
+    if len(tags) < 2:
+        return None
     hb_off = ors[0][0]
     b2, b3 = ors[0][1], ors[1][1]
-    # Check tag byte for field 3 (0x18 = varint64, 0x19 = fixed64)
+    t2, t3 = tags[0], tags[1]
+    t4 = tags[2] if len(tags) >= 3 else 0
     if sz == 367:
-        return ("sub_v64_f64", va, sz, hb_off, f2_off, b2, f3_off, b3)
+        return ("sub_v64_f64", va, sz, hb_off, f2_off, b2, f3_off, b3, t2, t3, t4)
     elif sz == 394:
-        return ("sub_v64_v64", va, sz, hb_off, f2_off, b2, f3_off, b3)
+        return ("sub_v64_v64", va, sz, hb_off, f2_off, b2, f3_off, b3, t2, t3, t4)
     elif sz == 471:
-        return ("sub_v64_v64_sub", va, sz, hb_off, f2_off, b2, f3_off, b3)
+        return ("sub_v64_v64_sub", va, sz, hb_off, f2_off, b2, f3_off, b3, t2, t3, t4)
     return None
 
 
 def make_fn(nm: str, item) -> str:
-    kind, va, sz, hb_off, f2_off, b2, f3_off, b3 = item
+    kind, va, sz, hb_off, f2_off, b2, f3_off, b3, t2, t3, t4 = item
+    fn2, fn3, fn4 = t2 >> 3, t3 >> 3, t4 >> 3
     f3_read = (
         f"if (!input->read_fixed64(self->u64_at(0x{f3_off:x}))) return false;"
         if kind == "sub_v64_f64"
         else f"if (!input->read_v64(self->u64_at(0x{f3_off:x}))) return false;"
     )
-    f3_tag = "0x19" if kind == "sub_v64_f64" else "0x18"
     if kind == "sub_v64_v64_sub":
         return f"""
 bool {nm}(Pb3F* self, CodedInput3F* input) {{
@@ -140,27 +144,27 @@ bool {nm}(Pb3F* self, CodedInput3F* input) {{
         case 1:
             if (tag == 0x0au) {{
                 if (!pb_3f_read_msg(input, self->mut_sub1())) return false;
-                if (input->expect_tag(0x10)) goto parse_f2;
+                if (input->expect_tag(0x{t2:x})) goto parse_f2;
             }} else goto handle_unusual;
             break;
-        case 2:
-            if (tag == 0x10u) {{
+        case {fn2}:
+            if (tag == 0x{t2:x}u) {{
             parse_f2:
                 if (!input->read_v64(self->u64_at(0x{f2_off:x}))) return false;
                 self->set_hb(0x{hb_off:x}, 0x{b2:x}u);
-                if (input->expect_tag(0x18)) goto parse_f3;
+                if (input->expect_tag(0x{t3:x})) goto parse_f3;
             }} else goto handle_unusual;
             break;
-        case 3:
-            if (tag == 0x18u) {{
+        case {fn3}:
+            if (tag == 0x{t3:x}u) {{
             parse_f3:
                 if (!input->read_v64(self->u64_at(0x{f3_off:x}))) return false;
                 self->set_hb(0x{hb_off:x}, 0x{b3:x}u);
-                if (input->expect_tag(0x22)) goto parse_f4;
+                if (input->expect_tag(0x{t4:x})) goto parse_f4;
             }} else goto handle_unusual;
             break;
-        case 4:
-            if (tag == 0x22u) {{
+        case {fn4}:
+            if (tag == 0x{t4:x}u) {{
             parse_f4:
                 if (!pb_3f_read_msg(input, self->mut_sub4())) return false;
                 if (input->expect_at_end()) return true;
@@ -185,19 +189,19 @@ bool {nm}(Pb3F* self, CodedInput3F* input) {{
         case 1:
             if (tag == 0x0au) {{
                 if (!pb_3f_read_msg(input, self->mut_sub1())) return false;
-                if (input->expect_tag(0x10)) goto parse_f2;
+                if (input->expect_tag(0x{t2:x})) goto parse_f2;
             }} else goto handle_unusual;
             break;
-        case 2:
-            if (tag == 0x10u) {{
+        case {fn2}:
+            if (tag == 0x{t2:x}u) {{
             parse_f2:
                 if (!input->read_v64(self->u64_at(0x{f2_off:x}))) return false;
                 self->set_hb(0x{hb_off:x}, 0x{b2:x}u);
-                if (input->expect_tag({f3_tag})) goto parse_f3;
+                if (input->expect_tag(0x{t3:x})) goto parse_f3;
             }} else goto handle_unusual;
             break;
-        case 3:
-            if (tag == {f3_tag}u) {{
+        case {fn3}:
+            if (tag == 0x{t3:x}u) {{
             parse_f3:
                 {f3_read}
                 self->set_hb(0x{hb_off:x}, 0x{b3:x}u);
