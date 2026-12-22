@@ -7805,3 +7805,261 @@ PbN* sub_1403CD000() {
     return nullptr;
 }
 } // namespace wow
+
+
+
+void* operator new(unsigned long long, void* p) noexcept { return p; }
+namespace wow {
+struct PbMStr {
+    char* data;
+    unsigned long long len;
+    unsigned long long cap;
+    PbMStr() {
+        len = 0;
+        data = buf;
+        cap = 0x800000000000000fULL;
+        buf[0] = 0;
+    }
+    char buf[0x10];
+    void assign(const char* s, unsigned long long n);
+};
+extern const char g_pbm_str_file[];
+extern void* pbm_str_alloc(unsigned int sz, int flags, const char* file, unsigned int hash, int line);
+extern PbMStr* g_pb_empty_str2;
+static __forceinline unsigned int pbm_str_fnv1a(const char* s) {
+    unsigned int h = 0x811c9dc5u;
+    const unsigned char* p = reinterpret_cast<const unsigned char*>(s);
+    unsigned int c;
+    while ((c = *p++) != 0) { h = (c ^ h) * 0x1000193u; }
+    return h;
+}
+
+// match: 0x141DAD870 (323 bytes, Protobuf MergeFrom<string>)
+
+void sub_141DAD870(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x24a0) << pb_check_text);
+    if (static_cast<bool>(from->hb_at(0x10) & 0xffu) & static_cast<bool>(from->hb_at(0x10) & 1u)) {
+        PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+        const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+        PbMStr* cur = dst;
+        self->set_b(0x10, 0);
+        if (cur == g_pb_empty_str2) {
+            void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x1d48);
+            cur = mem ? new (mem) PbMStr() : nullptr;
+            dst = cur;
+        }
+        if (cur != src) cur->assign(src->data, src->len);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+
+// match: 0x141DDEB20 (323 bytes, Protobuf MergeFrom<string>)
+
+void sub_141DDEB20(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x3d2) << pb_check_text);
+    if (static_cast<bool>(from->hb_at(0x10) & 0xffu) & static_cast<bool>(from->hb_at(0x10) & 1u)) {
+        PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+        const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+        PbMStr* cur = dst;
+        self->set_b(0x10, 0);
+        if (cur == g_pb_empty_str2) {
+            void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x7a4);
+            cur = mem ? new (mem) PbMStr() : nullptr;
+            dst = cur;
+        }
+        if (cur != src) cur->assign(src->data, src->len);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+
+// match: 0x141E42DB0 (323 bytes, Protobuf MergeFrom<string>)
+
+void sub_141E42DB0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1a60) << pb_check_text);
+    if (static_cast<bool>(from->hb_at(0x10) & 0xffu) & static_cast<bool>(from->hb_at(0x10) & 1u)) {
+        PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+        const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+        PbMStr* cur = dst;
+        self->set_b(0x10, 0);
+        if (cur == g_pb_empty_str2) {
+            void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x1310);
+            cur = mem ? new (mem) PbMStr() : nullptr;
+            dst = cur;
+        }
+        if (cur != src) cur->assign(src->data, src->len);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+
+// match: 0x141E44190 (323 bytes, Protobuf MergeFrom<string>)
+
+void sub_141E44190(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x16a5) << pb_check_text);
+    if (static_cast<bool>(from->hb_at(0x10) & 0xffu) & static_cast<bool>(from->hb_at(0x10) & 1u)) {
+        PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+        const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+        PbMStr* cur = dst;
+        self->set_b(0x10, 0);
+        if (cur == g_pb_empty_str2) {
+            void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x1232);
+            cur = mem ? new (mem) PbMStr() : nullptr;
+            dst = cur;
+        }
+        if (cur != src) cur->assign(src->data, src->len);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+
+// match: 0x141E44AD0 (323 bytes, Protobuf MergeFrom<string>)
+
+void sub_141E44AD0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1b47) << pb_check_text);
+    if (static_cast<bool>(from->hb_at(0x10) & 0xffu) & static_cast<bool>(from->hb_at(0x10) & 1u)) {
+        PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+        const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+        PbMStr* cur = dst;
+        self->set_b(0x10, 0);
+        if (cur == g_pb_empty_str2) {
+            void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x1360);
+            cur = mem ? new (mem) PbMStr() : nullptr;
+            dst = cur;
+        }
+        if (cur != src) cur->assign(src->data, src->len);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+
+// match: 0x141E686E0 (323 bytes, Protobuf MergeFrom<string>)
+
+void sub_141E686E0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x2cb) << pb_check_text);
+    if (static_cast<bool>(from->hb_at(0x10) & 0xffu) & static_cast<bool>(from->hb_at(0x10) & 1u)) {
+        PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+        const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+        PbMStr* cur = dst;
+        self->set_b(0x10, 0);
+        if (cur == g_pb_empty_str2) {
+            void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x296);
+            cur = mem ? new (mem) PbMStr() : nullptr;
+            dst = cur;
+        }
+        if (cur != src) cur->assign(src->data, src->len);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+
+// match: 0x141EBD890 (323 bytes, Protobuf MergeFrom<string>)
+
+void sub_141EBD890(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xc97) << pb_check_text);
+    if (static_cast<bool>(from->hb_at(0x10) & 0xffu) & static_cast<bool>(from->hb_at(0x10) & 1u)) {
+        PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+        const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+        PbMStr* cur = dst;
+        self->set_b(0x10, 0);
+        if (cur == g_pb_empty_str2) {
+            void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0xbed);
+            cur = mem ? new (mem) PbMStr() : nullptr;
+            dst = cur;
+        }
+        if (cur != src) cur->assign(src->data, src->len);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+
+// match: 0x141F0B2C0 (323 bytes, Protobuf MergeFrom<string>)
+
+void sub_141F0B2C0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xe68) << pb_check_text);
+    if (static_cast<bool>(from->hb_at(0x10) & 0xffu) & static_cast<bool>(from->hb_at(0x10) & 1u)) {
+        PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+        const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+        PbMStr* cur = dst;
+        self->set_b(0x10, 0);
+        if (cur == g_pb_empty_str2) {
+            void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x94f);
+            cur = mem ? new (mem) PbMStr() : nullptr;
+            dst = cur;
+        }
+        if (cur != src) cur->assign(src->data, src->len);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+
+// match: 0x141F3DE10 (323 bytes, Protobuf MergeFrom<string>)
+
+void sub_141F3DE10(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xa2b) << pb_check_text);
+    if (static_cast<bool>(from->hb_at(0x10) & 0xffu) & static_cast<bool>(from->hb_at(0x10) & 1u)) {
+        PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+        const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+        PbMStr* cur = dst;
+        self->set_b(0x10, 0);
+        if (cur == g_pb_empty_str2) {
+            void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x813);
+            cur = mem ? new (mem) PbMStr() : nullptr;
+            dst = cur;
+        }
+        if (cur != src) cur->assign(src->data, src->len);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+
+// match: 0x1421E7340 (323 bytes, Protobuf MergeFrom<string>)
+
+void sub_1421E7340(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1ce) << pb_check_text);
+    if (static_cast<bool>(from->hb_at(0x10) & 0xffu) & static_cast<bool>(from->hb_at(0x10) & 1u)) {
+        PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+        const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+        PbMStr* cur = dst;
+        self->set_b(0x10, 0);
+        if (cur == g_pb_empty_str2) {
+            void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x293);
+            cur = mem ? new (mem) PbMStr() : nullptr;
+            dst = cur;
+        }
+        if (cur != src) cur->assign(src->data, src->len);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+
+// match: 0x1421E7510 (323 bytes, Protobuf MergeFrom<string>)
+
+void sub_1421E7510(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x76d) << pb_check_text);
+    if (static_cast<bool>(from->hb_at(0x10) & 0xffu) & static_cast<bool>(from->hb_at(0x10) & 1u)) {
+        PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+        const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+        PbMStr* cur = dst;
+        self->set_b(0x10, 0);
+        if (cur == g_pb_empty_str2) {
+            void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x5c3);
+            cur = mem ? new (mem) PbMStr() : nullptr;
+            dst = cur;
+        }
+        if (cur != src) cur->assign(src->data, src->len);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+
+// match: 0x14223EF10 (323 bytes, Protobuf MergeFrom<string>)
+
+void sub_14223EF10(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xd5a) << pb_check_text);
+    if (static_cast<bool>(from->hb_at(0x10) & 0xffu) & static_cast<bool>(from->hb_at(0x10) & 1u)) {
+        PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+        const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+        PbMStr* cur = dst;
+        self->set_b(0x10, 0);
+        if (cur == g_pb_empty_str2) {
+            void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x107c);
+            cur = mem ? new (mem) PbMStr() : nullptr;
+            dst = cur;
+        }
+        if (cur != src) cur->assign(src->data, src->len);
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x8, reinterpret_cast<const unsigned char*>(from) + 0x8);
+}
+
+} // namespace wow
