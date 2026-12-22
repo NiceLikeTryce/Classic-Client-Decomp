@@ -251,8 +251,7 @@ def make_fn(nm: str, item) -> str:
             lines.append(f"                if (!input->read_v32(self->u32_at(0x{foff:x}))) return false;")
             lines.append(f"                self->set_hb(0x{hb_off:x}, 0x{bit:x}u);")
         elif kind == "bool":
-            lines.append(f"                if (!input->read_bool(self->b_at(0x{foff:x}))) return false;")
-            lines.append(f"                self->set_hb(0x{hb_off:x}, 0x{bit:x}u);")
+            lines.append("                { unsigned long long v; if (!input->read_v64(&v)) return false; " + f"self->raw[0x{foff:x}] = (v != 0); self->set_hb(0x{hb_off:x}, 0x{bit:x}u); }}")
         elif kind == "bool_hb":
             lines.append(f"                if (!input->read_bool_hb(self->b_at(0x{foff:x}), self->hb_ptr(0x{hb_off:x}), 0x{bit:x}u)) return false;")
         elif kind == "f64":
@@ -319,8 +318,6 @@ def main() -> int:
             break
         pos = i + 1
         va = base + i
-        if not (0x141D80000 <= va < 0x142000000):
-            continue
         en = data.find(ep, i, i + 900)
         if en < 0:
             continue
