@@ -128,7 +128,7 @@ def parse_622(cs: capstone.Cs, data: bytes, base: int, va: int):
 
 def parse_1f(cs: capstone.Cs, data: bytes, base: int, va: int, sz: int):
     off = va - base
-    if off < 0 or off + sz > len(data) or (data[off + sz - 1] != 0xC3 and data[off + sz - 5] != 0xE9):
+    if off < 0 or off + sz > len(data) or (data[off + sz - 1] != 0xC3 and data[off + sz - 2] != 0xEB):
         return None
     ins = list(cs.disasm(data[off : off + sz], va))
     m_tag = next((m for x in ins[18:40] if x.mnemonic == "cmp" and (m := re.fullmatch(r"edx, (0x[0-9a-f]+|\d+)", x.op_str))), None)
@@ -260,9 +260,9 @@ def main() -> int:
         if sz == 622:
             item = parse_622(cs, data, base, va)
         elif sz in (406, 442):
-            item = parse_1f(cs, data, base, va, 442 if (i + 442 <= len(data) and data[i + 441] == 0xE9) else sz)
+            item = parse_1f(cs, data, base, va, 442)
             if not item:
-                item = parse_1f(cs, data, base, va, 442)
+                item = parse_1f(cs, data, base, va, sz)
         if item:
             cands.append(item)
 

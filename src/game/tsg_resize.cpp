@@ -3233,4 +3233,144 @@ void sub_140BCDAC0(TSGRz<ERZNP_sub_140BCDAC0>* self, unsigned long long n) {
         self->count = n;
     }
 }
+
+// match: 0x140299E20 (406 bytes, TSGrowableArray<uint8_t>::Resize)
+void sub_140299E20(TSGRz<unsigned char>* self, unsigned long long n) {
+    if (n < self->count) {
+        unsigned char* last = self->data + self->count;
+        unsigned char* first = self->data + n;
+        if (first != last) {
+            unsigned char* end = self->data + self->count;
+            unsigned long long bytes = static_cast<unsigned long long>(end - last);
+            memmove(first, last, bytes);
+            self->count = static_cast<unsigned long long>((first + bytes) - self->data);
+        }
+        return;
+    }
+    if (n > self->count) {
+        if (n > self->cap) {
+            unsigned long long nc = self->cap + (self->cap >> 1);
+            if (nc < n) nc = n;
+            self->cap = nc;
+            unsigned int h = fnv1a_rz(g_tsgrz_file);
+            unsigned char* nw = reinterpret_cast<unsigned char*>(s_mem_alloc_rz(nc, 11, g_tsgrz_file, h, -6, 0));
+            unsigned char* dst = nw;
+            unsigned char* src = self->data;
+            unsigned char* end = src + self->count;
+            while (src != end) { *dst = *src; ++dst; ++src; }
+            if (!self->borrowed) s_mem_free_rz(self->data, g_tsgrz_file, -6, 0);
+            self->data = nw;
+            self->borrowed = 0;
+        }
+        unsigned char* p = self->data + self->count;
+        unsigned char* end = self->data + n;
+        memset(p, 0, static_cast<unsigned long long>(end - p));
+        self->count = n;
+    }
+}
+
+// match: 0x1402B5EA0 (406 bytes, TSGrowableArray<uint8_t>::Resize)
+void sub_1402B5EA0(TSGRz<unsigned char>* self, unsigned long long n) {
+    if (n < self->count) {
+        unsigned char* last = self->data + self->count;
+        unsigned char* first = self->data + n;
+        if (first != last) {
+            unsigned char* end = self->data + self->count;
+            unsigned long long bytes = static_cast<unsigned long long>(end - last);
+            memmove(first, last, bytes);
+            self->count = static_cast<unsigned long long>((first + bytes) - self->data);
+        }
+        return;
+    }
+    if (n > self->count) {
+        if (n > self->cap) {
+            unsigned long long nc = self->cap + (self->cap >> 1);
+            if (nc < n) nc = n;
+            self->cap = nc;
+            unsigned int h = fnv1a_rz(g_tsgrz_file);
+            unsigned char* nw = reinterpret_cast<unsigned char*>(s_mem_alloc_rz(nc, 11, g_tsgrz_file, h, -6, 0));
+            unsigned char* dst = nw;
+            unsigned char* src = self->data;
+            unsigned char* end = src + self->count;
+            while (src != end) { *dst = *src; ++dst; ++src; }
+            if (!self->borrowed) s_mem_free_rz(self->data, g_tsgrz_file, -6, 0);
+            self->data = nw;
+            self->borrowed = 0;
+        }
+        unsigned char* p = self->data + self->count;
+        unsigned char* end = self->data + n;
+        memset(p, 0, static_cast<unsigned long long>(end - p));
+        self->count = n;
+    }
+}
+
+// match: 0x1403EFEE0 (406 bytes, TSGrowableArray<uint8_t>::Resize)
+void sub_1403EFEE0(TSGRz<unsigned char>* self, unsigned long long n) {
+    if (n < self->count) {
+        unsigned char* last = self->data + self->count;
+        unsigned char* first = self->data + n;
+        if (first != last) {
+            unsigned char* end = self->data + self->count;
+            unsigned long long bytes = static_cast<unsigned long long>(end - last);
+            memmove(first, last, bytes);
+            self->count = static_cast<unsigned long long>((first + bytes) - self->data);
+        }
+        return;
+    }
+    if (n > self->count) {
+        if (n > self->cap) {
+            unsigned long long nc = self->cap + (self->cap >> 1);
+            if (nc < n) nc = n;
+            self->cap = nc;
+            unsigned int h = fnv1a_rz(g_tsgrz_file);
+            unsigned char* nw = reinterpret_cast<unsigned char*>(s_mem_alloc_rz(nc, 11, g_tsgrz_file, h, -6, 0));
+            unsigned char* dst = nw;
+            unsigned char* src = self->data;
+            unsigned char* end = src + self->count;
+            while (src != end) { *dst = *src; ++dst; ++src; }
+            if (!self->borrowed) s_mem_free_rz(self->data, g_tsgrz_file, -6, 0);
+            self->data = nw;
+            self->borrowed = 0;
+        }
+        unsigned char* p = self->data + self->count;
+        unsigned char* end = self->data + n;
+        memset(p, 0, static_cast<unsigned long long>(end - p));
+        self->count = n;
+    }
+}
+
+// match: 0x140B714C0 (406 bytes, TSGrowableArray<uint8_t>::Resize)
+void sub_140B714C0(TSGRz<unsigned char>* self, unsigned long long n) {
+    if (n < self->count) {
+        unsigned char* last = self->data + self->count;
+        unsigned char* first = self->data + n;
+        if (first != last) {
+            unsigned char* end = self->data + self->count;
+            unsigned long long bytes = static_cast<unsigned long long>(end - last);
+            memmove(first, last, bytes);
+            self->count = static_cast<unsigned long long>((first + bytes) - self->data);
+        }
+        return;
+    }
+    if (n > self->count) {
+        if (n > self->cap) {
+            unsigned long long nc = self->cap + (self->cap >> 1);
+            if (nc < n) nc = n;
+            self->cap = nc;
+            unsigned int h = fnv1a_rz(g_tsgrz_file);
+            unsigned char* nw = reinterpret_cast<unsigned char*>(s_mem_alloc_rz(nc, 11, g_tsgrz_file, h, -6, 0));
+            unsigned char* dst = nw;
+            unsigned char* src = self->data;
+            unsigned char* end = src + self->count;
+            while (src != end) { *dst = *src; ++dst; ++src; }
+            if (!self->borrowed) s_mem_free_rz(self->data, g_tsgrz_file, -6, 0);
+            self->data = nw;
+            self->borrowed = 0;
+        }
+        unsigned char* p = self->data + self->count;
+        unsigned char* end = self->data + n;
+        memset(p, 0, static_cast<unsigned long long>(end - p));
+        self->count = n;
+    }
+}
 } // namespace wow

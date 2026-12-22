@@ -3385,3 +3385,128 @@ bool sub_141EFFFB0(PbA3* self, CodedInputR2* input) {
 }
 
 } // namespace wow
+
+
+namespace wow {
+
+// match: 0x141EBFA50 (442 bytes, Protobuf MergePartial alloc_1f)
+
+bool sub_141EBFA50(PbA3* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 2:
+                if (tag == 0x12u) {
+                    self->hb(0x10) |= 0x1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x38, 0xb, g_pba2_file, pba2_fnv1a("D"), 0xe2c);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141EC0970 (442 bytes, Protobuf MergePartial alloc_1f)
+
+bool sub_141EC0970(PbA3* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 12:
+                if (tag == 0x62u) {
+                    self->hb(0x10) |= 0x1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x20, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x9ea);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141ED76A0 (442 bytes, Protobuf MergePartial alloc_1f)
+
+bool sub_141ED76A0(PbA3* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 2:
+                if (tag == 0x12u) {
+                    self->hb(0x10) |= 0x1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x28, 0xb, g_pba2_file, pba2_fnv1a("D"), 0xb65);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141ED7EF0 (442 bytes, Protobuf MergePartial alloc_1f)
+
+bool sub_141ED7EF0(PbA3* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 2:
+                if (tag == 0x12u) {
+                    self->hb(0x10) |= 0x1u;
+                    PbSubMsg* sub = self->sub_at(0x18);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x28, 0xb, g_pba2_file, pba2_fnv1a("D"), 0xa4c);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x18) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+} // namespace wow
