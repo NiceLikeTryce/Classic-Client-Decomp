@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 262176,
-  "matched_functions": 61937,
-  "wip_functions": 162069,
-  "total_bytes": 40632611,
-  "matched_bytes": 3329193,
-  "wip_bytes": 29276522,
-  "matched_percent_bytes": 8.1934,
-  "matched_percent_functions": 23.6242,
+  "total_functions": 261848,
+  "matched_functions": 62025,
+  "wip_functions": 161607,
+  "total_bytes": 40595407,
+  "matched_bytes": 3375833,
+  "wip_bytes": 29182769,
+  "matched_percent_bytes": 8.3158,
+  "matched_percent_functions": 23.6874,
   "units": {
     "": {
       "total_f": 1714,
