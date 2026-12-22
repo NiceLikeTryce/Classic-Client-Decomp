@@ -2280,3 +2280,941 @@ bool sub_141EFFDF0(PbA* self, CodedInputA* input) {
     }
 }
 } // namespace wow
+
+
+
+namespace wow {
+struct CodedInputR2 {
+    void* pad0;
+    const unsigned char* buf;
+    const unsigned char* buf_end;
+    int total_bytes_read;
+    int pad14;
+    unsigned int last_tag;
+    bool legitimate_message_end;
+    unsigned char pad25[3];
+    int current_limit;
+    int buffer_size_after_limit;
+    int pad30;
+    int pad34;
+    int recursion_depth;
+    int recursion_limit;
+    unsigned int read_tag_fallback();
+    bool read_varint32_fb(unsigned int* out);
+    int push_limit(int byte_limit);
+    void pop_limit(int limit);
+    __forceinline TagPair rtwc(unsigned int cutoff) {
+        if (buf < buf_end) {
+            unsigned char b = *buf;
+            if (static_cast<signed char>(b) > 0) {
+                ++buf;
+                last_tag = b;
+                return {b, true};
+            }
+        }
+        unsigned int t = read_tag_fallback();
+        last_tag = t;
+        if (t - 1u < cutoff) return {t, true};
+        return {t, false};
+    }
+    __forceinline bool expect_tag(unsigned char e) {
+        if (buf < buf_end && *buf == e) { ++buf; return true; }
+        return false;
+    }
+    __forceinline bool expect_at_end() {
+        if (buf == buf_end && (buffer_size_after_limit != 0 || total_bytes_read == current_limit)) {
+            last_tag = 0; legitimate_message_end = true; return true;
+        }
+        return false;
+    }
+    __forceinline bool read_message(PbSubMsg* msg) {
+        unsigned int len;
+        if (buf < buf_end && *buf < 0x80u) {
+            len = *buf++;
+        } else {
+            if (!read_varint32_fb(&len)) return false;
+        }
+        ++recursion_depth;
+        if (recursion_depth > recursion_limit) return false;
+        int limit = push_limit(static_cast<int>(len));
+        if (!msg->merge_partial(this)) return false;
+        if (!legitimate_message_end) return false;
+        pop_limit(limit);
+        if (recursion_depth > 0) --recursion_depth;
+        return true;
+    }
+};
+struct PbA2 {
+    unsigned char raw[0x100];
+    void** unk_ptr() { return reinterpret_cast<void**>(raw + 8); }
+    unsigned int& hb(int off) { return *reinterpret_cast<unsigned int*>(raw + off); }
+    PbSubMsg*& sub_at(int off) { return *reinterpret_cast<PbSubMsg**>(raw + off); }
+    void* mutable_sub();
+};
+extern const char g_pba2_file[];
+extern void* pba2_alloc(unsigned int sz, int flags, const char* file, unsigned int hash, int line);
+extern PbSubMsg* pba2_sub_ctor(void* mem);
+extern bool pb2_read_sub(CodedInputR2* input, void* msg);
+extern bool pb2_skip_field(CodedInputR2* input, unsigned int tag, void** unk);
+static __forceinline unsigned int pba2_fnv1a(const char* s) {
+    unsigned int h = 0x811c9dc5u;
+    const unsigned char* p = reinterpret_cast<const unsigned char*>(s);
+    unsigned int c;
+    while ((c = *p++) != 0) {
+        h = (c ^ h) * 0x1000193u;
+    }
+    return h;
+}
+
+// match: 0x141DF3F10 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141DF3F10(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x12u)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x70, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x434);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141DF4110 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141DF4110(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x12u)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x28, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x39a);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141E1B5E0 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141E1B5E0(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x12u)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x70, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x2124);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141E1D6A0 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141E1D6A0(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x12u)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x28, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x224d);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141E8E250 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141E8E250(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x12u)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x30, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x4aa);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141E8EBB0 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141E8EBB0(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x12u)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x30, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x3fa);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141E8F130 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141E8F130(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x12u)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x20, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x52d);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141E94DD0 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141E94DD0(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x1au)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x1au) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x28, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x37d);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141E951E0 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141E951E0(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x1au)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x1au) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x70, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x45a);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141E95590 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141E95590(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x22u)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 4:
+                if (tag == 0x22u) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x20, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x50e);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141E95790 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141E95790(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x1au)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x1au) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x58, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x564);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141E95AC0 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141E95AC0(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x1au)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x1au) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x28, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x5ba);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141EA13D0 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141EA13D0(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x1au)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 3:
+                if (tag == 0x1au) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x28, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x6e5);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141EBE4A0 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141EBE4A0(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x12u)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x20, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x11b7);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141EBEB40 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141EBEB40(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x12u)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x70, 0xb, g_pba2_file, pba2_fnv1a("D"), 0xb90);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141EBF690 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141EBF690(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x12u)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x28, 0xb, g_pba2_file, pba2_fnv1a("D"), 0xd0b);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141ED74A0 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141ED74A0(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x2au)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 5:
+                if (tag == 0x2au) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x28, 0xb, g_pba2_file, pba2_fnv1a("D"), 0xc51);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141ED7CF0 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141ED7CF0(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x12u)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x28, 0xb, g_pba2_file, pba2_fnv1a("D"), 0xa1f);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141ED8420 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141ED8420(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x12u)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x50, 0xb, g_pba2_file, pba2_fnv1a("D"), 0xd6b);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141ED89F0 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141ED89F0(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x2au)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 5:
+                if (tag == 0x2au) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x28, 0xb, g_pba2_file, pba2_fnv1a("D"), 0xca7);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141ED8DE0 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141ED8DE0(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x12u)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x28, 0xb, g_pba2_file, pba2_fnv1a("D"), 0xaa2);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141EEBC50 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141EEBC50(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x12u)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x28, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x5f9);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+// match: 0x141EEC730 (510 bytes, Protobuf MergePartialFromCodedStream alloc2)
+
+bool sub_141EEC730(PbA2* self, CodedInputR2* input) {
+    while (true) {
+        TagPair p = input->rtwc(0x7fu);
+        unsigned int tag = p.first;
+        if (!p.second) goto hu;
+        switch (static_cast<int>(tag >> 3)) {
+            case 1:
+                if (tag == 0xau) {
+                    if (!pb2_read_sub(input, self->mutable_sub())) return false;
+                    if (input->expect_tag(0x12u)) goto parse_f2;
+                } else goto hu;
+                break;
+            case 2:
+                if (tag == 0x12u) {
+                  parse_f2:
+                    self->hb(0x10) |= 0x2u;
+                    PbSubMsg* sub = self->sub_at(0x20);
+                    if (!sub) {
+                        void* mem = pba2_alloc(0x28, 0xb, g_pba2_file, pba2_fnv1a("D"), 0x64f);
+                        sub = mem ? pba2_sub_ctor(mem) : nullptr;
+                        self->sub_at(0x20) = sub;
+                    }
+                    if (!input->read_message(sub)) return false;
+                    if (input->expect_at_end()) return true;
+                } else goto hu;
+                break;
+            default:
+            hu:
+                if (tag == 0 || (tag & 7) == 4) return true;
+                if (!pb2_skip_field(input, tag, self->unk_ptr())) return false;
+                break;
+        }
+    }
+}
+
+} // namespace wow
