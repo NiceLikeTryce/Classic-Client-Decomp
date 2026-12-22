@@ -12,6 +12,12 @@ struct PbSer {
     unsigned int u32_at(int off) const { return *reinterpret_cast<const unsigned int*>(raw + off); }
     unsigned char b8_at(int off) const { return *reinterpret_cast<const unsigned char*>(raw + off); }
     float f32_at(int off) const { return *reinterpret_cast<const float*>(raw + off); }
+    int u32_i_at(int off) const { return *reinterpret_cast<const int*>(raw + off); }
+    const void* const* ptr_arr(int off) const { return *reinterpret_cast<const void* const* const*>(raw + off); }
+    const unsigned int* u32_arr(int off) const { return *reinterpret_cast<const unsigned int* const*>(raw + off); }
+    const unsigned long long* u64_arr(int off) const { return *reinterpret_cast<const unsigned long long* const*>(raw + off); }
+    const unsigned char* b8_arr(int off) const { return *reinterpret_cast<const unsigned char* const*>(raw + off); }
+    double f64_at(int off) const { return *reinterpret_cast<const double*>(raw + off); }
 };
 extern PbSer* g_pb_def;
 extern void pb_ser_str_a(int field, const void* s, void* out);
@@ -23,6 +29,7 @@ extern void pb_ser_u32_a(int field, unsigned int v, void* out);
 extern void pb_ser_u32_b(int field, unsigned int v, void* out);
 extern void pb_ser_b8(int field, unsigned char v, void* out);
 extern void pb_ser_f32(int field, unsigned int v, void* out);
+extern void pb_ser_f64(int field, double v, void* out);
 extern void pb_ser_unknown(PbUnkBuf* const* unk, void* out);
 }
 
@@ -2639,5 +2646,508 @@ void sub_142246780(const PbSer* self, void* out) {
         pb_ser_str_a(4, p, out);
     }
     if (self->unk() && self->unk()->count != 0) pb_ser_unknown(self->unk_ptr(), out);
+}
+} // namespace wow
+
+namespace wow {
+void sub_141DB6D30(const PbSer* self, void* out) {
+    if (self->u32_at(0x20) == 1) {
+        pb_ser_str_a(1, self->ptr_at(0x18), out);
+    }
+    if (self->u32_at(0x20) == 2) {
+        pb_ser_f32(2, self->u32_at(0x18), out);
+    }
+    if (self->u32_at(0x20) == 3) {
+        pb_ser_str_b(3, self->ptr_at(0x18), out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141EFBE30(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        pb_ser_str_b(1, self->ptr_at(0x18), out);
+    }
+    if (self->u32_at(0x28) == 10) {
+        pb_ser_str_a(10, self->ptr_at(0x20), out);
+    }
+    if (self->u32_at(0x28) == 11) {
+        pb_ser_str_a(11, self->ptr_at(0x20), out);
+    }
+    if (self->u32_at(0x28) == 12) {
+        pb_ser_str_a(12, self->ptr_at(0x20), out);
+    }
+    if (self->u32_at(0x28) == 13) {
+        pb_ser_str_a(13, self->ptr_at(0x20), out);
+    }
+    if (self->u32_at(0x28) == 14) {
+        pb_ser_str_a(14, self->ptr_at(0x20), out);
+    }
+    if (self->u32_at(0x28) == 15) {
+        pb_ser_str_a(15, self->ptr_at(0x20), out);
+    }
+    if (self->u32_at(0x28) == 16) {
+        pb_ser_str_a(16, self->ptr_at(0x20), out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141F19500(const PbSer* self, void* out) {
+    if (self->u32_at(0x20) == 1) {
+        pb_ser_str_a(1, self->ptr_at(0x18), out);
+    }
+    if (self->u32_at(0x20) == 2) {
+        pb_ser_str_a(2, self->ptr_at(0x18), out);
+    }
+    if (self->u32_at(0x20) == 3) {
+        pb_ser_str_a(3, self->ptr_at(0x18), out);
+    }
+    if (self->u32_at(0x20) == 4) {
+        pb_ser_str_a(4, self->ptr_at(0x18), out);
+    }
+    if (self->u32_at(0x20) == 5) {
+        pb_ser_str_a(5, self->ptr_at(0x18), out);
+    }
+    if (self->u32_at(0x20) == 6) {
+        pb_ser_str_a(6, self->ptr_at(0x18), out);
+    }
+    if (self->u32_at(0x20) == 7) {
+        pb_ser_str_a(7, self->ptr_at(0x18), out);
+    }
+    if (self->u32_at(0x20) == 8) {
+        pb_ser_str_a(8, self->ptr_at(0x18), out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+} // namespace wow
+
+namespace wow {
+void sub_141DC3C80(const PbSer* self, void* out) {
+    if (self->u32_at(0x20) == 1) {
+        pb_ser_b8(1, self->b8_at(0x18), out);
+    }
+    if (self->u32_at(0x20) == 2) {
+        pb_ser_u64_a(2, self->u64_at(0x18), out);
+    }
+    if (self->u32_at(0x20) == 3) {
+        pb_ser_f64(3, self->f64_at(0x18), out);
+    }
+    if (self->u32_at(0x20) == 4) {
+        pb_ser_str_b(4, self->ptr_at(0x18), out);
+    }
+    if (self->u32_at(0x20) == 5) {
+        pb_ser_u64_c(5, self->u64_at(0x18), out);
+    }
+    if (self->u32_at(0x20) == 6) {
+        pb_ser_u64_a(6, self->u64_at(0x18), out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+} // namespace wow
+
+namespace wow {
+void sub_141D9A1B0(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x28); ++i) {
+        pb_ser_str_a(2, self->ptr_arr(0x20)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141D9A450(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x28); ++i) {
+        pb_ser_str_a(2, self->ptr_arr(0x20)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141E5A100(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x28); ++i) {
+        pb_ser_str_a(2, self->ptr_arr(0x20)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141E8FAD0(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x28); ++i) {
+        pb_ser_str_a(2, self->ptr_arr(0x20)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141EE0710(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x28); ++i) {
+        pb_ser_str_a(2, self->ptr_arr(0x20)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141F19950(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x28); ++i) {
+        pb_ser_u64_a(2, self->u64_arr(0x20)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141F40790(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x28); ++i) {
+        pb_ser_str_a(2, self->ptr_arr(0x20)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+} // namespace wow
+
+namespace wow {
+void sub_141DB6EF0(const PbSer* self, void* out) {
+    for (int i = 0; i < self->u32_i_at(0x20); ++i) {
+        pb_ser_b8(1, self->b8_arr(0x18)[i], out);
+    }
+    if (self->has_bit(0x10, 1)) {
+        pb_ser_str_b(2, self->ptr_at(0x28), out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141DD17E0(const PbSer* self, void* out) {
+    for (int i = 0; i < self->u32_i_at(0x20); ++i) {
+        pb_ser_str_a(1, self->ptr_arr(0x18)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141DE34C0(const PbSer* self, void* out) {
+    for (int i = 0; i < self->u32_i_at(0x20); ++i) {
+        pb_ser_str_a(1, self->ptr_arr(0x18)[i], out);
+    }
+    if (self->has_bit(0x10, 1)) {
+        const void* p = self->ptr_at(0x30);
+        pb_ser_str_a(2, p ? p : g_pb_def->ptr_at(0x30), out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141DEDDC0(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    if (self->has_bit(0x10, 1)) {
+        const void* p = self->ptr_at(0x20);
+        pb_ser_str_a(2, p ? p : g_pb_def->ptr_at(0x20), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x30); ++i) {
+        pb_ser_str_a(3, self->ptr_arr(0x28)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141DEDEA0(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    if (self->has_bit(0x10, 1)) {
+        const void* p = self->ptr_at(0x20);
+        pb_ser_str_a(2, p ? p : g_pb_def->ptr_at(0x20), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x30); ++i) {
+        pb_ser_str_a(3, self->ptr_arr(0x28)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141E28B30(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    if (self->has_bit(0x10, 1)) {
+        pb_ser_u64_a(2, self->u64_at(0x20), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x30); ++i) {
+        pb_ser_u64_a(3, *reinterpret_cast<const unsigned long long*>(static_cast<unsigned long long>(i) * 8 + reinterpret_cast<const unsigned char*>(self->u64_arr(0x28))), out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141E28D30(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    if (self->has_bit(0x10, 1)) {
+        pb_ser_u64_a(2, self->u64_at(0x20), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x30); ++i) {
+        pb_ser_u64_a(3, *reinterpret_cast<const unsigned long long*>(static_cast<unsigned long long>(i) * 8 + reinterpret_cast<const unsigned char*>(self->u64_arr(0x28))), out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141E59E80(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x28); ++i) {
+        pb_ser_str_a(2, self->ptr_arr(0x20)[i], out);
+    }
+    if (self->has_bit(0x10, 2)) {
+        pb_ser_b8(3, self->b8_at(0x38), out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141E61640(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x28); ++i) {
+        pb_ser_str_a(2, self->ptr_arr(0x20)[i], out);
+    }
+    if (self->has_bit(0x10, 2)) {
+        pb_ser_u64_a(3, self->u64_at(0x38), out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141E61710(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x28); ++i) {
+        pb_ser_str_a(2, self->ptr_arr(0x20)[i], out);
+    }
+    if (self->has_bit(0x10, 2)) {
+        const void* p = self->ptr_at(0x38);
+        pb_ser_str_a(3, p ? p : g_pb_def->ptr_at(0x38), out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141E617F0(const PbSer* self, void* out) {
+    for (int i = 0; i < self->u32_i_at(0x20); ++i) {
+        pb_ser_str_a(2, self->ptr_arr(0x18)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141E6C460(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x28); ++i) {
+        pb_ser_str_a(2, self->ptr_arr(0x20)[i], out);
+    }
+    if (self->has_bit(0x10, 2)) {
+        pb_ser_str_b(3, self->ptr_at(0x38), out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141E83F00(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    if (self->has_bit(0x10, 1)) {
+        pb_ser_u64_a(3, self->u64_at(0x20), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x30); ++i) {
+        pb_ser_str_a(4, self->ptr_arr(0x28)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141E83FD0(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    if (self->has_bit(0x10, 1)) {
+        pb_ser_u64_a(3, self->u64_at(0x20), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x30); ++i) {
+        pb_ser_str_a(4, self->ptr_arr(0x28)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141E840A0(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    if (self->has_bit(0x10, 1)) {
+        pb_ser_u64_a(3, self->u64_at(0x20), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x30); ++i) {
+        pb_ser_str_a(4, self->ptr_arr(0x28)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141E84170(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    if (self->has_bit(0x10, 1)) {
+        pb_ser_u64_a(3, self->u64_at(0x20), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x30); ++i) {
+        pb_ser_str_a(4, self->ptr_arr(0x28)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141E84450(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    if (self->has_bit(0x10, 1)) {
+        pb_ser_u64_a(3, self->u64_at(0x20), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x30); ++i) {
+        pb_ser_str_a(4, self->ptr_arr(0x28)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141E84B30(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    if (self->has_bit(0x10, 1)) {
+        pb_ser_u64_a(3, self->u64_at(0x20), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x30); ++i) {
+        pb_ser_str_a(4, self->ptr_arr(0x28)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141EDA5E0(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        const void* p = self->ptr_at(0x18);
+        pb_ser_str_a(1, p ? p : g_pb_def->ptr_at(0x18), out);
+    }
+    if (self->has_bit(0x10, 1)) {
+        const void* p = self->ptr_at(0x20);
+        pb_ser_str_a(2, p ? p : g_pb_def->ptr_at(0x20), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x30); ++i) {
+        pb_ser_str_a(3, self->ptr_arr(0x28)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_141F03610(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        pb_ser_str_b(1, self->ptr_at(0x18), out);
+    }
+    if (self->has_bit(0x10, 1)) {
+        pb_ser_str_b(2, self->ptr_at(0x20), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x30); ++i) {
+        pb_ser_str_a(5, self->ptr_arr(0x28)[i], out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_142245CF0(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        pb_ser_str_b(1, self->ptr_at(0x18), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x28); ++i) {
+        pb_ser_str_a(2, self->ptr_arr(0x20)[i], out);
+    }
+    if (self->has_bit(0x10, 2)) {
+        const void* p = self->ptr_at(0x38);
+        pb_ser_str_a(3, p ? p : g_pb_def->ptr_at(0x38), out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
+}
+void sub_1422468F0(const PbSer* self, void* out) {
+    if (self->has_bit(0x10, 0)) {
+        pb_ser_str_b(1, self->ptr_at(0x18), out);
+    }
+    for (int i = 0; i < self->u32_i_at(0x28); ++i) {
+        pb_ser_str_a(2, self->ptr_arr(0x20)[i], out);
+    }
+    if (self->has_bit(0x10, 2)) {
+        const void* p = self->ptr_at(0x38);
+        pb_ser_str_a(3, p ? p : g_pb_def->ptr_at(0x38), out);
+    }
+    if (self->unk() && self->unk()->count != 0) {
+        pb_ser_unknown(self->unk_ptr(), out);
+    }
 }
 } // namespace wow
