@@ -27,6 +27,35 @@ struct SvNodeNz {
     }
 };
 
+struct SvMulti_sub_14038AD00 {
+    unsigned char pad_0[8];
+    SvNodeNz m_0;
+    unsigned char pad_1[16];
+    SvNodeNz m_1;
+    unsigned char pad_2[16];
+    SvNodeNz m_2;
+    unsigned char pad_3[16];
+    SvNodeNz m_3;
+    unsigned char pad_4[16];
+    SvNodeNz m_4;
+    unsigned char pad_5[16];
+    SvNodeNz m_5;
+    unsigned char pad_6[16];
+    SvNodeNz m_6;
+    unsigned char pad_7[16];
+    SvNodeNz m_7;
+};
+void sub_14038AD00(SvMulti_sub_14038AD00* self) {
+    self->m_7.~SvNodeNz();
+    self->m_6.~SvNodeNz();
+    self->m_5.~SvNodeNz();
+    self->m_4.~SvNodeNz();
+    self->m_3.~SvNodeNz();
+    self->m_2.~SvNodeNz();
+    self->m_1.~SvNodeNz();
+    self->m_0.~SvNodeNz();
+}
+
 struct SvMulti_sub_14040ACB0 {
     unsigned char pad_0[1088];
     unsigned char tail;
@@ -67,6 +96,16 @@ void sub_14040B620(SvMulti_sub_14040B620* self) {
     self->m_2.~SvNode();
     self->m_1.~SvNode();
     self->m_0.~SvNode();
+}
+
+struct SvMulti_sub_14044C940 {
+    unsigned char tail;
+    unsigned char pad_1[31];
+    SvNode m_0;
+};
+void sub_14044C940(SvMulti_sub_14044C940* self) {
+    self->m_0.~SvNode();
+    sv_tail_dtor(&self->tail);
 }
 
 struct SvMulti_sub_1404A10A0 {
@@ -159,6 +198,14 @@ void sub_140A44470(SvMulti_sub_140A44470* self) {
     self->m_0.~SvNode();
 }
 
+struct SvMulti_sub_140A446D0 {
+    unsigned char pad_0[184];
+    SvNode m_0;
+};
+void sub_140A446D0(SvMulti_sub_140A446D0* self) {
+    self->m_0.~SvNode();
+}
+
 struct SvMulti_sub_140A44920 {
     unsigned char pad_0[32];
     SvNode m_0;
@@ -210,6 +257,14 @@ struct SvMulti_sub_140A45910 {
 };
 void sub_140A45910(SvMulti_sub_140A45910* self) {
     self->m_1.~SvNode();
+    self->m_0.~SvNode();
+}
+
+struct SvMulti_sub_140A45970 {
+    unsigned char pad_0[8];
+    SvNode m_0;
+};
+void sub_140A45970(SvMulti_sub_140A45970* self) {
     self->m_0.~SvNode();
 }
 
@@ -369,12 +424,66 @@ void sub_140AEF700(SvMulti_sub_140AEF700* self) {
     self->m_0.~SvNode();
 }
 
+struct SvMulti_sub_140D92F00 {
+    SvNodeNz m_0;
+    unsigned char pad_1[16];
+    SvNodeNz m_1;
+    unsigned char pad_2[16];
+    SvNodeNz m_2;
+};
+void sub_140D92F00(SvMulti_sub_140D92F00* self) {
+    self->m_2.~SvNodeNz();
+    self->m_1.~SvNodeNz();
+    self->m_0.~SvNodeNz();
+}
+
+struct SvMulti_sub_140FB2660 {
+    unsigned char pad_0[8];
+    SvNodeNz m_0;
+    unsigned char pad_1[16];
+    SvNodeNz m_1;
+    unsigned char pad_2[16];
+    SvNodeNz m_2;
+    unsigned char pad_3[32];
+    SvNodeNz m_3;
+};
+void sub_140FB2660(SvMulti_sub_140FB2660* self) {
+    self->m_3.~SvNodeNz();
+    self->m_2.~SvNodeNz();
+    self->m_1.~SvNodeNz();
+    self->m_0.~SvNodeNz();
+}
+
 struct SvMulti_sub_1410ADE80 {
     SvNode m_0;
     SvNode m_1;
 };
 void sub_1410ADE80(SvMulti_sub_1410ADE80* self) {
     self->m_1.~SvNode();
+    self->m_0.~SvNode();
+}
+
+struct SvMulti_sub_1410ADEE0 {
+    unsigned char pad_0[8];
+    SvNode m_0;
+};
+void sub_1410ADEE0(SvMulti_sub_1410ADEE0* self) {
+    self->m_0.~SvNode();
+}
+
+struct SvMulti_sub_14136B800 {
+    unsigned char pad_0[8];
+    SvNode m_0;
+};
+void sub_14136B800(SvMulti_sub_14136B800* self) {
+    self->m_0.~SvNode();
+}
+
+struct SvMulti_sub_1414CC140 {
+    unsigned char pad_0[232];
+    SvNode m_0;
+};
+void sub_1414CC140(SvMulti_sub_1414CC140* self) {
     self->m_0.~SvNode();
 }
 
@@ -390,6 +499,35 @@ void sub_14167E350(SvMulti_sub_14167E350* self) {
     self->m_0.~SvNode();
 }
 
+struct SvMulti_sub_141BF7830 {
+    unsigned char pad_0[8];
+    SvNodeNz m_0;
+    unsigned char pad_1[16];
+    SvNodeNz m_1;
+    unsigned char pad_2[24];
+    SvNodeNz m_2;
+    unsigned char pad_3[24];
+    SvNodeNz m_3;
+    unsigned char pad_4[24];
+    SvNodeNz m_4;
+    unsigned char pad_5[16];
+    SvNodeNz m_5;
+    unsigned char pad_6[16];
+    SvNodeNz m_6;
+    unsigned char pad_7[16];
+    SvNodeNz m_7;
+};
+void sub_141BF7830(SvMulti_sub_141BF7830* self) {
+    self->m_7.~SvNodeNz();
+    self->m_6.~SvNodeNz();
+    self->m_5.~SvNodeNz();
+    self->m_4.~SvNodeNz();
+    self->m_3.~SvNodeNz();
+    self->m_2.~SvNodeNz();
+    self->m_1.~SvNodeNz();
+    self->m_0.~SvNodeNz();
+}
+
 struct SvMulti_sub_141C597E0 {
     SvNode m_0;
     SvNode m_1;
@@ -397,6 +535,55 @@ struct SvMulti_sub_141C597E0 {
 void sub_141C597E0(SvMulti_sub_141C597E0* self) {
     self->m_1.~SvNode();
     self->m_0.~SvNode();
+}
+
+struct SvMulti_sub_141F366E0 {
+    unsigned char pad_0[8];
+    SvNodeNz m_0;
+    unsigned char pad_1[16];
+    SvNodeNz m_1;
+    unsigned char pad_2[16];
+    SvNodeNz m_2;
+    unsigned char pad_3[16];
+    SvNodeNz m_3;
+};
+void sub_141F366E0(SvMulti_sub_141F366E0* self) {
+    self->m_3.~SvNodeNz();
+    self->m_2.~SvNodeNz();
+    self->m_1.~SvNodeNz();
+    self->m_0.~SvNodeNz();
+}
+
+struct SvMulti_sub_141F784F0 {
+    SvNodeNz m_0;
+    unsigned char pad_1[32];
+    SvNodeNz m_1;
+    unsigned char pad_2[24];
+    SvNodeNz m_2;
+};
+void sub_141F784F0(SvMulti_sub_141F784F0* self) {
+    self->m_2.~SvNodeNz();
+    self->m_1.~SvNodeNz();
+    self->m_0.~SvNodeNz();
+}
+
+struct SvMulti_sub_141F8AB10 {
+    SvNodeNz m_0;
+    unsigned char pad_1[24];
+    SvNodeNz m_1;
+    unsigned char pad_2[16];
+    SvNodeNz m_2;
+    unsigned char pad_3[16];
+    SvNodeNz m_3;
+    unsigned char pad_4[16];
+    SvNodeNz m_4;
+};
+void sub_141F8AB10(SvMulti_sub_141F8AB10* self) {
+    self->m_4.~SvNodeNz();
+    self->m_3.~SvNodeNz();
+    self->m_2.~SvNodeNz();
+    self->m_1.~SvNodeNz();
+    self->m_0.~SvNodeNz();
 }
 
 struct SvMulti_sub_141F8D620 {
@@ -410,6 +597,22 @@ void sub_141F8D620(SvMulti_sub_141F8D620* self) {
     self->m_1.~SvNode();
     self->m_0.~SvNode();
     sv_tail_dtor(&self->tail);
+}
+
+struct SvMulti_sub_141F9BC50 {
+    SvNodeNz m_0;
+    unsigned char pad_1[16];
+    SvNodeNz m_1;
+    unsigned char pad_2[16];
+    SvNodeNz m_2;
+    unsigned char pad_3[16];
+    SvNodeNz m_3;
+};
+void sub_141F9BC50(SvMulti_sub_141F9BC50* self) {
+    self->m_3.~SvNodeNz();
+    self->m_2.~SvNodeNz();
+    self->m_1.~SvNodeNz();
+    self->m_0.~SvNodeNz();
 }
 
 struct SvMulti_sub_1424A8C10 {

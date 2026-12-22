@@ -1110,4 +1110,60 @@ void* sub_1417270E0(HtCbDel_sub_1417270E0* self, unsigned int flags) {
     return self->del(flags);
 }
 
+// --- HtTaggedCb simple/multi/extended-deleting destructors ---
+extern void ht_mem_dtor(void* ptr);
+
+struct HtCbS_sub_140217650 {
+    HtTaggedCb cb;
+    ~HtCbS_sub_140217650() {}
+};
+void sub_140217650(HtCbS_sub_140217650* self) {
+    self->~HtCbS_sub_140217650();
+}
+
+struct HtCbM_sub_1402A4760 {
+    HtTaggedCb cb;
+    unsigned char pad_40[32];
+    unsigned char m_40;
+    unsigned char pad_48[7];
+    unsigned char m_48;
+    unsigned char pad_72[23];
+    unsigned char m_72;
+    ~HtCbM_sub_1402A4760() {
+        ht_mem_dtor(&m_72);
+        ht_mem_dtor(&m_48);
+        ht_mem_dtor(&m_40);
+    }
+};
+void sub_1402A4760(HtCbM_sub_1402A4760* self) {
+    self->~HtCbM_sub_1402A4760();
+}
+
+struct HtCbS_sub_14037EB00 {
+    unsigned char pad[16];
+    HtTaggedCb cb;
+    ~HtCbS_sub_14037EB00() {}
+};
+void sub_14037EB00(HtCbS_sub_14037EB00* self) {
+    self->~HtCbS_sub_14037EB00();
+}
+
+struct HtCbS_sub_1414BCB30 {
+    unsigned char pad[8];
+    HtTaggedCb cb;
+    ~HtCbS_sub_1414BCB30() {}
+};
+void sub_1414BCB30(HtCbS_sub_1414BCB30* self) {
+    self->~HtCbS_sub_1414BCB30();
+}
+
+struct HtCbS_sub_141727490 {
+    unsigned char pad[48];
+    HtTaggedCb cb;
+    ~HtCbS_sub_141727490() {}
+};
+void sub_141727490(HtCbS_sub_141727490* self) {
+    self->~HtCbS_sub_141727490();
+}
+
 } // namespace wow

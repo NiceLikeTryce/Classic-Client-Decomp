@@ -140,6 +140,26 @@ def parse_func(cs: capstone.Cs, code: bytes, va: int) -> tuple | None:
         if ins[idx].mnemonic == "mov" and ins[idx].op_str == "rcx, rbx" and idx + 3 < len(ins) and ins[idx + 1].mnemonic == "add" and ins[idx + 2].mnemonic == "pop" and ins[idx + 3].mnemonic == "jmp":
             tail_off = 0
             break
+        # No-zero final SmallVec block with tail-call `jmp s_free`
+        if (
+            not zero_data
+            and idx + 8 < len(ins)
+            and ins[idx].mnemonic == "cmp"
+            and ins[idx].op_str.endswith(", 0")
+            and ins[idx + 1].mnemonic == "jl"
+            and ins[idx + 2].mnemonic == "mov"
+            and ins[idx + 3].mnemonic == "lea"
+            and ins[idx + 4].mnemonic == "xor"
+            and ins[idx + 5].mnemonic == "lea"
+            and ins[idx + 6].mnemonic == "add"
+            and ins[idx + 7].mnemonic == "pop"
+            and ins[idx + 8].mnemonic == "jmp"
+        ):
+            co = _parse_off(ins[idx].op_str, "rbx")
+            do = _parse_off(ins[idx + 2].op_str, "rbx")
+            if co is not None and do is not None and co - do == 0x10:
+                data_offs.append(do)
+                break
         step = 8 if zero_data else 7
         if idx + step - 1 >= len(ins):
             return None
@@ -157,7 +177,7 @@ def parse_func(cs: capstone.Cs, code: bytes, va: int) -> tuple | None:
             return None
         data_offs.append(do)
         idx += step
-    if len(data_offs) < 2:
+    if len(data_offs) < 1:
         return None
     if any(data_offs[i] <= data_offs[i + 1] for i in range(len(data_offs) - 1)):
         return None
@@ -206,7 +226,9 @@ def main() -> int:
         pos = i + 1
         e1 = data.find(tail, i, i + 480)
         e2 = data.find(tail2, i, i + 480)
-        if e1 >= 0 and (e2 < 0 or e1 < e2):
+        if e2 >= 0 and e1 == e2 + 10:
+            sz = e1 + 6 - i
+        elif e1 >= 0 and (e2 < 0 or e1 < e2):
             sz = e1 + 6 - i
         elif e2 >= 0:
             sz = e2 + 10 - i
