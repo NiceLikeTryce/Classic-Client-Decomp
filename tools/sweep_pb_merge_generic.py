@@ -210,67 +210,76 @@ def make_fn(nm: str, item) -> str:
     ]
     if base_merge_off is not None:
         lines.append(f"    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x{base_merge_off:x}, reinterpret_cast<const unsigned char*>(from) + 0x{base_merge_off:x});")
-    lines.append(f"    if (from->hb_at(0x{hb_off:x}) & 0x{outer_mask:x}u) {{")
-    for kind, f_hb, bit, foff, extra in fields:
-        if kind == "str":
-            lines += [
-                f"        if (from->has_b(0x{f_hb:x}, {bit})) {{",
-                f"            const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x{foff:x});",
-                f"            self->set_b(0x{f_hb:x}, {bit});",
-                f"            PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x{foff:x});",
-                f"            PbMStr* cur = dst;",
-                f"            if (cur == g_pb_empty_str2) {{",
-                f"                void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a(\"D\"), 0x{extra:x});",
-                f"                cur = mem ? new (mem) PbMStr() : nullptr;",
-                f"                dst = cur;",
-                f"            }}",
-                f"            if (cur != src) cur->assign(src->data, src->len);",
-                f"        }}",
-            ]
-        elif kind == "sub":
-            lines += [
-                f"        if (from->has_b(0x{f_hb:x}, {bit})) {{",
-                f"            void* d = pb_m_mut_sub(self);",
-                f"            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x{foff:x});",
-                f"            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x{foff:x}));",
-                f"        }}",
-            ]
-        elif kind == "u64":
-            lines += [
-                f"        if (from->has_b(0x{f_hb:x}, {bit})) {{",
-                f"            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x{foff:x});",
-                f"            self->set_b(0x{f_hb:x}, {bit});",
-                f"            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x{foff:x}) = v;",
-                f"        }}",
-            ]
-        elif kind == "u32":
-            lines += [
-                f"        if (from->has_b(0x{f_hb:x}, {bit})) {{",
-                f"            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x{foff:x});",
-                f"            self->set_b(0x{f_hb:x}, {bit});",
-                f"            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x{foff:x}) = v;",
-                f"        }}",
-            ]
-        elif kind == "u8":
-            lines += [
-                f"        if (from->has_b(0x{f_hb:x}, {bit})) {{",
-                f"            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x{foff:x});",
-                f"            self->set_b(0x{f_hb:x}, {bit});",
-                f"            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x{foff:x}) = v;",
-                f"        }}",
-            ]
-        elif kind == "f32":
-            lines += [
-                f"        if (from->has_b(0x{f_hb:x}, {bit})) {{",
-                f"            float v = *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(from) + 0x{foff:x});",
-                f"            self->set_b(0x{f_hb:x}, {bit});",
-                f"            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x{foff:x}) = v;",
-                f"        }}",
-            ]
-    lines += [
-        "    }",
-        "    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);",
-    ]
+    # Group fields by (hb_off, bit // 8) to match protoc's exact byte-wise `if (has_bits[i] & 0xffu)` grouping!
+    groups = []
+    for f in fields:
+        kind, f_hb, bit, foff, extra = f
+        gkey = (f_hb, bit // 8)
+        if not groups or groups[-1][0] != gkey:
+            groups.append((gkey, [f]))
+        else:
+            groups[-1][1].append(f)
+    for (g_hb, g_byte), g_fields in groups:
+        g_mask = (outer_mask if (g_hb == hb_off and g_byte == 0) else (0xff << (8 * g_byte)))
+        lines.append(f"    if (from->hb_at(0x{g_hb:x}) & 0x{g_mask:x}u) {{")
+        for kind, f_hb, bit, foff, extra in g_fields:
+            if kind == "str":
+                lines += [
+                    f"        if (from->has_b(0x{f_hb:x}, {bit})) {{",
+                    f"            const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x{foff:x});",
+                    f"            self->set_b(0x{f_hb:x}, {bit});",
+                    f"            PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x{foff:x});",
+                    f"            PbMStr* cur = dst;",
+                    f"            if (cur == g_pb_empty_str2) {{",
+                    f"                void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a(\"D\"), 0x{extra:x});",
+                    f"                cur = mem ? new (mem) PbMStr() : nullptr;",
+                    f"                dst = cur;",
+                    f"            }}",
+                    f"            if (cur != src) cur->assign(src->data, src->len);",
+                    f"        }}",
+                ]
+            elif kind == "sub":
+                lines += [
+                    f"        if (from->has_b(0x{f_hb:x}, {bit})) {{",
+                    f"            void* d = pb_m_mut_sub(self);",
+                    f"            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x{foff:x});",
+                    f"            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x{foff:x}));",
+                    f"        }}",
+                ]
+            elif kind == "u64":
+                lines += [
+                    f"        if (from->has_b(0x{f_hb:x}, {bit})) {{",
+                    f"            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x{foff:x});",
+                    f"            self->set_b(0x{f_hb:x}, {bit});",
+                    f"            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x{foff:x}) = v;",
+                    f"        }}",
+                ]
+            elif kind == "u32":
+                lines += [
+                    f"        if (from->has_b(0x{f_hb:x}, {bit})) {{",
+                    f"            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x{foff:x});",
+                    f"            self->set_b(0x{f_hb:x}, {bit});",
+                    f"            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x{foff:x}) = v;",
+                    f"        }}",
+                ]
+            elif kind == "u8":
+                lines += [
+                    f"        if (from->has_b(0x{f_hb:x}, {bit})) {{",
+                    f"            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x{foff:x});",
+                    f"            self->set_b(0x{f_hb:x}, {bit});",
+                    f"            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x{foff:x}) = v;",
+                    f"        }}",
+                ]
+            elif kind == "f32":
+                lines += [
+                    f"        if (from->has_b(0x{f_hb:x}, {bit})) {{",
+                    f"            float v = *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(from) + 0x{foff:x});",
+                    f"            self->set_b(0x{f_hb:x}, {bit});",
+                    f"            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x{foff:x}) = v;",
+                    f"        }}",
+                ]
+        lines.append("    }")
+    lines.append("    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);")
     if tail_ext_off is not None:
         lines.append(f"    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x{tail_ext_off:x}, reinterpret_cast<const unsigned char*>(from) + 0x{tail_ext_off:x});")
     lines.append("}\n")

@@ -9712,3 +9712,561 @@ void sub_141ECEB50(PbMBase* self, const PbMBase* from) {
 }
 
 } // namespace wow
+
+namespace wow {
+
+// match: 0x141DEB400 (463 bytes, Protobuf MergeFrom u64+sub+sub+sub+sub+u64+u64+sub)
+
+void sub_141DEB400(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x58e) << pb_check_text);
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x40, reinterpret_cast<const unsigned char*>(from) + 0x40);
+    if (from->hb_at(0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            self->set_b(0x10, 0);
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x20));
+        }
+        if (from->has_b(0x10, 2)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x28));
+        }
+        if (from->has_b(0x10, 3)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x30);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x30));
+        }
+        if (from->has_b(0x10, 4)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x38));
+        }
+        if (from->has_b(0x10, 6)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x58);
+            self->set_b(0x10, 6);
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x58) = v;
+        }
+        if (from->has_b(0x10, 7)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x60);
+            self->set_b(0x10, 7);
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x60) = v;
+        }
+    }
+    if (from->hb_at(0x10) & 0xff00u) {
+        if (from->has_b(0x10, 8)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x68);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x68));
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141DFB1F0 (1421 bytes, Protobuf MergeFrom u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8+u8)
+
+void sub_141DFB1F0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x7e1) << pb_check_text);
+    if (from->hb_at(0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            self->set_b(0x10, 0);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x19);
+            self->set_b(0x10, 1);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x19) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x1a);
+            self->set_b(0x10, 2);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x1a) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x1b);
+            self->set_b(0x10, 3);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x1b) = v;
+        }
+        if (from->has_b(0x10, 4)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x1c);
+            self->set_b(0x10, 4);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x1c) = v;
+        }
+        if (from->has_b(0x10, 5)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x1d);
+            self->set_b(0x10, 5);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x1d) = v;
+        }
+        if (from->has_b(0x10, 6)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x1e);
+            self->set_b(0x10, 6);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x1e) = v;
+        }
+        if (from->has_b(0x10, 7)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x1f);
+            self->set_b(0x10, 7);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x1f) = v;
+        }
+    }
+    if (from->hb_at(0x10) & 0xff00u) {
+        if (from->has_b(0x10, 8)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            self->set_b(0x10, 8);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+        if (from->has_b(0x10, 9)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x21);
+            self->set_b(0x10, 9);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x21) = v;
+        }
+        if (from->has_b(0x10, 10)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x22);
+            self->set_b(0x10, 10);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x22) = v;
+        }
+        if (from->has_b(0x10, 11)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x23);
+            self->set_b(0x10, 11);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x23) = v;
+        }
+        if (from->has_b(0x10, 12)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x24);
+            self->set_b(0x10, 12);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x24) = v;
+        }
+        if (from->has_b(0x10, 13)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x25);
+            self->set_b(0x10, 13);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x25) = v;
+        }
+        if (from->has_b(0x10, 14)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x26);
+            self->set_b(0x10, 14);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x26) = v;
+        }
+        if (from->has_b(0x10, 15)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x27);
+            self->set_b(0x10, 15);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x27) = v;
+        }
+    }
+    if (from->hb_at(0x10) & 0xff0000u) {
+        if (from->has_b(0x10, 16)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            self->set_b(0x10, 16);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x28) = v;
+        }
+        if (from->has_b(0x10, 17)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x29);
+            self->set_b(0x10, 17);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x29) = v;
+        }
+        if (from->has_b(0x10, 18)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x2a);
+            self->set_b(0x10, 18);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x2a) = v;
+        }
+        if (from->has_b(0x10, 19)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x2b);
+            self->set_b(0x10, 19);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x2b) = v;
+        }
+        if (from->has_b(0x10, 20)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x2c);
+            self->set_b(0x10, 20);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x2c) = v;
+        }
+        if (from->has_b(0x10, 21)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x2d);
+            self->set_b(0x10, 21);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x2d) = v;
+        }
+        if (from->has_b(0x10, 22)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x2e);
+            self->set_b(0x10, 22);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x2e) = v;
+        }
+        if (from->has_b(0x10, 23)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x2f);
+            self->set_b(0x10, 23);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x2f) = v;
+        }
+    }
+    if (from->hb_at(0x10) & 0xff000000u) {
+        if (from->has_b(0x10, 24)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x30);
+            self->set_b(0x10, 24);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x30) = v;
+        }
+        if (from->has_b(0x10, 25)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x31);
+            self->set_b(0x10, 25);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x31) = v;
+        }
+        if (from->has_b(0x10, 26)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x32);
+            self->set_b(0x10, 26);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x32) = v;
+        }
+        if (from->has_b(0x10, 27)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x33);
+            self->set_b(0x10, 27);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x33) = v;
+        }
+        if (from->has_b(0x10, 28)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x34);
+            self->set_b(0x10, 28);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x34) = v;
+        }
+        if (from->has_b(0x10, 29)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x35);
+            self->set_b(0x10, 29);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x35) = v;
+        }
+        if (from->has_b(0x10, 30)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x36);
+            self->set_b(0x10, 30);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x36) = v;
+        }
+        if (from->has_b(0x10, 31)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x37);
+            self->set_b(0x10, 31);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x37) = v;
+        }
+    }
+    if (from->hb_at(0x14) & 0xffu) {
+        if (from->has_b(0x14, 0)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            self->set_b(0x14, 0);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x38) = v;
+        }
+        if (from->has_b(0x14, 1)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x39);
+            self->set_b(0x14, 1);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x39) = v;
+        }
+        if (from->has_b(0x14, 2)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x3a);
+            self->set_b(0x14, 2);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x3a) = v;
+        }
+        if (from->has_b(0x14, 3)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x3b);
+            self->set_b(0x14, 3);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x3b) = v;
+        }
+        if (from->has_b(0x14, 4)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x3c);
+            self->set_b(0x14, 4);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x3c) = v;
+        }
+        if (from->has_b(0x14, 5)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x3d);
+            self->set_b(0x14, 5);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x3d) = v;
+        }
+        if (from->has_b(0x14, 6)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x3e);
+            self->set_b(0x14, 6);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x3e) = v;
+        }
+        if (from->has_b(0x14, 7)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x3f);
+            self->set_b(0x14, 7);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x3f) = v;
+        }
+    }
+    if (from->hb_at(0x14) & 0xff00u) {
+        if (from->has_b(0x14, 8)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x40);
+            self->set_b(0x14, 8);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x40) = v;
+        }
+        if (from->has_b(0x14, 9)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x41);
+            self->set_b(0x14, 9);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x41) = v;
+        }
+        if (from->has_b(0x14, 10)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x42);
+            self->set_b(0x14, 10);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x42) = v;
+        }
+        if (from->has_b(0x14, 11)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x43);
+            self->set_b(0x14, 11);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x43) = v;
+        }
+        if (from->has_b(0x14, 12)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x44);
+            self->set_b(0x14, 12);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x44) = v;
+        }
+        if (from->has_b(0x14, 13)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x45);
+            self->set_b(0x14, 13);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x45) = v;
+        }
+        if (from->has_b(0x14, 14)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x46);
+            self->set_b(0x14, 14);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x46) = v;
+        }
+        if (from->has_b(0x14, 15)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x47);
+            self->set_b(0x14, 15);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x47) = v;
+        }
+    }
+    if (from->hb_at(0x14) & 0xff0000u) {
+        if (from->has_b(0x14, 16)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x48);
+            self->set_b(0x14, 16);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x48) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141E712E0 (754 bytes, Protobuf MergeFrom u32+u32+u32+u64+u32+u32+u64+sub+str+str)
+
+void sub_141E712E0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xe9e) << pb_check_text);
+    if (from->hb_at(0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            self->set_b(0x10, 0);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x18) = v;
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x1c);
+            self->set_b(0x10, 1);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x1c) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            self->set_b(0x10, 2);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x28) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            self->set_b(0x10, 3);
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+        if (from->has_b(0x10, 4)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x2c);
+            self->set_b(0x10, 4);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x2c) = v;
+        }
+        if (from->has_b(0x10, 5)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x50);
+            self->set_b(0x10, 5);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x50) = v;
+        }
+        if (from->has_b(0x10, 6)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x30);
+            self->set_b(0x10, 6);
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x30) = v;
+        }
+        if (from->has_b(0x10, 7)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x38));
+        }
+    }
+    if (from->hb_at(0x10) & 0xff00u) {
+        if (from->has_b(0x10, 8)) {
+            const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x40);
+            self->set_b(0x10, 8);
+            PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x40);
+            PbMStr* cur = dst;
+            if (cur == g_pb_empty_str2) {
+                void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0xa59);
+                cur = mem ? new (mem) PbMStr() : nullptr;
+                dst = cur;
+            }
+            if (cur != src) cur->assign(src->data, src->len);
+        }
+        if (from->has_b(0x10, 9)) {
+            const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x48);
+            self->set_b(0x10, 9);
+            PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x48);
+            PbMStr* cur = dst;
+            if (cur == g_pb_empty_str2) {
+                void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0xaa5);
+                cur = mem ? new (mem) PbMStr() : nullptr;
+                dst = cur;
+            }
+            if (cur != src) cur->assign(src->data, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141EA10E0 (615 bytes, Protobuf MergeFrom sub+sub+sub+sub+sub+sub+sub+sub+sub+sub)
+
+void sub_141EA10E0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x359) << pb_check_text);
+    if (from->hb_at(0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x18));
+        }
+        if (from->has_b(0x10, 1)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x20));
+        }
+        if (from->has_b(0x10, 2)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x28));
+        }
+        if (from->has_b(0x10, 3)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x30);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x30));
+        }
+        if (from->has_b(0x10, 4)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x38));
+        }
+        if (from->has_b(0x10, 5)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x40);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x40));
+        }
+        if (from->has_b(0x10, 6)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x48);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x48));
+        }
+        if (from->has_b(0x10, 7)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x50);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x50));
+        }
+    }
+    if (from->hb_at(0x10) & 0xff00u) {
+        if (from->has_b(0x10, 8)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x58);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x58));
+        }
+        if (from->has_b(0x10, 9)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x60);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x60));
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141F5E7E0 (867 bytes, Protobuf MergeFrom str+str+u32+u32+f32+f32+u32+u32+u32+u32+f32+u32+f32+u32+u32)
+
+void sub_141F5E7E0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x390) << pb_check_text);
+    if (from->hb_at(0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            self->set_b(0x10, 0);
+            PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            PbMStr* cur = dst;
+            if (cur == g_pb_empty_str2) {
+                void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x262);
+                cur = mem ? new (mem) PbMStr() : nullptr;
+                dst = cur;
+            }
+            if (cur != src) cur->assign(src->data, src->len);
+        }
+        if (from->has_b(0x10, 1)) {
+            const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            self->set_b(0x10, 1);
+            PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x20);
+            PbMStr* cur = dst;
+            if (cur == g_pb_empty_str2) {
+                void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x2ae);
+                cur = mem ? new (mem) PbMStr() : nullptr;
+                dst = cur;
+            }
+            if (cur != src) cur->assign(src->data, src->len);
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            self->set_b(0x10, 2);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x28) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x2c);
+            self->set_b(0x10, 3);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x2c) = v;
+        }
+        if (from->has_b(0x10, 4)) {
+            float v = *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(from) + 0x30);
+            self->set_b(0x10, 4);
+            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x30) = v;
+        }
+        if (from->has_b(0x10, 5)) {
+            float v = *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(from) + 0x34);
+            self->set_b(0x10, 5);
+            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x34) = v;
+        }
+        if (from->has_b(0x10, 6)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            self->set_b(0x10, 6);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x38) = v;
+        }
+        if (from->has_b(0x10, 7)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x3c);
+            self->set_b(0x10, 7);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x3c) = v;
+        }
+    }
+    if (from->hb_at(0x10) & 0xff00u) {
+        if (from->has_b(0x10, 8)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x40);
+            self->set_b(0x10, 8);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x40) = v;
+        }
+        if (from->has_b(0x10, 9)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x44);
+            self->set_b(0x10, 9);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x44) = v;
+        }
+        if (from->has_b(0x10, 10)) {
+            float v = *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(from) + 0x48);
+            self->set_b(0x10, 10);
+            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x48) = v;
+        }
+        if (from->has_b(0x10, 11)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x4c);
+            self->set_b(0x10, 11);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x4c) = v;
+        }
+        if (from->has_b(0x10, 12)) {
+            float v = *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(from) + 0x50);
+            self->set_b(0x10, 12);
+            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x50) = v;
+        }
+        if (from->has_b(0x10, 13)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x54);
+            self->set_b(0x10, 13);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x54) = v;
+        }
+        if (from->has_b(0x10, 14)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x58);
+            self->set_b(0x10, 14);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x58) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+} // namespace wow
