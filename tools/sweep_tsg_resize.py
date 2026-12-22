@@ -71,57 +71,58 @@ def parse_rz(cs: capstone.Cs, data: bytes, base: int, va: int):
     if not any(x.mnemonic == "call" and x.op_str == "0x14020bd90" for x in ins[:end_idx]):
         return None
     sz = (ins[end_idx].address + ins[end_idx].size) - va
-    # Determine element size from first 30 instructions
+    # Determine element size from first 30 instructions (check non-pow2 BEFORE pow2!)
     pre = " ".join(x.mnemonic + " " + x.op_str for x in ins[:25])
-    if "shl rbx, 4" in pre and "r" in pre and "rbx*2" not in pre:
-        elem_sz = 16
-    elif "shl rbx, 5" in pre:
+    alloc_pre = " ".join(x.mnemonic + " " + x.op_str for x in ins[40:95])
+    m_im = re.search(r"imul r\w+, r\w+, (0x[0-9a-f]+|\d+)", pre + " " + alloc_pre)
+    if m_im:
+        elem_sz = int(m_im.group(1), 0)
+    elif ("rax + rax*2" in pre or "rbx + rbx*2" in pre or "rcx + rcx*2" in alloc_pre) and ("shl rax, 4" in pre or "shl rbx, 4" in pre or "shl rcx, 4" in alloc_pre):
+        elem_sz = 48
+    elif ("rax + rax*2" in pre or "rbx + rbx*2" in pre or "rcx + rcx*2" in alloc_pre) and ("shl rax, 3" in pre or "shl rbx, 3" in pre or "shl rcx, 3" in alloc_pre or "rax*8" in pre):
+        elem_sz = 24
+    elif ("rax + rax*4" in pre or "rbx + rbx*4" in pre or "rcx + rcx*4" in alloc_pre) and ("shl rax, 3" in pre or "shl rbx, 3" in pre or "shl rcx, 3" in alloc_pre):
+        elem_sz = 40
+    elif ("rax + rax*4" in pre or "rbx + rbx*4" in pre or "rcx + rcx*4" in alloc_pre):
+        elem_sz = 20
+    elif "rax + rax*2" in pre or "rbx + rbx*2" in pre:
+        elem_sz = 12
+    elif "shl rbx, 5" in pre or "shl rax, 5" in pre or "shl rcx, 5" in alloc_pre:
         elem_sz = 32
-    elif "shl rbx, 6" in pre:
+    elif "shl rbx, 4" in pre or "shl rax, 4" in pre or "shl rcx, 4" in alloc_pre:
+        elem_sz = 16
+    elif "shl rbx, 6" in pre or "shl rax, 6" in pre or "shl rcx, 6" in alloc_pre:
         elem_sz = 64
-    elif "shl rbx, 3" in pre and "rbx*2" not in pre:
+    elif "shl rbx, 3" in pre or "shl rax, 3" in pre or "rax*8" in pre or "shl rcx, 3" in alloc_pre:
         elem_sz = 8
-    elif "shl rbx, 2" in pre and "rbx*2" not in pre and "rbx*4" not in pre:
+    elif "shl rbx, 2" in pre or "shl rax, 2" in pre or "rax*4" in pre or "shl rcx, 2" in alloc_pre:
         elem_sz = 4
     else:
-        # Check `movabs rax, ...` or `lea ..., [rbx+rbx*2]`
-        if "lea rdx, [rbx + rbx*2]" in pre or "lea rax, [rbx + rbx*2]" in pre:
-            if "shl rbx, 4" in pre:
-                elem_sz = 48
-            elif "shl rbx, 3" in pre:
-                elem_sz = 24
-            else:
-                elem_sz = 12
-        elif "lea rbx, [rbx + rbx*4]" in pre or "lea rdx, [rbx + rbx*4]" in pre:
-            elem_sz = 40 if "shl rbx, 3" in pre else 20
-        else:
-            # Also check alloc `shl rcx, X`
-            alloc_pre = " ".join(x.mnemonic + " " + x.op_str for x in ins[45:85])
-            if "shl rcx, 4" in alloc_pre:
-                elem_sz = 16
-            elif "shl rcx, 5" in alloc_pre:
-                elem_sz = 32
-            elif "shl rcx, 6" in alloc_pre:
-                elem_sz = 64
-            elif "shl rcx, 3" in alloc_pre:
-                elem_sz = 8
-            elif "shl rcx, 2" in alloc_pre:
-                elem_sz = 4
-            else:
-                return None
+        return None
     return (va, sz, elem_sz)
 
 
 def make_fn(nm: str, elem_sz: int) -> str:
-    tname = f"ERZ_{nm}"
-    if elem_sz % 8 == 0:
-        body_decl = f"unsigned long long raw[{elem_sz // 8}];"
-    elif elem_sz % 4 == 0:
-        body_decl = f"unsigned int raw[{elem_sz // 4}];"
+    if elem_sz == 8:
+        tdef = ""
+        tname = "unsigned long long"
+        zloop = "        for (; p != end; ++p) { if (p) *p = 0; }\n"
+    elif elem_sz == 4:
+        tdef = ""
+        tname = "unsigned int"
+        zloop = "        for (; p != end; ++p) { *p = 0; }\n"
     else:
-        body_decl = f"unsigned char raw[0x{elem_sz:x}];"
+        tname = f"ERZ_{nm}"
+        if elem_sz % 8 == 0:
+            body_decl = f"unsigned long long raw[{elem_sz // 8}];"
+        elif elem_sz % 4 == 0:
+            body_decl = f"unsigned int raw[{elem_sz // 4}];"
+        else:
+            body_decl = f"unsigned char raw[0x{elem_sz:x}];"
+        tdef = f"struct {tname} {{ {body_decl} }};\n"
+        zloop = f"        for (; p != end; ++p) {{ if (p) *p = {tname}{{}}; }}\n"
     return (
-        f"struct {tname} {{ {body_decl} }};\n"
+        f"{tdef}"
         f"void {nm}(TSGRz<{tname}>* self, unsigned long long n) {{\n"
         f"    if (n < self->count) {{\n"
         f"        {tname}* first = self->data + n;\n"
@@ -153,7 +154,7 @@ def make_fn(nm: str, elem_sz: int) -> str:
         f"        }}\n"
         f"        {tname}* p = self->data + self->count;\n"
         f"        {tname}* end = self->data + n;\n"
-        f"        for (; p != end; ++p) {{ if (p) *p = {tname}{{}}; }}\n"
+        f"{zloop}"
         f"        self->count = n;\n"
         f"    }}\n"
         f"}}"
@@ -191,20 +192,26 @@ def main() -> int:
 
     cands = []
     seen = set()
-    pat = bytes.fromhex("48895c24104889742418574883ec30488b5908")
-    pos = 0
-    while True:
-        i = data.find(pat, pos)
-        if i < 0:
-            break
-        pos = i + 1
-        va = base + i
-        if va in seen:
-            continue
-        parsed = parse_rz(cs, data, base, va)
-        if parsed and not ov_matched(va, parsed[1]):
-            seen.add(va)
-            cands.append(parsed)
+    pats = [
+        bytes.fromhex("48895c24104889742418574883ec30488b5908"),
+        bytes.fromhex("48895c24104889742418574883ec30488b4108"),
+        bytes.fromhex("48895c24184889742420574883ec30488b4108"),
+        bytes.fromhex("48895c24184889742420574883ec30488b5908"),
+    ]
+    for pat in pats:
+        pos = 0
+        while True:
+            i = data.find(pat, pos)
+            if i < 0:
+                break
+            pos = i + 1
+            va = base + i
+            if va in seen:
+                continue
+            parsed = parse_rz(cs, data, base, va)
+            if parsed and not ov_matched(va, parsed[1]):
+                seen.add(va)
+                cands.append(parsed)
 
     print(f"Parsed {len(cands)} candidate TSGrowableArray::Resize functions")
     if not cands:
