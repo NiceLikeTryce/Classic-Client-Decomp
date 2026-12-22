@@ -120,7 +120,11 @@ def parse_merge(cs: capstone.Cs, data: bytes, base: int, va: int, sz: int):
     end_idx = next((k for k in range(len(ins) - 1, i, -1) if ins[k].mnemonic == "lea" and ins[k].op_str == f"rdx, [{from_reg} + 8]"), None)
     if end_idx is None:
         return None
-    # Find all `test ..., 1` + `je` field gates inside ins[i:end_idx]
+    tail_ext_off = None
+    if end_idx + 4 < len(ins) and ins[end_idx + 2].mnemonic == "call" and ins[end_idx + 3].mnemonic == "lea":
+        m_te = re.fullmatch(rf"rdx, \[{from_reg} \+ (0x[0-9a-f]+|\d+)\]", ins[end_idx + 3].op_str)
+        if m_te:
+            tail_ext_off = int(m_te.group(1), 0)
     body = ins[i:end_idx]
     # Collect `(hb_mask, cur_bit_shift)`! Track most recent `shr reg, N` before `test ..., 1`
     fields = []
@@ -195,11 +199,11 @@ def parse_merge(cs: capstone.Cs, data: bytes, base: int, va: int, sz: int):
         k += 1
     if not fields:
         return None
-    return (va, sz, line, base_merge_off, hb_off, outer_mask, fields)
+    return (va, sz, line, base_merge_off, hb_off, outer_mask, fields, tail_ext_off)
 
 
 def make_fn(nm: str, item) -> str:
-    va, sz, line, base_merge_off, hb_off, outer_mask, fields = item
+    va, sz, line, base_merge_off, hb_off, outer_mask, fields, tail_ext_off = item
     lines = [
         f"void {nm}(PbMBase* self, const PbMBase* from) {{",
         f"    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x{line:x}) << pb_check_text);",
@@ -266,8 +270,10 @@ def make_fn(nm: str, item) -> str:
     lines += [
         "    }",
         "    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);",
-        "}\n",
     ]
+    if tail_ext_off is not None:
+        lines.append(f"    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 0x{tail_ext_off:x}, reinterpret_cast<const unsigned char*>(from) + 0x{tail_ext_off:x});")
+    lines.append("}\n")
     return "\n".join(lines)
 
 
@@ -305,7 +311,17 @@ def main() -> int:
         bytes.fromhex("405741564881ec8800000033c0"),
         bytes.fromhex("4056574881ec8800000033c0"),
         bytes.fromhex("4053564881ec8800000033c0"),
+        bytes.fromhex("48895c2410574883ec6033c0"),
+        bytes.fromhex("48895c2418574883ec7033c0"),
+        bytes.fromhex("405356574883ec7033c0488b"),
+        bytes.fromhex("48895c241048897424185748"),
+        bytes.fromhex("48895c241048896c24184889"),
+        bytes.fromhex("48895c241048897424185741"),
+        bytes.fromhex("4053555641574883ec784533"),
+        bytes.fromhex("48895c241048896c24185657"),
     ]
+    import struct
+    jmp_target = 0x142211220
     cands = []
     seen = set()
     for pro in pros:
@@ -318,15 +334,18 @@ def main() -> int:
             va = base + i
             if va in seen:
                 continue
-            ep = data.find(b"\xCC\xCC", i, i + 1500)
-            if ep < 0:
-                continue
-            while ep > i and data[ep - 1] == 0xCC:
-                ep -= 1
-            sz = ep - i
-            if sz < 300 or ov_matched(va, sz):
-                continue
-            if b"\x0f\x00\x00\x00\x00\x00\x00\x80" not in data[i : i + sz]:
+            sz = None
+            jpos = i + 40
+            while jpos < min(i + 1500, len(data) - 5):
+                j = data.find(b"\xE9", jpos, min(i + 1500, len(data) - 5))
+                if j < 0:
+                    break
+                rel = struct.unpack_from("<i", data, j + 1)[0]
+                if base + j + 5 + rel == jmp_target:
+                    sz = j + 5 - i
+                    break
+                jpos = j + 1
+            if sz is None or sz < 160 or ov_matched(va, sz):
                 continue
             it = parse_merge(cs, data, base, va, sz)
             if it:
