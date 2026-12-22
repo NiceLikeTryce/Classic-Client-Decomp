@@ -122,7 +122,8 @@ def make_fn(nm: str, item) -> str:
     ]
     if kind == "rep_u64":
         lines += [
-            f"    if (from->has_b(0x{hb_off:x}, {b_bit}) & static_cast<bool>(from->hb_at(0x{hb_off:x}) & 0x1feu)) {{",
+            f"    unsigned int h = from->hb_at(0x{hb_off:x});",
+            f"    if ((h & 0x1feu) != 0 && (h & 0x{bit:x}u) != 0) {{",
             f"        unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x{off1:x});",
             f"        self->set_b(0x{hb_off:x}, {b_bit});",
             f"        *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x{off1:x}) = v;",
