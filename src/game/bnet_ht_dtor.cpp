@@ -852,4 +852,262 @@ void sub_141C30F70(HtOuter_sub_141C30F70* self) {
     self->buckets = nullptr;
 }
 
+// --- HtTaggedCb scalar deleting destructors (126B) ---
+extern void ht_op_delete(void* ptr, unsigned long long sz);
+
+struct HtCbDel_sub_1403E2790 {
+    unsigned char pad[8];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 48u);
+        }
+        return this;
+    }
+};
+void* sub_1403E2790(HtCbDel_sub_1403E2790* self, unsigned int flags) {
+    return self->del(flags);
+}
+
+struct HtCbDel_sub_1410BBED0 {
+    unsigned char pad[8];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 56u);
+        }
+        return this;
+    }
+};
+void* sub_1410BBED0(HtCbDel_sub_1410BBED0* self, unsigned int flags) {
+    return self->del(flags);
+}
+
+struct HtCbDel_sub_1417B75C0 {
+    unsigned char pad[8];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 64u);
+        }
+        return this;
+    }
+};
+void* sub_1417B75C0(HtCbDel_sub_1417B75C0* self, unsigned int flags) {
+    return self->del(flags);
+}
+
+struct HtCbDel_sub_141EB2C80 {
+    unsigned char pad[8];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 48u);
+        }
+        return this;
+    }
+};
+void* sub_141EB2C80(HtCbDel_sub_141EB2C80* self, unsigned int flags) {
+    return self->del(flags);
+}
+
+struct HtCbDel_sub_1402296D0 {
+    unsigned char pad[16];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 56u);
+        }
+        return this;
+    }
+};
+void* sub_1402296D0(HtCbDel_sub_1402296D0* self, unsigned int flags) {
+    return self->del(flags);
+}
+
+struct HtCbDel_sub_14186DBC0 {
+    unsigned char pad[16];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 56u);
+        }
+        return this;
+    }
+};
+void* sub_14186DBC0(HtCbDel_sub_14186DBC0* self, unsigned int flags) {
+    return self->del(flags);
+}
+
+struct HtCbDel_sub_1419FE8B0 {
+    unsigned char pad[16];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 64u);
+        }
+        return this;
+    }
+};
+void* sub_1419FE8B0(HtCbDel_sub_1419FE8B0* self, unsigned int flags) {
+    return self->del(flags);
+}
+
+struct HtCbDel_sub_1419FE9B0 {
+    unsigned char pad[16];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 72u);
+        }
+        return this;
+    }
+};
+void* sub_1419FE9B0(HtCbDel_sub_1419FE9B0* self, unsigned int flags) {
+    return self->del(flags);
+}
+
+struct HtCbDel_sub_141BF7FC0 {
+    unsigned char pad[16];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 72u);
+        }
+        return this;
+    }
+};
+void* sub_141BF7FC0(HtCbDel_sub_141BF7FC0* self, unsigned int flags) {
+    return self->del(flags);
+}
+
+struct HtCbDel_sub_141BF8040 {
+    unsigned char pad[16];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 88u);
+        }
+        return this;
+    }
+};
+void* sub_141BF8040(HtCbDel_sub_141BF8040* self, unsigned int flags) {
+    return self->del(flags);
+}
+
+struct HtCbDel_sub_141BF80C0 {
+    unsigned char pad[16];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 96u);
+        }
+        return this;
+    }
+};
+void* sub_141BF80C0(HtCbDel_sub_141BF80C0* self, unsigned int flags) {
+    return self->del(flags);
+}
+
+struct HtCbDel_sub_141C2B490 {
+    unsigned char pad[16];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 80u);
+        }
+        return this;
+    }
+};
+void* sub_141C2B490(HtCbDel_sub_141C2B490* self, unsigned int flags) {
+    return self->del(flags);
+}
+
+struct HtCbDel_sub_141E4F080 {
+    unsigned char pad[16];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 64u);
+        }
+        return this;
+    }
+};
+void* sub_141E4F080(HtCbDel_sub_141E4F080* self, unsigned int flags) {
+    return self->del(flags);
+}
+
+struct HtCbDel_sub_1419FE930 {
+    unsigned char pad[24];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 64u);
+        }
+        return this;
+    }
+};
+void* sub_1419FE930(HtCbDel_sub_1419FE930* self, unsigned int flags) {
+    return self->del(flags);
+}
+
+struct HtCbDel_sub_141F2D250 {
+    unsigned char pad[24];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 72u);
+        }
+        return this;
+    }
+};
+void* sub_141F2D250(HtCbDel_sub_141F2D250* self, unsigned int flags) {
+    return self->del(flags);
+}
+
+struct HtCbDel_sub_141BD61C0 {
+    unsigned char pad[32];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 72u);
+        }
+        return this;
+    }
+};
+void* sub_141BD61C0(HtCbDel_sub_141BD61C0* self, unsigned int flags) {
+    return self->del(flags);
+}
+
+struct HtCbDel_sub_1417270E0 {
+    unsigned char pad[48];
+    HtTaggedCb cb;
+    void* del(unsigned int flags) {
+        cb.~HtTaggedCb();
+        if (flags & 1) {
+            ht_op_delete(this, 88u);
+        }
+        return this;
+    }
+};
+void* sub_1417270E0(HtCbDel_sub_1417270E0* self, unsigned int flags) {
+    return self->del(flags);
+}
+
 } // namespace wow
