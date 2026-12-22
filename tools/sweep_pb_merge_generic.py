@@ -175,6 +175,7 @@ def parse_merge(cs: capstone.Cs, data: bytes, base: int, va: int, sz: int):
             m_u32 = re.fullmatch(rf"eax, dword ptr \[{from_reg} \+ (0x[0-9a-f]+|\d+)\]", prev_ins.op_str) if prev_ins and prev_ins.mnemonic == "mov" else None
             m_u8 = re.fullmatch(rf"eax, byte ptr \[{from_reg} \+ (0x[0-9a-f]+|\d+)\]", prev_ins.op_str) if prev_ins and prev_ins.mnemonic == "movzx" else None
             m_f32 = re.fullmatch(rf"xmm0, dword ptr \[{from_reg} \+ (0x[0-9a-f]+|\d+)\]", prev_ins.op_str) if prev_ins and prev_ins.mnemonic == "movss" else None
+            m_f64 = re.fullmatch(rf"xmm0, qword ptr \[{from_reg} \+ (0x[0-9a-f]+|\d+)\]", prev_ins.op_str) if prev_ins and prev_ins.mnemonic == "movsd" else None
             if m_u64:
                 fields.append(("u64", f_hb, bit, int(m_u64.group(1), 0), 0))
             elif m_u32:
@@ -183,6 +184,8 @@ def parse_merge(cs: capstone.Cs, data: bytes, base: int, va: int, sz: int):
                 fields.append(("u8", f_hb, bit, int(m_u8.group(1), 0), 0))
             elif m_f32:
                 fields.append(("f32", f_hb, bit, int(m_f32.group(1), 0), 0))
+            elif m_f64:
+                fields.append(("f64", f_hb, bit, int(m_f64.group(1), 0), 0))
             else:
                 return None
             k += 2
@@ -278,6 +281,14 @@ def make_fn(nm: str, item) -> str:
                     f"            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x{foff:x}) = v;",
                     f"        }}",
                 ]
+            elif kind == "f64":
+                lines += [
+                    f"        if (from->has_b(0x{f_hb:x}, {bit})) {{",
+                    f"            double v = *reinterpret_cast<const double*>(reinterpret_cast<const unsigned char*>(from) + 0x{foff:x});",
+                    f"            self->set_b(0x{f_hb:x}, {bit});",
+                    f"            *reinterpret_cast<double*>(reinterpret_cast<unsigned char*>(self) + 0x{foff:x}) = v;",
+                    f"        }}",
+                ]
         lines.append("    }")
     lines.append("    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);")
     if tail_ext_off is not None:
@@ -315,7 +326,7 @@ def main() -> int:
         return False
 
     import struct
-    jmp_target = 0x142211220
+    jmp_targets = {0x142211220, 0x1403B5EA0, 0x1403D1580, 0x142235290, 0x14225D6A0}
     log_target = 0x1403CD540
     # Find ALL 16B-aligned CC-preceded callers of PbLogMsg::PbLogMsg (0x1403CD540)!
     starts = set()
@@ -346,7 +357,7 @@ def main() -> int:
             if j < 0:
                 break
             rel = struct.unpack_from("<i", data, j + 1)[0]
-            if base + j + 5 + rel == jmp_target:
+            if base + j + 5 + rel in jmp_targets:
                 sz = j + 5 - i
                 break
             jpos = j + 1
