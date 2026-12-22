@@ -3547,4 +3547,366 @@ void sub_141C2A9C0(HtMap_sub_141C2A9C0* self, unsigned long long req_cap) {
     self->cap = new_cap;
 }
 
+// --- Key-type variants ---
+
+struct HtNode_sub_1404C6940 {
+    HtNode_sub_1404C6940* next;
+    unsigned long long key;
+};
+struct HtMap_sub_1404C6940 {
+    unsigned long long cap;
+    HtNode_sub_1404C6940** buckets;
+    unsigned long long count;
+    float max_load;
+};
+void sub_1404C6940(HtMap_sub_1404C6940* self, unsigned long long req_cap) {
+    float ml = self->max_load;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_cap = static_cast<unsigned long long>(fc / ml);
+    if (fc > static_cast<float>(min_cap) * ml) ++min_cap;
+    if (min_cap < req_cap) min_cap = req_cap;
+    unsigned long long new_cap = 8;
+    while (new_cap < min_cap) new_cap <<= 1;
+    if (new_cap == self->cap && self->buckets != nullptr) return;
+    unsigned int tag = ht_fnv1a_32(k_buckets_file);
+    HtNode_sub_1404C6940** new_buckets = static_cast<HtNode_sub_1404C6940**>(
+        s_alloc(new_cap * sizeof(HtNode_sub_1404C6940*), 0xb, k_buckets_file, tag, -6, 0));
+    for (unsigned long long i = 0; i < new_cap; ++i) new_buckets[i] = nullptr;
+    if (self->buckets) {
+        for (unsigned long long i = 0; i < self->cap; ++i) {
+            HtNode_sub_1404C6940* n = self->buckets[i];
+            while (n) {
+                unsigned long long idx = (ht_murmur64_full(n->key)) & (new_cap - 1);
+                HtNode_sub_1404C6940* next = n->next;
+                n->next = new_buckets[idx];
+                new_buckets[idx] = n;
+                n = next;
+            }
+        }
+    }
+    s_free(self->buckets, k_buckets_file, -6, 0);
+    self->buckets = new_buckets;
+    self->cap = new_cap;
+}
+
+struct HtNode_sub_1419338B0 {
+    HtNode_sub_1419338B0* next;
+    unsigned long long key;
+};
+struct HtMap_sub_1419338B0 {
+    unsigned long long cap;
+    HtNode_sub_1419338B0** buckets;
+    unsigned long long count;
+    float max_load;
+};
+void sub_1419338B0(HtMap_sub_1419338B0* self, unsigned long long req_cap) {
+    float ml = self->max_load;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_cap = static_cast<unsigned long long>(fc / ml);
+    if (fc > static_cast<float>(min_cap) * ml) ++min_cap;
+    if (min_cap < req_cap) min_cap = req_cap;
+    unsigned long long new_cap = 8;
+    while (new_cap < min_cap) new_cap <<= 1;
+    if (new_cap == self->cap && self->buckets != nullptr) return;
+    unsigned int tag = ht_fnv1a_32(k_buckets_file);
+    HtNode_sub_1419338B0** new_buckets = static_cast<HtNode_sub_1419338B0**>(
+        s_alloc(new_cap * sizeof(HtNode_sub_1419338B0*), 0xb, k_buckets_file, tag, -6, 0));
+    for (unsigned long long i = 0; i < new_cap; ++i) new_buckets[i] = nullptr;
+    if (self->buckets) {
+        for (unsigned long long i = 0; i < self->cap; ++i) {
+            HtNode_sub_1419338B0* n = self->buckets[i];
+            while (n) {
+                unsigned long long idx = (ht_murmur64_full(n->key)) & (new_cap - 1);
+                HtNode_sub_1419338B0* next = n->next;
+                n->next = new_buckets[idx];
+                new_buckets[idx] = n;
+                n = next;
+            }
+        }
+    }
+    s_free(self->buckets, k_buckets_file, -6, 0);
+    self->buckets = new_buckets;
+    self->cap = new_cap;
+}
+
+struct HtNode_sub_142546210 {
+    HtNode_sub_142546210* next;
+    unsigned long long key;
+};
+struct HtMap_sub_142546210 {
+    unsigned long long cap;
+    HtNode_sub_142546210** buckets;
+    unsigned long long count;
+    float max_load;
+};
+void sub_142546210(HtMap_sub_142546210* self, unsigned long long req_cap) {
+    float ml = self->max_load;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_cap = static_cast<unsigned long long>(fc / ml);
+    if (fc > static_cast<float>(min_cap) * ml) ++min_cap;
+    if (min_cap < req_cap) min_cap = req_cap;
+    unsigned long long new_cap = 8;
+    while (new_cap < min_cap) new_cap <<= 1;
+    if (new_cap == self->cap && self->buckets != nullptr) return;
+    unsigned int tag = ht_fnv1a_32(k_buckets_file);
+    HtNode_sub_142546210** new_buckets = static_cast<HtNode_sub_142546210**>(
+        s_alloc(new_cap * sizeof(HtNode_sub_142546210*), 0xb, k_buckets_file, tag, -6, 0));
+    for (unsigned long long i = 0; i < new_cap; ++i) new_buckets[i] = nullptr;
+    if (self->buckets) {
+        for (unsigned long long i = 0; i < self->cap; ++i) {
+            HtNode_sub_142546210* n = self->buckets[i];
+            while (n) {
+                unsigned long long idx = (ht_murmur64_full(n->key)) & (new_cap - 1);
+                HtNode_sub_142546210* next = n->next;
+                n->next = new_buckets[idx];
+                new_buckets[idx] = n;
+                n = next;
+            }
+        }
+    }
+    s_free(self->buckets, k_buckets_file, -6, 0);
+    self->buckets = new_buckets;
+    self->cap = new_cap;
+}
+
+struct HtNode_sub_141F746A0 {
+    HtNode_sub_141F746A0* next;
+    unsigned short key;
+};
+struct HtMap_sub_141F746A0 {
+    unsigned long long cap;
+    HtNode_sub_141F746A0** buckets;
+    unsigned long long count;
+    float max_load;
+};
+void sub_141F746A0(HtMap_sub_141F746A0* self, unsigned long long req_cap) {
+    float ml = self->max_load;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_cap = static_cast<unsigned long long>(fc / ml);
+    if (fc > static_cast<float>(min_cap) * ml) ++min_cap;
+    if (min_cap < req_cap) min_cap = req_cap;
+    unsigned long long new_cap = 8;
+    while (new_cap < min_cap) new_cap <<= 1;
+    if (new_cap == self->cap && self->buckets != nullptr) return;
+    unsigned int tag = ht_fnv1a_32(k_buckets_file);
+    HtNode_sub_141F746A0** new_buckets = static_cast<HtNode_sub_141F746A0**>(
+        s_alloc(new_cap * sizeof(HtNode_sub_141F746A0*), 0xb, k_buckets_file, tag, -6, 0));
+    for (unsigned long long i = 0; i < new_cap; ++i) new_buckets[i] = nullptr;
+    if (self->buckets) {
+        for (unsigned long long i = 0; i < self->cap; ++i) {
+            HtNode_sub_141F746A0* n = self->buckets[i];
+            while (n) {
+                unsigned long long idx = (ht_murmur64_u32(static_cast<unsigned long long>(n->key))) & (new_cap - 1);
+                HtNode_sub_141F746A0* next = n->next;
+                n->next = new_buckets[idx];
+                new_buckets[idx] = n;
+                n = next;
+            }
+        }
+    }
+    s_free(self->buckets, k_buckets_file, -6, 0);
+    self->buckets = new_buckets;
+    self->cap = new_cap;
+}
+
+struct HtNode_sub_141F7FAA0 {
+    HtNode_sub_141F7FAA0* next;
+    unsigned short key;
+};
+struct HtMap_sub_141F7FAA0 {
+    unsigned long long cap;
+    HtNode_sub_141F7FAA0** buckets;
+    unsigned long long count;
+    float max_load;
+};
+void sub_141F7FAA0(HtMap_sub_141F7FAA0* self, unsigned long long req_cap) {
+    float ml = self->max_load;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_cap = static_cast<unsigned long long>(fc / ml);
+    if (fc > static_cast<float>(min_cap) * ml) ++min_cap;
+    if (min_cap < req_cap) min_cap = req_cap;
+    unsigned long long new_cap = 8;
+    while (new_cap < min_cap) new_cap <<= 1;
+    if (new_cap == self->cap && self->buckets != nullptr) return;
+    unsigned int tag = ht_fnv1a_32(k_buckets_file);
+    HtNode_sub_141F7FAA0** new_buckets = static_cast<HtNode_sub_141F7FAA0**>(
+        s_alloc(new_cap * sizeof(HtNode_sub_141F7FAA0*), 0xb, k_buckets_file, tag, -6, 0));
+    for (unsigned long long i = 0; i < new_cap; ++i) new_buckets[i] = nullptr;
+    if (self->buckets) {
+        for (unsigned long long i = 0; i < self->cap; ++i) {
+            HtNode_sub_141F7FAA0* n = self->buckets[i];
+            while (n) {
+                unsigned long long idx = (ht_murmur64_u32(static_cast<unsigned long long>(n->key))) & (new_cap - 1);
+                HtNode_sub_141F7FAA0* next = n->next;
+                n->next = new_buckets[idx];
+                new_buckets[idx] = n;
+                n = next;
+            }
+        }
+    }
+    s_free(self->buckets, k_buckets_file, -6, 0);
+    self->buckets = new_buckets;
+    self->cap = new_cap;
+}
+
+struct HtNode_sub_1412A2B50 {
+    HtNode_sub_1412A2B50* next;
+    signed char key;
+};
+struct HtMap_sub_1412A2B50 {
+    unsigned long long cap;
+    HtNode_sub_1412A2B50** buckets;
+    unsigned long long count;
+    float max_load;
+};
+void sub_1412A2B50(HtMap_sub_1412A2B50* self, unsigned long long req_cap) {
+    float ml = self->max_load;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_cap = static_cast<unsigned long long>(fc / ml);
+    if (fc > static_cast<float>(min_cap) * ml) ++min_cap;
+    if (min_cap < req_cap) min_cap = req_cap;
+    unsigned long long new_cap = 8;
+    while (new_cap < min_cap) new_cap <<= 1;
+    if (new_cap == self->cap && self->buckets != nullptr) return;
+    unsigned int tag = ht_fnv1a_32(k_buckets_file);
+    HtNode_sub_1412A2B50** new_buckets = static_cast<HtNode_sub_1412A2B50**>(
+        s_alloc(new_cap * sizeof(HtNode_sub_1412A2B50*), 0xb, k_buckets_file, tag, -6, 0));
+    for (unsigned long long i = 0; i < new_cap; ++i) new_buckets[i] = nullptr;
+    if (self->buckets) {
+        for (unsigned long long i = 0; i < self->cap; ++i) {
+            HtNode_sub_1412A2B50* n = self->buckets[i];
+            while (n) {
+                unsigned long long idx = (ht_murmur64_full(static_cast<unsigned long long>(static_cast<long long>(n->key)))) & (new_cap - 1);
+                HtNode_sub_1412A2B50* next = n->next;
+                n->next = new_buckets[idx];
+                new_buckets[idx] = n;
+                n = next;
+            }
+        }
+    }
+    s_free(self->buckets, k_buckets_file, -6, 0);
+    self->buckets = new_buckets;
+    self->cap = new_cap;
+}
+
+struct HtNode_sub_1415397B0 {
+    HtNode_sub_1415397B0* next;
+    signed char key;
+};
+struct HtMap_sub_1415397B0 {
+    unsigned long long cap;
+    HtNode_sub_1415397B0** buckets;
+    unsigned long long count;
+    float max_load;
+};
+void sub_1415397B0(HtMap_sub_1415397B0* self, unsigned long long req_cap) {
+    float ml = self->max_load;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_cap = static_cast<unsigned long long>(fc / ml);
+    if (fc > static_cast<float>(min_cap) * ml) ++min_cap;
+    if (min_cap < req_cap) min_cap = req_cap;
+    unsigned long long new_cap = 8;
+    while (new_cap < min_cap) new_cap <<= 1;
+    if (new_cap == self->cap && self->buckets != nullptr) return;
+    unsigned int tag = ht_fnv1a_32(k_buckets_file);
+    HtNode_sub_1415397B0** new_buckets = static_cast<HtNode_sub_1415397B0**>(
+        s_alloc(new_cap * sizeof(HtNode_sub_1415397B0*), 0xb, k_buckets_file, tag, -6, 0));
+    for (unsigned long long i = 0; i < new_cap; ++i) new_buckets[i] = nullptr;
+    if (self->buckets) {
+        for (unsigned long long i = 0; i < self->cap; ++i) {
+            HtNode_sub_1415397B0* n = self->buckets[i];
+            while (n) {
+                unsigned long long idx = (ht_murmur64_full(static_cast<unsigned long long>(static_cast<long long>(n->key)))) & (new_cap - 1);
+                HtNode_sub_1415397B0* next = n->next;
+                n->next = new_buckets[idx];
+                new_buckets[idx] = n;
+                n = next;
+            }
+        }
+    }
+    s_free(self->buckets, k_buckets_file, -6, 0);
+    self->buckets = new_buckets;
+    self->cap = new_cap;
+}
+
+struct HtNode_sub_1406EBFE0 {
+    HtNode_sub_1406EBFE0* next;
+    unsigned int k0; unsigned int k1;
+};
+struct HtMap_sub_1406EBFE0 {
+    unsigned long long cap;
+    HtNode_sub_1406EBFE0** buckets;
+    unsigned long long count;
+    float max_load;
+};
+void sub_1406EBFE0(HtMap_sub_1406EBFE0* self, unsigned long long req_cap) {
+    float ml = self->max_load;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_cap = static_cast<unsigned long long>(fc / ml);
+    if (fc > static_cast<float>(min_cap) * ml) ++min_cap;
+    if (min_cap < req_cap) min_cap = req_cap;
+    unsigned long long new_cap = 8;
+    while (new_cap < min_cap) new_cap <<= 1;
+    if (new_cap == self->cap && self->buckets != nullptr) return;
+    unsigned int tag = ht_fnv1a_32(k_buckets_file);
+    HtNode_sub_1406EBFE0** new_buckets = static_cast<HtNode_sub_1406EBFE0**>(
+        s_alloc(new_cap * sizeof(HtNode_sub_1406EBFE0*), 0xb, k_buckets_file, tag, -6, 0));
+    for (unsigned long long i = 0; i < new_cap; ++i) new_buckets[i] = nullptr;
+    if (self->buckets) {
+        for (unsigned long long i = 0; i < self->cap; ++i) {
+            HtNode_sub_1406EBFE0* n = self->buckets[i];
+            while (n) {
+                unsigned long long idx = (static_cast<unsigned int>((n->k0 << 16) + n->k1)) & (new_cap - 1);
+                HtNode_sub_1406EBFE0* next = n->next;
+                n->next = new_buckets[idx];
+                new_buckets[idx] = n;
+                n = next;
+            }
+        }
+    }
+    s_free(self->buckets, k_buckets_file, -6, 0);
+    self->buckets = new_buckets;
+    self->cap = new_cap;
+}
+
+struct HtNode_sub_1406FC830 {
+    HtNode_sub_1406FC830* next;
+    unsigned int k0; unsigned int k1;
+};
+struct HtMap_sub_1406FC830 {
+    unsigned long long cap;
+    HtNode_sub_1406FC830** buckets;
+    unsigned long long count;
+    float max_load;
+};
+void sub_1406FC830(HtMap_sub_1406FC830* self, unsigned long long req_cap) {
+    float ml = self->max_load;
+    float fc = static_cast<float>(self->count);
+    unsigned long long min_cap = static_cast<unsigned long long>(fc / ml);
+    if (fc > static_cast<float>(min_cap) * ml) ++min_cap;
+    if (min_cap < req_cap) min_cap = req_cap;
+    unsigned long long new_cap = 8;
+    while (new_cap < min_cap) new_cap <<= 1;
+    if (new_cap == self->cap && self->buckets != nullptr) return;
+    unsigned int tag = ht_fnv1a_32(k_buckets_file);
+    HtNode_sub_1406FC830** new_buckets = static_cast<HtNode_sub_1406FC830**>(
+        s_alloc(new_cap * sizeof(HtNode_sub_1406FC830*), 0xb, k_buckets_file, tag, -6, 0));
+    for (unsigned long long i = 0; i < new_cap; ++i) new_buckets[i] = nullptr;
+    if (self->buckets) {
+        for (unsigned long long i = 0; i < self->cap; ++i) {
+            HtNode_sub_1406FC830* n = self->buckets[i];
+            while (n) {
+                unsigned long long idx = (static_cast<unsigned int>((n->k0 << 16) + n->k1)) & (new_cap - 1);
+                HtNode_sub_1406FC830* next = n->next;
+                n->next = new_buckets[idx];
+                new_buckets[idx] = n;
+                n = next;
+            }
+        }
+    }
+    s_free(self->buckets, k_buckets_file, -6, 0);
+    self->buckets = new_buckets;
+    self->cap = new_cap;
+}
+
 } // namespace wow
