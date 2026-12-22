@@ -10710,3 +10710,368 @@ void sub_1403B0810(PbMBase* self, const PbMBase* from) {
 }
 
 } // namespace wow
+
+namespace wow {
+
+// match: 0x141F02280 (640 bytes, Protobuf MergeFrom rep1+str+str)
+
+void sub_141F02280(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x643) << pb_check_text);
+    {
+        PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x28);
+        const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+        (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+        dst->reserve(dst->size + src->size);
+        for (int i = 0; i < src->size; ++i) {
+            dst->add()->merge_from(src->elems[i]);
+        }
+    }
+    if (from->hb_at(0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            self->set_b(0x10, 0);
+            PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            PbMStr* cur = dst;
+            if (cur == g_pb_empty_str2) {
+                void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x39e);
+                cur = mem ? new (mem) PbMStr() : nullptr;
+                dst = cur;
+            }
+            if (cur != src) cur->assign(src->data, src->len);
+        }
+        if (from->has_b(0x10, 1)) {
+            const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            self->set_b(0x10, 1);
+            PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x20);
+            PbMStr* cur = dst;
+            if (cur == g_pb_empty_str2) {
+                void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x3ea);
+                cur = mem ? new (mem) PbMStr() : nullptr;
+                dst = cur;
+            }
+            if (cur != src) cur->assign(src->data, src->len);
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+} // namespace wow
+
+namespace wow {
+
+// match: 0x141DCBE30 (558 bytes, Protobuf MergeFrom rep1+str+sub+u64)
+
+void sub_141DCBE30(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xdd0) << pb_check_text);
+    {
+        PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x20);
+        const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+        (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+        dst->reserve(dst->size + src->size);
+        for (int i = 0; i < src->size; ++i) {
+            dst->add()->merge_from(src->elems[i]);
+        }
+    }
+    if (from->hb_at(0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            self->set_b(0x10, 0);
+            PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            PbMStr* cur = dst;
+            if (cur == g_pb_empty_str2) {
+                void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0xc50);
+                cur = mem ? new (mem) PbMStr() : nullptr;
+                dst = cur;
+            }
+            if (cur != src) cur->assign(src->data, src->len);
+        }
+        if (from->has_b(0x10, 2)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x38));
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x40);
+            self->set_b(0x10, 3);
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x40) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141E5F750 (434 bytes, Protobuf MergeFrom rep1+sub+u8+sub)
+
+void sub_141E5F750(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x573) << pb_check_text);
+    {
+        PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x20);
+        const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+        (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+        dst->reserve(dst->size + src->size);
+        for (int i = 0; i < src->size; ++i) {
+            dst->add()->merge_from(src->elems[i]);
+        }
+    }
+    if (from->hb_at(0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x18));
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x40);
+            self->set_b(0x10, 2);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x40) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x38));
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141E7F920 (410 bytes, Protobuf MergeFrom rep1+sub+u64+u64)
+
+void sub_141E7F920(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1b96) << pb_check_text);
+    {
+        PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x30);
+        const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x30);
+        (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+        dst->reserve(dst->size + src->size);
+        for (int i = 0; i < src->size; ++i) {
+            dst->add()->merge_from(src->elems[i]);
+        }
+    }
+    if (from->hb_at(0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x18));
+        }
+        if (from->has_b(0x10, 1)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            self->set_b(0x10, 1);
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x20) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            self->set_b(0x10, 2);
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x28) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141EBBC90 (392 bytes, Protobuf MergeFrom rep1+u64+sub)
+
+void sub_141EBBC90(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1d61) << pb_check_text);
+    {
+        PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x18);
+        const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+        (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+        dst->reserve(dst->size + src->size);
+        for (int i = 0; i < src->size; ++i) {
+            dst->add()->merge_from(src->elems[i]);
+        }
+    }
+    if (from->hb_at(0x10) & 0x1feu) {
+        if (from->has_b(0x10, 1)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x30);
+            self->set_b(0x10, 1);
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x30) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x38));
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141EE4DB0 (393 bytes, Protobuf MergeFrom rep1+sub+u8)
+
+void sub_141EE4DB0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x410) << pb_check_text);
+    {
+        PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x18);
+        const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+        (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+        dst->reserve(dst->size + src->size);
+        for (int i = 0; i < src->size; ++i) {
+            dst->add()->merge_from(src->elems[i]);
+        }
+    }
+    if (from->hb_at(0x10) & 0x1feu) {
+        if (from->has_b(0x10, 1)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x30);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x30));
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned char v = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            self->set_b(0x10, 2);
+            *reinterpret_cast<unsigned char*>(reinterpret_cast<unsigned char*>(self) + 0x38) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141EF0E50 (580 bytes, Protobuf MergeFrom rep1+sub+str+u64+u32)
+
+void sub_141EF0E50(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1ea) << pb_check_text);
+    {
+        PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x30);
+        const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x30);
+        (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+        dst->reserve(dst->size + src->size);
+        for (int i = 0; i < src->size; ++i) {
+            dst->add()->merge_from(src->elems[i]);
+        }
+    }
+    if (from->hb_at(0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x18));
+        }
+        if (from->has_b(0x10, 1)) {
+            const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+            self->set_b(0x10, 1);
+            PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x20);
+            PbMStr* cur = dst;
+            if (cur == g_pb_empty_str2) {
+                void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x171);
+                cur = mem ? new (mem) PbMStr() : nullptr;
+                dst = cur;
+            }
+            if (cur != src) cur->assign(src->data, src->len);
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned long long v = *reinterpret_cast<const unsigned long long*>(reinterpret_cast<const unsigned char*>(from) + 0x28);
+            self->set_b(0x10, 2);
+            *reinterpret_cast<unsigned long long*>(reinterpret_cast<unsigned char*>(self) + 0x28) = v;
+        }
+        if (from->has_b(0x10, 4)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x48);
+            self->set_b(0x10, 4);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x48) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x141F5E5C0 (414 bytes, Protobuf MergeFrom rep1+u32+u32+u32+f32)
+
+void sub_141F5E5C0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x543) << pb_check_text);
+    {
+        PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x18);
+        const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+        (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+        dst->reserve(dst->size + src->size);
+        for (int i = 0; i < src->size; ++i) {
+            dst->add()->merge_from(src->elems[i]);
+        }
+    }
+    if (from->hb_at(0x10) & 0x1feu) {
+        if (from->has_b(0x10, 1)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x30);
+            self->set_b(0x10, 1);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x30) = v;
+        }
+        if (from->has_b(0x10, 2)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x34);
+            self->set_b(0x10, 2);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x34) = v;
+        }
+        if (from->has_b(0x10, 3)) {
+            unsigned int v = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            self->set_b(0x10, 3);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(self) + 0x38) = v;
+        }
+        if (from->has_b(0x10, 4)) {
+            float v = *reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(from) + 0x3c);
+            self->set_b(0x10, 4);
+            *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(self) + 0x3c) = v;
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x14223D140 (534 bytes, Protobuf MergeFrom rep1+str+sub)
+
+void sub_14223D140(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0xe9c) << pb_check_text);
+    {
+        PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x20);
+        const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+        (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+        dst->reserve(dst->size + src->size);
+        for (int i = 0; i < src->size; ++i) {
+            dst->add()->merge_from(src->elems[i]);
+        }
+    }
+    if (from->hb_at(0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            self->set_b(0x10, 0);
+            PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            PbMStr* cur = dst;
+            if (cur == g_pb_empty_str2) {
+                void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x10cc);
+                cur = mem ? new (mem) PbMStr() : nullptr;
+                dst = cur;
+            }
+            if (cur != src) cur->assign(src->data, src->len);
+        }
+        if (from->has_b(0x10, 2)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x38));
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+// match: 0x14223F0E0 (534 bytes, Protobuf MergeFrom rep1+str+sub)
+
+void sub_14223F0E0(PbMBase* self, const PbMBase* from) {
+    (from != self) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_check_file, 0x1133) << pb_check_text);
+    {
+        PbRepM* dst = reinterpret_cast<PbRepM*>(reinterpret_cast<unsigned char*>(self) + 0x20);
+        const PbRepM* src = reinterpret_cast<const PbRepM*>(reinterpret_cast<const unsigned char*>(from) + 0x20);
+        (src != dst) ? (void)0 : PbLogFinisher() = (PbLogMsg(3, pb_rep_file, 0x3a3) << pb_rep_text);
+        dst->reserve(dst->size + src->size);
+        for (int i = 0; i < src->size; ++i) {
+            dst->add()->merge_from(src->elems[i]);
+        }
+    }
+    if (from->hb_at(0x10) & 0xffu) {
+        if (from->has_b(0x10, 0)) {
+            const PbMStr* src = *reinterpret_cast<PbMStr* const*>(reinterpret_cast<const unsigned char*>(from) + 0x18);
+            self->set_b(0x10, 0);
+            PbMStr*& dst = *reinterpret_cast<PbMStr**>(reinterpret_cast<unsigned char*>(self) + 0x18);
+            PbMStr* cur = dst;
+            if (cur == g_pb_empty_str2) {
+                void* mem = pbm_str_alloc(0x28, 0xb, g_pbm_str_file, pbm_str_fnv1a("D"), 0x11f4);
+                cur = mem ? new (mem) PbMStr() : nullptr;
+                dst = cur;
+            }
+            if (cur != src) cur->assign(src->data, src->len);
+        }
+        if (from->has_b(0x10, 2)) {
+            void* d = pb_m_mut_sub(self);
+            const void* s = *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(from) + 0x38);
+            pb_check_merge(d, s ? s : *reinterpret_cast<const void* const*>(reinterpret_cast<const unsigned char*>(g_pb_m_def) + 0x38));
+        }
+    }
+    pb_check_merge(reinterpret_cast<unsigned char*>(self) + 8, reinterpret_cast<const unsigned char*>(from) + 8);
+}
+
+} // namespace wow
