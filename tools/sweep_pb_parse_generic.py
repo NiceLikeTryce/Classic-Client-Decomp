@@ -44,6 +44,7 @@ struct CodedInput3F {
     int buffer_size_after_limit;
     unsigned int read_tag_fallback();
     bool read_varint64_fb(unsigned long long* out);
+    bool read_varint32_fb(unsigned int* out);
     bool read_fixed64(unsigned long long* out);
     bool read_fixed32(unsigned int* out);
     __forceinline TagPair3F rtwc(unsigned int cutoff) {
@@ -78,6 +79,14 @@ struct CodedInput3F {
         }
         return read_varint64_fb(out);
     }
+    __forceinline bool read_v32(unsigned int* out) {
+        if (buf < buf_end && *buf < 0x80u) {
+            *out = *buf;
+            ++buf;
+            return true;
+        }
+        return read_varint32_fb(out);
+    }
     __forceinline bool read_bool(bool* out) {
         unsigned long long v;
         if (buf < buf_end && *buf < 0x80u) {
@@ -88,6 +97,17 @@ struct CodedInput3F {
         *out = (v != 0);
         return true;
     }
+    __forceinline bool read_bool_hb(bool* out, unsigned int* hb, unsigned int mask) {
+        unsigned long long v;
+        if (buf < buf_end && *buf < 0x80u) {
+            v = *buf++;
+        } else {
+            if (!read_varint64_fb(&v)) return false;
+        }
+        *hb |= mask;
+        *out = (v != 0);
+        return true;
+    }
 };
 struct Pb3F {
     unsigned char raw[0x100];
@@ -95,6 +115,9 @@ struct Pb3F {
     void* mut_sub4();
     void set_hb(int off, unsigned int mask) {
         *reinterpret_cast<unsigned int*>(raw + off) |= mask;
+    }
+    unsigned int* hb_ptr(int off) {
+        return reinterpret_cast<unsigned int*>(raw + off);
     }
     unsigned long long* u64_at(int off) {
         return reinterpret_cast<unsigned long long*>(raw + off);
@@ -174,9 +197,13 @@ def parse_generic(cs: capstone.Cs, data: bytes, base: int, va: int, sz: int):
             else:
                 return None
         elif wire == 0 and m_or and m_bool:
-            fields.append(("bool", cur_tag, int(m_bool.group(1), 0), int(m_or.group(1), 0), int(m_or.group(2), 0)))
+            or_idx = next(idx_ for idx_, x in enumerate(chunk) if x.mnemonic == "or" and x.op_str.startswith("dword ptr [rdi +"))
+            bl_idx = next(idx_ for idx_, x in enumerate(chunk) if x.mnemonic == "mov" and x.op_str.startswith("byte ptr [rdi +") and x.op_str.endswith(", al"))
+            bkind = "bool" if bl_idx < or_idx else "bool_hb"
+            fields.append((bkind, cur_tag, int(m_bool.group(1), 0), int(m_or.group(1), 0), int(m_or.group(2), 0)))
         elif wire == 0 and m_or and m_rdx:
-            fields.append(("v64", cur_tag, int(m_rdx.group(1), 0), int(m_or.group(1), 0), int(m_or.group(2), 0)))
+            is_v32 = any(x.mnemonic == "mov" and x.op_str == "dword ptr [rdx], ecx" for x in chunk)
+            fields.append(("v32" if is_v32 else "v64", cur_tag, int(m_rdx.group(1), 0), int(m_or.group(1), 0), int(m_or.group(2), 0)))
         elif wire == 1 and m_or and m_rdx:
             fields.append(("f64", cur_tag, int(m_rdx.group(1), 0), int(m_or.group(1), 0), int(m_or.group(2), 0)))
         elif wire == 5 and m_or and m_rdx:
@@ -220,9 +247,14 @@ def make_fn(nm: str, item) -> str:
         elif kind == "v64":
             lines.append(f"                if (!input->read_v64(self->u64_at(0x{foff:x}))) return false;")
             lines.append(f"                self->set_hb(0x{hb_off:x}, 0x{bit:x}u);")
+        elif kind == "v32":
+            lines.append(f"                if (!input->read_v32(self->u32_at(0x{foff:x}))) return false;")
+            lines.append(f"                self->set_hb(0x{hb_off:x}, 0x{bit:x}u);")
         elif kind == "bool":
             lines.append(f"                if (!input->read_bool(self->b_at(0x{foff:x}))) return false;")
             lines.append(f"                self->set_hb(0x{hb_off:x}, 0x{bit:x}u);")
+        elif kind == "bool_hb":
+            lines.append(f"                if (!input->read_bool_hb(self->b_at(0x{foff:x}), self->hb_ptr(0x{hb_off:x}), 0x{bit:x}u)) return false;")
         elif kind == "f64":
             lines.append(f"                if (!input->read_fixed64(self->u64_at(0x{foff:x}))) return false;")
             lines.append(f"                self->set_hb(0x{hb_off:x}, 0x{bit:x}u);")
