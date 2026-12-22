@@ -725,3 +725,213 @@ void sub_141B8C730(TSGRes<ER_sub_141B8C730>* self, unsigned long long min_cap) {
     }
 }
 } // namespace wow
+
+namespace wow {
+struct ER_sub_1404727A0 { unsigned long long raw[6]; };
+void sub_1404727A0(TSGRes<ER_sub_1404727A0>* self, unsigned long long min_cap) {
+    if (min_cap > self->cap) {
+        unsigned long long nc = self->cap + (self->cap >> 1);
+        if (nc < min_cap) nc = min_cap;
+        self->cap = nc;
+        unsigned int h = fnv1a_r(g_tsgr_file);
+        ER_sub_1404727A0* nw = reinterpret_cast<ER_sub_1404727A0*>(s_mem_alloc_r(nc * 0x30ull, 11, g_tsgr_file, h, -6, 0));
+        ER_sub_1404727A0* dst = nw;
+        ER_sub_1404727A0* src = self->data;
+        ER_sub_1404727A0* end = src + self->count;
+        while (src != end) {
+            *dst = *src;
+            ++dst;
+            ++src;
+        }
+        if (!self->borrowed) {
+            s_mem_free_r(self->data, g_tsgr_file, -6, 0);
+        }
+        self->data = nw;
+        self->borrowed = 0;
+    }
+}
+struct ER_sub_1408DE2A0 { unsigned int raw[5]; };
+void sub_1408DE2A0(TSGRes<ER_sub_1408DE2A0>* self, unsigned long long min_cap) {
+    if (min_cap > self->cap) {
+        unsigned long long nc = self->cap + (self->cap >> 1);
+        if (nc < min_cap) nc = min_cap;
+        self->cap = nc;
+        unsigned int h = fnv1a_r(g_tsgr_file);
+        ER_sub_1408DE2A0* nw = reinterpret_cast<ER_sub_1408DE2A0*>(s_mem_alloc_r(nc * 0x14ull, 11, g_tsgr_file, h, -6, 0));
+        ER_sub_1408DE2A0* dst = nw;
+        ER_sub_1408DE2A0* src = self->data;
+        ER_sub_1408DE2A0* end = src + self->count;
+        while (src != end) {
+            *dst = *src;
+            ++dst;
+            ++src;
+        }
+        if (!self->borrowed) {
+            s_mem_free_r(self->data, g_tsgr_file, -6, 0);
+        }
+        self->data = nw;
+        self->borrowed = 0;
+    }
+}
+struct ER_sub_1410EDAA0 { unsigned int raw[3]; };
+void sub_1410EDAA0(TSGRes<ER_sub_1410EDAA0>* self, unsigned long long min_cap) {
+    if (min_cap > self->cap) {
+        unsigned long long nc = self->cap + (self->cap >> 1);
+        if (nc < min_cap) nc = min_cap;
+        self->cap = nc;
+        unsigned int h = fnv1a_r(g_tsgr_file);
+        ER_sub_1410EDAA0* nw = reinterpret_cast<ER_sub_1410EDAA0*>(s_mem_alloc_r(nc * 0xcull, 11, g_tsgr_file, h, -6, 0));
+        ER_sub_1410EDAA0* dst = nw;
+        ER_sub_1410EDAA0* src = self->data;
+        ER_sub_1410EDAA0* end = src + self->count;
+        while (src != end) {
+            *dst = *src;
+            ++dst;
+            ++src;
+        }
+        if (!self->borrowed) {
+            s_mem_free_r(self->data, g_tsgr_file, -6, 0);
+        }
+        self->data = nw;
+        self->borrowed = 0;
+    }
+}
+struct ER_sub_14153EED0 { unsigned int raw[3]; };
+void sub_14153EED0(TSGRes<ER_sub_14153EED0>* self, unsigned long long min_cap) {
+    if (min_cap > self->cap) {
+        unsigned long long nc = self->cap + (self->cap >> 1);
+        if (nc < min_cap) nc = min_cap;
+        self->cap = nc;
+        unsigned int h = fnv1a_r(g_tsgr_file);
+        ER_sub_14153EED0* nw = reinterpret_cast<ER_sub_14153EED0*>(s_mem_alloc_r(nc * 0xcull, 11, g_tsgr_file, h, -6, 0));
+        ER_sub_14153EED0* dst = nw;
+        ER_sub_14153EED0* src = self->data;
+        ER_sub_14153EED0* end = src + self->count;
+        while (src != end) {
+            *dst = *src;
+            ++dst;
+            ++src;
+        }
+        if (!self->borrowed) {
+            s_mem_free_r(self->data, g_tsgr_file, -6, 0);
+        }
+        self->data = nw;
+        self->borrowed = 0;
+    }
+}
+struct ER_sub_1417E97F0 { unsigned int raw[3]; };
+void sub_1417E97F0(TSGRes<ER_sub_1417E97F0>* self, unsigned long long min_cap) {
+    if (min_cap > self->cap) {
+        unsigned long long nc = self->cap + (self->cap >> 1);
+        if (nc < min_cap) nc = min_cap;
+        self->cap = nc;
+        unsigned int h = fnv1a_r(g_tsgr_file);
+        ER_sub_1417E97F0* nw = reinterpret_cast<ER_sub_1417E97F0*>(s_mem_alloc_r(nc * 0xcull, 11, g_tsgr_file, h, -6, 0));
+        ER_sub_1417E97F0* dst = nw;
+        ER_sub_1417E97F0* src = self->data;
+        ER_sub_1417E97F0* end = src + self->count;
+        while (src != end) {
+            *dst = *src;
+            ++dst;
+            ++src;
+        }
+        if (!self->borrowed) {
+            s_mem_free_r(self->data, g_tsgr_file, -6, 0);
+        }
+        self->data = nw;
+        self->borrowed = 0;
+    }
+}
+struct ER_sub_14187E320 { unsigned int raw[5]; };
+void sub_14187E320(TSGRes<ER_sub_14187E320>* self, unsigned long long min_cap) {
+    if (min_cap > self->cap) {
+        unsigned long long nc = self->cap + (self->cap >> 1);
+        if (nc < min_cap) nc = min_cap;
+        self->cap = nc;
+        unsigned int h = fnv1a_r(g_tsgr_file);
+        ER_sub_14187E320* nw = reinterpret_cast<ER_sub_14187E320*>(s_mem_alloc_r(nc * 0x14ull, 11, g_tsgr_file, h, -6, 0));
+        ER_sub_14187E320* dst = nw;
+        ER_sub_14187E320* src = self->data;
+        ER_sub_14187E320* end = src + self->count;
+        while (src != end) {
+            *dst = *src;
+            ++dst;
+            ++src;
+        }
+        if (!self->borrowed) {
+            s_mem_free_r(self->data, g_tsgr_file, -6, 0);
+        }
+        self->data = nw;
+        self->borrowed = 0;
+    }
+}
+struct ER_sub_141A2BEF0 { unsigned int raw[3]; };
+void sub_141A2BEF0(TSGRes<ER_sub_141A2BEF0>* self, unsigned long long min_cap) {
+    if (min_cap > self->cap) {
+        unsigned long long nc = self->cap + (self->cap >> 1);
+        if (nc < min_cap) nc = min_cap;
+        self->cap = nc;
+        unsigned int h = fnv1a_r(g_tsgr_file);
+        ER_sub_141A2BEF0* nw = reinterpret_cast<ER_sub_141A2BEF0*>(s_mem_alloc_r(nc * 0xcull, 11, g_tsgr_file, h, -6, 0));
+        ER_sub_141A2BEF0* dst = nw;
+        ER_sub_141A2BEF0* src = self->data;
+        ER_sub_141A2BEF0* end = src + self->count;
+        while (src != end) {
+            *dst = *src;
+            ++dst;
+            ++src;
+        }
+        if (!self->borrowed) {
+            s_mem_free_r(self->data, g_tsgr_file, -6, 0);
+        }
+        self->data = nw;
+        self->borrowed = 0;
+    }
+}
+struct ER_sub_141B8E620 { unsigned int raw[3]; };
+void sub_141B8E620(TSGRes<ER_sub_141B8E620>* self, unsigned long long min_cap) {
+    if (min_cap > self->cap) {
+        unsigned long long nc = self->cap + (self->cap >> 1);
+        if (nc < min_cap) nc = min_cap;
+        self->cap = nc;
+        unsigned int h = fnv1a_r(g_tsgr_file);
+        ER_sub_141B8E620* nw = reinterpret_cast<ER_sub_141B8E620*>(s_mem_alloc_r(nc * 0xcull, 11, g_tsgr_file, h, -6, 0));
+        ER_sub_141B8E620* dst = nw;
+        ER_sub_141B8E620* src = self->data;
+        ER_sub_141B8E620* end = src + self->count;
+        while (src != end) {
+            *dst = *src;
+            ++dst;
+            ++src;
+        }
+        if (!self->borrowed) {
+            s_mem_free_r(self->data, g_tsgr_file, -6, 0);
+        }
+        self->data = nw;
+        self->borrowed = 0;
+    }
+}
+struct ER_sub_1423804C0 { unsigned int raw[3]; };
+void sub_1423804C0(TSGRes<ER_sub_1423804C0>* self, unsigned long long min_cap) {
+    if (min_cap > self->cap) {
+        unsigned long long nc = self->cap + (self->cap >> 1);
+        if (nc < min_cap) nc = min_cap;
+        self->cap = nc;
+        unsigned int h = fnv1a_r(g_tsgr_file);
+        ER_sub_1423804C0* nw = reinterpret_cast<ER_sub_1423804C0*>(s_mem_alloc_r(nc * 0xcull, 11, g_tsgr_file, h, -6, 0));
+        ER_sub_1423804C0* dst = nw;
+        ER_sub_1423804C0* src = self->data;
+        ER_sub_1423804C0* end = src + self->count;
+        while (src != end) {
+            *dst = *src;
+            ++dst;
+            ++src;
+        }
+        if (!self->borrowed) {
+            s_mem_free_r(self->data, g_tsgr_file, -6, 0);
+        }
+        self->data = nw;
+        self->borrowed = 0;
+    }
+}
+} // namespace wow

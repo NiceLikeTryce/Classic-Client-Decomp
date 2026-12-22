@@ -109,10 +109,14 @@ def parse_res(cs: capstone.Cs, data: bytes, base: int, va: int):
     m_im = re.search(r"imul r(?:10|cx|8), (?:qword ptr \[rbx \+ 8\]|r(?:cx|8|dx|10)), (0x[0-9a-f]+|\d+)", pre)
     if m_im:
         elem_sz = int(m_im.group(1), 0)
-    elif "shl rcx, 4" in pre and "lea rcx, [rcx + rcx*2]" in pre:
+    elif ("lea r11, [rcx + rcx*2]" in post and "shl r11, 4" in post) or ("shl rcx, 4" in pre and "lea rcx, [rcx + rcx*2]" in pre):
         elem_sz = 48
     elif ("lea rdx, [rcx + rcx*2]" in post or "lea rcx, [rcx + rcx*2]" in pre) and ("rdx*8" in post or "shl rcx, 3" in pre):
         elem_sz = 24
+    elif "lea rdx, [rcx + rcx*4]" in post and "rdx*4" in post:
+        elem_sz = 20
+    elif "lea rdx, [rcx + rcx*2]" in post and "rdx*4" in post:
+        elem_sz = 12
     elif "shl rcx, 3" in pre and ("lea rcx, [rcx + rcx*4]" in pre or "lea rdx, [rcx + rcx*4]" in post):
         elem_sz = 40
     elif "shl rcx, 5" in pre:
