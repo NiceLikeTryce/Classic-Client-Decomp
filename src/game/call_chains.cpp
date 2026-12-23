@@ -535,4 +535,316 @@ void cc_fn_1425124F0() {
     cc_cc_fn_1425124F0_16();
 }
 
+
+// No-CC aligned sweep of exact call-chain functions
+extern char g_cc2_fn_1401F67C0_0_0[];
+extern void cc_cc2_fn_1401F67C0_0(void*, unsigned int);
+extern char g_cc2_fn_1401F67C0_1_0[];
+extern void cc_cc2_fn_1401F67C0_1(void*);
+void cc2_fn_1401F67C0() {
+    cc_cc2_fn_1401F67C0_0(g_cc2_fn_1401F67C0_0_0, 0u);
+    cc_cc2_fn_1401F67C0_1(g_cc2_fn_1401F67C0_1_0);
+}
+
+extern void cc_cc2_fn_14024C1E0_0();
+extern char g_cc2_fn_14024C1E0_1_0[];
+extern void cc_cc2_fn_14024C1E0_1(void*);
+void cc2_fn_14024C1E0() {
+    cc_cc2_fn_14024C1E0_0();
+    cc_cc2_fn_14024C1E0_1(g_cc2_fn_14024C1E0_1_0);
+}
+
+extern void cc_cc2_fn_1404FE704_0(unsigned int);
+extern void cc_cc2_fn_1404FE704_1();
+void cc2_fn_1404FE704() {
+    cc_cc2_fn_1404FE704_0(0u);
+    cc_cc2_fn_1404FE704_1();
+}
+
+extern void cc_cc2_fn_1406D5B40_0();
+extern char g_cc2_fn_1406D5B40_1_0[];
+extern void cc_cc2_fn_1406D5B40_1(void*, unsigned int);
+extern void cc_cc2_fn_1406D5B40_2();
+extern void cc_cc2_fn_1406D5B40_3();
+extern void cc_cc2_fn_1406D5B40_4();
+extern void cc_cc2_fn_1406D5B40_5();
+extern void cc_cc2_fn_1406D5B40_6();
+void cc2_fn_1406D5B40() {
+    cc_cc2_fn_1406D5B40_0();
+    cc_cc2_fn_1406D5B40_1(g_cc2_fn_1406D5B40_1_0, 0u);
+    cc_cc2_fn_1406D5B40_2();
+    cc_cc2_fn_1406D5B40_3();
+    cc_cc2_fn_1406D5B40_4();
+    cc_cc2_fn_1406D5B40_5();
+    cc_cc2_fn_1406D5B40_6();
+}
+
+extern char g_cc2_fn_1406F2990_0_0[];
+extern void cc_cc2_fn_1406F2990_0(void*);
+extern void cc_cc2_fn_1406F2990_1(unsigned int);
+extern char g_cc2_fn_1406F2990_2_0[];
+extern void cc_cc2_fn_1406F2990_2(void*, unsigned int);
+void cc2_fn_1406F2990() {
+    cc_cc2_fn_1406F2990_0(g_cc2_fn_1406F2990_0_0);
+    cc_cc2_fn_1406F2990_1(0xBu);
+    cc_cc2_fn_1406F2990_2(g_cc2_fn_1406F2990_2_0, 0u);
+}
+
+extern char g_cc2_fn_1408DB450_0_0[];
+extern void cc_cc2_fn_1408DB450_0(void*, unsigned int);
+extern char g_cc2_fn_1408DB450_1_0[];
+extern void cc_cc2_fn_1408DB450_1(void*, unsigned int);
+extern void cc_cc2_fn_1408DB450_2(unsigned int);
+void cc2_fn_1408DB450() {
+    cc_cc2_fn_1408DB450_0(g_cc2_fn_1408DB450_0_0, 0u);
+    cc_cc2_fn_1408DB450_1(g_cc2_fn_1408DB450_1_0, 0u);
+    cc_cc2_fn_1408DB450_2(0u);
+}
+
+extern char g_cc2_fn_1414C4D10_0_0[];
+extern char g_cc2_fn_1414C4D10_0_1[];
+extern void cc_cc2_fn_1414C4D10_0(void*, void*);
+extern char g_cc2_fn_1414C4D10_1_0[];
+extern char g_cc2_fn_1414C4D10_1_1[];
+extern void cc_cc2_fn_1414C4D10_1(void*, void*);
+extern char g_cc2_fn_1414C4D10_2_0[];
+extern char g_cc2_fn_1414C4D10_2_1[];
+extern void cc_cc2_fn_1414C4D10_2(void*, void*);
+extern char g_cc2_fn_1414C4D10_3_0[];
+extern char g_cc2_fn_1414C4D10_3_1[];
+extern void cc_cc2_fn_1414C4D10_3(void*, void*);
+void cc2_fn_1414C4D10() {
+    cc_cc2_fn_1414C4D10_0(g_cc2_fn_1414C4D10_0_0, g_cc2_fn_1414C4D10_0_1);
+    cc_cc2_fn_1414C4D10_1(g_cc2_fn_1414C4D10_1_0, g_cc2_fn_1414C4D10_1_1);
+    cc_cc2_fn_1414C4D10_2(g_cc2_fn_1414C4D10_2_0, g_cc2_fn_1414C4D10_2_1);
+    cc_cc2_fn_1414C4D10_3(g_cc2_fn_1414C4D10_3_0, g_cc2_fn_1414C4D10_3_1);
+}
+
+extern void cc_cc2_fn_1414F1B30_0();
+extern char g_cc2_fn_1414F1B30_1_0[];
+extern void cc_cc2_fn_1414F1B30_1(void*, unsigned int);
+extern char g_cc2_fn_1414F1B30_2_0[];
+extern void cc_cc2_fn_1414F1B30_2(void*, unsigned int);
+extern char g_cc2_fn_1414F1B30_3_0[];
+extern void cc_cc2_fn_1414F1B30_3(void*, unsigned int);
+void cc2_fn_1414F1B30() {
+    cc_cc2_fn_1414F1B30_0();
+    cc_cc2_fn_1414F1B30_1(g_cc2_fn_1414F1B30_1_0, 0u);
+    cc_cc2_fn_1414F1B30_2(g_cc2_fn_1414F1B30_2_0, 0u);
+    cc_cc2_fn_1414F1B30_3(g_cc2_fn_1414F1B30_3_0, 0u);
+}
+
+extern char g_cc2_fn_1414F5820_0_0[];
+extern void cc_cc2_fn_1414F5820_0(void*, unsigned int);
+extern char g_cc2_fn_1414F5820_1_0[];
+extern void cc_cc2_fn_1414F5820_1(void*, unsigned int);
+extern char g_cc2_fn_1414F5820_2_0[];
+extern void cc_cc2_fn_1414F5820_2(void*, unsigned int);
+extern void cc_cc2_fn_1414F5820_3(unsigned int);
+void cc2_fn_1414F5820() {
+    cc_cc2_fn_1414F5820_0(g_cc2_fn_1414F5820_0_0, 0u);
+    cc_cc2_fn_1414F5820_1(g_cc2_fn_1414F5820_1_0, 0u);
+    cc_cc2_fn_1414F5820_2(g_cc2_fn_1414F5820_2_0, 0u);
+    cc_cc2_fn_1414F5820_3(0u);
+}
+
+extern void cc_cc2_fn_1414F82F0_0(unsigned int);
+extern char g_cc2_fn_1414F82F0_1_0[];
+extern void cc_cc2_fn_1414F82F0_1(void*, unsigned int);
+extern char g_cc2_fn_1414F82F0_2_0[];
+extern void cc_cc2_fn_1414F82F0_2(void*, unsigned int);
+extern char g_cc2_fn_1414F82F0_3_0[];
+extern void cc_cc2_fn_1414F82F0_3(void*, unsigned int);
+void cc2_fn_1414F82F0() {
+    cc_cc2_fn_1414F82F0_0(0u);
+    cc_cc2_fn_1414F82F0_1(g_cc2_fn_1414F82F0_1_0, 0u);
+    cc_cc2_fn_1414F82F0_2(g_cc2_fn_1414F82F0_2_0, 0u);
+    cc_cc2_fn_1414F82F0_3(g_cc2_fn_1414F82F0_3_0, 0u);
+}
+
+extern char g_cc2_fn_1415493A0_0_0[];
+extern char g_cc2_fn_1415493A0_0_1[];
+extern void cc_cc2_fn_1415493A0_0(void*, void*, unsigned int);
+extern char g_cc2_fn_1415493A0_1_0[];
+extern char g_cc2_fn_1415493A0_1_1[];
+extern void cc_cc2_fn_1415493A0_1(void*, void*, unsigned int);
+extern char g_cc2_fn_1415493A0_2_0[];
+extern char g_cc2_fn_1415493A0_2_1[];
+extern void cc_cc2_fn_1415493A0_2(void*, void*, unsigned int);
+void cc2_fn_1415493A0() {
+    cc_cc2_fn_1415493A0_0(g_cc2_fn_1415493A0_0_0, g_cc2_fn_1415493A0_0_1, 0u);
+    cc_cc2_fn_1415493A0_1(g_cc2_fn_1415493A0_1_0, g_cc2_fn_1415493A0_1_1, 0u);
+    cc_cc2_fn_1415493A0_2(g_cc2_fn_1415493A0_2_0, g_cc2_fn_1415493A0_2_1, 0u);
+}
+
+extern void cc_cc2_fn_1415E4A80_0(unsigned int);
+extern void cc_cc2_fn_1415E4A80_1();
+void cc2_fn_1415E4A80() {
+    cc_cc2_fn_1415E4A80_0(0x1u);
+    cc_cc2_fn_1415E4A80_1();
+}
+
+extern void cc_cc2_fn_141663A80_0();
+extern void cc_cc2_fn_141663A80_1();
+extern char g_cc2_fn_141663A80_2_0[];
+extern char g_cc2_fn_141663A80_2_1[];
+extern void cc_cc2_fn_141663A80_2(void*, void*, unsigned int);
+extern char g_cc2_fn_141663A80_3_0[];
+extern char g_cc2_fn_141663A80_3_1[];
+extern void cc_cc2_fn_141663A80_3(void*, void*, unsigned int);
+extern char g_cc2_fn_141663A80_4_0[];
+extern char g_cc2_fn_141663A80_4_1[];
+extern void cc_cc2_fn_141663A80_4(void*, void*, unsigned int);
+extern void cc_cc2_fn_141663A80_5();
+void cc2_fn_141663A80() {
+    cc_cc2_fn_141663A80_0();
+    cc_cc2_fn_141663A80_1();
+    cc_cc2_fn_141663A80_2(g_cc2_fn_141663A80_2_0, g_cc2_fn_141663A80_2_1, 0u);
+    cc_cc2_fn_141663A80_3(g_cc2_fn_141663A80_3_0, g_cc2_fn_141663A80_3_1, 0u);
+    cc_cc2_fn_141663A80_4(g_cc2_fn_141663A80_4_0, g_cc2_fn_141663A80_4_1, 0u);
+    cc_cc2_fn_141663A80_5();
+}
+
+extern char g_cc2_fn_141727010_0_0[];
+extern char g_cc2_fn_141727010_0_1[];
+extern void cc_cc2_fn_141727010_0(void*, void*, unsigned int);
+extern char g_cc2_fn_141727010_1_0[];
+extern char g_cc2_fn_141727010_1_1[];
+extern void cc_cc2_fn_141727010_1(void*, void*, unsigned int);
+extern char g_cc2_fn_141727010_2_0[];
+extern char g_cc2_fn_141727010_2_1[];
+extern void cc_cc2_fn_141727010_2(void*, void*, unsigned int);
+extern char g_cc2_fn_141727010_3_0[];
+extern char g_cc2_fn_141727010_3_1[];
+extern void cc_cc2_fn_141727010_3(void*, void*, unsigned int);
+void cc2_fn_141727010() {
+    cc_cc2_fn_141727010_0(g_cc2_fn_141727010_0_0, g_cc2_fn_141727010_0_1, 0u);
+    cc_cc2_fn_141727010_1(g_cc2_fn_141727010_1_0, g_cc2_fn_141727010_1_1, 0u);
+    cc_cc2_fn_141727010_2(g_cc2_fn_141727010_2_0, g_cc2_fn_141727010_2_1, 0u);
+    cc_cc2_fn_141727010_3(g_cc2_fn_141727010_3_0, g_cc2_fn_141727010_3_1, 0u);
+}
+
+extern void cc_cc2_fn_14177E520_0();
+extern char g_cc2_fn_14177E520_1_0[];
+extern char g_cc2_fn_14177E520_1_1[];
+extern void cc_cc2_fn_14177E520_1(void*, void*, unsigned int);
+void cc2_fn_14177E520() {
+    cc_cc2_fn_14177E520_0();
+    cc_cc2_fn_14177E520_1(g_cc2_fn_14177E520_1_0, g_cc2_fn_14177E520_1_1, 0u);
+}
+
+extern void cc_cc2_fn_1417E9450_0();
+extern char g_cc2_fn_1417E9450_1_0[];
+extern char g_cc2_fn_1417E9450_1_1[];
+extern void cc_cc2_fn_1417E9450_1(void*, void*);
+extern char g_cc2_fn_1417E9450_2_0[];
+extern char g_cc2_fn_1417E9450_2_1[];
+extern void cc_cc2_fn_1417E9450_2(void*, void*);
+extern char g_cc2_fn_1417E9450_3_0[];
+extern char g_cc2_fn_1417E9450_3_1[];
+extern void cc_cc2_fn_1417E9450_3(void*, void*);
+extern char g_cc2_fn_1417E9450_4_0[];
+extern char g_cc2_fn_1417E9450_4_1[];
+extern void cc_cc2_fn_1417E9450_4(void*, void*);
+extern char g_cc2_fn_1417E9450_5_0[];
+extern char g_cc2_fn_1417E9450_5_1[];
+extern void cc_cc2_fn_1417E9450_5(void*, void*);
+void cc2_fn_1417E9450() {
+    cc_cc2_fn_1417E9450_0();
+    cc_cc2_fn_1417E9450_1(g_cc2_fn_1417E9450_1_0, g_cc2_fn_1417E9450_1_1);
+    cc_cc2_fn_1417E9450_2(g_cc2_fn_1417E9450_2_0, g_cc2_fn_1417E9450_2_1);
+    cc_cc2_fn_1417E9450_3(g_cc2_fn_1417E9450_3_0, g_cc2_fn_1417E9450_3_1);
+    cc_cc2_fn_1417E9450_4(g_cc2_fn_1417E9450_4_0, g_cc2_fn_1417E9450_4_1);
+    cc_cc2_fn_1417E9450_5(g_cc2_fn_1417E9450_5_0, g_cc2_fn_1417E9450_5_1);
+}
+
+extern void cc_cc2_fn_1418044F0_0(unsigned int);
+extern void cc_cc2_fn_1418044F0_1();
+void cc2_fn_1418044F0() {
+    cc_cc2_fn_1418044F0_0(0x1u);
+    cc_cc2_fn_1418044F0_1();
+}
+
+extern void cc_cc2_fn_141A4F3C0_0(unsigned int);
+extern void cc_cc2_fn_141A4F3C0_1();
+void cc2_fn_141A4F3C0() {
+    cc_cc2_fn_141A4F3C0_0(0u);
+    cc_cc2_fn_141A4F3C0_1();
+}
+
+extern char g_cc2_fn_141ACAF00_0_0[];
+extern void cc_cc2_fn_141ACAF00_0(void*, unsigned int);
+extern char g_cc2_fn_141ACAF00_1_0[];
+extern void cc_cc2_fn_141ACAF00_1(void*, unsigned int);
+extern char g_cc2_fn_141ACAF00_2_0[];
+extern void cc_cc2_fn_141ACAF00_2(void*, unsigned int);
+extern void cc_cc2_fn_141ACAF00_3(unsigned int);
+void cc2_fn_141ACAF00() {
+    cc_cc2_fn_141ACAF00_0(g_cc2_fn_141ACAF00_0_0, 0u);
+    cc_cc2_fn_141ACAF00_1(g_cc2_fn_141ACAF00_1_0, 0u);
+    cc_cc2_fn_141ACAF00_2(g_cc2_fn_141ACAF00_2_0, 0u);
+    cc_cc2_fn_141ACAF00_3(0u);
+}
+
+extern char g_cc2_fn_141B12BE0_0_0[];
+extern void cc_cc2_fn_141B12BE0_0(void*, unsigned int);
+extern char g_cc2_fn_141B12BE0_1_0[];
+extern void cc_cc2_fn_141B12BE0_1(void*, unsigned int);
+extern char g_cc2_fn_141B12BE0_2_0[];
+extern void cc_cc2_fn_141B12BE0_2(void*, unsigned int);
+extern char g_cc2_fn_141B12BE0_3_0[];
+extern void cc_cc2_fn_141B12BE0_3(void*, unsigned int);
+extern void cc_cc2_fn_141B12BE0_4(unsigned int);
+void cc2_fn_141B12BE0() {
+    cc_cc2_fn_141B12BE0_0(g_cc2_fn_141B12BE0_0_0, 0u);
+    cc_cc2_fn_141B12BE0_1(g_cc2_fn_141B12BE0_1_0, 0u);
+    cc_cc2_fn_141B12BE0_2(g_cc2_fn_141B12BE0_2_0, 0u);
+    cc_cc2_fn_141B12BE0_3(g_cc2_fn_141B12BE0_3_0, 0u);
+    cc_cc2_fn_141B12BE0_4(0u);
+}
+
+extern void* g_cc2_fn_141BF86D0_0_0;
+extern void* g_cc2_fn_141BF86D0_0_1;
+extern void cc_cc2_fn_141BF86D0_0(void*, void*, unsigned int);
+extern void* g_cc2_fn_141BF86D0_1_0;
+extern void* g_cc2_fn_141BF86D0_1_1;
+extern void cc_cc2_fn_141BF86D0_1(void*, void*, unsigned int);
+void cc2_fn_141BF86D0() {
+    cc_cc2_fn_141BF86D0_0(g_cc2_fn_141BF86D0_0_0, g_cc2_fn_141BF86D0_0_1, 0u);
+    cc_cc2_fn_141BF86D0_1(g_cc2_fn_141BF86D0_1_0, g_cc2_fn_141BF86D0_1_1, 0u);
+}
+
+extern char g_cc2_fn_14238BE60_0_0[];
+extern void cc_cc2_fn_14238BE60_0(void*, unsigned int);
+extern char g_cc2_fn_14238BE60_1_0[];
+extern void cc_cc2_fn_14238BE60_1(void*, unsigned int);
+extern void cc_cc2_fn_14238BE60_2();
+void cc2_fn_14238BE60() {
+    cc_cc2_fn_14238BE60_0(g_cc2_fn_14238BE60_0_0, 0u);
+    cc_cc2_fn_14238BE60_1(g_cc2_fn_14238BE60_1_0, 0u);
+    cc_cc2_fn_14238BE60_2();
+}
+
+extern char g_cc2_fn_142512620_0_0[];
+extern void cc_cc2_fn_142512620_0(void*, unsigned int);
+extern char g_cc2_fn_142512620_1_0[];
+extern void cc_cc2_fn_142512620_1(void*, unsigned int);
+extern char g_cc2_fn_142512620_2_0[];
+extern void cc_cc2_fn_142512620_2(void*, unsigned int);
+extern void cc_cc2_fn_142512620_3();
+extern void cc_cc2_fn_142512620_4();
+extern void cc_cc2_fn_142512620_5();
+extern void cc_cc2_fn_142512620_6();
+extern void cc_cc2_fn_142512620_7();
+void cc2_fn_142512620() {
+    cc_cc2_fn_142512620_0(g_cc2_fn_142512620_0_0, 0u);
+    cc_cc2_fn_142512620_1(g_cc2_fn_142512620_1_0, 0u);
+    cc_cc2_fn_142512620_2(g_cc2_fn_142512620_2_0, 0u);
+    cc_cc2_fn_142512620_3();
+    cc_cc2_fn_142512620_4();
+    cc_cc2_fn_142512620_5();
+    cc_cc2_fn_142512620_6();
+    cc_cc2_fn_142512620_7();
+}
+
 } // namespace wow

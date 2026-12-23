@@ -503,4 +503,76 @@ void cx_rbx20_14147AE50(void* self) {
     cx_cx_rbx20_14147AE50_1(g_cx_rbx20_14147AE50_1_0, self, 0u, 0u);
 }
 
+
+// No-CC aligned sweep of exact call-chain functions
+extern char g_cx2_rbx20_14042DA40_0_0[];
+extern void cx_cx2_rbx20_14042DA40_0(void*);
+extern void cx_cx2_rbx20_14042DA40_1(void*);
+extern void cx_cx2_rbx20_14042DA40_2(void*);
+extern void cx_cx2_rbx20_14042DA40_3(void*);
+void cx2_rbx20_14042DA40(void* self) {
+    cx_cx2_rbx20_14042DA40_0(g_cx2_rbx20_14042DA40_0_0);
+    cx_cx2_rbx20_14042DA40_1(self);
+    cx_cx2_rbx20_14042DA40_2(self);
+    cx_cx2_rbx20_14042DA40_3(self);
+}
+
+extern void cx_cx2_rbx20_140B1B5F0_0();
+void cx2_rbx20_140B1B5F0(void* self) {
+    cx_cx2_rbx20_140B1B5F0_0();
+    *reinterpret_cast<unsigned int*>(static_cast<unsigned char*>(self) + 0x78) = 0x0u;
+}
+
+extern void cx_cx2_rbx20_140BE3090_0();
+extern void cx_cx2_rbx20_140BE3090_1(void*);
+void cx2_rbx20_140BE3090(void* self) {
+    cx_cx2_rbx20_140BE3090_0();
+    cx_cx2_rbx20_140BE3090_1(static_cast<unsigned char*>(self) + 0x10);
+}
+
+extern void cx_cx2_rbx20_141275D40_0();
+void cx2_rbx20_141275D40(void* self) {
+    cx_cx2_rbx20_141275D40_0();
+    *reinterpret_cast<unsigned int*>(static_cast<unsigned char*>(self) + 0x18) = 0x0u;
+}
+
+extern void cx_cx2_rbx20_141311870_0();
+extern char g_cx2_rbx20_141311870_1_0[];
+extern void cx_cx2_rbx20_141311870_1(void*, void*, unsigned int, unsigned int);
+void cx2_rbx20_141311870(void* self) {
+    cx_cx2_rbx20_141311870_0();
+    cx_cx2_rbx20_141311870_1(g_cx2_rbx20_141311870_1_0, self, 0u, 0u);
+}
+
+extern void cx_cx2_rbx20_1418D4D80_0();
+extern void cx_cx2_rbx20_1418D4D80_1(void*, unsigned int);
+extern void cx_cx2_rbx20_1418D4D80_2(void*, void*);
+void cx2_rbx20_1418D4D80(void* self) {
+    cx_cx2_rbx20_1418D4D80_0();
+    cx_cx2_rbx20_1418D4D80_1(self, 0u);
+    cx_cx2_rbx20_1418D4D80_2(static_cast<unsigned char*>(self) + 0x378, self);
+}
+
+extern void cx_cx2_rbx20_141B690E0_0();
+extern void cx_cx2_rbx20_141B690E0_1(void*);
+extern void cx_cx2_rbx20_141B690E0_2(void*);
+extern void cx_cx2_rbx20_141B690E0_3(void*);
+extern void cx_cx2_rbx20_141B690E0_4(void*);
+void cx2_rbx20_141B690E0(void* self) {
+    cx_cx2_rbx20_141B690E0_0();
+    cx_cx2_rbx20_141B690E0_1(self);
+    cx_cx2_rbx20_141B690E0_2(self);
+    cx_cx2_rbx20_141B690E0_3(self);
+    cx_cx2_rbx20_141B690E0_4(self);
+}
+
+extern void cx_cx2_rbx20_141BF0BF0_0();
+extern void cx_cx2_rbx20_141BF0BF0_1(void*);
+extern void cx_cx2_rbx20_141BF0BF0_2(void*);
+void cx2_rbx20_141BF0BF0(void* self) {
+    cx_cx2_rbx20_141BF0BF0_0();
+    cx_cx2_rbx20_141BF0BF0_1(static_cast<unsigned char*>(self) + 0x78);
+    cx_cx2_rbx20_141BF0BF0_2(self);
+}
+
 } // namespace wow
