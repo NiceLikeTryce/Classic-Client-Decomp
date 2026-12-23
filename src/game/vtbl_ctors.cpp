@@ -4680,4 +4680,327 @@ VC2_1422363D0::VC2_1422363D0(void* arg) {
     init(arg);
 }
 
+
+// Extended sweep (disp32 + init0 vtbl+Sub constructors)
+struct Sub_VC3_141D91DD0 { unsigned long long x; Sub_VC3_141D91DD0(); };
+struct VC3_141D91DD0 {
+    virtual void v0();
+    Sub_VC3_141D91DD0 s;
+    union { void* fq[9]; unsigned int fd[17]; unsigned short fw[34]; unsigned char fb[68]; };
+    void init0();
+    void init(void* arg);
+    VC3_141D91DD0(void* arg);
+};
+VC3_141D91DD0::VC3_141D91DD0(void* arg) {
+    fq[3] = nullptr;
+    fq[4] = nullptr;
+    fq[6] = nullptr;
+    fq[7] = nullptr;
+    fd[16] = 0;
+    init0();
+    init(arg);
+}
+
+struct Sub_VC3_141DA1C40 { unsigned long long x; Sub_VC3_141DA1C40(); };
+struct VC3_141DA1C40 {
+    virtual void v0();
+    Sub_VC3_141DA1C40 s;
+    union { void* fq[15]; unsigned int fd[30]; unsigned short fw[60]; unsigned char fb[120]; };
+    void init(void* arg);
+    VC3_141DA1C40(void* arg);
+};
+VC3_141DA1C40::VC3_141DA1C40(void* arg) {
+    fq[4] = nullptr;
+    fq[5] = nullptr;
+    fd[12] = 0;
+    fq[7] = nullptr;
+    fq[8] = nullptr;
+    fd[18] = 0;
+    fq[10] = nullptr;
+    fq[11] = nullptr;
+    fd[24] = 0;
+    fq[0] = nullptr;
+    fq[1] = nullptr;
+    fq[2] = nullptr;
+    fq[3] = nullptr;
+    fq[13] = nullptr;
+    fq[14] = nullptr;
+    init(arg);
+}
+
+struct Sub_VC3_141DA1DC0 { unsigned long long x; Sub_VC3_141DA1DC0(); };
+struct VC3_141DA1DC0 {
+    virtual void v0();
+    Sub_VC3_141DA1DC0 s;
+    void* f[4];
+    void init0();
+    void init(void* arg);
+    VC3_141DA1DC0(void* arg);
+};
+VC3_141DA1DC0::VC3_141DA1DC0(void* arg) {
+    f[2] = nullptr;
+    f[3] = nullptr;
+    init0();
+    init(arg);
+}
+
+struct Sub_VC3_141DD8520 { unsigned long long x; Sub_VC3_141DD8520(); };
+struct VC3_141DD8520 {
+    virtual void v0();
+    Sub_VC3_141DD8520 s;
+    union { void* fq[17]; unsigned int fd[33]; unsigned short fw[66]; unsigned char fb[132]; };
+    void init0();
+    void init(void* arg);
+    VC3_141DD8520(void* arg);
+};
+VC3_141DD8520::VC3_141DD8520(void* arg) {
+    fq[3] = nullptr;
+    fq[4] = nullptr;
+    fd[10] = 0;
+    fq[14] = nullptr;
+    fq[15] = nullptr;
+    fd[32] = 0;
+    init0();
+    init(arg);
+}
+
+struct Sub_VC3_141DFA400 { unsigned long long x; Sub_VC3_141DFA400(); };
+struct VC3_141DFA400 {
+    virtual void v0();
+    Sub_VC3_141DFA400 s;
+    union { void* fq[6]; unsigned int fd[12]; unsigned short fw[24]; unsigned char fb[48]; };
+    void init0();
+    void init(void* arg);
+    VC3_141DFA400(void* arg);
+};
+VC3_141DFA400::VC3_141DFA400(void* arg) {
+    fq[1] = nullptr;
+    fq[2] = nullptr;
+    fd[6] = 0;
+    fq[4] = nullptr;
+    fq[5] = nullptr;
+    init0();
+    init(arg);
+}
+
+struct Sub_VC3_141E3E8E0 { unsigned long long x; Sub_VC3_141E3E8E0(); };
+struct VC3_141E3E8E0 {
+    virtual void v0();
+    Sub_VC3_141E3E8E0 s;
+    union { void* fq[9]; unsigned int fd[18]; unsigned short fw[36]; unsigned char fb[72]; };
+    void init0();
+    void init(void* arg);
+    VC3_141E3E8E0(void* arg);
+};
+VC3_141E3E8E0::VC3_141E3E8E0(void* arg) {
+    fq[2] = nullptr;
+    fq[3] = nullptr;
+    fd[8] = 0;
+    fq[7] = nullptr;
+    fq[8] = nullptr;
+    init0();
+    init(arg);
+}
+
+struct Sub_VC3_141E6E1A0 { unsigned long long x; Sub_VC3_141E6E1A0(); };
+struct VC3_141E6E1A0 {
+    virtual void v0();
+    Sub_VC3_141E6E1A0 s;
+    union { void* fq[19]; unsigned int fd[37]; unsigned short fw[74]; unsigned char fb[148]; };
+    void init0();
+    void init(void* arg);
+    VC3_141E6E1A0(void* arg);
+};
+VC3_141E6E1A0::VC3_141E6E1A0(void* arg) {
+    fq[4] = nullptr;
+    fq[5] = nullptr;
+    fd[12] = 0;
+    fq[9] = nullptr;
+    fq[10] = nullptr;
+    fd[22] = 0;
+    fq[13] = nullptr;
+    fq[14] = nullptr;
+    fd[30] = 0;
+    fq[16] = nullptr;
+    fq[17] = nullptr;
+    fd[36] = 0;
+    init0();
+    init(arg);
+}
+
+struct Sub_VC3_141EA5A90 { unsigned long long x; Sub_VC3_141EA5A90(); };
+struct VC3_141EA5A90 {
+    virtual void v0();
+    Sub_VC3_141EA5A90 s;
+    union { void* fq[14]; unsigned int fd[28]; unsigned short fw[56]; unsigned char fb[112]; };
+    void init0();
+    void init(void* arg);
+    VC3_141EA5A90(void* arg);
+};
+VC3_141EA5A90::VC3_141EA5A90(void* arg) {
+    fq[2] = nullptr;
+    fq[3] = nullptr;
+    fd[8] = 0;
+    fq[5] = nullptr;
+    fq[6] = nullptr;
+    fq[9] = nullptr;
+    fq[10] = nullptr;
+    fq[12] = nullptr;
+    fq[13] = nullptr;
+    init0();
+    init(arg);
+}
+
+struct Sub_VC3_141EA5B60 { unsigned long long x; Sub_VC3_141EA5B60(); };
+struct VC3_141EA5B60 {
+    virtual void v0();
+    Sub_VC3_141EA5B60 s;
+    void* f[14];
+    void init0();
+    void init(void* arg);
+    VC3_141EA5B60(void* arg);
+};
+VC3_141EA5B60::VC3_141EA5B60(void* arg) {
+    f[2] = nullptr;
+    f[3] = nullptr;
+    f[6] = nullptr;
+    f[7] = nullptr;
+    f[9] = nullptr;
+    f[10] = nullptr;
+    f[12] = nullptr;
+    f[13] = nullptr;
+    init0();
+    init(arg);
+}
+
+struct Sub_VC3_141EA9760 { unsigned long long x; Sub_VC3_141EA9760(); };
+struct VC3_141EA9760 {
+    virtual void v0();
+    Sub_VC3_141EA9760 s;
+    union { void* fq[9]; unsigned int fd[17]; unsigned short fw[34]; unsigned char fb[68]; };
+    void init0();
+    void init(void* arg);
+    VC3_141EA9760(void* arg);
+};
+VC3_141EA9760::VC3_141EA9760(void* arg) {
+    fq[3] = nullptr;
+    fq[4] = nullptr;
+    fq[6] = nullptr;
+    fq[7] = nullptr;
+    fd[16] = 0;
+    init0();
+    init(arg);
+}
+
+struct Sub_VC3_141EA9810 { unsigned long long x; Sub_VC3_141EA9810(); };
+struct VC3_141EA9810 {
+    virtual void v0();
+    Sub_VC3_141EA9810 s;
+    void* f[4];
+    void init0();
+    void init(void* arg);
+    VC3_141EA9810(void* arg);
+};
+VC3_141EA9810::VC3_141EA9810(void* arg) {
+    f[2] = nullptr;
+    f[3] = nullptr;
+    init0();
+    init(arg);
+}
+
+struct Sub_VC3_141EA99D0 { unsigned long long x; Sub_VC3_141EA99D0(); };
+struct VC3_141EA99D0 {
+    virtual void v0();
+    Sub_VC3_141EA99D0 s;
+    union { void* fq[15]; unsigned int fd[29]; unsigned short fw[58]; unsigned char fb[116]; };
+    void init(void* arg);
+    VC3_141EA99D0(void* arg);
+};
+VC3_141EA99D0::VC3_141EA99D0(void* arg) {
+    fq[2] = nullptr;
+    fq[3] = nullptr;
+    fd[8] = 0;
+    fq[5] = nullptr;
+    fq[6] = nullptr;
+    fd[14] = 0;
+    fq[8] = nullptr;
+    fq[9] = nullptr;
+    fd[20] = 0;
+    fq[11] = nullptr;
+    fq[12] = nullptr;
+    fd[26] = 0;
+    *reinterpret_cast<unsigned long long*>(fb + 4) = 0;
+    fd[3] = 0;
+    fd[28] = 0;
+    fd[0] = 0;
+    init(arg);
+}
+
+struct Sub_VC3_141EF0180 { unsigned long long x; Sub_VC3_141EF0180(); };
+struct VC3_141EF0180 {
+    virtual void v0();
+    Sub_VC3_141EF0180 s;
+    void* f[5];
+    void init0();
+    void init(void* arg);
+    VC3_141EF0180(void* arg);
+};
+VC3_141EF0180::VC3_141EF0180(void* arg) {
+    f[3] = nullptr;
+    f[4] = nullptr;
+    init0();
+    init(arg);
+}
+
+struct Sub_VC3_142235DA0 { unsigned long long x; Sub_VC3_142235DA0(); };
+struct VC3_142235DA0 {
+    virtual void v0();
+    Sub_VC3_142235DA0 s;
+    union { void* fq[22]; unsigned int fd[43]; unsigned short fw[86]; unsigned char fb[172]; };
+    void init0();
+    void init(void* arg);
+    VC3_142235DA0(void* arg);
+};
+VC3_142235DA0::VC3_142235DA0(void* arg) {
+    fq[3] = nullptr;
+    fq[4] = nullptr;
+    fd[10] = 0;
+    fq[6] = nullptr;
+    fq[7] = nullptr;
+    fq[8] = nullptr;
+    fq[9] = nullptr;
+    fq[10] = nullptr;
+    fq[11] = nullptr;
+    fd[24] = 0;
+    fq[13] = nullptr;
+    fq[14] = nullptr;
+    fd[30] = 0;
+    fq[16] = nullptr;
+    fq[17] = nullptr;
+    fd[36] = 0;
+    fq[19] = nullptr;
+    fq[20] = nullptr;
+    fd[42] = 0;
+    init0();
+    init(arg);
+}
+
+struct Sub_VC3_142236460 { unsigned long long x; Sub_VC3_142236460(); };
+struct VC3_142236460 {
+    virtual void v0();
+    Sub_VC3_142236460 s;
+    void* f[6];
+    void init0();
+    void init(void* arg);
+    VC3_142236460(void* arg);
+};
+VC3_142236460::VC3_142236460(void* arg) {
+    f[1] = nullptr;
+    f[2] = nullptr;
+    f[4] = nullptr;
+    f[5] = nullptr;
+    init0();
+    init(arg);
+}
+
 } // namespace wow
