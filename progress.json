@@ -2,13 +2,13 @@
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
   "total_functions": 261435,
-  "matched_functions": 62580,
-  "wip_functions": 160788,
-  "total_bytes": 40481906,
-  "matched_bytes": 3444885,
-  "wip_bytes": 29018069,
-  "matched_percent_bytes": 8.5097,
-  "matched_percent_functions": 23.9371,
+  "matched_functions": 62593,
+  "wip_functions": 160776,
+  "total_bytes": 40481638,
+  "matched_bytes": 3447188,
+  "wip_bytes": 29016055,
+  "matched_percent_bytes": 8.5154,
+  "matched_percent_functions": 23.9421,
   "units": {
     "": {
       "total_f": 1705,
@@ -851,25 +851,25 @@
       "wip_f": 1242
     },
     "src/game/block_119.cpp": {
-      "total_f": 2089,
-      "total_b": 204467,
+      "total_f": 2083,
+      "total_b": 203359,
       "matched_f": 42,
       "matched_b": 3696,
-      "wip_f": 1689
+      "wip_f": 1684
     },
     "src/game/block_120.cpp": {
-      "total_f": 1668,
-      "total_b": 134798,
+      "total_f": 1663,
+      "total_b": 134233,
       "matched_f": 186,
       "matched_b": 12453,
-      "wip_f": 1201
+      "wip_f": 1196
     },
     "src/game/block_121.cpp": {
-      "total_f": 1743,
-      "total_b": 192407,
+      "total_f": 1742,
+      "total_b": 191866,
       "matched_f": 54,
       "matched_b": 5095,
-      "wip_f": 1433
+      "wip_f": 1432
     },
     "src/game/block_122.cpp": {
       "total_f": 1786,
@@ -977,11 +977,11 @@
       "wip_f": 1257
     },
     "src/game/block_137.cpp": {
-      "total_f": 1431,
-      "total_b": 284518,
+      "total_f": 1430,
+      "total_b": 284161,
       "matched_f": 14,
       "matched_b": 276,
-      "wip_f": 1157
+      "wip_f": 1156
     },
     "src/game/block_138.cpp": {
       "total_f": 742,
@@ -1128,6 +1128,13 @@
       "total_b": 1590,
       "matched_f": 5,
       "matched_b": 1590,
+      "wip_f": 0
+    },
+    "src/game/fnv_lazy_alloc.cpp": {
+      "total_f": 13,
+      "total_b": 2303,
+      "matched_f": 13,
+      "matched_b": 2303,
       "wip_f": 0
     },
     "src/game/gx_api.cpp": {
