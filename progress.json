@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 261336,
-  "matched_functions": 63195,
-  "wip_functions": 160202,
-  "total_bytes": 40415715,
-  "matched_bytes": 3486470,
-  "wip_bytes": 28923859,
-  "matched_percent_bytes": 8.6265,
-  "matched_percent_functions": 24.1815,
+  "total_functions": 261315,
+  "matched_functions": 63228,
+  "wip_functions": 160156,
+  "total_bytes": 40412911,
+  "matched_bytes": 3488870,
+  "wip_bytes": 28919132,
+  "matched_percent_bytes": 8.6331,
+  "matched_percent_functions": 24.1961,
   "units": {
     "": {
       "total_f": 1687,
@@ -536,18 +536,18 @@
       "wip_f": 1196
     },
     "src/game/block_074.cpp": {
-      "total_f": 2581,
-      "total_b": 293965,
+      "total_f": 2563,
+      "total_b": 291228,
       "matched_f": 20,
       "matched_b": 498,
-      "wip_f": 2153
+      "wip_f": 2136
     },
     "src/game/block_075.cpp": {
-      "total_f": 1755,
-      "total_b": 288748,
+      "total_f": 1724,
+      "total_b": 286718,
       "matched_f": 30,
       "matched_b": 783,
-      "wip_f": 1435
+      "wip_f": 1410
     },
     "src/game/block_076.cpp": {
       "total_f": 2111,
@@ -557,11 +557,11 @@
       "wip_f": 1727
     },
     "src/game/block_077.cpp": {
-      "total_f": 1686,
-      "total_b": 279239,
+      "total_f": 1681,
+      "total_b": 278802,
       "matched_f": 23,
       "matched_b": 662,
-      "wip_f": 1375
+      "wip_f": 1371
     },
     "src/game/block_078.cpp": {
       "total_f": 1606,
@@ -1128,6 +1128,13 @@
       "total_b": 1590,
       "matched_f": 5,
       "matched_b": 1590,
+      "wip_f": 0
+    },
+    "src/game/ent_notify.cpp": {
+      "total_f": 33,
+      "total_b": 2400,
+      "matched_f": 33,
+      "matched_b": 2400,
       "wip_f": 0
     },
     "src/game/fnv_lazy_alloc.cpp": {
