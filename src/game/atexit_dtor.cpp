@@ -217,4 +217,496 @@ void sub_1425CEF40() {
     g_cb_sub_1425CEF40.~HtTaggedCb();
 }
 
+// --- global atexit list & HtMap destructors ---
+extern void list_unlink(void* list, void* val);
+extern const char k_node_file[];
+extern const char k_buckets_file[];
+struct ListNode { void* pad; void* val; ListNode* next; };
+struct HtNode { HtNode* next; };
+struct GlobalHtMap { unsigned long long cap; HtNode** buckets; };
+
+extern ListNode* g_list_sub_1425B6F70;
+void sub_1425B6F70() {
+    ListNode* n = g_list_sub_1425B6F70;
+    while (n) {
+        list_unlink(&g_list_sub_1425B6F70, n->val);
+        ListNode* next = n->next;
+        s_free(n, k_node_file, -6, 0);
+        n = next;
+    }
+}
+
+extern ListNode* g_list_sub_1425B7780;
+void sub_1425B7780() {
+    ListNode* n = g_list_sub_1425B7780;
+    while (n) {
+        list_unlink(&g_list_sub_1425B7780, n->val);
+        ListNode* next = n->next;
+        s_free(n, k_node_file, -6, 0);
+        n = next;
+    }
+}
+
+extern ListNode* g_list_sub_1425BB550;
+void sub_1425BB550() {
+    ListNode* n = g_list_sub_1425BB550;
+    while (n) {
+        list_unlink(&g_list_sub_1425BB550, n->val);
+        ListNode* next = n->next;
+        s_free(n, k_node_file, -6, 0);
+        n = next;
+    }
+}
+
+extern ListNode* g_list_sub_1425BC630;
+void sub_1425BC630() {
+    ListNode* n = g_list_sub_1425BC630;
+    while (n) {
+        list_unlink(&g_list_sub_1425BC630, n->val);
+        ListNode* next = n->next;
+        s_free(n, k_node_file, -6, 0);
+        n = next;
+    }
+}
+
+extern ListNode* g_list_sub_1425BDE60;
+void sub_1425BDE60() {
+    ListNode* n = g_list_sub_1425BDE60;
+    while (n) {
+        list_unlink(&g_list_sub_1425BDE60, n->val);
+        ListNode* next = n->next;
+        s_free(n, k_node_file, -6, 0);
+        n = next;
+    }
+}
+
+extern ListNode* g_list_sub_1425C16B0;
+void sub_1425C16B0() {
+    ListNode* n = g_list_sub_1425C16B0;
+    while (n) {
+        list_unlink(&g_list_sub_1425C16B0, n->val);
+        ListNode* next = n->next;
+        s_free(n, k_node_file, -6, 0);
+        n = next;
+    }
+}
+
+extern ListNode* g_list_sub_1425C24F0;
+void sub_1425C24F0() {
+    ListNode* n = g_list_sub_1425C24F0;
+    while (n) {
+        list_unlink(&g_list_sub_1425C24F0, n->val);
+        ListNode* next = n->next;
+        s_free(n, k_node_file, -6, 0);
+        n = next;
+    }
+}
+
+extern ListNode* g_list_sub_1425C52D0;
+void sub_1425C52D0() {
+    ListNode* n = g_list_sub_1425C52D0;
+    while (n) {
+        list_unlink(&g_list_sub_1425C52D0, n->val);
+        ListNode* next = n->next;
+        s_free(n, k_node_file, -6, 0);
+        n = next;
+    }
+}
+
+extern ListNode* g_list_sub_1425C5660;
+void sub_1425C5660() {
+    ListNode* n = g_list_sub_1425C5660;
+    while (n) {
+        list_unlink(&g_list_sub_1425C5660, n->val);
+        ListNode* next = n->next;
+        s_free(n, k_node_file, -6, 0);
+        n = next;
+    }
+}
+
+extern ListNode* g_list_sub_1425C6130;
+void sub_1425C6130() {
+    ListNode* n = g_list_sub_1425C6130;
+    while (n) {
+        list_unlink(&g_list_sub_1425C6130, n->val);
+        ListNode* next = n->next;
+        s_free(n, k_node_file, -6, 0);
+        n = next;
+    }
+}
+
+extern ListNode* g_list_sub_1425C6C80;
+void sub_1425C6C80() {
+    ListNode* n = g_list_sub_1425C6C80;
+    while (n) {
+        list_unlink(&g_list_sub_1425C6C80, n->val);
+        ListNode* next = n->next;
+        s_free(n, k_node_file, -6, 0);
+        n = next;
+    }
+}
+
+extern ListNode* g_list_sub_1425C7220;
+void sub_1425C7220() {
+    ListNode* n = g_list_sub_1425C7220;
+    while (n) {
+        list_unlink(&g_list_sub_1425C7220, n->val);
+        ListNode* next = n->next;
+        s_free(n, k_node_file, -6, 0);
+        n = next;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425AA9F0;
+void sub_1425AA9F0() {
+    if (g_ht_sub_1425AA9F0.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425AA9F0.cap; ++i) {
+            HtNode* n = g_ht_sub_1425AA9F0.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425AA9F0.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425AA9F0.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425B3F30;
+void sub_1425B3F30() {
+    if (g_ht_sub_1425B3F30.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425B3F30.cap; ++i) {
+            HtNode* n = g_ht_sub_1425B3F30.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425B3F30.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425B3F30.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425B97F0;
+void sub_1425B97F0() {
+    if (g_ht_sub_1425B97F0.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425B97F0.cap; ++i) {
+            HtNode* n = g_ht_sub_1425B97F0.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425B97F0.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425B97F0.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425BD3F0;
+void sub_1425BD3F0() {
+    if (g_ht_sub_1425BD3F0.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425BD3F0.cap; ++i) {
+            HtNode* n = g_ht_sub_1425BD3F0.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425BD3F0.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425BD3F0.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425BE470;
+void sub_1425BE470() {
+    if (g_ht_sub_1425BE470.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425BE470.cap; ++i) {
+            HtNode* n = g_ht_sub_1425BE470.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425BE470.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425BE470.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425BE520;
+void sub_1425BE520() {
+    if (g_ht_sub_1425BE520.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425BE520.cap; ++i) {
+            HtNode* n = g_ht_sub_1425BE520.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425BE520.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425BE520.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425BEBE0;
+void sub_1425BEBE0() {
+    if (g_ht_sub_1425BEBE0.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425BEBE0.cap; ++i) {
+            HtNode* n = g_ht_sub_1425BEBE0.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425BEBE0.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425BEBE0.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425C0220;
+void sub_1425C0220() {
+    if (g_ht_sub_1425C0220.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425C0220.cap; ++i) {
+            HtNode* n = g_ht_sub_1425C0220.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425C0220.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425C0220.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425C0500;
+void sub_1425C0500() {
+    if (g_ht_sub_1425C0500.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425C0500.cap; ++i) {
+            HtNode* n = g_ht_sub_1425C0500.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425C0500.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425C0500.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425C05B0;
+void sub_1425C05B0() {
+    if (g_ht_sub_1425C05B0.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425C05B0.cap; ++i) {
+            HtNode* n = g_ht_sub_1425C05B0.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425C05B0.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425C05B0.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425C5220;
+void sub_1425C5220() {
+    if (g_ht_sub_1425C5220.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425C5220.cap; ++i) {
+            HtNode* n = g_ht_sub_1425C5220.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425C5220.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425C5220.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425C6D80;
+void sub_1425C6D80() {
+    if (g_ht_sub_1425C6D80.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425C6D80.cap; ++i) {
+            HtNode* n = g_ht_sub_1425C6D80.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425C6D80.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425C6D80.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425C7690;
+void sub_1425C7690() {
+    if (g_ht_sub_1425C7690.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425C7690.cap; ++i) {
+            HtNode* n = g_ht_sub_1425C7690.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425C7690.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425C7690.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425C7740;
+void sub_1425C7740() {
+    if (g_ht_sub_1425C7740.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425C7740.cap; ++i) {
+            HtNode* n = g_ht_sub_1425C7740.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425C7740.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425C7740.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425C8130;
+void sub_1425C8130() {
+    if (g_ht_sub_1425C8130.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425C8130.cap; ++i) {
+            HtNode* n = g_ht_sub_1425C8130.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425C8130.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425C8130.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425C8FB0;
+void sub_1425C8FB0() {
+    if (g_ht_sub_1425C8FB0.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425C8FB0.cap; ++i) {
+            HtNode* n = g_ht_sub_1425C8FB0.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425C8FB0.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425C8FB0.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425C9060;
+void sub_1425C9060() {
+    if (g_ht_sub_1425C9060.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425C9060.cap; ++i) {
+            HtNode* n = g_ht_sub_1425C9060.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425C9060.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425C9060.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425CADB0;
+void sub_1425CADB0() {
+    if (g_ht_sub_1425CADB0.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425CADB0.cap; ++i) {
+            HtNode* n = g_ht_sub_1425CADB0.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425CADB0.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425CADB0.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425CAE60;
+void sub_1425CAE60() {
+    if (g_ht_sub_1425CAE60.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425CAE60.cap; ++i) {
+            HtNode* n = g_ht_sub_1425CAE60.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425CAE60.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425CAE60.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425CAF20;
+void sub_1425CAF20() {
+    if (g_ht_sub_1425CAF20.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425CAF20.cap; ++i) {
+            HtNode* n = g_ht_sub_1425CAF20.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425CAF20.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425CAF20.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425CBB40;
+void sub_1425CBB40() {
+    if (g_ht_sub_1425CBB40.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425CBB40.cap; ++i) {
+            HtNode* n = g_ht_sub_1425CBB40.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425CBB40.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425CBB40.buckets = nullptr;
+    }
+}
+
+extern GlobalHtMap g_ht_sub_1425CD860;
+void sub_1425CD860() {
+    if (g_ht_sub_1425CD860.buckets) {
+        for (unsigned long long i = 0; i < g_ht_sub_1425CD860.cap; ++i) {
+            HtNode* n = g_ht_sub_1425CD860.buckets[i];
+            while (n) {
+                HtNode* next = n->next;
+                s_free(n, k_node_file, -6, 0);
+                n = next;
+            }
+        }
+        s_free(g_ht_sub_1425CD860.buckets, k_buckets_file, -6, 0);
+        g_ht_sub_1425CD860.buckets = nullptr;
+    }
+}
+
 } // namespace wow
