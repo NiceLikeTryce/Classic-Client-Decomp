@@ -52,6 +52,13 @@ static inline unsigned int ht_fnv1a_32(const char* s) {
     }
     return h;
 }
+static inline unsigned int ht_fnv1a_16(const unsigned char* p) {
+    unsigned int h = 0x811c9dc5u;
+    for (int i = 0; i < 16; ++i) {
+        h = (static_cast<unsigned int>(p[i]) ^ h) * 0x1000193u;
+    }
+    return h;
+}
 """
 
 
@@ -115,6 +122,12 @@ SPECS = [
     ("u32shl16_482", 482, "48895c2420564883ec30f30f105918", "4883c4305ec3",
      "unsigned int k0; unsigned int k1;",
      "static_cast<unsigned int>((n->k0 << 16) + n->k1)"),
+    ("fnv16_722", 722, "48895c2420564883ec30f30f105918", "4883c4305ec3",
+     "unsigned char key[16];",
+     "ht_fnv1a_16(n->key)"),
+    ("mix556", 556, "48895c2420564883ec30f30f105918", "4883c4305ec3",
+     "unsigned long long k0; int k1;",
+     "ht_murmur64_full(static_cast<unsigned long long>(static_cast<long long>(n->k1))) + n->k0 * 0xffffull"),
 ]
 
 
