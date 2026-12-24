@@ -24,7 +24,7 @@ import match as match_mod
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "config" / "functions.csv"
-OUT_PATH = ROOT / "src" / "game" / "sv_reserve3.cpp"
+OUT_PATH = ROOT / "src" / "game" / "sv_reserve4.cpp"
 
 CL_1428 = r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\bin\Hostx64\x64\cl.exe"
 INC_1428 = r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\include"
@@ -131,7 +131,7 @@ def parse_cand(md: Cs, blob: bytes, base: int, va: int):
             if m:
                 alloc_tag = int(m.group(1), 0)
         elif x.mnemonic == "lea":
-            m = re.fullmatch(r"edx, \[rax \+ (0x[0-9a-f]+|\d+)\]", x.op_str)
+            m = re.fullmatch(r"edx, \[r\w+ \+ (0x[0-9a-f]+|\d+)\]", x.op_str)
             if m:
                 alloc_tag = int(m.group(1), 0)
             m = re.fullmatch(r"rcx, \[r8 \+ r8\*(\d+)\]", x.op_str)
@@ -427,16 +427,16 @@ def main():
                 r["size"] = str(hit_map[a])
                 r["name"] = f"sv_res2_{a:x}"
                 r["status"] = "matched"
-                r["unit"] = "src/game/sv_reserve3.cpp"
+                r["unit"] = "src/game/sv_reserve4.cpp"
         for a, sz in sorted(hit_map.items()):
             if a not in existing:
                 rows.append({
                     "address": f"0x{a:016X}",
                     "rva": f"0x{a - 0x140000000:08X}",
                     "size": str(sz),
-                    "name": f"sv_res3_{a:x}",
+                    "name": f"sv_res4_{a:x}",
                     "status": "matched",
-                    "unit": "src/game/sv_reserve3.cpp",
+                    "unit": "src/game/sv_reserve4.cpp",
                     "unwind_rva": "",
                 })
         rows.sort(key=lambda r: int(r["address"], 16))
