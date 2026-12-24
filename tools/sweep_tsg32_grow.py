@@ -23,12 +23,13 @@ import match as match_mod
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "config" / "functions.csv"
-OUT_PATH = ROOT / "src" / "game" / "tsg32_grow2.cpp"
+OUT_PATH = ROOT / "src" / "game" / "tsg32_grow3.cpp"
 
 CL_1428 = r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\bin\Hostx64\x64\cl.exe"
 INC_1428 = r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\include"
 
 SIG = bytes.fromhex("48895c2418564883ec308bda488bf103")
+SIG2 = bytes.fromhex("48895c2418574883ec308bda488bf903")
 
 
 def compile_o2(cpp: Path, obj: Path, vcvars: Path) -> None:
@@ -87,6 +88,8 @@ def parse_cand(md: Cs, blob: bytes, base: int, va: int):
     off = va - base
     ei = blob.find(bytes.fromhex("4883c4305ec3"), off, off + 420)
     if ei == -1:
+        ei = blob.find(bytes.fromhex("4883c4305fc3"), off, off + 420)
+    if ei == -1:
         return None
     sz = ei + 6 - off
     orig = blob[off : off + sz]
@@ -102,7 +105,7 @@ def parse_cand(md: Cs, blob: bytes, base: int, va: int):
             if not rhs.startswith(("0x", "1", "2", "3", "4", "5", "6", "7", "8", "9")):
                 continue
             v = int(rhs, 0)
-            if v in (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024):
+            if 1 <= v <= 4096:
                 max_chunk = v
                 break
     if max_chunk is None:
@@ -127,7 +130,7 @@ def parse_cand(md: Cs, blob: bytes, base: int, va: int):
             m = re.fullmatch(r"rcx, \[r\w+ \+ r\w+\*(\d+)\]", x.op_str)
             if m:
                 mul_factor = 1 + int(m.group(1))
-        elif x.mnemonic == "imul" and x.op_str.startswith("rcx, rcx, "):
+        elif x.mnemonic == "imul" and x.op_str.startswith("rcx, r"):
             elem_sz = int(x.op_str.split(",")[2].strip(), 0)
         elif x.mnemonic == "shl" and x.op_str.startswith("rcx, "):
             sh = int(x.op_str.split(",")[1].strip(), 0)
@@ -138,7 +141,7 @@ def parse_cand(md: Cs, blob: bytes, base: int, va: int):
     if elem_sz is None:
         if any(x.mnemonic == "mov" and x.op_str == "ecx, ebx" for x in ins[max(0, fc - 8) : fc]):
             elem_sz = 1
-    if elem_sz not in (1, 2, 4, 8, 12, 16, 20, 24, 32, 40):
+    if elem_sz not in (1, 2, 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64):
         return None
 
     # Parse free_line
@@ -168,6 +171,10 @@ def emit_cpp(cands) -> str:
         "struct TsgE24 { unsigned long long a, b, c; };",
         "struct TsgE32 { unsigned long long a, b, c, d; };",
         "struct TsgE40 { unsigned long long a, b, c, d, e; };",
+        "struct TsgE28 { unsigned int a, b, c, d, e, f, g; };",
+        "struct TsgE48 { unsigned long long a, b, c, d, e, f; };",
+        "struct TsgE56 { unsigned long long a, b, c, d, e, f, g; };",
+        "struct TsgE64 { unsigned long long a, b, c, d, e, f, g, h; };",
     ]
     defs = []
     for va, sz, mc, esz, aline, fline, _ in cands:
@@ -241,17 +248,20 @@ def main():
         return i >= 0 and matched_ranges[i][0] <= a < matched_ranges[i][1]
 
     cands = []
-    pos = 0
-    while True:
-        idx = blob.find(SIG, pos)
-        if idx == -1:
-            break
-        va = base + idx
-        if not is_m(va) and (idx % 16 == 0):
-            p = parse_cand(md, blob, base, va)
-            if p is not None:
-                cands.append(p)
-        pos = idx + 1
+    seen = set()
+    for s in (SIG, SIG2):
+        pos = 0
+        while True:
+            idx = blob.find(s, pos)
+            if idx == -1:
+                break
+            va = base + idx
+            if va not in seen and not is_m(va) and (idx % 16 == 0):
+                p = parse_cand(md, blob, base, va)
+                if p is not None:
+                    cands.append(p)
+                    seen.add(va)
+            pos = idx + 1
 
     print(f"Parsed {len(cands)} tsg32_grow candidates ({sum(c[1] for c in cands):,d}B)")
     src = emit_cpp(cands)
@@ -291,16 +301,16 @@ def main():
                 r["size"] = str(hit_map[a])
                 r["name"] = f"tsg32_grow_{a:x}"
                 r["status"] = "matched"
-                r["unit"] = "src/game/tsg32_grow2.cpp"
+                r["unit"] = "src/game/tsg32_grow3.cpp"
         for a, sz in sorted(hit_map.items()):
             if a not in existing:
                 rows.append({
                     "address": f"0x{a:016X}",
                     "rva": f"0x{a - 0x140000000:08X}",
                     "size": str(sz),
-                    "name": f"tsg32_grow2_{a:x}",
+                    "name": f"tsg32_grow3_{a:x}",
                     "status": "matched",
-                    "unit": "src/game/tsg32_grow2.cpp",
+                    "unit": "src/game/tsg32_grow3.cpp",
                     "unwind_rva": "",
                 })
         rows.sort(key=lambda r: int(r["address"], 16))
