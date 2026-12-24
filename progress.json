@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 261413,
-  "matched_functions": 63974,
+  "total_functions": 261418,
+  "matched_functions": 63979,
   "wip_functions": 159625,
-  "total_bytes": 40318169,
-  "matched_bytes": 3592843,
+  "total_bytes": 40320526,
+  "matched_bytes": 3595200,
   "wip_bytes": 28764773,
-  "matched_percent_bytes": 8.9112,
-  "matched_percent_functions": 24.4724,
+  "matched_percent_bytes": 8.9166,
+  "matched_percent_functions": 24.4738,
   "units": {
     "": {
       "total_f": 1678,
@@ -1520,6 +1520,13 @@
       "total_b": 2011,
       "matched_f": 5,
       "matched_b": 2011,
+      "wip_f": 0
+    },
+    "src/game/sv_reserve3.cpp": {
+      "total_f": 5,
+      "total_b": 2357,
+      "matched_f": 5,
+      "matched_b": 2357,
       "wip_f": 0
     },
     "src/game/sweep_matched_01.cpp": {

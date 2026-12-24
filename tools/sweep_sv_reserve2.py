@@ -24,7 +24,7 @@ import match as match_mod
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "config" / "functions.csv"
-OUT_PATH = ROOT / "src" / "game" / "sv_reserve2.cpp"
+OUT_PATH = ROOT / "src" / "game" / "sv_reserve3.cpp"
 
 CL_1428 = r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\bin\Hostx64\x64\cl.exe"
 INC_1428 = r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\include"
@@ -194,7 +194,8 @@ def parse_cand(md: Cs, blob: bytes, base: int, va: int):
             sub_zeroed = True
             break
 
-    # Detect whether `sub` dtor clears `data = nullptr` after free
+    # Detect whether `sub` dtor is out-of-line (`lea rcx, [rbx+sub_off]; call` instead of inline `cmp [rbx+0x10], 0`)
+    dtor_ool = not any(x.mnemonic == "cmp" and "[rbx + 0x10]" in x.op_str for x in post[add_k:])
     dtor_clears = any(x.mnemonic == "mov" and x.op_str.startswith("qword ptr [rbx], r1") for x in post[add_k:])
 
     # Parse copied fields (offset -> size in bytes: 1, 2, 4, 8, 16)
@@ -223,7 +224,7 @@ def parse_cand(md: Cs, blob: bytes, base: int, va: int):
         elif x.mnemonic == "movups" and "xmmword ptr" in rhs:
             fields[o] = 16
         elif x.mnemonic == "movsd" and "qword ptr" in rhs:
-            fields[o] = 8
+            fields[o] = 9  # 9 = unaligned double (movsd)
         elif x.mnemonic == "movss" and "dword ptr" in rhs:
             fields[o] = 4
         else:
@@ -239,7 +240,7 @@ def parse_cand(md: Cs, blob: bytes, base: int, va: int):
     if sub_off + 0x18 > elem_sz:
         return None
 
-    return (va, sz, elem_sz, sub_off, fields, sub_zeroed, dtor_clears, alloc_tag, alloc_line, free_line, blob[off : off + sz])
+    return (va, sz, elem_sz, sub_off, fields, sub_zeroed, dtor_clears, dtor_ool, alloc_tag, alloc_line, free_line, blob[off : off + sz])
 
 
 def emit_cpp(cands) -> str:
@@ -260,9 +261,9 @@ def emit_cpp(cands) -> str:
         "}",
     ]
     defs = []
-    for va, sz, esz, sub_off, fields, sub_zeroed, dtor_clears, atag, aline, fline, _ in cands:
+    for va, sz, esz, sub_off, fields, sub_zeroed, dtor_clears, dtor_ool, atag, aline, fline, _ in cands:
         fn = f"k_svf2_{va:x}"
-        # Build Elem struct layout
+        # Build Elem struct layout — split unaligned 8B loads into two 4B uints (keeps struct alignment == 8 without padding!)
         items: dict[int, tuple[str, str, int]] = {}
         for o, fs in fields.items():
             if fs == 1:
@@ -271,8 +272,16 @@ def emit_cpp(cands) -> str:
                 items[o] = ("unsigned short", f"f_{o:x}", 2)
             elif fs == 4:
                 items[o] = ("unsigned int", f"f_{o:x}", 4)
+            elif fs == 9:
+                items[o] = ("double", f"f_{o:x}", 8)
+                # Keep pack(4) alignment via struct { float x, y; }
+                items[o] = (f"SvDbl_{va:x}_{o:x}", f"f_{o:x}", 8)
             elif fs == 8:
-                items[o] = ("unsigned long long", f"f_{o:x}", 8)
+                if (o % 8) != 0:
+                    items[o] = ("unsigned int", f"f_{o:x}a", 4)
+                    items[o + 4] = ("unsigned int", f"f_{o:x}b", 4)
+                else:
+                    items[o] = ("unsigned long long", f"f_{o:x}", 8)
             elif fs == 16:
                 items[o] = ("unsigned long long", f"f_{o:x}[2]", 16)
         items[sub_off] = (f"SvSub2_{va:x}", "sub", 0x18)
@@ -300,9 +309,11 @@ def emit_cpp(cands) -> str:
         else:
             sub_ctor = f"SvSub2_{va:x}(const SvSub2_{va:x}& o);"
         dtor_clear = " data = nullptr;" if dtor_clears else ""
+        sub_dtor = f"~SvSub2_{va:x}();" if dtor_ool else f"~SvSub2_{va:x}() {{ if (!is_inline) {{ sv_free4(data, {fn}, {fline}, 0);{dtor_clear} }} }}"
 
         defs.append(
-            f"extern const char {fn}[];\n"
+            "".join(f"struct SvDbl_{va:x}_{o:x} {{ float a, b; }};\n" for o, fs in fields.items() if fs == 9)
+            + f"extern const char {fn}[];\n"
             f"struct SvSub2_{va:x} {{\n"
             f"    void* data;\n"
             f"    unsigned long long size;\n"
@@ -310,7 +321,7 @@ def emit_cpp(cands) -> str:
             f"    unsigned long long is_inline : 1;\n"
             f"    void move_from(const SvSub2_{va:x}& o);\n"
             f"    {sub_ctor}\n"
-            f"    ~SvSub2_{va:x}() {{ if (!is_inline) {{ sv_free4(data, {fn}, {fline}, 0);{dtor_clear} }} }}\n"
+            f"    {sub_dtor}\n"
             f"}};\n"
             f"struct SvEl2_{va:x} {{\n"
             + "\n".join(body_lines)
@@ -416,16 +427,16 @@ def main():
                 r["size"] = str(hit_map[a])
                 r["name"] = f"sv_res2_{a:x}"
                 r["status"] = "matched"
-                r["unit"] = "src/game/sv_reserve2.cpp"
+                r["unit"] = "src/game/sv_reserve3.cpp"
         for a, sz in sorted(hit_map.items()):
             if a not in existing:
                 rows.append({
                     "address": f"0x{a:016X}",
                     "rva": f"0x{a - 0x140000000:08X}",
                     "size": str(sz),
-                    "name": f"sv_res2_{a:x}",
+                    "name": f"sv_res3_{a:x}",
                     "status": "matched",
-                    "unit": "src/game/sv_reserve2.cpp",
+                    "unit": "src/game/sv_reserve3.cpp",
                     "unwind_rva": "",
                 })
         rows.sort(key=lambda r: int(r["address"], 16))
