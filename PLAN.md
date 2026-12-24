@@ -39,11 +39,16 @@ This document is the single permanent reference guide for our goals, boundaries,
 - **Important proof:** Testing `14.28.29910` (and `/GL` + `/LTCG`) on the parked 90%-98% near-misses (`ev_63` 62/63, `static_sg` 399/433, `ctor78` 72/78, `ctor77` 71/77, `sv_swap` 547/607) produced the **exact same** diffs as `14.29.30133` — proving those gaps are **C++ AST shape differences**, NOT a compiler version or LTCG issue. Keep both `14.28.29910` and `14.29.30133` available, and test `14.28` whenever a function hits a stubborn tie-breaker.
 
 ## Top Active High-Yield Targets (Biggest First)
-1. **Generalized `sub rsp, 0x28` Call-Chain Sweepers** (expanding `tools/sweep_reg_tbl_ext.py` — already banked `+13,831B` across 36 exact matches in 2 runs! Expand to ALL `lea`/`mov`/`xor` arg chains, `ret`-ending chains, and `mov r8`/`r9` variants across `.text`).
-2. **`WowClientDB2` Column Getters (`1,324` callers = `~629,800B` / `~1.55%`)** — parked WIP in `src/game/db2_getters.cpp` (`433/445 = 97.30%` uint32, `494/510 = 96.86%` float).
-3. **`SmallVec16::swap()` (`47x 607B = 28,529B`)** — `548/607 = 90.28%` in `tools/sweep_sv_swap.py`.
-4. **`static_singleton` (`34x 433B = 14,722B`)** — `399/433 = 92.15%` in `tools/sweep_static_sglobal.py`.
-5. **`ev_63` Event-Dispatch Stubs (`32x 63B = 2,016B`)** — `62/63 = 98.41%` in `tools/sweep_event_63.py`.
+1. **Lua Event Dispatch (`855` unmatched callers of `0x1409690a0` = `354,037B` / `+0.88%`)** — #1 BIGGEST target in the game! WIP blueprint in `src/game/lua_event_dispatch_wip.cpp`:
+   - **`401x 575B = 230,575B`** (`0x140fcfdc0` 0-arg `dispatch0`! Already exact 3-push/`sub rsp, 0x210` shape at `612/576B` on MSVC `14.28.29910`; only needs `movabs r13` single-load register assignment!)
+   - **` 57x 799B =  45,543B`** (same `dispatch0` head16!)
+   - **`173x 501B =  86,673B`** (`0x140c9b854` int+str)
+   - **` 41x 637B =  26,117B`** (`0x140efece0` bool — already at exact `622/637B` / 137 vs 141 insns on `14.28.29910`!)
+   - **` 38x 575B =  21,850B`**, **`32x 353B = 11,296B`**, **`12x 655B = 7,860B`**
+2. **`WowClientDB2` Column Getters (`1,324` callers = `~629,800B` / `~1.55%`)** — parked WIP in `src/game/db2_getters.cpp` (`433/445 = 97.30%` uint32 on `14.28.29910`, `494/510 = 96.86%` float).
+3. **Generalized `sub rsp, 0x28..0x58` Call-Chain Sweepers** (already banked `+15,089B+` across `src/game/sub_wrappers.cpp`, `sub28_calls.cpp`, etc.).
+4. **`SmallVec16::swap()` (`42x 607B = 25,494B`)** — `548/607 = 90.28%` in `tools/sweep_sv_swap.py`.
+5. **`static_singleton` (`34x 433B = 14,722B`)** — `399/433 = 92.15%` in `tools/sweep_static_sglobal.py`.
 
 ## Toolbelt & Speed Rules (Mandatory — Check On Every Run)
 1. **GO BIG ALWAYS — Never Regress to Tiny Scraps:** Never hand-match 1 or 2 tiny isolated functions. Always generalize working sweepers across the **entire 40MB `.text`** to clear **dozens to hundreds of functions and thousands to tens of thousands of bytes** in one pass.
