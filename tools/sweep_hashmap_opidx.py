@@ -24,14 +24,17 @@ import match as match_mod
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "config" / "functions.csv"
-OUT_PATH = ROOT / "src" / "game" / "hashmap_opidx.cpp"
+OUT_PATH = ROOT / "src" / "game" / "hashmap_opidx_ext.cpp"
 
 PRO_LIST = [
     (bytes.fromhex("48895c2418488974242041564883ec30"), bytes.fromhex("488b5c24504883c010488b7424584883c430415ec3")),
     (bytes.fromhex("48895c2410488974241841564883ec30"), bytes.fromhex("488b5c24484883c010488b7424504883c430415ec3")),
 ]
 SMEM_ALLOC = 0x14020BCA0
-FMIX_SIG = bytes.fromhex("48b9cd8c55edd7af51ff")
+FMIX_SIGS = (
+    bytes.fromhex("48b9cd8c55edd7af51ff"),
+    bytes.fromhex("48b8cd8c55edd7af51ff"),
+)
 
 MD = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 MD.detail = False
@@ -61,7 +64,7 @@ def parse_fn(d: bytes, start: int, base: int, pro: bytes, ep_tail: bytes):
         return None
     fn_end = ep + len(ep_tail)
     sz = fn_end - start
-    if FMIX_SIG not in d[start : start + 120]:
+    if not any(s in d[start : start + 120] for s in FMIX_SIGS):
         return None
 
     insns = list(MD.disasm(d[start : fn_end], base + start))
@@ -74,12 +77,15 @@ def parse_fn(d: bytes, start: int, base: int, pro: bytes, ep_tail: bytes):
     for k, ins in enumerate(insns):
         if ins.mnemonic == "call" and rehash_va is None:
             rehash_va = parse_imm(ins.op_str)
-        if ins.mnemonic == "movabs" and ins.op_str == "rcx, 0xff51afd7ed558ccd":
-            if k > 0 and insns[k - 1].mnemonic == "mov":
-                if insns[k - 1].op_str == "r8, qword ptr [r14]":
+        if ins.mnemonic == "movabs" and ins.op_str.endswith("0xff51afd7ed558ccd"):
+            if k > 0:
+                pm, po = insns[k - 1].mnemonic, insns[k - 1].op_str
+                if pm == "mov" and po == "r8, qword ptr [r14]":
                     key_bits = 64
-                elif insns[k - 1].op_str == "r8d, dword ptr [r14]":
+                elif pm == "mov" and po == "r8d, dword ptr [r14]":
                     key_bits = 32
+                elif pm == "movsxd" and po == "rdx, dword ptr [r14]":
+                    key_bits = -32
             break
     if key_bits is None or rehash_va is None:
         return None
@@ -124,14 +130,14 @@ def parse_fn(d: bytes, start: int, base: int, pro: bytes, ep_tail: bytes):
         if ins.mnemonic != "mov":
             return None
         lhs, rhs = ins.op_str.split(", ")
-        if lhs in ("rcx", "ecx"):
+        if lhs in ("rcx", "ecx", "rdx", "edx"):
             continue
         off = parse_off(lhs, "rax")
         if off is None:
             return None
         if off == 0 and rhs == "rcx":
             continue
-        if off == 8 and rhs in ("rcx", "ecx"):
+        if off == 8 and rhs in ("rcx", "ecx", "edx"):
             continue
         if off < 0x10:
             continue
@@ -153,8 +159,12 @@ def parse_fn(d: bytes, start: int, base: int, pro: bytes, ep_tail: bytes):
 
 
 def make_code(nm: str, key_bits: int, node_sz: int, val_sz: int, zfields: list) -> str:
-    ktype = "unsigned long long" if key_bits == 64 else "unsigned int"
-    hfn = "hm_fmix64" if key_bits == 64 else "hm_fmix32_in_64"
+    if key_bits == 64:
+        ktype, hfn = "unsigned long long", "hm_fmix64"
+    elif key_bits == 32:
+        ktype, hfn = "unsigned int", "hm_fmix32_in_64"
+    else:
+        ktype, hfn = "int", "hm_fmix_i32"
 
     # Construct HMVal struct with exact field offsets and ctor init list
     sz_map = {"unsigned long long": 8, "unsigned int": 4, "unsigned short": 2, "unsigned char": 1}
@@ -250,6 +260,15 @@ static __forceinline unsigned long long hm_fmix64(unsigned long long k) {
 }
 static __forceinline unsigned long long hm_fmix32_in_64(unsigned int k) {
     unsigned long long h = k;
+    h *= 0xff51afd7ed558ccdULL;
+    h ^= h >> 33;
+    h *= 0xc4ceb9fe1a85ec53ULL;
+    h ^= h >> 33;
+    return h;
+}
+static __forceinline unsigned long long hm_fmix_i32(int k) {
+    unsigned long long h = static_cast<unsigned long long>(static_cast<long long>(k));
+    h ^= h >> 33;
     h *= 0xff51afd7ed558ccdULL;
     h ^= h >> 33;
     h *= 0xc4ceb9fe1a85ec53ULL;
@@ -367,7 +386,7 @@ def main() -> int:
             "size": str(sz),
             "name": f"HMMap_{nm}::get",
             "status": "matched",
-            "unit": "src/game/hashmap_opidx.cpp",
+            "unit": "src/game/hashmap_opidx_ext.cpp",
             "unwind_rva": "",
         })
 
