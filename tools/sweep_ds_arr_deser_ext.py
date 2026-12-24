@@ -163,6 +163,16 @@ def parse_any(d: bytes, start: int, base: int):
         if last_read == "bits" and d[p : p + 2] == bytes.fromhex("c0e8"):
             sh = d[p + 2]; p += 3
             ops.append(("bits_shift", sh)); continue
+        if last_read == "bits" and d[p : p + 2] == bytes.fromhex("c1e8"):
+            sh = d[p + 2]; p += 3
+            ops.append(("bits_ushift", sh)); continue
+        if last_read == "bits" and d[p : p + 2] == bytes.fromhex("8947"):
+            fo = d[p + 2]; p += 3
+            if ops and ops[-1][0] == "bits_ushift":
+                sh = ops.pop()[1]
+                ops.append(("bits_u32_field", fo, sh))
+                last_read = None; continue
+            return None
         if last_read == "bits" and d[p : p + 2] == bytes.fromhex("8847"):
             fo = d[p + 2]; p += 3
             if ops and ops[-1][0] == "bits_shift":
@@ -229,7 +239,7 @@ def parse_any(d: bytes, start: int, base: int):
 
 
 def make_fn(nm: str, ops: list, arr_off: int, elem_sz: int) -> str:
-    fields_raw = [(arr_off, 12, f"Arr_{nm} arr;")]
+    fields_raw = [(arr_off, 24, f"Arr_{nm} arr;")]
     seen_offs = {arr_off}
     for op in ops:
         if op[0] == "u32_field":
@@ -242,6 +252,11 @@ def make_fn(nm: str, ops: list, arr_off: int, elem_sz: int) -> str:
             if off in seen_offs: return ""
             seen_offs.add(off)
             fields_raw.append((off, 1, f"unsigned char fl_{off:X};"))
+        elif op[0] == "bits_u32_field":
+            off = op[1]
+            if off in seen_offs: return ""
+            seen_offs.add(off)
+            fields_raw.append((off, 4, f"unsigned int bu_{off:X};"))
     fields_raw.sort(key=lambda x: x[0])
     f_lines = []
     cur = 0
@@ -263,6 +278,9 @@ def make_fn(nm: str, ops: list, arr_off: int, elem_sz: int) -> str:
             sh = op[2]
             expr = f"static_cast<unsigned char>(b >> {sh})" if sh else "b"
             body.append(f"    {{ unsigned char b = 0; ds_read_bits(ds, &b); fl_{op[1]:X} = {expr}; }}")
+        elif op[0] == "bits_u32_field":
+            sh = op[2]
+            body.append(f"    {{ unsigned char b = 0; ds_read_bits(ds, &b); bu_{op[1]:X} = static_cast<unsigned int>(b) >> {sh}; }}")
         elif op[0] == "u32_resize":
             body.append("    { unsigned int n = 0; ds_read_u32(ds, &n); arr.resize(n); }")
         elif op[0] == "bits_resize":
@@ -279,11 +297,13 @@ def make_fn(nm: str, ops: list, arr_off: int, elem_sz: int) -> str:
     ])
     return "\n".join([
         f"struct Elem_{nm} {{ unsigned char p[0x{elem_sz:X}]; void read(DS* ds, bool flag); }};",
-        f"struct Arr_{nm} {{ Elem_{nm}* data; int count; void resize(unsigned int n); }};",
+        f"struct Arr_{nm} {{ Elem_{nm}* data; int count; int cap; void* alloc; void resize(unsigned int n); }};",
+        "#pragma pack(push, 1)",
         f"struct Obj_{nm} {{",
     ] + f_lines + [
         "    void read(DS* ds, bool flag);",
         "};",
+        "#pragma pack(pop)",
         f"void Obj_{nm}::read(DS* ds, bool flag) {{",
     ] + body + ["}"]) + "\n"
 

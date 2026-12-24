@@ -667,4 +667,260 @@ void Obj_DX_140B412F0::read(DS* ds, bool flag) {
     }
 }
 
+
+// Generalized DS array deserializers (u32/bits chains + loop)
+struct Elem_DX_140B26690 { unsigned char p[0x198]; void read(DS* ds, bool flag); };
+struct Arr_DX_140B26690 { Elem_DX_140B26690* data; int count; int cap; void* alloc; void resize(unsigned int n); };
+#pragma pack(push, 1)
+struct Obj_DX_140B26690 {
+    unsigned char p0[0x20];
+    Arr_DX_140B26690 arr;
+    unsigned char fl_38;
+    unsigned char p1[0x3];
+    unsigned int u_3C;
+    void read(DS* ds, bool flag);
+};
+#pragma pack(pop)
+void Obj_DX_140B26690::read(DS* ds, bool flag) {
+    { unsigned int n = 0; ds_read_u32(ds, &n); arr.resize(n); }
+    { unsigned int v = 0; ds_read_u32(ds, &v); u_3C = v; }
+    { unsigned char b = 0; ds_read_bits(ds, &b); fl_38 = static_cast<unsigned char>(b >> 7); }
+    int cnt = arr.count;
+    for (int i = 0; i < cnt; ++i) {
+        arr.data[i].read(ds, flag);
+    }
+}
+
+struct Elem_DX_140B26750 { unsigned char p[0x198]; void read(DS* ds, bool flag); };
+struct Arr_DX_140B26750 { Elem_DX_140B26750* data; int count; int cap; void* alloc; void resize(unsigned int n); };
+#pragma pack(push, 1)
+struct Obj_DX_140B26750 {
+    unsigned char p0[0x20];
+    Arr_DX_140B26750 arr;
+    unsigned int u_38;
+    unsigned int u_3C;
+    void read(DS* ds, bool flag);
+};
+#pragma pack(pop)
+void Obj_DX_140B26750::read(DS* ds, bool flag) {
+    { unsigned int n = 0; ds_read_u32(ds, &n); arr.resize(n); }
+    { unsigned int v = 0; ds_read_u32(ds, &v); u_38 = v; }
+    { unsigned int v = 0; ds_read_u32(ds, &v); u_3C = v; }
+    int cnt = arr.count;
+    for (int i = 0; i < cnt; ++i) {
+        arr.data[i].read(ds, flag);
+    }
+}
+
+struct Elem_DX_140B26A10 { unsigned char p[0x198]; void read(DS* ds, bool flag); };
+struct Arr_DX_140B26A10 { Elem_DX_140B26A10* data; int count; int cap; void* alloc; void resize(unsigned int n); };
+#pragma pack(push, 1)
+struct Obj_DX_140B26A10 {
+    unsigned char p0[0x20];
+    Arr_DX_140B26A10 arr;
+    unsigned int u_38;
+    unsigned char fl_3C;
+    unsigned char p1[0x3];
+    unsigned int u_40;
+    void read(DS* ds, bool flag);
+};
+#pragma pack(pop)
+void Obj_DX_140B26A10::read(DS* ds, bool flag) {
+    { unsigned int n = 0; ds_read_u32(ds, &n); arr.resize(n); }
+    { unsigned int v = 0; ds_read_u32(ds, &v); u_38 = v; }
+    { unsigned int v = 0; ds_read_u32(ds, &v); u_40 = v; }
+    { unsigned char b = 0; ds_read_bits(ds, &b); fl_3C = static_cast<unsigned char>(b >> 7); }
+    int cnt = arr.count;
+    for (int i = 0; i < cnt; ++i) {
+        arr.data[i].read(ds, flag);
+    }
+}
+
+struct Elem_DX_140B26C10 { unsigned char p[0x20A8]; void read(DS* ds, bool flag); };
+struct Arr_DX_140B26C10 { Elem_DX_140B26C10* data; int count; int cap; void* alloc; void resize(unsigned int n); };
+#pragma pack(push, 1)
+struct Obj_DX_140B26C10 {
+    unsigned char p0[0x20];
+    Arr_DX_140B26C10 arr;
+    unsigned int u_38;
+    void read(DS* ds, bool flag);
+};
+#pragma pack(pop)
+void Obj_DX_140B26C10::read(DS* ds, bool flag) {
+    { unsigned int n = 0; ds_read_u32(ds, &n); arr.resize(n); }
+    { unsigned int v = 0; ds_read_u32(ds, &v); u_38 = v; }
+    int cnt = arr.count;
+    for (int i = 0; i < cnt; ++i) {
+        arr.data[i].read(ds, flag);
+    }
+}
+
+struct Elem_DX_140B28230 { unsigned char p[0xA0]; void read(DS* ds, bool flag); };
+struct Arr_DX_140B28230 { Elem_DX_140B28230* data; int count; int cap; void* alloc; void resize(unsigned int n); };
+#pragma pack(push, 1)
+struct Obj_DX_140B28230 {
+    unsigned char p0[0x20];
+    Arr_DX_140B28230 arr;
+    unsigned char fl_38;
+    void read(DS* ds, bool flag);
+};
+#pragma pack(pop)
+void Obj_DX_140B28230::read(DS* ds, bool flag) {
+    { unsigned int n = 0; ds_read_u32(ds, &n); arr.resize(n); }
+    { unsigned char b = 0; ds_read_bits(ds, &b); fl_38 = static_cast<unsigned char>(b >> 7); }
+    int cnt = arr.count;
+    for (int i = 0; i < cnt; ++i) {
+        arr.data[i].read(ds, flag);
+    }
+}
+
+struct Elem_DX_140B30ED0 { unsigned char p[0x11C]; void read(DS* ds, bool flag); };
+struct Arr_DX_140B30ED0 { Elem_DX_140B30ED0* data; int count; int cap; void* alloc; void resize(unsigned int n); };
+#pragma pack(push, 1)
+struct Obj_DX_140B30ED0 {
+    unsigned char p0[0x20];
+    Arr_DX_140B30ED0 arr;
+    unsigned int u_38;
+    void read(DS* ds, bool flag);
+};
+#pragma pack(pop)
+void Obj_DX_140B30ED0::read(DS* ds, bool flag) {
+    { unsigned int n = 0; ds_read_u32(ds, &n); arr.resize(n); }
+    { unsigned int v = 0; ds_read_u32(ds, &v); u_38 = v; }
+    int cnt = arr.count;
+    for (int i = 0; i < cnt; ++i) {
+        arr.data[i].read(ds, flag);
+    }
+}
+
+struct Elem_DX_140B30F70 { unsigned char p[0x28]; void read(DS* ds, bool flag); };
+struct Arr_DX_140B30F70 { Elem_DX_140B30F70* data; int count; int cap; void* alloc; void resize(unsigned int n); };
+#pragma pack(push, 1)
+struct Obj_DX_140B30F70 {
+    unsigned char p0[0x20];
+    unsigned char fl_20;
+    unsigned char p1[0x3];
+    unsigned int u_24;
+    unsigned int u_28;
+    unsigned char p2[0x4];
+    Arr_DX_140B30F70 arr;
+    unsigned int u_48;
+    void read(DS* ds, bool flag);
+};
+#pragma pack(pop)
+void Obj_DX_140B30F70::read(DS* ds, bool flag) {
+    { unsigned char b = 0; ds_read_bits(ds, &b); fl_20 = static_cast<unsigned char>(b >> 7); }
+    { unsigned int v = 0; ds_read_u32(ds, &v); u_24 = v; }
+    { unsigned int v = 0; ds_read_u32(ds, &v); u_28 = v; }
+    { unsigned int n = 0; ds_read_u32(ds, &n); arr.resize(n); }
+    { unsigned int v = 0; ds_read_u32(ds, &v); u_48 = v; }
+    int cnt = arr.count;
+    for (int i = 0; i < cnt; ++i) {
+        arr.data[i].read(ds, flag);
+    }
+}
+
+struct Elem_DX_140B31280 { unsigned char p[0x124]; void read(DS* ds, bool flag); };
+struct Arr_DX_140B31280 { Elem_DX_140B31280* data; int count; int cap; void* alloc; void resize(unsigned int n); };
+#pragma pack(push, 1)
+struct Obj_DX_140B31280 {
+    unsigned char p0[0x20];
+    unsigned int u_20;
+    unsigned int u_24;
+    Arr_DX_140B31280 arr;
+    unsigned int u_40;
+    void read(DS* ds, bool flag);
+};
+#pragma pack(pop)
+void Obj_DX_140B31280::read(DS* ds, bool flag) {
+    { unsigned int v = 0; ds_read_u32(ds, &v); u_20 = v; }
+    { unsigned int v = 0; ds_read_u32(ds, &v); u_24 = v; }
+    { unsigned int n = 0; ds_read_u32(ds, &n); arr.resize(n); }
+    { unsigned int v = 0; ds_read_u32(ds, &v); u_40 = v; }
+    int cnt = arr.count;
+    for (int i = 0; i < cnt; ++i) {
+        arr.data[i].read(ds, flag);
+    }
+}
+
+struct Elem_DX_140B31C80 { unsigned char p[0x20]; void read(DS* ds, bool flag); };
+struct Arr_DX_140B31C80 { Elem_DX_140B31C80* data; int count; int cap; void* alloc; void resize(unsigned int n); };
+#pragma pack(push, 1)
+struct Obj_DX_140B31C80 {
+    unsigned char p0[0x20];
+    Arr_DX_140B31C80 arr;
+    unsigned char fl_38;
+    void read(DS* ds, bool flag);
+};
+#pragma pack(pop)
+void Obj_DX_140B31C80::read(DS* ds, bool flag) {
+    { unsigned int n = 0; ds_read_u32(ds, &n); arr.resize(n); }
+    { unsigned char b = 0; ds_read_bits(ds, &b); fl_38 = static_cast<unsigned char>(b >> 7); }
+    int cnt = arr.count;
+    for (int i = 0; i < cnt; ++i) {
+        arr.data[i].read(ds, flag);
+    }
+}
+
+
+// Generalized DS array deserializers (u32/bits chains + loop)
+struct Elem_DX_140B2ACC0 { unsigned char p[0x38]; void read(DS* ds, bool flag); };
+struct Arr_DX_140B2ACC0 { Elem_DX_140B2ACC0* data; int count; int cap; void* alloc; void resize(unsigned int n); };
+#pragma pack(push, 1)
+struct Obj_DX_140B2ACC0 {
+    unsigned char p0[0x20];
+    Arr_DX_140B2ACC0 arr;
+    unsigned int bu_38;
+    void read(DS* ds, bool flag);
+};
+#pragma pack(pop)
+void Obj_DX_140B2ACC0::read(DS* ds, bool flag) {
+    { unsigned int n = 0; ds_read_u32(ds, &n); arr.resize(n); }
+    { unsigned char b = 0; ds_read_bits(ds, &b); bu_38 = static_cast<unsigned int>(b) >> 5; }
+    int cnt = arr.count;
+    for (int i = 0; i < cnt; ++i) {
+        arr.data[i].read(ds, flag);
+    }
+}
+
+struct Elem_DX_140B32FF0 { unsigned char p[0x4]; void read(DS* ds, bool flag); };
+struct Arr_DX_140B32FF0 { Elem_DX_140B32FF0* data; int count; int cap; void* alloc; void resize(unsigned int n); };
+#pragma pack(push, 1)
+struct Obj_DX_140B32FF0 {
+    unsigned char p0[0x20];
+    unsigned int bu_20;
+    unsigned int u_24;
+    Arr_DX_140B32FF0 arr;
+    void read(DS* ds, bool flag);
+};
+#pragma pack(pop)
+void Obj_DX_140B32FF0::read(DS* ds, bool flag) {
+    { unsigned char b = 0; ds_read_bits(ds, &b); bu_20 = static_cast<unsigned int>(b) >> 4; }
+    { unsigned int v = 0; ds_read_u32(ds, &v); u_24 = v; }
+    { unsigned int n = 0; ds_read_u32(ds, &n); arr.resize(n); }
+    int cnt = arr.count;
+    for (int i = 0; i < cnt; ++i) {
+        arr.data[i].read(ds, flag);
+    }
+}
+
+struct Elem_DX_140B3BE60 { unsigned char p[0x38]; void read(DS* ds, bool flag); };
+struct Arr_DX_140B3BE60 { Elem_DX_140B3BE60* data; int count; int cap; void* alloc; void resize(unsigned int n); };
+#pragma pack(push, 1)
+struct Obj_DX_140B3BE60 {
+    unsigned char p0[0x20];
+    Arr_DX_140B3BE60 arr;
+    unsigned int bu_38;
+    void read(DS* ds, bool flag);
+};
+#pragma pack(pop)
+void Obj_DX_140B3BE60::read(DS* ds, bool flag) {
+    { unsigned int n = 0; ds_read_u32(ds, &n); arr.resize(n); }
+    { unsigned char b = 0; ds_read_bits(ds, &b); bu_38 = static_cast<unsigned int>(b) >> 5; }
+    int cnt = arr.count;
+    for (int i = 0; i < cnt; ++i) {
+        arr.data[i].read(ds, flag);
+    }
+}
+
 } // namespace wow
