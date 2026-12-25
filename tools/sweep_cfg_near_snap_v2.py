@@ -10,7 +10,7 @@ import pefile
 
 sys.path.insert(0, os.path.dirname(__file__))
 import match, msvc_env, sweep_proto261_gen as sp
-from sweep_cfg_lifter_v20_typed_globals import CPP_HEADER as V9_HDR
+from sweep_cfg_lifter_v23_exact_call_widths import CPP_HEADER as V9_HDR
 
 BASE = 0x140000000
 FN_RE = re.compile(r'(__declspec\(noinline\)\s+(?:void|uint64_t|uint32_t|uint8_t|float|double|__m128)\s+\w+_([0-9a-f]{9})\([^)]*\)\s*\{.*?\n\})', re.DOTALL)
@@ -123,7 +123,7 @@ def main():
             idx += 1
         return out
 
-    dirs = ['scratch/cfg_v11', 'scratch/cfg_v15', 'scratch/cfg_v18', 'scratch/cfg_v20']
+    dirs = ['scratch/cfg_v23']
     near_vas = set()
     for d in dirs:
         for obj in glob.glob(f'{d}/*.obj'):
