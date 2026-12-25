@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Multi-core MSVC near-miss permuter built on top of tools/match.py.
+"""Multi-core, multi-round MSVC near-miss permuter built on top of tools/match.py.
 
-Caches the Visual Studio vcvars64 environment once at startup (10x faster than
-invoking vcvars64.bat per compile), generates smart C++ micro-variants around a
-near-miss function, compiles them in parallel, and writes the winning file if a
-100% byte-exact match is found.
+Uses the persistent MSVC environment cache (tools/msvc_env.py) for zero-lag
+compiles, supports both MSVC 14.29 and 14.28.29910 (--msvc 14.28), and runs
+multi-round beam/hill-climbing search across all physical CPU cores to push
+90%+ near-misses all the way to 100% byte-exact match with zero AI tokens.
 
 Usage:
-  python tools/permute_match.py src/game/block_000.cpp sub_140004140
+  python tools/permute_match.py src/game/block_000.cpp sub_140004140 --rounds 4 --beam 4 --msvc 14.28 --apply
 """
 
 from __future__ import annotations
@@ -26,65 +26,61 @@ import pefile  # type: ignore
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import match as m  # noqa: E402
+from batch_compile import eval_variants_megapack  # noqa: E402
+from msvc_env import get_msvc_env  # noqa: E402
+from scratch_dir import make_temp_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def capture_msvc_env(vcvars: Path) -> dict[str, str]:
-    msvc_root = vcvars.parent.parent.parent / "Tools" / "MSVC"
-    ver_arg = ""
-    if msvc_root.is_dir() and any(p.name.startswith("14.29") for p in msvc_root.iterdir()):
-        ver_arg = " -vcvars_ver=14.29"
-    cmd = f'call "{vcvars}"{ver_arg} >nul && set'
-    proc = subprocess.run(["cmd", "/c", cmd], capture_output=True, text=True, check=True)
-    env: dict[str, str] = {}
-    for line in proc.stdout.splitlines():
-        if "=" in line:
-            k, v = line.split("=", 1)
-            env[k] = v
-    return env
-
-
-def load_target(func_name: str) -> tuple[bytes, int]:
+def load_target(func_name: str, target_addr: str | None = None, target_size: int | None = None) -> tuple[bytes, int]:
     exe = m.find_unpacked_exe()
     if not exe:
         raise RuntimeError("Unpacked wow_world_module.exe not found.")
+    pe = pefile.PE(str(exe), fast_load=True)
+    if target_addr and target_size:
+        addr = int(target_addr, 16)
+        rva = addr - pe.OPTIONAL_HEADER.ImageBase
+        return m.read_rva(pe, rva, target_size), target_size
     with m.CSV_PATH.open("r", encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
-            if row["name"].strip() == func_name:
-                rva = int(row["rva"], 16)
-                size = int(row["size"])
-                pe = pefile.PE(str(exe), fast_load=True)
-                return m.read_rva(pe, rva, size), size
-    raise RuntimeError(f"Function {func_name} not found in config/functions.csv")
+            if target_addr:
+                if int(row["address"], 16) == int(target_addr, 16):
+                    return m.read_rva(pe, int(row["rva"], 16), int(row["size"])), int(row["size"])
+            elif row["name"].strip() == func_name:
+                return m.read_rva(pe, int(row["rva"], 16), int(row["size"])), int(row["size"])
+    raise RuntimeError(f"Function {target_addr or func_name} not found in config/functions.csv")
 
 
-def generate_variants(source: str, func_name: str) -> list[tuple[str, str]]:
-    """Generates targeted single-step C++ micro-variants inside the target function."""
+def extract_func_span(source: str, func_name: str) -> tuple[int, int] | None:
     idx = source.find(func_name)
     if idx == -1:
-        return [("original", source)]
+        return None
     brace_start = source.find("{", idx)
     if brace_start == -1:
-        return [("original", source)]
+        return None
     depth = 0
-    brace_end = -1
     for i in range(brace_start, len(source)):
         if source[i] == "{":
             depth += 1
         elif source[i] == "}":
             depth -= 1
             if depth == 0:
-                brace_end = i + 1
-                break
-    if brace_end == -1:
-        return [("original", source)]
+                return (brace_start, i + 1)
+    return None
 
+
+def generate_variants(source: str, func_name: str) -> list[tuple[str, str]]:
+    """Generates rich single-step C++ micro-variants inside the target function."""
+    span = extract_func_span(source, func_name)
+    if span is None:
+        return [("original", source)]
+    brace_start, brace_end = span
     prefix = source[:brace_start]
     body = source[brace_start:brace_end]
     suffix = source[brace_end:]
 
-    variants: list[tuple[str, str]] = [("original", source)]
+    variants: list[tuple[str, str]] = []
     seen = {body}
 
     def add(label: str, new_body: str) -> None:
@@ -92,23 +88,27 @@ def generate_variants(source: str, func_name: str) -> list[tuple[str, str]]:
             seen.add(new_body)
             variants.append((label, prefix + new_body + suffix))
 
-    # 1. Integer type swaps
+    # 1. Integer / signedness / width swaps
     type_swaps = [
         ("int32_t", "uint32_t"),
         ("uint32_t", "int32_t"),
         ("int64_t", "uint64_t"),
         ("uint64_t", "int64_t"),
         ("int ", "uint32_t "),
+        ("int ", "unsigned int "),
         ("unsigned int", "int"),
+        ("unsigned int", "unsigned long long"),
+        ("unsigned long long", "long long"),
+        ("unsigned long long", "unsigned int"),
         ("size_t", "uint32_t"),
         ("size_t", "int64_t"),
     ]
     for a, b in type_swaps:
         if a in body:
-            add(f"type:{a}->{b}", body.replace(a, b, 1))
-            add(f"type_all:{a}->{b}", body.replace(a, b))
+            add(f"type1:{a}->{b}", body.replace(a, b, 1))
+            add(f"typeall:{a}->{b}", body.replace(a, b))
 
-    # 2. Increment style swaps
+    # 2. Increment / decrement style swaps
     for pat, repl, tag in [
         (r"\b(\w+)\+\+", r"++\1", "post->pre"),
         (r"\+\+(\w+)\b", r"\1++", "pre->post"),
@@ -118,43 +118,64 @@ def generate_variants(source: str, func_name: str) -> list[tuple[str, str]]:
         nb = re.sub(pat, repl, body)
         add(tag, nb)
 
-    # 3. Pointer null checks & zero comparisons
+    # 3. Null / zero comparison & negation swaps
     for a, b in [
         ("== nullptr", "== 0"),
         ("!= nullptr", "!= 0"),
         ("== 0", "== nullptr"),
         ("!= 0", "!= nullptr"),
+        ("if (!", "if (0 == "),
+        ("if (0 == ", "if (!"),
+        ("!= 0)", ")"),
     ]:
         if a in body:
-            add(f"null:{a}->{b}", body.replace(a, b))
+            add(f"cmp:{a}->{b}", body.replace(a, b, 1))
+            add(f"cmpall:{a}->{b}", body.replace(a, b))
 
-    # 4. Adjacent local declaration swaps (helps MSVC register/stack allocation)
+    # 4. Commutative comparison flips (changes MSVC branch/register allocation)
+    for pat, repl, tag in [
+        (r"(\b\w+\b)\s*==\s*(\b\w+\b)", r"\2 == \1", "comm_eq"),
+        (r"(\b\w+\b)\s*!=\s*(\b\w+\b)", r"\2 != \1", "comm_ne"),
+        (r"(\b\w+\b)\s*<\s*(\b\w+\b)", r"\2 > \1", "comm_lt"),
+        (r"(\b\w+\b)\s*<=\s*(\b\w+\b)", r"\2 >= \1", "comm_le"),
+    ]:
+        for m_obj in list(re.finditer(pat, body))[:8]:
+            nb = body[: m_obj.start()] + re.sub(pat, repl, m_obj.group(0), count=1) + body[m_obj.end() :]
+            add(f"{tag}@{m_obj.start()}", nb)
+
+    # 5. Adjacent independent statement swaps (nudges MSVC register/stack slot order)
     lines = body.splitlines(keepends=True)
     for i in range(1, len(lines) - 2):
         l1, l2 = lines[i].strip(), lines[i + 1].strip()
         if (
             l1.endswith(";")
             and l2.endswith(";")
-            and not any(k in l1 for k in ("return", "if", "for", "while", "switch", "goto", "break"))
-            and not any(k in l2 for k in ("return", "if", "for", "while", "switch", "goto", "break"))
+            and not any(k in l1 for k in ("return", "if", "for", "while", "switch", "goto", "break", "case", "{", "}"))
+            and not any(k in l2 for k in ("return", "if", "for", "while", "switch", "goto", "break", "case", "{", "}"))
         ):
             swapped = lines[:]
             swapped[i], swapped[i + 1] = swapped[i + 1], swapped[i]
             add(f"swap_lines:{i}", "".join(swapped))
 
+    # 6. Helper inline hint toggles in the file prefix (e.g. __forceinline <-> inline)
+    if "__forceinline" in prefix:
+        variants.append(("toggle_forceinline->inline", prefix.replace("__forceinline", "inline", 1) + body + suffix))
+    elif "static inline" in prefix:
+        variants.append(("toggle_inline->forceinline", prefix.replace("static inline", "static __forceinline", 1) + body + suffix))
+
     return variants
 
 
 def eval_variant(
-    args: tuple[int, str, str, str, bytes, dict[str, str], Path]
-) -> tuple[str, int, int, str]:
-    idx, label, code, func_name, target_bytes, env, tmp_dir = args
+    args: tuple[int, str, str, str, bytes, str, dict[str, str], Path]
+) -> tuple[str, int, int, int, str]:
+    idx, label, code, func_name, target_bytes, cl_exe, env, tmp_dir = args
     cpp = tmp_dir / f"cand_{idx}.cpp"
     obj = tmp_dir / f"cand_{idx}.obj"
     cpp.write_text(code, encoding="utf-8")
     proc = subprocess.run(
         [
-            "cl.exe",
+            cl_exe,
             "/nologo",
             "/c",
             "/O2",
@@ -172,60 +193,116 @@ def eval_variant(
         cwd=str(ROOT),
     )
     if proc.returncode != 0 or not obj.is_file():
-        return (label, -1, len(target_bytes), code)
+        return (label, -1, len(target_bytes), 999999, code)
+    parts = [p for p in func_name.split("::") if p]
     for sym, fn_bytes, relocs in m.extract_coff_functions(obj):
-        if func_name in sym:
+        if all(p in sym for p in parts):
             matched, total = m.compare_bytes(fn_bytes, relocs, target_bytes)
-            if len(fn_bytes) == len(target_bytes) and matched == total:
-                return (label, total, total, code)
-            return (label, matched, max(total, len(fn_bytes)), code)
-    return (label, -1, len(target_bytes), code)
+            len_diff = abs(len(fn_bytes) - len(target_bytes))
+            return (label, matched, max(total, len(fn_bytes)), len_diff, code)
+    return (label, -1, len(target_bytes), 999999, code)
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Multi-core MSVC near-miss permuter.")
+    ap = argparse.ArgumentParser(description="Multi-core, multi-round MSVC near-miss permuter.")
     ap.add_argument("cpp", help="Path to C++ source file")
-    ap.add_argument("func", help="Target function symbol name (e.g. sub_140004140)")
-    ap.add_argument("--workers", type=int, default=max(2, (os.cpu_count() or 4) // 2))
+    ap.add_argument("func", help="Target function symbol name (e.g. sub_140004140 or get)")
+    ap.add_argument("--target", help="Optional hex address if symbol name is not sub_XXXXXXXX")
+    ap.add_argument("--size", type=int, help="Optional raw byte size when bypassing CSV lookup")
+    ap.add_argument("--msvc", default="14.29", help="MSVC toolset version: 14.29 (default) or 14.28")
+    ap.add_argument("--rounds", type=int, default=3, help="Multi-round hill-climbing depth (default: 3)")
+    ap.add_argument("--beam", type=int, default=3, help="Top candidates kept per round (default: 3)")
+    ap.add_argument("--workers", type=int, default=min(8, max(2, (os.cpu_count() or 8) // 2)))
+    ap.add_argument("--megapack", action="store_true", default=True, help="Pack 24 variants per cl.exe call (10x-30x faster)")
+    ap.add_argument("--no-megapack", dest="megapack", action="store_false", help="Disable mega-pack batching")
+    ap.add_argument("--pack-size", type=int, default=24, help="Variants per mega-pack .cpp (default: 24)")
     ap.add_argument("--apply", action="store_true", help="Write winning 100%% match back to cpp file")
     args = ap.parse_args()
 
     cpp_path = Path(args.cpp)
     if not cpp_path.is_absolute():
         cpp_path = ROOT / cpp_path
-    vcvars = m.find_vcvars()
-    if not vcvars:
-        raise SystemExit("Visual Studio vcvars64.bat not found.")
 
-    target_bytes, target_size = load_target(args.func)
+    target_bytes, target_size = load_target(args.func, args.target, args.size)
     source = cpp_path.read_text(encoding="utf-8")
-    variants = generate_variants(source, args.func)
-    print(f"Testing {len(variants)} variants for {args.func} ({target_size}B) across {args.workers} workers...")
-    env = capture_msvc_env(vcvars)
+    cl_exe, env = get_msvc_env(args.msvc)
+    sym_needle = args.func
+    use_megapack = args.megapack and ("#include" not in source)
 
-    best = ("original", -1, target_size, source)
-    with tempfile.TemporaryDirectory(prefix="sf_perm_") as td:
+    print(
+        f"Permuting {args.func} ({target_size}B) | MSVC {args.msvc} | "
+        f"rounds={args.rounds}, beam={args.beam}, workers={args.workers}, megapack={use_megapack}"
+    )
+
+    with make_temp_dir("sf_perm_") as td:
         tmp_dir = Path(td)
-        tasks = [
-            (i, label, code, args.func, target_bytes, env, tmp_dir)
-            for i, (label, code) in enumerate(variants)
-        ]
-        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-            for res in pool.map(eval_variant, tasks):
-                label, matched, total, code = res
-                if matched > best[1]:
+        base_res = eval_variant((0, "original", source, sym_needle, target_bytes, cl_exe, env, tmp_dir))
+        best = base_res
+        print(f"  Baseline: {base_res[1]}/{base_res[2]} (len_diff={base_res[3]})")
+        if best[1] == target_size and best[2] == target_size and best[3] == 0:
+            print("Already 100% exact!")
+            return
+
+        beam: list[tuple[str, int, int, int, str]] = [base_res]
+        seen_codes = {source}
+        counter = 1
+
+        for rnd in range(1, args.rounds + 1):
+            round_items: list[tuple[str, str]] = []
+            for parent_lbl, _pm, _pt, _pd, parent_code in beam:
+                for v_lbl, v_code in generate_variants(parent_code, args.func):
+                    if v_code in seen_codes:
+                        continue
+                    seen_codes.add(v_code)
+                    full_lbl = v_lbl if parent_lbl == "original" else f"{parent_lbl} + {v_lbl}"
+                    round_items.append((full_lbl, v_code))
+
+            if not round_items:
+                print(f"Round {rnd}: no new variants to test.")
+                break
+
+            print(f"Round {rnd}: testing {len(round_items)} variants across {args.workers} cores...")
+            if use_megapack:
+                results = eval_variants_megapack(
+                    round_items,
+                    sym_needle,
+                    target_bytes,
+                    msvc_ver=args.msvc,
+                    pack_size=args.pack_size,
+                    workers=args.workers,
+                )
+            else:
+                round_tasks = []
+                for full_lbl, v_code in round_items:
+                    round_tasks.append((counter, full_lbl, v_code, sym_needle, target_bytes, cl_exe, env, tmp_dir))
+                    counter += 1
+                results = []
+                with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+                    for res in pool.map(eval_variant, round_tasks):
+                        results.append(res)
+
+            for res in results:
+                label, matched, total, len_diff, code = res
+                if matched > best[1] or (matched == best[1] and len_diff < best[3]):
                     best = res
                     pct = (100.0 * matched / total) if total else 0.0
-                    print(f"  New best: {label:<24s} -> {matched}/{total} ({pct:.1f}%)")
-                if matched == total and total == target_size:
-                    print(f"EXACT 100% MATCH FOUND via [{label}]!")
+                    print(f"  New best: [{label}] -> {matched}/{total} ({pct:.2f}%, len_diff={len_diff})")
+                if matched == target_size and total == target_size and len_diff == 0:
+                    print(f"EXACT 100% MATCH FOUND in round {rnd} via [{label}]!")
                     if args.apply:
                         cpp_path.write_text(code, encoding="utf-8")
                         print(f"Applied winning variant to {cpp_path}")
                     return
 
+            # Rank by (matched desc, -len_diff desc) and keep top `beam` unique improvements/peers
+            valid = [r for r in results if r[1] >= 0]
+            valid.sort(key=lambda r: (r[1], -r[3]), reverse=True)
+            beam = valid[: args.beam]
+            if not beam:
+                break
+
     pct = (100.0 * best[1] / best[2]) if best[2] else 0.0
-    print(f"Best result: [{best[0]}] {best[1]}/{best[2]} ({pct:.1f}%)")
+    print(f"Best result: [{best[0]}] {best[1]}/{best[2]} ({pct:.2f}%, len_diff={best[3]})")
 
 
 if __name__ == "__main__":
