@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 250290,
-  "matched_functions": 68557,
-  "wip_functions": 146704,
-  "total_bytes": 39631050,
-  "matched_bytes": 5734111,
-  "wip_bytes": 26495538,
-  "matched_percent_bytes": 14.4687,
-  "matched_percent_functions": 27.391,
+  "total_functions": 250156,
+  "matched_functions": 68686,
+  "wip_functions": 146483,
+  "total_bytes": 39597045,
+  "matched_bytes": 5787858,
+  "wip_bytes": 26425195,
+  "matched_percent_bytes": 14.6169,
+  "matched_percent_functions": 27.4573,
   "units": {
     "": {
       "total_f": 1530,
@@ -935,11 +935,11 @@
       "wip_f": 1226
     },
     "src/game/block_130.cpp": {
-      "total_f": 1204,
-      "total_b": 296788,
+      "total_f": 941,
+      "total_b": 209036,
       "matched_f": 11,
       "matched_b": 188,
-      "wip_f": 1000
+      "wip_f": 779
     },
     "src/game/block_131.cpp": {
       "total_f": 405,
@@ -3389,6 +3389,265 @@
       "total_b": 11756,
       "matched_f": 10,
       "matched_b": 11756,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jcapimin.c": {
+      "total_f": 1,
+      "total_b": 209,
+      "matched_f": 1,
+      "matched_b": 209,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jccoefct.c": {
+      "total_f": 4,
+      "total_b": 2472,
+      "matched_f": 4,
+      "matched_b": 2472,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jccolor.c": {
+      "total_f": 6,
+      "total_b": 1853,
+      "matched_f": 6,
+      "matched_b": 1853,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jcdctmgr.c": {
+      "total_f": 2,
+      "total_b": 1961,
+      "matched_f": 2,
+      "matched_b": 1961,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jchuff.c": {
+      "total_f": 2,
+      "total_b": 680,
+      "matched_f": 2,
+      "matched_b": 680,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jcmainct.c": {
+      "total_f": 2,
+      "total_b": 259,
+      "matched_f": 2,
+      "matched_b": 259,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jcmarker.c": {
+      "total_f": 2,
+      "total_b": 186,
+      "matched_f": 2,
+      "matched_b": 186,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jcomapi.c": {
+      "total_f": 4,
+      "total_b": 178,
+      "matched_f": 4,
+      "matched_b": 178,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jcparam.c": {
+      "total_f": 2,
+      "total_b": 146,
+      "matched_f": 2,
+      "matched_b": 146,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jcphuff.c": {
+      "total_f": 3,
+      "total_b": 413,
+      "matched_f": 3,
+      "matched_b": 413,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jcprepct.c": {
+      "total_f": 2,
+      "total_b": 1366,
+      "matched_f": 2,
+      "matched_b": 1366,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jcsample.c": {
+      "total_f": 7,
+      "total_b": 2311,
+      "matched_f": 7,
+      "matched_b": 2311,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jdapimin.c": {
+      "total_f": 1,
+      "total_b": 440,
+      "matched_f": 1,
+      "matched_b": 440,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jdatadst.c": {
+      "total_f": 2,
+      "total_b": 137,
+      "matched_f": 2,
+      "matched_b": 137,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jdcoefct.c": {
+      "total_f": 6,
+      "total_b": 4239,
+      "matched_f": 6,
+      "matched_b": 4239,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jdcolor.c": {
+      "total_f": 6,
+      "total_b": 1457,
+      "matched_f": 6,
+      "matched_b": 1457,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jddctmgr.c": {
+      "total_f": 1,
+      "total_b": 161,
+      "matched_f": 1,
+      "matched_b": 161,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jdhuff.c": {
+      "total_f": 4,
+      "total_b": 1850,
+      "matched_f": 4,
+      "matched_b": 1850,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jdinput.c": {
+      "total_f": 2,
+      "total_b": 161,
+      "matched_f": 2,
+      "matched_b": 161,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jdmainct.c": {
+      "total_f": 2,
+      "total_b": 594,
+      "matched_f": 2,
+      "matched_b": 594,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jdmarker.c": {
+      "total_f": 11,
+      "total_b": 3033,
+      "matched_f": 11,
+      "matched_b": 3033,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jdmaster.c": {
+      "total_f": 1,
+      "total_b": 121,
+      "matched_f": 1,
+      "matched_b": 121,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jdmerge.c": {
+      "total_f": 5,
+      "total_b": 1642,
+      "matched_f": 5,
+      "matched_b": 1642,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jdphuff.c": {
+      "total_f": 6,
+      "total_b": 3018,
+      "matched_f": 6,
+      "matched_b": 3018,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jdpostct.c": {
+      "total_f": 4,
+      "total_b": 784,
+      "matched_f": 4,
+      "matched_b": 784,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jdsample.c": {
+      "total_f": 6,
+      "total_b": 1592,
+      "matched_f": 6,
+      "matched_b": 1592,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jerror.c": {
+      "total_f": 3,
+      "total_b": 410,
+      "matched_f": 3,
+      "matched_b": 410,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jfdctfst.c": {
+      "total_f": 1,
+      "total_b": 1779,
+      "matched_f": 1,
+      "matched_b": 1779,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jfdctint.c": {
+      "total_f": 1,
+      "total_b": 1338,
+      "matched_f": 1,
+      "matched_b": 1338,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jidctflt.c": {
+      "total_f": 1,
+      "total_b": 2224,
+      "matched_f": 1,
+      "matched_b": 2224,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jidctfst.c": {
+      "total_f": 1,
+      "total_b": 1867,
+      "matched_f": 1,
+      "matched_b": 1867,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jidctint.c": {
+      "total_f": 1,
+      "total_b": 2462,
+      "matched_f": 1,
+      "matched_b": 2462,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jidctred.c": {
+      "total_f": 3,
+      "total_b": 3196,
+      "matched_f": 3,
+      "matched_b": 3196,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jmemnobs.c": {
+      "total_f": 1,
+      "total_b": 16,
+      "matched_f": 1,
+      "matched_b": 16,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jquant1.c": {
+      "total_f": 10,
+      "total_b": 3194,
+      "matched_f": 10,
+      "matched_b": 3194,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jquant2.c": {
+      "total_f": 11,
+      "total_b": 5877,
+      "matched_f": 11,
+      "matched_b": 5877,
+      "wip_f": 0
+    },
+    "third_party/libjpeg-6b/jutils.c": {
+      "total_f": 2,
+      "total_b": 121,
+      "matched_f": 2,
+      "matched_b": 121,
       "wip_f": 0
     },
     "third_party/libpng-1.6.37/png.c": {
