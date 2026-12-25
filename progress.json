@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 250908,
-  "matched_functions": 67847,
-  "wip_functions": 147795,
-  "total_bytes": 39720318,
-  "matched_bytes": 5523788,
-  "wip_bytes": 26754527,
-  "matched_percent_bytes": 13.9067,
-  "matched_percent_functions": 27.0406,
+  "total_functions": 250895,
+  "matched_functions": 67896,
+  "wip_functions": 147748,
+  "total_bytes": 39716988,
+  "matched_bytes": 5535548,
+  "wip_bytes": 26742021,
+  "matched_percent_bytes": 13.9375,
+  "matched_percent_functions": 27.0615,
   "units": {
     "": {
       "total_f": 1534,
@@ -158,11 +158,11 @@
       "wip_f": 976
     },
     "src/game/block_019.cpp": {
-      "total_f": 1563,
-      "total_b": 242245,
+      "total_f": 1559,
+      "total_b": 242035,
       "matched_f": 64,
       "matched_b": 1282,
-      "wip_f": 1256
+      "wip_f": 1253
     },
     "src/game/block_020.cpp": {
       "total_f": 1081,
@@ -179,11 +179,11 @@
       "wip_f": 664
     },
     "src/game/block_022.cpp": {
-      "total_f": 1228,
-      "total_b": 247653,
+      "total_f": 1174,
+      "total_b": 235507,
       "matched_f": 44,
       "matched_b": 977,
-      "wip_f": 953
+      "wip_f": 911
     },
     "src/game/block_023.cpp": {
       "total_f": 1783,
@@ -921,11 +921,11 @@
       "wip_f": 1077
     },
     "src/game/block_128.cpp": {
-      "total_f": 1373,
-      "total_b": 279123,
+      "total_f": 1371,
+      "total_b": 276928,
       "matched_f": 14,
       "matched_b": 296,
-      "wip_f": 1109
+      "wip_f": 1107
     },
     "src/game/block_129.cpp": {
       "total_f": 1510,
@@ -984,15 +984,15 @@
       "wip_f": 1217
     },
     "src/game/block_137.cpp": {
-      "total_f": 1420,
-      "total_b": 280591,
+      "total_f": 1419,
+      "total_b": 280158,
       "matched_f": 14,
       "matched_b": 276,
       "wip_f": 1149
     },
     "src/game/block_138.cpp": {
-      "total_f": 737,
-      "total_b": 257169,
+      "total_f": 736,
+      "total_b": 257063,
       "matched_f": 21,
       "matched_b": 513,
       "wip_f": 577
@@ -2906,6 +2906,83 @@
       "total_b": 8580,
       "matched_f": 44,
       "matched_b": 8580,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow-combo/lapi.c": {
+      "total_f": 1,
+      "total_b": 123,
+      "matched_f": 1,
+      "matched_b": 123,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow-combo/lfunc.c": {
+      "total_f": 1,
+      "total_b": 81,
+      "matched_f": 1,
+      "matched_b": 81,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow-u32/llex.c": {
+      "total_f": 4,
+      "total_b": 1923,
+      "matched_f": 4,
+      "matched_b": 1923,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow-u32/lvm.c": {
+      "total_f": 1,
+      "total_b": 160,
+      "matched_f": 1,
+      "matched_b": 160,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow/lapi.c": {
+      "total_f": 2,
+      "total_b": 149,
+      "matched_f": 2,
+      "matched_b": 149,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow/lauxlib.c": {
+      "total_f": 6,
+      "total_b": 186,
+      "matched_f": 6,
+      "matched_b": 186,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow/lcode.c": {
+      "total_f": 23,
+      "total_b": 5065,
+      "matched_f": 23,
+      "matched_b": 5065,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow/ldebug.c": {
+      "total_f": 1,
+      "total_b": 32,
+      "matched_f": 1,
+      "matched_b": 32,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow/lfunc.c": {
+      "total_f": 1,
+      "total_b": 111,
+      "matched_f": 1,
+      "matched_b": 111,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow/lobject.c": {
+      "total_f": 3,
+      "total_b": 102,
+      "matched_f": 3,
+      "matched_b": 102,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow/lparser.c": {
+      "total_f": 6,
+      "total_b": 3828,
+      "matched_f": 6,
+      "matched_b": 3828,
       "wip_f": 0
     },
     "third_party/lua-5.1.4/lapi.c": {
