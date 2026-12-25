@@ -1,15 +1,15 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions**: 73628 / 251140 (29.32%)
-- **Matched bytes**: 6875432 / 39934941 (17.22%)
-- **Work in progress**: 143247 functions (25809309 bytes)
+- **Matched functions**: 74164 / 251667 (29.47%)
+- **Matched bytes**: 7067860 / 40126411 (17.61%)
+- **Work in progress**: 143239 functions (25808515 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 3837 | 630352 | 2331 | 0 |
+| `` | 4364 | 819552 | 2858 | 0 |
 | `src/game/action_11bb.cpp` | 10 | 2870 | 10 | 0 |
 | `src/game/atexit_dtor.cpp` | 70 | 7748 | 70 | 0 |
 | `src/game/block_000.cpp` | 133 | 135720 | 9 | 39 |
@@ -31,8 +31,8 @@
 | `src/game/block_017.cpp` | 1842 | 253919 | 58 | 1497 |
 | `src/game/block_018.cpp` | 1229 | 249595 | 31 | 976 |
 | `src/game/block_019.cpp` | 1550 | 241093 | 71 | 1239 |
-| `src/game/block_020.cpp` | 1081 | 222921 | 24 | 874 |
-| `src/game/block_021.cpp` | 866 | 216446 | 32 | 653 |
+| `src/game/block_020.cpp` | 1081 | 223824 | 28 | 871 |
+| `src/game/block_021.cpp` | 866 | 217813 | 37 | 648 |
 | `src/game/block_022.cpp` | 1126 | 228416 | 48 | 867 |
 | `src/game/block_023.cpp` | 1780 | 301585 | 28 | 1542 |
 | `src/game/block_024.cpp` | 1526 | 280033 | 7 | 1208 |
