@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 261108,
-  "matched_functions": 65650,
-  "wip_functions": 158172,
-  "total_bytes": 40402146,
-  "matched_bytes": 4129899,
-  "wip_bytes": 28406713,
-  "matched_percent_bytes": 10.222,
-  "matched_percent_functions": 25.1429,
+  "total_functions": 261073,
+  "matched_functions": 65660,
+  "wip_functions": 158137,
+  "total_bytes": 40400967,
+  "matched_bytes": 4137189,
+  "wip_bytes": 28400038,
+  "matched_percent_bytes": 10.2403,
+  "matched_percent_functions": 25.1501,
   "units": {
     "": {
       "total_f": 1677,
@@ -466,11 +466,11 @@
       "wip_f": 472
     },
     "src/game/block_063.cpp": {
-      "total_f": 567,
-      "total_b": 160007,
+      "total_f": 522,
+      "total_b": 151538,
       "matched_f": 44,
       "matched_b": 1782,
-      "wip_f": 413
+      "wip_f": 378
     },
     "src/game/block_064.cpp": {
       "total_f": 450,
@@ -1338,6 +1338,13 @@
       "total_b": 20844,
       "matched_f": 27,
       "matched_b": 20844,
+      "wip_f": 0
+    },
+    "src/game/lua_ev_dispatch5.cpp": {
+      "total_f": 10,
+      "total_b": 7290,
+      "matched_f": 10,
+      "matched_b": 7290,
       "wip_f": 0
     },
     "src/game/ms_init.cpp": {
