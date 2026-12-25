@@ -193584,6 +193584,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141d32a40,0x01d32a40,55,celt_celt_mode_info_141d32a40,matched,src/third_party/libcelt.c,
 0x0000000141D32A80,0x01D32A80,31,sub_141D32A80,matched,src/game/gx_api.cpp,
 0x0000000141D32AA0,0x01D32AA0,31,sub_141D32AA0,matched,src/game/gx_api.cpp,
+0x0000000141d32ac0,0x01d32ac0,243,celt_decode_with_ec,matched,src/third_party/celt-0.11.0/celt.c,
 0x0000000141D32CA0,0x01D32CA0,898,sub_141D32CA0,wip,src/game/block_116.cpp,0x02B05544
 0x0000000141D33030,0x01D33030,100,sub_141D33030,wip,src/game/block_116.cpp,0x02B05544
 0x0000000141D330A0,0x01D330A0,99,sub_141D330A0,wip,src/game/block_116.cpp,0x02A17C84
@@ -194501,6 +194502,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141D5F3C0,0x01D5F3C0,512,sub_141D5F3C0,wip,src/game/block_117.cpp,0x02B073B8
 0x0000000141D5F5C0,0x01D5F5C0,12,sub_141D5F5C0,matched,src/game/sweep_matched_01.cpp,
 0x0000000141d5f5d0,0x01d5f5d0,359,celt_normalise_bands_141d5f5d0,matched,src/third_party/libcelt.c,
+0x0000000141d5f740,0x01d5f740,2166,quant_all_bands,matched,src/third_party/celt-0.11.0/bands.c,
 0x0000000141D60A60,0x01D60A60,989,sub_141D60A60,wip,src/game/block_117.cpp,
 0x0000000141D60E40,0x01D60E40,30,sub_141D60E40,wip,src/game/block_117.cpp,0x02B073B8
 0x0000000141D60E60,0x01D60E60,153,sub_141D60E60,wip,src/game/block_117.cpp,0x02B071CC
@@ -194787,13 +194789,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141d6aa80,0x01d6aa80,304,FLAC__lpc_compute_best_order,matched,src/third_party/flac-1.2.1/lpc.c,
 0x0000000141d6abb0,0x01d6abb0,99,FLAC__lpc_compute_expected_bits_per_residual_sample,matched,src/third_party/flac-1.2.1/lpc.c,
 0x0000000141d6ac20,0x01d6ac20,74,FLAC__lpc_compute_expected_bits_per_residual_sample_with_err,matched,src/third_party/flac-1.2.1/lpc.c,
-0x0000000141D6AD10,0x01D6AD10,88,sub_141D6AD10,wip,src/game/block_117.cpp,0x02B07CDC
-0x0000000141D6AD70,0x01D6AD70,15,sub_141D6AD70,todo,src/game/block_117.cpp,0x0298FBCC
-0x0000000141D6AD7F,0x01D6AD7F,300,sub_141D6AD7F,wip,src/game/block_117.cpp,0x02B07CEC
-0x0000000141D6AEAB,0x01D6AEAB,209,sub_141D6AEAB,wip,src/game/block_117.cpp,0x02B07D04
-0x0000000141D6AF7C,0x01D6AF7C,209,sub_141D6AF7C,todo,src/game/block_117.cpp,0x02B07D04
-0x0000000141D6B04D,0x01D6B04D,193,sub_141D6B04D,wip,src/game/block_117.cpp,0x02B07D04
-0x0000000141D6B10E,0x01D6B10E,209,sub_141D6B10E,todo,src/game/block_117.cpp,0x02B07D04
+0x0000000141d6ac70,0x01d6ac70,1202,FLAC__lpc_compute_lp_coefficients,matched,src/third_party/flac-1.2.1/lpc.c,
 0x0000000141d6b130,0x01d6b130,2104,flac121_FLAC__lpc_compute_residual_from_qlp_coefficients_141d6b130,matched,src/third_party/libflac_121.c,
 0x0000000141D6B1DF,0x01D6B1DF,157,sub_141D6B1DF,wip,src/game/block_117.cpp,0x02B07D04
 0x0000000141D6B27C,0x01D6B27C,145,sub_141D6B27C,wip,src/game/block_117.cpp,0x02B07D04
