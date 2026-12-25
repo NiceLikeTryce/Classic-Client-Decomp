@@ -106,30 +106,36 @@ def main() -> None:
 
     cl_exe, env = msvc_env.get_msvc_env("14.28")
     base_flags = [
-        "/nologo", "/c", "/O2", "/Oi", "/Gy", "/EHsc",
+        "/nologo", "/c", "/O2", "/Oi", "/Gy",
         "/std:c++17", "/DNDEBUG", "/D_CRT_SECURE_NO_WARNINGS",
         f"/I{d}",
     ]
 
     def compile_one(args):
-        cf, gs, out_dir = args
-        tag = "gs" if gs == "/GS" else "nogs"
+        cf, extra, out_dir = args
+        tag = "_".join(x.lstrip("/").replace(":", "") for x in extra)
         obj = out_dir / f"{cf.stem}_{tag}.obj"
-        cmd = [cl_exe] + base_flags + [gs, str(cf), f"/Fo{obj}"]
+        cmd = [cl_exe] + base_flags + list(extra) + [str(cf), f"/Fo{obj}"]
         r = subprocess.run(cmd, capture_output=True, text=True, env=env, cwd=str(out_dir))
         if r.returncode != 0 or not obj.is_file():
             return (0, [], r.stderr or r.stdout)
         out = []
         for sym, fb, rels in m.extract_coff_functions(obj):
             if len(fb) >= 16:
-                out.append((cf.name, sym, gs, fb, rels))
+                out.append((cf.name, sym, tag, fb, rels))
         return (1, out, "")
 
     compiled = []
     ok_units = 0
+    variants = [
+        ("/GS", "/EHsc", "/fp:fast"),
+        ("/GS-", "/EHsc", "/fp:fast"),
+        ("/GS", "/EHs-c-", "/D_HAS_EXCEPTIONS=0", "/fp:fast"),
+        ("/GS-", "/EHs-c-", "/D_HAS_EXCEPTIONS=0", "/fp:fast"),
+    ]
     with tempfile.TemporaryDirectory() as tdir:
         out_dir = Path(tdir)
-        jobs = [(cf, gs, out_dir) for cf in cpp_files for gs in ("/GS", "/GS-")]
+        jobs = [(cf, ex, out_dir) for cf in cpp_files for ex in variants]
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
             for ok, out, err in ex.map(compile_one, jobs):
                 ok_units += ok
@@ -137,7 +143,7 @@ def main() -> None:
                 if not ok and err:
                     print("ERR:", err.strip().splitlines()[:3])
 
-    print(f"Compiled {ok_units}/{len(cpp_files)*2} units -> {len(compiled)} candidate functions")
+    print(f"Compiled {ok_units}/{len(cpp_files)*len(variants)} units -> {len(compiled)} candidate functions")
 
     hits = {}
     for fname, sym, gs, fb, rels in compiled:

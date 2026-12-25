@@ -126,7 +126,8 @@ def main() -> None:
 
     cl_exe, env = msvc_env.get_msvc_env("14.28")
     base_flags = [
-        "/nologo", "/c", "/O2", "/Oi", "/Gy", "/EHsc",
+        "/nologo", "/c", "/O2", "/Oi", "/Gy",
+        "/EHs-c-", "/D_HAS_EXCEPTIONS=0", "/fp:fast",
         "/std:c++14",
         "/DNDEBUG", "/D_CRT_SECURE_NO_WARNINGS",
         "/D_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS",
