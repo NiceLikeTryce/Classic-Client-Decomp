@@ -249,6 +249,94 @@ MsObj513* ms_G_s1n_e0n_s1() {
     s = tmp;
     return &s;
 }""")
+    # Pattern J: s1=handler(&a) with a=0, e0=name(get_ctx()), e1=name(get_ctx_arg(a)) (0x1413b2d40)
+    fs.append("""
+MsObj513* ms_J_s1h0_e0n_e1na() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    unsigned long long a = 0;
+    auto& r1 = tmp.s1;
+    r1.b0 = 1;
+    r1.q10 = ms_get_handler(&a);
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    r1.q18 = 0;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q10 = ms_get_name(ms_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    tmp.elems[1].q10 = ms_get_name(ms_get_ctx_arg(a));
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}""")
+    # Pattern K: e0=name(get_ctx()), e1=handler(&a), e2=name(get_ctx()) (0x1414566c0)
+    fs.append("""
+MsObj513* ms_K_e0n_e1h_e2n() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q10 = ms_get_name(ms_get_ctx());
+    tmp.elems[0].q18 = 0;
+    unsigned long long a;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    tmp.elems[1].q10 = ms_get_handler(&a);
+    tmp.elems[1].q18 = 0;
+    tmp.elems[2].b0 = 1;
+    tmp.elems[2].d20 = 2;
+    tmp.elems[2].q10 = ms_get_name(ms_get_ctx());
+    tmp.elems[2].q18 = 0;
+    s = tmp;
+    return &s;
+}""")
+    # Pattern L: e0=name(get_ctx()), e1=name(get_ctx()), e2=handler(&a) (0x1414574f0)
+    fs.append("""
+MsObj513* ms_L_e0n_e1n_e2h() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    tmp.b0 = 1;
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q10 = ms_get_name(ms_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    tmp.elems[1].q10 = ms_get_name(ms_get_ctx());
+    tmp.elems[1].q18 = 0;
+    unsigned long long a;
+    tmp.elems[2].b0 = 1;
+    tmp.elems[2].d20 = 2;
+    tmp.elems[2].q10 = ms_get_handler(&a);
+    tmp.elems[2].q18 = 0;
+    s = tmp;
+    return &s;
+}""")
+    # Pattern M: s1=handler(&a), e0=name(get_ctx()), e1=name(get_ctx()) (0x141459120)
+    fs.append("""
+MsObj513* ms_M_s1h_e0n_e1n() {
+    static MsObj513 s;
+    MsObj513 tmp;
+    unsigned long long a;
+    auto& r1 = tmp.s1;
+    r1.b0 = 1;
+    r1.q10 = ms_get_handler(&a);
+    tmp.elems[0].q28 = reinterpret_cast<unsigned long long>(g_ms_str);
+    r1.q18 = 0;
+    tmp.b0 = 1;
+    tmp.elems[0].b0 = 1;
+    tmp.elems[0].q10 = ms_get_name(ms_get_ctx());
+    tmp.elems[0].q18 = 0;
+    tmp.elems[1].b0 = 1;
+    tmp.elems[1].d20 = 1;
+    tmp.elems[1].q10 = ms_get_name(ms_get_ctx());
+    tmp.elems[1].q18 = 0;
+    s = tmp;
+    return &s;
+}""")
     return HDR + "\nnamespace wow {\n" + "\n".join(fs) + "\n}\n"
 
 

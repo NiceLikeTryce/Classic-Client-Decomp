@@ -47,11 +47,44 @@ struct MsObj513 {
 };
 extern unsigned char g_ctx[];
 extern unsigned long long ms_get_name(void* ctx);
+extern void* ms_get_ctx();
+extern void* ms_get_ctx_sub(void* sub);
 
 struct Sub2 {
     unsigned char b0;
     ~Sub2();
 };
+
+MsObj513* msc_s0_getctx() {
+    static MsObj513 s;
+    static Sub2 sub;
+    MsObj513 tmp;
+    s = tmp;
+    s.s0.q10 = ms_get_name(ms_get_ctx());
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObj513* msc_s0_getctx_sub() {
+    static MsObj513 s;
+    static Sub2 sub;
+    MsObj513 tmp;
+    s = tmp;
+    s.s0.q10 = ms_get_name(ms_get_ctx_sub(&sub));
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
+MsObj513* msc_s0_raw() {
+    static MsObj513 s;
+    static Sub2 sub;
+    MsObj513 tmp;
+    s = tmp;
+    s.s0.q10 = ms_get_name(&sub);
+    s.s0.q18 = 0;
+    s.s0.b0 = 1;
+    return &s;
+}
 
 MsObj513* msc_s0() {
     static MsObj513 s;
