@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 251009,
-  "matched_functions": 67662,
-  "wip_functions": 148028,
-  "total_bytes": 39751354,
-  "matched_bytes": 5473834,
-  "wip_bytes": 26814887,
-  "matched_percent_bytes": 13.7702,
-  "matched_percent_functions": 26.956,
+  "total_functions": 250981,
+  "matched_functions": 67676,
+  "wip_functions": 147991,
+  "total_bytes": 39747753,
+  "matched_bytes": 5477034,
+  "wip_bytes": 26808574,
+  "matched_percent_bytes": 13.7795,
+  "matched_percent_functions": 26.9646,
   "units": {
     "": {
       "total_f": 1540,
@@ -256,11 +256,11 @@
       "wip_f": 292
     },
     "src/game/block_033.cpp": {
-      "total_f": 1215,
-      "total_b": 202604,
+      "total_f": 1186,
+      "total_b": 198039,
       "matched_f": 15,
       "matched_b": 441,
-      "wip_f": 975
+      "wip_f": 948
     },
     "src/game/block_034.cpp": {
       "total_f": 1144,
@@ -725,11 +725,11 @@
       "wip_f": 1326
     },
     "src/game/block_100.cpp": {
-      "total_f": 1711,
-      "total_b": 261468,
+      "total_f": 1702,
+      "total_b": 260350,
       "matched_f": 39,
       "matched_b": 1011,
-      "wip_f": 1351
+      "wip_f": 1344
     },
     "src/game/block_101.cpp": {
       "total_f": 974,
@@ -893,11 +893,11 @@
       "wip_f": 1407
     },
     "src/game/block_124.cpp": {
-      "total_f": 1813,
-      "total_b": 205571,
+      "total_f": 1809,
+      "total_b": 204453,
       "matched_f": 32,
       "matched_b": 3023,
-      "wip_f": 1461
+      "wip_f": 1458
     },
     "src/game/block_125.cpp": {
       "total_f": 1693,
@@ -1401,6 +1401,13 @@
       "total_b": 99589,
       "matched_f": 267,
       "matched_b": 99589,
+      "wip_f": 0
+    },
+    "src/game/obj_factory.cpp": {
+      "total_f": 12,
+      "total_b": 2304,
+      "matched_f": 12,
+      "matched_b": 2304,
       "wip_f": 0
     },
     "src/game/od_alloc.cpp": {
@@ -2801,6 +2808,13 @@
       "total_b": 2115,
       "matched_f": 10,
       "matched_b": 2115,
+      "wip_f": 0
+    },
+    "src/game/umap_opidx.cpp": {
+      "total_f": 2,
+      "total_b": 896,
+      "matched_f": 2,
+      "matched_b": 896,
       "wip_f": 0
     },
     "src/game/umap_rehash.cpp": {
