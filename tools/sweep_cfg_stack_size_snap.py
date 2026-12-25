@@ -8,10 +8,10 @@ import pefile
 
 sys.path.insert(0, os.path.dirname(__file__))
 import match, msvc_env, sweep_proto261_gen as sp
-from sweep_cfg_lifter_v15_clean_full_combo import CPP_HEADER
+from sweep_cfg_lifter_v20_typed_globals import CPP_HEADER
 
 BASE = 0x140000000
-FN_RE = re.compile(r'(__declspec\(noinline\)\s+(?:void|uint64_t|uint32_t|uint8_t)\s+(?:st|[urmqw][vqdb])_([0-9a-f]+)\([^)]*\)\s*\{.*?\n\})', re.DOTALL)
+FN_RE = re.compile(r'(__declspec\(noinline\)\s+(?:void|uint64_t|uint32_t|uint8_t)\s+(?:st|[urmqwt][vqdb])_([0-9a-f]+)\([^)]*\)\s*\{.*?\n\})', re.DOTALL)
 STK_RE = re.compile(r'(?:alignas\(\d+\)\s+)?uint8_t\s+stk\[(\d+)\];')
 
 def make_stk_variants(va, fn_code, base_idx):
@@ -30,11 +30,11 @@ def make_stk_variants(va, fn_code, base_idx):
     idx = base_idx
     for sz in cand_sizes[:7]:
         c1 = STK_RE.sub(f'alignas(8) uint8_t stk[{sz}];', fn_code, count=1)
-        c1 = re.sub(r'(?:st|[urmqw][vqdb])_[0-9a-f]+', f's{idx}_{va:x}', c1, count=1)
+        c1 = re.sub(r'(?:st|[urmqwt][vqdb])_[0-9a-f]+', f's{idx}_{va:x}', c1, count=1)
         out.append((idx, c1)); idx += 1
     for sz in [orig_sz, max(8, orig_sz - 8)]:
         c2 = STK_RE.sub(f'alignas(16) uint8_t stk[{sz}];', fn_code, count=1)
-        c2 = re.sub(r'(?:st|[urmqw][vqdb])_[0-9a-f]+', f's{idx}_{va:x}', c2, count=1)
+        c2 = re.sub(r'(?:st|[urmqwt][vqdb])_[0-9a-f]+', f's{idx}_{va:x}', c2, count=1)
         out.append((idx, c2)); idx += 1
     return out, idx
 
@@ -87,9 +87,9 @@ def main():
             idx += 1
         return out
 
-    # Step 1: find all unmatched functions in cfg_v18 that have stk[...] and are close (<= 24B diffs)
+    # Step 1: find all unmatched functions in cfg_v20 that have stk[...] and are close (<= 24B diffs)
     near_vas = set()
-    for d in ('scratch/cfg_v18',):
+    for d in ('scratch/cfg_v20',):
         for obj in glob.glob(f'{d}/*.obj'):
             for sym, c, mk in sp.parse_coff_obj(obj):
                 m = re.search(r'_([0-9a-f]{9})', sym)
@@ -103,7 +103,7 @@ def main():
                     near_vas.add(va)
 
     pool = {}
-    for pat in ('scratch/cfg_v18/*.cpp',):
+    for pat in ('scratch/cfg_v20/*.cpp',):
         for path in glob.glob(pat):
             txt = open(path, encoding='utf-8').read()
             for m in FN_RE.finditer(txt):

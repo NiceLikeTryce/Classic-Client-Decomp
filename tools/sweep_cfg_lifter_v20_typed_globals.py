@@ -661,13 +661,11 @@ def main():
     n = len(tdata)
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     VALID_B0 = {0x40, 0x41, 0x44, 0x45, 0x48, 0x49, 0x4c, 0x4d, 0x33, 0x85, 0x8b, 0x83, 0x80, 0x0f, 0x66, 0xf3, 0xf2, 0xb8, 0x53, 0x55, 0x56, 0x57, 0xc6, 0xc7}
-    # Fast 2-byte pre-filter for RIP-relative byte/word/dword accesses across ALL 16B-aligned offsets!
+    # 64-bit QWORD RIP-aliased globals (singletons, global pointers read/written 2+ times!) across ALL 16B-aligned offsets!
     PRE_RIP = (
-        b'\x0f\xb6\x05', b'\x0f\xb6\x0d', b'\x0f\xb6\x15', b'\x0f\xb6\x1d',
-        b'\x8b\x05', b'\x8b\x0d', b'\x8b\x15', b'\x8b\x1d',
-        b'\x89\x05', b'\x89\x0d', b'\x89\x15', b'\x89\x1d',
-        b'\x88\x05', b'\x88\x0d', b'\x88\x15', b'\x88\x1d',
-        b'\x80\x3d', b'\x83\x3d', b'\xc6\x05', b'\xc7\x05', b'\x38\x05', b'\x39\x05', b'\x3b\x05',
+        b'\x48\x8b\x05', b'\x48\x8b\x0d', b'\x48\x8b\x15', b'\x48\x8b\x1d',
+        b'\x48\x89\x05', b'\x48\x89\x0d', b'\x48\x89\x15', b'\x48\x89\x1d',
+        b'\x48\x83\x3d', b'\x48\x39\x05', b'\x48\x3b\x05', b'\x4c\x8b\x05',
     )
 
     cands = []
