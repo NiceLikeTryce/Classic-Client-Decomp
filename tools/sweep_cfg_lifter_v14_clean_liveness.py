@@ -427,7 +427,7 @@ def main():
         o = int(r['address'], 16) - tva
         if 0 <= o < n - 24: start_offs.add(o)
     for off in range(16, n - 24, 16):
-        if tdata[off - 1] == 0xCC and tdata[off] != 0xCC:
+        if tdata[off - 1] in (0xCC, 0xC3, 0x90) and tdata[off] != 0xCC:
             start_offs.add(off)
 
     cands = []
