@@ -1,20 +1,20 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 258656,
-  "matched_functions": 86690,
-  "wip_functions": 138666,
-  "total_bytes": 41286811,
-  "matched_bytes": 9043038,
-  "wip_bytes": 25124632,
-  "matched_percent_bytes": 21.903,
-  "matched_percent_functions": 33.5156,
+  "total_functions": 258566,
+  "matched_functions": 86644,
+  "wip_functions": 138634,
+  "total_bytes": 41320377,
+  "matched_bytes": 9125979,
+  "wip_bytes": 25088345,
+  "matched_percent_bytes": 22.0859,
+  "matched_percent_functions": 33.5094,
   "units": {
     "": {
-      "total_f": 9019,
-      "total_b": 1825660,
-      "matched_f": 7558,
-      "matched_b": 1548436,
+      "total_f": 8952,
+      "total_b": 1824588,
+      "matched_f": 7491,
+      "matched_b": 1547364,
       "wip_f": 0
     },
     "src/core/blz_fnv_pack2": {
@@ -991,18 +991,18 @@
       "wip_f": 1034
     },
     "src/game/block_130.cpp": {
-      "total_f": 863,
-      "total_b": 196872,
+      "total_f": 853,
+      "total_b": 180640,
       "matched_f": 13,
       "matched_b": 2746,
-      "wip_f": 710
+      "wip_f": 703
     },
     "src/game/block_131.cpp": {
-      "total_f": 305,
-      "total_b": 119683,
-      "matched_f": 38,
-      "matched_b": 11843,
-      "wip_f": 211
+      "total_f": 270,
+      "total_b": 86527,
+      "matched_f": 37,
+      "matched_b": 11830,
+      "wip_f": 186
     },
     "src/game/block_132.cpp": {
       "total_f": 1216,
@@ -1642,10 +1642,10 @@
       "wip_f": 0
     },
     "src/game/gx_api.cpp": {
-      "total_f": 30381,
-      "total_b": 1356244,
-      "matched_f": 30381,
-      "matched_b": 1356244,
+      "total_f": 30379,
+      "total_b": 1356236,
+      "matched_f": 30379,
+      "matched_b": 1356236,
       "wip_f": 0
     },
     "src/game/gx_set_cb.cpp": {
@@ -5783,6 +5783,83 @@
       "total_b": 248,
       "matched_f": 1,
       "matched_b": 248,
+      "wip_f": 0
+    },
+    "src/third_party/pcre-8.36/pcre_compile.c": {
+      "total_f": 8,
+      "total_b": 10003,
+      "matched_f": 8,
+      "matched_b": 10003,
+      "wip_f": 0
+    },
+    "src/third_party/pcre-8.36/pcre_exec.c": {
+      "total_f": 1,
+      "total_b": 56524,
+      "matched_f": 1,
+      "matched_b": 56524,
+      "wip_f": 0
+    },
+    "src/third_party/pcre-8.36/pcre_study.c": {
+      "total_f": 1,
+      "total_b": 1848,
+      "matched_f": 1,
+      "matched_b": 1848,
+      "wip_f": 0
+    },
+    "src/third_party/pcre-8.37/pcre_exec.c": {
+      "total_f": 1,
+      "total_b": 3682,
+      "matched_f": 1,
+      "matched_b": 3682,
+      "wip_f": 0
+    },
+    "src/third_party/pcre-8.37/pcre_study.c": {
+      "total_f": 1,
+      "total_b": 2056,
+      "matched_f": 1,
+      "matched_b": 2056,
+      "wip_f": 0
+    },
+    "src/third_party/pcre-8.37/pcre_xclass.c": {
+      "total_f": 1,
+      "total_b": 1687,
+      "matched_f": 1,
+      "matched_b": 1687,
+      "wip_f": 0
+    },
+    "src/third_party/pcre-8.45/pcre_compile.c": {
+      "total_f": 4,
+      "total_b": 4426,
+      "matched_f": 4,
+      "matched_b": 4426,
+      "wip_f": 0
+    },
+    "src/third_party/pcre-8.45/pcre_exec.c": {
+      "total_f": 1,
+      "total_b": 810,
+      "matched_f": 1,
+      "matched_b": 810,
+      "wip_f": 0
+    },
+    "src/third_party/pcre-8.45/pcre_newline.c": {
+      "total_f": 2,
+      "total_b": 751,
+      "matched_f": 2,
+      "matched_b": 751,
+      "wip_f": 0
+    },
+    "src/third_party/pcre-8.45/pcre_study.c": {
+      "total_f": 3,
+      "total_b": 1250,
+      "matched_f": 3,
+      "matched_b": 1250,
+      "wip_f": 0
+    },
+    "src/third_party/pcre-8.45/pcre_valid_utf8.c": {
+      "total_f": 1,
+      "total_b": 997,
+      "matched_f": 1,
+      "matched_b": 997,
       "wip_f": 0
     },
     "src/third_party/protobuf_coded_stream.cpp": {

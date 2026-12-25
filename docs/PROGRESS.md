@@ -1,15 +1,15 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions**: 86690 / 258656 (33.52%)
-- **Matched bytes**: 9043038 / 41286811 (21.90%)
-- **Work in progress**: 138666 functions (25124632 bytes)
+- **Matched functions**: 86644 / 258566 (33.51%)
+- **Matched bytes**: 9125979 / 41320377 (22.09%)
+- **Work in progress**: 138634 functions (25088345 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 9019 | 1825660 | 7558 | 0 |
+| `` | 8952 | 1824588 | 7491 | 0 |
 | `src/core/blz_fnv_pack2` | 1 | 271 | 1 | 0 |
 | `src/core/blz_make_shared` | 5 | 800 | 5 | 0 |
 | `src/core/blz_objpool` | 10 | 1760 | 10 | 0 |
@@ -49,4 +49,4 @@
 | `src/game/block_027.cpp` | 1800 | 219346 | 58 | 1452 |
 | `src/game/block_028.cpp` | 961 | 103677 | 16 | 772 |
 | `src/game/block_029.cpp` | 241 | 25688 | 0 | 158 |
-| ... (989 more blocks in `progress.json`) | | | | |
+| ... (1000 more blocks in `progress.json`) | | | | |
