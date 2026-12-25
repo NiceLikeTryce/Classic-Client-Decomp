@@ -128,7 +128,7 @@ def main() -> None:
     base_flags = [
         "/nologo", "/c", "/O2", "/Oi", "/Gy",
         "/EHs-c-", "/D_HAS_EXCEPTIONS=0", "/fp:fast",
-        "/std:c++14",
+        "/std:c++17",
         "/DNDEBUG", "/D_CRT_SECURE_NO_WARNINGS",
         "/D_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS",
         "/DHAVE_HASH_MAP", "/DHAVE_HASH_SET",
