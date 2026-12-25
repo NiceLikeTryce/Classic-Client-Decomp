@@ -40,7 +40,7 @@ def load_target(func_name: str, target_addr: str | None = None, target_size: int
     pe = pefile.PE(str(exe), fast_load=True)
     if target_addr and target_size:
         addr = int(target_addr, 16)
-        rva = addr - pe.OPTIONAL_HEADER.ImageBase
+        rva = addr - 0x140000000
         return m.read_rva(pe, rva, target_size), target_size
     with m.CSV_PATH.open("r", encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
