@@ -1,15 +1,15 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions**: 66644 / 259421 (25.69%)
-- **Matched bytes**: 4520647 / 40157294 (11.26%)
-- **Work in progress**: 156069 functions (27901233 bytes)
+- **Matched functions**: 67340 / 252595 (26.66%)
+- **Matched bytes**: 5245879 / 39918167 (13.14%)
+- **Work in progress**: 149581 functions (27144703 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1671 | 325016 | 3 | 0 |
+| `` | 1549 | 293219 | 3 | 0 |
 | `src/game/action_11bb.cpp` | 10 | 2870 | 10 | 0 |
 | `src/game/atexit_dtor.cpp` | 70 | 7748 | 70 | 0 |
 | `src/game/block_000.cpp` | 133 | 135720 | 7 | 39 |
@@ -39,14 +39,14 @@
 | `src/game/block_025.cpp` | 695 | 303270 | 0 | 391 |
 | `src/game/block_026.cpp` | 657 | 290130 | 1 | 508 |
 | `src/game/block_027.cpp` | 1938 | 234634 | 59 | 1573 |
-| `src/game/block_028.cpp` | 1893 | 237138 | 16 | 1587 |
-| `src/game/block_029.cpp` | 1605 | 206193 | 0 | 1356 |
-| `src/game/block_030.cpp` | 1711 | 196161 | 3 | 1440 |
-| `src/game/block_031.cpp` | 1720 | 193128 | 7 | 1456 |
-| `src/game/block_032.cpp` | 1791 | 190267 | 10 | 1465 |
-| `src/game/block_033.cpp` | 1548 | 248658 | 17 | 1263 |
-| `src/game/block_034.cpp` | 1755 | 231184 | 33 | 1453 |
+| `src/game/block_028.cpp` | 983 | 110228 | 16 | 792 |
+| `src/game/block_029.cpp` | 241 | 25688 | 0 | 158 |
+| `src/game/block_030.cpp` | 378 | 30616 | 3 | 261 |
+| `src/game/block_031.cpp` | 354 | 26361 | 7 | 241 |
+| `src/game/block_032.cpp` | 440 | 36258 | 10 | 300 |
+| `src/game/block_033.cpp` | 1221 | 204243 | 17 | 978 |
+| `src/game/block_034.cpp` | 1144 | 151296 | 33 | 919 |
 | `src/game/block_035.cpp` | 1910 | 274003 | 34 | 1523 |
 | `src/game/block_036.cpp` | 403 | 259074 | 7 | 286 |
 | `src/game/block_037.cpp` | 1200 | 247170 | 39 | 912 |
-| ... (358 more blocks in `progress.json`) | | | | |
+| ... (359 more blocks in `progress.json`) | | | | |
