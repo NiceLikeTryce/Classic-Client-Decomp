@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 258146,
-  "matched_functions": 86685,
-  "wip_functions": 138248,
-  "total_bytes": 41351703,
-  "matched_bytes": 9208508,
-  "wip_bytes": 25044859,
-  "matched_percent_bytes": 22.2688,
-  "matched_percent_functions": 33.5798,
+  "total_functions": 258150,
+  "matched_functions": 86691,
+  "wip_functions": 138246,
+  "total_bytes": 41353566,
+  "matched_bytes": 9210546,
+  "wip_bytes": 25044684,
+  "matched_percent_bytes": 22.2727,
+  "matched_percent_functions": 33.5816,
   "units": {
     "": {
       "total_f": 8941,
@@ -186,10 +186,10 @@
       "wip_f": 1127
     },
     "src/game/block_015.cpp": {
-      "total_f": 1439,
-      "total_b": 182778,
-      "matched_f": 151,
-      "matched_b": 8820,
+      "total_f": 1438,
+      "total_b": 182763,
+      "matched_f": 150,
+      "matched_b": 8805,
       "wip_f": 1055
     },
     "src/game/block_016.cpp": {
@@ -683,10 +683,10 @@
       "wip_f": 995
     },
     "src/game/block_086.cpp": {
-      "total_f": 1052,
-      "total_b": 258023,
-      "matched_f": 30,
-      "matched_b": 2467,
+      "total_f": 1051,
+      "total_b": 257915,
+      "matched_f": 29,
+      "matched_b": 2359,
       "wip_f": 796
     },
     "src/game/block_087.cpp": {
@@ -725,10 +725,10 @@
       "wip_f": 1364
     },
     "src/game/block_092.cpp": {
-      "total_f": 939,
-      "total_b": 256103,
-      "matched_f": 27,
-      "matched_b": 629,
+      "total_f": 938,
+      "total_b": 256095,
+      "matched_f": 26,
+      "matched_b": 621,
       "wip_f": 722
     },
     "src/game/block_093.cpp": {
@@ -1033,11 +1033,11 @@
       "wip_f": 1071
     },
     "src/game/block_136.cpp": {
-      "total_f": 1171,
-      "total_b": 211505,
+      "total_f": 1169,
+      "total_b": 211330,
       "matched_f": 125,
       "matched_b": 31032,
-      "wip_f": 879
+      "wip_f": 877
     },
     "src/game/block_137.cpp": {
       "total_f": 1232,
@@ -2650,10 +2650,10 @@
       "wip_f": 0
     },
     "src/game/sweep_templates_01.cpp": {
-      "total_f": 131,
-      "total_b": 14148,
-      "matched_f": 131,
-      "matched_b": 14148,
+      "total_f": 130,
+      "total_b": 14040,
+      "matched_f": 130,
+      "matched_b": 14040,
       "wip_f": 0
     },
     "src/game/sweep_templates_02.cpp": {
@@ -6164,10 +6164,10 @@
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/bgs/low/pb/client/channel_types.pb.cc": {
-      "total_f": 14,
-      "total_b": 3794,
-      "matched_f": 14,
-      "matched_b": 3794,
+      "total_f": 16,
+      "total_b": 4121,
+      "matched_f": 16,
+      "matched_b": 4121,
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/bgs/low/pb/client/club_ban.pb.cc": {
@@ -6234,10 +6234,10 @@
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/bgs/low/pb/client/club_stream.pb.cc": {
-      "total_f": 2,
-      "total_b": 733,
-      "matched_f": 2,
-      "matched_b": 733,
+      "total_f": 6,
+      "total_b": 1373,
+      "matched_f": 6,
+      "matched_b": 1373,
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/bgs/low/pb/client/connection_service.pb.cc": {
@@ -6366,11 +6366,25 @@
       "matched_b": 19541,
       "wip_f": 0
     },
+    "src/third_party/protobuf-2.6.1/google/protobuf/extension_set_heavy.cc": {
+      "total_f": 1,
+      "total_b": 285,
+      "matched_f": 1,
+      "matched_b": 285,
+      "wip_f": 0
+    },
     "src/third_party/protobuf-2.6.1/google/protobuf/generated_message_reflection.cc": {
-      "total_f": 2,
-      "total_b": 492,
-      "matched_f": 2,
-      "matched_b": 492,
+      "total_f": 4,
+      "total_b": 1205,
+      "matched_f": 4,
+      "matched_b": 1205,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/google/protobuf/io/zero_copy_stream_impl_lite.cc": {
+      "total_f": 1,
+      "total_b": 312,
+      "matched_f": 1,
+      "matched_b": 312,
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/google/protobuf/stubs/strutil.cc": {
