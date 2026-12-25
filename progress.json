@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 258150,
-  "matched_functions": 86691,
+  "total_functions": 258162,
+  "matched_functions": 86703,
   "wip_functions": 138246,
-  "total_bytes": 41353566,
-  "matched_bytes": 9210546,
+  "total_bytes": 41358882,
+  "matched_bytes": 9215862,
   "wip_bytes": 25044684,
-  "matched_percent_bytes": 22.2727,
-  "matched_percent_functions": 33.5816,
+  "matched_percent_bytes": 22.2827,
+  "matched_percent_functions": 33.5847,
   "units": {
     "": {
       "total_f": 8941,
@@ -1726,10 +1726,10 @@
       "wip_f": 0
     },
     "src/game/gx_api.cpp": {
-      "total_f": 30371,
-      "total_b": 1356192,
-      "matched_f": 30371,
-      "matched_b": 1356192,
+      "total_f": 30370,
+      "total_b": 1356187,
+      "matched_f": 30370,
+      "matched_b": 1356187,
       "wip_f": 0
     },
     "src/game/gx_set_cb.cpp": {
@@ -6353,10 +6353,10 @@
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/google/protobuf/descriptor.cc": {
-      "total_f": 14,
-      "total_b": 3276,
-      "matched_f": 14,
-      "matched_b": 3276,
+      "total_f": 21,
+      "total_b": 4554,
+      "matched_f": 21,
+      "matched_b": 4554,
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/google/protobuf/descriptor.pb.cc": {
@@ -6364,6 +6364,13 @@
       "total_b": 19541,
       "matched_f": 62,
       "matched_b": 19541,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/google/protobuf/extension_set.cc": {
+      "total_f": 5,
+      "total_b": 3863,
+      "matched_f": 5,
+      "matched_b": 3863,
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/google/protobuf/extension_set_heavy.cc": {
@@ -6388,10 +6395,10 @@
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/google/protobuf/stubs/strutil.cc": {
-      "total_f": 1,
-      "total_b": 157,
-      "matched_f": 1,
-      "matched_b": 157,
+      "total_f": 2,
+      "total_b": 337,
+      "matched_f": 2,
+      "matched_b": 337,
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/google/protobuf/wire_format.cc": {
