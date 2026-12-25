@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 258108,
-  "matched_functions": 86642,
-  "wip_functions": 138253,
-  "total_bytes": 41348972,
-  "matched_bytes": 9205317,
-  "wip_bytes": 25045319,
-  "matched_percent_bytes": 22.2625,
-  "matched_percent_functions": 33.5681,
+  "total_functions": 258146,
+  "matched_functions": 86685,
+  "wip_functions": 138248,
+  "total_bytes": 41351703,
+  "matched_bytes": 9208508,
+  "wip_bytes": 25044859,
+  "matched_percent_bytes": 22.2688,
+  "matched_percent_functions": 33.5798,
   "units": {
     "": {
       "total_f": 8941,
@@ -907,11 +907,11 @@
       "wip_f": 843
     },
     "src/game/block_118.cpp": {
-      "total_f": 1279,
-      "total_b": 177727,
+      "total_f": 1277,
+      "total_b": 177543,
       "matched_f": 119,
       "matched_b": 21014,
-      "wip_f": 979
+      "wip_f": 977
     },
     "src/game/block_119.cpp": {
       "total_f": 1698,
@@ -928,18 +928,18 @@
       "wip_f": 958
     },
     "src/game/block_121.cpp": {
-      "total_f": 1390,
-      "total_b": 164664,
+      "total_f": 1388,
+      "total_b": 164480,
       "matched_f": 113,
       "matched_b": 17687,
-      "wip_f": 1083
+      "wip_f": 1081
     },
     "src/game/block_122.cpp": {
-      "total_f": 1457,
-      "total_b": 142418,
+      "total_f": 1456,
+      "total_b": 142326,
       "matched_f": 75,
       "matched_b": 11458,
-      "wip_f": 1151
+      "wip_f": 1150
     },
     "src/game/block_123.cpp": {
       "total_f": 1507,
@@ -6115,10 +6115,17 @@
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/bgs/low/pb/client/account_types.pb.cc": {
-      "total_f": 1,
-      "total_b": 269,
-      "matched_f": 1,
-      "matched_b": 269,
+      "total_f": 22,
+      "total_b": 1455,
+      "matched_f": 22,
+      "matched_b": 1455,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/bgs/low/pb/client/api/client/v1/channel_id.pb.cc": {
+      "total_f": 2,
+      "total_b": 206,
+      "matched_f": 2,
+      "matched_b": 206,
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/bgs/low/pb/client/api/client/v2/attribute_types.pb.cc": {
@@ -6128,11 +6135,25 @@
       "matched_b": 60,
       "wip_f": 0
     },
+    "src/third_party/protobuf-2.6.1/bgs/low/pb/client/api/client/v2/report_types.pb.cc": {
+      "total_f": 1,
+      "total_b": 55,
+      "matched_f": 1,
+      "matched_b": 55,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/bgs/low/pb/client/attribute_types.pb.cc": {
+      "total_f": 1,
+      "total_b": 100,
+      "matched_f": 1,
+      "matched_b": 100,
+      "wip_f": 0
+    },
     "src/third_party/protobuf-2.6.1/bgs/low/pb/client/authentication_service.pb.cc": {
-      "total_f": 3,
-      "total_b": 949,
-      "matched_f": 3,
-      "matched_b": 949,
+      "total_f": 8,
+      "total_b": 1258,
+      "matched_f": 8,
+      "matched_b": 1258,
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/bgs/low/pb/client/challenge_service.pb.cc": {
@@ -6149,11 +6170,25 @@
       "matched_b": 3794,
       "wip_f": 0
     },
-    "src/third_party/protobuf-2.6.1/bgs/low/pb/client/club_core.pb.cc": {
+    "src/third_party/protobuf-2.6.1/bgs/low/pb/client/club_ban.pb.cc": {
       "total_f": 1,
-      "total_b": 804,
+      "total_b": 58,
       "matched_f": 1,
-      "matched_b": 804,
+      "matched_b": 58,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/bgs/low/pb/client/club_core.pb.cc": {
+      "total_f": 4,
+      "total_b": 1337,
+      "matched_f": 4,
+      "matched_b": 1337,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/bgs/low/pb/client/club_invitation.pb.cc": {
+      "total_f": 1,
+      "total_b": 62,
+      "matched_f": 1,
+      "matched_b": 62,
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/bgs/low/pb/client/club_member.pb.cc": {
@@ -6170,18 +6205,46 @@
       "matched_b": 3241,
       "wip_f": 0
     },
-    "src/third_party/protobuf-2.6.1/bgs/low/pb/client/club_request.pb.cc": {
+    "src/third_party/protobuf-2.6.1/bgs/low/pb/client/club_membership_types.pb.cc": {
       "total_f": 1,
-      "total_b": 682,
+      "total_b": 26,
       "matched_f": 1,
-      "matched_b": 682,
+      "matched_b": 26,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/bgs/low/pb/client/club_notification.pb.cc": {
+      "total_f": 1,
+      "total_b": 96,
+      "matched_f": 1,
+      "matched_b": 96,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/bgs/low/pb/client/club_request.pb.cc": {
+      "total_f": 3,
+      "total_b": 767,
+      "matched_f": 3,
+      "matched_b": 767,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/bgs/low/pb/client/club_role.pb.cc": {
+      "total_f": 1,
+      "total_b": 265,
+      "matched_f": 1,
+      "matched_b": 265,
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/bgs/low/pb/client/club_stream.pb.cc": {
-      "total_f": 1,
-      "total_b": 671,
-      "matched_f": 1,
-      "matched_b": 671,
+      "total_f": 2,
+      "total_b": 733,
+      "matched_f": 2,
+      "matched_b": 733,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/bgs/low/pb/client/connection_service.pb.cc": {
+      "total_f": 2,
+      "total_b": 148,
+      "matched_f": 2,
+      "matched_b": 148,
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/bgs/low/pb/client/content_handle_types.pb.cc": {
