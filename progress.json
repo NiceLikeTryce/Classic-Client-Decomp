@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 258294,
-  "matched_functions": 86804,
-  "wip_functions": 138276,
-  "total_bytes": 41330199,
-  "matched_bytes": 9185005,
-  "wip_bytes": 25046814,
-  "matched_percent_bytes": 22.2235,
-  "matched_percent_functions": 33.6067,
+  "total_functions": 258135,
+  "matched_functions": 86666,
+  "wip_functions": 138256,
+  "total_bytes": 41339376,
+  "matched_bytes": 9195480,
+  "wip_bytes": 25045560,
+  "matched_percent_bytes": 22.2439,
+  "matched_percent_functions": 33.5739,
   "units": {
     "": {
       "total_f": 8941,
@@ -123,10 +123,10 @@
       "wip_f": 38
     },
     "src/game/block_006.cpp": {
-      "total_f": 1434,
-      "total_b": 94197,
-      "matched_f": 1149,
-      "matched_b": 18397,
+      "total_f": 1432,
+      "total_b": 94187,
+      "matched_f": 1147,
+      "matched_b": 18387,
       "wip_f": 215
     },
     "src/game/block_007.cpp": {
@@ -683,10 +683,10 @@
       "wip_f": 995
     },
     "src/game/block_086.cpp": {
-      "total_f": 1087,
-      "total_b": 261771,
-      "matched_f": 65,
-      "matched_b": 6215,
+      "total_f": 1054,
+      "total_b": 258207,
+      "matched_f": 32,
+      "matched_b": 2651,
       "wip_f": 796
     },
     "src/game/block_087.cpp": {
@@ -907,60 +907,60 @@
       "wip_f": 843
     },
     "src/game/block_118.cpp": {
-      "total_f": 1311,
-      "total_b": 179684,
-      "matched_f": 148,
-      "matched_b": 22695,
-      "wip_f": 982
+      "total_f": 1280,
+      "total_b": 177776,
+      "matched_f": 120,
+      "matched_b": 21063,
+      "wip_f": 979
     },
     "src/game/block_119.cpp": {
-      "total_f": 1713,
-      "total_b": 170766,
-      "matched_f": 126,
-      "matched_b": 27639,
-      "wip_f": 1305
+      "total_f": 1698,
+      "total_b": 169412,
+      "matched_f": 115,
+      "matched_b": 26530,
+      "wip_f": 1301
     },
     "src/game/block_120.cpp": {
-      "total_f": 1392,
-      "total_b": 116804,
-      "matched_f": 210,
-      "matched_b": 18583,
-      "wip_f": 961
+      "total_f": 1328,
+      "total_b": 113737,
+      "matched_f": 149,
+      "matched_b": 15627,
+      "wip_f": 958
     },
     "src/game/block_121.cpp": {
-      "total_f": 1408,
-      "total_b": 166142,
-      "matched_f": 128,
-      "matched_b": 19012,
-      "wip_f": 1086
+      "total_f": 1390,
+      "total_b": 164664,
+      "matched_f": 113,
+      "matched_b": 17687,
+      "wip_f": 1083
     },
     "src/game/block_122.cpp": {
-      "total_f": 1468,
-      "total_b": 143620,
-      "matched_f": 83,
-      "matched_b": 12400,
-      "wip_f": 1154
+      "total_f": 1459,
+      "total_b": 142601,
+      "matched_f": 76,
+      "matched_b": 11579,
+      "wip_f": 1152
     },
     "src/game/block_123.cpp": {
-      "total_f": 1515,
-      "total_b": 149730,
-      "matched_f": 95,
-      "matched_b": 14108,
-      "wip_f": 1201
+      "total_f": 1507,
+      "total_b": 148959,
+      "matched_f": 89,
+      "matched_b": 13487,
+      "wip_f": 1200
     },
     "src/game/block_124.cpp": {
-      "total_f": 1561,
-      "total_b": 185833,
-      "matched_f": 111,
-      "matched_b": 18259,
-      "wip_f": 1187
+      "total_f": 1550,
+      "total_b": 184790,
+      "matched_f": 103,
+      "matched_b": 17369,
+      "wip_f": 1184
     },
     "src/game/block_125.cpp": {
-      "total_f": 1567,
-      "total_b": 214059,
-      "matched_f": 81,
-      "matched_b": 6820,
-      "wip_f": 1246
+      "total_f": 1564,
+      "total_b": 213891,
+      "matched_f": 79,
+      "matched_b": 6664,
+      "wip_f": 1245
     },
     "src/game/block_126.cpp": {
       "total_f": 831,
@@ -1033,10 +1033,10 @@
       "wip_f": 1071
     },
     "src/game/block_136.cpp": {
-      "total_f": 1180,
-      "total_b": 212147,
-      "matched_f": 134,
-      "matched_b": 31674,
+      "total_f": 1172,
+      "total_b": 211565,
+      "matched_f": 126,
+      "matched_b": 31092,
       "wip_f": 879
     },
     "src/game/block_137.cpp": {
@@ -2573,10 +2573,10 @@
       "wip_f": 0
     },
     "src/game/sweep_templates_01.cpp": {
-      "total_f": 266,
-      "total_b": 28728,
-      "matched_f": 266,
-      "matched_b": 28728,
+      "total_f": 131,
+      "total_b": 14148,
+      "matched_f": 131,
+      "matched_b": 14148,
       "wip_f": 0
     },
     "src/game/sweep_templates_02.cpp": {
@@ -2587,10 +2587,10 @@
       "wip_f": 0
     },
     "src/game/sweep_templates_03.cpp": {
-      "total_f": 52,
-      "total_b": 3588,
-      "matched_f": 52,
-      "matched_b": 3588,
+      "total_f": 31,
+      "total_b": 2139,
+      "matched_f": 31,
+      "matched_b": 2139,
       "wip_f": 0
     },
     "src/game/sweep_templates_04.cpp": {
@@ -2608,17 +2608,17 @@
       "wip_f": 0
     },
     "src/game/sweep_templates_06.cpp": {
-      "total_f": 38,
-      "total_b": 3975,
-      "matched_f": 38,
-      "matched_b": 3975,
+      "total_f": 35,
+      "total_b": 3692,
+      "matched_f": 35,
+      "matched_b": 3692,
       "wip_f": 0
     },
     "src/game/sweep_templates_07.cpp": {
-      "total_f": 14,
-      "total_b": 1540,
-      "matched_f": 14,
-      "matched_b": 1540,
+      "total_f": 13,
+      "total_b": 1430,
+      "matched_f": 13,
+      "matched_b": 1430,
       "wip_f": 0
     },
     "src/game/sweep_templates_08.cpp": {
@@ -2629,17 +2629,17 @@
       "wip_f": 0
     },
     "src/game/sweep_templates_09.cpp": {
-      "total_f": 12,
-      "total_b": 2100,
-      "matched_f": 12,
-      "matched_b": 2100,
+      "total_f": 11,
+      "total_b": 1925,
+      "matched_f": 11,
+      "matched_b": 1925,
       "wip_f": 0
     },
     "src/game/sweep_templates_10.cpp": {
-      "total_f": 72,
-      "total_b": 3400,
-      "matched_f": 72,
-      "matched_b": 3400,
+      "total_f": 71,
+      "total_b": 3359,
+      "matched_f": 71,
+      "matched_b": 3359,
       "wip_f": 0
     },
     "src/game/sweep_templates_11.cpp": {
@@ -5995,6 +5995,13 @@
       "matched_b": 269,
       "wip_f": 0
     },
+    "src/third_party/protobuf-2.6.1/bgs/low/pb/client/api/client/v2/attribute_types.pb.cc": {
+      "total_f": 2,
+      "total_b": 60,
+      "matched_f": 2,
+      "matched_b": 60,
+      "wip_f": 0
+    },
     "src/third_party/protobuf-2.6.1/bgs/low/pb/client/authentication_service.pb.cc": {
       "total_f": 3,
       "total_b": 949,
@@ -6189,6 +6196,342 @@
       "total_b": 705,
       "matched_f": 2,
       "matched_b": 705,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_account_service_pb_cc.obj": {
+      "total_f": 39,
+      "total_b": 4712,
+      "matched_f": 39,
+      "matched_b": 4712,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_account_types_pb_cc.obj": {
+      "total_f": 13,
+      "total_b": 2639,
+      "matched_f": 13,
+      "matched_b": 2639,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_api_client_v2_attribute_types_pb_cc.obj": {
+      "total_f": 2,
+      "total_b": 221,
+      "matched_f": 2,
+      "matched_b": 221,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_api_client_v2_report_types_pb_cc.obj": {
+      "total_f": 4,
+      "total_b": 379,
+      "matched_f": 4,
+      "matched_b": 379,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_attribute_types_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 100,
+      "matched_f": 1,
+      "matched_b": 100,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_authentication_service_pb_cc.obj": {
+      "total_f": 13,
+      "total_b": 2669,
+      "matched_f": 13,
+      "matched_b": 2669,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_challenge_service_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 111,
+      "matched_f": 1,
+      "matched_b": 111,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_channel_types_pb_cc.obj": {
+      "total_f": 4,
+      "total_b": 518,
+      "matched_f": 4,
+      "matched_b": 518,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_club_core_pb_cc.obj": {
+      "total_f": 7,
+      "total_b": 1387,
+      "matched_f": 7,
+      "matched_b": 1387,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_club_invitation_pb_cc.obj": {
+      "total_f": 4,
+      "total_b": 786,
+      "matched_f": 4,
+      "matched_b": 786,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_club_member_pb_cc.obj": {
+      "total_f": 5,
+      "total_b": 1013,
+      "matched_f": 5,
+      "matched_b": 1013,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_club_membership_listener_pb_cc.obj": {
+      "total_f": 4,
+      "total_b": 551,
+      "matched_f": 4,
+      "matched_b": 551,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_club_membership_service_pb_cc.obj": {
+      "total_f": 2,
+      "total_b": 351,
+      "matched_f": 2,
+      "matched_b": 351,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_club_membership_types_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 279,
+      "matched_f": 1,
+      "matched_b": 279,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_club_notification_pb_cc.obj": {
+      "total_f": 23,
+      "total_b": 3122,
+      "matched_f": 23,
+      "matched_b": 3122,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_club_range_set_pb_cc.obj": {
+      "total_f": 2,
+      "total_b": 1928,
+      "matched_f": 2,
+      "matched_b": 1928,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_club_request_pb_cc.obj": {
+      "total_f": 10,
+      "total_b": 1453,
+      "matched_f": 10,
+      "matched_b": 1453,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_club_role_pb_cc.obj": {
+      "total_f": 2,
+      "total_b": 1054,
+      "matched_f": 2,
+      "matched_b": 1054,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_club_stream_pb_cc.obj": {
+      "total_f": 7,
+      "total_b": 1567,
+      "matched_f": 7,
+      "matched_b": 1567,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_connection_service_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 111,
+      "matched_f": 1,
+      "matched_b": 111,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_embed_types_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 246,
+      "matched_f": 1,
+      "matched_b": 246,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_event_view_types_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 204,
+      "matched_f": 1,
+      "matched_b": 204,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_friends_service_pb_cc.obj": {
+      "total_f": 2,
+      "total_b": 318,
+      "matched_f": 2,
+      "matched_b": 318,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_friends_types_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 276,
+      "matched_f": 1,
+      "matched_b": 276,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_game_utilities_service_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 185,
+      "matched_f": 1,
+      "matched_b": 185,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_global_extensions_field_options_pb_cc.obj": {
+      "total_f": 7,
+      "total_b": 1220,
+      "matched_f": 7,
+      "matched_b": 1220,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_global_extensions_range_pb_cc.obj": {
+      "total_f": 2,
+      "total_b": 211,
+      "matched_f": 2,
+      "matched_b": 211,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_notification_types_pb_cc.obj": {
+      "total_f": 2,
+      "total_b": 767,
+      "matched_f": 2,
+      "matched_b": 767,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_report_types_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 236,
+      "matched_f": 1,
+      "matched_b": 236,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_bgs_low_pb_client_rpc_types_pb_cc.obj": {
+      "total_f": 2,
+      "total_b": 547,
+      "matched_f": 2,
+      "matched_b": 547,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/gs_google_protobuf_descriptor_pb_cc.obj": {
+      "total_f": 9,
+      "total_b": 2339,
+      "matched_f": 9,
+      "matched_b": 2339,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_bgs_low_pb_client_account_types_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 329,
+      "matched_f": 1,
+      "matched_b": 329,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_bgs_low_pb_client_channel_types_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 582,
+      "matched_f": 1,
+      "matched_b": 582,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_bgs_low_pb_client_club_core_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 635,
+      "matched_f": 1,
+      "matched_b": 635,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_bgs_low_pb_client_club_invitation_pb_cc.obj": {
+      "total_f": 2,
+      "total_b": 970,
+      "matched_f": 2,
+      "matched_b": 970,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_bgs_low_pb_client_club_member_pb_cc.obj": {
+      "total_f": 3,
+      "total_b": 815,
+      "matched_f": 3,
+      "matched_b": 815,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_bgs_low_pb_client_club_notification_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 238,
+      "matched_f": 1,
+      "matched_b": 238,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_bgs_low_pb_client_club_request_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 198,
+      "matched_f": 1,
+      "matched_b": 198,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_bgs_low_pb_client_club_stream_pb_cc.obj": {
+      "total_f": 3,
+      "total_b": 916,
+      "matched_f": 3,
+      "matched_b": 916,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_bgs_low_pb_client_connection_service_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 611,
+      "matched_f": 1,
+      "matched_b": 611,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_bgs_low_pb_client_friends_types_pb_cc.obj": {
+      "total_f": 4,
+      "total_b": 1271,
+      "matched_f": 4,
+      "matched_b": 1271,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_bgs_low_pb_client_game_utilities_service_pb_cc.obj": {
+      "total_f": 2,
+      "total_b": 568,
+      "matched_f": 2,
+      "matched_b": 568,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_bgs_low_pb_client_global_extensions_field_options_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 216,
+      "matched_f": 1,
+      "matched_b": 216,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_bgs_low_pb_client_notification_types_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 238,
+      "matched_f": 1,
+      "matched_b": 238,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_bgs_low_pb_client_presence_service_pb_cc.obj": {
+      "total_f": 3,
+      "total_b": 857,
+      "matched_f": 3,
+      "matched_b": 857,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_bgs_low_pb_client_report_types_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 182,
+      "matched_f": 1,
+      "matched_b": 182,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_bgs_low_pb_client_user_manager_service_pb_cc.obj": {
+      "total_f": 1,
+      "total_b": 269,
+      "matched_f": 1,
+      "matched_b": 269,
+      "wip_f": 0
+    },
+    "src/third_party/protobuf-2.6.1/ng_google_protobuf_descriptor_pb_cc.obj": {
+      "total_f": 2,
+      "total_b": 324,
+      "matched_f": 2,
+      "matched_b": 324,
       "wip_f": 0
     },
     "src/third_party/protobuf-2.6.1/telemetry_extensions.pb.cc": {
