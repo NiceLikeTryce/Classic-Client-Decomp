@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 258566,
-  "matched_functions": 86644,
-  "wip_functions": 138634,
-  "total_bytes": 41320377,
-  "matched_bytes": 9125979,
-  "wip_bytes": 25088345,
-  "matched_percent_bytes": 22.0859,
-  "matched_percent_functions": 33.5094,
+  "total_functions": 258551,
+  "matched_functions": 86658,
+  "wip_functions": 138610,
+  "total_bytes": 41318738,
+  "matched_bytes": 9135232,
+  "wip_bytes": 25078639,
+  "matched_percent_bytes": 22.1092,
+  "matched_percent_functions": 33.5168,
   "units": {
     "": {
       "total_f": 8952,
@@ -746,10 +746,10 @@
       "wip_f": 1549
     },
     "src/game/block_095.cpp": {
-      "total_f": 1979,
-      "total_b": 260084,
-      "matched_f": 32,
-      "matched_b": 801,
+      "total_f": 1978,
+      "total_b": 260073,
+      "matched_f": 31,
+      "matched_b": 790,
       "wip_f": 1605
     },
     "src/game/block_096.cpp": {
@@ -900,11 +900,11 @@
       "wip_f": 699
     },
     "src/game/block_117.cpp": {
-      "total_f": 1111,
-      "total_b": 258003,
-      "matched_f": 32,
-      "matched_b": 2432,
-      "wip_f": 871
+      "total_f": 1078,
+      "total_b": 245474,
+      "matched_f": 28,
+      "matched_b": 795,
+      "wip_f": 847
     },
     "src/game/block_118.cpp": {
       "total_f": 1315,
@@ -1642,10 +1642,10 @@
       "wip_f": 0
     },
     "src/game/gx_api.cpp": {
-      "total_f": 30379,
-      "total_b": 1356236,
-      "matched_f": 30379,
-      "matched_b": 1356236,
+      "total_f": 30378,
+      "total_b": 1356228,
+      "matched_f": 30378,
+      "matched_b": 1356228,
       "wip_f": 0
     },
     "src/game/gx_set_cb.cpp": {
@@ -4350,6 +4350,48 @@
       "matched_b": 837,
       "wip_f": 0
     },
+    "src/third_party/celt-0.10.0/bands.c": {
+      "total_f": 1,
+      "total_b": 523,
+      "matched_f": 1,
+      "matched_b": 523,
+      "wip_f": 0
+    },
+    "src/third_party/celt-0.10.0/celt.c": {
+      "total_f": 1,
+      "total_b": 37,
+      "matched_f": 1,
+      "matched_b": 37,
+      "wip_f": 0
+    },
+    "src/third_party/celt-0.10.0/kiss_fft.c": {
+      "total_f": 3,
+      "total_b": 3185,
+      "matched_f": 3,
+      "matched_b": 3185,
+      "wip_f": 0
+    },
+    "src/third_party/celt-0.10.0/vq.c": {
+      "total_f": 1,
+      "total_b": 795,
+      "matched_f": 1,
+      "matched_b": 795,
+      "wip_f": 0
+    },
+    "src/third_party/celt-0.11.0/bands.c": {
+      "total_f": 1,
+      "total_b": 944,
+      "matched_f": 1,
+      "matched_b": 944,
+      "wip_f": 0
+    },
+    "src/third_party/celt-0.11.0/quant_bands.c": {
+      "total_f": 1,
+      "total_b": 269,
+      "matched_f": 1,
+      "matched_b": 269,
+      "wip_f": 0
+    },
     "src/third_party/dav1d-0.5.2/recon_tmpl.c": {
       "total_f": 1,
       "total_b": 38,
@@ -4362,6 +4404,34 @@
       "total_b": 172,
       "matched_f": 2,
       "matched_b": 172,
+      "wip_f": 0
+    },
+    "src/third_party/flac-1.2.1/bitreader.c": {
+      "total_f": 1,
+      "total_b": 405,
+      "matched_f": 1,
+      "matched_b": 405,
+      "wip_f": 0
+    },
+    "src/third_party/flac-1.2.1/fixed.c": {
+      "total_f": 2,
+      "total_b": 1280,
+      "matched_f": 2,
+      "matched_b": 1280,
+      "wip_f": 0
+    },
+    "src/third_party/flac-1.2.1/lpc.c": {
+      "total_f": 3,
+      "total_b": 477,
+      "matched_f": 3,
+      "matched_b": 477,
+      "wip_f": 0
+    },
+    "src/third_party/flac-1.2.1/stream_decoder.c": {
+      "total_f": 2,
+      "total_b": 2379,
+      "matched_f": 2,
+      "matched_b": 2379,
       "wip_f": 0
     },
     "src/third_party/freetype-2.9.1/autofit.c": {
@@ -4467,6 +4537,20 @@
       "total_b": 46,
       "matched_f": 1,
       "matched_b": 46,
+      "wip_f": 0
+    },
+    "src/third_party/lz4-1.7.3/lz4.c": {
+      "total_f": 2,
+      "total_b": 255,
+      "matched_f": 2,
+      "matched_b": 255,
+      "wip_f": 0
+    },
+    "src/third_party/lz4-1.7.3/lz4hc.c": {
+      "total_f": 2,
+      "total_b": 360,
+      "matched_f": 2,
+      "matched_b": 360,
       "wip_f": 0
     },
     "src/third_party/oss_cached/SDL2-2.0.14_gs_1422_SDL.c.obj": {
