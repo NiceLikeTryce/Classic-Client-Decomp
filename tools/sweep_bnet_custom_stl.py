@@ -225,6 +225,7 @@ def main() -> None:
                 })
                 added_new += 1
         rows.sort(key=lambda r: int(r["address"], 16))
+        assert len(rows) >= 248000, f"Refusing to write truncated CSV ({len(rows)} rows)!"
         tmp_path = CSV_PATH.with_suffix(".csv.tmp")
         with open(tmp_path, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=fields)
