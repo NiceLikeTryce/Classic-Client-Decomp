@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 248471,
-  "matched_functions": 70803,
-  "wip_functions": 143364,
-  "total_bytes": 39384446,
-  "matched_bytes": 6302347,
-  "wip_bytes": 25827226,
-  "matched_percent_bytes": 16.0021,
-  "matched_percent_functions": 28.4955,
+  "total_functions": 248814,
+  "matched_functions": 71202,
+  "wip_functions": 143316,
+  "total_bytes": 39493304,
+  "matched_bytes": 6417014,
+  "wip_bytes": 25822034,
+  "matched_percent_bytes": 16.2484,
+  "matched_percent_functions": 28.6166,
   "units": {
     "": {
       "total_f": 2072,
@@ -851,60 +851,60 @@
       "wip_f": 908
     },
     "src/game/block_118.cpp": {
-      "total_f": 1363,
-      "total_b": 184956,
+      "total_f": 1354,
+      "total_b": 183567,
       "matched_f": 158,
       "matched_b": 23143,
-      "wip_f": 1016
+      "wip_f": 1007
     },
     "src/game/block_119.cpp": {
-      "total_f": 1764,
-      "total_b": 177119,
+      "total_f": 1756,
+      "total_b": 176354,
       "matched_f": 133,
       "matched_b": 27958,
-      "wip_f": 1337
+      "wip_f": 1332
     },
     "src/game/block_120.cpp": {
-      "total_f": 1442,
-      "total_b": 121523,
+      "total_f": 1435,
+      "total_b": 121153,
       "matched_f": 233,
       "matched_b": 19418,
-      "wip_f": 984
+      "wip_f": 979
     },
     "src/game/block_121.cpp": {
-      "total_f": 1474,
-      "total_b": 171060,
+      "total_f": 1465,
+      "total_b": 170394,
       "matched_f": 139,
       "matched_b": 19674,
-      "wip_f": 1132
+      "wip_f": 1125
     },
     "src/game/block_122.cpp": {
-      "total_f": 1546,
-      "total_b": 150369,
+      "total_f": 1543,
+      "total_b": 150027,
       "matched_f": 90,
       "matched_b": 12891,
-      "wip_f": 1213
+      "wip_f": 1210
     },
     "src/game/block_123.cpp": {
-      "total_f": 1607,
-      "total_b": 158071,
+      "total_f": 1597,
+      "total_b": 157065,
       "matched_f": 101,
       "matched_b": 14588,
-      "wip_f": 1275
+      "wip_f": 1266
     },
     "src/game/block_124.cpp": {
-      "total_f": 1669,
-      "total_b": 195647,
+      "total_f": 1662,
+      "total_b": 194824,
       "matched_f": 121,
       "matched_b": 19001,
-      "wip_f": 1270
+      "wip_f": 1263
     },
     "src/game/block_125.cpp": {
-      "total_f": 1650,
-      "total_b": 223259,
+      "total_f": 1647,
+      "total_b": 222811,
       "matched_f": 87,
       "matched_b": 7094,
-      "wip_f": 1315
+      "wip_f": 1312
     },
     "src/game/block_126.cpp": {
       "total_f": 865,
@@ -2906,6 +2906,468 @@
       "total_b": 8580,
       "matched_f": 44,
       "matched_b": 8580,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/account_service.pb_gs_cpp17_fp.cpp": {
+      "total_f": 12,
+      "total_b": 2456,
+      "matched_f": 12,
+      "matched_b": 2456,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/account_service.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 27,
+      "total_b": 4755,
+      "matched_f": 27,
+      "matched_b": 4755,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/account_types.pb_gs_cpp17_fp.cpp": {
+      "total_f": 33,
+      "total_b": 7831,
+      "matched_f": 33,
+      "matched_b": 7831,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/account_types.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 14,
+      "total_b": 6071,
+      "matched_f": 14,
+      "matched_b": 6071,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/attribute_types.pb_gs_cpp17_fp.cpp": {
+      "total_f": 3,
+      "total_b": 1059,
+      "matched_f": 3,
+      "matched_b": 1059,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/attribute_types.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 4,
+      "total_b": 1046,
+      "matched_f": 4,
+      "matched_b": 1046,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/authentication_service.pb_gs_cpp17_fp.cpp": {
+      "total_f": 1,
+      "total_b": 393,
+      "matched_f": 1,
+      "matched_b": 393,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/authentication_service.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 5,
+      "total_b": 1774,
+      "matched_f": 5,
+      "matched_b": 1774,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/challenge_service.pb_gs_cpp17_fp.cpp": {
+      "total_f": 1,
+      "total_b": 102,
+      "matched_f": 1,
+      "matched_b": 102,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/channel_id.pb_gs_cpp17_fp.cpp": {
+      "total_f": 2,
+      "total_b": 441,
+      "matched_f": 2,
+      "matched_b": 441,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/channel_types.pb_gs_cpp17_fp.cpp": {
+      "total_f": 2,
+      "total_b": 701,
+      "matched_f": 2,
+      "matched_b": 701,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/channel_types.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 4,
+      "total_b": 1700,
+      "matched_f": 4,
+      "matched_b": 1700,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_ban.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 4,
+      "total_b": 1150,
+      "matched_f": 4,
+      "matched_b": 1150,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_core.pb_gs_cpp17_fp.cpp": {
+      "total_f": 5,
+      "total_b": 903,
+      "matched_f": 5,
+      "matched_b": 903,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_core.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 16,
+      "total_b": 6656,
+      "matched_f": 16,
+      "matched_b": 6656,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_invitation.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 14,
+      "total_b": 4676,
+      "matched_f": 14,
+      "matched_b": 4676,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_member.pb_gs_cpp17_fp.cpp": {
+      "total_f": 3,
+      "total_b": 627,
+      "matched_f": 3,
+      "matched_b": 627,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_member.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 18,
+      "total_b": 4409,
+      "matched_f": 18,
+      "matched_b": 4409,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_membership_listener.pb_gs_cpp17_fp.cpp": {
+      "total_f": 2,
+      "total_b": 494,
+      "matched_f": 2,
+      "matched_b": 494,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_membership_service.pb_gs_cpp17_fp.cpp": {
+      "total_f": 2,
+      "total_b": 445,
+      "matched_f": 2,
+      "matched_b": 445,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_membership_service.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 9,
+      "total_b": 1703,
+      "matched_f": 9,
+      "matched_b": 1703,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_membership_types.pb_gs_cpp17_fp.cpp": {
+      "total_f": 3,
+      "total_b": 291,
+      "matched_f": 3,
+      "matched_b": 291,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_membership_types.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 9,
+      "total_b": 2496,
+      "matched_f": 9,
+      "matched_b": 2496,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_notification.pb_gs_cpp17_fp.cpp": {
+      "total_f": 2,
+      "total_b": 650,
+      "matched_f": 2,
+      "matched_b": 650,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_notification.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 13,
+      "total_b": 3104,
+      "matched_f": 13,
+      "matched_b": 3104,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_range_set.pb_gs_cpp17_fp.cpp": {
+      "total_f": 3,
+      "total_b": 1678,
+      "matched_f": 3,
+      "matched_b": 1678,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_request.pb_gs_cpp17_fp.cpp": {
+      "total_f": 11,
+      "total_b": 1946,
+      "matched_f": 11,
+      "matched_b": 1946,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_request.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 15,
+      "total_b": 3389,
+      "matched_f": 15,
+      "matched_b": 3389,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_role.pb_gs_cpp17_fp.cpp": {
+      "total_f": 4,
+      "total_b": 3663,
+      "matched_f": 4,
+      "matched_b": 3663,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_role.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 1,
+      "total_b": 330,
+      "matched_f": 1,
+      "matched_b": 330,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_stream.pb_gs_cpp17_fp.cpp": {
+      "total_f": 2,
+      "total_b": 650,
+      "matched_f": 2,
+      "matched_b": 650,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/club_stream.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 20,
+      "total_b": 5963,
+      "matched_f": 20,
+      "matched_b": 5963,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/connection_service.pb_gs_cpp17_fp.cpp": {
+      "total_f": 4,
+      "total_b": 434,
+      "matched_f": 4,
+      "matched_b": 434,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/connection_service.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 5,
+      "total_b": 2076,
+      "matched_f": 5,
+      "matched_b": 2076,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/descriptor.pb_gs_cpp17_fp.cpp": {
+      "total_f": 1,
+      "total_b": 159,
+      "matched_f": 1,
+      "matched_b": 159,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/descriptor.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 8,
+      "total_b": 3757,
+      "matched_f": 8,
+      "matched_b": 3757,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/embed_types.pb_gs_cpp17_fp.cpp": {
+      "total_f": 1,
+      "total_b": 404,
+      "matched_f": 1,
+      "matched_b": 404,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/entity_types.pb_gs_cpp17_fp.cpp": {
+      "total_f": 3,
+      "total_b": 443,
+      "matched_f": 3,
+      "matched_b": 443,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/event_view_types.pb_gs_cpp17_fp.cpp": {
+      "total_f": 1,
+      "total_b": 207,
+      "matched_f": 1,
+      "matched_b": 207,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/field_options.pb_gs_cpp17_fp.cpp": {
+      "total_f": 9,
+      "total_b": 2275,
+      "matched_f": 9,
+      "matched_b": 2275,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/field_options.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 12,
+      "total_b": 2758,
+      "matched_f": 12,
+      "matched_b": 2758,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/friends_service.pb_gs_cpp17_fp.cpp": {
+      "total_f": 1,
+      "total_b": 225,
+      "matched_f": 1,
+      "matched_b": 225,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/friends_service.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 3,
+      "total_b": 815,
+      "matched_f": 3,
+      "matched_b": 815,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/friends_types.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 13,
+      "total_b": 4459,
+      "matched_f": 13,
+      "matched_b": 4459,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/game_utilities_service.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 8,
+      "total_b": 2070,
+      "matched_f": 8,
+      "matched_b": 2070,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/game_utilities_types.pb_gs_cpp17_fp.cpp": {
+      "total_f": 1,
+      "total_b": 100,
+      "matched_f": 1,
+      "matched_b": 100,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/game_utilities_types.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 2,
+      "total_b": 531,
+      "matched_f": 2,
+      "matched_b": 531,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/method_options.pb_gs_cpp17_fp.cpp": {
+      "total_f": 1,
+      "total_b": 300,
+      "matched_f": 1,
+      "matched_b": 300,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/notification_types.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 4,
+      "total_b": 1503,
+      "matched_f": 4,
+      "matched_b": 1503,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/presence_service.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 11,
+      "total_b": 3337,
+      "matched_f": 11,
+      "matched_b": 3337,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/presence_types.pb_gs_cpp17_fp.cpp": {
+      "total_f": 4,
+      "total_b": 1223,
+      "matched_f": 4,
+      "matched_b": 1223,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/presence_types.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 3,
+      "total_b": 994,
+      "matched_f": 3,
+      "matched_b": 994,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/profanity_filter_config.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 1,
+      "total_b": 244,
+      "matched_f": 1,
+      "matched_b": 244,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/report_service.pb_gs_cpp17_fp.cpp": {
+      "total_f": 2,
+      "total_b": 529,
+      "matched_f": 2,
+      "matched_b": 529,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/report_types.pb_gs_cpp17_fp.cpp": {
+      "total_f": 7,
+      "total_b": 1170,
+      "matched_f": 7,
+      "matched_b": 1170,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/report_types.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 5,
+      "total_b": 2366,
+      "matched_f": 5,
+      "matched_b": 2366,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/resource_service.pb_gs_cpp17_fp.cpp": {
+      "total_f": 1,
+      "total_b": 100,
+      "matched_f": 1,
+      "matched_b": 100,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/role_types.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 3,
+      "total_b": 1691,
+      "matched_f": 3,
+      "matched_b": 1691,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/rpc_config.pb_gs_cpp17_fp.cpp": {
+      "total_f": 2,
+      "total_b": 1167,
+      "matched_f": 2,
+      "matched_b": 1167,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/rpc_config.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 3,
+      "total_b": 882,
+      "matched_f": 3,
+      "matched_b": 882,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/rpc_types.pb_gs_cpp17_fp.cpp": {
+      "total_f": 5,
+      "total_b": 1327,
+      "matched_f": 5,
+      "matched_b": 1327,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/rpc_types.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 1,
+      "total_b": 1242,
+      "matched_f": 1,
+      "matched_b": 1242,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/service_options.pb_gs_cpp17_fp.cpp": {
+      "total_f": 2,
+      "total_b": 364,
+      "matched_f": 2,
+      "matched_b": 364,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/telemetry_extensions.pb_gs_cpp17_fp.cpp": {
+      "total_f": 1,
+      "total_b": 311,
+      "matched_f": 1,
+      "matched_b": 311,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/user_manager_service.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 4,
+      "total_b": 932,
+      "matched_f": 4,
+      "matched_b": 932,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_fieldvec/user_manager_types.pb_nogs_cpp17_fp.cpp": {
+      "total_f": 3,
+      "total_b": 720,
+      "matched_f": 3,
+      "matched_b": 720,
       "wip_f": 0
     },
     "third_party/curl-7.75.0/altsvc.c": {
