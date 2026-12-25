@@ -104,18 +104,18 @@ def main() -> None:
             if r.returncode != 0 or not obj.is_file():
                 print(f"SKIP compile fail {lib_name}/{fname} ({flags_str})")
                 continue
-            vfs = sw.extract_funcs(obj)
+            vfs = {sym: (vc, vr) for sym, vc, vr in m.extract_coff_functions(obj)}
             for e in entries:
                 va = int(e["address"], 16)
                 sym = e["symbol"]
                 if sym not in vfs:
                     continue
-                vc, vr = vfs[sym]
+                vc, vr_set = vfs[sym]
                 sz = len(vc)
                 if sz <= 0 or va in verified or overlaps_m(va, sz) or overlaps_acc(va, va + sz):
                     continue
                 off = (va - BASE) - tva
-                if not is_exact(td, off, vc, make_mask(vc, vr)):
+                if not all(i in vr_set or td[off + i] == vc[i] for i in range(sz)):
                     print(f"VERIFY FAILED 0x{va:x} {lib_name}/{fname}:{sym}")
                     continue
                 unit = f"third_party/{lib_name}/{fname}"
