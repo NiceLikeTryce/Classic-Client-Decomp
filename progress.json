@@ -1,18 +1,18 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 250985,
-  "matched_functions": 67686,
-  "wip_functions": 147985,
-  "total_bytes": 39749183,
-  "matched_bytes": 5479164,
-  "wip_bytes": 26807874,
-  "matched_percent_bytes": 13.7843,
-  "matched_percent_functions": 26.9681,
+  "total_functions": 250945,
+  "matched_functions": 67776,
+  "wip_functions": 147882,
+  "total_bytes": 39732295,
+  "matched_bytes": 5498724,
+  "wip_bytes": 26779089,
+  "matched_percent_bytes": 13.8394,
+  "matched_percent_functions": 27.0083,
   "units": {
     "": {
-      "total_f": 1540,
-      "total_b": 291321,
+      "total_f": 1537,
+      "total_b": 290506,
       "matched_f": 3,
       "matched_b": 102,
       "wip_f": 0
@@ -81,11 +81,11 @@
       "wip_f": 396
     },
     "src/game/block_008.cpp": {
-      "total_f": 1327,
-      "total_b": 219927,
+      "total_f": 1326,
+      "total_b": 219559,
       "matched_f": 36,
       "matched_b": 577,
-      "wip_f": 1062
+      "wip_f": 1061
     },
     "src/game/block_009.cpp": {
       "total_f": 1162,
@@ -102,11 +102,11 @@
       "wip_f": 1054
     },
     "src/game/block_011.cpp": {
-      "total_f": 1308,
-      "total_b": 284351,
+      "total_f": 1300,
+      "total_b": 281367,
       "matched_f": 34,
       "matched_b": 854,
-      "wip_f": 1078
+      "wip_f": 1071
     },
     "src/game/block_012.cpp": {
       "total_f": 1796,
@@ -130,11 +130,11 @@
       "wip_f": 1179
     },
     "src/game/block_015.cpp": {
-      "total_f": 1661,
-      "total_b": 220162,
+      "total_f": 1598,
+      "total_b": 206496,
       "matched_f": 111,
       "matched_b": 2414,
-      "wip_f": 1272
+      "wip_f": 1221
     },
     "src/game/block_016.cpp": {
       "total_f": 1783,
@@ -179,11 +179,11 @@
       "wip_f": 664
     },
     "src/game/block_022.cpp": {
-      "total_f": 1294,
-      "total_b": 272645,
+      "total_f": 1251,
+      "total_b": 260679,
       "matched_f": 44,
       "matched_b": 977,
-      "wip_f": 1006
+      "wip_f": 973
     },
     "src/game/block_023.cpp": {
       "total_f": 1783,
@@ -963,11 +963,11 @@
       "wip_f": 993
     },
     "src/game/block_134.cpp": {
-      "total_f": 1275,
-      "total_b": 288245,
+      "total_f": 1266,
+      "total_b": 284204,
       "matched_f": 38,
       "matched_b": 830,
-      "wip_f": 1041
+      "wip_f": 1032
     },
     "src/game/block_135.cpp": {
       "total_f": 1401,
@@ -991,11 +991,11 @@
       "wip_f": 1149
     },
     "src/game/block_138.cpp": {
-      "total_f": 739,
-      "total_b": 257922,
+      "total_f": 737,
+      "total_b": 257169,
       "matched_f": 21,
       "matched_b": 513,
-      "wip_f": 579
+      "wip_f": 577
     },
     "src/game/block_139.cpp": {
       "total_f": 737,
@@ -1026,8 +1026,8 @@
       "wip_f": 1364
     },
     "src/game/block_143.cpp": {
-      "total_f": 1067,
-      "total_b": 251229,
+      "total_f": 1066,
+      "total_b": 249374,
       "matched_f": 9,
       "matched_b": 151,
       "wip_f": 784
@@ -2906,6 +2906,118 @@
       "total_b": 8580,
       "matched_f": 44,
       "matched_b": 8580,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4/lapi.c": {
+      "total_f": 8,
+      "total_b": 441,
+      "matched_f": 8,
+      "matched_b": 441,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4/lauxlib.c": {
+      "total_f": 19,
+      "total_b": 2120,
+      "matched_f": 19,
+      "matched_b": 2120,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4/lcode.c": {
+      "total_f": 6,
+      "total_b": 600,
+      "matched_f": 6,
+      "matched_b": 600,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4/ldebug.c": {
+      "total_f": 3,
+      "total_b": 143,
+      "matched_f": 3,
+      "matched_b": 143,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4/llex.c": {
+      "total_f": 4,
+      "total_b": 345,
+      "matched_f": 4,
+      "matched_b": 345,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4/lobject.c": {
+      "total_f": 7,
+      "total_b": 774,
+      "matched_f": 7,
+      "matched_b": 774,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4/lzio.c": {
+      "total_f": 4,
+      "total_b": 426,
+      "matched_f": 4,
+      "matched_b": 426,
+      "wip_f": 0
+    },
+    "third_party/zlib-1.2.11/adler32.c": {
+      "total_f": 1,
+      "total_b": 726,
+      "matched_f": 1,
+      "matched_b": 726,
+      "wip_f": 0
+    },
+    "third_party/zlib-1.2.11/compress.c": {
+      "total_f": 3,
+      "total_b": 510,
+      "matched_f": 3,
+      "matched_b": 510,
+      "wip_f": 0
+    },
+    "third_party/zlib-1.2.11/crc32.c": {
+      "total_f": 1,
+      "total_b": 16,
+      "matched_f": 1,
+      "matched_b": 16,
+      "wip_f": 0
+    },
+    "third_party/zlib-1.2.11/deflate.c": {
+      "total_f": 13,
+      "total_b": 5832,
+      "matched_f": 13,
+      "matched_b": 5832,
+      "wip_f": 0
+    },
+    "third_party/zlib-1.2.11/gzlib.c": {
+      "total_f": 1,
+      "total_b": 91,
+      "matched_f": 1,
+      "matched_b": 91,
+      "wip_f": 0
+    },
+    "third_party/zlib-1.2.11/inffast.c": {
+      "total_f": 1,
+      "total_b": 1257,
+      "matched_f": 1,
+      "matched_b": 1257,
+      "wip_f": 0
+    },
+    "third_party/zlib-1.2.11/inflate.c": {
+      "total_f": 10,
+      "total_b": 2069,
+      "matched_f": 10,
+      "matched_b": 2069,
+      "wip_f": 0
+    },
+    "third_party/zlib-1.2.11/inftrees.c": {
+      "total_f": 1,
+      "total_b": 1450,
+      "matched_f": 1,
+      "matched_b": 1450,
+      "wip_f": 0
+    },
+    "third_party/zlib-1.2.11/trees.c": {
+      "total_f": 8,
+      "total_b": 2760,
+      "matched_f": 8,
+      "matched_b": 2760,
       "wip_f": 0
     }
   }
