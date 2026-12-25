@@ -67,7 +67,11 @@ FT_MODULES = [
 
 
 def main() -> None:
-    ft_dirs = [OSS_DIR / d for d in ("freetype-2.10.4", "freetype-2.10.1", "freetype-2.9.1") if (OSS_DIR / d).is_dir()]
+    ft_dirs = [
+        OSS_DIR / d
+        for d in ("freetype-2.10.2", "freetype-2.10.0", "freetype-2.9.0", "freetype-2.10.4", "freetype-2.10.1", "freetype-2.9.1")
+        if (OSS_DIR / d).is_dir()
+    ]
     print(f"Sweeping FreeType 2 versions: {[d.name for d in ft_dirs]}", flush=True)
 
     exe = m.find_unpacked_exe()
@@ -91,8 +95,10 @@ def main() -> None:
 
     cl_exe, env = msvc_env.get_msvc_env("14.28")
     flag_sets = [
-        ("gs0", ["/MT", "/O2", "/Oi", "/Gy", "/GS-", "/DNDEBUG", "/DFT2_BUILD_LIBRARY", "/D_CRT_SECURE_NO_WARNINGS"]),
-        ("gs1", ["/MT", "/O2", "/Oi", "/Gy", "/GS",  "/DNDEBUG", "/DFT2_BUILD_LIBRARY", "/D_CRT_SECURE_NO_WARNINGS"]),
+        ("gs0",     ["/MT", "/O2", "/Oi", "/Gy", "/GS-", "/DNDEBUG", "/DFT2_BUILD_LIBRARY", "/D_CRT_SECURE_NO_WARNINGS"]),
+        ("ob1_gs0", ["/MT", "/O2", "/Ob1", "/Oi", "/Gy", "/GS-", "/DNDEBUG", "/DFT2_BUILD_LIBRARY", "/D_CRT_SECURE_NO_WARNINGS"]),
+        ("fp_gs0",  ["/MT", "/O2", "/Oi", "/Gy", "/GS-", "/fp:fast", "/DNDEBUG", "/DFT2_BUILD_LIBRARY", "/D_CRT_SECURE_NO_WARNINGS"]),
+        ("o1_gs0",  ["/MT", "/O1", "/Oi", "/Gy", "/GS-", "/DNDEBUG", "/DFT2_BUILD_LIBRARY", "/D_CRT_SECURE_NO_WARNINGS"]),
     ]
 
     templates: dict[tuple[bytes, frozenset[int]], tuple[str, bytes, set[int]]] = {}
