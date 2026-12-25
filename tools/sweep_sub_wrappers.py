@@ -27,7 +27,7 @@ import match as match_mod
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "config" / "functions.csv"
-OUT_PATH = ROOT / "src" / "game" / "sub_wrappers.cpp"
+OUT_PATH = ROOT / "src" / "game" / "sub_wrappers2.cpp"
 
 CL_1428 = r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\bin\Hostx64\x64\cl.exe"
 INC_1428 = r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\include"
@@ -302,7 +302,7 @@ def main():
 
     for m in pat.finditer(blob):
         off = m.start()
-        if off == 0 or blob[off - 1] not in (0xCC, 0xC3, 0x90):
+        if off % 16 != 0:
             continue
         va = base_va + off
         if va in matched:
@@ -503,31 +503,28 @@ def main():
 
         OUT_PATH.write_text("\n".join(out_hdr + [""] + out_defs + ["} // namespace wow", ""]), encoding="utf-8")
 
-        unit_rel = "src/game/sub_wrappers.cpp"
-        existing = {int(r["address"], 16): r for r in csv_rows}
+        unit_rel = "src/game/sub_wrappers2.cpp"
+        new_ranges = [(va, va + sz) for _, va, sz, _ in exact]
+        kept = [r for r in csv_rows if r["status"] == "matched" or not any(int(r["address"], 16) < e and s < int(r["address"], 16) + int(r["size"]) for s, e in new_ranges)]
+        existing = {int(r["address"], 16) for r in kept if r["status"] == "matched"}
         for nm, va, sz, kind in exact:
-            rva = va - 0x140000000
             if va in existing:
-                row = existing[va]
-                row["size"] = str(sz)
-                row["name"] = nm
-                row["status"] = "matched"
-                row["unit"] = unit_rel
-            else:
-                csv_rows.append({
-                    "address": f"0x{va:016X}",
-                    "rva": f"0x{rva:X}",
-                    "size": str(sz),
-                    "name": nm,
-                    "status": "matched",
-                    "unit": unit_rel,
-                    "unwind_rva": "",
-                })
-        csv_rows.sort(key=lambda r: int(r["address"], 16))
+                continue
+            rva = va - 0x140000000
+            kept.append({
+                "address": f"0x{va:016X}",
+                "rva": f"0x{rva:08X}",
+                "size": str(sz),
+                "name": nm,
+                "status": "matched",
+                "unit": unit_rel,
+                "unwind_rva": "",
+            })
+        kept.sort(key=lambda r: int(r["address"], 16))
         with open(CSV_PATH, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["address", "rva", "size", "name", "status", "unit", "unwind_rva"])
             w.writeheader()
-            w.writerows(csv_rows)
+            w.writerows(kept)
         print(f"Wrote {OUT_PATH} and updated {CSV_PATH} with {len(exact)} matched funcs (+{tot_b:,}B).")
 
 
