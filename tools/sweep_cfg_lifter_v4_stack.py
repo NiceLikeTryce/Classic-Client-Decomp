@@ -482,23 +482,19 @@ def main():
     n = len(tdata)
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 
-    cand_offs = set()
-    for r in rows:
-        if r['status'] != 'matched':
-            va = int(r['address'], 16)
-            if tva <= va < tva + n: cand_offs.add(va - tva)
-    for off in range(16, n - 24, 16):
-        if tdata[off - 1] == 0xCC and tdata[off] != 0xCC: cand_offs.add(off)
-
+    # Scan ALL 16B-aligned unmatched offsets across 40MB .text (fast lea [rsp] pre-filter!)
     cands = []
-    for off in sorted(cand_offs):
-        if off + 28 > n or tdata[off] == 0xCC: continue
+    for off in range(0, n - 28, 16):
+        if tdata[off] == 0xCC: continue
         va = tva + off
         if va in matched_by_va: continue
         if (0x140180000 <= va < 0x1401d0000) or (0x140c80000 <= va < 0x140fa0000) or (0x140575000 <= va < 0x140590000): continue
+        b0 = tdata[off]
+        if b0 not in (0x40, 0x41, 0x44, 0x45, 0x48, 0x49, 0x4c, 0x4d, 0x53, 0x55, 0x56, 0x57):
+            continue
         chunk = tdata[off:min(n, off + 700)]
-        # Fast pre-check: must have lea reg, [rsp + ...] (48 8d .. 24 or 4c 8d .. 24)
-        if b'\x48\x8d' not in chunk[:220] and b'\x4c\x8d' not in chunk[:220]: continue
+        head = chunk[:180]
+        if b'\x48\x8d' not in head and b'\x4c\x8d' not in head: continue
         spec = extract_stack_cfg(md, chunk, va, tva, n)
         if not spec: continue
         real_len = spec[5]

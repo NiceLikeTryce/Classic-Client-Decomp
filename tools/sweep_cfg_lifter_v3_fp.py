@@ -654,23 +654,20 @@ def main():
     n = len(tdata)
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 
-    cand_offs = set()
-    for r in rows:
-        if r['status'] != 'matched':
-            va = int(r['address'], 16)
-            if tva <= va < tva + n: cand_offs.add(va - tva)
-    for off in range(16, n - 24, 16):
-        if tdata[off - 1] == 0xCC and tdata[off] != 0xCC: cand_offs.add(off)
-
+    # Scan ALL 16B-aligned unmatched offsets across 40MB .text (fast SSE prefix filter!)
     cands = []
-    for off in sorted(cand_offs):
-        if off + 24 > n or tdata[off] == 0xCC: continue
+    for off in range(0, n - 24, 16):
+        if tdata[off] == 0xCC: continue
         va = tva + off
         if va in matched_by_va: continue
         if (0x140180000 <= va < 0x1401d0000) or (0x140c80000 <= va < 0x140fa0000) or (0x140575000 <= va < 0x140590000): continue
+        b0 = tdata[off]
+        if b0 not in (0x40, 0x41, 0x44, 0x45, 0x48, 0x49, 0x4c, 0x4d, 0x33, 0x32, 0x85, 0x8b, 0x83, 0x80, 0x0f, 0xf3, 0xf2, 0x66, 0xb8, 0xba, 0x53, 0x55, 0x56, 0x57, 0xc7):
+            continue
         chunk = tdata[off:min(n, off + 700)]
-        # Fast pre-check: must contain SSE prefix bytes (f3 0f / f2 0f / 0f 2e / 0f 2f / 0f 10 / 0f 11 / 0f 57)
-        if b'\xf3\x0f' not in chunk[:200] and b'\xf2\x0f' not in chunk[:200] and b'\x0f\x10' not in chunk[:200] and b'\x0f\x57' not in chunk[:200]:
+        # Fast pre-check: must contain SSE prefix bytes in first 160B
+        head = chunk[:160]
+        if b'\xf3\x0f' not in head and b'\xf2\x0f' not in head and b'\x0f\x10' not in head and b'\x0f\x57' not in head:
             continue
         spec = extract_fp_cfg(md, chunk, va, tva, n)
         if not spec: continue
