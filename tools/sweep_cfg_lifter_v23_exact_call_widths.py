@@ -509,7 +509,7 @@ def extract_v23(md, chunk, va, tva, tlen):
         else:
             return None
 
-    if not has_d_call_arg:
+    if not has_d_call_arg and 'd' not in in_w.values():
         return None
     return (lines, used_regs, used_in, in_w, real_len, buf_sz if use_stk else 0)
 
@@ -602,23 +602,22 @@ def main():
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     VALID_B0 = {0x40, 0x41, 0x44, 0x45, 0x48, 0x49, 0x4c, 0x4d, 0x33, 0x85, 0x8b, 0x83, 0x80, 0x0f, 0xb8, 0x53, 0x55, 0x56, 0x57}
 
-    start_offs = set()
-    for r in rows:
-        if r['status'] == 'matched': continue
-        o = int(r['address'], 16) - tva
-        if 0 <= o < n - 24: start_offs.add(o)
-    for off in range(16, n - 24, 16):
-        if tdata[off - 1] in (0xCC, 0xC3, 0x90) and tdata[off] != 0xCC:
-            start_offs.add(off)
-
+    # Full-40MB 16B-aligned scan with fast 32-bit arg-setup + call pre-filter!
+    PRE_32A = (
+        b'\x33\xc9', b'\x33\xd2', b'\x45\x33\xc0', b'\x45\x33\xc9',
+        b'\x8b\xc8', b'\x8b\xca', b'\x8b\xcb', b'\x8b\xce', b'\x8b\xcf',
+        b'\x44\x8b\xc0', b'\x44\x8b\xc3', b'\x44\x8b\xc6', b'\x44\x8b\xc7',
+        b'\x8b\xd0', b'\x8b\xd3', b'\x8b\xd6', b'\x8b\xd7',
+    )
     cands = []
-    for off in sorted(start_offs):
+    for off in range(0, n - 24, 16):
         if tdata[off] not in VALID_B0: continue
         va = tva + off
         if va in matched_by_va: continue
         if (0x140180000 <= va < 0x1401d0000) or (0x140c80000 <= va < 0x140fa0000) or (0x140575000 <= va < 0x140590000): continue
         chunk = tdata[off:min(n, off + 850)]
-        if b'\xe8' not in chunk[:260]: continue
+        head = chunk[:200]
+        if b'\xe8' not in head or not any(p in head for p in PRE_32A): continue
         spec = extract_v23(md, chunk, va, tva, n)
         if not spec: continue
         real_len = spec[4]
