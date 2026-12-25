@@ -56,12 +56,12 @@ struct FuncBase {
 struct BlzFunc {
     unsigned long long raw;
     unsigned char inline_buf[0x20];
-    FuncBase* get() const {
+    __forceinline FuncBase* get() const {
         const unsigned char* self = reinterpret_cast<const unsigned char*>(this);
         if (self[0] & 1) return reinterpret_cast<FuncBase*>(raw & ~1ull);
         return reinterpret_cast<FuncBase*>(const_cast<BlzFunc*>(this));
     }
-    void copy_from(const BlzFunc& src) {
+    __forceinline void copy_from(const BlzFunc& src) {
         raw = 1;
         FuncBase* f = src.get();
         if (!f) return;
@@ -84,7 +84,7 @@ struct Entry {
     void** vtbl;
     const void* type;
     BlzFunc fn;
-    void destroy() {
+    __forceinline void destroy() {
         reinterpret_cast<void(*)(Entry*, int)>(vtbl[0])(this, 1);
     }
 };
@@ -98,7 +98,7 @@ struct Map {
     Node** buckets;
     Entry*& insert_slot(const unsigned int& key);
     struct View { unsigned long long nb; Node** bs; };
-    Node* find(unsigned int key) const {
+    __forceinline Node* find(unsigned int key) const {
         View v{ num_buckets, buckets };
         if (!v.bs) return nullptr;
         unsigned long long bi = fmix_ns(key) & (v.nb - 1);
