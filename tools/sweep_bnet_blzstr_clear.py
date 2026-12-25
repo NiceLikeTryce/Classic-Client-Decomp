@@ -50,9 +50,9 @@ def main() -> None:
     tva = ts.VirtualAddress
     td = ts.get_data()
 
-    # Battle.net protos live in 0x141c80000..0x142380000 (7MB)
-    lo_off = max(0, (0x141c80000 - BASE) - tva)
-    hi_off = min(len(td), (0x142380000 - BASE) - tva)
+    # Fast 1MB Telemetry protobuf window (0x141540000..0x141640000)
+    lo_off = max(0, (0x141540000 - BASE) - tva)
+    hi_off = min(len(td), (0x141640000 - BASE) - tva)
     td_win = td[lo_off:hi_off]
 
     matched_ranges = []
@@ -144,7 +144,7 @@ def main() -> None:
             if st < 0 or st + len(fb) > len(td_win):
                 continue
             a = BASE + tva + lo_off + st
-            if a % 16 != 0:
+            if a % 16 != 0 or 0x140180000 <= a < 0x1401B0000:
                 continue
             if a in hits and hits[a][0] >= len(fb):
                 continue

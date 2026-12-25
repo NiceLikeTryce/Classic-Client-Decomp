@@ -25106,6 +25106,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001403CEA40,0x003CEA40,19,sub_1403CEA40,matched,src/game/block_015.cpp,0x029A9D50
 0x00000001403CEA60,0x003CEA60,69,sub_1403CEA60,wip,src/game/block_015.cpp,0x029A9D50
 0x00000001403ceac0,0x003CEAB0,36,?ghtonl@protobuf@google@@YAII@Z,matched,src/game/block_015.cpp,0x029A9D50
+0x00000001403ceaf0,0x003ceaf0,61,blz_str_delete_1403ceaf0,matched,src/third_party/protobuf_descriptor.pb.cpp,
 0x00000001403CEBA0,0x003CEBA0,45,sub_1403CEBA0,wip,src/game/block_015.cpp,0x0298F608
 0x00000001403CEBF0,0x003CEBF0,76,sub_1403CEBF0,wip,src/game/block_015.cpp,0x029A9D50
 0x00000001403CECA0,0x003CECA0,12,sub_1403CECA0,matched,src/game/block_015.cpp,0x0298F634
@@ -137860,6 +137861,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141584470,0x01584470,16,sub_141584470,todo,src/game/block_086.cpp,0x0298F608
 0x0000000141584480,0x01584480,255,sub_141584480,matched,src/game/pb_bytesize.cpp,
 0x000000014158457F,0x0158457F,53,sub_14158457F,wip,src/game/block_086.cpp,0x0298F608
+0x0000000141584580,0x01584580,167,ByteSize_WorldInfo_Client_Wow_Telemetry_Blizzard_141584580,matched,src/lib/bnet_proto_blzstr/TelemetrySharedClientImports.pb.cpp,
 0x0000000141584630,,37,?Clear@ClientInfo@Client@Wow@Telemetry@Blizzard@@UEAAXXZ,matched,,
 0x0000000141584660,,26,?Clear@GameAccountFieldTags@v1@account@protocol@bgs@@UEAAXXZ,matched,,
 0x0000000141584680,0x01584680,49,sub_141584680,matched,src/game/pb_copyfrom_49.cpp,
@@ -137910,7 +137912,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141585C8D,0x01585C8D,3,sub_141585C8D,todo,,
 0x0000000141585C90,0x01585C90,157,sub_141585C90,matched,src/game/pb_merge.cpp,
 0x0000000141585D2D,0x01585D2D,39,sub_141585D2D,wip,src/game/block_086.cpp,0x029902D4
+0x0000000141585d30,0x01585d30,192,_GCriticalStreamingError_Client_Wow_Telemetry_Blizzard_141585d30,matched,src/lib/bnet_proto_blzstr/CriticalStreamingError.pb.cpp,
 0x0000000141585D60,0x01585D60,131,sub_141585D60,wip,src/game/block_086.cpp,0x0298F608
+0x0000000141585df0,0x01585df0,310,ByteSize_CriticalStreamingError_Client_Wow_Telemetry_Blizzard_141585df0,matched,src/lib/bnet_proto_blzstr/CriticalStreamingError.pb.cpp,
 0x0000000141585E70,0x01585E70,33,sub_141585E70,wip,src/game/block_086.cpp,0x0298F614
 0x0000000141585EA0,0x01585EA0,85,sub_141585EA0,wip,src/game/block_086.cpp,0x0298FE58
 0x0000000141585F00,0x01585F00,48,sub_141585F00,wip,src/game/block_086.cpp,0x0298FA24
@@ -137936,8 +137940,10 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001415866D2,0x015866D2,14,sub_1415866D2,todo,src/game/block_086.cpp,0x0298F634
 0x00000001415866E0,0x015866E0,194,sub_1415866E0,matched,src/game/pb_ser.cpp,
 0x00000001415867A2,0x015867A2,58,sub_1415867A2,wip,src/game/block_086.cpp,0x029902D4
+0x00000001415867b0,0x015867b0,300,SerializeWithCachedSizesToArray_CriticalStreamingError_Client_Wow_Tele_1415867b0,matched,src/lib/bnet_proto_blzstr/CriticalStreamingError.pb.cpp,
 0x00000001415867E0,0x015867E0,33,sub_1415867E0,wip,src/game/block_086.cpp,0x0298F634
 0x00000001415868e0,0x01586810,116,?SharedCtor@CriticalStreamingError@Client@Wow@Telemetry@Blizzard@@AEAAXXZ,matched,src/game/block_086.cpp,0x02993ED8
+0x0000000141586960,0x01586960,131,SharedDtor_CriticalStreamingError_Client_Wow_Telemetry_Blizzard_141586960,matched,src/lib/bnet_proto_blzstr/CriticalStreamingError.pb.cpp,
 0x00000001415869f0,0x01586980,115,?Swap@CriticalStreamingError@Client@Wow@Telemetry@Blizzard@@QEAAXPEAV12345@@Z,matched,src/game/block_086.cpp,0x02A91CE4
 0x0000000141586A70,0x01586A70,33,sub_141586A70,matched,src/game/sweep_templates_27.cpp,
 0x0000000141586AA0,0x01586AA0,85,sub_141586AA0,matched,src/game/sweep_templates_27.cpp,
@@ -137957,6 +137963,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001415870B0,0x015870B0,32,sub_1415870B0,wip,src/game/block_086.cpp,
 0x00000001415870D0,0x015870D0,88,sub_1415870D0,matched,src/game/sweep_templates_33.cpp,
 0x0000000141587130,0x01587130,122,sub_141587130,matched,src/game/gx_api.cpp,
+0x00000001415871b0,0x015871b0,260,ByteSize_WorldLoadFailed_Client_Wow_Telemetry_Blizzard_1415871b0,matched,src/lib/bnet_proto_blzstr/WorldLoadFailed.pb.cpp,
 0x00000001415872c0,,101,?Clear@WorldLoadFailed@Client@Wow@Telemetry@Blizzard@@UEAAXXZ,matched,,
 0x0000000141587330,0x01587330,49,sub_141587330,matched,src/game/pb_copyfrom_49.cpp,
 0x0000000141587370,0x01587370,108,sub_141587370,matched,src/game/sweep_templates_32.cpp,
@@ -137978,7 +137985,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141587860,0x01587860,64,sub_141587860,wip,src/game/block_086.cpp,0x02993ED8
 0x00000001415878A0,0x015878A0,165,sub_1415878A0,matched,src/game/pb_ser.cpp,
 0x0000000141587945,0x01587945,361,sub_141587945,wip,src/game/block_086.cpp,
-0x0000000141587950,0x01587950,121,sub_141587950,wip,src/game/block_086.cpp,0x02993ED8
+0x0000000141587950,0x01587950,270,SerializeWithCachedSizesToArray_WorldLoadFailed_Client_Wow_Telemetry_B_141587950,matched,src/lib/bnet_proto_blzstr/WorldLoadFailed.pb.cpp,0x02993ED8
 0x00000001415879D0,0x015879D0,222,sub_1415879D0,wip,src/game/block_086.cpp,0x02A91CE4
 0x0000000141587A60,0x01587A60,18,sub_141587A60,matched,src/game/gx_api.cpp,
 0x0000000141587A80,0x01587A80,68,sub_141587A80,matched,src/game/gx_api.cpp,
@@ -138004,6 +138011,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001415881C0,0x015881C0,88,sub_1415881C0,matched,src/game/sweep_templates_33.cpp,
 0x0000000141588220,0x01588220,122,sub_141588220,matched,src/game/gx_api.cpp,
 0x0000000141588280,0x01588280,61,sub_141588280,wip,src/game/block_086.cpp,0x02A54D0C
+0x00000001415882a0,0x015882a0,260,ByteSize_WorldLoadFailed_Client_Wow_Telemetry_Blizzard_1415882a0,matched,src/lib/bnet_proto_blzstr/WorldLoadFailed.pb.cpp,
 0x00000001415882C0,0x015882C0,236,sub_1415882C0,wip,src/game/block_086.cpp,0x02A54D0C
 0x00000001415883B0,0x015883B0,49,sub_1415883B0,matched,src/game/gx_api.cpp,0x02A54D0C
 0x00000001415883F0,0x015883F0,108,sub_1415883F0,matched,src/game/sweep_templates_32.cpp,
@@ -138022,6 +138030,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001415888D0,0x015888D0,24,sub_1415888D0,wip,src/game/block_086.cpp,0x0298F634
 0x00000001415888F0,0x015888F0,165,sub_1415888F0,matched,src/game/pb_ser.cpp,
 0x0000000141588995,0x01588995,148,sub_141588995,wip,src/game/block_086.cpp,0x02A91D70
+0x00000001415889a0,0x015889a0,270,SerializeWithCachedSizesToArray_WorldLoadFailed_Client_Wow_Telemetry_B_1415889a0,matched,src/lib/bnet_proto_blzstr/WorldLoadFailed.pb.cpp,
 0x0000000141588A29,0x01588A29,72,sub_141588A29,todo,src/game/block_086.cpp,0x02A91D84
 0x0000000141588A80,0x01588A80,121,sub_141588A80,wip,src/game/block_086.cpp,0x02993ED8
 0x0000000141588AB0,0x01588AB0,68,sub_141588AB0,matched,src/game/gx_api.cpp,
@@ -138046,6 +138055,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141589180,0x01589180,138,sub_141589180,matched,src/game/gx_api.cpp,
 0x00000001415891B0,0x015891B0,416,sub_1415891B0,todo,src/game/block_086.cpp,0x02993E70
 0x0000000141589210,0x01589210,173,sub_141589210,matched,src/game/gx_api.cpp,
+0x00000001415892c0,0x015892c0,236,ByteSize_CASInitError_Client_Wow_Telemetry_Blizzard_1415892c0,matched,src/lib/bnet_proto_blzstr/CASInitError.pb.cpp,
 0x0000000141589350,0x01589350,96,sub_141589350,wip,src/game/block_086.cpp,0x02A54D0C
 0x00000001415893B0,0x015893B0,110,sub_1415893B0,matched,src/game/pb_clear.cpp,
 0x0000000141589420,0x01589420,49,sub_141589420,matched,src/game/pb_copyfrom_49.cpp,
@@ -138061,6 +138071,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141589A30,0x01589A30,149,sub_141589A30,matched,src/game/pb_ser.cpp,
 0x0000000141589AC5,0x01589AC5,1,sub_141589AC5,todo,src/game/block_086.cpp,0x02A91E58
 0x0000000141589AC6,0x01589AC6,32,sub_141589AC6,todo,src/game/block_086.cpp,0x02A91E7C
+0x0000000141589ad0,0x01589ad0,209,SerializeWithCachedSizesToArray_CASInitError_Client_Wow_Telemetry_Bliz_141589ad0,matched,src/lib/bnet_proto_blzstr/CASInitError.pb.cpp,
 0x0000000141589AF0,0x01589AF0,13,sub_141589AF0,wip,src/game/block_086.cpp,0x02A91E8C
 0x0000000141589AFE,0x01589AFE,92,sub_141589AFE,todo,src/game/block_086.cpp,0x02A91E98
 0x0000000141589B5A,0x01589B5A,1,sub_141589B5A,todo,src/game/block_086.cpp,0x02A91EB0
@@ -221700,6 +221711,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000142211dc0,0x02211EB0,247,??$MutableField@PEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@GeneratedMessageReflection@internal@protobuf@google@@AEBAPEAPEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAVMessage@23@PEBVFieldDescriptor@23@@Z,matched,src/game/block_136.cpp,0x029BBD98
 0x0000000142211ec0,0x02211ED3,151,??$MutableRaw@V?$RepeatedField@H@protobuf@google@@@GeneratedMessageReflection@internal@protobuf@google@@AEBAPEAV?$RepeatedField@H@23@PEAVMessage@23@PEBVFieldDescriptor@23@@Z,matched,src/game/block_136.cpp,0x02B476FC
 0x0000000142211f60,,47,?ReleaseLast@?$RepeatedPtrField@VMessageLite@protobuf@google@@@protobuf@google@@QEAAPEAVMessageLite@23@XZ,matched,,
+0x0000000142211f90,0x02211f90,33,RemoveLast_?$RepeatedPtrField_V?$basic_string_DU?$char_traits_D_std_142211f90,matched,src/third_party/protobuf_generated_message_reflection.cpp,
 0x0000000142211fc0,0x02211F8F,347,??$SetField@H@GeneratedMessageReflection@internal@protobuf@google@@AEBAXPEAVMessage@23@PEBVFieldDescriptor@23@AEBH@Z,matched,src/game/block_136.cpp,0x02B47714
 0x0000000142212120,0x02212150,350,??$SetField@M@GeneratedMessageReflection@internal@protobuf@google@@AEBAXPEAVMessage@23@PEBVFieldDescriptor@23@AEBM@Z,matched,src/game/block_136.cpp,0x0298F608
 0x0000000142212280,0x02212320,350,??$SetField@N@GeneratedMessageReflection@internal@protobuf@google@@AEBAXPEAVMessage@23@PEBVFieldDescriptor@23@AEBN@Z,matched,src/game/block_136.cpp,0x02A02888
@@ -221772,6 +221784,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001422162a0,0x022162B0,38,?ParseNamedEnum@internal@protobuf@google@@YA_NPEBVEnumDescriptor@23@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAH@Z,matched,src/game/block_136.cpp,0x029927D0
 0x00000001422162d0,0x022163B0,244,?ReleaseLast@GeneratedMessageReflection@internal@protobuf@google@@UEBAPEAVMessage@34@PEAV534@PEBVFieldDescriptor@34@@Z,matched,src/game/block_136.cpp,0x02B475EC
 0x00000001422163d0,0x02216490,304,?ReleaseMessage@GeneratedMessageReflection@internal@protobuf@google@@UEBAPEAVMessage@34@PEAV534@PEBVFieldDescriptor@34@PEAVMessageFactory@34@@Z,matched,src/game/block_136.cpp,0x029ABC98
+0x0000000142216500,0x02216500,556,RemoveLast_GeneratedMessageReflection_internal_protobuf_google_142216500,matched,src/third_party/protobuf_generated_message_reflection.cpp,
 0x0000000142216570,0x02216570,219,sub_142216570,wip,src/game/block_136.cpp,0x029ABC98
 0x0000000142216650,0x02216650,216,sub_142216650,wip,src/game/block_136.cpp,0x0298F754
 0x0000000142216730,0x02216730,242,?ReportReflectionUsageEnumTypeError@?A0xef8067e4@internal@protobuf@google@@YAXPEBVDescriptor@34@PEBVFieldDescriptor@34@PEBDPEBVEnumValueDescriptor@34@@Z,matched,src/game/block_136.cpp,0x0298F754

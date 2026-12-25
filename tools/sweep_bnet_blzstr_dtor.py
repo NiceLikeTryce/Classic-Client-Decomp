@@ -49,11 +49,13 @@ BLZ_HDR = (
 
 PAT_CLEAR = re.compile(r"(GetEmptyStringAlreadyInited\(\)\)\s*\{\s*)([a-zA-Z0-9_]+_)->clear\(\);")
 PAT_DEL = re.compile(r"(GetEmptyStringAlreadyInited\(\)\)\s*\{\s*)delete ([a-zA-Z0-9_]+_);")
+PAT_CLEAR_DEF = re.compile(r"(_default_[a-zA-Z0-9_]+_\)\s*\{\s*)([a-zA-Z0-9_]+_)->clear\(\);")
+PAT_DEL_DEF = re.compile(r"(_default_[a-zA-Z0-9_]+_\)\s*\{\s*)delete ([a-zA-Z0-9_]+_);")
 
 
 def main() -> None:
     cc_files = sorted(OUT_GEN.rglob("*.pb.cc"))
-    print(f"Sweeping {len(cc_files)} .pb.cc files with BlzStr40::delete()+clear() (apply={APPLY})", flush=True)
+    print(f"Sweeping ALL {len(cc_files)} .pb.cc files with BlzStr40::delete()+clear() (apply={APPLY})", flush=True)
 
     exe = m.find_unpacked_exe()
     pe = m.pefile.PE(str(exe), fast_load=True)
@@ -61,9 +63,8 @@ def main() -> None:
     tva = ts.VirtualAddress
     td = ts.get_data()
 
-    lo_off = max(0, (0x141c80000 - BASE) - tva)
-    hi_off = min(len(td), (0x142380000 - BASE) - tva)
-    td_win = td[lo_off:hi_off]
+    lo_off = 0
+    td_win = td
 
     matched_ranges = []
     with open(CSV_PATH, newline="", encoding="utf-8") as f:
@@ -91,14 +92,14 @@ def main() -> None:
         patched_files: list[tuple[Path, str]] = []
         for i, cc in enumerate(cc_files):
             raw = cc.read_text(encoding="utf-8")
-            s1, n1 = PAT_CLEAR.subn(r"\1blz_str_clear(\2);", raw)
-            s2, n2 = PAT_DEL.subn(r"\1blz_str_delete(\2);", s1)
-            if n2 == 0:
-                continue
+            s1, _ = PAT_CLEAR.subn(r"\1blz_str_clear(\2);", raw)
+            s2, _ = PAT_DEL.subn(r"\1blz_str_delete(\2);", s1)
+            s3, _ = PAT_CLEAR_DEF.subn(r"\1blz_str_clear(\2);", s2)
+            s4, _ = PAT_DEL_DEF.subn(r"\1blz_str_delete(\2);", s3)
             sp = Path(tdir) / f"d_{i}_{cc.name}"
-            sp.write_text(BLZ_HDR + s2, encoding="utf-8")
+            sp.write_text(BLZ_HDR + s4, encoding="utf-8")
             patched_files.append((sp, cc.stem))
-        print(f"Patched {len(patched_files)}/{len(cc_files)} .pb.cc files with BlzStr40::delete()", flush=True)
+        print(f"Prepared ALL {len(patched_files)}/{len(cc_files)} .pb.cc files with BlzStr40::delete() + default-str", flush=True)
 
         def compile_one(args):
             sp, stem, ftag, flags, idx = args
@@ -158,7 +159,7 @@ def main() -> None:
             if st < 0 or st + len(fb) > len(td_win):
                 continue
             a = BASE + tva + lo_off + st
-            if a % 16 != 0:
+            if a % 16 != 0 or 0x140180000 <= a < 0x1401B0000:
                 continue
             if a in hits and hits[a][0] >= len(fb):
                 continue
