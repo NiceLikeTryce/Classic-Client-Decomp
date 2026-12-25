@@ -23,7 +23,7 @@ import match as match_mod
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "config" / "functions.csv"
-OUT_PATH = ROOT / "src" / "game" / "sv_op_assign_mc3.cpp"
+OUT_PATH = ROOT / "src" / "game" / "sv_op_assign_mc5.cpp"
 
 CL_1428 = r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\bin\Hostx64\x64\cl.exe"
 INC_1428 = r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\include"
@@ -299,7 +299,7 @@ def main():
             break
         for back in (5, 4, 6):
             s = idx - back
-            if s >= 0 and s % 16 == 0 and blob[s - 1] in (0xCC, 0xC3, 0x90):
+            if s >= 0 and s % 16 == 0 and blob[s : s + 3] in (b"\x48\x89\x74", b"\x48\x89\x5c", b"\x48\x89\x6c", b"\x48\x89\x7c"):
                 va = base + s
                 if not is_m(va) and not (0x140180000 <= va < 0x1401A0000):
                     end = blob.find(EPI, s + 200, s + 700)
@@ -360,32 +360,39 @@ def main():
 
     if args.apply and hits:
         OUT_PATH.write_text(full_src, encoding="utf-8")
-        hit_map = dict(hits)
-        existing = {int(r["address"], 16) for r in rows}
+        new_ranges = [(a, a + sz) for a, sz in hits]
+        def overlaps_new(a: int, b_: int) -> bool:
+            return any(a < e and s < b_ for s, e in new_ranges)
+        kept = []
         for r in rows:
             a = int(r["address"], 16)
-            if a in hit_map:
-                r["size"] = str(hit_map[a])
-                r["name"] = f"sv_oa_mc_{a:x}"
-                r["status"] = "matched"
-                r["unit"] = "src/game/sv_op_assign_mc3.cpp"
-        for a, sz in sorted(hit_map.items()):
-            if a not in existing:
-                rows.append({
-                    "address": f"0x{a:016X}",
-                    "rva": f"0x{a - 0x140000000:08X}",
-                    "size": str(sz),
-                    "name": f"sv_oa_mc_{a:x}",
-                    "status": "matched",
-                    "unit": "src/game/sv_op_assign_mc3.cpp",
-                    "unwind_rva": "",
-                })
-        rows.sort(key=lambda r: int(r["address"], 16))
+            sz = int(r["size"])
+            if r["status"] != "matched" and overlaps_new(a, a + sz):
+                continue
+            kept.append(r)
+        existing_m = {int(r["address"], 16) for r in kept if r["status"] == "matched"}
+        added = 0
+        added_b = 0
+        for a, sz in sorted(hits):
+            if a in existing_m:
+                continue
+            kept.append({
+                "address": f"0x{a:016X}",
+                "rva": f"0x{a - 0x140000000:08X}",
+                "size": str(sz),
+                "name": f"sv_oa_mc_{a:x}",
+                "status": "matched",
+                "unit": "src/game/sv_op_assign_mc5.cpp",
+                "unwind_rva": "",
+            })
+            added += 1
+            added_b += sz
+        kept.sort(key=lambda r: int(r["address"], 16))
         with open(CSV_PATH, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["address", "rva", "size", "name", "status", "unit", "unwind_rva"])
             w.writeheader()
-            w.writerows(rows)
-        print(f"Wrote {OUT_PATH} and updated {CSV_PATH}")
+            w.writerows(kept)
+        print(f"Wrote {OUT_PATH} and applied {added} functions ({added_b:,d}B) to {CSV_PATH}")
 
 
 if __name__ == "__main__":
