@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 256918,
-  "matched_functions": 79616,
-  "wip_functions": 143071,
-  "total_bytes": 41319968,
-  "matched_bytes": 8291013,
-  "wip_bytes": 25783276,
-  "matched_percent_bytes": 20.0654,
-  "matched_percent_functions": 30.9889,
+  "total_functions": 256812,
+  "matched_functions": 79556,
+  "wip_functions": 143032,
+  "total_bytes": 41320822,
+  "matched_bytes": 8297529,
+  "wip_bytes": 25779362,
+  "matched_percent_bytes": 20.0807,
+  "matched_percent_functions": 30.9783,
   "units": {
     "": {
       "total_f": 9108,
@@ -123,10 +123,10 @@
       "wip_f": 47
     },
     "src/game/block_006.cpp": {
-      "total_f": 1450,
-      "total_b": 94353,
-      "matched_f": 1163,
-      "matched_b": 18505,
+      "total_f": 1449,
+      "total_b": 94348,
+      "matched_f": 1162,
+      "matched_b": 18500,
       "wip_f": 216
     },
     "src/game/block_007.cpp": {
@@ -165,18 +165,18 @@
       "wip_f": 504
     },
     "src/game/block_012.cpp": {
-      "total_f": 1651,
-      "total_b": 239772,
-      "matched_f": 161,
-      "matched_b": 22917,
-      "wip_f": 1211
+      "total_f": 1615,
+      "total_b": 235974,
+      "matched_f": 157,
+      "matched_b": 22823,
+      "wip_f": 1185
     },
     "src/game/block_013.cpp": {
-      "total_f": 1700,
-      "total_b": 269441,
-      "matched_f": 69,
-      "matched_b": 7280,
-      "wip_f": 1332
+      "total_f": 1692,
+      "total_b": 268977,
+      "matched_f": 68,
+      "matched_b": 7276,
+      "wip_f": 1325
     },
     "src/game/block_014.cpp": {
       "total_f": 1447,
@@ -970,25 +970,25 @@
       "wip_f": 676
     },
     "src/game/block_127.cpp": {
-      "total_f": 1244,
-      "total_b": 250627,
+      "total_f": 1242,
+      "total_b": 250318,
       "matched_f": 66,
       "matched_b": 11818,
-      "wip_f": 991
+      "wip_f": 989
     },
     "src/game/block_128.cpp": {
-      "total_f": 1064,
-      "total_b": 201970,
+      "total_f": 1063,
+      "total_b": 201924,
       "matched_f": 172,
       "matched_b": 55847,
-      "wip_f": 710
+      "wip_f": 709
     },
     "src/game/block_129.cpp": {
-      "total_f": 1509,
-      "total_b": 308598,
+      "total_f": 1505,
+      "total_b": 307455,
       "matched_f": 54,
       "matched_b": 10689,
-      "wip_f": 1196
+      "wip_f": 1193
     },
     "src/game/block_130.cpp": {
       "total_f": 940,
@@ -1334,10 +1334,10 @@
       "wip_f": 0
     },
     "src/game/gx_api.cpp": {
-      "total_f": 31329,
-      "total_b": 1363160,
-      "matched_f": 31329,
-      "matched_b": 1363160,
+      "total_f": 31261,
+      "total_b": 1362607,
+      "matched_f": 31261,
+      "matched_b": 1362607,
       "wip_f": 0
     },
     "src/game/gx_set_cb.cpp": {
@@ -2447,10 +2447,10 @@
       "wip_f": 0
     },
     "src/game/sweep_templates_40.cpp": {
-      "total_f": 7129,
-      "total_b": 119637,
-      "matched_f": 7129,
-      "matched_b": 119637,
+      "total_f": 7113,
+      "total_b": 119445,
+      "matched_f": 7113,
+      "matched_b": 119445,
       "wip_f": 0
     },
     "src/game/sweep_templates_41.cpp": {
@@ -3986,6 +3986,97 @@
       "matched_b": 42,
       "wip_f": 0
     },
+    "third_party/SDL2-2.0.16/SDL_events.c": {
+      "total_f": 1,
+      "total_b": 109,
+      "matched_f": 1,
+      "matched_b": 109,
+      "wip_f": 0
+    },
+    "third_party/SDL2-2.0.16/SDL_fillrect.c": {
+      "total_f": 1,
+      "total_b": 271,
+      "matched_f": 1,
+      "matched_b": 271,
+      "wip_f": 0
+    },
+    "third_party/SDL2-2.0.16/SDL_gamecontroller.c": {
+      "total_f": 1,
+      "total_b": 461,
+      "matched_f": 1,
+      "matched_b": 461,
+      "wip_f": 0
+    },
+    "third_party/SDL2-2.0.16/SDL_haptic.c": {
+      "total_f": 2,
+      "total_b": 538,
+      "matched_f": 2,
+      "matched_b": 538,
+      "wip_f": 0
+    },
+    "third_party/SDL2-2.0.16/SDL_hidapi_ps5.c": {
+      "total_f": 1,
+      "total_b": 37,
+      "matched_f": 1,
+      "matched_b": 37,
+      "wip_f": 0
+    },
+    "third_party/SDL2-2.0.16/SDL_hidapijoystick.c": {
+      "total_f": 1,
+      "total_b": 377,
+      "matched_f": 1,
+      "matched_b": 377,
+      "wip_f": 0
+    },
+    "third_party/SDL2-2.0.16/SDL_joystick.c": {
+      "total_f": 1,
+      "total_b": 201,
+      "matched_f": 1,
+      "matched_b": 201,
+      "wip_f": 0
+    },
+    "third_party/SDL2-2.0.16/SDL_malloc.c": {
+      "total_f": 1,
+      "total_b": 127,
+      "matched_f": 1,
+      "matched_b": 127,
+      "wip_f": 0
+    },
+    "third_party/SDL2-2.0.16/SDL_render.c": {
+      "total_f": 3,
+      "total_b": 285,
+      "matched_f": 3,
+      "matched_b": 285,
+      "wip_f": 0
+    },
+    "third_party/SDL2-2.0.16/SDL_syscond_srw.c": {
+      "total_f": 1,
+      "total_b": 213,
+      "matched_f": 1,
+      "matched_b": 213,
+      "wip_f": 0
+    },
+    "third_party/SDL2-2.0.16/SDL_video.c": {
+      "total_f": 7,
+      "total_b": 1634,
+      "matched_f": 7,
+      "matched_b": 1634,
+      "wip_f": 0
+    },
+    "third_party/SDL2-2.0.16/SDL_virtualjoystick.c": {
+      "total_f": 3,
+      "total_b": 376,
+      "matched_f": 3,
+      "matched_b": 376,
+      "wip_f": 0
+    },
+    "third_party/SDL2-2.0.16/SDL_windowsjoystick.c": {
+      "total_f": 1,
+      "total_b": 69,
+      "matched_f": 1,
+      "matched_b": 69,
+      "wip_f": 0
+    },
     "third_party/curl-7.75.0/altsvc.c": {
       "total_f": 9,
       "total_b": 2160,
@@ -4509,6 +4600,27 @@
       "total_b": 95,
       "matched_f": 1,
       "matched_b": 95,
+      "wip_f": 0
+    },
+    "third_party/freetype-2.9.1/truetype.c": {
+      "total_f": 1,
+      "total_b": 1596,
+      "matched_f": 1,
+      "matched_b": 1596,
+      "wip_f": 0
+    },
+    "third_party/imgui-0b06c4b2b0281a8aced61f276bb3f6ad0f6f9180/imgui.cpp": {
+      "total_f": 1,
+      "total_b": 700,
+      "matched_f": 1,
+      "matched_b": 700,
+      "wip_f": 0
+    },
+    "third_party/imgui-1.84/imgui_widgets.cpp": {
+      "total_f": 4,
+      "total_b": 370,
+      "matched_f": 4,
+      "matched_b": 370,
       "wip_f": 0
     },
     "third_party/libjpeg-6b/jcapimin.c": {
