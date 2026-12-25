@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 256876,
-  "matched_functions": 79535,
+  "total_functions": 256958,
+  "matched_functions": 79617,
   "wip_functions": 143105,
-  "total_bytes": 41275635,
-  "matched_bytes": 8242054,
+  "total_bytes": 41316606,
+  "matched_bytes": 8283025,
   "wip_bytes": 25786530,
-  "matched_percent_bytes": 19.9683,
-  "matched_percent_functions": 30.9624,
+  "matched_percent_bytes": 20.0477,
+  "matched_percent_functions": 30.9844,
   "units": {
     "": {
       "total_f": 9113,
@@ -4826,6 +4826,13 @@
       "matched_b": 16666,
       "wip_f": 0
     },
+    "third_party/libvpx": {
+      "total_f": 76,
+      "total_b": 39498,
+      "matched_f": 76,
+      "matched_b": 39498,
+      "wip_f": 0
+    },
     "third_party/lua-5.1.4-wow-combo/lapi.c": {
       "total_f": 1,
       "total_b": 123,
@@ -5044,10 +5051,10 @@
       "wip_f": 0
     },
     "third_party/nvapi64": {
-      "total_f": 436,
-      "total_b": 101746,
-      "matched_f": 436,
-      "matched_b": 101746,
+      "total_f": 442,
+      "total_b": 103219,
+      "matched_f": 442,
+      "matched_b": 103219,
       "wip_f": 0
     },
     "third_party/zlib-1.2.11/adler32.c": {
