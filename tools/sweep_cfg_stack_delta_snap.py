@@ -9,11 +9,15 @@ import pefile
 
 sys.path.insert(0, os.path.dirname(__file__))
 import match, msvc_env, sweep_proto261_gen as sp
-from sweep_cfg_lifter_v23_exact_call_widths import CPP_HEADER as HDR_V23
+from sweep_cfg_lifter_v12_rep_and_xmm_stack import CPP_HEADER as HDR_V12
+from sweep_cfg_lifter_v15_clean_full_combo import CPP_HEADER as HDR_V15
+from sweep_cfg_lifter_v18_xor_memalu import CPP_HEADER as HDR_V18
+from sweep_cfg_lifter_v20_typed_globals import CPP_HEADER as HDR_V20
+from sweep_cfg_lifter_v22_ultimate_int import CPP_HEADER as HDR_V22
 from sweep_cfg_lifter_v24_ret_and_imp import CPP_HEADER as HDR_V24
 
 BASE = 0x140000000
-FN_RE = re.compile(r'(__declspec\(noinline\)\s+(?:void|uint64_t|uint32_t|uint8_t)\s+([em][vqdb])_([0-9a-f]{9})\([^)]*\)\s*\{.*?\n\})', re.DOTALL)
+FN_RE = re.compile(r'(__declspec\(noinline\)\s+(?:void|uint64_t|uint32_t|uint8_t)\s+([ermwtz][vqdb])_([0-9a-f]{9})\([^)]*\)\s*\{.*?\n\})', re.DOTALL)
 STK_RE = re.compile(r'(?:alignas\(\d+\)\s+)?uint8_t\s+stk\[(\d+)\];')
 
 def find_sub_rsp(buf):
@@ -43,7 +47,7 @@ def make_delta_variants(va, fn_code, delta, base_idx):
     for sz in cand_sizes:
         for al in (8, 16):
             c1 = STK_RE.sub(f'alignas({al}) uint8_t stk[{sz}];', fn_code, count=1)
-            c1 = re.sub(r'\b[em][vqdb]_[0-9a-f]{9}\b', f'd{idx}_{va:x}', c1, count=1)
+            c1 = re.sub(r'\b[ermwtz][vqdb]_[0-9a-f]{9}\b', f'd{idx}_{va:x}', c1, count=1)
             out.append((idx, c1)); idx += 1
     return out, idx
 
@@ -101,7 +105,14 @@ def main():
     cl, env = msvc_env.get_msvc_env('14.28')
     hits = {}
 
-    for tag, d, hdr in [('v23', 'scratch/cfg_v23', HDR_V23), ('v24', 'scratch/cfg_v24', HDR_V24)]:
+    for tag, d, hdr in [
+        ('v12', 'scratch/cfg_v12', HDR_V12),
+        ('v15', 'scratch/cfg_v15', HDR_V15),
+        ('v18', 'scratch/cfg_v18', HDR_V18),
+        ('v20', 'scratch/cfg_v20', HDR_V20),
+        ('v22', 'scratch/cfg_v22', HDR_V22),
+        ('v24', 'scratch/cfg_v24', HDR_V24),
+    ]:
         if not os.path.isdir(d): continue
         deltas = {}
         for obj in glob.glob(f'{d}/*.obj'):

@@ -772,9 +772,7 @@ def main():
         if va in matched_by_va: continue
         if (0x140180000 <= va < 0x1401d0000) or (0x140c80000 <= va < 0x140fa0000) or (0x140575000 <= va < 0x140590000): continue
         chunk = tdata[off:min(n, off + 850)]
-        head = chunk[:200]
-        if (b'\xe8' not in head and b'\xff\x15' not in head and b'\xff\x25' not in head): continue
-        if not any(p in head for p in PRE_V24): continue
+        if (b'\xe8' not in chunk and b'\xff\x15' not in chunk and b'\xff\x25' not in chunk): continue
         spec = extract_v24(md, chunk, va, tva, n)
         if not spec: continue
         real_len = spec[5]
