@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 258716,
-  "matched_functions": 86647,
-  "wip_functions": 138752,
-  "total_bytes": 41288463,
-  "matched_bytes": 9025974,
-  "wip_bytes": 25141526,
-  "matched_percent_bytes": 21.8608,
-  "matched_percent_functions": 33.4912,
+  "total_functions": 258664,
+  "matched_functions": 86681,
+  "wip_functions": 138680,
+  "total_bytes": 41285497,
+  "matched_bytes": 9038996,
+  "wip_bytes": 25126849,
+  "matched_percent_bytes": 21.8939,
+  "matched_percent_functions": 33.511,
   "units": {
     "": {
       "total_f": 9019,
@@ -165,18 +165,18 @@
       "wip_f": 425
     },
     "src/game/block_012.cpp": {
-      "total_f": 1417,
-      "total_b": 219223,
+      "total_f": 1413,
+      "total_b": 217678,
       "matched_f": 124,
       "matched_b": 22048,
-      "wip_f": 1059
+      "wip_f": 1056
     },
     "src/game/block_013.cpp": {
-      "total_f": 1583,
-      "total_b": 257590,
-      "matched_f": 56,
-      "matched_b": 7111,
-      "wip_f": 1251
+      "total_f": 1500,
+      "total_b": 243085,
+      "matched_f": 55,
+      "matched_b": 7049,
+      "wip_f": 1182
     },
     "src/game/block_014.cpp": {
       "total_f": 1391,
@@ -1642,10 +1642,10 @@
       "wip_f": 0
     },
     "src/game/gx_api.cpp": {
-      "total_f": 30383,
-      "total_b": 1356253,
-      "matched_f": 30383,
-      "matched_b": 1356253,
+      "total_f": 30381,
+      "total_b": 1356244,
+      "matched_f": 30381,
+      "matched_b": 1356244,
       "wip_f": 0
     },
     "src/game/gx_set_cb.cpp": {
@@ -2839,10 +2839,10 @@
       "wip_f": 0
     },
     "src/game/sweep_templates_40.cpp": {
-      "total_f": 7022,
-      "total_b": 118347,
-      "matched_f": 7022,
-      "matched_b": 118347,
+      "total_f": 7020,
+      "total_b": 118323,
+      "matched_f": 7020,
+      "matched_b": 118323,
       "wip_f": 0
     },
     "src/game/sweep_templates_41.cpp": {
@@ -4320,6 +4320,34 @@
       "total_b": 922,
       "matched_f": 11,
       "matched_b": 922,
+      "wip_f": 0
+    },
+    "src/third_party/SDL2-2.0.16/SDL_atomic.c": {
+      "total_f": 1,
+      "total_b": 20,
+      "matched_f": 1,
+      "matched_b": 20,
+      "wip_f": 0
+    },
+    "src/third_party/SDL2-2.0.16/SDL_render.c": {
+      "total_f": 36,
+      "total_b": 11413,
+      "matched_f": 36,
+      "matched_b": 11413,
+      "wip_f": 0
+    },
+    "src/third_party/SDL2-2.0.16/SDL_surface.c": {
+      "total_f": 1,
+      "total_b": 847,
+      "matched_f": 1,
+      "matched_b": 847,
+      "wip_f": 0
+    },
+    "src/third_party/SDL2-2.0.16/SDL_windowswindow.c": {
+      "total_f": 1,
+      "total_b": 837,
+      "matched_f": 1,
+      "matched_b": 837,
       "wip_f": 0
     },
     "src/third_party/dav1d-0.5.2/recon_tmpl.c": {
