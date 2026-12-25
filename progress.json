@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 250895,
-  "matched_functions": 67896,
-  "wip_functions": 147748,
-  "total_bytes": 39716988,
-  "matched_bytes": 5535548,
-  "wip_bytes": 26742021,
-  "matched_percent_bytes": 13.9375,
-  "matched_percent_functions": 27.0615,
+  "total_functions": 250876,
+  "matched_functions": 67909,
+  "wip_functions": 147720,
+  "total_bytes": 39712476,
+  "matched_bytes": 5538362,
+  "wip_bytes": 26735572,
+  "matched_percent_bytes": 13.9462,
+  "matched_percent_functions": 27.0688,
   "units": {
     "": {
       "total_f": 1534,
@@ -179,11 +179,11 @@
       "wip_f": 664
     },
     "src/game/block_022.cpp": {
-      "total_f": 1174,
-      "total_b": 235507,
+      "total_f": 1142,
+      "total_b": 228181,
       "matched_f": 44,
       "matched_b": 977,
-      "wip_f": 911
+      "wip_f": 883
     },
     "src/game/block_023.cpp": {
       "total_f": 1783,
@@ -2934,6 +2934,55 @@
       "total_b": 160,
       "matched_f": 1,
       "matched_b": 160,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow-v2/lapi.c": {
+      "total_f": 3,
+      "total_b": 293,
+      "matched_f": 3,
+      "matched_b": 293,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow-v2/lauxlib.c": {
+      "total_f": 2,
+      "total_b": 1244,
+      "matched_f": 2,
+      "matched_b": 1244,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow-v2/ldebug.c": {
+      "total_f": 1,
+      "total_b": 46,
+      "matched_f": 1,
+      "matched_b": 46,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow-v2/ldo.c": {
+      "total_f": 2,
+      "total_b": 194,
+      "matched_f": 2,
+      "matched_b": 194,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow-v2/lmem.c": {
+      "total_f": 2,
+      "total_b": 340,
+      "matched_f": 2,
+      "matched_b": 340,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow-v2/lparser.c": {
+      "total_f": 2,
+      "total_b": 488,
+      "matched_f": 2,
+      "matched_b": 488,
+      "wip_f": 0
+    },
+    "third_party/lua-5.1.4-wow-v2/lvm.c": {
+      "total_f": 1,
+      "total_b": 209,
+      "matched_f": 1,
+      "matched_b": 209,
       "wip_f": 0
     },
     "third_party/lua-5.1.4-wow/lapi.c": {

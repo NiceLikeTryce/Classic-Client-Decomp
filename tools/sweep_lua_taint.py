@@ -63,6 +63,18 @@ def main() -> None:
         print("WARN: TString struct text mismatch, checking...")
     lobj.write_text(txt, encoding="latin-1")
 
+    # Patch lauxlib.c: Blizzard changed LIMIT from (LUA_MINSTACK/2) = 10 to 50 (0x32)!
+    laux = PATCH_LUA / "lauxlib.c"
+    atxt = laux.read_text(encoding="latin-1")
+    atxt = atxt.replace("#define LIMIT\t(LUA_MINSTACK/2)", "#define LIMIT\t50", 1)
+    laux.write_text(atxt, encoding="latin-1")
+
+    # Patch lstate.h: add 1 pointer field before l_G (shifts l_G 0x30 -> 0x38)!
+    lst = PATCH_LUA / "lstate.h"
+    stxt = lst.read_text(encoding="latin-1")
+    stxt = stxt.replace("  global_State *l_G;", "  void *wow_l_pad;\n  global_State *l_G;", 1)
+    lst.write_text(stxt, encoding="latin-1")
+
     exe = m.find_unpacked_exe()
     pe = m.pefile.PE(str(exe), fast_load=True)
     ts = next(s for s in pe.sections if s.Name.startswith(b".text"))
@@ -148,7 +160,7 @@ def main() -> None:
                 va = BASE + tva + start
                 if va not in hits and not ov(va, len(fb)) and not ov_acc(va, va + len(fb)):
                     if all(i in rels or td[start + i] == fb[i] for i in range(len(fb))):
-                        hits[va] = (len(fb), f"third_party/lua-5.1.4-wow-combo/{cf}", sym)
+                        hits[va] = (len(fb), f"third_party/lua-5.1.4-wow-v2/{cf}", sym)
                         accepted.append((va, va + len(fb)))
                         accepted.sort()
             pos = idx + 1
