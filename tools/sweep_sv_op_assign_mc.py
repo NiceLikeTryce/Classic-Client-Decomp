@@ -23,7 +23,7 @@ import match as match_mod
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "config" / "functions.csv"
-OUT_PATH = ROOT / "src" / "game" / "sv_op_assign_mc2.cpp"
+OUT_PATH = ROOT / "src" / "game" / "sv_op_assign_mc3.cpp"
 
 CL_1428 = r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\bin\Hostx64\x64\cl.exe"
 INC_1428 = r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\include"
@@ -102,6 +102,8 @@ static __forceinline unsigned int sv_oa_fnv1a(const char* s) {
 }
 
 template <int N> struct SvOaPod { unsigned long long w[N]; };
+template <int N> struct SvOaB { unsigned char b[N]; };
+struct SvOa2 { unsigned short a; };
 struct SvOa4 { unsigned int a; };
 struct SvOa12 { unsigned int a, b, c; };
 struct SvOa20 { unsigned int a, b, c, d, e; };
@@ -127,6 +129,8 @@ struct SvOaVec {
                     n = diff >> 3;
                 } else if constexpr (sizeof(T) == 4) {
                     n = diff >> 2;
+                } else if constexpr (sizeof(T) == 2) {
+                    n = diff >> 1;
                 } else if constexpr (sizeof(T) == 16) {
                     n = diff >> 4;
                 } else {
@@ -142,6 +146,8 @@ struct SvOaVec {
                     n = diff >> 3;
                 } else if constexpr (sizeof(T) == 4) {
                     n = diff >> 2;
+                } else if constexpr (sizeof(T) == 2) {
+                    n = diff >> 1;
                 } else if constexpr (sizeof(T) == 16) {
                     n = diff >> 4;
                 } else {
@@ -236,12 +242,14 @@ def parse_cand(md: capstone.Cs, va: int, orig: bytes):
 
     if elem_sz is None or alloc_tag is None or alloc_line is None or free_line is None:
         return None
-    if elem_sz not in (4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 48, 56, 64, 72, 80, 96, 112, 128, 160):
+    if elem_sz < 1 or elem_sz > 8192:
         return None
     return (elem_sz, alloc_tag, alloc_line, free_line)
 
 
 def type_for(elem_sz: int) -> str:
+    if elem_sz == 2:
+        return "SvOa2"
     if elem_sz == 4:
         return "SvOa4"
     if elem_sz == 12:
@@ -254,7 +262,9 @@ def type_for(elem_sz: int) -> str:
         return "SvOa28"
     if elem_sz == 36:
         return "SvOa36"
-    return f"SvOaPod<{elem_sz // 8}>"
+    if elem_sz % 8 == 0:
+        return f"SvOaPod<{elem_sz // 8}>"
+    return f"SvOaB<{elem_sz}>"
 
 
 def main():
@@ -358,7 +368,7 @@ def main():
                 r["size"] = str(hit_map[a])
                 r["name"] = f"sv_oa_mc_{a:x}"
                 r["status"] = "matched"
-                r["unit"] = "src/game/sv_op_assign_mc2.cpp"
+                r["unit"] = "src/game/sv_op_assign_mc3.cpp"
         for a, sz in sorted(hit_map.items()):
             if a not in existing:
                 rows.append({
@@ -367,7 +377,7 @@ def main():
                     "size": str(sz),
                     "name": f"sv_oa_mc_{a:x}",
                     "status": "matched",
-                    "unit": "src/game/sv_op_assign_mc2.cpp",
+                    "unit": "src/game/sv_op_assign_mc3.cpp",
                     "unwind_rva": "",
                 })
         rows.sort(key=lambda r: int(r["address"], 16))
