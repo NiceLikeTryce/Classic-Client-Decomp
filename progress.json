@@ -1,20 +1,41 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 256450,
-  "matched_functions": 79083,
-  "wip_functions": 143125,
-  "total_bytes": 41172557,
-  "matched_bytes": 8137621,
-  "wip_bytes": 25787661,
-  "matched_percent_bytes": 19.7647,
-  "matched_percent_functions": 30.8376,
+  "total_functions": 256465,
+  "matched_functions": 79099,
+  "wip_functions": 143124,
+  "total_bytes": 41175193,
+  "matched_bytes": 8140308,
+  "wip_bytes": 25787610,
+  "matched_percent_bytes": 19.7699,
+  "matched_percent_functions": 30.842,
   "units": {
     "": {
       "total_f": 9113,
       "total_b": 1850197,
       "matched_f": 7608,
       "matched_b": 1566496,
+      "wip_f": 0
+    },
+    "src/core/blz_fnv_pack2": {
+      "total_f": 1,
+      "total_b": 271,
+      "matched_f": 1,
+      "matched_b": 271,
+      "wip_f": 0
+    },
+    "src/core/blz_make_shared": {
+      "total_f": 5,
+      "total_b": 800,
+      "matched_f": 5,
+      "matched_b": 800,
+      "wip_f": 0
+    },
+    "src/core/blz_objpool": {
+      "total_f": 9,
+      "total_b": 1586,
+      "matched_f": 9,
+      "matched_b": 1586,
       "wip_f": 0
     },
     "src/core/stl_and_engine": {
@@ -36,6 +57,13 @@
       "total_b": 542,
       "matched_f": 7,
       "matched_b": 542,
+      "wip_f": 0
+    },
+    "src/core/stl_vectors": {
+      "total_f": 1,
+      "total_b": 30,
+      "matched_f": 1,
+      "matched_b": 30,
       "wip_f": 0
     },
     "src/game/action_11bb.cpp": {
@@ -921,11 +949,11 @@
       "wip_f": 1262
     },
     "src/game/block_125.cpp": {
-      "total_f": 1647,
-      "total_b": 222811,
+      "total_f": 1646,
+      "total_b": 222760,
       "matched_f": 87,
       "matched_b": 7094,
-      "wip_f": 1312
+      "wip_f": 1311
     },
     "src/game/block_126.cpp": {
       "total_f": 865,

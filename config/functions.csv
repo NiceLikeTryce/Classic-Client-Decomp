@@ -208003,7 +208003,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141F750F0,0x01F750F0,9,sub_141F750F0,wip,src/game/block_125.cpp,0x0298F614
 0x0000000141F75100,0x01F75100,85,sub_141F75100,wip,src/game/block_125.cpp,0x0298F614
 0x0000000141F75160,0x01F75160,55,sub_141F75160,wip,src/game/block_125.cpp,0x0298F614
-0x0000000141F751A0,0x01F751A0,51,sub_141F751A0,wip,src/game/block_125.cpp,0x0298F614
+0x0000000141F751A0,0x01F751A0,164,$alloc_direct_$0CI_$0A,matched,src/core/blz_objpool,0x0298F614
 0x0000000141F751E0,0x01F751E0,166,sub_141F751E0,wip,src/game/block_125.cpp,0x029ABB34
 0x0000000141F75290,0x01F75290,87,sub_141F75290,wip,src/game/block_125.cpp,0x0298F634
 0x0000000141F752F0,0x01F752F0,83,sub_141F752F0,wip,src/game/block_125.cpp,0x0298F634
@@ -256449,3 +256449,18 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140d41c90,0x00d41c90,52,$destroy_PEAU?$NonPod_$0BPA,matched,src/core/stl_blz_strides,
 0x00000001416a0930,0x016a0930,133,$_Construct_in_place_U?$Pod_$0PI,matched,src/core/stl_blz_strides,
 0x0000000141bc18f0,0x01bc18f0,52,$destroy_PEAU?$NonPod_$0BLI,matched,src/core/stl_blz_strides,
+0x0000000140ab27f0,0x00ab27f0,30,$distance_PEAU?$MoveNT_$0GM,matched,src/core/stl_vectors,
+0x0000000140370560,0x00370560,180,$make_ms1_U?$PlainT_$0BM_$0A,matched,src/core/blz_make_shared,
+0x0000000140371650,0x00371650,155,$make_ms_UV8,matched,src/core/blz_make_shared,
+0x000000014039f1d0,0x0039f1d0,155,$make_ms_U?$PlainT_$0HI_$01,matched,src/core/blz_make_shared,
+0x000000014039f420,0x0039f420,155,$make_ms_U?$PlainT_$0HI_$01,matched,src/core/blz_make_shared,
+0x000000014039f4c0,0x0039f4c0,155,$make_ms_U?$PlainT_$0GI_$01,matched,src/core/blz_make_shared,
+0x0000000140386690,0x00386690,186,$alloc_p_$0HA_$0A,matched,src/core/blz_objpool,
+0x0000000140386750,0x00386750,186,$alloc_p_$0EI_$0A,matched,src/core/blz_objpool,
+0x0000000141931c00,0x01931c00,186,$alloc_p_$0CI_$0A,matched,src/core/blz_objpool,
+0x0000000141bbd620,0x01bbd620,186,$alloc_p_$0CI_$0A,matched,src/core/blz_objpool,
+0x0000000141c12970,0x01c12970,186,$alloc_p_$0CI_$0A,matched,src/core/blz_objpool,
+0x0000000141c176c0,0x01c176c0,164,$alloc_direct_$0CI_$0A,matched,src/core/blz_objpool,
+0x00000001421ee2c0,0x021ee2c0,164,$alloc_direct_$0EA_$0A,matched,src/core/blz_objpool,
+0x00000001421ee370,0x021ee370,164,$alloc_direct_$0FA_$0A,matched,src/core/blz_objpool,
+0x000000014022e880,0x0022e880,271,0?$SmallVecHdr8_U?$Pod_$07,matched,src/core/blz_fnv_pack2,
