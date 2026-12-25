@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 249201,
-  "matched_functions": 71631,
-  "wip_functions": 143281,
-  "total_bytes": 39638864,
-  "matched_bytes": 6571178,
-  "wip_bytes": 25814489,
-  "matched_percent_bytes": 16.5776,
-  "matched_percent_functions": 28.7443,
+  "total_functions": 249227,
+  "matched_functions": 71658,
+  "wip_functions": 143280,
+  "total_bytes": 39641215,
+  "matched_bytes": 6573753,
+  "wip_bytes": 25814265,
+  "matched_percent_bytes": 16.5831,
+  "matched_percent_functions": 28.7521,
   "units": {
     "": {
       "total_f": 2072,
@@ -879,11 +879,11 @@
       "wip_f": 1124
     },
     "src/game/block_122.cpp": {
-      "total_f": 1543,
-      "total_b": 150027,
+      "total_f": 1542,
+      "total_b": 149803,
       "matched_f": 90,
       "matched_b": 12891,
-      "wip_f": 1210
+      "wip_f": 1209
     },
     "src/game/block_123.cpp": {
       "total_f": 1596,
@@ -2972,10 +2972,10 @@
       "wip_f": 0
     },
     "src/lib/bnet_proto_blzstr/account_types.pb.cpp": {
-      "total_f": 1,
-      "total_b": 332,
-      "matched_f": 1,
-      "matched_b": 332,
+      "total_f": 2,
+      "total_b": 468,
+      "matched_f": 2,
+      "matched_b": 468,
       "wip_f": 0
     },
     "src/lib/bnet_proto_blzstr/attribute_types.pb.cpp": {
@@ -2993,10 +2993,10 @@
       "wip_f": 0
     },
     "src/lib/bnet_proto_blzstr/channel_types.pb.cpp": {
-      "total_f": 3,
-      "total_b": 659,
-      "matched_f": 3,
-      "matched_b": 659,
+      "total_f": 9,
+      "total_b": 971,
+      "matched_f": 9,
+      "matched_b": 971,
       "wip_f": 0
     },
     "src/lib/bnet_proto_blzstr/club_ban.pb.cpp": {
@@ -3007,17 +3007,38 @@
       "wip_f": 0
     },
     "src/lib/bnet_proto_blzstr/club_core.pb.cpp": {
+      "total_f": 7,
+      "total_b": 1347,
+      "matched_f": 7,
+      "matched_b": 1347,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_blzstr/club_invitation.pb.cpp": {
       "total_f": 3,
-      "total_b": 981,
+      "total_b": 201,
       "matched_f": 3,
-      "matched_b": 981,
+      "matched_b": 201,
       "wip_f": 0
     },
     "src/lib/bnet_proto_blzstr/club_member.pb.cpp": {
-      "total_f": 3,
-      "total_b": 626,
-      "matched_f": 3,
-      "matched_b": 626,
+      "total_f": 4,
+      "total_b": 678,
+      "matched_f": 4,
+      "matched_b": 678,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_blzstr/club_membership_types.pb.cpp": {
+      "total_f": 1,
+      "total_b": 52,
+      "matched_f": 1,
+      "matched_b": 52,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_blzstr/club_range_set.pb.cpp": {
+      "total_f": 1,
+      "total_b": 219,
+      "matched_f": 1,
+      "matched_b": 219,
       "wip_f": 0
     },
     "src/lib/bnet_proto_blzstr/club_role.pb.cpp": {
@@ -3028,24 +3049,31 @@
       "wip_f": 0
     },
     "src/lib/bnet_proto_blzstr/club_stream.pb.cpp": {
-      "total_f": 1,
-      "total_b": 252,
-      "matched_f": 1,
-      "matched_b": 252,
+      "total_f": 2,
+      "total_b": 331,
+      "matched_f": 2,
+      "matched_b": 331,
       "wip_f": 0
     },
     "src/lib/bnet_proto_blzstr/connection_service.pb.cpp": {
-      "total_f": 1,
-      "total_b": 159,
-      "matched_f": 1,
-      "matched_b": 159,
+      "total_f": 2,
+      "total_b": 276,
+      "matched_f": 2,
+      "matched_b": 276,
       "wip_f": 0
     },
     "src/lib/bnet_proto_blzstr/embed_types.pb.cpp": {
+      "total_f": 2,
+      "total_b": 527,
+      "matched_f": 2,
+      "matched_b": 527,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_blzstr/field_options.pb.cpp": {
       "total_f": 1,
-      "total_b": 428,
+      "total_b": 112,
       "matched_f": 1,
-      "matched_b": 428,
+      "matched_b": 112,
       "wip_f": 0
     },
     "src/lib/bnet_proto_blzstr/friends_types.pb.cpp": {
@@ -3062,32 +3090,39 @@
       "matched_b": 542,
       "wip_f": 0
     },
-    "src/lib/bnet_proto_blzstr/report_service.pb.cpp": {
+    "src/lib/bnet_proto_blzstr/presence_types.pb.cpp": {
       "total_f": 1,
-      "total_b": 144,
+      "total_b": 52,
       "matched_f": 1,
-      "matched_b": 144,
+      "matched_b": 52,
+      "wip_f": 0
+    },
+    "src/lib/bnet_proto_blzstr/report_service.pb.cpp": {
+      "total_f": 2,
+      "total_b": 215,
+      "matched_f": 2,
+      "matched_b": 215,
       "wip_f": 0
     },
     "src/lib/bnet_proto_blzstr/report_types.pb.cpp": {
-      "total_f": 3,
-      "total_b": 472,
-      "matched_f": 3,
-      "matched_b": 472,
+      "total_f": 5,
+      "total_b": 548,
+      "matched_f": 5,
+      "matched_b": 548,
       "wip_f": 0
     },
     "src/lib/bnet_proto_blzstr/role_types.pb.cpp": {
-      "total_f": 1,
-      "total_b": 79,
-      "matched_f": 1,
-      "matched_b": 79,
+      "total_f": 2,
+      "total_b": 226,
+      "matched_f": 2,
+      "matched_b": 226,
       "wip_f": 0
     },
     "src/lib/bnet_proto_blzstr/rpc_types.pb.cpp": {
-      "total_f": 1,
-      "total_b": 191,
-      "matched_f": 1,
-      "matched_b": 191,
+      "total_f": 2,
+      "total_b": 675,
+      "matched_f": 2,
+      "matched_b": 675,
       "wip_f": 0
     },
     "src/lib/bnet_proto_blzstr/user_manager_types.pb.cpp": {

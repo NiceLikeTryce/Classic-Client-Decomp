@@ -78,17 +78,15 @@ def main() -> None:
 
     templates: dict[str, tuple[str, str, bytes, set[int]]] = {}
     with tempfile.TemporaryDirectory() as tdir:
-        # Pre-write patched .pb.cc files that contain GetEmptyStringAlreadyInited()->clear()
+        # Pre-write ALL 65 .pb.cc files (so repeated-string Clear() via repeated_field.h is swept too!)
         patched_files: list[tuple[Path, str]] = []
         for i, cc in enumerate(cc_files):
             raw = cc.read_text(encoding="utf-8")
-            new_src, nsubs = PAT_CLEAR.subn(r"\1blz_str_clear(\2);", raw)
-            if nsubs == 0:
-                continue
+            new_src, _ = PAT_CLEAR.subn(r"\1blz_str_clear(\2);", raw)
             sp = Path(tdir) / f"p_{i}_{cc.name}"
             sp.write_text(BLZ_HDR + new_src, encoding="utf-8")
             patched_files.append((sp, cc.stem))
-        print(f"Patched {len(patched_files)}/{len(cc_files)} .pb.cc files with string clear() calls", flush=True)
+        print(f"Prepared all {len(patched_files)}/{len(cc_files)} .pb.cc files (scalar + repeated BlzStr::clear)", flush=True)
 
         def compile_one(args):
             sp, stem, ftag, flags, idx = args
@@ -105,8 +103,6 @@ def main() -> None:
             out = []
             for sym, fb, rels in m.extract_coff_functions(obj):
                 if len(fb) < 24:
-                    continue
-                if "Clear@" not in sym and "MergeFrom@" not in sym and "CopyFrom@" not in sym and "ByteSize@" not in sym and "SerializeWithCachedSizes" not in sym and "MergePartialFromCodedStream" not in sym and "SharedDtor@" not in sym:
                     continue
                 nm = sym.split("@@")[0].lstrip("?").replace("@", "_")[:70]
                 out.append((stem, nm, fb, rels))
