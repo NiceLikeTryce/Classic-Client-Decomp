@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 261844,
-  "matched_functions": 64436,
+  "total_functions": 261860,
+  "matched_functions": 64452,
   "wip_functions": 159600,
-  "total_bytes": 40424204,
-  "matched_bytes": 3703168,
+  "total_bytes": 40426253,
+  "matched_bytes": 3705217,
   "wip_bytes": 28762387,
-  "matched_percent_bytes": 9.1608,
-  "matched_percent_functions": 24.6085,
+  "matched_percent_bytes": 9.1654,
+  "matched_percent_functions": 24.6132,
   "units": {
     "": {
       "total_f": 1678,
@@ -1569,6 +1569,20 @@
       "total_b": 2610,
       "matched_f": 17,
       "matched_b": 2610,
+      "wip_f": 0
+    },
+    "src/game/smsg_ctor5.cpp": {
+      "total_f": 13,
+      "total_b": 1484,
+      "matched_f": 13,
+      "matched_b": 1484,
+      "wip_f": 0
+    },
+    "src/game/smsg_ctor7.cpp": {
+      "total_f": 3,
+      "total_b": 565,
+      "matched_f": 3,
+      "matched_b": 565,
       "wip_f": 0
     },
     "src/game/sub28_calls.cpp": {
