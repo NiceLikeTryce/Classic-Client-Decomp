@@ -17204,7 +17204,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014024867C,0x0024867C,132,sub_14024867C,todo,,
 0x0000000140248700,0x00248700,50,sub_140248700,matched,src/game/gx_api.cpp,
 0x0000000140248732,0x00248732,248,sub_140248732,todo,,
-0x0000000140248830,0x00248830,141,sub_140248830,wip,src/game/block_009.cpp,0x02993DF0
+0x0000000140248830,0x00248830,560,sub_140248830,matched,src/game/blz_hash_insert_v2.cpp,0x02993DF0
 0x00000001402488BD,0x002488BD,10,sub_1402488BD,wip,src/game/block_009.cpp,0x02993E14
 0x00000001402488C7,0x002488C7,9,sub_1402488C7,todo,src/game/block_009.cpp,0x02993E24
 0x00000001402488D0,0x002488D0,144,sub_1402488D0,wip,src/game/block_009.cpp,0x0298F614
@@ -245059,7 +245059,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001424553C4,0x024553C4,11,sub_1424553C4,wip,src/game/block_145.cpp,0x02B62058
 0x00000001424553D0,0x024553D0,85,sub_1424553D0,wip,src/game/block_145.cpp,0x0298F634
 0x0000000142455430,0x02455430,79,sub_142455430,todo,src/game/block_145.cpp,0x0298F634
-0x0000000142455480,0x02455480,2,sub_142455480,wip,src/game/block_145.cpp,
+0x0000000142455480,0x02455480,544,sub_142455480,matched,src/game/blz_hash_insert_v2.cpp,
 0x0000000142455490,0x02455490,124,sub_142455490,wip,src/game/block_145.cpp,0x0298F608
 0x0000000142455510,0x02455510,50,sub_142455510,wip,src/game/block_145.cpp,0x0298F634
 0x0000000142455550,0x02455550,146,sub_142455550,wip,src/game/block_145.cpp,0x0298F634
@@ -258442,3 +258442,19 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141B72E30,0x01B72E30,703,??$hs_pair@U?$E@$0M@@@U?$FieldLess@I$0A@@@@@YAXPEAU?$E@$0M@@@0@Z,matched,src/game/blz_heapsort_v2.cpp,
 0x00000001421661B0,0x021661B0,511,??$hs_pair@U?$E@$0BA@@@U?$FieldLess@_K$0A@@@@@YAXPEAU?$E@$0BA@@@0@Z,matched,src/game/blz_heapsort_v2.cpp,
 0x0000000142212AB0,0x02212AB0,427,??$hs_pair@PEAXU?$PtrFieldLess@H$0CI@@@@@YAXPEAPEAX0@Z,matched,src/game/blz_heapsort_v2.cpp,
+0x00000001404C48A0,0x004C48A0,447,?insert@?$HashSet@_KUHashFull@@UHashFnv0@@$0A@@@QEAA?AUResult@1@AEB_K@Z,matched,src/game/blz_hash_insert_mega.cpp,
+0x0000000140705550,0x00705550,447,?insert@?$HashSet@HUHashFull@@UHashFnv0@@$0A@@@QEAA?AUResult@1@AEBH@Z,matched,src/game/blz_hash_insert_mega.cpp,
+0x00000001408C0180,0x008C0180,447,?insert@?$HashSet@_KUHashFull@@UHashFnv0@@$0A@@@QEAA?AUResult@1@AEB_K@Z,matched,src/game/blz_hash_insert_mega.cpp,
+0x0000000141C15EA0,0x01C15EA0,436,?insert@?$HashMap@IEUHashFull@@UHashFnv1@@$0A@@@QEAA?AUResult@1@AEBUPair@1@@Z,matched,src/game/blz_hash_insert_mega.cpp,
+0x000000014036A970,0x0036A970,544,?insert@?$HashSetInl@_KUHashFull@@UHashFnv0@@$0A@@@QEAA?AUResult@1@AEB_K@Z,matched,src/game/blz_hash_insert_v2.cpp,
+0x000000014036AB90,0x0036AB90,544,?insert@?$HashMapInl@IU?$E@$0BE@@@UHashFull@@UHashFnv1@@$0A@@@QEAA?AUResult@1@AEBUPair@1@@Z,matched,src/game/blz_hash_insert_v2.cpp,
+0x000000014085FCB0,0x0085FCB0,544,?insert@?$HashSetInl@_KUHashFull@@UHashFnv0@@$0A@@@QEAA?AUResult@1@AEB_K@Z,matched,src/game/blz_hash_insert_v2.cpp,
+0x00000001408BFF60,0x008BFF60,544,?insert@?$HashSetInl@_KUHashFull@@UHashFnv0@@$0A@@@QEAA?AUResult@1@AEB_K@Z,matched,src/game/blz_hash_insert_v2.cpp,
+0x0000000140A21DE0,0x00A21DE0,531,?insert@?$HashSetInl@IUHashFull@@UHashFnv0@@$0A@@@QEAA?AUResult@1@AEBI@Z,matched,src/game/blz_hash_insert_v2.cpp,
+0x000000014142BDB0,0x0142BDB0,534,?insert@?$HashMapInl@IEUHashFull@@UHashFnv1@@$0A@@@QEAA?AUResult@1@AEBUPair@1@@Z,matched,src/game/blz_hash_insert_v2.cpp,
+0x00000001418C4690,0x018C4690,544,?insert@?$HashSetInl@_KUHashFull@@UHashFnv0@@$0A@@@QEAA?AUResult@1@AEB_K@Z,matched,src/game/blz_hash_insert_v2.cpp,
+0x000000014191D080,0x0191D080,544,?insert@?$HashSetInl@_KUHashFull@@UHashFnv0@@$0A@@@QEAA?AUResult@1@AEB_K@Z,matched,src/game/blz_hash_insert_v2.cpp,
+0x0000000141C57930,0x01C57930,544,?insert@?$HashSetInl@_KUHashFull@@UHashFnv0@@$0A@@@QEAA?AUResult@1@AEB_K@Z,matched,src/game/blz_hash_insert_v2.cpp,
+0x0000000141E64570,0x01E64570,534,?insert@?$HashMapInl@I_KUHashFull@@UHashFnv1@@$0A@@@QEAA?AUResult@1@AEBUPair@1@@Z,matched,src/game/blz_hash_insert_v2.cpp,
+0x0000000141F5A6F0,0x01F5A6F0,534,?insert@?$HashMapInl@I_KUHashFull@@UHashFnv1@@$0A@@@QEAA?AUResult@1@AEBUPair@1@@Z,matched,src/game/blz_hash_insert_v2.cpp,
+0x0000000141F6F040,0x01F6F040,544,?insert@?$HashMapInl@IU?$E@$0BE@@@UHashFull@@UHashFnv1@@$0A@@@QEAA?AUResult@1@AEBUPair@1@@Z,matched,src/game/blz_hash_insert_v2.cpp,
