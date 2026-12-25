@@ -119,7 +119,7 @@ def main():
         return out
 
     near_deltas = {}  # va -> set of stack deltas (empty set if <=12B non-stack near-miss)
-    for d in ('scratch/cfg_v27', 'scratch/cfg_v28', 'scratch/cfg_v29'):
+    for d in ('scratch/cfg_v30',):
         if not os.path.isdir(d): continue
         for obj in glob.glob(f'{d}/*.obj'):
             for sym, c, mk in sp.parse_coff_obj(obj):
@@ -142,7 +142,7 @@ def main():
     # Collect functions + their chunk's prototypes
     pool = {}
     file_protos = {}
-    for d in ('scratch/cfg_v27', 'scratch/cfg_v28', 'scratch/cfg_v29'):
+    for d in ('scratch/cfg_v30',):
         if not os.path.isdir(d): continue
         for path in glob.glob(f'{d}/*.cpp'):
             txt = open(path, encoding='utf-8').read()
