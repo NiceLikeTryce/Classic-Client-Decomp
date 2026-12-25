@@ -24,8 +24,10 @@ CL_1428 = r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\To
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--cpp", default="src/game/dx12_cmds.cpp")
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
+    cpp_path = ROOT / args.cpp
 
     pe = pefile.PE(str(match_mod.find_unpacked_exe()), fast_load=True)
     ts = next(s for s in pe.sections if s.Name.startswith(b".text"))
@@ -37,7 +39,7 @@ def main() -> int:
         bat = Path(td) / "b.bat"
         bat.write_text(
             f'@echo off\r\ncall "{match_mod.find_vcvars()}" >nul\r\n'
-            f'"{CL_1428}" /nologo /c /O2 /Oi /Gy /GS- /std:c++17 /Fo"{obj}" "{CPP_PATH}"\r\n',
+            f'"{CL_1428}" /nologo /c /O2 /Oi /Gy /GS- /std:c++17 /Fo"{obj}" "{cpp_path}"\r\n',
             encoding="utf-8",
         )
         subprocess.run(["cmd", "/c", str(bat)], check=True, stdout=subprocess.DEVNULL)
@@ -96,7 +98,7 @@ def main() -> int:
             "size": str(sz),
             "name": name,
             "status": "matched",
-            "unit": "src/game/dx12_cmds.cpp",
+            "unit": args.cpp.replace("\\", "/"),
             "unwind_rva": "",
         })
         added += 1
