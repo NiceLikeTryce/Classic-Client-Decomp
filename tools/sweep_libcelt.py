@@ -21,7 +21,7 @@ OSS_DIR = ROOT / "scratch" / "oss_src"
 BASE = 0x140000000
 APPLY = "--apply" in sys.argv
 
-VERSIONS = ["celt-0.11.3", "celt-0.11.1", "celt-0.7.1"]
+VERSIONS = ["celt-0.11.2", "celt-0.11.0", "celt-0.10.0", "celt-0.9.1", "celt-0.8.1", "celt-0.11.3", "celt-0.11.1", "celt-0.7.1"]
 
 SKIP_FILES = {"dump_modes.c", "testcelt.c", "static_modes_fixed.c", "static_modes_float.c"}
 
@@ -50,9 +50,10 @@ def main() -> None:
     templates: dict[str, tuple[str, bytes, set[int], str]] = {}
 
     flag_sets = [
-        ("o2_flt",    ["/O2", "/Oi", "/Gy", "/GS-", "/DFORCE_FLOAT_BUILD", "/DRESTRICT=__restrict", "/DCUSTOM_MODES"]),
+        ("o2_flt",    ["/O2", "/Oi", "/Gy", "/GS-", "/DRESTRICT=__restrict", "/DCUSTOM_MODES"]),
         ("o2_fix",    ["/O2", "/Oi", "/Gy", "/GS-", "/DFIXED_POINT", "/DRESTRICT=__restrict", "/DCUSTOM_MODES"]),
-        ("o2_flt_nc", ["/O2", "/Oi", "/Gy", "/GS-", "/DRESTRICT=__restrict"]),
+        ("o2_pseudo", ["/O2", "/Oi", "/Gy", "/GS-", "/DPSEUDOSTACK", "/DRESTRICT=__restrict", "/DCUSTOM_MODES"]),
+        ("o2_ov",     ["/O2", "/Oi", "/Gy", "/GS-", "/DOVERRIDE_CELT_ALLOC", "/DOVERRIDE_CELT_FREE", "/DRESTRICT=__restrict", "/DCUSTOM_MODES"]),
         ("o1_flt",    ["/O1", "/Oi", "/Gy", "/GS-", "/DRESTRICT=__restrict", "/DCUSTOM_MODES"]),
         ("o2_fast",   ["/O2", "/Oi", "/Gy", "/GS-", "/fp:fast", "/DRESTRICT=__restrict", "/DCUSTOM_MODES"]),
     ]

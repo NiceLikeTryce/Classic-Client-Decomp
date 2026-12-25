@@ -73,8 +73,9 @@ def main() -> None:
 
     flag_sets = [
         ("o2", ["/O2", "/Oi", "/Gy", "/GS-"]),
+        ("o2_ob1", ["/O2", "/Ob1", "/Oi", "/Gy", "/GS-"]),
+        ("o2_ob0", ["/O2", "/Ob0", "/Oi", "/Gy", "/GS-"]),
         ("o2_nooi", ["/O2", "/Gy", "/GS-"]),
-        ("o2_sse2", ["/O2", "/Oi", "/Gy", "/GS-", "/DFLAC__SSE_OS", "/DFLAC__NO_ASM"]),
         ("o2_int", ["/O2", "/Oi", "/Gy", "/GS-", "/DFLAC__INTEGER_ONLY_LIBRARY", "/DFLAC__NO_ASM"]),
         ("o1", ["/O1", "/Oi", "/Gy", "/GS-"]),
     ]
