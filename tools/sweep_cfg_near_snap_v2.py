@@ -10,7 +10,7 @@ import pefile
 
 sys.path.insert(0, os.path.dirname(__file__))
 import match, msvc_env, sweep_proto261_gen as sp
-from sweep_cfg_lifter_v15_clean_full_combo import CPP_HEADER as V9_HDR
+from sweep_cfg_lifter_v20_typed_globals import CPP_HEADER as V9_HDR
 
 BASE = 0x140000000
 FN_RE = re.compile(r'(__declspec\(noinline\)\s+(?:void|uint64_t|uint32_t|uint8_t|float|double|__m128)\s+\w+_([0-9a-f]{9})\([^)]*\)\s*\{.*?\n\})', re.DOTALL)
@@ -18,7 +18,6 @@ FN_RE = re.compile(r'(__declspec\(noinline\)\s+(?:void|uint64_t|uint32_t|uint8_t
 CPP_HEADER = (
     V9_HDR
     + '\nextern float g_f0,g_f1,g_f2,g_f3,g_f4,g_f5,g_f6,g_f7,g_f8,g_f9,g_f10,g_f11,g_f12,g_f13,g_f14,g_f15;\n'
-    + 'extern double g_d0,g_d1,g_d2,g_d3,g_d4,g_d5,g_d6,g_d7;\n'
     + 'extern __m128 g_v0,g_v1,g_v2,g_v3,g_v4,g_v5,g_v6,g_v7;\n'
 )
 
@@ -51,7 +50,16 @@ def make_snap_variants(va, fn_code, base_idx):
     if sc != fn_code:
         emit(sc)
 
-    # 3) Original unchanged (for /O1 and MSVC 14.29 tie-breaker!)
+    # 3) Unaligned global XMM load/store (`g_xN` -> movups & movdqu via g_symN!)
+    if 'g_x' in fn_code:
+        u1 = re.sub(r'g_x(\d+)\s*=\s*(x_\w+);', r'_mm_storeu_ps(reinterpret_cast<float*>(&g_sym\1), \2);', fn_code)
+        u1 = re.sub(r'(x_\w+)\s*=\s*g_x(\d+);', r'\1 = _mm_loadu_ps(reinterpret_cast<const float*>(&g_sym\2));', u1)
+        if u1 != fn_code: emit(u1)
+        u2 = re.sub(r'g_x(\d+)\s*=\s*(x_\w+);', r'_mm_storeu_si128(reinterpret_cast<__m128i*>(&g_sym\1), _mm_castps_si128(\2));', fn_code)
+        u2 = re.sub(r'(x_\w+)\s*=\s*g_x(\d+);', r'\1 = _mm_castsi128_ps(_mm_loadu_si128(reinterpret_cast<const __m128i*>(&g_sym\2)));', u2)
+        if u2 != fn_code: emit(u2)
+
+    # 4) Original unchanged (for /O1 and MSVC 14.29 tie-breaker!)
     emit(fn_code)
     return out, idx
 
@@ -115,7 +123,7 @@ def main():
             idx += 1
         return out
 
-    dirs = ['scratch/cfg_v11', 'scratch/cfg_v12', 'scratch/cfg_v13', 'scratch/cfg_v14', 'scratch/cfg_v15']
+    dirs = ['scratch/cfg_v11', 'scratch/cfg_v15', 'scratch/cfg_v18', 'scratch/cfg_v20']
     near_vas = set()
     for d in dirs:
         for obj in glob.glob(f'{d}/*.obj'):
@@ -137,9 +145,12 @@ def main():
             for m in FN_RE.finditer(txt):
                 va = int(m.group(2), 16)
                 if va not in near_vas or va in matched_by_va: continue
-                if va not in pool: pool[va] = m.group(1)
+                code = m.group(1)
+                ret_m = re.match(r'__declspec\(noinline\)\s+(\w+)', code)
+                rkey = (va, ret_m.group(1) if ret_m else 'v')
+                if rkey not in pool: pool[rkey] = (va, code)
 
-    items = sorted(pool.items())
+    items = [v for _, v in sorted(pool.items())]
     print(f'Loaded {len(items)} <=10B-diff near-misses across v2..v9 for uint16/uint8/SIB/O1/14.29 snapping on 8 cores...')
     if not items: return
 
