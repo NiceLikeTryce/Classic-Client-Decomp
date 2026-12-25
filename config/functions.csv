@@ -213036,6 +213036,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141F3C1B0,0x01F3C1B0,85,sub_141F3C1B0,matched,src/game/sweep_templates_27.cpp,
 0x0000000141F3C210,0x01F3C210,95,sub_141F3C210,matched,src/game/pb_clear.cpp,
 0x0000000141f3c270,0x01F3C26F,203,?Clear@ChannelInfo@v1@channel@protocol@bgs@@UEAAXXZ,matched,src/game/block_124.cpp,
+0x0000000141f3c340,0x01f3c340,292,?Clear@ChannelState@v1@channel@protocol@bgs@@UEAAXXZ,matched,src/third_party/protobuf-2.6.1/bgs/low/pb/client/channel_types.pb.cc,
 0x0000000141F3C370,0x01F3C370,42,sub_141F3C370,wip,src/game/block_124.cpp,0x0298F634
 0x0000000141F3C3A0,0x01F3C3A0,15,sub_141F3C3A0,wip,src/game/block_124.cpp,0x0298F634
 0x0000000141F3C410,0x01F3C410,25,sub_141F3C410,wip,src/game/block_124.cpp,0x0298F608
@@ -213105,7 +213106,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141F3DF60,0x01F3DF60,121,sub_141F3DF60,matched,src/game/sweep_templates_36.cpp,
 0x0000000141F3E060,0x01F3E060,272,sub_141F3E060,wip,src/game/block_124.cpp,0x02A3C0C4
 0x0000000141F3E170,0x01F3E170,121,sub_141F3E170,matched,src/game/sweep_templates_36.cpp,
-0x0000000141F3E280,0x01F3E280,5,sub_141F3E280,matched,src/game/gx_api.cpp,
+0x0000000141f3e1f0,0x01f3e1f0,149,?MergeFrom@Message@v1@channel@protocol@bgs@@QEAAXAEBV12345@@,matched,src/third_party/protobuf-2.6.1/bgs/low/pb/client/channel_types.pb.cc,
 0x0000000141F3E290,0x01F3E290,121,sub_141F3E290,matched,src/game/sweep_templates_36.cpp,
 0x0000000141F3E310,0x01F3E310,269,sub_141F3E310,matched,src/game/pb_merge.cpp,
 0x0000000141F3E420,0x01F3E420,121,sub_141F3E420,matched,src/game/sweep_templates_36.cpp,
@@ -222804,6 +222805,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001420bd910,0x020bd910,2173,check_escape,matched,src/third_party/pcre-8.45/pcre_compile.c,
 0x00000001420be190,0x020BDF70,156,pcre_check_posix_syntax,matched,src/game/block_130.cpp,0x029933EC
 0x00000001420be230,0x020be230,3383,compare_opcodes,matched,src/third_party/pcre-8.36/pcre_compile.c,
+0x00000001420bef70,0x020bef70,18548,compile_branch,matched,src/third_party/pcre-8.36/pcre_compile.c,
 0x00000001420BFBD0,0x020BFBD0,991,sub_1420BFBD0,wip,src/game/block_130.cpp,
 0x00000001420BFFB0,0x020BFFB0,4383,sub_1420BFFB0,wip,src/game/block_130.cpp,
 0x00000001420C10D0,0x020C10D0,5908,sub_1420C10D0,wip,src/game/block_130.cpp,
@@ -222814,7 +222816,6 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001420C2F84,0x020C2F84,371,sub_1420C2F84,wip,src/game/block_131.cpp,0x02B366C4
 0x00000001420C3100,0x020C3100,718,sub_1420C3100,wip,src/game/block_131.cpp,0x02B36720
 0x00000001420C33D0,0x020C33D0,590,sub_1420C33D0,wip,src/game/block_131.cpp,
-0x1420c36b1,,16,t4,matched,,
 0x00000001420c37f0,0x020C3750,1287,pcre_compile_regex,matched,src/game/block_131.cpp,0x02B36720
 0x00000001420c3d00,0x020c3d00,1742,could_be_empty_branch,matched,src/third_party/pcre-8.36/pcre_compile.c,
 0x00000001420c43d0,0x020C4290,169,pcre_expand_workspace,matched,src/game/block_131.cpp,0x02B3673C
@@ -222825,6 +222826,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001420c5290,,123,pcre_is_counted_repeat,matched,,
 0x00000001420c5310,,946,pcre_is_startline,matched,,
 0x00000001420C56D0,0x020C56D0,35,sub_1420C56D0,matched,src/game/gx_api.cpp,
+0x00000001420c5700,0x020c5700,4781,pcre_compile2,matched,src/third_party/pcre-8.36/pcre_compile.c,
 0x00000001420C59B0,0x020C59B0,1021,sub_1420C59B0,wip,src/game/block_131.cpp,0x02B3663C
 0x00000001420C5DB0,0x020C5DB0,157,sub_1420C5DB0,wip,src/game/block_131.cpp,0x02B36894
 0x00000001420C5E4D,0x020C5E4D,38417,sub_1420C5E4D,todo,src/game/block_131.cpp,0x02B368A4
@@ -229215,6 +229217,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001421F426B,0x021F426B,869,sub_1421F426B,wip,src/game/block_135.cpp,0x02B46434
 0x00000001421F45D0,0x021F45D0,9,sub_1421F45D0,wip,src/game/block_135.cpp,0x02B46460
 0x00000001421F45E0,0x021F45E0,2856,sub_1421F45E0,todo,src/game/block_135.cpp,0x02B46C54
+0x00000001421f4b10,0x021f4b10,311,?BuildFile@DescriptorPool@protobuf@google@@QEAAPEBVFileDescr,matched,src/third_party/protobuf-2.6.1/google/protobuf/descriptor.cc,
+0x00000001421f4c50,0x021f4c50,323,?BuildFileCollectingErrors@DescriptorPool@protobuf@google@@Q,matched,src/third_party/protobuf-2.6.1/google/protobuf/descriptor.cc,
 0x00000001421F5110,0x021F5110,308,sub_1421F5110,todo,src/game/block_135.cpp,0x0299C7F8
 0x00000001421F5250,0x021F5250,141,sub_1421F5250,wip,src/game/block_135.cpp,0x0299C7F8
 0x00000001421F5350,0x021F5350,18,sub_1421F5350,wip,src/game/block_135.cpp,0x02B46CE8
@@ -229527,7 +229531,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014220A90E,0x0220A90E,28,sub_14220A90E,wip,src/game/block_136.cpp,0x02B46358
 0x000000014220A930,0x0220A930,70,sub_14220A930,todo,src/game/block_136.cpp,0x029AF5A8
 0x000000014220A976,0x0220A976,504,sub_14220A976,wip,src/game/block_136.cpp,0x02B46A40
-0x000000014220AA2C,0x0220AA2C,3,sub_14220AA2C,matched,src/game/gx_api.cpp,
+0x000000014220a9d0,0x0220a9d0,95,?ValidateQualifiedName@DescriptorBuilder@protobuf@google@@AE,matched,src/third_party/protobuf-2.6.1/google/protobuf/descriptor.cc,
 0x000000014220AB6E,0x0220AB6E,28,sub_14220AB6E,wip,src/game/block_136.cpp,0x02B46A54
 0x000000014220ABA0,0x0220ABA0,85,sub_14220ABA0,wip,src/game/block_136.cpp,0x0298FE58
 0x000000014220AC00,0x0220AC00,526,sub_14220AC00,wip,src/game/block_136.cpp,0x029945A0
@@ -230302,6 +230306,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014222d760,0x0222d760,82,?MergeFromString@Parser@TextFormat@protobuf@google@@QEAA_NAE,matched,src/third_party/protobuf-2.6.1/google/protobuf/text_format.cc,
 0x000000014222d7c0,0x0222d7c0,110,?MergeFromString@TextFormat@protobuf@google@@SA_NAEBV?$basic,matched,src/third_party/protobuf-2.6.1/google/protobuf/text_format.cc,
 0x000000014222D800,0x0222D800,733,sub_14222D800,wip,src/game/block_136.cpp,0x02AF167C
+0x000000014222da50,0x0222da50,67,?Print@TextFormat@protobuf@google@@SA_NAEBVMessage@23@PEAVZe,matched,src/third_party/protobuf-2.6.1/google/protobuf/text_format.cc,
 0x000000014222daa0,0x0222daa0,477,?Print@TextGenerator@Printer@TextFormat@protobuf@google@@QEA,matched,src/third_party/protobuf-2.6.1/google/protobuf/text_format.cc,
 0x000000014222DB20,0x0222DB20,95,sub_14222DB20,wip,src/game/block_136.cpp,0x02AF167C
 0x000000014222DB80,0x0222DB80,95,sub_14222DB80,wip,src/game/block_136.cpp,
@@ -230348,6 +230353,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014222EFF0,0x0222EFF0,178,sub_14222EFF0,wip,src/game/block_136.cpp,0x02991954
 0x000000014222F0B0,0x0222F0B0,16,sub_14222F0B0,wip,src/game/block_136.cpp,0x02B48364
 0x000000014222F0C0,0x0222F0C0,935,sub_14222F0C0,todo,src/game/block_136.cpp,0x02B48370
+0x000000014222f3e0,0x0222f3e0,67,?Print@TextFormat@protobuf@google@@SA_NAEBVMessage@23@PEAVZe,matched,src/third_party/protobuf-2.6.1/google/protobuf/text_format.cc,
 0x000000014222F470,0x0222F470,888,sub_14222F470,wip,src/game/block_136.cpp,0x02B48370
 0x000000014222F4AA,0x0222F4AA,36,sub_14222F4AA,todo,src/game/block_136.cpp,0x02B48398
 0x000000014222F4CE,0x0222F4CE,794,sub_14222F4CE,wip,src/game/block_136.cpp,0x02B483A8
@@ -230939,7 +230945,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014223EC80,0x0223EC80,290,sub_14223EC80,wip,src/game/block_136.cpp,0x02AB9274
 0x000000014223ED60,0x0223ED60,121,sub_14223ED60,matched,src/game/pb_log_chk.cpp,
 0x000000014223EDA2,0x0223EDA2,37,sub_14223EDA2,wip,src/game/block_136.cpp,0x02B4A3FC
-0x000000014223EDD0,0x0223EDD0,121,sub_14223EDD0,matched,src/game/block_136.cpp,0x02B4A3FC
+0x000000014223ede0,0x0223ede0,171,?MergeFrom@ServiceOptions@protobuf@google@@QEAAXAEBV123@@Z,matched,src/third_party/protobuf-2.6.1/google/protobuf/descriptor.pb.cc,
 0x000000014223EE50,0x0223EE50,64,sub_14223EE50,wip,src/game/block_136.cpp,0x02B4A3FC
 0x000000014223EE90,0x0223EE90,121,sub_14223EE90,matched,src/game/sweep_templates_36.cpp,
 0x000000014223EF10,0x0223EF10,323,sub_14223EF10,matched,src/game/pb_merge.cpp,
@@ -231440,8 +231446,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000142252220,0x02252220,137,sub_142252220,todo,src/game/block_137.cpp,0x0299CA14
 0x00000001422523e0,0x022522A9,31,?MaybeCopy@SimpleDescriptorDatabase@protobuf@google@@AEAA_NPEBVFileDescriptorProto@23@PEAV423@@Z,matched,src/game/block_137.cpp,0x02B4B488
 0x0000000142252400,0x02252401,27,?MaybeParse@EncodedDescriptorDatabase@protobuf@google@@AEAA_NU?$pair@PEBXH@std@@PEAVFileDescriptorProto@23@@Z,matched,src/game/block_137.cpp,0x02B4B4A4
+0x0000000142252420,0x02252420,76,?ValidateSymbolName@?$DescriptorIndex@PEBVFileDescriptorProt,matched,src/third_party/protobuf-2.6.1/google/protobuf/descriptor.cc,
 0x0000000142252440,0x02252440,100,sub_142252440,wip,src/game/block_137.cpp,0x0298FA24
-0x0000000142252469,0x02252469,3,sub_142252469,matched,src/game/gx_api.cpp,
 0x0000000142252470,0x02252470,124,sub_142252470,matched,src/game/gx_api.cpp,
 0x00000001422524B0,0x022524B0,311,sub_1422524B0,wip,src/game/block_137.cpp,0x0298FA24
 0x00000001422524E0,0x022524E0,154,sub_1422524E0,wip,src/game/block_137.cpp,0x0298FA24
@@ -231706,6 +231712,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014225D930,0x0225D930,12,sub_14225D930,matched,src/game/gx_api.cpp,
 0x000000014225d940,0x0225D970,78,?Next@LimitingInputStream@io@protobuf@google@@UEAA_NPEAPEBXPEAH@Z,matched,src/game/block_137.cpp,0x0298F754
 0x000000014225dbb0,0x0225DBE0,145,?Skip@ConcatenatingInputStream@io@protobuf@google@@UEAA_NH@Z,matched,src/game/block_137.cpp,0x0298F634
+0x000000014225dc50,0x0225dc50,123,?Skip@CopyingFileInputStream@FileInputStream@io@protobuf@goo,matched,src/third_party/protobuf-2.6.1/google/protobuf/io/zero_copy_stream_impl.cc,
 0x000000014225dcd0,0x0225DCD0,98,?Skip@LimitingInputStream@io@protobuf@google@@UEAA_NH@Z,matched,src/game/block_137.cpp,0x0298F634
 0x000000014225DDA0,0x0225DDA0,172,sub_14225DDA0,wip,src/game/block_137.cpp,0x0298F634
 0x000000014225DE20,0x0225DE20,44,sub_14225DE20,wip,src/game/block_137.cpp,0x0299A2B4
