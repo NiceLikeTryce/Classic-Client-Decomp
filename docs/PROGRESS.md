@@ -1,15 +1,15 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions**: 70780 / 248490 (28.48%)
-- **Matched bytes**: 6299113 / 39383746 (15.99%)
-- **Work in progress**: 143394 functions (25828987 bytes)
+- **Matched functions**: 70803 / 248471 (28.50%)
+- **Matched bytes**: 6302347 / 39384446 (16.00%)
+- **Work in progress**: 143364 functions (25827226 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 2069 | 370684 | 563 | 0 |
+| `` | 2072 | 371049 | 566 | 0 |
 | `src/game/action_11bb.cpp` | 10 | 2870 | 10 | 0 |
 | `src/game/atexit_dtor.cpp` | 70 | 7748 | 70 | 0 |
 | `src/game/block_000.cpp` | 133 | 135720 | 7 | 39 |
