@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 248930,
-  "matched_functions": 71327,
+  "total_functions": 248935,
+  "matched_functions": 71332,
   "wip_functions": 143310,
-  "total_bytes": 39531645,
-  "matched_bytes": 6457003,
+  "total_bytes": 39534737,
+  "matched_bytes": 6460095,
   "wip_bytes": 25821239,
-  "matched_percent_bytes": 16.3338,
-  "matched_percent_functions": 28.6534,
+  "matched_percent_bytes": 16.3403,
+  "matched_percent_functions": 28.6549,
   "units": {
     "": {
       "total_f": 2072,
@@ -3396,6 +3396,34 @@
       "total_b": 173,
       "matched_f": 1,
       "matched_b": 173,
+      "wip_f": 0
+    },
+    "src/lib/ogg_vorbis/libogg-1.3.3_framing_gs_fp.c": {
+      "total_f": 1,
+      "total_b": 202,
+      "matched_f": 1,
+      "matched_b": 202,
+      "wip_f": 0
+    },
+    "src/lib/ogg_vorbis/libvorbis-1.3.4_synthesis_gs_fp.c": {
+      "total_f": 1,
+      "total_b": 122,
+      "matched_f": 1,
+      "matched_b": 122,
+      "wip_f": 0
+    },
+    "src/lib/ogg_vorbis/libvorbis-1.3.5_codebook_gs_fp.c": {
+      "total_f": 2,
+      "total_b": 1889,
+      "matched_f": 2,
+      "matched_b": 1889,
+      "wip_f": 0
+    },
+    "src/lib/ogg_vorbis/libvorbis-1.3.5_codebook_nogs_fp.c": {
+      "total_f": 1,
+      "total_b": 879,
+      "matched_f": 1,
+      "matched_b": 879,
       "wip_f": 0
     },
     "src/lib/ogg_vorbis/libvorbis-1.3.6_sharedbook_gs_fp.c": {
