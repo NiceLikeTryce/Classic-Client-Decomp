@@ -90,6 +90,18 @@ def build_seed_cpp(ctx_sz: int) -> str:
         ctx_params = f"void* out{', ' + params if params else ''}"
         call_args = f"&ctx{', ' + a_names if a_names else ''}"
         lines.append(f"void* mk_{name}({ctx_params});")
+        if params:
+            tmps = "; ".join(f"{p.rsplit(' ', 1)[0]} t{i+1} = {p.rsplit(' ', 1)[1]}" for i, p in enumerate(params.split(",")))
+            t_args = f"&ctx, {', '.join(f't{i+1}' for i in range(len(params.split(','))))}"
+            lines.append(
+                f"template <unsigned long long E, unsigned int O> "
+                f"void relay_{name}_{ctx_sz}_v2({params}) {{"
+                f" {tmps};"
+                f" Cb cb = *reinterpret_cast<Cb*>(get_owner() + O);"
+                f" if (cb) {{ unsigned char ctx[{ctx_sz}]; cb(E, mk_{name}({t_args})); }}"
+                f"}}"
+            )
+            lines.append(f"template void relay_{name}_{ctx_sz}_v2<0x1122334455667788ull, 0x12345u>({t_only});")
         lines.append(
             f"template <unsigned long long E, unsigned int O> "
             f"void relay_{name}_{ctx_sz}({params}) {{"
