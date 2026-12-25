@@ -140,6 +140,7 @@ def main() -> None:
                     f"/I{cdir}",
                     f"/I{tdir}",
                     f"/I{DAV_DIR / 'include' / 'compat' / 'msvc'}",
+                    f"/I{DAV_DIR / 'include' / 'common'}",
                     f"/I{DAV_DIR / 'include'}",
                     f"/I{DAV_DIR / 'src'}",
                     f"/I{DAV_DIR}",
