@@ -1,0 +1,27 @@
+{
+  "notes": "Zero-AI overnight permuter queue for high-value parked near-miss jackpots. Add any 90%+ target here.",
+  "targets": [
+    {
+      "cpp": "src/game/db2_getters.cpp",
+      "func": "Db2RowU32_1405C8430::get",
+      "target": "0x1405C8430",
+      "msvc": ["14.28", "14.29"],
+      "enabled": true
+    },
+    {
+      "cpp": "src/game/lua_event_dispatch_wip.cpp",
+      "func": "EvVec::dispatch_bool",
+      "target": "0x140efece0",
+      "msvc": ["14.28", "14.29"],
+      "enabled": true
+    },
+    {
+      "cpp": "src/game/blp_compositor_wip.cpp",
+      "func": "blp_atest_3_14066c6c0",
+      "target": "0x14066c6c0",
+      "size": 973,
+      "msvc": ["14.28", "14.29"],
+      "enabled": true
+    }
+  ]
+}
