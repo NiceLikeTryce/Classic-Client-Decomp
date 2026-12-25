@@ -1,18 +1,18 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 250686,
-  "matched_functions": 68216,
-  "wip_functions": 147308,
-  "total_bytes": 39638184,
-  "matched_bytes": 5618259,
-  "wip_bytes": 26600887,
-  "matched_percent_bytes": 14.1739,
-  "matched_percent_functions": 27.2117,
+  "total_functions": 250290,
+  "matched_functions": 68557,
+  "wip_functions": 146704,
+  "total_bytes": 39631050,
+  "matched_bytes": 5734111,
+  "wip_bytes": 26495538,
+  "matched_percent_bytes": 14.4687,
+  "matched_percent_functions": 27.391,
   "units": {
     "": {
-      "total_f": 1532,
-      "total_b": 289197,
+      "total_f": 1530,
+      "total_b": 289023,
       "matched_f": 3,
       "matched_b": 102,
       "wip_f": 0
@@ -942,11 +942,11 @@
       "wip_f": 1000
     },
     "src/game/block_131.cpp": {
-      "total_f": 1140,
-      "total_b": 253484,
+      "total_f": 405,
+      "total_b": 130672,
       "matched_f": 26,
       "matched_b": 490,
-      "wip_f": 891
+      "wip_f": 287
     },
     "src/game/block_132.cpp": {
       "total_f": 1236,
@@ -3389,6 +3389,104 @@
       "total_b": 11756,
       "matched_f": 10,
       "matched_b": 11756,
+      "wip_f": 0
+    },
+    "third_party/libpng-1.6.37/png.c": {
+      "total_f": 37,
+      "total_b": 8637,
+      "matched_f": 37,
+      "matched_b": 8637,
+      "wip_f": 0
+    },
+    "third_party/libpng-1.6.37/pngerror.c": {
+      "total_f": 25,
+      "total_b": 3357,
+      "matched_f": 25,
+      "matched_b": 3357,
+      "wip_f": 0
+    },
+    "third_party/libpng-1.6.37/pngget.c": {
+      "total_f": 35,
+      "total_b": 2620,
+      "matched_f": 35,
+      "matched_b": 2620,
+      "wip_f": 0
+    },
+    "third_party/libpng-1.6.37/pngmem.c": {
+      "total_f": 10,
+      "total_b": 845,
+      "matched_f": 10,
+      "matched_b": 845,
+      "wip_f": 0
+    },
+    "third_party/libpng-1.6.37/pngread.c": {
+      "total_f": 30,
+      "total_b": 18633,
+      "matched_f": 30,
+      "matched_b": 18633,
+      "wip_f": 0
+    },
+    "third_party/libpng-1.6.37/pngrio.c": {
+      "total_f": 4,
+      "total_b": 276,
+      "matched_f": 4,
+      "matched_b": 276,
+      "wip_f": 0
+    },
+    "third_party/libpng-1.6.37/pngrtran.c": {
+      "total_f": 30,
+      "total_b": 23665,
+      "matched_f": 30,
+      "matched_b": 23665,
+      "wip_f": 0
+    },
+    "third_party/libpng-1.6.37/pngrutil.c": {
+      "total_f": 44,
+      "total_b": 19783,
+      "matched_f": 44,
+      "matched_b": 19783,
+      "wip_f": 0
+    },
+    "third_party/libpng-1.6.37/pngset.c": {
+      "total_f": 35,
+      "total_b": 7861,
+      "matched_f": 35,
+      "matched_b": 7861,
+      "wip_f": 0
+    },
+    "third_party/libpng-1.6.37/pngtrans.c": {
+      "total_f": 14,
+      "total_b": 1986,
+      "matched_f": 14,
+      "matched_b": 1986,
+      "wip_f": 0
+    },
+    "third_party/libpng-1.6.37/pngwio.c": {
+      "total_f": 4,
+      "total_b": 157,
+      "matched_f": 4,
+      "matched_b": 157,
+      "wip_f": 0
+    },
+    "third_party/libpng-1.6.37/pngwrite.c": {
+      "total_f": 27,
+      "total_b": 9506,
+      "matched_f": 27,
+      "matched_b": 9506,
+      "wip_f": 0
+    },
+    "third_party/libpng-1.6.37/pngwtran.c": {
+      "total_f": 4,
+      "total_b": 1860,
+      "matched_f": 4,
+      "matched_b": 1860,
+      "wip_f": 0
+    },
+    "third_party/libpng-1.6.37/pngwutil.c": {
+      "total_f": 42,
+      "total_b": 16666,
+      "matched_f": 42,
+      "matched_b": 16666,
       "wip_f": 0
     },
     "third_party/lua-5.1.4-wow-combo/lapi.c": {
