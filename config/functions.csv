@@ -186535,6 +186535,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141D58C20,0x01D58C20,14,sub_141D58C20,matched,src/game/block_117.cpp,0x02B06E94
 0x0000000141D58C30,0x01D58C30,1456,sub_141D58C30,wip,src/game/block_117.cpp,
 0x0000000141D58C80,0x01D58C80,914,sub_141D58C80,todo,src/game/block_117.cpp,0x02A0E5BC
+0x0000000141d58d40,0x01d58d40,158,ov_time_total,matched,src/lib/fmod_vorbis/fmod_vf_flt_vorbisfile_gs.c,
 0x0000000141D59030,0x01D59030,290,sub_141D59030,wip,src/game/block_117.cpp,0x02B06E1C
 0x0000000141D59160,0x01D59160,449,sub_141D59160,wip,src/game/block_117.cpp,0x02A9DED4
 0x0000000141D59330,0x01D59330,454,sub_141D59330,wip,src/game/block_117.cpp,0x02B06E34
@@ -186979,7 +186980,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141D703C0,0x01D703C0,237,sub_141D703C0,wip,src/game/block_117.cpp,0x029C478C
 0x0000000141D704B0,0x01D704B0,781,sub_141D704B0,wip,src/game/block_117.cpp,0x02994A9C
 0x0000000141D707C0,0x01D707C0,204,sub_141D707C0,wip,src/game/block_117.cpp,0x0298F73C
-0x0000000141D70890,0x01D70890,270,sub_141D70890,wip,src/game/block_117.cpp,0x0298F73C
+0x0000000141D70890,0x01D70890,564,vorbis_book_decodev_set,matched,src/lib/ogg_vorbis/libvorbis-1.3.2_codebook_gs_fp.c,0x0298F73C
 0x0000000141D70950,0x01D70950,39,sub_141D70950,wip,src/game/block_117.cpp,0x0298F634
 0x0000000141D70990,0x01D70990,14,sub_141D70990,todo,src/game/block_117.cpp,0x0298FBCC
 0x0000000141D709A0,0x01D709A0,284,sub_141D709A0,wip,src/game/block_117.cpp,
@@ -187070,9 +187071,14 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141D73330,0x01D73330,122,sub_141D73330,todo,src/game/block_117.cpp,0x029902D4
 0x0000000141D733B0,0x01D733B0,110,sub_141D733B0,wip,src/game/block_117.cpp,0x0299D3B0
 0x0000000141D7341E,0x01D7341E,273,sub_141D7341E,wip,src/game/block_117.cpp,0x02B08220
+0x0000000141d734b0,0x01d734b0,1001,vorbis_synthesis_lapout,matched,src/lib/fmod_vorbis/fmod_vorbis_block_gs_fp.c,
 0x0000000141D7352F,0x01D7352F,23,sub_141D7352F,wip,src/game/block_117.cpp,0x02B08234
 0x0000000141D73590,0x01D73590,241,sub_141D73590,wip,src/game/block_117.cpp,0x0298F85C
 0x0000000141D73690,0x01D73690,1292,sub_141D73690,todo,src/game/block_117.cpp,0x02B08318
+0x0000000141d738a0,0x01d738a0,114,vorbis_synthesis_pcmout,matched,src/lib/fmod_vorbis/fmod_vorbis_block_gs_fp.c,
+0x0000000141d73920,0x01d73920,29,vorbis_synthesis_read,matched,src/lib/fmod_vorbis/fmod_vorbis_block_gs_fp.c,
+0x0000000141d73940,0x01d73940,104,vorbis_synthesis_restart,matched,src/lib/fmod_vorbis/fmod_vorbis_block_gs_fp.c,
+0x0000000141d739b0,0x01d739b0,39,vorbis_window,matched,src/lib/fmod_vorbis/fmod_vorbis_block_gs_fp.c,
 0x0000000141D739E0,0x01D739E0,157,sub_141D739E0,matched,src/game/gx_api.cpp,
 0x0000000141D73BA0,0x01D73BA0,387,sub_141D73BA0,wip,src/game/block_117.cpp,0x02B08318
 0x0000000141D73D30,0x01D73D30,130,sub_141D73D30,wip,src/game/block_117.cpp,0x0298F8C0
@@ -187083,6 +187089,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141D73F90,0x01D73F90,12,sub_141D73F90,wip,src/game/block_117.cpp,0x02B08308
 0x0000000141D73FA0,0x01D73FA0,298,sub_141D73FA0,todo,src/game/block_117.cpp,0x02B08334
 0x0000000141D740D0,0x01D740D0,220,sub_141D740D0,wip,src/game/block_117.cpp,0x0298F754
+0x0000000141d74150,0x01d74150,37,vorbis_synthesis_halfrate,matched,src/lib/fmod_vorbis/fmod_vorbis_synthesis_gs_fp.c,
 0x0000000141D74180,0x01D74180,11,sub_141D74180,matched,src/game/gx_api.cpp,
 0x0000000141D741B0,0x01D741B0,271,sub_141D741B0,wip,src/game/block_117.cpp,0x0298F754
 0x0000000141D74270,0x01D74270,53,sub_141D74270,wip,src/game/block_117.cpp,0x0298F634
