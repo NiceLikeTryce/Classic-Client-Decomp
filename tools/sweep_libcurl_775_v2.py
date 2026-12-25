@@ -56,43 +56,28 @@ def main() -> None:
     cl_exe, env = msvc_env.get_msvc_env("14.28")
     c_files = sorted(CURL_LIB.rglob("*.c"))
 
+    common = [
+        "/DCURL_STATICLIB", "/DBUILDING_LIBCURL", "/DWIN32", "/D_WIN32", "/DNDEBUG",
+        "/D_CRT_SECURE_NO_WARNINGS", "/D_WINSOCK_DEPRECATED_NO_WARNINGS",
+        "/DUSE_WINDOWS_SSPI", "/DUSE_SCHANNEL",
+        "/DENABLE_IPV6", "/DUSE_THREADS_WIN32", "/DUSE_WIN32_IDN",
+        "/DHAVE_LIBZ", "/DHAVE_ZLIB_H", "/DWANT_IDN_PROTOTYPES",
+        "/DCURL_DISABLE_FTP",
+        f"/I{CURL_INC}", f"/I{CURL_LIB}", f"/I{ZLIB_DIR}",
+    ]
+    http_extra = [
+        "/DCURL_DISABLE_FILE", "/DCURL_DISABLE_LDAP", "/DCURL_DISABLE_LDAPS",
+        "/DCURL_DISABLE_RTSP", "/DCURL_DISABLE_DICT", "/DCURL_DISABLE_TELNET",
+        "/DCURL_DISABLE_TFTP", "/DCURL_DISABLE_POP3", "/DCURL_DISABLE_IMAP",
+        "/DCURL_DISABLE_SMB", "/DCURL_DISABLE_SMTP", "/DCURL_DISABLE_GOPHER",
+        "/DCURL_DISABLE_MQTT",
+    ]
     configs = [
-        ("ipv6_thr_zlib_idn_gs", [
-            "/O2", "/Oi", "/Gy", "/GS",
-            "/DCURL_STATICLIB", "/DBUILDING_LIBCURL", "/DWIN32", "/D_WIN32", "/DNDEBUG",
-            "/D_CRT_SECURE_NO_WARNINGS", "/D_WINSOCK_DEPRECATED_NO_WARNINGS",
-            "/DUSE_WINDOWS_SSPI", "/DUSE_SCHANNEL",
-            "/DENABLE_IPV6", "/DUSE_THREADS_WIN32", "/DUSE_WIN32_IDN",
-            "/DHAVE_LIBZ", "/DHAVE_ZLIB_H", "/DWANT_IDN_PROTOTYPES",
-            f"/I{CURL_INC}", f"/I{CURL_LIB}", f"/I{ZLIB_DIR}",
-        ]),
-        ("ipv6_thr_zlib_idn_nogs", [
-            "/O2", "/Oi", "/Gy", "/GS-",
-            "/DCURL_STATICLIB", "/DBUILDING_LIBCURL", "/DWIN32", "/D_WIN32", "/DNDEBUG",
-            "/D_CRT_SECURE_NO_WARNINGS", "/D_WINSOCK_DEPRECATED_NO_WARNINGS",
-            "/DUSE_WINDOWS_SSPI", "/DUSE_SCHANNEL",
-            "/DENABLE_IPV6", "/DUSE_THREADS_WIN32", "/DUSE_WIN32_IDN",
-            "/DHAVE_LIBZ", "/DHAVE_ZLIB_H", "/DWANT_IDN_PROTOTYPES",
-            f"/I{CURL_INC}", f"/I{CURL_LIB}", f"/I{ZLIB_DIR}",
-        ]),
-        ("ipv6_thr_nozlib_nogs", [
-            "/O2", "/Oi", "/Gy", "/GS-",
-            "/DCURL_STATICLIB", "/DBUILDING_LIBCURL", "/DWIN32", "/D_WIN32", "/DNDEBUG",
-            "/D_CRT_SECURE_NO_WARNINGS", "/D_WINSOCK_DEPRECATED_NO_WARNINGS",
-            "/DUSE_WINDOWS_SSPI", "/DUSE_SCHANNEL",
-            "/DENABLE_IPV6", "/DUSE_THREADS_WIN32", "/DUSE_WIN32_IDN",
-            "/DWANT_IDN_PROTOTYPES",
-            f"/I{CURL_INC}", f"/I{CURL_LIB}",
-        ]),
-        ("ipv6_thr_zlib_idn_ob1", [
-            "/O2", "/Ob1", "/Oi", "/Gy", "/GS-",
-            "/DCURL_STATICLIB", "/DBUILDING_LIBCURL", "/DWIN32", "/D_WIN32", "/DNDEBUG",
-            "/D_CRT_SECURE_NO_WARNINGS", "/D_WINSOCK_DEPRECATED_NO_WARNINGS",
-            "/DUSE_WINDOWS_SSPI", "/DUSE_SCHANNEL",
-            "/DENABLE_IPV6", "/DUSE_THREADS_WIN32", "/DUSE_WIN32_IDN",
-            "/DHAVE_LIBZ", "/DHAVE_ZLIB_H", "/DWANT_IDN_PROTOTYPES",
-            f"/I{CURL_INC}", f"/I{CURL_LIB}", f"/I{ZLIB_DIR}",
-        ]),
+        ("noftp_nogs",      ["/O2", "/Oi", "/Gy", "/GS-", *common]),
+        ("noftp_gs",        ["/O2", "/Oi", "/Gy", "/GS",  *common]),
+        ("noftp_ob1",       ["/O2", "/Ob1", "/Oi", "/Gy", "/GS-", *common]),
+        ("noftp_httponly",  ["/O2", "/Oi", "/Gy", "/GS-", *common, *http_extra]),
+        ("noftp_httponly_gs", ["/O2", "/Oi", "/Gy", "/GS", *common, *http_extra]),
     ]
 
     templates: dict[str, tuple[str, bytes, set[int]]] = {}
