@@ -104,6 +104,10 @@ def parse_cand(md: Cs, td: bytes, tva: int, va: int):
                 mul_factor = 1 + int(mo.group(1))
         elif x.mnemonic == "imul" and x.op_str.startswith("rcx, r8, "):
             elem_sz = int(x.op_str.split(",")[2].strip(), 0)
+        elif x.mnemonic == "imul" and x.op_str.startswith("rcx, "):
+            parts_i = [p.strip() for p in x.op_str.split(",")]
+            if len(parts_i) == 3 and parts_i[2].startswith(("0x", "1", "2", "3", "4", "5", "6", "7", "8", "9")):
+                elem_sz = int(parts_i[2], 0)
         elif x.mnemonic == "shl" and x.op_str.startswith("rcx, "):
             sh = int(x.op_str.split(",")[1].strip(), 0)
             if mul_factor is not None:
@@ -112,7 +116,7 @@ def parse_cand(md: Cs, td: bytes, tva: int, va: int):
                 elem_sz = 1 << sh
     if first_call is None or alloc_line is None or alloc_tag is None or elem_sz is None:
         return None
-    if elem_sz < 0x18 or elem_sz > 0x200:
+    if elem_sz < 0x18 or elem_sz > 0x800:
         return None
 
     post = body[first_call + 1 :]
@@ -152,6 +156,7 @@ def parse_cand(md: Cs, td: bytes, tva: int, va: int):
     sub_offs: list[int] = []
     sub_zeroed: list[bool] = []
     prev_k = 0
+    # Also support `dst` initialized with `rax + 4` (wrap f_4.. in struct?) AND `sub_offs` with `mov rdx, ...`
     for ck in copy_calls:
         so = None
         zeroed = False
@@ -160,6 +165,8 @@ def parse_cand(md: Cs, td: bytes, tva: int, va: int):
                 o = parse_reg_off(x.op_str.split(",", 1)[1], src_reg)
                 if o is not None and o >= 0:
                     so = o
+            elif x.mnemonic == "mov" and x.op_str.startswith("rdx, ") and x.op_str.endswith(src_reg):
+                so = 0
             if x.mnemonic == "mov" and re.search(r", r1\d$", x.op_str) and "qword ptr" in x.op_str and src_reg not in x.op_str:
                 zeroed = True
         if so is None or so + 0x18 > elem_sz or so in sub_offs:
