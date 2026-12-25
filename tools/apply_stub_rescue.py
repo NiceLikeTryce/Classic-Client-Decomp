@@ -19,7 +19,7 @@ import msvc_env  # noqa: E402
 import sweep_sv_op_assign_mc as sw  # noqa: E402
 
 CSV_PATH = ROOT / "config" / "functions.csv"
-HITS_PATH = ROOT / "scratch" / "stub_rescue_hits.json"
+HITS_PATH = ROOT / "scratch" / (sys.argv[1] if len(sys.argv) > 1 else "stub_rescue_hits.json")
 BASE = 0x140000000
 
 
@@ -46,26 +46,33 @@ def main() -> None:
     tva = ts.VirtualAddress
     td = ts.get_data()
 
-    # Load existing matched >= 120B ranges so we never overwrite a real function
-    big_matched = []
+    # Load existing matched ranges so we never overwrite a real func
+    all_matched = []
     with open(CSV_PATH, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["status"] == "matched":
                 a = int(r["address"], 16)
                 sz = int(r["size"])
-                if sz >= 120:
-                    big_matched.append((a, a + sz))
-    big_matched.sort()
-    ms = [x for x, _ in big_matched]
+                all_matched.append((a, a + sz, sz))
+    all_matched.sort()
+    ms = [x for x, _, _ in all_matched]
 
-    def overlaps_big(a: int, sz: int) -> bool:
+    def can_replace(a: int, sz: int) -> bool:
         b = a + sz
         i = bisect.bisect_right(ms, a) - 1
-        if i >= 0 and big_matched[i][1] > a:
-            return True
-        if i + 1 < len(big_matched) and big_matched[i + 1][0] < b:
-            return True
-        return False
+        if i < 0:
+            i = 0
+        ov_bytes = 0
+        while i < len(all_matched) and all_matched[i][0] < b:
+            x, y, sm = all_matched[i]
+            if y > a:
+                if sm >= 120 or sm >= sz:
+                    return False
+                if sz < 120 and sm >= 40:
+                    return False
+                ov_bytes += sm
+            i += 1
+        return sz > ov_bytes
 
     by_unit: dict[str, list[dict]] = defaultdict(list)
     for h in hits:
@@ -105,7 +112,7 @@ def main() -> None:
                     print(f"VERIFY FAILED 0x{va:x} ({uname}): not exact")
                     continue
                 sz = len(code)
-                if overlaps_big(va, sz):
+                if not can_replace(va, sz):
                     continue
                 if overlaps_accepted(va, va + sz):
                     continue
@@ -133,6 +140,7 @@ def main() -> None:
             return True
         return False
 
+    v_size_map = {va: sz for va, (sz, _, _) in verified.items()}
     with open(CSV_PATH, newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         fieldnames = reader.fieldnames
@@ -143,10 +151,9 @@ def main() -> None:
                 if r["status"] != "matched":
                     removed_unm += 1
                     continue
-                if sz < 120:
-                    removed_stub += 1
-                    removed_stub_bytes += sz
-                    continue
+                removed_stub += 1
+                removed_stub_bytes += sz
+                continue
             rows.append(r)
 
     for va in sorted(verified):
