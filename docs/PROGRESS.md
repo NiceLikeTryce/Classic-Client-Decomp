@@ -1,15 +1,15 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions**: 67428 / 252101 (26.75%)
-- **Matched bytes**: 5335129 / 39864384 (13.38%)
-- **Work in progress**: 149107 functions (27026942 bytes)
+- **Matched functions**: 67517 / 251870 (26.81%)
+- **Matched bytes**: 5370729 / 39814402 (13.49%)
+- **Work in progress**: 148852 functions (26956539 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1548 | 293155 | 3 | 0 |
+| `` | 1546 | 292762 | 3 | 0 |
 | `src/game/action_11bb.cpp` | 10 | 2870 | 10 | 0 |
 | `src/game/atexit_dtor.cpp` | 70 | 7748 | 70 | 0 |
 | `src/game/block_000.cpp` | 133 | 135720 | 7 | 39 |
@@ -20,8 +20,8 @@
 | `src/game/block_006.cpp` | 1462 | 94480 | 1167 | 216 |
 | `src/game/block_007.cpp` | 1296 | 61298 | 777 | 400 |
 | `src/game/block_008.cpp` | 1343 | 222590 | 37 | 1076 |
-| `src/game/block_009.cpp` | 1172 | 235187 | 27 | 918 |
-| `src/game/block_010.cpp` | 1380 | 224328 | 47 | 1104 |
+| `src/game/block_009.cpp` | 1168 | 234786 | 27 | 915 |
+| `src/game/block_010.cpp` | 1359 | 222316 | 47 | 1088 |
 | `src/game/block_011.cpp` | 1327 | 289280 | 34 | 1092 |
 | `src/game/block_012.cpp` | 1796 | 276940 | 111 | 1378 |
 | `src/game/block_013.cpp` | 1713 | 272662 | 42 | 1361 |
@@ -38,15 +38,15 @@
 | `src/game/block_024.cpp` | 1534 | 280914 | 7 | 1213 |
 | `src/game/block_025.cpp` | 695 | 303270 | 0 | 391 |
 | `src/game/block_026.cpp` | 657 | 290130 | 1 | 508 |
-| `src/game/block_027.cpp` | 1929 | 230771 | 59 | 1565 |
-| `src/game/block_028.cpp` | 980 | 106212 | 16 | 789 |
+| `src/game/block_027.cpp` | 1920 | 229475 | 59 | 1556 |
+| `src/game/block_028.cpp` | 975 | 104578 | 16 | 785 |
 | `src/game/block_029.cpp` | 241 | 25688 | 0 | 158 |
 | `src/game/block_030.cpp` | 378 | 30616 | 3 | 261 |
 | `src/game/block_031.cpp` | 354 | 26361 | 7 | 241 |
 | `src/game/block_032.cpp` | 440 | 36258 | 10 | 300 |
 | `src/game/block_033.cpp` | 1221 | 204243 | 17 | 978 |
 | `src/game/block_034.cpp` | 1144 | 151296 | 33 | 919 |
-| `src/game/block_035.cpp` | 1897 | 271498 | 34 | 1514 |
+| `src/game/block_035.cpp` | 1876 | 268942 | 34 | 1497 |
 | `src/game/block_036.cpp` | 403 | 259074 | 7 | 286 |
 | `src/game/block_037.cpp` | 1184 | 244886 | 39 | 901 |
-| ... (360 more blocks in `progress.json`) | | | | |
+| ... (361 more blocks in `progress.json`) | | | | |
