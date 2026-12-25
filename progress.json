@@ -1,20 +1,41 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 256407,
-  "matched_functions": 79038,
-  "wip_functions": 143127,
-  "total_bytes": 41169998,
-  "matched_bytes": 8134634,
-  "wip_bytes": 25788089,
-  "matched_percent_bytes": 19.7586,
-  "matched_percent_functions": 30.8252,
+  "total_functions": 256450,
+  "matched_functions": 79083,
+  "wip_functions": 143125,
+  "total_bytes": 41172557,
+  "matched_bytes": 8137621,
+  "wip_bytes": 25787661,
+  "matched_percent_bytes": 19.7647,
+  "matched_percent_functions": 30.8376,
   "units": {
     "": {
-      "total_f": 9104,
-      "total_b": 1849224,
-      "matched_f": 7599,
-      "matched_b": 1565523,
+      "total_f": 9113,
+      "total_b": 1850197,
+      "matched_f": 7608,
+      "matched_b": 1566496,
+      "wip_f": 0
+    },
+    "src/core/stl_and_engine": {
+      "total_f": 18,
+      "total_b": 1003,
+      "matched_f": 18,
+      "matched_b": 1003,
+      "wip_f": 0
+    },
+    "src/core/stl_blz_pack4": {
+      "total_f": 11,
+      "total_b": 469,
+      "matched_f": 11,
+      "matched_b": 469,
+      "wip_f": 0
+    },
+    "src/core/stl_blz_strides": {
+      "total_f": 7,
+      "total_b": 542,
+      "matched_f": 7,
+      "matched_b": 542,
       "wip_f": 0
     },
     "src/game/action_11bb.cpp": {
@@ -116,11 +137,11 @@
       "wip_f": 1211
     },
     "src/game/block_013.cpp": {
-      "total_f": 1701,
-      "total_b": 269482,
+      "total_f": 1700,
+      "total_b": 269441,
       "matched_f": 69,
       "matched_b": 7280,
-      "wip_f": 1333
+      "wip_f": 1332
     },
     "src/game/block_014.cpp": {
       "total_f": 1447,
@@ -144,11 +165,11 @@
       "wip_f": 1342
     },
     "src/game/block_017.cpp": {
-      "total_f": 1842,
-      "total_b": 253919,
+      "total_f": 1841,
+      "total_b": 253532,
       "matched_f": 58,
       "matched_b": 1954,
-      "wip_f": 1497
+      "wip_f": 1496
     },
     "src/game/block_018.cpp": {
       "total_f": 1229,
