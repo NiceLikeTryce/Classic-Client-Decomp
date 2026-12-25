@@ -23,7 +23,7 @@ import match as match_mod
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "config" / "functions.csv"
-OUT_PATH = ROOT / "src" / "game" / "sv_op_assign_mc.cpp"
+OUT_PATH = ROOT / "src" / "game" / "sv_op_assign_mc2.cpp"
 
 CL_1428 = r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\bin\Hostx64\x64\cl.exe"
 INC_1428 = r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\include"
@@ -121,12 +121,32 @@ struct SvOaVec {
             unsigned long long n_new = other.size;
             unsigned long long n_cur = size;
             if (n_new <= n_cur) {
-                long long n = (reinterpret_cast<const char*>(other.data + other.size) - reinterpret_cast<const char*>(other.data)) / static_cast<long long>(sizeof(T));
+                long long diff = reinterpret_cast<const char*>(other.data + other.size) - reinterpret_cast<const char*>(other.data);
+                long long n;
+                if constexpr (sizeof(T) == 8) {
+                    n = diff >> 3;
+                } else if constexpr (sizeof(T) == 4) {
+                    n = diff >> 2;
+                } else if constexpr (sizeof(T) == 16) {
+                    n = diff >> 4;
+                } else {
+                    n = diff / static_cast<long long>(sizeof(T));
+                }
                 memmove(data, other.data, static_cast<unsigned long long>(n) * sizeof(T));
                 size = other.size;
             } else if (n_new <= cap) {
                 T* d = data;
-                long long n = (reinterpret_cast<const char*>(other.data + size) - reinterpret_cast<const char*>(other.data)) / static_cast<long long>(sizeof(T));
+                long long diff = reinterpret_cast<const char*>(other.data + size) - reinterpret_cast<const char*>(other.data);
+                long long n;
+                if constexpr (sizeof(T) == 8) {
+                    n = diff >> 3;
+                } else if constexpr (sizeof(T) == 4) {
+                    n = diff >> 2;
+                } else if constexpr (sizeof(T) == 16) {
+                    n = diff >> 4;
+                } else {
+                    n = diff / static_cast<long long>(sizeof(T));
+                }
                 memmove(d, other.data, static_cast<unsigned long long>(n) * sizeof(T));
                 T* dst = d + n;
                 const T* p = other.data + size;
@@ -338,7 +358,7 @@ def main():
                 r["size"] = str(hit_map[a])
                 r["name"] = f"sv_oa_mc_{a:x}"
                 r["status"] = "matched"
-                r["unit"] = "src/game/sv_op_assign_mc.cpp"
+                r["unit"] = "src/game/sv_op_assign_mc2.cpp"
         for a, sz in sorted(hit_map.items()):
             if a not in existing:
                 rows.append({
@@ -347,7 +367,7 @@ def main():
                     "size": str(sz),
                     "name": f"sv_oa_mc_{a:x}",
                     "status": "matched",
-                    "unit": "src/game/sv_op_assign_mc.cpp",
+                    "unit": "src/game/sv_op_assign_mc2.cpp",
                     "unwind_rva": "",
                 })
         rows.sort(key=lambda r: int(r["address"], 16))
