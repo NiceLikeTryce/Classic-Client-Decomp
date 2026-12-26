@@ -1,4 +1,8 @@
-# Work Split
+# Work Split (Historical Archive — Pass 1–3 Complete)
+
+> [!NOTE]
+> **All Pass 1, Pass 2, and Pass 3 ranges in this table are 100% Done.**
+> New contributors and agents should **not** look for unclaimed ranges here — use **[CONTRIBUTING.md](../CONTRIBUTING.md)**, `python tools/claim.py list`, and `python tools/auto_prep.py` (`scratch/next_run_brief.txt`) to pick open work!
 
 Whole program: 0x7FF743F7E610 to 0x7FF7463DBEA0
 

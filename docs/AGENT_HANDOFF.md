@@ -1,48 +1,44 @@
 # Classic Client Decomp: Agent Setup & Handoff
 
-Use this page if you want an AI coding agent to set up this project on your PC and start helping right away.
+Use this page to get any AI coding agent set up on your PC and contributing cleanly right away.
 
-## Before you start
+## Before You Start
 
-You need your own legal copy of the target 64-bit Windows Classic client executable. Nothing else is required ahead of time; the prompt below tells the agent to check what you already have and only set up what is missing.
+You need your own legal copy of the target 64-bit Windows v1.14.2 Classic client executable. Nothing else is required ahead of time — the prompt below tells the agent to check what is already installed and only set up what is missing.
 
-## Copy-and-paste prompt for your agent
+## Copy-and-Paste Prompt for Your Agent
 
 ```text
 Help me set up and contribute to Classic Client Decomp (GitHub: NiceLikeTryce/Classic-Client-Decomp).
 
-1. Check what is already set up on my PC and skip anything that already works:
-   - Check if Git, Python 3, Java (JDK 17+), and Ghidra are installed. Only install or ask me to install what is missing.
-   - Check if this repository is already cloned locally. If not, clone it.
-   - Check if my legal Classic client executable is already in orig/ and passes python tools/check.py. If not, ask me for the folder path to my client and run tools/setup_orig.ps1 (or copy the executable into orig/) and verify with python tools/check.py.
-   - Check if a Ghidra project already exists for this executable. If not, create one and import the binary.
+1. Check what is already installed on my PC and skip anything that already works:
+   - Check for Git, Python 3.10+, Visual Studio 2019/2022 C++ Build Tools (MSVC 14.28 / 14.29), Rust/Cargo, Zword, and objdiff. Only install or ask me to install what is missing.
+   - Check if this repository is already cloned locally (if not, fork/clone it and install Python deps with: pip install -r requirements-dev.txt).
+   - Check if my legal v1.14.2 Classic client executable is in orig/. If not, ask me for its path and run .\tools\setup_orig.ps1 -GameDir "<path>" (or copy it into orig/).
+   - If Rust is installed and rust/decomp-turbo/target/release/decomp-turbo.exe is missing, build it with: cargo build --release (inside rust/decomp-turbo/).
+   - Run python tools/dk.py and python tools/auto_prep.py to verify everything is green and refresh scratch/next_run_brief.txt.
 
-2. Read these files before doing any decomp work:
-   - README.md
-   - CONTRIBUTING.md
+2. Read these core guides before writing any code:
+   - CONTRIBUTING.md (primary onboarding & toolbelt guide)
+   - PLAN.md (active strategy & 4 proven mega-jump engines)
+   - AGENTS.md (mandatory speed, hygiene, and anti-stall rules)
+   - docs/PLAYBOOK.md (proven MSVC 14.28 / 14.29 codegen tricks)
    - LEGAL.md
-   - docs/WORK_SPLIT.md
 
-3. Avoid overlapping with other contributors:
-   - Run git pull --rebase origin main first.
-   - Check docs/WORK_SPLIT.md for unowned ranges. Never touch ranges owned by someone else.
-   - Claim an open range or block (for example via docs/WORK_SPLIT.md or python tools/claim.py list) and push that claim before starting, if working in a shared range.
+3. Pick open work cleanly (zero overlap):
+   - Pull latest main and create a clean feature branch for your work.
+   - Run python tools/claim.py list to find an unclaimed area, or pick an untouched high-yield target from scratch/next_run_brief.txt / extracted/giant_whales.json.
+   - Claim your block with python tools/claim.py claim <unit> <my-github-handle>.
 
-4. Work in small batches of 20 functions at a time:
-   - Decompile with Ghidra headless (read-only if another session is open, 10 second limit per function).
-   - Skip scrambled or unclear code. Never guess values or names.
-   - Save only verified constants into the matching include/wow/*.h file with a comment like: // Verified at 0x7FF7....
-   - Do not add names that already exist.
+4. Match code to 100% exact accuracy:
+   - Use Zword for fast drafts/xrefs (never boot Ghidra for normal batch loops), and reuse shared headers in include/wow/ (master_rtti.h, master_containers.h).
+   - Keep throwaway experiments in scratch/, never clutter tools/.
+   - For 90%+ near-misses, run: python tools/permute_match.py <cpp> <func> --megapack --rounds 4 --beam 4 --msvc 14.28 --apply
+   - Only mark functions as matched in config/functions.csv when they are 100.00% byte-exact with zero guesses or duplicates.
 
-5. Verify every batch before pushing:
-   - Run: python tools/sync_rust.py
-   - Run: python tools/progress.py
-   - Run: python tools/check.py
+5. Verify and open a Pull Request:
+   - Run: python tools/dk.py --batch
    - Run: python -m unittest discover -s tests
-
-6. Commit and push rules:
-   - Always run git pull --rebase origin main before git push origin main.
-   - Commit only under my own GitHub name/email (never list AI tools as contributors).
-   - Never commit .exe, .dll, or the orig/ folder.
-   - Keep replies short, simple, and in plain language.
+   - Never commit orig/, extracted/, scratch/, .exe, .dll, or any game files.
+   - Commit only under my own GitHub name/email (never list AI tools as contributors) with brief patch notes ordered most important to least, then help me open a Pull Request.
 ```

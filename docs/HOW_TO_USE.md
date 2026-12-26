@@ -1,36 +1,29 @@
 # Classic Client Decomp: How To Use This Repo
 
-A short guide for anyone who wants to build on this project or make their own version.
+A plain-English overview for anyone who wants to explore, build on, or contribute to this project. For full setup instructions and the recommended toolbelt, see **[CONTRIBUTING.md](../CONTRIBUTING.md)**.
 
-## What you get
+## What You Get
 
-- A list of every function found in the game program (`config/ghidra_functions.csv`).
-- Confirmed values, such as sizes and constants, saved in `include/wow/`. Each one is marked with the address it came from.
-- A JSON copy of those values in `extracted/verified_constants.json`.
-- Helper tools in `tools/` for checking progress and looking at functions.
-- A progress report in `docs/PROGRESS.md`.
+- A complete function map of the v1.14.2 client (`config/functions.csv`).
+- Verified C++ source files (`src/game/`) and shared game headers (`include/wow/`, including `master_rtti.h` and `master_containers.h`).
+- High-speed local matching, scanning, and verification tools in `tools/` and `rust/decomp-turbo/`.
+- A compiler tricks cheat sheet in [docs/PLAYBOOK.md](PLAYBOOK.md) and live progress tracking in [docs/PROGRESS.md](PROGRESS.md).
 
-## What you do not get
+## What You Do Not Get
 
-- No game files. You need your own legal copy of the Classic client.
-- No finished game code yet. The project is still early, so most functions are not rebuilt.
+- **No game files:** You must supply your own legal copy of the v1.14.2 Classic client locally in `orig/`.
+- **Not 100% finished yet:** This is an active community decompilation; see [README.md](../README.md) for current progress.
 
-## Steps
+## Quick Steps
 
-1. **Download the repo.** Clone it from GitHub.
-2. **Add your game file.** Copy your own Classic client executable into the `orig` folder. On Windows you can run `tools/setup_orig.ps1 -GameDir "path to your game folder"`.
-3. **Check it matches.** Run `python tools/check.py`. It confirms your copy is the same version this project uses. A different version will not work because the addresses will not line up.
-4. **See the progress.** Run `python tools/progress.py`.
-5. **Use the confirmed values.** Open the files in `include/wow/`. They are grouped by topic: sound, data, network, interface and so on.
-6. **Look at a function.** Run `python tools/disasm.py <function name>`.
-7. **Help out.** Run `python tools/claim.py list` to find open blocks. Read `CONTRIBUTING.md` first.
+1. Follow **[CONTRIBUTING.md](../CONTRIBUTING.md)** to clone the repo, add your local client executable into `orig/`, and install the recommended tools.
+2. Run `python tools/dk.py` to confirm your client matches and everything is healthy.
+3. Run `python tools/auto_prep.py` to see live progress and the highest-value remaining targets in `scratch/next_run_brief.txt`.
+4. Browse verified constants and structs in `include/wow/` (grouped by topic: combat, data, network, sound, UI, world, etc.).
+5. Want to contribute? Claim an open area with `python tools/claim.py list`, read [PLAN.md](../PLAN.md), or use the copy-and-paste AI agent prompt in [docs/AGENT_HANDOFF.md](AGENT_HANDOFF.md).
 
-## Want to dig deeper?
+## Core Rules
 
-You can open the game file in Ghidra (a free tool) and use the addresses in this repo to jump straight to each function. `docs/WORK_SPLIT.md` shows which areas are done or being worked on.
-
-## Rules
-
-- Never upload game files.
-- Only add values you have checked yourself, and note the address.
-- See `LEGAL.md` and `PROVENANCE.md`.
+- Never upload or commit game files (`.exe`, `.dll`, assets, or `orig/`).
+- Only mark functions `matched` when they verify to 100% exact accuracy.
+- See [LEGAL.md](../LEGAL.md) and [PROVENANCE.md](../PROVENANCE.md).
