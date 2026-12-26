@@ -70884,6 +70884,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140A62090,0x00A62090,24,sub_140A62090,wip,src/game/block_041.cpp,0x0298F614
 0x0000000140A620B0,0x00A620B0,36,sub_140A620B0,wip,src/game/block_041.cpp,0x0298F614
 0x0000000140A62100,0x00A62100,24,sub_140A62100,todo,src/game/block_041.cpp,0x0298F614
+0x0000000140A62180,0x00A62180,173,wgall_140a62180,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140A621B0,0x00A621B0,56,sub_140A621B0,wip,src/game/block_041.cpp,0x0298F614
 0x0000000140A621F0,0x00A621F0,24,sub_140A621F0,wip,src/game/block_041.cpp,0x0298F614
 0x0000000140A62210,0x00A62210,173,sub_140A62210,wip,src/game/block_041.cpp,0x029915CC
@@ -70897,6 +70898,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140a624a0,0x00a624a0,40,cfgsnap_140a624a0,matched,src/game/cfg_near_snap.cpp,
 0x0000000140a624f0,0x00a624f0,21,cfgrt_140a624f0,matched,src/game/cfg_rettype_all.cpp,
 0x0000000140a62510,0x00a62510,475,cfgsnap_140a62510,matched,src/game/cfg_near_snap.cpp,
+0x0000000140A626F0,0x00A626F0,84,wgall_140a626f0,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140A62710,0x00A62710,4,sub_140A62710,wip,src/game/block_041.cpp,
 0x0000000140A62750,0x00A62750,35,cfgsnap_140a62750,matched,src/game/cfg_near_snap.cpp,0x029915CC
 0x0000000140A627D0,0x00A627D0,3,sub_140A627D0,matched,src/game/gx_api.cpp,
@@ -70908,6 +70910,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140a62910,0x00a62910,33,cfgrt_140a62910,matched,src/game/cfg_rettype_all.cpp,
 0x0000000140A629A0,0x00A629A0,104,sub_140A629A0,todo,src/game/block_041.cpp,0x029915CC
 0x0000000140A629C0,0x00A629C0,3,sub_140A629C0,matched,src/game/gx_api.cpp,
+0x0000000140A629D0,0x00A629D0,135,wgall_140a629d0,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140A62A10,0x00A62A10,76,sub_140A62A10,wip,src/game/block_041.cpp,0x029948FC
 0x0000000140A62A60,0x00A62A60,31,sub_140A62A60,wip,src/game/block_041.cpp,0x029948FC
 0x0000000140A62A80,0x00A62A80,68,sub_140A62A80,wip,src/game/block_041.cpp,
@@ -70918,6 +70921,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140A62B40,0x00A62B40,24,sub_140A62B40,wip,src/game/block_041.cpp,0x0298F614
 0x0000000140A62B60,0x00A62B60,98,sub_140A62B60,wip,src/game/block_041.cpp,0x029915CC
 0x0000000140A62B70,0x00A62B70,3,sub_140A62B70,matched,src/game/gx_api.cpp,
+0x0000000140A62B80,0x00A62B80,84,wgall_140a62b80,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140A62C10,0x00A62C10,24,sub_140A62C10,todo,src/game/block_041.cpp,0x0298F614
 0x0000000140A62C80,0x00A62C80,3,sub_140A62C80,matched,src/game/gx_api.cpp,
 0x0000000140A62C90,0x00A62C90,24,sub_140A62C90,matched,src/game/gx_api.cpp,
@@ -70953,6 +70957,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140A63520,0x00A63520,108,wgcopy_140a63520,matched,src/game/wowguid_copiers_mega.cpp,
 0x0000000140A63530,0x00A63530,96,sub_140A63530,wip,src/game/block_041.cpp,0x029915CC
 0x0000000140A63590,0x00A63590,5,sub_140A63590,matched,src/game/sweep_templates_42.cpp,
+0x0000000140A635A0,0x00A635A0,104,wgall_140a635a0,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140A63670,0x00A63670,64,sub_140A63670,wip,src/game/block_041.cpp,0x0298F608
 0x0000000140A636B0,0x00A636B0,30,sub_140A636B0,wip,src/game/block_041.cpp,0x0298F614
 0x0000000140A636D0,0x00A636D0,67,sub_140A636D0,wip,src/game/block_041.cpp,0x0298F608
@@ -70986,6 +70991,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140A63C90,0x00A63C90,120,sub_140A63C90,wip,src/game/block_041.cpp,0x02998410
 0x0000000140A63CE0,0x00A63CE0,103,wgcopy_140a63ce0,matched,src/game/wowguid_copiers_mega.cpp,
 0x0000000140A63D10,0x00A63D10,159,sub_140A63D10,wip,src/game/block_041.cpp,0x029A4568
+0x0000000140A63D50,0x00A63D50,129,wgall_140a63d50,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140A63DB0,0x00A63DB0,128,sub_140A63DB0,wip,src/game/block_041.cpp,
 0x0000000140a63de0,0x00a63de0,25,cfgrt_140a63de0,matched,src/game/cfg_rettype_all.cpp,
 0x0000000140A63E30,0x00A63E30,70,sub_140A63E30,matched,src/game/gx_api.cpp,
@@ -80597,6 +80603,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140B1DAF0,0x00B1DAF0,24,sub_140B1DAF0,wip,src/game/block_044.cpp,0x0298F614
 0x0000000140B1DB10,0x00B1DB10,24,sub_140B1DB10,wip,src/game/block_044.cpp,0x0298F614
 0x0000000140B1DB30,0x00B1DB30,56,sub_140B1DB30,wip,src/game/block_044.cpp,0x0298F614
+0x0000000140B1DB50,0x00B1DB50,181,wgall_140b1db50,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140B1DBA0,0x00B1DBA0,32,sub_140B1DBA0,wip,src/game/block_044.cpp,0x0298F614
 0x0000000140B1DC00,0x00B1DC00,144,sub_140B1DC00,todo,src/game/block_044.cpp,0x0298F608
 0x0000000140B1DCC0,0x00B1DCC0,30,sub_140B1DCC0,matched,src/game/gx_api.cpp,
@@ -80670,6 +80677,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140B1F100,0x00B1F100,31,sub_140B1F100,wip,src/game/block_044.cpp,0x029915CC
 0x0000000140B1F120,0x00B1F120,21,sub_140B1F120,wip,src/game/block_044.cpp,
 0x0000000140B1F140,0x00B1F140,61,sub_140B1F140,wip,src/game/block_044.cpp,0x0298F608
+0x0000000140B1F150,0x00B1F150,166,wgall_140b1f150,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140B1F180,0x00B1F180,525,sub_140B1F180,wip,src/game/block_044.cpp,0x0298F608
 0x0000000140B1F390,0x00B1F390,24,sub_140B1F390,wip,src/game/block_044.cpp,0x0298F614
 0x0000000140B1F3D0,0x00B1F3D0,36,sub_140B1F3D0,wip,src/game/block_044.cpp,0x0298F614
@@ -80818,7 +80826,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140B21830,0x00B21830,8,sub_140B21830,wip,src/game/block_044.cpp,0x0298F614
 0x0000000140B21840,0x00B21840,37,sub_140B21840,matched,src/game/block_044.cpp,0x0298F614
 0x0000000140B21860,0x00B21860,141,sub_140B21860,wip,src/game/block_044.cpp,0x0298F8C0
-0x0000000140B218F0,0x00B218F0,28,sub_140B218F0,matched,src/game/block_044.cpp,0x0298F8C0
+0x0000000140B21870,0x00B21870,91,wgall_140b21870,matched,src/game/wowguid_all_tags_mega.cpp,
+0x0000000140B218D0,0x00B218D0,173,wgall_140b218d0,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140B21910,0x00B21910,29,sub_140B21910,wip,src/game/block_044.cpp,0x0298F8C0
 0x0000000140B21930,0x00B21930,24,sub_140B21930,wip,src/game/block_044.cpp,0x0298F614
 0x0000000140B21950,0x00B21950,133,sub_140B21950,wip,src/game/block_044.cpp,0x0298F608
@@ -84564,10 +84573,12 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140B91780,0x00B91780,28,sub_140B91780,matched,src/game/gx_api.cpp,
 0x0000000140B917B0,0x00B917B0,28,sub_140B917B0,matched,src/game/block_046.cpp,0x0298F608
 0x0000000140B917D0,0x00B917D0,318,sub_140B917D0,wip,src/game/block_046.cpp,0x0298F608
+0x0000000140B917F0,0x00B917F0,150,wgall_140b917f0,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140B91820,0x00B91820,82,sub_140B91820,wip,src/game/block_046.cpp,0x029902D4
 0x0000000140B91880,0x00B91880,16,sub_140B91880,todo,,
 0x0000000140B91890,0x00B91890,28,sub_140B91890,matched,src/game/gx_api.cpp,
 0x0000000140B918AC,0x00B918AC,98,sub_140B918AC,todo,,
+0x0000000140B918B0,0x00B918B0,102,wgall_140b918b0,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140B91910,0x00B91910,48,sub_140B91910,wip,src/game/block_046.cpp,
 0x0000000140B91940,0x00B91940,124,sub_140B91940,wip,src/game/block_046.cpp,0x029915CC
 0x0000000140B919C0,0x00B919C0,157,sub_140B919C0,wip,src/game/block_046.cpp,0x029915CC
@@ -84599,6 +84610,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140B92290,0x00B92290,42,sub_140B92290,wip,src/game/block_046.cpp,0x0298F614
 0x0000000140B922C0,0x00B922C0,138,sub_140B922C0,wip,src/game/block_046.cpp,0x0298F614
 0x0000000140B92350,0x00B92350,422,sub_140B92350,wip,src/game/block_046.cpp,0x0298F754
+0x0000000140B92420,0x00B92420,82,wgall_140b92420,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140B92510,0x00B92510,129,sub_140B92510,todo,src/game/block_046.cpp,0x0298F608
 0x0000000140B925B0,0x00B925B0,110,sub_140B925B0,wip,src/game/block_046.cpp,0x029915CC
 0x0000000140b925d0,0x00b925d0,115,cfgrt_140b925d0,matched,src/game/cfg_rettype_all.cpp,
@@ -84636,6 +84648,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140B93100,0x00B93100,5,sub_140B93100,matched,src/game/gx_api.cpp,
 0x0000000140b93110,0x00b93110,129,cfgsnap_140b93110,matched,src/game/cfg_near_snap.cpp,
 0x0000000140B931A0,0x00B931A0,5,sub_140B931A0,matched,src/game/gx_api.cpp,
+0x0000000140B931B0,0x00B931B0,110,wgall_140b931b0,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140B93220,0x00B93220,30,sub_140B93220,matched,src/game/gx_api.cpp,
 0x0000000140B932B0,0x00B932B0,5,sub_140B932B0,matched,src/game/block_046.cpp,0x02992AD4
 0x0000000140B932C0,0x00B932C0,16,sub_140B932C0,matched,src/game/sweep_templates_15.cpp,0x02992AD4
@@ -84651,6 +84664,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140B93710,0x00B93710,72,sub_140B93710,matched,src/game/gx_api.cpp,
 0x0000000140B93760,0x00B93760,101,wgcopy_140b93760,matched,src/game/wowguid_copiers_mega.cpp,
 0x0000000140B937A0,0x00B937A0,175,sub_140B937A0,wip,src/game/block_046.cpp,0x0298F608
+0x0000000140B937D0,0x00B937D0,176,wgall_140b937d0,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140B93850,0x00B93850,3,sub_140B93850,wip,src/game/block_046.cpp,
 0x0000000140B93860,0x00B93860,176,sub_140B93860,wip,src/game/block_046.cpp,0x0298F614
 0x0000000140B93910,0x00B93910,28,sub_140B93910,matched,src/game/gx_api.cpp,
@@ -86803,6 +86817,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140BE3CA0,0x00BE3CA0,5,sub_140BE3CA0,matched,src/game/gx_api.cpp,
 0x0000000140BE3CB0,0x00BE3CB0,16,sub_140BE3CB0,matched,src/game/sweep_templates_28.cpp,
 0x0000000140BE3CD0,0x00BE3CD0,16,sub_140BE3CD0,matched,src/game/block_147.cpp,0x0298F608
+0x0000000140BE3CE0,0x00BE3CE0,106,wgall_140be3ce0,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140BE3D40,0x00BE3D40,157,sub_140BE3D40,todo,src/game/block_047.cpp,0x0298F608
 0x0000000140be3d50,0x00be3d50,150,cfgsnap_140be3d50,matched,src/game/cfg_near_snap.cpp,
 0x0000000140BE3DF0,0x00BE3DF0,16,sub_140BE3DF0,matched,src/game/sweep_templates_28.cpp,
@@ -89297,6 +89312,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140C39570,0x00C39570,31,sub_140C39570,matched,src/game/gx_api.cpp,
 0x0000000140C395D0,0x00C395D0,157,sub_140C395D0,wip,src/game/block_048.cpp,0x029915CC
 0x0000000140C39610,0x00C39610,77,wgcopy_140c39610,matched,src/game/wowguid_copiers_mega.cpp,
+0x0000000140C39660,0x00C39660,115,wgall_140c39660,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140C39670,0x00C39670,36,sub_140C39670,wip,src/game/block_048.cpp,0x0298F614
 0x0000000140C396A0,0x00C396A0,141,sub_140C396A0,wip,src/game/block_048.cpp,0x029915CC
 0x0000000140c396e0,0x00c396e0,50,cfgrt_140c396e0,matched,src/game/cfg_rettype_all.cpp,
@@ -89310,6 +89326,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140C39850,0x00C39850,202,sub_140C39850,wip,src/game/block_048.cpp,0x0298F614
 0x0000000140C39920,0x00C39920,157,sub_140C39920,todo,src/game/block_048.cpp,0x029915CC
 0x0000000140C39970,0x00C39970,3,sub_140C39970,matched,src/game/gx_api.cpp,
+0x0000000140C39980,0x00C39980,102,wgall_140c39980,matched,src/game/wowguid_all_tags_mega.cpp,
 0x0000000140C399C0,0x00C399C0,158,sub_140C399C0,wip,src/game/block_048.cpp,0x029915CC
 0x0000000140C399F0,0x00C399F0,24,sub_140C399F0,matched,src/game/gx_api.cpp,
 0x0000000140C39A10,0x00C39A10,24,sub_140C39A10,matched,src/game/gx_api.cpp,
@@ -246564,6 +246581,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001424b5200,0x024b5200,135,cfgsnap_1424b5200,matched,src/game/cfg_near_snap.cpp,
 0x00000001424b5290,0x024b5290,39,cfgrt_1424b5290,matched,src/game/cfg_rettype_all.cpp,
 0x00000001424b52c0,0x024b52c0,68,cfgrt_1424b52c0,matched,src/game/cfg_rettype_all.cpp,
+0x00000001424B5310,0x024B5310,157,wgall_1424b5310,matched,src/game/wowguid_all_tags_mega.cpp,
 0x00000001424B5330,0x024B5330,40,sub_1424B5330,wip,src/game/block_146.cpp,0x0298F614
 0x00000001424B5360,0x024B5360,143,sub_1424B5360,wip,src/game/block_146.cpp,0x0298F608
 0x00000001424B53A0,0x024B53A0,24,sub_1424B53A0,wip,src/game/block_146.cpp,0x0298F614
@@ -247577,11 +247595,15 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001424C9F70,0x024C9F70,144,sub_1424C9F70,todo,src/game/block_147.cpp,0x029927D0
 0x00000001424CA000,0x024CA000,163,sub_1424CA000,wip,src/game/block_147.cpp,0x029927D0
 0x00000001424CA090,0x024CA090,3,sub_1424CA090,matched,src/game/gx_api.cpp,
+0x00000001424CA0A0,0x024CA0A0,172,wgall_1424ca0a0,matched,src/game/wowguid_all_tags_mega.cpp,
 0x00000001424CA0B0,0x024CA0B0,85,sub_1424CA0B0,wip,src/game/block_147.cpp,0x0298F608
 0x00000001424CA110,0x024CA110,238,sub_1424CA110,wip,src/game/block_147.cpp,0x029917E8
 0x00000001424CA1C0,0x024CA1C0,62,sub_1424CA1C0,wip,src/game/block_147.cpp,0x029927D0
+0x00000001424CA1E0,0x024CA1E0,120,wgall_1424ca1e0,matched,src/game/wowguid_all_tags_mega.cpp,
 0x00000001424CA200,0x024CA200,160,sub_1424CA200,wip,src/game/block_147.cpp,
+0x00000001424CA260,0x024CA260,109,wgall_1424ca260,matched,src/game/wowguid_all_tags_mega.cpp,
 0x00000001424CA2B0,0x024CA2B0,160,sub_1424CA2B0,todo,,
+0x00000001424CA2D0,0x024CA2D0,114,wgall_1424ca2d0,matched,src/game/wowguid_all_tags_mega.cpp,
 0x00000001424CA350,0x024CA350,24,sub_1424CA350,matched,src/game/gx_api.cpp,
 0x00000001424CA360,0x024CA360,63,sub_1424CA360,wip,src/game/block_147.cpp,0x0298F614
 0x00000001424CA368,0x024CA368,55,sub_1424CA368,todo,,
@@ -247589,6 +247611,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001424CA3A0,0x024CA3A0,147,sub_1424CA3A0,wip,src/game/block_147.cpp,
 0x00000001424CA440,0x024CA440,195,sub_1424CA440,todo,src/game/block_147.cpp,0x029927D0
 0x00000001424CA4A0,0x024CA4A0,3,sub_1424CA4A0,matched,src/game/gx_api.cpp,
+0x00000001424CA4B0,0x024CA4B0,104,wgall_1424ca4b0,matched,src/game/wowguid_all_tags_mega.cpp,
 0x00000001424CA510,0x024CA510,58,sub_1424CA510,wip,src/game/block_147.cpp,0x0298F608
 0x00000001424CA520,0x024CA520,5,sub_1424CA520,matched,src/game/gx_api.cpp,
 0x00000001424ca530,0x024ca530,139,cfg15_1424ca530,matched,src/game/cfg_lifter_v15_super_combo.cpp,
