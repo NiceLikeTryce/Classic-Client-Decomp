@@ -10,12 +10,13 @@ Shows:
 from __future__ import annotations
 
 import argparse
-import csv
-from collections import Counter, defaultdict
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from func_cache import ensure_cache
 
 ROOT = Path(__file__).resolve().parent.parent
-CSV_PATH = ROOT / "config" / "functions.csv"
 
 
 def main() -> None:
@@ -26,48 +27,63 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=15, help="Rows per section (default: 15)")
     args = ap.parse_args()
 
-    unit_bytes: dict[str, int] = defaultdict(int)
-    unit_funcs: dict[str, int] = defaultdict(int)
-    big_funcs: list[tuple[int, str, str, str, str]] = []
-    size_counts: Counter[int] = Counter()
-    total_unmatched_f = 0
-    total_unmatched_b = 0
-
-    with CSV_PATH.open("r", encoding="utf-8", newline="") as f:
-        for row in csv.DictReader(f):
-            status = row["status"].strip().lower()
-            if status == "matched":
-                continue
-            sz = int(row["size"])
-            unit = row["unit"].strip() or "(unassigned)"
-            total_unmatched_f += 1
-            total_unmatched_b += sz
-            unit_bytes[unit] += sz
-            unit_funcs[unit] += 1
-            if 6 <= sz <= 256:
-                size_counts[sz] += 1
-            if args.min_size <= sz <= args.max_size:
-                if not args.unit or unit == args.unit:
-                    big_funcs.append((sz, row["name"], row["address"], row["rva"], unit))
+    conn = ensure_cache()
+    total_unmatched_f, total_unmatched_b = conn.execute(
+        "SELECT COUNT(*), COALESCE(SUM(size), 0) FROM functions WHERE status != 'matched'"
+    ).fetchone()
 
     print(f"Remaining unmatched: {total_unmatched_f:,} functions ({total_unmatched_b:,} bytes)\n")
 
     print("=== TOP REPEATING SIZES (Bulk Sweeper Candidates: count * size) ===")
-    top_sizes = sorted(size_counts.items(), key=lambda kv: kv[0] * kv[1], reverse=True)[: args.limit]
-    for sz, cnt in top_sizes:
-        print(f"  {sz:4d}B  x {cnt:6,d} funcs  = {sz * cnt:10,d} bytes")
+    for sz, cnt, tot in conn.execute(
+        """
+        SELECT size, COUNT(*) AS cnt, size * COUNT(*) AS tot
+        FROM functions
+        WHERE status != 'matched' AND size BETWEEN 6 AND 256
+        GROUP BY size
+        ORDER BY tot DESC
+        LIMIT ?
+        """,
+        (args.limit,),
+    ):
+        print(f"  {sz:4d}B  x {cnt:6,d} funcs  = {tot:10,d} bytes")
 
     print("\n=== TOP UNMATCHED UNITS BY BYTES ===")
-    top_units = sorted(unit_bytes.items(), key=lambda kv: kv[1], reverse=True)[: args.limit]
-    for unit, b in top_units:
-        print(f"  {b:10,d}B  ({unit_funcs[unit]:5,d} funcs)  {unit}")
+    for unit, cnt, b in conn.execute(
+        """
+        SELECT CASE WHEN unit = '' THEN '(unassigned)' ELSE unit END AS u,
+               COUNT(*) AS cnt, SUM(size) AS b
+        FROM functions
+        WHERE status != 'matched'
+        GROUP BY u
+        ORDER BY b DESC
+        LIMIT ?
+        """,
+        (args.limit,),
+    ):
+        print(f"  {b:10,d}B  ({cnt:5,d} funcs)  {unit}")
 
-    big_funcs.sort(key=lambda t: t[0], reverse=True)
     header = f"=== TOP BIG FUNCTIONS ({args.min_size}B..{args.max_size}B)"
     if args.unit:
         header += f" in {args.unit}"
     print(f"\n{header} ===")
-    for sz, name, addr, rva, unit in big_funcs[: args.limit]:
+    params: list[object] = [args.min_size, args.max_size]
+    unit_clause = ""
+    if args.unit:
+        unit_clause = "AND unit = ?"
+        params.append(args.unit)
+    params.append(args.limit)
+    for sz, name, addr, rva, unit in conn.execute(
+        f"""
+        SELECT size, name, address_hex, rva_hex,
+               CASE WHEN unit = '' THEN '(unassigned)' ELSE unit END
+        FROM functions
+        WHERE status != 'matched' AND size BETWEEN ? AND ? {unit_clause}
+        ORDER BY size DESC
+        LIMIT ?
+        """,
+        params,
+    ):
         print(f"  {sz:5d}B  {name:<22s}  addr={addr}  rva={rva}  {unit}")
 
 

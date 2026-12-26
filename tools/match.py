@@ -40,7 +40,31 @@ def find_vcvars() -> Path | None:
     return None
 
 
-def compile_obj(cpp_path: Path, out_obj: Path, vcvars: Path) -> None:
+def compile_obj(cpp_path: Path, out_obj: Path, vcvars: Path, msvc_ver: str = "14.29") -> None:
+    try:
+        from msvc_env import get_msvc_env
+
+        cl_exe, env = get_msvc_env(msvc_ver)
+        cmd = [
+            cl_exe,
+            "/nologo",
+            "/c",
+            "/O2",
+            "/Oi",
+            "/Gy",
+            "/GS-",
+            "/std:c++17",
+            f'/I{ROOT / "include"}',
+            str(cpp_path),
+            f"/Fo{out_obj}",
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True, env=env, cwd=str(ROOT))
+        if proc.returncode != 0:
+            raise RuntimeError(f"MSVC compile failed:\n{proc.stdout}\n{proc.stderr}")
+        return
+    except ImportError:
+        pass
+
     msvc_root = vcvars.parent.parent.parent / "Tools" / "MSVC"
     ver_arg = ""
     if msvc_root.is_dir() and any(p.name.startswith("14.29") for p in msvc_root.iterdir()):

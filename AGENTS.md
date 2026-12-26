@@ -1,11 +1,16 @@
 # Classic Decomp Agent Instructions
 
-Always follow `PLAN.md` in this repository.
+Always follow `PLAN.md` and `docs/PLAYBOOK.md` in this repository. Keep runs fast, 100% exact (zero guesses, zero duplicates), and focused on big jumps.
 
-## Mandatory High-Speed Workflow
-1. **Pick high-value targets first:** Run `python tools/next_targets.py` to see the biggest repeating size clusters (for bulk sweeping) and largest 200+ byte unmatched functions (for Zword-assisted matching). Never chase tiny 5-byte functions one by one.
-2. **Use Zword for big functions:** Use the `zword` MCP server (or `zword.exe` CLI with `--store G:\G Cortana\Projects\wow-classic-1142-decompiled\.zword-store`) to inspect pseudocode, cross-references, and data layouts instead of reading raw disassembly line by line.
-3. **Use the local permuter for near-misses:** When a function reaches 90%+ match in `tools/match.py`, run `python tools/permute_match.py <cpp_file> <func_name> --apply` to automatically brute-force minor MSVC codegen tweaks across CPU cores until it hits 100%.
-4. **Expand bulk sweepers for repeating shapes:** Whenever a matched pattern has 10+ repeating copies, add it to `tools/auto_stamp.py` or `tools/sweep_templates.py` and clear the whole family at once.
-5. **Minimum batch size before committing:** Never verify, rebuild `progress.json`, or commit 1 or 2 tiny functions. Wait until a batch hits **at least 25 matched functions OR at least 2,000 matched bytes**, then validate once and commit once under `NiceLikeTryce` with brief ordered patch notes.
-6. **Stop only when 100% complete** (skipping anti-tamper wrappers and off-the-shelf third-party libraries per `PLAN.md`).
+## Mandatory High-Speed Rules (Permanent Checklist)
+1. **Finish Near-Exact Giant Jackpots, Hunt Whales, & Solve Unique One-Off Game Code (`PLAN.md`):** Read live targets from `scratch/next_run_brief.txt`, `extracted/giant_whales.json`, and `scratch/cracker_results.json` first. **NEVER walk past a huge game neighborhood just because its functions are unique instead of identical clones!** Prioritize: (0) finishing 95%–99% giant jackpots (1–4 bytes away from 100+ funcs), (1) Large (512B+) & Giant (2048B+) whale families and unique one-off subsystem functions via **Zword** + `include/wow/`, (2) 8-core full-backlog `tools/sweep_cfg_*` lifter waves (handles unique one-off code in bulk!), (3) brand-new untouched static SDKs (50KB+ yield only; never re-scrape drained OSS libraries), and (4) safe strictly-containing upgrades / crooked-split rescue.
+2. **Respect the Dead-End Graveyard:** Check `PLAN.md`'s Dead-End Graveyard before testing any library, flag, or old sweeper. Never re-run exhausted `tools/sweep_*.py` scripts or drained OSS libraries for tiny `< 4KB` crumbs, and log any newly proven dry flops there.
+3. **Zword First + Core Blueprints First:** Use **Zword** (`zword` MCP or `zword.exe --store .zword-store`) for instant drafts, xrefs, and class layouts (never boot Ghidra for batch loops). Lock down shared core game structs in `include/wow/` (`master_rtti.h`, `master_containers.h`) before sweeping a new subsystem.
+4. **Smart Anti-Stall Limits:**
+   - **NEVER Quit 1–4 Bytes Shy of a Giant Jackpot (`>= 50KB` or `>= 100` funcs):** Push through with Zword, `docs/PLAYBOOK.md`, and `python tools/permute_match.py <cpp> <func> --megapack --rounds 4 --beam 4 --msvc 14.28 --apply` (up to 6–8 deep tries) until it snaps to 100%!
+   - **Fast 2-Try Pivot on Cold Small Leads (`< 25KB` or `< 80%`):** Pivot fast or queue in `config/crack_queue.json`.
+   - **60-Second Early-Kill on Long CPU Sweeps:** Spot-check at ~10% / 60s; kill immediately and pivot if hit rate is tiny (`< 1%` or `< 4KB` projected).
+5. **Native Rust Speed & Junk-Drawer Hygiene:** Use native Rust `rust/decomp-turbo/target/release/decomp-turbo.exe` (`iced-x86`, milliseconds!) for heavy full-game scans instead of piling up hundreds of slow Python scripts. Put all throwaway/WIP test scripts in `scratch/`, only promote verified 100%-match sweepers to `tools/`, and run `python tools/clean_scratch.py --apply` periodically to prevent gigabytes of stale build trash.
+6. **Minimum Batch Size That Moves the Meter:** Aim for **25,000B–150,000B+** per mega-sweep (hard floor `>= 8,000B` / `+0.02%+`; never commit tiny `< 4,150B` scraps alone).
+7. **One-Button Validation & Clean Commits:** Verify with `python tools/dk.py --batch` (run `python tools/fix_csv_dups.py --apply` if `[RED]` flags duplicate rows), append newly cracked compiler quirks to `docs/PLAYBOOK.md`, and commit & push only under `NiceLikeTryce` with brief patch notes ordered most important to least.
+8. **Pure Finish Line:** Stop only when 100% matched (skipping anti-tamper wrappers per `PLAN.md`), translating each finished subsystem cleanly to Rust.

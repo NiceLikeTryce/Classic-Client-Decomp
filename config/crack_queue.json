@@ -5,14 +5,20 @@
       "cpp": "src/game/db2_getters.cpp",
       "func": "Db2RowU32_1405C8430::get",
       "target": "0x1405C8430",
-      "msvc": ["14.28", "14.29"],
+      "msvc": [
+        "14.28",
+        "14.29"
+      ],
       "enabled": true
     },
     {
       "cpp": "src/game/lua_event_dispatch_wip.cpp",
       "func": "EvVec::dispatch_bool",
       "target": "0x140efece0",
-      "msvc": ["14.28", "14.29"],
+      "msvc": [
+        "14.28",
+        "14.29"
+      ],
       "enabled": true
     },
     {
@@ -20,7 +26,87 @@
       "func": "blp_atest_3_14066c6c0",
       "target": "0x14066c6c0",
       "size": 973,
-      "msvc": ["14.28", "14.29"],
+      "msvc": [
+        "14.28",
+        "14.29"
+      ],
+      "enabled": true
+    },
+    {
+      "cpp": "src/game/blp_93_wip.cpp",
+      "func": "blp_atest_1406624b0",
+      "target": "0x1406624b0",
+      "size": 957,
+      "msvc": [
+        "14.28",
+        "14.29"
+      ],
+      "enabled": true
+    },
+    {
+      "cpp": "src/game/blp_93_wip.cpp",
+      "func": "blp_gray_140624070",
+      "target": "0x140624070",
+      "size": 936,
+      "msvc": [
+        "14.28",
+        "14.29"
+      ],
+      "enabled": true
+    },
+    {
+      "cpp": "src/game/sv_swap_wip.cpp",
+      "func": "swap_607",
+      "target": "0x14108A3B0",
+      "size": 607,
+      "msvc": [
+        "14.28",
+        "14.29"
+      ],
+      "enabled": false
+    },
+    {
+      "cpp": "src/game/handler_run_wip.cpp",
+      "func": "Handler::run",
+      "target": "0x141bdb870",
+      "size": 451,
+      "msvc": [
+        "14.28",
+        "14.29"
+      ],
+      "enabled": true
+    },
+    {
+      "cpp": "src/game/outer_map_reg_wip.cpp",
+      "func": "Registry::register_cb",
+      "target": "0x140a05860",
+      "size": 940,
+      "msvc": [
+        "14.28",
+        "14.29"
+      ],
+      "enabled": true
+    },
+    {
+      "cpp": "src/game/bgs_rpc_dispatch_wip.cpp",
+      "func": "dispatch_1eb36b0",
+      "target": "0x141eb36b0",
+      "size": 1177,
+      "msvc": [
+        "14.28",
+        "14.29"
+      ],
+      "enabled": true
+    },
+    {
+      "cpp": "src/game/list_insert_range_wip.cpp",
+      "func": "ListInsertRange::ins",
+      "target": "0x1406da470",
+      "size": 281,
+      "msvc": [
+        "14.28",
+        "14.29"
+      ],
       "enabled": true
     }
   ]

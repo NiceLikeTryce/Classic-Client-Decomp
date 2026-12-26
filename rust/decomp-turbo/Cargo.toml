@@ -1,0 +1,18 @@
+[workspace]
+
+[package]
+name = "decomp-turbo"
+version = "0.1.0"
+edition = "2021"
+description = "Ultra-fast native Rust iced-x86 scanner and giant-whale radar for Classic Decomp"
+
+[dependencies]
+iced-x86 = "1.21"
+rayon = "1.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

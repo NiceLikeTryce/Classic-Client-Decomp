@@ -1,64 +1,56 @@
 # World of Warcraft Classic 1.14.2 Decompilation & Rust Translation Plan
 
-This document is the single permanent reference guide for our goals, boundaries, phase order, tools, and speed rules so every run stays fast and consistent.
+Single permanent, evergreen reference guide for goals, boundaries, proven mega-jump engines, toolbelt, and speed rules. **Never hard-code live percentages or byte counts here** — `scratch/next_run_brief.txt` (auto-refreshed every 20 min for zero tokens) is the sole live scoreboard and ranked target sheet.
 
-## Core Goals
-1. **1-to-1 Exact Decompilation First:** Match the original game client piece-for-piece before translating anything.
-2. **Exact 1-to-1 Rust Translation (Clean Insides):** Translate matched areas into Rust so that gameplay, visuals, animations, UI, and behavior are 100% identical to the original client, while keeping the internal Rust structure clean, safe, and easy to maintain or mod later.
-3. **Pure Finish Line:** Prioritize reaching 100% matching accuracy over rushing an early half-baked playable build.
-
-## Scope & Boundaries
-- **Skip Anti-Tamper / Anti-Cheat:** Do not recreate legacy copy-protection or anti-tamper wrappers.
-- **Swap Off-the-Shelf Helpers:** Replace standard third-party helper libraries with clean modern equivalents early so zero time is wasted on code we plan to replace anyway.
-- **Original Game Assets:** Load art, models, audio, and world maps directly from the existing installed game folder without repacking or duplicating assets.
-- **Server Target:** Connect to a local private classic server running on the user's PC.
+## Core Goals & Boundaries
+1. **100% Exact 1-to-1 Decompilation First:** Match `WowClassic.exe` piece-for-piece (zero guesses, zero duplicates) before translating each finished subsystem into clean, behavior-identical **Rust**.
+2. **Off-the-Shelf Libraries Rule:** Auto-match untouched statically linked SDKs/libraries in bulk when they yield **50KB+ exact hits in minutes**, NEVER hand-rewrite them, and swap them cleanly during the Rust phase.
+3. **Skip Anti-Tamper / Anti-Cheat:** Never recreate legacy copy-protection or anti-tamper wrappers. Load original assets directly from the user's installed game folder and target a local private classic server.
 
 ## Execution Phases
+- **Phase 1 (Done):** Base sweeps & initial boundary fixes.
+- **Phase 2 (Active — Breaking Past the Cookie-Cutter Wall):** Combine our **4 Proven Mega-Jump Engines** with **Systematic One-Off Real-Game Matching** (never walk away from a huge game neighborhood just because its functions are unique instead of identical clones!). Work through real Blizzard game subsystems (core/DB2, networking/packets, world/maps, entities/combat, rendering, animations, UI/Lua, audio), translating each subsystem to clean Rust as soon as it hits 100%.
+- **Phase 3:** Full Rust client integration & 1-to-1 verification against the local private classic server.
 
-### Phase 1: Big-Net Sweeps (Done: 56,768+ base)
-- Scan the binary directly for large repeating patterns and fix crooked function boundaries where needed.
-- Expand bulk pattern sweepers (`tools/blueprint_scan.py`, `tools/auto_stamp.py`, `tools/sweep_*.py`) to batch-match entire families of repeating shapes at once.
-- Verify every candidate to 100% byte accuracy before committing.
+## The 4 Proven Mega-Jump Engines (Data-Backed — ALWAYS LEAD WITH THESE!)
+Our git history proves **4 specific engines** produced almost every massive jump (**+80KB to +725KB per single batch**). Always pick from these 4:
 
-### Phase 2: Wide Bulk Sweeps + Area-by-Area Matching + Immediate Rust Translation (Current Phase — 62,473 / 261,531 funcs, 3,435,498 / 40,509,776 bytes, 8.4807%)
-- Always run the **widest, biggest bulk sweeps possible** first (hundreds/thousands of bytes per run, generalizing working sweepers to catch every variant in one pass).
-- Work through the game one complete subsystem/area at a time (core systems, networking, world/maps, rendering, animations, UI, audio).
-- As soon as a subsystem reaches 100% exact match in the decompilation, immediately translate that exact subsystem into clean, behavior-identical Rust.
-- Validate each area against the original behavior before moving to the next.
+1. **Engine #1 — Large & Giant Whale Hunting + Generalized Blizzard Template Mega-Sweeps (`37%` of game in just `~12.9k` large+giant funcs, `10.6%+` in `~1.1k` giants alone!):**
+   - Run `rust/decomp-turbo/target/release/decomp-turbo.exe` (`extracted/giant_whales.json`, also auto-included in `scratch/next_run_brief.txt`) to prioritize **Large (512–2,047B) and Giant (2,048B+) whale families and low-branch giant bosses** BEFORE chasing small `< 200B` helpers!
+   - Crack **ONE** core Blizzard template class/method (`WowClientDB2<T>`, `TSHashTable<T>`, `SmallVec<T>`, `RBTree<T>`, `Lua` dispatch/pushers, `OuterMap<T>`, etc.) using **Zword** + `extracted/giant_whales.json` + `extracted/fuzzy_families.json` + shared structs in `include/wow/`, then generalize across all 41MB of `.text` (and clear crooked overlapping splits in the same pass).
+2. **Engine #2 — Full-Backlog 8-Core Automated CFG Lifter Waves (`+111KB` / `1,848 funcs` in 44s!):**
+   - Expand `tools/sweep_cfg_*` lifters for the next highest-frequency unlifted instruction/calling/return/frame patterns and sweep the entire unmatched backlog in parallel across all 8 physical cores (zero hand-decompiling!).
+3. **Engine #3 — Brand-New Untouched Static Libraries / SDK `.lib`s (`+1.6MB` in 1 morning!):**
+   - ONLY run bulk SDK sweeps on **untouched** embedded libraries with confirmed binary hits (e.g., **AMD AGS**, **FMOD**, **RAD Telemetry**, **DirectX/D3D12 SDK static libs**, or newly spotted `.rdata` signatures). Skip immediately if no 50KB+ yield.
+4. **Engine #4 — Safe Strictly-Containing Upgrades & Crooked-Split Rescue (`+83KB` net in 1 pass!):**
+   - Periodically run safe strictly-containing upgrade passes (`tools/sweep_cached_oss_rescan.py`) and boundary cleanups whenever large compiled `.obj` pools or new template sweeps land so real full functions replace fake tiny sub-fragments.
 
-### Phase 3: Integration & Local Server Verification
-- Connect the completed Rust client to the local private server.
-- Verify login, character rendering, animations, world asset placement, UI layout, and gameplay match the original 1.14.2 client 1-to-1.
+## Dead-End Graveyard (Already Drained or Proven Dry — DO NOT RE-TEST!)
+Append a 1-line note here whenever a library, flag, or target proves dry so compacted chats never waste time testing it twice:
+- **Drained OSS / Static Libraries (do NOT re-scrape alternate versions for `< 4KB` crumbs):** `FreeType 2`, `dav1d`, `libvpx`, `SDL2`, `libpng`, `libjpeg`, `expat`, `PCRE`, `libcurl`, `Dear ImGui`, `FLAC`/`libogg`/`libvorbis`, `zlib 1.2.8`/`1.2.11`, `Lua 5.1.4`, `NVAPI64`, `MSVC CRT`/`Win10 UCRT` base passes, `protoc 2.6.1` standard pass.
+- **Compiler Flags Proven Non-Fixing:** `/GL` + `/LTCG` (proven identical diffs to non-LTCG on parked AST near-misses).
+- **Drained Legacy Scripts:** Never batch-re-run old exhausted `tools/sweep_*.py` scripts.
 
-## Verified Compiler / Toolset Notes
-- **Original binary (`orig/WowClassic.exe`) Rich Header:** Built with **MSVC 14.28.29917** (Visual Studio 2019 16.9, `prod=260/261/258 build=29917`).
-- **Installed side-by-side on this PC:**
-  - `14.28.29910` (VS 2019 Build Tools): `C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\bin\Hostx64\x64\cl.exe` (installed cleanly beside VS 2022).
-  - `14.29.30133` (VS 2022 Community, default in `tools/match.py`).
-  - `14.16.27023` (VS 2017) and `14.44.35207` (VS 2022).
-- **Important proof:** Testing `14.28.29910` (and `/GL` + `/LTCG`) on the parked 90%-98% near-misses (`ev_63` 62/63, `static_sg` 399/433, `ctor78` 72/78, `ctor77` 71/77, `sv_swap` 547/607) produced the **exact same** diffs as `14.29.30133` — proving those gaps are **C++ AST shape differences**, NOT a compiler version or LTCG issue. Keep both `14.28.29910` and `14.29.30133` available, and test `14.28` whenever a function hits a stubborn tie-breaker.
+## Toolset, Compiler & Hardware Rules
+- **Compilers (`tools/msvc_env.py`, pre-cached — 5x–10x faster):** Original binary built with **MSVC 14.28.29917** (`/O2 /Oi /Gy /GS- /std:c++17`, plus `/MT` and `/fp:fast` on specific modules). Both **`14.28.29910`** and **`14.29.30133`** are cached locally. Test `14.28` + check `docs/PLAYBOOK.md` on stubborn tie-breakers.
+- **Local CPU-First + Native Rust Speed (`rust/decomp-turbo`, `iced-x86` + `rayon` on 8c/16t Ryzen 7800X3D, 32GB RAM; Defender excluded):** Use native Rust **`rust/decomp-turbo/target/release/decomp-turbo.exe`** (decodes 12k+ large/giant funcs in milliseconds — 50x–100x faster than Python!) for heavy full-game scans instead of piling up hundreds of slow Python scripts. Run all mass compiles, CFG lifters, and mega-pack permutations locally across 8 physical cores (`tools/batch_compile.py`, `tools/permute_match.py --megapack`, `tools/scratch_dir.py`, `sccache`, `Ninja`). Never use a small local GPU LLM on the 3060 Ti.
+- **Zword First (Never Ghidra for Batch Loops):** Use **Zword** (`zword` MCP / `zword.exe --store .zword-store`) for instant native drafts, xrefs, and class layouts. Keep Ghidra, **x64dbg**, **ReClass.NET**, and **objdiff** (`v3.8.3`) strictly for rare visual or live-stalled puzzles.
+- **Core Blueprints First:** Before sweeping a new real game subsystem, lock down shared core structs in `include/wow/` (using `include/wow/master_rtti.h` and `include/wow/master_containers.h`).
+- **Key Acceleration Scripts:** `rust/decomp-turbo/target/release/decomp-turbo.exe` (native Rust `iced-x86` giant-whale radar -> `extracted/giant_whales.json`), `tools/dk.py` (one-button `[GREEN]`/`[RED]` oracle), `tools/func_cache.py` (~15ms SQLite CSV index), `tools/fuzzy_families.py` + `tools/unified_sweep.py` (fed into `scratch/next_run_brief.txt`), `tools/permute_match.py --megapack`, `tools/overnight_cracker.py` (`config/crack_queue.json` -> `scratch/cracker_results.json`), `tools/fix_csv_dups.py`, `tools/clean_scratch.py`, `docs/PLAYBOOK.md`.
 
-## Top Active High-Yield Targets (Biggest First)
-1. **Lua Event Dispatch (`855` unmatched callers of `0x1409690a0` = `354,037B` / `+0.88%`)** — #1 BIGGEST target in the game! WIP blueprint in `src/game/lua_event_dispatch_wip.cpp`:
-   - **`401x 575B = 230,575B`** (`0x140fcfdc0` 0-arg `dispatch0`! Already exact 3-push/`sub rsp, 0x210` shape at `612/576B` on MSVC `14.28.29910`; only needs `movabs r13` single-load register assignment!)
-   - **` 57x 799B =  45,543B`** (same `dispatch0` head16!)
-   - **`173x 501B =  86,673B`** (`0x140c9b854` int+str)
-   - **` 41x 637B =  26,117B`** (`0x140efece0` bool — already at exact `622/637B` / 137 vs 141 insns on `14.28.29910`!)
-   - **` 38x 575B =  21,850B`**, **`32x 353B = 11,296B`**, **`12x 655B = 7,860B`**
-2. **`WowClientDB2` Column Getters (`1,324` callers = `~629,800B` / `~1.55%`)** — parked WIP in `src/game/db2_getters.cpp` (`433/445 = 97.30%` uint32 on `14.28.29910`, `494/510 = 96.86%` float).
-3. **Generalized `sub rsp, 0x28..0x58` Call-Chain Sweepers** (already banked `+15,089B+` across `src/game/sub_wrappers.cpp`, `sub28_calls.cpp`, etc.).
-4. **`SmallVec16::swap()` (`42x 607B = 25,494B`)** — `548/607 = 90.28%` in `tools/sweep_sv_swap.py`.
-5. **`static_singleton` (`34x 433B = 14,722B`)** — `399/433 = 92.15%` in `tools/sweep_static_sglobal.py`.
+## Mandatory Speed, Hygiene & Anti-Stall Rules (Check Every Run)
+1. **Hunt Whales & Real One-Off Game Code (NEVER Walk Past Unique Code!):** Always check `extracted/giant_whales.json` / `scratch/next_run_brief.txt` first. Most easy identical twins are already done — **never peek into a giant game neighborhood, see unique one-off functions, and walk away empty-handed!** Solve unique 512B–5,000B functions directly using **Zword** + `include/wow/` shared blueprints, OR expand the 8-core `tools/sweep_cfg_*` lifter (which matches unique one-off functions in bulk without needing twins!).
+2. **Smart Tiered Stall Rule (NEVER Quit 2 Bytes Short of a Giant Jackpot!):**
+   - **Giant 95%–99% Jackpots (`>= 50KB` or `>= 100` funcs, e.g., 1,000+ shared-counter cleanup, hash-scrambler, DB2 column getters):** Do **NOT** quit after 2 tries! Stay locked in (up to 6–8 targeted attempts + `docs/PLAYBOOK.md` + `tools/permute_match.py --megapack --rounds 4 --beam 4 --msvc 14.28 --apply`) until those final 1–4 bytes snap to 100%!
+   - **Small / Cold Guesses (`< 25KB` or `< 80%`):** Still pivot fast after 2 quick tries (or queue in `config/crack_queue.json`) so small cold leads never stall a run.
+3. **60-Second Early-Kill Rule for Long CPU Sweeps:** Spot-check the first ~10% of any wide background CPU wave after 60 seconds; if the hit rate is tiny (`< 1%` or `< 4KB` projected), **kill it immediately**, log it in the Dead-End Graveyard above, and pivot.
+4. **Junk-Drawer & Tools Folder Hygiene:** Put all throwaway/WIP test scripts in `scratch/`. ONLY save clean, verified 100%-match sweepers in `tools/` (and prefer expanding native Rust `rust/decomp-turbo` over adding redundant Python scanners). Run `python tools/clean_scratch.py --apply` periodically so `scratch/` never bloats into gigabytes of stale build trash.
+5. **Minimum Batch Size That Moves the Meter:** Aim for **25,000B–150,000B+** on mega-sweeps / CFG lifter passes, or **>= 8,000B (`+0.02%+`)** on unique one-off subsystem batches (never commit tiny `< 4,150B` scraps alone).
+6. **Update `docs/PLAYBOOK.md`:** Append a 2-line entry whenever a new compiler quirk snaps to 100%.
 
-## Toolbelt & Speed Rules (Mandatory — Check On Every Run)
-1. **GO BIG ALWAYS — Never Regress to Tiny Scraps:** Never hand-match 1 or 2 tiny isolated functions. Always generalize working sweepers across the **entire 40MB `.text`** to clear **dozens to hundreds of functions and thousands to tens of thousands of bytes** in one pass.
-2. **Pick Big Targets Automatically:** Run `python tools/next_targets.py` or a full `.text` pattern scan at the start of every batch to target the biggest total-byte clusters first.
-3. **Use Zword for Big Functions & Cross-References:** Use **Zword** (`zword` MCP server or `zword.exe --store .zword-store`) as the primary analysis tool to quickly read large 200+ byte functions, check cross-references, and map out shared data layouts instead of decoding raw instructions by hand.
-4. **Auto-Finish Near-Misses with the Local Permuter:** Whenever a high-value family template reaches ~90%+ in `tools/match.py`, run `python tools/permute_match.py <cpp_file> <func_name> --apply` (and test `14.28.29910` if needed) until it hits 100%.
-5. **Minimum Batch Size Before Committing:** Never stop to check, update `progress.json`, and commit 1 or 2 tiny pieces at a time. Keep working until a batch hits **at least 25 matched functions OR at least 2,000 matched bytes** (aim for **5,000B–25,000B+** whenever a wide sweep is available), then validate and commit once.
-6. **Sweep Repeating Shapes First:** Whenever you match a shape, immediately generalize it and scan the entire unmatched `.text` pool for every cousin/variant before moving on.
-7. **Measure by Bytes per Minute:** Optimize every run for total bytes matched per minute, not commit count.
-8. **Keep Sessions Fresh:** When a chat gets long, compact it or start a fresh chat pointing straight at this `PLAN.md`.
-
-## Validation & Commits
-- Validate repository integrity before every commit, attach brief patch notes ordered from most important to least, and commit only under the main GitHub account (`NiceLikeTryce`).
+## Automated Run Protocol (1-Line Trigger: `"Continue Classic decomp using PLAN.md."`)
+1. Read live targets from `scratch/next_run_brief.txt`, `extracted/giant_whales.json`, and `scratch/cracker_results.json`. First finish any **95%–99% giant jackpots** (1–4 bytes away from 100+ funcs), otherwise pick from the **4 Proven Mega-Jump Engines** or a **real one-off game subsystem** (skip anything in the Dead-End Graveyard).
+2. Lock down core shared structs in `include/wow/` first, pull instant drafts via **Zword**, prototype in `scratch/`, and either generalize across all 41MB of `.text`, expand an 8-core `sweep_cfg_*` backlog pass (for unique one-off functions!), or match large 512B+ unique functions in the active subsystem directly.
+3. Enforce the **Smart Tiered Stall Rule** (never quit 1–4 bytes shy of a 100+ func jackpot; pivot fast on cold small leads) and the **60-second early-kill rule** on slow CPU waves.
+4. Verify 100% exact accuracy (zero guesses, zero duplicates), run `python tools/dk.py --batch` (and `python tools/fix_csv_dups.py --apply` if `[RED]` flags duplicate rows), promote only winning sweepers to `tools/`, then commit & push under `NiceLikeTryce` only with brief patch notes (most important first).
+5. Report a short, simple summary: new progress %, bytes gained, and next mega-target.

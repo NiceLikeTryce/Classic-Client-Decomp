@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""One-button Green-Light / Red-Light verification oracle for Classic Decomp (`dk`).
+
+Combines fast cached MSVC compilation, exact byte-match verification, repo integrity
+checks (check.py), and progress refresh into ONE concise deterministic command.
+
+Exit codes:
+  0 = GREEN (all checks passed / 100% exact)
+  1 = RED   (compile error, mismatch, or repo integrity error)
+
+Usage:
+  python tools/dk.py                              # Fast repo check + progress line
+  python tools/dk.py --batch                      # Check + update progress + refresh brief
+  python tools/dk.py src/game/file.cpp            # Compile & check all sub_* functions in file
+  python tools/dk.py src/game/file.cpp --msvc 14.28 --apply
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import pefile
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check as check_mod  # noqa: E402
+import match as match_mod  # noqa: E402
+import progress as progress_mod  # noqa: E402
+from scratch_dir import make_temp_dir  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def check_cpp(cpp_rel: str, msvc_ver: str, apply_matches: bool) -> int:
+    t0 = time.perf_counter()
+    cpp_path = Path(cpp_rel)
+    if not cpp_path.is_absolute():
+        cpp_path = ROOT / cpp_path
+    if not cpp_path.is_file():
+        print(f"[RED] Missing file: {cpp_path}")
+        return 1
+
+    vcvars = match_mod.find_vcvars()
+    exe = match_mod.find_unpacked_exe()
+    if not vcvars or not exe:
+        print("[RED] Missing Visual Studio or unpacked binary.")
+        return 1
+
+    with make_temp_dir("dk_") as td:
+        obj = Path(td) / "unit.obj"
+        try:
+            match_mod.compile_obj(cpp_path, obj, vcvars, msvc_ver=msvc_ver)
+        except Exception as exc:
+            first_err = str(exc).splitlines()[:4]
+            print(f"[RED] Compile failed ({msvc_ver}): {' | '.join(first_err)}")
+            return 1
+        funcs = match_mod.extract_coff_functions(obj)
+
+    pe = pefile.PE(str(exe), fast_load=True)
+    csv_by_name: dict[str, tuple[int, int]] = {}
+    with match_mod.CSV_PATH.open("r", encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            csv_by_name[row["name"].strip().lower()] = (int(row["rva"], 16), int(row["size"]))
+
+    exact = 0
+    checked = 0
+    misses: list[str] = []
+    for sym, fn_bytes, relocs in funcs:
+        sub = match_mod.extract_sub_name(sym)
+        if not sub or sub not in csv_by_name:
+            continue
+        checked += 1
+        rva, sz = csv_by_name[sub]
+        target = match_mod.read_rva(pe, rva, sz)
+        mt, tot = match_mod.compare_bytes(fn_bytes, relocs, target)
+        if len(fn_bytes) == sz and mt == tot:
+            exact += 1
+        else:
+            pct = (100.0 * mt / tot) if tot else 0.0
+            misses.append(f"{sub}({mt}/{tot}={pct:.1f}%, len {len(fn_bytes)}/{sz})")
+
+    dt = time.perf_counter() - t0
+    if checked == 0:
+        print(f"[GREEN] Compiled {cpp_path.name} ({len(funcs)} funcs, MSVC {msvc_ver}, {dt:.2f}s) | no sub_* targets to diff")
+        return 0
+    if exact == checked:
+        if apply_matches:
+            subprocess.run([sys.executable, str(ROOT / "tools" / "match.py"), str(cpp_path), "--apply"], cwd=str(ROOT), check=True)
+        print(f"[GREEN] {cpp_path.name}: {exact}/{checked} EXACT 100% (MSVC {msvc_ver}, {dt:.2f}s)")
+        return 0
+
+    print(f"[RED] {cpp_path.name}: {exact}/{checked} exact ({dt:.2f}s) | misses: {', '.join(misses[:5])}")
+    return 1
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="One-button Green/Red checker for Classic Decomp.")
+    ap.add_argument("cpp", nargs="?", help="Optional C++ file to compile and byte-verify")
+    ap.add_argument("--msvc", default="14.29", help="MSVC version: 14.29 (default) or 14.28")
+    ap.add_argument("--apply", action="store_true", help="Apply exact matches to config/functions.csv")
+    ap.add_argument("--batch", action="store_true", help="Run check + progress update + auto_prep brief")
+    args = ap.parse_args()
+
+    if args.cpp:
+        return check_cpp(args.cpp, args.msvc, args.apply)
+
+    t0 = time.perf_counter()
+    ok, errors = check_mod.validate_repo()
+    if not ok:
+        print(f"[RED] Repo check failed: {'; '.join(errors[:3])}")
+        return 1
+
+    data = progress_mod.compute_progress()
+    if args.batch:
+        progress_mod.main()
+        subprocess.run([sys.executable, str(ROOT / "tools" / "auto_prep.py")], cwd=str(ROOT), capture_output=True)
+
+    dt = time.perf_counter() - t0
+    print(
+        f"[GREEN] Repo OK | {data['matched_functions']:,}/{data['total_functions']:,} funcs | "
+        f"{data['matched_bytes']:,}/{data['total_bytes']:,}B ({data['matched_percent_bytes']:.2f}%) | {dt:.2f}s"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
