@@ -1,9 +1,9 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions**: 89743 / 247617 (36.24%)
-- **Matched bytes**: 10709584 / 41887963 (25.57%)
-- **Work in progress**: 126699 functions (24233595 bytes)
+- **Matched functions**: 89888 / 247502 (36.32%)
+- **Matched bytes**: 10729432 / 41860272 (25.63%)
+- **Work in progress**: 126474 functions (24193432 bytes)
 
 ## Top Modules / Blocks
 
@@ -29,13 +29,13 @@
 | `src/game/block_006.cpp` | 1410 | 93951 | 1125 | 215 |
 | `src/game/block_007.cpp` | 1270 | 59835 | 777 | 376 |
 | `src/game/block_008.cpp` | 1174 | 209690 | 40 | 936 |
-| `src/game/block_009.cpp` | 1092 | 227362 | 27 | 855 |
-| `src/game/block_010.cpp` | 1276 | 207601 | 49 | 1014 |
+| `src/game/block_009.cpp` | 1091 | 227250 | 27 | 854 |
+| `src/game/block_010.cpp` | 1261 | 205453 | 49 | 999 |
 | `src/game/block_011.cpp` | 599 | 148487 | 93 | 425 |
 | `src/game/block_012.cpp` | 1400 | 217171 | 111 | 1056 |
 | `src/game/block_013.cpp` | 1499 | 243033 | 55 | 1181 |
 | `src/game/block_014.cpp` | 1381 | 235877 | 35 | 1118 |
-| `src/game/block_015.cpp` | 1434 | 182236 | 149 | 1053 |
+| `src/game/block_015.cpp` | 1433 | 181993 | 149 | 1053 |
 | `src/game/block_016.cpp` | 1700 | 244237 | 172 | 1273 |
 | `src/game/block_017.cpp` | 1781 | 243227 | 57 | 1452 |
 | `src/game/block_018.cpp` | 1151 | 239206 | 32 | 906 |
@@ -43,10 +43,10 @@
 | `src/game/block_020.cpp` | 1081 | 223824 | 28 | 871 |
 | `src/game/block_021.cpp` | 865 | 217646 | 37 | 647 |
 | `src/game/block_022.cpp` | 1100 | 225091 | 44 | 847 |
-| `src/game/block_023.cpp` | 989 | 248839 | 25 | 828 |
+| `src/game/block_023.cpp` | 987 | 248508 | 25 | 826 |
 | `src/game/block_024.cpp` | 902 | 243571 | 4 | 675 |
 | `src/game/block_025.cpp` | 636 | 291854 | 0 | 350 |
 | `src/game/block_026.cpp` | 609 | 265926 | 1 | 468 |
 | `src/game/block_027.cpp` | 1703 | 210956 | 41 | 1385 |
 | `src/game/block_028.cpp` | 644 | 86151 | 11 | 506 |
-| ... (1220 more blocks in `progress.json`) | | | | |
+| ... (1221 more blocks in `progress.json`) | | | | |
