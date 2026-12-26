@@ -87,3 +87,4 @@ A permanent, shared cheat sheet of **verified MSVC 14.28 / 14.29 quirks and winn
 
 
 
+- **`Battle.net Protobuf 2.6.1 AssignDesc` Wave 2 (`10` giant exact = `+22,321B net`, `116` stale sub-rows cleaned, `26.24% -> 26.29%`, `28,500` Zword symbols!):** Declaring `g_descs[256]`, `g_refls[256]`, `g_enums[64]`, `kDefaultInst`, and `kDefaultOneof` as file-scope **`static`** globals (kept alive by a tiny dummy export) unlocks MSVC 14.28 alias-free scheduling across `enum_types` and `Ctor12`, instantly snapping `0x141dbeb90` (`6,395B`), `0x141e893b0` (`4,064B`), `0x141efe930` (`1,966B`), `0x141e5b210` (`1,422B`), `0x141f044d0` (`1,124B`), `0x141ee7890` (`1,070B`), `0x141dc4740` (`928B`), `0x141ed05b0` (`713B`), and `0x141e77d50` (`543B`); adding nested `message_types` (`g_descs[i-1]->message_types`) immediately snapped `0x14224bbe0` (`4,096/4,096` exact!).
