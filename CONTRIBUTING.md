@@ -1,6 +1,14 @@
 # Classic Client Decomp: Contributing
 
-Thank you for helping with the Classic client decompilation!
+Thank you for helping with the Classic client decompilation! This file is the primary instruction guide for new contributors and contributor agents.
+
+## Quick Start
+
+1. Put your own legal copy of the game file in the `orig/` folder (or run `.\tools\setup_orig.ps1`).
+2. Run `python tools/dk.py` for a fast one-button health check and live progress count.
+3. Run `python tools/auto_prep.py` to refresh the ranked target brief in `scratch/next_run_brief.txt` (including the native Rust `decomp-turbo` giant-whale radar).
+4. Run `python tools/claim.py list` to see open areas you can work on.
+5. Inspect any function with **Zword** (fast primary draft reader) or `python tools/disasm.py sub_140001000`, and use `objdiff` with `objdiff.json` for side-by-side diffs.
 
 ## Recommended Toolbelt (Strongly Suggested)
 
