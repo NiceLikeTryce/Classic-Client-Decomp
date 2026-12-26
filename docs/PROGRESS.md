@@ -1,9 +1,9 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions**: 88596 / 252592 (35.07%)
-- **Matched bytes**: 10088303 / 41699843 (24.19%)
-- **Work in progress**: 131938 functions (24596636 bytes)
+- **Matched functions**: 89605 / 247886 (36.15%)
+- **Matched bytes**: 10625036 / 41870017 (25.38%)
+- **Work in progress**: 127033 functions (24288320 bytes)
 
 ## Top Modules / Blocks
 
@@ -26,9 +26,9 @@
 | `src/game/block_003.cpp` | 2259 | 154818 | 0 | 1824 |
 | `src/game/block_004.cpp` | 119 | 32624 | 0 | 84 |
 | `src/game/block_005.cpp` | 53 | 98267 | 0 | 38 |
-| `src/game/block_006.cpp` | 1412 | 93968 | 1127 | 215 |
+| `src/game/block_006.cpp` | 1410 | 93951 | 1125 | 215 |
 | `src/game/block_007.cpp` | 1270 | 59835 | 777 | 376 |
-| `src/game/block_008.cpp` | 1194 | 210982 | 40 | 951 |
+| `src/game/block_008.cpp` | 1174 | 209690 | 40 | 936 |
 | `src/game/block_009.cpp` | 1092 | 227362 | 27 | 855 |
 | `src/game/block_010.cpp` | 1276 | 207601 | 49 | 1014 |
 | `src/game/block_011.cpp` | 599 | 148487 | 93 | 425 |
@@ -42,11 +42,11 @@
 | `src/game/block_019.cpp` | 1491 | 232202 | 68 | 1191 |
 | `src/game/block_020.cpp` | 1081 | 223824 | 28 | 871 |
 | `src/game/block_021.cpp` | 865 | 217646 | 37 | 647 |
-| `src/game/block_022.cpp` | 1101 | 225109 | 45 | 847 |
-| `src/game/block_023.cpp` | 1275 | 263956 | 26 | 1082 |
-| `src/game/block_024.cpp` | 1235 | 261773 | 6 | 957 |
+| `src/game/block_022.cpp` | 1100 | 225091 | 44 | 847 |
+| `src/game/block_023.cpp` | 989 | 248839 | 25 | 828 |
+| `src/game/block_024.cpp` | 907 | 244258 | 4 | 680 |
 | `src/game/block_025.cpp` | 695 | 303270 | 0 | 391 |
 | `src/game/block_026.cpp` | 657 | 290130 | 1 | 508 |
-| `src/game/block_027.cpp` | 1710 | 211285 | 41 | 1391 |
-| `src/game/block_028.cpp` | 725 | 90586 | 14 | 572 |
-| ... (1213 more blocks in `progress.json`) | | | | |
+| `src/game/block_027.cpp` | 1703 | 210956 | 41 | 1385 |
+| `src/game/block_028.cpp` | 662 | 86863 | 12 | 521 |
+| ... (1215 more blocks in `progress.json`) | | | | |
