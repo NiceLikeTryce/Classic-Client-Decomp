@@ -420,6 +420,7 @@ def emit_func(spec: dict, variant: str = "hoist") -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--upgrade-strict", action="store_true", help="Allow strictly-containing upgrades over smaller fake sub-fragments inside full AssignDesc functions")
     ap.add_argument("--out", default="src/game/bnet_assigndesc_mega.cpp")
     args = ap.parse_args()
 
@@ -429,10 +430,28 @@ def main():
     raw = pe.sections[0].get_data()
     tbase = 0x140000000 + pe.sections[0].VirtualAddress
     md = Cs(CS_ARCH_X86, CS_MODE_64)
-    matched = load_matched()
+    matched_rows = []
+    with open(ROOT / "config" / "functions.csv", encoding="utf-8", errors="ignore") as f:
+        for r in csv.DictReader(f):
+            if r["status"] == "matched":
+                a = int(r["address"], 16)
+                matched_rows.append((a, a + int(r["size"]), r["name"]))
+    matched_rows.sort()
+
+    def get_ovs(a, b):
+        return [(x, y, nm) for x, y, nm in matched_rows if not (y <= a or x >= b)]
 
     def has_ov(a, b):
-        return any(not (y <= a or x >= b) for x, y in matched)
+        return len(get_ovs(a, b)) > 0
+
+    def is_strict_upgrade(a, b):
+        ovs = get_ovs(a, b)
+        if not ovs:
+            return False
+        if any(nm.startswith("protobuf_AssignDesc_") for _, _, nm in ovs):
+            return False
+        # Every overlapping row must be strictly contained inside [a, b] and strictly smaller!
+        return all(a <= x and y <= b and (y - x) < (b - a) for x, y, _ in ovs)
 
     # Scan all FindFileByName call sites
     cvas = []
@@ -460,7 +479,10 @@ def main():
             continue
         seen.add(s)
         if has_ov(s, e):
-            ov_skip += 1
+            if not (args.upgrade_strict and is_strict_upgrade(s, e)):
+                ov_skip += 1
+                continue
+        elif args.upgrade_strict:
             continue
         sp = parse_assigndesc(s, e, raw, tbase, md)
         if not sp:
@@ -556,13 +578,22 @@ def main():
         win_ranges = [(w["start"], w["end"]) for w in wins]
         cleaned = []
         removed = 0
+        removed_m_bytes = 0
+        removed_m_cnt = 0
         for r in old_rows:
             a = int(r["address"], 16)
             sz = int(r["size"])
             b = a + sz
-            if r["status"] != "matched" and any(not (e <= a or s >= b) for s, e in win_ranges):
-                removed += 1
-                continue
+            if any(not (e <= a or s >= b) for s, e in win_ranges):
+                if r["status"] != "matched":
+                    removed += 1
+                    continue
+                if args.upgrade_strict:
+                    assert any(s <= a and b <= e for s, e in win_ranges), f"Non-contained matched overlap at 0x{a:x}!"
+                    removed_m_cnt += 1
+                    removed_m_bytes += sz
+                    continue
+                raise AssertionError(f"Unexpected matched overlap at 0x{a:x}!")
             cleaned.append(r)
         assert len(cleaned) >= 240000
         for w in wins:
@@ -581,7 +612,8 @@ def main():
             wr.writeheader()
             wr.writerows(cleaned)
         tmp_csv.replace(csv_path)
-        print(f"APPLIED {len(wins)} exact AssignDesc (+{tot_b:,}B), cleaned {removed} sub-rows -> {args.out}")
+        net_b = tot_b - removed_m_bytes
+        print(f"APPLIED {len(wins)} exact AssignDesc (gross +{tot_b:,}B, replaced {removed_m_cnt} fake sub-rows = -{removed_m_bytes:,}B, NET +{net_b:,}B), cleaned {removed} non-matched sub-rows -> {args.out}")
 
 
 if __name__ == "__main__":
