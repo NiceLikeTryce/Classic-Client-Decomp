@@ -1,7 +1,7 @@
 use iced_x86::{Decoder, DecoderOptions, FlowControl, Mnemonic};
 use rayon::prelude::*;
 use serde::Serialize;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -72,6 +72,27 @@ struct WhaleReport {
     top_whale_units: Vec<UnitWhaleRank>,
 }
 
+#[derive(Serialize)]
+struct ExactObjMatch {
+    symbol: String,
+    address: String,
+    size: usize,
+    csv_name: Option<String>,
+    csv_status: String,
+}
+
+#[derive(Serialize)]
+struct ObjMatchReport {
+    elapsed_ms: u128,
+    obj_files: usize,
+    compiled_funcs: usize,
+    exact_matches: usize,
+    exact_bytes: usize,
+    unmatched_exact_matches: usize,
+    unmatched_exact_bytes: usize,
+    matches: Vec<ExactObjMatch>,
+}
+
 fn find_text_section(raw: &[u8]) -> Result<PeText, String> {
     if raw.len() < 0x100 || &raw[0..2] != b"MZ" {
         return Err("Not a valid PE binary".into());
@@ -104,7 +125,9 @@ fn find_text_section(raw: &[u8]) -> Result<PeText, String> {
     Err("Executable .text section not found".into())
 }
 
-fn parse_csv_unmatched(csv_path: &Path, min_size: usize) -> Result<Vec<FuncRow>, String> {
+type SymbolLookup = HashMap<u64, (String, String)>;
+
+fn parse_csv_all(csv_path: &Path) -> Result<(Vec<FuncRow>, SymbolLookup), String> {
     let text = fs::read_to_string(csv_path).map_err(|e| format!("Failed reading CSV: {e}"))?;
     let mut lines = text.lines();
     let header = lines.next().ok_or("Empty CSV")?;
@@ -117,19 +140,12 @@ fn parse_csv_unmatched(csv_path: &Path, min_size: usize) -> Result<Vec<FuncRow>,
     let i_status = idx_of("status").ok_or("Missing status column")?;
     let i_unit = idx_of("unit").ok_or("Missing unit column")?;
 
-    let mut out = Vec::with_capacity(65_536);
+    let mut unmatched = Vec::with_capacity(65_536);
+    let mut by_va: HashMap<u64, (String, String)> = HashMap::with_capacity(260_000);
+
     for line in lines {
         let parts: Vec<&str> = line.split(',').collect();
         if parts.len() <= i_unit || parts.len() <= i_status {
-            continue;
-        }
-        if parts[i_status].trim().eq_ignore_ascii_case("matched") {
-            continue;
-        }
-        let Ok(size) = parts[i_size].trim().parse::<usize>() else {
-            continue;
-        };
-        if size < min_size {
             continue;
         }
         let addr_hex = parts[i_addr].trim();
@@ -140,12 +156,22 @@ fn parse_csv_unmatched(csv_path: &Path, min_size: usize) -> Result<Vec<FuncRow>,
         let Ok(addr) = u64::from_str_radix(trimmed, 16) else {
             continue;
         };
+        let name = parts[i_name].trim().to_string();
+        let status = parts[i_status].trim().to_ascii_lowercase();
+        by_va.insert(addr, (name.clone(), status.clone()));
+
+        if status == "matched" {
+            continue;
+        }
+        let Ok(size) = parts[i_size].trim().parse::<usize>() else {
+            continue;
+        };
         let unit = parts[i_unit].trim();
-        out.push(FuncRow {
+        unmatched.push(FuncRow {
             addr,
             addr_hex: addr_hex.to_string(),
             size,
-            name: parts[i_name].trim().to_string(),
+            name,
             unit: if unit.is_empty() {
                 "(unassigned)".to_string()
             } else {
@@ -153,7 +179,7 @@ fn parse_csv_unmatched(csv_path: &Path, min_size: usize) -> Result<Vec<FuncRow>,
             },
         });
     }
-    Ok(out)
+    Ok((unmatched, by_va))
 }
 
 fn find_default_exe(root: &Path) -> Option<PathBuf> {
@@ -221,6 +247,241 @@ fn decode_function(row_idx: usize, row: &FuncRow, text: &PeText, raw: &[u8]) -> 
     })
 }
 
+fn format_callee(va: u64, by_va: &HashMap<u64, (String, String)>) -> String {
+    if let Some((nm, _)) = by_va.get(&va) {
+        if !nm.is_empty() && !nm.starts_with("sub_") {
+            return format!("{nm} (0x{va:x})");
+        }
+    }
+    format!("0x{va:x}")
+}
+
+fn parse_coff_functions(data: &[u8]) -> Vec<(String, Vec<u8>, Vec<bool>)> {
+    if data.len() < 20 {
+        return Vec::new();
+    }
+    let num_sec = u16::from_le_bytes(data[2..4].try_into().unwrap()) as usize;
+    let sym_ptr = u32::from_le_bytes(data[8..12].try_into().unwrap()) as usize;
+    let num_syms = u32::from_le_bytes(data[12..16].try_into().unwrap()) as usize;
+    let opt_sz = u16::from_le_bytes(data[16..18].try_into().unwrap()) as usize;
+
+    let sec_off = 20 + opt_sz;
+    let mut sections: Vec<(Vec<u8>, HashSet<usize>)> = Vec::with_capacity(num_sec);
+    for i in 0..num_sec {
+        let off = sec_off + i * 40;
+        if off + 40 > data.len() {
+            break;
+        }
+        let raw_sz = u32::from_le_bytes(data[off + 16..off + 20].try_into().unwrap()) as usize;
+        let raw_ptr = u32::from_le_bytes(data[off + 20..off + 24].try_into().unwrap()) as usize;
+        let rel_ptr = u32::from_le_bytes(data[off + 24..off + 28].try_into().unwrap()) as usize;
+        let num_rel = u16::from_le_bytes(data[off + 32..off + 34].try_into().unwrap()) as usize;
+
+        let mut relocs = HashSet::new();
+        for r in 0..num_rel {
+            let ro = rel_ptr + r * 10;
+            if ro + 10 > data.len() {
+                break;
+            }
+            let r_va = u32::from_le_bytes(data[ro..ro + 4].try_into().unwrap()) as usize;
+            for b in 0..4 {
+                relocs.insert(r_va + b);
+            }
+        }
+        let bytes = if raw_ptr > 0 && raw_ptr + raw_sz <= data.len() {
+            data[raw_ptr..raw_ptr + raw_sz].to_vec()
+        } else {
+            Vec::new()
+        };
+        sections.push((bytes, relocs));
+    }
+
+    let str_ptr = sym_ptr + num_syms * 18;
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < num_syms {
+        let off = sym_ptr + i * 18;
+        if off + 18 > data.len() {
+            break;
+        }
+        let val = u32::from_le_bytes(data[off + 8..off + 12].try_into().unwrap()) as usize;
+        let sec_num = i16::from_le_bytes(data[off + 12..off + 14].try_into().unwrap());
+        let typ = u16::from_le_bytes(data[off + 14..off + 16].try_into().unwrap());
+        let storage = data[off + 16];
+        let aux = data[off + 17] as usize;
+
+        if sec_num > 0
+            && (sec_num as usize) <= sections.len()
+            && (typ & 0xF0) == 0x20
+            && (storage == 2 || storage == 3)
+        {
+            let zeros = u32::from_le_bytes(data[off..off + 4].try_into().unwrap());
+            let name = if zeros == 0 {
+                let so = str_ptr + u32::from_le_bytes(data[off + 4..off + 8].try_into().unwrap()) as usize;
+                if so < data.len() {
+                    let end = data[so..].iter().position(|&b| b == 0).map_or(data.len(), |p| so + p);
+                    String::from_utf8_lossy(&data[so..end]).into_owned()
+                } else {
+                    String::new()
+                }
+            } else {
+                let end = data[off..off + 8].iter().position(|&b| b == 0).unwrap_or(8);
+                String::from_utf8_lossy(&data[off..off + end]).into_owned()
+            };
+
+            let (sec_bytes, relocs) = &sections[(sec_num as usize) - 1];
+            if val < sec_bytes.len() {
+                let mut end = sec_bytes.len();
+                while end > val && sec_bytes[end - 1] == 0xCC {
+                    end -= 1;
+                }
+                let fn_bytes = sec_bytes[val..end].to_vec();
+                if fn_bytes.len() >= 16 {
+                    let mut mask = vec![false; fn_bytes.len()];
+                    for (idx, slot) in mask.iter_mut().enumerate() {
+                        if relocs.contains(&(val + idx)) {
+                            *slot = true;
+                        }
+                    }
+                    out.push((name, fn_bytes, mask));
+                }
+            }
+        }
+        i += 1 + aux;
+    }
+    out
+}
+
+fn find_anchor(bytes: &[u8], mask: &[bool]) -> Option<(usize, Vec<u8>)> {
+    let mut best_off = 0usize;
+    let mut best_len = 0usize;
+    let mut cur_off = 0usize;
+    let mut cur_len = 0usize;
+    for (i, &is_reloc) in mask.iter().enumerate().take(bytes.len()) {
+        if is_reloc {
+            cur_len = 0;
+            cur_off = i + 1;
+        } else {
+            if cur_len == 0 {
+                cur_off = i;
+            }
+            cur_len += 1;
+            if cur_len > best_len {
+                best_len = cur_len;
+                best_off = cur_off;
+                if best_len >= 16 {
+                    return Some((best_off, bytes[best_off..best_off + 16].to_vec()));
+                }
+            }
+        }
+    }
+    if best_len >= 10 {
+        Some((best_off, bytes[best_off..best_off + best_len].to_vec()))
+    } else {
+        None
+    }
+}
+
+fn run_match_mode(root: &Path, exe_override: Option<PathBuf>, obj_paths: &[PathBuf], out_path: Option<PathBuf>) {
+    let t0 = Instant::now();
+    let exe_path = exe_override
+        .or_else(|| find_default_exe(root))
+        .expect("Unpacked WoW binary not found");
+    let raw = fs::read(&exe_path).expect("Failed to read binary");
+    let text = find_text_section(&raw).expect("Failed to parse PE .text");
+    let t_bytes = &raw[text.raw_off..text.raw_off + text.raw_len];
+
+    let csv_path = root.join("config").join("functions.csv");
+    let (_unmatched, by_va) = parse_csv_all(&csv_path).expect("Failed to parse CSV");
+
+    let mut compiled: Vec<(String, Vec<u8>, Vec<bool>)> = Vec::new();
+    for p in obj_paths {
+        if let Ok(buf) = fs::read(p) {
+            compiled.extend(parse_coff_functions(&buf));
+        }
+    }
+
+    let found: Vec<ExactObjMatch> = compiled
+        .par_iter()
+        .filter_map(|(sym, fn_bytes, mask)| {
+            let (a_off, needle) = find_anchor(fn_bytes, mask)?;
+            let sz = fn_bytes.len();
+            let mut pos = 0usize;
+            while pos + needle.len() <= t_bytes.len() {
+                let rel = t_bytes[pos..]
+                    .windows(needle.len())
+                    .position(|w| w == needle.as_slice())?;
+                let hit = pos + rel;
+                pos = hit + 1;
+                if hit < a_off {
+                    continue;
+                }
+                let cand_off = hit - a_off;
+                if cand_off + sz > t_bytes.len() {
+                    continue;
+                }
+                let slice = &t_bytes[cand_off..cand_off + sz];
+                let mut ok = true;
+                for k in 0..sz {
+                    if !mask[k] && slice[k] != fn_bytes[k] {
+                        ok = false;
+                        break;
+                    }
+                }
+                if ok {
+                    let va = text.va + cand_off as u64;
+                    let (csv_name, csv_status) = by_va
+                        .get(&va)
+                        .map(|(n, s)| (Some(n.clone()), s.clone()))
+                        .unwrap_or((None, "unregistered".to_string()));
+                    return Some(ExactObjMatch {
+                        symbol: sym.clone(),
+                        address: format!("0x{va:016X}"),
+                        size: sz,
+                        csv_name,
+                        csv_status,
+                    });
+                }
+            }
+            None
+        })
+        .collect();
+
+    let exact_bytes: usize = found.iter().map(|m| m.size).sum();
+    let unmatched_exact: Vec<&ExactObjMatch> = found.iter().filter(|m| m.csv_status != "matched").collect();
+    let unmatched_bytes: usize = unmatched_exact.iter().map(|m| m.size).sum();
+    let elapsed_ms = t0.elapsed().as_millis();
+
+    let report = ObjMatchReport {
+        elapsed_ms,
+        obj_files: obj_paths.len(),
+        compiled_funcs: compiled.len(),
+        exact_matches: found.len(),
+        exact_bytes,
+        unmatched_exact_matches: unmatched_exact.len(),
+        unmatched_exact_bytes: unmatched_bytes,
+        matches: found,
+    };
+
+    if let Some(op) = out_path {
+        if let Some(parent) = op.parent() {
+            let _ = fs::create_dir_all(parent);
+        }
+        fs::write(&op, serde_json::to_string_pretty(&report).unwrap()).expect("Failed writing match report");
+    }
+
+    println!(
+        "decomp-turbo match: scanned {} compiled funcs from {} .obj across 41MB .text in {}ms -> {} EXACT ({}B) [unmatched: {} / {}B]",
+        report.compiled_funcs,
+        report.obj_files,
+        report.elapsed_ms,
+        report.exact_matches,
+        report.exact_bytes,
+        report.unmatched_exact_matches,
+        report.unmatched_exact_bytes
+    );
+}
+
 fn main() {
     let t0 = Instant::now();
     let args: Vec<String> = env::args().collect();
@@ -228,10 +489,19 @@ fn main() {
     let mut min_size: usize = 512;
     let mut out_path: Option<PathBuf> = None;
     let mut exe_override: Option<PathBuf> = None;
+    let mut match_mode = false;
+    let mut obj_paths: Vec<PathBuf> = Vec::new();
 
     let mut i = 1;
     while i < args.len() {
         match args[i].as_str() {
+            "match" => {
+                match_mode = true;
+                i += 1;
+            }
+            "whales" => {
+                i += 1;
+            }
             "--root" if i + 1 < args.len() => {
                 root = PathBuf::from(&args[i + 1]);
                 i += 2;
@@ -248,8 +518,21 @@ fn main() {
                 exe_override = Some(PathBuf::from(&args[i + 1]));
                 i += 2;
             }
+            "--obj" if i + 1 < args.len() => {
+                obj_paths.push(PathBuf::from(&args[i + 1]));
+                i += 2;
+            }
+            other if match_mode && other.ends_with(".obj") => {
+                obj_paths.push(PathBuf::from(other));
+                i += 1;
+            }
             _ => i += 1,
         }
+    }
+
+    if match_mode {
+        run_match_mode(&root, exe_override, &obj_paths, out_path);
+        return;
     }
 
     let csv_path = root.join("config").join("functions.csv");
@@ -260,9 +543,9 @@ fn main() {
 
     let raw = fs::read(&exe_path).expect("Failed to read binary");
     let text = find_text_section(&raw).expect("Failed to parse PE .text");
-    let rows = parse_csv_unmatched(&csv_path, min_size).expect("Failed to parse CSV");
+    let (all_unmatched, by_va) = parse_csv_all(&csv_path).expect("Failed to parse CSV");
+    let rows: Vec<FuncRow> = all_unmatched.into_iter().filter(|r| r.size >= min_size).collect();
 
-    // Decode all unmatched large + giant functions in parallel across all CPU threads via iced-x86!
     let stats: Vec<DecodedStats> = rows
         .par_iter()
         .enumerate()
@@ -288,10 +571,10 @@ fn main() {
             giant_funcs += 1;
             giant_bytes += r.size;
             u.2 += 1;
-            // Ease score: big size per branch + low SSE complexity => easiest giant wins first!
-            let denom = (st.branch_count as f64 + 4.0) * (1.0 + (st.sse_count as f64 / (st.insn_count.max(1) as f64)));
+            let denom = (st.branch_count as f64 + 4.0)
+                * (1.0 + (st.sse_count as f64 / (st.insn_count.max(1) as f64)));
             let ease = (r.size as f64) / denom;
-            let top_callees: Vec<String> = st.calls.iter().take(6).map(|c| format!("0x{c:x}")).collect();
+            let top_callees: Vec<String> = st.calls.iter().take(6).map(|&c| format_callee(c, &by_va)).collect();
             giants.push(WhaleEntry {
                 address: r.addr_hex.clone(),
                 name: r.name.clone(),
@@ -315,7 +598,6 @@ fn main() {
         }
     }
 
-    // Rank easiest giant whales
     let mut easiest_giants = giants;
     easiest_giants.sort_by(|a, b| b.ease_score.total_cmp(&a.ease_score));
     let mut largest_giants: Vec<WhaleEntry> = easiest_giants
@@ -338,7 +620,6 @@ fn main() {
     easiest_giants.truncate(40);
     largest_giants.truncate(40);
 
-    // Rank large+giant call-sequence families
     let mut families: Vec<WhaleFamily> = call_families
         .into_iter()
         .filter(|(_, members)| members.len() >= 3)
@@ -356,7 +637,7 @@ fn main() {
                 sample_name: sample.name.clone(),
                 sample_size: sample.size,
                 sample_unit: sample.unit.clone(),
-                callees: sig.into_iter().take(6).map(|c| format!("0x{c:x}")).collect(),
+                callees: sig.into_iter().take(6).map(|c| format_callee(c, &by_va)).collect(),
             }
         })
         .collect();

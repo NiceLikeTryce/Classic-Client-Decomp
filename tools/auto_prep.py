@@ -14,6 +14,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "scratch" / "next_run_brief.txt"
+HANDOFF = ROOT / "scratch" / "handoff_note.txt"
+
+
+def git_recent(n: int = 5) -> str:
+    res = subprocess.run(
+        ["git", "log", f"-n{n}", "--format=%h %s"],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+    )
+    return (res.stdout or "").strip()
 
 
 def run_tool(script: str, *args: str) -> str:
@@ -50,7 +61,19 @@ def main() -> None:
         f"=== TOP TARGETS ===\n{targets}\n"
     )
     OUT.write_text(brief, encoding="utf-8")
-    print(f"Wrote {OUT} ({len(brief)} bytes)")
+
+    # Also write a tiny 10-line "relay baton" handoff note for instant fresh/compacted chat resumes
+    whale_lines = [ln for ln in whales.splitlines() if "sample=" in ln or "branches=" in ln][:4]
+    recent = git_recent(4)
+    handoff_txt = (
+        f"# Relay Baton (Updated {stamp})\n"
+        f"Progress: {progress}\n\n"
+        f"## Last 4 Commits\n{recent}\n\n"
+        f"## Top Untouched Whales\n" + ("\n".join(whale_lines) if whale_lines else "(run decomp-turbo)") + "\n\n"
+        f"Next: Read PLAN.md + scratch/next_run_brief.txt and attack the biggest untouched family or CFG wave.\n"
+    )
+    HANDOFF.write_text(handoff_txt, encoding="utf-8")
+    print(f"Wrote {OUT} ({len(brief)} bytes) + {HANDOFF} ({len(handoff_txt)} bytes)")
 
 
 if __name__ == "__main__":

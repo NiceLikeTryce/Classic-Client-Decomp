@@ -127,6 +127,14 @@ def main() -> int:
     if len(data["units"]) > 40:
         lines.append(f"| ... ({len(data['units']) - 40} more blocks in `progress.json`) | | | | |")
 
+    if INFO_PATH.is_file():
+        info = json.loads(INFO_PATH.read_text(encoding="utf-8"))
+        base = int(info.get("total_pdata_functions", 0))
+        expected_extra = data["total_functions"] - base
+        if info.get("split_extra_entries") != expected_extra:
+            info["split_extra_entries"] = expected_extra
+            INFO_PATH.write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
+
     DOCS_PROGRESS.parent.mkdir(parents=True, exist_ok=True)
     DOCS_PROGRESS.write_text("\n".join(lines) + "\n", encoding="utf-8")
     sync_readme_and_bar(data)

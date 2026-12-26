@@ -30,11 +30,12 @@ Thank you for helping with the Classic client decompilation! This file is the pr
 - **Visual Studio 2019 (`MSVC 14.28`) & Visual Studio 2022 (`MSVC 14.29`) Build Tools (Must-have):** Builds code the exact same way the original client was compiled so matches verify cleanly.
 - **Zword (Primary code reader):** Instant lookups and readable drafts with zero startup lag. Much faster than heavier disassemblers for day-to-day work.
 - **`objdiff` (Side-by-side checker):** Shows the original piece right next to your compiled version so tiny mismatches stand out immediately.
-- **Built-in Rust Whale Radar (`rust/decomp-turbo/`):** Uses `iced-x86` and `rayon` to scan and rank the biggest remaining unmatched functions in milliseconds (`cargo build --release` inside `rust/decomp-turbo/`).
+- **Built-in Rust Whale Radar & Exact Matcher (`rust/decomp-turbo/`):** Uses `iced-x86` and `rayon` to scan and rank large/giant unmatched functions in milliseconds AND run 16-thread exact `.obj` matching (`cargo build --release` inside `rust/decomp-turbo/`).
 - **Built-in Project Helper Kit:**
   - `tools/dk.py` — One-button `[GREEN]` / `[RED]` checker (cached compile, exact verification, repo check, and progress update).
+  - `tools/sync_zword_names.py` — Exports verified function names and syncs them back into Zword so unknown functions show real callee names.
   - `tools/permute_match.py` + `tools/batch_compile.py` — Multi-core mega-pack auto-tweaker for snapping 90%+ near-misses to 100%.
-  - `tools/auto_prep.py` — Refreshes your ranked target brief in `scratch/next_run_brief.txt`.
+  - `tools/auto_prep.py` — Refreshes your ranked target brief (`scratch/next_run_brief.txt`) and compact relay baton (`scratch/handoff_note.txt`).
   - `tools/msvc_env.py` + `tools/func_cache.py` — Cached builder environments and fast SQLite index over `config/functions.csv`.
   - `tools/fuzzy_families.py` + `tools/unified_sweep.py` — Spots hidden template and call-sequence families across the binary.
   - `tools/extract_protos.py`, `tools/bulk_proto_build.py`, `tools/extract_rtti.py`, `tools/gen_master_blueprints.py` — Recovers real `.proto` blueprints, class names, and shared headers (`include/wow/master_rtti.h`, `include/wow/master_containers.h`).
