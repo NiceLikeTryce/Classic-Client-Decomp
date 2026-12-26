@@ -7,10 +7,18 @@ Single permanent, evergreen reference guide for goals, boundaries, proven mega-j
 2. **Off-the-Shelf Libraries Rule:** Auto-match untouched statically linked SDKs/libraries in bulk when they yield **50KB+ exact hits in minutes**, NEVER hand-rewrite them, and swap them cleanly during the Rust phase.
 3. **Skip Anti-Tamper / Anti-Cheat:** Never recreate legacy copy-protection or anti-tamper wrappers. Load original assets directly from the user's installed game folder and target a local private classic server.
 
-## Execution Phases
-- **Phase 1 (Done):** Base sweeps & initial boundary fixes.
-- **Phase 2 (Active — Breaking Past the Cookie-Cutter Wall):** Combine our **4 Proven Mega-Jump Engines** with **Systematic One-Off Real-Game Matching** (never walk away from a huge game neighborhood just because its functions are unique instead of identical clones!). Work through real Blizzard game subsystems (core/DB2, networking/packets, world/maps, entities/combat, rendering, animations, UI/Lua, audio), translating each subsystem to clean Rust as soon as it hits 100%.
+## Execution Phases & Milestones
+- **Phase 1 (Done):** Base sweeps, boundary fixes, and initial static library passes (`0% -> 25%+`).
+- **Phase 2 (Active — Breaking Past the Cookie-Cutter Wall):** Combine our **4 Proven Mega-Jump Engines** with **Systematic One-Off Real-Game Matching** across real Blizzard game subsystems (core/DB2, networking/packets, world/maps, entities/combat, rendering, animations, UI/Lua, audio):
+  - **Milestone 35%:** Finish 95%–99% parked giant jackpots + top `extracted/giant_whales.json` families + 8-core `sweep_cfg_*` backlog expansions.
+  - **Milestone 50%:** Lock down core shared structs in `include/wow/` and push our first complete self-contained game subsystems to **100% exact match**, immediately translating each finished subsystem into clean, behavior-identical **Rust**.
+  - **Milestone 75% -> 100%:** Complete remaining unique gameplay/rendering/UI subsystems and Rust translations.
 - **Phase 3:** Full Rust client integration & 1-to-1 verification against the local private classic server.
+
+## Zero-Overlap Work Splitting (Community & Multi-Worker Ready)
+- All open vs claimed sections live in `config/owners.json` and the live board **`docs/CLAIMS.md`** (managed by `tools/claim.py`).
+- Before starting a unit, claim it (`python tools/claim.py claim <unit> <handle>`) so solo runs, parallel workers, and community PRs never collide. Release finished or paused units with `python tools/claim.py release <unit>`.
+- Running `python tools/progress.py` automatically keeps `docs/progress-bar.svg`, `README.md`, `docs/PROGRESS.md`, and `progress.json` live and synced — and GitHub Actions CI checks `tools/check.py`, forbidden binaries, and unit tests on every push and PR.
 
 ## The 4 Proven Mega-Jump Engines (Data-Backed — ALWAYS LEAD WITH THESE!)
 Our git history proves **4 specific engines** produced almost every massive jump (**+80KB to +725KB per single batch**). Always pick from these 4:

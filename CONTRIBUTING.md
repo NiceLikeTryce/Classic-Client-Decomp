@@ -17,10 +17,10 @@ Thank you for helping with the Classic client decompilation! This file is the pr
 2. Put your own legal copy of the game file in `orig/` (or on Windows run `.\tools\setup_orig.ps1 -GameDir "C:\Path\To\GameClient"`).
 3. Run `python tools/dk.py` for a fast one-button health check and live progress count.
 4. Run `python tools/auto_prep.py` to refresh your ranked target brief in `scratch/next_run_brief.txt` (including the native Rust `decomp-turbo` giant-whale radar).
-5. Claim an open area so contributors never overlap:
+5. Browse **[docs/CLAIMS.md](docs/CLAIMS.md)** or run `claim.py` to reserve your own section so contributors never overlap:
    ```bash
-   python tools/claim.py list
-   python tools/claim.py claim src/game/block_001.cpp your-github-handle
+   python tools/claim.py list --biggest
+   python tools/claim.py claim src/game/block_010.cpp your-github-handle
    ```
 6. Inspect functions with **Zword** (fast primary draft reader) or `python tools/disasm.py sub_140001000`, and use `objdiff` with `objdiff.json` for side-by-side diffs.
 7. Verify your work with `python tools/dk.py --batch` and `python -m unittest discover -s tests`, then open a Pull Request!

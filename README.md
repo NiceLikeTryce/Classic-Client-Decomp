@@ -6,15 +6,17 @@ Helpers study their own legal copy of the game program, write matching C++ code,
 
 ## Progress
 
-![Progress bar](docs/progress-bar.svg) **25.57%**
+<!-- PROGRESS_START -->
+![Progress bar](docs/progress-bar.svg) **25.63%**
 
-Over a quarter of the game client is now matched to 100% exact accuracy (`89,743` of `247,617` functions, `10,709,584` of `41,887,963` bytes).
+Matched `89,888` of `247,502` functions (`10,729,432` of `41,860,272` bytes) to 100% exact accuracy.
+<!-- PROGRESS_END -->
 
 ## Getting Started (New Contributors & Agents)
 
 Use **[CONTRIBUTING.md](CONTRIBUTING.md)** as the primary instructions for setting up and working on this project (including Quick Start, the recommended toolbelt, and contribution rules).
 
-For live progress details, see [docs/PROGRESS.md](docs/PROGRESS.md). For deeper guides, see [PLAN.md](PLAN.md), [AGENTS.md](AGENTS.md), and [docs/PLAYBOOK.md](docs/PLAYBOOK.md).
+To pick your own section with zero overlap, see **[docs/CLAIMS.md](docs/CLAIMS.md)**. For live progress details, see [docs/PROGRESS.md](docs/PROGRESS.md). For deeper guides, see [PLAN.md](PLAN.md), [AGENTS.md](AGENTS.md), and [docs/PLAYBOOK.md](docs/PLAYBOOK.md).
 
 ## No Game Files Included
 

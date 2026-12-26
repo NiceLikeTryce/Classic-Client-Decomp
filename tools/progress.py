@@ -13,6 +13,43 @@ CSV_PATH = ROOT / "config" / "functions.csv"
 INFO_PATH = ROOT / "config" / "binary_info.json"
 DOCS_PROGRESS = ROOT / "docs" / "PROGRESS.md"
 JSON_PROGRESS = ROOT / "progress.json"
+README_PATH = ROOT / "README.md"
+SVG_BAR_PATH = ROOT / "docs" / "progress-bar.svg"
+
+
+def sync_readme_and_bar(data: dict) -> None:
+    """Keep docs/progress-bar.svg and README.md live progress section in sync automatically."""
+    pct = data["matched_percent_bytes"]
+    fill_w = round(320.0 * max(0.0, min(100.0, pct)) / 100.0, 2)
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="320" height="16" role="img" '
+        f'aria-label="Decompilation progress: {pct:.2f}%">\n'
+        f'  <title>Decompilation progress: {pct:.2f}%</title>\n'
+        f'  <rect x="0" y="0" width="320" height="16" rx="8" ry="8" fill="#8b949e" fill-opacity="0.28"/>\n'
+        f'  <rect x="0" y="0" width="{fill_w}" height="16" rx="8" ry="8" fill="#2da44e"/>\n'
+        f"</svg>\n"
+    )
+    SVG_BAR_PATH.parent.mkdir(parents=True, exist_ok=True)
+    SVG_BAR_PATH.write_text(svg, encoding="utf-8")
+
+    if README_PATH.is_file():
+        txt = README_PATH.read_text(encoding="utf-8")
+        start_tag = "<!-- PROGRESS_START -->"
+        end_tag = "<!-- PROGRESS_END -->"
+        if start_tag in txt and end_tag in txt:
+            mf = data["matched_functions"]
+            tf = data["total_functions"]
+            mb = data["matched_bytes"]
+            tb = data["total_bytes"]
+            block = (
+                f"{start_tag}\n"
+                f"![Progress bar](docs/progress-bar.svg) **{pct:.2f}%**\n\n"
+                f"Matched `{mf:,}` of `{tf:,}` functions (`{mb:,}` of `{tb:,}` bytes) to 100% exact accuracy.\n"
+                f"{end_tag}"
+            )
+            pre = txt.split(start_tag, 1)[0]
+            post = txt.split(end_tag, 1)[1]
+            README_PATH.write_text(pre + block + post, encoding="utf-8")
 
 
 def compute_progress() -> dict:
@@ -92,6 +129,7 @@ def main() -> int:
 
     DOCS_PROGRESS.parent.mkdir(parents=True, exist_ok=True)
     DOCS_PROGRESS.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    sync_readme_and_bar(data)
     print(
         f"matched {data['matched_functions']} of {data['total_functions']} functions "
         f"({data['matched_bytes']} of {data['total_bytes']} bytes, {data['matched_percent_bytes']:.2f}%)"
