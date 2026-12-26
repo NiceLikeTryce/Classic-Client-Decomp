@@ -44,6 +44,7 @@ def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     progress = run_tool("progress.py")
+    keystones = run_tool("keystone_unlockers.py", "--top", "15")
     turbo_exe = ROOT / "rust" / "decomp-turbo" / "target" / "release" / "decomp-turbo.exe"
     whales = ""
     if turbo_exe.is_file():
@@ -55,6 +56,7 @@ def main() -> None:
     brief = (
         f"Updated: {stamp}\n"
         f"=== PROGRESS ===\n{progress}\n\n"
+        f"=== KEYSTONE DOMINO UNLOCKERS (Match 1 -> Unlock Megabytes!) ===\n{keystones}\n\n"
         f"=== GIANT WHALE RADAR (decomp-turbo iced-x86) ===\n{whales}\n\n"
         f"{fuzzy}\n\n"
         f"{unified}\n\n"
@@ -62,15 +64,17 @@ def main() -> None:
     )
     OUT.write_text(brief, encoding="utf-8")
 
-    # Also write a tiny 10-line "relay baton" handoff note for instant fresh/compacted chat resumes
+    # Also write a tiny "relay baton" handoff note for instant fresh/compacted chat resumes
+    ks_lines = [ln for ln in keystones.splitlines() if "called by" in ln][:4]
     whale_lines = [ln for ln in whales.splitlines() if "sample=" in ln or "branches=" in ln][:4]
     recent = git_recent(4)
     handoff_txt = (
         f"# Relay Baton (Updated {stamp})\n"
         f"Progress: {progress}\n\n"
         f"## Last 4 Commits\n{recent}\n\n"
+        f"## Top Keystone Unlockers (Match & sync to Zword first!)\n" + ("\n".join(ks_lines) if ks_lines else "(none)") + "\n\n"
         f"## Top Untouched Whales\n" + ("\n".join(whale_lines) if whale_lines else "(run decomp-turbo)") + "\n\n"
-        f"Next: Read PLAN.md + scratch/next_run_brief.txt and attack the biggest untouched family or CFG wave.\n"
+        f"Next: Read PLAN.md + scratch/next_run_brief.txt and attack the biggest % progress win.\n"
     )
     HANDOFF.write_text(handoff_txt, encoding="utf-8")
     print(f"Wrote {OUT} ({len(brief)} bytes) + {HANDOFF} ({len(handoff_txt)} bytes)")
