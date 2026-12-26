@@ -6,9 +6,7 @@ Helpers study their own legal copy of the game program, write matching C++ code,
 
 ## Progress
 
-```text
-[█████░░░░░░░░░░░░░░░] 25.57%
-```
+![Progress bar](docs/progress-bar.svg) **25.57%**
 
 Over a quarter of the game client is now matched to 100% exact accuracy (`89,743` of `247,617` functions, `10,709,584` of `41,887,963` bytes).
 
