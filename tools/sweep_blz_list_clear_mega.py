@@ -131,8 +131,8 @@ struct ListPod {
     }
 };
 struct TSLink {
-    TSLink* prevlink;
     void* next;
+    TSLink* prevlink;
     void unlink(void* owner) {
         if (next) {
             TSLink* pl = prevlink;
