@@ -38,6 +38,7 @@ FN_STORM_ALLOC = 0x14020ACE0
 FN_GEN_POOL = 0x14220FD30
 FN_GEN_FACT = 0x14220B7A0
 FN_GMR_CTOR = 0x142212C60
+FN_GMR_CTOR12 = 0x142212CC0
 
 ANTI_RANGES = [
     (0x140180000, 0x1401D0000),
@@ -53,7 +54,7 @@ HDR = r"""#include <cstdint>
 struct BlzString { char* ptr; size_t len; size_t cap; char sso[16]; };
 extern void BlzString_Reserve(BlzString* s, size_t n);
 extern void SMemFree(void* ptr, const char* file, int line, uint32_t flags);
-struct FileDescriptor { char pad[0x50]; const void* message_types; };
+struct FileDescriptor { char pad[0x50]; const void* message_types; char pad2[8]; const void* enum_types; };
 struct DescriptorPool;
 struct MessageFactory;
 struct LogMessage { char pad[0x40]; LogMessage(int level, const char* file, int line); ~LogMessage(); LogMessage& operator<<(const char* s); };
@@ -66,14 +67,21 @@ extern void* GeneratedMessageReflection_Ctor(
     void* self, const void* desc, const void* proto, const int* offsets,
     int has_bits_offset, int unknown_fields_offset, int extensions_offset,
     MessageFactory* factory, DescriptorPool* pool, int object_size);
+extern void* GeneratedMessageReflection_Ctor12(
+    void* self, const void* desc, const void* proto, const int* offsets,
+    int has_bits_offset, int unknown_fields_offset, int extensions_offset,
+    const void* const& default_oneof, int oneof_case_offset,
+    MessageFactory* factory, DescriptorPool* pool, int object_size);
 
 extern void AddDesc_Proto();
 extern const char kCheckMsg[];
 extern const char kFileTag[];
 extern const int kOffsets[];
 extern const void* kDefaultInst;
+extern const void** kDefaultOneofPtr;
 extern const void* g_descs[256];
 extern void* g_refls[256];
+extern const void* g_enums[64];
 """
 
 
@@ -141,7 +149,7 @@ def find_assign_bounds(raw: bytes, tbase: int, call_va: int, md: Cs):
     for idx, ins in enumerate(insns):
         if ins.address - start < 700 and ins.mnemonic == "call" and ins.op_str == hex(FN_FINDFIL):
             saw_find = True
-        if ins.mnemonic == "call" and ins.op_str == hex(FN_GMR_CTOR):
+        if ins.mnemonic == "call" and ins.op_str in (hex(FN_GMR_CTOR), hex(FN_GMR_CTOR12)):
             last_gmr = idx
         if ins.mnemonic == "ret" and last_gmr != -1 and idx > last_gmr:
             # AssignDesc single-message has a second `ret` for the `if (!mem)` branch right after `mov [g_refl], 0`!
@@ -169,13 +177,13 @@ def parse_assigndesc(start: int, end: int, raw: bytes, tbase: int, md: Cs):
     # Verify exact core calls exist
     calls = [ins for ins in insns if ins.mnemonic == "call" and ins.op_str.startswith("0x")]
     c_tgts = [int(x.op_str, 16) for x in calls]
-    if FN_RESERVE not in c_tgts or FN_FINDFIL not in c_tgts or FN_GMR_CTOR not in c_tgts:
+    if FN_RESERVE not in c_tgts or FN_FINDFIL not in c_tgts or (FN_GMR_CTOR not in c_tgts and FN_GMR_CTOR12 not in c_tgts):
         return None
     # Skip if it calls unexpected helpers besides the standard AssignDesc set
     # (1st call = AddDesc_Proto; also allow ~BlzString/SMemFree/LogMessage/StormAlloc/pool/fact/GMR)
     allowed = {
         FN_RESERVE, FN_FINDFIL, FN_SMEMFREE, FN_LOG_CTOR, FN_LOG_SHL, FN_LOG_FIN,
-        FN_LOG_DTOR, FN_STORM_ALLOC, FN_GEN_POOL, FN_GEN_FACT, FN_GMR_CTOR,
+        FN_LOG_DTOR, FN_STORM_ALLOC, FN_GEN_POOL, FN_GEN_FACT, FN_GMR_CTOR, FN_GMR_CTOR12,
     }
     first_call_tgt = c_tgts[0]
     unknown = [x for x in c_tgts if x not in allowed and x != first_call_tgt]
@@ -218,9 +226,9 @@ def parse_assigndesc(start: int, end: int, raw: bytes, tbase: int, md: Cs):
     if check_line is None:
         return None
 
-    # 3. Parse every message descriptor block: pair each `call StormAlloc` with its following `call GMR_CTOR`
+    # 3. Parse every message descriptor block: pair each `call StormAlloc` with its following `call GMR_CTOR` or `GMR_CTOR12`
     sa_idxs = [i for i, x in enumerate(insns) if x.mnemonic == "call" and x.op_str == hex(FN_STORM_ALLOC)]
-    gmr_idxs = [i for i, x in enumerate(insns) if x.mnemonic == "call" and x.op_str == hex(FN_GMR_CTOR)]
+    gmr_idxs = [i for i, x in enumerate(insns) if x.mnemonic == "call" and x.op_str in (hex(FN_GMR_CTOR), hex(FN_GMR_CTOR12))]
     if not sa_idxs or len(sa_idxs) != len(gmr_idxs):
         return None
 
@@ -270,8 +278,9 @@ def parse_assigndesc(start: int, end: int, raw: bytes, tbase: int, md: Cs):
                     alloc_type = int(rhs, 0)
         if alloc_line is None:
             return None
-        # Extract GMR args from [rsp+0x20..0x48]
-        hb = uf = ext = objsz = None
+        # Extract GMR args from [rsp+0x20..0x58] (10-arg vs 12-arg oneof overload)
+        is_12 = (insns[gi].op_str == hex(FN_GMR_CTOR12))
+        hb = uf = ext = oneof_off = objsz = None
         for x in mid:
             m = re.match(r"dword ptr \[rsp \+ (0x[0-9a-f]+)\], (0x[0-9a-f]+|\d+)$", x.op_str)
             if m and x.mnemonic == "mov":
@@ -283,9 +292,11 @@ def parse_assigndesc(start: int, end: int, raw: bytes, tbase: int, md: Cs):
                     uf = val
                 elif sp_off == 0x30:
                     ext = val - 0x100000000 if val >= 0x80000000 else val
-                elif sp_off == 0x48:
+                elif is_12 and sp_off == 0x40:
+                    oneof_off = val
+                elif (is_12 and sp_off == 0x58) or (not is_12 and sp_off == 0x48):
                     objsz = val
-        if None in (hb, uf, ext, objsz):
+        if None in (hb, uf, ext, objsz) or (is_12 and oneof_off is None):
             return None
         # Detect FNV-1a loop style (`a`: xor; movzx; imul; lea vs `b`: xor; lea; imul; movzx)
         fnv_style = "a"
@@ -304,9 +315,38 @@ def parse_assigndesc(start: int, end: int, raw: bytes, tbase: int, md: Cs):
             "uf": uf,
             "ext": ext,
             "objsz": objsz,
+            "is_12": is_12,
+            "oneof_off": oneof_off,
             "fnv_style": fnv_style,
         })
         prev_end = gi + 1
+
+    # Detect trailing `enum_type(i)` stores: `mov r.., [r.. + 0x60]; (add r.., OFF;) mov [rip + ...], r..;`
+    tail_ins = insns[prev_end:]
+    enum_offs = []
+    # Also scan `msgs` gaps for interleaved `enum_type` stores? Usually at the very end after last GMR!
+    ti = 0
+    saw_60 = False
+    cur_add = 0
+    while ti < len(tail_ins):
+        x = tail_ins[ti]
+        if x.mnemonic == "mov" and x.op_str.endswith("+ 0x60]"):
+            saw_60 = True
+            cur_add = 0
+        elif saw_60 and x.mnemonic == "add":
+            m_add = re.search(r",\s*(0x[0-9a-f]+|\d+)$", x.op_str)
+            if m_add:
+                cur_add = int(m_add.group(1), 0)
+        elif saw_60 and x.mnemonic == "lea" and re.match(r"r\w+, \[r\w+ \+ (0x[0-9a-f]+|\d+)\]$", x.op_str):
+            m_lea = re.search(r"\+ (0x[0-9a-f]+|\d+)\]$", x.op_str)
+            if m_lea:
+                cur_add = int(m_lea.group(1), 0)
+        elif saw_60 and x.mnemonic == "mov" and re.match(r"qword ptr \[rip [+-] 0x[0-9a-f]+\], r\w+$", x.op_str):
+            # Ignore `g_refls[last]` store right before `enum_types`!
+            if ti > 0 and ("+ 0x60]" in tail_ins[ti - 1].op_str or tail_ins[ti - 1].mnemonic in ("add", "lea")):
+                enum_offs.append(cur_add)
+                cur_add = 0
+        ti += 1
 
     return {
         "start": start,
@@ -315,6 +355,7 @@ def parse_assigndesc(start: int, end: int, raw: bytes, tbase: int, md: Cs):
         "name_len": name_len,
         "check_line": check_line,
         "msgs": msgs,
+        "enum_offs": enum_offs,
     }
 
 
@@ -389,30 +430,45 @@ def emit_func(spec: dict, variant: str = "hoist") -> str:
                 f"    while (c_{i}) {{ seed_{i} ^= c_{i}; c_{i} = static_cast<uint8_t>(*s_{i}++); seed_{i} *= 0x01000193u; }}",
             ])
         lines.append(f"    void* mem_{i} = StormAlloc({m['alloc_sz']}, {m['alloc_type']}, {src_lit}, seed_{i}, {m['alloc_line']});")
+        if m.get("is_12"):
+            ctor_expr = (
+                f"GeneratedMessageReflection_Ctor12(\n"
+                f"            mem_{i}, g_descs[{i}], kDefaultInst, kOffsets,\n"
+                f"            {m['hb']}, {m['uf']}, {m['ext']}, *kDefaultOneofPtr, {m['oneof_off']}, generated_factory(), generated_pool(), {m['objsz']})"
+            )
+        else:
+            ctor_expr = (
+                f"GeneratedMessageReflection_Ctor(\n"
+                f"            mem_{i}, g_descs[{i}], kDefaultInst, kOffsets,\n"
+                f"            {m['hb']}, {m['uf']}, {m['ext']}, generated_factory(), generated_pool(), {m['objsz']})"
+            )
         if use_tern:
-            lines.extend([
-                f"    g_refls[{i}] = mem_{i} ? GeneratedMessageReflection_Ctor(",
-                f"        mem_{i}, g_descs[{i}], kDefaultInst, kOffsets,",
-                f"        {m['hb']}, {m['uf']}, {m['ext']}, generated_factory(), generated_pool(), {m['objsz']}) : nullptr;",
-            ])
+            lines.append(f"    g_refls[{i}] = mem_{i} ? {ctor_expr} : nullptr;")
         elif use_assign_first:
             lines.extend([
                 f"    void* r_{i} = nullptr;",
-                f"    if (mem_{i}) r_{i} = GeneratedMessageReflection_Ctor(",
-                f"        mem_{i}, g_descs[{i}], kDefaultInst, kOffsets,",
-                f"        {m['hb']}, {m['uf']}, {m['ext']}, generated_factory(), generated_pool(), {m['objsz']});",
+                f"    if (mem_{i}) r_{i} = {ctor_expr};",
                 f"    g_refls[{i}] = r_{i};",
             ])
         else:
             lines.extend([
                 f"    if (mem_{i}) {{",
-                f"        g_refls[{i}] = GeneratedMessageReflection_Ctor(",
-                f"            mem_{i}, g_descs[{i}], kDefaultInst, kOffsets,",
-                f"            {m['hb']}, {m['uf']}, {m['ext']}, generated_factory(), generated_pool(), {m['objsz']});",
+                f"        g_refls[{i}] = {ctor_expr};",
                 "    } else {",
                 f"        g_refls[{i}] = nullptr;",
                 "    }",
             ])
+    # Emit `enum_types` via a single cached `const char* et` when >= 2 enums share it!
+    eoffs = spec.get("enum_offs", [])
+    if eoffs:
+        src_e = "static_cast<const FileDescriptor*>(g_descs[0])->enum_types" if "gfile" in variant else "file->enum_types"
+        if len(eoffs) >= 2:
+            lines.append(f"    const char* et = static_cast<const char*>({src_e});")
+            for ei, eoff in enumerate(eoffs):
+                lines.append(f"    g_enums[{ei}] = et + {eoff};" if eoff else f"    g_enums[{ei}] = et;")
+        else:
+            eoff = eoffs[0]
+            lines.append(f"    g_enums[0] = {src_e};" if eoff == 0 else f"    g_enums[0] = static_cast<const char*>({src_e}) + {eoff};")
     lines.append("}")
     return "\n".join(lines)
 
@@ -498,10 +554,13 @@ def main():
     near = []
     for variant in (
         "hoist_auto_tern",
+        "hoist_auto_tern_gfile",
         "hoist_auto",
         "hoist_allb_tern",
+        "hoist_allb_tern_gfile",
         "hoist_allb",
         "hoist_tern",
+        "hoist_tern_gfile",
         "hoist",
         "hoist_af",
         "post_auto_tern",
