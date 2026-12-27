@@ -13,6 +13,8 @@
 // - od_cast_hook_14124BA6C     (0x14124BA6C,   962/  962B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 // - od_log_dump_14124D58C      (0x14124D58C, 1,003/1,003B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 // - od_hit_result_14123F9A0    (0x14123F9A0,   981/  981B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// - od_sock_count_14125A454    (0x14125A454,   914/  914B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// - od_find_pair_141247448     (0x141247448,   857/  857B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 #include "wow/data.h"
 #include "wow/stub.h"
 #include <cstring>
@@ -1477,6 +1479,142 @@ extern "C" void od_hit_result_14123F9A0(OdHitPkt* pkt) {
     }
     bool flag = f3_attr_142376580(rec, 3, 0x2000000) ? 1 : 0;
     f3_send_1412839c0(&g1, &g0, id, d1, d2, d3, d4, d5, f34, flag, 0, f3_get_p_140228f80(pkt->buf)->f48.get());
+}
+
+extern "C" {
+    bool  a5_is_local_14124a170(OdSockUnit* u);
+    OdSockBag* a5_get_bag_14124a110(OdSockUnit* u);
+    OdSockItem* a5_bag_item_1413d1030(OdSockBag* b, u32 slot);
+    bool  a5_item_ok_14124b2e0(OdSockSub180* s);
+    OdCastGuid* a5_guid_1401ff190(void* sub10);
+    OdSockSlotRec* a5_slot_rec_1412457a0(OdCastGuid* g, u32 slot);
+    i32   a5_rec_ok_14124b310(OdSockSlotRec* r);
+    u32   a5_item_gem_1411f4890(OdSockSub180* s, u32 idx);
+    void  a5_get_smart_141246ee4(void* db, OdSockGemSmart* out, u32 id);
+    void  a5_rel_1407e5a60(void* p);
+    void* a5_db_lookup_1408644b0(void* db, u32 id, u32 a, bool* found);
+    u32   a5_prop_mask_141200520(const OdSockGemPropBody* p);
+    extern u8 g_db_item_a5_142cfda50[1];
+    extern u8 g_db_gem_a5_142cdc200[1];
+}
+__forceinline bool OdSockGemSmart::has() const { return ptr != nullptr; }
+__forceinline OdSockGemSmart::operator bool() const { return has() != false; }
+__forceinline void OdSockGemSmart::release() {
+    OdSockGemSmart* self = this;
+    if (self->ptr) a5_rel_1407e5a60(self->ptr);
+}
+__forceinline OdSockGemSmart::~OdSockGemSmart() { release(); }
+__forceinline OdSockGemDbRec* OdSockGemSmart::operator->() const { return ptr; }
+__forceinline u32 OdSockGemPropBody::get_mask() const { return a5_prop_mask_141200520(this); }
+__forceinline OdSockItem* OdSockBag::get_item(u32 slot) { return a5_bag_item_1413d1030(this, slot); }
+__forceinline u32 OdSockSub180::get_gem(u32 i) { return a5_item_gem_1411f4890(this, i); }
+template<typename T>
+__forceinline T* db_get_a5(void* db, u32 id) {
+    bool found;
+    return static_cast<T*>(a5_db_lookup_1408644b0(db, id, 0, &found));
+}
+
+extern "C" void od_sock_count_14125A454(OdSockUnit* u) {
+    memset(&u->sock_cnt, 0, sizeof(u->sock_cnt));
+    for (u32 slot = 0; slot <= 0x12; ++slot) {
+        OdSockItem* it = nullptr;
+        OdSockSlotRec* sr = nullptr;
+        if (a5_is_local_14124a170(u)) {
+            it = a5_get_bag_14124a110(u)->get_item(slot);
+            if (!it || !a5_item_ok_14124b2e0(&it->sub180)) continue;
+        } else {
+            sr = a5_slot_rec_1412457a0(a5_guid_1401ff190(u->sub10), slot);
+            if (!sr || !a5_rec_ok_14124b310(sr)) continue;
+        }
+        for (u32 g = 0; g < 3; ++g) {
+            u32 gid = 0;
+            if (a5_is_local_14124a170(u)) {
+                gid = it->sub180.get_gem(g);
+            } else {
+                gid = sr->gems[g].id;
+            }
+            if (!gid) continue;
+            OdSockGemSmart sm;
+            a5_get_smart_141246ee4(g_db_item_a5_142cfda50, &sm, gid);
+            if (static_cast<bool>(sm)) {
+                OdSockGemProp* prop = db_get_a5<OdSockGemProp>(g_db_gem_a5_142cdc200, sm->prop_id);
+                if (prop && (prop->body.get_mask() ? true : false)) {
+                    if (prop->body.get_mask() & 1) u->sock_cnt[0]++;
+                    if (prop->body.get_mask() & 2) u->sock_cnt[1]++;
+                    if (prop->body.get_mask() & 4) u->sock_cnt[2]++;
+                    if (prop->body.get_mask() & 8) u->sock_cnt[3]++;
+                }
+            }
+        }
+    }
+}
+
+extern "C" {
+    void* f47_rec_1423765e0(u32 id);
+    bool  f47_attr_142376580(void* rec, u32 idx, u32 mask);
+    u32   f47_a_141244130(OdFindSub180* s);
+    u32   f47_b_141246920(OdFindSub180* s);
+    void  f47_collect_141111fc0(u32 b, u32 a, u32 id, OdFindSVec* out);
+    void  f47_dtor_141203dcc(OdFindSVec* v);
+    short f47_key_1411fc2b0(const OdFindItemKey* k);
+    void* f47_db_lookup_1408644b0(void* db, i32 key, u32 a, bool* found);
+    OdFindKey4* f47_make_key_140a53830(OdFindKey4* out, i32 key);
+    OdFindObj* f47_find_141252428(OdFindMap* m, const OdFindKey4* k);
+    extern u8 g_db_47_142cf6100[1];
+}
+__forceinline OdFindSVec::~OdFindSVec() { f47_dtor_141203dcc(this); }
+__forceinline u32 OdFindSVecBase::base_size() const { return count; }
+__forceinline OdFindItem*& OdFindSVecBase::base_at(size_t i) {
+    OdFindSVecBase* self = this;
+    return self->ptr[i];
+}
+__forceinline u32 OdFindSVec::size() const {
+    if (cap == -1) {
+        return base_size();
+    } else {
+        return cap;
+    }
+}
+__forceinline OdFindItem*& OdFindSVec::operator[](size_t i) {
+    if (cap == -1) {
+        return base_at(i);
+    } else {
+        return reinterpret_cast<OdFindItem**>(this)[i];
+    }
+}
+__forceinline short OdFindItemKey::get_key() const { return f47_key_1411fc2b0(this); }
+__forceinline u32 OdFindPairVec::size() const { return count; }
+__forceinline OdFindPair& OdFindPairVec::operator[](u32 i) { return ptr[i]; }
+__forceinline OdFindObj* OdFindMap::find(const OdFindKey4* k) {
+    OdFindMap* self = this;
+    return f47_find_141252428(self, k);
+}
+template<typename T>
+__forceinline T* db_get_47(void* db, i32 id) {
+    bool found;
+    return static_cast<T*>(f47_db_lookup_1408644b0(db, id, 0, &found));
+}
+
+extern "C" OdFindPair* od_find_pair_141247448(OdFindUnit* u, u32 id) {
+    void* rec = f47_rec_1423765e0(id);
+    if (!f47_attr_142376580(rec, 0, 0x20)) return nullptr;
+    OdFindSVec vec;
+    vec.cap = 0;
+    u32 a = f47_a_141244130(&u->sub180);
+    u32 b = f47_b_141246920(&u->sub180);
+    f47_collect_141111fc0(b, a, id, &vec);
+    if (vec.size() == 0) return nullptr;
+    void* rec2 = db_get_47<void>(g_db_47_142cf6100, vec[0]->f08.get_key());
+    if (!rec2) return nullptr;
+    OdFindKey4 k;
+    OdFindObj* obj = u->map_11ca0.find(f47_make_key_140a53830(&k, vec[0]->f08.get_key()));
+    if (!obj) return nullptr;
+    for (u32 i = 0; i < obj->pairs.size(); ++i) {
+        OdFindPair* p = &obj->pairs[i];
+        if (p->id != id) continue;
+        return p;
+    }
+    return nullptr;
 }
 
 } // namespace wow

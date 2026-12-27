@@ -1395,4 +1395,114 @@ struct OdHitPkt {
     u8 buf[1];                        // +0x20
 };
 
+// Verified Tier 1 /Od gem socket count layouts (0x14125A454, 914/914B mm=0).
+struct OdSockBag;
+struct OdSockItem;
+struct OdSockSub180 {
+    u8 pad[1];
+    u32 get_gem(u32 i);
+};
+struct OdSockBag {
+    u8 pad[1];
+    OdSockItem* get_item(u32 slot);
+};
+struct OdSockItem {
+    u8 pad00[0x180];
+    OdSockSub180 sub180;              // +0x180
+};
+struct OdSockGemSlot {
+    u32 id;
+    u8 pad[0x74];
+};
+struct OdSockSlotRec {
+    u8 pad00[0xc0];
+    OdSockGemSlot gems[3];            // +0xc0, stride 0x78
+};
+struct OdSockGemDbRec {
+    u8 pad00[0xfc];
+    u16 prop_id;                      // +0xfc
+};
+static_assert(offsetof(OdSockGemDbRec, prop_id) == 0xfc, "OdSockGemDbRec::prop_id offset");
+
+struct OdSockGemSmart {
+    OdSockGemDbRec* ptr;
+    void release();
+    ~OdSockGemSmart();
+    bool has() const;
+    explicit operator bool() const;
+    OdSockGemDbRec* operator->() const;
+};
+struct OdSockGemPropBody {
+    u8 pad[1];
+    u32 get_mask() const;
+};
+struct OdSockGemProp {
+    OdSockGemPropBody body;
+};
+struct OdSockUnit {
+    u8 pad00[0x10];
+    u8 sub10[1];                      // +0x10
+    u8 pad11[0x11e57];
+    u32 sock_cnt[4];                  // +0x11e68
+};
+static_assert(offsetof(OdSockUnit, sock_cnt) == 0x11e68, "OdSockUnit::sock_cnt offset");
+
+// Verified Tier 1 /Od item pair lookup layouts (0x141247448, 857/857B mm=0).
+struct OdFindItemKey {
+    u8 b[1];
+    short get_key() const;
+};
+struct OdFindItem {
+    u8 pad00[8];
+    OdFindItemKey f08;                // +0x08
+};
+struct OdFindSVecBase {
+    u32 count;
+    u32 pad;
+    OdFindItem** ptr;
+    u32 base_size() const;
+    OdFindItem*& base_at(size_t i);
+};
+struct OdFindSVec : OdFindSVecBase {
+    u8 buf[0xf0];
+    i32 cap;                          // +0x100
+    ~OdFindSVec();
+    u32 size() const;
+    OdFindItem*& operator[](size_t i);
+};
+static_assert(offsetof(OdFindSVec, cap) == 0x100, "OdFindSVec::cap offset");
+
+struct OdFindPair {
+    u32 id;
+    u32 val;
+};
+struct OdFindPairVec {
+    u32 count;
+    u32 pad;
+    OdFindPair* ptr;
+    u32 size() const;
+    OdFindPair& operator[](u32 i);
+};
+struct OdFindObj {
+    u8 pad00[0x30];
+    OdFindPairVec pairs;              // +0x30
+};
+struct OdFindKey4 {
+    u32 a;
+};
+struct OdFindMap {
+    u8 b[0xc0];
+    OdFindObj* find(const OdFindKey4* k);
+};
+struct OdFindSub180 {
+    u8 pad[1];
+};
+struct OdFindUnit {
+    u8 pad00[0x180];
+    OdFindSub180 sub180;              // +0x180
+    u8 pad181[0x11b1f];
+    OdFindMap map_11ca0;              // +0x11ca0
+};
+static_assert(offsetof(OdFindUnit, map_11ca0) == 0x11ca0, "OdFindUnit::map_11ca0 offset");
+
 } // namespace wow
