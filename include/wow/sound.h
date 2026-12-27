@@ -1,6 +1,7 @@
 #pragma once
 
 #include "wow/types.h"
+#include <cstddef>
 
 namespace wow {
 
@@ -398,5 +399,54 @@ struct FmodMpegDecoder {
     u32 read_bits(i32 count) noexcept;
     i32 reset() noexcept;
 };
+
+// FMOD SFX Reverb DSP core engine (0x608B embedded in FmodDspSfxReverb at +0x1E0).
+// Covers input downmixer (0x141D34F30), delay bank alloc (0x141D34E20),
+// buffer clearers (0x141D35C10 / 0x141D35C50), and free_delay_lines (0x141D36050).
+struct FmodSfxReverbEngine {
+    u8 pad0[0x08];                    // +0x000
+    f32* input_buf;                   // +0x008
+    i32 input_len;                    // +0x010
+    u8 pad14[0x20];                   // +0x014..+0x033
+    u32 state_a[2];                   // +0x034..+0x03B
+    u8 pad3c[0x18];                   // +0x03C..+0x053
+    u32 state_b[2];                   // +0x054..+0x05B
+    u8 pad5c[0x1AC];                  // +0x05C..+0x207
+    f32* filter_state_a;              // +0x208 (8 floats / 0x20B)
+    f32* filter_state_b;              // +0x210 (24 floats / 0x60B)
+    u8 pad218[0xD8];                  // +0x218..+0x2EF
+    f32* delay_bufs[8];               // +0x2F0..+0x32F
+    u8 pad330[0x80];                  // +0x330..+0x3AF
+    i32 delay_len[8];                 // +0x3B0..+0x3CF
+    u8 pad3d0[0x08];                  // +0x3D0..+0x3D7
+    i32 delay_mask[8];                // +0x3D8..+0x3F7
+    i32 delay_pos[8];                 // +0x3F8..+0x417
+    u8 pad418[0x60];                  // +0x418..+0x477
+    f32* early_buf;                   // +0x478
+    u8 pad480[0x80];                  // +0x480..+0x4FF
+    i32 early_len;                    // +0x500
+    u8 pad504[0x54];                  // +0x504..+0x557
+    f32* late_buf;                    // +0x558
+    u8 pad560[0x38];                  // +0x560..+0x597
+    i32 late_len;                     // +0x598
+    u8 pad59c[0x24];                  // +0x59C..+0x5BF
+    f32* ap_buf_a;                    // +0x5C0
+    f32* ap_buf_b;                    // +0x5C8
+    u8 pad5d0[0x10];                  // +0x5D0..+0x5DF
+    i32 ap_len_a;                     // +0x5E0
+    i32 ap_len_b;                     // +0x5E4
+
+    i32 alloc_delay_lines(void* memory, const f32* delay_ms, f32 sample_rate) noexcept;
+    void free_delay_lines() noexcept;
+    void downmix_to_mono(u32 length, i32 in_channels, const f32* in_buf, f32 gain) noexcept;
+    void clear_input_buf() noexcept;
+    void clear_buffers() noexcept;
+    i32 process(const f32* in_buf, f32* out_buf, u32 length, i32 channels) noexcept;
+};
+static_assert(offsetof(FmodSfxReverbEngine, delay_bufs) == 0x2F0, "FmodSfxReverbEngine::delay_bufs must be at +0x2F0");
+static_assert(offsetof(FmodSfxReverbEngine, delay_len) == 0x3B0, "FmodSfxReverbEngine::delay_len must be at +0x3B0");
+static_assert(offsetof(FmodSfxReverbEngine, delay_mask) == 0x3D8, "FmodSfxReverbEngine::delay_mask must be at +0x3D8");
+static_assert(offsetof(FmodSfxReverbEngine, early_buf) == 0x478, "FmodSfxReverbEngine::early_buf must be at +0x478");
+static_assert(offsetof(FmodSfxReverbEngine, ap_len_b) == 0x5E4, "FmodSfxReverbEngine::ap_len_b must be at +0x5E4");
 
 } // namespace wow
