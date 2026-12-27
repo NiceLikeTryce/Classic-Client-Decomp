@@ -18,6 +18,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
+import re
 import subprocess
 import sys
 import time
@@ -96,10 +98,44 @@ def check_cpp(cpp_rel: str, msvc_ver: str, apply_matches: bool) -> int:
     return 1
 
 
+def check_new_module_hygiene() -> list[str]:
+    """Enforces the Module-First rule on newly created/staged src/**/*.cpp files."""
+    proc = subprocess.run(
+        ["git", "status", "--porcelain", "src/"],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        return []
+    now = time.time()
+    issues: list[str] = []
+    for ln in proc.stdout.splitlines():
+        if len(ln) < 4:
+            continue
+        code = ln[:2]
+        rel = ln[3:].strip().strip('"')
+        if not rel.endswith(".cpp"):
+            continue
+        p = ROOT / rel
+        if not p.is_file():
+            continue
+        is_staged_new = code[0] == "A"
+        is_fresh_new = code == "??" and (now - os.path.getmtime(p)) < 1800
+        if not (is_staged_new or is_fresh_new):
+            continue
+        if re.search(r"wave\d+", p.name, re.IGNORECASE):
+            issues.append(f"{rel}: banned numbered wave file (put code in a real module file instead)")
+        txt = p.read_text(encoding="utf-8", errors="replace")
+        if '#include "wow/' not in txt:
+            issues.append(f"{rel}: must #include its real module header from include/wow/ (and wow/stub.h for unbuilt methods)")
+    return issues
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="One-button Green/Red checker for Classic Decomp.")
     ap.add_argument("cpp", nargs="?", help="Optional C++ file to compile and byte-verify")
-    ap.add_argument("--msvc", default="14.29", help="MSVC version: 14.29 (default) or 14.28")
+    ap.add_argument("--msvc", default="14.28", help="MSVC version: 14.28 (default) or 14.29")
     ap.add_argument("--apply", action="store_true", help="Apply exact matches to config/functions.csv")
     ap.add_argument("--batch", action="store_true", help="Run check + progress update + auto_prep brief")
     args = ap.parse_args()
@@ -113,10 +149,15 @@ def main() -> int:
         print(f"[RED] Repo check failed: {'; '.join(errors[:3])}")
         return 1
 
-    data = progress_mod.compute_progress()
     if args.batch:
+        hygiene = check_new_module_hygiene()
+        if hygiene:
+            print(f"[RED] Module-first hygiene failed: {'; '.join(hygiene[:3])}")
+            return 1
         progress_mod.main()
         subprocess.run([sys.executable, str(ROOT / "tools" / "auto_prep.py")], cwd=str(ROOT), capture_output=True)
+
+    data = progress_mod.compute_progress()
 
     dt = time.perf_counter() - t0
     print(
