@@ -196,6 +196,35 @@ struct TactEncodingWrapper {
 };
 static_assert(offsetof(TactEncodingWrapper, impl) == 0x10, "TactEncodingWrapper::impl must be at +0x10");
 
+// Build-Packages/tact_streaming/1.18.1.18/source/AsyncStreamer.cpp
+// Verified field offsets from 0x1421B9390.
+struct TactRefControlBlock {
+    virtual void slot_00() = 0;
+    virtual void slot_08() = 0;
+    virtual void destroy_object() = 0; // +0x10
+    virtual void delete_this() = 0;    // +0x18
+    long strong_refs;                  // +0x08
+    long weak_refs;                    // +0x0C
+};
+static_assert(offsetof(TactRefControlBlock, strong_refs) == 0x08, "TactRefControlBlock::strong_refs must be at +0x08");
+static_assert(offsetof(TactRefControlBlock, weak_refs) == 0x0C, "TactRefControlBlock::weak_refs must be at +0x0C");
+
+struct TactAsyncRequest {
+    u8 pad0[0x58];                     // +0x00..+0x57
+    TactRefControlBlock* owner_ctrl;   // +0x58 (verified at 0x1421B9400)
+    void* buf_ptr;                     // +0x60 (verified at 0x1421B93E9)
+    u64 buf_len;                       // +0x68
+    long long buf_cap;                 // +0x70 (sign bit = inline SSO, verified at 0x1421B93E2)
+    u8 pad78[0x10];                    // +0x78..+0x87
+    uintptr_t callback_tag;            // +0x88 (bit 0 = heap ptr, verified at 0x1421B939A)
+
+    ~TactAsyncRequest() noexcept;
+};
+static_assert(offsetof(TactAsyncRequest, owner_ctrl) == 0x58, "TactAsyncRequest::owner_ctrl must be at +0x58");
+static_assert(offsetof(TactAsyncRequest, buf_ptr) == 0x60, "TactAsyncRequest::buf_ptr must be at +0x60");
+static_assert(offsetof(TactAsyncRequest, buf_cap) == 0x70, "TactAsyncRequest::buf_cap must be at +0x70");
+static_assert(offsetof(TactAsyncRequest, callback_tag) == 0x88, "TactAsyncRequest::callback_tag must be at +0x88");
+
 // Build-Packages/bnl_downloader/2.2.0.6/source/downloader/StandardDownloaderImpl.cpp (50 linked funcs).
 struct StandardDownloaderImpl : BnlRefBase {
     void* context;                    // +0x20
