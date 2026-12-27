@@ -554,4 +554,15 @@ struct FmodCodecRegistry {
     static void reset() noexcept;
 };
 
+// FMOD speaker/channel layout mixer (upmix at 0x141D40CD0).
+struct FmodChannelMixer {
+    i32 upmix_to_speakers(
+        f32* out_buf,
+        const f32* in_buf,
+        i32 out_channels,
+        i32 in_channels,
+        i32 length) noexcept;
+    void reset() noexcept;
+};
+
 } // namespace wow

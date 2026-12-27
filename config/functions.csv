@@ -182901,9 +182901,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141D40440,0x01D40440,326,sub_141D40440,wip,src/game/block_117.cpp,0x0298F608
 0x0000000141D405B0,0x01D405B0,1469,sub_141D405B0,wip,src/game/block_117.cpp,0x02B05BDC
 0x0000000141D40B70,0x01D40B70,32,sub_141D40B70,matched,src/game/block_117.cpp,0x02B05B8C
-0x0000000141D40B83,0x01D40B83,906,sub_141D40B83,wip,src/game/block_117.cpp,0x02B05B98
-0x0000000141D40F10,0x01D40F10,477,sub_141D40F10,wip,src/game/block_117.cpp,0x02B05B98
-0x0000000141D40F3A,0x01D40F3A,33,sub_141D40F3A,todo,src/game/block_117.cpp,0x02B05BB8
+0x0000000141D40B83,0x01D40B83,333,sub_141D40B83,wip,src/game/block_117.cpp,0x02B05B98
+0x0000000141D40CD0,0x01D40CD0,636,fmod_channel_mixer_upmix_to_speakers,matched,src/sound/fmod_channel_mixer.cpp,
+0x0000000141D40F4C,0x01D40F4C,417,sub_141D40F10,wip,src/game/block_117.cpp,0x02B05B98
 0x0000000141d40f50,0x01d40f50,226,cfg15_141d40f50,matched,src/game/cfg_lifter_v15_super_combo.cpp,
 0x0000000141D410B7,0x01D410B7,54,sub_141D410B7,wip,src/game/block_117.cpp,0x02B05C04
 0x0000000141D410F0,0x01D410F0,97,sub_141D410F0,wip,src/game/block_117.cpp,0x02B05C04
