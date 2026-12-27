@@ -182613,7 +182613,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141D2FB80,0x01D2FB80,350,sub_141D2FB80,wip,src/game/block_116.cpp,0x02B0525C
 0x0000000141D2FCDE,0x01D2FCDE,12,sub_141D2FCDE,wip,src/game/block_116.cpp,0x02B05280
 0x0000000141D2FCF0,0x01D2FCF0,79,sub_141D2FCF0,todo,src/game/block_116.cpp,0x029900F8
-0x0000000141d2fd40,0x01D2FD40,1968,sub_141D2FD40,wip,src/game/block_116.cpp,
+0x0000000141d2fd40,0x01D2FD40,1680,sub_141D2FD40,wip,src/game/block_116.cpp,
+0x0000000141D303D0,0x01D303D0,287,fmod_mpeg_parse_xing_header,matched,src/sound/fmod_mpeg.cpp,
+0x0000000141D304EF,0x01D304EF,1,sub_141D304EF,wip,src/game/block_116.cpp,
 0x0000000141d304f0,0x01D304F0,130,fmod_mpeg_read_bits,matched,src/sound/fmod_mpeg.cpp,
 0x141D30572,0x1D30572,14,sub_141D30572,wip,src/game/block_116.cpp,
 0x141D30580,0x1D30580,108,fmod_mpeg_read_bits_fast,matched,src/sound/fmod_mpeg.cpp,

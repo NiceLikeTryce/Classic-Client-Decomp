@@ -4,13 +4,46 @@
 
 #include "wow/sound.h"
 #include "wow/stub.h"
+#include <cstring>
 
 extern "C" void* fmod_memset(void* dst, int val, wow::u64 n);
 
 namespace wow {
 
-i32 FmodMpegDecoder::parse_xing_header(const u8*, u8*, u32*) noexcept {
-    WOW_STUB_RET("FmodMpegDecoder::parse_xing_header", 0);
+// Target: 0x141D303D0 (287B)
+i32 FmodMpegDecoder::parse_xing_header(const u8* frame, u8* toc_out, u32* frames_out) noexcept {
+    i32 mode = frame[3] >> 6;
+    i32 offset;
+    if (frame[1] & 8) {
+        offset = (mode == 3) ? 21 : 36;
+    } else {
+        offset = (mode != 3) ? 21 : 13;
+    }
+    const u8* p = frame + offset;
+    if (std::strncmp(reinterpret_cast<const char*>(p), "Xing", 4) != 0) {
+        return 0x19;
+    }
+    const u8* d = p + 7;
+    u8 flags = *d;
+    ++d;
+    if (flags & 1) {
+        if (frames_out) {
+            *frames_out = *d++; *frames_out <<= 8;
+            *frames_out |= *d++; *frames_out <<= 8;
+            *frames_out |= *d++; *frames_out <<= 8;
+            *frames_out |= *d++;
+        }
+        state->has_xing_frames = 1;
+    }
+    if (flags & 4) {
+        if (toc_out) {
+            for (i32 i = 0; i < 100; ++i) {
+                toc_out[i] = *d++;
+            }
+        }
+        state->has_xing_toc = 1;
+    }
+    return 0;
 }
 
 // Target: 0x141D304F0 (130B)
