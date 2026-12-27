@@ -28150,6 +28150,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001403d1ce0,0x003D1C60,20,?SkipField@UnknownFieldSetFieldSkipper@internal@protobuf@google@@UEAA_NPEAVCodedInputStream@io@34@I@Z,matched,,
 0x00000001403D1D00,0x003D1D00,11,sub_1403D1D00,matched,src/game/gx_api.cpp,
 0x00000001403d1d10,0x003D1D0B,324,?SkipField@WireFormatLite@internal@protobuf@google@@SA_NPEAVCodedInputStream@io@34@I@Z,matched,,
+0x00000001403d1e60,0x003D1E60,612,?SkipField@WireFormatLite@internal@protobuf@google@@SA_NPEAVCodedInputStream@io@34@IPEAVCodedOutputStream@634@@Z,matched,src/third_party/protobuf-2.6.1/google/protobuf/wire_format_lite.cc,
 0x00000001403D1EA0,0x003D1EA0,66,sub_1403D1EA0,todo,src/game/block_015.cpp,0x0298F634
 0x00000001403D1EF0,0x003D1EF0,71,sub_1403D1EF0,wip,src/game/block_015.cpp,0x0298F634
 0x00000001403D1F50,0x003D1F50,62,sub_1403D1F50,wip,src/game/block_015.cpp,0x0298F608
@@ -46034,6 +46035,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014067C995,0x0067C995,17,sub_14067C995,wip,src/game/block_025.cpp,0x029D7B00
 0x000000014067C9B0,0x0067C9B0,96,sub_14067C9B0,wip,src/game/block_025.cpp,0x029D5D38
 0x000000014067CA10,0x0067CA10,1300,sub_14067CA10,todo,src/game/block_025.cpp,0x029D8050
+0x000000014067cd00,0x0067CD00,1013,??$blp_sc_w12d@$02$03$00$0A@$00$0M@@@YAXPEBU?$MipRangeT@$00@@PEBX11@Z,matched,src/game/blp_composite_wave12_mega.cpp,
 0x000000014067CF24,0x0067CF24,17,sub_14067CF24,wip,src/game/block_025.cpp,0x029D806C
 0x000000014067CF40,0x0067CF40,92,sub_14067CF40,wip,src/game/block_025.cpp,0x029D5BFC
 0x000000014067CF9C,0x0067CF9C,1065,sub_14067CF9C,todo,src/game/block_025.cpp,0x029D7560
@@ -218526,9 +218528,11 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014221ac60,0x0221ac60,418,?ComputeUnknownFieldsSize@WireFormat@internal@protobuf@googl,matched,src/third_party/protobuf-2.6.1/google/protobuf/wire_format.cc,
 0x000000014221ae10,0x0221ae10,173,pb_ComputeUnknownMessageSetItemsSize@WireFormat@internal@protobuf@google,matched,src/lib/bnet_proto_fieldvec/wire_format_nogs_cpp17_fp.cpp,
 0x000000014221aec0,0x0221aec0,386,?FieldByteSize@WireFormat@internal@protobuf@google@@SAHPEBVF,matched,src/third_party/protobuf-2.6.1/google/protobuf/wire_format.cc,
+0x000000014221b050,0x0221B050,1504,?FieldDataOnlyByteSize@WireFormat@internal@protobuf@google@@SAHPEBVFieldDescriptor@34@AEBVMessage@34@@Z,matched,src/third_party/protobuf-2.6.1/google/protobuf/wire_format.cc,
 0x000000014221B4D0,0x0221B4D0,285,sub_14221B4D0,wip,src/game/block_136.cpp,0x02B47A78
 0x000000014221b630,0x0221B5F0,160,?MessageSetItemByteSize@WireFormat@internal@protobuf@google@@SAHPEBVFieldDescriptor@34@AEBVMessage@34@@Z,matched,src/game/block_136.cpp,0x02B47A78
 0x000000014221b6d0,0x0221B6D0,49,?MessageSize@WireFormatLite@internal@protobuf@google@@SAHAEBVMessageLite@34@@Z,matched,,
+0x000000014221b710,0x0221B710,3516,?ParseAndMergeField@WireFormat@internal@protobuf@google@@SA_NIPEBVFieldDescriptor@34@PEAVMessage@34@PEAVCodedInputStream@io@34@@Z,matched,src/third_party/protobuf-2.6.1/google/protobuf/wire_format.cc,
 0x000000014221B8D0,0x0221B8D0,285,sub_14221B8D0,wip,src/game/block_136.cpp,0x02A6EED8
 0x000000014221B9F0,0x0221B9F0,513,sub_14221B9F0,todo,src/game/block_136.cpp,0x02B47B10
 0x000000014221BC00,0x0221BC00,319,sub_14221BC00,wip,src/game/block_136.cpp,0x02B47B10
@@ -218901,6 +218905,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014222DC30,0x0222DC30,147,sub_14222DC30,wip,src/game/block_136.cpp,0x02ACC3C8
 0x000000014222DCD0,0x0222DCD0,149,sub_14222DCD0,wip,src/game/block_136.cpp,0x02ACC3C8
 0x000000014222DCE0,0x0222DCE0,24,sub_14222DCE0,matched,src/game/gx_api.cpp,
+0x000000014222dd00,0x0222DD00,97,?PrintString@FieldValuePrinter@TextFormat@protobuf@google@@UEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBV56@@Z,matched,src/third_party/protobuf-2.6.1/google/protobuf/text_format.cc,
 0x000000014222DD70,0x0222DD70,317,sub_14222DD70,wip,src/game/block_136.cpp,0x02A4E6BC
 0x000000014222DE50,0x0222DE50,29,sub_14222DE50,matched,src/game/gx_api.cpp,
 0x000000014222de70,0x0222de70,33,call_wrap_14222de70,matched,src/game/call_forwarders_auto.cpp,
@@ -218936,6 +218941,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014222EEAD,0x0222EEAD,16,sub_14222EEAD,todo,,
 0x000000014222EEB0,0x0222EEB0,29,sub_14222EEB0,matched,src/game/gx_api.cpp,
 0x000000014222EEC0,0x0222EEC0,55,sub_14222EEC0,wip,src/game/block_136.cpp,0x0298F608
+0x000000014222eed0,0x0222EED0,1045,?PrintUnknownFields@Printer@TextFormat@protobuf@google@@AEBAXAEBVUnknownFieldSet@34@AEAVTextGenerator@1234@@Z,matched,src/third_party/protobuf-2.6.1/google/protobuf/text_format.cc,
 0x000000014222EF00,0x0222EF00,237,sub_14222EF00,wip,src/game/block_136.cpp,0x029901A8
 0x000000014222EFF0,0x0222EFF0,178,sub_14222EFF0,wip,src/game/block_136.cpp,0x02991954
 0x000000014222F0B0,0x0222F0B0,16,sub_14222F0B0,wip,src/game/block_136.cpp,0x02B48364
@@ -220147,8 +220153,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014225AA03,0x0225AA03,73,sub_14225AA03,wip,src/game/block_137.cpp,0x02B4B8C0
 0x000000014225AA50,0x0225AA50,46,sub_14225AA50,todo,src/game/block_137.cpp,0x029902D4
 0x000000014225aa90,0x0225AA80,147,?FastHex32ToBuffer@protobuf@google@@YAPEADIPEAD@Z,matched,src/game/block_137.cpp,
-0x000000014225AB30,0x0225AB30,72,sub_14225AB30,todo,src/game/block_137.cpp,0x029902D4
-0x000000014225AB80,0x0225AB80,8,sub_14225AB80,matched,src/game/block_023.cpp,0x029915CC
+0x000000014225ab30,0x0225AB30,295,?FastHex64ToBuffer@protobuf@google@@YAPEAD_KPEAD@Z,matched,src/third_party/protobuf-2.6.1/google/protobuf/stubs/strutil.cc,
 0x000000014225AC10,0x0225AC10,27,sub_14225AC10,todo,src/game/block_137.cpp,0x0298F614
 0x000000014225AC50,0x0225AC50,79,sub_14225AC50,wip,src/game/block_137.cpp,0x02AE9214
 0x000000014225ac60,0x0225ac60,180,?FastHexToBuffer@protobuf@google@@YAPEADHPEAD@Z,matched,src/third_party/protobuf-2.6.1/google/protobuf/stubs/strutil.cc,
