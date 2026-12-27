@@ -537,4 +537,21 @@ struct FmodPcmResampler {
         i32 channels) noexcept;
 };
 
+// FMOD codec registry entry and active-ID collector (0x141CD4240).
+struct FmodCodecSlot {
+    u8 id;                            // +0x00
+    u8 pad1[4];                       // +0x01..+0x04
+    u8 active;                        // +0x05
+    u8 pad6[0x32];                    // +0x06..+0x37
+};
+static_assert(sizeof(FmodCodecSlot) == 0x38, "FmodCodecSlot must be 0x38 bytes");
+
+struct FmodCodecRegistry {
+    static constexpr i32 kSlotCount = 26;
+    static constexpr i32 kMaxCodecId = 256;
+
+    static i32 collect_ids() noexcept;
+    static void reset() noexcept;
+};
+
 } // namespace wow
