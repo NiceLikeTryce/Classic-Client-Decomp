@@ -94,6 +94,17 @@ def main() -> None:
     out = (proc.stdout or proc.stderr or "").strip()
     print(f"Zword interop-import (rc={proc.returncode}): {out[:400]}")
 
+    # Also sync verified struct/class field layouts from include/wow/*.h into Zword
+    types_script = ROOT / "tools" / "sync_zword_types.py"
+    if types_script.is_file():
+        tcmd = [sys.executable, str(types_script)]
+        if args.dry_run:
+            tcmd.append("--check")
+        tproc = subprocess.run(tcmd, cwd=str(ROOT), capture_output=True, text=True)
+        tout = (tproc.stdout or tproc.stderr or "").strip()
+        if tout:
+            print(tout)
+
 
 if __name__ == "__main__":
     main()

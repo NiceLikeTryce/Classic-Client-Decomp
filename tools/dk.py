@@ -154,6 +154,12 @@ def main() -> int:
         if hygiene:
             print(f"[RED] Module-first hygiene failed: {'; '.join(hygiene[:3])}")
             return 1
+        mod_build = ROOT / "tools" / "build_modules.py"
+        if mod_build.is_file():
+            mproc = subprocess.run([sys.executable, str(mod_build), "--msvc", args.msvc], cwd=str(ROOT), capture_output=True, text=True)
+            if mproc.returncode != 0:
+                print((mproc.stdout or mproc.stderr or "[RED] Whole-module build failed").strip())
+                return 1
         progress_mod.main()
         subprocess.run([sys.executable, str(ROOT / "tools" / "auto_prep.py")], cwd=str(ROOT), capture_output=True)
 

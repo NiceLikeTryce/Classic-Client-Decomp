@@ -55,10 +55,12 @@ def main() -> None:
         whales = (wres.stdout or "").strip()
     fuzzy = run_tool("fuzzy_families.py", "--top", "10", "--min-size", "64")
     unified = run_tool("unified_sweep.py", "--top", "10", "--min-size", "64")
+    src_queue = run_tool("source_file_queue.py", "--top", "15") if (ROOT / "extracted" / "module_map.json").is_file() else ""
     targets = run_tool("next_targets.py", "--limit", "10")
     brief = (
         f"Updated: {stamp}\n"
         f"=== PROGRESS ===\n{progress}\n\n"
+        f"=== ORIGINAL BLIZZARD SOURCE-FILE QUEUE (Tier 1 -> 5, File-by-File!) ===\n{src_queue}\n\n"
         f"=== KEYSTONE DOMINO UNLOCKERS (Match 1 -> Unlock Megabytes!) ===\n{keystones}\n\n"
         f"=== SMEMFREE CALLER GOLDMINE ===\n{smemfree}\n\n"
         f"=== GIANT WHALE RADAR (decomp-turbo iced-x86) ===\n{whales}\n\n"
@@ -70,12 +72,14 @@ def main() -> None:
 
     # Also write a tiny "relay baton" handoff note for instant fresh/compacted chat resumes
     ks_lines = [ln for ln in keystones.splitlines() if "called by" in ln][:4]
+    sf_lines = [ln for ln in src_queue.splitlines() if "[T" in ln][:5]
     whale_lines = [ln for ln in whales.splitlines() if "sample=" in ln or "branches=" in ln][:4]
     recent = git_recent(4)
     handoff_txt = (
         f"# Relay Baton (Updated {stamp})\n"
         f"Progress: {progress}\n\n"
         f"## Last 4 Commits\n{recent}\n\n"
+        f"## Top Original Blizzard Source Files (Tier 1 -> 5)\n" + ("\n".join(sf_lines) if sf_lines else "(run source_file_queue.py)") + "\n\n"
         f"## Top Keystone Unlockers (Match & sync to Zword first!)\n" + ("\n".join(ks_lines) if ks_lines else "(none)") + "\n\n"
         f"## Top Untouched Whales\n" + ("\n".join(whale_lines) if whale_lines else "(run decomp-turbo)") + "\n\n"
         f"Next: Read PLAN.md + scratch/next_run_brief.txt and attack the biggest % progress win.\n"
