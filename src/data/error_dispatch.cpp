@@ -3,6 +3,8 @@
 // - od_packet_14123D174      (0x14123D174, 2,409/2,409B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 // - od_state_build_141242E94 (0x141242E94, 2,031/2,031B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 // - od_clear_141241408       (0x141241408, 2,163/2,163B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// - od_state_apply_1412420F4 (0x1412420F4, 2,021/2,021B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// - od_pkt_build_14123DAE0   (0x14123DAE0, 1,403/1,403B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 #include "wow/data.h"
 #include "wow/stub.h"
 #include <intrin.h>
@@ -602,6 +604,220 @@ extern "C" void od_clear_141241408(OdClearUnit* u, u32 id, i32 a2, i32 a3) {
     if (fn_14124a170_u(u)) fn_1417c84f0(id);
     fn_1412f4e90(u);
     if (fn_14124a170_u(u)) fn_14124ea10(u, id);
+}
+
+extern "C" {
+    void  fn_1415e98e0(const OdApplyGuid* g);
+    void  fn_141042700(OdApplyGuid g);
+    void  fn_141042720(OdApplyGuid g);
+    void* fn_1410cfcf0(u32 id);
+    void  fn_141042940(const OdApplyGuid* g, void* p);
+    void  fn_141042920(const OdApplyGuid* g, void* p);
+    void  fn_141042600(OdApplyGuid g, bool flag);
+    void  fn_1410426a0(OdApplyGuid g);
+    void  fn_141042820(OdApplyGuid g);
+    void  fn_141042760(OdApplyGuid g);
+    void  fn_1410427a0(OdApplyGuid g);
+    void  fn_141042660(OdApplyGuid g);
+    void  fn_1410427c0(const OdApplyGuid* g, void* p);
+    void  fn_141042680(OdApplyGuid g);
+    void  fn_1410423e0(OdApplyGuid g);
+    OdApplyObj* apply_lookup_141485370(const OdApplyGuidInner* g, u32 ctx, const char* file, u32 line);
+    void  fn_1412f8410(OdApplyObj* o);
+    void  fn_141042840(OdApplyGuid g);
+    bool  apply_check_guid_141204a60(const OdApplyGuidInner* g);
+    void  fn_1415f36d0(const OdApplyGuid* g);
+    void  fn_1415f36c0(const OdApplyGuid* g, u32 a);
+    OdApplyGuid* init_guid_140427050(OdApplyGuid* out);
+    void  fn_1401ff120(const OdApplyGuid* g, OdApplyGuid* tmp, u32 a, void* rec, u32 b, u32 c);
+    void  fn_1410428a0(OdApplyGuid g);
+    extern u8 g_db_142ccca50[1];
+}
+
+__forceinline const OdApplyGuid* OdApplySubGuid::get() const { return present ? &g : nullptr; }
+__forceinline void apply_call_2940(OdApplyGuid g, void* p) { fn_141042940(&g, p); }
+__forceinline void apply_call_2920(OdApplyGuid g, void* p) { fn_141042920(&g, p); }
+__forceinline void apply_call_27c0(OdApplyGuid g, void* p) { fn_1410427c0(&g, p); }
+__forceinline bool OdApplyGuid::is_valid() const { return apply_check_guid_141204a60(&in); }
+__forceinline void* apply_lookup_rec(u32 id) {
+    bool found;
+    return db_lookup_1408644b0(g_db_142ccca50, id, 0, reinterpret_cast<u32*>(&found));
+}
+
+extern "C" void od_state_apply_1412420F4(const OdApplyGuid* g, u32 mask, const OdApplyState* old_s, const OdApplyState* new_s) {
+    u16 diff;
+    if (mask & 2) {
+        diff = old_s->flags ^ new_s->flags;
+        if (diff & 0xc) {
+            fn_1415e98e0(g);
+            fn_141042700(*g);
+            fn_141042720(*g);
+            apply_call_2940(*g, fn_1410cfcf0(new_s->f02));
+            apply_call_2920(*g, fn_1410cfcf0(new_s->f02));
+            mask &= ~0x44u;
+        }
+        if (diff & 1) {
+            fn_141042600(*g, (new_s->flags & 1) != 0);
+        }
+        fn_1410426a0(*g);
+    }
+    if (mask & 1) {
+        fn_141042820(*g);
+    }
+    if (mask & 0x100) {
+        fn_141042760(*g);
+    }
+    if (mask & 4) {
+        fn_141042700(*g);
+        fn_141042720(*g);
+    }
+    if (mask & 8) {
+        fn_1410427a0(*g);
+    }
+    if (mask & 0x10) {
+        fn_141042660(*g);
+    }
+    if (mask & 0x20) {
+        fn_141042660(*g);
+    }
+    if (mask & 0x40) {
+        apply_call_2940(*g, fn_1410cfcf0(new_s->f02));
+        apply_call_2920(*g, fn_1410cfcf0(new_s->f02));
+    }
+    if (mask & 0x80) {
+        apply_call_27c0(*g, fn_1410cfcf0(new_s->f02));
+    }
+    if ((old_s->flags & 0x12) != (new_s->flags & 0x12)) {
+        fn_141042680(*g);
+    }
+    if (mask & 0x1000) {
+        fn_1410423e0(*g);
+    }
+    const OdApplyGuid* old_sub = old_s->sub.get();
+    const OdApplyGuid* new_sub = new_s->sub.get();
+    if (mask & 0x20000) {
+        OdApplyObj* o;
+        if (old_sub) {
+            o = apply_lookup_141485370(&old_sub->in, get_ctx_140518e00(), kFile_1427c1ae0, 0x4d4);
+            if (o) fn_1412f8410(o);
+        }
+        if (new_sub) {
+            o = apply_lookup_141485370(&new_sub->in, get_ctx_140518e00(), kFile_1427c1ae0, 0x4db);
+            if (o) fn_1412f8410(o);
+        }
+        fn_141042840(*g);
+    }
+    if (new_sub && new_sub->is_valid()) {
+        OdApplyGuid sg = *new_sub;
+        if (mask & 0x40000) {
+            fn_1415f36d0(&sg);
+        }
+        if (mask & 0x80000) {
+            fn_1415f36c0(&sg, 3);
+        }
+        if (mask & 0x100000) {
+            fn_141042700(sg);
+            fn_141042720(sg);
+        }
+        if (mask & 0x200000) {
+            fn_1410427a0(sg);
+        }
+        if (mask & 0x400000) {
+            fn_1410423e0(sg);
+        }
+    }
+    if (mask & 0x2000) {
+        void* rec = apply_lookup_rec(new_s->f28);
+        if (rec) {
+            OdApplyGuid t;
+            fn_1401ff120(g, init_guid_140427050(&t), 0, rec, 0, 3);
+        } else {
+            OdApplyGuid t;
+            fn_1401ff120(g, init_guid_140427050(&t), 0, rec, 3, 0);
+        }
+    }
+    if (mask & 0x4000) {
+        fn_1410428a0(*g);
+    }
+}
+
+extern "C" {
+    void ctor_vecs_141203808(OdBuildVecs* v);
+    void dtor_tri_14125d04c(OdBuildTriVec* v);
+    void dtor_pair_14125d008(OdBuildPairVec* v);
+    void resize_tri_14125ef30(OdBuildTriVec* v, u32 n);
+    void resize_pair_14125ee78(OdBuildPairVec* v, u32 n);
+    OdBuildPayload* build_get_p_140228f80(void* p);
+    OdBuildKey* build_init_tmp_140427050(OdBuildKey* out);
+    void build_ctx_init_1418676f0(OdBuildCtx* c, OdBuildPayload* p, OdBuildKey* k, u32 a, void* f270, u32 f14);
+    void build_ctx_run_14186b780(OdBuildCtx* c);
+    void send_141868200(void* f70, OdBuildVecs* v, u32 f28, u32 all_f, u32 f20, u32 f24, u32 f64_0, u32 f64_1);
+    void* build_lookup_141485370(OdBuildPayload* p, u32 ctx, const char* file, u32 line);
+    void apply_1412eb9e0(void* obj, const OdBuildPos* pos, u32 flag);
+}
+
+__forceinline u64 OdBuildTriVec::size() const { return count; }
+__forceinline OdBuildTri& OdBuildTriVec::operator[](u32 i) { return ptr[i]; }
+__forceinline const OdBuildTri& OdBuildTriVec::operator[](u32 i) const { return ptr[i]; }
+__forceinline u64 OdBuildPairVec::size() const { return count; }
+__forceinline OdBuildPair& OdBuildPairVec::operator[](u32 i) { return ptr[i]; }
+__forceinline const OdBuildPair& OdBuildPairVec::operator[](u32 i) const { return ptr[i]; }
+__forceinline u32 OdBuildFixedU32x2::operator[](size_t i) const { return d[i]; }
+__forceinline OdBuildVecs::OdBuildVecs() { ctor_vecs_141203808(this); }
+__forceinline OdBuildTriVec::~OdBuildTriVec() { dtor_tri_14125d04c(this); }
+__forceinline OdBuildPairVec::~OdBuildPairVec() { dtor_pair_14125d008(this); }
+__forceinline void OdBuildTriVec::resize(u64 n) { resize_tri_14125ef30(this, static_cast<u32>(n)); }
+__forceinline void OdBuildPairVec::resize(u64 n) { resize_pair_14125ee78(this, static_cast<u32>(n)); }
+__forceinline void OdBuildCtx::init(OdBuildPayload* p, OdBuildKey* k, u32 a, void* f270, u32 f14) {
+    build_ctx_init_1418676f0(this, p, k, a, f270, f14);
+}
+
+extern "C" void od_pkt_build_14123DAE0(OdBuildPacket* pkt) {
+    OdBuildVecs v;
+    OdBuildPayload* p = build_get_p_140228f80(pkt->opt_buf);
+    OdBuildPos pos;
+    pos.y = p->f1c;
+    pos.x = p->f18;
+
+    u32 n = static_cast<u32>(p->f30.size());
+    v.tris.resize(n);
+    u32 i;
+    for (i = 0; i < n; ++i) {
+        v.tris[i].a = p->f30[i].a;
+        v.tris[i].b = p->f30[i].b;
+        v.tris[i].c = p->f30[i].c;
+    }
+
+    n = static_cast<u32>(p->f48.size());
+    v.pairs.resize(n);
+    for (i = 0; i < n; ++i) {
+        v.pairs[i].a = p->f48[i].a;
+        v.pairs[i].b = p->f48[i].b;
+    }
+
+    u32 flags = p->f60;
+    bool b0 = (flags & 2) != 0;
+    bool b1 = (flags & 4) != 0;
+    bool b2 = (flags & 8) != 0;
+    bool b3 = (flags & 0x10) != 0;
+    bool b4 = (flags & 0x40) != 0;
+    bool b5 = (flags & 0x80) != 0;
+
+    u32 f14 = p->f14;
+    void* f270 = build_get_p_140228f80(pkt->opt_buf)->f270;
+    OdBuildKey k;
+    OdBuildCtx c;
+    c.init(reinterpret_cast<OdBuildPayload*>(&p->guid), build_init_tmp_140427050(&k), 2, f270, f14);
+    build_ctx_run_14186b780(&c);
+
+    u32 f64_1 = p->f64[1];
+    u32 f64_0 = p->f64[0];
+    send_141868200(build_get_p_140228f80(pkt->opt_buf)->f70, &v, p->f28, (b0 && b1 && b2 && b3 && b4 && b5), p->f20, p->f24, f64_0, f64_1);
+
+    void* obj = build_lookup_141485370(reinterpret_cast<OdBuildPayload*>(&p->guid), get_ctx_140518e00(), kFile_1427c1ae0, 0xb01);
+    if (obj) {
+        apply_1412eb9e0(obj, &pos, 1);
+    }
 }
 
 } // namespace wow

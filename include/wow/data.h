@@ -763,4 +763,128 @@ static_assert(offsetof(OdClearUnit, sub180) == 0x180, "OdClearUnit::sub180 offse
 static_assert(offsetof(OdClearUnit, map_11ca0) == 0x11ca0, "OdClearUnit::map_11ca0 offset");
 static_assert(offsetof(OdClearUnit, vecs_11d60) == 0x11d60, "OdClearUnit::vecs_11d60 offset");
 
+// Verified Tier 1 /Od state-apply diff handler layouts (0x1412420F4, 2,021/2,021B mm=0).
+struct OdApplyObj {
+    u8 pad[1];
+};
+struct OdApplyGuidInner {
+    float f[4];
+};
+struct OdApplyGuid {
+    OdApplyGuidInner in;
+    bool is_valid() const;
+    OdApplyObj* lookup(u32 ctx, const char* file, u32 line) const;
+};
+static_assert(sizeof(OdApplyGuid) == 0x10, "OdApplyGuid size");
+
+struct OdApplySubGuid {
+    OdApplyGuid g;                    // +0x00
+    u8 pad10[0x1e8];
+    u8 present;                       // +0x1f8
+    const OdApplyGuid* get() const;
+};
+static_assert(offsetof(OdApplySubGuid, present) == 0x1f8, "OdApplySubGuid::present offset");
+
+struct OdApplyState {
+    u16 flags;                        // +0x00
+    u8  f02;                          // +0x02
+    u8  pad03[0x25];
+    u32 f28;                          // +0x28
+    u8  pad2c[0x15c];
+    OdApplySubGuid sub;               // +0x188
+};
+static_assert(offsetof(OdApplyState, f28) == 0x28, "OdApplyState::f28 offset");
+static_assert(offsetof(OdApplyState, sub) == 0x188, "OdApplyState::sub offset");
+
+// Verified Tier 1 /Od packet-builder layouts (0x14123DAE0, 1,403/1,403B mm=0).
+struct OdBuildTri {
+    u32 a;
+    u32 b;
+    u32 c;
+};
+static_assert(sizeof(OdBuildTri) == 0x0c, "OdBuildTri size");
+
+struct OdBuildPair {
+    u32 a;
+    u32 b;
+};
+static_assert(sizeof(OdBuildPair) == 0x08, "OdBuildPair size");
+
+struct OdBuildTriVec {
+    OdBuildTri* ptr;
+    u64 count;
+    u64 cap;
+    u64 size() const;
+    OdBuildTri& operator[](u32 i);
+    const OdBuildTri& operator[](u32 i) const;
+    void resize(u64 n);
+    ~OdBuildTriVec();
+};
+struct OdBuildPairVec {
+    OdBuildPair* ptr;
+    u64 count;
+    u64 cap;
+    u64 size() const;
+    OdBuildPair& operator[](u32 i);
+    const OdBuildPair& operator[](u32 i) const;
+    void resize(u64 n);
+    ~OdBuildPairVec();
+};
+struct OdBuildVecs {
+    OdBuildTriVec tris;               // +0x00
+    OdBuildPairVec pairs;             // +0x18
+    OdBuildVecs();
+};
+static_assert(offsetof(OdBuildVecs, pairs) == 0x18, "OdBuildVecs::pairs offset");
+
+struct OdBuildFixedU32x2 {
+    u32 d[2];
+    u32 operator[](size_t i) const;
+};
+struct OdBuildGuid0 {
+    u8 b[0x10];
+};
+struct OdBuildPayload {
+    OdBuildGuid0 guid;                // +0x00
+    u8 pad10[0x04];
+    u32 f14;                          // +0x14
+    u32 f18;                          // +0x18
+    u32 f1c;                          // +0x1c
+    u8  f20;                          // +0x20
+    u8 pad21[3];
+    u32 f24;                          // +0x24
+    u32 f28;                          // +0x28
+    u8 pad2c[4];
+    OdBuildTriVec f30;                // +0x30
+    OdBuildPairVec f48;               // +0x48
+    u32 f60;                          // +0x60
+    OdBuildFixedU32x2 f64;            // +0x64
+    u8 pad6c[4];
+    u8 f70[0x200];                    // +0x70
+    u8 f270[1];                       // +0x270
+};
+static_assert(offsetof(OdBuildPayload, f30) == 0x30, "OdBuildPayload::f30 offset");
+static_assert(offsetof(OdBuildPayload, f48) == 0x48, "OdBuildPayload::f48 offset");
+static_assert(offsetof(OdBuildPayload, f60) == 0x60, "OdBuildPayload::f60 offset");
+static_assert(offsetof(OdBuildPayload, f64) == 0x64, "OdBuildPayload::f64 offset");
+static_assert(offsetof(OdBuildPayload, f70) == 0x70, "OdBuildPayload::f70 offset");
+static_assert(offsetof(OdBuildPayload, f270) == 0x270, "OdBuildPayload::f270 offset");
+
+struct OdBuildPacket {
+    u8 pad00[0x20];
+    u8 opt_buf[1];                    // +0x20
+};
+struct OdBuildPos {
+    u32 x;
+    u32 y;
+};
+struct OdBuildKey {
+    u64 a;
+    u64 b;
+};
+struct OdBuildCtx {
+    u8 b[0x50];
+    void init(OdBuildPayload* p, OdBuildKey* k, u32 a, void* f270, u32 f14);
+};
+
 } // namespace wow
