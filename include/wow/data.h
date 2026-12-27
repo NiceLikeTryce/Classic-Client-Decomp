@@ -1148,4 +1148,148 @@ struct OdFlagUnit {
 static_assert(offsetof(OdFlagUnit, sub10) == 0x10, "OdFlagUnit::sub10 offset");
 static_assert(offsetof(OdFlagUnit, sube9a0) == 0xe9a0, "OdFlagUnit::sube9a0 offset");
 
+// Verified Tier 1 /Od slot-array sync layouts (0x14125A8C8, 1,140/1,140B mm=0).
+struct OdSyncGuid {
+    float a;
+    float b;
+    float c;
+    float d;
+};
+static_assert(sizeof(OdSyncGuid) == 0x10, "OdSyncGuid size");
+
+struct OdSyncPair {
+    u32 id;
+    u8  idx;
+    u8  pad[3];
+};
+struct OdSyncPairVec {
+    OdSyncPair* ptr;
+    u64 count;
+    u64 cap;
+    u64 size() const;
+    OdSyncPair& operator[](u32 i);
+};
+struct OdSyncSub80 {
+    u8 idx;
+    u8 pad[7];
+    u8 data[0x78];
+};
+static_assert(sizeof(OdSyncSub80) == 0x80, "OdSyncSub80 size");
+
+struct OdSyncSub80Vec {
+    OdSyncSub80* ptr;
+    u64 count;
+    u64 cap;
+    u64 size() const;
+    OdSyncSub80& operator[](u32 i);
+};
+struct OdSyncU32Vec {
+    u32* ptr;
+    u64 count;
+    u64 cap;
+    u64 size() const;
+    u32& operator[](u8 i);
+};
+struct OdSyncEntry {
+    OdSyncGuid f00;                   // +0x00
+    u8 f10[0x78];                     // +0x10
+    u8 slot;                          // +0x88
+    u8 flag89;                        // +0x89
+    u8 pad8a[6];
+    OdSyncPairVec pairs;              // +0x90
+    OdSyncSub80Vec subs;              // +0xa8
+    OdSyncU32Vec ids;                 // +0xc0
+    u8 padd8[0x18];
+};
+static_assert(sizeof(OdSyncEntry) == 0xf0, "OdSyncEntry size");
+static_assert(offsetof(OdSyncEntry, slot) == 0x88, "OdSyncEntry::slot offset");
+static_assert(offsetof(OdSyncEntry, pairs) == 0x90, "OdSyncEntry::pairs offset");
+static_assert(offsetof(OdSyncEntry, subs) == 0xa8, "OdSyncEntry::subs offset");
+static_assert(offsetof(OdSyncEntry, ids) == 0xc0, "OdSyncEntry::ids offset");
+
+struct OdSyncEntryVec {
+    OdSyncEntry* ptr;
+    u64 count;
+    u64 size() const;
+    OdSyncEntry& operator[](u32 i);
+};
+struct OdSyncFixedU32x5 {
+    u32 d[5];
+    void clear();
+    u32& ref(u8 i);
+    u32& operator[](u8 i);
+};
+struct OdSyncDstSlot {
+    OdSyncGuid f00;                   // +0x00
+    u8 f10[0x78];                     // +0x10
+    u32 f88[13];                      // +0x88
+    u8 padbc[4];
+    u8 fc0[3][0x78];                  // +0xc0
+    OdSyncFixedU32x5 f228;            // +0x228
+    u16 f23c;                         // +0x23c
+    u8 pad23e[2];
+};
+static_assert(sizeof(OdSyncDstSlot) == 0x240, "OdSyncDstSlot size");
+
+struct OdSyncDstTable {
+    u8 pad00[0x10];
+    OdSyncDstSlot slots[1];           // +0x10
+};
+
+// Verified Tier 1 /Od equip-slot update layouts (0x14125AD3C, 507/507B mm=0).
+struct OdEquipUnit {
+    u8 pad00[0x10];
+    u8 sub10[1];                      // +0x10
+};
+
+// Verified Tier 1 /Od reward-notify handler layouts (0x14124E504, 1,217/1,217B mm=0).
+struct OdRewardOptSub {
+    u8 b[0x58];
+    u8 present;
+    const OdRewardOptSub* get() const;
+};
+struct OdRewardPkt {
+    u8 pad00[0x10];
+    u8 status;                        // +0x10
+    u8 pad11[7];
+    OdRewardOptSub sub;               // +0x18
+};
+struct OdRewardResult {
+    u64 money;                        // +0x00
+    i32 item_id[5];                   // +0x08
+    i32 item_cnt[5];                  // +0x1c
+    i32 cur_id[5];                    // +0x30
+    i32 cur_cnt[5];                   // +0x44
+    u32 f58;                          // +0x58
+    u32 f5c;                          // +0x5c
+};
+static_assert(offsetof(OdRewardResult, item_id) == 0x08, "OdRewardResult::item_id offset");
+static_assert(offsetof(OdRewardResult, item_cnt) == 0x1c, "OdRewardResult::item_cnt offset");
+static_assert(offsetof(OdRewardResult, cur_id) == 0x30, "OdRewardResult::cur_id offset");
+static_assert(offsetof(OdRewardResult, cur_cnt) == 0x44, "OdRewardResult::cur_cnt offset");
+static_assert(offsetof(OdRewardResult, f58) == 0x58, "OdRewardResult::f58 offset");
+static_assert(offsetof(OdRewardResult, f5c) == 0x5c, "OdRewardResult::f5c offset");
+
+struct OdRewardSmartRef {
+    void* ptr;
+    void release();
+    ~OdRewardSmartRef();
+    bool has() const;
+    explicit operator bool() const;
+};
+struct OdRewardCurRec {
+    u8 pad[1];
+};
+struct OdRewardItemBuf {
+    u32 item_id;
+    u8 pad[0x7c];
+    OdRewardItemBuf();
+    ~OdRewardItemBuf();
+};
+struct OdRewardToast {
+    u8 b[0x168];
+    OdRewardToast();
+    ~OdRewardToast();
+};
+
 } // namespace wow
