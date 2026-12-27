@@ -1,7 +1,9 @@
-// Tier 1 data module: /Od /Ob1 /Oi /Os dispatch handler
+// Tier 1 data module: /Od /Ob1 /Oi /Os dispatch & packet handlers
 // - od_dispatch_141252C04 (0x141252C04, 1,796/1,796B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// - od_packet_14123D174   (0x14123D174, 2,409/2,409B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 #include "wow/data.h"
 #include "wow/stub.h"
+#include <malloc.h>
 
 namespace wow {
 
@@ -153,6 +155,142 @@ extern "C" u32 od_dispatch_141252C04(u32 handle, OdDispatchMsg* msg) {
         break;
     }
     return 1;
+}
+
+extern "C" {
+    void     fn_14186b5f0();
+    OdPacketPayload* get_p_140228f80(void* p);
+    bool     fn_141869670(u32 f20, u32 a, u32 f24, u32 f2818_1, u32 f23d0, void* f2410, void* cb);
+    void     init_arr_141202c84(OdScopedPairArr* out, OdPair8* buf, u64 cnt, u32 a);
+    u32      get_ctx_140518e00();
+    OdPacketObj* lookup_141485370(OdPacketPayload* p, u32 ctx, const char* file, u32 line);
+    bool     check_14124a120(const void* p, u32 sz);
+    void     apply_1412eb8b0(OdPacketObj* obj, OdScopedPairArr* arr);
+    void*    get_guid_141246720();
+    bool     check_guid_141204a60(const void* g);
+    void     obj180_ctor_140a9b550(OdReplyPacket* o);
+    void     obj180_dtor_1401ff120(OdReplyPacket* o);
+    OdReplySub* obj180_get_140228f80(void* p);
+    void     obj180_send_1402bd910(OdReplyPacket* o);
+    void     init_eh_140201540(void* dst, u32 elem_sz, u32 cnt, void* fn);
+    u32      fn_141869590(void* f27f8, void* arr, u32 cnt);
+    void     ctx_init_1418676f0(OdReqCtx* c, OdPacketPayload* p, OdGuid16f* f10, u32 a, const void* f228, u32 f20);
+    bool     ctx_run_14186b780(OdReqCtx* c);
+    void     fn_14186b530(void* fde0, void* arr, u32 res);
+    bool     fn_1418685b0(u32 f20, const void* f28, const void* f23d0, u32 f23a8, u32 f23ac, u32 f2818_0, u32 f2818_1);
+    void     fn_14186b610(u32 f2398, u32 f239c, const void* f1998, const void* f1d98, u32 f23a4, const void* f1e98, const void* f2298);
+    void     init_h78_141202eb0(OdHandle78* h, void* f2810);
+    void     use_h78_14109c160(OdHandle78* h);
+    void     dtor_h78_140c70f70(OdHandle78* h);
+
+    void cb_1411f8c68();
+    void elem_init_1412037cc();
+    extern const char kFile_1427c1ae0[];
+}
+
+__forceinline u64 OdArr8::size() const noexcept { return count; }
+__forceinline const OdPair8& OdArr8::operator[](u32 i) const noexcept { return ptr[i]; }
+__forceinline u64 OdArr4::size() const noexcept { return count; }
+__forceinline const u32& OdArr4::operator[](size_t i) const noexcept { return ptr[i]; }
+__forceinline const u32& OdFixedU32x4::operator[](size_t i) const noexcept { return data[i]; }
+__forceinline const OdSub2410* OdSub2410Wrap::ptr() const noexcept { return &inner; }
+__forceinline OdPacketObj* OdPacketPayload::lookup(u32 ctx, const char* file, u32 line) noexcept {
+    return lookup_141485370(this, ctx, file, line);
+}
+__forceinline bool OdBytes10::check(u32 sz) const noexcept {
+    return check_14124a120(this, sz);
+}
+__forceinline OdScopedPairArr::~OdScopedPairArr() {
+    for (u32 i = 0; i < count; ++i) {}
+}
+
+extern "C" void od_packet_14123D174(OdPacket* pkt) {
+    fn_14186b5f0();
+    u8 flag_buf[1] = {};
+    void* cb = &cb_1411f8c68;
+    const void* f2410 = get_p_140228f80(pkt->opt_buf)->f2410.ptr();
+    u32 f23d0 = get_p_140228f80(pkt->opt_buf)->f23d0;
+    u32 f2818_1 = get_p_140228f80(pkt->opt_buf)->f2818[1];
+    u32 f24 = get_p_140228f80(pkt->opt_buf)->f24;
+    u32 f20 = get_p_140228f80(pkt->opt_buf)->f20;
+    u8 ok = fn_141869670(f20, 1, f24, f2818_1, f23d0, const_cast<void*>(f2410), cb);
+
+    u32 cnt = static_cast<u32>(get_p_140228f80(pkt->opt_buf)->f27e0.size());
+    OdScopedPairArr arr;
+    init_arr_141202c84(&arr, static_cast<OdPair8*>(_alloca(cnt * sizeof(OdPair8))), cnt, 1);
+    for (u32 i = 0; i < cnt; ++i) {
+        u32 a = get_p_140228f80(pkt->opt_buf)->f27e0[i].a;
+        arr.ptr[i].b = a;
+        u32 b = get_p_140228f80(pkt->opt_buf)->f27e0[i].b;
+        arr.ptr[i].a = b;
+    }
+
+    u32 ctx_id = get_ctx_140518e00();
+    OdPacketObj* obj = get_p_140228f80(pkt->opt_buf)->lookup(ctx_id, kFile_1427c1ae0, 0xab3);
+    if (obj && !obj->f10.check(0x10)) {
+        apply_1412eb8b0(obj, &arr);
+    }
+    if (obj && obj->f10.check(0x10) && check_guid_141204a60(get_guid_141246720())) {
+        OdReplyPacket o;
+        obj180_ctor_140a9b550(&o);
+        const OdGuid16f* g;
+        if (check_guid_141204a60(&get_p_140228f80(pkt->opt_buf)->f10)) {
+            g = &get_p_140228f80(pkt->opt_buf)->f10;
+        } else {
+            g = &get_p_140228f80(pkt->opt_buf)->f00;
+        }
+        const OdGuid16f* gp = g;
+        obj180_get_140228f80(o.buf)->g = *gp;
+        obj180_get_140228f80(o.buf)->f10 = get_p_140228f80(pkt->opt_buf)->f20;
+        obj180_get_140228f80(o.buf)->f14 = 5;
+        obj180_send_1402bd910(&o);
+        obj180_dtor_1401ff120(&o);
+        return;
+    }
+
+    u32 first = get_p_140228f80(pkt->opt_buf)->f23b8.size() ? get_p_140228f80(pkt->opt_buf)->f23b8[0] : 0;
+    u8 buf[0x200];
+    init_eh_140201540(buf, 0x10, 0x20, &elem_init_1412037cc);
+    u32 res = fn_141869590(&get_p_140228f80(pkt->opt_buf)->f27f8, buf, 0x20);
+    OdReqCtx c;
+    u32 p_f20 = get_p_140228f80(pkt->opt_buf)->f20;
+    const void* p_f228 = &get_p_140228f80(pkt->opt_buf)->f228;
+    OdGuid16f* p_f10 = &get_p_140228f80(pkt->opt_buf)->f10;
+    OdPacketPayload* p_self = get_p_140228f80(pkt->opt_buf);
+    ctx_init_1418676f0(&c, p_self, p_f10, 1, p_f228, p_f20);
+    c.f34 = get_p_140228f80(pkt->opt_buf)->f23b0;
+    c.f35 = get_p_140228f80(pkt->opt_buf)->f23b1;
+    c.f38 = first;
+    c.f40 = buf;
+    c.f48 = res;
+    if (ctx_run_14186b780(&c)) {
+        fn_14186b530(&get_p_140228f80(pkt->opt_buf)->fde0, buf, res);
+        u32 a1 = get_p_140228f80(pkt->opt_buf)->f2818[1];
+        u32 a0 = get_p_140228f80(pkt->opt_buf)->f2818[0];
+        u32 ac = get_p_140228f80(pkt->opt_buf)->f23ac;
+        u32 a8 = get_p_140228f80(pkt->opt_buf)->f23a8;
+        const void* d0 = &get_p_140228f80(pkt->opt_buf)->f23d0;
+        const void* p28 = &get_p_140228f80(pkt->opt_buf)->f28;
+        u32 p20 = get_p_140228f80(pkt->opt_buf)->f20;
+        ok &= fn_1418685b0(p20, p28, d0, a8, ac, a0, a1);
+        const void* p2298 = &get_p_140228f80(pkt->opt_buf)->f2298;
+        const void* p1e98 = &get_p_140228f80(pkt->opt_buf)->f1e98;
+        u32 p23a4 = get_p_140228f80(pkt->opt_buf)->f23a4;
+        const void* p1d98 = &get_p_140228f80(pkt->opt_buf)->f1d98;
+        const void* p1998 = &get_p_140228f80(pkt->opt_buf)->f1998;
+        u32 p239c = get_p_140228f80(pkt->opt_buf)->f239c;
+        u32 p2398 = get_p_140228f80(pkt->opt_buf)->f2398;
+        fn_14186b610(p2398, p239c, p1998, p1d98, p23a4, p1e98, p2298);
+        bool b2 = ((get_p_140228f80(pkt->opt_buf)->f2818[0] & 0x80000) &&
+                   get_p_140228f80(pkt->opt_buf)->f23b1) ? true : false;
+        if (ok || b2) {
+            OdHandle78 h;
+            init_h78_141202eb0(&h, &get_p_140228f80(pkt->opt_buf)->f2810);
+            use_h78_14109c160(&h);
+            dtor_h78_140c70f70(&h);
+        }
+    }
+    (void)flag_buf;
 }
 
 } // namespace wow

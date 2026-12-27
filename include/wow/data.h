@@ -396,4 +396,130 @@ struct OdDispatchRecord {
     const char* get_str() noexcept;
 };
 
+// Verified Tier 1 /Od request handler layouts (0x14123D174, 2,409/2,409B mm=0).
+struct OdGuid16f {
+    float f[4];
+};
+static_assert(sizeof(OdGuid16f) == 0x10, "OdGuid16f size");
+
+struct OdPair8 {
+    u32 a;
+    u32 b;
+};
+
+struct OdArr8 {
+    OdPair8* ptr;
+    u64 count;
+    u64 size() const noexcept;
+    const OdPair8& operator[](u32 i) const noexcept;
+};
+
+struct OdArr4 {
+    u32* ptr;
+    u64 count;
+    u64 size() const noexcept;
+    const u32& operator[](size_t i) const noexcept;
+};
+
+struct OdBytes10 {
+    u8 b[0x10];
+    bool check(u32 sz) const noexcept;
+};
+
+struct OdFixedU32x4 {
+    u32 data[4];
+    const u32& operator[](size_t i) const noexcept;
+};
+
+struct OdSub2410 {
+    u8 b[0x3d0];
+};
+struct OdSub2410Wrap {
+    OdSub2410 inner;
+    const OdSub2410* ptr() const noexcept;
+};
+
+struct OdPacketObj {
+    u8 pad[0x10];
+    OdBytes10 f10;                    // +0x10
+};
+static_assert(offsetof(OdPacketObj, f10) == 0x10, "OdPacketObj::f10 offset");
+
+struct OdPacketPayload {
+    OdGuid16f f00;                    // +0x00
+    OdGuid16f f10;                    // +0x10
+    u32 f20;                          // +0x20
+    u32 f24;                          // +0x24
+    u8  f28[0x200];                   // +0x28
+    u8  f228[0xbb8];                  // +0x228
+    u8  fde0[0xbb8];                  // +0xde0
+    u8  f1998[0x400];                 // +0x1998
+    u8  f1d98[0x100];                 // +0x1d98
+    u8  f1e98[0x400];                 // +0x1e98
+    u8  f2298[0x100];                 // +0x2298
+    u32 f2398;                        // +0x2398
+    u32 f239c;                        // +0x239c
+    u32 f23a0;                        // +0x23a0
+    u32 f23a4;                        // +0x23a4
+    u8  f23a8;                        // +0x23a8
+    u8  pad23a9[3];
+    u32 f23ac;                        // +0x23ac
+    u8  f23b0;                        // +0x23b0
+    u8  f23b1;                        // +0x23b1
+    u8  pad23b2[6];
+    OdArr4 f23b8;                     // +0x23b8
+    u8  pad23c8[8];
+    u32 f23d0;                        // +0x23d0
+    u8  pad23d4[0x3c];
+    OdSub2410Wrap f2410;              // +0x2410
+    OdArr8 f27e0;                     // +0x27e0
+    u8  pad27f0[8];
+    u8  f27f8[0x18];                  // +0x27f8
+    u8  f2810[8];                     // +0x2810
+    OdFixedU32x4 f2818;               // +0x2818
+    OdPacketObj* lookup(u32 ctx, const char* file, u32 line) noexcept;
+};
+static_assert(offsetof(OdPacketPayload, f2410) == 0x2410, "OdPacketPayload::f2410 offset");
+static_assert(offsetof(OdPacketPayload, f27e0) == 0x27e0, "OdPacketPayload::f27e0 offset");
+static_assert(offsetof(OdPacketPayload, f2818) == 0x2818, "OdPacketPayload::f2818 offset");
+
+struct OdPacket {
+    u8 pad[0x20];
+    u8 opt_buf[1];
+};
+
+struct OdReplySub {
+    OdGuid16f g;                      // +0x00
+    u32 f10;                          // +0x10
+    u8  f14;                          // +0x14
+};
+
+struct OdReplyPacket {
+    u8 pad[0x20];
+    u8 buf[0x11];
+};
+
+struct OdReqCtx {
+    u8 pad[0x34];
+    u8 f34;                           // +0x34
+    u8 f35;                           // +0x35
+    u8 pad36[2];
+    u32 f38;                          // +0x38
+    u8 pad3c[4];
+    void* f40;                        // +0x40
+    u32 f48;                          // +0x48
+};
+static_assert(offsetof(OdReqCtx, f48) == 0x48, "OdReqCtx::f48 offset");
+
+struct OdScopedPairArr {
+    u32 count;
+    u32 pad;
+    OdPair8* ptr;
+    ~OdScopedPairArr();
+};
+
+struct OdHandle78 {
+    u64 v;
+};
+
 } // namespace wow
