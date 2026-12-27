@@ -1,34 +1,25 @@
 {
-  "notes": "Zero-AI overnight permuter queue for high-value parked near-miss jackpots. Add any 90%+ target here.",
+  "notes": "Zero-AI overnight permuter queue for high-value parked near-miss jackpots (uses --auto-flags + fixed #include mega-pack).",
   "targets": [
     {
-      "cpp": "src/game/db2_getters.cpp",
-      "func": "Db2RowU32_1405C8430::get",
-      "target": "0x1405C8430",
+      "cpp": "scratch/od_w4/b2.cpp",
+      "func": "od_5a8c8",
+      "target": "0x14125a8c8",
+      "size": 1140,
+      "flags": "/Od /Ob1 /Os /Oi /Gy /GS-",
       "msvc": [
-        "14.28",
-        "14.29"
+        "14.28"
       ],
       "enabled": true
     },
     {
-      "cpp": "src/game/lua_event_dispatch_wip.cpp",
-      "func": "EvVec::dispatch_bool",
-      "target": "0x140efece0",
+      "cpp": "scratch/od_w4/b3.cpp",
+      "func": "od_4d58c",
+      "target": "0x14124d58c",
+      "size": 1003,
+      "flags": "/Od /Ob1 /Os /Oi /Gy /GS-",
       "msvc": [
-        "14.28",
-        "14.29"
-      ],
-      "enabled": true
-    },
-    {
-      "cpp": "src/game/blp_compositor_wip.cpp",
-      "func": "blp_atest_3_14066c6c0",
-      "target": "0x14066c6c0",
-      "size": 973,
-      "msvc": [
-        "14.28",
-        "14.29"
+        "14.28"
       ],
       "enabled": true
     },
@@ -37,9 +28,9 @@
       "func": "blp_atest_1406624b0",
       "target": "0x1406624b0",
       "size": 957,
+      "auto_flags": true,
       "msvc": [
-        "14.28",
-        "14.29"
+        "14.28"
       ],
       "enabled": true
     },
@@ -48,42 +39,20 @@
       "func": "blp_gray_140624070",
       "target": "0x140624070",
       "size": 936,
+      "auto_flags": true,
       "msvc": [
-        "14.28",
-        "14.29"
+        "14.28"
       ],
       "enabled": true
-    },
-    {
-      "cpp": "src/game/sv_swap_wip.cpp",
-      "func": "swap_607",
-      "target": "0x14108A3B0",
-      "size": 607,
-      "msvc": [
-        "14.28",
-        "14.29"
-      ],
-      "enabled": false
     },
     {
       "cpp": "src/game/handler_run_wip.cpp",
       "func": "Handler::run",
       "target": "0x141bdb870",
       "size": 451,
+      "auto_flags": true,
       "msvc": [
-        "14.28",
-        "14.29"
-      ],
-      "enabled": true
-    },
-    {
-      "cpp": "src/game/outer_map_reg_wip.cpp",
-      "func": "Registry::register_cb",
-      "target": "0x140a05860",
-      "size": 940,
-      "msvc": [
-        "14.28",
-        "14.29"
+        "14.28"
       ],
       "enabled": true
     },
@@ -92,9 +61,9 @@
       "func": "dispatch_1eb36b0",
       "target": "0x141eb36b0",
       "size": 1177,
+      "auto_flags": true,
       "msvc": [
-        "14.28",
-        "14.29"
+        "14.28"
       ],
       "enabled": true
     },
@@ -103,9 +72,9 @@
       "func": "ListInsertRange::ins",
       "target": "0x1406da470",
       "size": 281,
+      "auto_flags": true,
       "msvc": [
-        "14.28",
-        "14.29"
+        "14.28"
       ],
       "enabled": true
     }

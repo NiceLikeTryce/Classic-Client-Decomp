@@ -18,6 +18,36 @@ ROOT = Path(__file__).resolve().parent.parent
 PROTO_DIR = ROOT / "extracted" / "protos"
 OUT_GEN = ROOT / "scratch" / "proto_gen"
 REPORT_PATH = ROOT / "extracted" / "proto_build_report.json"
+TARGETS_PATH = ROOT / "extracted" / "proto_blzstr40_targets.json"
+
+
+def _build_blzstr40_target_map(protos: list[Path]) -> dict:
+    """Ranks all 65 extracted .proto blueprints by message/string-field density for BlzStr40 sweeps."""
+    import re
+    entries = []
+    for pf in protos:
+        txt = pf.read_text(encoding="utf-8", errors="replace")
+        msgs = re.findall(r"^\s*message\s+(\w+)", txt, re.MULTILINE)
+        svcs = re.findall(r"^\s*service\s+(\w+)", txt, re.MULTILINE)
+        str_fields = len(re.findall(r"\b(?:string|bytes)\s+\w+\s*=", txt))
+        total_fields = len(re.findall(r"^\s*(?:optional|required|repeated)\s+", txt, re.MULTILINE))
+        rel = str(pf.relative_to(PROTO_DIR)).replace("\\", "/")
+        entries.append({
+            "proto": rel,
+            "messages": len(msgs),
+            "services": len(svcs),
+            "total_fields": total_fields,
+            "blzstr40_fields": str_fields,
+            "sample_messages": msgs[:6],
+        })
+    entries.sort(key=lambda x: (x["blzstr40_fields"], x["total_fields"], x["messages"]), reverse=True)
+    return {
+        "note": "Ranked Battle.net .proto blueprints ready for BlzStr40 (0x28B custom string) bulk sweeps.",
+        "total_protos": len(entries),
+        "total_messages": sum(e["messages"] for e in entries),
+        "total_blzstr40_fields": sum(e["blzstr40_fields"] for e in entries),
+        "top_targets": entries[:30],
+    }
 
 
 def find_protoc() -> tuple[str | None, Path | None]:
@@ -81,9 +111,15 @@ def main() -> None:
         "failed": failed[:25],
     }
     REPORT_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    tmap = _build_blzstr40_target_map(protos)
+    TARGETS_PATH.write_text(json.dumps(tmap, indent=2), encoding="utf-8")
     print(
         f"Bulk protoc build: {len(succeeded)}/{len(protos)} .proto files generated "
         f"({len(gen_h)} .pb.h, {len(gen_cc)} .pb.cc) -> {OUT_GEN}"
+    )
+    print(
+        f"BlzStr40 target sheet: {tmap['total_messages']} messages, "
+        f"{tmap['total_blzstr40_fields']} string/bytes fields -> {TARGETS_PATH}"
     )
     if failed:
         print(f"  ({len(failed)} skipped due to missing google/protobuf well-known imports; see {REPORT_PATH})")

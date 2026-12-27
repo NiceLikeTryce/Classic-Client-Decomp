@@ -44,7 +44,10 @@ def main() -> None:
         cpp = item["cpp"]
         func = item["func"]
         target_addr = item.get("target")
-        compilers = item.get("msvc", ["14.28", "14.29"])
+        target_size = item.get("size")
+        flags = item.get("flags")
+        auto_flags = item.get("auto_flags", True)
+        compilers = item.get("msvc", ["14.28"])
         if not (ROOT / cpp).is_file():
             results.append({"cpp": cpp, "func": func, "status": "missing_file"})
             continue
@@ -65,8 +68,14 @@ def main() -> None:
                 str(args.workers),
                 "--megapack",
             ]
+            if flags:
+                cmd.extend(["--flags", flags])
+            elif auto_flags:
+                cmd.append("--auto-flags")
             if target_addr:
                 cmd.extend(["--target", target_addr])
+            if target_size:
+                cmd.extend(["--size", str(target_size)])
             if args.apply_exact:
                 cmd.append("--apply")
 
