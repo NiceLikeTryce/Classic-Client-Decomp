@@ -518,4 +518,101 @@ void db2_reg_fields_1413372D0() {
 }
 
 
+
+extern "C" void reg_unreg_e10(uint8_t kind, uint32_t off, const void* fn, uint32_t a3);
+extern "C" void reg_unreg_de0(uint8_t kind, uint32_t off, const void* fn, uint32_t a3);
+
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_0;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_1;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_2;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_3;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_4;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_5;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_6;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_7;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_8;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_9;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_10;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_11;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_12;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_13;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_14;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_15;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_16;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_17;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_18;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_19;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_20;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_21;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_22;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_23;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_24;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_25;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_26;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_27;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_28;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_29;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_30;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_31;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_32;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_33;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_34;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_35;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_36;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_37;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_38;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_39;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_40;
+extern "C" uint8_t kH_db2_unreg_fields_1412DB110_41;
+void db2_unreg_fields_1412DB110() {
+    reg_unreg_e10(3, 0x14c, &kH_db2_unreg_fields_1412DB110_0, 0x0);
+    reg_unreg_e10(3, 0x124, &kH_db2_unreg_fields_1412DB110_1, 0x0);
+    reg_unreg_e10(0, 0x10, &kH_db2_unreg_fields_1412DB110_2, 0x0);
+    reg_unreg_e10(3, 0xc0, &kH_db2_unreg_fields_1412DB110_3, 0x0);
+    reg_unreg_e10(3, 0xe4, &kH_db2_unreg_fields_1412DB110_4, 0x0);
+    reg_unreg_e10(3, 0xc8, &kH_db2_unreg_fields_1412DB110_5, 0x0);
+    reg_unreg_e10(3, 0xec, &kH_db2_unreg_fields_1412DB110_6, 0x0);
+    reg_unreg_e10(3, 0xb8, &kH_db2_unreg_fields_1412DB110_7, 0x0);
+    reg_unreg_e10(3, 0xb4, &kH_db2_unreg_fields_1412DB110_8, 0x0);
+    reg_unreg_e10(3, 0xb7, &kH_db2_unreg_fields_1412DB110_8, 0x0);
+    reg_unreg_e10(3, 0xb5, &kH_db2_unreg_fields_1412DB110_8, 0x0);
+    reg_unreg_e10(3, 0x170, &kH_db2_unreg_fields_1412DB110_9, 0x0);
+    reg_unreg_e10(3, 0x164, &kH_db2_unreg_fields_1412DB110_10, 0x0);
+    reg_unreg_e10(3, 0x168, &kH_db2_unreg_fields_1412DB110_11, 0x0);
+    reg_unreg_e10(3, 0x16c, &kH_db2_unreg_fields_1412DB110_12, 0x0);
+    reg_unreg_e10(3, 0x1ae, &kH_db2_unreg_fields_1412DB110_13, 0x0);
+    reg_unreg_e10(3, 0x1ad, &kH_db2_unreg_fields_1412DB110_14, 0x0);
+    reg_unreg_e10(3, 0x285, &kH_db2_unreg_fields_1412DB110_15, 0x0);
+    reg_unreg_e10(3, 0x1af, &kH_db2_unreg_fields_1412DB110_16, 0x0);
+    reg_unreg_e10(3, 0x198, &kH_db2_unreg_fields_1412DB110_17, 0x0);
+    reg_unreg_e10(3, 0x12c, &kH_db2_unreg_fields_1412DB110_18, 0x0);
+    reg_unreg_e10(3, 0x130, &kH_db2_unreg_fields_1412DB110_18, 0x0);
+    reg_unreg_e10(3, 0x134, &kH_db2_unreg_fields_1412DB110_18, 0x0);
+    reg_unreg_e10(3, 0x138, &kH_db2_unreg_fields_1412DB110_18, 0x0);
+    reg_unreg_e10(3, 0x148, &kH_db2_unreg_fields_1412DB110_19, 0x0);
+    reg_unreg_e10(3, 0x30, &kH_db2_unreg_fields_1412DB110_20, 0x0);
+    reg_unreg_e10(3, 0x188, &kH_db2_unreg_fields_1412DB110_21, 0x0);
+    reg_unreg_e10(3, 0x1ac, &kH_db2_unreg_fields_1412DB110_22, 0x0);
+    reg_unreg_e10(3, 0x1dc, &kH_db2_unreg_fields_1412DB110_23, 0x0);
+    reg_unreg_e10(3, 0x1d4, &kH_db2_unreg_fields_1412DB110_24, 0x0);
+    reg_unreg_e10(3, 0x1e4, &kH_db2_unreg_fields_1412DB110_25, 0x0);
+    reg_unreg_e10(3, 0x1b4, &kH_db2_unreg_fields_1412DB110_26, 0x0);
+    reg_unreg_e10(0, 0x14, &kH_db2_unreg_fields_1412DB110_27, 0x0);
+    reg_unreg_e10(3, 0xa8, &kH_db2_unreg_fields_1412DB110_28, 0x0);
+    reg_unreg_e10(3, 0x1b0, &kH_db2_unreg_fields_1412DB110_29, 0x0);
+    reg_unreg_e10(0, 0x18, &kH_db2_unreg_fields_1412DB110_30, 0x0);
+    reg_unreg_e10(3, 0x32c, &kH_db2_unreg_fields_1412DB110_31, 0x0);
+    reg_unreg_e10(3, 0x284, &kH_db2_unreg_fields_1412DB110_32, 0x0);
+    reg_unreg_e10(3, 0x2f4, &kH_db2_unreg_fields_1412DB110_33, 0x0);
+    reg_unreg_e10(3, 0x300, &kH_db2_unreg_fields_1412DB110_34, 0x0);
+    reg_unreg_e10(3, 0x304, &kH_db2_unreg_fields_1412DB110_35, 0x0);
+    reg_unreg_e10(3, 0x310, &kH_db2_unreg_fields_1412DB110_36, 0x0);
+    reg_unreg_e10(3, 0x314, &kH_db2_unreg_fields_1412DB110_37, 0x0);
+    reg_unreg_e10(3, 0x318, &kH_db2_unreg_fields_1412DB110_37, 0x0);
+    reg_unreg_e10(3, 0x308, &kH_db2_unreg_fields_1412DB110_38, 0x0);
+    reg_unreg_de0(3, 0x40, &kH_db2_unreg_fields_1412DB110_39, 0x0);
+    reg_unreg_de0(3, 0x0, &kH_db2_unreg_fields_1412DB110_40, 0x0);
+    reg_unreg_e10(3, 0x338, &kH_db2_unreg_fields_1412DB110_41, 0x0);
+}
+
 } // namespace wow::data_registry

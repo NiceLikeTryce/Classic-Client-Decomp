@@ -76,6 +76,67 @@ static_assert(offsetof(WowDB2Table, record_count) == 0x30, "WowDB2Table::record_
 static_assert(offsetof(WowDB2Table, field_count) == 0x40, "WowDB2Table::field_count must be at +0x40");
 static_assert(offsetof(WowDB2Table, table_hash) == 0x74, "WowDB2Table::table_hash must be at +0x74");
 
+// WoW/Source/DB/DBEngine/WowClientDB2.cpp (verified field offsets from 0x140869910 / 0x140869A50).
+struct WowDb2SectionRange {
+    u32 id;                           // +0x00
+    i32 start_index;                  // +0x04
+    i32 count;                        // +0x08
+};
+static_assert(sizeof(WowDb2SectionRange) == 0x0C, "WowDb2SectionRange must be 12 bytes");
+
+struct WowDb2SectionTable {
+    u64 count;                        // +0x00
+    WowDb2SectionRange* data;         // +0x08
+};
+
+struct WowDb2SectionIter {
+    const void* table;                // +0x00
+    WowDb2SectionRange* ptr;          // +0x08
+};
+
+struct WowDb2RecordArray {
+    void** items;                     // +0x00
+};
+
+struct WowDb2Meta {
+    u8 pad0[0x98];                    // +0x00..+0x97
+    void* listener;                   // +0x98 (verified at 0x140869A22)
+};
+static_assert(offsetof(WowDb2Meta, listener) == 0x98, "WowDb2Meta::listener must be at +0x98");
+
+struct WowDb2Notifier {
+    virtual void slot_00() = 0;
+    virtual void slot_08() = 0;
+    virtual void slot_10() = 0;
+    virtual void slot_18() = 0;
+    virtual void on_record(const void* db, const void* rec, const void* aux, u32 flags, u32 index, bool in_buf) = 0; // +0x20
+};
+
+struct WowClientDB2 {
+    u8 pad0[0x08];                    // +0x00..+0x07
+    WowDb2Meta* meta;                 // +0x08 (verified at 0x140869A1E)
+    u8 pad10[0x88];                   // +0x10..+0x97
+    WowDb2Notifier* notifier;         // +0x98 (verified at 0x140869A5F)
+    u8 padA0[0x98];                   // +0xA0..+0x137
+    const u8* record_buf;             // +0x138 (verified at 0x140869A74)
+    u8 pad140[0x5C];                  // +0x140..+0x19B
+    u32 record_count;                 // +0x19C (verified at 0x140869A94)
+    u8 pad1A0[0x10];                  // +0x1A0..+0x1AF
+    u32 record_stride;                // +0x1B0 (verified at 0x140869A8A)
+    u8 pad1B4[0x0C];                  // +0x1B4..+0x1BF
+    u8 default_record[1];             // +0x1C0 (verified at 0x1408699D8)
+
+    bool replace_record_slot_140869910(u32 key, void* old_rec, void* new_rec,
+                                       WowDb2SectionTable* sections, WowDb2RecordArray* records) noexcept;
+    void notify_record_140869A50(u32 a1, u32 flags, const void* aux, const u8* rec) noexcept;
+};
+static_assert(offsetof(WowClientDB2, meta) == 0x08, "WowClientDB2::meta must be at +0x08");
+static_assert(offsetof(WowClientDB2, notifier) == 0x98, "WowClientDB2::notifier must be at +0x98");
+static_assert(offsetof(WowClientDB2, record_buf) == 0x138, "WowClientDB2::record_buf must be at +0x138");
+static_assert(offsetof(WowClientDB2, record_count) == 0x19C, "WowClientDB2::record_count must be at +0x19C");
+static_assert(offsetof(WowClientDB2, record_stride) == 0x1B0, "WowClientDB2::record_stride must be at +0x1B0");
+static_assert(offsetof(WowClientDB2, default_record) == 0x1C0, "WowClientDB2::default_record must be at +0x1C0");
+
 // Build-Packages/bnl_downloader/2.2.0.6/source/downloader/StandardDownloaderImpl.cpp (50 linked funcs).
 struct StandardDownloaderImpl : BnlRefBase {
     void* context;                    // +0x20

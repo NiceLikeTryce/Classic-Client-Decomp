@@ -63,7 +63,7 @@ Our git history and call-graph analysis prove **4 active engines** drive the fas
 
 ## Dead-End Graveyard (Already Drained or Proven Dry — DO NOT RE-TEST!)
 Append a 1-line note here whenever a library, flag, or target proves dry so compacted chats never waste time testing it twice:
-- **Drained OSS / Static Libraries (do NOT re-scrape alternate versions for `< 4KB` crumbs):** `FreeType 2`, `dav1d`, `libvpx`, `SDL2`, `libpng`, `libjpeg`, `expat`, `PCRE`, `libcurl`, `Dear ImGui`, `FLAC`/`libogg`/`libvorbis`, `zlib 1.2.8`/`1.2.11`, `Lua 5.1.4`, `NVAPI64`, `MSVC CRT`/`Win10 UCRT` base passes, `protoc 2.6.1` standard pass.
+- **Drained OSS / Static Libraries (do NOT re-scrape alternate versions for `< 4KB` crumbs):** `FreeType 2`, `dav1d`, `libvpx`, `SDL2`, `libpng`, `libjpeg`, `expat`, `PCRE`, `libcurl`, `Dear ImGui`, `FLAC`/`libogg`/`libvorbis`, `zlib 1.2.8`/`1.2.11`, `Lua 5.1.4`, `NVAPI64`, `MSVC CRT`/`Win10 UCRT` base passes, `protoc 2.6.1` standard pass, `protoc 2.6.1` `BlzStr40` `/Ob1` pass (yielded only overlapping stale fragments + 52B new).
 - **Compiler Flags Proven Non-Fixing:** `/GL` + `/LTCG` (proven identical diffs to non-LTCG on parked AST near-misses).
 - **Retired / Drained Generic CFG Auto-Lifters & Legacy Scripts (DO NOT EXPAND FURTHER!):**
   - **Generic `tools/sweep_cfg_*` CFG auto-lifters are OFFICIALLY RETIRED** — `v42` (`4,138` funcs = `1.34 MB`) hit only `4` funcs (`+361B`), and `pure-leaf CFG v26` hit `1` func (`+31B`). Stop writing `v43+` generic CFG lifters!
