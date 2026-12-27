@@ -501,7 +501,7 @@ struct FmodFft {
 static_assert(offsetof(FmodFft, fft_half_size) == 0x14030, "FmodFft::fft_half_size must be at +0x14030");
 
 // FMOD fixed-point PCM resampler family (point at 0x141D1F4B0, linear at 0x141D201F0,
-// cubic at 0x141D21DA0).
+// cubic at 0x141D21DA0, 6-point 5th-order spline at 0x141D24530).
 struct FmodPcmResampler {
     static void resample_point(
         f32* out_buf,
@@ -520,6 +520,14 @@ struct FmodPcmResampler {
         const u64* inc,
         i32 channels) noexcept;
     static void resample_cubic(
+        f32* out_buf,
+        i32 length,
+        const void* in_buf,
+        i32 format,
+        u64* pos,
+        const u64* inc,
+        i32 channels) noexcept;
+    static void resample_spline(
         f32* out_buf,
         i32 length,
         const void* in_buf,
