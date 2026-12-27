@@ -102,7 +102,7 @@ i32 TactDownloadStream::read(void* /*dst*/, u64 /*bytes*/) noexcept {
     WOW_STUB_RET("TactDownloadStream::read", 0);
 }
 
-i32 TactDownloadStream::seek(i64 /*offset*/, i32 /*origin*/) noexcept {
+i32 TactDownloadStream::seek(long long /*offset*/, i32 /*origin*/) noexcept {
     WOW_STUB_RET("TactDownloadStream::seek", 0);
 }
 

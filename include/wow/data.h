@@ -48,7 +48,7 @@ struct WowDB2Table {
     u8 pad0[0x10];                    // +0x00..+0x0F
     void* records;                    // +0x10
     u8 pad18[0x07];                   // +0x18..+0x1E
-    u32 flags;                        // +0x1F
+    u8 flags_unaligned[4];            // +0x1F..+0x22 (unaligned dword access)
     u8 pad23[0x0D];                   // +0x23..+0x2F
     u32 record_count;                 // +0x30
     u32 min_id;                       // +0x34
@@ -174,7 +174,7 @@ struct TactDownloadStream {
     virtual ~TactDownloadStream() = default;
     virtual i32 open(const char* path) noexcept;
     virtual i32 read(void* dst, u64 bytes) noexcept;
-    virtual i32 seek(i64 offset, i32 origin) noexcept;
+    virtual i32 seek(long long offset, i32 origin) noexcept;
     virtual i32 get_size(u64* out_size) noexcept;
     virtual void close() noexcept;
 };
