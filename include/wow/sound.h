@@ -485,4 +485,13 @@ static_assert(offsetof(FmodSfxReverbEngine, late_mask) == 0x59C, "FmodSfxReverbE
 static_assert(offsetof(FmodSfxReverbEngine, ap_bufs) == 0x5C0, "FmodSfxReverbEngine::ap_bufs must be at +0x5C0");
 static_assert(offsetof(FmodSfxReverbEngine, ap_read) == 0x5F8, "FmodSfxReverbEngine::ap_read must be at +0x5F8");
 
+// FMOD Ooura-based FFT processor (bitrv2 at 0x141CC70A0, bitrv2conj at 0x141CC7610).
+struct FmodFft {
+    u8 pad0[0x10];
+
+    void bitrv2(f32* a, i32 n) noexcept;
+    void bitrv2conj(f32* a, i32 n) noexcept;
+    void forward(f32* a, i32 n) noexcept;
+};
+
 } // namespace wow
