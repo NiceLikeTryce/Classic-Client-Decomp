@@ -10,12 +10,37 @@ Single permanent, evergreen reference guide for goals, boundaries, proven mega-j
 3. **Off-the-Shelf Libraries Rule:** Auto-match untouched statically linked SDKs/libraries in bulk when they yield **50KB+ exact hits in minutes**, NEVER hand-rewrite them, and swap them cleanly during the Rust phase.
 4. **Skip Anti-Tamper / Anti-Cheat:** Never recreate legacy copy-protection or anti-tamper wrappers. Load original assets directly from the user's installed game folder and target a local private classic server.
 
+## Master Ordered Game Sections Roadmap (Stay On Track — Tiers 1 -> 5!)
+Follow this exact dependency-ordered roadmap (all 27 real sections from `docs/ARCHITECTURE_MAP.md`) so foundational types unlock upper layers automatically and every run produces maximum clean % progress. **For each section: (1) map real verified classes, fields, vtables, & addresses in `include/wow/<section>.h` + Zword (`WOW_STUB` stand-ins, ZERO invented method names!), then (2) immediately fill in & verify its real 1-to-1 code (512B+ chunky methods first via `permute_match.py --auto-flags`) before advancing!**
+
+- **Tier 1 — Shared Foundation & Core Data (DO FIRST — Unlocks Everything Else!):**
+  1. `math` (NTempest 3D math: vectors, matrices, boxes, frustums)
+  2. `core` (Blizzard containers, memory, strings, RTTI base types — 1,133 classes, 66 source files)
+  3. `data` (WowClientDB2 tables, `/Od /Ob1 /Os /Oi` easy-mode island, CASC/streaming — 192 source files)
+  4. `net` & `bnet` (Packets, `CDataStore`, Battle.net 65 `BlzStr40` `.proto` blueprints — bulk-sweep `bnet`, never hand-rewrite generic SDKs!)
+- **Tier 2 — World, Rendering, & Engine Runtime:**
+  5. `camera` & `input` (Camera controller, keybinds, mouse/input)
+  6. `render` & `lighting` (Graphics pipeline, shaders, lights)
+  7. `terrain` & `world` (Maps, `WorldFrame`, `GameObject_C`, vehicles, missiles — 67 source files)
+  8. `animation` (`Effect_C`, `ScriptActor`, `M2Shared`/`M2Model`, anim kits — 174 classes, 36 source files)
+- **Tier 3 — Core Gameplay Systems (The Heart of WoW!):**
+  9. `unit` (`CGUnit_C`, `CUnitDisplay`, `CMovement_C`, `CCreatureModel` — 18 source files)
+  10. `player` (Local player state, controller, movement sync)
+  11. `combat` (`Spell_C`, `ClientSpellCast`, `UnitCombatLog_C`, `UnitCombat_C`, `SpellVisuals` — 209 classes, 22 source files)
+  12. `inventory` & `loot` (Bags, items, equipment, loot)
+  13. `quests`, `talents`, `professions`, `travel`, `pvp` (Progression & world gameplay systems)
+  14. `group`, `social`, `chat` (Party/raid, friends/guild, chat channels)
+- **Tier 4 — User Interface & Lua Scripting:**
+  15. `ui` (`GameUI`, `Tooltip`, `ContainerFrame`, `ChatFrame`, `NamePlate`, `ScriptEvents` — 105 classes, 120 source files)
+- **Tier 5 — Audio (Blizzard `SE3` Only — Do NOT Camp Hand-Building Third-Party FMOD!):**
+  16. `sound` (Rebuild Blizzard's own `SE3` wrapper; only finish already-parked 99% near-misses or bulk SDK matches on third-party FMOD — NEVER spend hours hand-building generic FMOD DSP/codecs while Tiers 1–4 are waiting!)
+
 ## Execution Phases & Milestones
 - **Phase 1 (Done):** Base sweeps, boundary fixes, and initial static library passes (`0% -> 25%+`).
-- **Phase 2 (Active — Breaking Past the Cookie-Cutter Wall):** Combine our **Proven Mega-Jump Engines** with **Systematic Real-Game Matching** across untouched high-yield subsystems (FMOD audio, Battle.net Protobuf messaging, core/DB2, networking/packets, world/maps, entities/combat, rendering, animations, UI/Lua):
-  - **Milestone 35%:** Sweep untouched high-yield pools (**FMOD audio ~226KB**, **Battle.net Protobuf ~514KB**, **AMD AGS / RAD Telemetry**) + top `extracted/giant_whales.json` families + `SMemFree` caller clusters.
-  - **Milestone 50%:** Lock down core shared structs in `include/wow/` and push our first complete self-contained game subsystems to **100% exact match**, immediately translating each finished subsystem into clean, behavior-identical **Rust**.
-  - **Milestone 75% -> 100%:** Complete remaining unique gameplay/rendering/UI subsystems and Rust translations.
+- **Phase 2 (Active — Tiered Module-First Buildout):** Work down **Tiers 1 -> 5** above, combining bulk sweeps on untouched high-yield pools (`data` `/Od` island, `bnet` 65 `BlzStr40` protos) with clean module-first 1-to-1 matching on real WoW systems:
+  - **Milestone 35%:** Finish Tier 1 (`math`, `core`, `data` `/Od` island, `net`/`bnet` 65 protos) + top `extracted/giant_whales.json` families.
+  - **Milestone 50%:** Complete Tier 2 (`camera`, `input`, `render`, `lighting`, `terrain`, `world`, `animation`) and translate finished 100% sections cleanly into **Rust**.
+  - **Milestone 75% -> 100%:** Complete Tiers 3–5 (`unit`, `player`, `combat`, `inventory`/`loot`, gameplay systems, `ui`, `SE3` sound) and their Rust translations.
 - **Phase 3:** Full Rust client integration & 1-to-1 verification against the local private classic server.
 
 ## Zero-Overlap Work Splitting (Community & Multi-Worker Ready)
@@ -26,8 +51,8 @@ Single permanent, evergreen reference guide for goals, boundaries, proven mega-j
 ## The 4 Active Mega-Jump & Force-Multiplier Engines (ALWAYS LEAD WITH THESE!)
 Our git history and call-graph analysis prove **4 active engines** drive the fastest % progress right now:
 
-1. **Engine #1 — Untouched Big Embedded Subsystems & Static SDKs (HIGHEST IMMEDIATE YIELD!):**
-   - Attack the largest untouched confirmed unmatched pools FIRST: **Battle.net Protobuf messaging (~514KB unmatched, using `extracted/protos/` + `tools/bulk_proto_build.py`)** and **FMOD audio (~226KB unmatched)**, plus any confirmed untouched **AMD AGS / RAD Telemetry / DirectX** static libs. Skip immediately if a candidate yields `< 50KB`.
+1. **Engine #1 — Untouched Big Embedded Subsystems & Easy-Mode Islands (HIGHEST IMMEDIATE YIELD!):**
+   - Attack the largest untouched confirmed unmatched pools FIRST: **Tier 1 `data` `/Od /Ob1 /Os /Oi` easy-mode island** and **Battle.net Protobuf messaging (~514KB unmatched via `extracted/proto_blzstr40_targets.json` + `BlzStr40`)**, plus any confirmed untouched **AMD AGS / RAD Telemetry / DirectX** static libs. Skip immediately if a candidate yields `< 50KB`, and **NEVER hand-build third-party FMOD DSP/codecs piece-by-piece** when Tier 1–4 WoW modules are waiting!
 2. **Engine #2 — Large & Giant Whale Hunting + Generalized Blizzard Template Mega-Sweeps (`37%` of game in just `~12.9k` large+giant funcs, `10.6%+` in `~1.1k` giants alone!):**
    - Run `rust/decomp-turbo/target/release/decomp-turbo.exe` (`extracted/giant_whales.json`, also auto-included in `scratch/next_run_brief.txt`) to prioritize **Large (512–2,047B) and Giant (2,048B+) whale families, `SMemFree` caller clusters (3.70MB), and low-branch giant bosses** BEFORE chasing small `< 200B` helpers!
    - Crack **ONE** core Blizzard template class/method (`WowClientDB2<T>`, `TSHashTable<T>`, `SmallVec<T>`, `RBTree<T>`, `OuterMap<T>`, etc.) using **Zword** + `extracted/giant_whales.json` + `extracted/fuzzy_families.json` + shared structs in `include/wow/`, then generalize across all 41MB of `.text` (and clear crooked overlapping splits in the same pass).
