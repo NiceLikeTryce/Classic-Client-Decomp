@@ -565,4 +565,51 @@ struct FmodChannelMixer {
     void reset() noexcept;
 };
 
+// FMOD mpg123 MPEG Layer II decoder (do_layer2 at 0x141D28C80,
+// select_table at 0x141D28DB0, init_layer2 at 0x141D28FB0).
+struct FmodMpegAlTable {
+    u8 pad;
+};
+
+struct FmodMpegLayer2Frame {
+    u8 pad0[0x4848];                  // +0x0000..+0x4847
+    const FmodMpegAlTable* alloc;     // +0x4848
+    i32 stereo;                       // +0x4850
+    u8 pad4854[0x04];                 // +0x4854..+0x4857
+    i32 II_sblimit;                   // +0x4858
+    i32 mpeg25;                       // +0x485C
+    u8 pad4860[0x10];                 // +0x4860..+0x486F
+    i32 sampling_frequency;           // +0x4870
+    i32 lsf;                          // +0x4874
+};
+static_assert(offsetof(FmodMpegLayer2Frame, alloc) == 0x4848, "alloc must be at +0x4848");
+static_assert(offsetof(FmodMpegLayer2Frame, stereo) == 0x4850, "stereo must be at +0x4850");
+static_assert(offsetof(FmodMpegLayer2Frame, II_sblimit) == 0x4858, "II_sblimit must be at +0x4858");
+static_assert(offsetof(FmodMpegLayer2Frame, mpeg25) == 0x485C, "mpeg25 must be at +0x485C");
+static_assert(offsetof(FmodMpegLayer2Frame, sampling_frequency) == 0x4870, "sampling_frequency must be at +0x4870");
+static_assert(offsetof(FmodMpegLayer2Frame, lsf) == 0x4874, "lsf must be at +0x4874");
+
+struct FmodMpegLayer2Format {
+    u8 pad0[0x104];                   // +0x000..+0x103
+    i32 channels;                     // +0x104
+};
+static_assert(offsetof(FmodMpegLayer2Format, channels) == 0x104, "channels must be at +0x104");
+
+struct FmodMpegLayer2Decoder {
+    u8 pad0[0x40];                    // +0x000..+0x03F
+    FmodMpegLayer2Format* format;     // +0x040
+    u8 pad48[0x1A8];                  // +0x048..+0x1EF
+    FmodMpegLayer2Frame* fr;          // +0x1F0
+
+    i32 step_one(u32* bit_alloc, i32* scale) noexcept;
+    void step_two(u32* bit_alloc, f32 (*fraction)[32], i32* scale, i32 x1) noexcept;
+    void synth_1to1(u8* out_buf, f32* band_ptr, i32 channels, i32 out_channels) noexcept;
+    i32 do_layer2(u8* pcm_sample, i32* done) noexcept;
+    i32 select_table() noexcept;
+    static i32 init_layer2() noexcept;
+    void reset() noexcept;
+};
+static_assert(offsetof(FmodMpegLayer2Decoder, format) == 0x40, "format must be at +0x40");
+static_assert(offsetof(FmodMpegLayer2Decoder, fr) == 0x1F0, "fr must be at +0x1F0");
+
 } // namespace wow

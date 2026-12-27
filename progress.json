@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 245184,
-  "matched_functions": 89430,
-  "wip_functions": 124993,
-  "total_bytes": 41828778,
-  "matched_bytes": 11121941,
-  "wip_bytes": 23845620,
-  "matched_percent_bytes": 26.5892,
-  "matched_percent_functions": 36.4746,
+  "total_functions": 245157,
+  "matched_functions": 89449,
+  "wip_functions": 124955,
+  "total_bytes": 41826544,
+  "matched_bytes": 11155676,
+  "wip_bytes": 23814726,
+  "matched_percent_bytes": 26.6713,
+  "matched_percent_functions": 36.4864,
   "units": {
     "": {
       "total_f": 8994,
@@ -900,22 +900,22 @@
       "wip_f": 942
     },
     "src/game/block_115.cpp": {
-      "total_f": 942,
-      "total_b": 244520,
+      "total_f": 922,
+      "total_b": 239766,
       "matched_f": 19,
       "matched_b": 483,
-      "wip_f": 762
+      "wip_f": 748
     },
     "src/game/block_116.cpp": {
-      "total_f": 827,
-      "total_b": 260170,
+      "total_f": 802,
+      "total_b": 229621,
       "matched_f": 20,
       "matched_b": 402,
-      "wip_f": 693
+      "wip_f": 669
     },
     "src/game/block_117.cpp": {
-      "total_f": 1068,
-      "total_b": 244166,
+      "total_f": 1067,
+      "total_b": 243500,
       "matched_f": 25,
       "matched_b": 710,
       "wip_f": 843
@@ -5435,6 +5435,20 @@
       "matched_b": 922,
       "wip_f": 0
     },
+    "src/sound/fmod_channel_mixer.cpp": {
+      "total_f": 1,
+      "total_b": 636,
+      "matched_f": 1,
+      "matched_b": 636,
+      "wip_f": 0
+    },
+    "src/sound/fmod_codec_registry.cpp": {
+      "total_f": 1,
+      "total_b": 703,
+      "matched_f": 1,
+      "matched_b": 703,
+      "wip_f": 0
+    },
     "src/sound/fmod_dsp.cpp": {
       "total_f": 3,
       "total_b": 2530,
@@ -5470,6 +5484,13 @@
       "matched_b": 3660,
       "wip_f": 0
     },
+    "src/sound/fmod_fft.cpp": {
+      "total_f": 3,
+      "total_b": 3593,
+      "matched_f": 3,
+      "matched_b": 3593,
+      "wip_f": 0
+    },
     "src/sound/fmod_matrix.cpp": {
       "total_f": 4,
       "total_b": 1994,
@@ -5482,6 +5503,27 @@
       "total_b": 411,
       "matched_f": 2,
       "matched_b": 411,
+      "wip_f": 0
+    },
+    "src/sound/fmod_mpeg_layer2.cpp": {
+      "total_f": 3,
+      "total_b": 1618,
+      "matched_f": 3,
+      "matched_b": 1618,
+      "wip_f": 0
+    },
+    "src/sound/fmod_pcm_resampler.cpp": {
+      "total_f": 3,
+      "total_b": 21999,
+      "matched_f": 3,
+      "matched_b": 21999,
+      "wip_f": 0
+    },
+    "src/sound/fmod_sfx_reverb_engine.cpp": {
+      "total_f": 8,
+      "total_b": 5186,
+      "matched_f": 8,
+      "matched_b": 5186,
       "wip_f": 0
     },
     "src/third_party/SDL2-2.0.16/SDL_atomic.c": {
