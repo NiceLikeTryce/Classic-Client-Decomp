@@ -285,4 +285,45 @@ struct FmodDspDynamics : FmodDspPluginBase {
     void recalc_ranges();
 };
 
+// Direct-form II transposed 14th-order IIR filter with optional circular delay line.
+// Used in pairs inside FMOD's HRTF / stereo spatializer (0x141CE16F0).
+struct FmodIirFilter14 {
+    static constexpr i32 kOrder = 14;
+    f32 a[kOrder + 1];                // +0x00..+0x3B (a[1..14] active)
+    f32 b[kOrder + 1];                // +0x3C..+0x77 (b[0..14] active)
+    f32 z[kOrder];                    // +0x78..+0xAF
+    u8 pad_b0[0x08];                  // +0xB0..+0xB7
+    f32* delay_buf;                   // +0xB8
+    f32* delay_end;                   // +0xC0
+    f32* delay_ptr;                   // +0xC8
+
+    f32 step(f32 input) noexcept;
+};
+static_assert(sizeof(FmodIirFilter14) == 0xD0, "FmodIirFilter14 must be 0xD0 bytes");
+
+struct FmodHrtfFilterPair {
+    FmodIirFilter14 left;             // +0x000
+    FmodIirFilter14 right;            // +0x0D0
+
+    void process(f32 sample, f32* out_left, f32* out_right) noexcept;
+};
+static_assert(sizeof(FmodHrtfFilterPair) == 0x1A0, "FmodHrtfFilterPair must be 0x1A0 bytes");
+
+// FMOD channel-difference energy detector / mixer (0x141D1ABD0).
+struct FmodChannelDiffMixer {
+    u8 pad0[0x48];                    // +0x000
+    short num_out_channels;           // +0x048
+    short num_in_channels;            // +0x04A
+    u8 pad4c[0x04];                   // +0x04C
+    f32* src_a[16];                   // +0x050..+0x0CF
+    f32* src_b[16];                   // +0x0D0..+0x14F
+    f32* dst[16];                     // +0x150..+0x1CF
+    u8 pad1d0[0x10];                  // +0x1D0..+0x1DF
+    short active_countdown;           // +0x1E0
+    u16 pad1e2;                       // +0x1E2
+    f32 gain;                         // +0x1E4
+
+    i32 compute_diff() noexcept;
+};
+
 } // namespace wow
