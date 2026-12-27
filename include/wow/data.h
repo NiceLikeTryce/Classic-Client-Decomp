@@ -137,6 +137,65 @@ static_assert(offsetof(WowClientDB2, record_count) == 0x19C, "WowClientDB2::reco
 static_assert(offsetof(WowClientDB2, record_stride) == 0x1B0, "WowClientDB2::record_stride must be at +0x1B0");
 static_assert(offsetof(WowClientDB2, default_record) == 0x1C0, "WowClientDB2::default_record must be at +0x1C0");
 
+// Build-Packages/tact_core/1.18.1.18/source/EncodingTable.cpp
+// Verified field offsets from 0x14217AD00, 0x14217AD50, 0x14217AD60, 0x14217AD70, 0x14217B100.
+struct TactHashKey24 {
+    u8 len;                           // +0x00
+    u8 data[23];                      // +0x01..+0x17
+};
+static_assert(sizeof(TactHashKey24) == 0x18, "TactHashKey24 must be 24 bytes");
+
+struct TactSpecialEntry {
+    TactHashKey24 ckey;               // +0x00
+    TactHashKey24 ekey;               // +0x18
+    char* espec;                      // +0x30 (verified at 0x14217AE60..0x14217AEB8)
+    u64 csize;                        // +0x38 (verified at 0x14217AEE6)
+    u64 esize;                        // +0x40 (verified at 0x14217AEE0)
+};
+static_assert(sizeof(TactSpecialEntry) == 0x48, "TactSpecialEntry must be 72 bytes");
+static_assert(offsetof(TactSpecialEntry, espec) == 0x30, "TactSpecialEntry::espec must be at +0x30");
+
+struct TactEncodingEntry {
+    TactHashKey24 ckey;               // +0x00
+    u64 pad18;                        // +0x18
+    u64 ekey_count;                   // +0x20
+    const u8* ekeys;                  // +0x28
+};
+static_assert(sizeof(TactEncodingEntry) == 0x30, "TactEncodingEntry must be 48 bytes");
+
+struct TactEncodingTable {
+    u8 pad0[0x88];                    // +0x00..+0x87
+    void* field_88;                   // +0x88 (verified at 0x14217AD60)
+    u8 pad90[0x10];                   // +0x90..+0x9F
+    u64 ekey_size;                    // +0xA0 (verified at 0x14217AD93)
+    u8 padA8[0xA0];                   // +0xA8..+0x147
+    TactEncodingEntry* entries;       // +0x148 (verified at 0x14217B17D)
+    u64 entry_count;                  // +0x150 (verified at 0x14217B16E)
+    u8 pad158[0x18];                  // +0x158..+0x16F
+    void* field_170;                  // +0x170 (verified at 0x14217AD50)
+    TactSpecialEntry specials[2];     // +0x178 (verified at 0x14217ADCB, stride 0x48)
+    u64 special_count;                // +0x208 (verified at 0x14217ADBA)
+
+    bool add_special_14217AD70(const TactHashKey24* ckey, const TactHashKey24* ekey,
+                               u64 csize, u64 esize, const char* espec) noexcept;
+    void enum_all_14217B100(const void* visitor, bool flag) const noexcept;
+};
+static_assert(offsetof(TactEncodingTable, field_88) == 0x88, "TactEncodingTable::field_88 must be at +0x88");
+static_assert(offsetof(TactEncodingTable, ekey_size) == 0xA0, "TactEncodingTable::ekey_size must be at +0xA0");
+static_assert(offsetof(TactEncodingTable, entries) == 0x148, "TactEncodingTable::entries must be at +0x148");
+static_assert(offsetof(TactEncodingTable, entry_count) == 0x150, "TactEncodingTable::entry_count must be at +0x150");
+static_assert(offsetof(TactEncodingTable, field_170) == 0x170, "TactEncodingTable::field_170 must be at +0x170");
+static_assert(offsetof(TactEncodingTable, specials) == 0x178, "TactEncodingTable::specials must be at +0x178");
+static_assert(offsetof(TactEncodingTable, special_count) == 0x208, "TactEncodingTable::special_count must be at +0x208");
+
+struct TactEncodingWrapper {
+    u8 pad0[0x10];                    // +0x00..+0x0F
+    TactEncodingTable* impl;          // +0x10 (verified at 0x14217ACD0..0x14217AD60)
+
+    u32 lookup_ckey_14217AD00(const void* ckey, void* out_ekey) const noexcept;
+};
+static_assert(offsetof(TactEncodingWrapper, impl) == 0x10, "TactEncodingWrapper::impl must be at +0x10");
+
 // Build-Packages/bnl_downloader/2.2.0.6/source/downloader/StandardDownloaderImpl.cpp (50 linked funcs).
 struct StandardDownloaderImpl : BnlRefBase {
     void* context;                    // +0x20
