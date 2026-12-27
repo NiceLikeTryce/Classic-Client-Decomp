@@ -5,6 +5,8 @@
 // - od_clear_141241408       (0x141241408, 2,163/2,163B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 // - od_state_apply_1412420F4 (0x1412420F4, 2,021/2,021B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 // - od_pkt_build_14123DAE0   (0x14123DAE0, 1,403/1,403B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// - od_toggle_141259C84      (0x141259C84, 1,191/1,191B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// - od_flag_diff_14125132C   (0x14125132C, 1,283/1,283B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 #include "wow/data.h"
 #include "wow/stub.h"
 #include <intrin.h>
@@ -817,6 +819,237 @@ extern "C" void od_pkt_build_14123DAE0(OdBuildPacket* pkt) {
     void* obj = build_lookup_141485370(reinterpret_cast<OdBuildPayload*>(&p->guid), get_ctx_140518e00(), kFile_1427c1ae0, 0xb01);
     if (obj) {
         apply_1412eb9e0(obj, &pos, 1);
+    }
+}
+
+extern "C" {
+    u8    fn_14124a9d0(OdToggleUnit* u);
+    u8    fn_14124a2a0(OdToggleUnit* u);
+    u32   tog_fn_141244130(OdToggleSub180* s);
+    u32   tog_fn_141246920(OdToggleSub180* s);
+    OdToggleSub* tog_get_1402db5c0(OdToggleUnit* u);
+    OdToggleObj* fn_1412446c0(OdToggleSub* p);
+    i32   fn_1412b88b0(OdToggleUnit* u);
+    void  fn_1405e5c10(OdToggleObj* o, u32 idx);
+    void  fn_1405d0670(OdToggleObj* o, u32 idx, u32 a, u32 b);
+    void* fn_1412479f0(OdToggleUnit* u, u32 idx);
+    i32   fn_14140d3c0(void* p);
+    i32   fn_14140d5c0(void* p);
+    u32   fn_14140d7b0(void* p);
+    u32   fn_1413e8170(OdToggleSub* p, u32 id);
+    void  fn_1413f0ea0(OdToggleSub* p, u32 a, u32 b);
+    void  fn_141243684(OdToggleUnit* u, u32 idx);
+    void  fn_141242a10(OdToggleUnit* u, void* p, u32 idx);
+    void* fn_1412453c0(OdToggleSub180* s);
+}
+
+extern "C" void od_toggle_141259C84(OdToggleUnit* u) {
+    u8 a = fn_14124a9d0(u);
+    if (fn_14124a2a0(u) == a) return;
+    u8 is_sp = (tog_fn_141244130(&u->sub180) == 0xc ||
+                tog_fn_141246920(&u->sub180) == 0x1c ||
+                tog_fn_141246920(&u->sub180) == 0x1e ||
+                tog_fn_141246920(&u->sub180) == 0x1b ||
+                tog_fn_141246920(&u->sub180) == 0x1f ||
+                tog_fn_141246920(&u->sub180) == 0x23 ||
+                tog_fn_141246920(&u->sub180) == 0x24);
+    OdToggleObj* o = fn_1412446c0(tog_get_1402db5c0(u));
+    if (!o || !fn_1412b88b0(u)) return;
+    if (a) {
+        u->flags_11c9c |= 0x40;
+        fn_1405e5c10(o, 0);
+        fn_1405e5c10(o, 2);
+        void* s10 = fn_1412479f0(u, 0x10);
+        if (fn_14140d3c0(s10) && fn_14140d5c0(s10) == 0xe) {
+            tog_get_1402db5c0(u)->set_val(2, tog_get_1402db5c0(u)->get_val(fn_14140d7b0(s10)));
+        }
+        if (is_sp) {
+            fn_1405e5c10(o, 4);
+            fn_1405e5c10(o, 3);
+            fn_1405e5c10(o, 8);
+            fn_1405e5c10(o, 9);
+            fn_1405e5c10(o, 0xe);
+            fn_1405e5c10(o, 0x12);
+        } else {
+            fn_1405d0670(o, 0x12, 0, 0);
+        }
+    } else {
+        u->flags_11c9c &= ~0x40u;
+        fn_141243684(u, 0);
+        fn_141243684(u, 2);
+        void* s10 = fn_1412479f0(u, 0x10);
+        if (fn_14140d3c0(s10) && fn_14140d5c0(s10) == 0xe) {
+            fn_141242a10(u, s10, 0x10);
+        }
+        if (is_sp) {
+            fn_141243684(u, 4);
+            fn_141243684(u, 3);
+            fn_141243684(u, 8);
+            fn_141243684(u, 9);
+            fn_141243684(u, 0xe);
+            fn_141243684(u, 0x12);
+            void* s12 = fn_1412479f0(u, 0x12);
+            if (s12 && fn_14140d3c0(s12)) {
+                u->v280(fn_1412453c0(&u->sub180));
+            }
+        } else {
+            void* s12 = fn_1412479f0(u, 0x12);
+            if (s12 && fn_14140d3c0(s12)) {
+                u->v280(fn_1412453c0(&u->sub180));
+            } else {
+                fn_1405e5c10(o, 0x12);
+            }
+        }
+    }
+}
+
+extern "C" {
+    u32   fn_141246460(OdFlagSubE9A0* s);
+    void* flg_get_p10_1402db5c0(void* p);
+    void* fn_141245f40(void* p);
+    void  fn_1409b4580(void* p);
+    bool  flg_fn_14124a170(OdFlagUnit* u);
+    void  fn_1412551b0(u32 v);
+    void  fn_1412f8360(OdFlagUnit* u, u32 a);
+    void  fn_14125bee4(OdFlagUnit* u, u32 f);
+    OdFlagGuid* flg_fn_1401ff190(void* p);
+    void  fn_1410421c0(OdFlagGuid* g);
+    void  flg_fn_1415e98e0(OdFlagGuid* g);
+    void  fn_14125a7e8(OdFlagUnit* u);
+    void* fn_14124ca80(OdFlagUnit* u);
+    bool  flg_fn_14124a750(OdFlagSubE9A0* s);
+    void  fn_141255d40(void* p, bool v);
+    bool  fn_14124af00(OdFlagSubE9A0* s);
+    void  fn_14167aba0(u32 id);
+    void  fn_141042340();
+    bool  fn_14124ad00(OdFlagSubE9A0* s);
+    void* fn_140963600(const char* name, i32 a, u32 b, u32 c);
+    void  fn_1416074e0(void* p, u32 a, u32 b);
+    bool  fn_14124ad20(OdFlagSubE9A0* s);
+    i32   fn_141245f68(OdFlagUnit* u);
+    u16   fn_1411fceec(const OdFlagRecBody* r);
+    void  fn_141254c80(OdFlagUnit* u, u32 a, u32 id, OdFlagGuid* g, u32 flag);
+    void  fn_141043180();
+    bool  fn_14124b1a0(OdFlagSubE9A0* s);
+    void  fn_141041b90();
+    void  fn_141041b80();
+    bool  fn_14124b600(OdFlagSubE9A0* s);
+    void  fn_14109bb50();
+    void  fn_14109bb60();
+    bool  fn_141205d60(OdFlagSubE9A0* s);
+    void  fn_14109a810();
+    void  fn_14109a800();
+    bool  fn_141237330(OdFlagSubE9A0* s);
+    void  fn_14109adc0();
+    void  fn_14109adb0();
+    bool  fn_141238b10(OdFlagSubE9A0* s);
+    bool  fn_14124ace0(OdFlagSubE9A0* s);
+    void  fn_1412bdae0(OdFlagUnit* u);
+    u8    fn_14124a320(OdFlagSubE9A0* s);
+    void  fn_1417f01c0(u8 v);
+
+    extern const char kStr_1427c20e8[];
+    extern const char kStr_1427c2100[];
+    extern const char kStr_1427c2118[];
+    extern const char kStr_1427c2130[];
+    extern u32 g_val_def_142ba7c50;
+    extern u32 g_val_0_142ba7c48;
+    extern u32 g_val_1_142ba7c4c;
+    extern u8  g_db_142d0eaf0[1];
+}
+
+__forceinline u16 OdFlagRecBody::get_w() const { return fn_1411fceec(this); }
+
+extern "C" void od_flag_diff_14125132C(OdFlagUnit* u, u32 old_flags) {
+    u32 diff = old_flags ^ fn_141246460(&u->sube9a0);
+    if (diff & 0x48800e) {
+        fn_1409b4580(fn_141245f40(flg_get_p10_1402db5c0(u)));
+        if (flg_fn_14124a170(u)) {
+            fn_1412551b0(fn_141246460(&u->sube9a0) & 2);
+        }
+    }
+    if (diff & 0x100) {
+        fn_1412f8360(u, 0);
+    }
+    if (diff & 0x40300) {
+        fn_14125bee4(u, old_flags);
+    }
+    OdFlagGuid g = *flg_fn_1401ff190(u->sub10);
+    fn_1410421c0(&g);
+    if (diff & 0x10) {
+        flg_fn_1415e98e0(flg_fn_1401ff190(u->sub10));
+    }
+    if (!flg_fn_14124a170(u)) return;
+    if (diff & 0x10) {
+        fn_14125a7e8(u);
+        void* p = fn_14124ca80(u);
+        bool v = flg_fn_14124a750(&u->sube9a0);
+        fn_141255d40(p, v);
+    }
+    if (diff & 0x20) {
+        if (fn_14124af00(&u->sube9a0)) {
+            fn_14167aba0(0x1d);
+        }
+        fn_141042340();
+    }
+    if (diff & 0x200) {
+        if (fn_14124ad00(&u->sube9a0)) {
+            dispatch_1415d9a00(0x214);
+            fn_1416074e0(fn_140963600(kStr_1427c20e8, -1, 0, 0), 0, 0);
+        } else {
+            dispatch_1415d9a00(0x215);
+            fn_1416074e0(fn_140963600(kStr_1427c2100, -1, 0, 0), 0, 0);
+        }
+    }
+    if (diff & 0x800) {
+        if (fn_14124ad20(&u->sube9a0)) {
+            u32 id = g_val_def_142ba7c50;
+            switch (fn_141245f68(u)) {
+            case 0: id = g_val_0_142ba7c48; break;
+            case 1: id = g_val_1_142ba7c4c; break;
+            default: break;
+            }
+            OdFlagRec* r = db_get_u32<OdFlagRec>(g_db_142d0eaf0, id);
+            if (r) {
+                fn_141254c80(u, r->f04.get_w(), id, flg_fn_1401ff190(u->sub10), 1);
+            }
+            dispatch_1415d9a00(0x407);
+            fn_1416074e0(fn_140963600(kStr_1427c2118, -1, 0, 0), 0, 0);
+        } else {
+            dispatch_1415d9a00(0x408);
+            fn_1416074e0(fn_140963600(kStr_1427c2130, -1, 0, 0), 0, 0);
+        }
+    }
+    if (diff & 0x3000) {
+        fn_141043180();
+    }
+    if (diff & 0x20000) {
+        if (fn_14124b1a0(&u->sube9a0)) fn_141041b90();
+        else fn_141041b80();
+    }
+    if (diff & 0x2000000) {
+        if (fn_14124b600(&u->sube9a0)) fn_14109bb50();
+        else fn_14109bb60();
+    }
+    if (diff & 0x10000) {
+        if (fn_141205d60(&u->sube9a0)) fn_14109a810();
+        else fn_14109a800();
+    }
+    if (diff & 0x8000000) {
+        if (fn_141237330(&u->sube9a0)) fn_14109adc0();
+        else fn_14109adb0();
+    }
+    if (diff & 0x20000000) {
+        if (fn_141238b10(&u->sube9a0)) {
+        }
+    }
+    if (diff & 0x4000) {
+        if (fn_14124ace0(&u->sube9a0)) {
+            fn_1412bdae0(u);
+        }
+    }
+    if (diff & 0x40) {
+        fn_1417f01c0(fn_14124a320(&u->sube9a0));
     }
 }
 

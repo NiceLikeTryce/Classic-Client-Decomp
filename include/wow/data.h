@@ -1077,4 +1077,75 @@ struct OdUpdPacket {
     u8 opt_buf[1];                    // +0x20
 };
 
+// Verified Tier 1 /Od state-toggle handler layouts (0x141259C84, 1,191/1,191B mm=0).
+struct OdToggleSub180 {
+    u8 pad[1];
+};
+struct OdToggleSub {
+    u8 pad[1];
+    u32 get_val(u32 id);
+    void set_val(u32 a, u32 b);
+};
+struct OdToggleObj {
+    u8 pad[1];
+};
+struct OdToggleUnit {
+    virtual void v000(); virtual void v008(); virtual void v010(); virtual void v018();
+    virtual void v020(); virtual void v028(); virtual void v030(); virtual void v038();
+    virtual void v040(); virtual void v048(); virtual void v050(); virtual void v058();
+    virtual void v060(); virtual void v068(); virtual void v070(); virtual void v078();
+    virtual void v080(); virtual void v088(); virtual void v090(); virtual void v098();
+    virtual void v0a0(); virtual void v0a8(); virtual void v0b0(); virtual void v0b8();
+    virtual void v0c0(); virtual void v0c8(); virtual void v0d0(); virtual void v0d8();
+    virtual void v0e0(); virtual void v0e8(); virtual void v0f0(); virtual void v0f8();
+    virtual void v100(); virtual void v108(); virtual void v110(); virtual void v118();
+    virtual void v120(); virtual void v128(); virtual void v130(); virtual void v138();
+    virtual void v140(); virtual void v148(); virtual void v150(); virtual void v158();
+    virtual void v160(); virtual void v168(); virtual void v170(); virtual void v178();
+    virtual void v180(); virtual void v188(); virtual void v190(); virtual void v198();
+    virtual void v1a0(); virtual void v1a8(); virtual void v1b0(); virtual void v1b8();
+    virtual void v1c0(); virtual void v1c8(); virtual void v1d0(); virtual void v1d8();
+    virtual void v1e0(); virtual void v1e8(); virtual void v1f0(); virtual void v1f8();
+    virtual void v200(); virtual void v208(); virtual void v210(); virtual void v218();
+    virtual void v220(); virtual void v228(); virtual void v230(); virtual void v238();
+    virtual void v240(); virtual void v248(); virtual void v250(); virtual void v258();
+    virtual void v260(); virtual void v268(); virtual void v270(); virtual void v278();
+    virtual void v280(void* p);
+    u8 pad08[0x178];
+    OdToggleSub180 sub180;            // +0x180
+    u8 pad181[0x11b1b];
+    u32 flags_11c9c;                  // +0x11c9c
+};
+static_assert(offsetof(OdToggleUnit, sub180) == 0x180, "OdToggleUnit::sub180 offset");
+static_assert(offsetof(OdToggleUnit, flags_11c9c) == 0x11c9c, "OdToggleUnit::flags_11c9c offset");
+
+// Verified Tier 1 /Od flag-diff handler layouts (0x14125132C, 1,283/1,283B mm=0).
+struct OdFlagGuid {
+    float a;
+    float b;
+    float c;
+    float d;
+};
+static_assert(sizeof(OdFlagGuid) == 0x10, "OdFlagGuid size");
+
+struct OdFlagSubE9A0 {
+    u8 pad[1];
+};
+struct OdFlagRecBody {
+    u8 pad[1];
+    u16 get_w() const;
+};
+struct OdFlagRec {
+    u8 pad00[4];
+    OdFlagRecBody f04;                // +0x04
+};
+struct OdFlagUnit {
+    u8 pad00[0x10];
+    u8 sub10[1];                      // +0x10
+    u8 pad11[0xe98f];
+    OdFlagSubE9A0 sube9a0;            // +0xe9a0
+};
+static_assert(offsetof(OdFlagUnit, sub10) == 0x10, "OdFlagUnit::sub10 offset");
+static_assert(offsetof(OdFlagUnit, sube9a0) == 0xe9a0, "OdFlagUnit::sube9a0 offset");
+
 } // namespace wow
