@@ -645,4 +645,100 @@ static_assert(offsetof(FmodCeltDecoder, channels) == 0x0C, "channels must be at 
 static_assert(offsetof(FmodCeltDecoder, downsample) == 0x14, "downsample must be at +0x14");
 static_assert(offsetof(FmodCeltDecoder, error) == 0x28, "error must be at +0x28");
 
+// FMOD plugin/codec/output/channel-group class hierarchy mapped directly from .rdata vtables
+// (Engine/Source/SoundEngine/fmod/fmod4/src/fmod_pluginfactory.cpp, fmod_codec_fsb*.cpp,
+// fmod_channelgroupi.cpp, fmod_output_software.cpp).
+// Stage A/B stand-in architecture: real vtable slots and instance sizes first,
+// WOW_STUB / WOW_STUB_RET stand-ins until each method is verified 1-to-1.
+
+// Base 7-slot FMOD Codec plugin interface shared by PluginA..E vtables:
+//   0x14285d9d0 (state size 0x75F0), 0x14285dab0 (0x0AF8), 0x14285db90 (0x61F8),
+//   0x14285dc70 (0x5978), 0x14285dd50 (0x4D30).
+struct FmodCodecPluginBase {
+    virtual i32 release() noexcept;                            // [0] 0x141ca3f60
+    virtual i32 get_memory_used(void* tracker) noexcept;       // [1] 0x141d27010..0x141d270d0
+    virtual i32 get_system_object(FmodSystem** out) noexcept;  // [2] 0x141cd6490
+    virtual i32 close() noexcept;                              // [3] 0x141c9f000
+    virtual i32 read(void* buf, u32 bytes, u32* read) noexcept;// [4] 0x141ca8f00
+    virtual i32 set_position(u32 pos, u32 mode) noexcept;      // [5] 0x141ca8bd0
+    virtual i32 get_position(u32* pos, u32 mode) noexcept;     // [6] 0x141ca98c0
+    virtual ~FmodCodecPluginBase() = default;
+
+    FmodSystem* system;               // +0x08
+    u8 pad10[0x18];                   // +0x10..+0x27
+    FmodSystem* owner_system;         // +0x28
+};
+
+struct FmodCodecPluginSlotA : FmodCodecPluginBase {
+    static constexpr u64 kVtableVa = 0x14285d9d0ULL;
+    static constexpr u32 kStateSizeBytes = 0x75F0;
+    i32 get_memory_used(void* tracker) noexcept override;
+};
+
+struct FmodCodecPluginSlotB : FmodCodecPluginBase {
+    static constexpr u64 kVtableVa = 0x14285dab0ULL;
+    static constexpr u32 kStateSizeBytes = 0x0AF8;
+    i32 get_memory_used(void* tracker) noexcept override;
+};
+
+struct FmodCodecPluginSlotC : FmodCodecPluginBase {
+    static constexpr u64 kVtableVa = 0x14285db90ULL;
+    static constexpr u32 kStateSizeBytes = 0x61F8;
+    i32 get_memory_used(void* tracker) noexcept override;
+};
+
+struct FmodCodecPluginSlotD : FmodCodecPluginBase {
+    static constexpr u64 kVtableVa = 0x14285dc70ULL;
+    static constexpr u32 kStateSizeBytes = 0x5978;
+    i32 get_memory_used(void* tracker) noexcept override;
+};
+
+struct FmodCodecPluginSlotE : FmodCodecPluginBase {
+    static constexpr u64 kVtableVa = 0x14285dd50ULL;
+    static constexpr u32 kStateSizeBytes = 0x4D30;
+    i32 get_memory_used(void* tracker) noexcept override;
+};
+
+// FMOD::CodecFSB / CodecFSB5 vtable (0x14285a380, 5 slots).
+struct FmodCodecFsb {
+    static constexpr u64 kVtableVa = 0x14285a380ULL;
+    virtual i32 release() noexcept;                            // [0] 0x141ca3f60
+    virtual i32 release_alt() noexcept;                        // [1] 0x141ca3f60
+    virtual i32 get_num_subsounds(i32* out) noexcept;          // [2] 0x141c9e330
+    virtual i32 get_subsound_info(void* out) noexcept;         // [3] 0x141c9e2f0
+    virtual i32 close() noexcept;                              // [4] 0x141c9f000
+    virtual ~FmodCodecFsb() = default;
+};
+
+// FMOD::ChannelGroupI vtable (0x142859cf0, 8 slots).
+struct FmodChannelGroup {
+    static constexpr u64 kVtableVa = 0x142859cf0ULL;
+    virtual i32 release() noexcept;                            // [0] 0x141c99060
+    virtual i32 get_system_object(FmodSystem** out) noexcept;  // [1] 0x141c82880
+    virtual i32 set_volume(f32 volume) noexcept;               // [2] 0x141c990f0
+    virtual i32 get_volume(f32* volume) noexcept;              // [3] 0x141c828c0
+    virtual i32 set_pitch(f32 pitch) noexcept;                 // [4] 0x141cdd5e0
+    virtual i32 get_pitch(f32* pitch) noexcept;                // [5] 0x141c82910
+    virtual i32 stop() noexcept;                               // [6] 0x141c7c1b0
+    virtual i32 is_playing(bool* out) noexcept;                // [7] 0x1404ffe38
+    virtual ~FmodChannelGroup() = default;
+};
+
+// FMOD::OutputSoftware vtable (0x14285d458, 3 slots).
+struct FmodOutputSoftware {
+    static constexpr u64 kVtableVa = 0x14285d458ULL;
+    virtual i32 release() noexcept;                            // [0] 0x141cd27a0
+    virtual i32 mix(void* out_buf, u32 length) noexcept;       // [1] 0x141ccfce0
+    virtual i32 update() noexcept;                             // [2] 0x141cd2660
+    virtual ~FmodOutputSoftware() = default;
+};
+
+// FMOD::PluginFactory (fmod_pluginfactory.cpp, init at 0x141cd6730).
+struct FmodPluginFactory {
+    i32 init_builtin_plugins(FmodSystem* system) noexcept;
+    i32 register_codec(const void* desc, u32* handle) noexcept;
+    i32 register_dsp(const FmodDspDescription* desc, u32* handle) noexcept;
+    i32 register_output(const FmodOutputDescription* desc, u32* handle) noexcept;
+};
+
 } // namespace wow
