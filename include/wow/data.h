@@ -354,4 +354,46 @@ struct TactDownloadStream {
     virtual void close() noexcept;
 };
 
+// Verified Tier 1 /Od dispatch message & entry structs (0x141252C04, 1,796/1,796B mm=0).
+struct OdDispatchKey {
+    u64 a;
+    u64 b;
+};
+static_assert(sizeof(OdDispatchKey) == 0x10, "OdDispatchKey size");
+
+struct OdDispatchMsg {
+    u32 id;                           // +0x00
+    u16 code;                         // +0x04
+    u8  pad06[2];
+    u32 arg;                          // +0x08
+    u8  pad0c[0x14];
+    u8  kind;                         // +0x20
+    u8  pad21[7];
+};
+static_assert(sizeof(OdDispatchMsg) == 0x28, "OdDispatchMsg size");
+static_assert(offsetof(OdDispatchMsg, kind) == 0x20, "OdDispatchMsg::kind offset");
+
+struct OdDispatchEntry {
+    u8   pad00[4];
+    u8   kind;                        // +0x04
+    u8   pad05[3];
+    i32  filter_id;                   // +0x08
+    u32  value;                       // +0x0C
+    u32  flags;                       // +0x10
+    u8   pad14[8];
+    char text[256];                   // +0x1C
+};
+static_assert(offsetof(OdDispatchEntry, flags) == 0x10, "OdDispatchEntry::flags offset");
+static_assert(offsetof(OdDispatchEntry, text) == 0x1C, "OdDispatchEntry::text offset");
+
+struct OdDispatchIter {
+    void* a;
+    void* b;
+};
+
+struct OdDispatchRecord {
+    u8 inner[1];
+    const char* get_str() noexcept;
+};
+
 } // namespace wow
