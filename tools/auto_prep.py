@@ -42,9 +42,12 @@ def run_tool(script: str, *args: str) -> str:
 
 def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    # Keep scratch/ automatically clean so stale temp junk never bloats back up
+    run_tool("clean_scratch.py", "--min-age-mins", "120", "--apply")
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     progress = run_tool("progress.py")
     keystones = run_tool("keystone_unlockers.py", "--top", "15")
+    smemfree = run_tool("smemfree_goldmine.py")
     turbo_exe = ROOT / "rust" / "decomp-turbo" / "target" / "release" / "decomp-turbo.exe"
     whales = ""
     if turbo_exe.is_file():
@@ -57,6 +60,7 @@ def main() -> None:
         f"Updated: {stamp}\n"
         f"=== PROGRESS ===\n{progress}\n\n"
         f"=== KEYSTONE DOMINO UNLOCKERS (Match 1 -> Unlock Megabytes!) ===\n{keystones}\n\n"
+        f"=== SMEMFREE CALLER GOLDMINE ===\n{smemfree}\n\n"
         f"=== GIANT WHALE RADAR (decomp-turbo iced-x86) ===\n{whales}\n\n"
         f"{fuzzy}\n\n"
         f"{unified}\n\n"
