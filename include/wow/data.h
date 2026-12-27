@@ -225,6 +225,32 @@ static_assert(offsetof(TactAsyncRequest, buf_ptr) == 0x60, "TactAsyncRequest::bu
 static_assert(offsetof(TactAsyncRequest, buf_cap) == 0x70, "TactAsyncRequest::buf_cap must be at +0x70");
 static_assert(offsetof(TactAsyncRequest, callback_tag) == 0x88, "TactAsyncRequest::callback_tag must be at +0x88");
 
+// Build-Packages/tact_core/1.18.1.18/source/EncodingHandler.cpp (Tier 1 data #5)
+// Verified sizes & offsets from IDA Pro outline + 0x142170AA0 / 0x1421726E0 / 0x1421727D0.
+struct TactEncodingSlot {
+    void* vtable;                      // +0x00 (verified at 0x142170B58)
+    u32 ref_count;                     // +0x08 (atomic increment at 0x1421726E9)
+    u8 pad0C[0xAC];                    // +0x0C..+0xB7
+};
+static_assert(sizeof(TactEncodingSlot) == 0xB8, "TactEncodingSlot must be 184 bytes");
+static_assert(offsetof(TactEncodingSlot, ref_count) == 0x08, "TactEncodingSlot::ref_count must be at +0x08");
+
+struct TactEncodingHandler {
+    void* vtable;                      // +0x00
+    void* source_ref;                  // +0x08 (verified at 0x142170AE4)
+    TactHashKey24 primary_key;         // +0x10 (verified at 0x142170AFF)
+    TactHashKey24 secondary_key;       // +0x28 (verified at 0x142170B1E)
+    u64 state_40;                      // +0x40 (initialized to -1 at 0x142170B37)
+    u8 pad48[0x20];                    // +0x48..+0x67
+    void* slot_owner;                  // +0x68 (verified at 0x142170B33 / 0x1421726E0)
+    TactEncodingSlot slots[8];         // +0x70..+0x62F (8 * 0xB8 = 0x5C0, verified at 0x142170AF7)
+    u8 pad630[0x1F8];                  // +0x630..+0x827
+};
+static_assert(sizeof(TactEncodingHandler) == 0x828, "TactEncodingHandler must be 2088 bytes");
+static_assert(offsetof(TactEncodingHandler, primary_key) == 0x10, "TactEncodingHandler::primary_key must be at +0x10");
+static_assert(offsetof(TactEncodingHandler, secondary_key) == 0x28, "TactEncodingHandler::secondary_key must be at +0x28");
+static_assert(offsetof(TactEncodingHandler, slots) == 0x70, "TactEncodingHandler::slots must be at +0x70");
+
 // Build-Packages/bnl_downloader/2.2.0.6/source/downloader/StandardDownloaderImpl.cpp (50 linked funcs).
 struct StandardDownloaderImpl : BnlRefBase {
     void* context;                    // +0x20
