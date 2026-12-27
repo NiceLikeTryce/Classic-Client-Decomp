@@ -887,4 +887,194 @@ struct OdBuildCtx {
     void init(OdBuildPayload* p, OdBuildKey* k, u32 a, void* f270, u32 f14);
 };
 
+// Verified Tier 1 /Od state-update apply layouts (0x14123BAA0, 3,209/3,209B mm=0, /std:c++14).
+struct OdUpdRaw2 {
+    u8 b[2];
+    const u8& at(int i) const;
+};
+struct OdUpdRaw6 {
+    u8 b[6];
+};
+struct OdUpdGuidInner {
+    float f[4];
+};
+struct OdUpdGuid {
+    OdUpdGuidInner in;
+};
+struct OdUpdStr81 {
+    char s[0x81];
+};
+struct OdUpdSub158Body {
+    u8 b[0x158];
+};
+struct OdUpdSub158 {
+    OdUpdSub158Body body;
+};
+struct OdUpdSub130 {
+    u8 b[0x130];
+};
+struct OdUpdSub158Dst {
+    u8 b[0x158];
+    OdUpdSub158Dst& operator=(const OdUpdSub158& s);
+};
+struct OdUpdOptRaw16 {
+    OdUpdGuid val;
+    bool has;
+    bool has_value() const;
+    const OdUpdGuid& value() const;
+};
+struct OdUpdOptStr81 {
+    OdUpdStr81 val;
+    bool has;
+    bool has_value() const;
+    const OdUpdStr81& value() const;
+};
+struct OdUpdOptU32 {
+    u32 val;
+    bool has;
+    bool has_value() const;
+    const u32& value() const;
+};
+struct OdUpdOptU16 {
+    u16 val;
+    bool has;
+    bool has_value() const;
+    const u16& value() const;
+};
+struct OdUpdOptU8 {
+    u8 val;
+    bool has;
+    bool has_value() const;
+    const u8& value() const;
+};
+struct OdUpdOptRaw2 {
+    OdUpdRaw2 val;
+    bool has;
+    bool has_value() const;
+    const OdUpdRaw2& value() const;
+};
+struct OdUpdOptRaw6 {
+    OdUpdRaw6 val;
+    bool has;
+    bool has_value() const;
+    const OdUpdRaw6& value() const;
+};
+struct OdUpdOptSub158 {
+    OdUpdSub158 val;
+    bool has;
+    bool has_value() const;
+    const OdUpdSub158& value() const;
+};
+struct OdUpdOptSub130 {
+    OdUpdSub130 val;
+    bool has;
+    bool has_value() const;
+    const OdUpdSub130& value() const;
+};
+struct OdUpdSub218Src {
+    OdUpdOptRaw16 f00;                // +0x00
+    u8 pad14[4];
+    OdUpdOptStr81 str18;              // +0x18
+    u8 pad9a[2];
+    OdUpdOptU32 f9c;                  // +0x9c
+    OdUpdOptU32 fa4;                  // +0xa4
+    OdUpdOptU32 fac;                  // +0xac
+    u8 padb4[4];
+    OdUpdOptSub158 fb8;               // +0xb8
+    u8 pad211[7];
+};
+static_assert(sizeof(OdUpdSub218Src) == 0x218, "OdUpdSub218Src size");
+static_assert(offsetof(OdUpdSub218Src, str18) == 0x18, "OdUpdSub218Src::str18 offset");
+static_assert(offsetof(OdUpdSub218Src, f9c) == 0x9c, "OdUpdSub218Src::f9c offset");
+static_assert(offsetof(OdUpdSub218Src, fb8) == 0xb8, "OdUpdSub218Src::fb8 offset");
+
+struct OdUpdOptSub218Src {
+    OdUpdSub218Src val;
+    bool has;
+    bool has_value() const;
+    const OdUpdSub218Src& value() const;
+};
+struct OdUpdSub218Dst {
+    OdUpdGuid f00;                    // +0x00
+    char str10[0x81];                 // +0x10
+    u8 pad91[3];
+    u32 f94;                          // +0x94
+    u32 f98;                          // +0x98
+    u32 f9c;                          // +0x9c
+    OdUpdSub158Dst fa0;               // +0xa0
+    void assign_fa0(const OdUpdSub158& s);
+};
+struct OdUpdPayload {
+    u8 f00;                           // +0x00
+    u8 f01;                           // +0x01
+    u8 pad02[6];
+    u8 target[0x10];                  // +0x08
+    OdUpdOptRaw2 f18;                 // +0x18
+    u8 pad1b;
+    OdUpdOptU16 f1c;                  // +0x1c
+    OdUpdOptU8 f20;                   // +0x20
+    OdUpdOptU16 f22;                  // +0x22
+    u8 pad26[2];
+    OdUpdOptU32 f28;                  // +0x28
+    OdUpdOptU32 f30;                  // +0x30
+    OdUpdOptU16 f38;                  // +0x38
+    OdUpdOptU16 f3c;                  // +0x3c
+    OdUpdOptU16 f40;                  // +0x40
+    OdUpdOptU16 f44;                  // +0x44
+    OdUpdOptU16 f48;                  // +0x48
+    OdUpdOptU16 f4c;                  // +0x4c
+    OdUpdOptU32 f50;                  // +0x50
+    OdUpdOptRaw6 f58;                 // +0x58
+    u8 pad5f;
+    OdUpdOptU32 f60;                  // +0x60
+    OdUpdOptSub158 f68;               // +0x68
+    u8 pad1c1[7];
+    OdUpdOptSub218Src f1c8;           // +0x1c8
+    u8 pad3e1[4];
+    OdUpdOptSub130 f3e8;              // +0x3e8
+};
+static_assert(offsetof(OdUpdPayload, f1c) == 0x1c, "OdUpdPayload::f1c offset");
+static_assert(offsetof(OdUpdPayload, f68) == 0x68, "OdUpdPayload::f68 offset");
+static_assert(offsetof(OdUpdPayload, f1c8) == 0x1c8, "OdUpdPayload::f1c8 offset");
+static_assert(offsetof(OdUpdPayload, f3e8) == 0x3e8, "OdUpdPayload::f3e8 offset");
+
+struct OdUpdState4D0 {
+    u16 f00;                          // +0x00
+    u8  f02;                          // +0x02
+    u8  pad03;
+    u16 f04;                          // +0x04
+    u8  pad06[2];
+    u32 f08;                          // +0x08
+    u32 f0c;                          // +0x0c
+    u16 f10;                          // +0x10
+    u16 f12;                          // +0x12
+    u16 f14;                          // +0x14
+    u16 f16;                          // +0x16
+    u16 f18;                          // +0x18
+    u16 f1a;                          // +0x1a
+    u32 f1c;                          // +0x1c
+    OdUpdRaw6 f20;                    // +0x20
+    u8  pad26[2];
+    u32 f28;                          // +0x28
+    u8  pad2c[4];
+    OdUpdSub158Dst f30;               // +0x30
+    OdUpdSub218Dst f188;              // +0x188
+    u8  has_188;                      // +0x380
+    u8  pad381[7];
+    OdUpdSub130 f388;                 // +0x388
+    u8  pad4b8[0x0c];
+    u8  f4c4[2];                      // +0x4c4
+    u8  pad4c6[0x0a];
+    OdUpdSub218Dst& ensure_188();
+};
+static_assert(offsetof(OdUpdState4D0, f188) == 0x188, "OdUpdState4D0::f188 offset");
+static_assert(offsetof(OdUpdState4D0, has_188) == 0x380, "OdUpdState4D0::has_188 offset");
+static_assert(offsetof(OdUpdState4D0, f388) == 0x388, "OdUpdState4D0::f388 offset");
+static_assert(offsetof(OdUpdState4D0, f4c4) == 0x4c4, "OdUpdState4D0::f4c4 offset");
+
+struct OdUpdPacket {
+    u8 pad[0x20];
+    u8 opt_buf[1];                    // +0x20
+};
+
 } // namespace wow
