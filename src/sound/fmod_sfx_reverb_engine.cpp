@@ -14,6 +14,7 @@ struct FmodAllocHolder {
 extern FmodAllocHolder* g_fmod_alloc_holder;
 extern const char g_fmod_reverb_file[];
 extern "C" void* fmod_mem_alloc(void* allocator, i32 size, const char* file, i32 line, i32 align) noexcept;
+extern "C" void fmod_mem_free(void* allocator, void* ptr, const char* file, i32 line) noexcept;
 
 i32 FmodSfxReverbEngine::process(const f32* in_buf, f32* out_buf, u32 length, i32 channels) noexcept {
     (void)in_buf;
@@ -21,6 +22,65 @@ i32 FmodSfxReverbEngine::process(const f32* in_buf, f32* out_buf, u32 length, i3
     (void)length;
     (void)channels;
     WOW_STUB_RET("FmodSfxReverbEngine::process", 0);
+}
+
+// 0x141D34B60 (261B)
+i32 FmodSfxReverbEngine::alloc_allpass_bufs(void* memory, const f32* delay_ms, f32 sample_rate) noexcept {
+    (void)memory;
+    free_allpass_bufs();
+    for (i32 i = 0; i < 2; ++i) {
+        i32 min_samples = static_cast<i32>(sample_rate * delay_ms[i]) + 1;
+        f32 l = std::log(static_cast<f32>(min_samples)) * -1.44269504f;
+        i32 pow2_size = 1 << (1 - static_cast<i32>(l));
+        void* alloc = g_fmod_alloc_holder->allocator;
+        f32* buf = static_cast<f32*>(fmod_mem_alloc(alloc, pow2_size * 4, g_fmod_reverb_file, 0xBF, 0));
+        ap_bufs[i] = buf;
+        if (!buf) {
+            return 0x1194;
+        }
+        ap_len[i] = pow2_size;
+        ap_mask[i] = pow2_size - 1;
+        ap_pos[i] = 0;
+    }
+    return 0;
+}
+
+// 0x141D34C70 (204B)
+i32 FmodSfxReverbEngine::alloc_late_buf(f32 max_delay_ms, f32 sample_rate) noexcept {
+    i32 min_samples = static_cast<i32>(max_delay_ms * sample_rate) + 1;
+    f32 l = std::log(static_cast<f32>(min_samples)) * -1.44269504f;
+    i32 pow2_size = 1 << (1 - static_cast<i32>(l));
+    if (late_buf) {
+        fmod_mem_free(g_fmod_alloc_holder->allocator, late_buf, g_fmod_reverb_file, 0x105);
+    }
+    late_buf = nullptr;
+    void* alloc = g_fmod_alloc_holder->allocator;
+    late_buf = static_cast<f32*>(fmod_mem_alloc(alloc, pow2_size * 4, g_fmod_reverb_file, 0xD6, 0));
+    if (!late_buf) {
+        return 0x1196;
+    }
+    late_len = pow2_size;
+    late_mask = pow2_size - 1;
+    return 0;
+}
+
+// 0x141D34D40 (222B)
+i32 FmodSfxReverbEngine::alloc_early_buf(const FmodEarlyParams* params, f32 sample_rate) noexcept {
+    i32 min_samples = static_cast<i32>((params->max_delay_ms + 0.02f - params->min_delay_ms) * sample_rate) + 1;
+    f32 l = std::log(static_cast<f32>(min_samples)) * -1.44269504f;
+    i32 pow2_size = 1 << (1 - static_cast<i32>(l));
+    if (early_buf) {
+        fmod_mem_free(g_fmod_alloc_holder->allocator, early_buf, g_fmod_reverb_file, 0x10F);
+    }
+    early_buf = nullptr;
+    void* alloc = g_fmod_alloc_holder->allocator;
+    early_buf = static_cast<f32*>(fmod_mem_alloc(alloc, pow2_size * 4, g_fmod_reverb_file, 0xA7, 0));
+    if (!early_buf) {
+        return 0x1195;
+    }
+    early_len = pow2_size;
+    early_mask = pow2_size - 1;
+    return 0;
 }
 
 // 0x141D34E20 (261B)
@@ -111,11 +171,11 @@ void FmodSfxReverbEngine::clear_buffers() noexcept {
     for (i32 i = 0; i < late_len; ++i) {
         late_buf[i] = 0.0f;
     }
-    for (i32 i = 0; i < ap_len_a; ++i) {
-        ap_buf_a[i] = 0.0f;
+    for (i32 i = 0; i < ap_len[0]; ++i) {
+        ap_bufs[0][i] = 0.0f;
     }
-    for (i32 i = 0; i < ap_len_b; ++i) {
-        ap_buf_b[i] = 0.0f;
+    for (i32 i = 0; i < ap_len[1]; ++i) {
+        ap_bufs[1][i] = 0.0f;
     }
     std::memset(filter_state_a, 0, 8 * sizeof(f32));
     std::memset(filter_state_b, 0, 24 * sizeof(f32));
@@ -123,6 +183,44 @@ void FmodSfxReverbEngine::clear_buffers() noexcept {
     state_a[1] = 0;
     state_b[0] = 0;
     state_b[1] = 0;
+}
+
+// 0x141D37460 (76B)
+void FmodSfxReverbEngine::set_allpass_delays(f32 sample_rate) noexcept {
+    (void)sample_rate;
+    WOW_STUB("FmodSfxReverbEngine::set_allpass_delays");
+}
+
+// 0x141D374B0 (253B)
+void FmodSfxReverbEngine::set_late_delays(f32 base_ms, f32 ratio, f32 sample_rate) noexcept {
+    f32 d = base_ms;
+    for (i32 i = 0; i < 7; ++i) {
+        late_tap_ms[i] = d;
+        i32 samples = static_cast<i32>(d * sample_rate);
+        late_tap_samples[i] = samples;
+        late_tap_read[i] = samples - 1;
+        d *= ratio;
+    }
+}
+
+// 0x141D375B0 (806B)
+void FmodSfxReverbEngine::set_fdn_delays(
+    f32 base_ms, f32 ratio, f32 mod_base_ms, f32 mod_ratio, f32 sample_rate) noexcept {
+    (void)base_ms;
+    (void)ratio;
+    (void)mod_base_ms;
+    (void)mod_ratio;
+    (void)sample_rate;
+    WOW_STUB("FmodSfxReverbEngine::set_fdn_delays");
+}
+
+// 0x141D378E0 (266B)
+void FmodSfxReverbEngine::set_early_delays(f32 min_delay, f32 step, f32 ratio, f32 sample_rate) noexcept {
+    (void)min_delay;
+    (void)step;
+    (void)ratio;
+    (void)sample_rate;
+    WOW_STUB("FmodSfxReverbEngine::set_early_delays");
 }
 
 } // namespace wow

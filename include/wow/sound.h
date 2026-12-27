@@ -400,9 +400,18 @@ struct FmodMpegDecoder {
     i32 reset() noexcept;
 };
 
+// FMOD SFX Reverb early-reflection parameters (passed to alloc_early_buf at 0x141D34D40).
+struct FmodEarlyParams {
+    u8 pad0[0x04];                    // +0x00
+    f32 min_delay_ms;                 // +0x04
+    u8 pad8[0x18];                    // +0x08..+0x1F
+    f32 max_delay_ms;                 // +0x20
+};
+
 // FMOD SFX Reverb DSP core engine (0x608B embedded in FmodDspSfxReverb at +0x1E0).
-// Covers input downmixer (0x141D34F30), delay bank alloc (0x141D34E20),
-// buffer clearers (0x141D35C10 / 0x141D35C50), and free_delay_lines (0x141D36050).
+// Covers input downmixer (0x141D34F30), delay/allpass/early/late allocators
+// (0x141D34B60..0x141D34E20), buffer clearers (0x141D35C10 / 0x141D35C50),
+// delay setters (0x141D37460..0x141D375B0), and free_delay_lines (0x141D36050).
 struct FmodSfxReverbEngine {
     u8 pad0[0x08];                    // +0x000
     f32* input_buf;                   // +0x008
@@ -416,37 +425,64 @@ struct FmodSfxReverbEngine {
     f32* filter_state_b;              // +0x210 (24 floats / 0x60B)
     u8 pad218[0xD8];                  // +0x218..+0x2EF
     f32* delay_bufs[8];               // +0x2F0..+0x32F
-    u8 pad330[0x80];                  // +0x330..+0x3AF
+    f32 fdn_delay_ms[8];              // +0x330..+0x34F
+    i32 fdn_delay_samples[8];         // +0x350..+0x36F
+    u8 pad370[0x20];                  // +0x370..+0x38F
+    i32 fdn_mod_samples[8];           // +0x390..+0x3AF
     i32 delay_len[8];                 // +0x3B0..+0x3CF
     u8 pad3d0[0x08];                  // +0x3D0..+0x3D7
     i32 delay_mask[8];                // +0x3D8..+0x3F7
     i32 delay_pos[8];                 // +0x3F8..+0x417
-    u8 pad418[0x60];                  // +0x418..+0x477
+    i32 fdn_read_pos[8];              // +0x418..+0x437
+    u8 pad438[0x20];                  // +0x438..+0x457
+    i32 fdn_mod_read_pos[8];          // +0x458..+0x477
     f32* early_buf;                   // +0x478
-    u8 pad480[0x80];                  // +0x480..+0x4FF
+    u8 pad480[0x0C];                  // +0x480..+0x48B
+    f32 early_tap_ms[8];              // +0x48C..+0x4AB
+    u8 pad4ac[0x04];                  // +0x4AC..+0x4AF
+    i32 early_tap_samples[8];         // +0x4B0..+0x4CF
+    u8 pad4d0[0x30];                  // +0x4D0..+0x4FF
     i32 early_len;                    // +0x500
-    u8 pad504[0x54];                  // +0x504..+0x557
+    i32 early_mask;                   // +0x504
+    u8 pad508[0x50];                  // +0x508..+0x557
     f32* late_buf;                    // +0x558
-    u8 pad560[0x38];                  // +0x560..+0x597
+    f32 late_tap_ms[7];               // +0x560..+0x57B
+    i32 late_tap_samples[7];          // +0x57C..+0x597
     i32 late_len;                     // +0x598
-    u8 pad59c[0x24];                  // +0x59C..+0x5BF
-    f32* ap_buf_a;                    // +0x5C0
-    f32* ap_buf_b;                    // +0x5C8
-    u8 pad5d0[0x10];                  // +0x5D0..+0x5DF
-    i32 ap_len_a;                     // +0x5E0
-    i32 ap_len_b;                     // +0x5E4
+    i32 late_mask;                    // +0x59C
+    u8 pad5a0[0x04];                  // +0x5A0..+0x5A3
+    i32 late_tap_read[7];             // +0x5A4..+0x5BF
+    f32* ap_bufs[2];                  // +0x5C0..+0x5CF
+    f32 ap_delay_ms[2];               // +0x5D0..+0x5D7
+    i32 ap_delay_samples[2];          // +0x5D8..+0x5DF
+    i32 ap_len[2];                    // +0x5E0..+0x5E7
+    i32 ap_mask[2];                   // +0x5E8..+0x5EF
+    i32 ap_pos[2];                    // +0x5F0..+0x5F7
+    i32 ap_read[2];                   // +0x5F8..+0x5FF
 
+    i32 alloc_allpass_bufs(void* memory, const f32* delay_ms, f32 sample_rate) noexcept;
+    void free_allpass_bufs() noexcept;
+    i32 alloc_late_buf(f32 max_delay_ms, f32 sample_rate) noexcept;
+    i32 alloc_early_buf(const FmodEarlyParams* params, f32 sample_rate) noexcept;
     i32 alloc_delay_lines(void* memory, const f32* delay_ms, f32 sample_rate) noexcept;
     void free_delay_lines() noexcept;
     void downmix_to_mono(u32 length, i32 in_channels, const f32* in_buf, f32 gain) noexcept;
     void clear_input_buf() noexcept;
     void clear_buffers() noexcept;
+    void set_allpass_delays(f32 sample_rate) noexcept;
+    void set_late_delays(f32 base_ms, f32 ratio, f32 sample_rate) noexcept;
+    void set_early_delays(f32 min_delay, f32 step, f32 ratio, f32 sample_rate) noexcept;
+    void set_fdn_delays(f32 base_ms, f32 ratio, f32 mod_base_ms, f32 mod_ratio, f32 sample_rate) noexcept;
     i32 process(const f32* in_buf, f32* out_buf, u32 length, i32 channels) noexcept;
 };
 static_assert(offsetof(FmodSfxReverbEngine, delay_bufs) == 0x2F0, "FmodSfxReverbEngine::delay_bufs must be at +0x2F0");
 static_assert(offsetof(FmodSfxReverbEngine, delay_len) == 0x3B0, "FmodSfxReverbEngine::delay_len must be at +0x3B0");
 static_assert(offsetof(FmodSfxReverbEngine, delay_mask) == 0x3D8, "FmodSfxReverbEngine::delay_mask must be at +0x3D8");
 static_assert(offsetof(FmodSfxReverbEngine, early_buf) == 0x478, "FmodSfxReverbEngine::early_buf must be at +0x478");
-static_assert(offsetof(FmodSfxReverbEngine, ap_len_b) == 0x5E4, "FmodSfxReverbEngine::ap_len_b must be at +0x5E4");
+static_assert(offsetof(FmodSfxReverbEngine, early_mask) == 0x504, "FmodSfxReverbEngine::early_mask must be at +0x504");
+static_assert(offsetof(FmodSfxReverbEngine, late_buf) == 0x558, "FmodSfxReverbEngine::late_buf must be at +0x558");
+static_assert(offsetof(FmodSfxReverbEngine, late_mask) == 0x59C, "FmodSfxReverbEngine::late_mask must be at +0x59C");
+static_assert(offsetof(FmodSfxReverbEngine, ap_bufs) == 0x5C0, "FmodSfxReverbEngine::ap_bufs must be at +0x5C0");
+static_assert(offsetof(FmodSfxReverbEngine, ap_read) == 0x5F8, "FmodSfxReverbEngine::ap_read must be at +0x5F8");
 
 } // namespace wow

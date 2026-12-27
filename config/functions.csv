@@ -182713,9 +182713,14 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141d342e0,0x01d342e0,1538,celt_compute_inv_mdcts_141d342e0,matched,src/third_party/libcelt.c,
 0x0000000141D34330,0x01D34330,38,sub_141D34330,todo,src/game/block_116.cpp,0x02990FEC
 0x0000000141D34356,0x01D34356,1216,sub_141D34356,wip,src/game/block_116.cpp,0x02B05620
-0x0000000141D34816,0x01D34816,1011,sub_141D34816,wip,src/game/block_116.cpp,0x02B05634
+0x0000000141d34816,0x01D34816,842,sub_141D34816,wip,src/game/block_116.cpp,0x02B05634
 0x0000000141d348f0,0x01d348f0,615,celt_deemphasis_141d348f0,matched,src/third_party/libcelt.c,
-0x0000000141d34c10,0x01D34C10,528,sub_141D34C10,wip,src/game/block_116.cpp,0x02B05634
+0x0000000141d34b60,0x01D34B60,261,fmod_sfx_reverb_engine_alloc_allpass_bufs,matched,src/sound/fmod_sfx_reverb_engine.cpp,
+0x0000000141d34c65,0x01D34C65,11,sub_141D34C65,wip,src/game/block_116.cpp,
+0x0000000141d34c70,0x01D34C70,204,fmod_sfx_reverb_engine_alloc_late_buf,matched,src/sound/fmod_sfx_reverb_engine.cpp,
+0x0000000141d34d3c,0x01D34D3C,4,sub_141D34D3C,wip,src/game/block_116.cpp,
+0x0000000141d34d40,0x01D34D40,222,fmod_sfx_reverb_engine_alloc_early_buf,matched,src/sound/fmod_sfx_reverb_engine.cpp,
+0x0000000141d34e1e,0x01D34E1E,2,sub_141D34E1E,wip,src/game/block_116.cpp,
 0x0000000141d34e20,0x01D34E20,261,fmod_sfx_reverb_engine_alloc_delay_lines,matched,src/sound/fmod_sfx_reverb_engine.cpp,
 0x0000000141d34f25,0x01D34F25,11,sub_141D34F25,wip,src/game/block_116.cpp,
 0x0000000141d34f30,0x01D34F30,3221,fmod_sfx_reverb_engine_downmix_to_mono,matched,src/sound/fmod_sfx_reverb_engine.cpp,
@@ -182740,7 +182745,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141D36DF0,0x01D36DF0,158,sub_141D36DF0,wip,src/game/block_116.cpp,0x029901A8
 0x0000000141D36ED0,0x01D36ED0,180,sub_141D36ED0,wip,src/game/block_116.cpp,0x0298F608
 0x0000000141D36F90,0x01D36F90,1118,sub_141D36F90,wip,src/game/block_116.cpp,0x02B05560
-0x0000000141D373F0,0x01D373F0,1659,sub_141D373F0,wip,src/game/block_116.cpp,
+0x0000000141d373f0,0x01D373F0,192,sub_141D373F0,wip,src/game/block_116.cpp,
+0x0000000141d374b0,0x01D374B0,253,fmod_sfx_reverb_engine_set_late_delays,matched,src/sound/fmod_sfx_reverb_engine.cpp,
+0x0000000141d375ad,0x01D375AD,1214,sub_141D375AD,wip,src/game/block_116.cpp,
 0x0000000141D37A70,0x01D37A70,2892,sub_141D37A70,wip,src/game/block_116.cpp,0x0299DB58
 0x0000000141D37A90,0x01D37A90,50,sub_141D37A90,matched,src/game/gx_api.cpp,
 0x0000000141d37ad0,0x01d37ad0,180,cfgrt_141d37ad0,matched,src/game/cfg_rettype_all.cpp,
