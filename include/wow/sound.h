@@ -500,4 +500,24 @@ struct FmodFft {
 };
 static_assert(offsetof(FmodFft, fft_half_size) == 0x14030, "FmodFft::fft_half_size must be at +0x14030");
 
+// FMOD fixed-point PCM sample format converter / point resampler (0x141D1F4B0, 3,406B).
+struct FmodPcmResampler {
+    static void resample_point(
+        f32* out_buf,
+        i32 length,
+        const void* in_buf,
+        i32 format,
+        u64* pos,
+        const u64* inc,
+        i32 channels) noexcept;
+    static void resample_linear(
+        f32* out_buf,
+        i32 length,
+        const void* in_buf,
+        i32 format,
+        u64* pos,
+        const u64* inc,
+        i32 channels) noexcept;
+};
+
 } // namespace wow

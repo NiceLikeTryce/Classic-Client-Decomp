@@ -182516,7 +182516,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141D1EFDC,0x01D1EFDC,316,sub_141D1EFDC,wip,src/game/block_116.cpp,0x02B04D54
 0x0000000141D1F118,0x01D1F118,316,sub_141D1F118,wip,src/game/block_116.cpp,0x02B04D64
 0x0000000141d1f240,0x01d1f240,26,cfg2_141d1f240,matched,src/game/cfg_lifter_v2.cpp,
-0x0000000141D1F5F0,0x01D1F5F0,6062,sub_141D1F5F0,wip,src/game/block_116.cpp,0x02B04D8C
+0x0000000141d1f4b0,0x01D1F4B0,3390,fmod_pcm_resampler_resample_point,matched,src/sound/fmod_pcm_resampler.cpp,
+0x0000000141d201ee,0x01D201EE,2992,sub_141D201EE,wip,src/game/block_116.cpp,
 0x0000000141D20DA0,0x01D20DA0,1022,sub_141D20DA0,wip,src/game/block_116.cpp,
 0x0000000141D211A0,0x01D211A0,1871,sub_141D211A0,todo,src/game/block_116.cpp,0x02B04DC4
 0x0000000141D218F0,0x01D218F0,2935,sub_141D218F0,wip,src/game/block_116.cpp,
