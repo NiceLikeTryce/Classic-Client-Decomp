@@ -95,4 +95,30 @@ struct FmodOutputDescription {
 };
 static_assert(sizeof(FmodOutputDescription) == 0xF8, "FmodOutputDescription must be 0xF8 bytes");
 
+struct FmodDspParam {
+    u8 pad0[8];
+    f32 default_val;                  // +0x08
+    u8 padc[0x2C];                    // stride = 0x38
+};
+static_assert(sizeof(FmodDspParam) == 0x38, "FmodDspParam must be 0x38 bytes");
+
+struct FmodDspIface {
+    u8 pad[8];
+};
+
+struct FmodDspBase {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12();
+    virtual i32 set_parameter_float(i32 index, f32 val);
+    u8 pad08[0x20];                   // +0x08
+    void* system;                     // +0x28
+    void* memory;                     // +0x30
+    u8 pad38[0xD0];                   // +0x38
+    i32 num_params;                   // +0x108
+    u32 pad10c;                       // +0x10C
+    FmodDspParam* params;             // +0x110
+};
+
 } // namespace wow
