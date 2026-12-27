@@ -182615,7 +182615,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141D2FCF0,0x01D2FCF0,79,sub_141D2FCF0,todo,src/game/block_116.cpp,0x029900F8
 0x0000000141d2fd40,0x01D2FD40,1968,sub_141D2FD40,wip,src/game/block_116.cpp,
 0x0000000141d304f0,0x01D304F0,130,fmod_mpeg_read_bits,matched,src/sound/fmod_mpeg.cpp,
-0x0000000141d30572,0x01D30572,126,sub_141D30572,wip,src/game/block_116.cpp,
+0x141D30572,0x1D30572,14,sub_141D30572,wip,src/game/block_116.cpp,
+0x141D30580,0x1D30580,108,fmod_mpeg_read_bits_fast,matched,src/sound/fmod_mpeg.cpp,
+0x141D305EC,0x1D305EC,4,sub_141D305EC,wip,src/game/block_116.cpp,
 0x0000000141d305f0,0x01D305F0,281,fmod_mpeg_reset,matched,src/sound/fmod_mpeg.cpp,
 0x0000000141D30710,0x01D30710,74,sub_141D30710,wip,src/game/block_116.cpp,0x02B052C0
 0x0000000141D3075A,0x01D3075A,286,sub_141D3075A,wip,src/game/block_116.cpp,0x02B052D0
@@ -182667,10 +182669,11 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141D33490,0x01D33490,307,sub_141D33490,wip,src/game/block_116.cpp,0x0298F73C
 0x0000000141D335D0,0x01D335D0,175,sub_141D335D0,todo,src/game/block_116.cpp,0x0298F754
 0x0000000141D336E0,0x01D336E0,207,sub_141D336E0,wip,src/game/block_116.cpp,0x02B05500
-0x0000000141D337B0,0x01D337B0,1330,sub_141D337B0,wip,src/game/block_116.cpp,
-0x0000000141D33CF0,0x01D33CF0,76,sub_141D33CF0,wip,src/game/block_116.cpp,0x02B0551C
-0x0000000141D33D40,0x01D33D40,222,sub_141D33D40,wip,src/game/block_116.cpp,0x02B0551C
-0x0000000141D33E20,0x01D33E20,311,sub_141D33E20,todo,src/game/block_116.cpp,
+0x141D337B0,0x1D337B0,1264,sub_141D337B0,wip,src/game/block_116.cpp,
+0x141D33CA0,0x1D33CA0,385,fmod_celt_decoder_create,matched,src/sound/fmod_celt.cpp,
+0x141D33E21,0x1D33E21,15,sub_141D33E21,todo,src/game/block_116.cpp,
+0x141D33E30,0x1D33E30,230,fmod_celt_decoder_create_custom,matched,src/sound/fmod_celt.cpp,
+0x141D33F16,0x1D33F16,65,sub_141D33F16,todo,src/game/block_116.cpp,
 0x0000000141d33f20,0x01d33f20,227,celt_decoder_ctl,matched,src/third_party/celt-0.11.0/celt.c,
 0x0000000141D34010,0x01D34010,18,sub_141D34010,matched,src/game/gx_api.cpp,
 0x0000000141D34022,0x01D34022,67,sub_141D34022,todo,,

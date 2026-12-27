@@ -397,6 +397,7 @@ struct FmodMpegDecoder {
 
     i32 parse_xing_header(const u8* frame, u8* toc_out, u32* frames_out) noexcept;
     u32 read_bits(i32 count) noexcept;
+    u32 read_bits_fast(i32 count) noexcept;
     i32 reset() noexcept;
 };
 
@@ -611,5 +612,37 @@ struct FmodMpegLayer2Decoder {
 };
 static_assert(offsetof(FmodMpegLayer2Decoder, format) == 0x40, "format must be at +0x40");
 static_assert(offsetof(FmodMpegLayer2Decoder, fr) == 0x1F0, "fr must be at +0x1F0");
+
+// FMOD libcelt decoder (create at 0x141D33CA0, create_custom at 0x141D33E30).
+struct FmodCeltMode {
+    i32 pad0;                         // +0x00
+    i32 nbEBands;                     // +0x04
+    i32 overlap;                      // +0x08
+    i32 maxLM;                        // +0x0C
+};
+
+struct FmodCeltDecoder {
+    const FmodCeltMode* mode;         // +0x00
+    i32 overlap;                      // +0x08
+    i32 channels;                     // +0x0C
+    i32 stream_channels;              // +0x10
+    i32 downsample;                   // +0x14
+    i32 start;                        // +0x18
+    i32 end;                          // +0x1C
+    i32 pad20;                        // +0x20
+    i32 pad24;                        // +0x24
+    i32 error;                        // +0x28
+
+    static FmodCeltMode* mode_create(i32 fs, i32 frame_size, i32* error) noexcept;
+    static void* alloc_mem(i32 size, const char* file, i32 line) noexcept;
+    static void free_mem(void* ptr, const char* file, i32 line) noexcept;
+    static FmodCeltDecoder* create(i32 fs, i32 channels, i32* error) noexcept;
+    static FmodCeltDecoder* create_custom(const FmodCeltMode* mode, i32 channels, i32* error) noexcept;
+    void destroy() noexcept;
+};
+static_assert(offsetof(FmodCeltDecoder, overlap) == 0x08, "overlap must be at +0x08");
+static_assert(offsetof(FmodCeltDecoder, channels) == 0x0C, "channels must be at +0x0C");
+static_assert(offsetof(FmodCeltDecoder, downsample) == 0x14, "downsample must be at +0x14");
+static_assert(offsetof(FmodCeltDecoder, error) == 0x28, "error must be at +0x28");
 
 } // namespace wow

@@ -29,6 +29,18 @@ u32 FmodMpegDecoder::read_bits(i32 count) noexcept {
     return val >> (24 - count);
 }
 
+// Target: 0x141D30580 (108B)
+u32 FmodMpegDecoder::read_bits_fast(i32 count) noexcept {
+    u32 val = (static_cast<u32>(state->bit_ptr[0]) << 8) |
+              static_cast<u32>(state->bit_ptr[1]);
+    val <<= state->bit_pos;
+    val &= 0xFFFFu;
+    state->bit_pos += count;
+    state->bit_ptr += state->bit_pos >> 3;
+    state->bit_pos &= 7;
+    return val >> (16 - count);
+}
+
 // Target: 0x141D305F0 (281B)
 i32 FmodMpegDecoder::reset() noexcept {
     if (!state) {
