@@ -172,9 +172,22 @@ i32 FmodChannelDiffMixer::set_matrix(const f32* levels, i32 count) noexcept {
     return fmod_diff_compute(this);
 }
 
-i32 FmodChannelDiffMixer::set_gain(f32) noexcept {
-    WOW_STUB_RET("FmodChannelDiffMixer::set_gain", 0);
+#pragma float_control(precise, off, push)
+// Target: 0x141D1B3B0 (41B)
+i32 FmodChannelDiffMixer::set_gain(f32 new_gain) noexcept {
+    if (new_gain < 0.0001f) {
+        new_gain = 0.0001f;
+    }
+    if (new_gain > 1.0f) {
+        new_gain = 1.0f;
+    }
+    if (new_gain == gain) {
+        return 0;
+    }
+    gain = new_gain;
+    return fmod_diff_compute(this);
 }
+#pragma float_control(pop)
 
 } // namespace wow
 

@@ -187,8 +187,12 @@ void FmodSfxReverbEngine::clear_buffers() noexcept {
 
 // 0x141D37460 (76B)
 void FmodSfxReverbEngine::set_allpass_delays(f32 sample_rate) noexcept {
-    (void)sample_rate;
-    WOW_STUB("FmodSfxReverbEngine::set_allpass_delays");
+    ap_delay_ms[0] = 0.0059f;
+    ap_delay_ms[1] = 0.0077f;
+    for (i32 i = 0; i < 2; ++i) {
+        ap_delay_samples[i] = static_cast<i32>(sample_rate * ap_delay_ms[i]);
+        ap_read[i] = ap_delay_samples[i] - 1;
+    }
 }
 
 // 0x141D374B0 (253B)

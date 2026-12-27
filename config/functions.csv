@@ -182398,7 +182398,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141d1b060,0x01D1B060,702,fmod_channel_diff_mixer_set_matrix,matched,src/sound/fmod_matrix.cpp,
 0x0000000141d1b31e,0x01D1B31E,2,sub_141D1B31E,wip,src/game/block_116.cpp,
 0x0000000141d1b320,0x01D1B320,131,fmod_channel_diff_mixer_set_row,matched,src/sound/fmod_matrix.cpp,
-0x0000000141d1b3a3,0x01D1B3A3,368,sub_141D1B3A3,wip,src/game/block_116.cpp,
+0x0000000141d1b3a3,0x01D1B3A3,13,sub_141D1B3A3,wip,src/game/block_116.cpp,
+0x0000000141D1B3B0,0x01D1B3B0,41,fmod_channel_diff_mixer_set_gain,matched,src/sound/fmod_matrix.cpp,
+0x0000000141D1B3D9,0x01D1B3D9,314,sub_141D1B3D9,wip,src/game/block_116.cpp,
 0x0000000141D1B520,0x01D1B520,274,sub_141D1B520,todo,src/game/block_116.cpp,0x0299D39C
 0x0000000141D1B632,0x01D1B632,67,sub_141D1B632,wip,src/game/block_116.cpp,0x02B04AA8
 0x0000000141D1B675,0x01D1B675,24,sub_141D1B675,wip,src/game/block_116.cpp,0x02B04ABC
@@ -182719,7 +182721,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141D36DF0,0x01D36DF0,158,sub_141D36DF0,wip,src/game/block_116.cpp,0x029901A8
 0x0000000141D36ED0,0x01D36ED0,180,sub_141D36ED0,wip,src/game/block_116.cpp,0x0298F608
 0x0000000141D36F90,0x01D36F90,1118,sub_141D36F90,wip,src/game/block_116.cpp,0x02B05560
-0x0000000141d373f0,0x01D373F0,192,sub_141D373F0,wip,src/game/block_116.cpp,
+0x0000000141d373f0,0x01D373F0,112,sub_141D373F0,wip,src/game/block_116.cpp,
+0x0000000141D37460,0x01D37460,76,fmod_sfx_reverb_set_allpass_delays,matched,src/sound/fmod_sfx_reverb_engine.cpp,
+0x0000000141D374AC,0x01D374AC,4,sub_141D374AC,wip,src/game/block_116.cpp,
 0x0000000141d374b0,0x01D374B0,253,fmod_sfx_reverb_engine_set_late_delays,matched,src/sound/fmod_sfx_reverb_engine.cpp,
 0x0000000141d375ad,0x01D375AD,1214,sub_141D375AD,wip,src/game/block_116.cpp,
 0x0000000141D37A70,0x01D37A70,2892,sub_141D37A70,wip,src/game/block_116.cpp,0x0299DB58
