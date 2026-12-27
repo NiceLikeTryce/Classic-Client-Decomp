@@ -15,7 +15,7 @@ A permanent, shared cheat sheet of **verified MSVC 14.28 / 14.29 quirks and winn
 - **Home-space spill slot swaps (`[rsp+0x50]` vs `[rsp+0x58]`):** MSVC assigns argument home-space slots in order of first address-taken local (`&id`) vs non-volatile register save (`rsi`/`rdi`). Moving a local declaration earlier/later or switching `const T&` vs pass-by-value flips the home-space slot cleanly.
 - **Zero-cost register-pressure nudges:**
   - Swapping `i++` <-> `++i`, `== nullptr` <-> `== 0`, or flipping commutative comparisons (`a == b` <-> `b == a`) often flips MSVC's register allocator (`r9d` vs `r10d`, `ecx` vs `edx`) without changing logic.
-  - Let `python tools/permute_match.py <cpp> <func> --megapack --rounds 4 --beam 4 --msvc 14.28` brute-force these in < 2 seconds across all 8 physical cores before guessing by hand!
+  - Let `python tools/permute_match.py <cpp> <func> --auto-flags --rounds 4 --beam 4 --apply` brute-force these in < 2 seconds across all 8 physical cores (with `#include` mega-pack + automatic `/O2` vs `/Od /Ob1 /Os /Oi` vs `/fp:fast` vs `/O1` detection) before guessing by hand!
 - **Inlined scope guards & constructors (`EvFrameScope`, `SmallVec`, `TSHashTable`):**
   - Use `__forceinline` on small RAII helper ctors/dtors so MSVC fuses them into the caller's stack frame with the exact same `sub rsp, 0x...` size.
   - When a `SmallVec::operator=` or `TSGrowableArray::Grow` clone misses by 1–2 instructions, check the exact field-write order (`cap`, `is_inline`, `size`, `data`) — MSVC keeps store order strict across pointer aliasing boundaries!
@@ -24,7 +24,7 @@ A permanent, shared cheat sheet of **verified MSVC 14.28 / 14.29 quirks and winn
 ## 3. High-Yield Sweep Strategy
 - **Never chase 1–2 tiny scraps when mega-families exist:** Check `scratch/next_run_brief.txt` (includes `tools/fuzzy_families.py` + `tools/unified_sweep.py`) first.
 - **Call-sequence clustering beats prologue-only scanning:** `tools/fuzzy_families.py` finds 100KB+ template/cousin families even when prologues, sizes, or register choices vary.
-- **Prefer shared blueprints (`include/game/`):** Reuse verified structs from `include/game/common_containers.hpp` and `include/game/rtti_forward_decls.hpp` instead of copy-pasting placeholder structs into every new `.cpp`.
+- **Map whole modules, classes, fields, & vtables first (NO pseudocode middle step!):** Define real class layouts, field names, and virtual tables in `include/wow/<module>.h` (reusing `include/wow/master_rtti.h` and `include/wow/master_containers.h`), use `include/wow/stub.h` (`WOW_STUB` / `WOW_STUB_RET`) stand-ins for unbuilt methods, and sync verified names back into Zword via `python tools/sync_zword_names.py` instead of copy-pasting throwaway placeholder structs into every `.cpp`.
 
 ## 4. Log New Cracked Quirks Below
 - *(Template)* **`FamilyName` (`+Bytes`):** What diff blocked 100% -> exact C++ change that snapped it to 100.00%.

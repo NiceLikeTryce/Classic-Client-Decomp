@@ -29,11 +29,11 @@ Help me set up and contribute to Classic Client Decomp (GitHub: NiceLikeTryce/Cl
    - Run python tools/claim.py list to find an unclaimed area, or pick an untouched high-yield target from scratch/next_run_brief.txt / extracted/giant_whales.json.
    - Claim your block with python tools/claim.py claim <unit> <my-github-handle>.
 
-4. Match code to 100% exact accuracy:
-   - Use Zword for fast drafts/xrefs (never boot Ghidra for normal batch loops), and reuse shared headers in include/wow/ (master_rtti.h, master_containers.h).
+4. Work module-first & match code to 100% exact accuracy:
+   - Never use raw pseudocode as a middle step! Before writing real game code for a subsystem, map the whole module's classes, field names, function names, and virtual tables in Zword + include/wow/ (reusing master_rtti.h and master_containers.h), sync names with python tools/sync_zword_names.py, and use include/wow/stub.h (WOW_STUB / WOW_STUB_RET) stand-ins for unbuilt methods.
    - Keep throwaway experiments in scratch/, never clutter tools/.
-   - For 90%+ near-misses, run: python tools/permute_match.py <cpp> <func> --megapack --rounds 4 --beam 4 --msvc 14.28 --apply
-   - Only mark functions as matched in config/functions.csv when they are 100.00% byte-exact with zero guesses or duplicates.
+   - For 85%+ near-misses, run: python tools/permute_match.py <cpp> <func> --auto-flags --rounds 4 --beam 4 --apply
+   - Only mark functions as matched in config/functions.csv when they are 100.00% byte-exact with zero guesses, duplicates, or overlapping sub-fragments.
 
 5. Verify and open a Pull Request:
    - Run: python tools/dk.py --batch

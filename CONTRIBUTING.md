@@ -24,7 +24,7 @@ Thank you for helping with the Classic client decompilation! This file is the pr
    python tools/claim.py list --biggest
    python tools/claim.py claim src/game/block_010.cpp your-github-handle
    ```
-5. Inspect functions with **Zword** (fast primary draft reader) or `python tools/disasm.py sub_140001000`, and use `objdiff` with `objdiff.json` for side-by-side diffs.
+5. **Map whole modules first (no messy pseudocode middle step):** Before writing real function bodies for a game section, map the module's real classes, field names, function names, and virtual tables in **Zword** (or IDA/Ghidra) and `include/wow/`, sync verified names with `python tools/sync_zword_names.py`, and use clean stand-ins (`include/wow/stub.h` -> `WOW_STUB` / `WOW_STUB_RET`) for unbuilt parts. Use `python tools/disasm.py sub_140001000` and `objdiff` with `objdiff.json` for side-by-side checks.
 6. Verify your work with `python tools/dk.py --batch` and `python -m unittest discover -s tests`, then open a Pull Request!
 
 ## Recommended Toolbelt (Strongly Suggested)
@@ -34,17 +34,18 @@ Thank you for helping with the Classic client decompilation! This file is the pr
 - **`objdiff` (Side-by-side checker):** Shows the original piece right next to your compiled version so tiny mismatches stand out immediately.
 - **Built-in Rust Whale Radar & Exact Matcher (`rust/decomp-turbo/`):** Uses `iced-x86` and `rayon` to scan and rank large/giant unmatched functions in milliseconds AND run 16-thread exact `.obj` matching (`cargo build --release` inside `rust/decomp-turbo/`).
 - **Built-in Project Helper Kit:**
+  - `include/wow/stub.h` — Clean `WOW_STUB` / `WOW_STUB_RET` stand-in macros for unbuilt module methods (replaces messy pseudocode while mapping whole modules and classes).
   - `tools/dk.py` — One-button `[GREEN]` / `[RED]` checker (cached compile, exact verification, repo check, and progress update).
   - `tools/sync_zword_names.py` — Exports verified function names and syncs them back into Zword so unknown functions show real callee names.
-  - `tools/permute_match.py` + `tools/batch_compile.py` — Multi-core mega-pack auto-tweaker for snapping 90%+ near-misses to 100%.
+  - `tools/permute_match.py` + `tools/batch_compile.py` — Multi-core mega-pack auto-tweaker (`--auto-flags`, supports `#include` headers, defaults to MSVC `14.28`, auto-detects `/O2`, `/Od /Ob1 /Os /Oi`, `/fp:fast`, `/O1`).
   - `tools/auto_prep.py` — Refreshes your ranked target brief (`scratch/next_run_brief.txt`) and compact relay baton (`scratch/handoff_note.txt`).
   - `tools/msvc_env.py` + `tools/func_cache.py` — Cached builder environments and fast SQLite index over `config/functions.csv`.
   - `tools/fuzzy_families.py` + `tools/unified_sweep.py` — Spots hidden template and call-sequence families across the binary.
-  - `tools/extract_protos.py`, `tools/bulk_proto_build.py`, `tools/extract_rtti.py`, `tools/gen_master_blueprints.py` — Recovers real `.proto` blueprints, class names, and shared headers (`include/wow/master_rtti.h`, `include/wow/master_containers.h`).
-  - `tools/clean_scratch.py` + `tools/fix_csv_dups.py` — Keeps `scratch/` clean and `config/functions.csv` duplicate-free.
+  - `tools/extract_protos.py`, `tools/bulk_proto_build.py`, `tools/extract_rtti.py`, `tools/gen_master_blueprints.py` — Recovers real `.proto` blueprints (all 65 ranked in `extracted/proto_blzstr40_targets.json`), class names, and shared headers (`include/wow/master_rtti.h`, `include/wow/master_containers.h`).
+  - `tools/clean_scratch.py`, `tools/fix_csv_dups.py`, & `tools/fix_csv_overlaps.py` — Keeps `scratch/` clean and `config/functions.csv` free of duplicates and overlapping sub-fragments.
   - `PLAN.md`, `AGENTS.md`, & `docs/PLAYBOOK.md` — Read before starting a batch for active priorities and proven compiler tricks.
-- **Optional Extras (Only When Stuck):**
-  - **Ghidra** for rare big-picture browsing.
+- **Optional Extras (Only When Stuck or Preferred):**
+  - **IDA Pro** or **Ghidra** for deep manual class, field, and vtable mapping.
   - **x64dbg** for inspecting a running process when static analysis stalls.
   - **ReClass.NET** for visually mapping mystery data structures.
   - **Ninja** & **sccache** for faster parallel builds and caching.
@@ -54,5 +55,5 @@ Thank you for helping with the Classic client decompilation! This file is the pr
 1. **Never commit copyrighted files** (client `.exe`, `.dll`, game data, `orig/`, `extracted/`, `scratch/`, or leaked material).
 2. **Claim before you work** using `python tools/claim.py` so two contributors do not duplicate the same block.
 3. **100% exact matches only:** Never guess addresses, values, or mark near-misses as `matched`.
-4. **Keep the repo tidy:** Put throwaway experiments in `scratch/` (never `tools/`), and reuse shared headers in `include/wow/`.
+4. **Work module-first & keep the repo tidy:** Map classes, field names, and virtual tables in `include/wow/` first, use `include/wow/stub.h` stand-ins instead of messy pseudocode or throwaway placeholder structs, and put throwaway experiments in `scratch/` (never `tools/`).
 5. **Open a Pull Request:** Commit under your own GitHub account (never list AI tools as contributors), run `python tools/dk.py --batch` and `python -m unittest discover -s tests`, and include brief patch notes in your PR.
