@@ -61,8 +61,8 @@ struct FmodDspDescription {
     void* get_parameter_bool;         // +0x88
     void* set_parameter_data;         // +0x90
     void* get_parameter_data;         // +0x98
-    void* should_i_process;           // +0xA0 -> wait: +0xA4 is type/id, +0xA8 is size
-    i32 type_id;                      // +0xA4 (overlay checked via static_assert below)
+    u32 pad_a0;                       // +0xA0
+    i32 type_id;                      // +0xA4
     u32 state_size;                   // +0xA8
     u32 flags;                        // +0xAC
     u8 pad_b0[0x28];                  // +0xB0
@@ -106,6 +106,8 @@ struct FmodDspIface {
     u8 pad[8];
 };
 
+struct FmodSystem;
+
 struct FmodDspBase {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -113,12 +115,158 @@ struct FmodDspBase {
     virtual void v12();
     virtual i32 set_parameter_float(i32 index, f32 val);
     u8 pad08[0x20];                   // +0x08
-    void* system;                     // +0x28
+    FmodSystem* system;               // +0x28
     void* memory;                     // +0x30
     u8 pad38[0xD0];                   // +0x38
     i32 num_params;                   // +0x108
     u32 pad10c;                       // +0x10C
     FmodDspParam* params;             // +0x110
+};
+
+struct FmodLinkedNode {
+    FmodLinkedNode* next;             // +0x00
+    FmodLinkedNode* prev;             // +0x08
+    void* data;                       // +0x10
+    void* owner;                      // +0x18
+    u8 pad20[0x10];                   // +0x20
+    u32 flags;                        // +0x30
+};
+
+struct FmodSystem {
+    u8 pad0[0x7C0];                   // +0x0000
+    i32 sample_rate;                  // +0x07C0
+    u8 pad7c4[0x08];                  // +0x07C4
+    i32 block_size;                   // +0x07CC
+    u8 pad7d0[0x1900];                // +0x07D0
+    void* command_lock;               // +0x20D0
+    u8 pad20d8[0x7000];               // +0x20D8
+    FmodLinkedNode dirty_list;        // +0x90D8
+    FmodLinkedNode free_list;         // +0x9110
+};
+static_assert(sizeof(FmodLinkedNode) == 0x38, "FmodLinkedNode must be 0x38 bytes");
+
+// Base padding preceding FMOD's secondary DSP interface vtable (+0x38).
+struct FmodDspHeader {
+    u8 pad0[0x28];                    // +0x00
+    FmodSystem* system;               // +0x28
+    void* memory;                     // +0x30
+};
+static_assert(sizeof(FmodDspHeader) == 0x38, "FmodDspHeader must be 0x38 bytes");
+
+struct FmodSfxReverbCore {
+    i32 dry_level_mb;                 // +0x00
+    i32 room_mb;                      // +0x04
+    f32 room_hf_ratio;                // +0x08
+    f32 decay_time_s;                 // +0x0C
+    i32 decay_hf_limit;               // +0x10
+    f32 density_pct;                  // +0x14
+    i32 reflections_delay_ms;         // +0x18
+    f32 diffusion_pct;                // +0x1C
+    f32 early_delay_ms;               // +0x20
+    f32 late_delay_ms;                // +0x24
+    f32 hf_reference_hz;              // +0x28
+};
+
+struct FmodSfxReverbExtra {
+    i32 low_shelf_enable;             // +0x00
+    f32 high_cut_hz;                  // +0x04
+};
+
+// Real layout of FMOD's built-in SFX Reverb DSP (plugin description at 0x141CBDA80).
+// Verified offsets across getParameterFloat (0x141CBDD30 / 0x141CBE1C0),
+// read (0x141CBE640), and setParameterFloat (0x141CBE930).
+struct FmodDspSfxReverb : FmodDspHeader, FmodDspIface {
+    u8 pad40[0x08];                   // +0x040
+    u16 channel_mask;                 // +0x048
+    u8 pad4a[0x196];                  // +0x04A
+    u8 reverb_engine[0x608];          // +0x1E0..+0x7E7
+    FmodSfxReverbCore* core;          // +0x7E8
+    FmodSfxReverbCore* pending_core;  // +0x7F0
+    FmodSfxReverbExtra* extra;        // +0x7F8
+    FmodSfxReverbExtra* pending_extra;// +0x800
+    u8 pad808[0x68];                  // +0x808
+    f32 decay_time_ms;                // +0x870
+    f32 wet_gain_lin;                 // +0x874
+    i32 sample_rate;                  // +0x878
+    f32 low_shelf_freq_hz;            // +0x87C
+    f32 low_shelf_gain_db;            // +0x880
+    f32 early_late_mix_pct;           // +0x884
+    f32 wet_level_db;                 // +0x888
+    f32 dry_level_db;                 // +0x88C
+    f32 hf_decay_ratio_pct;           // +0x890
+    f32 diffusion_control_pct;        // +0x894
+    f32 density_control_pct;          // +0x898
+    u16 output_channel_mask;          // +0x89C
+
+    i32 create();
+    i32 release();
+    i32 reset();
+    i32 read(f32* in_buffer, f32* out_buffer, u32 length, i32 in_channels, i32* out_channels);
+    i32 set_parameter_float(i32 index, f32 value);
+    i32 get_parameter_float(i32 index, f32* value, char* value_str);
+};
+
+// Base vtable layout for FMOD DSP plugins with +0x68 set_parameter_float slot.
+struct FmodDspPluginBase : FmodDspBase {
+    // Inherits system (+0x28), memory (+0x30), num_params (+0x108), params (+0x110),
+    // and virtual set_parameter_float (+0x68 in vtable).
+    u8 pad118[0xC8];                  // +0x118..+0x1DF
+};
+static_assert(sizeof(FmodDspPluginBase) == 0x1E0, "FmodDspPluginBase must be 0x1E0 bytes");
+
+// Real layout of FMOD's sine-table oscillator/modulation DSP (create at 0x141CC8DA0 / 0x141CC8E90).
+struct FmodDspWaveTable : FmodDspPluginBase {
+    static constexpr i32 kTableSize = 0x2000;
+    f32 sine_table[kTableSize];       // +0x01E0..+0x81DF
+    u8 pad81e0[0x4000];               // +0x81E0..+0xC1DF
+    f32 gain;                         // +0xC1E0
+    u32 pad_c1e4;                     // +0xC1E4
+    i32 mode;                         // +0xC1E8
+    u32 pad_c1ec;                     // +0xC1EC
+    u64 phase;                        // +0xC1F0
+
+    i32 create();
+    i32 release();
+};
+
+// Real layout of FMOD's dynamics/limiter DSP (create at 0x141CCBAC0).
+struct FmodDspDynamics : FmodDspPluginBase {
+    f32 param0_active;                // +0x1E0
+    f32 param0_target;                // +0x1E4
+    f32 param1_active;                // +0x1E8
+    f32 param1_target;                // +0x1EC
+    f32 param2_active;                // +0x1F0
+    f32 param2_target;                // +0x1F4
+    f32 param3_active;                // +0x1F8
+    f32 param3_target;                // +0x1FC
+    f32 param4_active;                // +0x200
+    f32 param4_target;                // +0x204
+    f32 param5_active;                // +0x208
+    f32 param5_target;                // +0x20C
+    f32 param6_active;                // +0x210
+    f32 param6_target;                // +0x214
+    u32 pad218;                       // +0x218
+    f32 param7_active;                // +0x21C
+    f32 param7_target;                // +0x220
+    f32 range_low_a;                  // +0x224
+    f32 range_high_a;                 // +0x228
+    f32 range_low_b;                  // +0x22C
+    f32 range_high_b;                 // +0x230
+    u8 pad234[0x34];                  // +0x234..+0x267
+    f32 threshold_step;               // +0x268 (0x3C000000)
+    f32 param1_inv;                   // +0x26C (1.0f - param1_target)
+    u32 pad270;                       // +0x270
+    f32 window_scale;                 // +0x274 (0x3D800000)
+    u8 pad278[0x144];                 // +0x278..+0x3BB
+    i32 sample_rate;                  // +0x3BC
+    i32 block_size;                   // +0x3C0
+    u16 channel_mask;                 // +0x3C4
+
+    i32 create();
+    void update_stage_a();
+    void update_stage_b();
+    void update_stage_c();
+    void update_stage_d();
 };
 
 } // namespace wow
