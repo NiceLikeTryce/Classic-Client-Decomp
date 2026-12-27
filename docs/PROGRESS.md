@@ -1,15 +1,15 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions**: 90276 / 246118 (36.68%)
-- **Matched bytes**: 11050816 / 41810849 (26.43%)
-- **Work in progress**: 125060 functions (23891920 bytes)
+- **Matched functions**: 90520 / 246334 (36.75%)
+- **Matched bytes**: 11066582 / 41821424 (26.46%)
+- **Work in progress**: 125037 functions (23888893 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 8996 | 1864682 | 7550 | 0 |
+| `` | 8995 | 1862586 | 7550 | 0 |
 | `src/core/blz_fnv_pack2` | 1 | 271 | 1 | 0 |
 | `src/core/blz_make_shared` | 5 | 800 | 5 | 0 |
 | `src/core/blz_objpool` | 10 | 1760 | 10 | 0 |
@@ -34,19 +34,19 @@
 | `src/game/block_010.cpp` | 1254 | 204749 | 49 | 993 |
 | `src/game/block_011.cpp` | 599 | 148487 | 93 | 425 |
 | `src/game/block_012.cpp` | 1400 | 217171 | 111 | 1056 |
-| `src/game/block_013.cpp` | 1498 | 242853 | 55 | 1180 |
+| `src/game/block_013.cpp` | 1497 | 242736 | 55 | 1179 |
 | `src/game/block_014.cpp` | 1359 | 228252 | 35 | 1102 |
-| `src/game/block_015.cpp` | 1432 | 181883 | 149 | 1052 |
+| `src/game/block_015.cpp` | 1431 | 181807 | 149 | 1051 |
 | `src/game/block_016.cpp` | 1674 | 241288 | 172 | 1249 |
 | `src/game/block_017.cpp` | 1747 | 239243 | 57 | 1425 |
 | `src/game/block_018.cpp` | 1151 | 239206 | 32 | 906 |
 | `src/game/block_019.cpp` | 1491 | 232202 | 68 | 1191 |
 | `src/game/block_020.cpp` | 1081 | 223824 | 28 | 871 |
 | `src/game/block_021.cpp` | 865 | 217646 | 37 | 647 |
-| `src/game/block_022.cpp` | 1094 | 224834 | 44 | 842 |
+| `src/game/block_022.cpp` | 1093 | 224722 | 44 | 841 |
 | `src/game/block_023.cpp` | 976 | 247177 | 25 | 818 |
-| `src/game/block_024.cpp` | 832 | 212361 | 4 | 635 |
+| `src/game/block_024.cpp` | 829 | 212266 | 4 | 633 |
 | `src/game/block_025.cpp` | 552 | 264196 | 0 | 300 |
 | `src/game/block_026.cpp` | 543 | 221261 | 1 | 421 |
 | `src/game/block_027.cpp` | 1703 | 210956 | 41 | 1385 |
-| ... (1300 more blocks in `progress.json`) | | | | |
+| ... (1304 more blocks in `progress.json`) | | | | |

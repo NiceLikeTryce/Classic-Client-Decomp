@@ -40,9 +40,12 @@ Append a 1-line note here whenever a library, flag, or target proves dry so comp
 - **Drained OSS / Static Libraries (do NOT re-scrape alternate versions for `< 4KB` crumbs):** `FreeType 2`, `dav1d`, `libvpx`, `SDL2`, `libpng`, `libjpeg`, `expat`, `PCRE`, `libcurl`, `Dear ImGui`, `FLAC`/`libogg`/`libvorbis`, `zlib 1.2.8`/`1.2.11`, `Lua 5.1.4`, `NVAPI64`, `MSVC CRT`/`Win10 UCRT` base passes, `protoc 2.6.1` standard pass.
 - **Compiler Flags Proven Non-Fixing:** `/GL` + `/LTCG` (proven identical diffs to non-LTCG on parked AST near-misses).
 - **Drained Legacy Scripts:** Never batch-re-run old exhausted `tools/sweep_*.py` scripts.
-- **Confirmed `14.28.29910` vs `14.28.29917` Minor-Build Diffs (do NOT re-test without exact `14.28.29917`):**
+  - `pure-leaf CFG v26 matrix` (`4,149` cands x 4 flag profiles): only `1` hit (`+31B`, `0x141fed3f0`).
+- **Confirmed `14.28.29910` vs `14.28.29917` Minor-Build / Register-Rotation Diffs (do NOT re-test without exact `14.28.29917`):**
   - `Battle.net AddDesc` (`11` exact-length giants = `14,912B`): `564/565B` match on `0x141dc5a00`; only diff is `+0x17` `cmp [g_already], r14b` vs `bl` (shifting all following bytes by 1).
   - `OuterMap::Register` (`34 x 940B = 31,960B`): only diff is `+0x1af` `0x90` `nop` alignment padding.
+  - `bnet_match_ids` (`43 x 168B = 7,224B`, `0x141df7f60`): `157/168` (`len=168/168`), 100% instruction-exact; only diff is 3-way `(rbp, rsi, r14) -> (rsi, r14, rbp)` rotation across 300+ variants (`scratch/rotate_43x.py`).
+  - `flat_hash_map::insert` (`3 x 393B = 1,179B`, `0x140454660`): `375/393` (`len=393/393`), 100% instruction-exact via `probe(k, found)`; only diff is `r10 <-> r11` swap across 120+ variants (`scratch/snap_flat_r10_r11.py`).
 
 ## Toolset, Compiler & Hardware Rules
 - **Compilers (`tools/msvc_env.py`, auto-discovered via `vswhere` + pre-cached — 5x–10x faster):** Original binary built with **MSVC 14.28.29917** (`/O2 /Oi /Gy /GS- /std:c++17`, plus `/MT` and `/fp:fast` on specific modules). Both **`14.28`** and **`14.29`** are cached locally in `scratch/msvc_env_*.json`. Test `14.28` + check `docs/PLAYBOOK.md` on stubborn tie-breakers.
