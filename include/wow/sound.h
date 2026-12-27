@@ -485,13 +485,19 @@ static_assert(offsetof(FmodSfxReverbEngine, late_mask) == 0x59C, "FmodSfxReverbE
 static_assert(offsetof(FmodSfxReverbEngine, ap_bufs) == 0x5C0, "FmodSfxReverbEngine::ap_bufs must be at +0x5C0");
 static_assert(offsetof(FmodSfxReverbEngine, ap_read) == 0x5F8, "FmodSfxReverbEngine::ap_read must be at +0x5F8");
 
-// FMOD Ooura-based FFT processor (bitrv2 at 0x141CC70A0, bitrv2conj at 0x141CC7610).
+// FMOD Ooura-based FFT processor (bitrv2 at 0x141CC7060, bitrv2conj at 0x141CC7610,
+// cft1st at 0x141CC7CB0, cftfsub at 0x141CC81C0, cftmdl at 0x141CC8670).
 struct FmodFft {
-    u8 pad0[0x10];
+    u8 pad0[0x14030];                 // +0x00000..+0x1402F
+    i32 fft_half_size;                // +0x14030 (n = 2 * fft_half_size)
 
     void bitrv2(f32* a, i32 n) noexcept;
     void bitrv2conj(f32* a, i32 n) noexcept;
+    void cft1st(f32* a) noexcept;
+    void cftfsub(f32* a) noexcept;
+    void cftmdl(f32* a, i32 l) noexcept;
     void forward(f32* a, i32 n) noexcept;
 };
+static_assert(offsetof(FmodFft, fft_half_size) == 0x14030, "FmodFft::fft_half_size must be at +0x14030");
 
 } // namespace wow
