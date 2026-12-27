@@ -47,14 +47,15 @@ def _compile_file(
     env: dict[str, str],
     opt_flags: list[str] | None = None,
 ) -> bool:
-    flags = opt_flags if opt_flags else DEFAULT_OPT_FLAGS
+    flags = list(opt_flags) if opt_flags else list(DEFAULT_OPT_FLAGS)
+    if not any(f.lower().startswith("/std:") for f in flags):
+        flags.append("/std:c++17")
     proc = subprocess.run(
         [
             cl_exe,
             "/nologo",
             "/c",
             *flags,
-            "/std:c++17",
             f'/I{ROOT / "include"}',
             str(cpp_path),
             f"/Fo{obj_path}",

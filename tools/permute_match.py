@@ -157,7 +157,13 @@ def generate_variants(source: str, func_name: str) -> list[tuple[str, str]]:
             swapped[i], swapped[i + 1] = swapped[i + 1], swapped[i]
             add(f"swap_lines:{i}", "".join(swapped))
 
-    # 6. Helper inline hint toggles in the file prefix (e.g. __forceinline <-> inline)
+    # 6. Pointer-addition / SIB base+index commutativity swaps (e.g. `base + idx` <-> `idx + base`, `p[i]` <-> `*(p + i)`)
+    for m_add in re.finditer(r"\b([A-Za-z_]\w*)\s*\+\s*([A-Za-z_]\w*)\b", body):
+        a, b = m_add.group(1), m_add.group(2)
+        if a != b and not a.isdigit() and not b.isdigit():
+            add(f"comm_add@{m_add.start()}", body[: m_add.start()] + f"{b} + {a}" + body[m_add.end() :])
+
+    # 7. Helper inline hint toggles in the file prefix (e.g. __forceinline <-> inline)
     if "__forceinline" in prefix:
         variants.append(("toggle_forceinline->inline", prefix.replace("__forceinline", "inline", 1) + body + suffix))
     elif "static inline" in prefix:
@@ -167,10 +173,12 @@ def generate_variants(source: str, func_name: str) -> list[tuple[str, str]]:
 
 
 BLIZZARD_FLAG_PROFILES: list[tuple[str, list[str]]] = [
-    ("O2", ["/O2", "/Oi", "/Gy", "/GS-"]),
-    ("Od_Ob1_Os", ["/Od", "/Ob1", "/Os", "/Oi", "/Gy", "/GS-"]),
-    ("O2_fpfast", ["/O2", "/Oi", "/Gy", "/GS-", "/fp:fast"]),
-    ("O1", ["/O1", "/Oi", "/Gy", "/GS-"]),
+    ("O2_cpp17", ["/O2", "/Oi", "/Gy", "/GS-", "/std:c++17"]),
+    ("O2_cpp14", ["/O2", "/Oi", "/Gy", "/GS-", "/std:c++14"]),
+    ("Od_Ob1_Os_cpp17", ["/Od", "/Ob1", "/Os", "/Oi", "/Gy", "/GS-", "/std:c++17"]),
+    ("Od_Ob1_Os_cpp14", ["/Od", "/Ob1", "/Os", "/Oi", "/Gy", "/GS-", "/std:c++14"]),
+    ("O2_fpfast", ["/O2", "/Oi", "/Gy", "/GS-", "/fp:fast", "/std:c++17"]),
+    ("O1", ["/O1", "/Oi", "/Gy", "/GS-", "/std:c++17"]),
 ]
 
 
@@ -181,13 +189,15 @@ def eval_variant(
     cpp = tmp_dir / f"cand_{idx}.cpp"
     obj = tmp_dir / f"cand_{idx}.obj"
     cpp.write_text(code, encoding="utf-8")
+    flags = list(opt_flags)
+    if not any(f.lower().startswith("/std:") for f in flags):
+        flags.append("/std:c++17")
     proc = subprocess.run(
         [
             cl_exe,
             "/nologo",
             "/c",
-            *opt_flags,
-            "/std:c++17",
+            *flags,
             f'/I{ROOT / "include"}',
             str(cpp),
             f"/Fo{obj}",
