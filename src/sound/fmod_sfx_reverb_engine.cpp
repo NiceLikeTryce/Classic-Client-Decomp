@@ -210,12 +210,19 @@ void FmodSfxReverbEngine::set_late_delays(f32 base_ms, f32 ratio, f32 sample_rat
 // 0x141D375B0 (806B)
 void FmodSfxReverbEngine::set_fdn_delays(
     f32 base_ms, f32 ratio, f32 mod_base_ms, f32 mod_ratio, f32 sample_rate) noexcept {
-    (void)base_ms;
-    (void)ratio;
-    (void)mod_base_ms;
-    (void)mod_ratio;
-    (void)sample_rate;
-    WOW_STUB("FmodSfxReverbEngine::set_fdn_delays");
+    f32 d = base_ms;
+    f32 m = mod_base_ms * sample_rate;
+    for (i32 i = 0; i < 8; ++i) {
+        fdn_delay_ms[i] = d;
+        i32 ds = static_cast<i32>(d * sample_rate + 0.5f);
+        d *= ratio;
+        fdn_delay_samples[i] = ds;
+        fdn_read_pos[i] = (ds - 1 + delay_pos[i]) & delay_mask[i];
+        i32 ms = static_cast<i32>(m + 0.5f);
+        m *= mod_ratio;
+        fdn_mod_samples[i] = ms;
+        fdn_mod_read_pos[i] = (ms + delay_pos[i] - 1) & delay_mask[i];
+    }
 }
 
 // 0x141D378E0 (266B)

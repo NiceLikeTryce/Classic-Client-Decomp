@@ -182725,7 +182725,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141D37460,0x01D37460,76,fmod_sfx_reverb_set_allpass_delays,matched,src/sound/fmod_sfx_reverb_engine.cpp,
 0x0000000141D374AC,0x01D374AC,4,sub_141D374AC,wip,src/game/block_116.cpp,
 0x0000000141d374b0,0x01D374B0,253,fmod_sfx_reverb_engine_set_late_delays,matched,src/sound/fmod_sfx_reverb_engine.cpp,
-0x0000000141d375ad,0x01D375AD,1214,sub_141D375AD,wip,src/game/block_116.cpp,
+0x0000000141d375ad,0x01D375AD,3,sub_141D375AD,wip,src/game/block_116.cpp,
+0x0000000141D375B0,0x01D375B0,806,fmod_sfx_reverb_set_fdn_delays,matched,src/sound/fmod_sfx_reverb_engine.cpp,
+0x0000000141D378D6,0x01D378D6,405,sub_141D378D6,wip,src/game/block_116.cpp,
 0x0000000141D37A70,0x01D37A70,2892,sub_141D37A70,wip,src/game/block_116.cpp,0x0299DB58
 0x0000000141D37A90,0x01D37A90,50,sub_141D37A90,matched,src/game/gx_api.cpp,
 0x0000000141d37ad0,0x01d37ad0,180,cfgrt_141d37ad0,matched,src/game/cfg_rettype_all.cpp,
