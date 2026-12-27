@@ -35,7 +35,8 @@ OUT_JSON = ROOT / "extracted" / "known_symbols.json"
 def main() -> None:
     ap = argparse.ArgumentParser(description="Export verified function names and sync into Zword.")
     ap.add_argument("--dry-run", action="store_true", help="Preview Zword interop-import without writing")
-    ap.add_argument("--export-only", action="store_true", help="Only write symbol files, skip Zword CLI")
+    ap.add_argument("--export-only", action="store_true", help="Only write symbol files, skip Zword/IDA CLI")
+    ap.add_argument("--no-ida", action="store_true", help="Skip pushing updated symbols/types into IDA Pro .i64")
     args = ap.parse_args()
 
     sym_map: dict[str, str] = {}
@@ -104,6 +105,16 @@ def main() -> None:
         tout = (tproc.stdout or tproc.stderr or "").strip()
         if tout:
             print(tout)
+
+    # Also keep the local IDA Pro .i64 database in sync (~5s) whenever installed & bootstrapped
+    if not args.dry_run and not args.no_ida and (ROOT / "orig" / "wow_ida_clean.exe.i64").is_file():
+        ida_script = ROOT / "tools" / "ida_sync.py"
+        if ida_script.is_file():
+            iproc = subprocess.run([sys.executable, str(ida_script), "--push"], cwd=str(ROOT), capture_output=True, text=True)
+            iout = (iproc.stdout or iproc.stderr or "").strip()
+            for ln in iout.splitlines():
+                if "[ida_push]" in ln or "IDA Pro finished" in ln:
+                    print(ln)
 
 
 if __name__ == "__main__":

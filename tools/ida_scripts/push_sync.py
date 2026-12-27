@@ -1,0 +1,93 @@
+"""Fast 5-second headless IDAPython sync: pushes latest verified symbols and
+include/wow/*.h struct/class layouts into the saved orig/wow_ida_clean.exe.i64
+without re-running full binary auto-analysis.
+"""
+import json
+import os
+import re
+import traceback
+from pathlib import Path
+
+import ida_bytes
+import ida_funcs
+import ida_loader
+import ida_name
+import ida_pro
+import ida_typeinf
+
+ROOT = Path(os.environ.get("WOW_DECOMP_ROOT", Path(__file__).resolve().parents[2]))
+EXTRACTED = ROOT / "extracted"
+
+
+def log(msg):
+    print(f"[ida_push] {msg}")
+
+
+def sanitize_ida_name(name):
+    s = re.sub(r"[^A-Za-z0-9_:@?]", "_", name.strip())
+    if not s or s[0].isdigit():
+        s = "sym_" + s
+    return s[:220]
+
+
+def _ordinal_count(til):
+    if hasattr(ida_typeinf, "get_ordinal_count"):
+        return ida_typeinf.get_ordinal_count(til)
+    if hasattr(ida_typeinf, "get_ordinal_qty"):
+        return ida_typeinf.get_ordinal_qty(til)
+    return til.get_ordinal_count() if hasattr(til, "get_ordinal_count") else 1
+
+
+def push_types():
+    hdr = EXTRACTED / "wow_zword_types.h"
+    if not hdr.is_file():
+        return 0
+    c_text = hdr.read_text(encoding="utf-8", errors="replace")
+    til = ida_typeinf.get_idati()
+    flags = ida_typeinf.PT_TYP | ida_typeinf.PT_SIL
+    if hasattr(ida_typeinf, "PT_REPLACE"):
+        flags |= ida_typeinf.PT_REPLACE
+    errs = ida_typeinf.parse_decls(til, c_text, None, flags)
+    cnt = max(0, _ordinal_count(til) - 1)
+    log(f"Synced local types from {hdr.name}: parse_errs={errs}, total_local_types={cnt}")
+    return cnt
+
+
+def push_symbols():
+    sym_path = EXTRACTED / "known_symbols.json"
+    if not sym_path.is_file():
+        return 0
+    syms = json.loads(sym_path.read_text(encoding="utf-8"))
+    added = 0
+    for hex_addr, raw_name in syms.items():
+        try:
+            ea = int(hex_addr, 16)
+        except ValueError:
+            continue
+        if not ida_bytes.is_loaded(ea):
+            continue
+        cur = ida_name.get_name(ea) or ""
+        if not cur or cur.startswith(("sub_", "loc_", "unk_", "off_", "j_sub_")):
+            if ida_funcs.get_func(ea) is None:
+                ida_funcs.add_func(ea)
+            nm = sanitize_ida_name(raw_name)
+            if ida_name.set_name(ea, nm, ida_name.SN_NOWARN | ida_name.SN_NOCHECK | ida_name.SN_FORCE):
+                added += 1
+    log(f"Synced verified symbols into IDA: {added:,} new names applied (from {len(syms):,} total)")
+    return added
+
+
+def main():
+    try:
+        push_types()
+        push_symbols()
+        ida_loader.save_database("", 0)
+        log("Saved updated .i64 cleanly.")
+    except Exception:
+        log("ERROR:\n" + traceback.format_exc())
+    finally:
+        ida_pro.qexit(0)
+
+
+if __name__ == "__main__":
+    main()

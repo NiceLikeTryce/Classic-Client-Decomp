@@ -109,13 +109,14 @@ def run_idat(script_path: Path, target_path: Path, log_name: str, extra_env: dic
 def main() -> int:
     ap = argparse.ArgumentParser(description="IDA Pro Structure-First & Outline Framework.")
     ap.add_argument("--status", action="store_true", help="Show IDA Pro installation and .i64 database status")
-    ap.add_argument("--bootstrap", action="store_true", help="Build/update orig/wow_world_module.i64 with all names, types, vtables, & tags")
+    ap.add_argument("--bootstrap", action="store_true", help="Build/update orig/wow_ida_clean.exe.i64 with all names, types, vtables, & tags")
+    ap.add_argument("--push", action="store_true", help="Fast ~5s push of latest verified names & include/wow/*.h struct layouts into .i64")
     ap.add_argument("--outline", help="Export detailed IDA + Hex-Rays class/vtable/signature outline for a module (e.g. data, combat, unit)")
     ap.add_argument("--source", default="", help="Optional Blizzard source file filter for --outline (e.g. Spell_C.cpp)")
-    ap.add_argument("--gui", action="store_true", help="Open orig/wow_world_module.i64 in IDA Pro GUI")
+    ap.add_argument("--gui", action="store_true", help="Open orig/wow_ida_clean.exe.i64 in IDA Pro GUI")
     args = ap.parse_args()
 
-    if args.status or not (args.bootstrap or args.outline or args.gui):
+    if args.status or not (args.bootstrap or args.push or args.outline or args.gui):
         print(f"IDA dir   : {ida_env.find_ida_dir()}")
         print(f"idat CLI  : {ida_env.find_idat()}")
         print(f"ida GUI   : {ida_env.find_ida_gui()}")
@@ -138,6 +139,12 @@ def main() -> int:
         ensure_prereqs()
         target = ORIG_I64 if ORIG_I64.is_file() else ensure_clean_ida_pe()
         return run_idat(SCRIPTS_DIR / "bootstrap_structure.py", target, "ida_bootstrap.log")
+
+    if args.push:
+        if not ORIG_I64.is_file():
+            raise SystemExit("Master .i64 not built yet! Run `python tools/ida_sync.py --bootstrap` first.")
+        ensure_prereqs()
+        return run_idat(SCRIPTS_DIR / "push_sync.py", ORIG_I64, "ida_push.log")
 
     if args.outline:
         if not ORIG_I64.is_file():
