@@ -204,6 +204,7 @@ struct FmodDspSfxReverb : FmodDspHeader, FmodDspIface {
     i32 read(f32* in_buffer, f32* out_buffer, u32 length, i32 in_channels, i32* out_channels);
     i32 set_parameter_float(i32 index, f32 value);
     i32 get_parameter_float(i32 index, f32* value, char* value_str);
+    void apply_pending_params();
 };
 
 // Base vtable layout for FMOD DSP plugins with +0x68 set_parameter_float slot.
@@ -252,12 +253,26 @@ struct FmodDspDynamics : FmodDspPluginBase {
     f32 range_high_a;                 // +0x228
     f32 range_low_b;                  // +0x22C
     f32 range_high_b;                 // +0x230
-    u8 pad234[0x34];                  // +0x234..+0x267
+    i32 sample_low_a;                 // +0x234
+    i32 sample_high_a;                // +0x238
+    i32 sample_low_b;                 // +0x23C
+    i32 sample_high_b;                // +0x240
+    f32 period_samples;               // +0x244
+    i32 period_int;                   // +0x248
+    f32 period_frac;                  // +0x24C
+    u64 phase_accum;                  // +0x250
+    f32 fade_len_a;                   // +0x258
+    f32 fade_len_b;                   // +0x25C
+    f32 fade_step_a;                  // +0x260
+    f32 fade_step_b;                  // +0x264
     f32 threshold_step;               // +0x268 (0x3C000000)
     f32 param1_inv;                   // +0x26C (1.0f - param1_target)
-    u32 pad270;                       // +0x270
+    f32 inv_period;                   // +0x270
     f32 window_scale;                 // +0x274 (0x3D800000)
-    u8 pad278[0x144];                 // +0x278..+0x3BB
+    i32 delay_a[16];                  // +0x278..+0x2B7
+    u8 pad2b8[0x80];                  // +0x2B8..+0x337
+    i32 delay_b[16];                  // +0x338..+0x377
+    u8 pad378[0x44];                  // +0x378..+0x3BB
     i32 sample_rate;                  // +0x3BC
     i32 block_size;                   // +0x3C0
     u16 channel_mask;                 // +0x3C4
@@ -267,6 +282,7 @@ struct FmodDspDynamics : FmodDspPluginBase {
     void update_stage_b();
     void update_stage_c();
     void update_stage_d();
+    void recalc_ranges();
 };
 
 } // namespace wow
