@@ -1,43 +1,91 @@
 #!/usr/bin/env python3
 """Persistent Visual Studio MSVC environment cache (5x-10x faster compiles).
 
-Avoids re-running vcvars64.bat (1-3 seconds each time) on every compile by
-capturing the exact environment once into scratch/msvc_env_<ver>.json and
-invoking cl.exe directly. Supports both 14.29 (default) and 14.28.29910.
+Auto-discovers Visual Studio 2022 / 2019 installations on ANY drive or edition
+using vswhere.exe (with fallback paths), caches the exact environment once into
+scratch/msvc_env_<ver>.json, and invokes cl.exe directly.
 """
 from __future__ import annotations
 
 import json
 import os
 import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE_DIR = ROOT / "scratch"
 
-VCVARS_2022 = [
+VSWHERE_CANDIDATES = [
+    Path(r"C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe"),
+    Path(r"C:\Program Files\Microsoft Visual Studio\Installer\vswhere.exe"),
+]
+FALLBACK_VCVARS = [
     Path(r"C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"),
+    Path(r"C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat"),
+    Path(r"C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"),
     Path(r"C:\Program Files\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"),
     Path(r"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"),
+    Path(r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat"),
+    Path(r"C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars64.bat"),
 ]
-CL_1428 = Path(r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\bin\Hostx64\x64\cl.exe")
-INC_1428 = Path(r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.28.29910\include")
+
+
+def _vswhere_install_roots() -> list[Path]:
+    for vw in VSWHERE_CANDIDATES:
+        if vw.is_file():
+            try:
+                proc = subprocess.run(
+                    [str(vw), "-all", "-products", "*", "-requires", "Microsoft.VisualStudio.Component.VC.Tools.x86.x64", "-property", "installationPath"],
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                return [Path(ln.strip()) for ln in proc.stdout.splitlines() if ln.strip()]
+            except Exception:
+                pass
+    return []
 
 
 def find_vcvars() -> Path | None:
-    for p in VCVARS_2022:
+    for root in _vswhere_install_roots():
+        cand = root / "VC" / "Auxiliary" / "Build" / "vcvars64.bat"
+        if cand.is_file():
+            return cand
+    for p in FALLBACK_VCVARS:
         if p.is_file():
             return p
     return None
 
 
+def _find_toolset(prefix: str) -> tuple[Path, Path] | None:
+    """Finds (cl.exe, include_dir) matching an MSVC toolset prefix like '14.28' or '14.29'."""
+    roots = _vswhere_install_roots()
+    for p in FALLBACK_VCVARS:
+        if p.is_file():
+            r = p.parents[3]
+            if r not in roots:
+                roots.append(r)
+    for root in roots:
+        msvc_root = root / "VC" / "Tools" / "MSVC"
+        if not msvc_root.is_dir():
+            continue
+        for ver_dir in sorted(msvc_root.iterdir(), reverse=True):
+            if ver_dir.name.startswith(prefix):
+                cl = ver_dir / "bin" / "Hostx64" / "x64" / "cl.exe"
+                inc = ver_dir / "include"
+                if cl.is_file() and inc.is_dir():
+                    return cl, inc
+    return None
+
+
 def get_msvc_env(version: str = "14.29", force_refresh: bool = False) -> tuple[str, dict[str, str]]:
-    """Returns (cl_exe_path, env_dict) for '14.29' or '14.28'."""
+    """Returns (cl_exe_path, env_dict) for '14.29' (default) or '14.28'."""
     vtag = "1428" if version.startswith("14.28") else "1429"
     cache_file = CACHE_DIR / f"msvc_env_{vtag}.json"
     vcvars = find_vcvars()
     if not vcvars:
-        raise RuntimeError("Visual Studio vcvars64.bat not found.")
+        raise RuntimeError("Visual Studio vcvars64.bat not found. Install Visual Studio 2019/2022 C++ Build Tools.")
 
     if not force_refresh and cache_file.is_file():
         try:
@@ -54,11 +102,11 @@ def get_msvc_env(version: str = "14.29", force_refresh: bool = False) -> tuple[s
     if vtag == "1429" and msvc_root.is_dir() and any(p.name.startswith("14.29") for p in msvc_root.iterdir()):
         ver_arg = " -vcvars_ver=14.29"
 
-    import tempfile
     with tempfile.TemporaryDirectory() as td:
         bat = Path(td) / "env.bat"
         bat.write_text(f'@echo off\ncall "{vcvars}"{ver_arg} >nul\nset\n', encoding="utf-8")
         proc = subprocess.run(["cmd", "/c", str(bat)], capture_output=True, text=True, check=True)
+
     env: dict[str, str] = {}
     for line in proc.stdout.splitlines():
         if "=" in line:
@@ -66,13 +114,17 @@ def get_msvc_env(version: str = "14.29", force_refresh: bool = False) -> tuple[s
             if k:
                 env[k] = v
 
-    if vtag == "1428" and CL_1428.is_file():
-        cl_exe = str(CL_1428)
-        old_inc = env.get("INCLUDE", "")
-        env["INCLUDE"] = f"{INC_1428};{old_inc}" if old_inc else str(INC_1428)
-        env["PATH"] = f"{CL_1428.parent};{env.get('PATH', '')}"
+    if vtag == "1428":
+        found = _find_toolset("14.28")
+        if found:
+            cl_path, inc_path = found
+            cl_exe = str(cl_path)
+            old_inc = env.get("INCLUDE", "")
+            env["INCLUDE"] = f"{inc_path};{old_inc}" if old_inc else str(inc_path)
+            env["PATH"] = f"{cl_path.parent};{env.get('PATH', '')}"
+        else:
+            cl_exe = "cl.exe"
     else:
-        # Resolve exact cl.exe from captured PATH
         cl_exe = "cl.exe"
         for d in env.get("PATH", "").split(";"):
             cand = Path(d) / "cl.exe"
@@ -87,5 +139,8 @@ def get_msvc_env(version: str = "14.29", force_refresh: bool = False) -> tuple[s
 
 if __name__ == "__main__":
     for ver in ("14.29", "14.28"):
-        cl_path, _ = get_msvc_env(ver, force_refresh=True)
-        print(f"Cached MSVC {ver}: {cl_path}")
+        try:
+            cl_path, _ = get_msvc_env(ver, force_refresh=True)
+            print(f"Cached MSVC {ver}: {cl_path}")
+        except Exception as exc:
+            print(f"MSVC {ver} unavailable: {exc}")

@@ -183,11 +183,14 @@ fn parse_csv_all(csv_path: &Path) -> Result<(Vec<FuncRow>, SymbolLookup), String
 }
 
 fn find_default_exe(root: &Path) -> Option<PathBuf> {
+    if let Ok(env_p) = env::var("WOW_UNPACKED_EXE") {
+        let p = PathBuf::from(env_p);
+        if p.is_file() {
+            return Some(p);
+        }
+    }
     let cands = [
         root.join("orig").join("wow_world_module.exe"),
-        PathBuf::from(
-            r"D:\Users\Tryc3\Documents\WoW Vanilla stuff\z 1442 decompfolder\Winterspring 1142\_re\fixed\wow_world_module.exe",
-        ),
         root.join("orig").join("WowClassic.exe"),
     ];
     cands.into_iter().find(|p| p.is_file())

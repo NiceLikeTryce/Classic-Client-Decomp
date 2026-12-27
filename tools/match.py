@@ -17,16 +17,25 @@ ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "config" / "functions.csv"
 UNPACKED_CANDIDATES = [
     ROOT / "orig" / "wow_world_module.exe",
-    Path(r"D:\Users\Tryc3\Documents\WoW Vanilla stuff\z 1442 decompfolder\Winterspring 1142\_re\fixed\wow_world_module.exe"),
+    ROOT / "orig" / "WowClassic.exe",
 ]
 VCVARS_CANDIDATES = [
     Path(r"C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"),
+    Path(r"C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat"),
+    Path(r"C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"),
     Path(r"C:\Program Files\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"),
     Path(r"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"),
+    Path(r"C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat"),
+    Path(r"C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars64.bat"),
 ]
 
 
 def find_unpacked_exe() -> Path | None:
+    env_p = os.environ.get("WOW_UNPACKED_EXE")
+    if env_p:
+        p = Path(env_p)
+        if p.is_file():
+            return p
     for p in UNPACKED_CANDIDATES:
         if p.is_file():
             return p

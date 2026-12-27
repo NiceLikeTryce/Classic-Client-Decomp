@@ -15,8 +15,7 @@ Help me set up and contribute to Classic Client Decomp (GitHub: NiceLikeTryce/Cl
    - Check for Git, Python 3.10+, Visual Studio 2019/2022 C++ Build Tools (MSVC 14.28 / 14.29), Rust/Cargo, Zword, and objdiff. Only install or ask me to install what is missing.
    - Check if this repository is already cloned locally (if not, fork/clone it and install Python deps with: pip install -r requirements-dev.txt).
    - Check if my legal v1.14.2 Classic client executable is in orig/. If not, ask me for its path and run .\tools\setup_orig.ps1 -GameDir "<path>" (or copy it into orig/).
-   - If Rust is installed and rust/decomp-turbo/target/release/decomp-turbo.exe is missing, build it with: cargo build --release (inside rust/decomp-turbo/).
-   - Run python tools/dk.py and python tools/auto_prep.py to verify everything is green and refresh scratch/next_run_brief.txt.
+   - Run python tools/doctor.py --fix to verify all tools, build rust/decomp-turbo, warm caches, check repo health, and generate scratch/next_run_brief.txt + scratch/handoff_note.txt.
 
 2. Read these core guides before writing any code:
    - CONTRIBUTING.md (primary onboarding & toolbelt guide)
