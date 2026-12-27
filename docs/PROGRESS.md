@@ -1,15 +1,18 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions**: 89456 / 245168 (36.49%)
-- **Matched bytes**: 11157609 / 41826564 (26.68%)
-- **Work in progress**: 124958 functions (23813044 bytes)
+- **Matched functions**: 89456 / 245090 (36.50%)
+- **Matched bytes**: 11168565 / 41827500 (26.70%)
+- **Work in progress**: 124893 functions (23805019 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
 | `` | 8994 | 1862566 | 7549 | 0 |
+| `src/bnet/generated/bgs/low/pb/client/account_types.pb.cc` | 1 | 1527 | 1 | 0 |
+| `src/bnet/generated/bgs/low/pb/client/club_request.pb.cc` | 1 | 3666 | 1 | 0 |
+| `src/bnet/generated/bgs/low/pb/client/connection_service.pb.cc` | 1 | 498 | 1 | 0 |
 | `src/core/blz_fnv_pack2` | 1 | 271 | 1 | 0 |
 | `src/core/blz_make_shared` | 5 | 800 | 5 | 0 |
 | `src/core/blz_objpool` | 10 | 1760 | 10 | 0 |
@@ -18,6 +21,7 @@
 | `src/core/stl_blz_strides` | 7 | 542 | 7 | 0 |
 | `src/core/stl_maps_deques` | 2 | 649 | 2 | 0 |
 | `src/core/stl_vectors` | 1 | 30 | 1 | 0 |
+| `src/data/field_registry.cpp` | 4 | 6042 | 4 | 0 |
 | `src/game/action_11bb.cpp` | 10 | 2870 | 10 | 0 |
 | `src/game/atexit_dtor.cpp` | 70 | 7748 | 70 | 0 |
 | `src/game/bgs_log_error_mega.cpp` | 7 | 3378 | 7 | 0 |
@@ -45,8 +49,4 @@
 | `src/game/block_021.cpp` | 865 | 217646 | 37 | 647 |
 | `src/game/block_022.cpp` | 1090 | 224578 | 41 | 841 |
 | `src/game/block_023.cpp` | 974 | 247108 | 23 | 818 |
-| `src/game/block_024.cpp` | 829 | 212266 | 4 | 633 |
-| `src/game/block_025.cpp` | 552 | 264196 | 0 | 300 |
-| `src/game/block_026.cpp` | 543 | 221261 | 1 | 421 |
-| `src/game/block_027.cpp` | 1701 | 210834 | 39 | 1385 |
-| ... (1329 more blocks in `progress.json`) | | | | |
+| ... (1333 more blocks in `progress.json`) | | | | |
