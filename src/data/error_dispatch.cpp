@@ -2,8 +2,10 @@
 // - od_dispatch_141252C04    (0x141252C04, 1,796/1,796B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 // - od_packet_14123D174      (0x14123D174, 2,409/2,409B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 // - od_state_build_141242E94 (0x141242E94, 2,031/2,031B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// - od_clear_141241408       (0x141241408, 2,163/2,163B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 #include "wow/data.h"
 #include "wow/stub.h"
+#include <intrin.h>
 #include <malloc.h>
 
 namespace wow {
@@ -435,6 +437,171 @@ extern "C" void od_state_build_141242E94(const OdStateSource* u, OdState4D0* out
     } else {
         clear_130_140b91200(&out->f388);
     }
+}
+
+extern "C" {
+    OdClearSpellRec* get_spell_1423765e0(u32 id);
+    bool spell_attr_142376580(const OdClearSpellRec* s, u32 idx, u32 mask);
+    u32  fn_141244130(const OdClearSub180* s);
+    u32  fn_141246920(const OdClearSub180* s);
+    void fn_141111fc0(u32 a, u32 b, u32 id, OdClearSVecItem* out);
+    short fn_1411fc2b0(const void* p);
+    OdClearKey4* make_key_140a53830(OdClearKey4* out, i32 id);
+    void pv_resize_1412559d0(OdClearPairVec* v, u32 n);
+    void notify_141254210(bool flag);
+    void svec_dtor_141203dcc(OdClearSVecItem* v);
+    void* fn_1416e7120(u32 id, u32 a, u32 b);
+    u32* find_u32_14120280c(u32* first, u32* last, const u32* val);
+    void fn_14180a130();
+    bool fn_1412d74e0(u32 id);
+    bool fn_14124a5e0(u32 id);
+    void get_smart_141246f4c(void* db, OdClearSmartRec* out, u32 id);
+    void sstr_printf_14020d130(char* dst, u32 sz, const char* fmt, ...);
+    void release_smart_14071eb90(OdClearDbRec* p);
+    void fn_14164dc00(u32 id, u32 a);
+    void fn_14176a160(u32 id);
+    void fn_14182e6a0();
+    void fn_141878510();
+    u32  fn_141244d00();
+    void fn_141255cf0(u32 a);
+    u32  fn_141247440();
+    void fn_141256220(u32 a);
+    u32  fn_1415dd6b0();
+    void fn_1415da260();
+    bool fn_14124a170_u(const OdClearUnit* u);
+    void fn_1417c84f0(u32 id);
+    void fn_1412f4e90(OdClearUnit* u);
+    void fn_14124ea10(OdClearUnit* u, u32 id);
+
+    extern u8 g_db_a_142cf6240[1];
+    extern u8 g_db_b_142cd9f20[1];
+    extern u8 g_db_c_142ccd3b0[1];
+    extern u8 g_db_d_142ccd020[1];
+    extern const char kFmt_1425e3368[];
+}
+
+__forceinline u32 OdClearSVecBase::base_size() const { return count; }
+__forceinline u32 OdClearSVecItem::size() const {
+    if (cap == -1) {
+        return base_size();
+    } else {
+        return static_cast<u32>(cap);
+    }
+}
+__forceinline OdClearItem*& OdClearSVecItem::operator[](size_t i) {
+    if (cap == -1) {
+        OdClearSVecBase* b = this;
+        return b->ptr[i];
+    } else {
+        return reinterpret_cast<OdClearItem**>(&count)[i];
+    }
+}
+__forceinline OdClearPair& OdClearPairVec::operator[](u32 i) { return ptr[i]; }
+__forceinline u32 OdClearPairVec::size() const { return count; }
+__forceinline u32* OdClearU32Vec::begin() { return ptr; }
+__forceinline u32* OdClearU32Vec::end() { return ptr + count; }
+__forceinline bool OdClearSmartRec::has() const { return ptr != nullptr; }
+__forceinline OdClearSmartRec::operator bool() const { return has() != false; }
+__forceinline OdClearDbRec* OdClearSmartRec::operator->() const { OdClearDbRec* p = ptr; return p; }
+__forceinline short OdClearItemKey::get_key() const { return fn_1411fc2b0(this); }
+__forceinline bool OdClearSpellRec::has_attr(u32 idx, u32 mask) const { return spell_attr_142376580(this, idx, mask); }
+__forceinline OdClearSVecItem::~OdClearSVecItem() { svec_dtor_141203dcc(this); }
+__forceinline void OdClearPairVec::resize(u64 n) { pv_resize_1412559d0(this, static_cast<u32>(n)); }
+__forceinline void OdClearSmartRec::release() {
+    OdClearSmartRec* self = this;
+    if (self->ptr) release_smart_14071eb90(self->ptr);
+}
+__forceinline OdClearSmartRec::~OdClearSmartRec() { release(); }
+
+template<typename T>
+__forceinline T* db_get_u32(void* db, u32 id) {
+    bool found;
+    return static_cast<T*>(db_lookup_1408644b0(db, id, 0, reinterpret_cast<u32*>(&found)));
+}
+
+template<typename T>
+__forceinline T* db_get_i16(void* db, short id) {
+    bool found;
+    return static_cast<T*>(db_lookup_1408644b0(db, static_cast<u32>(static_cast<i32>(id)), 0, reinterpret_cast<u32*>(&found)));
+}
+
+extern "C" void od_clear_141241408(OdClearUnit* u, u32 id, i32 a2, i32 a3) {
+    OdClearSpellRec* sp = get_spell_1423765e0(id);
+    OdClearKey4 tmp;
+    i32 show_err = (a2 == 0 && a3 == 0);
+    if (sp->has_attr(0, 0x20)) {
+        OdClearSVecItem items;
+        items.cap = 0;
+        u32 c_id = id;
+        u32 b = fn_141244130(&u->sub180);
+        u32 a = fn_141246920(&u->sub180);
+        fn_141111fc0(a, b, c_id, &items);
+        if (items.size() != 0) {
+            void* rec_a = db_get_i16<void>(g_db_a_142cf6240, items[0]->f08.get_key());
+            if (rec_a) {
+                OdClearObj48* o = u->map_11ca0.find(make_key_140a53830(&tmp, items[0]->f08.get_key()));
+                if (o) {
+                    u32 n = o->pairs.size();
+                    u32 i = n;
+                    while (i-- != 0) {
+                        if (o->pairs[i].id == id) {
+                            --n;
+                            if (i < n) {
+                                __movsb(reinterpret_cast<unsigned char*>(&o->pairs[i]),
+                                        reinterpret_cast<const unsigned char*>(&o->pairs[i + 1]),
+                                        (n - i) * sizeof(OdClearPair));
+                            }
+                            o->pairs.resize(n);
+                            notify_141254210(true);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        show_err = 0;
+    }
+
+    if (show_err && fn_1416e7120(id, 0, 0xffffffff)) {
+        show_err = 0;
+    }
+
+    OdClearDbRec* r = db_get_u32<OdClearDbRec>(g_db_b_142cd9f20, id);
+    if (r && r->body.get_s8() > 0) {
+        u32 slot = static_cast<u32>(r->body.get_s8());
+        u32* it = find_u32_14120280c(u->vecs_11d60[slot].begin(), u->vecs_11d60[slot].end(), &id);
+        if (it != u->vecs_11d60[slot].end()) {
+            u->vecs_11d60[slot].erase(it, u->vecs_11d60[slot].end());
+            fn_14180a130();
+        }
+        show_err = 0;
+    }
+
+    if (show_err && sp && !sp->has_attr(0, 0x80) && !sp->has_attr(0xb, 8) && !fn_1412d74e0(id) && !fn_14124a5e0(id)) {
+        OdClearDescRec* dr = db_get_u32<OdClearDescRec>(g_db_c_142ccd3b0, id);
+        OdClearSmartRec sr;
+        get_smart_141246f4c(g_db_d_142ccd020, &sr, id);
+        if (static_cast<bool>(sr) && *sr->body.get_cstr() != 0) {
+            char msg[0x200];
+            sstr_printf_14020d130(msg, 0x200, kFmt_1425e3368, dr->body.get_str(), sr->body.get_name());
+            dispatch_1415d9a00(0x189, msg);
+        } else {
+            dispatch_1415d9a00(0x189, dr->body.get_str());
+        }
+    }
+
+    fn_14164dc00(id, 0);
+    fn_14176a160(id);
+    if (a2 == 0) {
+        fn_14182e6a0();
+        fn_141878510();
+    }
+    if (fn_141244d00() == id) fn_141255cf0(0);
+    if (fn_141247440() == id) fn_141256220(0);
+    if (id == fn_1415dd6b0()) fn_1415da260();
+    if (fn_14124a170_u(u)) fn_1417c84f0(id);
+    fn_1412f4e90(u);
+    if (fn_14124a170_u(u)) fn_14124ea10(u, id);
 }
 
 } // namespace wow

@@ -658,4 +658,109 @@ struct OdStateSource {
     OdStateSubE9A0 sube9a0;           // +0xe9a0
 };
 
+// Verified Tier 1 /Od clear/remove handler layouts (0x141241408, 2,163/2,163B mm=0).
+struct OdClearSpellRec {
+    u8 pad[1];
+    bool has_attr(u32 idx, u32 mask) const;
+};
+struct OdClearItemKey {
+    u8 b[1];
+    short get_key() const;
+};
+struct OdClearItem {
+    u8 pad00[8];
+    OdClearItemKey f08;               // +0x08
+};
+static_assert(offsetof(OdClearItem, f08) == 0x08, "OdClearItem::f08 offset");
+
+struct OdClearSVecBase {
+    u32 count;                        // +0x00
+    u32 pad04;
+    OdClearItem** ptr;                // +0x08
+    u32 base_size() const;
+};
+struct OdClearSVecItem : OdClearSVecBase {
+    u8  inline_buf[0xf0];             // +0x10..+0xff
+    i32 cap;                          // +0x100 (-1 if heap)
+    ~OdClearSVecItem();
+    u32 size() const;
+    OdClearItem*& operator[](size_t i);
+};
+static_assert(offsetof(OdClearSVecItem, cap) == 0x100, "OdClearSVecItem::cap offset");
+
+struct OdClearPair {
+    u32 id;
+    u32 val;
+};
+struct OdClearPairVec {
+    u32 count;                        // +0x00
+    u32 pad04;
+    OdClearPair* ptr;                 // +0x08
+    void resize(u64 n);
+    OdClearPair& operator[](u32 i);
+    u32 size() const;
+};
+struct OdClearObj48 {
+    u8 pad00[0x30];
+    OdClearPairVec pairs;             // +0x30
+};
+static_assert(offsetof(OdClearObj48, pairs) == 0x30, "OdClearObj48::pairs offset");
+
+struct OdClearKey4 {
+    u32 a;
+};
+static_assert(sizeof(OdClearKey4) == 0x04, "OdClearKey4 size");
+
+struct OdClearU32Vec {
+    u32* ptr;                         // +0x00
+    u64  count;                       // +0x08
+    u64  cap;                         // +0x10
+    u32* begin();
+    u32* end();
+    void erase(u32* first, u32* last);
+};
+static_assert(sizeof(OdClearU32Vec) == 0x18, "OdClearU32Vec size");
+
+struct OdClearDbRecBody {
+    u8 pad[1];
+    char get_s8() const;
+    const char* get_name() const;
+    const char* get_cstr() const;
+};
+struct OdClearDbRec {
+    OdClearDbRecBody body;
+};
+struct OdClearSmartRec {
+    OdClearDbRec* ptr;
+    void release();
+    ~OdClearSmartRec();
+    bool has() const;
+    explicit operator bool() const;
+    OdClearDbRec* operator->() const;
+};
+struct OdClearDescRecBody {
+    u8 pad[1];
+    const char* get_str() const;
+};
+struct OdClearDescRec {
+    OdClearDescRecBody body;
+};
+struct OdClearMap11CA0 {
+    u8 b[0xc0];
+    OdClearObj48* find(const OdClearKey4* k);
+};
+struct OdClearSub180 {
+    u8 pad[1];
+};
+struct OdClearUnit {
+    u8 pad00[0x180];
+    OdClearSub180 sub180;             // +0x180
+    u8 pad181[0x11b1f];
+    OdClearMap11CA0 map_11ca0;        // +0x11ca0
+    OdClearU32Vec vecs_11d60[16];     // +0x11d60
+};
+static_assert(offsetof(OdClearUnit, sub180) == 0x180, "OdClearUnit::sub180 offset");
+static_assert(offsetof(OdClearUnit, map_11ca0) == 0x11ca0, "OdClearUnit::map_11ca0 offset");
+static_assert(offsetof(OdClearUnit, vecs_11d60) == 0x11d60, "OdClearUnit::vecs_11d60 offset");
+
 } // namespace wow
