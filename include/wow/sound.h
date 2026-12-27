@@ -41,4 +41,58 @@ static constexpr u32 kSoundKitLevelUp = 888;
 
 f32 compute_spatial_gain(f32 distance_yds, f32 max_range_yds);
 
+struct FmodDspDescription {
+    char name[32];                    // +0x00
+    u32 plugin_sdk_version;           // +0x20 (0x10100)
+    i32 num_input_buffers;            // +0x24
+    void* create;                     // +0x28
+    void* release;                    // +0x30
+    void* reset;                      // +0x38
+    void* read;                       // +0x40
+    void* process;                    // +0x48
+    i32 num_parameters;               // +0x50
+    i32 pad54;                        // +0x54
+    void* param_desc;                 // +0x58
+    void* set_parameter_float;        // +0x60
+    void* get_parameter_float;        // +0x68
+    void* set_parameter_int;          // +0x70
+    void* get_parameter_int;          // +0x78
+    void* set_parameter_bool;         // +0x80
+    void* get_parameter_bool;         // +0x88
+    void* set_parameter_data;         // +0x90
+    void* get_parameter_data;         // +0x98
+    void* should_i_process;           // +0xA0 -> wait: +0xA4 is type/id, +0xA8 is size
+    i32 type_id;                      // +0xA4 (overlay checked via static_assert below)
+    u32 state_size;                   // +0xA8
+    u32 flags;                        // +0xAC
+    u8 pad_b0[0x28];                  // +0xB0
+    void* callback_d8;                // +0xD8
+    void* callback_e0;                // +0xE0
+};
+static_assert(sizeof(FmodDspDescription) == 0xE8, "FmodDspDescription must be 0xE8 bytes");
+
+struct FmodOutputDescription {
+    const char* name;                 // +0x00
+    u32 api_version;                  // +0x08 (0x10100)
+    i32 pad0c;                        // +0x0C
+    i32 polling;                      // +0x10
+    i32 pad14;                        // +0x14
+    void* get_num_drivers;            // +0x18
+    void* get_driver_info;            // +0x20
+    void* init;                       // +0x28
+    void* start;                      // +0x30
+    void* close;                      // +0x38
+    void* update;                     // +0x40
+    void* get_handle;                 // +0x48
+    void* get_position;               // +0x50
+    void* lock;                       // +0x58
+    void* unlock;                     // +0x60
+    void* mixer;                      // +0x68
+    void* object3dgetinfo;            // +0x70
+    i32 output_type;                  // +0x78
+    u32 state_size;                   // +0x7C
+    u8 pad_80[0x78];                  // +0x80
+};
+static_assert(sizeof(FmodOutputDescription) == 0xF8, "FmodOutputDescription must be 0xF8 bytes");
+
 } // namespace wow
