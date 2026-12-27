@@ -24,16 +24,36 @@ from scratch_dir import make_temp_dir  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def _compile_file(cpp_path: Path, obj_path: Path, cl_exe: str, env: dict[str, str]) -> bool:
+DEFAULT_OPT_FLAGS = ["/O2", "/Oi", "/Gy", "/GS-"]
+
+
+def _split_headers(code: str) -> tuple[list[str], str]:
+    """Hoists top-level #include / #pragma lines so mega-pack works on files with headers."""
+    headers: list[str] = []
+    body_lines: list[str] = []
+    for line in code.splitlines():
+        stripped = line.lstrip()
+        if stripped.startswith("#include") or stripped.startswith("#pragma"):
+            headers.append(stripped)
+        else:
+            body_lines.append(line)
+    return headers, "\n".join(body_lines)
+
+
+def _compile_file(
+    cpp_path: Path,
+    obj_path: Path,
+    cl_exe: str,
+    env: dict[str, str],
+    opt_flags: list[str] | None = None,
+) -> bool:
+    flags = opt_flags if opt_flags else DEFAULT_OPT_FLAGS
     proc = subprocess.run(
         [
             cl_exe,
             "/nologo",
             "/c",
-            "/O2",
-            "/Oi",
-            "/Gy",
-            "/GS-",
+            *flags,
             "/std:c++17",
             f'/I{ROOT / "include"}',
             str(cpp_path),
@@ -60,16 +80,25 @@ def _eval_chunk(
     cl_exe: str,
     env: dict[str, str],
     tmp_dir: Path,
+    opt_flags: list[str] | None = None,
 ) -> list[tuple[str, int, int, int, str]]:
     """Compiles a mega-pack of variants in ONE cl.exe call; falls back on compile error."""
+    hoisted: list[str] = []
+    seen_hdrs: set[str] = set()
     parts = []
     for i, (_lbl, code) in enumerate(items):
-        parts.append(f"namespace mp_{i} {{\n{code}\n}}\n")
+        hdrs, body = _split_headers(code)
+        for h in hdrs:
+            if h not in seen_hdrs:
+                seen_hdrs.add(h)
+                hoisted.append(h)
+        parts.append(f"namespace mp_{i} {{\n{body}\n}}\n")
     mega_cpp = tmp_dir / f"mega_{chunk_id}.cpp"
     mega_obj = tmp_dir / f"mega_{chunk_id}.obj"
-    mega_cpp.write_text("\n".join(parts), encoding="utf-8")
+    mega_src = ("\n".join(hoisted) + "\n\n" if hoisted else "") + "\n".join(parts)
+    mega_cpp.write_text(mega_src, encoding="utf-8")
 
-    if _compile_file(mega_cpp, mega_obj, cl_exe, env):
+    if _compile_file(mega_cpp, mega_obj, cl_exe, env, opt_flags):
         # Extract all functions and bucket by `@mp_<i>@@` mangled namespace tag
         by_idx: dict[int, tuple[bytes, set[int]]] = {}
         for sym, fn_bytes, relocs in m.extract_coff_functions(mega_obj):
@@ -97,7 +126,7 @@ def _eval_chunk(
         cpp = tmp_dir / f"fb_{chunk_id}_{i}.cpp"
         obj = tmp_dir / f"fb_{chunk_id}_{i}.obj"
         cpp.write_text(code, encoding="utf-8")
-        if not _compile_file(cpp, obj, cl_exe, env):
+        if not _compile_file(cpp, obj, cl_exe, env, opt_flags):
             out.append((lbl, -1, len(target_bytes), 999999, code))
             continue
         found = None
@@ -114,20 +143,20 @@ def eval_variants_megapack(
     variants: list[tuple[str, str]],
     func_name: str,
     target_bytes: bytes,
-    msvc_ver: str = "14.29",
+    msvc_ver: str = "14.28",
     pack_size: int = 24,
     workers: int = 8,
+    opt_flags: list[str] | None = None,
 ) -> list[tuple[str, int, int, int, str]]:
     """Evaluates many C++ variants in parallel mega-packs across CPU cores."""
     cl_exe, env = get_msvc_env(msvc_ver)
-    # Only safe to wrap in `namespace mp_i` if source has no `#include` (all game blueprints are standalone)
     chunks = [variants[i : i + pack_size] for i in range(0, len(variants), pack_size)]
     results: list[tuple[str, int, int, int, str]] = []
     with make_temp_dir("mp_") as td:
         tmp_dir = Path(td)
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
             futs = [
-                pool.submit(_eval_chunk, ci, ch, func_name, target_bytes, cl_exe, env, tmp_dir)
+                pool.submit(_eval_chunk, ci, ch, func_name, target_bytes, cl_exe, env, tmp_dir, opt_flags)
                 for ci, ch in enumerate(chunks)
             ]
             for fut in concurrent.futures.as_completed(futs):

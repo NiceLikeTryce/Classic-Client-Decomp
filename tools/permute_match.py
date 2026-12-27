@@ -166,10 +166,18 @@ def generate_variants(source: str, func_name: str) -> list[tuple[str, str]]:
     return variants
 
 
+BLIZZARD_FLAG_PROFILES: list[tuple[str, list[str]]] = [
+    ("O2", ["/O2", "/Oi", "/Gy", "/GS-"]),
+    ("Od_Ob1_Os", ["/Od", "/Ob1", "/Os", "/Oi", "/Gy", "/GS-"]),
+    ("O2_fpfast", ["/O2", "/Oi", "/Gy", "/GS-", "/fp:fast"]),
+    ("O1", ["/O1", "/Oi", "/Gy", "/GS-"]),
+]
+
+
 def eval_variant(
-    args: tuple[int, str, str, str, bytes, str, dict[str, str], Path]
+    args: tuple[int, str, str, str, bytes, str, dict[str, str], Path, list[str]]
 ) -> tuple[str, int, int, int, str]:
-    idx, label, code, func_name, target_bytes, cl_exe, env, tmp_dir = args
+    idx, label, code, func_name, target_bytes, cl_exe, env, tmp_dir, opt_flags = args
     cpp = tmp_dir / f"cand_{idx}.cpp"
     obj = tmp_dir / f"cand_{idx}.obj"
     cpp.write_text(code, encoding="utf-8")
@@ -178,10 +186,7 @@ def eval_variant(
             cl_exe,
             "/nologo",
             "/c",
-            "/O2",
-            "/Oi",
-            "/Gy",
-            "/GS-",
+            *opt_flags,
             "/std:c++17",
             f'/I{ROOT / "include"}',
             str(cpp),
@@ -209,11 +214,13 @@ def main() -> None:
     ap.add_argument("func", help="Target function symbol name (e.g. sub_140004140 or get)")
     ap.add_argument("--target", help="Optional hex address if symbol name is not sub_XXXXXXXX")
     ap.add_argument("--size", type=int, help="Optional raw byte size when bypassing CSV lookup")
-    ap.add_argument("--msvc", default="14.29", help="MSVC toolset version: 14.29 (default) or 14.28")
+    ap.add_argument("--msvc", default="14.28", help="MSVC toolset version: 14.28 (default) or 14.29")
+    ap.add_argument("--flags", help="Custom MSVC opt flags (e.g. '/Od /Ob1 /Os /Oi /Gy /GS-')")
+    ap.add_argument("--auto-flags", action="store_true", help="Auto-detect best Blizzard flag profile (/O2, /Od /Ob1 /Os, /fp:fast, /O1) in Round 0")
     ap.add_argument("--rounds", type=int, default=3, help="Multi-round hill-climbing depth (default: 3)")
     ap.add_argument("--beam", type=int, default=3, help="Top candidates kept per round (default: 3)")
     ap.add_argument("--workers", type=int, default=min(8, max(2, (os.cpu_count() or 8) // 2)))
-    ap.add_argument("--megapack", action="store_true", default=True, help="Pack 24 variants per cl.exe call (10x-30x faster)")
+    ap.add_argument("--megapack", action="store_true", default=True, help="Pack 24 variants per cl.exe call (10x-30x faster, now supports #include)")
     ap.add_argument("--no-megapack", dest="megapack", action="store_false", help="Disable mega-pack batching")
     ap.add_argument("--pack-size", type=int, default=24, help="Variants per mega-pack .cpp (default: 24)")
     ap.add_argument("--apply", action="store_true", help="Write winning 100%% match back to cpp file")
@@ -227,16 +234,37 @@ def main() -> None:
     source = cpp_path.read_text(encoding="utf-8")
     cl_exe, env = get_msvc_env(args.msvc)
     sym_needle = args.func
-    use_megapack = args.megapack and ("#include" not in source)
-
-    print(
-        f"Permuting {args.func} ({target_size}B) | MSVC {args.msvc} | "
-        f"rounds={args.rounds}, beam={args.beam}, workers={args.workers}, megapack={use_megapack}"
-    )
+    use_megapack = args.megapack
+    opt_flags = args.flags.split() if args.flags else ["/O2", "/Oi", "/Gy", "/GS-"]
 
     with make_temp_dir("sf_perm_") as td:
         tmp_dir = Path(td)
-        base_res = eval_variant((0, "original", source, sym_needle, target_bytes, cl_exe, env, tmp_dir))
+        if args.auto_flags and not args.flags:
+            best_prof = (opt_flags, "O2", None)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=len(BLIZZARD_FLAG_PROFILES)) as pool:
+                futs = {
+                    pool.submit(
+                        eval_variant,
+                        (i, pname, source, sym_needle, target_bytes, cl_exe, env, tmp_dir, pflags),
+                    ): (pname, pflags)
+                    for i, (pname, pflags) in enumerate(BLIZZARD_FLAG_PROFILES)
+                }
+                for fut in concurrent.futures.as_completed(futs):
+                    pname, pflags = futs[fut]
+                    res = fut.result()
+                    cur = best_prof[2]
+                    if cur is None or (res[1], -res[3]) > (cur[1], -cur[3]):
+                        best_prof = (pflags, pname, res)
+            opt_flags, prof_name, base_res = best_prof
+            assert base_res is not None
+            print(f"Auto-flags locked profile [{prof_name}]: {' '.join(opt_flags)}")
+        else:
+            base_res = eval_variant((0, "original", source, sym_needle, target_bytes, cl_exe, env, tmp_dir, opt_flags))
+
+        print(
+            f"Permuting {args.func} ({target_size}B) | MSVC {args.msvc} | flags={' '.join(opt_flags)} | "
+            f"rounds={args.rounds}, beam={args.beam}, workers={args.workers}, megapack={use_megapack}"
+        )
         best = base_res
         print(f"  Baseline: {base_res[1]}/{base_res[2]} (len_diff={base_res[3]})")
         if best[1] == target_size and best[2] == target_size and best[3] == 0:
@@ -245,7 +273,7 @@ def main() -> None:
 
         beam: list[tuple[str, int, int, int, str]] = [base_res]
         seen_codes = {source}
-        counter = 1
+        counter = 10
 
         for rnd in range(1, args.rounds + 1):
             round_items: list[tuple[str, str]] = []
@@ -270,11 +298,12 @@ def main() -> None:
                     msvc_ver=args.msvc,
                     pack_size=args.pack_size,
                     workers=args.workers,
+                    opt_flags=opt_flags,
                 )
             else:
                 round_tasks = []
                 for full_lbl, v_code in round_items:
-                    round_tasks.append((counter, full_lbl, v_code, sym_needle, target_bytes, cl_exe, env, tmp_dir))
+                    round_tasks.append((counter, full_lbl, v_code, sym_needle, target_bytes, cl_exe, env, tmp_dir, opt_flags))
                     counter += 1
                 results = []
                 with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:

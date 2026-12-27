@@ -5,7 +5,8 @@ A permanent, shared cheat sheet of **verified MSVC 14.28 / 14.29 quirks and winn
 ---
 
 ## 1. Compiler & Flag Ground Truth
-- **Exact original build toolset:** MSVC **14.28.29917** (`/O2 /Oi /Gy /GS- /std:c++17`).
+- **Exact original build toolset:** MSVC **14.28.29917** (`/O2 /Oi /Gy /GS- /std:c++17`), **PLUS entire unoptimized/size-optimized islands built with `/Od /Ob1 /Os /Oi /Gy /GS-`** (e.g. `0x1411f8000..0x141260000`, which yielded `+52,456B / 120 exact funcs` in 1 hour!). Always test `tools/permute_match.py --auto-flags` on new neighborhoods so you never waste time trying to match an `/Od /Ob1 /Os /Oi` island with `/O2`!
+- **Battle.net Protobuf `BlzStr40` custom 40-byte string layout:** Battle.net protobuf-2.6.1 uses a custom 40-byte string layout (`BlzStr40`) instead of stock `std::string`; swapping in `BlzStr40` immediately unlocked `+8,074B` on the first pass (`b105b7c`).
 - **Cached local toolsets (`tools/msvc_env.py`):** Both `14.29.30133` (default) and `14.28.29910` are pre-cached in `scratch/msvc_env_*.json`. Always test `--msvc 14.28` when a 95%+ function hits a register or instruction tie-breaker.
 - **LTCG / `/GL` rule:** Proven across multiple parked near-misses that `/GL` does NOT fix AST-shape diffs. If both `14.28` and `14.29` emit the exact same diff, the cause is **C++ source shape**, not compiler flags.
 
