@@ -137089,8 +137089,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014159D360,0x0159D360,36,sub_14159D360,wip,src/game/block_086.cpp,0x0298F634
 0x000000014159D390,0x0159D390,51,sub_14159D390,wip,src/game/block_086.cpp,0x029902D4
 0x000000014159D3D0,0x0159D3D0,274,sub_14159D3D0,wip,src/game/block_086.cpp,0x02A93064
-0x000000014159D6F0,0x0159D6F0,140,sub_14159D6F0,wip,src/game/block_086.cpp,0x0298F608
+0x000000014159D690,0x0159D690,145,CFrustum::TestSphere,matched,src/game/ntempest_frustum_w1.cpp,
 0x000000014159D780,0x0159D780,96,sub_14159D780,wip,src/game/block_086.cpp,0x0298F608
+0x000000014159D7F0,0x0159D7F0,140,CFrustum::TestAaBox,matched,src/game/ntempest_frustum_w1.cpp,
 0x000000014159DAE0,0x0159DAE0,156,sub_14159DAE0,wip,src/game/block_086.cpp,0x0298F608
 0x000000014159DB80,0x0159DB80,71,sub_14159DB80,wip,src/game/block_086.cpp,0x02A93188
 0x000000014159DBC7,0x0159DBC7,382,sub_14159DBC7,wip,src/game/block_086.cpp,0x02A931B8
