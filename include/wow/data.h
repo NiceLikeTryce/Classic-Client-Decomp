@@ -1505,4 +1505,70 @@ struct OdFindUnit {
 };
 static_assert(offsetof(OdFindUnit, map_11ca0) == 0x11ca0, "OdFindUnit::map_11ca0 offset");
 
+// Verified Tier 1 /Od batch-event dispatch layouts (0x14123FE00 656B + 0x141240090 206B, mm=0).
+struct OdBatchOpt8 {
+    u8 b[8];
+    u8 present;                       // +0x08
+    u8 has() const;
+    const OdBatchOpt8* get() const;
+};
+struct OdBatchEntry {
+    OdCastGuid g00;                   // +0x00
+    u8 f10;                           // +0x10
+    u8 pad11[3];
+    OdBatchOpt8 f14;                  // +0x14
+    u8 pad1d[3];
+};
+static_assert(sizeof(OdBatchEntry) == 0x20, "OdBatchEntry size");
+
+struct OdBatchEntryVec {
+    OdBatchEntry* ptr;
+    u64 count;
+    u64 size() const;
+    OdBatchEntry& operator[](u32 i);
+};
+struct OdBatchPayload {
+    u32 id;                           // +0x00
+    u32 pad04;
+    OdCastGuid g08;                   // +0x08
+    OdBatchEntryVec entries;          // +0x18
+};
+static_assert(offsetof(OdBatchPayload, g08) == 0x08, "OdBatchPayload::g08 offset");
+static_assert(offsetof(OdBatchPayload, entries) == 0x18, "OdBatchPayload::entries offset");
+
+struct OdBatchPkt {
+    u8 pad00[0x20];
+    u8 buf[1];                        // +0x20
+};
+struct OdSinglePayload {
+    OdCastGuid g00;                   // +0x00
+    OdCastGuid g10;                   // +0x10
+    u32 id;                           // +0x20
+    u8  f24;                          // +0x24
+};
+
+// Verified Tier 1 /Od range check layouts (0x141238440, 167/167B mm=0).
+struct OdRangePos {
+    float x;
+    float y;
+    float z;
+};
+struct OdRangeObj {
+    virtual void v000(); virtual void v008(); virtual void v010(); virtual void v018();
+    virtual void v020(); virtual void v028(); virtual void v030(); virtual void v038();
+    virtual void v040(); virtual void v048(); virtual void v050(); virtual void v058();
+    virtual void v060(); virtual void v068(); virtual void v070(); virtual void v078();
+    virtual void v080(); virtual void v088(); virtual void v090(); virtual void v098();
+    virtual void v0a0(); virtual void v0a8(); virtual void v0b0(); virtual void v0b8();
+    virtual void v0c0(); virtual void v0c8(); virtual void v0d0(); virtual void v0d8();
+    virtual void v0e0(); virtual void v0e8(); virtual void v0f0(); virtual void v0f8();
+    virtual void v100(); virtual void v108(); virtual void v110(); virtual void v118();
+    virtual void v120(); virtual void v128(); virtual void v130(); virtual void v138();
+    virtual void v140(); virtual void v148(); virtual void v150(); virtual void v158();
+    virtual void v160(); virtual void v168(); virtual void v170(); virtual void v178();
+    virtual void v180(); virtual void v188(); virtual void v190(); virtual void v198();
+    virtual void v1a0(); virtual void v1a8(); virtual void v1b0(); virtual void v1b8();
+    virtual OdRangePos* get_pos(OdRangePos* out) const;
+};
+
 } // namespace wow

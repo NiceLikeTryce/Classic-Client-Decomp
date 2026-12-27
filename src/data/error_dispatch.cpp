@@ -15,6 +15,9 @@
 // - od_hit_result_14123F9A0    (0x14123F9A0,   981/  981B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 // - od_sock_count_14125A454    (0x14125A454,   914/  914B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 // - od_find_pair_141247448     (0x141247448,   857/  857B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// - od_batch_event_14123FE00   (0x14123FE00,   656/  656B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// - od_single_event_141240090  (0x141240090,   206/  206B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// - od_range_check_141238440   (0x141238440,   167/  167B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 #include "wow/data.h"
 #include "wow/stub.h"
 #include <cstring>
@@ -1615,6 +1618,77 @@ extern "C" OdFindPair* od_find_pair_141247448(OdFindUnit* u, u32 id) {
         return p;
     }
     return nullptr;
+}
+
+extern "C" {
+    OdBatchPayload* f30_get_p_140228f80(void* buf);
+    void  f30_opt_1411f9610(const OdBatchOpt8* o);
+    void* f30_rec_1423765e0(u32 id);
+    bool  f30_attr_142376580(void* rec, u32 idx, u32 mask);
+    void  f30_ev1_1415f2090(OdCastGuid* g, u8 f10);
+    void  f30_send_141285820(OdCastGuid* g08, OdCastGuid* g00, u32 id, u32 f10, u8 a, u8 b, u32 z);
+    char  f30_ctx_1413ea990();
+    void* f30_lookup_141485300(OdCastGuid* g, i32 ctx, const char* file, u32 line);
+    void  f30_ev2_1413e2200(void* obj, OdCastGuid* g08, u8 f10, u32 id, u64 z, u8 a, u8 b);
+    OdSinglePayload* f31_get_p_140228f80(void* buf);
+    extern const char kFile_3f0[];
+}
+__forceinline u64 OdBatchEntryVec::size() const { return count; }
+__forceinline OdBatchEntry& OdBatchEntryVec::operator[](u32 i) { return ptr[i]; }
+__forceinline u8 OdBatchOpt8::has() const { return present; }
+__forceinline const OdBatchOpt8* OdBatchOpt8::get() const { return present ? this : nullptr; }
+__forceinline void* get_rec_3f0(u32 id) { return f30_rec_1423765e0(id); }
+
+extern "C" void od_batch_event_14123FE00(OdBatchPkt* pkt) {
+    for (u32 i = 0; i < f30_get_p_140228f80(pkt->buf)->entries.size(); ++i) {
+        OdBatchEntry* e = &f30_get_p_140228f80(pkt->buf)->entries[i];
+        if (e->f14.has()) {
+            const OdBatchOpt8* o = e->f14.get();
+            if (false) {
+                f30_opt_1411f9610(o);
+            }
+        } else {
+            void* rec = get_rec_3f0(f30_get_p_140228f80(pkt->buf)->id);
+            if (!f30_attr_142376580(rec, 0, 0x100)) {
+                f30_ev1_1415f2090(&e->g00, e->f10);
+                f30_send_141285820(&f30_get_p_140228f80(pkt->buf)->g08, &e->g00,
+                                   f30_get_p_140228f80(pkt->buf)->id, e->f10, 1, 0, 0);
+                void* obj = f30_lookup_141485300(&e->g00, f30_ctx_1413ea990(), kFile_3f0, 0x1610);
+                if (obj) {
+                    f30_ev2_1413e2200(obj, &f30_get_p_140228f80(pkt->buf)->g08, e->f10,
+                                      f30_get_p_140228f80(pkt->buf)->id, 0, 0, 0);
+                }
+            }
+        }
+    }
+}
+
+extern "C" void od_single_event_141240090(OdBatchPkt* pkt) {
+    OdCastGuid g0 = f31_get_p_140228f80(pkt->buf)->g00;
+    OdCastGuid g1 = f31_get_p_140228f80(pkt->buf)->g10;
+    u32 id = f31_get_p_140228f80(pkt->buf)->id;
+    u8 f24 = f31_get_p_140228f80(pkt->buf)->f24;
+    f30_send_141285820(&g0, &g1, id, 7, (f24 == 0), f24, 0);
+}
+
+extern "C" {
+    OdRangePos* v38_sub_141204ba0(OdRangePos* out, const OdRangePos* a, const OdRangePos* b);
+    float v38_len_14029d5a0(const OdRangePos* v);
+    void  v38_err_1415d9a00(u32 id);
+    extern const float kDist_38;
+}
+
+extern "C" i32 od_range_check_141238440(OdRangeObj* a, OdRangeObj* b) {
+    struct PosPair { OdRangePos pb; OdRangePos pa; } p;
+    OdRangePos diff;
+    OdRangePos* r_b = b->get_pos(&p.pb);
+    OdRangePos* r_a = a->get_pos(&p.pa);
+    v38_sub_141204ba0(&diff, r_a, r_b);
+    if (v38_len_14029d5a0(&diff) >= kDist_38) {
+        v38_err_1415d9a00(0x95);
+        return 0;
+    }
+    return 1;
 }
 
 } // namespace wow
