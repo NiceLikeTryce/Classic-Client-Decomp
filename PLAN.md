@@ -41,6 +41,8 @@ Append a 1-line note here whenever a library, flag, or target proves dry so comp
 - **Compiler Flags Proven Non-Fixing:** `/GL` + `/LTCG` (proven identical diffs to non-LTCG on parked AST near-misses).
 - **Drained Legacy Scripts:** Never batch-re-run old exhausted `tools/sweep_*.py` scripts.
   - `pure-leaf CFG v26 matrix` (`4,149` cands x 4 flag profiles): only `1` hit (`+31B`, `0x141fed3f0`).
+  - `CFG v42 r11/rsp/imul` (`4,138` newly lifted funcs = `1.34 MB`): only `4` hits (`+361B`).
+  - **CRITICAL INTEGRITY NOTE (`-0x1000` historical shift):** Old matched rows in `config/functions.csv` sometimes sit at `va - 0x1000` with identical size (from an ancient base-offset bug). Always check `va - 0x1000` bytes before counting a `v40`-style hit as new — `204` (`12,367B`) were cleaned up after `cda2d2e`!
 - **Confirmed `14.28.29910` vs `14.28.29917` Minor-Build / Register-Rotation Diffs (do NOT re-test without exact `14.28.29917`):**
   - `Battle.net AddDesc` (`11` exact-length giants = `14,912B`): `564/565B` match on `0x141dc5a00`; only diff is `+0x17` `cmp [g_already], r14b` vs `bl` (shifting all following bytes by 1).
   - `OuterMap::Register` (`34 x 940B = 31,960B`): only diff is `+0x1af` `0x90` `nop` alignment padding.
