@@ -741,4 +741,204 @@ struct FmodPluginFactory {
     i32 register_output(const FmodOutputDescription* desc, u32* handle) noexcept;
 };
 
+// FMOD::SoundI (fmod_soundi.cpp, 8 mapped funcs).
+// Verified typed field offsets from RIP-relative source-file references.
+struct FmodSoundI {
+    u8 pad0[0x28];                    // +0x000..+0x027
+    u32 flags;                        // +0x028
+    u32 mode;                         // +0x02C (23 refs)
+    u8 pad30[0x0C];                   // +0x030..+0x03B
+    u32 subsound_count;               // +0x03C
+    u32 pad40;                        // +0x040
+    i32 num_channels;                 // +0x044
+    u32 format;                       // +0x048
+    u32 pad4c;                        // +0x04C
+    u32 defaults_freq;                // +0x050
+    u32 pad54;                        // +0x054
+    void* parent_sound;               // +0x058 (8 refs)
+    u32 length_bytes;                 // +0x060
+    u32 pad64;                        // +0x064
+    u32 length_pcm;                   // +0x068
+    u8 pad6c[0x14];                   // +0x06C..+0x07F
+    void* codec;                      // +0x080 (5 refs)
+    u8 pad88[0x20];                   // +0x088..+0x0A7
+    void* subsound_list;              // +0x0A8
+    void* user_data;                  // +0x0B0
+    u32 loop_start;                   // +0x0B8
+    u32 loop_end;                     // +0x0BC
+    void* sync_points;                // +0x0C0
+    u32 sync_point_count;             // +0x0C8
+    u32 pad_cc;                       // +0x0CC
+    void* tags;                       // +0x0D0
+    u32 tag_count;                    // +0x0D8
+
+    i32 release() noexcept;
+    i32 lock(u32 offset, u32 length, void** ptr1, void** ptr2, u32* len1, u32* len2) noexcept;
+    i32 unlock(void* ptr1, void* ptr2, u32 len1, u32 len2) noexcept;
+    i32 get_length(u32* length, u32 length_type) noexcept;
+    i32 set_mode(u32 new_mode) noexcept;
+};
+static_assert(offsetof(FmodSoundI, mode) == 0x2C, "FmodSoundI::mode must be at +0x2C");
+static_assert(offsetof(FmodSoundI, parent_sound) == 0x58, "FmodSoundI::parent_sound must be at +0x58");
+static_assert(offsetof(FmodSoundI, codec) == 0x80, "FmodSoundI::codec must be at +0x80");
+static_assert(offsetof(FmodSoundI, tag_count) == 0xD8, "FmodSoundI::tag_count must be at +0xD8");
+
+// FMOD::GeometryI (fmod_geometryi.cpp, 11 mapped funcs).
+struct FmodGeometryI {
+    u8 pad0[0x18];                    // +0x000..+0x017
+    u8 active;                        // +0x018
+    u8 pad19[0x0F];                   // +0x019..+0x027
+    FmodSystem* system;               // +0x028 (17 refs)
+    u8 pad30[0x0C];                   // +0x030..+0x03B
+    i32 max_polygons;                 // +0x03C
+    void* polygons;                   // +0x040
+    void* vertices;                   // +0x048
+    void* spatial_tree;               // +0x050
+    u8 pad58[0x10];                   // +0x058..+0x067
+    i32 num_polygons;                 // +0x068
+    u8 dirty;                         // +0x06C
+    u8 pad6d[0x03];                   // +0x06D..+0x06F
+    f32 pos_x;                        // +0x070
+    f32 pos_y;                        // +0x074
+    f32 pos_z;                        // +0x078
+    f32 scale_x;                      // +0x07C
+    u8 enabled;                       // +0x080
+    u8 pad81[0x03];                   // +0x081..+0x083
+    f32 forward_x;                    // +0x084
+    f32 forward_y;                    // +0x088
+    f32 forward_z;                    // +0x08C
+    f32 up_x;                         // +0x090
+    f32 up_y;                         // +0x094
+
+    i32 add_polygon(f32 direct_occ, f32 reverb_occ, bool double_sided, i32 num_verts, const f32* verts, i32* poly_index) noexcept;
+    i32 set_position(f32 x, f32 y, f32 z) noexcept;
+    i32 set_rotation(const f32* forward, const f32* up) noexcept;
+    i32 set_active(bool is_active) noexcept;
+    i32 release() noexcept;
+};
+static_assert(offsetof(FmodGeometryI, system) == 0x28, "FmodGeometryI::system must be at +0x28");
+static_assert(offsetof(FmodGeometryI, num_polygons) == 0x68, "FmodGeometryI::num_polygons must be at +0x68");
+static_assert(offsetof(FmodGeometryI, up_y) == 0x94, "FmodGeometryI::up_y must be at +0x94");
+
+// FMOD::OutputWASAPI (fmod_output_wasapi.cpp, 13 mapped funcs).
+struct FmodOutputWasapi {
+    u8 pad0[0x58];                    // +0x000..+0x057
+    u8 initialized;                   // +0x058
+    u8 pad59[0x07];                   // +0x059..+0x05F
+    void* mixer_thread;               // +0x060 (6 refs)
+    u8 pad68[0x10];                   // +0x068..+0x077
+    u32 sample_rate;                  // +0x078 (7 refs)
+    u8 pad7c[0x1CE];                  // +0x07C..+0x249
+    u8 exclusive_mode;                // +0x24A
+    u8 pad24b;                        // +0x24B
+    u8 running;                       // +0x24C
+    u8 pad24d[0x03];                  // +0x24D..+0x24F
+    u32 buffer_frames;                // +0x250
+    u8 pad254[0x214];                 // +0x254..+0x467
+    void* enumerator;                 // +0x468
+    u8 pad470[0x0C];                  // +0x470..+0x47B
+    u32 driver_count;                 // +0x47C
+    u32 channels;                     // +0x480
+    u32 output_format;                // +0x484 (7 refs)
+    u8 pad488[0x08];                  // +0x488..+0x48F
+    u8 stream_active;                 // +0x490
+    u8 pad491[0x2AF];                 // +0x491..+0x73F
+    void* audio_client;               // +0x740
+    u8 pad748[0x08];                  // +0x748..+0x74F
+    u32 period_frames;                // +0x750
+    u32 pad_frames;                   // +0x754
+    u32 latency_frames;               // +0x758
+    u32 pad75c;                       // +0x75C
+    void* render_client;              // +0x760 (4 refs)
+    void* audio_event;                // +0x768 (6 refs)
+    u8 pad770[0x08];                  // +0x770..+0x777
+    void* mix_buffer;                 // +0x778 (4 refs)
+
+    i32 get_num_drivers(i32* num_drivers) noexcept;
+    i32 init(i32 selected_driver, u32 flags, i32* output_rate, i32* output_channels) noexcept;
+    i32 start() noexcept;
+    i32 close() noexcept;
+    i32 update() noexcept;
+};
+static_assert(offsetof(FmodOutputWasapi, sample_rate) == 0x78, "FmodOutputWasapi::sample_rate must be at +0x78");
+static_assert(offsetof(FmodOutputWasapi, output_format) == 0x484, "FmodOutputWasapi::output_format must be at +0x484");
+static_assert(offsetof(FmodOutputWasapi, render_client) == 0x760, "FmodOutputWasapi::render_client must be at +0x760");
+static_assert(offsetof(FmodOutputWasapi, mix_buffer) == 0x778, "FmodOutputWasapi::mix_buffer must be at +0x778");
+
+// Blizzard SoundEngine (Engine/Source/SoundEngine/SE3*.cpp).
+struct SE3Bus {
+    u8 pad0[0x10];                    // +0x00..+0x0F
+    void* fmod_group;                 // +0x10
+
+    void set_volume(f32 volume) noexcept;
+    void set_paused(bool paused) noexcept;
+    void fade_to(f32 target, f32 duration_sec) noexcept;
+};
+static_assert(offsetof(SE3Bus, fmod_group) == 0x10, "SE3Bus::fmod_group must be at +0x10");
+
+struct SE3Emitter {
+    u8 pad0[0x10];                    // +0x00..+0x0F
+    void* sound_entry;                // +0x10
+    u32 emitter_id;                   // +0x18
+    u32 pad1c;                        // +0x1C
+    void* fmod_channel;               // +0x20
+    u32 state_flags;                  // +0x28
+    u32 pad2c;                        // +0x2C
+    void* bus_ptr;                    // +0x30
+    void* listener_ptr;               // +0x38
+    u8 pad40[0x08];                   // +0x40..+0x47
+    void* user_context;               // +0x48
+
+    // Primary emitter update (SE3Emitter.cpp, 0x14153ae90, 5,226B).
+    void update(f32 dt) noexcept;
+    void stop(bool fade_out) noexcept;
+};
+static_assert(offsetof(SE3Emitter, fmod_channel) == 0x20, "SE3Emitter::fmod_channel must be at +0x20");
+static_assert(offsetof(SE3Emitter, user_context) == 0x48, "SE3Emitter::user_context must be at +0x48");
+
+struct SE3Cache {
+    i32 lookup_or_load(u32 file_data_id, void** out_entry) noexcept;
+    void evict_unused(u32 budget_bytes) noexcept;
+};
+
+struct SE3Suppressors {
+    void update(f32 dt) noexcept;
+    void reset() noexcept;
+};
+
+struct SE3Engine {
+    u8 pad0[0x18];                    // +0x000..+0x017
+    FmodSystem* fmod_system;          // +0x018
+    void* master_bus;                 // +0x020
+    u32 init_flags;                   // +0x028 (4 refs)
+    u32 pad2c;                        // +0x02C
+    void* emitter_pool;               // +0x030 (5 refs)
+    u8 pad38[0x10];                   // +0x038..+0x047
+    void* cache_ptr;                  // +0x048
+    u8 pad50[0x90];                   // +0x050..+0x0DF
+    void* suppressor_list;            // +0x0E0
+    u32 active_emitters;              // +0x0E8
+    u8 padec[0x0C];                   // +0x0EC..+0x0F7
+    u32 max_channels;                 // +0x0F8
+    u32 sample_rate;                  // +0x0FC
+    u8 pad100[0xA8];                  // +0x100..+0x1A7
+    u8 paused;                        // +0x1A8
+    u8 pad1a9[0x07];                  // +0x1A9..+0x1AF
+    u32 driver_index;                 // +0x1B0
+    u8 pad1b4[0x164];                 // +0x1B4..+0x317
+    f32 master_volume;                // +0x318
+    f32 sfx_volume;                   // +0x31C
+    u8 pad320[0x10];                  // +0x320..+0x32F
+    u32 reverb_enabled;               // +0x330
+
+    i32 initialize(u32 flags) noexcept;
+    void shutdown() noexcept;
+    void update(f32 dt) noexcept;
+    void set_listener(const f32* pos, const f32* vel, const f32* forward, const f32* up) noexcept;
+};
+static_assert(offsetof(SE3Engine, fmod_system) == 0x18, "SE3Engine::fmod_system must be at +0x18");
+static_assert(offsetof(SE3Engine, emitter_pool) == 0x30, "SE3Engine::emitter_pool must be at +0x30");
+static_assert(offsetof(SE3Engine, master_volume) == 0x318, "SE3Engine::master_volume must be at +0x318");
+static_assert(offsetof(SE3Engine, reverb_enabled) == 0x330, "SE3Engine::reverb_enabled must be at +0x330");
+
 } // namespace wow
