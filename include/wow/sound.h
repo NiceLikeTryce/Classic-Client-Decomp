@@ -320,10 +320,43 @@ struct FmodChannelDiffMixer {
     f32* dst[16];                     // +0x150..+0x1CF
     u8 pad1d0[0x10];                  // +0x1D0..+0x1DF
     short active_countdown;           // +0x1E0
-    u16 pad1e2;                       // +0x1E2
+    short ramp_active;                // +0x1E2
     f32 gain;                         // +0x1E4
+    u64 reserved_1e8;                 // +0x1E8
 
     i32 compute_diff() noexcept;
+    i32 reset() noexcept;
+    i32 set_gain(f32 new_gain) noexcept;
+    i32 set_row(i32 row, const f32* levels, i32 count) noexcept;
+    i32 set_matrix(const f32* levels, i32 count) noexcept;
+};
+
+struct FmodSurroundSink {
+    u8 pad0[0x1B0];                   // +0x000
+    void* target;                     // +0x1B0
+};
+
+// FMOD stereo-to-6ch surround panner matrix updater (0x141CDD380).
+struct FmodSurroundPanner {
+    u8 pad0[0x28];                    // +0x000
+    FmodSurroundSink* sink;           // +0x028
+    u8 pad30[0x38];                   // +0x030
+    f32 in_pair0[2];                  // +0x068, +0x06C
+    f32 in_pair1[2];                  // +0x070, +0x074
+    f32 in_pair2[2];                  // +0x078, +0x07C
+    u8 use_mode_a;                    // +0x080
+    u8 pad81[0x1B];                   // +0x081
+    f32 bias[3];                      // +0x09C, +0x0A0, +0x0A4
+    u8 pad_a8[0x0C];                  // +0x0A8
+    f32 weight_a[3];                  // +0x0B4, +0x0B8, +0x0BC
+    u8 pad_c0[0x04];                  // +0x0C0
+    f32 weight_b[3];                  // +0x0C4, +0x0C8, +0x0CC
+    u8 pad_d0[0x04];                  // +0x0D0
+    f32 weight_c[3];                  // +0x0D4, +0x0D8, +0x0DC
+    u8 pad_e0[0x38];                  // +0x0E0
+    f32* out_gains;                   // +0x118
+
+    void update() noexcept;
 };
 
 } // namespace wow

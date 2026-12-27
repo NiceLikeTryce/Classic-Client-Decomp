@@ -1,9 +1,11 @@
 // FMOD Studio channel-difference mixer module (real layout from include/wow/sound.h).
-// Compiler: MSVC 14.28 (/Iinclude /O2 /Oi /Gy /GS- /fp:fast /std:c++17)
+// Compiler: MSVC 14.28 (/Iinclude /O2 /Oi /Gy /GS- /fp:precise /std:c++17)
 
 #include "wow/sound.h"
 #include "wow/stub.h"
 #include <cmath>
+
+extern "C" wow::i32 fmod_diff_compute(wow::FmodChannelDiffMixer* self); // 0x141D1ABD0
 
 namespace wow {
 
@@ -71,6 +73,107 @@ i32 FmodChannelDiffMixer::compute_diff() noexcept {
         active_countdown = 0x40;
     }
     return 0;
+}
+
+// Target: 0x141D1AFC0 (157B)
+i32 FmodChannelDiffMixer::reset() noexcept {
+    gain = 1.0f;
+    reserved_1e8 = 0;
+    active_countdown = 0;
+    for (i32 r = 0; r < num_out_channels; ++r) {
+        for (i32 c = 0; c < num_in_channels; ++c) {
+            src_a[r][c] = 0.0f;
+            src_b[r][c] = 0.0f;
+            dst[r][c] = 0.0f;
+        }
+    }
+    ramp_active = 0;
+    return 0;
+}
+
+// Target: 0x141D1B320 (131B)
+i32 FmodChannelDiffMixer::set_row(i32 row, const f32* levels, i32 count) noexcept {
+    if (!levels) {
+        return 0x25;
+    }
+    if (count == 0) {
+        return 0;
+    }
+    if (row >= num_out_channels) {
+        return 0x27;
+    }
+    for (i32 c = 0; c < num_in_channels; ++c) {
+        if (c < count) {
+            src_a[row][c] = levels[c];
+        } else {
+            src_a[row][c] = 0.0f;
+        }
+    }
+    ramp_active = 1;
+    return fmod_diff_compute(this);
+}
+
+// Target: 0x141D1B060 (702B)
+i32 FmodChannelDiffMixer::set_matrix(const f32* levels, i32 count) noexcept {
+    if (!levels) {
+        return 0x25;
+    }
+    if (count == 0) {
+        return 0;
+    }
+    if (num_out_channels == 8 && count < 3) {
+        if (count == 1) {
+            src_a[0][0] = levels[0];
+            src_a[1][0] = levels[1];
+            src_a[2][0] = levels[2];
+            src_a[3][0] = levels[3];
+            src_a[4][0] = levels[4];
+            src_a[5][0] = levels[5];
+            src_a[6][0] = levels[6];
+            src_a[7][0] = levels[7];
+        } else {
+            src_a[0][0] = levels[0];  src_a[0][1] = levels[1];
+            src_a[1][0] = levels[2];  src_a[1][1] = levels[3];
+            src_a[2][0] = levels[4];  src_a[2][1] = levels[5];
+            src_a[3][0] = levels[6];  src_a[3][1] = levels[7];
+            src_a[4][0] = levels[8];  src_a[4][1] = levels[9];
+            src_a[5][0] = levels[10]; src_a[5][1] = levels[11];
+            src_a[6][0] = levels[12]; src_a[6][1] = levels[13];
+            src_a[7][0] = levels[14]; src_a[7][1] = levels[15];
+        }
+    } else if (num_out_channels == 6 && count < 3) {
+        if (count == 1) {
+            src_a[0][0] = levels[0];
+            src_a[1][0] = levels[1];
+            src_a[2][0] = levels[2];
+            src_a[3][0] = levels[3];
+            src_a[4][0] = levels[4];
+            src_a[5][0] = levels[5];
+        } else {
+            src_a[0][0] = levels[0];  src_a[0][1] = levels[1];
+            src_a[1][0] = levels[2];  src_a[1][1] = levels[3];
+            src_a[2][0] = levels[4];  src_a[2][1] = levels[5];
+            src_a[3][0] = levels[6];  src_a[3][1] = levels[7];
+            src_a[4][0] = levels[8];  src_a[4][1] = levels[9];
+            src_a[5][0] = levels[10]; src_a[5][1] = levels[11];
+        }
+    } else {
+        for (i32 r = 0; r < num_out_channels; ++r) {
+            for (i32 c = 0; c < num_in_channels; ++c) {
+                if (c < count) {
+                    src_a[r][c] = levels[r * count + c];
+                } else {
+                    src_a[r][c] = 0.0f;
+                }
+            }
+        }
+    }
+    ramp_active = 1;
+    return fmod_diff_compute(this);
+}
+
+i32 FmodChannelDiffMixer::set_gain(f32) noexcept {
+    WOW_STUB_RET("FmodChannelDiffMixer::set_gain", 0);
 }
 
 } // namespace wow
