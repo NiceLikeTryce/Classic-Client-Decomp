@@ -522,4 +522,140 @@ struct OdHandle78 {
     u64 v;
 };
 
+// Verified Tier 1 /Od state builder layouts (0x141242E94, 2,031/2,031B mm=0).
+struct OdVec3 {
+    float x, y, z;
+};
+
+struct OdFloatVec {
+    float* ptr;
+    u64 count;
+    void reserve(u64 n) noexcept;
+    float& operator[](u32 i) noexcept;
+};
+
+struct OdStateEntry {
+    u32 id;                           // +0x00
+    u16 flags;                        // +0x04
+    u8  pad06[2];
+    u32 val;                          // +0x08
+    u8  pad0c[4];
+    OdFloatVec floats;                // +0x10
+};
+
+struct OdStateEntryVec {
+    OdStateEntry* ptr;
+    u64 count;
+    void clear() noexcept;
+    void reserve(u64 n) noexcept;
+    OdStateEntry* emplace() noexcept;
+};
+
+struct OdFixedU8x2 {
+    u8 b[2];
+    u8& operator[](int i) noexcept;
+};
+
+struct OdStateObj;
+struct OdStateGuid {
+    u8 b[0x10];
+    OdStateObj* lookup(u32 ctx, const char* file, u32 line) const noexcept;
+};
+
+struct OdStateSub1F8 {
+    u8 b[0x1f8];
+    bool present;                     // +0x1f8
+    OdStateSub1F8* ensure() noexcept;
+};
+
+struct OdStateSub130 {
+    u8 b[0x130];
+};
+
+struct OdState4D0 {
+    u16 flags;                        // +0x00
+    u8  f02;                          // +0x02
+    u8  pad03;
+    u16 f04;                          // +0x04
+    u8  pad06[2];
+    u32 f08;                          // +0x08
+    u32 f0c;                          // +0x0c
+    u16 f10;                          // +0x10
+    u16 f12;                          // +0x12
+    u16 f14;                          // +0x14
+    u16 f16;                          // +0x16
+    u16 f18;                          // +0x18
+    u16 f1a;                          // +0x1a
+    u32 f1c;                          // +0x1c
+    short pos_x;                      // +0x20
+    short pos_y;                      // +0x22
+    short pos_z;                      // +0x24
+    u8  pad26[2];
+    u32 f28;                          // +0x28
+    u8  pad2c[4];
+    OdStateEntryVec entries;          // +0x30
+    u8  pad40[0x148];
+    OdStateSub1F8 f188;               // +0x188 (present at +0x380)
+    u8  pad381[7];
+    OdStateSub130 f388;               // +0x388
+    u8  pad4b8[0x0c];
+    OdFixedU8x2 f4c4;                 // +0x4c4
+};
+static_assert(offsetof(OdState4D0, entries) == 0x30, "OdState4D0::entries offset");
+static_assert(offsetof(OdState4D0, f188) == 0x188, "OdState4D0::f188 offset");
+static_assert(offsetof(OdState4D0, f388) == 0x388, "OdState4D0::f388 offset");
+static_assert(offsetof(OdState4D0, f4c4) == 0x4c4, "OdState4D0::f4c4 offset");
+
+struct OdStateSrcItem {
+    u8 pad00[0x88];
+    u32 f88;                          // +0x88
+    u8 pad8c[4];
+    u16 f90;                          // +0x90
+    u8 pad92[0xe];
+    u32 fa0;                          // +0xa0
+};
+
+struct OdStateSub180 {
+    u8 pad[1];
+    u16 get_w(u8 a) const noexcept;
+};
+struct OdStateSubE9A0 {
+    u8 pad[1];
+    u8 get_b(u32 idx) const noexcept;
+};
+struct OdStateObj {
+    u8 pad[1];
+    void fill_1f8(OdStateSub1F8* out) noexcept;
+};
+struct OdStateSubGuid {
+    u8 pad[1];
+    u16 get_val(u32 idx) const noexcept;
+};
+
+struct OdStateSource {
+    virtual void v000(); virtual void v008(); virtual void v010(); virtual void v018();
+    virtual void v020(); virtual void v028(); virtual void v030(); virtual void v038();
+    virtual void v040(); virtual void v048(); virtual void v050(); virtual void v058();
+    virtual void v060(); virtual void v068(); virtual void v070(); virtual void v078();
+    virtual void v080(); virtual void v088(); virtual void v090(); virtual void v098();
+    virtual void v0a0(); virtual void v0a8(); virtual void v0b0(); virtual void v0b8();
+    virtual void v0c0(); virtual void v0c8(); virtual void v0d0(); virtual void v0d8();
+    virtual void v0e0(); virtual void v0e8(); virtual void v0f0(); virtual void v0f8();
+    virtual void v100(); virtual void v108(); virtual void v110(); virtual void v118();
+    virtual void v120(); virtual void v128(); virtual void v130(); virtual void v138();
+    virtual void v140(); virtual void v148(); virtual void v150(); virtual void v158();
+    virtual void v160(); virtual void v168(); virtual void v170(); virtual void v178();
+    virtual void v180(); virtual void v188(); virtual void v190(); virtual void v198();
+    virtual void v1a0(); virtual void v1a8(); virtual void v1b0(); virtual void v1b8();
+    virtual OdVec3* get_pos(OdVec3* out) const;           // +0x1c0
+    virtual void v1c8(); virtual void v1d0(); virtual void v1d8();
+    virtual void v1e0(); virtual void v1e8(); virtual void v1f0(); virtual void v1f8();
+    virtual void v200(); virtual void v208();
+    virtual OdStateGuid* get_guid210() const;             // +0x210
+    u8 pad08[0x178];
+    OdStateSub180 sub180;             // +0x180
+    u8 pad181[0xe81f];
+    OdStateSubE9A0 sube9a0;           // +0xe9a0
+};
+
 } // namespace wow

@@ -1,6 +1,7 @@
-// Tier 1 data module: /Od /Ob1 /Oi /Os dispatch & packet handlers
-// - od_dispatch_141252C04 (0x141252C04, 1,796/1,796B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
-// - od_packet_14123D174   (0x14123D174, 2,409/2,409B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// Tier 1 data module: /Od /Ob1 /Oi /Os dispatch, packet & state handlers
+// - od_dispatch_141252C04    (0x141252C04, 1,796/1,796B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// - od_packet_14123D174      (0x14123D174, 2,409/2,409B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// - od_state_build_141242E94 (0x141242E94, 2,031/2,031B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 #include "wow/data.h"
 #include "wow/stub.h"
 #include <malloc.h>
@@ -291,6 +292,149 @@ extern "C" void od_packet_14123D174(OdPacket* pkt) {
         }
     }
     (void)flag_buf;
+}
+
+extern "C" {
+    bool fn_14124a750(const OdStateSubE9A0* s);
+    bool fn_14124adb0(const OdStateSub180* s);
+    bool fn_14124adc0(const OdStateSub180* s);
+    bool fn_14124a3e0(const OdStateSub180* s);
+    bool fn_14124a150(const OdStateSubE9A0* s);
+    bool fn_14124a3d0(const OdStateSubE9A0* s);
+    u32  fn_141244d10(const OdStateSource* u);
+    u32  fn_1413beb60(const OdStateSource* u);
+    u8   fn_1411f3830(const OdStateSubE9A0* s, u32 idx);
+    u32  fn_141245430(const OdStateSub180* s);
+    u32  fn_141245d10(const OdStateSub180* s);
+    u8   fn_141244cf0(const OdStateSub180* s);
+    u16  fn_141245f50(const OdStateSub180* s);
+    u16  fn_1412cd290(const OdStateSource* u, u8 b);
+    u16  fn_1412cc110(const OdStateSource* u, u8 b);
+    u16  fn_141245ce0(const OdStateSub180* s, u8 a);
+    bool fn_14124acc0(const OdStateSource* u);
+    u16  fn_1412447a0();
+    u16  fn_141244850();
+    u32  fn_141245d00(const OdStateSource* u);
+    void vec_clear_140b1b680(OdStateEntryVec* v);
+    void vec_res_140b6f170(OdStateEntryVec* v, u64 n);
+    OdStateEntry* vec_emp_1411fa5c4(OdStateEntryVec* v);
+    OdStateSrcItem* get_item_1410beb40(const OdStateSource* u, u32 idx);
+    u32  get_fc_141245e10(const OdStateSrcItem* it);
+    void fvec_res_140299a40(OdFloatVec* v, u64 n);
+    float get_fl_1412451d0(const OdStateSrcItem* it, u32 idx);
+    OdStateGuid* get_g_1412446e0(const OdStateSub180* s);
+    OdStateObj* state_lookup_141485370(const void* g, u32 ctx, const char* file, u32 line);
+    void fill_1f8_1412c84b0(OdStateObj* o, OdStateSub1F8* out);
+    OdStateSubGuid* get_subg_1413bea80(OdStateObj* o);
+    u8   get_idx_141247840(const OdStateSource* u);
+    u16  get_val_1411fcdec(OdStateSubGuid* g, u32 idx);
+    bool fn_14124a170(const OdStateSource* u);
+    void* get_obj_142498d90();
+    const void* get_sub130_140213fb0(void* o);
+    void copy_130_1412048d0(OdStateSub130* dst, const void* src);
+    void clear_130_140b91200(OdStateSub130* dst);
+}
+
+__forceinline float& OdFloatVec::operator[](u32 i) noexcept { return ptr[i]; }
+__forceinline void OdFloatVec::reserve(u64 n) noexcept { fvec_res_140299a40(this, n); }
+__forceinline void OdStateEntryVec::clear() noexcept { vec_clear_140b1b680(this); }
+__forceinline void OdStateEntryVec::reserve(u64 n) noexcept { vec_res_140b6f170(this, n); }
+__forceinline OdStateEntry* OdStateEntryVec::emplace() noexcept { return vec_emp_1411fa5c4(this); }
+__forceinline u8& OdFixedU8x2::operator[](int i) noexcept { return b[i]; }
+__forceinline OdStateSub1F8* OdStateSub1F8::ensure() noexcept { present = 1; OdStateSub1F8* p = this; return p; }
+__forceinline u8 OdStateSubE9A0::get_b(u32 idx) const noexcept { return fn_1411f3830(this, idx); }
+__forceinline u16 OdStateSub180::get_w(u8 a) const noexcept { return fn_141245ce0(this, a); }
+__forceinline u16 OdStateSubGuid::get_val(u32 idx) const noexcept {
+    const OdStateSubGuid* p = this;
+    return get_val_1411fcdec(const_cast<OdStateSubGuid*>(p), idx);
+}
+__forceinline OdStateObj* OdStateGuid::lookup(u32 ctx, const char* file, u32 line) const noexcept {
+    return state_lookup_141485370(this, ctx, file, line);
+}
+__forceinline void OdStateObj::fill_1f8(OdStateSub1F8* out) noexcept { fill_1f8_1412c84b0(this, out); }
+
+extern "C" void od_state_build_141242E94(const OdStateSource* u, OdState4D0* out) {
+    out->flags = 1;
+    if (fn_14124a750(&u->sube9a0)) out->flags |= 8;
+    if (fn_14124adb0(&u->sub180))  out->flags |= 2;
+    if (fn_14124adc0(&u->sub180))  out->flags |= 0x10;
+    if (fn_14124a3e0(&u->sub180))  out->flags |= 4;
+    if (fn_14124a150(&u->sube9a0)) out->flags |= 0x40;
+    if (fn_14124a3d0(&u->sube9a0)) out->flags |= 0x80;
+    if (fn_141244d10(u) & 0x40)    out->flags |= 0x100;
+    if (fn_141244d10(u) & 0x100)   out->flags |= 0x400;
+    if (fn_1413beb60(u))           out->flags |= 0x200;
+
+    for (int i = 0; i < 2u; ++i) {
+        u8 v = u->sube9a0.get_b(i);
+        out->f4c4[i] = v;
+    }
+
+    out->f08 = fn_141245430(&u->sub180);
+    out->f0c = fn_141245d10(&u->sub180);
+    u8 b = fn_141244cf0(&u->sub180);
+    out->f02 = b;
+    out->f04 = fn_141245f50(&u->sub180);
+    out->f10 = fn_1412cd290(u, b);
+    out->f12 = fn_1412cc110(u, b);
+    out->f14 = u->sub180.get_w(0x10);
+
+    if (fn_14124acc0(u)) {
+        out->f18 = 0;
+    } else {
+        out->f18 = fn_1412447a0();
+        out->f1a = fn_141244850();
+        OdVec3 p;
+        u->get_pos(&p);
+        out->pos_x = static_cast<short>(p.x);
+        out->pos_y = static_cast<short>(p.y);
+        out->pos_z = static_cast<short>(p.z);
+    }
+
+    u32 cnt = fn_141245d00(u) < 0x40 ? fn_141245d00(u) : 0x40;
+    out->entries.clear();
+    out->entries.reserve(cnt);
+    for (u32 i = 0; i < fn_141245d00(u); ++i) {
+        OdStateSrcItem* it = get_item_1410beb40(u, i);
+        if (it->f88 != 0 && it->fa0 != 0) {
+            OdStateEntry* e = out->entries.emplace();
+            e->id = it->f88;
+            e->flags = it->f90;
+            e->val = it->fa0;
+            if (it->f90 & 8) {
+                u32 fc = get_fc_141245e10(it);
+                e->floats.reserve(fc);
+                for (u32 j = 0; j < fc; ++j) {
+                    float fv = get_fl_1412451d0(it, j);
+                    e->floats[j] = fv;
+                }
+            }
+        }
+    }
+
+    u32 ctx = get_ctx_140518e00();
+    OdStateObj* o = get_g_1412446e0(&u->sub180)->lookup(ctx, kFile_1427c1ae0, 0x24e6);
+    if (o) {
+        o->fill_1f8(out->f188.ensure());
+    } else {
+        out->f188.present = 0;
+    }
+
+    if (out->flags & 0x200) {
+        u32 c2 = get_ctx_140518e00();
+        OdStateObj* o2 = u->get_guid210()->lookup(c2, kFile_1427c1ae0, 0x24ef);
+        OdStateSubGuid* sg = o2 ? get_subg_1413bea80(o2) : nullptr;
+        u8 idx = get_idx_141247840(u);
+        out->f28 = (sg && idx < 8) ? sg->get_val(idx) : 0;
+    } else {
+        out->f28 = 0;
+    }
+
+    if (fn_14124a170(u)) {
+        copy_130_1412048d0(&out->f388, get_sub130_140213fb0(get_obj_142498d90()));
+    } else {
+        clear_130_140b91200(&out->f388);
+    }
 }
 
 } // namespace wow
