@@ -1,0 +1,51 @@
+// FMOD Studio MPEG/MP3 decoder module (real layouts from include/wow/sound.h).
+// Unbuilt methods use WOW_STUB / WOW_STUB_RET stand-ins from include/wow/stub.h.
+// Compiler: MSVC 14.28 (/Iinclude /O2 /Oi /Gy /GS- /fp:precise /std:c++17)
+
+#include "wow/sound.h"
+#include "wow/stub.h"
+
+extern "C" void* fmod_memset(void* dst, int val, wow::u64 n);
+
+namespace wow {
+
+i32 FmodMpegDecoder::parse_xing_header(const u8*, u8*, u32*) noexcept {
+    WOW_STUB_RET("FmodMpegDecoder::parse_xing_header", 0);
+}
+
+// Target: 0x141D304F0 (130B)
+u32 FmodMpegDecoder::read_bits(i32 count) noexcept {
+    if (count == 0) {
+        return 0;
+    }
+    u32 val = (static_cast<u32>(state->bit_ptr[0]) << 16) |
+              (static_cast<u32>(state->bit_ptr[1]) << 8) |
+              static_cast<u32>(state->bit_ptr[2]);
+    val <<= state->bit_pos;
+    val &= 0xFFFFFFu;
+    state->bit_pos += count;
+    state->bit_ptr += state->bit_pos >> 3;
+    state->bit_pos &= 7;
+    return val >> (24 - count);
+}
+
+// Target: 0x141D305F0 (281B)
+i32 FmodMpegDecoder::reset() noexcept {
+    if (!state) {
+        return 0;
+    }
+    for (i32 i = 0; i < (stream_count ? stream_count : 1); ++i) {
+        void* saved_ptr = state[i].saved_ptr;
+        i32 saved_len = state[i].saved_len;
+        fmod_memset(&state[i], 0, sizeof(FmodMpegState));
+        state[i].saved_len = saved_len;
+        state[i].saved_ptr = saved_ptr;
+        state[i].last_sync = -1;
+        state[i].frame_flag = 1;
+        u64 addr = reinterpret_cast<u64>(state[i].scratch_buf) + 15;
+        state[i].aligned_buf = reinterpret_cast<u8*>(addr & ~static_cast<u64>(15));
+    }
+    return 0;
+}
+
+} // namespace wow

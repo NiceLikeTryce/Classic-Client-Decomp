@@ -309,6 +309,11 @@ struct FmodHrtfFilterPair {
 };
 static_assert(sizeof(FmodHrtfFilterPair) == 0x1A0, "FmodHrtfFilterPair must be 0x1A0 bytes");
 
+struct FmodMixOwner {
+    u8 pad0[0x28];                    // +0x000
+    FmodSystem* system;               // +0x028
+};
+
 // FMOD channel-difference energy detector / mixer (0x141D1ABD0).
 struct FmodChannelDiffMixer {
     u8 pad0[0x48];                    // +0x000
@@ -318,7 +323,8 @@ struct FmodChannelDiffMixer {
     f32* src_a[16];                   // +0x050..+0x0CF
     f32* src_b[16];                   // +0x0D0..+0x14F
     f32* dst[16];                     // +0x150..+0x1CF
-    u8 pad1d0[0x10];                  // +0x1D0..+0x1DF
+    FmodMixOwner* owner;              // +0x1D0
+    u8 pad1d8[0x08];                  // +0x1D8..+0x1DF
     short active_countdown;           // +0x1E0
     short ramp_active;                // +0x1E2
     f32 gain;                         // +0x1E4
@@ -329,6 +335,7 @@ struct FmodChannelDiffMixer {
     i32 set_gain(f32 new_gain) noexcept;
     i32 set_row(i32 row, const f32* levels, i32 count) noexcept;
     i32 set_matrix(const f32* levels, i32 count) noexcept;
+    i32 set_mix_pan(f32 pan, i32 out_ch, i32 in_ch, i32 mode) noexcept;
 };
 
 struct FmodSurroundSink {
@@ -357,6 +364,39 @@ struct FmodSurroundPanner {
     f32* out_gains;                   // +0x118
 
     void update() noexcept;
+};
+
+struct FmodMpegState {
+    u8 pad0[0x1200];                  // +0x0000
+    u8 scratch_buf[0x1240];           // +0x1200..+0x243F
+    u8* aligned_buf;                  // +0x2440
+    u8 pad2448[0x245C];               // +0x2448..+0x48A3
+    i32 frame_flag;                   // +0x48A4
+    i32 bit_pos;                      // +0x48A8
+    u32 pad48ac;                      // +0x48AC
+    u8* bit_ptr;                      // +0x48B0
+    u8 pad48b8[0x0C];                 // +0x48B8..+0x48C3
+    i32 saved_len;                    // +0x48C4
+    void* saved_ptr;                  // +0x48C8
+    u32 pad48d0;                      // +0x48D0
+    i32 last_sync;                    // +0x48D4
+    u8 pad48d8[0x64];                 // +0x48D8..+0x493B
+    u8 has_xing_frames;               // +0x493C
+    u8 has_xing_toc;                  // +0x493D
+    u8 pad493e[0x02];                 // +0x493E..+0x493F
+};
+static_assert(sizeof(FmodMpegState) == 0x4940, "FmodMpegState must be 0x4940 bytes");
+
+// FMOD MP3/MPEG codec decoder (Xing VBR header at 0x141D303D0, bitreader at 0x141D304F0, reset at 0x141D305F0).
+struct FmodMpegDecoder {
+    u8 pad0[0x1F0];                   // +0x000
+    FmodMpegState* state;             // +0x1F0
+    u8 pad1f8[0x20];                  // +0x1F8..+0x217
+    i32 stream_count;                 // +0x218
+
+    i32 parse_xing_header(const u8* frame, u8* toc_out, u32* frames_out) noexcept;
+    u32 read_bits(i32 count) noexcept;
+    i32 reset() noexcept;
 };
 
 } // namespace wow
