@@ -137094,8 +137094,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014159D7F0,0x0159D7F0,140,CFrustum::TestAaBox,matched,src/game/ntempest_frustum_w1.cpp,
 0x000000014159DAE0,0x0159DAE0,156,sub_14159DAE0,wip,src/game/block_086.cpp,0x0298F608
 0x000000014159DB80,0x0159DB80,71,sub_14159DB80,wip,src/game/block_086.cpp,0x02A93188
-0x000000014159DBC7,0x0159DBC7,382,sub_14159DBC7,wip,src/game/block_086.cpp,0x02A931B8
-0x000000014159DD45,0x0159DD45,403,sub_14159DD45,todo,src/game/block_086.cpp,0x02A931CC
+0x000000014159DBD0,0x0159DBD0,470,CFrustum::PointOutcode,matched,src/game/ntempest_frustum_w2.cpp,
+0x000000014159DDB0,0x0159DDB0,277,CFrustum::TestAaBoxWithFlags,matched,src/game/ntempest_frustum_w2.cpp,
 0x000000014159DED8,0x0159DED8,136,sub_14159DED8,todo,,0x02A931DC
 0x000000014159DF60,0x0159DF60,36,sub_14159DF60,matched,src/game/gx_api.cpp,
 0x000000014159DF84,0x0159DF84,12,sub_14159DF84,todo,,
