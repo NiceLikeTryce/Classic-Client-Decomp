@@ -10,6 +10,9 @@
 // - od_sync_slots_14125A8C8  (0x14125A8C8, 1,140/1,140B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 // - od_equip_slot_14125AD3C  (0x14125AD3C,   507/  507B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 // - od_reward_notify_14124E504 (0x14124E504, 1,217/1,217B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// - od_cast_hook_14124BA6C     (0x14124BA6C,   962/  962B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// - od_log_dump_14124D58C      (0x14124D58C, 1,003/1,003B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
+// - od_hit_result_14123F9A0    (0x14123F9A0,   981/  981B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 #include "wow/data.h"
 #include "wow/stub.h"
 #include <cstring>
@@ -1281,6 +1284,199 @@ extern "C" void od_reward_notify_14124E504(void* self, const OdRewardPkt* pkt) {
         rwd_fn_1416074e0(rwd_fn_140963600(kStr_1427c1d78, -1, 0, 0), 0, 0);
         rwd_fn_1406cfa20(3, kStr_1427c1d50, status);
     }
+}
+
+extern "C" {
+    void* b4_get_1402db5c0(OdCastUnit* u);
+    void* b4_get_obj_1412446c0(void* p);
+    i32   b4_item_type_14140d5c0(OdCastItem* it);
+    i32   b4_item_id_14140d3c0(OdCastItem* it);
+    i32   b4_check_unit_1412b88b0(OdCastUnit* u);
+    i32   b4_check_obj_14124aa10(void* o);
+    void* b4_db_lookup_1408644b0(void* db, i32 id, u32 a, bool* found);
+    void  b4_set_slot_1405d0670(void* o, u32 slot, i32 id, u32 zero);
+    bool  b4_guid_valid_141204a60(const OdCastGuid* g);
+    u32   b4_rec_flags_1411ff468(const OdCastRecBody* r);
+    OdCastGuid* b4_get_guid_1401ff190(void* sub10);
+    bool  b4_hook1_142496d00(OdCastGuid* g, const OdCastGuid* target, const void* cb, OdCastUnit* u,
+                             u32* out5, u32* out4, u32* out3, u32* out2, u32* out1, u8* flag);
+    void  b4_apply1_1405d2340(void* o, u32 flags, u32 a5, u32 a4, u32 a3, u32 a2, u32 a1);
+    void  b4_apply2_1405d21b0(void* o, i32 id, OdCastRec* r, u32 a5, u32 a4, u32 a3, u32 a2, u32 a1);
+    extern u8 g_db_4b_142cd1900[1];
+    extern u8 g_cb1_4b_14258a00[1];
+    extern u8 g_cb2_4b_14256100[1];
+}
+__forceinline u32 OdCastRecBody::get_flags() const { return b4_rec_flags_1411ff468(this); }
+__forceinline bool try_hook_4b(OdCastUnit* u, const OdCastGuid* target, const void* cb,
+                               u32* out5, u32* out4, u32* out3, u32* out2, u32* out1, u8* flag) {
+    OdCastGuid g = *b4_get_guid_1401ff190(u->sub10);
+    return b4_hook1_142496d00(&g, target, cb, u, out5, out4, out3, out2, out1, flag);
+}
+template<typename T>
+__forceinline T* db_get_4b(void* db, i32 id) {
+    bool found;
+    return static_cast<T*>(b4_db_lookup_1408644b0(db, id, 0, &found));
+}
+
+extern "C" bool od_cast_hook_14124BA6C(OdCastUnit* u, const OdCastGuid* target, OdCastItem* it) {
+    void* o = b4_get_obj_1412446c0(b4_get_1402db5c0(u));
+    bool ok = true;
+    bool is_13 = (b4_item_type_14140d5c0(it) == 0x13);
+    bool is_04 = (b4_item_type_14140d5c0(it) == 4);
+    if (it && (is_13 || is_04)) {
+        i32 id = b4_item_id_14140d3c0(it);
+        if (id && b4_check_unit_1412b88b0(u) && o && (is_04 || !b4_check_obj_14124aa10(o))) {
+            OdCastRec* r = db_get_4b<OdCastRec>(g_db_4b_142cd1900, id);
+            if (r) {
+                if (is_13) {
+                    b4_set_slot_1405d0670(o, 0x12, id, 0);
+                } else if (is_04) {
+                    b4_set_slot_1405d0670(o, 3, id, 0);
+                }
+                if (b4_guid_valid_141204a60(target) && (r->body.get_flags() & 0x19)) {
+                    u8 flag = 0;
+                    u32 a1, a2, a3, a4, a5;
+                    if (is_13 && try_hook_4b(u, target, g_cb1_4b_14258a00, &a5, &a4, &a3, &a2, &a1, &flag)) {
+                        u32 v1 = a1;
+                        u32 v2 = a2;
+                        u32 v3 = a3;
+                        u32 v4 = a4;
+                        u32 v5 = a5;
+                        u32 fl = r->body.get_flags();
+                        b4_apply1_1405d2340(o, fl, v5, v4, v3, v2, v1);
+                    } else if (is_04 && try_hook_4b(u, target, g_cb2_4b_14256100, &a5, &a4, &a3, &a2, &a1, &flag)) {
+                        b4_apply2_1405d21b0(o, id, r, a5, a4, a3, a2, a1);
+                    } else {
+                        ok = false;
+                    }
+                }
+            }
+        }
+    }
+    return ok;
+}
+
+extern "C" {
+    OdLogPayload* d4_get_p_140228f80(void* buf);
+    u32   d4_ctx_140518e00();
+    void* d4_lookup_141485370(const OdCastGuid* g, u32 ctx, const char* file, u32 line);
+    void* d4_db_1408644b0(void* db, u32 id, u32 a, bool* found);
+    const char* d4_rec_name_141204a20(const OdLogRecBody* r);
+    const char* d4_obj_name_1412d0760(void* obj, u32 a, u32 b, u32 c);
+    void  d4_log_1406cfa20(u32 lvl, const char* fmt, ...);
+    i32   d4_strcmp_14050f884(const char* a, const char* b);
+    extern const char kFile_4d[];
+    extern const char kNone_4d[];
+    extern const char kUnk_4d[];
+    extern const char kFmt1_4d[];
+    extern const char kEmpty_4d[];
+    extern const char kFmt2_4d[];
+    extern const char kFmt3_4d[];
+    extern const char kFmt4_4d[];
+    extern const char kEnd_4d[];
+    extern u8 g_db_4d_142ccd400[1];
+    extern OdLogSlot g_slots_4d_142ba7400[0x34];
+}
+__forceinline u64 OdLogEntryVec::size() const { return count; }
+__forceinline OdLogEntry& OdLogEntryVec::operator[](i32 i) { return ptr[i]; }
+__forceinline const char* OdLogRecBody::get_name() const { return d4_rec_name_141204a20(this); }
+template<typename T>
+__forceinline T* db_get_4d(void* db, u32 id) {
+    bool found;
+    return static_cast<T*>(d4_db_1408644b0(db, id, 0, &found));
+}
+
+extern "C" void od_log_dump_14124D58C(OdLogPkt* pkt) {
+    const OdCastGuid* g0 = &d4_get_p_140228f80(pkt->buf)->g00;
+    const OdCastGuid* g1 = &d4_get_p_140228f80(pkt->buf)->g10;
+    u32 f20 = d4_get_p_140228f80(pkt->buf)->f20;
+    const u32* pf20 = &f20;
+    u32 f24 = d4_get_p_140228f80(pkt->buf)->f24;
+    const u32* pf24 = &f24;
+
+    void* o0 = d4_lookup_141485370(g0, d4_ctx_140518e00(), kFile_4d, 0x1752);
+    void* o1 = d4_lookup_141485370(g1, d4_ctx_140518e00(), kFile_4d, 0x1753);
+
+    OdLogRec* r = db_get_4d<OdLogRec>(g_db_4d_142ccd400, *pf24);
+    d4_log_1406cfa20(0, kFmt1_4d,
+                     o0 ? d4_obj_name_1412d0760(o0, 0, 1, 0) : kUnk_4d,
+                     o1 ? d4_obj_name_1412d0760(o1, 0, 1, 0) : kUnk_4d,
+                     *pf20,
+                     r ? r->body.get_name() : kNone_4d);
+
+    i32 n = static_cast<i32>(d4_get_p_140228f80(pkt->buf)->entries.size());
+    const i32* pn = &n;
+    for (i32 i = 0; i < *pn; ++i) {
+        OdLogEntry* e = &d4_get_p_140228f80(pkt->buf)->entries[i];
+        const char* ename = e->name;
+        i32 etype = e->type;
+        const i32* ptype = &etype;
+        const float* px = &e->x;
+        const float* py = &e->y;
+        if (d4_strcmp_14050f884(ename, kEmpty_4d) == 0) {
+            d4_log_1406cfa20(0, kFmt2_4d, static_cast<double>(*px), static_cast<double>(*py));
+        } else if (*ptype >= 0 && *ptype < 0x34u) {
+            d4_log_1406cfa20(0, kFmt3_4d, ename, g_slots_4d_142ba7400[*ptype].name,
+                             static_cast<double>(*px), static_cast<double>(*py));
+        } else {
+            d4_log_1406cfa20(0, kFmt4_4d, ename, *ptype,
+                             static_cast<double>(*px), static_cast<double>(*py));
+        }
+    }
+    d4_log_1406cfa20(0, kEnd_4d);
+}
+
+extern "C" {
+    OdHitPayload* f3_get_p_140228f80(void* buf);
+    bool  f3_has_1408870c0(void* db, u32 id);
+    void* f3_rec_1423765e0(u32 id);
+    float f3_mult_141278e20(OdHitOptF90Body* o);
+    bool  f3_attr_142376580(void* rec, u32 idx, u32 mask);
+    char  f3_ctx_1413ea990();
+    void* f3_lookup_141485300(OdCastGuid* g, i32 ctx, const char* file, u32 line);
+    void  f3_ev1_1413e2200(void* obj, OdCastGuid* g, u8 a, u32 id, u64 z, u8 b, u8 c);
+    void  f3_ev2_1415f2000(OdCastGuid* g, i32 dmg, u8 f34);
+    void  f3_send_1412839c0(OdCastGuid* g10, OdCastGuid* g00, u32 id, i32 d1, i32 d2, i32 d3,
+                            i32 d4, i32 d5, u8 f34, u8 flag, u32 z, const OdHitOptSub48* sub);
+    extern u8 g_db_3f_142ccd080[1];
+    extern const char kFile_3f[];
+}
+__forceinline const OdHitOptSub48* OdHitOptSub48::get() const { return present ? this : nullptr; }
+__forceinline u8 OdHitOptF90::has() const { return present; }
+__forceinline float OdHitOptF90::get_mult() { return f3_mult_141278e20(&body); }
+
+extern "C" void od_hit_result_14123F9A0(OdHitPkt* pkt) {
+    OdCastGuid g0 = f3_get_p_140228f80(pkt->buf)->g00;
+    OdCastGuid g1 = f3_get_p_140228f80(pkt->buf)->g10;
+    u32 id  = f3_get_p_140228f80(pkt->buf)->f20;
+    i32 d1  = f3_get_p_140228f80(pkt->buf)->f24;
+    i32 d2  = f3_get_p_140228f80(pkt->buf)->f28;
+    i32 d3  = f3_get_p_140228f80(pkt->buf)->f24;
+    i32 d4  = f3_get_p_140228f80(pkt->buf)->f2c;
+    i32 d5  = f3_get_p_140228f80(pkt->buf)->f30;
+    u8  f34 = f3_get_p_140228f80(pkt->buf)->f34;
+    if (!f3_has_1408870c0(g_db_3f_142ccd080, id)) return;
+    void* rec = f3_rec_1423765e0(id);
+    u8 has_f90 = f3_get_p_140228f80(pkt->buf)->f90.has();
+    if (has_f90) {
+        float m = f3_get_p_140228f80(pkt->buf)->f90.get_mult();
+        d1 = static_cast<i32>(static_cast<float>(d1) * m);
+        d2 = static_cast<i32>(static_cast<float>(d2) * m);
+        if (d4 != -1) {
+            d4 = static_cast<i32>(static_cast<float>(d4) * m);
+        }
+        d5 = static_cast<i32>(static_cast<float>(d5) * m);
+    }
+    if (!f3_attr_142376580(rec, 0, 0x100) &&
+        (!f3_attr_142376580(rec, 0xa, 8) || d4 != d1)) {
+        void* obj = f3_lookup_141485300(&g0, f3_ctx_1413ea990(), kFile_3f, 0x16cf);
+        if (obj && d1 == 0 && d5 != 0) {
+            f3_ev1_1413e2200(obj, &g1, 0xa, id, 0, 1, 1);
+        }
+        f3_ev2_1415f2000(&g0, d1, f34);
+    }
+    bool flag = f3_attr_142376580(rec, 3, 0x2000000) ? 1 : 0;
+    f3_send_1412839c0(&g1, &g0, id, d1, d2, d3, d4, d5, f34, flag, 0, f3_get_p_140228f80(pkt->buf)->f48.get());
 }
 
 } // namespace wow

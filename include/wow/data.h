@@ -1292,4 +1292,107 @@ struct OdRewardToast {
     ~OdRewardToast();
 };
 
+// Verified Tier 1 /Od spell-cast target hook layouts (0x14124BA6C, 962/962B mm=0).
+struct OdCastGuid {
+    float a;
+    float b;
+    float c;
+    float d;
+};
+static_assert(sizeof(OdCastGuid) == 0x10, "OdCastGuid size");
+
+struct OdCastUnit {
+    u8 pad00[0x10];
+    u8 sub10[1];                      // +0x10
+};
+struct OdCastItem {
+    u8 pad[1];
+};
+struct OdCastRecBody {
+    u8 pad[1];
+    u32 get_flags() const;
+};
+struct OdCastRec {
+    OdCastRecBody body;
+};
+
+// Verified Tier 1 /Od packet log dump layouts (0x14124D58C, 1,003/1,003B mm=0).
+struct OdLogEntry {
+    char name[0x20];                  // +0x00
+    i32  type;                        // +0x20
+    float x;                          // +0x24
+    float y;                          // +0x28
+};
+static_assert(sizeof(OdLogEntry) == 0x2c, "OdLogEntry size");
+
+struct OdLogEntryVec {
+    OdLogEntry* ptr;
+    u64 count;
+    u64 size() const;
+    OdLogEntry& operator[](i32 i);
+};
+struct OdLogPayload {
+    OdCastGuid g00;                   // +0x00
+    OdCastGuid g10;                   // +0x10
+    u32 f20;                          // +0x20
+    u32 f24;                          // +0x24
+    u8  pad28[8];
+    OdLogEntryVec entries;            // +0x30
+};
+static_assert(offsetof(OdLogPayload, entries) == 0x30, "OdLogPayload::entries offset");
+
+struct OdLogPkt {
+    u8 pad00[0x20];
+    u8 buf[1];                        // +0x20
+};
+struct OdLogRecBody {
+    u8 pad[1];
+    const char* get_name() const;
+};
+struct OdLogRec {
+    OdLogRecBody body;
+};
+struct OdLogSlot {
+    u8 pad00[0x10];
+    const char* name;                 // +0x10
+};
+static_assert(sizeof(OdLogSlot) == 0x18, "OdLogSlot size");
+
+// Verified Tier 1 /Od spell-result dispatch layouts (0x14123F9A0, 981/981B mm=0).
+struct OdHitOptF90Body {
+    u8 b[0x14];
+};
+struct OdHitOptF90 {
+    OdHitOptF90Body body;
+    u8 present;                       // +0x14
+    u8 has() const;
+    float get_mult();
+};
+struct OdHitOptSub48 {
+    u8 b[0x40];
+    u8 present;                       // +0x40
+    const OdHitOptSub48* get() const;
+};
+struct OdHitPayload {
+    OdCastGuid g00;                   // +0x00
+    OdCastGuid g10;                   // +0x10
+    u32 f20;                          // +0x20
+    i32 f24;                          // +0x24
+    i32 f28;                          // +0x28
+    i32 f2c;                          // +0x2c
+    i32 f30;                          // +0x30
+    u8  f34;                          // +0x34
+    u8  pad35[0x13];
+    OdHitOptSub48 f48;                // +0x48
+    u8  pad89[7];
+    OdHitOptF90 f90;                  // +0x90
+};
+static_assert(offsetof(OdHitPayload, f48) == 0x48, "OdHitPayload::f48 offset");
+static_assert(offsetof(OdHitPayload, f90) == 0x90, "OdHitPayload::f90 offset");
+
+struct OdHitPkt {
+    u8 pad00[0x20];
+    u8 buf[1];                        // +0x20
+};
+
 } // namespace wow
