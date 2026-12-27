@@ -36,7 +36,10 @@ Thank you for helping with the Classic client decompilation! This file is the pr
 - **Built-in Project Helper Kit:**
   - `include/wow/stub.h` — Clean `WOW_STUB` / `WOW_STUB_RET` stand-in macros for unbuilt module methods (replaces messy pseudocode while mapping whole modules and classes).
   - `tools/dk.py` — One-button `[GREEN]` / `[RED]` checker (cached compile, exact verification, repo check, and progress update).
-  - `tools/sync_zword_names.py` — Exports verified function names and syncs them back into Zword so unknown functions show real callee names.
+  - `tools/ida_sync.py` + `tools/ida_env.py` — Optional IDA Pro Structure-First driver: builds a canonical `orig/wow_world_module.i64` pre-loaded with all verified names, `include/wow/*.h` struct layouts, RTTI vtables, and Blizzard source-file tags, and exports clean per-module class/vtable/signature outlines (`--outline <module>`).
+  - `tools/source_file_queue.py` — Ranks all 727+ open original Blizzard source files by Tier 1 -> 5 for file-by-file decompilation.
+  - `tools/build_modules.py` — Whole-module build & unified cross-header check (runs automatically inside `tools/dk.py --batch`).
+  - `tools/sync_zword_names.py` + `tools/sync_zword_types.py` — Exports verified function names AND `include/wow/*.h` struct layouts back into Zword so unknown functions show real callee and field names.
   - `tools/permute_match.py` + `tools/batch_compile.py` — Multi-core mega-pack auto-tweaker (`--auto-flags`, supports `#include` headers, defaults to MSVC `14.28`, auto-detects `/O2`, `/Od /Ob1 /Os /Oi`, `/fp:fast`, `/O1`).
   - `tools/auto_prep.py` — Refreshes your ranked target brief (`scratch/next_run_brief.txt`) and compact relay baton (`scratch/handoff_note.txt`).
   - `tools/msvc_env.py` + `tools/func_cache.py` — Cached builder environments and fast SQLite index over `config/functions.csv`.
