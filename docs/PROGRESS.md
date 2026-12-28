@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90259 / 244634 (36.90%)
-- **Matched bytes (100% byte-exact)**: 11407325 / 41789539 (27.30%)
+- **Matched functions (100% byte-exact)**: 90262 / 244637 (36.90%)
+- **Matched bytes (100% byte-exact)**: 11409898 / 41789199 (27.30%)
 - **Logic-verified equivalent**: 0 functions (0 bytes -> **27.30%** total rebuilt)
-- **Work in progress**: 123839 functions (23578639 bytes)
+- **Work in progress**: 123841 functions (23576062 bytes)
 
 ## Top Modules / Blocks
 
@@ -42,7 +42,7 @@
 | `src/data/error_dispatch.cpp` | 197 | 67838 | 197 | 0 |
 | `src/data/field_registry.cpp` | 7 | 9032 | 7 | 0 |
 | `src/data/mem_shared_ptr.cpp` | 1 | 187 | 1 | 0 |
-| `src/data/metric_set.cpp` | 5 | 1358 | 5 | 0 |
+| `src/data/metric_set.cpp` | 8 | 3931 | 8 | 0 |
 | `src/data/state_apply.cpp` | 1 | 3209 | 1 | 0 |
 | `src/data/wow_client_db2.cpp` | 40 | 8480 | 40 | 0 |
 | `src/game/action_11bb.cpp` | 10 | 2870 | 10 | 0 |
