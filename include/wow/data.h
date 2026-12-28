@@ -2344,4 +2344,59 @@ struct OdIter511 {
     const u32& deref() const;
 };
 
+// Verified Tier 1 /Od table-lookup, flag-diff, unit-init, wvec-clear, and end-iter layouts
+// (0x141246478, 0x141246538, 0x141251830, 0x141251944, 0x141241D28, 0x14125E71C, 0x14125E824).
+struct OdGuid464 {
+    float a;
+    float b;
+    float c;
+    float d;
+};
+struct OdEntry464 {
+    u8 pad00[0x10];
+    u8 f10[4];
+    u8 f14[1];
+};
+struct OdUnit464 {
+    u8 pad00[0x10];
+    u8 sub10[0x170];
+    u8 sub180[1];
+};
+struct OdUnit518 {
+    u8 pad00[0x10];
+    u8 sub10[0xe990];
+    u8 sube9a0[1];
+};
+struct OdSub10_41D {
+    u8 pad[0x170];
+    OdGuid464* init(u8 tag);
+};
+struct OdUnit41D {
+    u8 pad00[0x10];
+    OdSub10_41D sub10;
+    u8 sub180[0xe820];
+    u8 sube9a0[0x3300];
+    u8 sub11ca0[0x50];
+    u8 sub11cf0[0x50];
+    u8 sub11d40[1];
+};
+static_assert(offsetof(OdUnit41D, sub11ca0) == 0x11ca0, "OdUnit41D::sub11ca0");
+static_assert(offsetof(OdUnit41D, sub11cf0) == 0x11cf0, "OdUnit41D::sub11cf0");
+static_assert(offsetof(OdUnit41D, sub11d40) == 0x11d40, "OdUnit41D::sub11d40");
+
+struct OdWVec5E {
+    u16* ptr;
+    u64  count;
+};
+struct OdMap5E2 {
+    u64  cap;
+    u64* data;
+    u64* end_ptr();
+};
+struct OdRes5E2 {
+    u64  found;
+    u64* cur;
+    u64* end;
+};
+
 } // namespace wow
