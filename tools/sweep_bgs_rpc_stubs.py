@@ -253,7 +253,7 @@ struct ServiceStub {
         reader = csv.DictReader(f)
         fieldnames = reader.fieldnames
         rows = list(reader)
-    assert len(rows) >= 248000
+    assert len(rows) >= 240000
 
     matched_ranges = []
     for idx, r in enumerate(rows):

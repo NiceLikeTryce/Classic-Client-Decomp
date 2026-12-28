@@ -76,4 +76,7 @@ template void sort_sort_heap_ref_fn<SortRawElem<20>, bool(*)(const SortRawElem<2
 template void sort_sort_heap_ref_fn<SortRawElem<32>, bool(*)(const SortRawElem<32>&, const SortRawElem<32>&)>(SortRawElem<32>*, SortRawElem<32>*, bool(*)(const SortRawElem<32>&, const SortRawElem<32>&)) noexcept; // 0x14181E630 (364B)
 template void sort_sort_heap_ref_fn<SortRawElem<8>, bool(*)(const SortRawElem<8>&, const SortRawElem<8>&)>(SortRawElem<8>*, SortRawElem<8>*, bool(*)(const SortRawElem<8>&, const SortRawElem<8>&)) noexcept; // 0x1418A14A0 (266B)
 
+// Round 6 exact template multiplier win (+364B)
+template SortOffsetKeyElem<28, 16, i32>* sort_ninther_fn<SortOffsetKeyElem<28, 16, i32>, SortGreaterKey>(SortOffsetKeyElem<28, 16, i32>*, SortOffsetKeyElem<28, 16, i32>*, SortGreaterKey) noexcept; // 0x141288430 (364B)
+
 } // namespace wow
