@@ -2,6 +2,7 @@
 #include "wow/data.h"
 #include "wow/stub.h"
 #include <new>
+#include <cstring>
 
 namespace wow {
 
@@ -685,6 +686,56 @@ void WowClientDB2::apply_hotfix_140869BE0(u32 id, bool flag, void* new_rec) noex
             it->fn(meta->f5c, id, -1, old_rec, new_rec);
         }
     }
+}
+
+static __forceinline WowDb2HotfixCb* db2_partition_cb(WowDb2HotfixCb* first, WowDb2HotfixCb* last, u64 key) noexcept {
+    for (;;) {
+        for (; first != last; ++first) {
+            if (reinterpret_cast<u64>(first->fn) == key) break;
+        }
+        if (first == last) break;
+        while (first != --last) {
+            if (reinterpret_cast<u64>(last->fn) != key) break;
+        }
+        if (first == last) break;
+        WowDb2HotfixCb tmp = *first;
+        *first = *last;
+        *last = tmp;
+        ++first;
+    }
+    return first;
+}
+
+void WowClientDB2::remove_cb_1408634E0(u64 key) noexcept {
+    WowDb2HotfixCb* end = hotfix_cbs + hotfix_cb_count;
+    WowDb2HotfixCb* it = db2_partition_cb(hotfix_cbs, end, key);
+    if (it != end) {
+        WowDb2HotfixCb* cur_end = hotfix_cbs + hotfix_cb_count;
+        int64_t tail = cur_end - end;
+        memmove(it, end, static_cast<size_t>(tail) * sizeof(WowDb2HotfixCb));
+        hotfix_cb_count = static_cast<u64>((it + tail) - hotfix_cbs);
+    }
+}
+
+extern "C" u32 db2_get_field_size_140864280(const WowDb2Meta* m, u32 field_idx) noexcept {
+    u32 sz = 0;
+    switch (m->types_30[field_idx]) {
+    case 0: sz = 4; break;
+    case 1: sz = 8; break;
+    case 2: sz = 1; break;
+    case 3: sz = 4; break;
+    case 4: sz = 1; break;
+    case 5: sz = 2; break;
+    }
+    return sz * m->counts_28[field_idx];
+}
+
+u32 WowClientDB2::get_record_id_140864320(const void* rec) noexcept {
+    return db2_hash_record_14085D000(this, rec, static_cast<u32>(meta->id_field_18), 0);
+}
+
+u32 WowClientDB2::read_record_id_raw_140864330(const WowDb2Meta* m) noexcept {
+    return db2_hash_raw_14085CF40(this, m, static_cast<u32>(m->id_field_18), 0);
 }
 
 } // namespace wow

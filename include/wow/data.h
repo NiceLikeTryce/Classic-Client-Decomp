@@ -102,11 +102,12 @@ struct WowDb2RecordArray {
 struct WowDb2Meta {
     u8 pad0[0x08];                    // +0x00..+0x07
     u32 id;                           // +0x08 (verified at 0x140861CF7)
-    u8 pad0c[0x10];                   // +0x0C..+0x1B
+    u8 pad0c[0x0C];                   // +0x0C..+0x17
+    i32 id_field_18;                  // +0x18 (verified at 0x140864327)
     u8 flag_1c;                       // +0x1C (verified at 0x14086454B)
     u8 pad1d[0x03];                   // +0x1D..+0x1F
     const i32* offsets_20;            // +0x20 (verified at 0x14085CF6E)
-    u8 pad28[0x08];                   // +0x28..+0x2F
+    const u32* counts_28;             // +0x28 (verified at 0x1408642AE)
     const i32* types_30;              // +0x30 (verified at 0x14085CF47)
     const u32* flags_38;              // +0x38 (verified at 0x14085CF40)
     u8 pad40[0x18];                   // +0x40..+0x57
@@ -126,8 +127,10 @@ struct WowDb2Meta {
     u8 flag_a9;                       // +0xA9 (verified at 0x140864551)
 };
 static_assert(offsetof(WowDb2Meta, id) == 0x08, "WowDb2Meta::id must be at +0x08");
+static_assert(offsetof(WowDb2Meta, id_field_18) == 0x18, "WowDb2Meta::id_field_18 must be at +0x18");
 static_assert(offsetof(WowDb2Meta, flag_1c) == 0x1C, "WowDb2Meta::flag_1c must be at +0x1C");
 static_assert(offsetof(WowDb2Meta, offsets_20) == 0x20, "WowDb2Meta::offsets_20 must be at +0x20");
+static_assert(offsetof(WowDb2Meta, counts_28) == 0x28, "WowDb2Meta::counts_28 must be at +0x28");
 static_assert(offsetof(WowDb2Meta, types_30) == 0x30, "WowDb2Meta::types_30 must be at +0x30");
 static_assert(offsetof(WowDb2Meta, flags_38) == 0x38, "WowDb2Meta::flags_38 must be at +0x38");
 static_assert(offsetof(WowDb2Meta, f58) == 0x58, "WowDb2Meta::f58 must be at +0x58");
@@ -250,7 +253,12 @@ struct WowClientDB2 {
     bool read_exact_140866920(void* handle, void* dst, u32 size, bool log_on_fail) noexcept;
     bool load_from_casc_140866BE0(bool log_on_fail) noexcept;
     void apply_hotfix_140869BE0(u32 id, bool flag, void* new_rec) noexcept;
+    void remove_cb_1408634E0(u64 key) noexcept;
+    u32 get_record_id_140864320(const void* rec) noexcept;
+    u32 read_record_id_raw_140864330(const WowDb2Meta* m) noexcept;
 };
+
+extern "C" u32 db2_get_field_size_140864280(const WowDb2Meta* m, u32 field_idx) noexcept;
 
 struct WowDb2KeyPair16 {
     i32 a;

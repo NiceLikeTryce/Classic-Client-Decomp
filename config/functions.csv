@@ -54823,7 +54823,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001408633CE,0x8633CE,78,sub_1408633CE,todo,src/game/block_033.cpp,0x029FBA2C
 0x000000014086341C,0x86341C,66,sub_14086341C,todo,src/game/block_033.cpp,0x029FBA40
 0x0000000140863490,0x00863490,25,sub_140863490,matched,src/game/sweep_matched_01.cpp,0x029A1EB8
-0x0000000140863500,0x863500,169,sub_140863500,wip,src/game/block_033.cpp,0x029FB2EC
+0x00000001408634E0,0x8634E0,197,WowClientDB2::remove_cb_1408634E0,matched,src/data/wow_client_db2.cpp,
+0x00000001408635A5,0x8635A5,4,sub_140863500,wip,src/game/block_033.cpp,0x029FB2EC
 0x00000001408635A9,0x8635A9,67,sub_1408635A9,wip,src/game/block_033.cpp,0x029FB300
 0x00000001408635B0,0x008635B0,223,sub_1408635B0,matched,src/game/gx_api.cpp,
 0x00000001408635F0,0x8635F0,130,sub_1408635F0,wip,src/game/block_033.cpp,0x029FB300
@@ -54848,9 +54849,13 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140863F3C,0x863F3C,176,sub_140863F3C,wip,src/game/block_033.cpp,0x029FC234
 0x0000000140863FF0,0x863FF0,104,sub_140863FF0,wip,src/game/block_033.cpp,0x0298F72C
 0x0000000140864060,0x00864060,24,sub_140864060,matched,src/game/gx_api.cpp,0x0298FB54
-0x0000000140864240,0x864240,624,sub_140864240,wip,src/game/block_033.cpp,0x029FB698
-0x0000000140864272,0x864272,125,sub_140864272,wip,src/game/block_033.cpp,0x029FB6AC
-0x00000001408642EF,0x8642EF,225,sub_1408642EF,wip,src/game/block_033.cpp,0x029FB6C0
+0x0000000140864240,0x864240,64,sub_140864240,wip,src/game/block_033.cpp,0x029FB698
+0x0000000140864272,0x864272,14,sub_140864272,wip,src/game/block_033.cpp,0x029FB6AC
+0x0000000140864280,0x864280,148,db2_get_field_size_140864280,matched,src/data/wow_client_db2.cpp,
+0x0000000140864314,0x864314,12,sub_140864314,wip,src/game/block_033.cpp,0x029FB698
+0x0000000140864320,0x864320,16,WowClientDB2::get_record_id_140864320,matched,src/data/wow_client_db2.cpp,
+0x0000000140864330,0x864330,12,WowClientDB2::read_record_id_raw_140864330,matched,src/data/wow_client_db2.cpp,
+0x000000014086433C,0x86433C,372,sub_14086433C,wip,src/game/block_033.cpp,0x029FB698
 0x0000000140864340,0x00864340,67,db2_get_bitfield_64,matched,src/game/keystones_mega_w1.cpp,
 0x00000001408643D0,0x8643D0,224,sub_1408643D0,wip,src/game/block_033.cpp,0x029FB46C
 0x00000001408644B0,0x8644B0,316,WowClientDB2::get_record_1408644B0,matched,src/data/wow_client_db2.cpp,
