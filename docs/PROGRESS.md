@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90135 / 244498 (36.87%)
-- **Matched bytes (100% byte-exact)**: 11388110 / 41792013 (27.25%)
+- **Matched functions (100% byte-exact)**: 90137 / 244493 (36.87%)
+- **Matched bytes (100% byte-exact)**: 11390150 / 41793030 (27.25%)
 - **Logic-verified equivalent**: 0 functions (0 bytes -> **27.25%** total rebuilt)
-- **Work in progress**: 123824 functions (23597907 bytes)
+- **Work in progress**: 123818 functions (23597047 bytes)
 
 ## Top Modules / Blocks
 
@@ -20,7 +20,7 @@
 | `src/bnet/generated/bgs/low/pb/client/connection_service.pb.cc` | 1 | 498 | 1 | 0 |
 | `src/bnet/proto_merge.cpp` | 37 | 19865 | 37 | 0 |
 | `src/bnet/proto_merge_ext.cpp` | 17 | 10617 | 17 | 0 |
-| `src/bnet/proto_merge_oneof.cpp` | 3 | 3903 | 3 | 0 |
+| `src/bnet/proto_merge_oneof.cpp` | 5 | 5943 | 5 | 0 |
 | `src/bnet/proto_merge_types.cpp` | 15 | 15440 | 15 | 0 |
 | `src/bnet/proto_merge_wire.cpp` | 9 | 8159 | 9 | 0 |
 | `src/bnet/repeated_field.cpp` | 14 | 5051 | 14 | 0 |

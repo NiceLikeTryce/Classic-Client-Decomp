@@ -185551,7 +185551,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141DAEED0,0x1DAEED0,703,sub_141DAEED0,wip,src/game/block_118.cpp,0x02A2AA58
 0x0000000141DAF1C0,0x1DAF1C0,622,sub_141DAF1C0,wip,src/game/block_118.cpp,0x02A2AA58
 0x0000000141DAF550,0x01DAF550,328,sub_141DAF550,matched,src/game/pb_parse.cpp,
-0x0000000141DAF7A0,0x1DAF7A0,142,sub_141DAF7A0,wip,src/game/block_118.cpp,
+0x0000000141daf6a0,0x1daf6a0,1028,pb_merge6_fssu_1028_141DAF6A0,matched,src/bnet/proto_merge_oneof.cpp,
 0x0000000141dafad0,0x01DAF830,1764,?MergePartialFromCodedStream@AccountState@v1@account@protocol@bgs@@UEAA_NPEAVCodedInputStream@io@protobuf@google@@@Z,matched,src/game/block_118.cpp,0x0299965C
 0x0000000141DB01C0,0x01DB01C0,622,sub_141DB01C0,matched,src/game/pb_parse.cpp,
 0x0000000141db0430,0x01db0430,878,pb_merge2_str_packed_u32_878_141DB0430,matched,src/bnet/proto_merge.cpp,
@@ -195084,12 +195084,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141EADA80,0x1EADA80,40,sub_141EADA80,wip,src/game/block_122.cpp,0x02B17AE4
 0x0000000141EADAB0,0x1EADAB0,968,sub_141EADAB0,wip,src/game/block_122.cpp,0x02B0F7C0
 0x0000000141EADF40,0x01EADF40,845,w10_1eadf40,matched,src/game/bnet_merge_wave10.cpp,
-0x0000000141EAE2E0,0x1EAE2E0,287,sub_141EAE2E0,wip,src/game/block_122.cpp,0x0299C5B4
-0x0000000141EAE3D0,0x1EAE3D0,47,sub_141EAE3D0,wip,src/game/block_122.cpp,0x0298FA24
-0x0000000141EAE400,0x1EAE400,86,sub_141EAE400,wip,src/game/block_122.cpp,
-0x0000000141EAE460,0x1EAE460,163,sub_141EAE460,todo,src/game/block_122.cpp,0x0298FA24
-0x0000000141EAE510,0x1EAE510,147,sub_141EAE510,wip,src/game/block_122.cpp,0x0298FA24
-0x0000000141EAE5B0,0x1EAE5B0,151,sub_141EAE5B0,wip,src/game/block_122.cpp,0x0298FA24
+0x0000000141eae290,0x1eae290,1012,pb_merge7_ext_1012_141EAE290,matched,src/bnet/proto_merge_oneof.cpp,
 0x0000000141EAE6B0,0x01EAE6B0,968,bw7_1eae6b0_v0_m6,matched,src/game/bnet_merge_wave7_mega.cpp,
 0x0000000141eaea80,0x01EAEA4C,1352,?MergePartialFromCodedStream@SubscribeResponse@v1@friends@protocol@bgs@@UEAA_NPEAVCodedInputStream@io@protobuf@google@@@Z,matched,src/game/block_122.cpp,0x02B17BB8
 0x0000000141EAEFCD,0x1EAEFCD,8,sub_141EAEFCD,wip,src/game/block_122.cpp,0x02B180FC
