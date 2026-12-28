@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90005 / 244849 (36.76%)
-- **Matched bytes (100% byte-exact)**: 11318699 / 41797534 (27.08%)
-- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.08%** total rebuilt)
-- **Work in progress**: 124235 functions (23662754 bytes)
+- **Matched functions (100% byte-exact)**: 90019 / 244832 (36.77%)
+- **Matched bytes (100% byte-exact)**: 11321889 / 41792744 (27.09%)
+- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.09%** total rebuilt)
+- **Work in progress**: 124209 functions (23656211 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1481 | 278582 | 43 | 0 |
+| `` | 1479 | 277873 | 43 | 0 |
 | `src/bnet/aes_gcm.cpp` | 41 | 11688 | 41 | 0 |
 | `src/bnet/bgs_flatbuf_senders.cpp` | 18 | 4313 | 18 | 0 |
 | `src/bnet/bgs_notify_senders.cpp` | 24 | 3313 | 24 | 0 |
@@ -30,7 +30,7 @@
 | `src/core/stl_maps_deques` | 2 | 649 | 2 | 0 |
 | `src/core/stl_vectors` | 1 | 30 | 1 | 0 |
 | `src/data/async_streamer.cpp` | 1 | 179 | 1 | 0 |
-| `src/data/dbc_types.cpp` | 42 | 8722 | 42 | 0 |
+| `src/data/dbc_types.cpp` | 56 | 11912 | 56 | 0 |
 | `src/data/error_dispatch.cpp` | 197 | 67838 | 197 | 0 |
 | `src/data/field_registry.cpp` | 7 | 9032 | 7 | 0 |
 | `src/data/state_apply.cpp` | 1 | 3209 | 1 | 0 |

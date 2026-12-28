@@ -627,4 +627,97 @@ void dbc_vec_inner_30_08_clear_141942710(DbcOuterVec<DbcInnerVecNoNullElem<0x30,
 void dbc_vec_inner_38_08_clear_1419427A0(DbcOuterVec<DbcInnerVecNoNullElem<0x38, 0x08, -6, false>>* v) noexcept { v->clear(); }
 }
 
+// Verified 100.00% mm=0 DB2SortedIndex::clone() and u8/u32 DB2Table copy ctors:
+extern "C" void db2_rebuild_stub(void* self);
+
+template <size_t AllocSz, size_t VecOff>
+struct Db2SortedClone {
+    const void** vtbl;
+    u8 pad08[0x69];
+    u8 flag_71;
+    u8 pad72[2];
+    volatile u32 refcount_74;
+    u8 pad78[VecOff - 0x78];
+    u8 vec[0x18];
+
+    __forceinline void call_v80() noexcept {
+        using Fn = void(*)(Db2SortedClone*);
+        Fn fn = reinterpret_cast<Fn>(vtbl[0x80 / 8]);
+        if (fn == reinterpret_cast<Fn>(&db2_rebuild_stub)) {
+            db2_rebuild_stub(this);
+        } else {
+            fn(this);
+        }
+    }
+
+    __declspec(noinline) Db2SortedClone* clone() const noexcept {
+        void* mem = dbc_alloc(AllocSz, 0x24u, kDbcTypesFile, dbc_fnv1a(kDbcTypesFile), 0x61, 0);
+        Db2SortedClone* obj = static_cast<Db2SortedClone*>(mem);
+        db2_copy_ctor_stub(obj, this);
+        obj->vtbl = kDb2SubVtbl;
+        db2_copy_vec90_stub(obj->vec, this->vec);
+        u32 rc = obj->refcount_74;
+        obj->flag_71 = 1;
+        obj->refcount_74 = rc;
+        if (rc == 0) {
+            obj->call_v80();
+        }
+        return obj;
+    }
+};
+
+template <typename T, bool SizeFirst>
+struct Db2TableTypedVec {
+    T* data;
+    u64 size;
+    u64 cap_bits;
+    __forceinline Db2TableTypedVec(const Db2TableTypedVec& src) noexcept : data(nullptr), size(0), cap_bits(0) {
+        u64 cnt;
+        T* b;
+        T* e;
+        if constexpr (SizeFirst) {
+            cnt = src.size;
+            b = src.data;
+            e = b + cnt;
+        } else {
+            b = src.data;
+            e = b + src.size;
+            cnt = static_cast<u64>(e - b);
+        }
+        T* mem = static_cast<T*>(dbc_alloc(cnt * sizeof(T), 0x24u, kDbcTypesFile, dbc_fnv1a(kDbcTypesFile), 0xFB, 0));
+        data = mem;
+        cap_bits = cnt & 0x7FFFFFFFFFFFFFFFULL;
+        while (b != e) *mem++ = *b++;
+        size = cnt;
+    }
+};
+
+template <typename T, bool SizeFirst>
+struct Db2TableSubTyped : Db2TableBase {
+    Db2TableTypedVec<T, SizeFirst> entries;
+    u8 vec90[0x18];
+    __declspec(noinline) Db2TableSubTyped(const Db2TableSubTyped& src) noexcept
+        : Db2TableBase(src), entries((vtbl = kDb2SubVtbl, src.entries)) {
+        db2_copy_vec90_stub(vec90, src.vec90);
+    }
+};
+
+// Verified 100.00% mm=0 (14 new exact Tier 1 DB2Table functions = +3,190B, zero overlap):
+extern "C" {
+Db2SortedClone<0xA8, 0x90>* db2_sorted_clone_140870960(const Db2SortedClone<0xA8, 0x90>* t) noexcept { return t->clone(); }
+Db2SortedClone<0xC0, 0xA8>* db2_sorted_clone_140870CB0(const Db2SortedClone<0xC0, 0xA8>* t) noexcept { return t->clone(); }
+Db2SortedClone<0xC0, 0xA8>* db2_sorted_clone_140871090(const Db2SortedClone<0xC0, 0xA8>* t) noexcept { return t->clone(); }
+Db2SortedClone<0xC0, 0xA8>* db2_sorted_clone_140871450(const Db2SortedClone<0xC0, 0xA8>* t) noexcept { return t->clone(); }
+Db2SortedClone<0xC0, 0xA8>* db2_sorted_clone_140871830(const Db2SortedClone<0xC0, 0xA8>* t) noexcept { return t->clone(); }
+Db2SortedClone<0xC0, 0xA8>* db2_sorted_clone_140871C10(const Db2SortedClone<0xC0, 0xA8>* t) noexcept { return t->clone(); }
+Db2SortedClone<0xC0, 0xA8>* db2_sorted_clone_140871FD0(const Db2SortedClone<0xC0, 0xA8>* t) noexcept { return t->clone(); }
+Db2SortedClone<0xC0, 0xA8>* db2_sorted_clone_1408723A0(const Db2SortedClone<0xC0, 0xA8>* t) noexcept { return t->clone(); }
+Db2SortedClone<0xC0, 0xA8>* db2_sorted_clone_140872780(const Db2SortedClone<0xC0, 0xA8>* t) noexcept { return t->clone(); }
+Db2SortedClone<0xC0, 0xA8>* db2_sorted_clone_140872B50(const Db2SortedClone<0xC0, 0xA8>* t) noexcept { return t->clone(); }
+Db2SortedClone<0xC0, 0xA8>* db2_sorted_clone_140872F30(const Db2SortedClone<0xC0, 0xA8>* t) noexcept { return t->clone(); }
+Db2SortedClone<0xA8, 0x90>* db2_sorted_clone_1408732F0(const Db2SortedClone<0xA8, 0x90>* t) noexcept { return t->clone(); }
+Db2TableSubTyped<u8, true>* db2_table_copy_ctor_u8_140881360(void* m, const Db2TableSubTyped<u8, true>* s) noexcept { return new (m) Db2TableSubTyped<u8, true>(*s); }
+Db2TableSubTyped<u32, false>* db2_table_copy_ctor_u32_140881AE0(void* m, const Db2TableSubTyped<u32, false>* s) noexcept { return new (m) Db2TableSubTyped<u32, false>(*s); }
+}
+
 } // namespace wow
