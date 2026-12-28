@@ -1,4 +1,5 @@
 // Tier 1 core container: verified BlzFunction unordered_map destructor (0x141289C80, 257/257B mm=0)
+#include "wow/types.h"
 #include "wow/master_containers.h"
 #include "wow/stub.h"
 #include <cstdint>

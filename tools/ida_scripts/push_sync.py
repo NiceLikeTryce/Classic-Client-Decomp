@@ -77,10 +77,42 @@ def push_symbols():
     return added
 
 
+def push_source_tags():
+    map_path = EXTRACTED / "module_map.json"
+    if not map_path.is_file():
+        return 0
+    mmap = json.loads(map_path.read_text(encoding="utf-8"))
+    tagged = 0
+    for mod_name, mdata in mmap.get("modules", {}).items():
+        for sf in mdata.get("source_file_refs", []):
+            src_rel = sf.get("path", "")
+            tag = f"[Module:{mod_name}] [BlizzSrc:{src_rel}]"
+            for fn in sf.get("funcs", []):
+                try:
+                    ea = int(fn["va"], 16)
+                except ValueError:
+                    continue
+                if not ida_bytes.is_loaded(ea):
+                    continue
+                f = ida_funcs.get_func(ea)
+                if f is None:
+                    ida_funcs.add_func(ea)
+                    f = ida_funcs.get_func(ea)
+                if f is not None:
+                    old = ida_funcs.get_func_cmt(f, True) or ""
+                    if "[BlizzSrc:" not in old:
+                        new_cmt = (old + "\n" + tag).strip() if old else tag
+                        ida_funcs.set_func_cmt(f, new_cmt, True)
+                        tagged += 1
+    log(f"Synced Blizzard source-file tags into IDA: {tagged:,} new functions tagged")
+    return tagged
+
+
 def main():
     try:
         push_types()
         push_symbols()
+        push_source_tags()
         ida_loader.save_database("", 0)
         log("Saved updated .i64 cleanly.")
     except Exception:

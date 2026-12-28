@@ -33,14 +33,16 @@ from msvc_env import get_msvc_env  # noqa: E402
 from scratch_dir import make_temp_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-MODULAR_DIRS = ("modules", "math", "net", "data", "ui", "world", "unit", "combat", "sound")
+LEGACY_DIRS = {"game"}
 
 
 def collect_module_sources() -> list[Path]:
+    src_root = ROOT / "src"
+    if not src_root.is_dir():
+        return []
     files: list[Path] = []
-    for sub in MODULAR_DIRS:
-        d = ROOT / "src" / sub
-        if not d.is_dir():
+    for d in sorted(src_root.iterdir()):
+        if not d.is_dir() or d.name in LEGACY_DIRS:
             continue
         for p in sorted(d.glob("*.cpp")):
             if re.search(r"wave\d+", p.name, re.IGNORECASE):
