@@ -201,4 +201,66 @@ __declspec(noinline) bool flow_control_merge_1403A92B0(FlowControlRule* self, Fc
 
 } // extern "C"
 
+struct FcLogMessage {
+    u8 opaque[0x40];
+    FcLogMessage(int level, const char* file, int line) noexcept; // 0x1403CD540
+    ~FcLogMessage() noexcept;                                     // 0x1403CD670
+    FcLogMessage& operator<<(const char* text) noexcept;          // 0x1403CDD70
+};
+struct FcLogFinisher {
+    void operator=(FcLogMessage& msg) noexcept;                   // 0x1403CD730
+};
+
+static const char kFlowControlPbCc[] =
+    "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Build\\src\\ProtoBufAutoCode\\"
+    "telemetry\\telemetry-sdk-cpp\\proto\\internal\\flow_control_rules.pb.cc";
+
+extern "C" {
+    void fc_blz_str_assign(FcBlzStr* dst, const char* src, size_t len) noexcept; // 0x140200F20
+    void fc_ufs_merge_data(void* dst, const void* src) noexcept;                 // 0x1403B5EA0
+}
+
+static __forceinline void fc_set_str(u32* has_bits, u32 mask, FcBlzStr** dst, const FcBlzStr* src, int line) noexcept {
+    FcBlzStr* d = fc_mut_str(has_bits, mask, dst, line);
+    if (d != src) {
+        fc_blz_str_assign(d, src->ptr, static_cast<size_t>(src->len));
+    }
+}
+
+struct CachedRuleSub {
+    void*     vtable;        // +0x00
+    u8        unknown[0x28]; // +0x08
+    u32       has_bits;      // +0x30
+    u32       pad34;         // +0x34
+    FcBlzStr* s1;            // +0x38
+    FcBlzStr* s2;            // +0x40
+    FcBlzStr* s3;            // +0x48
+    FcBlzStr* s4;            // +0x50
+    u32       f5;            // +0x58
+
+    __forceinline bool has_s1() const noexcept { return (has_bits & 0x01u) != 0; }
+    __forceinline bool has_s2() const noexcept { return (has_bits & 0x02u) != 0; }
+    __forceinline bool has_s3() const noexcept { return (has_bits & 0x04u) != 0; }
+    __forceinline bool has_s4() const noexcept { return (has_bits & 0x08u) != 0; }
+    __forceinline bool has_f5() const noexcept { return (has_bits & 0x10u) != 0; }
+};
+
+extern "C" {
+
+// 0x1403AF820 (837B) — Blizzard.Telemetry.Internal.FlowControl.CachedRule sub-message MergeFrom
+__declspec(noinline) void cached_rule_sub_merge_from_1403AF820(CachedRuleSub* self, const CachedRuleSub* from) noexcept {
+    (from != self) ? (void)0 : (FcLogFinisher() = (FcLogMessage(3, kFlowControlPbCc, 0x81B) << "CHECK failed: (&from) != (this): "));
+    if ((from->has_bits & 0xFFu) != 0) {
+        if (from->has_s1()) fc_set_str(&self->has_bits, 0x01u, &self->s1, from->s1, 0xC1C);
+        if (from->has_s2()) fc_set_str(&self->has_bits, 0x02u, &self->s2, from->s2, 0xC68);
+        if (from->has_s3()) fc_set_str(&self->has_bits, 0x04u, &self->s3, from->s3, 0xCB4);
+        if (from->has_s4()) fc_set_str(&self->has_bits, 0x08u, &self->s4, from->s4, 0xD00);
+        if (from->has_f5()) { u32 v = from->f5; self->has_bits |= 0x10u; self->f5 = v; }
+    }
+    fc_ufs_merge_data(self->unknown, from->unknown);
+}
+
+} // extern "C"
+
 } // namespace wow
+

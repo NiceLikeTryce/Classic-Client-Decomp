@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90302 / 244443 (36.94%)
-- **Matched bytes (100% byte-exact)**: 11464845 / 41781917 (27.44%)
-- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.44%** total rebuilt)
-- **Work in progress**: 123643 functions (23523217 bytes)
+- **Matched functions (100% byte-exact)**: 90305 / 244413 (36.95%)
+- **Matched bytes (100% byte-exact)**: 11469818 / 41782383 (27.45%)
+- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.45%** total rebuilt)
+- **Work in progress**: 123615 functions (23519861 bytes)
 
 ## Top Modules / Blocks
 
@@ -25,6 +25,7 @@
 | `src/bnet/generated/bgs/low/pb/client/connection_service.pb.cc` | 1 | 498 | 1 | 0 |
 | `src/bnet/proto_merge.cpp` | 37 | 19865 | 37 | 0 |
 | `src/bnet/proto_merge_ext.cpp` | 17 | 10617 | 17 | 0 |
+| `src/bnet/proto_merge_from.cpp` | 9 | 4751 | 9 | 0 |
 | `src/bnet/proto_merge_oneof.cpp` | 9 | 9689 | 9 | 0 |
 | `src/bnet/proto_merge_types.cpp` | 15 | 15440 | 15 | 0 |
 | `src/bnet/proto_merge_wire.cpp` | 10 | 8668 | 10 | 0 |
@@ -49,5 +50,4 @@
 | `src/data/data_od_island.cpp` | 104 | 10642 | 104 | 0 |
 | `src/data/dbc_types.cpp` | 70 | 14097 | 70 | 0 |
 | `src/data/error_dispatch.cpp` | 197 | 67838 | 197 | 0 |
-| `src/data/field_registry.cpp` | 7 | 9032 | 7 | 0 |
-| ... (1371 more blocks in `progress.json`) | | | | |
+| ... (1372 more blocks in `progress.json`) | | | | |
