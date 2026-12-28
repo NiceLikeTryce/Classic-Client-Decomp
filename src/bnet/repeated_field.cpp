@@ -4,6 +4,7 @@
 #include "wow/stub.h"
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <new>
 
 namespace wow {
@@ -165,13 +166,33 @@ struct PbMsg40Ufs {
     }
 };
 
-// Verified 100.00% mm=0 (5 exact Tier 1 bnet google/protobuf/repeated_field.h matches = +2,041B, zero overlap):
+// 5. 0x141DA0200, 0x141DA03B0, 0x141E6DA60 (428B x 3) & 0x141D9F770 (Add, 203B):
+//    0x20B UnknownFieldSet + memset(_has_bits_, 0, 4) + zeroed +0x14/+0x1C
+#pragma pack(push, 4)
+struct PbMsg20Ufs {
+    const void** vtbl;
+    PbUnknownFieldSet ufs;
+    u32 has_bits[1];
+    u64 f14;
+    u32 f1c;
+    __forceinline void SharedCtor() noexcept { f14 = 0; f1c = 0; }
+    __forceinline PbMsg20Ufs() noexcept : vtbl(kPbMsgVtbl) {
+        SharedCtor();
+        std::memset(has_bits, 0, sizeof(has_bits));
+    }
+};
+#pragma pack(pop)
+
+// Verified 100.00% mm=0 (Tier 1 bnet google/protobuf/repeated_field.h, zero overlap):
 extern "C" {
 void pb_rf_str_merge_140373850(PbRepeatedStr* a, const PbRepeatedStr* b) noexcept { a->MergeFrom(*b); }
 void pb_rf_msg70_merge_1403B70F0(PbRepeatedMsg<PbMsg70>* a, const PbRepeatedMsg<PbMsg70>* b) noexcept { a->MergeFrom(*b); }
 void pb_rf_msg48_merge_1403B72C0(PbRepeatedMsg<PbMsg48>* a, const PbRepeatedMsg<PbMsg48>* b) noexcept { a->MergeFrom(*b); }
 void pb_rf_msg48_merge_1403BF990(PbRepeatedMsg<PbMsg48>* a, const PbRepeatedMsg<PbMsg48>* b) noexcept { a->MergeFrom(*b); }
 void pb_rf_msg40_ufs_merge_142234150(PbRepeatedMsg<PbMsg40Ufs>* a, const PbRepeatedMsg<PbMsg40Ufs>* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_msg20_ufs_merge_141DA0200(PbRepeatedMsg<PbMsg20Ufs>* a, const PbRepeatedMsg<PbMsg20Ufs>* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_msg20_ufs_merge_141DA03B0(PbRepeatedMsg<PbMsg20Ufs>* a, const PbRepeatedMsg<PbMsg20Ufs>* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_msg20_ufs_merge_141E6DA60(PbRepeatedMsg<PbMsg20Ufs>* a, const PbRepeatedMsg<PbMsg20Ufs>* b) noexcept { a->MergeFrom(*b); }
 }
 
 } // namespace wow
