@@ -27143,12 +27143,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001403BAA30,0x3BAA30,200,sub_1403BAA30,wip,src/game/block_014.cpp,0x0298F608
 0x00000001403BAB00,0x3BAB00,177,sub_1403BAB00,wip,src/game/block_014.cpp,0x0298F634
 0x00000001403BABC0,0x3BABC0,6,sub_1403BABC0,wip,src/game/block_014.cpp,0x0298F634
-0x00000001403BABC6,0x3BABC6,366,sub_1403BABC6,wip,src/game/block_014.cpp,0x029A9BE0
-0x00000001403BAD34,0x3BAD34,62,sub_1403BAD34,wip,src/game/block_014.cpp,0x029A9BFC
-0x00000001403BAD72,0x3BAD72,36,sub_1403BAD72,wip,src/game/block_014.cpp,0x029A9C14
-0x00000001403BADA0,0x3BADA0,52,sub_1403BADA0,wip,src/game/block_014.cpp,0x0298F608
-0x00000001403BADE0,0x3BADE0,85,sub_1403BADE0,wip,src/game/block_014.cpp,0x02994A10
-0x00000001403BAE40,0x3BAE40,80,sub_1403BAE40,wip,src/game/block_014.cpp,0x02994A10
+0x00000001403bace0,0x3bace0,431,pb_merge2_wef_431_1403BACE0,matched,src/bnet/proto_merge_wire.cpp,
 0x00000001403BAE90,0x003BAE90,154,sub_1403BAE90,matched,src/game/pb_merge.cpp,
 0x00000001403BAF2A,0x3BAF2A,500,sub_1403BAF2A,wip,src/game/block_014.cpp,0x02994A10
 0x00000001403bafd0,0x003bafd0,211,cfg2_1403bafd0,matched,src/game/cfg_lifter_v2.cpp,
@@ -187391,8 +187386,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141DDEF80,0x01DDEF80,121,sub_141DDEF80,matched,src/game/sweep_templates_36.cpp,
 0x0000000141ddf000,0x01DDF080,223,?MergePartialFromCodedStream@LogonUpdateRequest@v1@authentication@protocol@bgs@@UEAA_NPEAVCodedInputStream@io@protobuf@google@@@Z,matched,src/game/block_119.cpp,0x02A44030
 0x0000000141ddf0e0,0x01ddf0e0,551,pb_merge3_smv_551_141DDF0E0,matched,src/bnet/proto_merge.cpp,
-0x0000000141DDF380,0x1DDF380,1016,sub_141DDF380,wip,src/game/block_119.cpp,0x02A44030
-0x0000000141DDF780,0x1DDF780,584,sub_141DDF780,todo,src/game/block_119.cpp,0x0299C5B4
+0x0000000141ddf310,0x1ddf310,2354,pb_merge15_monster_2354_141DDF310,matched,src/bnet/proto_merge_wire.cpp,
 0x0000000141ddfc80,0x1ddfc80,1737,pb_merge9_srs2ess2_1737_141DDFC80,matched,src/bnet/proto_merge_types.cpp,
 0x0000000141DE0380,0x01DE0380,1608,bw8c_1de0380_m1_q0_u1,matched,src/game/bnet_merge_wave8c_mega.cpp,
 0x0000000141de09d0,0x01de09d0,804,?MergePartialFromCodedStream@ClubSettings@v1@club@protocol@b,matched,src/third_party/protobuf-2.6.1/bgs/low/pb/client/club_core.pb.cc,
