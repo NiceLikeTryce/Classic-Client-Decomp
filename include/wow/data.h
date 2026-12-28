@@ -2932,4 +2932,58 @@ struct OdPkt404 {
     u8 buf[1];
 };
 
+struct OdObj436 {
+    u64 v[1];
+    bool is_tag() const { return (v[0] & 1) != 0; }
+    __forceinline void set_tag(void* p) { v[0] = reinterpret_cast<u64>(p) | 1ULL; }
+};
+
+struct OdPkt56D {
+    u8 pad[0x20];
+    u8 buf[0x10];
+    OdPkt56D();
+    ~OdPkt56D();
+    void send();
+};
+struct OdUnit56D {
+    u8 pad00[0x180];
+    u8 sub180[0xe820];
+    u8 sube9a0[1];
+};
+
+struct OdPay4EF { u8 pad[0x10]; u32 val; };
+struct OdPkt4EF { u8 pad[0x20]; u8 buf[1]; };
+struct OdUnit4EF { u8 pad[0x180]; u8 sub180[1]; };
+
+struct OdDescF91 { u64 a; u64 b; u8 c; };
+struct OdVObjF91 {
+    virtual void v00();
+    virtual void v08();
+    virtual void get_desc_v10(OdDescF91* out);
+    virtual void v18();
+    virtual void read_v20(void* dst);
+};
+struct OdRetF91 {
+    u64 v;
+    ~OdRetF91();
+};
+
+struct OdGuid3E3 { float a, b, c, d; };
+struct OdPay3E3 {
+    u8  f00;
+    u8  pad[3];
+    u32 f04;
+    OdGuid3E3 g08;
+};
+struct OdPkt3E3 { u8 pad[0x20]; u8 buf[1]; };
+
+struct OdBlk5A7 {
+    float a, b, c, d;
+    u32 e, f;
+};
+struct OdGlobal5A7 {
+    u8 pad[0x2ad0];
+    OdBlk5A7 blk;
+};
+
 } // namespace wow

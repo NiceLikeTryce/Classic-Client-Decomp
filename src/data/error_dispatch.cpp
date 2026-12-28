@@ -20,6 +20,7 @@
 // - od_range_check_141238440   (0x141238440,   167/  167B mm=0, /Od /Ob1 /Oi /Os /Gy /GS-)
 #include "wow/data.h"
 #include "wow/stub.h"
+#include <cstdarg>
 #include <cstring>
 #include <intrin.h>
 #include <malloc.h>
@@ -4570,6 +4571,168 @@ extern "C" void od_guid_pair_act_1412404C0(OdPkt404* pkt) {
     void* f18 = p44_get_140228f80(pkt->buf)->f18;
     p40_act2_14182c1a0(f18, f30);
     p40_fin_14109c8b0();
+}
+
+extern "C" {
+    void*      o43_ctx_1402db5c0(void* u);
+    void*      o43_mgr_1412446c0(void* ctx);
+    void*      o43_item_1412479f0(void* u, u32 slot);
+    u32        o43_id_14140d3c0(void* item);
+    void       o43_set_1405d0670(void* mgr, u32 slot, u32 id, u32 a);
+    void*      o43_get_1412466ac(OdObj436* o);
+    void       o43_free_14020bd90(void* p, u64 a, i32 line, u32 fl);
+
+    void*      s56_ctx_1402db5c0(OdUnit56D* u);
+    void*      s56_mgr_1412446c0(void* ctx);
+    void*      s56_item_1412479f0(OdUnit56D* u, u32 slot);
+    u32        s56_id_14140d3c0(void* item);
+    bool       s56_chk1_14124ac30(void* sub180);
+    void       s56_set_1405d0670(void* mgr, u32 slot, u32 id, u32 a);
+    bool       s56_chk2_141257250(void* sube9a0);
+    bool       s56_can_14124a170(OdUnit56D* u);
+    void       s56_ctor_140a9c7e0(OdPkt56D* p);
+    u8*        s56_buf_140228f80(void* b);
+    void       s56_send_1402bd910(OdPkt56D* p);
+    void       s56_dtor_1401ff120(OdPkt56D* p);
+
+    OdPay4EF*  e4f_get_140228f80(void* b);
+    u32        e4f_ctx_140518e00();
+    OdUnit4EF* e4f_lookup_141485370(void* g, u32 ctx, const char* file, u32 line);
+    i32        e4f_type_141247400(void* sub180);
+    bool       e4f_chk_14124b010(void* sub180);
+    void       e4f_act_1412e5ef0(OdUnit4EF* u, u32 val, u32 a, u32 b);
+    void       e4f_ev_1415e93c0(u8 v);
+    extern const char kFile_4ef[];
+
+    OdVObjF91* f91_get_1412466ac(void* src);
+    void*      f91_alloc_141205cb4(OdRetF91* r, u64 a, u64 b, u8 c);
+    void       f91_dtor_1412436f4(OdRetF91* r);
+
+    OdPay3E3*  e33_get_140228f80(void* b);
+    bool       e33_valid_141204a60(const OdGuid3E3* g);
+    void*      e33_me_1412696f0();
+    void       e33_act_1412730c0(void* me, const OdGuid3E3* g, u32 f04, i32 f00);
+    void       e33_err_1415d9a00(u32 code);
+
+    void       f95_v1_14020d960(char* dst, u64 sz, const char* fmt, va_list ap);
+    void       f95_v2_14020d970(char* dst, u64 sz, const char* fmt, va_list ap);
+    u32        f95_ctx_140518e00();
+    bool       f95_fl_14124a120(u8* sub10, u32 ctx);
+
+    extern OdGlobal5A7* g_5a7;
+}
+
+__forceinline OdPkt56D::OdPkt56D() { s56_ctor_140a9c7e0(this); }
+__forceinline OdPkt56D::~OdPkt56D() { s56_dtor_1401ff120(this); }
+__forceinline void OdPkt56D::send() { s56_send_1402bd910(this); }
+__forceinline OdRetF91::~OdRetF91() { f91_dtor_1412436f4(this); }
+
+struct OdGuardF91 {
+    OdRetF91* p;
+    bool own;
+    __forceinline OdGuardF91(OdRetF91* r) : p(r), own(true) {}
+    __forceinline void release() { own = false; }
+    __forceinline ~OdGuardF91() { if (own) f91_dtor_1412436f4(p); }
+};
+
+extern "C" void od_slot_mgr_set_141243684(void* u, u32 slot) {
+    void* mgr = o43_mgr_1412446c0(o43_ctx_1402db5c0(u));
+    void* item = o43_item_1412479f0(u, slot);
+    if (item && o43_id_14140d3c0(item)) {
+        o43_set_1405d0670(mgr, slot, o43_id_14140d3c0(item), 0);
+    }
+}
+
+extern "C" void od_tagged_ptr_free_1412436F4(OdObj436* o) {
+    if (o->is_tag()) {
+        o43_free_14020bd90(o43_get_1412466ac(o), 0, -6, 0);
+    }
+    o->set_tag(nullptr);
+}
+
+extern "C" void od_unit_slot_pkt_141256D14(OdUnit56D* u) {
+    void* mgr = s56_mgr_1412446c0(s56_ctx_1402db5c0(u));
+    void* item = s56_item_1412479f0(u, 0xe);
+    if (item && s56_id_14140d3c0(item) && s56_chk1_14124ac30(u->sub180) && mgr) {
+        s56_set_1405d0670(mgr, 0xe, s56_id_14140d3c0(item), 0);
+    }
+    if (!s56_chk2_141257250(u->sube9a0) && s56_can_14124a170(u)) {
+        OdPkt56D pkt;
+        *s56_buf_140228f80(pkt.buf) = 1;
+        pkt.send();
+    }
+}
+
+extern "C" void od_pkt_unit_act_14124EF28(OdPkt4EF* pkt) {
+    u32 val = e4f_get_140228f80(pkt->buf)->val;
+    u32* pv = &val;
+    void* g = e4f_get_140228f80(pkt->buf);
+    OdUnit4EF* u = e4f_lookup_141485370(g, e4f_ctx_140518e00(), kFile_4ef, 0x6c1);
+    if (u && e4f_type_141247400(u->sub180) != 3 && !e4f_chk_14124b010(u->sub180)) {
+        e4f_act_1412e5ef0(u, *pv, 1, 1);
+    }
+}
+
+extern "C" void od_pkt_byte_ev_14124EFE8(OdPkt4EF* pkt) {
+    e4f_ev_1415e93c0(*reinterpret_cast<u8*>(e4f_get_140228f80(pkt->buf)));
+}
+
+extern "C" OdRetF91* od_vobj_read_guard_1411F91BC(OdRetF91* out, void* src) {
+    OdVObjF91* o = f91_get_1412466ac(src);
+    if (!o) return out;
+    OdDescF91 d;
+    o->get_desc_v10(&d);
+    void* dst = f91_alloc_141205cb4(out, d.a, d.b, d.c);
+    OdRetF91* p = out;
+    OdGuardF91 guard(p);
+    o->read_v20(dst);
+    guard.release();
+    return out;
+}
+
+extern "C" void od_pkt_guid_switch_14123E358(OdPkt3E3* pkt) {
+    OdGuid3E3 g = e33_get_140228f80(pkt->buf)->g08;
+    if (e33_valid_141204a60(&g)) {
+        void* me = e33_me_1412696f0();
+        if (me) {
+            i32 f00 = static_cast<char>(e33_get_140228f80(pkt->buf)->f00);
+            u32 f04 = e33_get_140228f80(pkt->buf)->f04;
+            e33_act_1412730c0(me, &g, f04, f00);
+        }
+    } else {
+        u32 code;
+        switch (e33_get_140228f80(pkt->buf)->f00) {
+        case 0: code = 0x1fc; break;
+        case 1: code = 0x1fe; break;
+        default: code = 0x1fc; break;
+        }
+        e33_err_1415d9a00(code);
+    }
+}
+
+extern "C" void od_vfmt_bb8_1411F9514(char* dst, const char* fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    f95_v1_14020d960(dst, 0xbb8, fmt, ap);
+}
+
+extern "C" void od_vfmt_200_1411F9554(char* dst, const char* fmt, ...) {
+    va_list ap;
+    va_start(ap, fmt);
+    f95_v2_14020d970(dst, 0x200, fmt, ap);
+}
+
+extern "C" u8* od_sub10_owner_1411F9594(u8* sub10) {
+    return f95_fl_14124a120(sub10, f95_ctx_140518e00())
+        ? (sub10 ? sub10 - 0x10 : nullptr)
+        : nullptr;
+}
+
+extern "C" void od_blk_copy_14125A880(const OdBlk5A7* src) {
+    struct G16 { float a, b, c, d; };
+    *reinterpret_cast<G16*>(&g_5a7->blk) = *reinterpret_cast<const G16*>(src);
+    g_5a7->blk.e = src->e;
+    g_5a7->blk.f = src->f;
 }
 
 } // namespace wow
