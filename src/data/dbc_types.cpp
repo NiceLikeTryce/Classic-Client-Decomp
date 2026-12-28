@@ -762,4 +762,18 @@ void dbc_vec_inner_50_28_clear_1402A9AB0(DbcOuterVec<DbcInnerVecNoNullElem<0x50,
 void dbc_inner_vec_80_08_dtor_1418F8750(DbcInnerVecNoNullElem<0x80, 0x08, -6, false>* v) noexcept { v->~DbcInnerVecNoNullElem(); }
 }
 
+// Verified 100.00% mm=0 (10 new giant nested Blz::Vector<Inner> dtors = +1,522B, zero overlap):
+extern "C" {
+void dbc_vec_inner_3a8_370_dtor_140AEE3E0(DbcOuterVec<DbcInnerVecElem<0x3A8, 0x370, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_460_448_dtor_140B67620(DbcOuterVec<DbcInnerVecElem<0x460, 0x448, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_5430_3460_dtor_140B676C0(DbcOuterVec<DbcInnerVecElem<0x5430, 0x3460, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_5420_3450_dtor_140B67870(DbcOuterVec<DbcInnerVecElem<0x5420, 0x3450, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_258_240_dtor_140B682F0(DbcOuterVec<DbcInnerVecElem<0x258, 0x240, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_350_338_dtor_140BCA5C0(DbcOuterVec<DbcInnerVecElem<0x350, 0x338, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_17a8_1788_dtor_140C2ACC0(DbcOuterVec<DbcInnerVecElem<0x17A8, 0x1788, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_138_120_dtor_140C2AD60(DbcOuterVec<DbcInnerVecElem<0x138, 0x120, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_88_50_dtor_1424A8B70(DbcOuterVec<DbcInnerVecElem<0x88, 0x50, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_490_60_dtor_1424E2DD0(DbcOuterVec<DbcInnerVecElem<0x490, 0x60, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+}
+
 } // namespace wow
