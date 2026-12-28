@@ -13,6 +13,10 @@ static const char kDisconnectPbFile[] =
     "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\"
     "Build-Packages\\telemetry-standard-messages-blizzard\\1.0.1\\src\\standard\\network\\disconnect.pb.h";
 
+static const char kPurchasePbFile[] =
+    "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\"
+    "Build-Packages\\telemetry-standard-messages-blizzard\\1.0.1\\src\\standard\\attribution\\purchase.pb.h";
+
 static const char kUdpQualityPbFile[] =
     "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\"
     "Build-Packages\\telemetry-standard-messages-blizzard\\1.0.1\\src\\standard\\network\\udp_quality_sample.pb.h";
@@ -134,6 +138,44 @@ static __forceinline bool tnet_read_tag_16383_u8(TnetCodedInputStream* in, u32* 
     return (t - 1u) < 0x3FFFu;
 }
 
+static __forceinline bool tnet_read_tag_127(TnetCodedInputStream* in, u32* out_tag) noexcept {
+    if (in->buffer < in->buffer_end) {
+        u8 v = *in->buffer;
+        if (static_cast<int8_t>(v) > 0) {
+            *out_tag = v;
+            ++in->buffer;
+            return true;
+        }
+    }
+    u32 t = tnet_read_tag_fallback(in);
+    *out_tag = t;
+    return (t - 1u) < 0x7Fu;
+}
+
+static __forceinline bool tnet_read_tag_16383_std(TnetCodedInputStream* in, u32* out_tag) noexcept {
+    const u8* end = in->buffer_end;
+    const u8* ptr = in->buffer;
+    if (ptr < end) {
+        u8 v = ptr[0];
+        if (static_cast<int8_t>(v) > 0) {
+            *out_tag = v;
+            in->buffer = ptr + 1;
+            return true;
+        }
+        if (ptr + 1 < end) {
+            u8 v2 = ptr[1];
+            if ((static_cast<u32>(v) & ~static_cast<u32>(v2)) >= 0x80u) {
+                *out_tag = (static_cast<u32>(v2) << 7) - 0x80u + v;
+                in->buffer = ptr + 2;
+                return true;
+            }
+        }
+    }
+    u32 t = tnet_read_tag_fallback(in);
+    *out_tag = t;
+    return (t - 1u) < 0x3FFFu;
+}
+
 static __forceinline bool tnet_read_v32(TnetCodedInputStream* in, u32* out) noexcept {
     if (in->buffer < in->buffer_end && *in->buffer < 0x80) {
         *out = *in->buffer;
@@ -184,6 +226,15 @@ static __forceinline void tnet_set_has(u32* bits, u32 mask) noexcept {
     *bits |= mask;
 }
 
+static __forceinline bool tnet_read_float_after(TnetCodedInputStream* in, u32* has_bits, u32 mask, float* out) noexcept {
+    u32 tmp;
+    if (!tnet_read_le32_fb(in, &tmp)) return false;
+    u32 v = tmp;
+    *out = *reinterpret_cast<float*>(&v);
+    *has_bits |= mask;
+    return true;
+}
+
 static __forceinline bool tnet_read_float(TnetCodedInputStream* in, u32* has_bits, u32 mask, float* out) noexcept {
     u32 tmp;
     if (!tnet_read_le32_fb(in, &tmp)) return false;
@@ -217,6 +268,28 @@ struct TelemetryDisconnect {
     TnetBlzStr* field_7;        // +0x68 (0x2B4)
     u64         field_8;        // +0x70
     u64         field_9;        // +0x78
+};
+
+struct TelemetryPurchaseItem {
+    void*       vtable;         // +0x00
+    TnetBlzStr  unknown_fields; // +0x08
+    u32         has_bits;       // +0x30
+    u32         pad34;          // +0x34
+    TnetBlzStr* field_10;       // +0x38 (0x1A3)
+    bool        field_20;       // +0x40
+    u8          pad41[3];       // +0x41
+    float       field_30;       // +0x44
+};
+
+struct TelemetryVec4 {
+    void*      vtable;         // +0x00
+    TnetBlzStr unknown_fields; // +0x08
+    u32        has_bits;       // +0x30
+    u32        pad34;          // +0x34
+    float      f1;             // +0x38
+    float      f2;             // +0x3C
+    float      f3;             // +0x40
+    float      f4;             // +0x44
 };
 
 struct TelemetryUdpQualitySample {
@@ -523,6 +596,100 @@ __declspec(noinline) bool telemetry_udp_quality_merge_1403CA500(TelemetryUdpQual
                 if (tag == 0x642) {
                 parse_field_200:
                     if (!tnet_read_msg_wrap(input, tnet_udp_mut_f200(self))) return false;
+                    if (tnet_at_end(input)) return true;
+                } else goto handle_unknown;
+                break;
+            default:
+            handle_unknown:
+                if (!tag || (tag & 7) == 4) return true;
+                if (!tnet_skip_field_cos(input, tag, &cos)) return false;
+                break;
+        }
+    }
+}
+
+// 0x1403C16E0 (705B) — attribution/purchase.pb.h item parser
+__declspec(noinline) bool telemetry_purchase_item_merge_1403C16E0(TelemetryPurchaseItem* self, TnetCodedInputStream* input) noexcept {
+    TnetStringOutputStream sos(&self->unknown_fields);
+    TnetCodedOutputStream cos(&sos);
+    for (;;) {
+        u32 tag;
+        bool ok = tnet_read_tag_16383_std(input, &tag);
+        input->last_tag = tag;
+        if (!ok) goto handle_unknown;
+        switch (static_cast<int32_t>(tag >> 3)) {
+            case 10:
+                if (tag == 0x52) {
+                    if (!tnet_read_string(input, tnet_mut_str(kPurchasePbFile, &self->has_bits, 0x01u, &self->field_10, 0x1A3))) return false;
+                    if (tnet_expect_tag_2(input, 0xA0, 0x01)) goto parse_field_20;
+                } else goto handle_unknown;
+                break;
+            case 20:
+                if (tag == 0xA0) {
+                parse_field_20: {
+                    u64 tmp;
+                    if (!tnet_read_v64(input, &tmp)) return false;
+                    self->field_20 = (tmp != 0);
+                    self->has_bits |= 0x02u;
+                    if (tnet_expect_tag_2(input, 0xF5, 0x01)) goto parse_field_30;
+                }
+                } else goto handle_unknown;
+                break;
+            case 30:
+                if (tag == 0xF5) {
+                parse_field_30: {
+                    u32 tmp;
+                    if (!tnet_read_le32_fb(input, &tmp)) return false;
+                    u32 v = tmp;
+                    self->has_bits |= 0x04u;
+                    self->field_30 = *reinterpret_cast<float*>(&v);
+                    if (tnet_at_end(input)) return true;
+                }
+                } else goto handle_unknown;
+                break;
+            default:
+            handle_unknown:
+                if (!tag || (tag & 7) == 4) return true;
+                if (!tnet_skip_field_cos(input, tag, &cos)) return false;
+                break;
+        }
+    }
+}
+
+// 0x1403C84D0 (579B) — telemetry 4-float message parser
+__declspec(noinline) bool telemetry_vec4_merge_1403C84D0(TelemetryVec4* self, TnetCodedInputStream* input) noexcept {
+    TnetStringOutputStream sos(&self->unknown_fields);
+    TnetCodedOutputStream cos(&sos);
+    for (;;) {
+        u32 tag;
+        bool ok = tnet_read_tag_127(input, &tag);
+        input->last_tag = tag;
+        if (!ok) goto handle_unknown;
+        switch (static_cast<int32_t>(tag >> 3)) {
+            case 1:
+                if (tag == 0x0D) {
+                    if (!tnet_read_float_after(input, &self->has_bits, 0x01u, &self->f1)) return false;
+                    if (tnet_expect_tag_1(input, 0x15)) goto parse_f2;
+                } else goto handle_unknown;
+                break;
+            case 2:
+                if (tag == 0x15) {
+                parse_f2:
+                    if (!tnet_read_float_after(input, &self->has_bits, 0x02u, &self->f2)) return false;
+                    if (tnet_expect_tag_1(input, 0x1D)) goto parse_f3;
+                } else goto handle_unknown;
+                break;
+            case 3:
+                if (tag == 0x1D) {
+                parse_f3:
+                    if (!tnet_read_float_after(input, &self->has_bits, 0x04u, &self->f3)) return false;
+                    if (tnet_expect_tag_1(input, 0x25)) goto parse_f4;
+                } else goto handle_unknown;
+                break;
+            case 4:
+                if (tag == 0x25) {
+                parse_f4:
+                    if (!tnet_read_float_after(input, &self->has_bits, 0x08u, &self->f4)) return false;
                     if (tnet_at_end(input)) return true;
                 } else goto handle_unknown;
                 break;

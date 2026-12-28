@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90299 / 244465 (36.94%)
-- **Matched bytes (100% byte-exact)**: 11461365 / 41782387 (27.43%)
-- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.43%** total rebuilt)
-- **Work in progress**: 123666 functions (23527013 bytes)
+- **Matched functions (100% byte-exact)**: 90301 / 244443 (36.94%)
+- **Matched bytes (100% byte-exact)**: 11464030 / 41781801 (27.44%)
+- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.44%** total rebuilt)
+- **Work in progress**: 123644 functions (23523916 bytes)
 
 ## Top Modules / Blocks
 
@@ -30,6 +30,7 @@
 | `src/bnet/report_service.cpp` | 1 | 1236 | 1 | 0 |
 | `src/bnet/report_types.cpp` | 2 | 2692 | 2 | 0 |
 | `src/bnet/rpc_types.cpp` | 1 | 3072 | 1 | 0 |
+| `src/bnet/user_manager_types.cpp` | 1 | 802 | 1 | 0 |
 | `src/core/blz_containers.cpp` | 7555 | 1589527 | 7555 | 0 |
 | `src/core/blz_fnv_pack2` | 1 | 271 | 1 | 0 |
 | `src/core/blz_make_shared` | 5 | 800 | 5 | 0 |
@@ -49,5 +50,4 @@
 | `src/data/field_registry.cpp` | 7 | 9032 | 7 | 0 |
 | `src/data/flow_control_rules.cpp` | 1 | 942 | 1 | 0 |
 | `src/data/free_list.cpp` | 22 | 9079 | 22 | 0 |
-| `src/data/mem_shared_ptr.cpp` | 1 | 187 | 1 | 0 |
-| ... (1367 more blocks in `progress.json`) | | | | |
+| ... (1369 more blocks in `progress.json`) | | | | |
