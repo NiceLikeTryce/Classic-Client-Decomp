@@ -1,14 +1,14 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 245128,
-  "matched_functions": 89728,
-  "wip_functions": 124688,
-  "total_bytes": 41830455,
-  "matched_bytes": 11256380,
-  "wip_bytes": 23734137,
-  "matched_percent_bytes": 26.9095,
-  "matched_percent_functions": 36.6045,
+  "total_functions": 245130,
+  "matched_functions": 89740,
+  "wip_functions": 124680,
+  "total_bytes": 41830883,
+  "matched_bytes": 11258946,
+  "wip_bytes": 23732440,
+  "matched_percent_bytes": 26.9154,
+  "matched_percent_functions": 36.6091,
   "units": {
     "": {
       "total_f": 8994,
@@ -67,10 +67,10 @@
       "wip_f": 0
     },
     "src/core/sort_algorithms.cpp": {
-      "total_f": 31,
-      "total_b": 5408,
-      "matched_f": 31,
-      "matched_b": 5408,
+      "total_f": 43,
+      "total_b": 7974,
+      "matched_f": 43,
+      "matched_b": 7974,
       "wip_f": 0
     },
     "src/core/stl_and_engine": {
@@ -270,11 +270,11 @@
       "wip_f": 1102
     },
     "src/game/block_015.cpp": {
-      "total_f": 1429,
-      "total_b": 181731,
+      "total_f": 1422,
+      "total_b": 181204,
       "matched_f": 147,
       "matched_b": 8714,
-      "wip_f": 1051
+      "wip_f": 1045
     },
     "src/game/block_016.cpp": {
       "total_f": 1666,
@@ -396,18 +396,18 @@
       "wip_f": 199
     },
     "src/game/block_033.cpp": {
-      "total_f": 1063,
-      "total_b": 176578,
+      "total_f": 1060,
+      "total_b": 175465,
       "matched_f": 13,
       "matched_b": 391,
-      "wip_f": 851
+      "wip_f": 850
     },
     "src/game/block_034.cpp": {
-      "total_f": 894,
-      "total_b": 128621,
+      "total_f": 893,
+      "total_b": 128257,
       "matched_f": 26,
       "matched_b": 889,
-      "wip_f": 695
+      "wip_f": 693
     },
     "src/game/block_035.cpp": {
       "total_f": 1755,
@@ -921,11 +921,11 @@
       "wip_f": 984
     },
     "src/game/block_108.cpp": {
-      "total_f": 1297,
-      "total_b": 269850,
+      "total_f": 1298,
+      "total_b": 269716,
       "matched_f": 14,
       "matched_b": 532,
-      "wip_f": 1054
+      "wip_f": 1055
     },
     "src/game/block_109.cpp": {
       "total_f": 1412,

@@ -155,6 +155,23 @@ __declspec(noinline) void sort_sort_heap_fn(T* first, T* last, Pred pred) noexce
     }
 }
 
+template <class T, class Pred>
+__declspec(noinline) void sort_pop_heap_hole_fn(T* first, SortI64 hole, SortI64 bottom, T val, Pred pred) noexcept {
+    SortI64 top = hole;
+    SortI64 idx = 2 * hole + 2;
+    while (idx < bottom) {
+        if (pred(first[idx], first[idx - 1])) --idx;
+        first[hole] = first[idx];
+        hole = idx;
+        idx = 2 * idx + 2;
+    }
+    if (idx == bottom) {
+        first[hole] = first[idx - 1];
+        hole = idx - 1;
+    }
+    sort_push_heap_hole(first, hole, top, val, pred);
+}
+
 template <class T>
 __declspec(noinline) void sort_fill_fn(T* first, T* last, const T* val) noexcept {
     for (; first != last; ++first) {

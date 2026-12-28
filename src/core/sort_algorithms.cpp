@@ -36,4 +36,18 @@ template SortKeyedElem<12, u32>* sort_ninther_fn<SortKeyedElem<12, u32>, SortLes
 template void sort_insertion_fn<SortKeyedElem<12, u64>, SortLessKey>(SortKeyedElem<12, u64>*, SortKeyedElem<12, u64>*, SortLessKey) noexcept; // 0x142165F00 (79B)
 template SortKeyedElem<12, u64>* sort_ninther_fn<SortKeyedElem<12, u64>, SortLessKey>(SortKeyedElem<12, u64>*, SortKeyedElem<12, u64>*, SortLessKey) noexcept; // 0x142165F50 (330B)
 
+// Round 3 exact template multiplier wins (+2,566B)
+template void sort_pop_heap_hole_fn<SortRawElem<16>, bool(*)(SortRawElem<16>, SortRawElem<16>)>(SortRawElem<16>*, SortI64, SortI64, SortRawElem<16>, bool(*)(SortRawElem<16>, SortRawElem<16>)) noexcept; // 0x1403EADA0 (303B)
+template void sort_make_heap_fn<SortRawElem<16>, bool(*)(SortRawElem<16>, SortRawElem<16>)>(SortRawElem<16>*, SortRawElem<16>*, bool(*)(SortRawElem<16>, SortRawElem<16>)) noexcept; // 0x1403EAFE0 (404B)
+template void sort_insertion_fn<SortRawElem<16>, bool(*)(SortRawElem<16>, SortRawElem<16>)>(SortRawElem<16>*, SortRawElem<16>*, bool(*)(SortRawElem<16>, SortRawElem<16>)) noexcept; // 0x1403EA950 (159B)
+template void sort_insertion_fn<SortKeyedElem<2, u8>, SortLessKey>(SortKeyedElem<2, u8>*, SortKeyedElem<2, u8>*, SortLessKey) noexcept; // 0x14087E080 (71B)
+template void sort_insertion_fn<SortKeyedElem<4, u16>, SortLessKey>(SortKeyedElem<4, u16>*, SortKeyedElem<4, u16>*, SortLessKey) noexcept; // 0x14087E0D0 (69B)
+template SortKeyedElem<2, u8>* sort_ninther_fn<SortKeyedElem<2, u8>, SortLessKey>(SortKeyedElem<2, u8>*, SortKeyedElem<2, u8>*, SortLessKey) noexcept; // 0x14087E390 (326B)
+template SortKeyedElem<4, u16>* sort_ninther_fn<SortKeyedElem<4, u16>, SortLessKey>(SortKeyedElem<4, u16>*, SortKeyedElem<4, u16>*, SortLessKey) noexcept; // 0x14087E4E0 (352B)
+template void sort_make_heap_fn<SortKeyedElem<2, u8>, SortLessKey>(SortKeyedElem<2, u8>*, SortKeyedElem<2, u8>*, SortLessKey) noexcept; // 0x14087FE20 (191B)
+template void sort_make_heap_fn<SortKeyedElem<4, u16>, SortLessKey>(SortKeyedElem<4, u16>*, SortKeyedElem<4, u16>*, SortLessKey) noexcept; // 0x14087FEE0 (185B)
+template void sort_sort_heap_fn<SortKeyedElem<2, u8>, SortLessKey>(SortKeyedElem<2, u8>*, SortKeyedElem<2, u8>*, SortLessKey) noexcept; // 0x1408803F0 (183B)
+template void sort_sort_heap_fn<SortKeyedElem<4, u16>, SortLessKey>(SortKeyedElem<4, u16>*, SortKeyedElem<4, u16>*, SortLessKey) noexcept; // 0x1408804B0 (189B)
+template void sort_fill_fn<int16_t>(int16_t*, int16_t*, const int16_t*) noexcept; // 0x141B39F10 (134B)
+
 } // namespace wow
