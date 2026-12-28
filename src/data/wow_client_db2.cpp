@@ -897,4 +897,30 @@ extern "C" WowDb2KeyPair8* db2_med3_8_14085E0B0(
     return b;
 }
 
+static __forceinline void db2_push_heap_hole_ptr_ref(
+    void** first, int64_t hole, int64_t top, void* const& val, Db2VoidPred pred) noexcept {
+    for (int64_t p = (hole - 1) >> 1; hole > top && pred(first[p], val); p = (hole - 1) >> 1) {
+        first[hole] = first[p];
+        hole = p;
+    }
+    first[hole] = val;
+}
+
+extern "C" void db2_pop_heap_hole_ptr_14085EF80(
+    void** first, int64_t hole, int64_t bottom, void* const& val, Db2VoidPred pred) noexcept {
+    int64_t top = hole;
+    int64_t idx = 2 * hole + 2;
+    while (idx < bottom) {
+        if (pred(first[idx], first[idx - 1])) --idx;
+        first[hole] = first[idx];
+        hole = idx;
+        idx = 2 * idx + 2;
+    }
+    if (idx == bottom) {
+        first[hole] = first[idx - 1];
+        hole = idx - 1;
+    }
+    db2_push_heap_hole_ptr_ref(first, hole, top, val, pred);
+}
+
 } // namespace wow

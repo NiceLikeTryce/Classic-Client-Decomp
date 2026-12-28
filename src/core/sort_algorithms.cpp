@@ -67,4 +67,13 @@ template void sort_make_heap_ref_fn<SortRawElem<32>, bool(*)(const SortRawElem<3
 template void sort_pop_heap_hole_ref_fn<SortRawElem<8>, bool(*)(const SortRawElem<8>&, const SortRawElem<8>&)>(SortRawElem<8>*, SortI64, SortI64, const SortRawElem<8>&, bool(*)(const SortRawElem<8>&, const SortRawElem<8>&)) noexcept; // 0x1418A10B0 (247B)
 template void sort_make_heap_ref_fn<SortRawElem<8>, bool(*)(const SortRawElem<8>&, const SortRawElem<8>&)>(SortRawElem<8>*, SortRawElem<8>*, bool(*)(const SortRawElem<8>&, const SortRawElem<8>&)) noexcept; // 0x1418A1380 (278B)
 
+// Round 5 exact template multiplier wins (+2,218B here + 214B in wow_client_db2.cpp = +2,432B)
+template void sort_pop_heap_hole_ref_fn<SortRawElem<4>, bool(*)(SortRawElem<4>, SortRawElem<4>)>(SortRawElem<4>*, SortI64, SortI64, const SortRawElem<4>&, bool(*)(SortRawElem<4>, SortRawElem<4>)) noexcept; // 0x1407043D0 (207B)
+template void sort_sort_heap_ref_fn<SortRawElem<16>, bool(*)(const SortRawElem<16>&, const SortRawElem<16>&)>(SortRawElem<16>*, SortRawElem<16>*, bool(*)(const SortRawElem<16>&, const SortRawElem<16>&)) noexcept; // 0x1408802B0 (311B)
+template void sort_sort_heap_ref_fn<SortRawElem<4>, bool(*)(const SortRawElem<4>&, const SortRawElem<4>&)>(SortRawElem<4>*, SortRawElem<4>*, bool(*)(const SortRawElem<4>&, const SortRawElem<4>&)) noexcept; // 0x1417B5E70 (263B)
+template void sort_sort_heap_ref_fn<SortRawElem<12>, bool(*)(const SortRawElem<12>&, const SortRawElem<12>&)>(SortRawElem<12>*, SortRawElem<12>*, bool(*)(const SortRawElem<12>&, const SortRawElem<12>&)) noexcept; // 0x1417B5F80 (405B)
+template void sort_sort_heap_ref_fn<SortRawElem<20>, bool(*)(const SortRawElem<20>&, const SortRawElem<20>&)>(SortRawElem<20>*, SortRawElem<20>*, bool(*)(const SortRawElem<20>&, const SortRawElem<20>&)) noexcept; // 0x1418093A0 (402B)
+template void sort_sort_heap_ref_fn<SortRawElem<32>, bool(*)(const SortRawElem<32>&, const SortRawElem<32>&)>(SortRawElem<32>*, SortRawElem<32>*, bool(*)(const SortRawElem<32>&, const SortRawElem<32>&)) noexcept; // 0x14181E630 (364B)
+template void sort_sort_heap_ref_fn<SortRawElem<8>, bool(*)(const SortRawElem<8>&, const SortRawElem<8>&)>(SortRawElem<8>*, SortRawElem<8>*, bool(*)(const SortRawElem<8>&, const SortRawElem<8>&)) noexcept; // 0x1418A14A0 (266B)
+
 } // namespace wow

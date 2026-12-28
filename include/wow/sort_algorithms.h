@@ -221,6 +221,29 @@ __declspec(noinline) void sort_make_heap_ref_fn(T* first, T* last, Pred pred) no
     }
 }
 
+template <class T, class Pred>
+__declspec(noinline) void sort_sort_heap_ref_fn(T* first, T* last, Pred pred) noexcept {
+    while (last - first > 1) {
+        --last;
+        T val = *last;
+        *last = *first;
+        SortI64 bottom = last - first;
+        SortI64 hole = 0;
+        SortI64 idx = 2;
+        while (idx < bottom) {
+            if (pred(first[idx], first[idx - 1])) --idx;
+            first[hole] = first[idx];
+            hole = idx;
+            idx = 2 * idx + 2;
+        }
+        if (idx == bottom) {
+            first[hole] = first[idx - 1];
+            hole = idx - 1;
+        }
+        sort_push_heap_hole_ref(first, hole, 0, val, pred);
+    }
+}
+
 template <class T>
 __declspec(noinline) void sort_fill_fn(T* first, T* last, const T* val) noexcept {
     for (; first != last; ++first) {
