@@ -206,6 +206,7 @@ def eval_variant(
         text=True,
         env=env,
         cwd=str(ROOT),
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
     if proc.returncode != 0 or not obj.is_file():
         return (label, -1, len(target_bytes), 999999, code)

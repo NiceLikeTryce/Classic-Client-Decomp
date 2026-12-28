@@ -64,6 +64,7 @@ def _compile_file(
         text=True,
         env=env,
         cwd=str(ROOT),
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
     return proc.returncode == 0 and obj_path.is_file()
 

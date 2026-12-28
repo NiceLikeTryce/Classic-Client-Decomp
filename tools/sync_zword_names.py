@@ -91,7 +91,13 @@ def main() -> None:
         cmd.append("--dry-run")
     cmd.extend([str(exe), str(OUT_TXT)])
 
-    proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
+    proc = subprocess.run(
+        cmd,
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
     out = (proc.stdout or proc.stderr or "").strip()
     print(f"Zword interop-import (rc={proc.returncode}): {out[:400]}")
 
@@ -101,7 +107,13 @@ def main() -> None:
         tcmd = [sys.executable, str(types_script)]
         if args.dry_run:
             tcmd.append("--check")
-        tproc = subprocess.run(tcmd, cwd=str(ROOT), capture_output=True, text=True)
+        tproc = subprocess.run(
+            tcmd,
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
         tout = (tproc.stdout or tproc.stderr or "").strip()
         if tout:
             print(tout)
@@ -110,7 +122,13 @@ def main() -> None:
     if not args.dry_run and not args.no_ida and (ROOT / "orig" / "wow_ida_clean.exe.i64").is_file():
         ida_script = ROOT / "tools" / "ida_sync.py"
         if ida_script.is_file():
-            iproc = subprocess.run([sys.executable, str(ida_script), "--push"], cwd=str(ROOT), capture_output=True, text=True)
+            iproc = subprocess.run(
+                [sys.executable, str(ida_script), "--push"],
+                cwd=str(ROOT),
+                capture_output=True,
+                text=True,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
             iout = (iproc.stdout or iproc.stderr or "").strip()
             for ln in iout.splitlines():
                 if "[ida_push]" in ln or "IDA Pro finished" in ln:

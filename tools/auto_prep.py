@@ -17,12 +17,16 @@ OUT = ROOT / "scratch" / "next_run_brief.txt"
 HANDOFF = ROOT / "scratch" / "handoff_note.txt"
 
 
+NO_WIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
 def git_recent(n: int = 5) -> str:
     res = subprocess.run(
         ["git", "log", f"-n{n}", "--format=%h %s"],
         cwd=str(ROOT),
         capture_output=True,
         text=True,
+        creationflags=NO_WIN,
     )
     return (res.stdout or "").strip()
 
@@ -33,6 +37,7 @@ def run_tool(script: str, *args: str) -> str:
         cwd=str(ROOT),
         capture_output=True,
         text=True,
+        creationflags=NO_WIN,
     )
     out = (res.stdout or "").strip()
     if res.returncode != 0 and res.stderr:
@@ -51,7 +56,13 @@ def main() -> None:
     turbo_exe = ROOT / "rust" / "decomp-turbo" / "target" / "release" / "decomp-turbo.exe"
     whales = ""
     if turbo_exe.is_file():
-        wres = subprocess.run([str(turbo_exe), "--root", str(ROOT)], cwd=str(ROOT), capture_output=True, text=True)
+        wres = subprocess.run(
+            [str(turbo_exe), "--root", str(ROOT)],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            creationflags=NO_WIN,
+        )
         whales = (wres.stdout or "").strip()
     fuzzy = run_tool("fuzzy_families.py", "--top", "10", "--min-size", "64")
     unified = run_tool("unified_sweep.py", "--top", "10", "--min-size", "64")

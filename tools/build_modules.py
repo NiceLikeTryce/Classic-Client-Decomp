@@ -83,6 +83,7 @@ def _compile_one(args: tuple[Path, Path, str, dict[str, str]]) -> tuple[str, boo
         text=True,
         env=env,
         cwd=str(ROOT),
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
     rel = str(cpp.relative_to(ROOT)).replace("\\", "/") if cpp.is_relative_to(ROOT) else cpp.name
     if proc.returncode == 0 and obj.is_file():

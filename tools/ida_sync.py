@@ -77,8 +77,9 @@ def ensure_clean_ida_pe(rebuild: bool = False) -> Path:
 
 def ensure_prereqs() -> None:
     """Refresh known_symbols.json and wow_zword_types.h before feeding IDA."""
-    subprocess.run([sys.executable, str(ROOT / "tools" / "sync_zword_names.py"), "--export-only"], cwd=str(ROOT), check=True)
-    subprocess.run([sys.executable, str(ROOT / "tools" / "sync_zword_types.py"), "--export-only"], cwd=str(ROOT), check=True)
+    no_win = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    subprocess.run([sys.executable, str(ROOT / "tools" / "sync_zword_names.py"), "--export-only"], cwd=str(ROOT), check=True, creationflags=no_win)
+    subprocess.run([sys.executable, str(ROOT / "tools" / "sync_zword_types.py"), "--export-only"], cwd=str(ROOT), check=True, creationflags=no_win)
 
 
 def run_idat(script_path: Path, target_path: Path, log_name: str, extra_env: dict[str, str] | None = None) -> int:
@@ -101,7 +102,12 @@ def run_idat(script_path: Path, target_path: Path, log_name: str, extra_env: dic
     ]
     print(f"Running IDA Pro headless: {script_path.name} on {target_path.name} (log: scratch/{log_name})")
     t0 = time.perf_counter()
-    proc = subprocess.run(cmd, cwd=str(ROOT), env=env)
+    proc = subprocess.run(
+        cmd,
+        cwd=str(ROOT),
+        env=env,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
     dt = time.perf_counter() - t0
     print(f"IDA Pro finished rc={proc.returncode} in {dt:.1f}s")
     if log_path.is_file():

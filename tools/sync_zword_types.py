@@ -219,7 +219,13 @@ def main() -> int:
         cmd.append("--check")
     cmd.append(str(exe))
 
-    proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
+    proc = subprocess.run(
+        cmd,
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
     out = (proc.stdout or proc.stderr or "").strip()
     print(f"Zword types-define (rc={proc.returncode}): {out[:400]}")
     if proc.returncode == 0 and not args.check:

@@ -80,7 +80,13 @@ def main() -> None:
                 cmd.append("--apply")
 
             t0 = time.perf_counter()
-            proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
+            proc = subprocess.run(
+                cmd,
+                cwd=str(ROOT),
+                capture_output=True,
+                text=True,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
             dt = round(time.perf_counter() - t0, 2)
             lines = [ln.strip() for ln in (proc.stdout or "").splitlines() if ln.strip()]
             cracked = any("EXACT 100% MATCH" in ln or "Already 100% exact" in ln for ln in lines)
