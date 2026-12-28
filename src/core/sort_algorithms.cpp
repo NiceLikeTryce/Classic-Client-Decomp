@@ -50,4 +50,21 @@ template void sort_sort_heap_fn<SortKeyedElem<2, u8>, SortLessKey>(SortKeyedElem
 template void sort_sort_heap_fn<SortKeyedElem<4, u16>, SortLessKey>(SortKeyedElem<4, u16>*, SortKeyedElem<4, u16>*, SortLessKey) noexcept; // 0x1408804B0 (189B)
 template void sort_fill_fn<int16_t>(int16_t*, int16_t*, const int16_t*) noexcept; // 0x141B39F10 (134B)
 
+// Round 4 exact template multiplier wins (+4,212B)
+template SortRawElem<16>* sort_med3_fn<SortRawElem<16>, bool(*)(SortRawElem<16>, SortRawElem<16>)>(SortRawElem<16>*, SortRawElem<16>*, SortRawElem<16>*, bool(*)(SortRawElem<16>, SortRawElem<16>)) noexcept; // 0x1403EA9F0 (209B)
+template void sort_pop_heap_hole_ref_fn<SortRawElem<16>, bool(*)(const SortRawElem<16>&, const SortRawElem<16>&)>(SortRawElem<16>*, SortI64, SortI64, const SortRawElem<16>&, bool(*)(const SortRawElem<16>&, const SortRawElem<16>&)) noexcept; // 0x14087EE00 (252B)
+template void sort_pop_heap_hole_ref_fn<SortKeyedElem<2, u8>, SortLessKey>(SortKeyedElem<2, u8>*, SortI64, SortI64, const SortKeyedElem<2, u8>&, SortLessKey) noexcept; // 0x14087EF00 (168B)
+template void sort_pop_heap_hole_ref_fn<SortKeyedElem<4, u16>, SortLessKey>(SortKeyedElem<4, u16>*, SortI64, SortI64, const SortKeyedElem<4, u16>&, SortLessKey) noexcept; // 0x14087EFB0 (156B)
+template void sort_make_heap_ref_fn<SortRawElem<16>, bool(*)(const SortRawElem<16>&, const SortRawElem<16>&)>(SortRawElem<16>*, SortRawElem<16>*, bool(*)(const SortRawElem<16>&, const SortRawElem<16>&)) noexcept; // 0x14087FCD0 (332B)
+template void sort_pop_heap_hole_ref_fn<SortRawElem<4>, bool(*)(const SortRawElem<4>&, const SortRawElem<4>&)>(SortRawElem<4>*, SortI64, SortI64, const SortRawElem<4>&, bool(*)(const SortRawElem<4>&, const SortRawElem<4>&)) noexcept; // 0x1417B5680 (243B)
+template void sort_pop_heap_hole_ref_fn<SortRawElem<12>, bool(*)(const SortRawElem<12>&, const SortRawElem<12>&)>(SortRawElem<12>*, SortI64, SortI64, const SortRawElem<12>&, bool(*)(const SortRawElem<12>&, const SortRawElem<12>&)) noexcept; // 0x1417B5780 (291B)
+template void sort_make_heap_ref_fn<SortRawElem<4>, bool(*)(const SortRawElem<4>&, const SortRawElem<4>&)>(SortRawElem<4>*, SortRawElem<4>*, bool(*)(const SortRawElem<4>&, const SortRawElem<4>&)) noexcept; // 0x1417B5BC0 (259B)
+template void sort_make_heap_ref_fn<SortRawElem<12>, bool(*)(const SortRawElem<12>&, const SortRawElem<12>&)>(SortRawElem<12>*, SortRawElem<12>*, bool(*)(const SortRawElem<12>&, const SortRawElem<12>&)) noexcept; // 0x1417B5CD0 (405B)
+template void sort_pop_heap_hole_ref_fn<SortRawElem<20>, bool(*)(const SortRawElem<20>&, const SortRawElem<20>&)>(SortRawElem<20>*, SortI64, SortI64, const SortRawElem<20>&, bool(*)(const SortRawElem<20>&, const SortRawElem<20>&)) noexcept; // 0x141808F90 (286B)
+template void sort_make_heap_ref_fn<SortRawElem<20>, bool(*)(const SortRawElem<20>&, const SortRawElem<20>&)>(SortRawElem<20>*, SortRawElem<20>*, bool(*)(const SortRawElem<20>&, const SortRawElem<20>&)) noexcept; // 0x141809200 (405B)
+template void sort_pop_heap_hole_ref_fn<SortRawElem<32>, bool(*)(const SortRawElem<32>&, const SortRawElem<32>&)>(SortRawElem<32>*, SortI64, SortI64, const SortRawElem<32>&, bool(*)(const SortRawElem<32>&, const SortRawElem<32>&)) noexcept; // 0x14181E250 (289B)
+template void sort_make_heap_ref_fn<SortRawElem<32>, bool(*)(const SortRawElem<32>&, const SortRawElem<32>&)>(SortRawElem<32>*, SortRawElem<32>*, bool(*)(const SortRawElem<32>&, const SortRawElem<32>&)) noexcept; // 0x14181E4A0 (392B)
+template void sort_pop_heap_hole_ref_fn<SortRawElem<8>, bool(*)(const SortRawElem<8>&, const SortRawElem<8>&)>(SortRawElem<8>*, SortI64, SortI64, const SortRawElem<8>&, bool(*)(const SortRawElem<8>&, const SortRawElem<8>&)) noexcept; // 0x1418A10B0 (247B)
+template void sort_make_heap_ref_fn<SortRawElem<8>, bool(*)(const SortRawElem<8>&, const SortRawElem<8>&)>(SortRawElem<8>*, SortRawElem<8>*, bool(*)(const SortRawElem<8>&, const SortRawElem<8>&)) noexcept; // 0x1418A1380 (278B)
+
 } // namespace wow
