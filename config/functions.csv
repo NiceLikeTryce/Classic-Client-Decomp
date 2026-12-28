@@ -191509,11 +191509,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141e45320,0x1e45320,526,pb_merge2_unsub_526_141E45320,matched,src/bnet/proto_merge_wire.cpp,
 0x0000000141E45530,0x01E45530,534,bnet_mp_1e45530_a,matched,src/game/bnet_merge_wave1_mega.cpp,
 0x0000000141E458C0,0x01E458C0,421,sub_141E458C0,matched,src/game/pb_parse.cpp,
-0x0000000141E45C90,0x1E45C90,966,sub_141E45C90,wip,src/game/block_121.cpp,0x02A61464
-0x0000000141E46060,0x1E46060,894,sub_141E46060,wip,src/game/block_121.cpp,0x02A61464
-0x0000000141E46090,0x1E46090,598,sub_141E46090,wip,src/game/block_121.cpp,0x02990BC8
-0x0000000141E462F0,0x1E462F0,238,sub_141E462F0,wip,src/game/block_121.cpp,0x02990BC8
-0x0000000141E463E0,0x1E463E0,118,sub_141E463E0,wip,src/game/block_121.cpp,
+0x0000000141E45A70,0x01E45A70,2464,auth_logon_request_merge_141E45A70,matched,src/bnet/authentication_service.cpp,
+0x0000000141E46410,0x01E46410,70,sub_141E46410,wip,src/game/block_121.cpp,
 0x0000000141E46460,0x1E46460,422,sub_141E46460,todo,src/game/block_121.cpp,0x02990BC8
 0x0000000141E46610,0x1E46610,234,sub_141E46610,wip,src/game/block_121.cpp,0x0299A484
 0x0000000141E46700,0x1E46700,358,sub_141E46700,wip,src/game/block_121.cpp,0x0299A484
