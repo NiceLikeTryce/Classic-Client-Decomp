@@ -1825,4 +1825,42 @@ struct OdVisualPkt {
     u8* buf();
 };
 
+// Verified Tier 1 /Od geoset-sync & item-error layouts (0x1412542D0, 0x1412567F4, 0x141256AA8).
+struct OdGeoItem {
+    u32 flags;                        // +0x00
+};
+struct OdGeoUnit {
+    u8 pad[1];
+};
+struct OdGeoSub {
+    u8 pad[1];
+};
+struct OdGeoObj {
+    u8 pad[1];
+};
+
+struct OdItemErrRecBody {
+    u8 pad[1];
+    const char* get_name() const;
+};
+struct OdItemErrRec {
+    OdItemErrRecBody body;
+};
+struct OdItemErrEntryBody {
+    u8 pad[1];
+    const char* get_name() const;
+    const char* get_fmt() const;
+};
+struct OdItemErrEntry {
+    OdItemErrEntryBody body;
+};
+struct OdItemErrSmart {
+    OdItemErrEntry* ptr;
+    OdItemErrSmart(const OdItemErrSmart&);
+    ~OdItemErrSmart();
+    bool has() const;
+    explicit operator bool() const;
+    OdItemErrEntry* operator->() const;
+};
+
 } // namespace wow

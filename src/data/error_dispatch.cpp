@@ -2313,4 +2313,158 @@ extern "C" void od_visual_sync_141256DFC(OdVisualUnit* u) {
     }
 }
 
+extern "C" {
+    i32       q54_chk_1412b88b0(OdGeoUnit* u);
+    OdGeoSub* q54_sub_1402db5c0(OdGeoUnit* u);
+    i32       q54_cls_141244830(OdGeoSub* s);
+    OdGeoObj* q54_obj_1412446c0(OdGeoSub* s);
+    OdGeoItem* q54_slot_1412479f0(OdGeoUnit* u, u32 slot);
+    i32       q54_id_141244d50(OdGeoItem* it);
+    i32       q54_ok_14124b320(OdGeoItem* it);
+    void      q54_hide_1413f0ea0(OdGeoSub* s, u32 idx, u32 sub);
+    void      q54_clr_1405e5c10(OdGeoObj* o, u32 slot);
+    void      q54_apply_141242a10(OdGeoUnit* u, OdGeoItem* it, u32 slot);
+    i32       q54_type_14140d520(OdGeoItem* it);
+    u32       q54_item_id_14140d3c0(OdGeoItem* it);
+    void      q54_set_1413f8980(OdGeoSub* s, u32 item_id, u32 slot);
+    void      q54_fin_141249854(OdGeoUnit* u);
+
+    void        s56_rel_14071eb90(void* p);
+    void*       s56_db_1408644b0(void* db, u32 id, u32 a, bool* found);
+    const char* s56_iname_141204a40(const OdItemErrEntryBody* it);
+    const char* s56_ifmt_14085ae20(const OdItemErrEntryBody* it);
+    const char* s56_rname_141204a20(const OdItemErrRecBody* r);
+    void        s56_fmt_1411f9554(char* dst, const char* fmt, const char* a, const char* b);
+    void*       s56_rec_1423765e0(u32 id);
+    bool        s56_attr_142376580(void* r, u32 idx, u32 mask);
+    void        s56_err_1415d9a00(u32 id, const char* msg);
+    extern u8 g_db_567[1];
+    extern const char kFmt_567[];
+}
+
+__forceinline bool OdItemErrSmart::has() const { return ptr != nullptr; }
+__forceinline OdItemErrSmart::operator bool() const { return has() != false; }
+__forceinline OdItemErrEntry* OdItemErrSmart::operator->() const { return ptr; }
+__forceinline OdItemErrSmart::~OdItemErrSmart() {
+    OdItemErrSmart* self = this;
+    if (self->ptr) s56_rel_14071eb90(self->ptr);
+}
+__forceinline const char* OdItemErrEntryBody::get_name() const { return s56_iname_141204a40(this); }
+__forceinline const char* OdItemErrEntryBody::get_fmt() const { return s56_ifmt_14085ae20(this); }
+__forceinline const char* OdItemErrRecBody::get_name() const { return s56_rname_141204a20(this); }
+template<typename T>
+__forceinline T* db_get_567(void* db, u32 id) {
+    bool found;
+    return static_cast<T*>(s56_db_1408644b0(db, id, 0, &found));
+}
+static __forceinline void s56_copy_512(char* dst, const char* src, size_t cap) {
+    char* d = dst;
+    const char* s = src;
+    size_t n = cap;
+    if (n != 0) {
+        while (--n != 0) {
+            if ((*d++ = *s++) == 0) break;
+        }
+    }
+    if (n == 0) {
+        if (cap != 0) *d = 0;
+        while (*s++) {}
+    }
+}
+
+extern "C" i32 od_geoset_sync_1412542D0(OdGeoUnit* u) {
+    if (!q54_chk_1412b88b0(u)) return 0;
+    OdGeoSub* s = q54_sub_1402db5c0(u);
+    i32 cls = q54_cls_141244830(s);
+    OdGeoObj* o = q54_obj_1412446c0(s);
+    for (u32 slot = 0; slot <= 0x12; ++slot) {
+        OdGeoItem* it = q54_slot_1412479f0(u, slot);
+        if (it) {
+            if (q54_id_141244d50(it)) {
+                if (!q54_ok_14124b320(it) || cls == 0) {
+                    switch (slot) {
+                    case 0xf:
+                        if (cls == 1 || cls == 0) {
+                            q54_hide_1413f0ea0(s, 0, 0);
+                        }
+                        break;
+                    case 0x10:
+                        if (cls == 1 || cls == 0) {
+                            q54_hide_1413f0ea0(s, 1, 0);
+                            q54_hide_1413f0ea0(s, 2, 0);
+                        }
+                        break;
+                    case 0x11:
+                        if (cls == 2 || cls == 0) {
+                            q54_hide_1413f0ea0(s, 0, 0);
+                        }
+                        if (cls == 2) {
+                            q54_hide_1413f0ea0(s, 1, 0);
+                            q54_hide_1413f0ea0(s, 0, 0);
+                        }
+                        break;
+                    default:
+                        if (!q54_ok_14124b320(it) && o) {
+                            q54_clr_1405e5c10(o, slot);
+                        }
+                        break;
+                    }
+                }
+            }
+            q54_apply_141242a10(u, it, slot);
+            if (it->flags == 0 && slot == 0xf) {
+                q54_hide_1413f0ea0(s, 0, 0);
+                q54_hide_1413f0ea0(s, 0, 1);
+                q54_hide_1413f0ea0(s, 0, 2);
+                q54_hide_1413f0ea0(s, 0, 3);
+            }
+            if (it->flags == 0 && slot == 0x10) {
+                OdGeoItem* mh = q54_slot_1412479f0(u, 0xf);
+                if (!mh || q54_type_14140d520(mh) != 0xf) {
+                    q54_hide_1413f0ea0(s, 2, 0);
+                    q54_hide_1413f0ea0(s, 2, 4);
+                    q54_hide_1413f0ea0(s, 2, 9);
+                    q54_hide_1413f0ea0(s, 1, 0);
+                }
+            }
+            q54_set_1413f8980(s, q54_item_id_14140d3c0(it), slot);
+        }
+    }
+    q54_fin_141249854(u);
+    return 1;
+}
+
+extern "C" void od_item_error_ext_1412567F4(u32 id, OdItemErrSmart sm) {
+    if (!static_cast<bool>(sm)) return;
+    OdItemErrRec* r = db_get_567<OdItemErrRec>(g_db_567, id);
+    if (!r) return;
+    char buf[0x200];
+    if (*s56_iname_141204a40(&sm.operator->()->body)) {
+        const char* f = s56_ifmt_14085ae20(&sm.operator->()->body);
+        const char* rn = s56_rname_141204a20(&r->body);
+        s56_fmt_1411f9554(buf, kFmt_567, rn, f);
+    } else {
+        const char* rn = s56_rname_141204a20(&r->body);
+        s56_copy_512(buf, rn, 0x200);
+    }
+    void* rec = s56_rec_1423765e0(id);
+    s56_err_1415d9a00(s56_attr_142376580(rec, 0, 0x10) ? 0x2c8 : 0x2c7, buf);
+}
+
+extern "C" void od_item_error_simple_141256AA8(u32 id, OdItemErrSmart sm) {
+    if (!static_cast<bool>(sm)) return;
+    OdItemErrRec* r = db_get_567<OdItemErrRec>(g_db_567, id);
+    if (!r) return;
+    char buf[0x200];
+    if (*s56_iname_141204a40(&sm.operator->()->body)) {
+        const char* f = s56_ifmt_14085ae20(&sm.operator->()->body);
+        const char* rn = s56_rname_141204a20(&r->body);
+        s56_fmt_1411f9554(buf, kFmt_567, rn, f);
+    } else {
+        const char* rn = s56_rname_141204a20(&r->body);
+        s56_copy_512(buf, rn, 0x200);
+    }
+    s56_err_1415d9a00(0x2c9, buf);
+}
+
 } // namespace wow

@@ -115044,9 +115044,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141253EEC,0x1253EEC,153,sub_141253EEC,wip,src/game/block_073.cpp,0x02A5EC14
 0x0000000141253F88,0x1253F88,110,sub_141253F88,wip,src/game/block_073.cpp,0x02A5EC4C
 0x0000000141253FF8,0x1253FF8,134,sub_141253FF8,todo,src/game/block_073.cpp,0x02A5EC98
-0x0000000141254080,0x1254080,621,sub_141254080,todo,src/game/block_073.cpp,0x02A5EBFC
+0x0000000141254080,0x1254080,592,sub_141254080,todo,src/game/block_073.cpp,0x02A5EBFC
 0x0000000141254210,0x01254210,40,cfg20_141254210,matched,src/game/cfg_lifter_v20_typed_globals.cpp,
-0x00000001412542F0,0x12542F0,182,sub_1412542F0,wip,src/game/block_073.cpp,0x02A5EBFC
+0x00000001412542D0,0x12542D0,706,od_geoset_sync_1412542D0,matched,src/data/error_dispatch.cpp,
 0x00000001412545B8,0x12545B8,309,sub_1412545B8,wip,src/game/block_073.cpp,0x02A5EDEC
 0x00000001412546c4,0x012546C4,195,db2_od_dynbuf_ensure_cap_46c4,matched,src/game/db2_od_wave2_mega.cpp,
 0x00000001412546F0,0x12546F0,92,sub_1412546F0,wip,src/game/block_073.cpp,0x02998634
@@ -115118,10 +115118,10 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141256220,0x01256220,7,sub_141256220,matched,src/game/gx_api.cpp,
 0x00000001412562DC,0x12562DC,875,sub_1412562DC,wip,src/game/block_073.cpp,0x02A5EDDC
 0x0000000141256670,0x1256670,183,sub_141256670,wip,src/game/block_073.cpp,0x02A54334
-0x0000000141256728,0x1256728,423,sub_141256728,todo,src/game/block_073.cpp,0x02A5ECC0
-0x00000001412568E8,0x12568E8,110,sub_1412568E8,wip,src/game/block_073.cpp,0x02A5EDE4
-0x0000000141256958,0x1256958,51,sub_141256958,todo,src/game/block_073.cpp,0x0298F710
-0x0000000141256CCC,0x1256CCC,304,sub_141256CCC,wip,src/game/block_073.cpp,0x0298FE58
+0x0000000141256728,0x1256728,204,sub_141256728,todo,src/game/block_073.cpp,0x02A5ECC0
+0x00000001412567F4,0x12567F4,690,od_item_error_ext_1412567F4,matched,src/data/error_dispatch.cpp,
+0x0000000141256AA8,0x1256AA8,619,od_item_error_simple_141256AA8,matched,src/data/error_dispatch.cpp,
+0x0000000141256D13,0x1256D13,233,sub_141256CCC,wip,src/game/block_073.cpp,0x0298FE58
 0x0000000141256DFC,0x1256DFC,224,od_visual_sync_141256DFC,matched,src/data/error_dispatch.cpp,
 0x0000000141256EDC,0x1256EDC,1,sub_141256EDC,wip,src/game/block_073.cpp,0x0298FE58
 0x0000000141257260,0x01257260,14,sub_141257260,matched,src/game/gx_api.cpp,
