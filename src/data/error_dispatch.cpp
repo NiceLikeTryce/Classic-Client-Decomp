@@ -2174,4 +2174,143 @@ extern "C" i32 od_height_update_14125B5AC(OdInteractUnit* u, float scale, i32 fo
     return 1;
 }
 
+extern "C" {
+    OdErrPayload* f40_get_140228f80(void* buf);
+    void  f40_fin_1418344e0(u32 id);
+    bool  f40_ok_1417c6e10(OdErrPkt* pkt);
+    void  f40_err_1415d9a00(u32 id, ...);
+    void  f40_clr_14186aca0(u32 a, u32 b);
+    u32   f42_hash_14093c0f0(const char* name);
+    void* f42_alloc_14020bca0(u64 sz, u32 align, const char* file, u32 hash, u32 line, u32 z);
+    void* f42_prep_140415c40(u64 sz, void* p);
+    OdQueryObj* f42_ctor_1412033d4(OdQueryObj* p, const void* src);
+    OdCastGuid* f42_key_14186a290(OdCastGuid* out, u32 id);
+    void* f42_find_1406f4ec0(void* db, OdQueryKey* key, OdCastGuid* g, void* cb, OdQueryObj* ctx, u64 z);
+    OdCastGuid* f42_zero_140427050(OdCastGuid* out);
+    void  f42_run_1412525c4(OdQueryKey* k, OdCastGuid* z, OdQueryObj* ctx, u32 f);
+    void  f42_cb_1412525c4();
+    OdScanSubE8* c44_sub_141244780(OdScanOther* o);
+    bool   c44_has_141249400(OdScanUnit* u, u16 kind);
+    u32    c44_cnt_141245d00(OdScanUnit* u);
+    OdScanBag* c44_bag_1410beb40(OdScanUnit* u, u32 idx);
+    OdScanItemVec* c44_vec_1411077e0(u32 id, u32* out_n);
+    bool   c44_ok_14124a160(OdScanBag* b, u32 idx);
+    int16_t c44_type_141200abc(OdScanItem* it);
+    float  c44_fval_1412451d0(OdScanBag* b, u32 idx);
+    i32    c44_ival_1411fd758(OdScanItem* it, u32 z);
+    const float* c44_min_141202740(const float* a, const float* b);
+    void* p56_get_1402db5c0(OdVisualUnit* u);
+    void* p56_obj_1412446c0(void* p);
+    void* p56_slot_1412479f0(OdVisualUnit* u, u32 slot);
+    u32   p56_id_14140d3c0(void* item);
+    bool  p56_chk_14124ac30(OdVisualSub180* s);
+    void  p56_set_1405d0670(void* o, u32 slot, u32 id, u32 z);
+    bool  p56_has_141257260(OdVisualSubE9A0* s);
+    bool  p56_loc_14124a170(OdVisualUnit* u);
+    void  p56_pkt_ctor_140a9c820(OdVisualPkt* p);
+    void  p56_pkt_dtor_1401ff120(OdVisualPkt* p);
+    void  p56_pkt_send_1402bd910(OdVisualPkt* p);
+    u8*   p56_pkt_buf_140228f80(void* p);
+    extern const char kTag_4f2[];
+    extern u8 g_db_4f2[1];
+    extern const float kInf_44;
+    extern const float kOne_44;
+}
+__forceinline OdQueryObj::OdQueryObj(const void* src) { f42_ctor_1412033d4(this, src); }
+__forceinline const u32& OdFlagArr2::operator[](size_t i) const { return d[i]; }
+__forceinline OdScanItem*& OdScanItemVec::operator[](u32 i) { return ptr[i]; }
+__forceinline int16_t OdScanItem::get_type() const { return c44_type_141200abc(const_cast<OdScanItem*>(this)); }
+__forceinline i32 OdScanItem::get_val(u32 z) const { return c44_ival_1411fd758(const_cast<OdScanItem*>(this), z); }
+__forceinline OdVisualPkt::OdVisualPkt() { p56_pkt_ctor_140a9c820(this); }
+__forceinline OdVisualPkt::~OdVisualPkt() { p56_pkt_dtor_1401ff120(this); }
+__forceinline void OdVisualPkt::send() { p56_pkt_send_1402bd910(this); }
+__forceinline u8* OdVisualPkt::buf() { return p56_pkt_buf_140228f80(buf_data); }
+
+static __forceinline void* alloc_obj_4f2(u64 sz) {
+    return f42_prep_140415c40(sz, f42_alloc_14020bca0(sz, 3, kTag_4f2, f42_hash_14093c0f0(kTag_4f2), 0x9ac, 0));
+}
+
+extern "C" void od_err_switch_14124F080(OdErrPkt* pkt) {
+    f40_fin_1418344e0(f40_get_140228f80(pkt->buf)->id);
+    if (f40_ok_1417c6e10(pkt)) {
+        switch (f40_get_140228f80(pkt->buf)->code) {
+        case 1:    f40_err_1415d9a00(0xa8); break;
+        case 0x15: f40_err_1415d9a00(0xa9); break;
+        case 6:    f40_err_1415d9a00(0xaa); break;
+        case 0x17: f40_err_1415d9a00(0xab); break;
+        case 0xc:  f40_err_1415d9a00(0xad); break;
+        case 0xd:
+        case 0x12: f40_err_1415d9a00(0xb0); break;
+        case 7:    f40_err_1415d9a00(0xb1); break;
+        case 0x1c: f40_err_1415d9a00(0xb2); break;
+        case 0x10: f40_err_1415d9a00(0xac); break;
+        case 0x1a: f40_err_1415d9a00(0x27c); break;
+        case 0x1e: f40_err_1415d9a00(0x353); break;
+        case 0x20: f40_err_1415d9a00(0xb3); break;
+        default:
+            if (f40_get_140228f80(pkt->buf)->text[0]) {
+                f40_err_1415d9a00(0xaf, f40_get_140228f80(pkt->buf)->text);
+            } else {
+                f40_err_1415d9a00(0xae);
+            }
+            break;
+        }
+    }
+    f40_clr_14186aca0(0, 0);
+}
+
+extern "C" void od_query_dispatch_14124F26C(void* a1, const void* src) {
+    OdQueryObj* obj = f42_ctor_1412033d4(static_cast<OdQueryObj*>(alloc_obj_4f2(0x98)), src);
+    OdCastGuid g;
+    void* rec = f42_find_1406f4ec0(g_db_4f2, &obj->id, f42_key_14186a290(&g, obj->id.id), (void*)&f42_cb_1412525c4, obj, 0);
+    if (rec) {
+        OdCastGuid z;
+        f42_run_1412525c4(&obj->id, f42_zero_140427050(&z), obj, 0);
+    }
+}
+
+extern "C" bool od_item_scan_1412441E8(OdScanUnit* u, float* out_a, float* out_b, OdScanOther* other) {
+    *out_a = kInf_44;
+    if (other) {
+        OdScanSubE8* s = c44_sub_141244780(other);
+        bool blocked = (s && (s->flags[1] & 0x40000)) ? true : false;
+        if (blocked) return false;
+    }
+    if (!c44_has_141249400(u, 0xe1)) return false;
+    if (c44_has_141249400(u, 0xe1)) {
+        for (u32 i = 0; i < c44_cnt_141245d00(u); ++i) {
+            OdScanBag* b = c44_bag_1410beb40(u, i);
+            u32 n;
+            OdScanItemVec* v = c44_vec_1411077e0(b->id, &n);
+            for (u32 j = 0; j < n; ++j) {
+                if (!v->ptr[j] || !c44_ok_14124a160(b, j)) continue;
+                if ((*v)[j]->get_type() != 0xe1) continue;
+                float f = c44_fval_1412451d0(b, j);
+                if (!(f >= *out_a)) {
+                    *out_a = f;
+                    if (v->ptr[j]->get_val(0)) {
+                        float iv = static_cast<float>(v->ptr[j]->get_val(0));
+                        float a1 = *out_a + kOne_44;
+                        *out_b = *c44_min_141202740(&a1, &iv);
+                    }
+                }
+            }
+        }
+    }
+    return (*out_a < kInf_44) ? 1 : 0;
+}
+
+extern "C" void od_visual_sync_141256DFC(OdVisualUnit* u) {
+    void* o = p56_obj_1412446c0(p56_get_1402db5c0(u));
+    void* it = p56_slot_1412479f0(u, 0);
+    if (it && p56_id_14140d3c0(it) && p56_chk_14124ac30(&u->sub180) && o) {
+        p56_set_1405d0670(o, 0, p56_id_14140d3c0(it), 0);
+    }
+    if (!p56_has_141257260(&u->sube9a0) && p56_loc_14124a170(u)) {
+        OdVisualPkt p;
+        *p56_pkt_buf_140228f80(p.buf_data) = 1;
+        p.send();
+    }
+}
+
 } // namespace wow

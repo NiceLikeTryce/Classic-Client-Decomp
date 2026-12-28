@@ -1751,4 +1751,78 @@ struct OdHeightRec {
     OdHeightVal f18;                  // +0x18
 };
 
+// Verified Tier 1 /Od quest/item error & dispatch layouts (0x14124F080 492B, 0x14124F26C 223B, 0x1412441E8 711B, 0x141256DFC 224B, mm=0).
+struct OdErrPayload {
+    i32 code;                         // +0x00
+    u8  pad04;
+    char text[0x203];                 // +0x05
+    u32 id;                           // +0x208
+};
+struct OdErrPkt {
+    u8 pad00[0x20];
+    u8 buf[1];                        // +0x20
+};
+struct OdQueryKey {
+    u32 id;
+};
+struct OdQueryObj {
+    OdQueryKey id;                    // +0x00
+    u8 pad04[0x94];
+    OdQueryObj(const void* src);
+};
+static_assert(sizeof(OdQueryObj) == 0x98, "OdQueryObj size");
+
+struct OdFlagArr2 {
+    u32 d[2];
+    const u32& operator[](size_t i) const;
+};
+struct OdScanSubE8 {
+    u8 pad00[0xe8];
+    OdFlagArr2 flags;                 // +0xe8
+};
+struct OdScanItem {
+    u8 pad[1];
+    int16_t get_type() const;
+    i32 get_val(u32 z) const;
+};
+struct OdScanItemVec {
+    u32 count;                        // +0x00
+    u32 pad04;
+    OdScanItem** ptr;                 // +0x08
+    OdScanItem*& operator[](u32 i);
+};
+struct OdScanBag {
+    u8 pad00[0x88];
+    u32 id;                           // +0x88
+};
+struct OdScanUnit {
+    u8 pad[1];
+};
+struct OdScanOther {
+    u8 pad[1];
+};
+struct OdVisualSub180 {
+    u8 pad[1];
+};
+struct OdVisualSubE9A0 {
+    u8 pad[1];
+};
+struct OdVisualUnit {
+    u8 pad00[0x180];
+    OdVisualSub180 sub180;            // +0x180
+    u8 pad181[0xe81f];
+    OdVisualSubE9A0 sube9a0;          // +0xe9a0
+};
+static_assert(offsetof(OdVisualUnit, sub180) == 0x180, "OdVisualUnit::sub180 offset");
+static_assert(offsetof(OdVisualUnit, sube9a0) == 0xe9a0, "OdVisualUnit::sube9a0 offset");
+
+struct OdVisualPkt {
+    u8 pad[0x20];
+    u8 buf_data[0x10];
+    OdVisualPkt();
+    ~OdVisualPkt();
+    void send();
+    u8* buf();
+};
+
 } // namespace wow
