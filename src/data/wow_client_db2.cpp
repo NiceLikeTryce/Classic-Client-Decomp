@@ -777,4 +777,39 @@ extern "C" void db2_insertion_sort_ptr_14085DF10(void** first, void** last, Db2V
     }
 }
 
+static __forceinline void db2_push_heap_hole_ptr(
+    void** first, int64_t hole, int64_t top, void* val, Db2VoidPred pred) noexcept {
+    for (int64_t p = (hole - 1) >> 1; hole > top && pred(first[p], val); p = (hole - 1) >> 1) {
+        first[hole] = first[p];
+        hole = p;
+    }
+    first[hole] = val;
+}
+
+static __forceinline void db2_pop_heap_hole_ptr(
+    void** first, int64_t hole, int64_t bottom, void* val, Db2VoidPred pred) noexcept {
+    int64_t top = hole;
+    int64_t idx = 2 * hole + 2;
+    while (idx < bottom) {
+        if (pred(first[idx], first[idx - 1])) --idx;
+        first[hole] = first[idx];
+        hole = idx;
+        idx = 2 * idx + 2;
+    }
+    if (idx == bottom) {
+        first[hole] = first[idx - 1];
+        hole = idx - 1;
+    }
+    db2_push_heap_hole_ptr(first, hole, top, val, pred);
+}
+
+extern "C" void db2_make_heap_ptr_14085F740(void** first, void** last, Db2VoidPred pred) noexcept {
+    int64_t bottom = last - first;
+    if (bottom < 2) return;
+    for (int64_t top = (bottom >> 1) - 1; ; --top) {
+        db2_pop_heap_hole_ptr(first, top, bottom, first[top], pred);
+        if (top == 0) break;
+    }
+}
+
 } // namespace wow

@@ -54673,8 +54673,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014085F470,0x85F470,27,sub_14085F470,wip,src/game/block_033.cpp,0x029BBA60
 0x000000014085F48B,0x85F48B,85,sub_14085F48B,wip,src/game/block_033.cpp,0x029FC710
 0x000000014085F4E0,0x85F4E0,607,db2_heapsort_16_14085F4E0,matched,src/data/wow_client_db2.cpp,
-0x000000014085F73F,0x85F73F,63,sub_14085F6F0,wip,src/game/block_033.cpp,0x029FC844
-0x000000014085F768,0x85F768,13,sub_14085F768,wip,src/game/block_033.cpp,0x029FC864
+0x000000014085F73F,0x85F73F,1,sub_14085F6F0,wip,src/game/block_033.cpp,0x029FC844
+0x000000014085F740,0x85F740,255,db2_make_heap_ptr_14085F740,matched,src/data/wow_client_db2.cpp,
 0x000000014085F840,0x85F840,339,db2_make_heap_16_14085F840,matched,src/data/wow_client_db2.cpp,
 0x000000014085F993,0x85F993,13,sub_14085F940,wip,src/game/block_033.cpp,0x0298F778
 0x000000014085F9A0,0x85F9A0,257,db2_sort_heap_ptr_14085F9A0,matched,src/data/wow_client_db2.cpp,
