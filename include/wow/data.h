@@ -2203,4 +2203,145 @@ struct OdMoveVec5C {
     u64* end();
 };
 
+// Verified Tier 1 /Od spell-slot, name-set, relation-check, event-batch, and unit-clear layouts
+// (0x141257328, 0x14124ED88, 0x141246B18, 0x14123EB24, 0x141251180, 0x14125127C).
+struct OdRec573Body {
+    u8 pad[1];
+};
+struct OdRec573 {
+    OdRec573Body body;
+    char get_kind();
+    u32 get_mask();
+};
+struct OdSub573Body {
+    u8 pad[1];
+};
+struct OdSub573 {
+    OdSub573Body body;
+    i32 get_type();
+};
+struct OdPair573 {
+    u8 kind;
+    u8 idx;
+};
+struct OdUnit573 {
+    virtual void v000(); virtual void v008(); virtual void v010(); virtual void v018();
+    virtual void v020(); virtual void v028(); virtual void v030(); virtual void v038();
+    virtual void v040(); virtual void v048(); virtual void v050(); virtual void v058();
+    virtual void v060(); virtual void v068(); virtual void v070(); virtual void v078();
+    virtual void v080(); virtual void v088(); virtual void v090(); virtual void v098();
+    virtual void v0a0(); virtual void v0a8(); virtual void v0b0(); virtual void v0b8();
+    virtual void v0c0(); virtual void v0c8(); virtual void v0d0(); virtual void v0d8();
+    virtual void v0e0(); virtual void v0e8(); virtual void v0f0(); virtual void v0f8();
+    virtual void v100(); virtual void v108(); virtual void v110(); virtual void v118();
+    virtual void v120(); virtual void v128(); virtual void v130(); virtual void v138();
+    virtual void v140(); virtual void v148(); virtual void v150(); virtual void v158();
+    virtual void v160(); virtual void v168(); virtual void v170(); virtual void v178();
+    virtual void v180(); virtual void v188(); virtual void v190(); virtual void v198();
+    virtual void v1a0(); virtual void v1a8(); virtual void v1b0(); virtual void v1b8();
+    virtual void v1c0(); virtual void v1c8(); virtual void v1d0(); virtual void v1d8();
+    virtual void v1e0(); virtual void v1e8(); virtual void v1f0(); virtual void v1f8();
+    virtual void v200(); virtual void v208(); virtual void v210(); virtual void v218();
+    virtual void v220(); virtual void v228(); virtual void v230(); virtual void v238();
+    virtual void v240(); virtual void v248(); virtual void v250(); virtual void v258();
+    virtual void v260(); virtual void v268(); virtual void v270(); virtual void v278();
+    virtual void v280(); virtual void v288(); virtual void v290(); virtual void v298();
+    virtual void v2a0(); virtual void v2a8(); virtual void v2b0(); virtual void v2b8();
+    virtual void v2c0(); virtual void v2c8(); virtual void v2d0(); virtual void v2d8();
+    virtual void v2e0(); virtual void v2e8(); virtual void v2f0(); virtual void v2f8();
+    virtual void v300(); virtual void v308(); virtual void v310(); virtual void v318();
+    virtual void v320(); virtual void v328(); virtual void v330(); virtual void v338();
+    virtual void v340(); virtual void v348(); virtual void v350(); virtual void v358();
+    virtual void v360(); virtual void v368(); virtual void v370(); virtual void v378();
+    virtual void v380();
+    virtual OdPair573* get_pair(u32 idx, u32 z);
+};
+struct OdU32Vec573 {
+    u32 count;
+    u32 pad04;
+    u32* ptr;
+    u32 size() const;
+    u32& operator[](u8 i);
+};
+
+struct OdGuid4ED {
+    float a;
+    float b;
+    float c;
+    float d;
+};
+struct OdUnit4ED {
+    u8 pad00[0x180];
+    u8 sub180[1];
+};
+struct OdRec4ED {
+    u8 pad00[0x18];
+    char name[0x80];
+};
+
+struct OdUnit46B {
+    u8 pad00[0xe9a0];
+    u8 sube9a0[1];
+};
+struct OdRec46B {
+    u8 pad00[0x40];
+    u32 id;
+};
+struct OdEntry46BBody {
+    u8 b[0x208];
+};
+struct OdEntry46B {
+    OdEntry46BBody body;
+    u32 get_id() const;
+};
+static_assert(sizeof(OdEntry46B) == 0x208, "OdEntry46B size");
+struct OdVec46B {
+    u32 count;
+    u32 pad04;
+    OdEntry46B* ptr;
+    u32 size() const;
+    OdEntry46B& operator[](u32 i);
+};
+struct OdKey46B {
+    u32 v;
+};
+
+struct OdElem3EB {
+    u32 f00;
+    u8  f04;
+    u8  pad[0x13];
+};
+static_assert(sizeof(OdElem3EB) == 0x18, "OdElem3EB size");
+struct OdVec3EB {
+    OdElem3EB* ptr;
+    u64 count;
+    u64 size() const;
+    OdElem3EB& operator[](u32 i);
+};
+struct OdPay3EB {
+    u8 f00;
+    u8 f01;
+    u8 pad02[6];
+    OdGuid4ED g08;
+    OdGuid4ED g18;
+    u32 f28;
+    u8 pad2c[4];
+    OdVec3EB entries;
+};
+struct OdPkt3EB {
+    u8 pad[0x20];
+    u8 buf[1];
+};
+
+struct OdUnit511 {
+    u8 pad00[0x10];
+    u8 sub10[1];
+};
+struct OdIter511 {
+    u8 b[8];
+    void next();
+    bool ne(const OdIter511* o) const;
+    const u32& deref() const;
+};
+
 } // namespace wow
