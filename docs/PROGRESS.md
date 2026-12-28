@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90281 / 244639 (36.90%)
-- **Matched bytes (100% byte-exact)**: 11418948 / 41783425 (27.33%)
-- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.33%** total rebuilt)
-- **Work in progress**: 123824 functions (23564206 bytes)
+- **Matched functions (100% byte-exact)**: 90283 / 244624 (36.91%)
+- **Matched bytes (100% byte-exact)**: 11423175 / 41783576 (27.34%)
+- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.34%** total rebuilt)
+- **Work in progress**: 123810 functions (23561646 bytes)
 
 ## Top Modules / Blocks
 
@@ -45,9 +45,9 @@
 | `src/data/mem_shared_ptr.cpp` | 1 | 187 | 1 | 0 |
 | `src/data/metric_set.cpp` | 8 | 3931 | 8 | 0 |
 | `src/data/state_apply.cpp` | 1 | 3209 | 1 | 0 |
+| `src/data/telemetry_context.cpp` | 3 | 4246 | 3 | 0 |
 | `src/data/wow_client_db2.cpp` | 40 | 8480 | 40 | 0 |
 | `src/game/action_11bb.cpp` | 10 | 2870 | 10 | 0 |
 | `src/game/atexit_dtor.cpp` | 70 | 7748 | 70 | 0 |
 | `src/game/bgs_log_error_mega.cpp` | 7 | 3378 | 7 | 0 |
-| `src/game/bgs_rpc_stub_mega.cpp` | 6 | 1332 | 6 | 0 |
-| ... (1356 more blocks in `progress.json`) | | | | |
+| ... (1357 more blocks in `progress.json`) | | | | |
