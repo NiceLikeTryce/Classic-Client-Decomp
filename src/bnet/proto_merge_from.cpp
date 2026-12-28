@@ -55,6 +55,7 @@ extern "C" {
     void* pmf_mut_sub(void* self) noexcept;
     void  pmf_sub_merge(void* dst, const void* src) noexcept;
     void  pmf_rep_merge(void* dst, const void* src) noexcept;
+    void  pmf_ext_merge(void* dst, const void* src) noexcept; // 0x142221DE0
     extern PmfBlzStr* g_pmf_empty_string;
     extern const struct ConnectionMsg54B90* g_conn_54b90_default;
 }
@@ -368,6 +369,380 @@ extern "C" __declspec(noinline) void pb_msg_merge_from_141E5EFD0(PbMsg_141E5EFD0
         }
     }
     pmf_ufs_merge_bnet(self->raw + 0x8, from->raw + 0x8);
+}
+
+// 0x14223E520 (910B) — protobuf Message::MergeFrom
+struct PbMsg_14223E520 {
+    u8 raw[131];
+    __forceinline u32 h_38() const noexcept { return *reinterpret_cast<const u32*>(raw + 0x38); }
+    __forceinline u32& hr_38() noexcept { return *reinterpret_cast<u32*>(raw + 0x38); }
+    __forceinline bool has_0_0() const noexcept { return (h_38() & 0x1u) != 0; }
+    __forceinline bool has_0_1() const noexcept { return (h_38() & 0x2u) != 0; }
+    __forceinline bool has_0_2() const noexcept { return (h_38() & 0x4u) != 0; }
+    __forceinline bool has_0_3() const noexcept { return (h_38() & 0x8u) != 0; }
+    __forceinline bool has_0_4() const noexcept { return (h_38() & 0x10u) != 0; }
+    __forceinline bool has_0_5() const noexcept { return (h_38() & 0x20u) != 0; }
+    __forceinline bool has_0_6() const noexcept { return (h_38() & 0x40u) != 0; }
+    __forceinline bool has_0_7() const noexcept { return (h_38() & 0x80u) != 0; }
+    __forceinline bool has_1_0() const noexcept { return (h_38() & 0x100u) != 0; }
+    __forceinline bool has_1_1() const noexcept { return (h_38() & 0x200u) != 0; }
+    __forceinline bool has_1_2() const noexcept { return (h_38() & 0x400u) != 0; }
+};
+extern "C" const PbMsg_14223E520* g_def_14223E520;
+extern "C" __declspec(noinline) void pb_msg_merge_from_14223E520(PbMsg_14223E520* self, const PbMsg_14223E520* from) noexcept {
+    (from != self) ? (void)0 : (PmfLogFinisher() = (PmfLogMessage(3, kBnetMfPbCc, 0x15A1) << "CHECK failed: (&from) != (this): "));
+    pmf_rep_merge(self->raw + 0x60, from->raw + 0x60);
+    if ((from->h_38() & 0xFFu) != 0) {
+        if (from->has_0_0()) {
+            pmf_set_str_a(&self->hr_38(), 0x1u, reinterpret_cast<PmfBlzStr**>(self->raw + 0x40), *reinterpret_cast<PmfBlzStr* const*>(from->raw + 0x40), 0x139C);
+        }
+        if (from->has_0_1()) {
+            pmf_set_str_a(&self->hr_38(), 0x2u, reinterpret_cast<PmfBlzStr**>(self->raw + 0x48), *reinterpret_cast<PmfBlzStr* const*>(from->raw + 0x48), 0x13E8);
+        }
+        if (from->has_0_2()) {
+            u8 v = *reinterpret_cast<const u8*>(from->raw + 0x50); self->hr_38() |= 0x4u; *reinterpret_cast<u8*>(self->raw + 0x50) = v;
+        }
+        if (from->has_0_3()) {
+            u8 v = *reinterpret_cast<const u8*>(from->raw + 0x51); self->hr_38() |= 0x8u; *reinterpret_cast<u8*>(self->raw + 0x51) = v;
+        }
+        if (from->has_0_4()) {
+            u8 v = *reinterpret_cast<const u8*>(from->raw + 0x52); self->hr_38() |= 0x10u; *reinterpret_cast<u8*>(self->raw + 0x52) = v;
+        }
+        if (from->has_0_5()) {
+            u32 v = *reinterpret_cast<const u32*>(from->raw + 0x54); self->hr_38() |= 0x20u; *reinterpret_cast<u32*>(self->raw + 0x54) = v;
+        }
+        if (from->has_0_6()) {
+            pmf_set_str_a(&self->hr_38(), 0x40u, reinterpret_cast<PmfBlzStr**>(self->raw + 0x58), *reinterpret_cast<PmfBlzStr* const*>(from->raw + 0x58), 0x1495);
+        }
+        if (from->has_0_7()) {
+            u8 v = *reinterpret_cast<const u8*>(from->raw + 0x53); self->hr_38() |= 0x80u; *reinterpret_cast<u8*>(self->raw + 0x53) = v;
+        }
+    }
+    if ((from->h_38() & 0xFF00u) != 0) {
+        if (from->has_1_0()) {
+            u8 v = *reinterpret_cast<const u8*>(from->raw + 0x78); self->hr_38() |= 0x100u; *reinterpret_cast<u8*>(self->raw + 0x78) = v;
+        }
+        if (from->has_1_1()) {
+            u8 v = *reinterpret_cast<const u8*>(from->raw + 0x79); self->hr_38() |= 0x200u; *reinterpret_cast<u8*>(self->raw + 0x79) = v;
+        }
+        if (from->has_1_2()) {
+            u8 v = *reinterpret_cast<const u8*>(from->raw + 0x7A); self->hr_38() |= 0x400u; *reinterpret_cast<u8*>(self->raw + 0x7A) = v;
+        }
+    }
+    pmf_ext_merge(self->raw + 0x8, from->raw + 0x8);
+    pmf_ufs_merge_bnet(self->raw + 0x30, from->raw + 0x30);
+}
+
+// 0x141DDE210 (852B) — protobuf Message::MergeFrom
+struct PbMsg_141DDE210 {
+    u8 raw[116];
+    __forceinline u32 h_10() const noexcept { return *reinterpret_cast<const u32*>(raw + 0x10); }
+    __forceinline u32& hr_10() noexcept { return *reinterpret_cast<u32*>(raw + 0x10); }
+    __forceinline bool has_0_0() const noexcept { return (h_10() & 0x1u) != 0; }
+    __forceinline bool has_0_1() const noexcept { return (h_10() & 0x4u) != 0; }
+    __forceinline bool has_0_2() const noexcept { return (h_10() & 0x8u) != 0; }
+    __forceinline bool has_0_3() const noexcept { return (h_10() & 0x10u) != 0; }
+    __forceinline bool has_0_4() const noexcept { return (h_10() & 0x20u) != 0; }
+    __forceinline bool has_0_5() const noexcept { return (h_10() & 0x40u) != 0; }
+    __forceinline bool has_0_6() const noexcept { return (h_10() & 0x80u) != 0; }
+    __forceinline bool has_1_0() const noexcept { return (h_10() & 0x100u) != 0; }
+};
+extern "C" const PbMsg_141DDE210* g_def_141DDE210;
+extern "C" __declspec(noinline) void pb_msg_merge_from_141DDE210(PbMsg_141DDE210* self, const PbMsg_141DDE210* from) noexcept {
+    (from != self) ? (void)0 : (PmfLogFinisher() = (PmfLogMessage(3, kBnetMfPbCc, 0x13B6) << "CHECK failed: (&from) != (this): "));
+    pmf_rep_merge(self->raw + 0x20, from->raw + 0x20);
+    if ((from->h_10() & 0xFFu) != 0) {
+        if (from->has_0_0()) {
+            u64 v = *reinterpret_cast<const u64*>(from->raw + 0x18); self->hr_10() |= 0x1u; *reinterpret_cast<u64*>(self->raw + 0x18) = v;
+        }
+        if (from->has_0_1()) {
+            pmf_set_str_a(&self->hr_10(), 0x4u, reinterpret_cast<PmfBlzStr**>(self->raw + 0x38), *reinterpret_cast<PmfBlzStr* const*>(from->raw + 0x38), 0x10B6);
+        }
+        if (from->has_0_2()) {
+            pmf_set_str_a(&self->hr_10(), 0x8u, reinterpret_cast<PmfBlzStr**>(self->raw + 0x40), *reinterpret_cast<PmfBlzStr* const*>(from->raw + 0x40), 0x1102);
+        }
+        if (from->has_0_3()) {
+            void* d = pmf_mut_sub(self); const void* sp = *reinterpret_cast<void* const*>(from->raw + 0x48);
+            pmf_sub_merge(d, sp ? sp : *reinterpret_cast<void* const*>(g_def_141DDE210->raw + 0x48));
+        }
+        if (from->has_0_4()) {
+            void* d = pmf_mut_sub(self); const void* sp = *reinterpret_cast<void* const*>(from->raw + 0x50);
+            pmf_sub_merge(d, sp ? sp : *reinterpret_cast<void* const*>(g_def_141DDE210->raw + 0x50));
+        }
+        if (from->has_0_5()) {
+            u32 v = *reinterpret_cast<const u32*>(from->raw + 0x68); self->hr_10() |= 0x40u; *reinterpret_cast<u32*>(self->raw + 0x68) = v;
+        }
+        if (from->has_0_6()) {
+            void* d = pmf_mut_sub(self); const void* sp = *reinterpret_cast<void* const*>(from->raw + 0x58);
+            pmf_sub_merge(d, sp ? sp : *reinterpret_cast<void* const*>(g_def_141DDE210->raw + 0x58));
+        }
+    }
+    if ((from->h_10() & 0xFF00u) != 0) {
+        if (from->has_1_0()) {
+            pmf_set_str_a(&self->hr_10(), 0x100u, reinterpret_cast<PmfBlzStr**>(self->raw + 0x60), *reinterpret_cast<PmfBlzStr* const*>(from->raw + 0x60), 0x11E2);
+        }
+    }
+    pmf_ufs_merge_bnet(self->raw + 0x8, from->raw + 0x8);
+}
+
+// 0x141DDDAA0 (765B) — protobuf Message::MergeFrom
+struct PbMsg_141DDDAA0 {
+    u8 raw[116];
+    __forceinline u32 h_10() const noexcept { return *reinterpret_cast<const u32*>(raw + 0x10); }
+    __forceinline u32& hr_10() noexcept { return *reinterpret_cast<u32*>(raw + 0x10); }
+    __forceinline bool has_0_0() const noexcept { return (h_10() & 0x1u) != 0; }
+    __forceinline bool has_0_1() const noexcept { return (h_10() & 0x2u) != 0; }
+    __forceinline bool has_0_2() const noexcept { return (h_10() & 0x4u) != 0; }
+    __forceinline bool has_0_3() const noexcept { return (h_10() & 0x8u) != 0; }
+    __forceinline bool has_0_4() const noexcept { return (h_10() & 0x10u) != 0; }
+    __forceinline bool has_0_5() const noexcept { return (h_10() & 0x20u) != 0; }
+    __forceinline bool has_0_6() const noexcept { return (h_10() & 0x40u) != 0; }
+    __forceinline bool has_0_7() const noexcept { return (h_10() & 0x80u) != 0; }
+    __forceinline bool has_1_0() const noexcept { return (h_10() & 0x200u) != 0; }
+};
+extern "C" const PbMsg_141DDDAA0* g_def_141DDDAA0;
+extern "C" __declspec(noinline) void pb_msg_merge_from_141DDDAA0(PbMsg_141DDDAA0* self, const PbMsg_141DDDAA0* from) noexcept {
+    (from != self) ? (void)0 : (PmfLogFinisher() = (PmfLogMessage(3, kBnetMfPbCc, 0xE2F) << "CHECK failed: (&from) != (this): "));
+    pmf_rep_merge(self->raw + 0x48, from->raw + 0x48);
+    if ((from->h_10() & 0xFFu) != 0) {
+        if (from->has_0_0()) {
+            u64 v = *reinterpret_cast<const u64*>(from->raw + 0x18); self->hr_10() |= 0x1u; *reinterpret_cast<u64*>(self->raw + 0x18) = v;
+        }
+        if (from->has_0_1()) {
+            void* d = pmf_mut_sub(self); const void* sp = *reinterpret_cast<void* const*>(from->raw + 0x20);
+            pmf_sub_merge(d, sp ? sp : *reinterpret_cast<void* const*>(g_def_141DDDAA0->raw + 0x20));
+        }
+        if (from->has_0_2()) {
+            pmf_set_str_a(&self->hr_10(), 0x4u, reinterpret_cast<PmfBlzStr**>(self->raw + 0x28), *reinterpret_cast<PmfBlzStr* const*>(from->raw + 0x28), 0xD5C);
+        }
+        if (from->has_0_3()) {
+            pmf_set_str_a(&self->hr_10(), 0x8u, reinterpret_cast<PmfBlzStr**>(self->raw + 0x30), *reinterpret_cast<PmfBlzStr* const*>(from->raw + 0x30), 0xDA8);
+        }
+        if (from->has_0_4()) {
+            void* d = pmf_mut_sub(self); const void* sp = *reinterpret_cast<void* const*>(from->raw + 0x38);
+            pmf_sub_merge(d, sp ? sp : *reinterpret_cast<void* const*>(g_def_141DDDAA0->raw + 0x38));
+        }
+        if (from->has_0_5()) {
+            u32 v = *reinterpret_cast<const u32*>(from->raw + 0x40); self->hr_10() |= 0x20u; *reinterpret_cast<u32*>(self->raw + 0x40) = v;
+        }
+        if (from->has_0_6()) {
+            u32 v = *reinterpret_cast<const u32*>(from->raw + 0x44); self->hr_10() |= 0x40u; *reinterpret_cast<u32*>(self->raw + 0x44) = v;
+        }
+        if (from->has_0_7()) {
+            u32 v = *reinterpret_cast<const u32*>(from->raw + 0x68); self->hr_10() |= 0x80u; *reinterpret_cast<u32*>(self->raw + 0x68) = v;
+        }
+    }
+    if ((from->h_10() & 0x1FE00u) != 0) {
+        if (from->has_1_0()) {
+            u64 v = *reinterpret_cast<const u64*>(from->raw + 0x60); self->hr_10() |= 0x200u; *reinterpret_cast<u64*>(self->raw + 0x60) = v;
+        }
+    }
+    pmf_ufs_merge_bnet(self->raw + 0x8, from->raw + 0x8);
+}
+
+// 0x141DABED0 (520B) — protobuf Message::MergeFrom
+struct PbMsg_141DABED0 {
+    u8 raw[84];
+    __forceinline u32 h_10() const noexcept { return *reinterpret_cast<const u32*>(raw + 0x10); }
+    __forceinline u32& hr_10() noexcept { return *reinterpret_cast<u32*>(raw + 0x10); }
+    __forceinline bool has_0_0() const noexcept { return (h_10() & 0x1u) != 0; }
+    __forceinline bool has_0_1() const noexcept { return (h_10() & 0x2u) != 0; }
+    __forceinline bool has_0_2() const noexcept { return (h_10() & 0x4u) != 0; }
+    __forceinline bool has_0_3() const noexcept { return (h_10() & 0x8u) != 0; }
+    __forceinline bool has_0_4() const noexcept { return (h_10() & 0x10u) != 0; }
+    __forceinline bool has_0_5() const noexcept { return (h_10() & 0x20u) != 0; }
+    __forceinline bool has_0_6() const noexcept { return (h_10() & 0x80u) != 0; }
+    __forceinline bool has_1_0() const noexcept { return (h_10() & 0x100u) != 0; }
+};
+extern "C" const PbMsg_141DABED0* g_def_141DABED0;
+extern "C" __declspec(noinline) void pb_msg_merge_from_141DABED0(PbMsg_141DABED0* self, const PbMsg_141DABED0* from) noexcept {
+    (from != self) ? (void)0 : (PmfLogFinisher() = (PmfLogMessage(3, kBnetMfPbCc, 0x1F40) << "CHECK failed: (&from) != (this): "));
+    pmf_rep_merge(self->raw + 0x28, from->raw + 0x28);
+    if ((from->h_10() & 0xFFu) != 0) {
+        if (from->has_0_0()) {
+            u8 v = *reinterpret_cast<const u8*>(from->raw + 0x18); self->hr_10() |= 0x1u; *reinterpret_cast<u8*>(self->raw + 0x18) = v;
+        }
+        if (from->has_0_1()) {
+            u8 v = *reinterpret_cast<const u8*>(from->raw + 0x19); self->hr_10() |= 0x2u; *reinterpret_cast<u8*>(self->raw + 0x19) = v;
+        }
+        if (from->has_0_2()) {
+            u8 v = *reinterpret_cast<const u8*>(from->raw + 0x1A); self->hr_10() |= 0x4u; *reinterpret_cast<u8*>(self->raw + 0x1A) = v;
+        }
+        if (from->has_0_3()) {
+            u8 v = *reinterpret_cast<const u8*>(from->raw + 0x1B); self->hr_10() |= 0x8u; *reinterpret_cast<u8*>(self->raw + 0x1B) = v;
+        }
+        if (from->has_0_4()) {
+            pmf_set_str_b(&self->hr_10(), 0x10u, reinterpret_cast<PmfBlzStr**>(self->raw + 0x20), *reinterpret_cast<PmfBlzStr* const*>(from->raw + 0x20), 0x1B36);
+        }
+        if (from->has_0_5()) {
+            u32 v = *reinterpret_cast<const u32*>(from->raw + 0x1C); self->hr_10() |= 0x20u; *reinterpret_cast<u32*>(self->raw + 0x1C) = v;
+        }
+        if (from->has_0_6()) {
+            u32 v = *reinterpret_cast<const u32*>(from->raw + 0x48); self->hr_10() |= 0x80u; *reinterpret_cast<u32*>(self->raw + 0x48) = v;
+        }
+    }
+    if ((from->h_10() & 0xFF00u) != 0) {
+        if (from->has_1_0()) {
+            u64 v = *reinterpret_cast<const u64*>(from->raw + 0x40); self->hr_10() |= 0x100u; *reinterpret_cast<u64*>(self->raw + 0x40) = v;
+        }
+    }
+    pmf_ufs_merge_bnet(self->raw + 0x8, from->raw + 0x8);
+}
+
+// 0x14223DCC0 (469B) — protobuf Message::MergeFrom
+struct PbMsg_14223DCC0 {
+    u8 raw[96];
+    __forceinline u32 h_38() const noexcept { return *reinterpret_cast<const u32*>(raw + 0x38); }
+    __forceinline u32& hr_38() noexcept { return *reinterpret_cast<u32*>(raw + 0x38); }
+    __forceinline bool has_0_0() const noexcept { return (h_38() & 0x1u) != 0; }
+    __forceinline bool has_0_1() const noexcept { return (h_38() & 0x2u) != 0; }
+    __forceinline bool has_0_2() const noexcept { return (h_38() & 0x4u) != 0; }
+    __forceinline bool has_0_3() const noexcept { return (h_38() & 0x8u) != 0; }
+    __forceinline bool has_0_4() const noexcept { return (h_38() & 0x10u) != 0; }
+    __forceinline bool has_0_5() const noexcept { return (h_38() & 0x20u) != 0; }
+};
+extern "C" const PbMsg_14223DCC0* g_def_14223DCC0;
+extern "C" __declspec(noinline) void pb_msg_merge_from_14223DCC0(PbMsg_14223DCC0* self, const PbMsg_14223DCC0* from) noexcept {
+    (from != self) ? (void)0 : (PmfLogFinisher() = (PmfLogMessage(3, kBnetMfPbCc, 0x1936) << "CHECK failed: (&from) != (this): "));
+    pmf_rep_merge(self->raw + 0x50, from->raw + 0x50);
+    if ((from->h_38() & 0xFFu) != 0) {
+        if (from->has_0_0()) {
+            u32 v = *reinterpret_cast<const u32*>(from->raw + 0x40); self->hr_38() |= 0x1u; *reinterpret_cast<u32*>(self->raw + 0x40) = v;
+        }
+        if (from->has_0_1()) {
+            u8 v = *reinterpret_cast<const u8*>(from->raw + 0x44); self->hr_38() |= 0x2u; *reinterpret_cast<u8*>(self->raw + 0x44) = v;
+        }
+        if (from->has_0_2()) {
+            u8 v = *reinterpret_cast<const u8*>(from->raw + 0x45); self->hr_38() |= 0x4u; *reinterpret_cast<u8*>(self->raw + 0x45) = v;
+        }
+        if (from->has_0_3()) {
+            u8 v = *reinterpret_cast<const u8*>(from->raw + 0x46); self->hr_38() |= 0x8u; *reinterpret_cast<u8*>(self->raw + 0x46) = v;
+        }
+        if (from->has_0_4()) {
+            pmf_set_str_b(&self->hr_38(), 0x10u, reinterpret_cast<PmfBlzStr**>(self->raw + 0x48), *reinterpret_cast<PmfBlzStr* const*>(from->raw + 0x48), 0x162E);
+        }
+        if (from->has_0_5()) {
+            u8 v = *reinterpret_cast<const u8*>(from->raw + 0x47); self->hr_38() |= 0x20u; *reinterpret_cast<u8*>(self->raw + 0x47) = v;
+        }
+    }
+    pmf_ext_merge(self->raw + 0x8, from->raw + 0x8);
+    pmf_ufs_merge_bnet(self->raw + 0x30, from->raw + 0x30);
+}
+
+// 0x141ECEF30 (357B) — protobuf Message::MergeFrom
+struct PbMsg_141ECEF30 {
+    u8 raw[88];
+    __forceinline u32 h_38() const noexcept { return *reinterpret_cast<const u32*>(raw + 0x38); }
+    __forceinline u32& hr_38() noexcept { return *reinterpret_cast<u32*>(raw + 0x38); }
+    __forceinline bool has_0_0() const noexcept { return (h_38() & 0x1u) != 0; }
+    __forceinline bool has_0_1() const noexcept { return (h_38() & 0x2u) != 0; }
+};
+extern "C" const PbMsg_141ECEF30* g_def_141ECEF30;
+extern "C" __declspec(noinline) void pb_msg_merge_from_141ECEF30(PbMsg_141ECEF30* self, const PbMsg_141ECEF30* from) noexcept {
+    (from != self) ? (void)0 : (PmfLogFinisher() = (PmfLogMessage(3, kBnetMfPbCc, 0x3FB) << "CHECK failed: (&from) != (this): "));
+    if ((from->h_38() & 0xFFu) != 0) {
+        if (from->has_0_0()) {
+            pmf_set_str_b(&self->hr_38(), 0x1u, reinterpret_cast<PmfBlzStr**>(self->raw + 0x40), *reinterpret_cast<PmfBlzStr* const*>(from->raw + 0x40), 0x307);
+        }
+        if (from->has_0_1()) {
+            u64 v = *reinterpret_cast<const u64*>(from->raw + 0x48); self->hr_38() |= 0x2u; *reinterpret_cast<u64*>(self->raw + 0x48) = v;
+        }
+    }
+    pmf_ext_merge(self->raw + 0x8, from->raw + 0x8);
+    pmf_ufs_merge_bnet(self->raw + 0x30, from->raw + 0x30);
+}
+// 0x141DAA540 (1,240B) — protobuf Message::MergeFrom
+struct PbMsg_141DAA540 {
+    void* v; u8 unk[8]; u32 has; u32 p;
+    u8 rep18[0x18];
+    PmfBlzStr* s30; u32 f38; u32 f3c; PmfBlzStr* s40; PmfBlzStr* s48;
+    u8 b50; u8 b51; u8 b52; u8 b53; u32 f54; PmfBlzStr* s58; u8 b60; u8 b61; u16 p62; u32 f64; PmfBlzStr* s68;
+    __forceinline bool h(u32 m) const noexcept { return (has & m) != 0; }
+};
+extern "C" __declspec(noinline) void pb_msg_merge_from_141DAA540(PbMsg_141DAA540* self, const PbMsg_141DAA540* from) noexcept {
+    (from != self) ? (void)0 : (PmfLogFinisher() = (PmfLogMessage(3, kBnetMfPbCc, 0x184B) << "CHECK failed: (&from) != (this): "));
+    pmf_rep_merge(self->rep18, from->rep18);
+    if ((from->has & 0x1FEu) != 0) {
+        if (from->h(0x02)) { u32 v = from->f38; self->has |= 0x02; self->f38 = v; }
+        if (from->h(0x04)) pmf_set_str_a(&self->has, 0x04, &self->s30, from->s30, 0x1694);
+        if (from->h(0x08)) { u32 v = from->f3c; self->has |= 0x08; self->f3c = v; }
+        if (from->h(0x10)) pmf_set_str_a(&self->has, 0x10, &self->s40, from->s40, 0x16F8);
+        if (from->h(0x20)) pmf_set_str_a(&self->has, 0x20, &self->s48, from->s48, 0x1744);
+        if (from->h(0x40)) { u8 v = from->b50; self->has |= 0x40; self->b50 = v; }
+        if (from->h(0x80)) { u8 v = from->b51; self->has |= 0x80; self->b51 = v; }
+    }
+    if ((from->has & 0xFF00u) != 0) {
+        if (from->h(0x100)) { u8 v = from->b52; self->has |= 0x100; self->b52 = v; }
+        if (from->h(0x200)) { u32 v = from->f54; self->has |= 0x200; self->f54 = v; }
+        if (from->h(0x400)) pmf_set_str_a(&self->has, 0x400, &self->s58, from->s58, 0x17F1);
+        if (from->h(0x800)) { u8 v = from->b53; self->has |= 0x800; self->b53 = v; }
+        if (from->h(0x1000)) { u8 v = from->b60; self->has |= 0x1000; self->b60 = v; }
+        if (from->h(0x2000)) { u8 v = from->b61; self->has |= 0x2000; self->b61 = v; }
+        if (from->h(0x4000)) { u32 v = from->f64; self->has |= 0x4000; self->f64 = v; }
+        if (from->h(0x8000)) pmf_set_str_a(&self->has, 0x8000, &self->s68, from->s68, 0x189D);
+    }
+    pmf_ufs_merge_bnet(self->unk, from->unk);
+}
+
+// 0x141DDD680 (925B) — protobuf Message::MergeFrom
+struct PbMsg_141DDD680 {
+    void* v; u8 unk[8]; u32 has; u32 p;
+    void* sub18;
+    u8 rep20[0x18];
+    PmfBlzStr* s38; PmfBlzStr* s40; void* sub48; PmfBlzStr* s50; void* sub58; void* sub60; u32 f68;
+    __forceinline bool h(u32 m) const noexcept { return (has & m) != 0; }
+};
+extern "C" const PbMsg_141DDD680* g_def_141DDD680;
+extern "C" __declspec(noinline) void pb_msg_merge_from_141DDD680(PbMsg_141DDD680* self, const PbMsg_141DDD680* from) noexcept {
+    (from != self) ? (void)0 : (PmfLogFinisher() = (PmfLogMessage(3, kBnetMfPbCc, 0x858) << "CHECK failed: (&from) != (this): "));
+    pmf_rep_merge(self->rep20, from->rep20);
+    if ((from->has & 0xFFu) != 0) {
+        if (from->h(0x01)) { void* d = pmf_mut_sub(self); pmf_sub_merge(d, from->sub18 ? from->sub18 : g_def_141DDD680->sub18); }
+        if (from->h(0x04)) pmf_set_str_a(&self->has, 0x04, &self->s38, from->s38, 0x934);
+        if (from->h(0x08)) pmf_set_str_a(&self->has, 0x08, &self->s40, from->s40, 0x980);
+        if (from->h(0x10)) { void* d = pmf_mut_sub(self); pmf_sub_merge(d, from->sub48 ? from->sub48 : g_def_141DDD680->sub48); }
+        if (from->h(0x20)) { u32 v = from->f68; self->has |= 0x20; self->f68 = v; }
+        if (from->h(0x40)) pmf_set_str_a(&self->has, 0x40, &self->s50, from->s50, 0xA0E);
+        if (from->h(0x80)) { void* d = pmf_mut_sub(self); pmf_sub_merge(d, from->sub58 ? from->sub58 : g_def_141DDD680->sub58); }
+    }
+    if ((from->has & 0xFF00u) != 0) {
+        if (from->h(0x100)) { void* d = pmf_mut_sub(self); pmf_sub_merge(d, from->sub60 ? from->sub60 : g_def_141DDD680->sub60); }
+    }
+    pmf_ufs_merge_bnet(self->unk, from->unk);
+}
+
+// 0x141DDD1D0 (1,061B) — protobuf Message::MergeFrom
+struct PbMsg_141DDD1D0 {
+    void* v; u8 unk[8]; u32 has; u32 p;
+    u64 f18; void* sub20; u8 rep28[0x18];
+    PmfBlzStr* s40; PmfBlzStr* s48; void* sub50; void* sub58;
+    u32 f60; u32 f64; u64 f68; void* sub70; void* sub78;
+    u8 rep80[0x18]; PmfBlzStr* s98; u32 fa0;
+    __forceinline bool h(u32 m) const noexcept { return (has & m) != 0; }
+};
+extern "C" const PbMsg_141DDD1D0* g_def_141DDD1D0;
+extern "C" __declspec(noinline) void pb_msg_merge_from_141DDD1D0(PbMsg_141DDD1D0* self, const PbMsg_141DDD1D0* from) noexcept {
+    (from != self) ? (void)0 : (PmfLogFinisher() = (PmfLogMessage(3, kBnetMfPbCc, 0xB9E) << "CHECK failed: (&from) != (this): "));
+    pmf_rep_merge(self->rep28, from->rep28);
+    pmf_rep_merge(self->rep80, from->rep80);
+    if ((from->has & 0xFFu) != 0) {
+        if (from->h(0x01)) { u64 v = from->f18; self->has |= 0x01; self->f18 = v; }
+        if (from->h(0x02)) { void* d = pmf_mut_sub(self); pmf_sub_merge(d, from->sub20 ? from->sub20 : g_def_141DDD1D0->sub20); }
+        if (from->h(0x08)) pmf_set_str_a(&self->has, 0x08, &self->s40, from->s40, 0xB0F);
+        if (from->h(0x10)) pmf_set_str_a(&self->has, 0x10, &self->s48, from->s48, 0xB5B);
+        if (from->h(0x20)) { void* d = pmf_mut_sub(self); pmf_sub_merge(d, from->sub50 ? from->sub50 : g_def_141DDD1D0->sub50); }
+        if (from->h(0x40)) { void* d = pmf_mut_sub(self); pmf_sub_merge(d, from->sub58 ? from->sub58 : g_def_141DDD1D0->sub58); }
+        if (from->h(0x80)) { u32 v = from->f60; self->has |= 0x80; self->f60 = v; }
+    }
+    if ((from->has & 0xFF00u) != 0) {
+        if (from->h(0x100)) { u32 v = from->f64; self->has |= 0x100; self->f64 = v; }
+        if (from->h(0x200)) { u32 v = from->fa0; self->has |= 0x200; self->fa0 = v; }
+        if (from->h(0x400)) { u64 v = from->f68; self->has |= 0x400; self->f68 = v; }
+        if (from->h(0x800)) { void* d = pmf_mut_sub(self); pmf_sub_merge(d, from->sub70 ? from->sub70 : g_def_141DDD1D0->sub70); }
+        if (from->h(0x1000)) { void* d = pmf_mut_sub(self); pmf_sub_merge(d, from->sub78 ? from->sub78 : g_def_141DDD1D0->sub78); }
+        if (from->h(0x4000)) pmf_set_str_a(&self->has, 0x4000, &self->s98, from->s98, 0xCCB);
+    }
+    pmf_ufs_merge_bnet(self->unk, from->unk);
 }
 
 } // namespace wow
