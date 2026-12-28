@@ -149,6 +149,7 @@ struct PbRepPtrO {
     __declspec(noinline) void Reserve(i32 new_size) noexcept;
     static __declspec(noinline) void* NewElement() noexcept;
 
+    __declspec(noinline) void* AddNoInl() noexcept;
     __forceinline void* Add() noexcept {
         if (current_size < total_size) return elements[current_size++];
         if (total_size == allocated_size) Reserve(total_size + 1);
@@ -1032,5 +1033,59 @@ bool pb_merge7_f3ub3us_1066_141DB1B40(PbMerge7F3U32SubBool3U64Sub* m, PbCisO* i)
 bool pb_merge6_sus4_956_141E82600(PbMerge6SubU64Sub4* m, PbCisO* i) noexcept { return m->MergePartialFromCodedStream(i); }
 bool pb_merge8_s2us2ubs_927_141F254B0(PbMerge8Sub2U32Sub2U64BoolSub* m, PbCisO* i) noexcept { return m->MergePartialFromCodedStream(i); }
 }
+
+// 9. 3-field (f1 str, f2 str, f5 rep_sub) — 0x141F02B20 (797B, 100.000% mm=0):
+struct PbMerge3Str2RepSub {
+    void* vtbl;
+    u8 unknown_fields[8];
+    u32 has_bits[1];
+    u32 pad14;
+    PbBlzStr28O* f1;
+    PbBlzStr28O* f2;
+    PbRepPtrO f5;
+
+    __declspec(noinline) bool MergePartialFromCodedStream(PbCisO* input) noexcept {
+        for (;;) {
+            std::pair<u32, bool> p = input->ReadTagWithCutoff(127);
+            u32 tag = p.first;
+            if (!p.second) goto handle_unusual;
+            switch (static_cast<i32>(tag >> 3)) {
+                case 1:
+                    if (tag == 0x0A) {
+                        if (!pb_read_bytes_o(input, pb_mut_str_o(f1, has_bits, 1u, 0x3B6))) return false;
+                        const char* d = f1->data; int l = static_cast<int>(f1->size);
+                        if (!pb_verify_utf8_o(d, l)) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x12)) goto parse_f2;
+                    break;
+                case 2:
+                    if (tag == 0x12) {
+                    parse_f2: {
+                        if (!pb_read_bytes_o(input, pb_mut_str_o(f2, has_bits, 2u, 0x402))) return false;
+                        const char* d = f2->data; int l = static_cast<int>(f2->size);
+                        if (!pb_verify_utf8_o(d, l)) return false;
+                    }
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x2A)) goto parse_f5;
+                    break;
+                case 5:
+                    if (tag == 0x2A) {
+                    parse_f5:
+                        if (!pb_read_msg_inl_i43(f5.AddNoInl(), input, pb_sub_fn1_o)) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x2A)) goto parse_f5;
+                    if (input->ExpectAtEnd()) return true;
+                    break;
+                default:
+                handle_unusual:
+                    if (tag == 0 || (tag & 7) == 4) return true;
+                    if (!pb_skip_field_o(input, tag, unknown_fields)) return false;
+                    break;
+            }
+        }
+    }
+};
+
+extern "C" bool pb_merge3_s2rs_797_141F02B20(PbMerge3Str2RepSub* m, PbCisO* i) noexcept { return m->MergePartialFromCodedStream(i); }
 
 } // namespace wow

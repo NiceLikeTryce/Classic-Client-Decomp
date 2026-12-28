@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90140 / 244480 (36.87%)
-- **Matched bytes (100% byte-exact)**: 11393099 / 41793289 (27.26%)
+- **Matched functions (100% byte-exact)**: 90142 / 244461 (36.87%)
+- **Matched bytes (100% byte-exact)**: 11394405 / 41793226 (27.26%)
 - **Logic-verified equivalent**: 0 functions (0 bytes -> **27.26%** total rebuilt)
-- **Work in progress**: 123803 functions (23594526 bytes)
+- **Work in progress**: 123787 functions (23593286 bytes)
 
 ## Top Modules / Blocks
 
@@ -20,9 +20,9 @@
 | `src/bnet/generated/bgs/low/pb/client/connection_service.pb.cc` | 1 | 498 | 1 | 0 |
 | `src/bnet/proto_merge.cpp` | 37 | 19865 | 37 | 0 |
 | `src/bnet/proto_merge_ext.cpp` | 17 | 10617 | 17 | 0 |
-| `src/bnet/proto_merge_oneof.cpp` | 8 | 8892 | 8 | 0 |
+| `src/bnet/proto_merge_oneof.cpp` | 9 | 9689 | 9 | 0 |
 | `src/bnet/proto_merge_types.cpp` | 15 | 15440 | 15 | 0 |
-| `src/bnet/proto_merge_wire.cpp` | 9 | 8159 | 9 | 0 |
+| `src/bnet/proto_merge_wire.cpp` | 10 | 8668 | 10 | 0 |
 | `src/bnet/repeated_field.cpp` | 14 | 5051 | 14 | 0 |
 | `src/core/blz_containers.cpp` | 7555 | 1589527 | 7555 | 0 |
 | `src/core/blz_fnv_pack2` | 1 | 271 | 1 | 0 |

@@ -901,4 +901,48 @@ struct PbMerge6WrapStrU64EnumDblRepU32 {
 
 extern "C" bool pb_merge6_wsuedr_1103_1403B8B10(PbMerge6WrapStrU64EnumDblRepU32* m, PbCisW64* i) noexcept { return m->MergePartialFromCodedStream(i); }
 
+// 10. 2-field CodedStream-wrapped (f3 u32@0x40, f10 bytes@0x38) — 0x1403CCE00 (509B, 100.000% mm=0):
+struct PbMerge2WrapU32Bytes {
+    void* vtbl;
+    u8 ufs[0x28];
+    u32 has_bits[1];
+    u32 pad34;
+    PbBlzStr28W* f10;
+    u32 f3;
+    u32 pad44;
+
+    __declspec(noinline) bool MergePartialFromCodedStream(PbCisW64* input) noexcept {
+        PbCStreamW2 cs(ufs);
+        PbUfsWrapW2 wrap(&cs);
+        for (;;) {
+            std::pair<u32, bool> p = input->ReadTagWithCutoff(127);
+            u32 tag = p.first;
+            if (!p.second) goto handle_unusual;
+            switch (static_cast<i32>(tag >> 3)) {
+                case 3:
+                    if (tag == 0x18) {
+                        if (!input->ReadVarint32(&f3)) return false;
+                        has_bits[0] |= 1u;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x52)) goto parse_f10;
+                    break;
+                case 10:
+                    if (tag == 0x52) {
+                    parse_f10:
+                        if (!pb_read_bytes_w2(input, pb_mut_str_w(f10, has_bits, 2u, 0xD7))) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectAtEnd()) return true;
+                    break;
+                default:
+                handle_unusual:
+                    if (tag == 0 || (tag & 7) == 4) return true;
+                    if (!pb_skip_field_wrap2_stub(input, tag, &wrap)) return false;
+                    break;
+            }
+        }
+    }
+};
+
+extern "C" bool pb_merge2_wub_509_1403CCE00(PbMerge2WrapU32Bytes* m, PbCisW64* i) noexcept { return m->MergePartialFromCodedStream(i); }
+
 } // namespace wow
