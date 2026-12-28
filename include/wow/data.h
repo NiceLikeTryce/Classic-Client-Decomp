@@ -2699,4 +2699,84 @@ struct OdMgr551 {
     void set1(bool v);
 };
 
+struct OdPay399 {
+    u32   f00;
+    u32   f04;
+    u8    f08;
+    u8    pad[3];
+    float f0c;
+};
+struct OdPkt399 {
+    u8 pad[0x20];
+    u8 buf[1];
+};
+struct OdBuf16_399 {
+    u64 a;
+    u64 b;
+};
+
+struct OdSub180_553 {
+    virtual void v00();
+    virtual bool v08();
+};
+struct OdUnit553 {
+    u8 pad00[0x180];
+    OdSub180_553 sub180;
+    u8 pad188[0x11cdc];
+    u32 state;
+};
+static_assert(offsetof(OdUnit553, state) == 0x11e64, "OdUnit553::state");
+
+struct OdPkt4E3 {
+    u8 pad[0x20];
+    u8 buf[1];
+};
+
+struct OdNode5D1 {
+    OdNode5D1* prev;
+    OdNode5D1* next;
+    OdNode5D1* sibling;
+};
+struct OdTree5D1 {
+    u8  pad00[0x10];
+    u64 count;
+};
+
+struct OdUnit4D9 {
+    u8 pad00[0x10];
+    u8 sub10[0x170];
+    u8 sub180[1];
+};
+
+struct OdNode49F {
+    u8    pad00[0x20];
+    void* owner;
+};
+struct OdBucketArr49F {
+    u8  pad[0x20];
+    u32 mask;
+    void* at(u64 idx);
+};
+struct OdHash49F {
+    virtual void v00();
+    virtual OdNode49F* alloc_v08(void* bucket, u32 a, u32 b);
+    u8 list[0x20];
+    OdBucketArr49F buckets;
+    i32 initialized() const;
+    void init();
+    i32 grow_check();
+};
+static_assert(offsetof(OdHash49F, buckets) == 0x28, "OdHash49F::buckets");
+static_assert(offsetof(OdHash49F, buckets) + offsetof(OdBucketArr49F, mask) == 0x48, "OdHash49F::mask");
+
+struct OdNode050 {
+    u8  pad00[0x10];
+    u32 f10;
+    u32 f14;
+};
+struct OdUnit050 {
+    u8 pad00[0x11e18];
+    u8 list[1];
+};
+
 } // namespace wow
