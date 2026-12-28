@@ -16,6 +16,24 @@ extern "C" void db2_errstr_1405ACE10(char* buf, u32 sz);
 extern "C" u32 db2_str_len_140212060(const char* s);
 extern "C" void db2_str_fmt_1402012E0(char* buf, const char* fmt, const char* s, u32 len);
 extern "C" void db2_open_140864090(void* db, u32 id, const char* buf, bool flag);
+extern "C" bool db2_casc_open_1405AF4D0(u32 id, void** out_h, u32 z);
+extern "C" void db2_free_14020BD90(void* p, const char* file, u32 line, u32 z);
+extern "C" void db2_erase_14086C9B0(void* tbl, void** key);
+extern "C" WowDb2PendingList* db2_get_pend_1408611B0(void* tbl, void** key);
+extern "C" void db2_req_dtor_1405B9B60(void* vtbl, void** data, u32* f10, i32* state);
+extern "C" void* g_db2_req_vtbl;
+extern "C" u8 g_db2_tbl_8ce[];
+extern "C" u8 g_db2_pend_tbl[];
+extern "C" const char kDb2FmtOpenFile[];
+extern "C" const char kDb2File8CE[];
+extern "C" const char kDb2File8B7[];
+
+__forceinline WowDb2LoadReq::~WowDb2LoadReq() {
+    vtbl = &g_db2_req_vtbl;
+    if (state != -1) {
+        db2_req_dtor_1405B9B60(&vtbl, &data, &f10, &state);
+    }
+}
 extern "C" void* db2_find_pending_140863E50(WowClientDB2* db, i32 id);
 extern "C" WowDb2PendingNode* db2_alloc_pending_140861AA0(WowClientDB2* db);
 extern "C" WowDb2PendingNode** db2_pending_slot_140860FF0(void* map, i32* key);
@@ -172,6 +190,59 @@ extern "C" void db2_format_and_call_1408639B0(const char* str, void* db, void* i
     char buf[0x104];
     db2_str_fmt_1402012E0(buf, kDb2FmtOpen, str, len);
     db2_open_140864090(db, static_cast<u32>(reinterpret_cast<uintptr_t>(id)), buf, true);
+}
+
+void* WowClientDB2::open_file_1408647F0(bool log_on_fail) noexcept {
+    void* handle = nullptr;
+    u32 id = meta->id;
+    if (!db2_casc_open_1405AF4D0(id, &handle, 0)) {
+        if (log_on_fail) {
+            char err[0x100];
+            db2_errstr_1405ACE10(err, 0x100);
+            char name_buf[0x104];
+            const char* name = db2_table_name_1423891D0(id, name_buf, 0x104);
+            db2_log_err_reload_1402050D0(0x85100086u, 0, 0, kDb2FmtOpenFile, name, err);
+        }
+        v028(true);
+        return nullptr;
+    }
+    return handle;
+}
+
+void WowClientDB2::release_slot_idx_140868CE0(u32 idx, void* mem) noexcept {
+    void* key = keys_128[idx].key;
+    v138(slots_180[idx].data_10);
+    slots_180[idx].f08 = nullptr;
+    slots_180[idx].data_10 = nullptr;
+    slots_180[idx].f20 = nullptr;
+    --active_198;
+    db2_free_14020BD90(mem, kDb2File8CE, 0xede, 0);
+    db2_erase_14086C9B0(g_db2_tbl_8ce, &key);
+}
+
+extern "C" void db2_flush_pending_loads_140868B70(void* key) noexcept {
+    void* k = key;
+    WowDb2PendingList* list = db2_get_pend_1408611B0(g_db2_pend_tbl, &k);
+    WowDb2PendingSlot** it = list->items;
+    WowDb2PendingSlot** end = it + list->count;
+    for (; it != end; ++it) {
+        WowDb2PendingSlot* s = *it;
+        WowClientDB2* o = s->owner;
+        u32 idx = static_cast<u32>(reinterpret_cast<WowDb2SlotEntry*>(s) - o->slots_180);
+        u32 tag = o->v120(idx);
+        WowDb2LoadReq req;
+        req.data = (*it)->data_20;
+        req.vtbl = &g_db2_req_vtbl;
+        req.f10 = 0;
+        req.state = -1;
+        req.tag = tag;
+        req.f1c = 0;
+        o->v058(&req, idx, true);
+        db2_free_14020BD90((*it)->data_20, kDb2File8B7, 0xef7, 0);
+        (*it)->data_20 = nullptr;
+    }
+    k = key;
+    db2_erase_14086C9B0(g_db2_pend_tbl, &k);
 }
 
 } // namespace wow

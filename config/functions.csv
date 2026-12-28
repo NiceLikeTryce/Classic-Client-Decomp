@@ -54869,7 +54869,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140864340,0x00864340,67,db2_get_bitfield_64,matched,src/game/keystones_mega_w1.cpp,
 0x00000001408643D0,0x8643D0,224,sub_1408643D0,wip,src/game/block_033.cpp,0x029FB46C
 0x00000001408644B0,0x8644B0,316,WowClientDB2::get_record_1408644B0,matched,src/data/wow_client_db2.cpp,
-0x00000001408645EC,0x8645EC,1540,sub_1408645EC,wip,src/game/block_033.cpp,0x029FB46C
+0x00000001408645EC,0x8645EC,516,sub_1408645EC,wip,src/game/block_033.cpp,0x029FB46C
+0x00000001408647F0,0x8647F0,180,WowClientDB2::open_file_1408647F0,matched,src/data/wow_client_db2.cpp,
+0x00000001408648A4,0x8648A4,844,sub_1408648A4,wip,src/game/block_033.cpp,0x029FB46C
 0x0000000140864BF0,0x864BF0,104,WowClientDB2::fail_and_reload_140864BF0,matched,src/data/wow_client_db2.cpp,
 0x0000000140864C58,0x864C58,172,sub_140864C58,wip,src/game/block_033.cpp,0x029FB46C
 0x0000000140864D10,0x864D10,47,sub_140864D10,wip,src/game/block_033.cpp,0x029FB46C
@@ -54940,11 +54942,10 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140868A30,0x868A30,231,sub_140868A30,todo,src/game/block_033.cpp,0x029917E8
 0x0000000140868B20,0x868B20,58,sub_140868B20,wip,src/game/block_033.cpp,0x029FBC80
 0x0000000140868B5A,0x868B5A,15,sub_140868B5A,wip,src/game/block_033.cpp,0x029FBC8C
-0x0000000140868B69,0x868B69,305,sub_140868B69,wip,src/game/block_033.cpp,0x029FBCA0
-0x0000000140868C9A,0x868C9A,5,sub_140868C9A,wip,src/game/block_033.cpp,0x029FBCC0
-0x0000000140868C9F,0x868C9F,10,sub_140868C9F,wip,src/game/block_033.cpp,0x029FBCD0
-0x0000000140868CA9,0x868CA9,89,sub_140868CA9,wip,src/game/block_033.cpp,0x029FBCE0
-0x0000000140868D10,0x868D10,1502,sub_140868D10,wip,src/game/block_033.cpp,0x029FC1D8
+0x0000000140868B69,0x868B69,7,sub_140868B69,wip,src/game/block_033.cpp,0x029FBCA0
+0x0000000140868B70,0x868B70,368,db2_flush_pending_loads_140868B70,matched,src/data/wow_client_db2.cpp,
+0x0000000140868CE0,0x868CE0,173,WowClientDB2::release_slot_idx_140868CE0,matched,src/data/wow_client_db2.cpp,
+0x0000000140868D8D,0x868D8D,1377,sub_140868D10,wip,src/game/block_033.cpp,0x029FC1D8
 0x0000000140868E50,0x868E50,165,sub_140868E50,wip,src/game/block_033.cpp,0x029903B8
 0x0000000140868F00,0x868F00,222,sub_140868F00,wip,src/game/block_033.cpp,0x0298F754
 0x0000000140868FE0,0x868FE0,91,sub_140868FE0,todo,src/game/block_033.cpp,0x029FB310

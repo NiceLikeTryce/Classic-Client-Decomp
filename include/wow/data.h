@@ -163,11 +163,19 @@ struct WowDb2SlotEntry {
 };
 static_assert(sizeof(WowDb2SlotEntry) == 0x28, "WowDb2SlotEntry must be 0x28 bytes");
 
+struct WowDb2KeySlot {
+    void* key;
+    u8 pad[0x20];
+};
+static_assert(sizeof(WowDb2KeySlot) == 0x28, "WowDb2KeySlot must be 0x28 bytes");
+
 struct WowClientDB2 {
     virtual void v000(); virtual void v008(); virtual void v010(); virtual void v018();
     virtual void v020(); virtual void v028(bool reload);
     virtual void v030(); virtual void v038(); virtual void v040(); virtual void v048();
-    virtual void v050(); virtual void v058(); virtual void v060(); virtual void v068();
+    virtual void v050();
+    virtual void v058(void* req, u32 idx, bool flag);
+    virtual void v060(); virtual void v068();
     virtual void v070(); virtual void v078(); virtual void v080(); virtual void v088();
     virtual bool v090();
     virtual void v098(); virtual void v0a0(); virtual void v0a8(); virtual void v0b0();
@@ -177,17 +185,24 @@ struct WowClientDB2 {
     virtual void v100(u32 id, void* rec, void* old_rec);
     virtual void v108(u32 id, u32 hash, void* rec, void* old_rec);
     virtual void v110(void* rec, void* old_rec);
+    virtual void v118();
+    virtual u32  v120(u32 idx);
+    virtual void v128(); virtual void v130();
+    virtual void v138(void* data);
 
     WowDb2Meta* meta;                 // +0x08 (verified at 0x140869A1E)
     u8 pad10[0x68];                   // +0x10..+0x77
     u8 pending_78[0x20];              // +0x78..+0x97 (verified at 0x14086458C)
     WowDb2Notifier* notifier;         // +0x98 (verified at 0x140869A5F)
-    u8 padA0[0x98];                   // +0xA0..+0x137
+    u8 padA0[0x88];                   // +0xA0..+0x127
+    WowDb2KeySlot* keys_128;          // +0x128 (verified at 0x140868CFB)
+    u8 pad130[0x08];                  // +0x130..+0x137
     const u8* record_buf;             // +0x138 (verified at 0x140869A74)
     WowDb2Lookup* lookup;             // +0x140 (verified at 0x14086964E)
     u8 pad148[0x38];                  // +0x148..+0x17F
     WowDb2SlotEntry* slots_180;       // +0x180 (verified at 0x140861CCD)
-    u8 pad188[0x14];                  // +0x188..+0x19B
+    u8 pad188[0x10];                  // +0x188..+0x197
+    i32 active_198;                   // +0x198 (verified at 0x140868D61)
     u32 record_count;                 // +0x19C (verified at 0x140869A94)
     u8 pad1A0[0x08];                  // +0x1A0..+0x1A7
     i32 max_id_1a8;                   // +0x1A8 (verified at 0x1408644F2)
@@ -207,13 +222,17 @@ struct WowClientDB2 {
     bool ensure_loaded_14086B810(bool reload_on_fail) noexcept;
     void* get_record_1408644B0(i32 id, bool allow_hotfix, bool* out_loaded) noexcept;
     void fail_and_reload_140864BF0(const char* name, bool log_it) noexcept;
+    void* open_file_1408647F0(bool log_on_fail) noexcept;
+    void release_slot_idx_140868CE0(u32 idx, void* mem) noexcept;
 };
 static_assert(offsetof(WowClientDB2, meta) == 0x08, "WowClientDB2::meta must be at +0x08");
 static_assert(offsetof(WowClientDB2, pending_78) == 0x78, "WowClientDB2::pending_78 must be at +0x78");
 static_assert(offsetof(WowClientDB2, notifier) == 0x98, "WowClientDB2::notifier must be at +0x98");
+static_assert(offsetof(WowClientDB2, keys_128) == 0x128, "WowClientDB2::keys_128 must be at +0x128");
 static_assert(offsetof(WowClientDB2, record_buf) == 0x138, "WowClientDB2::record_buf must be at +0x138");
 static_assert(offsetof(WowClientDB2, lookup) == 0x140, "WowClientDB2::lookup must be at +0x140");
 static_assert(offsetof(WowClientDB2, slots_180) == 0x180, "WowClientDB2::slots_180 must be at +0x180");
+static_assert(offsetof(WowClientDB2, active_198) == 0x198, "WowClientDB2::active_198 must be at +0x198");
 static_assert(offsetof(WowClientDB2, record_count) == 0x19C, "WowClientDB2::record_count must be at +0x19C");
 static_assert(offsetof(WowClientDB2, max_id_1a8) == 0x1A8, "WowClientDB2::max_id_1a8 must be at +0x1A8");
 static_assert(offsetof(WowClientDB2, min_id_1ac) == 0x1AC, "WowClientDB2::min_id_1ac must be at +0x1AC");
@@ -222,6 +241,26 @@ static_assert(offsetof(WowClientDB2, default_record) == 0x1C0, "WowClientDB2::de
 static_assert(offsetof(WowClientDB2, flag_1c1) == 0x1C1, "WowClientDB2::flag_1c1 must be at +0x1C1");
 static_assert(offsetof(WowClientDB2, flag_1c3) == 0x1C3, "WowClientDB2::flag_1c3 must be at +0x1C3");
 static_assert(offsetof(WowClientDB2, flag_1c4) == 0x1C4, "WowClientDB2::flag_1c4 must be at +0x1C4");
+
+struct WowDb2PendingSlot {
+    WowClientDB2* owner;
+    u8 pad08[0x18];
+    void* data_20;
+};
+struct WowDb2PendingList {
+    u64 pad00;
+    WowDb2PendingSlot** items;
+    u64 count;
+};
+struct WowDb2LoadReq {
+    void* vtbl;
+    void* data;
+    u32 f10;
+    i32 state;
+    u32 tag;
+    u32 f1c;
+    ~WowDb2LoadReq();
+};
 
 struct WowDb2SlotRef {
     WowClientDB2* owner;
