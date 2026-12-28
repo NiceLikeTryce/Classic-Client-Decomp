@@ -1,5 +1,5 @@
 // Tier 1 data module: /Od /Ob1 /Os /Oi /Gy /GS- easy-mode DB2 & container island.
-// Verified 100.000% masked byte-exact (97 functions, +9,701B, zero matched overlaps).
+// Verified 100.000% masked byte-exact (104 functions, +10,642B, zero matched overlaps).
 // Uses include/wow/data.h and include/wow/stub.h (exact 1-to-1 ABI, zero pseudocode).
 #include "wow/data.h"
 #include "wow/stub.h"
@@ -238,6 +238,40 @@ extern "C" {
     extern const char k_od_file_595ec[];
     extern u8 g_od_map_595ec[];
     extern const char k_od_str_4d548[];
+
+    // Wave 7 external helpers
+    void  od_call_15e9720() noexcept;                                                    // 0x1415E9720
+    void* od_get_1243900() noexcept;                                                     // 0x141243900
+    void  od_call_1ba9bc0(void* p) noexcept;                                             // 0x141BA9BC0
+    void  od_call_1274110() noexcept;                                                    // 0x141274110
+    void  od_call_1274100() noexcept;                                                    // 0x141274100
+    void  od_call_9b4540() noexcept;                                                     // 0x1409B4540
+    void  od_call_12f8360(void* self, u32 fl) noexcept;                                  // 0x1412F8360
+    i32   od_check_9bceb0() noexcept;                                                    // 0x1409BCEB0
+    i32   od_check_1245960(void* p) noexcept;                                            // 0x141245960
+    u32   od_get_164fae0() noexcept;                                                     // 0x14164FAE0
+    void  od_call_12e7470(void* self, void* arg) noexcept;                               // 0x1412E7470
+    void  od_call_16b8730(void* self, u8 fl) noexcept;                                   // 0x1416B8730
+    i32   od_check_16da2a0() noexcept;                                                   // 0x1416DA2A0
+    u32   od_get_1243aa8(void* self) noexcept;                                           // 0x141243AA8
+    u8    od_get_1243af0() noexcept;                                                     // 0x141243AF0
+    u8    od_check_124ad80(void* sub) noexcept;                                          // 0x14124AD80
+    u8    od_check_124af20(void* sub) noexcept;                                          // 0x14124AF20
+    void  od_call_16d4000(void* p) noexcept;                                             // 0x1416D4000
+    void  od_call_12552f0(void* p, u32 v) noexcept;                                      // 0x1412552F0
+    void  od_call_125bfa8(void* self) noexcept;                                          // 0x14125BFA8
+    void  od_call_12f82a0(void* self) noexcept;                                          // 0x1412F82A0
+    i32   od_check_12b88b0(void* self) noexcept;                                         // 0x1412B88B0
+    void  od_call_5e5c10(void* p, u32 id) noexcept;                                      // 0x1405E5C10
+    void* od_get_12479f0(void* self, u32 id) noexcept;                                   // 0x1412479F0
+    i32   od_check_1244d50(void* obj) noexcept;                                          // 0x141244D50
+    void  od_call_1242a10(void* self, void* obj, u32 id) noexcept;                       // 0x141242A10
+    void  od_call_15f36d0(void* p) noexcept;                                             // 0x1415F36D0
+    i32   od_check_17c2900(u32 id) noexcept;                                             // 0x1417C2900
+    i32   od_check_12595b0(void* p, u32 v) noexcept;                                     // 0x1412595B0
+    void  od_call_1864ca0() noexcept;                                                    // 0x141864CA0
+
+    extern void* g_od_ptr_43d14;
 
     extern void* g_od_stream_vtbl_a;
     extern void* g_od_stream_vtbl_b;
@@ -1193,6 +1227,104 @@ i32 od_time_remaining_1412461C0(OdBig541* self) noexcept {
 u8 od_check_multi_14124B328(OdBig541* self) noexcept {
     u8 tmp[0x10];
     return (od_check_124a33c(self) || (od_check_124af10(self->sub_e9a0) && od_check_1204a60(reinterpret_cast<OdGet46A0*>(od_get_12446a0())->get(tmp)))) ? 1 : 0;
+}
+
+} // extern "C"
+
+// Wave 7 helper layouts
+struct OdSub25 { u8* get(u32 idx) noexcept; };
+struct OdBigW7 {
+    u8 pad0[0x10];
+    u8 sub10[0x170];
+    u8 sub180[0xE820];
+    OdSub25 sub_e9a0;
+};
+struct OdCtxW7 { u8 pad[0x20]; void* p; };
+
+extern "C" {
+
+// 98. 0x141243D14 (71B)
+u32 od_check_and_get_141243D14() noexcept {
+    if (!od_check_9bceb0()) return 0;
+    return (g_od_ptr_43d14 && od_check_1245960(g_od_ptr_43d14)) ? od_get_164fae0() : 0;
+}
+// 100. 0x141252210 (216B)
+void od_update_state_141252210(OdBigW7* self, void* arg) noexcept {
+    od_call_12e7470(self, arg);
+    od_call_16b8730(self, 1);
+    if (od_check_16da2a0() &&
+        od_get_1243aa8(self) != od_get_1243af0() &&
+        !od_check_124ad80(&self->sub_e9a0) &&
+        !od_check_124af20(&self->sub_e9a0)) {
+        od_call_16d4000(od_get_1ff190(self->sub10));
+        od_call_12552f0(od_get_1ff190(self->sub10), 1);
+    }
+    od_call_125bfa8(self);
+    od_call_12f82a0(self);
+}
+// 101. 0x141254238 (151B)
+u8 od_activate_slot_141254238(void* self, i32 slot) noexcept {
+    if (!od_check_12b88b0(self)) return 0;
+    if (slot != -1) {
+        void* obj = od_get_12446c0(od_get_2db5c0(self));
+        if (obj) {
+            od_call_5e5c10(obj, static_cast<u32>(slot));
+        }
+        void* item = od_get_12479f0(self, static_cast<u32>(slot));
+        if (item && od_check_1244d50(item)) {
+            od_call_1242a10(self, item, static_cast<u32>(slot));
+        }
+    }
+    return 1;
+}
+// 102. 0x14124D38C (124B)
+void od_dispatch_byte_switch_14124D38C(OdCtxW7* ctx) noexcept {
+    switch (*static_cast<u8*>(ctx->p)) {
+        case 0: od_call_15d9a00_u32(0x22D); break;
+        case 1: od_call_15d9a00_u32(0x22E); break;
+        case 2: od_call_15d9a00_u32(0x276); break;
+        case 3: od_call_15d9a00_u32(0x307); break;
+        case 4: od_call_15d9a00_u32(0x308); break;
+    }
+}
+// 103. 0x141250DFC (124B)
+u32 od_notify_50dfc_141250DFC(void* a, void* b, u32 c, void* d, void* e, void* f) noexcept {
+    if (false) od_dtor_1ff120(&c);
+    if (false) od_dtor_1ff120(&b);
+    if (false) od_dtor_1ff120(&d);
+    if (false) od_dtor_1ff120(&f);
+    if (false) od_dtor_1ff120(&e);
+    od_call_15f36d0(a);
+    return 1;
+}
+// 104. 0x14124D308 (88B)
+void od_dispatch_u32_switch_14124D308(OdCtxW7* ctx) noexcept {
+    switch (*static_cast<u32*>(ctx->p)) {
+        case 2:
+        case 0x31:
+            od_call_15d9a00_u32(0x59);
+            break;
+        case 3:
+        case 0x27:
+        case 0x28:
+            od_call_15d9a00_u32(0x1F4);
+            break;
+    }
+}
+// 105. 0x14124FB14 (167B)
+u8 od_check_id_available_14124FB14(u32 id) noexcept {
+    if (!od_check_17c2900(id)) {
+        OdBigW7* p = static_cast<OdBigW7*>(od_get_12696f0());
+        if (!p) return 0;
+        for (u32 i = 0; i < 0x19; ++i) {
+            u8* slot = p->sub_e9a0.get(i);
+            if (slot && *reinterpret_cast<u32*>(slot) == id && od_check_12595b0(slot, 2)) {
+                return 0;
+            }
+        }
+    }
+    od_call_1864ca0();
+    return 1;
 }
 
 } // extern "C"

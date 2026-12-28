@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 244610,
-  "matched_functions": 90239,
+  "total_functions": 244623,
+  "matched_functions": 90246,
   "equivalent_functions": 0,
-  "wip_functions": 123834,
-  "total_bytes": 41789561,
-  "matched_bytes": 11404106,
+  "wip_functions": 123838,
+  "total_bytes": 41789455,
+  "matched_bytes": 11405047,
   "equivalent_bytes": 0,
-  "wip_bytes": 23581269,
-  "matched_percent_bytes": 27.2894,
-  "matched_percent_functions": 36.891,
-  "rebuilt_percent_bytes": 27.2894,
+  "wip_bytes": 23580773,
+  "matched_percent_bytes": 27.2917,
+  "matched_percent_functions": 36.8919,
+  "rebuilt_percent_bytes": 27.2917,
   "units": {
     "": {
       "total_f": 1479,
@@ -257,10 +257,10 @@
       "wip_f": 0
     },
     "src/data/data_od_island.cpp": {
-      "total_f": 97,
-      "total_b": 9701,
-      "matched_f": 97,
-      "matched_b": 9701,
+      "total_f": 104,
+      "total_b": 10642,
+      "matched_f": 104,
+      "matched_b": 10642,
       "equiv_f": 0,
       "equiv_b": 0,
       "wip_f": 0
@@ -1004,13 +1004,13 @@
       "wip_f": 183
     },
     "src/game/block_073.cpp": {
-      "total_f": 1167,
-      "total_b": 179819,
+      "total_f": 1173,
+      "total_b": 178772,
       "matched_f": 40,
       "matched_b": 1005,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 944
+      "wip_f": 948
     },
     "src/game/block_074.cpp": {
       "total_f": 1446,
