@@ -54639,8 +54639,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014085E2CD,0x85E2CD,52,sub_14085E2CD,todo,src/game/block_033.cpp,0x029FC874
 0x000000014085E301,0x85E301,19,sub_14085E301,wip,src/game/block_033.cpp,0x029FC888
 0x000000014085E380,0x85E380,214,sub_14085E380,wip,src/game/block_033.cpp,0x02990824
-0x000000014085E460,0x85E460,127,sub_14085E460,wip,src/game/block_033.cpp,0x029900F8
-0x000000014085E550,0x85E550,47,sub_14085E550,wip,src/game/block_033.cpp,0x029DE148
+0x000000014085E460,0x85E460,64,sub_14085E460,wip,src/game/block_033.cpp,0x029900F8
+0x000000014085E4A0,0x85E4A0,146,db2_push_heap_ptr_14085E4A0,matched,src/data/wow_client_db2.cpp,
+0x000000014085E540,0x85E540,90,db2_push_heap_16_14085E540,matched,src/data/wow_client_db2.cpp,
 0x000000014085E5C0,0x0085E5C0,228,fm8_32_uninit_def,matched,src/game/container_dtors_wave1_mega.cpp,
 0x000000014085E710,0x85E710,2,sub_14085E710,todo,src/game/block_033.cpp,0x029ABA74
 0x000000014085E712,0x85E712,31,sub_14085E712,wip,src/game/block_033.cpp,0x029FCA10

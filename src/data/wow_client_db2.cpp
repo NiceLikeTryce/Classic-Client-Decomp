@@ -468,4 +468,20 @@ extern "C" void db2_sort_heap_16_14085FAB0(WowDb2KeyPair16* first, WowDb2KeyPair
     }
 }
 
+extern "C" void db2_push_heap_ptr_14085E4A0(void** first, int64_t top, int64_t hole, void** val_ptr, Db2VoidPred pred) noexcept {
+    for (int64_t p = (hole - 1) >> 1; hole > top && pred(first[p], *val_ptr); p = (hole - 1) >> 1) {
+        first[hole] = first[p];
+        hole = p;
+    }
+    first[hole] = *val_ptr;
+}
+
+extern "C" void db2_push_heap_16_14085E540(WowDb2KeyPair16* first, int64_t top, int64_t hole, const WowDb2KeyPair16* val) noexcept {
+    for (int64_t p = (hole - 1) >> 1; hole > top && db2_keypair_less(first[p], *val); p = (hole - 1) >> 1) {
+        first[hole] = first[p];
+        hole = p;
+    }
+    first[hole] = *val;
+}
+
 } // namespace wow
