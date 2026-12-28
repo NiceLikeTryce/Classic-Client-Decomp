@@ -1,16 +1,17 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90301 / 244443 (36.94%)
-- **Matched bytes (100% byte-exact)**: 11464030 / 41781801 (27.44%)
+- **Matched functions (100% byte-exact)**: 90302 / 244443 (36.94%)
+- **Matched bytes (100% byte-exact)**: 11464845 / 41781917 (27.44%)
 - **Logic-verified equivalent**: 0 functions (0 bytes -> **27.44%** total rebuilt)
-- **Work in progress**: 123644 functions (23523916 bytes)
+- **Work in progress**: 123643 functions (23523217 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
 | `` | 1479 | 277805 | 43 | 0 |
+| `src/bnet/account_types.cpp` | 2 | 1292 | 2 | 0 |
 | `src/bnet/aes_gcm.cpp` | 41 | 11688 | 41 | 0 |
 | `src/bnet/authentication_service.cpp` | 1 | 2464 | 1 | 0 |
 | `src/bnet/bgs_flatbuf_senders.cpp` | 18 | 4313 | 18 | 0 |
@@ -18,6 +19,7 @@
 | `src/bnet/bgs_rpc_stubs.cpp` | 70 | 18122 | 70 | 0 |
 | `src/bnet/club_role.cpp` | 1 | 1036 | 1 | 0 |
 | `src/bnet/descriptor_options.cpp` | 3 | 5820 | 3 | 0 |
+| `src/bnet/game_utilities_types.cpp` | 1 | 490 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/account_types.pb.cc` | 1 | 1527 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/club_request.pb.cc` | 1 | 3666 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/connection_service.pb.cc` | 1 | 498 | 1 | 0 |
@@ -48,6 +50,4 @@
 | `src/data/dbc_types.cpp` | 70 | 14097 | 70 | 0 |
 | `src/data/error_dispatch.cpp` | 197 | 67838 | 197 | 0 |
 | `src/data/field_registry.cpp` | 7 | 9032 | 7 | 0 |
-| `src/data/flow_control_rules.cpp` | 1 | 942 | 1 | 0 |
-| `src/data/free_list.cpp` | 22 | 9079 | 22 | 0 |
-| ... (1369 more blocks in `progress.json`) | | | | |
+| ... (1371 more blocks in `progress.json`) | | | | |

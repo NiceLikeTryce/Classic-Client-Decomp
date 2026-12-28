@@ -2,22 +2,31 @@
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
   "total_functions": 244443,
-  "matched_functions": 90301,
+  "matched_functions": 90302,
   "equivalent_functions": 0,
-  "wip_functions": 123644,
-  "total_bytes": 41781801,
-  "matched_bytes": 11464030,
+  "wip_functions": 123643,
+  "total_bytes": 41781917,
+  "matched_bytes": 11464845,
   "equivalent_bytes": 0,
-  "wip_bytes": 23523916,
-  "matched_percent_bytes": 27.4379,
-  "matched_percent_functions": 36.9415,
-  "rebuilt_percent_bytes": 27.4379,
+  "wip_bytes": 23523217,
+  "matched_percent_bytes": 27.4397,
+  "matched_percent_functions": 36.9419,
+  "rebuilt_percent_bytes": 27.4397,
   "units": {
     "": {
       "total_f": 1479,
       "total_b": 277805,
       "matched_f": 43,
       "matched_b": 5396,
+      "equiv_f": 0,
+      "equiv_b": 0,
+      "wip_f": 0
+    },
+    "src/bnet/account_types.cpp": {
+      "total_f": 2,
+      "total_b": 1292,
+      "matched_f": 2,
+      "matched_b": 1292,
       "equiv_f": 0,
       "equiv_b": 0,
       "wip_f": 0
@@ -81,6 +90,15 @@
       "total_b": 5820,
       "matched_f": 3,
       "matched_b": 5820,
+      "equiv_f": 0,
+      "equiv_b": 0,
+      "wip_f": 0
+    },
+    "src/bnet/game_utilities_types.cpp": {
+      "total_f": 1,
+      "total_b": 490,
+      "matched_f": 1,
+      "matched_b": 490,
       "equiv_f": 0,
       "equiv_b": 0,
       "wip_f": 0
@@ -1544,13 +1562,13 @@
       "wip_f": 843
     },
     "src/game/block_118.cpp": {
-      "total_f": 1138,
-      "total_b": 151669,
+      "total_f": 1137,
+      "total_b": 150970,
       "matched_f": 109,
       "matched_b": 20227,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 858
+      "wip_f": 857
     },
     "src/game/block_119.cpp": {
       "total_f": 1371,
@@ -2309,10 +2327,10 @@
       "wip_f": 0
     },
     "src/game/bnet_merge_wave10.cpp": {
-      "total_f": 13,
-      "total_b": 8766,
-      "matched_f": 13,
-      "matched_b": 8766,
+      "total_f": 12,
+      "total_b": 8289,
+      "matched_f": 12,
+      "matched_b": 8289,
       "equiv_f": 0,
       "equiv_b": 0,
       "wip_f": 0
@@ -2471,10 +2489,10 @@
       "wip_f": 0
     },
     "src/game/bnet_merge_wave7c_mega.cpp": {
-      "total_f": 7,
-      "total_b": 4748,
-      "matched_f": 7,
-      "matched_b": 4748,
+      "total_f": 6,
+      "total_b": 4258,
+      "matched_f": 6,
+      "matched_b": 4258,
       "equiv_f": 0,
       "equiv_b": 0,
       "wip_f": 0
