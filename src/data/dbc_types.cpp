@@ -185,4 +185,139 @@ void dbc_vec_copy_16b_140AC95B0(DbcVecCopy<DbcElem16, 11u, -6, false, true>* a, 
 void dbc_vec_copy_opt32_141099F60(DbcVecCopyOpt32* a, const DbcVecCopyOpt32* b) noexcept { new (a) DbcVecCopyOpt32(*b); }
 }
 
+// Verified 100.00% mm=0 DB2 flatmap default ctor, 16B reserve (22 callers!), lookup & insert templates:
+struct DbcFlatMap64Init0 {
+    struct Bucket { u64 key; u64 val; };
+    size_t cap;
+    Bucket* buckets;
+    size_t size;
+    size_t tombstones;
+    float max_load;
+
+    __declspec(noinline) DbcFlatMap64Init0() noexcept : cap(8), size(0), tombstones(0) {
+        buckets = static_cast<Bucket*>(dbc_alloc(8 * sizeof(Bucket), 0x0B, kDbcTagExt, dbc_fnv1a(kDbcTagExt), -6, 0));
+        for (size_t i = 0; i < cap; ++i) {
+            buckets[i].key = 0;
+        }
+        max_load = 0.75f;
+    }
+};
+
+struct Db2SparseEntry { u32 id; u32 pad; void* rec; };
+struct Db2LookupTable {
+    u64 pad0;
+    u8* sec0;              // +0x08
+    u8* sec1;              // +0x10
+    u8 pad18[0x18];
+    u32 stride0;           // +0x30
+    u32 stride1;           // +0x34
+    u32 id_base;           // +0x38
+    u32 pad3c;
+    u32 count0;            // +0x40
+    u8 pad44[0x08];
+    u32 count1;            // +0x4C
+    u8 pad50[0x28];
+    void* idx_arr;         // +0x78
+    i32 dense_cnt;         // +0x80
+    u8 pad84[0x0C];
+    Db2SparseEntry* sparse; // +0x90
+};
+
+struct Db2IdxPair2 { u8 id; u8 idx; };
+struct Db2IdxPair4 { u16 id; u16 idx; };
+struct Db2IdxPair4B { u16 id; u8 idx; u8 pad; };
+struct Db2IdxQuad8B { u32 id; u8 idx; u8 pad[3]; };
+struct Db2IdxQuad8 { u32 id; u16 idx; u16 pad; };
+struct Db2IdxQuad8D { u32 id; u32 idx; };
+
+template <typename IdxT, u32 Sentinel>
+__declspec(noinline) void* db2_get_record_idx(const Db2LookupTable* t, const i32* pid) noexcept {
+    i32 id = *pid;
+    if (id < t->dense_cnt) {
+        u32 i = static_cast<const IdxT*>(t->idx_arr)[id];
+        if (i < Sentinel) {
+            if (i < t->count0) return t->sec0 + i * t->stride0;
+            if (i - t->count0 < t->count1) return t->sec1 + (i - t->count0) * t->stride1;
+        }
+        return nullptr;
+    }
+    return t->sparse[id - t->dense_cnt].rec;
+}
+
+template <typename EntryT, typename IdxT, IdxT Sentinel>
+__declspec(noinline) void* db2_get_record_field(const Db2LookupTable* t, const i32* pid) noexcept {
+    i32 id = *pid;
+    if (id < t->dense_cnt) {
+        IdxT i = static_cast<const EntryT*>(t->idx_arr)[id].idx;
+        if (i < Sentinel) {
+            IdxT c0 = static_cast<IdxT>(t->count0);
+            if (i < c0) return t->sec0 + static_cast<u32>(i) * t->stride0;
+            if (static_cast<IdxT>(i - c0) < t->count1) return t->sec1 + static_cast<u32>(static_cast<IdxT>(i - c0)) * t->stride1;
+        }
+        return nullptr;
+    }
+    return t->sparse[id - t->dense_cnt].rec;
+}
+
+template <typename EntryT>
+__declspec(noinline) u32 db2_get_id_by_row(const Db2LookupTable* t, const i32* pid) noexcept {
+    i32 id = *pid;
+    if (id < t->dense_cnt) {
+        return t->id_base + static_cast<const EntryT*>(t->idx_arr)[id].id;
+    }
+    return t->sparse[id - t->dense_cnt].id;
+}
+
+template <typename PairT, typename IdT, typename IdxT>
+struct Db2InsertSubTable {
+    struct EntryVec {
+        PairT* data;
+        u64 size;
+        u64 cap : 63;
+        u64 is_inline : 1;
+        __declspec(noinline) void reserve(u64 new_cap) noexcept;
+        __forceinline void push_back(const PairT& val) noexcept {
+            ptrdiff_t off = &val - data;
+            if (size == cap) reserve(cap + 1);
+            PairT* dst = data + size;
+            if (static_cast<u64>(off) < size) *dst = data[off];
+            else *dst = val;
+            ++size;
+        }
+    };
+    u8 pad0[0x38];
+    IdT min_id;                                       // +0x38
+    u8 pad1[0x40 - sizeof(IdT)];
+    EntryVec entries;                                 // +0x78
+
+    __declspec(noinline) void insert_entry(IdT id, IdxT idx) noexcept {
+        PairT p;
+        p.id = static_cast<IdT>(id - min_id);
+        p.idx = idx;
+        entries.push_back(p);
+    }
+};
+
+// Verified 100.00% mm=0 (18 new exact Tier 1 DBCTypes.h functions = +2,134B, zero overlap):
+extern "C" {
+void dbc_flatmap_def_1404256D0(DbcFlatMap64Init0* a) noexcept { new (a) DbcFlatMap64Init0(); }
+void dbc_vec_reserve_16b_1408841E0(DbcVector<DbcRawBytes<16>, 0x24u, 0xFB, 0xFF, true, false>* v, u64 n) noexcept { v->reserve(n); }
+void* db2_get_record_u8_140882EA0(const Db2LookupTable* t, const i32* p) noexcept { return db2_get_record_idx<u8, 0xFE>(t, p); }
+void* db2_get_record_u16_140882F10(const Db2LookupTable* t, const i32* p) noexcept { return db2_get_record_idx<u16, 0xFFFE>(t, p); }
+void* db2_get_record_pair2_1408776A0(const Db2LookupTable* t, const i32* p) noexcept { return db2_get_record_field<Db2IdxPair2, u8, 0xFE>(t, p); }
+void* db2_get_record_p4b_140878070(const Db2LookupTable* t, const i32* p) noexcept { return db2_get_record_field<Db2IdxPair4B, u8, 0xFE>(t, p); }
+void* db2_get_record_pair4_140882F80(const Db2LookupTable* t, const i32* p) noexcept { return db2_get_record_field<Db2IdxPair4, u16, 0xFFFE>(t, p); }
+void* db2_get_record_p8b_140879300(const Db2LookupTable* t, const i32* p) noexcept { return db2_get_record_field<Db2IdxQuad8B, u8, 0xFE>(t, p); }
+void* db2_get_record_quad8_140882FF0(const Db2LookupTable* t, const i32* p) noexcept { return db2_get_record_field<Db2IdxQuad8, u16, 0xFFFE>(t, p); }
+void* db2_get_record_p8d_14087A4F0(const Db2LookupTable* t, const i32* p) noexcept { return db2_get_record_field<Db2IdxQuad8D, u32, 0xFFFFFFFEu>(t, p); }
+u32 db2_get_id_pair2_140877710(const Db2LookupTable* t, const i32* p) noexcept { return db2_get_id_by_row<Db2IdxPair2>(t, p); }
+u32 db2_get_id_pair4_1408780E0(const Db2LookupTable* t, const i32* p) noexcept { return db2_get_id_by_row<Db2IdxPair4>(t, p); }
+u32 db2_get_id_quad8_140879370(const Db2LookupTable* t, const i32* p) noexcept { return db2_get_id_by_row<Db2IdxQuad8>(t, p); }
+void db2_insert_entry_u8_u8_140876FE0(Db2InsertSubTable<Db2IdxPair2, u8, u8>* t, u8 id, u8 idx) noexcept { t->insert_entry(id, idx); }
+void db2_insert_entry_u16_u16_140878330(Db2InsertSubTable<Db2IdxPair4, u16, u16>* t, u16 id, u16 idx) noexcept { t->insert_entry(id, idx); }
+void db2_insert_entry_u32_u8_140878C30(Db2InsertSubTable<Db2IdxQuad8B, u32, u8>* t, u32 id, u8 idx) noexcept { t->insert_entry(id, idx); }
+void db2_insert_entry_u32_u16_1408795B0(Db2InsertSubTable<Db2IdxQuad8, u32, u16>* t, u32 id, u16 idx) noexcept { t->insert_entry(id, idx); }
+void db2_insert_entry_u32_u32_140879E50(Db2InsertSubTable<Db2IdxQuad8D, u32, u32>* t, u32 id, u32 idx) noexcept { t->insert_entry(id, idx); }
+}
+
 } // namespace wow
