@@ -216153,10 +216153,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001421E7840,0x021E7840,121,sub_1421E7840,matched,src/game/sweep_templates_36.cpp,
 0x00000001421E78C0,0x021E78C0,658,sub_1421E78C0,matched,src/game/pb_merge.cpp,
 0x00000001421E7B60,0x021E7B60,121,sub_1421E7B60,matched,src/game/sweep_templates_36.cpp,
-0x00000001421E7FA0,0x21E7FA0,130,sub_1421E7FA0,wip,src/game/block_135.cpp,0x0298FA24
-0x00000001421E8030,0x21E8030,130,sub_1421E8030,todo,src/game/block_135.cpp,0x0298FA24
-0x00000001421E80C0,0x21E80C0,130,sub_1421E80C0,wip,src/game/block_135.cpp,0x0298FA24
-0x00000001421E8150,0x21E8150,130,sub_1421E8150,wip,src/game/block_135.cpp,0x0298FA24
+0x00000001421E7BE0,0x021E7BE0,1237,telemetry_ext_msg1_merge_1421E7BE0,matched,src/data/telemetry_extensions.cpp,
+0x00000001421E80C0,0x021E80C0,377,telemetry_ext_msg2_merge_1421E80C0,matched,src/data/telemetry_extensions.cpp,
 0x00000001421E8240,0x021E8240,377,bw3_21e8240_b,matched,src/game/bnet_merge_wave3_mega.cpp,
 0x00000001421E83C0,0x021E83C0,490,bw7c_21e83c0_v0_m6,matched,src/game/bnet_merge_wave7c_mega.cpp,
 0x00000001421E86D0,0x21E86D0,144,sub_1421E86D0,wip,src/game/block_135.cpp,0x029902D4
@@ -218190,9 +218188,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014223FBF0,0x0223FBF0,121,sub_14223FBF0,matched,src/game/sweep_templates_36.cpp,
 0x000000014223FC70,0x0223FC70,343,sub_14223FC70,matched,src/game/pb_merge.cpp,
 0x000000014223FDD0,0x0223FDD0,121,sub_14223FDD0,matched,src/game/sweep_templates_36.cpp,
-0x000000014223FF40,0x223FF40,350,sub_14223FF40,wip,src/game/block_136.cpp,0x029AC5FC
-0x00000001422400A0,0x22400A0,606,sub_1422400A0,wip,src/game/block_136.cpp,
-0x0000000142240210,0x2240210,238,sub_142240210,wip,src/game/block_137.cpp,0x02B49428
+0x000000014223FE50,0x0223FE50,2164,desc_descriptor_proto_merge_14223FE50,matched,src/bnet/descriptor_options.cpp,
 0x00000001422406d0,0x022404A0,353,?MergePartialFromCodedStream@DescriptorProto_ExtensionRange@protobuf@google@@UEAA_NPEAVCodedInputStream@io@23@@Z,matched,src/game/block_137.cpp,0x02B14ED0
 0x0000000142240840,0x2240840,763,pb_merge3_brs2_763_142240840,matched,src/bnet/proto_merge_types.cpp,
 0x0000000142240b40,0x02240b40,707,?MergePartialFromCodedStream@EnumOptions@protobuf@google@@UE,matched,src/third_party/protobuf-2.6.1/google/protobuf/descriptor.pb.cc,

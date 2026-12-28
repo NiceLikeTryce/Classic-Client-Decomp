@@ -66,9 +66,34 @@ extern "C" {
     bool    desc_ext_parse_field(void* exts, u32 tag, DescCodedInputStream* in, const void* def, void* unk) noexcept; // 0x142231900
     void*   desc_add_uninterpreted_opt(void* rep) noexcept;                                     // 0x142233C80
     bool    desc_uninterpreted_opt_merge(void* msg, DescCodedInputStream* in) noexcept;         // 0x1422447A0
+    void*   desc_add_field_desc(void* rep) noexcept;                                            // 0x1421EA9A0
+    bool    desc_field_desc_merge(void* msg, DescCodedInputStream* in) noexcept;                // 0x142241300
+    void*   desc_add_nested_type(void* rep) noexcept;                                           // 0x1421EA6E0
+    bool    desc_read_msg_self(DescCodedInputStream* in, void* msg) noexcept;                   // 0x1422351E0
+    void*   desc_add_enum_type(void* rep) noexcept;                                             // 0x1421EA840
+    bool    desc_enum_desc_merge(void* msg, DescCodedInputStream* in) noexcept;                 // 0x142240840
+    void*   desc_add_ext_range(void* rep) noexcept;                                             // 0x1421EA790
+    bool    desc_ext_range_merge(void* msg, DescCodedInputStream* in) noexcept;                 // 0x1422406D0
+    void*   desc_mutable_msg_opts(void* self) noexcept;                                         // 0x14224A970
+    bool    desc_msg_opts_merge(void* msg, DescCodedInputStream* in) noexcept;                  // 0x142243340
+    void*   desc_add_oneof_decl(void* rep) noexcept;                                            // 0x1421EAB00
     extern DescBlzStr* g_desc_empty_string;
     extern const void* g_field_options_default;
     extern const void* g_file_options_default;
+}
+
+static __forceinline bool desc_read_tag_127(DescCodedInputStream* in, u32* out_tag) noexcept {
+    if (in->buffer < in->buffer_end) {
+        u8 v = *in->buffer;
+        if (static_cast<int8_t>(v) > 0) {
+            *out_tag = v;
+            ++in->buffer;
+            return true;
+        }
+    }
+    u32 t = desc_read_tag_fallback(in);
+    *out_tag = t;
+    return (t - 1u) < 0x7Fu;
 }
 
 static __forceinline bool desc_read_tag_16383(DescCodedInputStream* in, u32* out_tag) noexcept {
@@ -204,7 +229,138 @@ struct ProtoFileOptions {
     bool        deprecated_flag;// +0x7A
 };
 
+struct ProtoOneofDescriptorProto {
+    void*       vtable;         // +0x00
+    u8          unknown_fields[0x08]; // +0x08
+    u32         has_bits;       // +0x10
+    u32         pad14;          // +0x14
+    DescBlzStr* name;           // +0x18 (0x1094)
+};
+
+struct ProtoDescriptorProto {
+    void*       vtable;           // +0x00
+    u8          unknown_fields[0x08]; // +0x08
+    u32         has_bits;         // +0x10
+    u32         pad14;            // +0x14
+    DescBlzStr* name;             // +0x18 (0xDA8)
+    u8          field[0x18];      // +0x20
+    u8          extension[0x18];  // +0x38
+    u8          nested_type[0x18];// +0x50
+    u8          enum_type[0x18];  // +0x68
+    u8          extension_range[0x18]; // +0x80
+    u8          oneof_decl[0x18]; // +0x98
+};
+
+static __forceinline bool desc_oneof_merge_inline(ProtoOneofDescriptorProto* self, DescCodedInputStream* input) noexcept {
+    for (;;) {
+        u32 tag;
+        bool ok = desc_read_tag_127(input, &tag);
+        input->last_tag = tag;
+        if (!ok) goto handle_unknown;
+        switch (static_cast<int32_t>(tag >> 3)) {
+            case 1:
+                if (tag == 0x0A) {
+                    if (!desc_read_string(input, desc_mut_str(&self->has_bits, 0x01u, &self->name, 0x1094))) return false;
+                    if (desc_at_end(input)) return true;
+                } else goto handle_unknown;
+                break;
+            default:
+            handle_unknown:
+                if (!tag || (tag & 7) == 4) return true;
+                if (!desc_skip_field(input, tag, self->unknown_fields)) return false;
+                break;
+        }
+    }
+}
+
 extern "C" {
+
+// 3. 0x14223FE50 (2,164B) — google::protobuf::DescriptorProto::MergePartialFromCodedStream
+__declspec(noinline) bool desc_descriptor_proto_merge_14223FE50(ProtoDescriptorProto* self, DescCodedInputStream* input) noexcept {
+    for (;;) {
+        u32 tag;
+        bool ok = desc_read_tag_127(input, &tag);
+        input->last_tag = tag;
+        if (!ok) goto handle_unknown;
+        switch (static_cast<int32_t>(tag >> 3)) {
+            case 1:
+                if (tag == 0x0A) {
+                    if (!desc_read_string(input, desc_mut_str(&self->has_bits, 0x01u, &self->name, 0xDA8))) return false;
+                    if (desc_expect_tag_1(input, 0x12)) goto parse_field_2;
+                } else goto handle_unknown;
+                break;
+            case 2:
+                if (tag == 0x12) {
+                parse_field_2:
+                    if (!desc_read_msg(input, desc_add_field_desc(self->field), desc_field_desc_merge)) return false;
+                    if (desc_expect_tag_1(input, 0x12)) goto parse_field_2;
+                    if (desc_expect_tag_1(input, 0x1A)) goto parse_field_3;
+                } else goto handle_unknown;
+                break;
+            case 3:
+                if (tag == 0x1A) {
+                parse_field_3:
+                    if (!desc_read_msg_self(input, desc_add_nested_type(self->nested_type))) return false;
+                    if (desc_expect_tag_1(input, 0x1A)) goto parse_field_3;
+                    if (desc_expect_tag_1(input, 0x22)) goto parse_field_4;
+                } else goto handle_unknown;
+                break;
+            case 4:
+                if (tag == 0x22) {
+                parse_field_4:
+                    if (!desc_read_msg(input, desc_add_enum_type(self->enum_type), desc_enum_desc_merge)) return false;
+                    if (desc_expect_tag_1(input, 0x22)) goto parse_field_4;
+                    if (desc_expect_tag_1(input, 0x2A)) goto parse_field_5;
+                } else goto handle_unknown;
+                break;
+            case 5:
+                if (tag == 0x2A) {
+                parse_field_5:
+                    if (!desc_read_msg(input, desc_add_ext_range(self->extension_range), desc_ext_range_merge)) return false;
+                    if (desc_expect_tag_1(input, 0x2A)) goto parse_field_5;
+                    if (desc_expect_tag_1(input, 0x32)) goto parse_field_6;
+                } else goto handle_unknown;
+                break;
+            case 6:
+                if (tag == 0x32) {
+                parse_field_6:
+                    if (!desc_read_msg(input, desc_add_field_desc(self->extension), desc_field_desc_merge)) return false;
+                    if (desc_expect_tag_1(input, 0x32)) goto parse_field_6;
+                    if (desc_expect_tag_1(input, 0x3A)) goto parse_field_7;
+                } else goto handle_unknown;
+                break;
+            case 7:
+                if (tag == 0x3A) {
+                parse_field_7:
+                    if (!desc_read_msg(input, desc_mutable_msg_opts(self), desc_msg_opts_merge)) return false;
+                    if (desc_expect_tag_1(input, 0x42)) goto parse_field_8;
+                } else goto handle_unknown;
+                break;
+            case 8:
+                if (tag == 0x42) {
+                parse_field_8: {
+                    void* sub = desc_add_oneof_decl(self->oneof_decl);
+                    u32 length;
+                    if (!desc_read_v32(input, &length)) return false;
+                    if (++input->recursion_depth > input->recursion_limit) return false;
+                    int32_t limit = desc_push_limit(input, static_cast<int32_t>(length));
+                    if (!desc_oneof_merge_inline(static_cast<ProtoOneofDescriptorProto*>(sub), input)) return false;
+                    if (!input->legitimate_message_end) return false;
+                    desc_pop_limit(input, limit);
+                    if (input->recursion_depth > 0) --input->recursion_depth;
+                    if (desc_expect_tag_1(input, 0x42)) goto parse_field_8;
+                    if (desc_at_end(input)) return true;
+                }
+                } else goto handle_unknown;
+                break;
+            default:
+            handle_unknown:
+                if (!tag || (tag & 7) == 4) return true;
+                if (!desc_skip_field(input, tag, self->unknown_fields)) return false;
+                break;
+        }
+    }
+}
 
 // 1. 0x1422419B0 (1,404B) — google::protobuf::FieldOptions::MergePartialFromCodedStream
 __declspec(noinline) bool desc_field_options_merge_1422419B0(ProtoFieldOptions* self, DescCodedInputStream* input) noexcept {
