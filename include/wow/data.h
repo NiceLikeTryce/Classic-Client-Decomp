@@ -1571,4 +1571,48 @@ struct OdRangeObj {
     virtual OdRangePos* get_pos(OdRangePos* out) const;
 };
 
+// Verified Tier 1 /Od packet notify switch layouts (0x141240160, 721/721B mm=0).
+struct OdNotifyEntry {
+    u8  key[0x10];                    // +0x00
+    u32 kind;                         // +0x10
+    u32 pad14;
+};
+static_assert(sizeof(OdNotifyEntry) == 0x18, "OdNotifyEntry size");
+
+struct OdNotifyEntryVec {
+    OdNotifyEntry* ptr;
+    u64 count;
+    u64 size() const;
+    OdNotifyEntry& operator[](u32 i);
+};
+struct OdNotifyPkt {
+    u8 pad00[0x20];
+    u8 buf[1];                        // +0x20
+};
+
+// Verified Tier 1 /Od slot action & update layouts (0x1412508FC 168B, 0x1412509A4 124B, 0x141250A20 519B, mm=0).
+struct OdSlotBox {
+    u32 v;
+};
+struct OdSlotPair {
+    u32 a;
+    u32 b;
+};
+struct OdSlotSubE9A0 {
+    u8 pad[1];
+    OdSlotPair* get_pair(u32 slot);
+};
+struct OdSlotUnit {
+    u8 pad00[0xe9a0];
+    OdSlotSubE9A0 sube9a0;            // +0xe9a0
+};
+static_assert(offsetof(OdSlotUnit, sube9a0) == 0xe9a0, "OdSlotUnit::sube9a0 offset");
+
+struct OdSlotVal {
+    u32 a;
+    u32 b;
+    u32 c;
+    u32 d;
+};
+
 } // namespace wow

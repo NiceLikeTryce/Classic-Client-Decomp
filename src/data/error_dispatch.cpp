@@ -1691,4 +1691,134 @@ extern "C" i32 od_range_check_141238440(OdRangeObj* a, OdRangeObj* b) {
     return 1;
 }
 
+extern "C" {
+    OdNotifyEntryVec* p40_get_140228f80(void* buf);
+    u64   p40_find_1409bd090(void* tbl, u8* key, u32 a, u32 b);
+    const char* p40_str_140963600(const char* name, i32 a, u32 b, u32 c);
+    void  p40_fmt_14020cf90(char* dst, u32 sz, const char* fmt, ...);
+    void  p40_msg_1416074e0(const char* msg, u32 a, u32 b);
+    extern u8 g_tbl_40[1];
+    extern const char kStr1_40[];
+    extern const char kStr2_40[];
+    extern const char kStr3_40[];
+    extern const char kStr4_40[];
+    extern const char kStr5_40[];
+}
+__forceinline u64 OdNotifyEntryVec::size() const { return count; }
+__forceinline OdNotifyEntry& OdNotifyEntryVec::operator[](u32 i) { return ptr[i]; }
+
+extern "C" void od_notify_switch_141240160(OdNotifyPkt* pkt) {
+    char msg[0xbb8];
+    for (u32 i = 0; i < p40_get_140228f80(pkt->buf)->size(); ++i) {
+        OdNotifyEntry* e = &(*p40_get_140228f80(pkt->buf))[i];
+        u64 val = p40_find_1409bd090(g_tbl_40, e->key, 0, 0);
+        if (val) {
+            switch ((*p40_get_140228f80(pkt->buf))[i].kind) {
+            case 1:
+                p40_fmt_14020cf90(msg, 0xbb8, p40_str_140963600(kStr1_40, -1, 0, 0), val + 1);
+                p40_msg_1416074e0(msg, 0, 0);
+                break;
+            case 2:
+                p40_fmt_14020cf90(msg, 0xbb8, p40_str_140963600(kStr2_40, -1, 0, 0), val + 1);
+                p40_msg_1416074e0(msg, 0, 0);
+                break;
+            case 3:
+                p40_fmt_14020cf90(msg, 0xbb8, p40_str_140963600(kStr3_40, -1, 0, 0), val + 1);
+                p40_msg_1416074e0(msg, 0, 0);
+                break;
+            case 4:
+                p40_fmt_14020cf90(msg, 0xbb8, p40_str_140963600(kStr4_40, -1, 0, 0), val + 1);
+                p40_msg_1416074e0(msg, 0, 0);
+                break;
+            case 5:
+                p40_fmt_14020cf90(msg, 0xbb8, p40_str_140963600(kStr5_40, -1, 0, 0), val + 1);
+                p40_msg_1416074e0(msg, 0, 0);
+                break;
+            default:
+                break;
+            }
+        }
+    }
+}
+
+extern "C" {
+    void  s50_dbg_1401ff120(void* p);
+    u32   s50_ctx_141249710();
+    OdSlotUnit* s50_lookup_141485370(const OdCastGuid* g, u32 ctx, const char* file, u32 line);
+    void  s50_equip_14125ad3c(OdSlotUnit* u, OdSlotBox slot, void* item);
+    void  s50_ev_1415f36d0(const OdCastGuid* g);
+    void* s50_get_1402db5c0(OdSlotUnit* u);
+    void* s50_obj_1412446c0(void* p);
+    void* s50_sub_141244120(void* o);
+    OdSlotVal* s50_val_1412519c0(OdSlotVal* out, void* sub);
+    OdSlotPair* s50_pair_141244860(OdSlotSubE9A0* s, u32 slot);
+    void  s50_apply_1405e8b50(void* o, u32 a, u32 b, u32 c, u64 z);
+    u32   s50_kind_1405fc770(u32 b);
+    void* s50_slot_1412479f0(OdSlotUnit* u, u32 slot);
+    u32   s50_item_id_14140d3c0(void* item);
+    void  s50_set_1405d0670(void* o, u32 slot, u32 id, u32 z);
+    i32   s50_chk_1412b88b0(OdSlotUnit* u);
+    void  s50_upd_1412e0f40(OdSlotUnit* u);
+    bool  s50_is_loc_14124a170(OdSlotUnit* u);
+    void  s50_ev2_1415f36c0(const OdCastGuid* g, u32 a);
+    extern const char kFile_50[];
+}
+__forceinline OdSlotPair* OdSlotSubE9A0::get_pair(u32 slot) { return s50_pair_141244860(this, slot); }
+
+extern "C" i32 od_slot_equip_1412508FC(const OdCastGuid* g, void* a2, u32 a3, void* item, u32 a5, u32 slot) {
+    if (false) s50_dbg_1401ff120(&a2);
+    if (false) s50_dbg_1401ff120(&a3);
+    if (false) s50_dbg_1401ff120(&a5);
+    if (false) s50_dbg_1401ff120(&slot);
+    OdSlotUnit* u = s50_lookup_141485370(g, s50_ctx_141249710(), kFile_50, 0xd04);
+    if (u) {
+        s50_equip_14125ad3c(u, OdSlotBox{slot}, item);
+    }
+    return 1;
+}
+
+extern "C" i32 od_slot_notify_1412509A4(const OdCastGuid* g, void* a2, u32 a3, void* a4, u32 a5, u32 a6) {
+    if (false) s50_dbg_1401ff120(&a5);
+    if (false) s50_dbg_1401ff120(&a3);
+    if (false) s50_dbg_1401ff120(&a2);
+    if (false) s50_dbg_1401ff120(&a4);
+    if (false) s50_dbg_1401ff120(&a6);
+    s50_ev_1415f36d0(g);
+    return 1;
+}
+
+extern "C" i32 od_slot_update_141250A20(const OdCastGuid* g, void* a2, u32 a3, void* a4, u32 a5, u32 slot) {
+    if (slot >= 0x23u) return 0;
+    OdSlotUnit* u = s50_lookup_141485370(g, s50_ctx_141249710(), kFile_50, 0xde7);
+    if (!u) return 0;
+    void* o = s50_obj_1412446c0(s50_get_1402db5c0(u));
+    if (o) {
+        OdSlotVal t1;
+        OdSlotVal cv1 = *s50_val_1412519c0(&t1, s50_sub_141244120(o));
+        u32 v1 = cv1.a;
+        OdSlotPair* p = u->sube9a0.get_pair(slot);
+        s50_apply_1405e8b50(o, p->a, p->b, 4, 0);
+        bool sp = false;
+        u32 k = s50_kind_1405fc770(p->b);
+        if (k == 2 || k == 4) sp = true;
+        if (sp) {
+            void* it = s50_slot_1412479f0(u, 0);
+            u32 id = it ? s50_item_id_14140d3c0(it) : 0;
+            if (id && s50_chk_1412b88b0(u)) {
+                s50_set_1405d0670(o, 0, id, 0);
+            }
+        }
+        OdSlotVal t2;
+        OdSlotVal cv2 = *s50_val_1412519c0(&t2, s50_sub_141244120(o));
+        u32 v2 = cv2.a;
+        if (v2 != v1) {
+            s50_upd_1412e0f40(u);
+        }
+    }
+    if (!s50_is_loc_14124a170(u)) {
+        s50_ev2_1415f36c0(g, 3);
+    }
+    return 1;
+}
+
 } // namespace wow
