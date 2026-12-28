@@ -54945,10 +54945,11 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014086903B,0x86903B,182,sub_14086903B,wip,src/game/block_033.cpp,0x029FB324
 0x00000001408690F1,0x8690F1,20,sub_1408690F1,wip,src/game/block_033.cpp,0x029FB338
 0x0000000140869110,0x869110,478,sub_140869110,wip,src/game/block_033.cpp,0x029FBD04
-0x00000001408692F0,0x8692F0,1022,sub_1408692F0,wip,src/game/block_033.cpp,
+0x00000001408692F0,0x8692F0,832,sub_1408692F0,wip,src/game/block_033.cpp,
 0x00000001408695E0,0x008695E0,7,sub_1408695E0,matched,src/game/gx_api.cpp,
 0x00000001408695f0,0x008695f0,58,v40_1408695f0,matched,src/game/cfg_lifter_v40_unindexed.cpp,
-0x00000001408696F0,0x8696F0,138,sub_1408696F0,wip,src/game/block_033.cpp,0x029A6EC4
+0x0000000140869630,0x869630,231,WowClientDB2::on_record_update_140869630,matched,src/data/wow_client_db2.cpp,
+0x0000000140869717,0x869717,99,sub_1408696F0,wip,src/game/block_033.cpp,0x029A6EC4
 0x0000000140869780,0x869780,380,sub_140869780,wip,src/game/block_033.cpp,0x029A6EC4
 0x0000000140869900,0x869900,336,sub_140869900,wip,src/game/block_033.cpp,0x029A6EC4
 0x0000000140869A50,0x869A50,165,WowClientDB2::notify_record_140869A50,matched,src/data/wow_client_db2.cpp,
@@ -55013,8 +55014,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014086B710,0x86B710,94,sub_14086B710,wip,src/game/block_033.cpp,
 0x000000014086B770,0x86B770,94,sub_14086B770,wip,src/game/block_033.cpp,
 0x000000014086B7B0,0x86B7B0,30,sub_14086B7B0,todo,src/game/block_033.cpp,0x02990824
-0x000000014086B7D0,0x86B7D0,94,sub_14086B7D0,wip,src/game/block_033.cpp,
-0x000000014086B830,0x86B830,141,sub_14086B830,wip,src/game/block_033.cpp,
+0x000000014086B7D0,0x86B7D0,64,sub_14086B7D0,wip,src/game/block_033.cpp,
+0x000000014086B810,0x86B810,127,WowClientDB2::ensure_loaded_14086B810,matched,src/data/wow_client_db2.cpp,
+0x000000014086B88F,0x86B88F,46,sub_14086B830,wip,src/game/block_033.cpp,
 0x000000014086B8C0,0x86B8C0,14,sub_14086B8C0,todo,src/game/block_033.cpp,0x029FBFF8
 0x000000014086B8CE,0x86B8CE,20,sub_14086B8CE,wip,src/game/block_033.cpp,0x029FC004
 0x000000014086B8E2,0x86B8E2,18,sub_14086B8E2,wip,src/game/block_033.cpp,0x029FC01C

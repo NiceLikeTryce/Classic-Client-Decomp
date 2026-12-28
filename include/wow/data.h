@@ -100,10 +100,25 @@ struct WowDb2RecordArray {
 };
 
 struct WowDb2Meta {
-    u8 pad0[0x98];                    // +0x00..+0x97
+    u8 pad0[0x6C];                    // +0x00..+0x6B
+    u32 f6c;                          // +0x6C (verified at 0x1408696EF)
+    u32 f70;                          // +0x70 (verified at 0x1408696F5)
+    u8 pad74[0x14];                   // +0x74..+0x87
+    u8 has_hash_88;                   // +0x88 (verified at 0x140869693)
+    u8 pad89[0x07];                   // +0x89..+0x8F
+    u32 hash_seed_90;                 // +0x90 (verified at 0x1408696A7)
+    u8 pad94[0x04];                   // +0x94..+0x97
     void* listener;                   // +0x98 (verified at 0x140869A22)
 };
+static_assert(offsetof(WowDb2Meta, f6c) == 0x6C, "WowDb2Meta::f6c must be at +0x6C");
+static_assert(offsetof(WowDb2Meta, has_hash_88) == 0x88, "WowDb2Meta::has_hash_88 must be at +0x88");
+static_assert(offsetof(WowDb2Meta, hash_seed_90) == 0x90, "WowDb2Meta::hash_seed_90 must be at +0x90");
 static_assert(offsetof(WowDb2Meta, listener) == 0x98, "WowDb2Meta::listener must be at +0x98");
+
+struct WowDb2Lookup {
+    virtual void slot_00() = 0;
+    virtual void* get(u32 id) = 0;    // +0x08 (verified at 0x14086965D)
+};
 
 struct WowDb2Notifier {
     virtual void slot_00() = 0;
@@ -114,29 +129,53 @@ struct WowDb2Notifier {
 };
 
 struct WowClientDB2 {
-    u8 pad0[0x08];                    // +0x00..+0x07
+    virtual void v000(); virtual void v008(); virtual void v010(); virtual void v018();
+    virtual void v020(); virtual void v028(bool reload);
+    virtual void v030(); virtual void v038(); virtual void v040(); virtual void v048();
+    virtual void v050(); virtual void v058(); virtual void v060(); virtual void v068();
+    virtual void v070(); virtual void v078(); virtual void v080(); virtual void v088();
+    virtual bool v090();
+    virtual void v098(); virtual void v0a0(); virtual void v0a8(); virtual void v0b0();
+    virtual void v0b8(); virtual void v0c0(); virtual void v0c8(); virtual void v0d0();
+    virtual void v0d8(); virtual void v0e0(); virtual void v0e8(); virtual void v0f0();
+    virtual void v0f8();
+    virtual void v100(u32 id, void* rec, void* old_rec);
+    virtual void v108(u32 id, u32 hash, void* rec, void* old_rec);
+    virtual void v110(void* rec, void* old_rec);
+
     WowDb2Meta* meta;                 // +0x08 (verified at 0x140869A1E)
     u8 pad10[0x88];                   // +0x10..+0x97
     WowDb2Notifier* notifier;         // +0x98 (verified at 0x140869A5F)
     u8 padA0[0x98];                   // +0xA0..+0x137
     const u8* record_buf;             // +0x138 (verified at 0x140869A74)
-    u8 pad140[0x5C];                  // +0x140..+0x19B
+    WowDb2Lookup* lookup;             // +0x140 (verified at 0x14086964E)
+    u8 pad148[0x54];                  // +0x148..+0x19B
     u32 record_count;                 // +0x19C (verified at 0x140869A94)
     u8 pad1A0[0x10];                  // +0x1A0..+0x1AF
     u32 record_stride;                // +0x1B0 (verified at 0x140869A8A)
     u8 pad1B4[0x0C];                  // +0x1B4..+0x1BF
     u8 default_record[1];             // +0x1C0 (verified at 0x1408699D8)
+    u8 flag_1c1;                      // +0x1C1 (verified at 0x14086B81A)
+    u8 flag_1c2;                      // +0x1C2
+    u8 flag_1c3;                      // +0x1C3 (verified at 0x1408696FB)
+    u8 flag_1c4;                      // +0x1C4 (verified at 0x140869644)
 
     bool replace_record_slot_140869910(u32 key, void* old_rec, void* new_rec,
                                        WowDb2SectionTable* sections, WowDb2RecordArray* records) noexcept;
     void notify_record_140869A50(u32 a1, u32 flags, const void* aux, const u8* rec) noexcept;
+    void on_record_update_140869630(u32 id, void* rec, void* unused, u32 hash) noexcept;
+    bool ensure_loaded_14086B810(bool reload_on_fail) noexcept;
 };
 static_assert(offsetof(WowClientDB2, meta) == 0x08, "WowClientDB2::meta must be at +0x08");
 static_assert(offsetof(WowClientDB2, notifier) == 0x98, "WowClientDB2::notifier must be at +0x98");
 static_assert(offsetof(WowClientDB2, record_buf) == 0x138, "WowClientDB2::record_buf must be at +0x138");
+static_assert(offsetof(WowClientDB2, lookup) == 0x140, "WowClientDB2::lookup must be at +0x140");
 static_assert(offsetof(WowClientDB2, record_count) == 0x19C, "WowClientDB2::record_count must be at +0x19C");
 static_assert(offsetof(WowClientDB2, record_stride) == 0x1B0, "WowClientDB2::record_stride must be at +0x1B0");
 static_assert(offsetof(WowClientDB2, default_record) == 0x1C0, "WowClientDB2::default_record must be at +0x1C0");
+static_assert(offsetof(WowClientDB2, flag_1c1) == 0x1C1, "WowClientDB2::flag_1c1 must be at +0x1C1");
+static_assert(offsetof(WowClientDB2, flag_1c3) == 0x1C3, "WowClientDB2::flag_1c3 must be at +0x1C3");
+static_assert(offsetof(WowClientDB2, flag_1c4) == 0x1C4, "WowClientDB2::flag_1c4 must be at +0x1C4");
 
 // Build-Packages/tact_core/1.18.1.18/source/EncodingTable.cpp
 // Verified field offsets from 0x14217AD00, 0x14217AD50, 0x14217AD60, 0x14217AD70, 0x14217B100.
