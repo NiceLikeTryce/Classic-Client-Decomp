@@ -1,6 +1,6 @@
 #pragma once
 // Auto-generated module blueprint from WowClassic.exe v1.14.2 (extracted/module_map.json).
-// Stage A (map first, code second): real class names, original source files, and vtable maps.
+// Tier 1 module | Stage A (outline in IDA Pro first, code second): real classes, source files, and vtables.
 // Zero pseudocode middle step: unbuilt methods use WOW_STUB / WOW_STUB_RET stand-ins.
 
 #include "wow/types.h"
@@ -9,16 +9,15 @@
 namespace wow {
 namespace math_bp {
 
-// Original source files mapped in WowClassic.exe v1.14.2:
+// Original source files mapped in WowClassic.exe v1.14.2 (canonical 0x140000000):
 //   - Engine/Source/Base/BitArray.h (5 funcs)
 //   - Engine/Source/Tempest/NSpline.cpp (3 funcs)
 
 // Verified .rdata vtable addresses:
-//   - vtable 0x1428da448 (10 slots, 2 named)
-//   - vtable 0x1427f9650 (13 slots, 1 named)
-//   - vtable 0x1428da3d8 (6 slots, 1 named)
+//   - vtable 0x1427f8990 (59 slots, 3 named)
+//   - vtable 0x1428d97d8 (6 slots, 1 named)
 
-// Real class/struct declarations recovered for 'math' (49 total):
+// Real class/struct declarations recovered for 'math' (40 total):
 struct CGIncomingResurrection;
 struct CGradient;
 struct CAaBox;
@@ -27,13 +26,6 @@ struct CArgb;
 struct CBVC3Vector;
 struct CComponentReplaceableMaterial;
 struct CMaterialSettings;
-struct A6AXHPEBVAoiBoxRec_C;
-struct A6AXHPEBVChrCustomizationMaterialRec_C;
-struct A6AXHPEBVCurvePointRec_C;
-struct A6AXHPEBVCurveRec_C;
-struct A6AXHPEBVMaterialRec_C;
-struct A6AXHPEBVPageTextMaterialRec_C;
-struct A6AXHPEBVTransformMatrixRec_C;
 struct AliveCandidate;
 struct C2Vector;
 struct C3Vector;
@@ -74,9 +66,10 @@ public:
     virtual void shutdown() noexcept;
     virtual void tick(f32 dt) noexcept;
     virtual const char* module_name() const noexcept;
-    static constexpr u32 kRecoveredClasses = 49;
+    static constexpr u32 kTier = 1;
+    static constexpr u32 kRecoveredClasses = 40;
     static constexpr u32 kMappedSourceFiles = 2;
-    static constexpr u32 kMappedVtables = 3;
+    static constexpr u32 kMappedVtables = 2;
     virtual void unit_BitArray() noexcept;
     virtual void unit_NSpline() noexcept;
 };

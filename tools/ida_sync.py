@@ -41,11 +41,12 @@ SCRIPTS_DIR = ROOT / "tools" / "ida_scripts"
 LOG_DIR = ROOT / "scratch"
 
 
-def ensure_clean_ida_pe() -> Path:
+def ensure_clean_ida_pe(rebuild: bool = False) -> Path:
     """Builds a clean local canonical 0x140000000 PE (gitignored in orig/) by combining
-    WowClassic.exe's intact PE headers/.pdata/.data with wow_world_module.exe's unpacked
-    .text and .rdata so IDA loads all 41.8MB + 188,594 .pdata functions cleanly."""
-    if ORIG_CLEAN_EXE.is_file():
+    WowClassic.exe's intact PE headers, clean 0x140000000 .rdata (all 94k+ pointers
+    already unpacked & zero-shifted!), .data, and .pdata (188,594 functions) with
+    wow_world_module.exe's unpacked .text shifted by -0xC00 to align 1-to-1 with .pdata."""
+    if ORIG_CLEAN_EXE.is_file() and not rebuild:
         return ORIG_CLEAN_EXE
     if not ORIG_FULL.is_file() or not ORIG_UNPACKED.is_file():
         raise SystemExit(f"Need both {ORIG_FULL.name} and {ORIG_UNPACKED.name} inside orig/.")
@@ -56,18 +57,21 @@ def ensure_clean_ida_pe() -> Path:
     pe_full = pefile.PE(data=bytes(full_bytes), fast_load=True)
     pe_unp = pefile.PE(data=unp_bytes, fast_load=True)
 
-    unp_secs = {s.Name.rstrip(b"\x00").decode("ascii", "ignore"): s for s in pe_unp.sections}
-    for s in pe_full.sections:
-        sn = s.Name.rstrip(b"\x00").decode("ascii", "ignore")
-        if sn in (".text", ".rdata") and sn in unp_secs:
-            us = unp_secs[sn]
-            copy_len = min(s.SizeOfRawData, us.SizeOfRawData, len(unp_bytes) - us.PointerToRawData)
-            if copy_len > 0:
-                full_bytes[s.PointerToRawData : s.PointerToRawData + copy_len] = unp_bytes[
-                    us.PointerToRawData : us.PointerToRawData + copy_len
-                ]
+    tf = next(s for s in pe_full.sections if s.Name.startswith(b".text"))
+    tu = next(s for s in pe_unp.sections if s.Name.startswith(b".text"))
+    # Verified empirically: wow_world_module.exe's dumped .text starts 0xC00 bytes late
+    # (0x000..0xBFF are zeros; tail spills into .rdata[0x000..0xBFF]).
+    # Keep WowClassic.exe's original .rdata intact (94,294/94,298 pointers already exact 0x140*).
+    text_shift = 0xC00
+    src_start = tu.PointerToRawData + text_shift
+    copy_len = min(tf.SizeOfRawData, len(unp_bytes) - src_start)
+    if copy_len <= 0:
+        raise SystemExit("Failed to slice unpacked .text from wow_world_module.exe.")
+    full_bytes[tf.PointerToRawData : tf.PointerToRawData + copy_len] = unp_bytes[
+        src_start : src_start + copy_len
+    ]
     ORIG_CLEAN_EXE.write_bytes(bytes(full_bytes))
-    print(f"Built clean canonical 0x140000000 IDA target -> {ORIG_CLEAN_EXE} ({len(full_bytes):,}B)")
+    print(f"Built clean canonical 0x140000000 IDA target -> {ORIG_CLEAN_EXE} ({len(full_bytes):,}B, .text shift=-0x{text_shift:X}, clean .rdata preserved)")
     return ORIG_CLEAN_EXE
 
 
@@ -111,14 +115,15 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="IDA Pro Structure-First & Outline Framework.")
     ap.add_argument("--status", action="store_true", help="Show IDA Pro installation and .i64 database status")
     ap.add_argument("--bootstrap", action="store_true", help="Build/update orig/wow_ida_clean.exe.i64 with all names, types, vtables, & tags")
+    ap.add_argument("--rebuild-pe", action="store_true", help="Rebuild orig/wow_ida_clean.exe from WowClassic.exe + aligned unpacked .text")
     ap.add_argument("--push", action="store_true", help="Fast ~5s push of latest verified names & include/wow/*.h struct layouts into .i64")
     ap.add_argument("--force", action="store_true", help="Force --push even if symbols/types hash is unchanged")
-    ap.add_argument("--outline", help="Export detailed IDA + Hex-Rays class/vtable/signature outline for a module (e.g. data, combat, unit)")
+    ap.add_argument("--outline", help="Export detailed IDA + Hex-Rays class/vtable/signature outline for a module (or 'all')")
     ap.add_argument("--source", default="", help="Optional Blizzard source file filter for --outline (e.g. Spell_C.cpp)")
     ap.add_argument("--gui", action="store_true", help="Open orig/wow_ida_clean.exe.i64 in IDA Pro GUI")
     args = ap.parse_args()
 
-    if args.status or not (args.bootstrap or args.push or args.outline or args.gui):
+    if args.status or not (args.bootstrap or args.rebuild_pe or args.push or args.outline or args.gui):
         print(f"IDA dir   : {ida_env.find_ida_dir()}")
         print(f"idat CLI  : {ida_env.find_idat()}")
         print(f"ida GUI   : {ida_env.find_ida_gui()}")
@@ -127,6 +132,11 @@ def main() -> int:
         master = ROOT / "extracted" / "ida_master_outline.json"
         print(f"Outline   : {master} (exists={master.is_file()})")
         return 0
+
+    if args.rebuild_pe:
+        ensure_clean_ida_pe(rebuild=True)
+        if not (args.bootstrap or args.push or args.outline or args.gui):
+            return 0
 
     if args.gui:
         gui = ida_env.find_ida_gui()

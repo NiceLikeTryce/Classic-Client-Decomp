@@ -27,6 +27,10 @@ EXTRACTED = ROOT / "extracted"
 OUT_DIR = EXTRACTED / "ida_outlines"
 TARGET_MODULE = os.environ.get("WOW_IDA_MODULE", "").strip()
 TARGET_SOURCE = os.environ.get("WOW_IDA_SOURCE_FILE", "").strip()
+# Optional fast mode: skip slow Hex-Rays decompile per function when generating all 27 modules at once
+FAST_NO_DECOMP = os.environ.get("WOW_IDA_FAST_OUTLINE", "0") == "1"
+MAX_FILES_PER_MOD = int(os.environ.get("WOW_IDA_MAX_FILES", "25"))
+MAX_FUNCS_PER_FILE = int(os.environ.get("WOW_IDA_MAX_FUNCS", "20"))
 
 
 def log(msg):
@@ -57,7 +61,7 @@ def inspect_func(ea):
 
     # Optionally pull Hex-Rays inferred C prototype (NO raw pseudocode dump!)
     hr_sig = ""
-    if HAS_HEXRAYS and f and not sig:
+    if HAS_HEXRAYS and not FAST_NO_DECOMP and f and not sig:
         try:
             cfunc = ida_hexrays.decompile(ea)
             if cfunc is not None:
@@ -86,23 +90,23 @@ def main():
         mmap = json.loads(map_path.read_text(encoding="utf-8"))
         OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-        mods = [TARGET_MODULE] if TARGET_MODULE else list(mmap.get("modules", {}).keys())
+        mods = list(mmap.get("modules", {}).keys()) if (not TARGET_MODULE or TARGET_MODULE.lower() == "all") else [m.strip() for m in TARGET_MODULE.split(",") if m.strip()]
         for mod in mods:
             mdata = mmap.get("modules", {}).get(mod)
             if not mdata:
                 continue
             files_out = []
-            for sf in mdata.get("source_file_refs", []):
+            for sf in mdata.get("source_file_refs", [])[:MAX_FILES_PER_MOD]:
                 sp = sf.get("path", "")
                 if TARGET_SOURCE and TARGET_SOURCE.lower() not in sp.lower():
                     continue
                 fns = []
-                for fn in sf.get("funcs", []):
+                for fn in sf.get("funcs", [])[:MAX_FUNCS_PER_FILE]:
                     ea = int(fn["va"], 16)
                     if ida_bytes.is_loaded(ea):
                         fns.append(inspect_func(ea))
                 if fns:
-                    files_out.append({"source_file": sp, "func_count": len(fns), "functions": fns})
+                    files_out.append({"source_file": sp, "func_count": len(sf.get("funcs", [])), "sampled_count": len(fns), "functions": fns})
 
             vtables_out = []
             for vt in mdata.get("top_vtables", []):

@@ -1,6 +1,6 @@
 #pragma once
 // Auto-generated module blueprint from WowClassic.exe v1.14.2 (extracted/module_map.json).
-// Stage A (map first, code second): real class names, original source files, and vtable maps.
+// Tier 2 module | Stage A (outline in IDA Pro first, code second): real classes, source files, and vtables.
 // Zero pseudocode middle step: unbuilt methods use WOW_STUB / WOW_STUB_RET stand-ins.
 
 #include "wow/types.h"
@@ -9,19 +9,19 @@
 namespace wow {
 namespace terrain_bp {
 
-// Original source files mapped in WowClassic.exe v1.14.2:
-//   - Classic/Source/Object/ObjectClient/AreaTrigger_C.cpp (16 funcs)
-//   - WoW/Source/WorldClient2/DetailDoodad.cpp (4 funcs)
-//   - WoW/Source/LiquidSystem/LiquidRenderer.cpp (2 funcs)
-//   - WoW/Source/LiquidSystem/MaterialMagma.cpp (1 funcs)
-//   - WoW/Source/WorldClient2/MapChunk.cpp (1 funcs)
+// Original source files mapped in WowClassic.exe v1.14.2 (canonical 0x140000000):
+//   - Classic/Source/Object/ObjectClient/AreaTrigger_C.cpp (22 funcs)
+//   - WoW/Source/LiquidSystem/MaterialMagma.cpp (2 funcs)
+//   - WoW/Source/WorldClient2/MapChunk.cpp (2 funcs)
+//   - WoW/Source/LiquidSystem/LiquidRenderer.cpp (1 funcs)
+//   - WoW/Source/WorldClient2/DetailDoodad.cpp (1 funcs)
 //   - WoW/Source/WorldClient2/MapChunkBuf.cpp (1 funcs)
 //   - WoW/Source/WowServices/TimeZoneCalculator.cpp (1 funcs)
 
 // Verified .rdata vtable addresses:
-//   - vtable 0x142833110 (3 slots, 0 named) [WoW/Source/WorldClient2/MapChunk.cpp]
+//   - vtable 0x1427c56a0 (3 slots, 0 named) [Classic/Source/Object/ObjectClient/AreaTrigger_C.cpp]
 
-// Real class/struct declarations recovered for 'terrain' (65 total):
+// Real class/struct declarations recovered for 'terrain' (41 total):
 struct CGAreaTrigger_C;
 struct CMapAdtFileData;
 struct CMapAreaTableEntry;
@@ -30,9 +30,6 @@ struct CMapObjDetailDoodadBatch;
 struct CMapObjDetailDoodadLayer;
 struct CMapObjDetailDoodadLoc;
 struct CMapRenderChunkState;
-struct CBHPEAUZoneMapPositions;
-struct CBIUAreaPOIClientData;
-struct CBIVCMapObjDoodadSetList;
 struct CClientLiquidEnvironment;
 struct CDetailDoodadChunkData;
 struct CDetailDoodadData;
@@ -40,23 +37,6 @@ struct CLiquidInfo;
 struct CVisAreaLod;
 struct CVisAreaLodBlendMesh;
 struct CVisDetailDoodadBatch;
-struct A6AXHPEBVAreaConditionalDataRec_C;
-struct A6AXHPEBVAreaFarClipOverrideRec_C;
-struct A6AXHPEBVAreaPOIRec_C;
-struct A6AXHPEBVAreaPOIStateRec_C;
-struct A6AXHPEBVAreaTableRec_C;
-struct A6AXHPEBVAreaTriggerActionSetRec_C;
-struct A6AXHPEBVAreaTriggerBoxRec_C;
-struct A6AXHPEBVAreaTriggerCreatePropertiesRec_C;
-struct A6AXHPEBVAreaTriggerCylinderRec_C;
-struct A6AXHPEBVAreaTriggerRec_C;
-struct A6AXHPEBVAreaTriggerSphereRec_C;
-struct A6AXHPEBVGarrBuildingDoodadSetRec_C;
-struct A6AXHPEBVLiquidMaterialRec_C;
-struct A6AXHPEBVLiquidObjectRec_C;
-struct A6AXHPEBVLiquidTypeRec_C;
-struct A6AXHPEBVWMOAreaTableRec_C;
-struct A6AXHPEBVZoneStoryRec_C;
 struct AreaPoiInfo;
 struct AreaPoiInfoEvents;
 struct AreaPoiOnMapInfo;
@@ -74,7 +54,6 @@ struct JamAreaPOIClientUpdate;
 struct JamMobileAreaPOI;
 struct Liquid;
 struct LiquidQueryResult;
-struct QEBDPEAVZone;
 struct RtDeviceGeometry;
 struct RtGeometryBuilder;
 struct SThreadTrack;
@@ -91,14 +70,15 @@ public:
     virtual void shutdown() noexcept;
     virtual void tick(f32 dt) noexcept;
     virtual const char* module_name() const noexcept;
-    static constexpr u32 kRecoveredClasses = 65;
+    static constexpr u32 kTier = 2;
+    static constexpr u32 kRecoveredClasses = 41;
     static constexpr u32 kMappedSourceFiles = 7;
     static constexpr u32 kMappedVtables = 1;
     virtual void unit_AreaTrigger_C() noexcept;
-    virtual void unit_DetailDoodad() noexcept;
-    virtual void unit_LiquidRenderer() noexcept;
     virtual void unit_MaterialMagma() noexcept;
     virtual void unit_MapChunk() noexcept;
+    virtual void unit_LiquidRenderer() noexcept;
+    virtual void unit_DetailDoodad() noexcept;
     virtual void unit_MapChunkBuf() noexcept;
     virtual void unit_TimeZoneCalculator() noexcept;
 };

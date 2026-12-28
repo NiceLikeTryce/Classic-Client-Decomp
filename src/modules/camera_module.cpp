@@ -20,12 +20,12 @@ const char* CameraModule::module_name() const noexcept {
     return "camera";
 }
 
-// Maps Classic/Source/Object/ObjectClient/VehicleCamera_C.cpp (14 functions)
+// Maps Classic/Source/Object/ObjectClient/VehicleCamera_C.cpp (18 functions)
 void CameraModule::unit_VehicleCamera_C() noexcept {
     WOW_STUB("CameraModule::unit_VehicleCamera_C");
 }
 
-// Maps Engine/Source/Services/Camera.cpp (1 functions)
+// Maps Engine/Source/Services/Camera.cpp (2 functions)
 void CameraModule::unit_Camera() noexcept {
     WOW_STUB("CameraModule::unit_Camera");
 }

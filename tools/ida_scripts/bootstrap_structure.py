@@ -80,6 +80,7 @@ def import_verified_symbols():
         return 0
     syms = json.loads(sym_path.read_text(encoding="utf-8"))
     applied = 0
+    shifted = 0
     created_funcs = 0
     for hex_addr, raw_name in syms.items():
         try:
@@ -88,15 +89,28 @@ def import_verified_symbols():
             continue
         if not ida_bytes.is_loaded(ea):
             continue
-        if ida_funcs.get_func(ea) is None:
-            if ida_funcs.add_func(ea):
+        # Legacy wow_world_module.exe symbols were dumped +0xC00 bytes late relative to .pdata.
+        # Map each symbol onto its exact canonical .pdata function start inside wow_ida_clean.exe!
+        f_cur = ida_funcs.get_func(ea)
+        f_shift = ida_funcs.get_func(ea - 0xC00) if ida_bytes.is_loaded(ea - 0xC00) else None
+        if f_cur and f_cur.start_ea == ea:
+            target = ea
+        elif f_shift and f_shift.start_ea == (ea - 0xC00):
+            target = ea - 0xC00
+            shifted += 1
+        else:
+            target = ea
+            if ida_funcs.get_func(target) is None and ida_funcs.add_func(target):
                 created_funcs += 1
-        cur = ida_name.get_name(ea) or ""
+        cur = ida_name.get_name(target) or ""
         if not cur or cur.startswith(("sub_", "loc_", "unk_", "off_", "j_sub_")):
             nm = sanitize_ida_name(raw_name)
-            if ida_name.set_name(ea, nm, ida_name.SN_NOWARN | ida_name.SN_NOCHECK | ida_name.SN_FORCE):
+            if ida_name.set_name(target, nm, ida_name.SN_NOWARN | ida_name.SN_NOCHECK | ida_name.SN_FORCE):
                 applied += 1
-    log(f"Verified symbols synced: {applied:,} named, {created_funcs:,} functions created (from {len(syms):,} total)")
+    log(
+        f"Verified symbols synced: {applied:,} named ({shifted:,} aligned -0xC00 to .pdata), "
+        f"{created_funcs:,} functions created (from {len(syms):,} total)"
+    )
     return applied
 
 
@@ -130,22 +144,30 @@ def import_module_map_annotations():
                         new_cmt = (old + "\n" + tag).strip() if old else tag
                         ida_funcs.set_func_cmt(f, new_cmt, True)
                         src_tagged += 1
-        # Name discovered vtables
+        # Name discovered vtables (from RTTI class name OR linked source file stem!)
         for vt in mdata.get("top_vtables", []):
             va_s = vt.get("va") or vt.get("vtable_va")
-            cls = vt.get("class") or vt.get("class_name")
-            if not va_s or not cls:
+            if not va_s:
                 continue
             try:
                 ea = int(va_s, 16)
             except ValueError:
                 continue
-            if ida_bytes.is_loaded(ea):
-                vname = sanitize_ida_name(f"vftable_{cls}")
-                cur = ida_name.get_name(ea) or ""
-                if not cur or cur.startswith(("off_", "unk_", "qword_")):
-                    if ida_name.set_name(ea, vname, ida_name.SN_NOWARN | ida_name.SN_NOCHECK | ida_name.SN_FORCE):
-                        vtables_named += 1
+            if not ida_bytes.is_loaded(ea):
+                continue
+            cls = vt.get("class") or vt.get("class_name") or ""
+            if cls:
+                label = cls
+            elif vt.get("source_files"):
+                stem = Path(vt["source_files"][0]).stem
+                label = f"{mod_name}_{stem}_{ea & 0xFFFF:X}"
+            else:
+                label = f"{mod_name}_{ea & 0xFFFFF:X}"
+            vname = sanitize_ida_name(f"vftable_{label}")
+            cur = ida_name.get_name(ea) or ""
+            if not cur or cur.startswith(("off_", "unk_", "qword_", "stru_")):
+                if ida_name.set_name(ea, vname, ida_name.SN_NOWARN | ida_name.SN_NOCHECK | ida_name.SN_FORCE):
+                    vtables_named += 1
     log(f"Module map synced: {src_tagged:,} functions tagged with BlizzSrc, {vtables_named:,} vtables named")
     return (src_tagged, vtables_named)
 

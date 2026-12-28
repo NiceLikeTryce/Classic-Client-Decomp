@@ -20,12 +20,12 @@ const char* TravelModule::module_name() const noexcept {
     return "travel";
 }
 
-// Maps Classic/Source/Object/Taxi.cpp (6 functions)
+// Maps Classic/Source/Object/Taxi.cpp (7 functions)
 void TravelModule::unit_Taxi() noexcept {
     WOW_STUB("TravelModule::unit_Taxi");
 }
 
-// Maps Classic/Source/Object/ObjectClient/Taxi_C.cpp (2 functions)
+// Maps Classic/Source/Object/ObjectClient/Taxi_C.cpp (3 functions)
 void TravelModule::unit_Taxi_C() noexcept {
     WOW_STUB("TravelModule::unit_Taxi_C");
 }

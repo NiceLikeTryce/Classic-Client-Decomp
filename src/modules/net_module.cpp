@@ -20,7 +20,7 @@ const char* NetModule::module_name() const noexcept {
     return "net";
 }
 
-// Maps WoW/Source/WowConnection/PacketPipe.h (25 functions)
+// Maps WoW/Source/WowConnection/PacketPipe.h (26 functions)
 void NetModule::unit_PacketPipe() noexcept {
     WOW_STUB("NetModule::unit_PacketPipe");
 }
@@ -30,24 +30,19 @@ void NetModule::unit_NetClient() noexcept {
     WOW_STUB("NetModule::unit_NetClient");
 }
 
-// Maps WoW/Source/WowConnection/WowConnection.cpp (5 functions)
+// Maps WoW/Source/WowConnection/WowConnection.cpp (7 functions)
 void NetModule::unit_WowConnection() noexcept {
     WOW_STUB("NetModule::unit_WowConnection");
 }
 
-// Maps WoW/Source/WowServices/CurlThunks.cpp (5 functions)
-void NetModule::unit_CurlThunks() noexcept {
-    WOW_STUB("NetModule::unit_CurlThunks");
-}
-
-// Maps WoW/Source/WowServices/PacketPipe_CliSvr.cpp (5 functions)
+// Maps WoW/Source/WowServices/PacketPipe_CliSvr.cpp (6 functions)
 void NetModule::unit_PacketPipe_CliSvr() noexcept {
     WOW_STUB("NetModule::unit_PacketPipe_CliSvr");
 }
 
-// Maps WoW/Source/WowConnection/WDataStore.cpp (4 functions)
-void NetModule::unit_WDataStore() noexcept {
-    WOW_STUB("NetModule::unit_WDataStore");
+// Maps WoW/Source/WowServices/CurlThunks.cpp (4 functions)
+void NetModule::unit_CurlThunks() noexcept {
+    WOW_STUB("NetModule::unit_CurlThunks");
 }
 
 // Maps WoW/Source/Net/NetInternal.h (3 functions)
@@ -55,7 +50,12 @@ void NetModule::unit_NetInternal() noexcept {
     WOW_STUB("NetModule::unit_NetInternal");
 }
 
-// Maps WoW/Source/WowServices/WebSocketConnection.cpp (1 functions)
+// Maps WoW/Source/WowConnection/WDataStore.cpp (3 functions)
+void NetModule::unit_WDataStore() noexcept {
+    WOW_STUB("NetModule::unit_WDataStore");
+}
+
+// Maps WoW/Source/WowServices/WebSocketConnection.cpp (3 functions)
 void NetModule::unit_WebSocketConnection() noexcept {
     WOW_STUB("NetModule::unit_WebSocketConnection");
 }

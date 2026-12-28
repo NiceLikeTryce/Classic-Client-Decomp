@@ -83,9 +83,9 @@ struct CClientSpellCast {
 static_assert(offsetof(CClientSpellCast, target_data) == 0x1C0, "CClientSpellCast::target_data must be at +0x1C0");
 static_assert(offsetof(CClientSpellCast, auto_repeat) == 0x694, "CClientSpellCast::auto_repeat must be at +0x694");
 
-// Classic/Source/Object/ObjectClient/UnitCombatLog_C.cpp (27 linked funcs, vtable 0x1427c3cc8, 7 slots).
+// Classic/Source/Object/ObjectClient/UnitCombatLog_C.cpp (39 linked funcs, vtable 0x1427c30c8, 7 slots).
 struct CUnitCombatLog_C {
-    static constexpr u64 kVtableVa = 0x1427c3cc8ULL;
+    static constexpr u64 kVtableVa = 0x1427c30c8ULL;
     virtual ~CUnitCombatLog_C() = default;
     virtual void on_damage(i32 amount, u32 school) noexcept;
     virtual void on_heal(i32 amount) noexcept;

@@ -1,6 +1,6 @@
 #pragma once
 // Auto-generated module blueprint from WowClassic.exe v1.14.2 (extracted/module_map.json).
-// Stage A (map first, code second): real class names, original source files, and vtable maps.
+// Tier 4 module | Stage A (outline in IDA Pro first, code second): real classes, source files, and vtables.
 // Zero pseudocode middle step: unbuilt methods use WOW_STUB / WOW_STUB_RET stand-ins.
 
 #include "wow/types.h"
@@ -9,36 +9,37 @@
 namespace wow {
 namespace ui_bp {
 
-// Original source files mapped in WowClassic.exe v1.14.2:
-//   - Classic/Source/Ui/GameUI.cpp (66 funcs)
-//   - Build-Packages/bnl_scene_browser/5.2.3/source/shared/MessageSerializer.cpp (44 funcs)
-//   - Classic/Source/UIUtil/Camera.cpp (34 funcs)
-//   - Classic/Source/UIUtil/ScriptEvents.cpp (32 funcs)
-//   - Classic/Source/Ui/PetInfo.cpp (28 funcs)
-//   - Classic/Source/UIUtil/Tooltip.cpp (27 funcs)
-//   - Classic/Source/Ui/CommentatorFrame.cpp (22 funcs)
-//   - Classic/Source/Ui/ContainerFrame.cpp (20 funcs)
-//   - Classic/Source/Ui/PartyInfo.cpp (20 funcs)
-//   - Classic/Source/Ui/ChatFrame.cpp (17 funcs)
-//   - Classic/Source/Ui/ItemSocketInfo.cpp (16 funcs)
-//   - Classic/Source/Ui/SpellBookFrame.cpp (16 funcs)
-//   - Build-Packages/bnl_scene_browser/5.2.3/source/client/BrowserClientDesktopImpl.cpp (15 funcs)
-//   - Classic/Source/UIUtil/UnitScript.cpp (14 funcs)
-//   - Classic/Source/Glue/GlueLogin.cpp (13 funcs)
+// Original source files mapped in WowClassic.exe v1.14.2 (canonical 0x140000000):
+//   - Classic/Source/Ui/GameUI.cpp (85 funcs)
+//   - Build-Packages/bnl_scene_browser/5.2.3/source/shared/MessageSerializer.cpp (51 funcs)
+//   - Classic/Source/UIUtil/Camera.cpp (42 funcs)
+//   - Classic/Source/UIUtil/ScriptEvents.cpp (42 funcs)
+//   - Classic/Source/UIUtil/Tooltip.cpp (34 funcs)
+//   - Classic/Source/Ui/PetInfo.cpp (34 funcs)
+//   - Classic/Source/Ui/ContainerFrame.cpp (24 funcs)
+//   - Classic/Source/UIUtil/UnitScript.cpp (20 funcs)
+//   - Classic/Source/Ui/ChatFrame.cpp (20 funcs)
+//   - Classic/Source/Ui/CommentatorFrame.cpp (20 funcs)
+//   - Classic/Source/Ui/SpellBookFrame.cpp (20 funcs)
+//   - Classic/Source/Ui/PartyInfo.cpp (18 funcs)
+//   - Classic/Source/Ui/PvpInfo.cpp (18 funcs)
+//   - Classic/Source/Ui/ItemSocketInfo.cpp (17 funcs)
+//   - Classic/Source/Glue/GlueLogin.cpp (16 funcs)
+//   - Build-Packages/bnl_scene_browser/5.2.3/source/client/BrowserClientDesktopImpl.cpp (14 funcs)
 //   - Classic/Source/Ui/MinimapFrame.cpp (13 funcs)
-//   - Engine/Source/WowBrowser/DomainAccess.cpp (13 funcs)
-//   - Classic/Source/Ui/PvpInfo.cpp (12 funcs)
-//   - Engine/Source/Frame/CSimpleAnim.cpp (10 funcs)
-//   - Engine/Source/Frame/CSimpleFontString.cpp (10 funcs)
+//   - Engine/Source/WowBrowser/DomainAccess.cpp (12 funcs)
+//   - Classic/Source/Ui/InstanceEncounter_C.cpp (11 funcs)
+//   - Engine/Source/Services/Texture.cpp (10 funcs)
 
 // Verified .rdata vtable addresses:
-//   - vtable 0x142770be0 (5 slots, 0 named) [Classic/Source/UIUtil/SharedScriptEvents.cpp]
-//   - vtable 0x142804ba8 (8 slots, 0 named) [Classic/Source/Ui/CSimpleCheckoutFrame.cpp]
-//   - vtable 0x1427707c8 (5 slots, 0 named) [Classic/Source/UIUtil/SharedScriptEvents.cpp]
-//   - vtable 0x142788968 (3 slots, 0 named) [Classic/Source/Ui/LootObject.cpp]
-//   - vtable 0x1425de9d0 (10 slots, 1 named)
+//   - vtable 0x1425f13f0 (4 slots, 0 named) [Classic/Source/Glue/ServerAlert.cpp]
+//   - vtable 0x1427814f0 (4 slots, 1 named) [Engine/Source/Gxu/GxuFontFont.cpp]
+//   - vtable 0x142803fa8 (8 slots, 0 named) [Classic/Source/Ui/CSimpleCheckoutFrame.cpp]
+//   - vtable 0x142800ce0 (5 slots, 0 named) [Classic/Source/Ui/AuthChallenge.cpp]
+//   - vtable 0x142787d68 (3 slots, 0 named) [Classic/Source/Ui/LootObject.cpp]
+//   - vtable 0x1428d62c0 (4 slots, 1 named)
 
-// Real class/struct declarations recovered for 'ui' (105 total):
+// Real class/struct declarations recovered for 'ui' (73 total):
 struct CActorCursorTracking;
 struct CGAutoCompleteName;
 struct CGCUFProfiles;
@@ -74,35 +75,35 @@ struct CSimpleSlider;
 struct CSimpleStatusBar;
 struct CSimpleTexture;
 struct WowBrowser;
-struct CBHVCComponentTexture;
-struct CBIURawButtonMapping;
 struct CBUSolidTextureHashKey;
 struct CBVTextureFileHash;
-struct CB_KUStagingTextureGroup;
 struct CFramePoint;
 struct CTexture;
 struct CTextureBlob;
 struct CTextureExtension;
-struct A6AXHPEBVCharComponentTextureLayoutsRec_C;
-struct A6AXHPEBVCharComponentTextureSectionsRec_C;
-struct A6AXHPEBVChrModelTextureLayerRec_C;
-struct A6AXHPEBVComponentTextureFileDataRec_C;
-struct A6AXHPEBVFootprintTexturesRec_C;
-struct A6AXHPEBVGarrMissionTextureRec_C;
-struct A6AXHPEBVGroundEffectTextureRec_C;
-struct A6AXHPEBVTextureBlendSetRec_C;
-struct A6AXHPEBVTextureFileDataRec_C;
-struct A6AXHPEBVUiTextureAtlasElementRec_C;
-struct A6AXHPEBVUiTextureAtlasMemberRec_C;
-struct A6AXHPEBVUiTextureAtlasRec_C;
-struct A6AXHPEBVUiTextureKitRec_C;
-struct A6AXHPEBVWMOMinimapTextureRec_C;
-struct A6AXPEAVCSimpleTop;
 struct AUTOCOMPLETE_CHARACTER_HASHNODE;
 struct AUTOCOMPLETE_NAMENODE;
 struct ActiveUITimer;
 struct AxisButtons;
 struct BATCHEDRENDERFONTDESC;
+struct CalendarEventTextureInfo;
+struct ComponentTextureLayout;
+struct ComponentTextureSet;
+struct CompositeTexture;
+struct ConsoleFontSizeChangedEvent;
+struct FONTHASHOBJ;
+struct FontHashKey;
+struct FootprintTexture;
+struct GamePadRawButtonMapping;
+struct GxuEmbeddedTextureInfo;
+struct GxuFontHyperlinkInfo;
+struct HighlightTextureInfo;
+struct IWidgetTextTooltipPair;
+struct JamCliCUFProfile;
+struct PEBUAUTOCOMPLETE_NAMENODE;
+struct PendingChatBubbleText;
+struct QEAVCSimpleFrame;
+struct QEBVCSimpleFrame;
 
 class UiModule {
 public:
@@ -111,21 +112,22 @@ public:
     virtual void shutdown() noexcept;
     virtual void tick(f32 dt) noexcept;
     virtual const char* module_name() const noexcept;
-    static constexpr u32 kRecoveredClasses = 105;
-    static constexpr u32 kMappedSourceFiles = 120;
-    static constexpr u32 kMappedVtables = 5;
+    static constexpr u32 kTier = 4;
+    static constexpr u32 kRecoveredClasses = 73;
+    static constexpr u32 kMappedSourceFiles = 135;
+    static constexpr u32 kMappedVtables = 6;
     virtual void unit_GameUI() noexcept;
     virtual void unit_MessageSerializer() noexcept;
     virtual void unit_Camera() noexcept;
     virtual void unit_ScriptEvents() noexcept;
-    virtual void unit_PetInfo() noexcept;
     virtual void unit_Tooltip() noexcept;
-    virtual void unit_CommentatorFrame() noexcept;
+    virtual void unit_PetInfo() noexcept;
     virtual void unit_ContainerFrame() noexcept;
-    virtual void unit_PartyInfo() noexcept;
+    virtual void unit_UnitScript() noexcept;
     virtual void unit_ChatFrame() noexcept;
-    virtual void unit_ItemSocketInfo() noexcept;
+    virtual void unit_CommentatorFrame() noexcept;
     virtual void unit_SpellBookFrame() noexcept;
+    virtual void unit_PartyInfo() noexcept;
 };
 
 } // namespace ui_bp

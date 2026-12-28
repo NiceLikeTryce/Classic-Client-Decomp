@@ -20,7 +20,7 @@ const char* ProfessionsModule::module_name() const noexcept {
     return "professions";
 }
 
-// Maps WoW/Source/LiquidSystem/LiquidMaterialBank.cpp (5 functions)
+// Maps WoW/Source/LiquidSystem/LiquidMaterialBank.cpp (1 functions)
 void ProfessionsModule::unit_LiquidMaterialBank() noexcept {
     WOW_STUB("ProfessionsModule::unit_LiquidMaterialBank");
 }

@@ -1,6 +1,6 @@
 #pragma once
 // Auto-generated module blueprint from WowClassic.exe v1.14.2 (extracted/module_map.json).
-// Stage A (map first, code second): real class names, original source files, and vtable maps.
+// Tier 3 module | Stage A (outline in IDA Pro first, code second): real classes, source files, and vtables.
 // Zero pseudocode middle step: unbuilt methods use WOW_STUB / WOW_STUB_RET stand-ins.
 
 #include "wow/types.h"
@@ -9,14 +9,10 @@
 namespace wow {
 namespace professions_bp {
 
-// Original source files mapped in WowClassic.exe v1.14.2:
-//   - WoW/Source/LiquidSystem/LiquidMaterialBank.cpp (5 funcs)
+// Original source files mapped in WowClassic.exe v1.14.2 (canonical 0x140000000):
+//   - WoW/Source/LiquidSystem/LiquidMaterialBank.cpp (1 funcs)
 
-// Real class/struct declarations recovered for 'professions' (26 total):
-struct A6AXHPEBVAuctionHouseRec_C;
-struct A6AXHPEBVBankBagSlotPricesRec_C;
-struct A6AXHPEBVItemDisenchantLootRec_C;
-struct A6AXHPEBVMailTemplateRec_C;
+// Real class/struct declarations recovered for 'professions' (22 total):
 struct AuctionItemInfo;
 struct CraftCloseEvent;
 struct CraftInfo;
@@ -47,7 +43,8 @@ public:
     virtual void shutdown() noexcept;
     virtual void tick(f32 dt) noexcept;
     virtual const char* module_name() const noexcept;
-    static constexpr u32 kRecoveredClasses = 26;
+    static constexpr u32 kTier = 3;
+    static constexpr u32 kRecoveredClasses = 22;
     static constexpr u32 kMappedSourceFiles = 1;
     static constexpr u32 kMappedVtables = 0;
     virtual void unit_LiquidMaterialBank() noexcept;

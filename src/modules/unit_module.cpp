@@ -20,17 +20,22 @@ const char* UnitModule::module_name() const noexcept {
     return "unit";
 }
 
-// Maps Classic/Source/Object/ObjectClient/Unit_C.cpp (190 functions)
+// Maps Classic/Source/Object/ObjectClient/Unit_C.cpp (242 functions)
 void UnitModule::unit_Unit_C() noexcept {
     WOW_STUB("UnitModule::unit_Unit_C");
 }
 
-// Maps Classic/Source/Object/ObjectClient/UnitDisplay.cpp (25 functions)
+// Maps Classic/Source/Object/ObjectClient/UnitDisplay.cpp (24 functions)
 void UnitModule::unit_UnitDisplay() noexcept {
     WOW_STUB("UnitModule::unit_UnitDisplay");
 }
 
-// Maps Classic/Source/Object/ObjectClient/UnitVehicle_C.cpp (16 functions)
+// Maps Classic/Source/Object/ObjectClient/Movement_C.cpp (17 functions)
+void UnitModule::unit_Movement_C() noexcept {
+    WOW_STUB("UnitModule::unit_Movement_C");
+}
+
+// Maps Classic/Source/Object/ObjectClient/UnitVehicle_C.cpp (17 functions)
 void UnitModule::unit_UnitVehicle_C() noexcept {
     WOW_STUB("UnitModule::unit_UnitVehicle_C");
 }
@@ -40,19 +45,19 @@ void UnitModule::unit_UnitAnim_C() noexcept {
     WOW_STUB("UnitModule::unit_UnitAnim_C");
 }
 
-// Maps Classic/Source/Object/ObjectClient/Movement_C.cpp (5 functions)
-void UnitModule::unit_Movement_C() noexcept {
-    WOW_STUB("UnitModule::unit_Movement_C");
-}
-
-// Maps Classic/Source/Object/ObjectClient/UnitMissileTrajectory_C.cpp (5 functions)
+// Maps Classic/Source/Object/ObjectClient/UnitMissileTrajectory_C.cpp (6 functions)
 void UnitModule::unit_UnitMissileTrajectory_C() noexcept {
     WOW_STUB("UnitModule::unit_UnitMissileTrajectory_C");
 }
 
-// Maps WoW/Source/Movement/Passenger.cpp (4 functions)
+// Maps WoW/Source/Movement/Passenger.cpp (6 functions)
 void UnitModule::unit_Passenger() noexcept {
     WOW_STUB("UnitModule::unit_Passenger");
+}
+
+// Maps WoW/Source/Movement/Client/Movement.cpp (5 functions)
+void UnitModule::unit_Movement() noexcept {
+    WOW_STUB("UnitModule::unit_Movement");
 }
 
 // Maps Classic/Source/Object/ObjectClient/CreatureModel.cpp (3 functions)
@@ -60,19 +65,14 @@ void UnitModule::unit_CreatureModel() noexcept {
     WOW_STUB("UnitModule::unit_CreatureModel");
 }
 
-// Maps WoW/Source/Movement/Client/Movement.cpp (3 functions)
-void UnitModule::unit_Movement() noexcept {
-    WOW_STUB("UnitModule::unit_Movement");
+// Maps WoW/Source/Movement/MovementShared.cpp (3 functions)
+void UnitModule::unit_MovementShared() noexcept {
+    WOW_STUB("UnitModule::unit_MovementShared");
 }
 
 // Maps Classic/Source/Game/GameClient/CommunityNameCache.h (2 functions)
 void UnitModule::unit_CommunityNameCache() noexcept {
     WOW_STUB("UnitModule::unit_CommunityNameCache");
-}
-
-// Maps Classic/Source/Object/ObjectClient/UnitClutter.cpp (2 functions)
-void UnitModule::unit_UnitClutter() noexcept {
-    WOW_STUB("UnitModule::unit_UnitClutter");
 }
 
 // Maps Classic/Source/Object/ObjectClient/UnitDisplayInterface.cpp (2 functions)

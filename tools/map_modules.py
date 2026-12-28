@@ -71,7 +71,9 @@ def extract_clean_class_names(mangled: str) -> list[str]:
             if cand in skip or len(cand) < 3:
                 continue
             t = cand
-        if t.startswith("0x") or re.match(r"^A0x[0-9a-f]+", t, re.I):
+        if t.startswith(("0x", "A0x", "A6AX", "A6A", "CBH", "CBI", "CB_", "PEAV", "PEBV", "AEAV", "AEBV", "QEAA", "UEAA", "SAA", "YAXX", "QEBA", "UEBA", "SAPE", "PEAU", "AEAU")) or re.match(r"^A0x[0-9a-f]+", t, re.I):
+            continue
+        if len(t) > 6 and re.match(r"^(?:V|U|W4)[A-Z][A-Za-z0-9_]+$", t):
             continue
         if t not in clean:
             clean.append(t)
@@ -144,13 +146,15 @@ def find_enclosing_func(rva: int, starts: list[int], ends: list[int]) -> int | N
 
 
 def main() -> None:
-    exe = match_mod.find_unpacked_exe() or (ROOT / "orig" / "WowClassic.exe")
+    clean_ida = ROOT / "orig" / "wow_ida_clean.exe"
+    exe = clean_ida if clean_ida.is_file() else (match_mod.find_unpacked_exe() or (ROOT / "orig" / "WowClassic.exe"))
     pe = pefile.PE(str(exe), fast_load=True)
     img_base = pe.OPTIONAL_HEADER.ImageBase
     raw = exe.read_bytes()
 
     text_sec = next(s for s in pe.sections if s.Name.startswith(b".text"))
     rdata_sec = next(s for s in pe.sections if s.Name.startswith(b".rdata"))
+    pdata_sec = next((s for s in pe.sections if s.Name.startswith(b".pdata")), None)
 
     t_rva_base = text_sec.VirtualAddress
     t_off = text_sec.PointerToRawData
@@ -161,10 +165,12 @@ def main() -> None:
     r_data = raw[r_off : r_off + rdata_sec.SizeOfRawData]
     r_rva_end = r_rva_base + len(r_data)
 
-    # 1. Load functions.csv sorted for fast binary search
+    using_clean_ida = exe == clean_ida
+    # 1. Load canonical function starts (.pdata when using wow_ida_clean.exe, else functions.csv)
     func_starts: set[int] = set()
     func_info: dict[int, dict] = {}
     rows_sorted = []
+    csv_by_rva: dict[int, dict] = {}
     with CSV_PATH.open("r", encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             try:
@@ -172,21 +178,46 @@ def main() -> None:
                 sz = int(row["size"])
             except (ValueError, KeyError):
                 continue
+            csv_by_rva[rva] = {"name": row["name"], "size": sz, "status": row["status"]}
+
+    if using_clean_ida and pdata_sec is not None:
+        pd_data = raw[pdata_sec.PointerToRawData : pdata_sec.PointerToRawData + pdata_sec.SizeOfRawData]
+        for off_p in range(0, len(pd_data) - 12, 12):
+            fstart, fend, _unw = struct.unpack_from("<III", pd_data, off_p)
+            if fstart == 0 or fend <= fstart:
+                continue
+            if fstart in func_starts:
+                continue
+            func_starts.add(fstart)
+            # Match canonical name from CSV (check delta=0 first, then legacy +0xC00 shift)
+            info = csv_by_rva.get(fstart) or csv_by_rva.get(fstart + 0xC00)
+            if info:
+                func_info[fstart] = {
+                    "name": info["name"],
+                    "size": fend - fstart,
+                    "status": info["status"],
+                }
+            else:
+                func_info[fstart] = {
+                    "name": f"sub_{0x140000000 + fstart:x}",
+                    "size": fend - fstart,
+                    "status": "todo",
+                }
+            rows_sorted.append((fstart, fend))
+        rows_sorted.sort()
+    else:
+        for rva, info in csv_by_rva.items():
             func_starts.add(rva)
-            func_info[rva] = {
-                "name": row["name"],
-                "size": sz,
-                "status": row["status"],
-            }
-            rows_sorted.append((rva, rva + sz))
-    rows_sorted.sort()
+            func_info[rva] = info
+            rows_sorted.append((rva, rva + info["size"]))
+        rows_sorted.sort()
     f_starts = [x[0] for x in rows_sorted]
     f_ends = [x[1] for x in rows_sorted]
 
     # 2. Recover real embedded source file paths in .rdata and index by TRUE RVA
-    # Note: in wow_world_module.exe, .rdata raw offset = (rva - VirtualAddress) + PointerToRawData + 0x600
-    # so true rva = VirtualAddress + (raw_offset_in_rdata - 0x600).
-    rdata_rva_delta = -0x600
+    # wow_ida_clean.exe preserves WowClassic.exe's original .rdata (zero shift, exact 0x140* ptrs).
+    # Legacy wow_world_module.exe had a shifted .rdata dump.
+    rdata_rva_delta = 0 if using_clean_ida else -0x600
     pat = re.compile(rb"(?:[A-Za-z]:[\\/])?(?:[A-Za-z0-9_.\-]+[\\/]){2,12}[A-Za-z0-9_.\-]+\.(?:cpp|cc|cxx|c|h|hpp)\x00", re.I)
     src_by_rva: dict[int, str] = {}
     source_paths_by_mod: dict[str, set[str]] = defaultdict(set)
@@ -248,8 +279,43 @@ def main() -> None:
                 continue
         i += 8
 
-    # 4. Fast scan of .text for RIP-relative LEA (48/4C 8D modrm[mod=00,rm=101] disp32)
+    # 2b. Map MSVC RTTI CompleteObjectLocator -> VTable -> Class Name when using clean .rdata!
+    rtti_vt_names: dict[int, str] = {}
+    if using_clean_ida:
+        # In x64 PE, vtable[-1] points to RTTICompleteObjectLocator (signature == 1, imagebase-relative offsets).
+        # TypeDescriptor name sits at col.pTypeDescriptor + 0x10 (".?AVClassName@@" / ".?AUClassName@@").
+        for vt_rva in list(vt_by_rva.keys()):
+            col_ptr_off = vt_rva - r_rva_base - 8
+            if col_ptr_off < 0 or col_ptr_off + 8 > len(r_data):
+                continue
+            col_va = struct.unpack_from("<Q", r_data, col_ptr_off)[0]
+            col_rva = col_va - 0x140000000
+            col_off = col_rva - r_rva_base
+            if col_off < 0 or col_off + 24 > len(r_data):
+                continue
+            sig, _off, _cdoff, td_rva, _chd_rva, self_rva = struct.unpack_from("<IIIIII", r_data, col_off)
+            if sig != 1 or self_rva != col_rva:
+                continue
+            try:
+                td_file_off = pe.get_offset_from_rva(td_rva)
+            except Exception:
+                continue
+            if td_file_off + 18 >= len(raw):
+                continue
+            raw_nm = raw[td_file_off + 16 : td_file_off + 220].split(b"\x00", 1)[0].decode("ascii", "ignore")
+            if raw_nm.startswith(".?"):
+                # Try clean demangling via simple regex or fallback token
+                m_simple = re.match(r"^\.\?A[VU]([A-Za-z_][A-Za-z0-9_]*)@@$", raw_nm)
+                if m_simple:
+                    clean_nm = m_simple.group(1)
+                else:
+                    toks = extract_clean_class_names(raw_nm)
+                    clean_nm = toks[0] if toks else raw_nm
+                rtti_vt_names[vt_rva] = clean_nm
+                vt_by_rva[vt_rva]["class"] = clean_nm
     # pointing into src_by_rva or vt_by_rva!
+    # 4. Fast scan of .text for RIP-relative LEA (48/4C 8D modrm[mod=00,rm=101] disp32)
+    # Wait: verify we keep the exact scan block below
     lea_pat = re.compile(rb"[\x48\x4c]\x8d[\x05\x0d\x15\x1d\x25\x2d\x35\x3d]")
     src_refs: dict[str, set[int]] = defaultdict(set)
     func_to_src: dict[int, set[str]] = defaultdict(set)
@@ -286,14 +352,17 @@ def main() -> None:
             {"va": f"0x{0x140000000 + o:x}", "name": func_info[o]["name"], "size": func_info[o]["size"]}
             for o in owners[:8]
         ]
-        # Infer source file(s) from owner functions or named slots
+        # Infer source file(s) from owner functions or RTTI class name or named slots
         inferred_srcs = set()
         for o in owners:
             inferred_srcs.update(func_to_src.get(o, ()))
         vt["source_files"] = sorted(inferred_srcs)[:5]
+        rtti_cls = vt.get("class", "")
         if inferred_srcs:
             linked_vt_count += 1
             mod = classify_module(next(iter(inferred_srcs)))
+        elif rtti_cls:
+            mod = classify_module(rtti_cls)
         elif vt["named_slots"] > 0:
             sample = " ".join(s["name"] for s in vt["slots"] if not s["name"].startswith("sub_"))
             mod = classify_module(sample)
@@ -306,6 +375,8 @@ def main() -> None:
     classes_by_mod: dict[str, set[str]] = defaultdict(set)
     for c in rtti.get("classes", []):
         name = c["name"].replace("class ", "").replace("struct ", "").strip()
+        if any(bad in name for bad in ("A6AX", "PEAV", "PEBV", "AEAV", "AEBV", "CBH", "CBI", "CB_")):
+            continue
         classes_by_mod[classify_module(name)].add(name)
     for td in rtti.get("standalone_type_descriptors", []):
         for nm in extract_clean_class_names(td["mangled"]):
@@ -332,7 +403,7 @@ def main() -> None:
                     ],
                 })
         src_map.sort(key=lambda x: -x["func_count"])
-        vts = sorted(vt_by_mod.get(mod, []), key=lambda v: (-len(v["source_files"]), -v["named_slots"], -v["slot_count"]))
+        vts = sorted(vt_by_mod.get(mod, []), key=lambda v: (-bool(v.get("class")), -len(v["source_files"]), -v["named_slots"], -v["slot_count"]))
         modules_out[mod] = {
             "class_count": len(classes_by_mod.get(mod, ())),
             "source_path_count": len(sps),

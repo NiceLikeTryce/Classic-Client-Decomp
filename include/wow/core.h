@@ -57,4 +57,285 @@ static_assert(offsetof(Positioner, matrix) == 0x58, "Positioner::matrix must be 
 static_assert(offsetof(Positioner, time_base_a) == 0xB8, "Positioner::time_base_a must be at +0xB8");
 static_assert(offsetof(Positioner, time_base_b) == 0xBC, "Positioner::time_base_b must be at +0xBC");
 
+// === BEGIN AUTO-VERIFIED IDA OUTLINE ===
+// Tier 1 | 759 classes, 71 source files, 4037 vtables (canonical 0x140000000).
+// Zero pseudocode, zero invented method/field names: offsets verified directly from .pdata functions.
+
+// Verified .rdata vtable addresses:
+//   - 0x1426d59b0 (4 slots, 0 named) [DNameNode]
+//   - 0x1425e7760 (3 slots, 1 named) (Engine/Source/Images/Jpeg.cpp)
+//   - 0x1425f17a0 (5 slots, 0 named) (Engine/Source/Os/SockAddr.h)
+//   - 0x1425f2540 (5 slots, 0 named) (Engine/Source/Os/SockAddr.h)
+//   - 0x142783470 (4 slots, 1 named) (Engine/Source/Images/PNGFile.cpp)
+//   - 0x142783380 (3 slots, 1 named) (Engine/Source/Images/Jpeg.cpp)
+//   - 0x142809448 (3 slots, 1 named) (Classic/Source/Game/GameClient/Searcher.h)
+//   - 0x14276da00 (23 slots, 0 named) (Engine/Source/FFX/FFX.cpp)
+
+// Source: Engine/Source/Os/SockAddr.h (224 funcs, sampled 40)
+struct SockAddrLayout {
+    static constexpr u64 kFirstFuncVa = 0x140221bdfULL;
+    void* off_0x0_voidptr; // +0x0 (41 refs, first 0x14024eba0)
+    void* off_0x8_voidptr; // +0x8 (8 refs, first 0x1402b6d20)
+    void* off_0x10_voidptr; // +0x10 (31 refs, first 0x14024eba0)
+    u16 off_0x18_u16; // +0x18 (4 refs, first 0x140aa9380)
+    u8 pad_00[0x2E]; // +0x1A..+0x47
+    void* off_0x48_voidptr; // +0x48 (5 refs, first 0x14024e760)
+    u8 pad_01[0x20]; // +0x50..+0x6F
+    void* off_0x70_voidptr; // +0x70 (5 refs, first 0x14024e760)
+    u8 pad_02[0x48]; // +0x78..+0xBF
+    void* off_0xC0_voidptr; // +0xC0 (2 refs, first 0x14024e760)
+    u8 pad_03[0x30]; // +0xC8..+0xF7
+    f64 off_0xF8_f64; // +0xF8 (2 refs, first 0x14024e760)
+    u8 pad_04[0x8]; // +0x100..+0x107
+    u32 off_0x108_u32; // +0x108 (2 refs, first 0x14024e760)
+    u8 pad_05[0x1C]; // +0x10C..+0x127
+    f64 off_0x128_f64; // +0x128 (2 refs, first 0x14024e760)
+    u8 pad_06[0x8]; // +0x130..+0x137
+    u32 off_0x138_u32; // +0x138 (2 refs, first 0x14024e760)
+    u8 pad_07[0x4]; // +0x13C..+0x13F
+    u16 off_0x140_u16; // +0x140 (5 refs, first 0x14024fc20)
+    u8 pad_08[0xE]; // +0x142..+0x14F
+    u16 off_0x150_u16; // +0x150 (2 refs, first 0x140251420)
+    u8 pad_09[0x4E]; // +0x152..+0x19F
+    f64 off_0x1A0_f64; // +0x1A0 (2 refs, first 0x1402b93a0)
+    u8 pad_0A[0x8]; // +0x1A8..+0x1AF
+    u32 off_0x1B0_u32; // +0x1B0 (2 refs, first 0x1402b93a0)
+    u8 pad_0B[0x1C]; // +0x1B4..+0x1CF
+    u32 off_0x1D0_u32; // +0x1D0 (2 refs, first 0x1402b93a0)
+    u8 pad_0C[0x6C]; // +0x1D4..+0x23F
+    void* off_0x240_voidptr; // +0x240 (2 refs, first 0x1402b22a0)
+    u8 off_0x248_u8; // +0x248 (2 refs, first 0x14024fc20)
+    u8 pad_0D[0x7]; // +0x249..+0x24F
+    void* off_0x250_voidptr; // +0x250 (2 refs, first 0x1402b22a0)
+    u8 pad_0E[0x1B8]; // +0x258..+0x40F
+    void* off_0x410_voidptr; // +0x410 (2 refs, first 0x1402b9250)
+    u8 pad_0F[0x138]; // +0x418..+0x54F
+    f64 off_0x550_f64; // +0x550 (4 refs, first 0x1402b9250)
+    u8 pad_10[0x8]; // +0x558..+0x55F
+    u32 off_0x560_u32; // +0x560 (4 refs, first 0x1402b9250)
+    u8 pad_11[0xC]; // +0x564..+0x56F
+    f64 off_0x570_f64; // +0x570 (4 refs, first 0x1402b9250)
+    u8 pad_12[0x8]; // +0x578..+0x57F
+    u32 off_0x580_u32; // +0x580 (4 refs, first 0x1402b9250)
+};
+static_assert(offsetof(SockAddrLayout, off_0x0_voidptr) == 0x0, "SockAddrLayout::off_0x0_voidptr offset mismatch");
+static_assert(offsetof(SockAddrLayout, off_0x8_voidptr) == 0x8, "SockAddrLayout::off_0x8_voidptr offset mismatch");
+static_assert(offsetof(SockAddrLayout, off_0x10_voidptr) == 0x10, "SockAddrLayout::off_0x10_voidptr offset mismatch");
+static_assert(offsetof(SockAddrLayout, off_0x18_u16) == 0x18, "SockAddrLayout::off_0x18_u16 offset mismatch");
+static_assert(offsetof(SockAddrLayout, off_0x48_voidptr) == 0x48, "SockAddrLayout::off_0x48_voidptr offset mismatch");
+static_assert(offsetof(SockAddrLayout, off_0x70_voidptr) == 0x70, "SockAddrLayout::off_0x70_voidptr offset mismatch");
+static_assert(offsetof(SockAddrLayout, off_0xC0_voidptr) == 0xC0, "SockAddrLayout::off_0xC0_voidptr offset mismatch");
+static_assert(offsetof(SockAddrLayout, off_0xF8_f64) == 0xF8, "SockAddrLayout::off_0xF8_f64 offset mismatch");
+static_assert(offsetof(SockAddrLayout, off_0x108_u32) == 0x108, "SockAddrLayout::off_0x108_u32 offset mismatch");
+static_assert(offsetof(SockAddrLayout, off_0x128_f64) == 0x128, "SockAddrLayout::off_0x128_f64 offset mismatch");
+
+// Source: Engine/Source/Base/DynamicString.h (83 funcs, sampled 40)
+struct DynamicStringLayout {
+    static constexpr u64 kFirstFuncVa = 0x1406da8a0ULL;
+    void* off_0x0_voidptr; // +0x0 (18 refs, first 0x1406da8a0)
+    void* off_0x8_voidptr; // +0x8 (6 refs, first 0x140a424e0)
+    void* off_0x10_voidptr; // +0x10 (8 refs, first 0x1406da8a0)
+    void* off_0x18_voidptr; // +0x18 (4 refs, first 0x140aedf50)
+    void* off_0x20_voidptr; // +0x20 (3 refs, first 0x1406da8a0)
+    void* off_0x28_voidptr; // +0x28 (10 refs, first 0x140a42890)
+    void* off_0x30_voidptr; // +0x30 (10 refs, first 0x140a42890)
+    void* off_0x38_voidptr; // +0x38 (8 refs, first 0x140a42890)
+    void* off_0x40_voidptr; // +0x40 (6 refs, first 0x1406da8a0)
+    void* off_0x48_voidptr; // +0x48 (6 refs, first 0x140a43270)
+    void* off_0x50_voidptr; // +0x50 (4 refs, first 0x1406da8a0)
+    void* off_0x58_voidptr; // +0x58 (5 refs, first 0x140a42890)
+    void* off_0x60_voidptr; // +0x60 (5 refs, first 0x140a42890)
+    void* off_0x68_voidptr; // +0x68 (8 refs, first 0x140a42890)
+    void* off_0x70_voidptr; // +0x70 (5 refs, first 0x140a42890)
+    void* off_0x78_voidptr; // +0x78 (3 refs, first 0x140a42890)
+    f64 off_0x80_f64; // +0x80 (2 refs, first 0x140a42890)
+    u8 pad_00[0x10]; // +0x88..+0x97
+    void* off_0x98_voidptr; // +0x98 (2 refs, first 0x140aedf50)
+    void* off_0xA0_voidptr; // +0xA0 (3 refs, first 0x1406da8a0)
+    u8 pad_01[0x8]; // +0xA8..+0xAF
+    void* off_0xB0_voidptr; // +0xB0 (2 refs, first 0x1406da8a0)
+    void* off_0xB8_voidptr; // +0xB8 (2 refs, first 0x140a43f90)
+    u8 pad_02[0x4]; // +0xC0..+0xC3
+    u8 off_0xC4_u8; // +0xC4 (2 refs, first 0x140a43f90)
+    u8 pad_03[0xB]; // +0xC5..+0xCF
+    void* off_0xD0_voidptr; // +0xD0 (2 refs, first 0x140b1a640)
+};
+static_assert(offsetof(DynamicStringLayout, off_0x0_voidptr) == 0x0, "DynamicStringLayout::off_0x0_voidptr offset mismatch");
+static_assert(offsetof(DynamicStringLayout, off_0x8_voidptr) == 0x8, "DynamicStringLayout::off_0x8_voidptr offset mismatch");
+static_assert(offsetof(DynamicStringLayout, off_0x10_voidptr) == 0x10, "DynamicStringLayout::off_0x10_voidptr offset mismatch");
+static_assert(offsetof(DynamicStringLayout, off_0x18_voidptr) == 0x18, "DynamicStringLayout::off_0x18_voidptr offset mismatch");
+static_assert(offsetof(DynamicStringLayout, off_0x20_voidptr) == 0x20, "DynamicStringLayout::off_0x20_voidptr offset mismatch");
+static_assert(offsetof(DynamicStringLayout, off_0x28_voidptr) == 0x28, "DynamicStringLayout::off_0x28_voidptr offset mismatch");
+static_assert(offsetof(DynamicStringLayout, off_0x30_voidptr) == 0x30, "DynamicStringLayout::off_0x30_voidptr offset mismatch");
+static_assert(offsetof(DynamicStringLayout, off_0x38_voidptr) == 0x38, "DynamicStringLayout::off_0x38_voidptr offset mismatch");
+static_assert(offsetof(DynamicStringLayout, off_0x40_voidptr) == 0x40, "DynamicStringLayout::off_0x40_voidptr offset mismatch");
+static_assert(offsetof(DynamicStringLayout, off_0x48_voidptr) == 0x48, "DynamicStringLayout::off_0x48_voidptr offset mismatch");
+
+// Source: Storm/H/SMemNew.h (49 funcs, sampled 40)
+struct SMemNewLayout {
+    static constexpr u64 kFirstFuncVa = 0x1403ea0a0ULL;
+    void* off_0x0_voidptr; // +0x0 (32 refs, first 0x1403ea0a0)
+    void* off_0x8_voidptr; // +0x8 (14 refs, first 0x1403ed810)
+    void* off_0x10_voidptr; // +0x10 (13 refs, first 0x1403ed810)
+    f32 off_0x18_f32; // +0x18 (2 refs, first 0x1403ed810)
+    u8 pad_00[0xC]; // +0x1C..+0x27
+    void* off_0x28_voidptr; // +0x28 (3 refs, first 0x140404ba0)
+    u8 pad_01[0x8]; // +0x30..+0x37
+    void* off_0x38_voidptr; // +0x38 (2 refs, first 0x140404ba0)
+    u8 pad_02[0x8]; // +0x40..+0x47
+    void* off_0x48_voidptr; // +0x48 (3 refs, first 0x14040a2d0)
+    u8 pad_03[0x10]; // +0x50..+0x5F
+    void* off_0x60_voidptr; // +0x60 (7 refs, first 0x14040a1b0)
+    void* off_0x68_voidptr; // +0x68 (3 refs, first 0x14044dc30)
+    u8 pad_04[0x8]; // +0x70..+0x77
+    void* off_0x78_voidptr; // +0x78 (5 refs, first 0x14044da10)
+    void* off_0x80_voidptr; // +0x80 (3 refs, first 0x14044da10)
+    u8 pad_05[0x8]; // +0x88..+0x8F
+    void* off_0x90_voidptr; // +0x90 (2 refs, first 0x14040a220)
+    u8 pad_06[0x10]; // +0x98..+0xA7
+    void* off_0xA8_voidptr; // +0xA8 (5 refs, first 0x14044db20)
+    void* off_0xB0_voidptr; // +0xB0 (3 refs, first 0x14044db20)
+    u8 pad_07[0x8]; // +0xB8..+0xBF
+    void* off_0xC0_voidptr; // +0xC0 (2 refs, first 0x14040a350)
+    u8 pad_08[0x378]; // +0xC8..+0x43F
+    void* off_0x440_voidptr; // +0x440 (2 refs, first 0x1403f3890)
+    void* off_0x448_voidptr; // +0x448 (2 refs, first 0x1403f3890)
+    u8 pad_09[0x690]; // +0x450..+0xADF
+    void* off_0xAE0_voidptr; // +0xAE0 (5 refs, first 0x1403fe130)
+    void* off_0xAE8_voidptr; // +0xAE8 (3 refs, first 0x1403fe130)
+    u8 pad_0A[0x80]; // +0xAF0..+0xB6F
+    void* off_0xB70_voidptr; // +0xB70 (5 refs, first 0x140434b20)
+    void* off_0xB78_voidptr; // +0xB78 (3 refs, first 0x140434b20)
+};
+static_assert(offsetof(SMemNewLayout, off_0x0_voidptr) == 0x0, "SMemNewLayout::off_0x0_voidptr offset mismatch");
+static_assert(offsetof(SMemNewLayout, off_0x8_voidptr) == 0x8, "SMemNewLayout::off_0x8_voidptr offset mismatch");
+static_assert(offsetof(SMemNewLayout, off_0x10_voidptr) == 0x10, "SMemNewLayout::off_0x10_voidptr offset mismatch");
+static_assert(offsetof(SMemNewLayout, off_0x18_f32) == 0x18, "SMemNewLayout::off_0x18_f32 offset mismatch");
+static_assert(offsetof(SMemNewLayout, off_0x28_voidptr) == 0x28, "SMemNewLayout::off_0x28_voidptr offset mismatch");
+static_assert(offsetof(SMemNewLayout, off_0x38_voidptr) == 0x38, "SMemNewLayout::off_0x38_voidptr offset mismatch");
+static_assert(offsetof(SMemNewLayout, off_0x48_voidptr) == 0x48, "SMemNewLayout::off_0x48_voidptr offset mismatch");
+static_assert(offsetof(SMemNewLayout, off_0x60_voidptr) == 0x60, "SMemNewLayout::off_0x60_voidptr offset mismatch");
+static_assert(offsetof(SMemNewLayout, off_0x68_voidptr) == 0x68, "SMemNewLayout::off_0x68_voidptr offset mismatch");
+static_assert(offsetof(SMemNewLayout, off_0x78_voidptr) == 0x78, "SMemNewLayout::off_0x78_voidptr offset mismatch");
+
+// Source: Engine/Source/Os/W32/OsTcp.cpp (28 funcs, sampled 28)
+struct OsTcpLayout {
+    static constexpr u64 kFirstFuncVa = 0x1411d3792ULL;
+    void* off_0x0_voidptr; // +0x0 (25 refs, first 0x1411d40f0)
+    void* off_0x8_voidptr; // +0x8 (14 refs, first 0x1411d4c00)
+    void* off_0x10_voidptr; // +0x10 (3 refs, first 0x1411d40f0)
+    void* off_0x18_voidptr; // +0x18 (3 refs, first 0x1411d40f0)
+    u8 pad_00[0x10]; // +0x20..+0x2F
+    void* off_0x30_voidptr; // +0x30 (2 refs, first 0x1411dfa60)
+    u8 pad_01[0x38]; // +0x38..+0x6F
+    void* off_0x70_voidptr; // +0x70 (2 refs, first 0x1411d7650)
+    u8 pad_02[0x38]; // +0x78..+0xAF
+    void* off_0xB0_voidptr; // +0xB0 (2 refs, first 0x1411d84f0)
+    u8 pad_03[0x8]; // +0xB8..+0xBF
+    void* off_0xC0_voidptr; // +0xC0 (4 refs, first 0x1411d7650)
+    u8 pad_04[0x8]; // +0xC8..+0xCF
+    void* off_0xD0_voidptr; // +0xD0 (7 refs, first 0x1411d84f0)
+    void* off_0xD8_voidptr; // +0xD8 (4 refs, first 0x1411d7650)
+    u8 pad_05[0x8]; // +0xE0..+0xE7
+    void* off_0xE8_voidptr; // +0xE8 (2 refs, first 0x1411dcbe0)
+    u8 pad_06[0x858]; // +0xF0..+0x947
+    void* off_0x948_voidptr; // +0x948 (3 refs, first 0x1411d55a0)
+    u32 off_0x950_u32; // +0x950 (2 refs, first 0x1411d55a0)
+    u8 pad_07[0x14C]; // +0x954..+0xA9F
+    void* off_0xAA0_voidptr; // +0xAA0 (3 refs, first 0x1411d8950)
+    u32 off_0xAA8_u32; // +0xAA8 (3 refs, first 0x1411d55a0)
+    u8 pad_08[0x4]; // +0xAAC..+0xAAF
+    void* off_0xAB0_voidptr; // +0xAB0 (5 refs, first 0x1411d55a0)
+    u32 off_0xAB8_u32; // +0xAB8 (2 refs, first 0x1411d8f30)
+    u8 pad_09[0x14]; // +0xABC..+0xACF
+    void* off_0xAD0_voidptr; // +0xAD0 (2 refs, first 0x1411d55a0)
+};
+static_assert(offsetof(OsTcpLayout, off_0x0_voidptr) == 0x0, "OsTcpLayout::off_0x0_voidptr offset mismatch");
+static_assert(offsetof(OsTcpLayout, off_0x8_voidptr) == 0x8, "OsTcpLayout::off_0x8_voidptr offset mismatch");
+static_assert(offsetof(OsTcpLayout, off_0x10_voidptr) == 0x10, "OsTcpLayout::off_0x10_voidptr offset mismatch");
+static_assert(offsetof(OsTcpLayout, off_0x18_voidptr) == 0x18, "OsTcpLayout::off_0x18_voidptr offset mismatch");
+static_assert(offsetof(OsTcpLayout, off_0x30_voidptr) == 0x30, "OsTcpLayout::off_0x30_voidptr offset mismatch");
+static_assert(offsetof(OsTcpLayout, off_0x70_voidptr) == 0x70, "OsTcpLayout::off_0x70_voidptr offset mismatch");
+static_assert(offsetof(OsTcpLayout, off_0xB0_voidptr) == 0xB0, "OsTcpLayout::off_0xB0_voidptr offset mismatch");
+static_assert(offsetof(OsTcpLayout, off_0xC0_voidptr) == 0xC0, "OsTcpLayout::off_0xC0_voidptr offset mismatch");
+static_assert(offsetof(OsTcpLayout, off_0xD0_voidptr) == 0xD0, "OsTcpLayout::off_0xD0_voidptr offset mismatch");
+static_assert(offsetof(OsTcpLayout, off_0xD8_voidptr) == 0xD8, "OsTcpLayout::off_0xD8_voidptr offset mismatch");
+
+// Source: Engine/Source/Base/CAS.cpp (19 funcs, sampled 19)
+struct CASLayout {
+    static constexpr u64 kFirstFuncVa = 0x1405aabb0ULL;
+    u8 off_0x0_u8; // +0x0 (22 refs, first 0x1405aca13)
+    u8 off_0x1_u8; // +0x1 (6 refs, first 0x1405b7400)
+    u8 pad_00[0x6]; // +0x2..+0x7
+    u32 off_0x8_u32; // +0x8 (2 refs, first 0x1405aca13)
+};
+static_assert(offsetof(CASLayout, off_0x0_u8) == 0x0, "CASLayout::off_0x0_u8 offset mismatch");
+static_assert(offsetof(CASLayout, off_0x1_u8) == 0x1, "CASLayout::off_0x1_u8 offset mismatch");
+static_assert(offsetof(CASLayout, off_0x8_u32) == 0x8, "CASLayout::off_0x8_u32 offset mismatch");
+
+// Source: WoW/Source/GameplaySystems/Positioner.cpp (14 funcs, sampled 14)
+struct PositionerLayout {
+    static constexpr u64 kFirstFuncVa = 0x1409c9660ULL;
+    u8 pad_00[0x4]; // +0x0..+0x3
+    u32 off_0x4_u32; // +0x4 (4 refs, first 0x1409cf3e0)
+    u32 off_0x8_u32; // +0x8 (4 refs, first 0x1409cad50)
+    u8 pad_01[0x4]; // +0xC..+0xF
+    u8 off_0x10_u8[16]; // +0x10 (2 refs, first 0x1409ceb50)
+    u8 off_0x20_u8[16]; // +0x20 (2 refs, first 0x1409ceb50)
+    u8 pad_02[0x78]; // +0x30..+0xA7
+    void* off_0xA8_voidptr; // +0xA8 (3 refs, first 0x1409cf3e0)
+    void* off_0xB0_voidptr; // +0xB0 (3 refs, first 0x1409cf3e0)
+    u8 pad_03[0x1C]; // +0xB8..+0xD3
+    f32 off_0xD4_f32; // +0xD4 (2 refs, first 0x1409cf3e0)
+    u8 off_0xD8_u8; // +0xD8 (4 refs, first 0x1409cad50)
+    u8 pad_04[0xF]; // +0xD9..+0xE7
+    void* off_0xE8_voidptr; // +0xE8 (3 refs, first 0x1409cf3e0)
+};
+static_assert(offsetof(PositionerLayout, off_0x4_u32) == 0x4, "PositionerLayout::off_0x4_u32 offset mismatch");
+static_assert(offsetof(PositionerLayout, off_0x8_u32) == 0x8, "PositionerLayout::off_0x8_u32 offset mismatch");
+static_assert(offsetof(PositionerLayout, off_0x10_u8) == 0x10, "PositionerLayout::off_0x10_u8 offset mismatch");
+static_assert(offsetof(PositionerLayout, off_0x20_u8) == 0x20, "PositionerLayout::off_0x20_u8 offset mismatch");
+static_assert(offsetof(PositionerLayout, off_0xA8_voidptr) == 0xA8, "PositionerLayout::off_0xA8_voidptr offset mismatch");
+static_assert(offsetof(PositionerLayout, off_0xB0_voidptr) == 0xB0, "PositionerLayout::off_0xB0_voidptr offset mismatch");
+static_assert(offsetof(PositionerLayout, off_0xD4_f32) == 0xD4, "PositionerLayout::off_0xD4_f32 offset mismatch");
+static_assert(offsetof(PositionerLayout, off_0xD8_u8) == 0xD8, "PositionerLayout::off_0xD8_u8 offset mismatch");
+static_assert(offsetof(PositionerLayout, off_0xE8_voidptr) == 0xE8, "PositionerLayout::off_0xE8_voidptr offset mismatch");
+
+// Source: WoW/Source/WowServices/TransXML.h (13 funcs, sampled 13)
+struct TransXMLLayout {
+    static constexpr u64 kFirstFuncVa = 0x141c51f07ULL;
+    void* off_0x0_voidptr; // +0x0 (12 refs, first 0x141c52020)
+    u32 off_0x8_u32; // +0x8 (12 refs, first 0x141c52020)
+    u32 off_0xC_u32; // +0xC (2 refs, first 0x141c55d80)
+    void* off_0x10_voidptr; // +0x10 (2 refs, first 0x141c52e20)
+};
+static_assert(offsetof(TransXMLLayout, off_0x0_voidptr) == 0x0, "TransXMLLayout::off_0x0_voidptr offset mismatch");
+static_assert(offsetof(TransXMLLayout, off_0x8_u32) == 0x8, "TransXMLLayout::off_0x8_u32 offset mismatch");
+static_assert(offsetof(TransXMLLayout, off_0xC_u32) == 0xC, "TransXMLLayout::off_0xC_u32 offset mismatch");
+static_assert(offsetof(TransXMLLayout, off_0x10_voidptr) == 0x10, "TransXMLLayout::off_0x10_voidptr offset mismatch");
+
+// Source: Engine/Source/Images/tga.cpp (12 funcs, sampled 12)
+struct tgaLayout {
+    static constexpr u64 kFirstFuncVa = 0x140a337bdULL;
+    void* off_0x0_voidptr; // +0x0 (28 refs, first 0x140a33a50)
+    void* off_0x8_voidptr; // +0x8 (15 refs, first 0x140a33880)
+    void* off_0x10_voidptr; // +0x10 (22 refs, first 0x140a33880)
+    u8 pad_00[0x24]; // +0x18..+0x3B
+    u32 off_0x3C_u32; // +0x3C (4 refs, first 0x140a33a50)
+    void* off_0x40_voidptr; // +0x40 (3 refs, first 0x140a33880)
+    void* off_0x48_voidptr; // +0x48 (3 refs, first 0x140a33880)
+    void* off_0x50_voidptr; // +0x50 (2 refs, first 0x140a34480)
+    u32 off_0x58_u32; // +0x58 (2 refs, first 0x140a34480)
+};
+static_assert(offsetof(tgaLayout, off_0x0_voidptr) == 0x0, "tgaLayout::off_0x0_voidptr offset mismatch");
+static_assert(offsetof(tgaLayout, off_0x8_voidptr) == 0x8, "tgaLayout::off_0x8_voidptr offset mismatch");
+static_assert(offsetof(tgaLayout, off_0x10_voidptr) == 0x10, "tgaLayout::off_0x10_voidptr offset mismatch");
+static_assert(offsetof(tgaLayout, off_0x3C_u32) == 0x3C, "tgaLayout::off_0x3C_u32 offset mismatch");
+static_assert(offsetof(tgaLayout, off_0x40_voidptr) == 0x40, "tgaLayout::off_0x40_voidptr offset mismatch");
+static_assert(offsetof(tgaLayout, off_0x48_voidptr) == 0x48, "tgaLayout::off_0x48_voidptr offset mismatch");
+static_assert(offsetof(tgaLayout, off_0x50_voidptr) == 0x50, "tgaLayout::off_0x50_voidptr offset mismatch");
+static_assert(offsetof(tgaLayout, off_0x58_u32) == 0x58, "tgaLayout::off_0x58_u32 offset mismatch");
+
+// === END AUTO-VERIFIED IDA OUTLINE ===
+
 } // namespace wow

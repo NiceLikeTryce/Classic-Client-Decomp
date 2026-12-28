@@ -20,24 +20,24 @@ const char* GroupModule::module_name() const noexcept {
     return "group";
 }
 
-// Maps Build-Packages/tact_streaming/1.18.1.18/source/StaticArchiveIndexGroup.cpp (8 functions)
+// Maps Build-Packages/tact_streaming/1.18.1.18/source/StaticArchiveIndexGroup.cpp (9 functions)
 void GroupModule::unit_StaticArchiveIndexGroup() noexcept {
     WOW_STUB("GroupModule::unit_StaticArchiveIndexGroup");
-}
-
-// Maps WoW/Source/DB/DBClient/DBCacheInstances.cpp (4 functions)
-void GroupModule::unit_DBCacheInstances() noexcept {
-    WOW_STUB("GroupModule::unit_DBCacheInstances");
-}
-
-// Maps Build-Packages/tact_streaming/1.18.1.18/source/StaticArchiveGroupHandler.cpp (2 functions)
-void GroupModule::unit_StaticArchiveGroupHandler() noexcept {
-    WOW_STUB("GroupModule::unit_StaticArchiveGroupHandler");
 }
 
 // Maps WoW/Source/WorldClient2/MapObjGroup.cpp (2 functions)
 void GroupModule::unit_MapObjGroup() noexcept {
     WOW_STUB("GroupModule::unit_MapObjGroup");
+}
+
+// Maps Build-Packages/tact_streaming/1.18.1.18/source/StaticArchiveGroupHandler.cpp (1 functions)
+void GroupModule::unit_StaticArchiveGroupHandler() noexcept {
+    WOW_STUB("GroupModule::unit_StaticArchiveGroupHandler");
+}
+
+// Maps WoW/Source/DB/DBClient/DBCacheInstances.cpp (1 functions)
+void GroupModule::unit_DBCacheInstances() noexcept {
+    WOW_STUB("GroupModule::unit_DBCacheInstances");
 }
 
 // Maps WoW/Source/WorldClient2/MapObjDefGroup.cpp (1 functions)

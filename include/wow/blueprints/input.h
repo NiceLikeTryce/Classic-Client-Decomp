@@ -1,6 +1,6 @@
 #pragma once
 // Auto-generated module blueprint from WowClassic.exe v1.14.2 (extracted/module_map.json).
-// Stage A (map first, code second): real class names, original source files, and vtable maps.
+// Tier 2 module | Stage A (outline in IDA Pro first, code second): real classes, source files, and vtables.
 // Zero pseudocode middle step: unbuilt methods use WOW_STUB / WOW_STUB_RET stand-ins.
 
 #include "wow/types.h"
@@ -9,25 +9,22 @@
 namespace wow {
 namespace input_bp {
 
-// Original source files mapped in WowClassic.exe v1.14.2:
-//   - Engine/Source/lua-5.1/src/lmemPool.cpp (8 funcs)
-//   - Engine/Source/Frame/OldMovie.cpp (5 funcs)
+// Original source files mapped in WowClassic.exe v1.14.2 (canonical 0x140000000):
+//   - Engine/Source/Frame/OldMovie.cpp (6 funcs)
+//   - Engine/Source/ObjectAlloc/ObjectAllocVariableSize.h (6 funcs)
+//   - Engine/Source/lua-5.1/src/lmemPool.cpp (5 funcs)
+//   - WoW/Source/WowInput/InputControl.cpp (5 funcs)
 //   - Engine/Source/FrameScript/FrameScript_Object.cpp (4 funcs)
-//   - WoW/Source/WowInput/InputControl.cpp (4 funcs)
-//   - Engine/Source/ObjectAlloc/ObjectAllocVariableSize.h (3 funcs)
 //   - Engine/Source/SteelseriesMouse/hidmanagerimpl.cpp (3 funcs)
 //   - Engine/Source/ConsoleBase/ConsoleVar.cpp (2 funcs)
-//   - Engine/Source/Os/W32/Input.cpp (2 funcs)
-//   - WoW/Source/WowInput/InputBindings.cpp (2 funcs)
 //   - Engine/Source/Frame/CLayoutFrame.cpp (1 funcs)
 //   - Engine/Source/FrameScript/FrameScriptSerialization.cpp (1 funcs)
+//   - Engine/Source/Os/W32/Input.cpp (1 funcs)
 //   - WoW/Source/Console/Client/ConsoleClient.cpp (1 funcs)
+//   - WoW/Source/WowInput/InputBindings.cpp (1 funcs)
 //   - WoW/Source/WowInput/InputControl.h (1 funcs)
 
-// Verified .rdata vtable addresses:
-//   - vtable 0x142776cc8 (3 slots, 0 named) [Engine/Source/FrameScript/FrameScript_Object.cpp]
-
-// Real class/struct declarations recovered for 'input' (105 total):
+// Real class/struct declarations recovered for 'input' (92 total):
 struct CGUIBindings;
 struct CBUAccountKeyAndType;
 struct CBUContentKey;
@@ -40,17 +37,11 @@ struct CBUTreasureKey;
 struct CBVFieldKey;
 struct CBVKey;
 struct CBW4DataKey;
-struct CB_KPEAVScriptObject;
 struct CHashKeyGUID;
 struct CM2KeyframeData;
 struct CONSOLECOMMAND;
 struct CSplineFilterKey;
 struct CVar;
-struct A6AXHPEBVHolidayDescriptionsRec_C;
-struct A6AXHPEBVKeychainRec_C;
-struct A6AXHPEBVKeystoneAffixRec_C;
-struct A6AXHPEBVTactKeyLookupRec_C;
-struct A6AXHPEBVTactKeyRec_C;
 struct BasicDeferredScript;
 struct ClubMemberDescriptionVeiled;
 struct ClubMembershipDescriptionVeiled;
@@ -92,6 +83,12 @@ struct Input;
 struct JamCVarsForBI;
 struct JamCliSplineFilterKey;
 struct JamClientLuaTableEntry;
+struct JamDebugAttributeDescription;
+struct JamKeybindingExecutionCountsForBI;
+struct JamMonsterSplineFilterKey;
+struct KERNINGHASHKEY;
+struct KEYBINDING;
+struct KEYCOMMAND;
 
 class InputModule {
 public:
@@ -100,21 +97,22 @@ public:
     virtual void shutdown() noexcept;
     virtual void tick(f32 dt) noexcept;
     virtual const char* module_name() const noexcept;
-    static constexpr u32 kRecoveredClasses = 105;
+    static constexpr u32 kTier = 2;
+    static constexpr u32 kRecoveredClasses = 92;
     static constexpr u32 kMappedSourceFiles = 13;
-    static constexpr u32 kMappedVtables = 1;
-    virtual void unit_lmemPool() noexcept;
+    static constexpr u32 kMappedVtables = 0;
     virtual void unit_OldMovie() noexcept;
-    virtual void unit_FrameScript_Object() noexcept;
-    virtual void unit_InputControl() noexcept;
     virtual void unit_ObjectAllocVariableSize() noexcept;
+    virtual void unit_lmemPool() noexcept;
+    virtual void unit_InputControl() noexcept;
+    virtual void unit_FrameScript_Object() noexcept;
     virtual void unit_hidmanagerimpl() noexcept;
     virtual void unit_ConsoleVar() noexcept;
-    virtual void unit_Input() noexcept;
-    virtual void unit_InputBindings() noexcept;
     virtual void unit_CLayoutFrame() noexcept;
     virtual void unit_FrameScriptSerialization() noexcept;
+    virtual void unit_Input() noexcept;
     virtual void unit_ConsoleClient() noexcept;
+    virtual void unit_InputBindings() noexcept;
 };
 
 } // namespace input_bp

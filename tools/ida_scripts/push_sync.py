@@ -59,6 +59,7 @@ def push_symbols():
         return 0
     syms = json.loads(sym_path.read_text(encoding="utf-8"))
     added = 0
+    shifted = 0
     for hex_addr, raw_name in syms.items():
         try:
             ea = int(hex_addr, 16)
@@ -66,14 +67,22 @@ def push_symbols():
             continue
         if not ida_bytes.is_loaded(ea):
             continue
-        cur = ida_name.get_name(ea) or ""
+        # Align legacy +0xC00 wow_world_module.exe addresses onto exact .pdata function starts!
+        f_cur = ida_funcs.get_func(ea)
+        f_shift = ida_funcs.get_func(ea - 0xC00) if ida_bytes.is_loaded(ea - 0xC00) else None
+        if f_cur and f_cur.start_ea == ea:
+            target = ea
+        elif f_shift and f_shift.start_ea == (ea - 0xC00):
+            target = ea - 0xC00
+            shifted += 1
+        else:
+            continue
+        cur = ida_name.get_name(target) or ""
         if not cur or cur.startswith(("sub_", "loc_", "unk_", "off_", "j_sub_")):
-            if ida_funcs.get_func(ea) is None:
-                ida_funcs.add_func(ea)
             nm = sanitize_ida_name(raw_name)
-            if ida_name.set_name(ea, nm, ida_name.SN_NOWARN | ida_name.SN_NOCHECK | ida_name.SN_FORCE):
+            if ida_name.set_name(target, nm, ida_name.SN_NOWARN | ida_name.SN_NOCHECK | ida_name.SN_FORCE):
                 added += 1
-    log(f"Synced verified symbols into IDA: {added:,} new names applied (from {len(syms):,} total)")
+    log(f"Synced verified symbols into IDA: {added:,} new names applied ({shifted:,} aligned -0xC00, from {len(syms):,} total)")
     return added
 
 

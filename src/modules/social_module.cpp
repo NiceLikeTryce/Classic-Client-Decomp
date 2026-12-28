@@ -20,19 +20,19 @@ const char* SocialModule::module_name() const noexcept {
     return "social";
 }
 
-// Maps WoW/Source/WowSvcs/WowSvcsClient/FriendList.cpp (4 functions)
-void SocialModule::unit_FriendList() noexcept {
-    WOW_STUB("SocialModule::unit_FriendList");
-}
-
-// Maps Classic/Source/UiAndMobile/GuildInfo.cpp (3 functions)
+// Maps Classic/Source/UiAndMobile/GuildInfo.cpp (5 functions)
 void SocialModule::unit_GuildInfo() noexcept {
     WOW_STUB("SocialModule::unit_GuildInfo");
 }
 
-// Maps WoW/Source/Social/TwitterClient.cpp (3 functions)
+// Maps WoW/Source/Social/TwitterClient.cpp (4 functions)
 void SocialModule::unit_TwitterClient() noexcept {
     WOW_STUB("SocialModule::unit_TwitterClient");
+}
+
+// Maps WoW/Source/WowSvcs/WowSvcsClient/FriendList.cpp (4 functions)
+void SocialModule::unit_FriendList() noexcept {
+    WOW_STUB("SocialModule::unit_FriendList");
 }
 
 } // namespace social_bp

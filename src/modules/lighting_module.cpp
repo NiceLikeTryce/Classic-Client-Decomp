@@ -20,7 +20,7 @@ const char* LightingModule::module_name() const noexcept {
     return "lighting";
 }
 
-// Maps WoW/Source/WorldClient2/MapWeather.cpp (10 functions)
+// Maps WoW/Source/WorldClient2/MapWeather.cpp (9 functions)
 void LightingModule::unit_MapWeather() noexcept {
     WOW_STUB("LightingModule::unit_MapWeather");
 }
@@ -30,12 +30,12 @@ void LightingModule::unit_DNOverrideSky() noexcept {
     WOW_STUB("LightingModule::unit_DNOverrideSky");
 }
 
-// Maps Engine/Source/Services/Lightning.cpp (2 functions)
+// Maps Engine/Source/Services/Lightning.cpp (3 functions)
 void LightingModule::unit_Lightning() noexcept {
     WOW_STUB("LightingModule::unit_Lightning");
 }
 
-// Maps WoW/Source/WorldClient2/ShadowQuery.cpp (2 functions)
+// Maps WoW/Source/WorldClient2/ShadowQuery.cpp (1 functions)
 void LightingModule::unit_ShadowQuery() noexcept {
     WOW_STUB("LightingModule::unit_ShadowQuery");
 }

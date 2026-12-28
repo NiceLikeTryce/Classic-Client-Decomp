@@ -32,6 +32,16 @@ SKIP_IDENT = {
 }
 
 
+MODULE_TIERS = {
+    "math": 1, "core": 1, "data": 1, "net": 1, "bnet": 1,
+    "camera": 2, "input": 2, "render": 2, "lighting": 2, "terrain": 2, "world": 2, "animation": 2,
+    "unit": 3, "player": 3, "combat": 3, "inventory": 3, "loot": 3, "quests": 3,
+    "talents": 3, "professions": 3, "travel": 3, "pvp": 3, "group": 3, "social": 3, "chat": 3,
+    "ui": 4,
+    "sound": 5,
+}
+
+
 def sanitize_ident(name: str) -> str | None:
     s = re.sub(r"[^A-Za-z0-9_]", "_", name)
     s = re.sub(r"_+", "_", s).strip("_")
@@ -40,7 +50,9 @@ def sanitize_ident(name: str) -> str | None:
     if s in SKIP_IDENT or s.lower() in SKIP_IDENT:
         return None
     # Skip noisy MSVC mangling artifacts that leaked into tokens
-    if s.startswith(("AEBV", "PEBV", "PEAV", "AEAV", "QEAA", "UEAA", "SAA", "YA", "V_")):
+    if s.startswith(("AEBV", "PEBV", "PEAV", "AEAV", "PEAU", "AEAU", "QEAA", "UEAA", "SAA", "YA", "V_", "A6A", "CBH", "CBI", "CB_", "SAPE")):
+        return None
+    if any(tok in s for tok in ("PEAV", "PEBV", "AEAV", "AEBV", "A6AX")):
         return None
     return s
 
@@ -75,12 +87,11 @@ def main() -> None:
     INC_DIR.mkdir(parents=True, exist_ok=True)
     SRC_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Generate all game/engine modules (skip massive noisy 'core' bucket in C++ classes, keep summary)
+    # Generate ALL 27 game/engine modules in strict Tier 1 -> 5 order!
     generated = []
-    for mod in sorted(modules):
+    for mod in sorted(modules, key=lambda m: (MODULE_TIERS.get(m, 9), m)):
         info = modules[mod]
-        if mod == "core":
-            continue
+        tier = MODULE_TIERS.get(mod, 9)
         classes = pick_primary_classes(info.get("classes", []), limit=64)
         src_refs = info.get("source_file_refs", [])[:30]
         vts = info.get("top_vtables", [])[:20]
@@ -92,7 +103,7 @@ def main() -> None:
         h_lines = [
             "#pragma once",
             "// Auto-generated module blueprint from WowClassic.exe v1.14.2 (extracted/module_map.json).",
-            "// Stage A (map first, code second): real class names, original source files, and vtable maps.",
+            f"// Tier {tier} module | Stage A (outline in IDA Pro first, code second): real classes, source files, and vtables.",
             "// Zero pseudocode middle step: unbuilt methods use WOW_STUB / WOW_STUB_RET stand-ins.",
             "",
             '#include "wow/types.h"',
@@ -101,7 +112,7 @@ def main() -> None:
             "namespace wow {",
             f"namespace {guard_mod}_bp {{",
             "",
-            "// Original source files mapped in WowClassic.exe v1.14.2:",
+            "// Original source files mapped in WowClassic.exe v1.14.2 (canonical 0x140000000):",
         ]
         if src_refs:
             for sf in src_refs[:20]:
@@ -130,6 +141,7 @@ def main() -> None:
         h_lines.append("    virtual void shutdown() noexcept;")
         h_lines.append("    virtual void tick(f32 dt) noexcept;")
         h_lines.append("    virtual const char* module_name() const noexcept;")
+        h_lines.append("    static constexpr u32 kTier = " + str(tier) + ";")
         h_lines.append("    static constexpr u32 kRecoveredClasses = " + str(info["class_count"]) + ";")
         h_lines.append("    static constexpr u32 kMappedSourceFiles = " + str(info["mapped_source_files"]) + ";")
         h_lines.append("    static constexpr u32 kMappedVtables = " + str(info["vtable_count"]) + ";")

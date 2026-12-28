@@ -20,7 +20,7 @@ const char* LootModule::module_name() const noexcept {
     return "loot";
 }
 
-// Maps Classic/Source/Object/ObjectClient/Corpse_C.cpp (10 functions)
+// Maps Classic/Source/Object/ObjectClient/Corpse_C.cpp (11 functions)
 void LootModule::unit_Corpse_C() noexcept {
     WOW_STUB("LootModule::unit_Corpse_C");
 }

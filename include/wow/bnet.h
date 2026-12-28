@@ -1,0 +1,106 @@
+#pragma once
+// Tier 1 module header for WowClassic.exe v1.14.2 (bnet).
+// Stage A (outline in IDA Pro first, code second): verified layouts & vtable addresses.
+
+#include "wow/types.h"
+#include <cstddef>
+
+namespace wow {
+
+// === BEGIN AUTO-VERIFIED IDA OUTLINE ===
+// Tier 1 | 31 classes, 192 source files, 775 vtables (canonical 0x140000000).
+// Zero pseudocode, zero invented method/field names: offsets verified directly from .pdata functions.
+
+// Verified .rdata vtable addresses:
+//   - 0x14289f1a8 (6 slots, 3 named) (Battle.net.aurora/src/low/pb/client/friends_types.pb.cc)
+//   - 0x14288cde8 (6 slots, 2 named) (Battle.net.aurora/src/low/pb/client/club_membership_types.pb.cc)
+//   - 0x1428a5618 (6 slots, 2 named) (Battle.net.aurora/src/low/pb/client/notification_types.pb.cc)
+//   - 0x14288aa68 (3 slots, 2 named) (Battle.net.aurora/include/bgs/low/pb/client/club_core.pb.h)
+//   - 0x1428a7870 (3 slots, 2 named) (Battle.net.aurora/src/low/pb/client/profanity_filter_config.pb.cc)
+//   - 0x1426aa978 (3 slots, 1 named) (Build-Packages/protobuf_blz/2.6.1.2/include/google/protobuf/repeated_field.h)
+//   - 0x142885920 (3 slots, 1 named) (Battle.net.aurora/include/bgs/low/pb/client/account_types.pb.h)
+//   - 0x14288c168 (3 slots, 1 named) (Battle.net.aurora/include/bgs/low/pb/client/club_invitation.pb.h)
+
+// Source: WoW/Source/WowBattleNet/AuroraDispatcher.h (31 funcs, sampled 31)
+struct AuroraDispatcherLayout {
+    static constexpr u64 kFirstFuncVa = 0x141bc7570ULL;
+    void* off_0x0_voidptr; // +0x0 (9 refs, first 0x141bcd890)
+    void* off_0x8_voidptr; // +0x8 (8 refs, first 0x141bcd890)
+    void* off_0x10_voidptr; // +0x10 (8 refs, first 0x141bcd890)
+    u32 off_0x18_u32; // +0x18 (5 refs, first 0x141bcd890)
+    u8 pad_00[0x4]; // +0x1C..+0x1F
+    void* off_0x20_voidptr; // +0x20 (2 refs, first 0x141c033c0)
+    void* off_0x28_voidptr; // +0x28 (2 refs, first 0x141c033c0)
+    void* off_0x30_voidptr; // +0x30 (2 refs, first 0x141c033c0)
+    u32 off_0x38_u32; // +0x38 (2 refs, first 0x141c033c0)
+    u8 pad_01[0x4]; // +0x3C..+0x3F
+    void* off_0x40_voidptr; // +0x40 (2 refs, first 0x141c033c0)
+    void* off_0x48_voidptr; // +0x48 (2 refs, first 0x141c033c0)
+    void* off_0x50_voidptr; // +0x50 (2 refs, first 0x141c033c0)
+    void* off_0x58_voidptr; // +0x58 (2 refs, first 0x141c033c0)
+    void* off_0x60_voidptr; // +0x60 (2 refs, first 0x141c033c0)
+    void* off_0x68_voidptr; // +0x68 (2 refs, first 0x141c033c0)
+    u32 off_0x70_u32; // +0x70 (2 refs, first 0x141c033c0)
+};
+static_assert(offsetof(AuroraDispatcherLayout, off_0x0_voidptr) == 0x0, "AuroraDispatcherLayout::off_0x0_voidptr offset mismatch");
+static_assert(offsetof(AuroraDispatcherLayout, off_0x8_voidptr) == 0x8, "AuroraDispatcherLayout::off_0x8_voidptr offset mismatch");
+static_assert(offsetof(AuroraDispatcherLayout, off_0x10_voidptr) == 0x10, "AuroraDispatcherLayout::off_0x10_voidptr offset mismatch");
+static_assert(offsetof(AuroraDispatcherLayout, off_0x18_u32) == 0x18, "AuroraDispatcherLayout::off_0x18_u32 offset mismatch");
+static_assert(offsetof(AuroraDispatcherLayout, off_0x20_voidptr) == 0x20, "AuroraDispatcherLayout::off_0x20_voidptr offset mismatch");
+static_assert(offsetof(AuroraDispatcherLayout, off_0x28_voidptr) == 0x28, "AuroraDispatcherLayout::off_0x28_voidptr offset mismatch");
+static_assert(offsetof(AuroraDispatcherLayout, off_0x30_voidptr) == 0x30, "AuroraDispatcherLayout::off_0x30_voidptr offset mismatch");
+static_assert(offsetof(AuroraDispatcherLayout, off_0x38_u32) == 0x38, "AuroraDispatcherLayout::off_0x38_u32 offset mismatch");
+static_assert(offsetof(AuroraDispatcherLayout, off_0x40_voidptr) == 0x40, "AuroraDispatcherLayout::off_0x40_voidptr offset mismatch");
+static_assert(offsetof(AuroraDispatcherLayout, off_0x48_voidptr) == 0x48, "AuroraDispatcherLayout::off_0x48_voidptr offset mismatch");
+
+// Source: Battle.net.aurora/src/low/rpc/rpc_connection.cpp (20 funcs, sampled 20)
+struct rpc_connectionLayout {
+    static constexpr u64 kFirstFuncVa = 0x141f2c940ULL;
+    u8 pad_00[0x8]; // +0x0..+0x7
+    u32 off_0x8_u32; // +0x8 (3 refs, first 0x141f2d860)
+    u32 off_0xC_u32; // +0xC (2 refs, first 0x141f2d860)
+    void* off_0x10_voidptr; // +0x10 (5 refs, first 0x141f2d860)
+    u8 pad_01[0x58]; // +0x18..+0x6F
+    u32 off_0x70_u32; // +0x70 (2 refs, first 0x141f30fd0)
+    u8 pad_02[0x114]; // +0x74..+0x187
+    void* off_0x188_voidptr; // +0x188 (4 refs, first 0x141f31de2)
+};
+static_assert(offsetof(rpc_connectionLayout, off_0x8_u32) == 0x8, "rpc_connectionLayout::off_0x8_u32 offset mismatch");
+static_assert(offsetof(rpc_connectionLayout, off_0xC_u32) == 0xC, "rpc_connectionLayout::off_0xC_u32 offset mismatch");
+static_assert(offsetof(rpc_connectionLayout, off_0x10_voidptr) == 0x10, "rpc_connectionLayout::off_0x10_voidptr offset mismatch");
+static_assert(offsetof(rpc_connectionLayout, off_0x70_u32) == 0x70, "rpc_connectionLayout::off_0x70_u32 offset mismatch");
+static_assert(offsetof(rpc_connectionLayout, off_0x188_voidptr) == 0x188, "rpc_connectionLayout::off_0x188_voidptr offset mismatch");
+
+// Source: Battle.net.aurora/src/low/core/bgs_low.cpp (17 funcs, sampled 17)
+struct bgs_lowLayout {
+    static constexpr u64 kFirstFuncVa = 0x141e4e550ULL;
+    u8 off_0x0_u8; // +0x0 (3 refs, first 0x141e50670)
+};
+static_assert(offsetof(bgs_lowLayout, off_0x0_u8) == 0x0, "bgs_lowLayout::off_0x0_u8 offset mismatch");
+
+// Source: WoW/Source/WowBattleNet/IBattleNet.cpp (17 funcs, sampled 17)
+struct IBattleNetLayout {
+    static constexpr u64 kFirstFuncVa = 0x141bb1940ULL;
+    void* off_0x0_voidptr; // +0x0 (2 refs, first 0x141bb2eb0)
+};
+static_assert(offsetof(IBattleNetLayout, off_0x0_voidptr) == 0x0, "IBattleNetLayout::off_0x0_voidptr offset mismatch");
+
+// Source: Battle.net.aurora/src/low/network/network_connection.cpp (15 funcs, sampled 15)
+struct network_connectionLayout {
+    static constexpr u64 kFirstFuncVa = 0x141f67610ULL;
+    u8 pad_00[0x10]; // +0x0..+0xF
+    void* off_0x10_voidptr; // +0x10 (2 refs, first 0x141f67610)
+    void* off_0x18_voidptr; // +0x18 (2 refs, first 0x141f6a2e0)
+    u8 pad_01[0x30]; // +0x20..+0x4F
+    void* off_0x50_voidptr; // +0x50 (3 refs, first 0x141f68190)
+    u8 pad_02[0x61]; // +0x58..+0xB8
+    u8 off_0xB9_u8; // +0xB9 (3 refs, first 0x141f68190)
+};
+static_assert(offsetof(network_connectionLayout, off_0x10_voidptr) == 0x10, "network_connectionLayout::off_0x10_voidptr offset mismatch");
+static_assert(offsetof(network_connectionLayout, off_0x18_voidptr) == 0x18, "network_connectionLayout::off_0x18_voidptr offset mismatch");
+static_assert(offsetof(network_connectionLayout, off_0x50_voidptr) == 0x50, "network_connectionLayout::off_0x50_voidptr offset mismatch");
+static_assert(offsetof(network_connectionLayout, off_0xB9_u8) == 0xB9, "network_connectionLayout::off_0xB9_u8 offset mismatch");
+
+// === END AUTO-VERIFIED IDA OUTLINE ===
+
+} // namespace wow

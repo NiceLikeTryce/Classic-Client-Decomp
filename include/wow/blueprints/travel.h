@@ -1,6 +1,6 @@
 #pragma once
 // Auto-generated module blueprint from WowClassic.exe v1.14.2 (extracted/module_map.json).
-// Stage A (map first, code second): real class names, original source files, and vtable maps.
+// Tier 3 module | Stage A (outline in IDA Pro first, code second): real classes, source files, and vtables.
 // Zero pseudocode middle step: unbuilt methods use WOW_STUB / WOW_STUB_RET stand-ins.
 
 #include "wow/types.h"
@@ -9,25 +9,14 @@
 namespace wow {
 namespace travel_bp {
 
-// Original source files mapped in WowClassic.exe v1.14.2:
-//   - Classic/Source/Object/Taxi.cpp (6 funcs)
-//   - Classic/Source/Object/ObjectClient/Taxi_C.cpp (2 funcs)
+// Original source files mapped in WowClassic.exe v1.14.2 (canonical 0x140000000):
+//   - Classic/Source/Object/Taxi.cpp (7 funcs)
+//   - Classic/Source/Object/ObjectClient/Taxi_C.cpp (3 funcs)
 
-// Real class/struct declarations recovered for 'travel' (21 total):
+// Real class/struct declarations recovered for 'travel' (10 total):
 struct CPortalVerts;
 struct CPortalView;
 struct CUnloadedPortal;
-struct A6AXHPEBVLoadingScreenTaxiSplinesRec_C;
-struct A6AXHPEBVMountCapabilityRec_C;
-struct A6AXHPEBVMountRec_C;
-struct A6AXHPEBVMountTypeXCapabilityRec_C;
-struct A6AXHPEBVMountXDisplayRec_C;
-struct A6AXHPEBVTaxiNodesRec_C;
-struct A6AXHPEBVTaxiPathNodeRec_C;
-struct A6AXHPEBVTaxiPathRec_C;
-struct A6AXHPEBVTransportAnimationRec_C;
-struct A6AXHPEBVTransportPhysicsRec_C;
-struct A6AXHPEBVTransportRotationRec_C;
 struct JamClientAccountMount;
 struct LOADINGSCREENTAXIPATHINFO;
 struct MapTaxiNodeInfo;
@@ -43,7 +32,8 @@ public:
     virtual void shutdown() noexcept;
     virtual void tick(f32 dt) noexcept;
     virtual const char* module_name() const noexcept;
-    static constexpr u32 kRecoveredClasses = 21;
+    static constexpr u32 kTier = 3;
+    static constexpr u32 kRecoveredClasses = 10;
     static constexpr u32 kMappedSourceFiles = 2;
     static constexpr u32 kMappedVtables = 0;
     virtual void unit_Taxi() noexcept;

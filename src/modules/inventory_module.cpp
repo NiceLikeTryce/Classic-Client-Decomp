@@ -20,12 +20,12 @@ const char* InventoryModule::module_name() const noexcept {
     return "inventory";
 }
 
-// Maps Classic/Source/Object/ObjectClient/Item_C.cpp (22 functions)
+// Maps Classic/Source/Object/ObjectClient/Item_C.cpp (24 functions)
 void InventoryModule::unit_Item_C() noexcept {
     WOW_STUB("InventoryModule::unit_Item_C");
 }
 
-// Maps Classic/Source/Object/ObjectClient/Bag_C.cpp (5 functions)
+// Maps Classic/Source/Object/ObjectClient/Bag_C.cpp (9 functions)
 void InventoryModule::unit_Bag_C() noexcept {
     WOW_STUB("InventoryModule::unit_Bag_C");
 }
