@@ -234,6 +234,17 @@ BgsRpcCallCtx* bgs_rpc_4u32(BgsRpcStub* s, BgsRpcCallCtx* c, u32 a, u32 d, u32 e
     return c;
 }
 
+template <u32 H>
+BgsRpcCallCtx* bgs_rpc_empty(BgsRpcStub* s, BgsRpcCallCtx* c) noexcept {
+    bgs_rpc_begin<H>(s, c);
+    if (!c->is_done()) {
+        c->prepare();
+        c->stream()->flush();
+        c->send();
+    }
+    return c;
+}
+
 // Batch 1 verified 100.00% mm=0 (6 stubs, +1,645B):
 template BgsRpcCallCtx* bgs_rpc_u8<0x883D2D6Fu>(BgsRpcStub*, BgsRpcCallCtx*, u8) noexcept;               // 0x141A47910 (256B)
 template BgsRpcCallCtx* bgs_rpc_u32_u32<0xC897CE3Eu>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32) noexcept;     // 0x141A49700 (283B)
@@ -280,5 +291,14 @@ template BgsRpcCallCtx* bgs_rpc_u32_u32_u8<0xE7298FEFu>(BgsRpcStub*, BgsRpcCallC
 template BgsRpcCallCtx* bgs_rpc_3u32<0xB56D199Au>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32, u32) noexcept;   // 0x141A4C4A0 (295B)
 template BgsRpcCallCtx* bgs_rpc_u8<0x09806394u>(BgsRpcStub*, BgsRpcCallCtx*, u8) noexcept;                // 0x141A4C5D0 (256B)
 template BgsRpcCallCtx* bgs_rpc_u8<0xA1990B71u>(BgsRpcStub*, BgsRpcCallCtx*, u8) noexcept;                // 0x141A4C6D0 (256B)
+
+// Batch 3 verified 100.00% mm=0 (4 no-payload stubs, +552B):
+template BgsRpcCallCtx* bgs_rpc_empty<0xE34A3B2Bu>(BgsRpcStub*, BgsRpcCallCtx*) noexcept;               // 0x141A47B30 (138B)
+template BgsRpcCallCtx* bgs_rpc_empty<0xCBEA97D7u>(BgsRpcStub*, BgsRpcCallCtx*) noexcept;               // 0x141A48050 (138B)
+template BgsRpcCallCtx* bgs_rpc_empty<0x97491FA1u>(BgsRpcStub*, BgsRpcCallCtx*) noexcept;               // 0x141A48210 (138B)
+template BgsRpcCallCtx* bgs_rpc_empty<0xAB1FDEBEu>(BgsRpcStub*, BgsRpcCallCtx*) noexcept;               // 0x141A48380 (138B)
+template BgsRpcCallCtx* bgs_rpc_u32<0x0B6BC991u>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A4C8F0 (263B)
+template BgsRpcCallCtx* bgs_rpc_u8<0x10623267u>(BgsRpcStub*, BgsRpcCallCtx*, u8) noexcept;                // 0x141A4CB30 (256B)
+template BgsRpcCallCtx* bgs_rpc_u32<0xD283ED44u>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A4CC30 (263B)
 
 } // namespace wow
