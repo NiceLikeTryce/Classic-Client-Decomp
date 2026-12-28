@@ -865,4 +865,36 @@ void* WowClientDB2::find_section_str_1408646F0(const char* key, i32 sec_idx) noe
     return it->val;
 }
 
+extern "C" void db2_insertion_sort_16_14085DFA0(
+    WowDb2KeyPair16* first, WowDb2KeyPair16* last, WowDb2KeyPair16Less pred) noexcept {
+    for (WowDb2KeyPair16* mid = first + 1; mid != last; ++mid) {
+        WowDb2KeyPair16 val = *mid;
+        WowDb2KeyPair16* hole = mid;
+        while (hole != first && pred(val, *(hole - 1))) {
+            *hole = *(hole - 1);
+            --hole;
+        }
+        *hole = val;
+    }
+}
+
+struct WowDb2KeyPair8 { i32 a; i32 b; };
+struct WowDb2KeyPair8Less {
+    bool operator()(const WowDb2KeyPair8& x, const WowDb2KeyPair8& y) const noexcept {
+        return x.a < y.a || (x.a == y.a && x.b < y.b);
+    }
+};
+
+extern "C" WowDb2KeyPair8* db2_med3_8_14085E0B0(
+    WowDb2KeyPair8* a, WowDb2KeyPair8* b, WowDb2KeyPair8* c, WowDb2KeyPair8Less pred) noexcept {
+    if (pred(*a, *b)) {
+        if (pred(*b, *c)) return b;
+        if (pred(*a, *c)) return c;
+        return a;
+    }
+    if (pred(*a, *c)) return a;
+    if (pred(*b, *c)) return c;
+    return b;
+}
+
 } // namespace wow

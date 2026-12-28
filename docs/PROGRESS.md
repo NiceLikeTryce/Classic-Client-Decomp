@@ -1,9 +1,9 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions**: 89695 / 245122 (36.59%)
-- **Matched bytes**: 11250754 / 41830660 (26.90%)
-- **Work in progress**: 124712 functions (23738571 bytes)
+- **Matched functions**: 89728 / 245128 (36.60%)
+- **Matched bytes**: 11256380 / 41830455 (26.91%)
+- **Work in progress**: 124688 functions (23734137 bytes)
 
 ## Top Modules / Blocks
 
@@ -17,6 +17,7 @@
 | `src/core/blz_make_shared` | 5 | 800 | 5 | 0 |
 | `src/core/blz_objpool` | 10 | 1760 | 10 | 0 |
 | `src/core/function_map_dtor.cpp` | 3 | 436 | 3 | 0 |
+| `src/core/sort_algorithms.cpp` | 31 | 5408 | 31 | 0 |
 | `src/core/stl_and_engine` | 18 | 1003 | 18 | 0 |
 | `src/core/stl_blz_pack4` | 11 | 469 | 11 | 0 |
 | `src/core/stl_blz_strides` | 7 | 542 | 7 | 0 |
@@ -26,7 +27,7 @@
 | `src/data/error_dispatch.cpp` | 197 | 67838 | 197 | 0 |
 | `src/data/field_registry.cpp` | 7 | 9032 | 7 | 0 |
 | `src/data/state_apply.cpp` | 1 | 3209 | 1 | 0 |
-| `src/data/wow_client_db2.cpp` | 37 | 8048 | 37 | 0 |
+| `src/data/wow_client_db2.cpp` | 39 | 8266 | 39 | 0 |
 | `src/game/action_11bb.cpp` | 10 | 2870 | 10 | 0 |
 | `src/game/atexit_dtor.cpp` | 70 | 7748 | 70 | 0 |
 | `src/game/bgs_log_error_mega.cpp` | 7 | 3378 | 7 | 0 |
@@ -43,10 +44,9 @@
 | `src/game/block_010.cpp` | 1247 | 203962 | 48 | 989 |
 | `src/game/block_011.cpp` | 599 | 148487 | 93 | 425 |
 | `src/game/block_012.cpp` | 1399 | 217166 | 110 | 1056 |
-| `src/game/block_013.cpp` | 1496 | 242700 | 54 | 1179 |
+| `src/game/block_013.cpp` | 1496 | 242616 | 54 | 1179 |
 | `src/game/block_014.cpp` | 1356 | 228045 | 32 | 1102 |
 | `src/game/block_015.cpp` | 1429 | 181731 | 147 | 1051 |
 | `src/game/block_016.cpp` | 1666 | 240812 | 164 | 1249 |
 | `src/game/block_017.cpp` | 1742 | 238927 | 52 | 1425 |
-| `src/game/block_018.cpp` | 1145 | 239019 | 26 | 906 |
-| ... (1338 more blocks in `progress.json`) | | | | |
+| ... (1339 more blocks in `progress.json`) | | | | |

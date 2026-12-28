@@ -61,7 +61,7 @@ def extract_structs(hdr: Path) -> list[tuple[str, list[str], bool]]:
         pos = end_idx + 1
         body = raw[brace_start + 1 : end_idx]
         # Skip template/nested-struct complicated blocks for clean C export
-        if "template<" in raw[max(0, m.start() - 60) : m.start()] or "{" in body:
+        if re.search(r"\btemplate\s*<", raw[max(0, m.start() - 80) : m.start()]) or "{" in body:
             continue
 
         has_virtual = False
