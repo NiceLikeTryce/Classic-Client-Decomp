@@ -328,7 +328,7 @@ def main() -> None:
                     "func_count": len(fns),
                     "funcs": [
                         {"va": f"0x{0x140000000 + r:x}", "name": func_info[r]["name"], "size": func_info[r]["size"], "status": func_info[r]["status"]}
-                        for r in fns[:12]
+                        for r in fns
                     ],
                 })
         src_map.sort(key=lambda x: -x["func_count"])
