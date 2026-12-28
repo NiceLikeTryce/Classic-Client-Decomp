@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90289 / 244550 (36.92%)
-- **Matched bytes (100% byte-exact)**: 11439224 / 41782387 (27.38%)
-- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.38%** total rebuilt)
-- **Work in progress**: 123744 functions (23546219 bytes)
+- **Matched functions (100% byte-exact)**: 90291 / 244546 (36.92%)
+- **Matched bytes (100% byte-exact)**: 11442880 / 41780170 (27.39%)
+- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.39%** total rebuilt)
+- **Work in progress**: 123740 functions (23541558 bytes)
 
 ## Top Modules / Blocks
 
@@ -15,6 +15,7 @@
 | `src/bnet/bgs_flatbuf_senders.cpp` | 18 | 4313 | 18 | 0 |
 | `src/bnet/bgs_notify_senders.cpp` | 24 | 3313 | 24 | 0 |
 | `src/bnet/bgs_rpc_stubs.cpp` | 70 | 18122 | 70 | 0 |
+| `src/bnet/descriptor_options.cpp` | 2 | 3656 | 2 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/account_types.pb.cc` | 1 | 1527 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/club_request.pb.cc` | 1 | 3666 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/connection_service.pb.cc` | 1 | 498 | 1 | 0 |
@@ -49,5 +50,4 @@
 | `src/data/telemetry_events.cpp` | 5 | 10458 | 5 | 0 |
 | `src/data/telemetry_net_events.cpp` | 1 | 3144 | 1 | 0 |
 | `src/data/wow_client_db2.cpp` | 40 | 8480 | 40 | 0 |
-| `src/game/action_11bb.cpp` | 10 | 2870 | 10 | 0 |
-| ... (1359 more blocks in `progress.json`) | | | | |
+| ... (1360 more blocks in `progress.json`) | | | | |
