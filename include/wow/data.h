@@ -2030,4 +2030,72 @@ struct OdNodePkt4F {
     u8 buf[1];
 };
 
+// Verified Tier 1 /Od state-init, list/slot-clear, and reloc-blob layouts
+// (0x1412578CC, 0x141249518, 0x141249564, 0x1412495A4, 0x141249650, 0x141242CAC).
+struct OdInitGuid57 {
+    float a;
+    float b;
+    float c;
+    float d;
+};
+struct OdInitObj57 {
+    u8 pad[0x2b18];
+    virtual ~OdInitObj57();
+    static void operator delete(void* p, size_t sz);
+};
+struct OdListNode49 {
+    u8 pad[1];
+};
+struct OdListLink49 {
+    OdListNode49* prev;
+    OdListNode49* next;
+};
+struct OdList49 {
+    u8 pad00[0x08];
+    OdListLink49 term;
+};
+struct OdPkt49A {
+    u8 pad[0x20];
+    u8 buf[1];
+    OdPkt49A();
+    void send();
+    void dtor();
+};
+struct OdPkt49B {
+    u8 pad[0x20];
+    u8 buf[1];
+    OdPkt49B();
+    void send();
+    void dtor();
+};
+struct OdPkt49C {
+    u8 pad[0x20];
+    u8 buf[1];
+    OdPkt49C();
+    void send();
+    void dtor();
+};
+struct OdSlotUnit49 {
+    u8 pad00[0x180];
+    u8 sub180[0xe820];
+    u8 sube9a0[1];
+};
+static_assert(offsetof(OdSlotUnit49, sub180) == 0x180, "OdSlotUnit49::sub180");
+static_assert(offsetof(OdSlotUnit49, sube9a0) == 0xe9a0, "OdSlotUnit49::sube9a0");
+
+struct OdRelocBlob42 {
+    u8* data;
+    size_t len;
+    u8* get_data() const;
+    size_t get_len() const;
+};
+struct OdRelocPay42 {
+    u8 pad[0x158];
+    OdRelocBlob42 blob;
+};
+struct OdRelocPkt42 {
+    u8 pad[0x20];
+    u8 buf[1];
+};
+
 } // namespace wow
