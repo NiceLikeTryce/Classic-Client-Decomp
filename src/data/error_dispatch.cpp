@@ -3880,4 +3880,159 @@ extern "C" bool od_unit_flag_match_14123888C(OdUnit388* a, OdUnit388* b) {
     return false;
 }
 
+extern "C" {
+    OdNode4C9* c49_head_141249518(OdList4C9* l);
+    OdNode4C9* c49_next_1412535f8(OdList4C9* l, OdNode4C9* n);
+    i32        c49_end_14124b660(OdNode4C9* n);
+    i32        c49_grow1_141255fe0(OdGrow4C9* g, u32 n);
+    i32        c49_grow2_1412560a8(OdGrow4C9* g, u32 n);
+
+    OdLink4B9*  b49_link_14124b6a0(OdList4B9* l, void* n);
+    void        b49_unlink_1405f3ca0(OdLink4B9* lk);
+    OdLink4B9** b49_slot_14124ce40(void* sent, u32 off);
+
+    OdU32Vec4EA* e4a_vec_140228f80(void* b);
+    void         e4a_addref_14071e9c0(OdRec4EA* p);
+    void         e4a_rel_14071eb90(OdRec4EA* p);
+    void         e4a_err_1412567f4(u32 id, OdSmart4EA sm);
+    extern OdDb4EA g_db_4ea;
+
+    void  s58_dtor_1401ff120(OdArg58A* a);
+    bool  s58_empty_141204a60(const char* s);
+    void* s58_buf_140427050(void* tmp);
+    void* s58_find_1406fff60(void* g, const char* s, void* tmp, u32 a, u64 b, u64 c);
+    u32   s58_ctx_141249710();
+    void* s58_lookup_141485370(const OdGuid58A* g, u32 ctx, const char* file, u32 line);
+    bool  s58_parse_142496b80(const OdGuid58A* g, const char* s, i32* a, i32* b, i32* c, i32* d, i32* e);
+    void  s58_act1_141205ebc(void* u, i32 a, i32 b, i32 c, i32 d, i32 e);
+    void  s58_act2_141205d6c(void* u, i32 a, i32 b, i32 c, i32 d, i32 e);
+    extern u8 g_tbl_58a[1];
+    extern const char kFile_58a[];
+
+    const char* p55_loc_140963600(const char* k, i32 a, u32 b, u32 c);
+    i32         p55_chk1_14124a140();
+    i32         p55_chk2_14124a3c0();
+    void        p55_msg_1416074e0(const char* s, u32 a, u32 b);
+    OdMgr551*   p55_mgr_141934bb0();
+    void        p55_cb_141255cb0(u32 v);
+    void        p55_fmt_14020cf90(char* dst, u32 sz, const char* fmt, const char* arg);
+    void        p55_flag_1412551b0(u32 v);
+    void        p55_ctor_1424cd360(OdPkt551* p, const char* s);
+    void        p55_send_1402bd910(OdPkt551* p);
+    void        p55_dtor_1401ff120(OdPkt551* p);
+    extern const char kStr1_551[];
+    extern const char kStr2_551[];
+    extern const char kStr3_551[];
+}
+
+__forceinline OdNode4C9* OdList4C9::head() { return c49_head_141249518(this); }
+__forceinline OdNode4C9* OdList4C9::next(OdNode4C9* n) { return c49_next_1412535f8(this, n); }
+__forceinline OdLink4B9* OdList4B9::link(void* n) { return b49_link_14124b6a0(this, n); }
+__forceinline void       OdLink4B9::unlink() { b49_unlink_1405f3ca0(this); }
+__forceinline bool       OdSmart4EA::has() const { return ref.ptr != nullptr; }
+__forceinline OdSmart4EA::operator bool() const { return has() != false; }
+__forceinline OdRefPtr4EA::OdRefPtr4EA(const OdRefPtr4EA& o) {
+    ptr = o.ptr;
+    if (ptr) e4a_addref_14071e9c0(ptr);
+}
+__forceinline OdSmart4EA::~OdSmart4EA() {
+    OdSmart4EA* self = this;
+    if (self->ref.ptr) e4a_rel_14071eb90(self->ref.ptr);
+}
+__forceinline u64 OdU32Vec4EA::size() const { return count; }
+__forceinline u32 OdU32Vec4EA::operator[](u32 i) const { return ptr[i]; }
+__forceinline OdPkt551::OdPkt551(const char* msg) { p55_ctor_1424cd360(this, msg); }
+__forceinline OdPkt551::~OdPkt551() { p55_dtor_1401ff120(this); }
+__forceinline void OdPkt551::send() { p55_send_1402bd910(this); }
+
+extern "C" void od_tslist_drain_zero_14124C950(OdUnit4C9* u, i32* out, u32 id) {
+    for (OdNode4C9* n = u->list.head(); !c49_end_14124b660(n); n = u->list.next(n)) {
+        if (n->id == id) {
+            if (n->val > *out) {
+                *out = 0;
+            } else {
+                *out -= n->val;
+            }
+            return;
+        }
+    }
+}
+
+extern "C" i32 od_vec_grow_a_14124C9FC(OdGrow4C9* g) {
+    if (g->count * 2 + 2 <= g->cap) return 0;
+    return c49_grow1_141255fe0(g, g->cap * 2 + 2);
+}
+
+extern "C" i32 od_vec_grow_b_14124CA3C(OdGrow4C9* g) {
+    if (g->count * 2 + 2 <= g->cap) return 0;
+    return c49_grow2_1412560a8(g, g->cap * 2 + 2);
+}
+
+extern "C" void od_tslist_link_tail_14124B950(OdList4B9* l, void* node) {
+    OdLink4B9* lk = l->link(node);
+    if (lk->prev) lk->unlink();
+    lk->prev = reinterpret_cast<OdLink4B9*>(&l->sent);
+    lk->next = l->tail;
+    void* s = &l->sent;
+    *b49_slot_14124ce40(s, l->off) = lk;
+    l->tail = node;
+}
+
+extern "C" void od_tslist_link_head_14124B9E4(OdList4B9* l, void* node) {
+    OdLink4B9* lk = l->link(node);
+    if (lk->prev) lk->unlink();
+    OdLink4B9* head = reinterpret_cast<OdLink4B9*>(l->sent);
+    lk->prev = head;
+    lk->next = head->next;
+    head->next = node;
+    l->sent = lk;
+}
+
+extern "C" void od_item_error_ext_loop_14124EAC4(OdPkt4EA* pkt) {
+    for (u32 i = 0; i < e4a_vec_140228f80(pkt->buf)->size(); ++i) {
+        u32 id = (*e4a_vec_140228f80(pkt->buf))[i];
+        OdSmart4EA sm = g_db_4ea.get(id);
+        if (static_cast<bool>(sm)) {
+            e4a_err_1412567f4(id, sm);
+        }
+    }
+}
+
+#define OD_DEF_58A(NAME, LINE, ACT) \
+extern "C" void NAME(const char* s, const OdGuid58A* g, OdArg58A arg, i32 flag) { \
+    if (0) { s58_dtor_1401ff120(&arg); } \
+    if (!s58_empty_141204a60(s) || flag != 0) return; \
+    u8 tmp[0x10]; \
+    if (!s58_find_1406fff60(g_tbl_58a, s, s58_buf_140427050(tmp), 0, 0, 0)) return; \
+    void* u = s58_lookup_141485370(g, s58_ctx_141249710(), kFile_58a, LINE); \
+    if (!u) return; \
+    OdGuid58A gg = *g; \
+    i32 a, b, c, d, e; \
+    if (s58_parse_142496b80(&gg, s, &a, &b, &c, &d, &e)) { \
+        ACT(u, a, b, c, d, e); \
+    } \
+}
+OD_DEF_58A(od_unit_cmd_a_141258A9C, 0x117c, s58_act1_141205ebc)
+OD_DEF_58A(od_unit_cmd_b_141256314, 0x1192, s58_act2_141205d6c)
+
+extern "C" void od_chat_afk_send_1412551B8(void* self, const char* msg) {
+    if (!msg || !*msg) {
+        msg = p55_loc_140963600(kStr1_551, -1, 0, 0);
+    }
+    if (!p55_chk1_14124a140()) {
+        if (p55_chk2_14124a3c0()) {
+            p55_msg_1416074e0(p55_loc_140963600(kStr2_551, -1, 0, 0), 0, 0);
+            p55_mgr_141934bb0()->set0(0);
+            p55_cb_141255cb0(0);
+        }
+        char buf[0xbb8];
+        p55_fmt_14020cf90(buf, 0xbb8, p55_loc_140963600(kStr3_551, -1, 0, 0), msg);
+        p55_msg_1416074e0(buf, 0, 0);
+        p55_flag_1412551b0(1);
+    }
+    p55_mgr_141934bb0()->set1(true);
+    OdPkt551 pkt(msg);
+    pkt.send();
+}
+
 } // namespace wow

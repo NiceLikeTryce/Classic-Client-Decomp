@@ -2625,4 +2625,78 @@ struct OdUnit388 {
     u8 sub180[1];
 };
 
+struct OdNode4C9 {
+    u8  pad00[0x10];
+    u32 id;
+    i32 val;
+};
+struct OdList4C9 {
+    u8 pad[1];
+    OdNode4C9* head();
+    OdNode4C9* next(OdNode4C9* n);
+};
+struct OdUnit4C9 {
+    u8 pad00[0x11e18];
+    OdList4C9 list;
+};
+struct OdGrow4C9 {
+    u8  pad00[0x20];
+    u32 count;
+    u8  pad24[0x24];
+    u32 cap;
+};
+
+struct OdLink4B9 {
+    OdLink4B9* prev;
+    void*      next;
+    void unlink();
+};
+struct OdList4B9 {
+    u32        off;
+    u32        pad04;
+    void*      sent;
+    void*      tail;
+    OdLink4B9* link(void* n);
+};
+
+struct OdRec4EA { u8 pad[1]; };
+struct OdRefPtr4EA {
+    OdRec4EA* ptr;
+    OdRefPtr4EA(const OdRefPtr4EA& o);
+};
+struct OdSmart4EA {
+    OdRefPtr4EA ref;
+    OdSmart4EA(const OdSmart4EA& o) = default;
+    ~OdSmart4EA();
+    explicit operator bool() const;
+    bool has() const;
+};
+struct OdU32Vec4EA {
+    u32* ptr;
+    u64  count;
+    u64  size() const;
+    u32  operator[](u32 i) const;
+};
+struct OdPkt4EA {
+    u8 pad[0x20];
+    u8 buf[1];
+};
+struct OdDb4EA {
+    OdSmart4EA get(u32 id);
+};
+
+struct OdGuid58A { float a, b, c, d; };
+struct OdArg58A { u8 b[0x08]; };
+
+struct OdPkt551 {
+    u8 pad[0x220];
+    OdPkt551(const char* msg);
+    ~OdPkt551();
+    void send();
+};
+struct OdMgr551 {
+    void set0(u32 v);
+    void set1(bool v);
+};
+
 } // namespace wow
