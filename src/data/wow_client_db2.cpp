@@ -9,8 +9,34 @@ extern "C" u32 db2_hash_raw_14085CF40(const void* rec, const WowDb2Meta* meta, u
 extern "C" WowDb2SectionIter* db2_find_section_14086CB00(const WowDb2SectionTable* sections, WowDb2SectionIter* out, const u32* hash);
 extern "C" void db2_notify_section_14085D300(void** first, void** last, long long count, void* listener);
 extern "C" void db2_log_error_1402050D0(u32 cat, u32 a, u32 b, const char* msg);
+extern "C" void db2_log_err_slot_1402050D0(u32 cat, u32 a, u32 b, const char* fmt, const char* name, u32 idx, const char* msg);
+extern "C" void db2_log_err_reload_1402050D0(u32 cat, u32 a, u32 b, const char* fmt, const char* name, const char* err);
+extern "C" const char* db2_table_name_1423891D0(u32 id, char* buf, u32 sz);
+extern "C" void db2_errstr_1405ACE10(char* buf, u32 sz);
+extern "C" u32 db2_str_len_140212060(const char* s);
+extern "C" void db2_str_fmt_1402012E0(char* buf, const char* fmt, const char* s, u32 len);
+extern "C" void db2_open_140864090(void* db, u32 id, const char* buf, bool flag);
+extern "C" void* db2_find_pending_140863E50(WowClientDB2* db, i32 id);
+extern "C" WowDb2PendingNode* db2_alloc_pending_140861AA0(WowClientDB2* db);
+extern "C" WowDb2PendingNode** db2_pending_slot_140860FF0(void* map, i32* key);
+extern "C" void db2_lock_1404E1910(WowDb2Lock* l);
+extern "C" void db2_unlock_1404E1940(WowDb2Lock* l);
+extern "C" void db2_queue_push_14085FCB0(void* q, WowDb2QueueNode* out, WowClientDB2** db);
+extern "C" WowDb2HotfixMgr* g_db2_hotfix_mgr;
+extern "C" WowDb2Lock g_db2_lock_44b;
+extern "C" u8 g_db2_queue_44b[];
 extern "C" const char kDb2Err1[];
 extern "C" const char kDb2Err2[];
+extern "C" const char kDb2FmtSlot[];
+extern "C" const char kDb2FmtReload[];
+extern "C" const char kDb2FmtOpen[];
+
+static __forceinline void db2_enqueue_hotfix(WowClientDB2* self) noexcept {
+    db2_lock_1404E1910(&g_db2_lock_44b);
+    WowDb2QueueNode out;
+    db2_queue_push_14085FCB0(g_db2_queue_44b, &out, &self);
+    db2_unlock_1404E1940(&g_db2_lock_44b);
+}
 
 bool WowClientDB2::replace_record_slot_140869910(
     u32 key, void* old_rec, void* new_rec,
@@ -93,6 +119,59 @@ bool WowClientDB2::ensure_loaded_14086B810(bool reload_on_fail) noexcept {
     }
     v028(true);
     return false;
+}
+
+void* WowClientDB2::get_record_1408644B0(i32 id, bool allow_hotfix, bool* out_loaded) noexcept {
+    *out_loaded = true;
+    if ((id == 0 && !meta->allow_zero_a8) || id < 0) {
+        return nullptr;
+    }
+    if (id >= min_id_1ac && id <= max_id_1a8) {
+        void* r = lookup->get(static_cast<u32>(id));
+        if (r) {
+            if (r == default_record) return nullptr;
+            return r;
+        }
+    }
+    if (g_db2_hotfix_mgr && g_db2_hotfix_mgr->is_active()) {
+        if (meta->flag_1c || meta->flag_a9 || allow_hotfix) {
+            *out_loaded = false;
+            if (!db2_find_pending_140863E50(this, id)) {
+                i32 key = id;
+                if (!db2_find_pending_140863E50(this, id)) {
+                    WowDb2PendingNode* node = db2_alloc_pending_140861AA0(this);
+                    node->id = id;
+                    node->state = 1;
+                    *db2_pending_slot_140860FF0(pending_78, &key) = node;
+                    db2_enqueue_hotfix(this);
+                }
+            }
+        }
+    }
+    return nullptr;
+}
+
+void WowClientDB2::fail_and_reload_140864BF0(const char* name, bool log_it) noexcept {
+    if (log_it) {
+        char buf[0x100];
+        db2_errstr_1405ACE10(buf, 0x100);
+        db2_log_err_reload_1402050D0(0x85100086u, 0, 0, kDb2FmtReload, name, buf);
+    }
+    v028(true);
+}
+
+void WowDb2SlotRef::log_err_140861CB0(u32 /*a*/, u32 /*b*/, const char* msg) noexcept {
+    u32 idx = static_cast<u32>(reinterpret_cast<WowDb2SlotEntry*>(this) - owner->slots_180);
+    char buf[0x104];
+    const char* name = db2_table_name_1423891D0(owner->meta->id, buf, 0x104);
+    db2_log_err_slot_1402050D0(0x85100086u, 0, 0, kDb2FmtSlot, name, idx, msg);
+}
+
+extern "C" void db2_format_and_call_1408639B0(const char* str, void* db, void* id) noexcept {
+    u32 len = db2_str_len_140212060(str);
+    char buf[0x104];
+    db2_str_fmt_1402012E0(buf, kDb2FmtOpen, str, len);
+    db2_open_140864090(db, static_cast<u32>(reinterpret_cast<uintptr_t>(id)), buf, true);
 }
 
 } // namespace wow
