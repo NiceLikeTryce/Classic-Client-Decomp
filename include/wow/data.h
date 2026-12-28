@@ -3273,4 +3273,47 @@ struct OdSub4AA {
 struct OdElem02C { u8 b[8]; };
 struct OdArr02C { u32 cap; u32 pad; OdElem02C* ptr; };
 
+struct OdUnit566 {
+    u8 pad00[0xe9a0];
+    u8 sube9a0[0x3430];
+    i32 f11dd0;
+};
+
+struct OdGuid428 { float a, b, c, d; };
+
+struct OdState521 { u16 flags; };
+
+struct OdRec451 {
+    u8 f00[0x0c];
+    u8 f0c[1];
+};
+
+struct OdNode4CC { u64 a; u64 b; };
+
+struct OdRec4F9 {
+    u8 pad[0x19ec];
+    char name[0x100];
+};
+struct OdPkt4F9 { u8 pad[0x20]; u32* id_ptr; };
+
+struct OdElem02D { u8 b[8]; };
+struct OdVec02D { OdElem02D* ptr; u64 count; };
+
+struct OdItem555 {
+    u32 f00;
+    u32 f04;
+    u32 f08;
+    u32 f0c;
+    u32 f10;
+    u8  pad14[0x10];
+    u8  f24;
+    u8  pad25[3];
+    float f28;
+};
+struct OdVec555 {
+    OdItem555* ptr;
+    u64 count;
+    u64 size() const;
+};
+
 } // namespace wow
