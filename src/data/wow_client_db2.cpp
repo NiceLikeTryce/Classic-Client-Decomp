@@ -412,4 +412,60 @@ bool WowClientDB2::read_exact_140866920(void* handle, void* dst, u32 size, bool 
     return false;
 }
 
+using Db2VoidPred = bool(*)(void*, void*);
+
+extern "C" void db2_sort_heap_ptr_14085F9A0(void** first, void** last, Db2VoidPred pred) noexcept {
+    while (last - first > 1) {
+        --last;
+        void* val = *last;
+        *last = *first;
+        int64_t bottom = last - first;
+        int64_t hole = 0;
+        int64_t idx = 2;
+        while (idx < bottom) {
+            if (pred(first[idx], first[idx - 1])) --idx;
+            first[hole] = first[idx];
+            hole = idx;
+            idx = 2 * idx + 2;
+        }
+        if (idx == bottom) {
+            first[hole] = first[idx - 1];
+            hole = idx - 1;
+        }
+        for (int64_t p = (hole - 1) >> 1; hole > 0 && pred(first[p], val); p = (hole - 1) >> 1) {
+            first[hole] = first[p];
+            hole = p;
+        }
+        first[hole] = val;
+    }
+}
+
+extern "C" void db2_sort_heap_16_14085FAB0(WowDb2KeyPair16* first, WowDb2KeyPair16* last) noexcept {
+    while (last - first > 1) {
+        --last;
+        WowDb2KeyPair16 val = *last;
+        *last = *first;
+        int64_t bottom = last - first;
+        int64_t hole = 0;
+        int64_t idx = 2;
+        while (idx < bottom) {
+            const WowDb2KeyPair16& x = first[idx];
+            const WowDb2KeyPair16& y = first[idx - 1];
+            if (db2_keypair_less(x, y)) --idx;
+            first[hole] = first[idx];
+            hole = idx;
+            idx = 2 * idx + 2;
+        }
+        if (idx == bottom) {
+            first[hole] = first[idx - 1];
+            hole = idx - 1;
+        }
+        for (int64_t p = (hole - 1) >> 1; hole > 0 && db2_keypair_less(first[p], val); p = (hole - 1) >> 1) {
+            first[hole] = first[p];
+            hole = p;
+        }
+        first[hole] = val;
+    }
+}
+
 } // namespace wow
