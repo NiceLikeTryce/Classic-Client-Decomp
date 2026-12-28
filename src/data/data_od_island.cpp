@@ -1,5 +1,5 @@
 // Tier 1 data module: /Od /Ob1 /Os /Oi /Gy /GS- easy-mode DB2 & container island.
-// Verified 100.000% masked byte-exact (33 functions, +3,901B, zero matched overlaps).
+// Verified 100.000% masked byte-exact (53 functions, +5,487B, zero matched overlaps).
 // Uses include/wow/data.h and include/wow/stub.h (exact 1-to-1 ABI, zero pseudocode).
 #include "wow/data.h"
 #include "wow/stub.h"
@@ -83,6 +83,57 @@ extern "C" {
     void  od_call_1255f70(void* a, const void* b) noexcept;                              // 0x141255F70
     void  od_query_10cfd90(u32 id, u8* out, u32 a, u32 b) noexcept;                      // 0x1410CFD90
     void  od_call_1659e80(u8 flag) noexcept;                                             // 0x141659E80
+
+    // Wave 4 external helpers
+    void  od_msg_a_a995a0(void* msg, const void* arg) noexcept;                          // 0x140A995A0
+    void  od_msg_b_a9b7d0(void* msg, const void* arg) noexcept;                          // 0x140A9B7D0
+    void  od_msg_c_a9c6c0(void* msg, const void* arg) noexcept;                          // 0x140A9C6C0
+    void  od_msg_d_a98f20(void* msg) noexcept;                                           // 0x140A98F20
+    void  od_msg_send_2bd910(void* msg) noexcept;                                        // 0x1402BD910
+    void  od_call_249a150(u8 a) noexcept;                                                // 0x14249A150
+    void  od_call_249a160(u8 b) noexcept;                                                // 0x14249A160
+    void** od_alloc_slot_124cdd0(void* node, i32 idx) noexcept;                          // 0x14124CDD0
+    void  od_call_1250360(void* ctx) noexcept;                                           // 0x141250360
+    void  od_msg_e_24c5190(void* msg, u32 id) noexcept;                                  // 0x1424C5190
+    void* od_copy_1203d70(void* dst, void* src) noexcept;                                // 0x141203D70
+    void* od_get_1245990(void* out) noexcept;                                            // 0x141245990
+    u8    od_eq_b8e950(const void* a, const void* b) noexcept;                           // 0x140B8E950
+    void  od_call_2525250() noexcept;                                                    // 0x142525250
+    void  od_log_6d3440(const char* s) noexcept;                                         // 0x1406D3440
+    void  od_call_1405e00(void* self, u32 flag) noexcept;                                // 0x141405E00
+    void  od_call_10c9fa0(u32 a, u32 b) noexcept;                                        // 0x1410C9FA0
+    void  od_call_1255518(void* p) noexcept;                                             // 0x141255518
+    void  od_call_165a490() noexcept;                                                    // 0x14165A490
+    void  od_call_165bed0() noexcept;                                                    // 0x14165BED0
+    void  od_call_1806000() noexcept;                                                    // 0x141806000
+    u32   od_get_2a7af0() noexcept;                                                      // 0x1402A7AF0
+    void* od_lookup_1485370(void* p, u32 id, const char* f, i32 line) noexcept;          // 0x141485370
+    void  od_call_1333f00(void* obj, u32 id) noexcept;                                   // 0x141333F00
+    void* od_get_2db5c0(void* self) noexcept;                                            // 0x1402DB5C0
+    void  od_call_13e2b70(void* mgr, u32 a, u32 b) noexcept;                             // 0x1413E2B70
+    void  od_call_1239890(void* self) noexcept;                                          // 0x141239890
+    void* od_get_12446c0(void* p) noexcept;                                              // 0x1412446C0
+    void  od_call_1259790(void* p) noexcept;                                             // 0x141259790
+    void  od_call_5e7170(void* p, u32 a, u32 b) noexcept;                                // 0x1405E7170
+    void* od_get_1ff190(void* p) noexcept;                                               // 0x1401FF190
+    void  od_call_15f36c0(void* p, u32 v) noexcept;                                      // 0x1415F36C0
+    void  od_call_124e41c(void* self) noexcept;                                          // 0x14124E41C
+    u8    od_check_124a170(void* self) noexcept;                                         // 0x14124A170
+    void  od_call_1916e50() noexcept;                                                    // 0x141916E50
+    void* od_get_1245d30(void* out) noexcept;                                            // 0x141245D30
+    u8    od_check_1204a60(void* p) noexcept;                                            // 0x141204A60
+    void  od_call_109bac0() noexcept;                                                    // 0x14109BAC0
+    void  od_call_1846080() noexcept;                                                    // 0x141846080
+    void  od_call_184ad00(u8 flag) noexcept;                                             // 0x14184AD00
+    void  od_call_14813b0(void* cb, u32 flag) noexcept;                                  // 0x1414813B0
+
+    extern const char k_od_str_c7dc_t[];
+    extern const char k_od_str_c7dc_f[];
+    extern const char k_od_str_406e0_t[];
+    extern const char k_od_str_406e0_f[];
+    extern const char k_od_file_3b17c[];
+    extern void* g_od_fn_250414;
+    extern u8 g_od_cb_24866c[];
 
     extern void* g_od_stream_vtbl_a;
     extern void* g_od_stream_vtbl_b;
@@ -436,6 +487,201 @@ void od_vec12_resize_14125EF30(OdVec12* self, u64 new_size) noexcept {
         od_uninit_def_12_1411F999C(reinterpret_cast<OdRawElem<12>*>(self->data + self->size),
                                    reinterpret_cast<OdRawElem<12>*>(self->data + new_size));
         self->size = new_size;
+    }
+}
+
+} // extern "C"
+
+// Wave 4 helper layouts
+struct OdMsg38 {
+    u8 body[0x30];
+    void dtor() noexcept; // 0x1401FF120
+    __forceinline ~OdMsg38() noexcept { dtor(); }
+};
+struct OdGuid16 { u8 b[16]; };
+struct OdMsgGuid {
+    u8 hdr[0x20];
+    u8 holder[0x20];
+    void dtor() noexcept; // 0x1401FF120
+    __forceinline ~OdMsgGuid() noexcept { dtor(); }
+};
+struct OdAllocSpec { u64 size; u64 align; u8 inl; u8 pad[7]; };
+struct OdPairBytes { u8 a; u8 b; };
+struct OdListHeadNode {
+    struct Links { void* next; void* prev; } links;
+    u64 count;
+};
+struct OdPairNode { void* ptr; void* aux; };
+struct OdObj140 { u8 pad[0x140]; void* ptr; };
+struct OdSub370Wrap {
+    struct Base { void init() noexcept; } base; // 0x141203500
+    u32 pad;
+    void* ptr;
+};
+struct OdU32Arr { u32 count; u32 pad; u32* data; };
+struct OdFlag11C9C { u8 pad[0x11C9C]; u32 flags; };
+struct OdPairU32 { u32 a; u32 b; };
+
+extern "C" {
+
+// 34. 0x141258F38 (54B)
+void od_send_msg_a_141258F38(void* /*self*/, const void* arg) noexcept {
+    OdMsg38 m;
+    od_msg_a_a995a0(m.body, arg);
+    od_msg_send_2bd910(m.body);
+}
+// 35. 0x14125944C (54B)
+void od_send_msg_b_14125944C(void* /*self*/, const void* arg) noexcept {
+    OdMsg38 m;
+    od_msg_b_a9b7d0(m.body, arg);
+    od_msg_send_2bd910(m.body);
+}
+// 36. 0x1412595B8 (50B)
+OdAllocSpec* od_alloc_spec_default_1412595B8(void* /*self*/, OdAllocSpec* out) noexcept {
+    out->size = 0x10;
+    out->align = 8;
+    out->inl = 1;
+    return out;
+}
+// 37. 0x14123AB88 (47B)
+void od_dispatch_pair_bytes_14123AB88(u8* ctx) noexcept {
+    od_call_249a150((*reinterpret_cast<OdPairBytes**>(ctx + 0x20))->a);
+    od_call_249a160((*reinterpret_cast<OdPairBytes**>(ctx + 0x20))->b);
+}
+// 38. 0x14125D80C (46B)
+void od_list_node_init_14125D80C(OdListHeadNode* self) noexcept {
+    self->links.next = &self->links;
+    self->links.prev = &self->links;
+    self->count = 0;
+}
+// 39. 0x1412598F8 (109B)
+void od_pair_node_flush_1412598F8(OdPairNode* self) noexcept {
+    if (!self->ptr) {
+        return;
+    }
+    void* p = self->ptr;
+    *od_alloc_slot_124cdd0(self, -1) = p;
+    reinterpret_cast<OdPairNode*>(self->ptr)->aux = self->aux;
+    self->ptr = nullptr;
+    self->aux = nullptr;
+}
+// 40. 0x141250414 (95B)
+void od_dispatch_or_send_e_141250414(u8* ctx) noexcept {
+    if (**reinterpret_cast<u32**>(ctx + 0x20) == 0) {
+        g_od_fn_250414 = reinterpret_cast<void*>(&od_dispatch_or_send_e_141250414);
+        od_call_1250360(ctx);
+    } else {
+        OdMsg38 m;
+        od_msg_e_24c5190(m.body, **reinterpret_cast<u32**>(ctx + 0x20));
+        od_msg_send_2bd910(m.body);
+    }
+}
+// 41. 0x14125E5BC (94B)
+OdSub370Wrap* od_obj140_get_14125E5BC(OdObj140* self, OdSub370Wrap* out) noexcept {
+    if (!self->ptr) {
+        out->base.init();
+        out->ptr = nullptr;
+        return out;
+    }
+    od_copy_1203d70(out, self->ptr);
+    return out;
+}
+// 42. 0x14125758C (86B)
+void od_u32_arr_swap_remove_14125758C(OdU32Arr* self, u64 idx) noexcept {
+    if (idx != static_cast<u64>(self->count - 1)) {
+        self->data[idx] = self->data[self->count - 1];
+    }
+    self->count = self->count - 1;
+}
+// 43. 0x14123E7D8 (78B)
+void od_check_eq_call_14123E7D8(u8* ctx) noexcept {
+    u8* a = od_get_holder_228f80(ctx + 0x20);
+    u8 tmp[0x10];
+    void* b = od_get_1245990(tmp);
+    if (od_eq_b8e950(a, b)) {
+        od_call_2525250();
+    }
+}
+// 44. 0x14123C7DC (74B)
+void od_log_bool_c7dc_14123C7DC(u8* ctx) noexcept {
+    od_log_6d3440(*od_get_holder_228f80(ctx + 0x20) ? k_od_str_c7dc_t : k_od_str_c7dc_f);
+}
+// 45. 0x1412406E0 (74B)
+void od_log_bool_406e0_1412406E0(u8* ctx) noexcept {
+    od_log_6d3440(*od_get_holder_228f80(ctx + 0x20) ? k_od_str_406e0_t : k_od_str_406e0_f);
+}
+// 46. 0x1412534DC (69B)
+void od_clear_flag_4_1412534DC(OdFlag11C9C* self) noexcept {
+    if (self->flags & 4u) {
+        self->flags &= ~4u;
+        od_call_1405e00(self, 0);
+    }
+}
+// 47. 0x14124FDEC (63B)
+void od_reset_session_14124FDEC(u8* ctx) noexcept {
+    od_call_10c9fa0(0, 0);
+    od_call_1255518(od_get_holder_228f80(ctx + 0x20));
+    od_call_165a490();
+    od_call_165bed0();
+    od_call_1806000();
+}
+// 48. 0x141258F70 (54B)
+void od_send_msg_c_141258F70(void* /*self*/, const void* arg) noexcept {
+    OdMsg38 m;
+    od_msg_c_a9c6c0(m.body, arg);
+    od_msg_send_2bd910(m.body);
+}
+// 49. 0x14123B17C (115B)
+void od_lookup_and_set_10_14123B17C(u8* ctx) noexcept {
+    u32 tag = od_get_2a7af0();
+    u8* h = od_get_holder_228f80(ctx + 0x20);
+    void* obj = od_lookup_1485370(h, tag, k_od_file_3b17c, 0x3F9);
+    if (obj) {
+        od_call_1333f00(obj, *reinterpret_cast<u32*>(od_get_holder_228f80(ctx + 0x20) + 0x10));
+    }
+}
+// 50. 0x1412574E8 (110B)
+void od_send_msg_d_guid_1412574E8(void* /*self*/, const OdGuid16* guid, u32 id) noexcept {
+    OdMsgGuid m;
+    od_msg_d_a98f20(&m);
+    OdGuid16 g = *guid;
+    *reinterpret_cast<OdGuid16*>(od_get_holder_228f80(&m.holder)) = g;
+    *reinterpret_cast<u32*>(od_get_holder_228f80(&m.holder) + 0x10) = id;
+    od_msg_send_2bd910(&m);
+}
+// 51. 0x14125C4E8 (109B)
+i32 od_dispatch_pair_14125C4E8(void* self, const OdPairU32* pair) noexcept {
+    if (self) {
+        const OdPairU32* p = pair;
+        void* mgr = od_get_2db5c0(self);
+        u32 b = p->b;
+        u32 a = p->a;
+        od_call_13e2b70(mgr, a, b);
+        od_call_1239890(self);
+    }
+    return 1;
+}
+// 52. 0x141259798 (103B)
+void od_notify_clear_141259798(u8* self) noexcept {
+    void* obj = od_get_12446c0(od_get_2db5c0(self));
+    if (obj) {
+        od_call_1259790(obj);
+        od_call_5e7170(obj, 1, 0);
+    }
+    od_call_15f36c0(od_get_1ff190(self + 0x10), 3);
+}
+// 53. 0x14124866C (102B)
+void od_check_and_trigger_14124866C(void* self) noexcept {
+    od_call_124e41c(self);
+    if (od_check_124a170(self)) {
+        od_call_1916e50();
+        u8 tmp[0x10];
+        if (od_check_1204a60(od_get_1245d30(tmp))) {
+            od_call_109bac0();
+        }
+        od_call_1846080();
+        od_call_184ad00(1);
+        od_call_14813b0(g_od_cb_24866c, 0);
     }
 }
 
