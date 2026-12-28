@@ -2843,4 +2843,93 @@ struct OdTriple533 {
     void destroy();
 };
 
+struct OdState3B9 {
+    u8 b[0x4d0];
+    OdState3B9();
+    ~OdState3B9();
+};
+struct OdPay3B9 {
+    u8 flag;
+    u8 pad01[7];
+    u8 guid[0x10];
+    OdState3B9 state;
+};
+struct OdPkt3B9 {
+    u8 pad[0x20];
+    u8 buf[1];
+};
+
+struct OdPay502 { u32 f00; float f04; };
+struct OdOut502 { u32 f00; u32 f04; };
+struct OdPkt502 {
+    u8 pad[0x20];
+    OdOut502* ptr;
+    u8 tail[0x08];
+    OdPkt502();
+    ~OdPkt502();
+    void send();
+};
+struct OdReq502 {
+    u8 pad00[0x18];
+    u32 f18;
+    u32 pad1c;
+    OdPay502* ptr;
+};
+
+struct OdGuid3CB { float a, b, c, d; };
+struct OdPay3CB {
+    OdGuid3CB g;
+    u32 id;
+};
+struct OdPkt3CB {
+    u8 pad[0x20];
+    u8 buf[1];
+};
+struct OdRec3CB {
+    u8 pad[4];
+    u8 str[1];
+};
+struct OdObj3CB {
+    u8 b[0x170];
+    OdObj3CB();
+    ~OdObj3CB();
+};
+
+struct OdUnit598 {
+    u8 pad[0x180];
+    u8 sub180[0x20];
+    u8 sub1a0[1];
+};
+
+struct OdElem3AF { u8 b[0x80]; };
+struct OdVec3AF {
+    OdElem3AF* ptr;
+    u64 count;
+    OdElem3AF* begin();
+    OdElem3AF* end();
+};
+struct OdPay3AF {
+    u32 f00;
+    u8  f04;
+    u8  pad[3];
+    OdVec3AF vec;
+};
+struct OdPkt3AF {
+    u8 pad[0x20];
+    u8 buf[1];
+};
+
+struct OdGuid404 { float a, b, c, d; };
+struct OdPay404 {
+    OdGuid404 g00;
+    u32 f10;
+    u32 f14;
+    u8  f18[0x18];
+    u8  f30[1];
+};
+struct OdPkt404 {
+    u8 pad[0x20];
+    u8 buf[1];
+};
+
 } // namespace wow

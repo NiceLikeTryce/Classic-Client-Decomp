@@ -4433,4 +4433,143 @@ extern "C" void od_triple_msg_free_1412533D4(const void* key, void* a2, OdTriple
     tmp->destroy();
 }
 
+extern "C" {
+    OdPay3B9*   p3b_get_140228f80(void* b);
+    void        p3b_req_1416d4000(void* g);
+    OdState3B9* p3b_cur_141860410(void* g);
+    void        p3b_ctor_141203790(OdState3B9* s);
+    void        p3b_dtor_1412046c0(OdState3B9* s);
+    void        p3b_copy_140b92f50(OdState3B9* dst, const OdState3B9* src);
+    void        p3b_def_140b90940(OdState3B9* s);
+    void        p3b_apply_141252150(void* g, const OdState3B9* old_s, const OdState3B9* new_s, const OdState3B9* cur, bool flag);
+
+    void*  q50_me_141269370();
+    bool   q50_chk_141204a60(void* me);
+    void   q50_set_14119f2c0(u32 f18, u32 f00, u32 a, float f04);
+    void   q50_f1_1411cf190(float f04);
+    double q50_f2_1411cf030();
+    void   q50_log_1414c90f0(u32 a, u32 lvl, const char* fmt, ...);
+    void   q50_ctor_1424c50d0(OdPkt502* p);
+    void   q50_send_1402bd910(OdPkt502* p);
+    void   q50_dtor_1401ff120(OdPkt502* p);
+    extern const char kFmt_502[];
+
+    OdPay3CB*   c3b_get_140228f80(void* b);
+    void        c3b_ctor_140a0aff0(OdObj3CB* o);
+    void        c3b_dtor_1409c5b40(OdObj3CB* o);
+    void        c3b_ev_14152be90(u32 id, u32 a, OdObj3CB* o, u32 b, u64 c, u8 d, u64 e);
+    OdRec3CB*   c3b_db_1408644b0(void* db, u32 id, u32 a, bool* found);
+    const char* c3b_str_141204a20(void* p);
+    void        c3b_fmt_141632ac0(const char* src, char* dst, u32 sz);
+    void        c3b_err_1415d9a00(u32 code, const char* s);
+    void        c3b_upd_1410420b0();
+    extern OdGuid3CB g_guid_3cb;
+    extern u8 g_db_3cb[1];
+
+    void s59_act_141254238(OdUnit598* u, u32 v);
+
+    OdPay3AF* f3a_get_140228f80(void* b);
+    void      f3a_log_1406cfa20(u32 a, const char* fmt, u32 f00, const char* tag);
+    void      f3a_elem_141862320(OdElem3AF* e);
+    extern const char kFmt_3af[];
+    extern const char kOn_3af[];
+    extern const char kOff_3af[];
+
+    OdPay404*  p44_get_140228f80(void* b);
+    bool       p40_eq_141204970(const OdGuid404* a, const OdGuid404* b);
+    OdGuid404* p40_me_1412453a0(OdGuid404* out);
+    void       p40_act1_14182f0e0(const OdGuid404* g, u32 f14, u32 f10);
+    void       p40_act2_14182c1a0(void* f18, void* f30);
+    void       p40_fin_14109c8b0();
+    extern OdGuid404 g_guid_404;
+}
+
+__forceinline OdState3B9::OdState3B9() { p3b_ctor_141203790(this); }
+__forceinline OdState3B9::~OdState3B9() { p3b_dtor_1412046c0(this); }
+__forceinline OdPkt502::OdPkt502() { q50_ctor_1424c50d0(this); }
+__forceinline OdPkt502::~OdPkt502() { q50_dtor_1401ff120(this); }
+__forceinline void OdPkt502::send() { q50_send_1402bd910(this); }
+__forceinline OdObj3CB::OdObj3CB() { c3b_ctor_140a0aff0(this); }
+__forceinline OdObj3CB::~OdObj3CB() { c3b_dtor_1409c5b40(this); }
+__forceinline OdElem3AF* OdVec3AF::begin() { return ptr; }
+__forceinline OdElem3AF* OdVec3AF::end() { return ptr + count; }
+
+extern "C" void od_unit_state_pkt_14123B998(OdPkt3B9* pkt) {
+    void* g = p3b_get_140228f80(pkt->buf)->guid;
+    u8 fl = p3b_get_140228f80(pkt->buf)->flag;
+    if (fl) {
+        p3b_req_1416d4000(g);
+    }
+    OdState3B9* cur = p3b_cur_141860410(g);
+    OdState3B9 old_s;
+    OdState3B9 new_s;
+    if (cur) {
+        p3b_copy_140b92f50(&old_s, cur);
+    } else {
+        p3b_def_140b90940(&old_s);
+    }
+    p3b_copy_140b92f50(&new_s, &p3b_get_140228f80(pkt->buf)->state);
+    p3b_apply_141252150(g, &old_s, &new_s, cur, true);
+}
+
+extern "C" void od_req_rate_send_141250264(OdReq502* r) {
+    if (q50_chk_141204a60(q50_me_141269370())) {
+        q50_set_14119f2c0(r->f18, r->ptr->f00, 1, r->ptr->f04);
+    } else {
+        q50_f1_1411cf190(r->ptr->f04);
+        double d = q50_f2_1411cf030();
+        q50_log_1414c90f0(0, 7, kFmt_502, static_cast<double>(r->ptr->f04), d);
+        OdPkt502 pkt;
+        pkt.ptr->f00 = r->ptr->f00;
+        pkt.ptr->f04 = r->f18;
+        pkt.send();
+    }
+}
+
+extern "C" void od_guid_ev_err_14123CB20(OdPkt3CB* pkt) {
+    OdGuid3CB g = c3b_get_140228f80(pkt->buf)->g;
+    u32 id = c3b_get_140228f80(pkt->buf)->id;
+    g_guid_3cb = g;
+    OdObj3CB o;
+    c3b_ev_14152be90(0x475, 0, &o, 0, 0, 0, 0);
+    bool found;
+    OdRec3CB* r = c3b_db_1408644b0(g_db_3cb, id, 0, &found);
+    if (r) {
+        char buf[0x400];
+        c3b_fmt_141632ac0(c3b_str_141204a20(r->str), buf, 0x400);
+        c3b_err_1415d9a00(0x171, buf);
+    }
+    c3b_upd_1410420b0();
+}
+
+extern "C" void od_unit_thunk_1a0_141259800(u8* sub1a0, u32 v) {
+    OdUnit598* u = reinterpret_cast<OdUnit598*>(sub1a0 - 0x1a0);
+    s59_act_141254238(u, v);
+}
+
+extern "C" void od_pkt_flag_log_14123AF28(OdPkt3AF* pkt) {
+    f3a_log_1406cfa20(0, kFmt_3af, f3a_get_140228f80(pkt->buf)->f00,
+                      f3a_get_140228f80(pkt->buf)->f04 ? kOn_3af : kOff_3af);
+}
+
+extern "C" void od_pkt_vec_apply_14123AF90(OdPkt3AF* pkt) {
+    OdVec3AF& v = f3a_get_140228f80(pkt->buf)->vec;
+    for (OdElem3AF& e : v) {
+        f3a_elem_141862320(&e);
+    }
+}
+
+extern "C" void od_guid_pair_act_1412404C0(OdPkt404* pkt) {
+    OdGuid404 g = p44_get_140228f80(pkt->buf)->g00;
+    OdGuid404 tmp;
+    if (p40_eq_141204970(&g, &g_guid_404) && p40_eq_141204970(&g, p40_me_1412453a0(&tmp))) return;
+    u32 f10 = p44_get_140228f80(pkt->buf)->f10;
+    u32 f14 = p44_get_140228f80(pkt->buf)->f14;
+    p40_act1_14182f0e0(&g, f14, f10);
+    void* f30 = p44_get_140228f80(pkt->buf)->f30;
+    void* f18 = p44_get_140228f80(pkt->buf)->f18;
+    p40_act2_14182c1a0(f18, f30);
+    p40_fin_14109c8b0();
+}
+
 } // namespace wow
