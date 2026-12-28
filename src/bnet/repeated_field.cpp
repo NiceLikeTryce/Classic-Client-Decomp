@@ -360,6 +360,59 @@ struct PbMsg78SubUfs {
     }
 };
 
+// 13. 0x141D9F410 (0x28B), 0x141D9F770/0x141E6D640 (0x20B), 0x141EA8A50 (0x68B), 0x1421EE210 (0xB8B) Add() twins
+#pragma pack(push, 4)
+struct PbMsg20UfsAdd {
+    const void** vtbl;
+    PbUnknownFieldSet ufs;
+    u32 has_bits[1];
+    u64 f14;
+    u32 f1c;
+    __forceinline PbMsg20UfsAdd() noexcept : vtbl(kPbMsgVtbl) {
+        f14 = 0; f1c = 0; has_bits[0] = 0;
+    }
+};
+struct PbMsg28UfsInline {
+    const void** vtbl;
+    PbUnknownFieldSet ufs;
+    u32 has_bits[1];
+    u64 f14;
+    u64 f1c;
+    u32 pad24;
+    __forceinline PbMsg28UfsInline() noexcept : vtbl(kPbMsgVtbl) {
+        f14 = 0; f1c = 0; has_bits[0] = 0;
+    }
+};
+#pragma pack(pop)
+
+struct PbMsg68UfsInline {
+    const void** vtbl;
+    PbUnknownFieldSet ufs;
+    u64 f10;
+    u64 f18;
+    u64 f20;
+    u64 f28;
+    u32 f30;
+    u32 pad34;
+    u64 f38;
+    u64 f40;
+    u8 rest[0x20];
+    __forceinline PbMsg68UfsInline() noexcept : vtbl(kPbMsgVtbl) {
+        f20 = 0; f28 = 0; f30 = 0; f38 = 0; f40 = 0; f10 = 0; f18 = 0;
+    }
+};
+
+template <size_t MsgSz>
+__declspec(noinline) void* pb_rf_ext_add_nonnull(PbRepeatedExtMsg<MsgSz>* self) noexcept {
+    if (self->current_size < self->allocated_size) return self->elements[self->current_size++];
+    if (self->allocated_size == self->total_size) self->Reserve(self->total_size + 1);
+    void* mem = blz_alloc5(MsgSz, 0x0B, kPbMsgFile, pb_fnv1a(kPbMsgFile), 0x16C);
+    void* p = pb_msg_ctor_ret_stub(mem);
+    ++self->allocated_size;
+    self->elements[self->current_size++] = p;
+    return p;
+}
+
 // Verified 100.00% mm=0 (Tier 1 bnet google/protobuf/repeated_field.h, zero overlap):
 extern "C" {
 void pb_rf_str_merge_140373850(PbRepeatedStr* a, const PbRepeatedStr* b) noexcept { a->MergeFrom(*b); }
@@ -378,6 +431,14 @@ void pb_rf_ext80_merge_141F39FF0(PbRepeatedExtMsg<0x80>* a, const PbRepeatedExtM
 PbMsg50Ufs* pb_rf_msg50_ufs_add_141D9F5C0(PbRepeatedMsg<PbMsg50Ufs>* a) noexcept { return pb_rpf_add_outofline(a); }
 PbMsg50Ufs* pb_rf_msg50_ufs_add_141EA8CC0(PbRepeatedMsg<PbMsg50Ufs>* a) noexcept { return pb_rpf_add_outofline(a); }
 PbMsg48* pb_rf_msg48_add_1403BF8B0(PbRepeatedMsg<PbMsg48>* a) noexcept { return pb_rpf_add_outofline(a); }
+PbMsg28UfsInline* pb_rf_msg28_inl_add_141D9F410(PbRepeatedMsg<PbMsg28UfsInline>* a) noexcept { return pb_rpf_add_outofline(a); }
+PbMsg20UfsAdd* pb_rf_msg20_ufs_add_141D9F770(PbRepeatedMsg<PbMsg20UfsAdd>* a) noexcept { return pb_rpf_add_outofline(a); }
+PbMsg20UfsAdd* pb_rf_msg20_ufs_add_141E6D640(PbRepeatedMsg<PbMsg20UfsAdd>* a) noexcept { return pb_rpf_add_outofline(a); }
+PbMsg68UfsInline* pb_rf_msg68_inl_add_141EA8A50(PbRepeatedMsg<PbMsg68UfsInline>* a) noexcept { return pb_rpf_add_outofline(a); }
+PbMsg78SubUfs* pb_rf_sub_ufs78_add_141EA8B40(PbRepeatedMsg<PbMsg78SubUfs>* a) noexcept { return pb_rpf_add_outofline(a); }
+void* pb_rf_extb8_add_1421EE210(PbRepeatedExtMsg<0xB8>* a) noexcept { return pb_rf_ext_add_nonnull(a); }
+PbMsg58UfsZ4* pb_rf_ufs58_z4_add_142233BA0(PbRepeatedMsg<PbMsg58UfsZ4>* a) noexcept { return pb_rpf_add_outofline(a); }
+PbMsgUfsZ3<0x60, 0x18>* pb_rf_ufsz3_60_18_add_142233C80(PbRepeatedMsg<PbMsgUfsZ3<0x60, 0x18>>* a) noexcept { return pb_rpf_add_outofline(a); }
 void pb_rf_ufs20_merge_142234960(PbRepeatedUfsShared<0x20>* a, const PbRepeatedUfsShared<0x20>* b) noexcept { a->MergeFrom(*b); }
 void pb_rf_ufs28_merge_141EE2E60(PbRepeatedUfsShared<0x28>* a, const PbRepeatedUfsShared<0x28>* b) noexcept { a->MergeFrom(*b); }
 void pb_rf_ufs28_merge_141EF3610(PbRepeatedUfsShared<0x28>* a, const PbRepeatedUfsShared<0x28>* b) noexcept { a->MergeFrom(*b); }

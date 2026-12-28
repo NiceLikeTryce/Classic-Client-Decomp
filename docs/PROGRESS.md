@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90353 / 244236 (36.99%)
-- **Matched bytes (100% byte-exact)**: 11495800 / 41774666 (27.52%)
-- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.52%** total rebuilt)
-- **Work in progress**: 123421 functions (23489686 bytes)
+- **Matched functions (100% byte-exact)**: 90362 / 244211 (37.00%)
+- **Matched bytes (100% byte-exact)**: 11500474 / 41775185 (27.53%)
+- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.53%** total rebuilt)
+- **Work in progress**: 123391 functions (23485877 bytes)
 
 ## Top Modules / Blocks
 
@@ -33,10 +33,11 @@
 | `src/bnet/proto_merge_types.cpp` | 15 | 15440 | 15 | 0 |
 | `src/bnet/proto_merge_wire.cpp` | 10 | 8668 | 10 | 0 |
 | `src/bnet/rapidjson_doc.cpp` | 17 | 2272 | 17 | 0 |
-| `src/bnet/repeated_field.cpp` | 30 | 11727 | 30 | 0 |
+| `src/bnet/repeated_field.cpp` | 35 | 12770 | 35 | 0 |
 | `src/bnet/report_service.cpp` | 1 | 1236 | 1 | 0 |
 | `src/bnet/report_types.cpp` | 2 | 2692 | 2 | 0 |
 | `src/bnet/rpc_types.cpp` | 1 | 3072 | 1 | 0 |
+| `src/bnet/telemetry_merge_from.cpp` | 5 | 3752 | 5 | 0 |
 | `src/bnet/user_manager_types.cpp` | 1 | 802 | 1 | 0 |
 | `src/core/blz_containers.cpp` | 7555 | 1589527 | 7555 | 0 |
 | `src/core/blz_fnv_pack2` | 1 | 271 | 1 | 0 |
@@ -49,5 +50,4 @@
 | `src/core/stl_blz_pack4` | 11 | 469 | 11 | 0 |
 | `src/core/stl_blz_strides` | 7 | 542 | 7 | 0 |
 | `src/core/stl_maps_deques` | 2 | 649 | 2 | 0 |
-| `src/core/stl_vectors` | 1 | 30 | 1 | 0 |
-| ... (1376 more blocks in `progress.json`) | | | | |
+| ... (1377 more blocks in `progress.json`) | | | | |
