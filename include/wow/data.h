@@ -3472,4 +3472,41 @@ struct OdPkt4FA { u8 pad[0x20]; u32* id_ptr; };
 struct OdPay404L { u8 pad[0x10]; u32 val; u32 mode; };
 struct OdPkt404L { u8 pad[0x20]; u8 buf[1]; };
 
+struct OdGuid4C0 { float a, b, c, d; };
+struct OdPkt4C0 {
+    u8 pad[0x20];
+    u8 buf[0x10];
+    OdPkt4C0();
+    ~OdPkt4C0();
+    void send();
+};
+
+struct OdPay3FD {
+    u8  f00[0x10];
+    u8  f10[0x10];
+    u32 f20;
+    u32 f24;
+};
+struct OdPkt3FD { u8 pad[0x20]; u8 buf[1]; };
+
+struct OdGuid54B { float a, b, c, d; };
+struct OdPay54B { u32 a; u32 b; OdGuid54B g; };
+struct OdPkt54B {
+    u8 pad[0x20];
+    u8 buf[0x18];
+    OdPkt54B();
+    ~OdPkt54B();
+    void send();
+};
+
+struct OdRec4F9B { u8 pad[0x7c]; char name[1]; };
+struct OdPkt4F9B { u8 pad[0x20]; u32* id_ptr; };
+
+struct OdF04_43D {
+    u8 b[1];
+    int16_t get();
+    bool has();
+};
+struct OdRec43D { u8 pad[4]; OdF04_43D f04; };
+
 } // namespace wow

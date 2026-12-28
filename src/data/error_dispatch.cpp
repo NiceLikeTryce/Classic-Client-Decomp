@@ -5952,4 +5952,107 @@ extern "C" void od_pkt_log_mode_val_141240434(OdPkt404L* pkt) {
     }
 }
 
+extern "C" {
+    void       c40_ev_1415d8d60(u8 a, u32 b, u32 c);
+    void       c40_ctor_140a82d00(OdPkt4C0* p);
+    OdGuid4C0* c40_pbuf_140228f80(void* b);
+    void       c40_send_1402bd910(OdPkt4C0* p);
+    void       c40_dtor_1401ff120(OdPkt4C0* p);
+    void       c40_act_141255df0(OdGuid4C0* g);
+    void       c40_fin_141401b00(void* u);
+
+    OdPay3FD*  d3f_get_140228f80(void* b);
+    void       d3f_act_141283e60(void* a, void* b, u32 c, u32 d);
+
+    void       b54_ctor_140a862c0(OdPkt54B* p);
+    OdPay54B*  b54_pbuf_140228f80(void* b);
+    void       b54_send_1402bd910(OdPkt54B* p);
+    void       b54_dtor_1401ff120(OdPkt54B* p);
+
+    bool       q49_chk_14124fb14(u32 id);
+    void*      q49_me_140427050(void* tmp);
+    OdRec4F9B* q49_find_1406f4ec0(void* mgr, u32* id, void* me, u32 a, u64 b, u64 c);
+    void       q49_err_1415d9a00(u32 code, const char* name);
+    extern u8  g_mgr_4f9b[];
+
+    u32        d43_id_1412ce830(void* u);
+    OdRec43D*  d43_db_1408644b0(void* db, u32 id, u32 z, bool* found);
+    int16_t    d43_get_1411fc84c(void* f04);
+    i32        d43_def_14022d1b0();
+    extern u8  g_db_43d[];
+
+    void       d4d_dtor_1411f9610(void* p);
+    int8_t     d4d_ctx_1413ea990();
+    void*      d4d_g_141269370();
+    void*      d4d_find_141485300(void* g, i32 ctx, const char* file, u32 line);
+    void*      d4d_sub_1412446c0(void* u);
+    void       d4d_set_1405e8810(void* s, u8 v);
+    extern const char kFile_4d4[];
+}
+
+__forceinline OdPkt4C0::OdPkt4C0() { c40_ctor_140a82d00(this); }
+__forceinline OdPkt4C0::~OdPkt4C0() { c40_dtor_1401ff120(this); }
+__forceinline void OdPkt4C0::send() { c40_send_1402bd910(this); }
+
+__forceinline OdPkt54B::OdPkt54B() { b54_ctor_140a862c0(this); }
+__forceinline OdPkt54B::~OdPkt54B() { b54_dtor_1401ff120(this); }
+__forceinline void OdPkt54B::send() { b54_send_1402bd910(this); }
+
+__forceinline int16_t OdF04_43D::get() { return d43_get_1411fc84c(this); }
+__forceinline bool OdF04_43D::has() { return static_cast<bool>(get()); }
+
+extern "C" void od_unit_guid_pkt_fin_14124C054(void* u, const OdGuid4C0* g) {
+    c40_ev_1415d8d60(1, 0, 0);
+    OdPkt4C0 pkt;
+    *c40_pbuf_140228f80(pkt.buf) = *g;
+    pkt.send();
+    OdGuid4C0 copy = *g;
+    c40_act_141255df0(&copy);
+    c40_fin_141401b00(u);
+}
+
+extern "C" void od_pkt_pay_dispatch_14123FD78(OdPkt3FD* pkt) {
+    d3f_act_141283e60(d3f_get_140228f80(pkt->buf), d3f_get_140228f80(pkt->buf)->f10,
+                      d3f_get_140228f80(pkt->buf)->f20, d3f_get_140228f80(pkt->buf)->f24);
+}
+
+extern "C" void od_pkt_pair_guid_send_141254BF8(void* self, u32 a, u32 b, const OdGuid54B* g) {
+    OdPkt54B pkt;
+    b54_pbuf_140228f80(pkt.buf)->a = a;
+    b54_pbuf_140228f80(pkt.buf)->b = b;
+    b54_pbuf_140228f80(pkt.buf)->g = *g;
+    pkt.send();
+}
+
+extern "C" void od_pkt_find_name_err_b_14124F9FC(OdPkt4F9B* pkt) {
+    u32 id = *pkt->id_ptr;
+    if (!q49_chk_14124fb14(id)) return;
+    u8 tmp[0x10];
+    OdRec4F9B* r = q49_find_1406f4ec0(g_mgr_4f9b, &id, q49_me_140427050(tmp), 0, 0, 0);
+    if (r) {
+        q49_err_1415d9a00(0xa5, r->name);
+    }
+}
+
+extern "C" i32 od_rec_f04_get_or_def_141243D5C(void* u) {
+    alignas(8) u32 id = d43_id_1412ce830(u);
+    bool found;
+    OdRec43D* r = d43_db_1408644b0(g_db_43d, id, 0, &found);
+    if (r) {
+        if (r->f04.has()) return r->f04.get();
+    }
+    return d43_def_14022d1b0();
+}
+
+extern "C" void od_ctx_find_sub_set_14124D4C8(void* arg) {
+    if (0) d4d_dtor_1411f9610(&arg);
+    i32 ctx = d4d_ctx_1413ea990();
+    void* g = d4d_g_141269370();
+    void* u = d4d_find_141485300(g, ctx, kFile_4d4, 0x1781);
+    if (u) {
+        void* s = d4d_sub_1412446c0(u);
+        if (s) d4d_set_1405e8810(s, 1);
+    }
+}
+
 } // namespace wow
