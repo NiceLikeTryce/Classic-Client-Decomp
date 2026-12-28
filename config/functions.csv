@@ -27586,12 +27586,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001403CC210,0x003CC210,5,sub_1403CC210,matched,src/game/gx_api.cpp,
 0x00000001403CC220,0x003CC220,49,sub_1403CC220,matched,src/game/pb_copyfrom_49.cpp,
 0x00000001403CC260,0x003CC260,126,sub_1403CC260,matched,src/game/smallstr_lit.cpp,
-0x00000001403CC3A0,0x3CC3A0,93,sub_1403CC3A0,wip,src/game/block_015.cpp,0x029A0B08
-0x00000001403CC400,0x3CC400,154,sub_1403CC400,todo,src/game/block_015.cpp,0x0298FA24
-0x00000001403CC4A0,0x3CC4A0,12,sub_1403CC4A0,wip,src/game/block_015.cpp,0x0298F608
-0x00000001403CC4B0,0x3CC4B0,74,sub_1403CC4B0,wip,src/game/block_015.cpp,0x0298F608
-0x00000001403CC500,0x3CC500,57,sub_1403CC500,wip,src/game/block_015.cpp,0x029902D4
-0x00000001403CC540,0x3CC540,47,sub_1403CC540,wip,src/game/block_015.cpp,0x029902D4
+0x00000001403cc3f0,0x3cc3f0,373,pb_merge2_wuu_373_1403CC3F0,matched,src/bnet/proto_merge_wire.cpp,
 0x00000001403CC570,0x3CC570,127,sub_1403CC570,wip,src/game/block_015.cpp,0x02990DB8
 0x00000001403CC5E0,0x3CC5E0,15,sub_1403CC5E0,wip,src/game/block_015.cpp,0x0298F614
 0x00000001403CC5F0,0x3CC5F0,17,sub_1403CC5F0,wip,src/game/block_015.cpp,
@@ -187401,6 +187396,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141ddfc80,0x1ddfc80,1737,pb_merge9_srs2ess2_1737_141DDFC80,matched,src/bnet/proto_merge_types.cpp,
 0x0000000141DE0380,0x01DE0380,1608,bw8c_1de0380_m1_q0_u1,matched,src/game/bnet_merge_wave8c_mega.cpp,
 0x0000000141de09d0,0x01de09d0,804,?MergePartialFromCodedStream@ClubSettings@v1@club@protocol@b,matched,src/third_party/protobuf-2.6.1/bgs/low/pb/client/club_core.pb.cc,
+0x0000000141de0d00,0x1de0d00,716,pb_merge2_rn50_716_141DE0D00,matched,src/bnet/proto_merge_wire.cpp,
 0x0000000141de0fd0,0x01DE0E00,543,?MergePartialFromCodedStream@ClubSettingsOptions@v1@club@protocol@bgs@@UEAA_NPEAVCodedInputStream@io@protobuf@google@@@Z,matched,src/game/block_119.cpp,0x0299965C
 0x0000000141DE11F0,0x01DE11F0,1516,bnet_merge_141de11f0,matched,src/game/bnet_merge_wave12.cpp,
 0x0000000141DE1200,0x1DE1200,526,sub_141DE1200,todo,src/game/block_119.cpp,0x02B0E0C8
@@ -191482,6 +191478,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141E44EB0,0x01E44EB0,170,sub_141E44EB0,matched,src/game/sweep_templates_37.cpp,
 0x0000000141E44F60,0x01E44F60,121,sub_141E44F60,matched,src/game/sweep_templates_36.cpp,
 0x0000000141e44fe0,0x01e44fe0,819,?MergePartialFromCodedStream@AccountSettingsNotification@v1@,matched,src/third_party/protobuf-2.6.1/bgs/low/pb/client/authentication_service.pb.cc,
+0x0000000141e45320,0x1e45320,526,pb_merge2_unsub_526_141E45320,matched,src/bnet/proto_merge_wire.cpp,
 0x0000000141E45530,0x01E45530,534,bnet_mp_1e45530_a,matched,src/game/bnet_merge_wave1_mega.cpp,
 0x0000000141E458C0,0x01E458C0,421,sub_141E458C0,matched,src/game/pb_parse.cpp,
 0x0000000141E45C90,0x1E45C90,966,sub_141E45C90,wip,src/game/block_121.cpp,0x02A61464
@@ -200505,9 +200502,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141F3ED00,0x1F3ED00,418,sub_141F3ED00,wip,src/game/block_124.cpp,
 0x0000000141F3ED60,0x1F3ED60,322,sub_141F3ED60,wip,src/game/block_124.cpp,0x029AC5FC
 0x0000000141f3f060,0x1f3f060,1232,bnet_merge_141f3f060,matched,src/game/bnet_merge_wave11.cpp,
-0x0000000141F3F590,0x1F3F590,139,sub_141F3F590,wip,src/game/block_124.cpp,0x0298FA24
-0x0000000141F3F620,0x1F3F620,143,sub_141F3F620,wip,src/game/block_124.cpp,0x0298FA24
-0x0000000141F3F6B0,0x1F3F6B0,44,sub_141F3F6B0,wip,src/game/block_124.cpp,0x0298FA24
+0x0000000141f3f530,0x1f3f530,676,pb_merge2_sn58_676_141F3F530,matched,src/bnet/proto_merge_wire.cpp,
 0x0000000141f3f7e0,0x1f3f7e0,377,bnet_merge_141f3f7e0,matched,src/game/bnet_merge_wave11.cpp,
 0x0000000141f3f960,0x01f3f960,927,pb_merge4_reppack_927_141F3F960,matched,src/bnet/proto_merge.cpp,
 0x0000000141f3fd00,0x01f3fd00,418,?MergePartialFromCodedStream@Message@v1@channel@protocol@bgs,matched,src/third_party/protobuf-2.6.1/bgs/low/pb/client/channel_types.pb.cc,
