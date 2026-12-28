@@ -2779,4 +2779,68 @@ struct OdUnit050 {
     u8 list[1];
 };
 
+struct OdNode49E { u8 pad00[0x20]; void* owner; };
+struct OdBucketArr49E { u8 pad[0x20]; u32 mask; void* at(u64 idx); };
+struct OdHash49E {
+    virtual void v00();
+    virtual OdNode49E* alloc_v08(void* bucket, u32 a, u32 b);
+    u8 list[0x20];
+    OdBucketArr49E buckets;
+    i32 initialized() const;
+    void init();
+    i32 grow_check();
+};
+
+struct OdFlag5C2 {
+    u8  pad[0x18];
+    u32 f18[1];
+};
+struct OdUnit5C2 {
+    u8 pad00[0x15e0];
+    u8 sub15e0[1];
+};
+
+struct OdPay3E0 {
+    u32 f00;
+    u32 f04;
+    u8  f08[1];
+};
+struct OdPkt3E0 {
+    u8 pad[0x20];
+    OdPay3E0* ptr;
+};
+struct OdPay3E1 {
+    u8  f00;
+    u8  pad[3];
+    u32 f04;
+    u8  f08[1];
+};
+struct OdPkt3E1 {
+    u8 pad[0x20];
+    u8 buf[1];
+};
+
+struct OdRec52A {
+    u8 pad00[0x7c];
+    u8 name[1];
+};
+
+struct OdGuid483 { float a, b, c, d; };
+struct OdArg483 { u8 b[8]; };
+
+struct OdUnit45F { u8 pad[0x180]; u8 sub180[1]; };
+struct OdRec1_45F { u8 pad[0xc4]; int16_t f_c4; };
+struct OdRec2_45F {
+    u8 pad[1];
+    u8 get_flags();
+};
+struct OdDb45F {
+    void* get(u32 id);
+};
+
+struct OdTriple533 {
+    u32 a; u32 b; u32 c;
+    void destroy();
+};
+
 } // namespace wow
