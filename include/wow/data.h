@@ -1615,4 +1615,73 @@ struct OdSlotVal {
     u32 d;
 };
 
+// Verified Tier 1 /Od status & info dispatch layouts (0x14124F5A0 592B, 0x14124F7F0 169B, mm=0).
+struct OdStatusPayload {
+    u8 key[0x10];                     // +0x00
+    u8 status;                        // +0x10
+};
+struct OdInfoPayload {
+    OdCastGuid g00;                   // +0x00
+    u32 f10;                          // +0x10
+    u32 f14;                          // +0x14
+    u16 f18;                          // +0x18
+    u16 f1a;                          // +0x1a
+    u8  f1c;                          // +0x1c
+};
+struct OdInfoOut {
+    u32 f00;                          // +0x00
+    u16 f04;                          // +0x04
+    u16 pad06;
+    u32 f08;                          // +0x08
+    u32 pad0c;
+    OdCastGuid g10;                   // +0x10
+    u8  f20;                          // +0x20
+    u8  pad21[3];
+};
+struct OdStatusPkt {
+    u8 pad00[0x20];
+    u8 buf[1];                        // +0x20
+};
+
+// Verified Tier 1 /Od tracked-unit & slot-event layouts (0x141250E98 180B, 0x141250F4C 562B, 0x141250520 604B, 0x14125077C 381B, mm=0).
+struct OdTrackGuid {
+    float a;
+    float b;
+    float c;
+    float d;
+    bool ne(const OdTrackGuid* o) const;
+};
+static_assert(sizeof(OdTrackGuid) == 0x10, "OdTrackGuid size");
+
+struct OdTrackSubUnit {
+    u8 pad00[0x180];
+    u8 sub180[1];                     // +0x180
+};
+struct OdTrackEntry {
+    OdTrackGuid g;                    // +0x00
+    u32 val;                          // +0x10
+    u32 pad14;
+};
+static_assert(sizeof(OdTrackEntry) == 0x18, "OdTrackEntry size");
+
+struct OdTrackVec {
+    u32 count;                        // +0x00
+    u32 pad04;
+    OdTrackEntry* ptr;                // +0x08
+    u32 size() const;
+    OdTrackEntry& operator[](u32 i);
+    OdTrackEntry& operator[](i32 i);
+    void resize(int64_t n);
+};
+struct OdTrackUnit {
+    u8 pad00[0x10];
+    u8 sub10[1];                      // +0x10
+    u8 pad11[0x16f];
+    u8 sub180[1];                     // +0x180
+    u8 pad181[0xe81f];
+    u8 sube9a0[1];                    // +0xe9a0
+};
+static_assert(offsetof(OdTrackUnit, sub180) == 0x180, "OdTrackUnit::sub180 offset");
+static_assert(offsetof(OdTrackUnit, sube9a0) == 0xe9a0, "OdTrackUnit::sube9a0 offset");
+
 } // namespace wow
