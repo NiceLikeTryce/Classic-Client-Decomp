@@ -9,6 +9,10 @@
 
 namespace wow {
 
+static const char kDisconnectPbFile[] =
+    "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\"
+    "Build-Packages\\telemetry-standard-messages-blizzard\\1.0.1\\src\\standard\\network\\disconnect.pb.h";
+
 static const char kUdpQualityPbFile[] =
     "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\"
     "Build-Packages\\telemetry-standard-messages-blizzard\\1.0.1\\src\\standard\\network\\udp_quality_sample.pb.h";
@@ -69,6 +73,7 @@ extern "C" {
     bool    tnet_read_le32_fb(TnetCodedInputStream* in, u32* out) noexcept;                     // 0x1403D01E0
     bool    tnet_read_string(TnetCodedInputStream* in, TnetBlzStr* out) noexcept;               // 0x1403D1BA0
     bool    tnet_read_msg_wrap(TnetCodedInputStream* in, void* msg) noexcept;                   // 0x1403C6DB0
+    void    tnet_cos_write_varint(TnetCodedOutputStream* cos, u32 val) noexcept;                // 0x1403D16C0
     bool    tnet_skip_field_cos(TnetCodedInputStream* in, u32 tag, TnetCodedOutputStream* cos) noexcept; // 0x1403D1E60
     void*   tnet_udp_mut_f111(void* self) noexcept;                                             // 0x1403CBBC0
     void*   tnet_udp_mut_f114(void* self) noexcept;                                             // 0x1403CBAF0
@@ -90,6 +95,32 @@ static __forceinline bool tnet_read_tag_16383(TnetCodedInputStream* in, u32* out
             u32 v2 = in->buffer[1];
             if ((v & ~v2) >= 0x80u) {
                 u32 t = (v2 << 7) + v - 0x80u;
+                in->last_tag = t;
+                in->buffer += 2;
+                *out_tag = t;
+                return true;
+            }
+        }
+    }
+    u32 t = tnet_read_tag_fallback(in);
+    in->last_tag = t;
+    *out_tag = t;
+    return (t - 1u) < 0x3FFFu;
+}
+
+static __forceinline bool tnet_read_tag_16383_u8(TnetCodedInputStream* in, u32* out_tag) noexcept {
+    if (in->buffer < in->buffer_end) {
+        u8 v = in->buffer[0];
+        if (static_cast<int8_t>(v) > 0) {
+            in->last_tag = v;
+            ++in->buffer;
+            *out_tag = v;
+            return true;
+        }
+        if (in->buffer + 1 < in->buffer_end) {
+            u8 v2 = in->buffer[1];
+            if ((static_cast<u32>(v) & ~static_cast<u32>(v2)) >= 0x80u) {
+                u32 t = (static_cast<u32>(v2) << 7) + v - 0x80u;
                 in->last_tag = t;
                 in->buffer += 2;
                 *out_tag = t;
@@ -171,6 +202,23 @@ static __forceinline TnetBlzStr* tnet_mut_str(const char* file, u32* has_bits, u
     return *field;
 }
 
+struct TelemetryDisconnect {
+    void*       vtable;         // +0x00
+    TnetBlzStr  unknown_fields; // +0x08
+    u32         has_bits;       // +0x30
+    u32         pad34;          // +0x34
+    TnetBlzStr* field_1;        // +0x38 (0x13B)
+    TnetBlzStr* field_2;        // +0x40 (0x187)
+    TnetBlzStr* field_6;        // +0x48 (0x1D3)
+    TnetBlzStr* field_102;      // +0x50 (0x21F)
+    u32         field_3;        // +0x58
+    int32_t     field_4;        // +0x5C (enum: 0, 1, 2)
+    u64         field_5;        // +0x60
+    TnetBlzStr* field_7;        // +0x68 (0x2B4)
+    u64         field_8;        // +0x70
+    u64         field_9;        // +0x78
+};
+
 struct TelemetryUdpQualitySample {
     void*       vtable;         // +0x00
     TnetBlzStr  unknown_fields; // +0x08
@@ -198,6 +246,115 @@ struct TelemetryUdpQualitySample {
 };
 
 extern "C" {
+
+// 0x1403C5EC0 (1,946B) — network/disconnect.pb.h
+__declspec(noinline) bool telemetry_disconnect_merge_1403C5EC0(TelemetryDisconnect* self, TnetCodedInputStream* input) noexcept {
+    TnetStringOutputStream sos(&self->unknown_fields);
+    TnetCodedOutputStream cos(&sos);
+    for (;;) {
+        u32 tag;
+        bool ok = tnet_read_tag_16383_u8(input, &tag);
+        if (!ok) goto handle_unknown;
+        switch (static_cast<int32_t>(tag >> 3)) {
+            case 1:
+                if (tag == 0x0A) {
+                    if (!tnet_read_string(input, tnet_mut_str(kDisconnectPbFile, &self->has_bits, 0x01u, &self->field_1, 0x13B))) return false;
+                    if (tnet_expect_tag_1(input, 0x12)) goto parse_field_2;
+                } else goto handle_unknown;
+                break;
+            case 2:
+                if (tag == 0x12) {
+                parse_field_2:
+                    if (!tnet_read_string(input, tnet_mut_str(kDisconnectPbFile, &self->has_bits, 0x02u, &self->field_2, 0x187))) return false;
+                    if (tnet_expect_tag_1(input, 0x18)) goto parse_field_3;
+                } else goto handle_unknown;
+                break;
+            case 3:
+                if (tag == 0x18) {
+                parse_field_3:
+                    if (!tnet_read_v32(input, &self->field_3)) return false;
+                    self->has_bits |= 0x10u;
+                    if (tnet_expect_tag_1(input, 0x20)) goto parse_field_4;
+                } else goto handle_unknown;
+                break;
+            case 4:
+                if (tag == 0x20) {
+                parse_field_4: {
+                    u32 tmp;
+                    if (!tnet_read_v32(input, &tmp)) return false;
+                    int32_t val = static_cast<int32_t>(tmp);
+                    switch (val) {
+                        case 0:
+                        case 1:
+                        case 2:
+                            self->has_bits |= 0x20u;
+                            self->field_4 = val;
+                            break;
+                        default:
+                            tnet_cos_write_varint(&cos, tag);
+                            tnet_cos_write_varint(&cos, static_cast<u32>(val));
+                            break;
+                    }
+                    if (tnet_expect_tag_1(input, 0x28)) goto parse_field_5;
+                }
+                } else goto handle_unknown;
+                break;
+            case 5:
+                if (tag == 0x28) {
+                parse_field_5:
+                    if (!tnet_read_v64(input, &self->field_5)) return false;
+                    self->has_bits |= 0x40u;
+                    if (tnet_expect_tag_1(input, 0x32)) goto parse_field_6;
+                } else goto handle_unknown;
+                break;
+            case 6:
+                if (tag == 0x32) {
+                parse_field_6:
+                    if (!tnet_read_string(input, tnet_mut_str(kDisconnectPbFile, &self->has_bits, 0x04u, &self->field_6, 0x1D3))) return false;
+                    if (tnet_expect_tag_1(input, 0x3A)) goto parse_field_7;
+                } else goto handle_unknown;
+                break;
+            case 7:
+                if (tag == 0x3A) {
+                parse_field_7:
+                    if (!tnet_read_string(input, tnet_mut_str(kDisconnectPbFile, &self->has_bits, 0x80u, &self->field_7, 0x2B4))) return false;
+                    if (tnet_expect_tag_1(input, 0x40)) goto parse_field_8;
+                } else goto handle_unknown;
+                break;
+            case 8:
+                if (tag == 0x40) {
+                parse_field_8:
+                    if (!tnet_read_v64(input, &self->field_8)) return false;
+                    self->has_bits |= 0x100u;
+                    if (tnet_expect_tag_1(input, 0x48)) goto parse_field_9;
+                } else goto handle_unknown;
+                break;
+            case 9:
+                if (tag == 0x48) {
+                parse_field_9: {
+                    u64 val;
+                    if (!tnet_read_v64(input, &val)) return false;
+                    self->has_bits |= 0x200u;
+                    self->field_9 = val;
+                    if (tnet_expect_tag_2(input, 0xB2, 0x06)) goto parse_field_102;
+                }
+                } else goto handle_unknown;
+                break;
+            case 102:
+                if (tag == 0x332) {
+                parse_field_102:
+                    if (!tnet_read_string(input, tnet_mut_str(kDisconnectPbFile, &self->has_bits, 0x08u, &self->field_102, 0x21F))) return false;
+                    if (tnet_at_end(input)) return true;
+                } else goto handle_unknown;
+                break;
+            default:
+            handle_unknown:
+                if (!tag || (tag & 7) == 4) return true;
+                if (!tnet_skip_field_cos(input, tag, &cos)) return false;
+                break;
+        }
+    }
+}
 
 // 0x1403CA500 (3,144B) — network/udp_quality_sample.pb.h
 __declspec(noinline) bool telemetry_udp_quality_merge_1403CA500(TelemetryUdpQualitySample* self, TnetCodedInputStream* input) noexcept {

@@ -167,6 +167,22 @@ struct TelemetryFieldOptionsExt {
     TextBlzStr* field_1;        // +0x18 (0x2AB)
 };
 
+struct TelemetryMessageOptionsExt {
+    void*       vtable;         // +0x00
+    u8          unknown_fields[0x08]; // +0x08
+    u32         has_bits;       // +0x10
+    u32         pad14;          // +0x14
+    bool        field_100;      // +0x18
+    bool        field_150;      // +0x19
+    bool        field_200;      // +0x1A
+    bool        field_201;      // +0x1B
+    bool        field_301;      // +0x1C
+    bool        field_401;      // +0x1D
+    u8          pad1e[2];       // +0x1E
+    TextBlzStr* field_501;      // +0x20 (0x38B)
+    TextBlzStr* field_601;      // +0x28 (0x3D7)
+};
+
 extern "C" {
 
 // 1. 0x1421E7BE0 (1,237B) — telemetry_extensions.pb.h
@@ -249,6 +265,107 @@ __declspec(noinline) bool telemetry_ext_msg2_merge_1421E80C0(TelemetryFieldOptio
                     if (!text_read_string(input, s)) return false;
                     if (!text_verify_blz(self->field_1)) return false;
                     if (text_at_end(input)) return true;
+                } else goto handle_unknown;
+                break;
+            default:
+            handle_unknown:
+                if (!tag || (tag & 7) == 4) return true;
+                if (!text_skip_field(input, tag, self->unknown_fields)) return false;
+                break;
+        }
+    }
+}
+
+// 3. 0x1421E85B0 (1,517B) — telemetry_extensions.pb.h
+__declspec(noinline) bool telemetry_ext_msg3_merge_1421E85B0(TelemetryMessageOptionsExt* self, TextCodedInputStream* input) noexcept {
+    for (;;) {
+        u32 tag;
+        bool ok = text_read_tag_16383(input, &tag);
+        input->last_tag = tag;
+        if (!ok) goto handle_unknown;
+        switch (static_cast<int32_t>(tag >> 3)) {
+            case 100:
+                if (tag == 0x320) {
+                    u64 tmp;
+                    if (!text_read_v64(input, &tmp)) return false;
+                    if (tmp != 0) self->field_100 = true; else self->field_100 = false;
+                    self->has_bits |= 0x01u;
+                    if (text_expect_tag_2(input, 0xB0, 0x09)) goto parse_field_150;
+                } else goto handle_unknown;
+                break;
+            case 150:
+                if (tag == 0x4B0) {
+                parse_field_150: {
+                    u64 tmp;
+                    if (!text_read_v64(input, &tmp)) return false;
+                    if (tmp != 0) self->field_150 = true; else self->field_150 = false;
+                    self->has_bits |= 0x02u;
+                    if (text_expect_tag_2(input, 0xC0, 0x0C)) goto parse_field_200;
+                }
+                } else goto handle_unknown;
+                break;
+            case 200:
+                if (tag == 0x640) {
+                parse_field_200: {
+                    u64 tmp;
+                    if (!text_read_v64(input, &tmp)) return false;
+                    if (tmp != 0) self->field_200 = true; else self->field_200 = false;
+                    self->has_bits |= 0x04u;
+                    if (text_expect_tag_2(input, 0xC8, 0x0C)) goto parse_field_201;
+                }
+                } else goto handle_unknown;
+                break;
+            case 201:
+                if (tag == 0x648) {
+                parse_field_201: {
+                    u64 tmp;
+                    if (!text_read_v64(input, &tmp)) return false;
+                    if (tmp != 0) self->field_201 = true; else self->field_201 = false;
+                    self->has_bits |= 0x08u;
+                    if (text_expect_tag_2(input, 0xE8, 0x12)) goto parse_field_301;
+                }
+                } else goto handle_unknown;
+                break;
+            case 301:
+                if (tag == 0x968) {
+                parse_field_301: {
+                    u64 tmp;
+                    if (!text_read_v64(input, &tmp)) return false;
+                    if (tmp != 0) self->field_301 = true; else self->field_301 = false;
+                    self->has_bits |= 0x10u;
+                    if (text_expect_tag_2(input, 0x88, 0x19)) goto parse_field_401;
+                }
+                } else goto handle_unknown;
+                break;
+            case 401:
+                if (tag == 0xC88) {
+                parse_field_401: {
+                    u64 tmp;
+                    if (!text_read_v64(input, &tmp)) return false;
+                    if (tmp != 0) self->field_401 = true; else self->field_401 = false;
+                    self->has_bits |= 0x20u;
+                    if (text_expect_tag_2(input, 0xAA, 0x1F)) goto parse_field_501;
+                }
+                } else goto handle_unknown;
+                break;
+            case 501:
+                if (tag == 0xFAA) {
+                parse_field_501: {
+                    TextBlzStr* s = text_mut_str(&self->has_bits, 0x40u, &self->field_501, 0x38B);
+                    if (!text_read_string(input, s)) return false;
+                    if (!text_verify_blz(self->field_501)) return false;
+                    if (text_expect_tag_2(input, 0xCA, 0x25)) goto parse_field_601;
+                }
+                } else goto handle_unknown;
+                break;
+            case 601:
+                if (tag == 0x12CA) {
+                parse_field_601: {
+                    TextBlzStr* s = text_mut_str(&self->has_bits, 0x80u, &self->field_601, 0x3D7);
+                    if (!text_read_string(input, s)) return false;
+                    if (!text_verify_blz(self->field_601)) return false;
+                    if (text_at_end(input)) return true;
+                }
                 } else goto handle_unknown;
                 break;
             default:
