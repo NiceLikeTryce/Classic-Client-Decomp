@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90313 / 244353 (36.96%)
-- **Matched bytes (100% byte-exact)**: 11479848 / 41781571 (27.48%)
+- **Matched functions (100% byte-exact)**: 90316 / 244344 (36.96%)
+- **Matched bytes (100% byte-exact)**: 11482267 / 41782320 (27.48%)
 - **Logic-verified equivalent**: 0 functions (0 bytes -> **27.48%** total rebuilt)
-- **Work in progress**: 123557 functions (23510310 bytes)
+- **Work in progress**: 123545 functions (23508640 bytes)
 
 ## Top Modules / Blocks
 
@@ -18,6 +18,7 @@
 | `src/bnet/bgs_notify_senders.cpp` | 24 | 3313 | 24 | 0 |
 | `src/bnet/bgs_rpc_stubs.cpp` | 70 | 18122 | 70 | 0 |
 | `src/bnet/club_role.cpp` | 1 | 1036 | 1 | 0 |
+| `src/bnet/club_types_merge.cpp` | 5 | 2545 | 5 | 0 |
 | `src/bnet/descriptor_options.cpp` | 3 | 5820 | 3 | 0 |
 | `src/bnet/game_utilities_types.cpp` | 1 | 490 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/account_types.pb.cc` | 1 | 1527 | 1 | 0 |
@@ -49,5 +50,4 @@
 | `src/data/async_streamer.cpp` | 1 | 179 | 1 | 0 |
 | `src/data/data_od_island.cpp` | 104 | 10642 | 104 | 0 |
 | `src/data/dbc_types.cpp` | 70 | 14097 | 70 | 0 |
-| `src/data/error_dispatch.cpp` | 197 | 67838 | 197 | 0 |
-| ... (1372 more blocks in `progress.json`) | | | | |
+| ... (1373 more blocks in `progress.json`) | | | | |

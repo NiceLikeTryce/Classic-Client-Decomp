@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 244353,
-  "matched_functions": 90313,
+  "total_functions": 244344,
+  "matched_functions": 90316,
   "equivalent_functions": 0,
-  "wip_functions": 123557,
-  "total_bytes": 41781571,
-  "matched_bytes": 11479848,
+  "wip_functions": 123545,
+  "total_bytes": 41782320,
+  "matched_bytes": 11482267,
   "equivalent_bytes": 0,
-  "wip_bytes": 23510310,
-  "matched_percent_bytes": 27.4759,
-  "matched_percent_functions": 36.9601,
-  "rebuilt_percent_bytes": 27.4759,
+  "wip_bytes": 23508640,
+  "matched_percent_bytes": 27.4812,
+  "matched_percent_functions": 36.9626,
+  "rebuilt_percent_bytes": 27.4812,
   "units": {
     "": {
       "total_f": 1479,
@@ -81,6 +81,15 @@
       "total_b": 1036,
       "matched_f": 1,
       "matched_b": 1036,
+      "equiv_f": 0,
+      "equiv_b": 0,
+      "wip_f": 0
+    },
+    "src/bnet/club_types_merge.cpp": {
+      "total_f": 5,
+      "total_b": 2545,
+      "matched_f": 5,
+      "matched_b": 2545,
       "equiv_f": 0,
       "equiv_b": 0,
       "wip_f": 0
@@ -1625,13 +1634,13 @@
       "wip_f": 940
     },
     "src/game/block_124.cpp": {
-      "total_f": 1273,
-      "total_b": 148975,
+      "total_f": 1268,
+      "total_b": 148199,
       "matched_f": 99,
       "matched_b": 17254,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 960
+      "wip_f": 955
     },
     "src/game/block_125.cpp": {
       "total_f": 1438,
@@ -1733,13 +1742,13 @@
       "wip_f": 1037
     },
     "src/game/block_136.cpp": {
-      "total_f": 1126,
-      "total_b": 204281,
-      "matched_f": 120,
-      "matched_b": 30611,
+      "total_f": 1118,
+      "total_b": 203266,
+      "matched_f": 119,
+      "matched_b": 30490,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 841
+      "wip_f": 834
     },
     "src/game/block_137.cpp": {
       "total_f": 1165,
@@ -3506,10 +3515,10 @@
       "wip_f": 0
     },
     "src/game/gx_api.cpp": {
-      "total_f": 29937,
-      "total_b": 1349446,
-      "matched_f": 29937,
-      "matched_b": 1349446,
+      "total_f": 29936,
+      "total_b": 1349441,
+      "matched_f": 29936,
+      "matched_b": 1349441,
       "equiv_f": 0,
       "equiv_b": 0,
       "wip_f": 0
