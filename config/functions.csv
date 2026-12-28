@@ -54950,8 +54950,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001408695f0,0x008695f0,58,v40_1408695f0,matched,src/game/cfg_lifter_v40_unindexed.cpp,
 0x00000001408696F0,0x8696F0,138,sub_1408696F0,wip,src/game/block_033.cpp,0x029A6EC4
 0x0000000140869780,0x869780,380,sub_140869780,wip,src/game/block_033.cpp,0x029A6EC4
-0x0000000140869900,0x869900,414,sub_140869900,wip,src/game/block_033.cpp,0x029A6EC4
-0x0000000140869AA0,0x869AA0,88,sub_140869AA0,wip,src/game/block_033.cpp,
+0x0000000140869900,0x869900,336,sub_140869900,wip,src/game/block_033.cpp,0x029A6EC4
+0x0000000140869A50,0x869A50,165,WowClientDB2::notify_record_140869A50,matched,src/data/wow_client_db2.cpp,
+0x0000000140869AF5,0x869AF5,3,sub_140869AA0,wip,src/game/block_033.cpp,
 0x0000000140869B00,0x869B00,71,sub_140869B00,wip,src/game/block_033.cpp,0x0298F634
 0x0000000140869B50,0x869B50,24,sub_140869B50,wip,src/game/block_033.cpp,0x0299D2B0
 0x0000000140869B80,0x869B80,91,sub_140869B80,todo,src/game/block_033.cpp,0x0298F608

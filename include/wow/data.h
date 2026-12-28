@@ -92,6 +92,7 @@ struct WowDb2SectionTable {
 struct WowDb2SectionIter {
     const void* table;                // +0x00
     WowDb2SectionRange* ptr;          // +0x08
+    u64 index;                        // +0x10
 };
 
 struct WowDb2RecordArray {
@@ -109,7 +110,7 @@ struct WowDb2Notifier {
     virtual void slot_08() = 0;
     virtual void slot_10() = 0;
     virtual void slot_18() = 0;
-    virtual void on_record(const void* db, const void* rec, const void* aux, u32 flags, u32 index, bool in_buf) = 0; // +0x20
+    virtual void on_record(const void* rec, const void* aux, u32 flags, u32 index, bool in_buf) = 0; // +0x20
 };
 
 struct WowClientDB2 {
