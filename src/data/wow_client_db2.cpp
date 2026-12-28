@@ -738,4 +738,43 @@ u32 WowClientDB2::read_record_id_raw_140864330(const WowDb2Meta* m) noexcept {
     return db2_hash_raw_14085CF40(this, m, static_cast<u32>(m->id_field_18), 0);
 }
 
+static __forceinline WowDb2KeyPair16* db2_med3_16(
+    WowDb2KeyPair16* a, WowDb2KeyPair16* b, WowDb2KeyPair16* c, WowDb2KeyPair16Less pred) noexcept {
+    if (pred(*a, *b)) {
+        if (pred(*b, *c)) return b;
+        if (pred(*a, *c)) return c;
+        return a;
+    }
+    if (pred(*a, *c)) return a;
+    if (pred(*b, *c)) return c;
+    return b;
+}
+
+bool WowDb2KeyPair16Less::operator()(const WowDb2KeyPair16& x, const WowDb2KeyPair16& y) const noexcept {
+    return x.a < y.a || (x.a == y.a && x.b < y.b);
+}
+
+extern "C" WowDb2KeyPair16* db2_ninther_16_14085E1F0(
+    WowDb2KeyPair16* first, WowDb2KeyPair16* last, WowDb2KeyPair16Less pred) noexcept {
+    WowDb2KeyPair16* mid = first + (last - first) / 2;
+    --last;
+    int64_t s = (last - first + 1) / 8;
+    WowDb2KeyPair16* r1 = db2_med3_16(first, first + s, first + 2 * s, pred);
+    WowDb2KeyPair16* r2 = db2_med3_16(mid - s, mid, mid + s, pred);
+    WowDb2KeyPair16* r3 = db2_med3_16(last - 2 * s, last - s, last, pred);
+    return db2_med3_16(r1, r2, r3, pred);
+}
+
+extern "C" void db2_insertion_sort_ptr_14085DF10(void** first, void** last, Db2VoidPred pred) noexcept {
+    for (void** mid = first + 1; mid != last; ++mid) {
+        void* val = *mid;
+        void** hole = mid;
+        while (hole != first && pred(val, *(hole - 1))) {
+            *hole = *(hole - 1);
+            --hole;
+        }
+        *hole = val;
+    }
+}
+
 } // namespace wow

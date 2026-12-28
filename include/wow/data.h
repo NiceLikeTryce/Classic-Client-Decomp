@@ -259,6 +259,12 @@ struct WowClientDB2 {
 };
 
 extern "C" u32 db2_get_field_size_140864280(const WowDb2Meta* m, u32 field_idx) noexcept;
+struct WowDb2KeyPair16;
+struct WowDb2KeyPair16Less {
+    bool operator()(const WowDb2KeyPair16& x, const WowDb2KeyPair16& y) const noexcept;
+};
+extern "C" WowDb2KeyPair16* db2_ninther_16_14085E1F0(WowDb2KeyPair16* first, WowDb2KeyPair16* last, WowDb2KeyPair16Less pred) noexcept;
+extern "C" void db2_insertion_sort_ptr_14085DF10(void** first, void** last, bool(*pred)(void*, void*)) noexcept;
 
 struct WowDb2KeyPair16 {
     i32 a;
