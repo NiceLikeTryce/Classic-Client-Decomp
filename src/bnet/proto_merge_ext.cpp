@@ -735,4 +735,416 @@ bool pb_merge1_new30_476_141DF4840(PbMerge1NewMsg<PbMsg30TwoQ, 0x515>* m, PbCisE
 bool pb_merge1_new28w_481_141D99740(PbMerge1NewMsg<PbMsg28TwoQWord, 0xBEA>* m, PbCisExt* i) noexcept { return m->MergePartialFromCodedStream(i); }
 }
 
+// ============================================================================
+// Batch: 6 exact 100.000% mm=0 parsers (+4,217B) — float/enum/utf8/rep_sub
+// ============================================================================
+struct PbCisExtF32 : PbCisExt {
+    __declspec(noinline) bool ReadLittleEndian32Fallback(u32* value) noexcept;
+};
+
+static __forceinline PbBlzStr28* pb_mut_str_ext(PbBlzStr28*& ptr, u32* has_bits, u32 hm, int line) noexcept {
+    has_bits[0] |= hm;
+    if (ptr == kPbEmptyStr) {
+        void* mem = blz_alloc5(sizeof(PbBlzStr28), 0x0B, kPbMsgFile, pb_fnv1a(kPbMsgFile), line);
+        ptr = mem ? new (mem) PbBlzStr28() : nullptr;
+    }
+    return ptr;
+}
+
+static __forceinline void pb_set_has_ext(u32* h, u32 m) noexcept { *h |= m; }
+
+// 9. 3-field (submsg, varint64, str_utf8@0x2e5d) — 0x141E1C7C0 (541B, 100.000% mm=0):
+struct PbMerge3SubV64StrUtf8_2E5D {
+    void* vtbl;
+    u8 unknown_fields[8];
+    u32 has_bits[1];
+    u32 pad14;
+    void* f1;
+    u64 f2;
+    PbBlzStr28* f3;
+
+    __declspec(noinline) void* mutable_f1() noexcept;
+
+    __declspec(noinline) bool MergePartialFromCodedStream(PbCisExt* input) noexcept {
+        for (;;) {
+            std::pair<u32, bool> p = input->ReadTagWithCutoff(127);
+            u32 tag = p.first;
+            if (!p.second) goto handle_unusual;
+            switch (static_cast<i32>(tag >> 3)) {
+                case 1:
+                    if (tag == 0x0A) {
+                        if (!pb_read_f1_stub(input, mutable_f1())) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x10)) goto parse_f2;
+                    break;
+                case 2:
+                    if (tag == 0x10) {
+                    parse_f2:
+                        if (!input->ReadVarint64(&f2)) return false;
+                        has_bits[0] |= 2u;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x1A)) goto parse_f3;
+                    break;
+                case 3:
+                    if (tag == 0x1A) {
+                    parse_f3:
+                        if (!pb_read_bytes_stub(input, pb_mut_str_ext(f3, has_bits, 4u, 0x2E5D))) return false;
+                        const char* d = f3->data;
+                        int l = static_cast<int>(f3->size);
+                        if (!pb_verify_utf8_stub(d, l)) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectAtEnd()) return true;
+                    break;
+                default:
+                handle_unusual:
+                    if (tag == 0 || (tag & 7) == 4) return true;
+                    if (!pb_skip_field_stub(input, tag, unknown_fields)) return false;
+                    break;
+            }
+        }
+    }
+};
+
+// 10. 2-field (submsg, str_utf8@0x2ed6 as field 3) — 0x141E21180 (445B, 100.000% mm=0):
+struct PbMerge2SubStrUtf8F3_2ED6 {
+    void* vtbl;
+    u8 unknown_fields[8];
+    u32 has_bits[1];
+    u32 pad14;
+    void* f1;
+    PbBlzStr28* f3;
+
+    __declspec(noinline) void* mutable_f1() noexcept;
+
+    __declspec(noinline) bool MergePartialFromCodedStream(PbCisExt* input) noexcept {
+        for (;;) {
+            std::pair<u32, bool> p = input->ReadTagWithCutoff(127);
+            u32 tag = p.first;
+            if (!p.second) goto handle_unusual;
+            switch (static_cast<i32>(tag >> 3)) {
+                case 1:
+                    if (tag == 0x0A) {
+                        if (!pb_read_f1_stub(input, mutable_f1())) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x1A)) goto parse_f3;
+                    break;
+                case 3:
+                    if (tag == 0x1A) {
+                    parse_f3:
+                        if (!pb_read_bytes_stub(input, pb_mut_str_ext(f3, has_bits, 2u, 0x2ED6))) return false;
+                        const char* d = f3->data;
+                        int l = static_cast<int>(f3->size);
+                        if (!pb_verify_utf8_stub(d, l)) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectAtEnd()) return true;
+                    break;
+                default:
+                handle_unusual:
+                    if (tag == 0 || (tag & 7) == 4) return true;
+                    if (!pb_skip_field_stub(input, tag, unknown_fields)) return false;
+                    break;
+            }
+        }
+    }
+};
+
+// 11. 3-field (submsg, enum@+0x28, varint64@+0x20) — 0x141DD0A30 (457B, 100.000% mm=0):
+struct PbMerge3SubEnumV64 {
+    void* vtbl;
+    u8 unknown_fields[8];
+    u32 has_bits[1];
+    u32 pad14;
+    void* f1;
+    u64 f3;
+    i32 f2;
+    u32 pad2c;
+
+    __declspec(noinline) void* mutable_f1() noexcept;
+
+    __declspec(noinline) bool MergePartialFromCodedStream(PbCisExt* input) noexcept {
+        for (;;) {
+            std::pair<u32, bool> p = input->ReadTagWithCutoff(127);
+            u32 tag = p.first;
+            if (!p.second) goto handle_unusual;
+            switch (static_cast<i32>(tag >> 3)) {
+                case 1:
+                    if (tag == 0x0A) {
+                        if (!pb_read_f1_stub(input, mutable_f1())) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x10)) goto parse_f2;
+                    break;
+                case 2:
+                    if (tag == 0x10) {
+                    parse_f2: {
+                        i32 val;
+                        {
+                            u32 tmp;
+                            if (!input->ReadVarint32(&tmp)) return false;
+                            val = static_cast<i32>(tmp);
+                        }
+                        if (pb_enum_valid_stub(val)) {
+                            has_bits[0] |= 2u;
+                            f2 = val;
+                        } else {
+                            pb_ufs_add_varint_stub(unknown_fields, 2, static_cast<u64>(val));
+                        }
+                    }
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x18)) goto parse_f3;
+                    break;
+                case 3:
+                    if (tag == 0x18) {
+                    parse_f3:
+                        if (!input->ReadVarint64(&f3)) return false;
+                        has_bits[0] |= 4u;
+                    } else goto handle_unusual;
+                    if (input->ExpectAtEnd()) return true;
+                    break;
+                default:
+                handle_unusual:
+                    if (tag == 0 || (tag & 7) == 4) return true;
+                    if (!pb_skip_field_stub(input, tag, unknown_fields)) return false;
+                    break;
+            }
+        }
+    }
+};
+
+// 12. 2-field (submsg, enum@+0x20) — 0x141D99040 (354B, 100.000% mm=0):
+struct PbMerge2SubEnum {
+    void* vtbl;
+    u8 unknown_fields[8];
+    u32 has_bits[1];
+    u32 pad14;
+    void* f1;
+    i32 f2;
+    u32 pad24;
+
+    __declspec(noinline) void* mutable_f1() noexcept;
+
+    __declspec(noinline) bool MergePartialFromCodedStream(PbCisExt* input) noexcept {
+        for (;;) {
+            std::pair<u32, bool> p = input->ReadTagWithCutoff(127);
+            u32 tag = p.first;
+            if (!p.second) goto handle_unusual;
+            switch (static_cast<i32>(tag >> 3)) {
+                case 1:
+                    if (tag == 0x0A) {
+                        if (!pb_read_f1_stub(input, mutable_f1())) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x10)) goto parse_f2;
+                    break;
+                case 2:
+                    if (tag == 0x10) {
+                    parse_f2: {
+                        i32 val;
+                        {
+                            u32 tmp;
+                            if (!input->ReadVarint32(&tmp)) return false;
+                            val = static_cast<i32>(tmp);
+                        }
+                        if (pb_enum_valid_stub(val)) {
+                            has_bits[0] |= 2u;
+                            f2 = val;
+                        } else {
+                            pb_ufs_add_varint_stub(unknown_fields, 2, static_cast<u64>(val));
+                        }
+                    }
+                    } else goto handle_unusual;
+                    if (input->ExpectAtEnd()) return true;
+                    break;
+                default:
+                handle_unusual:
+                    if (tag == 0 || (tag & 7) == 4) return true;
+                    if (!pb_skip_field_stub(input, tag, unknown_fields)) return false;
+                    break;
+            }
+        }
+    }
+};
+
+// 13. 4-field (submsg, rep_sub_inline, bool@+0x40, submsg) — 0x141E60D10 (629B, 100.000% mm=0):
+struct PbMerge4SubRepSubBoolSub {
+    void* vtbl;
+    u8 unknown_fields[8];
+    u32 has_bits[1];
+    u32 pad14;
+    void* f1;
+    PbRepFieldExt f2;
+    void* f4;
+    bool f3;
+
+    __declspec(noinline) void* mutable_f1() noexcept;
+    __declspec(noinline) void* mutable_f4() noexcept;
+
+    __declspec(noinline) bool MergePartialFromCodedStream(PbCisExt* input) noexcept {
+        for (;;) {
+            std::pair<u32, bool> p = input->ReadTagWithCutoff(127);
+            u32 tag = p.first;
+            if (!p.second) goto handle_unusual;
+            switch (static_cast<i32>(tag >> 3)) {
+                case 1:
+                    if (tag == 0x0A) {
+                        if (!pb_read_f1_stub(input, mutable_f1())) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x12)) goto parse_f2;
+                    break;
+                case 2:
+                    if (tag == 0x12) {
+                    parse_f2:
+                        if (!pb_read_sub_inline(f2.Add(), input)) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x12)) goto parse_f2;
+                    if (input->ExpectTag(0x18)) goto parse_f3;
+                    break;
+                case 3:
+                    if (tag == 0x18) {
+                    parse_f3:
+                        if (!input->ReadBool(&f3)) return false;
+                        has_bits[0] |= 4u;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x22)) goto parse_f4;
+                    break;
+                case 4:
+                    if (tag == 0x22) {
+                    parse_f4:
+                        if (!pb_read_f2_stub(input, mutable_f4())) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectAtEnd()) return true;
+                    break;
+                default:
+                handle_unusual:
+                    if (tag == 0 || (tag & 7) == 4) return true;
+                    if (!pb_skip_field_stub(input, tag, unknown_fields)) return false;
+                    break;
+            }
+        }
+    }
+};
+
+// 14. 15-field scalar + 2 UTF-8 strings (jump-table) — 0x141F5F2C0 (1,791B, 100.000% mm=0):
+struct PbMerge15Stats {
+    void* vtbl;
+    u8 unknown_fields[8];
+    u32 has_bits[1];
+    u32 pad14;
+    PbBlzStr28* f1;
+    PbBlzStr28* f2;
+    u32 f3, f4;
+    float f5, f6;
+    u32 f7, f8, f9, f10;
+    float f11;
+    u32 f12;
+    float f13;
+    u32 f14, f15;
+
+    __declspec(noinline) bool MergePartialFromCodedStream(PbCisExtF32* input) noexcept {
+        for (;;) {
+            std::pair<u32, bool> p = input->ReadTagWithCutoff(127);
+            u32 tag = p.first;
+            if (!p.second) goto handle_unusual;
+            switch (static_cast<i32>(tag >> 3)) {
+                case 1:
+                    if (tag == 0x0A) {
+                        if (!pb_read_bytes_stub(input, pb_mut_str_ext(f1, has_bits, 1u, 0x27A))) return false;
+                        const char* d = f1->data;
+                        int l = static_cast<int>(f1->size);
+                        if (!pb_verify_utf8_stub(d, l)) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x12)) goto parse_f2;
+                    break;
+                case 2:
+                    if (tag == 0x12) {
+                    parse_f2:
+                        if (!pb_read_bytes_stub(input, pb_mut_str_ext(f2, has_bits, 2u, 0x2C6))) return false;
+                        const char* d = f2->data;
+                        int l = static_cast<int>(f2->size);
+                        if (!pb_verify_utf8_stub(d, l)) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x18)) goto parse_f3;
+                    break;
+                case 3:
+                    if (tag == 0x18) { parse_f3: if (!input->ReadVarint32(&f3)) return false; has_bits[0] |= 4u; }
+                    else goto handle_unusual;
+                    if (input->ExpectTag(0x20)) goto parse_f4;
+                    break;
+                case 4:
+                    if (tag == 0x20) { parse_f4: if (!input->ReadVarint32(&f4)) return false; has_bits[0] |= 8u; }
+                    else goto handle_unusual;
+                    if (input->ExpectTag(0x2D)) goto parse_f5;
+                    break;
+                case 5:
+                    if (tag == 0x2D) { parse_f5: { u32 tmp; if (!input->ReadLittleEndian32Fallback(&tmp)) return false; u32 v = tmp; pb_set_has_ext(has_bits, 0x10u); f5 = *reinterpret_cast<float*>(&v); } }
+                    else goto handle_unusual;
+                    if (input->ExpectTag(0x35)) goto parse_f6;
+                    break;
+                case 6:
+                    if (tag == 0x35) { parse_f6: { u32 tmp; if (!input->ReadLittleEndian32Fallback(&tmp)) return false; u32 v = tmp; pb_set_has_ext(has_bits, 0x20u); f6 = *reinterpret_cast<float*>(&v); } }
+                    else goto handle_unusual;
+                    if (input->ExpectTag(0x38)) goto parse_f7;
+                    break;
+                case 7:
+                    if (tag == 0x38) { parse_f7: if (!input->ReadVarint32(&f7)) return false; has_bits[0] |= 0x40u; }
+                    else goto handle_unusual;
+                    if (input->ExpectTag(0x40)) goto parse_f8;
+                    break;
+                case 8:
+                    if (tag == 0x40) { parse_f8: if (!input->ReadVarint32(&f8)) return false; has_bits[0] |= 0x80u; }
+                    else goto handle_unusual;
+                    if (input->ExpectTag(0x48)) goto parse_f9;
+                    break;
+                case 9:
+                    if (tag == 0x48) { parse_f9: if (!input->ReadVarint32(&f9)) return false; has_bits[0] |= 0x100u; }
+                    else goto handle_unusual;
+                    if (input->ExpectTag(0x50)) goto parse_f10;
+                    break;
+                case 10:
+                    if (tag == 0x50) { parse_f10: if (!input->ReadVarint32(&f10)) return false; has_bits[0] |= 0x200u; }
+                    else goto handle_unusual;
+                    if (input->ExpectTag(0x5D)) goto parse_f11;
+                    break;
+                case 11:
+                    if (tag == 0x5D) { parse_f11: { u32 tmp; if (!input->ReadLittleEndian32Fallback(&tmp)) return false; u32 v = tmp; pb_set_has_ext(has_bits, 0x400u); f11 = *reinterpret_cast<float*>(&v); } }
+                    else goto handle_unusual;
+                    if (input->ExpectTag(0x60)) goto parse_f12;
+                    break;
+                case 12:
+                    if (tag == 0x60) { parse_f12: if (!input->ReadVarint32(&f12)) return false; has_bits[0] |= 0x800u; }
+                    else goto handle_unusual;
+                    if (input->ExpectTag(0x6D)) goto parse_f13;
+                    break;
+                case 13:
+                    if (tag == 0x6D) { parse_f13: { u32 tmp; if (!input->ReadLittleEndian32Fallback(&tmp)) return false; u32 v = tmp; pb_set_has_ext(has_bits, 0x1000u); f13 = *reinterpret_cast<float*>(&v); } }
+                    else goto handle_unusual;
+                    if (input->ExpectTag(0x70)) goto parse_f14;
+                    break;
+                case 14:
+                    if (tag == 0x70) { parse_f14: if (!input->ReadVarint32(&f14)) return false; has_bits[0] |= 0x2000u; }
+                    else goto handle_unusual;
+                    if (input->ExpectTag(0x78)) goto parse_f15;
+                    break;
+                case 15:
+                    if (tag == 0x78) { parse_f15: if (!input->ReadVarint32(&f15)) return false; has_bits[0] |= 0x4000u; }
+                    else goto handle_unusual;
+                    if (input->ExpectAtEnd()) return true;
+                    break;
+                default:
+                handle_unusual:
+                    if (tag == 0 || (tag & 7) == 4) return true;
+                    if (!pb_skip_field_stub(input, tag, unknown_fields)) return false;
+                    break;
+            }
+        }
+    }
+};
+
+extern "C" {
+bool pb_merge3_svs_541_141E1C7C0(PbMerge3SubV64StrUtf8_2E5D* m, PbCisExt* i) noexcept { return m->MergePartialFromCodedStream(i); }
+bool pb_merge2_ss3_445_141E21180(PbMerge2SubStrUtf8F3_2ED6* m, PbCisExt* i) noexcept { return m->MergePartialFromCodedStream(i); }
+bool pb_merge3_sev_457_141DD0A30(PbMerge3SubEnumV64* m, PbCisExt* i) noexcept { return m->MergePartialFromCodedStream(i); }
+bool pb_merge2_se_354_141D99040(PbMerge2SubEnum* m, PbCisExt* i) noexcept { return m->MergePartialFromCodedStream(i); }
+bool pb_merge4_srsbs_629_141E60D10(PbMerge4SubRepSubBoolSub* m, PbCisExt* i) noexcept { return m->MergePartialFromCodedStream(i); }
+bool pb_merge15_stats_1791_141F5F2C0(PbMerge15Stats* m, PbCisExtF32* i) noexcept { return m->MergePartialFromCodedStream(i); }
+}
+
 } // namespace wow
