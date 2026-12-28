@@ -9,6 +9,7 @@ extern "C" void* db2_alloc_14020BCA0(size_t sz, u32 align, const char* file, u32
 extern "C" void  db2_copy_18_14086BEB0(void* dst, const void* src);
 extern "C" void  db2_copy_28_14086BDB0(void* dst, const void* src);
 extern "C" bool  db2_casc_read_1405AFBC0(void* handle, void* dst, u32 sz, u32* out_read, u32 z, i32 neg1);
+extern "C" bool  db2_parse_file_140866D40(void* db, void* handle, bool log_on_fail);
 extern "C" void  db2_get_file_name_1405AC5B0(void* handle, char* buf, u32 sz);
 extern "C" void  db2_str_fmt2_1402012B0(char* buf, const char* fmt, u32 expected, u32 got);
 extern "C" void  db2_log_err_read_1402050D0(u32 cat, u32 a, u32 b, const char* fmt, const char* tbl, const char* fname, const char* err);
@@ -482,6 +483,161 @@ extern "C" void db2_push_heap_16_14085E540(WowDb2KeyPair16* first, int64_t top, 
         hole = p;
     }
     first[hole] = *val;
+}
+
+bool WowClientDB2::load_from_casc_140866BE0(bool log_on_fail) noexcept {
+    if (flag_1c1) {
+        db2_log_error_1402050D0(0x85100086u, 0, 0, kDb2Err1);
+    }
+    if (!v090()) {
+        if (log_on_fail) {
+            db2_log_error_1402050D0(0x85100086u, 0, 0, kDb2Err2);
+        }
+        v028(true);
+        return false;
+    }
+    void* handle = nullptr;
+    u32 id = meta->id;
+    char name_buf[0x104];
+    db2_table_name_1423891D0(id, name_buf, 0x104);
+    if (!db2_casc_open_1405AF4D0(id, &handle, 0)) {
+        if (log_on_fail) {
+            char err[0x100];
+            db2_errstr_1405ACE10(err, 0x100);
+            db2_log_err_reload_1402050D0(0x85100086u, 0, 0, kDb2FmtOpenFile, name_buf, err);
+        }
+        v028(true);
+        return false;
+    }
+    bool ok = db2_parse_file_140866D40(this, handle, log_on_fail);
+    v0a0(handle);
+    return ok;
+}
+
+static __forceinline void db2_make_heap_16_inl(WowDb2KeyPair16* first, WowDb2KeyPair16* last) noexcept {
+    int64_t bottom = last - first;
+    if (bottom < 2) return;
+    int64_t top = (bottom >> 1) - 1;
+    int64_t ridx = 2 * top + 2;
+    for (;;) {
+        WowDb2KeyPair16 val = first[top];
+        int64_t hole = top;
+        int64_t idx = ridx;
+        while (idx < bottom) {
+            const WowDb2KeyPair16& x = first[idx];
+            const WowDb2KeyPair16& y = first[idx - 1];
+            if (db2_keypair_less(x, y)) --idx;
+            first[hole] = first[idx];
+            hole = idx;
+            idx = 2 * idx + 2;
+        }
+        if (idx == bottom) {
+            first[hole] = first[idx - 1];
+            hole = idx - 1;
+        }
+        for (int64_t p = (hole - 1) >> 1; hole > top && db2_keypair_less(first[p], val); p = (hole - 1) >> 1) {
+            first[hole] = first[p];
+            hole = p;
+        }
+        first[hole] = val;
+        if (top == 0) break;
+        --top;
+        ridx -= 2;
+    }
+}
+
+static __forceinline void db2_sort_heap_16_inl(WowDb2KeyPair16* first, WowDb2KeyPair16* last) noexcept {
+    while (last - first > 1) {
+        --last;
+        WowDb2KeyPair16 val = *last;
+        *last = *first;
+        int64_t bottom = last - first;
+        int64_t hole = 0;
+        int64_t idx = 2;
+        while (idx < bottom) {
+            const WowDb2KeyPair16& x = first[idx];
+            const WowDb2KeyPair16& y = first[idx - 1];
+            if (db2_keypair_less(x, y)) --idx;
+            first[hole] = first[idx];
+            hole = idx;
+            idx = 2 * idx + 2;
+        }
+        if (idx == bottom) {
+            first[hole] = first[idx - 1];
+            hole = idx - 1;
+        }
+        for (int64_t p = (hole - 1) >> 1; hole > 0 && db2_keypair_less(first[p], val); p = (hole - 1) >> 1) {
+            first[hole] = first[p];
+            hole = p;
+        }
+        first[hole] = val;
+    }
+}
+
+extern "C" void db2_heapsort_16_14085F4E0(WowDb2KeyPair16* first, WowDb2KeyPair16* last, u8 /*flag*/) noexcept {
+    db2_make_heap_16_inl(first, last);
+    db2_sort_heap_16_inl(first, last);
+}
+
+static __forceinline void db2_make_heap_ptr_inl(void** first, void** last, Db2VoidPred pred) noexcept {
+    int64_t bottom = last - first;
+    if (bottom < 2) return;
+    int64_t top = (bottom >> 1) - 1;
+    int64_t ridx = 2 * top + 2;
+    for (;;) {
+        void* val = first[top];
+        int64_t hole = top;
+        int64_t idx = ridx;
+        while (idx < bottom) {
+            if (pred(first[idx], first[idx - 1])) --idx;
+            first[hole] = first[idx];
+            hole = idx;
+            idx = 2 * idx + 2;
+        }
+        if (idx == bottom) {
+            first[hole] = first[idx - 1];
+            hole = idx - 1;
+        }
+        for (int64_t p = (hole - 1) >> 1; hole > top && pred(first[p], val); p = (hole - 1) >> 1) {
+            first[hole] = first[p];
+            hole = p;
+        }
+        first[hole] = val;
+        if (top == 0) break;
+        --top;
+        ridx -= 2;
+    }
+}
+
+static __forceinline void db2_sort_heap_ptr_inl(void** first, void** last, Db2VoidPred pred) noexcept {
+    while (last - first > 1) {
+        --last;
+        void* val = *last;
+        *last = *first;
+        int64_t bottom = last - first;
+        int64_t hole = 0;
+        int64_t idx = 2;
+        while (idx < bottom) {
+            if (pred(first[idx], first[idx - 1])) --idx;
+            first[hole] = first[idx];
+            hole = idx;
+            idx = 2 * idx + 2;
+        }
+        if (idx == bottom) {
+            first[hole] = first[idx - 1];
+            hole = idx - 1;
+        }
+        for (int64_t p = (hole - 1) >> 1; hole > 0 && pred(first[p], val); p = (hole - 1) >> 1) {
+            first[hole] = first[p];
+            hole = p;
+        }
+        first[hole] = val;
+    }
+}
+
+extern "C" void db2_heapsort_ptr_14085F150(void** first, void** last, Db2VoidPred pred) noexcept {
+    db2_make_heap_ptr_inl(first, last, pred);
+    db2_sort_heap_ptr_inl(first, last, pred);
 }
 
 } // namespace wow

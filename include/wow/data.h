@@ -187,7 +187,7 @@ struct WowClientDB2 {
     virtual void v060(); virtual void v068();
     virtual void v070(); virtual void v078(); virtual void v080(); virtual void v088();
     virtual bool v090();
-    virtual void v098(); virtual void v0a0(); virtual void v0a8(); virtual void v0b0();
+    virtual void v098(); virtual void v0a0(void* handle); virtual void v0a8(); virtual void v0b0();
     virtual void v0b8(); virtual void v0c0(); virtual void v0c8(); virtual void v0d0();
     virtual void v0d8(); virtual void v0e0(); virtual void v0e8(); virtual void v0f0();
     virtual void v0f8();
@@ -235,6 +235,7 @@ struct WowClientDB2 {
     void release_slot_idx_140868CE0(u32 idx, void* mem) noexcept;
     u32 get_slot_size_1408648B0(u32 idx) noexcept;
     bool read_exact_140866920(void* handle, void* dst, u32 size, bool log_on_fail) noexcept;
+    bool load_from_casc_140866BE0(bool log_on_fail) noexcept;
 };
 
 struct WowDb2KeyPair16 {
