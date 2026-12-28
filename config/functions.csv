@@ -19003,6 +19003,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001402A9980,0x002A9980,5,sub_1402A9980,matched,src/game/block_010.cpp,0x0299918C
 0x00000001402a9990,0x002a9990,164,sv_emplace_reserve_1402a9990,matched,src/game/sv_emplace_reserve.cpp,
 0x00000001402A9A40,0x002A9A40,100,sub_1402A9A40,matched,src/game/gx_api.cpp,
+0x1402A9AB0,0x2A9AB0,135,dbc_vec_inner_50_28_clear_1402A9AB0,matched,src/data/dbc_types.cpp,
 0x00000001402A9BF0,0x2A9BF0,142,sub_1402A9BF0,wip,src/game/block_010.cpp,
 0x00000001402A9C50,0x2A9C50,46,sub_1402A9C50,wip,src/game/block_010.cpp,0x0298F634
 0x00000001402A9C80,0x2A9C80,99,sub_1402A9C80,wip,src/game/block_010.cpp,
@@ -55687,6 +55688,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001408820E0,0x8820E0,224,dbc_vec_copy_16b_1408820E0,matched,src/data/dbc_types.cpp,
 0x00000001408821c0,0x008821c0,18,cfg18_1408821c0,matched,src/game/cfg_lifter_v18_xor_memalu.cpp,
 0x1408821E0,0x8821E0,105,db2_table_base_copy_ctor_1408821E0,matched,src/data/dbc_types.cpp,
+0x140882250,0x882250,142,db2_table_simple_copy_ctor_140882250,matched,src/data/dbc_types.cpp,
+0x1408822E0,0x8822E0,355,db2_table_vec16_copy_ctor_1408822E0,matched,src/data/dbc_types.cpp,
 0x140882450,0x882450,379,db2_table_copy_ctor_140882450,matched,src/data/dbc_types.cpp,
 0x00000001408825D0,0x008825D0,127,sub_1408825D0,matched,src/game/vsv_dtor.cpp,
 0x0000000140882650,0x00882650,127,sub_140882650,matched,src/game/vsv_dtor.cpp,
@@ -158141,7 +158144,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x1418f8656,0x018F8656,16,pb_1,matched,src/core/blz_containers.cpp,
 0x1418f866c,0x018F866C,16,pb_1,matched,src/core/blz_containers.cpp,
 0x1418f867c,0x018F867C,16,pb_1,matched,src/core/blz_containers.cpp,
-0x00000001418F86B7,0x18F86B7,308,sub_1418F86B7,wip,src/game/block_099.cpp,0x02AC97D0
+0x1418F8750,0x18F8750,31,dbc_inner_vec_80_08_dtor_1418F8750,matched,src/data/dbc_types.cpp,
 0x00000001418F8780,0x018F8780,39,sub_1418F8780,matched,src/game/gx_api.cpp,
 0x00000001418F87B0,0x018F87B0,43,sub_1418F87B0,matched,src/game/gx_api.cpp,
 0x00000001418F87EB,0x18F87EB,13,sub_1418F87EB,wip,src/game/block_099.cpp,0x02AC97E4

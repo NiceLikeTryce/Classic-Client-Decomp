@@ -720,4 +720,46 @@ Db2TableSubTyped<u8, true>* db2_table_copy_ctor_u8_140881360(void* m, const Db2T
 Db2TableSubTyped<u32, false>* db2_table_copy_ctor_u32_140881AE0(void* m, const Db2TableSubTyped<u32, false>* s) noexcept { return new (m) Db2TableSubTyped<u32, false>(*s); }
 }
 
+// Verified 100.00% mm=0 DB2TableSimpleSub & DB2TableVec16Sub copy constructors:
+struct Db2TableSimpleSub : Db2TableBase {
+    u8 vec78[0x18];
+    __declspec(noinline) Db2TableSimpleSub(const Db2TableSimpleSub& src) noexcept
+        : Db2TableBase(src) {
+        vtbl = kDb2SubVtbl;
+        db2_copy_vec90_stub(vec78, src.vec78);
+    }
+};
+
+struct Db2Elem16Copy { u64 a, b; };
+struct Db2TableVec16 {
+    Db2Elem16Copy* data;
+    u64 size;
+    u64 cap_bits;
+    __forceinline Db2TableVec16(const Db2TableVec16& src) noexcept : data(nullptr), size(0), cap_bits(0) {
+        const char* f = kDbcTypesFile;
+        Db2Elem16Copy* e = src.data + src.size;
+        Db2Elem16Copy* b = src.data;
+        u64 cnt = static_cast<u64>(e - b);
+        Db2Elem16Copy* mem = static_cast<Db2Elem16Copy*>(dbc_alloc(cnt * sizeof(Db2Elem16Copy), 0x24u, f, dbc_fnv1a(f), 0xFB, 0));
+        data = mem;
+        cap_bits = cnt & 0x7FFFFFFFFFFFFFFFULL;
+        while (b != e) *mem++ = *b++;
+        size = cnt;
+    }
+};
+
+struct Db2TableVec16Sub : Db2TableBase {
+    Db2TableVec16 entries;
+    __declspec(noinline) Db2TableVec16Sub(const Db2TableVec16Sub& src) noexcept
+        : Db2TableBase(src), entries((vtbl = kDb2SubVtbl, src.entries)) {}
+};
+
+// Verified 100.00% mm=0 (4 new exact Tier 1 DB2/container functions = +663B, zero overlap):
+extern "C" {
+Db2TableSimpleSub* db2_table_simple_copy_ctor_140882250(void* m, const Db2TableSimpleSub* s) noexcept { return new (m) Db2TableSimpleSub(*s); }
+Db2TableVec16Sub* db2_table_vec16_copy_ctor_1408822E0(void* m, const Db2TableVec16Sub* s) noexcept { return new (m) Db2TableVec16Sub(*s); }
+void dbc_vec_inner_50_28_clear_1402A9AB0(DbcOuterVec<DbcInnerVecNoNullElem<0x50, 0x28, -6, false>>* v) noexcept { v->clear(); }
+void dbc_inner_vec_80_08_dtor_1418F8750(DbcInnerVecNoNullElem<0x80, 0x08, -6, false>* v) noexcept { v->~DbcInnerVecNoNullElem(); }
+}
+
 } // namespace wow
