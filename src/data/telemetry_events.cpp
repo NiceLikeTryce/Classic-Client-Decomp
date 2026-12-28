@@ -24,6 +24,10 @@ static const char kTcpQualityPbFile[] =
     "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-patch-1_14_2-branch\\"
     "Build-Packages\\telemetry-standard-messages-blizzard\\1.0.1\\src\\standard\\network\\tcp_quality_sample.pb.h";
 
+static const char kAlertPbFile[] =
+    "D:\\BuildServer\\WoW\\1\\work\\shared-checkout\\branches\\wow-patch-1_14_2-branch\\"
+    "Build-Packages\\telemetry-standard-messages-blizzard\\1.0.1\\src\\standard\\alert.pb.h";
+
 static __forceinline u32 telev_fnv1a(const char* s, u32 h = 0x811c9dc5u) noexcept {
     while (u32 c = static_cast<u8>(*s++)) {
         h = (c ^ h) * 0x01000193u;
@@ -72,18 +76,41 @@ struct TelevCodedOutputStream {
     ~TelevCodedOutputStream() noexcept;                          // 0x1403CFCE0
 };
 
+struct TelevRepeatedStr {
+    TelevBlzStr** elements;       // +0x00
+    int32_t       current_size;   // +0x08
+    int32_t       allocated_size; // +0x0C
+    int32_t       total_size;     // +0x10
+};
+
 extern "C" {
-    void* telev_smem_alloc(size_t sz, u32 tag, const char* file, u32 hash, int line) noexcept; // 0x14020ACE0
-    u32   telev_read_tag_fallback(TelevCodedInputStream* in) noexcept;                         // 0x1403D0700
-    bool  telev_read_v32_fb(TelevCodedInputStream* in, u32* out) noexcept;                     // 0x1403D0940
-    bool  telev_read_v64_fb(TelevCodedInputStream* in, u64* out) noexcept;                     // 0x1403D0A70
-    bool  telev_read_le32_fb(TelevCodedInputStream* in, u32* out) noexcept;                    // 0x1403D01E0
-    bool  telev_read_string(TelevCodedInputStream* in, TelevBlzStr* out) noexcept;             // 0x1403D1BA0
-    bool  telev_read_msg_wrap(TelevCodedInputStream* in, void* msg) noexcept;                  // 0x1403C6DB0
-    void* telev_tcp_mut_f37a(void* self) noexcept;                                             // 0x1403C8F50
-    void* telev_tcp_mut_f392(void* self) noexcept;                                             // 0x1403C8E80
-    bool  telev_skip_field_cos(TelevCodedInputStream* in, u32 tag, TelevCodedOutputStream* cos) noexcept; // 0x1403D1E60
+    void*        telev_smem_alloc(size_t sz, u32 tag, const char* file, u32 hash, int line) noexcept; // 0x14020ACE0
+    u32          telev_read_tag_fallback(TelevCodedInputStream* in) noexcept;                         // 0x1403D0700
+    bool         telev_read_v32_fb(TelevCodedInputStream* in, u32* out) noexcept;                     // 0x1403D0940
+    bool         telev_read_v64_fb(TelevCodedInputStream* in, u64* out) noexcept;                     // 0x1403D0A70
+    bool         telev_read_le32_fb(TelevCodedInputStream* in, u32* out) noexcept;                    // 0x1403D01E0
+    bool         telev_read_string(TelevCodedInputStream* in, TelevBlzStr* out) noexcept;             // 0x1403D1BA0
+    bool         telev_read_msg_wrap(TelevCodedInputStream* in, void* msg) noexcept;                  // 0x1403C6DB0
+    void*        telev_tcp_mut_f37a(void* self) noexcept;                                             // 0x1403C8F50
+    void*        telev_tcp_mut_f392(void* self) noexcept;                                             // 0x1403C8E80
+    void         telev_rep_str_reserve(TelevRepeatedStr* rep, int new_size) noexcept;                 // 0x1403CEBB0
+    TelevBlzStr* telev_new_blz_str() noexcept;                                                        // 0x1403CEB30
+    bool         telev_skip_field_cos(TelevCodedInputStream* in, u32 tag, TelevCodedOutputStream* cos) noexcept; // 0x1403D1E60
     extern TelevBlzStr* g_telev_empty_string;
+}
+
+static __forceinline TelevBlzStr* telev_rep_str_add(TelevRepeatedStr* rep) noexcept {
+    if (rep->current_size < rep->allocated_size) {
+        return rep->elements[rep->current_size++];
+    }
+    if (rep->allocated_size == rep->total_size) {
+        telev_rep_str_reserve(rep, rep->total_size + 1);
+    }
+    TelevBlzStr* s = telev_new_blz_str();
+    ++rep->allocated_size;
+    rep->elements[rep->current_size] = s;
+    ++rep->current_size;
+    return s;
 }
 
 static __forceinline void telev_set_has(u32* bits, u32 mask) noexcept {
@@ -238,6 +265,30 @@ struct TelemetryTcpQualitySample {
     u64          field_102;      // +0x68
     u32          field_105;      // +0x70
     u32          field_106;      // +0x74
+};
+
+struct TelemetryAlert {
+    void*            vtable;         // +0x00
+    TelevBlzStr      unknown_fields; // +0x08
+    u32              has_bits;       // +0x30
+    u32              pad34;          // +0x34
+    TelevBlzStr*     field_1;        // +0x38 (0x1A1)
+    TelevBlzStr*     field_2;        // +0x40 (0x1ED)
+    TelevBlzStr*     field_3;        // +0x48 (0x239)
+    TelevBlzStr*     field_4;        // +0x50 (0x285)
+    u64              field_5;        // +0x58
+    TelevBlzStr*     field_7;        // +0x60 (0x301)
+    TelevRepeatedStr field_8;        // +0x68
+    TelevRepeatedStr field_9;        // +0x80
+    TelevBlzStr*     field_10;       // +0x98 (0x3B9)
+    u32              field_6;        // +0xA0
+    u32              field_15;       // +0xA4
+    TelevRepeatedStr field_11;       // +0xA8
+    TelevRepeatedStr field_12;       // +0xC0
+    TelevRepeatedStr field_13;       // +0xD8
+    TelevBlzStr*     field_14;       // +0xF0 (0x4A7)
+    TelevBlzStr*     field_16;       // +0xF8 (0x50B)
+    TelevRepeatedStr field_17;       // +0x100
 };
 
 extern "C" {
@@ -649,6 +700,152 @@ __declspec(noinline) bool telemetry_tcp_quality_merge_1403C7D30(TelemetryTcpQual
                 } else {
                     goto handle_unknown;
                 }
+                break;
+            default:
+            handle_unknown:
+                if (!tag || (tag & 7) == 4) return true;
+                if (!telev_skip_field_cos(input, tag, &cos)) return false;
+                break;
+        }
+    }
+}
+
+// 5. 0x1403BC890 (3,336B) — standard/alert.pb.h
+__declspec(noinline) bool telemetry_alert_merge_1403BC890(TelemetryAlert* self, TelevCodedInputStream* input) noexcept {
+    TelevStringOutputStream sos(&self->unknown_fields);
+    TelevCodedOutputStream cos(&sos);
+    for (;;) {
+        u32 tag;
+        bool ok = telev_read_tag_16383(input, &tag);
+        input->last_tag = tag;
+        if (!ok) goto handle_unknown;
+        switch (static_cast<int32_t>(tag >> 3)) {
+            case 1:
+                if (tag == 0x0A) {
+                    if (!telev_read_string(input, telev_mut_str(kAlertPbFile, &self->has_bits, 0x01u, &self->field_1, 0x1A1))) return false;
+                    if (telev_expect_tag_1(input, 0x12)) goto parse_field_2;
+                } else goto handle_unknown;
+                break;
+            case 2:
+                if (tag == 0x12) {
+                parse_field_2:
+                    if (!telev_read_string(input, telev_mut_str(kAlertPbFile, &self->has_bits, 0x02u, &self->field_2, 0x1ED))) return false;
+                    if (telev_expect_tag_1(input, 0x1A)) goto parse_field_3;
+                } else goto handle_unknown;
+                break;
+            case 3:
+                if (tag == 0x1A) {
+                parse_field_3:
+                    if (!telev_read_string(input, telev_mut_str(kAlertPbFile, &self->has_bits, 0x04u, &self->field_3, 0x239))) return false;
+                    if (telev_expect_tag_1(input, 0x22)) goto parse_field_4;
+                } else goto handle_unknown;
+                break;
+            case 4:
+                if (tag == 0x22) {
+                parse_field_4:
+                    if (!telev_read_string(input, telev_mut_str(kAlertPbFile, &self->has_bits, 0x08u, &self->field_4, 0x285))) return false;
+                    if (telev_expect_tag_1(input, 0x28)) goto parse_field_5;
+                } else goto handle_unknown;
+                break;
+            case 5:
+                if (tag == 0x28) {
+                parse_field_5:
+                    if (!telev_read_v64(input, &self->field_5)) return false;
+                    self->has_bits |= 0x10u;
+                    if (telev_expect_tag_1(input, 0x30)) goto parse_field_6;
+                } else goto handle_unknown;
+                break;
+            case 6:
+                if (tag == 0x30) {
+                parse_field_6:
+                    if (!telev_read_v32(input, &self->field_6)) return false;
+                    self->has_bits |= 0x20u;
+                    if (telev_expect_tag_1(input, 0x3A)) goto parse_field_7;
+                } else goto handle_unknown;
+                break;
+            case 7:
+                if (tag == 0x3A) {
+                parse_field_7:
+                    if (!telev_read_string(input, telev_mut_str(kAlertPbFile, &self->has_bits, 0x40u, &self->field_7, 0x301))) return false;
+                    if (telev_expect_tag_1(input, 0x42)) goto parse_field_8;
+                } else goto handle_unknown;
+                break;
+            case 8:
+                if (tag == 0x42) {
+                parse_field_8:
+                    if (!telev_read_string(input, telev_rep_str_add(&self->field_8))) return false;
+                    if (telev_expect_tag_1(input, 0x42)) goto parse_field_8;
+                    if (telev_expect_tag_1(input, 0x4A)) goto parse_field_9;
+                } else goto handle_unknown;
+                break;
+            case 9:
+                if (tag == 0x4A) {
+                parse_field_9:
+                    if (!telev_read_string(input, telev_rep_str_add(&self->field_9))) return false;
+                    if (telev_expect_tag_1(input, 0x4A)) goto parse_field_9;
+                    if (telev_expect_tag_1(input, 0x52)) goto parse_field_10;
+                } else goto handle_unknown;
+                break;
+            case 10:
+                if (tag == 0x52) {
+                parse_field_10:
+                    if (!telev_read_string(input, telev_mut_str(kAlertPbFile, &self->has_bits, 0x200u, &self->field_10, 0x3B9))) return false;
+                    if (telev_expect_tag_1(input, 0x5A)) goto parse_field_11;
+                } else goto handle_unknown;
+                break;
+            case 11:
+                if (tag == 0x5A) {
+                parse_field_11:
+                    if (!telev_read_string(input, telev_rep_str_add(&self->field_11))) return false;
+                    if (telev_expect_tag_1(input, 0x5A)) goto parse_field_11;
+                    if (telev_expect_tag_1(input, 0x62)) goto parse_field_12;
+                } else goto handle_unknown;
+                break;
+            case 12:
+                if (tag == 0x62) {
+                parse_field_12:
+                    if (!telev_read_string(input, telev_rep_str_add(&self->field_12))) return false;
+                    if (telev_expect_tag_1(input, 0x62)) goto parse_field_12;
+                    if (telev_expect_tag_1(input, 0x6A)) goto parse_field_13;
+                } else goto handle_unknown;
+                break;
+            case 13:
+                if (tag == 0x6A) {
+                parse_field_13:
+                    if (!telev_read_string(input, telev_rep_str_add(&self->field_13))) return false;
+                    if (telev_expect_tag_1(input, 0x6A)) goto parse_field_13;
+                    if (telev_expect_tag_1(input, 0x72)) goto parse_field_14;
+                } else goto handle_unknown;
+                break;
+            case 14:
+                if (tag == 0x72) {
+                parse_field_14:
+                    if (!telev_read_string(input, telev_mut_str(kAlertPbFile, &self->has_bits, 0x2000u, &self->field_14, 0x4A7))) return false;
+                    if (telev_expect_tag_1(input, 0x78)) goto parse_field_15;
+                } else goto handle_unknown;
+                break;
+            case 15:
+                if (tag == 0x78) {
+                parse_field_15:
+                    if (!telev_read_v32(input, &self->field_15)) return false;
+                    self->has_bits |= 0x4000u;
+                    if (telev_expect_tag_2(input, 0x82, 0x01)) goto parse_field_16;
+                } else goto handle_unknown;
+                break;
+            case 16:
+                if (tag == 0x82) {
+                parse_field_16:
+                    if (!telev_read_string(input, telev_mut_str(kAlertPbFile, &self->has_bits, 0x8000u, &self->field_16, 0x50B))) return false;
+                    if (telev_expect_tag_2(input, 0x8A, 0x01)) goto parse_field_17;
+                } else goto handle_unknown;
+                break;
+            case 17:
+                if (tag == 0x8A) {
+                parse_field_17:
+                    if (!telev_read_string(input, telev_rep_str_add(&self->field_17))) return false;
+                    if (telev_expect_tag_2(input, 0x8A, 0x01)) goto parse_field_17;
+                    if (telev_at_end(input)) return true;
+                } else goto handle_unknown;
                 break;
             default:
             handle_unknown:
