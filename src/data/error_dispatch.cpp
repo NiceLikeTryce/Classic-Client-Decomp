@@ -3684,4 +3684,200 @@ extern "C" i32 od_unit_action_check_14125C1C0(void* a1, u32 id, const void* g) {
     return c5c_act_14132ab30(u, id);
 }
 
+extern "C" {
+    OdTSNode* ts_head_140211980(OdTSList* l);
+    i32       ts_end_14124b660(OdTSNode* n);
+    OdTSLink* ts_link_14124b6a0(OdTSList* l, OdTSNode* n);
+    void      ts_unlink_1412599d0(OdTSList* l, OdTSNode* n);
+    OdTSNode* ts_from_14124cdb0(void* p);
+    void      ts_cb_14124b850(void* self, OdTSNode* n, u32 mode, void* arg);
+    void      ts_cb2_14124b950(void* self, OdTSNode* n);
+    void      ts_cb3_14124b9e4(void* self, OdTSNode* n);
+    u32       ts_hash_1412453f0(const void* key);
+    OdTSList* ts_bucket_1412049b0(void* buckets, u32 idx);
+    i32       ts_eq_141204910(const void* k1, const void* k2);
+
+    OdPay4D1* d41_get_140228f80(void* b);
+    void      d41_set_1417a93e0(OdPay4D1* p, u32 val, u32 a);
+    void      d41_err_1415d9a00(u32 code);
+
+    OdPay3E2* e32_get_140228f80(void* b);
+    void      e32_flag_141849470(void* p, u32 on);
+    void      e32_time_14109b240(float sec);
+    void*     e32_me_1412459a0();
+    bool      e32_cmp_140b8e950(void* a, void* b);
+    void      e32_stop_14109b220();
+    u32       e32_ctx_1402a7af0();
+    void*     e32_lookup_141485370(void* g, u32 ctx, const char* file, u32 line);
+    void      e32_act_1413338f0(void* u);
+    extern const char kFile_3e2[];
+
+    char      u38_cls_141245390(void* sub180);
+    bool      u38_chk_141356080(OdUnit388* u);
+    bool      u38_can_14124a170(OdUnit388* u);
+    OdRec388* u38_rec_14135a110(OdUnit388* u);
+    u32       u38_word_141246fc0(OdUnit388* u, i32 idx);
+}
+
+__forceinline u32       OdTSNode::get_hash() const { return hash; }
+__forceinline OdTSNode* OdTSLink::get_next() { return next; }
+__forceinline OdTSNode* OdTSLink::get_prev_node() { return ts_from_14124cdb0(prev->prev); }
+__forceinline OdTSNode* OdTSList::head() { return ts_head_140211980(this); }
+__forceinline OdTSLink* OdTSList::link(OdTSNode* n) { return ts_link_14124b6a0(this, n); }
+__forceinline void      OdTSList::unlink(OdTSNode* n) { ts_unlink_1412599d0(this, n); }
+__forceinline OdTSNode* OdTSList::next_of(OdTSNode* n) { return link(n)->get_next(); }
+__forceinline OdTSNode* OdTSList::prev_of(OdTSNode* n) { return link(n)->get_prev_node(); }
+__forceinline i32       OdTSHash524::initialized() const { return buckets.mask != 0xffffffffu; }
+__forceinline OdTSList* OdTSBucketArr::at(u64 idx) { return ts_bucket_1412049b0(this, static_cast<u32>(idx)); }
+__forceinline i32       OdTSKey524::eq(const OdTSKey524* o) const { return ts_eq_141204910(this, o); }
+
+static __forceinline u32 od_ts_slot_idx(u32 h, u32 m) { return h % m; }
+static __forceinline u32 od_bit_shl_one(u32 val, i32 b) { return val << b; }
+
+#define OD_TS_STEP_FWD(list, cur, next) (ts_end_14124b660(cur) ? false : ((next) = (list)->next_of(cur), true))
+#define OD_TS_STEP_REV(list, cur, next) ((cur) ? ((next) = (list)->prev_of(cur), true) : false)
+
+extern "C" void od_tslist_drain_mode_141240DAC(void* self, OdTSList* list, u32 mode, void* arg) {
+    if (mode == 2) {
+        for (OdTSNode* cur = list->head(), *next = nullptr;
+             OD_TS_STEP_FWD(list, cur, next);
+             cur = next) {
+            list->unlink(cur);
+            ts_cb_14124b850(self, cur, mode, arg);
+        }
+    } else {
+        for (OdTSNode* cur = ts_from_14124cdb0(list->tail->prev), *next = nullptr;
+             OD_TS_STEP_REV(list, cur, next);
+             cur = next) {
+            list->unlink(cur);
+            ts_cb_14124b850(self, cur, mode, arg);
+        }
+    }
+}
+
+extern "C" void od_tslist_drain_rev_141240F24(void* self, OdTSList* list) {
+    for (OdTSNode* cur = ts_from_14124cdb0(list->tail->prev), *next = nullptr;
+         OD_TS_STEP_REV(list, cur, next);
+         cur = next) {
+        list->unlink(cur);
+        ts_cb2_14124b950(self, cur);
+    }
+}
+
+extern "C" void od_tslist_drain_fwd_141240FC8(void* self, OdTSList* list) {
+    for (OdTSNode* cur = list->head(), *next = nullptr;
+         OD_TS_STEP_FWD(list, cur, next);
+         cur = next) {
+        list->unlink(cur);
+        ts_cb3_14124b9e4(self, cur);
+    }
+}
+
+extern "C" OdTSNode* od_tshash_find_141252428(OdTSHash524* tbl, const OdTSKey524* key) {
+    if (tbl->initialized()) {
+        u32 hash = ts_hash_1412453f0(key);
+        OdTSList* list = tbl->buckets.at(od_ts_slot_idx(hash, tbl->buckets.mask));
+        for (OdTSNode* cur = list->head(), *next = nullptr;
+             OD_TS_STEP_FWD(list, cur, next);
+             cur = next) {
+            if (cur->get_hash() == hash && reinterpret_cast<OdTSKey524*>(cur->key)->eq(key)) {
+                return cur;
+            }
+        }
+    }
+    return nullptr;
+}
+
+extern "C" void od_item_result_err_14124D1B0(OdPkt4D1* pkt) {
+    if (d41_get_140228f80(pkt->buf)->f14 == 1) {
+        d41_set_1417a93e0(d41_get_140228f80(pkt->buf), d41_get_140228f80(pkt->buf)->f10, 0);
+    }
+    switch (d41_get_140228f80(pkt->buf)->f14) {
+    case 1:
+    case 7:
+        d41_err_1415d9a00(0x26);
+        break;
+    case 3:
+        d41_err_1415d9a00(0x1a);
+        break;
+    case 6:
+        break;
+    case 8:
+        d41_err_1415d9a00(0x15);
+        break;
+    case 2:
+        d41_err_1415d9a00(0x29);
+        break;
+    case 0xb:
+        d41_err_1415d9a00(6);
+        break;
+    case 0xc:
+        d41_err_1415d9a00(8);
+        break;
+    case 4:
+        d41_err_1415d9a00(0x25);
+        break;
+    case 5:
+        d41_err_1415d9a00(0x27);
+        break;
+    case 0xd:
+        d41_err_1415d9a00(0x1a);
+        break;
+    default:
+        d41_err_1415d9a00(0x1a);
+        break;
+    }
+}
+
+extern "C" void od_logout_status_14123E200(OdPkt3E2* pkt) {
+    switch (e32_get_140228f80(pkt->buf)->f10) {
+    case 0:
+        e32_flag_141849470(e32_get_140228f80(pkt->buf), 1);
+        break;
+    case 1:
+        e32_flag_141849470(e32_get_140228f80(pkt->buf), 0);
+        e32_time_14109b240(static_cast<float>(e32_get_140228f80(pkt->buf)->f14) / 1000.0f);
+        break;
+    case 3:
+    default: {
+        OdPay3E2* p = e32_get_140228f80(pkt->buf);
+        void* me = e32_me_1412459a0();
+        if (e32_cmp_140b8e950(p, me)) {
+            e32_stop_14109b220();
+        }
+        break;
+    }
+    }
+}
+
+extern "C" void od_unit_logout_ack_14123E2D8(OdPkt3E2* pkt) {
+    u32 ctx = e32_ctx_1402a7af0();
+    OdPay3E2* p = e32_get_140228f80(pkt->buf);
+    void* u = e32_lookup_141485370(p, ctx, kFile_3e2, 0x1d00);
+    if (u) {
+        e32_act_1413338f0(u);
+        e32_flag_141849470(e32_get_140228f80(pkt->buf), 1);
+    }
+}
+
+extern "C" bool od_unit_flag_match_14123888C(OdUnit388* a, OdUnit388* b) {
+    if (a->is_skip_v378()) return false;
+    if (u38_cls_141245390(b->sub180) != 0x19 && !u38_chk_141356080(b)) return false;
+    if (!u38_can_14124a170(a)) return false;
+    OdRec388* rec = u38_rec_14135a110(b);
+    if (rec) {
+        for (i32 i = 0; i < 8u; ++i) {
+            if (rec->types[i] != 2) continue;
+            i32 idx = rec->ids[i] - 1;
+            i32 word = idx / 32;
+            i32 bit = idx % 32;
+            if (word >= 2) continue;
+            u32 mask = od_bit_shl_one(1u, bit);
+            u32 word_val = u38_word_141246fc0(a, word);
+            if (word_val & mask) return true;
+        }
+    }
+    return false;
+}
+
 } // namespace wow
