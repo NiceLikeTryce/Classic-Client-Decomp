@@ -3,6 +3,7 @@
 #include "wow/data.h"
 #include "wow/stub.h"
 #include <cstdint>
+#include <cstring>
 #include <new>
 
 namespace wow {
@@ -318,6 +319,105 @@ void db2_insert_entry_u16_u16_140878330(Db2InsertSubTable<Db2IdxPair4, u16, u16>
 void db2_insert_entry_u32_u8_140878C30(Db2InsertSubTable<Db2IdxQuad8B, u32, u8>* t, u32 id, u8 idx) noexcept { t->insert_entry(id, idx); }
 void db2_insert_entry_u32_u16_1408795B0(Db2InsertSubTable<Db2IdxQuad8, u32, u16>* t, u32 id, u16 idx) noexcept { t->insert_entry(id, idx); }
 void db2_insert_entry_u32_u32_140879E50(Db2InsertSubTable<Db2IdxQuad8D, u32, u32>* t, u32 id, u32 idx) noexcept { t->insert_entry(id, idx); }
+}
+
+// Verified 100.00% mm=0 DB2 index destructors, scalar deleting destructors, and fill_n:
+extern "C" void dbc_delete(void* ptr, size_t sz);
+extern const void* kDb2BaseVtbl[];
+extern const void* kDb2SubVtbl[];
+
+struct Db2VecFree {
+    void* data;
+    u64 size;
+    u64 cap : 63;
+    u64 is_inline : 1;
+    __forceinline ~Db2VecFree() noexcept {
+        if (!is_inline) {
+            dbc_free(data, kDbcTypesFile, 0xFF, 0);
+            data = nullptr;
+        }
+    }
+};
+
+struct Db2IndexBase {
+    const void** vtbl;
+    u8 pad08[0x70];
+    __forceinline ~Db2IndexBase() noexcept { vtbl = kDb2BaseVtbl; }
+};
+
+struct Db2IndexDtor : Db2IndexBase {
+    Db2VecFree entries;
+    __declspec(noinline) ~Db2IndexDtor() noexcept {
+        vtbl = kDb2SubVtbl;
+    }
+};
+
+struct Db2IndexScalarDel : Db2IndexBase {
+    Db2VecFree entries;
+    __declspec(noinline) void* scalar_del(unsigned int flags) noexcept {
+        vtbl = kDb2SubVtbl;
+        entries.~Db2VecFree();
+        vtbl = kDb2BaseVtbl;
+        if (flags & 1) dbc_delete(this, 0x90);
+        return this;
+    }
+};
+
+struct Db2SortedIndexScalarDel : Db2IndexBase {
+    Db2VecFree entries;
+    Db2VecFree sorted;
+    __declspec(noinline) void* scalar_del(unsigned int flags) noexcept {
+        sorted.~Db2VecFree();
+        vtbl = kDb2SubVtbl;
+        entries.~Db2VecFree();
+        vtbl = kDb2BaseVtbl;
+        if (flags & 1) dbc_delete(this, 0xA8);
+        return this;
+    }
+};
+
+struct DbcFlatMap40Free {
+    u64 cap;
+    void* buckets;
+    u64 size;
+    u64 tombstones;
+    float max_load;
+    __forceinline ~DbcFlatMap40Free() noexcept {
+        dbc_free(buckets, kDbcTypesFile, 0x103, 0);
+    }
+};
+
+struct DbcVecFlatMap40Free {
+    DbcFlatMap40Free* data;
+    u64 size;
+    u64 cap : 63;
+    u64 is_inline : 1;
+    __declspec(noinline) ~DbcVecFlatMap40Free() noexcept {
+        for (DbcFlatMap40Free* p = data, *e = data + size; p != e; ++p) {
+            p->~DbcFlatMap40Free();
+        }
+        if (!is_inline) {
+            dbc_free(data, kDbcTagExt, -6, 0);
+            data = nullptr;
+        }
+    }
+};
+
+// Verified 100.00% mm=0 (9 new exact Tier 1 DBCTypes.h functions = +1,060B, zero overlap):
+extern "C" {
+void dbc_vec_flatmap40_dtor_140860BB0(DbcVecFlatMap40Free* v) noexcept { v->~DbcVecFlatMap40Free(); }
+void dbc_vec_flatmap40_dtor_140860C40(DbcVecFlatMap40Free* v) noexcept { v->~DbcVecFlatMap40Free(); }
+void* db2_sorted_index_scalar_del_140870C10(Db2SortedIndexScalarDel* o, unsigned int f) noexcept { return o->scalar_del(f); }
+void* db2_sorted_index_scalar_del_1408733E0(Db2SortedIndexScalarDel* o, unsigned int f) noexcept { return o->scalar_del(f); }
+void* db2_index_scalar_del_140874640(Db2IndexScalarDel* o, unsigned int f) noexcept { return o->scalar_del(f); }
+void* db2_index_scalar_del_140875720(Db2IndexScalarDel* o, unsigned int f) noexcept { return o->scalar_del(f); }
+void db2_index_dtor_140882A70(Db2IndexDtor* o) noexcept { o->~Db2IndexDtor(); }
+void db2_index_dtor_140882AD0(Db2IndexDtor* o) noexcept { o->~Db2IndexDtor(); }
+u8* db2_fill_n_u8_1408808C0(u8* dst, ptrdiff_t n, u8 val) noexcept {
+    if (n <= 0) return dst;
+    std::memset(dst, val, static_cast<size_t>(n));
+    return dst + n;
+}
 }
 
 } // namespace wow
