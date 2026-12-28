@@ -244,6 +244,57 @@ struct PbRepeatedExtMsg {
     }
 };
 
+// 8. Generic UnknownFieldSet + SharedCtor RepeatedPtrField<MsgT>::MergeFrom (404B each, mm=0):
+template <size_t MsgSz>
+struct PbMsgUfsShared {
+    const void** vtbl;
+    PbUnknownFieldSet ufs;
+    u8 pad[MsgSz - 0x10];
+    __forceinline PbMsgUfsShared() noexcept : vtbl(kPbMsgVtbl) {
+        pb_msg_shared_ctor_stub(this);
+    }
+};
+
+template <size_t MsgSz>
+struct PbRepeatedUfsShared {
+    PbMsgUfsShared<MsgSz>** elements;
+    i32 current_size;
+    i32 allocated_size;
+    i32 total_size;
+
+    __declspec(noinline) void Reserve(i32 new_size) noexcept;
+
+    __forceinline PbMsgUfsShared<MsgSz>* Add() noexcept {
+        if (current_size < allocated_size) return elements[current_size++];
+        if (allocated_size == total_size) Reserve(total_size + 1);
+        void* mem = blz_alloc5(MsgSz, 0x0B, kPbMsgFile, pb_fnv1a(kPbMsgFile), 0x16C);
+        auto* p = mem ? new (mem) PbMsgUfsShared<MsgSz>() : nullptr;
+        ++allocated_size;
+        elements[current_size++] = p;
+        return p;
+    }
+
+    __declspec(noinline) void MergeFrom(const PbRepeatedUfsShared& other) noexcept {
+        (&other != this) ? (void)0 : (PbLogFinisher() = (PbLogMessage(3, kPbRfFile, 0x3A3) << kPbSelfMergeMsg));
+        Reserve(current_size + other.current_size);
+        for (i32 i = 0; i < other.current_size; ++i) {
+            auto* elem = Add();
+            pb_msg_merge_stub(elem, other.elements[i]);
+        }
+    }
+};
+
+template <size_t MsgSz>
+__declspec(noinline) void* pb_rf_ext_add_outofline(PbRepeatedExtMsg<MsgSz>* self) noexcept {
+    if (self->current_size < self->allocated_size) return self->elements[self->current_size++];
+    if (self->allocated_size == self->total_size) self->Reserve(self->total_size + 1);
+    void* mem = blz_alloc5(MsgSz, 0x0B, kPbMsgFile, pb_fnv1a(kPbMsgFile), 0x16C);
+    void* p = mem ? pb_msg_ctor_ret_stub(mem) : nullptr;
+    ++self->allocated_size;
+    self->elements[self->current_size++] = p;
+    return p;
+}
+
 // Verified 100.00% mm=0 (Tier 1 bnet google/protobuf/repeated_field.h, zero overlap):
 extern "C" {
 void pb_rf_str_merge_140373850(PbRepeatedStr* a, const PbRepeatedStr* b) noexcept { a->MergeFrom(*b); }
@@ -260,6 +311,15 @@ void pb_rf_ext80_merge_141F39FF0(PbRepeatedExtMsg<0x80>* a, const PbRepeatedExtM
 PbMsg50Ufs* pb_rf_msg50_ufs_add_141D9F5C0(PbRepeatedMsg<PbMsg50Ufs>* a) noexcept { return pb_rpf_add_outofline(a); }
 PbMsg50Ufs* pb_rf_msg50_ufs_add_141EA8CC0(PbRepeatedMsg<PbMsg50Ufs>* a) noexcept { return pb_rpf_add_outofline(a); }
 PbMsg48* pb_rf_msg48_add_1403BF8B0(PbRepeatedMsg<PbMsg48>* a) noexcept { return pb_rpf_add_outofline(a); }
+void pb_rf_ufs20_merge_142234960(PbRepeatedUfsShared<0x20>* a, const PbRepeatedUfsShared<0x20>* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_ufs28_merge_141EE2E60(PbRepeatedUfsShared<0x28>* a, const PbRepeatedUfsShared<0x28>* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_ufs28_merge_141EF3610(PbRepeatedUfsShared<0x28>* a, const PbRepeatedUfsShared<0x28>* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_ufs28_merge_142235040(PbRepeatedUfsShared<0x28>* a, const PbRepeatedUfsShared<0x28>* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_ufs30_merge_141E6D8C0(PbRepeatedUfsShared<0x30>* a, const PbRepeatedUfsShared<0x30>* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_ufs30_merge_142234310(PbRepeatedUfsShared<0x30>* a, const PbRepeatedUfsShared<0x30>* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_ufs38_merge_1422347C0(PbRepeatedUfsShared<0x38>* a, const PbRepeatedUfsShared<0x38>* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_ufs50_merge_1422344B0(PbRepeatedUfsShared<0x50>* a, const PbRepeatedUfsShared<0x50>* b) noexcept { a->MergeFrom(*b); }
+void* pb_rf_ext80_add_141F39E70(PbRepeatedExtMsg<0x80>* a) noexcept { return pb_rf_ext_add_outofline(a); }
 }
 
 } // namespace wow

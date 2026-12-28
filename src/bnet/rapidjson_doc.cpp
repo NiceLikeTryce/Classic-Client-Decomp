@@ -9,6 +9,7 @@
 
 extern "C" void* rj_new_one(size_t sz) noexcept;
 extern "C" void* rj_crt_malloc(void* self, size_t sz) noexcept;
+extern "C" void* rj_crt_realloc(void* ptr, size_t oldSz, size_t newSz) noexcept;
 
 namespace wow {
 
@@ -125,7 +126,23 @@ struct RjStack {
     u8* stackEnd_;
     size_t initialCapacity_;
 
-    __declspec(noinline) void Expand(size_t count) noexcept;
+    __declspec(noinline) void Expand(size_t count) noexcept {
+        size_t newCapacity;
+        if (stack_ == 0) {
+            if (!allocator_) ownAllocator_ = allocator_ = rj_new_one(1);
+            newCapacity = initialCapacity_;
+        } else {
+            newCapacity = static_cast<size_t>(stackEnd_ - stack_);
+            newCapacity = newCapacity + (newCapacity + 1) / 2;
+        }
+        size_t newSize = static_cast<size_t>(stackTop_ - stack_) + count * sizeof(RjValue);
+        if (newCapacity < newSize) newCapacity = newSize;
+        size_t offset = static_cast<size_t>(stackTop_ - stack_);
+        stack_ = reinterpret_cast<u8*>(
+            rj_crt_realloc(stack_, static_cast<size_t>(stackEnd_ - stack_), newCapacity));
+        stackTop_ = stack_ + offset;
+        stackEnd_ = stack_ + newCapacity;
+    }
     __forceinline RjValue* Push() noexcept {
         if (stackEnd_ - stackTop_ < static_cast<ptrdiff_t>(sizeof(RjValue))) {
             Expand(1);
@@ -164,41 +181,34 @@ struct RjDoc {
     __declspec(noinline) bool Int64(int64_t i) noexcept {
         RjValue* v = stack_.Push();
         v->ZeroPs();
-        u16 f = 0x0096;
-        v->SetFlag(f);
+        u16& f = *reinterpret_cast<u16*>(reinterpret_cast<u8*>(v) + 14);
+        f = 0x0096;
         v->data_.i64v.i = i;
         if (i >= 0) {
             f |= 0x0100;
-            v->SetFlag(f);
             if (!(static_cast<u64>(i) & 0xFFFFFFFF00000000ULL)) {
                 f |= 0x0040;
-                v->SetFlag(f);
                 if (!(static_cast<u64>(i) & 0xFFFFFFFF80000000ULL)) {
                     f |= 0x0020;
-                    v->SetFlag(f);
                 }
             }
         } else if (i >= -2147483648LL) {
             f |= 0x0020;
-            v->SetFlag(f);
         }
         return true;
     }
     __declspec(noinline) bool Uint64(u64 u) noexcept {
         RjValue* v = stack_.Push();
         v->ZeroPs();
-        u16 f = 0x0116;
-        v->SetFlag(f);
+        u16& f = *reinterpret_cast<u16*>(reinterpret_cast<u8*>(v) + 14);
+        f = 0x0116;
         v->data_.u64v.u = u;
         if (!(u & 0x8000000000000000ULL)) {
             f |= 0x0080;
-            v->SetFlag(f);
             if (!(u & 0xFFFFFFFF00000000ULL)) {
                 f |= 0x0040;
-                v->SetFlag(f);
                 if (!(u & 0xFFFFFFFF80000000ULL)) {
                     f |= 0x0020;
-                    v->SetFlag(f);
                 }
             }
         }
@@ -226,6 +236,7 @@ struct RjDoc {
 };
 
 void* rj_force_exports(RjPoolAlloc* a, RjDoc* d) noexcept {
+    d->stack_.Expand(1);
     d->Null();
     d->Int(0);
     d->Uint(0);

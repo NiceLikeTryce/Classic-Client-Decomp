@@ -1,22 +1,23 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90341 / 244311 (36.98%)
-- **Matched bytes (100% byte-exact)**: 11488985 / 41780151 (27.50%)
-- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.50%** total rebuilt)
-- **Work in progress**: 123495 functions (23500796 bytes)
+- **Matched functions (100% byte-exact)**: 90347 / 244275 (36.99%)
+- **Matched bytes (100% byte-exact)**: 11492507 / 41775649 (27.51%)
+- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.51%** total rebuilt)
+- **Work in progress**: 123461 functions (23493699 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1479 | 277805 | 43 | 0 |
+| `` | 1478 | 277389 | 43 | 0 |
 | `src/bnet/account_types.cpp` | 2 | 1292 | 2 | 0 |
 | `src/bnet/aes_gcm.cpp` | 41 | 11688 | 41 | 0 |
 | `src/bnet/authentication_service.cpp` | 1 | 2464 | 1 | 0 |
 | `src/bnet/bgs_flatbuf_senders.cpp` | 18 | 4313 | 18 | 0 |
 | `src/bnet/bgs_notify_senders.cpp` | 24 | 3313 | 24 | 0 |
 | `src/bnet/bgs_rpc_stubs.cpp` | 70 | 18122 | 70 | 0 |
+| `src/bnet/channel_id.cpp` | 1 | 506 | 1 | 0 |
 | `src/bnet/club_role.cpp` | 1 | 1036 | 1 | 0 |
 | `src/bnet/club_types_merge.cpp` | 5 | 2545 | 5 | 0 |
 | `src/bnet/descriptor_hash_map.cpp` | 9 | 4614 | 9 | 0 |
@@ -31,8 +32,8 @@
 | `src/bnet/proto_merge_oneof.cpp` | 9 | 9689 | 9 | 0 |
 | `src/bnet/proto_merge_types.cpp` | 15 | 15440 | 15 | 0 |
 | `src/bnet/proto_merge_wire.cpp` | 10 | 8668 | 10 | 0 |
-| `src/bnet/rapidjson_doc.cpp` | 16 | 2104 | 16 | 0 |
-| `src/bnet/repeated_field.cpp` | 14 | 5051 | 14 | 0 |
+| `src/bnet/rapidjson_doc.cpp` | 17 | 2272 | 17 | 0 |
+| `src/bnet/repeated_field.cpp` | 22 | 8283 | 22 | 0 |
 | `src/bnet/report_service.cpp` | 1 | 1236 | 1 | 0 |
 | `src/bnet/report_types.cpp` | 2 | 2692 | 2 | 0 |
 | `src/bnet/rpc_types.cpp` | 1 | 3072 | 1 | 0 |
@@ -49,5 +50,4 @@
 | `src/core/stl_blz_strides` | 7 | 542 | 7 | 0 |
 | `src/core/stl_maps_deques` | 2 | 649 | 2 | 0 |
 | `src/core/stl_vectors` | 1 | 30 | 1 | 0 |
-| `src/data/async_streamer.cpp` | 1 | 179 | 1 | 0 |
-| ... (1375 more blocks in `progress.json`) | | | | |
+| ... (1376 more blocks in `progress.json`) | | | | |

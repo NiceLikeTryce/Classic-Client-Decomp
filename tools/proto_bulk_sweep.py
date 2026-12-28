@@ -379,6 +379,8 @@ extern "C" {
     void bulk_sub_merge(void* dst, const void* src) noexcept;
     void bulk_sub_clear(void* sub) noexcept;
     void bulk_rep_merge(void* dst, const void* src) noexcept;
+    void bulk_rf_reserve32(void* self, i32 new_size) noexcept;
+    void bulk_rf_reserve64(void* self, i32 new_size) noexcept;
     void bulk_rep_clear(void* rep) noexcept;
     void* bulk_rep_add(void* rep) noexcept;
     void bulk_ext_merge(void* dst, const void* src) noexcept;
@@ -422,10 +424,75 @@ static __forceinline void set_str_b(u32* hb, u32 mask, BlzStr28** dst, const Blz
     }
     if (cur != src) bulk_str_assign(cur, src->ptr, static_cast<size_t>(src->len));
 }
+
+struct BulkRepU32 {
+    u32* elements;
+    i32 current_size;
+    i32 total_size;
+    __forceinline void MergeFrom(const BulkRepU32& other) noexcept {
+        (&other != this) ? (void)0 : (BulkLogFinisher() = (BulkLogMessage(3, kBulkPbCc, 0x2DD) << "CHECK failed: (&other) != (this): "));
+        if (other.current_size != 0) {
+            bulk_rf_reserve32(this, current_size + other.current_size);
+            std::memcpy(elements + current_size, other.elements, static_cast<size_t>(other.current_size) * sizeof(u32));
+            current_size += other.current_size;
+        }
+    }
+};
+
+struct BulkRepU64 {
+    u64* elements;
+    i32 current_size;
+    i32 total_size;
+    __forceinline void MergeFrom(const BulkRepU64& other) noexcept {
+        (&other != this) ? (void)0 : (BulkLogFinisher() = (BulkLogMessage(3, kBulkPbCc, 0x2DD) << "CHECK failed: (&other) != (this): "));
+        if (other.current_size != 0) {
+            bulk_rf_reserve64(this, current_size + other.current_size);
+            std::memcpy(elements + current_size, other.elements, static_cast<size_t>(other.current_size) * sizeof(u64));
+            current_size += other.current_size;
+        }
+    }
+};
+
+static __forceinline bool bulk_read_tag_127_bool(CodedIn* in, u32* out_tag) noexcept {
+    if (in->buffer_ < in->buffer_end_ && static_cast<signed char>(*in->buffer_) > 0) {
+        u8 v = *in->buffer_;
+        *out_tag = v;
+        ++in->buffer_;
+        return true;
+    }
+    u32 v = in->ReadTagFallback();
+    *out_tag = v;
+    return (v - 1) < 127u;
+}
+static __forceinline bool bulk_read_tag_16383_r6(CodedIn* in, u32* out_tag) noexcept {
+    if (in->buffer_ < in->buffer_end_) {
+        u8 v = in->buffer_[0];
+        if (v < 0x80) {
+            in->last_tag_ = v;
+            ++in->buffer_;
+            *out_tag = v;
+            return true;
+        }
+        if (in->buffer_ + 1 < in->buffer_end_) {
+            u8 v2 = in->buffer_[1];
+            if (v2 != 0 && v2 < 0x80) {
+                u32 res = (u32(v) & 0x7Fu) | (u32(v2) << 7);
+                in->last_tag_ = res;
+                in->buffer_ += 2;
+                *out_tag = res;
+                return true;
+            }
+        }
+    }
+    u32 v = in->ReadTagFallback();
+    in->last_tag_ = v;
+    *out_tag = v;
+    return (v - 1) < 16383u;
+}
 """
 
 
-def emit_merge_from(msg: ProtoMsg, variant_tag: str, str_helper: str, sort_by_size: bool) -> str:
+def emit_merge_from(msg: ProtoMsg, variant_tag: str, str_helper: str, sort_by_size: bool, inline_rep: bool = False) -> str:
     has_words, total_sz = assign_protoc261_layout(msg, sort_by_size=sort_by_size)
     fn_name = f"pb_mf_{msg.safe_name}_{variant_tag}"
     lines = [
@@ -435,7 +502,14 @@ def emit_merge_from(msg: ProtoMsg, variant_tag: str, str_helper: str, sort_by_si
     ]
     for f in msg.fields:
         if f.kind in ("rep_scalar", "rep_ptr"):
-            lines.append(f"    bulk_rep_merge(self->raw + 0x{f.offset:X}, from->raw + 0x{f.offset:X});")
+            if inline_rep and f.kind == "rep_scalar":
+                rep_cls = "BulkRepU64" if f.c_size == 8 else "BulkRepU32"
+                lines.append(
+                    f"    reinterpret_cast<{rep_cls}*>(self->raw + 0x{f.offset:X})->MergeFrom("
+                    f"*reinterpret_cast<const {rep_cls}*>(from->raw + 0x{f.offset:X}));"
+                )
+            else:
+                lines.append(f"    bulk_rep_merge(self->raw + 0x{f.offset:X}, from->raw + 0x{f.offset:X});")
 
     singular = [f for f in msg.fields if f.has_bit_index >= 0]
     for w in range(has_words):
@@ -523,10 +597,16 @@ def emit_clear(msg: ProtoMsg, variant_tag: str, sort_by_size: bool) -> str:
     return "\n".join(lines)
 
 
-def emit_parser(msg: ProtoMsg, variant_tag: str, sort_by_size: bool, inline_sub: bool = True) -> str | None:
-    if not msg.fields or len(msg.fields) > 16:
+def emit_parser(
+    msg: ProtoMsg,
+    variant_tag: str,
+    sort_by_size: bool,
+    inline_sub: bool = True,
+    tag_mode: str = "pair127",
+) -> str | None:
+    if not msg.fields or len(msg.fields) > 20:
         return None
-    if any(f.tag > 15 for f in msg.fields):
+    if tag_mode != "r6_16383" and any(f.tag > 15 for f in msg.fields):
         return None
     has_words, total_sz = assign_protoc261_layout(msg, sort_by_size=sort_by_size)
     fn_name = f"pb_prs_{msg.safe_name}_{variant_tag}"
@@ -536,11 +616,26 @@ def emit_parser(msg: ProtoMsg, variant_tag: str, sort_by_size: bool, inline_sub:
         f"struct Msg_{fn_name} {{ u8 raw[{max(32, total_sz)}]; }};",
         f'extern "C" __declspec(noinline) bool {fn_name}(Msg_{fn_name}* self, CodedIn* input) noexcept {{',
         "    for (;;) {",
-        "        std::pair<u32, bool> p = input->ReadTagWithCutoff(127);",
-        "        u32 tag = p.first;",
-        "        if (!p.second) goto handle_unusual;",
-        "        switch (static_cast<i32>(tag >> 3)) {",
     ]
+    if tag_mode == "pair127":
+        lines.extend([
+            "        std::pair<u32, bool> p = input->ReadTagWithCutoff(127);",
+            "        u32 tag = p.first;",
+            "        if (!p.second) goto handle_unusual;",
+        ])
+    elif tag_mode == "bool127":
+        lines.extend([
+            "        u32 tag;",
+            "        bool ok = bulk_read_tag_127_bool(input, &tag);",
+            "        input->last_tag_ = tag;",
+            "        if (!ok) goto handle_unusual;",
+        ])
+    else:  # r6_16383
+        lines.extend([
+            "        u32 tag;",
+            "        if (!bulk_read_tag_16383_r6(input, &tag)) goto handle_unusual;",
+        ])
+    lines.append("        switch (static_cast<i32>(tag >> 3)) {")
     for idx, f in enumerate(ordered):
         if f.kind == "scalar":
             wire = SCALAR_SIZES[f.ftype][2] if f.ftype in SCALAR_SIZES else 0
@@ -570,7 +665,12 @@ def emit_parser(msg: ProtoMsg, variant_tag: str, sort_by_size: bool, inline_sub:
             w_off = 0x10 + (f.has_bit_index // 32) * 4
             bmask = 1 << (f.has_bit_index % 32)
             if wire == 0:
-                if f.c_size == 8:
+                if f.ftype == "bool":
+                    lines.append(
+                        f"                    {{ u64 tmp_b; if (!input->ReadVarint64(&tmp_b)) return false; "
+                        f"*reinterpret_cast<u8*>(self->raw + 0x{f.offset:X}) = (tmp_b != 0) ? 1 : 0; }}"
+                    )
+                elif f.c_size == 8:
                     lines.append(
                         f"                    if (!input->ReadVarint64(reinterpret_cast<u64*>(self->raw + 0x{f.offset:X}))) return false;"
                     )
@@ -674,6 +774,30 @@ def main() -> int:
                 if fn not in seen_fn:
                     seen_fn.add(fn)
                     snippets.append((fn, emit_merge_from(m, vtag, sh, sbs), {"proto": m.proto_rel, "msg": m.full_name, "method": f"MergeFrom({vtag})"}))
+        if "merge_rep" in methods:
+            if any(f.kind == "rep_scalar" for f in m.fields):
+                for vtag, sh, sbs in (
+                    ("r0", "set_str_a", False),
+                    ("r1", "set_str_a", True),
+                    ("r2", "set_str_b", True),
+                ):
+                    fn = f"pb_mf_{m.safe_name}_{vtag}"
+                    if fn not in seen_fn:
+                        seen_fn.add(fn)
+                        snippets.append((fn, emit_merge_from(m, vtag, sh, sbs, inline_rep=True), {"proto": m.proto_rel, "msg": m.full_name, "method": f"MergeFrom({vtag})"}))
+        if "parser_v2" in methods:
+            for vtag, sbs, inl, tmode in (
+                ("p3", True, True, "bool127"),
+                ("p4", False, True, "bool127"),
+                ("p5", True, True, "r6_16383"),
+                ("p6", True, False, "r6_16383"),
+            ):
+                fn = f"pb_prs_{m.safe_name}_{vtag}"
+                if fn not in seen_fn:
+                    code = emit_parser(m, vtag, sbs, inline_sub=inl, tag_mode=tmode)
+                    if code:
+                        seen_fn.add(fn)
+                        snippets.append((fn, code, {"proto": m.proto_rel, "msg": m.full_name, "method": f"MergePartial({vtag})"}))
         if "clear" in methods:
             for vtag, sbs in (("c0", False), ("c1", True)):
                 fn = f"pb_clr_{m.safe_name}_{vtag}"
