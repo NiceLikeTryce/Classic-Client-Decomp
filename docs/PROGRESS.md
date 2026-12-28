@@ -1,9 +1,9 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions**: 89930 / 244879 (36.72%)
-- **Matched bytes**: 11307884 / 41803225 (27.05%)
-- **Work in progress**: 124320 functions (23676958 bytes)
+- **Matched functions**: 89935 / 244873 (36.73%)
+- **Matched bytes**: 11309007 / 41802040 (27.05%)
+- **Work in progress**: 124310 functions (23674675 bytes)
 
 ## Top Modules / Blocks
 
@@ -29,7 +29,7 @@
 | `src/core/stl_maps_deques` | 2 | 649 | 2 | 0 |
 | `src/core/stl_vectors` | 1 | 30 | 1 | 0 |
 | `src/data/async_streamer.cpp` | 1 | 179 | 1 | 0 |
-| `src/data/dbc_types.cpp` | 10 | 3303 | 10 | 0 |
+| `src/data/dbc_types.cpp` | 15 | 4426 | 15 | 0 |
 | `src/data/error_dispatch.cpp` | 197 | 67838 | 197 | 0 |
 | `src/data/field_registry.cpp` | 7 | 9032 | 7 | 0 |
 | `src/data/state_apply.cpp` | 1 | 3209 | 1 | 0 |

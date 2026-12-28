@@ -128,4 +128,61 @@ void dbc_vec_reserve_114_141827330(DbcVector<DbcRawBytes<0x114>, 11u, -6, -6, fa
 void dbc_vec_reserve_u32_u32_1424A2810(DbcVectorPairU32* v, u64 n) noexcept { v->reserve(n); }
 }
 
+
+struct DbcElem16 { u64 a, b; };
+struct DbcOpt32 {
+    u32 val;
+    bool engaged;
+    DbcOpt32(const DbcOpt32& o) noexcept : engaged(o.engaged) {
+        if (engaged) val = o.val;
+    }
+};
+
+template <typename T, u32 Tag, int Line, bool UseLitFile, bool UsePtrEnd>
+struct DbcVecCopy {
+    T* data;
+    u64 size;
+    u64 cap;
+    __declspec(noinline) DbcVecCopy(const DbcVecCopy& o) noexcept : data(nullptr), size(0), cap(0) {
+        const T* p = o.data;
+        const T* e = UsePtrEnd ? (o.data + o.size) : (p + o.size);
+        size_t n = static_cast<size_t>(e - p);
+        const char* f = UseLitFile ? kDbcTypesFile : kDbcTagExt;
+        T* buf = static_cast<T*>(dbc_alloc(n * sizeof(T), Tag, f, dbc_fnv1a(f), Line, 0));
+        data = buf;
+        cap = n & 0x7FFFFFFFFFFFFFFFULL;
+        for (; p != e; ++p, ++buf) {
+            *buf = *p;
+        }
+        size = n;
+    }
+};
+
+struct DbcVecCopyOpt32 {
+    DbcOpt32* data;
+    u64 size;
+    u64 cap;
+    __declspec(noinline) DbcVecCopyOpt32(const DbcVecCopyOpt32& o) noexcept : data(nullptr), size(0), cap(0) {
+        const DbcOpt32* p = o.data;
+        const DbcOpt32* e = o.data + o.size;
+        size_t n = static_cast<size_t>(e - p);
+        data = static_cast<DbcOpt32*>(dbc_alloc(n * sizeof(DbcOpt32), 11u, kDbcTagExt, dbc_fnv1a(kDbcTagExt), -6, 0));
+        cap = n & 0x7FFFFFFFFFFFFFFFULL;
+        DbcOpt32* dst = data;
+        for (; p != e; ++dst, ++p) {
+            if (dst) new (dst) DbcOpt32(*p);
+        }
+        size = n;
+    }
+};
+
+// Verified 100.00% mm=0 (5 exact Blz::Vector copy constructors = +1,123B, zero overlap):
+extern "C" {
+void dbc_vec_copy_u64_1406FB480(DbcVecCopy<u64, 11u, -6, false, false>* a, const DbcVecCopy<u64, 11u, -6, false, false>* b) noexcept { new (a) DbcVecCopy<u64, 11u, -6, false, false>(*b); }
+void dbc_vec_copy_16b_1408820E0(DbcVecCopy<DbcElem16, 0x24u, 0xFB, true, true>* a, const DbcVecCopy<DbcElem16, 0x24u, 0xFB, true, true>* b) noexcept { new (a) DbcVecCopy<DbcElem16, 0x24u, 0xFB, true, true>(*b); }
+void dbc_vec_copy_u16_140AC8A60(DbcVecCopy<u16, 11u, -6, false, false>* a, const DbcVecCopy<u16, 11u, -6, false, false>* b) noexcept { new (a) DbcVecCopy<u16, 11u, -6, false, false>(*b); }
+void dbc_vec_copy_16b_140AC95B0(DbcVecCopy<DbcElem16, 11u, -6, false, true>* a, const DbcVecCopy<DbcElem16, 11u, -6, false, true>* b) noexcept { new (a) DbcVecCopy<DbcElem16, 11u, -6, false, true>(*b); }
+void dbc_vec_copy_opt32_141099F60(DbcVecCopyOpt32* a, const DbcVecCopyOpt32* b) noexcept { new (a) DbcVecCopyOpt32(*b); }
+}
+
 } // namespace wow
