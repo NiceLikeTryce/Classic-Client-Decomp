@@ -10,6 +10,7 @@ extern "C" void  db2_copy_18_14086BEB0(void* dst, const void* src);
 extern "C" void  db2_copy_28_14086BDB0(void* dst, const void* src);
 extern "C" bool  db2_casc_read_1405AFBC0(void* handle, void* dst, u32 sz, u32* out_read, u32 z, i32 neg1);
 extern "C" bool  db2_parse_file_140866D40(void* db, void* handle, bool log_on_fail);
+extern "C" void  db2_rebuild_index_140861D80(void* self);
 extern "C" void  db2_get_file_name_1405AC5B0(void* handle, char* buf, u32 sz);
 extern "C" void  db2_str_fmt2_1402012B0(char* buf, const char* fmt, u32 expected, u32 got);
 extern "C" void  db2_log_err_read_1402050D0(u32 cat, u32 a, u32 b, const char* fmt, const char* tbl, const char* fname, const char* err);
@@ -638,6 +639,52 @@ static __forceinline void db2_sort_heap_ptr_inl(void** first, void** last, Db2Vo
 extern "C" void db2_heapsort_ptr_14085F150(void** first, void** last, Db2VoidPred pred) noexcept {
     db2_make_heap_ptr_inl(first, last, pred);
     db2_sort_heap_ptr_inl(first, last, pred);
+}
+
+extern "C" void db2_pop_heap_hole_16_14085F060(WowDb2KeyPair16* first, int64_t hole, int64_t bottom, const WowDb2KeyPair16* val) noexcept {
+    int64_t top = hole;
+    int64_t idx = 2 * hole + 2;
+    while (idx < bottom) {
+        if (db2_keypair_less(first[idx], first[idx - 1])) --idx;
+        first[hole] = first[idx];
+        hole = idx;
+        idx = 2 * idx + 2;
+    }
+    if (idx == bottom) {
+        first[hole] = first[idx - 1];
+        hole = idx - 1;
+    }
+    for (int64_t p = (hole - 1) >> 1; hole > top && db2_keypair_less(first[p], *val); p = (hole - 1) >> 1) {
+        first[hole] = first[p];
+        hole = p;
+    }
+    first[hole] = *val;
+}
+
+void WowClientDB2::apply_hotfix_140869BE0(u32 id, bool flag, void* new_rec) noexcept {
+    void* raw = lookup->get(id);
+    void* old_rec = (raw && raw != default_record) ? raw : nullptr;
+    if (!new_rec && !old_rec) {
+        return;
+    }
+    v0f8(id, new_rec, flag, -1);
+    WowDb2Meta* m = meta;
+    if (!m->flag_1c) {
+        if (m->f58 > 0 && !flag_1c2) {
+            db2_rebuild_index_140861D80(this);
+            m = meta;
+        }
+        if ((m->f6c != 0 || m->f70 != 0) && !flag_1c3) {
+            v118(new_rec, old_rec);
+        }
+    }
+    WowDb2HotfixCb* it = hotfix_cbs;
+    WowDb2HotfixCb* end = it + hotfix_cb_count;
+    for (; it != end; ++it) {
+        if (it->fn) {
+            it->fn(meta->f5c, id, -1, old_rec, new_rec);
+        }
+    }
 }
 
 } // namespace wow

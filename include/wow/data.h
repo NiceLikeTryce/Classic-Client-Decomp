@@ -109,7 +109,10 @@ struct WowDb2Meta {
     u8 pad28[0x08];                   // +0x28..+0x2F
     const i32* types_30;              // +0x30 (verified at 0x14085CF47)
     const u32* flags_38;              // +0x38 (verified at 0x14085CF40)
-    u8 pad40[0x2C];                   // +0x40..+0x6B
+    u8 pad40[0x18];                   // +0x40..+0x57
+    u32 f58;                          // +0x58 (verified at 0x140869C5E)
+    u32 f5c;                          // +0x5C (verified at 0x140869CDD)
+    u8 pad60[0x0C];                   // +0x60..+0x6B
     u32 f6c;                          // +0x6C (verified at 0x1408696EF)
     u32 f70;                          // +0x70 (verified at 0x1408696F5)
     u8 pad74[0x14];                   // +0x74..+0x87
@@ -127,6 +130,8 @@ static_assert(offsetof(WowDb2Meta, flag_1c) == 0x1C, "WowDb2Meta::flag_1c must b
 static_assert(offsetof(WowDb2Meta, offsets_20) == 0x20, "WowDb2Meta::offsets_20 must be at +0x20");
 static_assert(offsetof(WowDb2Meta, types_30) == 0x30, "WowDb2Meta::types_30 must be at +0x30");
 static_assert(offsetof(WowDb2Meta, flags_38) == 0x38, "WowDb2Meta::flags_38 must be at +0x38");
+static_assert(offsetof(WowDb2Meta, f58) == 0x58, "WowDb2Meta::f58 must be at +0x58");
+static_assert(offsetof(WowDb2Meta, f5c) == 0x5C, "WowDb2Meta::f5c must be at +0x5C");
 static_assert(offsetof(WowDb2Meta, f6c) == 0x6C, "WowDb2Meta::f6c must be at +0x6C");
 static_assert(offsetof(WowDb2Meta, has_hash_88) == 0x88, "WowDb2Meta::has_hash_88 must be at +0x88");
 static_assert(offsetof(WowDb2Meta, hash_seed_90) == 0x90, "WowDb2Meta::hash_seed_90 must be at +0x90");
@@ -178,6 +183,12 @@ struct WowDb2KeySlot {
 };
 static_assert(sizeof(WowDb2KeySlot) == 0x28, "WowDb2KeySlot must be 0x28 bytes");
 
+struct WowDb2HotfixCb {
+    void (*fn)(u32 f5c, u32 id, i32 neg1, void* old_rec, void* new_rec);
+    u64 ctx;
+};
+static_assert(sizeof(WowDb2HotfixCb) == 0x10, "WowDb2HotfixCb must be 0x10 bytes");
+
 struct WowClientDB2 {
     virtual void v000(); virtual void v008(); virtual void v010(); virtual void v018();
     virtual void v020(); virtual void v028(bool reload);
@@ -190,11 +201,11 @@ struct WowClientDB2 {
     virtual void v098(); virtual void v0a0(void* handle); virtual void v0a8(); virtual void v0b0();
     virtual void v0b8(); virtual void v0c0(); virtual void v0c8(); virtual void v0d0();
     virtual void v0d8(); virtual void v0e0(); virtual void v0e8(); virtual void v0f0();
-    virtual void v0f8();
+    virtual void v0f8(u32 id, void* new_rec, bool flag, i32 neg1);
     virtual void v100(u32 id, void* rec, void* old_rec);
     virtual void v108(u32 id, u32 hash, void* rec, void* old_rec);
     virtual void v110(void* rec, void* old_rec);
-    virtual void v118();
+    virtual void v118(void* new_rec, void* old_rec);
     virtual u32  v120(u32 idx);
     virtual void v128(); virtual void v130();
     virtual void v138(void* data);
@@ -203,7 +214,9 @@ struct WowClientDB2 {
     u8 pad10[0x68];                   // +0x10..+0x77
     u8 pending_78[0x20];              // +0x78..+0x97 (verified at 0x14086458C)
     WowDb2Notifier* notifier;         // +0x98 (verified at 0x140869A5F)
-    u8 padA0[0x88];                   // +0xA0..+0x127
+    WowDb2HotfixCb* hotfix_cbs;       // +0xA0 (verified at 0x140869CA0)
+    u64 hotfix_cb_count;              // +0xA8 (verified at 0x140869CA7)
+    u8 padB0[0x78];                   // +0xB0..+0x127
     WowDb2KeySlot* keys_128;          // +0x128 (verified at 0x140868CFB)
     u8 pad130[0x08];                  // +0x130..+0x137
     const u8* record_buf;             // +0x138 (verified at 0x140869A74)
@@ -236,6 +249,7 @@ struct WowClientDB2 {
     u32 get_slot_size_1408648B0(u32 idx) noexcept;
     bool read_exact_140866920(void* handle, void* dst, u32 size, bool log_on_fail) noexcept;
     bool load_from_casc_140866BE0(bool log_on_fail) noexcept;
+    void apply_hotfix_140869BE0(u32 id, bool flag, void* new_rec) noexcept;
 };
 
 struct WowDb2KeyPair16 {
