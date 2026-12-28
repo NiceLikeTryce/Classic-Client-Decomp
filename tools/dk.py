@@ -161,11 +161,19 @@ def main() -> int:
                 print((mproc.stdout or mproc.stderr or "[RED] Whole-module build failed").strip())
                 return 1
         progress_mod.main()
+        # Auto-stage the generated scoreboard files so README.md and progress-bar.svg never lag behind on GitHub
+        no_win = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        subprocess.run(
+            ["git", "add", "--", "README.md", "docs/progress-bar.svg", "docs/PROGRESS.md", "progress.json", "config/binary_info.json"],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            creationflags=no_win,
+        )
         # Only refresh auto_prep if brief is stale (>15 min), and run silently with CREATE_NO_WINDOW (never steal game focus!)
         brief = ROOT / "scratch" / "next_run_brief.txt"
         brief_stale = (not brief.is_file()) or ((time.time() - brief.stat().st_mtime) > 900)
         if brief_stale:
-            no_win = getattr(subprocess, "CREATE_NO_WINDOW", 0)
             subprocess.Popen(
                 [sys.executable, str(ROOT / "tools" / "auto_prep.py")],
                 cwd=str(ROOT),
