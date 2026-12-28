@@ -56,6 +56,19 @@ extern "C" {
     void  pmf_sub_merge(void* dst, const void* src) noexcept;
     void  pmf_rep_merge(void* dst, const void* src) noexcept;
     void  pmf_ext_merge(void* dst, const void* src) noexcept; // 0x142221DE0
+    void  pmf_rep_merge2(void* dst, const void* src) noexcept;
+    void* pmf_oneof_mut0(void*) noexcept; void* pmf_oneof_mut1(void*) noexcept;
+    void* pmf_oneof_mut2(void*) noexcept; void* pmf_oneof_mut3(void*) noexcept;
+    void* pmf_oneof_mut4(void*) noexcept; void* pmf_oneof_mut5(void*) noexcept;
+    void* pmf_oneof_mut6(void*) noexcept; void* pmf_oneof_mut7(void*) noexcept;
+    const void* pmf_oneof_get0(const void*) noexcept; const void* pmf_oneof_get1(const void*) noexcept;
+    const void* pmf_oneof_get2(const void*) noexcept; const void* pmf_oneof_get3(const void*) noexcept;
+    const void* pmf_oneof_get4(const void*) noexcept; const void* pmf_oneof_get5(const void*) noexcept;
+    const void* pmf_oneof_get6(const void*) noexcept; const void* pmf_oneof_get7(const void*) noexcept;
+    void  pmf_oneof_mrg0(void*, const void*) noexcept; void pmf_oneof_mrg1(void*, const void*) noexcept;
+    void  pmf_oneof_mrg2(void*, const void*) noexcept; void pmf_oneof_mrg3(void*, const void*) noexcept;
+    void  pmf_oneof_mrg4(void*, const void*) noexcept; void pmf_oneof_mrg5(void*, const void*) noexcept;
+    void  pmf_oneof_mrg6(void*, const void*) noexcept; void pmf_oneof_mrg7(void*, const void*) noexcept;
     extern PmfBlzStr* g_pmf_empty_string;
     extern const struct ConnectionMsg54B90* g_conn_54b90_default;
 }
@@ -741,6 +754,136 @@ extern "C" __declspec(noinline) void pb_msg_merge_from_141DDD1D0(PbMsg_141DDD1D0
         if (from->h(0x800)) { void* d = pmf_mut_sub(self); pmf_sub_merge(d, from->sub70 ? from->sub70 : g_def_141DDD1D0->sub70); }
         if (from->h(0x1000)) { void* d = pmf_mut_sub(self); pmf_sub_merge(d, from->sub78 ? from->sub78 : g_def_141DDD1D0->sub78); }
         if (from->h(0x4000)) pmf_set_str_a(&self->has, 0x4000, &self->s98, from->s98, 0xCCB);
+    }
+    pmf_ufs_merge_bnet(self->unk, from->unk);
+}
+
+// 0x141EAC600 (726B) — protobuf Message::MergeFrom
+struct PbMsg_141EAC600 {
+    void* v; u8 unk[8]; u32 has; u32 p;
+    PmfBlzStr* s18; PmfBlzStr* s20; u8 rep28[0x18]; u8 rep40[0x18]; PmfBlzStr* s58; u32 f60;
+    __forceinline bool h(u32 m) const noexcept { return (has & m) != 0; }
+};
+extern "C" __declspec(noinline) void pb_msg_merge_from_141EAC600(PbMsg_141EAC600* self, const PbMsg_141EAC600* from) noexcept {
+    (from != self) ? (void)0 : (PmfLogFinisher() = (PmfLogMessage(3, kBnetMfPbCc, 0xB7C) << "CHECK failed: (&from) != (this): "));
+    pmf_rep_merge(self->rep28, from->rep28);
+    pmf_rep_merge2(self->rep40, from->rep40);
+    if ((from->has & 0xFFu) != 0) {
+        if (from->h(0x01)) pmf_set_str_a(&self->has, 0x01, &self->s18, from->s18, 0x86D);
+        if (from->h(0x02)) pmf_set_str_a(&self->has, 0x02, &self->s20, from->s20, 0x8B9);
+        if (from->h(0x10)) pmf_set_str_a(&self->has, 0x10, &self->s58, from->s58, 0x941);
+        if (from->h(0x20)) { u32 v = from->f60; self->has |= 0x20; self->f60 = v; }
+    }
+    pmf_ufs_merge_bnet(self->unk, from->unk);
+}
+
+// 0x141D95B30 (747B) — protobuf Message::MergeFrom
+struct PbMsg_141D95B30 {
+    void* v; u8 unk[8]; u32 has; u32 p;
+    void* sub18; PmfBlzStr* s20; u8 rep28[0x18]; u8 rep40[0x18]; u64 f58; u32 f60; u32 f64; PmfBlzStr* s68; void* sub70; u8 b78; u8 b79;
+    __forceinline bool h(u32 m) const noexcept { return (has & m) != 0; }
+};
+extern "C" const PbMsg_141D95B30* g_def_141D95B30;
+extern "C" __declspec(noinline) void pb_msg_merge_from_141D95B30(PbMsg_141D95B30* self, const PbMsg_141D95B30* from) noexcept {
+    (from != self) ? (void)0 : (PmfLogFinisher() = (PmfLogMessage(3, kBnetMfPbCc, 0x48C) << "CHECK failed: (&from) != (this): "));
+    pmf_rep_merge(self->rep28, from->rep28);
+    pmf_rep_merge2(self->rep40, from->rep40);
+    if ((from->has & 0xFFu) != 0) {
+        if (from->h(0x01)) { void* d = pmf_mut_sub(self); pmf_sub_merge(d, from->sub18 ? from->sub18 : g_def_141D95B30->sub18); }
+        if (from->h(0x02)) pmf_set_str_a(&self->has, 0x02, &self->s20, from->s20, 0x6E6);
+        if (from->h(0x10)) { u64 v = from->f58; self->has |= 0x10; self->f58 = v; }
+        if (from->h(0x20)) { u32 v = from->f60; self->has |= 0x20; self->f60 = v; }
+        if (from->h(0x40)) { u8 v = from->b78; self->has |= 0x40; self->b78 = v; }
+        if (from->h(0x80)) { u32 v = from->f64; self->has |= 0x80; self->f64 = v; }
+    }
+    if ((from->has & 0xFF00u) != 0) {
+        if (from->h(0x100)) pmf_set_str_a(&self->has, 0x100, &self->s68, from->s68, 0x7D0);
+        if (from->h(0x200)) { u8 v = from->b79; self->has |= 0x200; self->b79 = v; }
+        if (from->h(0x400)) { void* d = pmf_mut_sub(self); pmf_sub_merge(d, from->sub70 ? from->sub70 : g_def_141D95B30->sub70); }
+    }
+    pmf_ufs_merge_bnet(self->unk, from->unk);
+}
+
+// 0x14223F5C0 (561B) — protobuf Message::MergeFrom
+struct PbMsg_14223F5C0 {
+    void* v; u8 unk[8]; u32 has; u32 p;
+    u8 rep18[0x18]; u8 rep30[0x18]; PmfBlzStr* s48; PmfBlzStr* s50;
+    __forceinline bool h(u32 m) const noexcept { return (has & m) != 0; }
+};
+extern "C" __declspec(noinline) void pb_msg_merge_from_14223F5C0(PbMsg_14223F5C0* self, const PbMsg_14223F5C0* from) noexcept {
+    (from != self) ? (void)0 : (PmfLogFinisher() = (PmfLogMessage(3, kBnetMfPbCc, 0x22A6) << "CHECK failed: (&from) != (this): "));
+    pmf_rep_merge(self->rep18, from->rep18);
+    pmf_rep_merge(self->rep30, from->rep30);
+    if ((from->has & 0x3FCu) != 0) {
+        if (from->h(0x04)) pmf_set_str_a(&self->has, 0x04, &self->s48, from->s48, 0x19A6);
+        if (from->h(0x08)) pmf_set_str_a(&self->has, 0x08, &self->s50, from->s50, 0x19F2);
+    }
+    pmf_ufs_merge_bnet(self->unk, from->unk);
+}
+
+// 0x141EF98F0 (608B) — protobuf oneof switch (cases 10..16) Message::MergeFrom
+struct PbMsg_141EF98F0 {
+    void* v; u8 unk[8]; u32 has; u32 p; PmfBlzStr* s18; void* oneof; int32_t case_;
+    __forceinline bool h(u32 m) const noexcept { return (has & m) != 0; }
+};
+extern "C" __declspec(noinline) void pb_msg_merge_from_141EF98F0(PbMsg_141EF98F0* self, const PbMsg_141EF98F0* from) noexcept {
+    (from != self) ? (void)0 : (PmfLogFinisher() = (PmfLogMessage(3, kBnetMfPbCc, 0x362) << "CHECK failed: (&from) != (this): "));
+    switch (from->case_) {
+        case 10: { void* d = pmf_oneof_mut0(self); pmf_oneof_mrg0(d, pmf_oneof_get0(from)); } break;
+        case 11: { void* d = pmf_oneof_mut1(self); pmf_oneof_mrg1(d, pmf_oneof_get1(from)); } break;
+        case 12: { void* d = pmf_oneof_mut2(self); pmf_oneof_mrg2(d, pmf_oneof_get2(from)); } break;
+        case 13: { void* d = pmf_oneof_mut3(self); pmf_oneof_mrg3(d, pmf_oneof_get3(from)); } break;
+        case 14: { void* d = pmf_oneof_mut4(self); pmf_oneof_mrg4(d, pmf_oneof_get4(from)); } break;
+        case 15: { void* d = pmf_oneof_mut5(self); pmf_oneof_mrg5(d, pmf_oneof_get5(from)); } break;
+        case 16: { void* d = pmf_oneof_mut6(self); pmf_oneof_mrg6(d, pmf_oneof_get6(from)); } break;
+        default: break;
+    }
+    if ((from->has & 0xFFu) != 0) {
+        if (from->h(0x01)) pmf_set_str_a(&self->has, 0x01, &self->s18, from->s18, 0x457);
+    }
+    pmf_ufs_merge_bnet(self->unk, from->unk);
+}
+
+// 0x141F16AF0 (456B) — protobuf oneof switch (cases 1..8) Message::MergeFrom
+struct PbMsg_141F16AF0 {
+    void* v; u8 unk[8]; u32 has; u32 p; void* oneof; int32_t case_;
+};
+extern "C" __declspec(noinline) void pb_msg_merge_from_141F16AF0(PbMsg_141F16AF0* self, const PbMsg_141F16AF0* from) noexcept {
+    (from != self) ? (void)0 : (PmfLogFinisher() = (PmfLogMessage(3, kBnetMfPbCc, 0x51E) << "CHECK failed: (&from) != (this): "));
+    switch (from->case_) {
+        case 1: { void* d = pmf_oneof_mut0(self); pmf_oneof_mrg0(d, pmf_oneof_get0(from)); } break;
+        case 2: { void* d = pmf_oneof_mut1(self); pmf_oneof_mrg1(d, pmf_oneof_get1(from)); } break;
+        case 3: { void* d = pmf_oneof_mut2(self); pmf_oneof_mrg2(d, pmf_oneof_get2(from)); } break;
+        case 4: { void* d = pmf_oneof_mut3(self); pmf_oneof_mrg7(d, pmf_oneof_get3(from)); } break;
+        case 5: { void* d = pmf_oneof_mut4(self); pmf_oneof_mrg4(d, pmf_oneof_get4(from)); } break;
+        case 6: { void* d = pmf_oneof_mut5(self); pmf_oneof_mrg5(d, pmf_oneof_get5(from)); } break;
+        case 7: { void* d = pmf_oneof_mut6(self); pmf_oneof_mrg6(d, pmf_oneof_get6(from)); } break;
+        case 8: { void* d = pmf_oneof_mut7(self); pmf_oneof_mrg7(d, pmf_oneof_get7(from)); } break;
+        default: break;
+    }
+    pmf_ufs_merge_bnet(self->unk, from->unk);
+}
+
+// 0x141F17040 (448B) — protobuf oneof switch (cases 3..8) Message::MergeFrom
+struct PbMsg_141F17040 {
+    void* v; u8 unk[8]; u32 has; u32 p; void* sub18; u8 b20; u8 pad[7]; void* oneof; int32_t case_;
+    __forceinline bool h(u32 m) const noexcept { return (has & m) != 0; }
+};
+extern "C" const PbMsg_141F17040* g_def_141F17040;
+extern "C" __declspec(noinline) void pb_msg_merge_from_141F17040(PbMsg_141F17040* self, const PbMsg_141F17040* from) noexcept {
+    (from != self) ? (void)0 : (PmfLogFinisher() = (PmfLogMessage(3, kBnetMfPbCc, 0x743) << "CHECK failed: (&from) != (this): "));
+    switch (from->case_) {
+        case 3: { void* d = pmf_oneof_mut0(self); pmf_oneof_mrg0(d, pmf_oneof_get0(from)); } break;
+        case 4: { void* d = pmf_oneof_mut1(self); pmf_oneof_mrg1(d, pmf_oneof_get1(from)); } break;
+        case 5: { void* d = pmf_oneof_mut2(self); pmf_oneof_mrg2(d, pmf_oneof_get2(from)); } break;
+        case 6: { void* d = pmf_oneof_mut3(self); pmf_oneof_mrg5(d, pmf_oneof_get3(from)); } break;
+        case 7: { void* d = pmf_oneof_mut4(self); pmf_oneof_mrg4(d, pmf_oneof_get4(from)); } break;
+        case 8: { void* d = pmf_oneof_mut5(self); pmf_oneof_mrg5(d, pmf_oneof_get5(from)); } break;
+        default: break;
+    }
+    if ((from->has & 0xFFu) != 0) {
+        if (from->h(0x01)) { void* d = pmf_oneof_mut7(self); pmf_oneof_mrg7(d, from->sub18 ? from->sub18 : g_def_141F17040->sub18); }
+        if (from->h(0x02)) { u8 v = from->b20; self->has |= 0x02; self->b20 = v; }
     }
     pmf_ufs_merge_bnet(self->unk, from->unk);
 }
