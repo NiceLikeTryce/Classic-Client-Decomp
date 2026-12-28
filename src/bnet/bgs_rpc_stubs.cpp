@@ -71,231 +71,214 @@ struct BgsRpcStub {
     void* service;
 };
 
-struct BgsRelPair {
-    u32 a;
-    u32 b;
-};
-
-static __forceinline void bgs_zero(u8* p, size_t n) noexcept {
-    std::memset(p, 0, n);
-}
-
-static __forceinline uint64_t reserve_bgs_1(BgsPayloadBuf* b) noexcept {
-    uint64_t pos = b->size;
-    uint64_t end = pos + 1;
+template <size_t Align, size_t Bytes>
+static __forceinline uint64_t bgs_rpc_alloc(BgsPayloadBuf* b) noexcept {
+    uint64_t pos = (b->size + (Align - 1)) & ~(Align - 1);
+    uint64_t end = pos + Bytes;
     if (b->cap < end) {
         b->grow(end);
     } else {
-        bgs_zero(b->data + pos, 1);
+        std::memset(b->data + pos, 0, Bytes);
     }
     b->size = end;
     return pos;
 }
 
-static __forceinline uint64_t reserve_bgs_4(BgsPayloadBuf* b) noexcept {
-    uint64_t pos = (b->size + 3) & ~3ULL;
-    uint64_t end = pos + 4;
-    if (b->cap < end) {
-        b->grow(end);
-    } else {
-        bgs_zero(b->data + pos, 4);
-    }
-    b->size = end;
-    return pos;
+template <u32 Hash>
+static __forceinline void bgs_rpc_begin(BgsRpcStub* s, BgsRpcCallCtx* c) noexcept {
+    BgsWeakPtr ch;
+    c->set_target(s->client->get_channel(&ch), s->service);
+    c->service_hash = Hash;
 }
 
-static __forceinline uint64_t reserve_bgs_8(BgsPayloadBuf* b) noexcept {
-    uint64_t pos = (b->size + 3) & ~3ULL;
-    uint64_t end = pos + 8;
-    if (b->cap < end) {
-        b->grow(end);
-    } else {
-        bgs_zero(b->data + pos, 8);
-    }
-    b->size = end;
-    return pos;
+static __forceinline void bgs_rpc_end(BgsRpcCallCtx* c, BgsStreamHolder* sh, uint64_t pos) noexcept {
+    sh->set_payload_range(sh->buf->size - 0x20, pos - 0x20);
+    c->prepare();
+    c->stream()->flush();
+    c->send();
 }
 
-static __forceinline uint64_t reserve_bgs_12(BgsPayloadBuf* b) noexcept {
-    uint64_t pos = (b->size + 3) & ~3ULL;
-    uint64_t end = pos + 12;
-    if (b->cap < end) {
-        b->grow(end);
-    } else {
-        bgs_zero(b->data + pos, 12);
+template <u32 H>
+BgsRpcCallCtx* bgs_rpc_u8(BgsRpcStub* s, BgsRpcCallCtx* c, u8 a) noexcept {
+    bgs_rpc_begin<H>(s, c);
+    if (!c->is_done()) {
+        auto* sh = c->stream();
+        auto* b = sh->buf;
+        uint64_t p = bgs_rpc_alloc<1, 1>(b);
+        b->data[p] = a;
+        bgs_rpc_end(c, sh, p);
     }
-    b->size = end;
-    return pos;
+    return c;
 }
 
-BgsRpcCallCtx* bgs_rpc_bool_141A47910(BgsRpcStub* self, BgsRpcCallCtx* ctx, u8 v) noexcept {
-    {
-        BgsWeakPtr ch;
-        ctx->set_target(self->client->get_channel(&ch), self->service);
-        ctx->service_hash = 0x883D2D6Fu;
+template <u32 H>
+BgsRpcCallCtx* bgs_rpc_u32(BgsRpcStub* s, BgsRpcCallCtx* c, u32 a) noexcept {
+    bgs_rpc_begin<H>(s, c);
+    if (!c->is_done()) {
+        auto* sh = c->stream();
+        auto* b = sh->buf;
+        uint64_t p = bgs_rpc_alloc<4, 4>(b);
+        *reinterpret_cast<u32*>(b->data + p) = a;
+        bgs_rpc_end(c, sh, p);
     }
-    if (!ctx->is_done()) {
-        BgsStreamHolder* sh = ctx->stream();
-        BgsPayloadBuf* b = sh->buf;
-        uint64_t pos = reserve_bgs_1(b);
-        b->data[pos] = v;
-        sh->set_payload_range(sh->buf->size - 0x20, pos - 0x20);
-        ctx->prepare();
-        ctx->stream()->flush();
-        ctx->send();
-    }
-    return ctx;
+    return c;
 }
 
-BgsRpcCallCtx* bgs_rpc_u32_u32_141A49700(BgsRpcStub* self, BgsRpcCallCtx* ctx, u32 a, u32 c) noexcept {
-    {
-        BgsWeakPtr ch;
-        ctx->set_target(self->client->get_channel(&ch), self->service);
-        ctx->service_hash = 0xC897CE3Eu;
+template <u32 H>
+BgsRpcCallCtx* bgs_rpc_u32_u32(BgsRpcStub* s, BgsRpcCallCtx* c, u32 a, u32 d) noexcept {
+    bgs_rpc_begin<H>(s, c);
+    if (!c->is_done()) {
+        auto* sh = c->stream();
+        auto* b = sh->buf;
+        uint64_t p = bgs_rpc_alloc<4, 8>(b);
+        u8* bs = b->data;
+        *reinterpret_cast<u32*>(bs + p) = a;
+        *reinterpret_cast<u32*>(bs + p + 4) = d;
+        bgs_rpc_end(c, sh, p);
     }
-    if (!ctx->is_done()) {
-        BgsStreamHolder* sh = ctx->stream();
-        BgsPayloadBuf* b = sh->buf;
-        uint64_t pos = reserve_bgs_8(b);
-        u8* base = b->data;
-        *reinterpret_cast<u32*>(base + pos) = a;
-        *reinterpret_cast<u32*>(base + pos + 4) = c;
-        sh->set_payload_range(sh->buf->size - 0x20, pos - 0x20);
-        ctx->prepare();
-        ctx->stream()->flush();
-        ctx->send();
-    }
-    return ctx;
+    return c;
 }
 
-BgsRpcCallCtx* bgs_rpc_u32_u8_141A49967(BgsRpcStub* self, BgsRpcCallCtx* ctx, u32 a, u8 v) noexcept {
-    {
-        BgsWeakPtr ch;
-        ctx->set_target(self->client->get_channel(&ch), self->service);
-        ctx->service_hash = 0x42AA926Au;
+template <u32 H>
+BgsRpcCallCtx* bgs_rpc_u32_u8(BgsRpcStub* s, BgsRpcCallCtx* c, u32 a, u8 d) noexcept {
+    bgs_rpc_begin<H>(s, c);
+    if (!c->is_done()) {
+        auto* sh = c->stream();
+        auto* b = sh->buf;
+        uint64_t p = bgs_rpc_alloc<4, 8>(b);
+        u8* bs = b->data;
+        *reinterpret_cast<u32*>(bs + p) = a;
+        bs[p + 4] = d;
+        bgs_rpc_end(c, sh, p);
     }
-    if (!ctx->is_done()) {
-        BgsStreamHolder* sh = ctx->stream();
-        BgsPayloadBuf* b = sh->buf;
-        uint64_t pos = reserve_bgs_8(b);
-        u8* base = b->data;
-        *reinterpret_cast<u32*>(base + pos) = a;
-        base[pos + 4] = v;
-        sh->set_payload_range(sh->buf->size - 0x20, pos - 0x20);
-        ctx->prepare();
-        ctx->stream()->flush();
-        ctx->send();
-    }
-    return ctx;
+    return c;
 }
 
-BgsRpcCallCtx* bgs_rpc_u32_u32_rel_141A49A60(BgsRpcStub* self, BgsRpcCallCtx* ctx, u32 a, u32 c, u32 rel) noexcept {
-    {
-        BgsWeakPtr ch;
-        ctx->set_target(self->client->get_channel(&ch), self->service);
-        ctx->service_hash = 0x303BB3F7u;
+template <u32 H>
+BgsRpcCallCtx* bgs_rpc_u32_u32_u8(BgsRpcStub* s, BgsRpcCallCtx* c, u32 a, u32 d, u8 e) noexcept {
+    bgs_rpc_begin<H>(s, c);
+    if (!c->is_done()) {
+        auto* sh = c->stream();
+        auto* b = sh->buf;
+        uint64_t p = bgs_rpc_alloc<4, 12>(b);
+        u8* bs = b->data;
+        *reinterpret_cast<u32*>(bs + p) = a;
+        *reinterpret_cast<u32*>(bs + p + 4) = d;
+        bs[p + 8] = e;
+        bgs_rpc_end(c, sh, p);
     }
-    if (!ctx->is_done()) {
-        BgsStreamHolder* sh = ctx->stream();
-        BgsPayloadBuf* b = sh->buf;
-        uint64_t pos = reserve_bgs_12(b);
-        u8* base = b->data;
-        u32* slot = reinterpret_cast<u32*>((base + 8) + pos);
-        *reinterpret_cast<u32*>(base + pos) = a;
-        *reinterpret_cast<u32*>(base + pos + 4) = c;
-        u32 b_off = static_cast<u32>(reinterpret_cast<uintptr_t>(b->data) - reinterpret_cast<uintptr_t>(slot));
-        *slot = b_off + rel;
-        sh->set_payload_range(sh->buf->size - 0x20, pos - 0x20);
-        ctx->prepare();
-        ctx->stream()->flush();
-        ctx->send();
-    }
-    return ctx;
+    return c;
 }
 
-BgsRpcCallCtx* bgs_rpc_u32_141A4A020(BgsRpcStub* self, BgsRpcCallCtx* ctx, u32 a) noexcept {
-    {
-        BgsWeakPtr ch;
-        ctx->set_target(self->client->get_channel(&ch), self->service);
-        ctx->service_hash = 0x4A8176C1u;
+template <u32 H>
+BgsRpcCallCtx* bgs_rpc_3u32(BgsRpcStub* s, BgsRpcCallCtx* c, u32 a, u32 d, u32 e) noexcept {
+    bgs_rpc_begin<H>(s, c);
+    if (!c->is_done()) {
+        auto* sh = c->stream();
+        auto* b = sh->buf;
+        uint64_t p = bgs_rpc_alloc<4, 12>(b);
+        u8* bs = b->data;
+        *reinterpret_cast<u32*>(bs + p) = a;
+        *reinterpret_cast<u32*>(bs + p + 4) = d;
+        *reinterpret_cast<u32*>(bs + p + 8) = e;
+        bgs_rpc_end(c, sh, p);
     }
-    if (!ctx->is_done()) {
-        BgsStreamHolder* sh = ctx->stream();
-        BgsPayloadBuf* b = sh->buf;
-        uint64_t pos = reserve_bgs_4(b);
-        *reinterpret_cast<u32*>(b->data + pos) = a;
-        sh->set_payload_range(sh->buf->size - 0x20, pos - 0x20);
-        ctx->prepare();
-        ctx->stream()->flush();
-        ctx->send();
-    }
-    return ctx;
+    return c;
 }
 
-BgsRpcCallCtx* bgs_rpc_u32_141A4A250(BgsRpcStub* self, BgsRpcCallCtx* ctx, u32 a) noexcept {
-    {
-        BgsWeakPtr ch;
-        ctx->set_target(self->client->get_channel(&ch), self->service);
-        ctx->service_hash = 0x62D55BD5u;
+template <u32 H>
+BgsRpcCallCtx* bgs_rpc_u8_f64(BgsRpcStub* s, BgsRpcCallCtx* c, u8 a, f64 d) noexcept {
+    bgs_rpc_begin<H>(s, c);
+    if (!c->is_done()) {
+        auto* sh = c->stream();
+        auto* b = sh->buf;
+        uint64_t p = bgs_rpc_alloc<8, 16>(b);
+        u8* bs = b->data;
+        *reinterpret_cast<f64*>(bs + p + 8) = d;
+        bs[p] = a;
+        bgs_rpc_end(c, sh, p);
     }
-    if (!ctx->is_done()) {
-        BgsStreamHolder* sh = ctx->stream();
-        BgsPayloadBuf* b = sh->buf;
-        uint64_t pos = reserve_bgs_4(b);
-        *reinterpret_cast<u32*>(b->data + pos) = a;
-        sh->set_payload_range(sh->buf->size - 0x20, pos - 0x20);
-        ctx->prepare();
-        ctx->stream()->flush();
-        ctx->send();
-    }
-    return ctx;
+    return c;
 }
 
-BgsRpcCallCtx* bgs_rpc_rel_pair_141A4A60F(BgsRpcStub* self, BgsRpcCallCtx* ctx, const BgsRelPair* pair) noexcept {
-    {
-        BgsWeakPtr ch;
-        ctx->set_target(self->client->get_channel(&ch), self->service);
-        ctx->service_hash = 0x6552D04Eu;
+template <u32 H>
+BgsRpcCallCtx* bgs_rpc_u32_u32_f64(BgsRpcStub* s, BgsRpcCallCtx* c, u32 a, u32 d, f64 e) noexcept {
+    bgs_rpc_begin<H>(s, c);
+    if (!c->is_done()) {
+        auto* sh = c->stream();
+        auto* b = sh->buf;
+        uint64_t p = bgs_rpc_alloc<8, 16>(b);
+        u8* bs = b->data;
+        *reinterpret_cast<f64*>(bs + p + 8) = e;
+        *reinterpret_cast<u32*>(bs + p) = a;
+        *reinterpret_cast<u32*>(bs + p + 4) = d;
+        bgs_rpc_end(c, sh, p);
     }
-    if (!ctx->is_done()) {
-        BgsStreamHolder* sh = ctx->stream();
-        struct LocalPair { u32 a; u32 p0; u32 b; u32 p1; };
-        LocalPair local = *reinterpret_cast<const LocalPair*>(pair);
-        BgsPayloadBuf* b = sh->buf;
-        uint64_t pos = reserve_bgs_8(b);
-        u8* base = b->data;
-        *reinterpret_cast<u32*>(pos + base) = local.a;
-        u32* slot = reinterpret_cast<u32*>((base + 4) + pos);
-        u32 b_off = static_cast<u32>(reinterpret_cast<uintptr_t>(base) - reinterpret_cast<uintptr_t>(slot));
-        *slot = b_off + local.b;
-        sh->set_payload_range(sh->buf->size - 0x20, pos - 0x20);
-        ctx->prepare();
-        ctx->stream()->flush();
-        ctx->send();
-    }
-    return ctx;
+    return c;
 }
 
-BgsRpcCallCtx* bgs_rpc_u32_u32_u8_141A4ABB0(BgsRpcStub* self, BgsRpcCallCtx* ctx, u32 a, u32 c, u8 v) noexcept {
-    {
-        BgsWeakPtr ch;
-        ctx->set_target(self->client->get_channel(&ch), self->service);
-        ctx->service_hash = 0x44577B88u;
+template <u32 H>
+BgsRpcCallCtx* bgs_rpc_4u32(BgsRpcStub* s, BgsRpcCallCtx* c, u32 a, u32 d, u32 e, u32 f) noexcept {
+    bgs_rpc_begin<H>(s, c);
+    if (!c->is_done()) {
+        auto* sh = c->stream();
+        auto* b = sh->buf;
+        uint64_t p = bgs_rpc_alloc<4, 16>(b);
+        u8* bs = b->data;
+        *reinterpret_cast<u32*>(bs + p) = a;
+        *reinterpret_cast<u32*>(bs + p + 4) = d;
+        *reinterpret_cast<u32*>(bs + p + 8) = e;
+        *reinterpret_cast<u32*>(bs + p + 12) = f;
+        bgs_rpc_end(c, sh, p);
     }
-    if (!ctx->is_done()) {
-        BgsStreamHolder* sh = ctx->stream();
-        BgsPayloadBuf* b = sh->buf;
-        uint64_t pos = reserve_bgs_12(b);
-        u8* base = b->data;
-        *reinterpret_cast<u32*>(base + pos) = a;
-        *reinterpret_cast<u32*>(base + pos + 4) = c;
-        base[pos + 8] = v;
-        sh->set_payload_range(sh->buf->size - 0x20, pos - 0x20);
-        ctx->prepare();
-        ctx->stream()->flush();
-        ctx->send();
-    }
-    return ctx;
+    return c;
 }
+
+// Batch 1 verified 100.00% mm=0 (6 stubs, +1,645B):
+template BgsRpcCallCtx* bgs_rpc_u8<0x883D2D6Fu>(BgsRpcStub*, BgsRpcCallCtx*, u8) noexcept;               // 0x141A47910 (256B)
+template BgsRpcCallCtx* bgs_rpc_u32_u32<0xC897CE3Eu>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32) noexcept;     // 0x141A49700 (283B)
+template BgsRpcCallCtx* bgs_rpc_u32_u8<0x42AA926Au>(BgsRpcStub*, BgsRpcCallCtx*, u32, u8) noexcept;       // 0x141A49940 (284B)
+template BgsRpcCallCtx* bgs_rpc_u32<0x4A8176C1u>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A4A020 (263B)
+template BgsRpcCallCtx* bgs_rpc_u32<0x62D55BD5u>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A4A250 (263B)
+template BgsRpcCallCtx* bgs_rpc_u32_u32_u8<0x44577B88u>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32, u8) noexcept; // 0x141A4ABB0 (296B)
+
+// Batch 2 verified 100.00% mm=0 (37 stubs, +10,135B):
+template BgsRpcCallCtx* bgs_rpc_u32<0x0AB2B766u>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A476D0 (263B)
+template BgsRpcCallCtx* bgs_rpc_u32<0x80E16E23u>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A47BC0 (263B)
+template BgsRpcCallCtx* bgs_rpc_u32<0xF6F9D307u>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A47DF0 (263B)
+template BgsRpcCallCtx* bgs_rpc_u32<0x04557434u>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A48D20 (263B)
+template BgsRpcCallCtx* bgs_rpc_u8<0xAB7CFE3Bu>(BgsRpcStub*, BgsRpcCallCtx*, u8) noexcept;                // 0x141A49040 (256B)
+template BgsRpcCallCtx* bgs_rpc_u32<0xFC7BC683u>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A493C0 (263B)
+template BgsRpcCallCtx* bgs_rpc_u32<0xFF6514E7u>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A494D0 (263B)
+template BgsRpcCallCtx* bgs_rpc_u8_f64<0xDE77BE03u>(BgsRpcStub*, BgsRpcCallCtx*, u8, f64) noexcept;       // 0x141A495E0 (285B)
+template BgsRpcCallCtx* bgs_rpc_u32_u32<0x15B4F512u>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32) noexcept;     // 0x141A49820 (283B)
+template BgsRpcCallCtx* bgs_rpc_u32_u32<0x46A1594Fu>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32) noexcept;     // 0x141A49B90 (283B)
+template BgsRpcCallCtx* bgs_rpc_u32_u32<0x5A287B29u>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32) noexcept;     // 0x141A49CB0 (283B)
+template BgsRpcCallCtx* bgs_rpc_u32_u8<0x165C20ADu>(BgsRpcStub*, BgsRpcCallCtx*, u32, u8) noexcept;       // 0x141A49F00 (284B)
+template BgsRpcCallCtx* bgs_rpc_u32_u8<0xBC189158u>(BgsRpcStub*, BgsRpcCallCtx*, u32, u8) noexcept;       // 0x141A4A130 (284B)
+template BgsRpcCallCtx* bgs_rpc_u8<0x9CEFB956u>(BgsRpcStub*, BgsRpcCallCtx*, u8) noexcept;                // 0x141A4A360 (256B)
+template BgsRpcCallCtx* bgs_rpc_u32_u32<0x8D5EF7DEu>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32) noexcept;     // 0x141A4A460 (283B)
+template BgsRpcCallCtx* bgs_rpc_u32<0x86EA0A3Au>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A4A740 (263B)
+template BgsRpcCallCtx* bgs_rpc_u32<0x7386F975u>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A4A850 (263B)
+template BgsRpcCallCtx* bgs_rpc_u32<0xC97AE15Eu>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A4A960 (263B)
+template BgsRpcCallCtx* bgs_rpc_u32_u32_u8<0x5390F809u>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32, u8) noexcept; // 0x141A4ACE0 (296B)
+template BgsRpcCallCtx* bgs_rpc_u32_u32<0x5BD86E3Eu>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32) noexcept;     // 0x141A4AE10 (283B)
+template BgsRpcCallCtx* bgs_rpc_u32_u32_f64<0xEC431B5Cu>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32, f64) noexcept; // 0x141A4AF30 (296B)
+template BgsRpcCallCtx* bgs_rpc_u32_u32_u8<0xCBD87157u>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32, u8) noexcept; // 0x141A4B060 (296B)
+template BgsRpcCallCtx* bgs_rpc_3u32<0x81A13D78u>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32, u32) noexcept;   // 0x141A4B2E0 (295B)
+template BgsRpcCallCtx* bgs_rpc_u8<0x33BB8D5Du>(BgsRpcStub*, BgsRpcCallCtx*, u8) noexcept;                // 0x141A4B410 (256B)
+template BgsRpcCallCtx* bgs_rpc_u32<0x65EAF90Du>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A4B6D0 (263B)
+template BgsRpcCallCtx* bgs_rpc_u8<0x4C2322DDu>(BgsRpcStub*, BgsRpcCallCtx*, u8) noexcept;                // 0x141A4B7E0 (256B)
+template BgsRpcCallCtx* bgs_rpc_u8<0xBB122B5Bu>(BgsRpcStub*, BgsRpcCallCtx*, u8) noexcept;                // 0x141A4B970 (256B)
+template BgsRpcCallCtx* bgs_rpc_3u32<0xAFFCA35Du>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32, u32) noexcept;   // 0x141A4BA70 (295B)
+template BgsRpcCallCtx* bgs_rpc_3u32<0xA4FAF4D6u>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32, u32) noexcept;   // 0x141A4BBA0 (295B)
+template BgsRpcCallCtx* bgs_rpc_4u32<0xA5F16785u>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32, u32, u32) noexcept; // 0x141A4BCD0 (299B)
+template BgsRpcCallCtx* bgs_rpc_u32<0xF7C4DEE5u>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A4BF30 (263B)
+template BgsRpcCallCtx* bgs_rpc_u8<0xCE7D20D8u>(BgsRpcStub*, BgsRpcCallCtx*, u8) noexcept;                // 0x141A4C040 (256B)
+template BgsRpcCallCtx* bgs_rpc_u32<0x1F285A54u>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A4C260 (263B)
+template BgsRpcCallCtx* bgs_rpc_u32_u32_u8<0xE7298FEFu>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32, u8) noexcept; // 0x141A4C370 (296B)
+template BgsRpcCallCtx* bgs_rpc_3u32<0xB56D199Au>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32, u32) noexcept;   // 0x141A4C4A0 (295B)
+template BgsRpcCallCtx* bgs_rpc_u8<0x09806394u>(BgsRpcStub*, BgsRpcCallCtx*, u8) noexcept;                // 0x141A4C5D0 (256B)
+template BgsRpcCallCtx* bgs_rpc_u8<0xA1990B71u>(BgsRpcStub*, BgsRpcCallCtx*, u8) noexcept;                // 0x141A4C6D0 (256B)
 
 } // namespace wow

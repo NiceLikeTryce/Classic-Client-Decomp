@@ -78,5 +78,7 @@ template void sort_sort_heap_ref_fn<SortRawElem<8>, bool(*)(const SortRawElem<8>
 
 // Round 6 exact template multiplier win (+364B)
 template SortOffsetKeyElem<28, 16, i32>* sort_ninther_fn<SortOffsetKeyElem<28, 16, i32>, SortGreaterKey>(SortOffsetKeyElem<28, 16, i32>*, SortOffsetKeyElem<28, 16, i32>*, SortGreaterKey) noexcept; // 0x141288430 (364B)
+// Round 7 exact template multiplier win (+80B)
+template void sort_insertion_fn<SortOffsetKeyElem<16, 8, u64>, SortLessKey>(SortOffsetKeyElem<16, 8, u64>*, SortOffsetKeyElem<16, 8, u64>*, SortLessKey) noexcept; // 0x141B0A700 (80B)
 
 } // namespace wow
