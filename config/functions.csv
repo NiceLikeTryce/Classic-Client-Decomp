@@ -26844,9 +26844,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x00000001403B0580,0x003B0580,528,sub_1403B0580,matched,src/game/pb_merge.cpp,
 0x00000001403B0790,0x003B0790,123,sub_1403B0790,matched,src/game/gx_api.cpp,
 0x00000001403B0810,0x003B0810,1250,sub_1403B0810,matched,src/game/pb_merge.cpp,
-0x00000001403B0F00,0x3B0F00,1069,sub_1403B0F00,wip,src/game/block_014.cpp,0x0299BE38
-0x00000001403B1300,0x3B1300,45,sub_1403B1300,wip,src/game/block_014.cpp,0x029A9484
-0x00000001403B1330,0x003B1330,880,sub_1403B1330,wip,src/game/block_014.cpp,0x029A9484
+0x00000001403B0D00,0x003B0D00,2452,telemetry_context_merge_1403B0D00,matched,src/data/telemetry_context.cpp,
+0x00000001403B1694,0x003B1694,12,sub_1403B1694,wip,src/game/block_014.cpp,
 0x00000001403B16A0,0x003B16A0,2136,telemetry_program_info_merge_1403B16A0,matched,src/data/telemetry_context.cpp,
 0x00000001403B1F00,0x003B1F00,1069,w10_3b1f00,matched,src/game/bnet_merge_wave10.cpp,
 0x00000001403B2400,0x3B2400,145,sub_1403B2400,wip,src/game/block_014.cpp,0x0298F778
