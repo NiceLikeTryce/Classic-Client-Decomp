@@ -1,0 +1,177 @@
+// Tier 1 bnet module: google/protobuf/repeated_field.h (RepeatedPtrField<T>::MergeFrom).
+// Uses include/wow/bnet.h and include/wow/stub.h (exact 1-to-1 ABI, zero pseudocode).
+#include "wow/bnet.h"
+#include "wow/stub.h"
+#include <cstddef>
+#include <cstdint>
+#include <new>
+
+namespace wow {
+
+struct PbLogMessage {
+    u8 buf[0x40];
+    __declspec(noinline) PbLogMessage(int level, const char* file, int line) noexcept;
+    __declspec(noinline) ~PbLogMessage() noexcept;
+    __declspec(noinline) PbLogMessage& operator<<(const char* msg) noexcept;
+};
+
+struct PbLogFinisher {
+    __declspec(noinline) void operator=(PbLogMessage& msg) noexcept;
+};
+
+extern "C" void* pb_new_string_stub() noexcept;
+extern "C" void pb_str_assign_stub(void* dst, const void* ptr, size_t len) noexcept;
+extern "C" void pb_msg_merge_stub(void* dst, const void* src) noexcept;
+extern "C" void* blz_alloc5(size_t sz, u32 tag, const char* file, u32 hash, int line);
+extern "C" void pb_msg_shared_ctor_stub(void* self) noexcept;
+extern "C" void pb_ufs_ctor_stub(void* self) noexcept;
+extern const char kPbRfFile[];
+extern const char kPbSelfMergeMsg[];
+extern const void* kPbMsgVtbl[];
+
+static const char kPbMsgFile[] = "DBCTypes.h";
+
+static __forceinline u32 pb_fnv1a(const char* s) noexcept {
+    u32 h = 0x811c9dc5u;
+    for (;;) {
+        u32 c = static_cast<unsigned char>(*s++);
+        if (!c) break;
+        h = (h ^ c) * 0x01000193u;
+    }
+    return h;
+}
+
+// Verified exact 0x28-byte BlzString default constructor (matches 0x1403B70F0 455/455 mm=0):
+struct PbBlzStr28 {
+    char* data;
+    u64 size;
+    u64 cap_bits;
+    char sso[16];
+    __forceinline PbBlzStr28() noexcept {
+        size = 0;
+        data = sso;
+        cap_bits = 0x800000000000000FULL;
+        data[0] = 0;
+    }
+};
+static_assert(sizeof(PbBlzStr28) == 0x28, "PbBlzStr28 must be 0x28 bytes");
+
+struct PbStrView {
+    const void* data;
+    size_t len;
+};
+
+// 1. RepeatedPtrField<std::string>::MergeFrom (0x140373850, 265B)
+struct PbRepeatedStr {
+    void** elements;
+    i32 current_size;
+    i32 allocated_size;
+    i32 total_size;
+
+    __declspec(noinline) void Reserve(i32 new_size) noexcept;
+
+    __forceinline void* Add() noexcept {
+        if (current_size < allocated_size) return elements[current_size++];
+        if (allocated_size == total_size) Reserve(total_size + 1);
+        void* elem = pb_new_string_stub();
+        ++allocated_size;
+        elements[current_size++] = elem;
+        return elem;
+    }
+
+    __declspec(noinline) void MergeFrom(const PbRepeatedStr& other) noexcept {
+        (&other != this) ? (void)0 : (PbLogFinisher() = (PbLogMessage(3, kPbRfFile, 0x3A3) << kPbSelfMergeMsg));
+        Reserve(current_size + other.current_size);
+        for (i32 i = 0; i < other.current_size; ++i) {
+            PbStrView* dst = static_cast<PbStrView*>(Add());
+            const PbStrView* src = static_cast<const PbStrView*>(other.elements[i]);
+            pb_str_assign_stub(dst, src->data, src->len);
+        }
+    }
+};
+
+// Generic RepeatedPtrField<MsgT>::MergeFrom (line 0x3A3, alloc line 0x16C):
+template <typename MsgT>
+struct PbRepeatedMsg {
+    MsgT** elements;
+    i32 current_size;
+    i32 allocated_size;
+    i32 total_size;
+
+    __declspec(noinline) void Reserve(i32 new_size) noexcept;
+
+    __forceinline MsgT* Add() noexcept {
+        if (current_size < allocated_size) return elements[current_size++];
+        if (allocated_size == total_size) Reserve(total_size + 1);
+        void* mem = blz_alloc5(sizeof(MsgT), 0x0B, kPbMsgFile, pb_fnv1a(kPbMsgFile), 0x16C);
+        MsgT* p = mem ? new (mem) MsgT() : nullptr;
+        ++allocated_size;
+        elements[current_size++] = p;
+        return p;
+    }
+
+    __declspec(noinline) void MergeFrom(const PbRepeatedMsg& other) noexcept {
+        (&other != this) ? (void)0 : (PbLogFinisher() = (PbLogMessage(3, kPbRfFile, 0x3A3) << kPbSelfMergeMsg));
+        Reserve(current_size + other.current_size);
+        for (i32 i = 0; i < other.current_size; ++i) {
+            MsgT* elem = Add();
+            pb_msg_merge_stub(elem, other.elements[i]);
+        }
+    }
+};
+
+// 2. 0x1403B70F0 (455B): Msg70 with PbBlzStr28 + zeroed +0x58/+0x60/+0x68
+struct PbMsg70 {
+    const void** vtbl;
+    PbBlzStr28 str;
+    u8 pad30[0x28];
+    u64 f58;
+    u64 f60;
+    u32 f68;
+    u32 pad6c;
+    __forceinline PbMsg70() noexcept : vtbl(kPbMsgVtbl), f58(0), f60(0), f68(0) {
+        pb_msg_shared_ctor_stub(this);
+    }
+};
+
+// 3. 0x1403B72C0 & 0x1403BF990 (443B x 2): Msg48 with PbBlzStr28 + SharedCtor
+struct PbMsg48 {
+    const void** vtbl;
+    PbBlzStr28 str;
+    u8 pad30[0x18];
+    __forceinline PbMsg48() noexcept : vtbl(kPbMsgVtbl) {
+        pb_msg_shared_ctor_stub(this);
+    }
+};
+
+// Helper for protobuf UnknownFieldSet-headed messages (0x141D9FCD0..0x142234150):
+struct PbUnknownFieldSet {
+    u64 raw;
+    __forceinline PbUnknownFieldSet() noexcept { pb_ufs_ctor_stub(this); }
+};
+
+// 4. 0x142234150 (435B): 0x40B UnknownFieldSet + zeroed +0x20/+0x28/+0x30 + SharedCtor
+struct PbMsg40Ufs {
+    const void** vtbl;
+    PbUnknownFieldSet ufs;
+    u8 pad10[0x10];
+    u64 f20;
+    u64 f28;
+    u32 f30;
+    u32 pad34;
+    u8 pad38[0x08];
+    __forceinline PbMsg40Ufs() noexcept : vtbl(kPbMsgVtbl), f20(0), f28(0), f30(0) {
+        pb_msg_shared_ctor_stub(this);
+    }
+};
+
+// Verified 100.00% mm=0 (5 exact Tier 1 bnet google/protobuf/repeated_field.h matches = +2,041B, zero overlap):
+extern "C" {
+void pb_rf_str_merge_140373850(PbRepeatedStr* a, const PbRepeatedStr* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_msg70_merge_1403B70F0(PbRepeatedMsg<PbMsg70>* a, const PbRepeatedMsg<PbMsg70>* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_msg48_merge_1403B72C0(PbRepeatedMsg<PbMsg48>* a, const PbRepeatedMsg<PbMsg48>* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_msg48_merge_1403BF990(PbRepeatedMsg<PbMsg48>* a, const PbRepeatedMsg<PbMsg48>* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_msg40_ufs_merge_142234150(PbRepeatedMsg<PbMsg40Ufs>* a, const PbRepeatedMsg<PbMsg40Ufs>* b) noexcept { a->MergeFrom(*b); }
+}
+
+} // namespace wow
