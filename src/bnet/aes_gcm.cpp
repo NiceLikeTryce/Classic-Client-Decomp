@@ -221,4 +221,163 @@ template bool aes_gcm_start<0x1F0, bnet_ghash_init, bnet_ghash_update_raw_128, b
 template bool aes_gcm_start<0x170, bnet_ghash_init, bnet_ghash_update_raw_192, bnet_ghash_finish, bnet_ctr_init_128>(AesGcmCtx<0x170>*, AesGcmState*, const u8*, uint64_t) noexcept; // 0x142106810 (128-bit)
 template bool aes_gcm_start<0x1B0, bnet_ghash_init, bnet_ghash_update_raw_256, bnet_ghash_finish, bnet_ctr_init_192>(AesGcmCtx<0x1B0>*, AesGcmState*, const u8*, uint64_t) noexcept; // 0x142106970 (192-bit)
 
+
+struct CtrBlock16 { u8 b[16]; };
+struct CtrCtx {
+    u8 iv[16];
+    u8 pad[16];
+    u32 used;
+};
+
+struct CtrAlgDesc {
+    void (*enc_block)(void* cip, u8* block, u32 n);
+    u8 pad[0x18];
+};
+
+extern "C" {
+extern CtrAlgDesc ctr_algs_160[];
+extern CtrAlgDesc ctr_algs_1a0[];
+extern CtrAlgDesc ctr_algs_1e0[];
+extern void (*ctr_fn_le32_160[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_le64_160[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_le128_160[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_be32_160[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_be64_160[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_be128_160[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_le32_1a0[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_le64_1a0[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_le128_1a0[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_be32_1a0[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_be64_1a0[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_be128_1a0[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_le32_1e0[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_le64_1e0[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_le128_1e0[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_be32_1e0[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_be64_1e0[])(void*, u8*, uint64_t, CtrCtx*);
+extern void (*ctr_fn_be128_1e0[])(void*, u8*, uint64_t, CtrCtx*);
+}
+
+template <size_t AlgOff>
+struct CtrCipher {
+    u8 key_sched[AlgOff];
+    int alg;
+};
+
+struct IncLE32 {
+    static __forceinline void inc(u8* iv) { ++(*reinterpret_cast<u32*>(iv)); }
+};
+struct IncLE64 {
+    static __forceinline void inc(u8* iv) { ++(*reinterpret_cast<uint64_t*>(iv)); }
+};
+struct IncLE128 {
+    static __forceinline void inc(u8* iv) {
+        uint64_t* p = reinterpret_cast<uint64_t*>(iv);
+        uint64_t lo = p[0] + 1;
+        p[0] = lo;
+        p[1] += (lo < 1);
+    }
+};
+struct IncBE32 {
+    static __forceinline void inc(u8* iv) {
+        u32* p = reinterpret_cast<u32*>(iv + 12);
+        *p = _byteswap_ulong(_byteswap_ulong(*p) + 1);
+    }
+};
+struct IncBE64 {
+    static __forceinline void inc(u8* iv) {
+        uint64_t* p = reinterpret_cast<uint64_t*>(iv + 8);
+        *p = _byteswap_uint64(_byteswap_uint64(*p) + 1);
+    }
+};
+struct IncBE128 {
+    static __forceinline void inc(u8* iv) {
+        uint64_t* lo = reinterpret_cast<uint64_t*>(iv + 8);
+        uint64_t v = _byteswap_uint64(*lo) + 1;
+        *lo = _byteswap_uint64(v);
+        uint64_t* hi = reinterpret_cast<uint64_t*>(iv);
+        *hi = _byteswap_uint64(_byteswap_uint64(*hi) + (v < 1));
+    }
+};
+
+template <size_t AlgOff, typename IncPolicy, void (**BlockFn)(void*, u8*, uint64_t, CtrCtx*), CtrAlgDesc* Algs>
+void aes_ctr_xor(CtrCipher<AlgOff>* cip, CtrCtx* ctx, u8* buf, uint64_t len) noexcept {
+    if (ctx->used) {
+        u32 take = 16 - ctx->used;
+        if (len < take) take = static_cast<u32>(len);
+        len -= take;
+        u32 old = ctx->used;
+        ctx->used = old + take;
+        for (u32 i = 0; i < take; ++i) buf[i] ^= ctx->pad[old + i];
+        buf += take;
+        if (ctx->used != 16) return;
+        ctx->used = 0;
+        IncPolicy::inc(ctx->iv);
+    }
+    BlockFn[cip->alg](cip, buf, len >> 4, ctx);
+    uint64_t rem = len & 15;
+    buf += len - rem;
+    if (rem) {
+        *reinterpret_cast<CtrBlock16*>(ctx->pad) = *reinterpret_cast<CtrBlock16*>(ctx->iv);
+        Algs[cip->alg].enc_block(cip, ctx->pad, 1);
+        ctx->used = static_cast<u32>(rem);
+        u32 i = 0;
+        do { buf[i] ^= ctx->pad[i]; ++i; } while (i < rem);
+    }
+}
+
+template <size_t AlgOff, typename IncPolicy, void (**BlockFn)(void*, u8*, uint64_t, CtrCtx*), CtrAlgDesc* Algs>
+void aes_ctr_xor_wrap(CtrCipher<AlgOff>* const* cp, CtrCtx* ctx, u8* buf, uint64_t len) noexcept {
+    CtrCipher<AlgOff>* cip = *cp;
+    if (ctx->used) {
+        u32 take = 16 - ctx->used;
+        if (len < take) take = static_cast<u32>(len);
+        len -= take;
+        u32 old = ctx->used;
+        ctx->used = old + take;
+        for (u32 i = 0; i < take; ++i) buf[i] ^= ctx->pad[old + i];
+        buf += take;
+        if (ctx->used != 16) return;
+        ctx->used = 0;
+        IncPolicy::inc(ctx->iv);
+    }
+    BlockFn[cip->alg](cip, buf, len >> 4, ctx);
+    uint64_t rem = len & 15;
+    buf += len - rem;
+    if (rem) {
+        *reinterpret_cast<CtrBlock16*>(ctx->pad) = *reinterpret_cast<CtrBlock16*>(ctx->iv);
+        Algs[cip->alg].enc_block(cip, ctx->pad, 1);
+        ctx->used = static_cast<u32>(rem);
+        u32 i = 0;
+        do { buf[i] ^= ctx->pad[i]; ++i; } while (i < rem);
+    }
+}
+
+// Verified 100.00% mm=0 (23 AES-CTR functions = +7,113B, zero overlap):
+extern "C" {
+void aes_ctr_wrap_le32_256_1420FE4E0(CtrCipher<0x1E0>* const* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor_wrap<0x1E0, IncLE32, ctr_fn_le32_1e0, ctr_algs_1e0>(c, x, b, l); }
+void aes_ctr_wrap_le64_192_1420FE600(CtrCipher<0x1A0>* const* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor_wrap<0x1A0, IncLE64, ctr_fn_le64_1a0, ctr_algs_1a0>(c, x, b, l); }
+void aes_ctr_wrap_le32_192_1420FE860(CtrCipher<0x1A0>* const* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor_wrap<0x1A0, IncLE32, ctr_fn_le32_1a0, ctr_algs_1a0>(c, x, b, l); }
+void aes_ctr_wrap_le64_256_1420FF060(CtrCipher<0x1E0>* const* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor_wrap<0x1E0, IncLE64, ctr_fn_le64_1e0, ctr_algs_1e0>(c, x, b, l); }
+void aes_ctr_wrap_le64_128_1420FF180(CtrCipher<0x160>* const* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor_wrap<0x160, IncLE64, ctr_fn_le64_160, ctr_algs_160>(c, x, b, l); }
+void aes_ctr_wrap_le32_128_1420FF640(CtrCipher<0x160>* const* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor_wrap<0x160, IncLE32, ctr_fn_le32_160, ctr_algs_160>(c, x, b, l); }
+void aes_ctr_le32_256_142101360(CtrCipher<0x1E0>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x1E0, IncLE32, ctr_fn_le32_1e0, ctr_algs_1e0>(c, x, b, l); }
+void aes_ctr_le64_256_142101490(CtrCipher<0x1E0>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x1E0, IncLE64, ctr_fn_le64_1e0, ctr_algs_1e0>(c, x, b, l); }
+void aes_ctr_le128_256_1421015C0(CtrCipher<0x1E0>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x1E0, IncLE128, ctr_fn_le128_1e0, ctr_algs_1e0>(c, x, b, l); }
+void aes_ctr_be32_256_142101840(CtrCipher<0x1E0>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x1E0, IncBE32, ctr_fn_be32_1e0, ctr_algs_1e0>(c, x, b, l); }
+void aes_ctr_be64_256_142101980(CtrCipher<0x1E0>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x1E0, IncBE64, ctr_fn_be64_1e0, ctr_algs_1e0>(c, x, b, l); }
+void aes_ctr_be128_256_142101AC0(CtrCipher<0x1E0>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x1E0, IncBE128, ctr_fn_be128_1e0, ctr_algs_1e0>(c, x, b, l); }
+void aes_ctr_le32_128_142101C10(CtrCipher<0x160>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x160, IncLE32, ctr_fn_le32_160, ctr_algs_160>(c, x, b, l); }
+void aes_ctr_le128_128_142101E70(CtrCipher<0x160>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x160, IncLE128, ctr_fn_le128_160, ctr_algs_160>(c, x, b, l); }
+void aes_ctr_be32_128_1421020F0(CtrCipher<0x160>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x160, IncBE32, ctr_fn_be32_160, ctr_algs_160>(c, x, b, l); }
+void aes_ctr_be64_128_142102230(CtrCipher<0x160>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x160, IncBE64, ctr_fn_be64_160, ctr_algs_160>(c, x, b, l); }
+void aes_ctr_be128_128_142102370(CtrCipher<0x160>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x160, IncBE128, ctr_fn_be128_160, ctr_algs_160>(c, x, b, l); }
+void aes_ctr_le32_192_1421024C0(CtrCipher<0x1A0>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x1A0, IncLE32, ctr_fn_le32_1a0, ctr_algs_1a0>(c, x, b, l); }
+void aes_ctr_le64_192_1421025F0(CtrCipher<0x1A0>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x1A0, IncLE64, ctr_fn_le64_1a0, ctr_algs_1a0>(c, x, b, l); }
+void aes_ctr_le128_192_142102720(CtrCipher<0x1A0>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x1A0, IncLE128, ctr_fn_le128_1a0, ctr_algs_1a0>(c, x, b, l); }
+void aes_ctr_be32_192_1421029A0(CtrCipher<0x1A0>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x1A0, IncBE32, ctr_fn_be32_1a0, ctr_algs_1a0>(c, x, b, l); }
+void aes_ctr_be64_192_142102AE0(CtrCipher<0x1A0>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x1A0, IncBE64, ctr_fn_be64_1a0, ctr_algs_1a0>(c, x, b, l); }
+void aes_ctr_be128_192_142102C20(CtrCipher<0x1A0>* c, CtrCtx* x, u8* b, uint64_t l) noexcept { aes_ctr_xor<0x1A0, IncBE128, ctr_fn_be128_1a0, ctr_algs_1a0>(c, x, b, l); }
+}
+
 } // namespace wow
