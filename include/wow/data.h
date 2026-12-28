@@ -2399,4 +2399,132 @@ struct OdRes5E2 {
     u64* end;
 };
 
+struct OdRec4EC { u8 pad[1]; };
+struct OdRefPtr4EC {
+    OdRec4EC* ptr;
+    OdRefPtr4EC(const OdRefPtr4EC& o);
+};
+struct OdSmart4EC {
+    OdRefPtr4EC ref;
+    OdSmart4EC(const OdSmart4EC& o) = default;
+    ~OdSmart4EC();
+    explicit operator bool() const;
+    bool has() const;
+};
+struct OdU32Vec4EC {
+    u32* ptr;
+    u64  count;
+    u64  size() const;
+    const u32& operator[](u32 i) const;
+};
+struct OdPkt4EC {
+    u8 pad[0x20];
+    u8 buf[1];
+};
+struct OdDb4EC {
+    OdSmart4EC get(u32 id);
+};
+
+struct OdState5BF {
+    u16 flags;
+    u8  pad[0x4ce];
+    OdState5BF();
+    ~OdState5BF();
+};
+static_assert(sizeof(OdState5BF) == 0x4d0, "OdState5BF size");
+struct OdUnit5BF {
+    u8 pad00[0x10];
+    u8 sub10[1];
+};
+
+struct OdPay3A1 {
+    u8 key[0x10];
+    u8 item[1];
+};
+struct OdPkt3A1 {
+    u8 pad[0x20];
+    u8 buf[1];
+};
+struct OdItemBuf3A1 {
+    u32 d[15];
+};
+static_assert(sizeof(OdItemBuf3A1) == 0x3c, "OdItemBuf3A1 size");
+
+struct OdGuid5C3 { float a, b, c, d; };
+struct OdArg5C3 {
+    u32 f00;
+    u8  f04;
+    u8  pad[3];
+    u8  f08[1];
+};
+struct OdPay5C3 {
+    OdGuid5C3 g00;
+    OdGuid5C3 g10;
+    u8  f20[0x78];
+    u32 f98;
+    u32 f9c;
+    u32 fa0;
+    u8  fa4;
+};
+struct OdPkt5C3 {
+    u8 pad[0x20];
+    u8 buf[0xb0];
+    OdPkt5C3();
+    ~OdPkt5C3();
+    void send();
+};
+
+struct OdPay3B0 {
+    u8  g00[0x10];
+    u32 f10;
+    u32 f14;
+    u8  g18[0x10];
+};
+struct OdPkt3B0 {
+    u8 pad[0x20];
+    u8 buf[1];
+};
+struct OdUnit3B0 { u8 pad[1]; };
+
+struct OdMapRec5C1 {
+    u8 pad00[0x18];
+    u8 f18[1];
+};
+struct OdSub10_5C1 {
+    u8 pad[0x170];
+    bool has_flag(u32 fl);
+};
+struct OdUnit5C1 {
+    virtual void v000(); virtual void v008(); virtual void v010(); virtual void v018();
+    virtual void v020(); virtual void v028(); virtual void v030(); virtual void v038();
+    virtual void v040(); virtual void v048(); virtual void v050(); virtual void v058();
+    virtual void v060(); virtual void v068(); virtual void v070(); virtual void v078();
+    virtual void v080(); virtual void v088(); virtual void v090(); virtual void v098();
+    virtual void v0a0(); virtual void v0a8(); virtual void v0b0(); virtual void v0b8();
+    virtual void v0c0(); virtual void v0c8(); virtual void v0d0(); virtual void v0d8();
+    virtual void v0e0(); virtual void v0e8(); virtual void v0f0(); virtual void v0f8();
+    virtual void v100(); virtual void v108(); virtual void v110(); virtual void v118();
+    virtual void v120(); virtual void v128(); virtual void v130(); virtual void v138();
+    virtual void v140(); virtual void v148(); virtual void v150(); virtual void v158();
+    virtual void v160(); virtual void v168(); virtual void v170(); virtual void v178();
+    virtual void v180(); virtual void v188(); virtual void v190(); virtual void v198();
+    virtual void v1a0(); virtual void v1a8(); virtual void v1b0(); virtual void v1b8();
+    virtual void v1c0(); virtual void v1c8(); virtual void v1d0(); virtual void v1d8();
+    virtual void v1e0(); virtual void v1e8(); virtual void v1f0(); virtual void v1f8();
+    virtual void v200(); virtual void v208(); virtual void v210(); virtual void v218();
+    virtual void v220(); virtual void v228(); virtual void v230(); virtual void v238();
+    virtual void v240(); virtual void v248(); virtual void v250(); virtual void v258();
+    virtual void v260(); virtual void v268(); virtual void v270(); virtual void v278();
+    virtual void v280(); virtual void v288(); virtual void v290(); virtual void v298();
+    virtual void v2a0(); virtual void v2a8(); virtual void v2b0(); virtual void v2b8();
+    virtual void v2c0(); virtual void v2c8(); virtual void v2d0(); virtual void v2d8();
+    virtual void v2e0(); virtual void v2e8(); virtual void v2f0(); virtual void v2f8();
+    virtual void v300(); virtual void v308(); virtual void v310(); virtual void v318();
+    virtual void v320(); virtual void v328(); virtual void v330(); virtual void v338();
+    virtual void v340(); virtual void v348();
+    virtual void* get_v350();
+    u8 pad08[0x08];
+    OdSub10_5C1 sub10;
+};
+
 } // namespace wow
