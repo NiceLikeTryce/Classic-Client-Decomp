@@ -200,10 +200,11 @@ void bgs_fb_send_u32_u32_rel_141A436B0(BgsFbCtx* ctx, const u32* a, const u32* c
         u32 va = *a;
         BgsFbBuf* b = sh->buf;
         uint64_t pos = bgs_fb_alloc<4, 12>(b);
-        u8* base = b->data;
-        u32* slot = reinterpret_cast<u32*>(base + pos + 8);
-        *reinterpret_cast<u32*>(base + pos) = va;
-        *reinterpret_cast<u32*>(base + pos + 4) = vc;
+        struct Msg { u32 a; u32 c; u32 r; };
+        Msg* m = reinterpret_cast<Msg*>(b->data + pos);
+        m->a = va;
+        m->c = vc;
+        u32* slot = &m->r;
         *slot = static_cast<u32>(reinterpret_cast<uintptr_t>(b->data) - reinterpret_cast<uintptr_t>(slot) + vr);
         bgs_fb_finish(ctx, sh, pos);
     }

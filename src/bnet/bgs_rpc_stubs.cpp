@@ -53,10 +53,13 @@ struct BgsStreamHolder {
 struct BgsRpcCallCtx {
     u8 pad00[0x40];
     u32 service_hash;
-    u8 pad44[0x14];
+    u32 token;
+    u8 pad48[0x10];
     u32 flags;
 
     void set_target(const BgsWeakPtr* ch, void* service_ptr);
+    u32 next_token();
+    void bind_response(void* cb1, void* cb2, void* ud, uint64_t timeout);
     BgsStreamHolder* stream();
     void prepare();
     void send();
@@ -69,6 +72,7 @@ struct BgsRpcCallCtx {
 struct BgsRpcStub {
     BgsRpcClient* client;
     void* service;
+    void* user_data;
 };
 
 template <size_t Align, size_t Bytes>
@@ -300,5 +304,74 @@ template BgsRpcCallCtx* bgs_rpc_empty<0xAB1FDEBEu>(BgsRpcStub*, BgsRpcCallCtx*) 
 template BgsRpcCallCtx* bgs_rpc_u32<0x0B6BC991u>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A4C8F0 (263B)
 template BgsRpcCallCtx* bgs_rpc_u8<0x10623267u>(BgsRpcStub*, BgsRpcCallCtx*, u8) noexcept;                // 0x141A4CB30 (256B)
 template BgsRpcCallCtx* bgs_rpc_u32<0xD283ED44u>(BgsRpcStub*, BgsRpcCallCtx*, u32) noexcept;              // 0x141A4CC30 (263B)
+
+template <u32 ServiceHash>
+BgsRpcCallCtx* bgs_rpc_req_empty(BgsRpcStub* self, BgsRpcCallCtx* ctx, void* cb1, void* cb2, uint64_t timeout) noexcept {
+    {
+        BgsWeakPtr ch;
+        ctx->set_target(self->client->get_channel(&ch), self->service);
+        ctx->flags |= 1u;
+        ctx->service_hash = ServiceHash;
+        ctx->token = ctx->next_token();
+    }
+    ctx->bind_response(cb1, cb2, self->user_data, timeout);
+    if (!ctx->is_done()) {
+        ctx->prepare();
+        ctx->stream()->flush();
+        ctx->send();
+    }
+    return ctx;
+}
+
+struct BgsMsg32Rel {
+    u32 r0;
+    u32 r1;
+    u32 r2;
+    u32 a;
+    uint64_t b;
+    uint64_t c;
+};
+
+static __forceinline void bgs_copy_rel(u32* dst, const u32* src) noexcept {
+    *dst = static_cast<u32>((reinterpret_cast<uintptr_t>(src) + *src) - reinterpret_cast<uintptr_t>(dst));
+}
+
+template <u32 ServiceHash>
+BgsRpcCallCtx* bgs_rpc_msg32_rel(BgsRpcStub* self, BgsRpcCallCtx* ctx, const BgsMsg32Rel* src) noexcept {
+    {
+        BgsWeakPtr ch;
+        ctx->set_target(self->client->get_channel(&ch), self->service);
+        ctx->service_hash = ServiceHash;
+    }
+    if (!ctx->is_done()) {
+        BgsStreamHolder* sh = ctx->stream();
+        BgsPayloadBuf* b = sh->buf;
+        uint64_t pos = bgs_rpc_alloc<8, 32>(b);
+        BgsMsg32Rel* d = reinterpret_cast<BgsMsg32Rel*>(b->data + pos);
+        bgs_copy_rel(&d->r0, &src->r0);
+        bgs_copy_rel(&d->r1, &src->r1);
+        bgs_copy_rel(&d->r2, &src->r2);
+        d->a = src->a;
+        d->b = src->b;
+        d->c = src->c;
+        sh->set_payload_range(sh->buf->size - 0x20, pos - 0x20);
+        ctx->prepare();
+        ctx->stream()->flush();
+        ctx->send();
+    }
+    return ctx;
+}
+
+// Batch 4 verified 100.00% mm=0 (6 empty + 3 req_empty + 1 msg32_rel, +1,831B):
+template BgsRpcCallCtx* bgs_rpc_empty<0x26E5AE6Eu>(BgsRpcStub*, BgsRpcCallCtx*) noexcept;               // 0x141A47CD0 (138B)
+template BgsRpcCallCtx* bgs_rpc_empty<0x636B9417u>(BgsRpcStub*, BgsRpcCallCtx*) noexcept;               // 0x141A47D60 (138B)
+template BgsRpcCallCtx* bgs_rpc_empty<0x2E781640u>(BgsRpcStub*, BgsRpcCallCtx*) noexcept;               // 0x141A48FB0 (138B)
+template BgsRpcCallCtx* bgs_rpc_empty<0x3F7D7F06u>(BgsRpcStub*, BgsRpcCallCtx*) noexcept;               // 0x141A4A580 (138B)
+template BgsRpcCallCtx* bgs_rpc_empty<0x4337A237u>(BgsRpcStub*, BgsRpcCallCtx*) noexcept;               // 0x141A4B510 (138B)
+template BgsRpcCallCtx* bgs_rpc_empty<0x75D27B19u>(BgsRpcStub*, BgsRpcCallCtx*) noexcept;               // 0x141A4B8E0 (138B)
+template BgsRpcCallCtx* bgs_rpc_req_empty<0x291704C8u>(BgsRpcStub*, BgsRpcCallCtx*, void*, void*, uint64_t) noexcept; // 0x141A482A0 (222B)
+template BgsRpcCallCtx* bgs_rpc_req_empty<0x6B0917CDu>(BgsRpcStub*, BgsRpcCallCtx*, void*, void*, uint64_t) noexcept; // 0x141A48410 (222B)
+template BgsRpcCallCtx* bgs_rpc_req_empty<0x0AFC8E5Cu>(BgsRpcStub*, BgsRpcCallCtx*, void*, void*, uint64_t) noexcept; // 0x141A48840 (222B)
+template BgsRpcCallCtx* bgs_rpc_msg32_rel<0xC6364D65u>(BgsRpcStub*, BgsRpcCallCtx*, const BgsMsg32Rel*) noexcept;     // 0x141A48BC0 (337B)
 
 } // namespace wow
