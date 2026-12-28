@@ -1,8 +1,26 @@
 // WoW/Source/DB/DBEngine/WowClientDB2.cpp (Tier 1 data module)
 #include "wow/data.h"
 #include "wow/stub.h"
+#include <new>
 
 namespace wow {
+
+extern "C" void* db2_alloc_14020BCA0(size_t sz, u32 align, const char* file, u32 hash, i32 line, u32 z);
+extern "C" void  db2_copy_18_14086BEB0(void* dst, const void* src);
+extern "C" void  db2_copy_28_14086BDB0(void* dst, const void* src);
+extern "C" const char kDb2FileFill[];
+
+static __forceinline u32 db2_fnv1a(const char* s) noexcept {
+    u32 h = 0x811c9dc5u;
+    const char* p = s;
+    u32 c = static_cast<u8>(*p++);
+    while (c != 0) {
+        h ^= c;
+        h *= 0x1000193u;
+        c = static_cast<u8>(*p++);
+    }
+    return h;
+}
 
 extern "C" u32 db2_hash_record_14085D000(const WowClientDB2* self, const void* rec, u32 key, u32 seed);
 extern "C" u32 db2_hash_raw_14085CF40(const void* rec, const WowDb2Meta* meta, u32 seed, u32 z);
@@ -243,6 +261,64 @@ extern "C" void db2_flush_pending_loads_140868B70(void* key) noexcept {
     }
     k = key;
     db2_erase_14086C9B0(g_db2_pend_tbl, &k);
+}
+
+u32 WowClientDB2::get_slot_size_1408648B0(u32 idx) noexcept {
+    return keys_128[idx].size_08;
+}
+
+extern "C" void db2_fill_i32_14085EAE0(i32* first, i32* last, const i32* val) noexcept {
+    for (; first != last; ++first) {
+        *first = *val;
+    }
+}
+
+extern "C" void db2_ufill_28_14085EB70(WowDb2Obj28Inl* first, WowDb2Obj28Inl* last, const WowDb2Obj28Inl* val) noexcept {
+    struct VecCopy {
+        u64* data; u64 count; u64 cap;
+        VecCopy(const WowDb2PtrVecRaw& o) noexcept : data(nullptr), count(0), cap(0) {
+            u64* p = o.data;
+            u64* end = p + o.count;
+            u64 n = static_cast<u64>(end - p);
+            u64* dst = static_cast<u64*>(db2_alloc_14020BCA0(n * sizeof(u64), 0x0b, kDb2FileFill, db2_fnv1a(kDb2FileFill), -6, 0));
+            data = dst;
+            cap = n & 0x7FFFFFFFFFFFFFFFull;
+            for (; p != end; ++p, ++dst) *dst = *p;
+            count = n;
+        }
+    };
+    struct ObjCopy {
+        WowDb2Pos3 pos; u32 pad0c; VecCopy vec;
+        ObjCopy(const WowDb2Obj28Inl& o) noexcept : pos(o.pos), vec(o.vec) {}
+    };
+    for (; first != last; ++first) {
+        if (first) new (first) ObjCopy(*val);
+    }
+}
+
+extern "C" WowDb2Obj28* db2_ucopy_28_14085ECC0(const WowDb2Obj28* first, const WowDb2Obj28* last, WowDb2Obj28* dst) noexcept {
+    for (; first != last; ++first, ++dst) {
+        if (dst) {
+            dst->pos = first->pos;
+            dst->data = nullptr;
+            dst->count = 0;
+            dst->cap = 0;
+            db2_copy_28_14086BDB0(&dst->data, &first->data);
+        }
+    }
+    return dst;
+}
+
+extern "C" WowDb2RawArr18* db2_ucopy_18_14085EEB0(const WowDb2RawArr18* first, const WowDb2RawArr18* last, WowDb2RawArr18* dst) noexcept {
+    for (; first != last; ++first, ++dst) {
+        if (dst) {
+            dst->data = nullptr;
+            dst->count = 0;
+            dst->cap = 0;
+            db2_copy_18_14086BEB0(dst, first);
+        }
+    }
+    return dst;
 }
 
 } // namespace wow

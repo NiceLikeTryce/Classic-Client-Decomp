@@ -165,7 +165,8 @@ static_assert(sizeof(WowDb2SlotEntry) == 0x28, "WowDb2SlotEntry must be 0x28 byt
 
 struct WowDb2KeySlot {
     void* key;
-    u8 pad[0x20];
+    u32 size_08;
+    u8 pad[0x1C];
 };
 static_assert(sizeof(WowDb2KeySlot) == 0x28, "WowDb2KeySlot must be 0x28 bytes");
 
@@ -224,7 +225,46 @@ struct WowClientDB2 {
     void fail_and_reload_140864BF0(const char* name, bool log_it) noexcept;
     void* open_file_1408647F0(bool log_on_fail) noexcept;
     void release_slot_idx_140868CE0(u32 idx, void* mem) noexcept;
+    u32 get_slot_size_1408648B0(u32 idx) noexcept;
 };
+
+struct WowDb2Pos3 {
+    float x;
+    float y;
+    float z;
+};
+static_assert(sizeof(WowDb2Pos3) == 0x0C, "WowDb2Pos3 must be 0x0C bytes");
+
+struct WowDb2RawArr18 {
+    void* data;
+    u64 count;
+    u64 cap;
+    WowDb2RawArr18(const WowDb2RawArr18& o) noexcept;
+};
+static_assert(sizeof(WowDb2RawArr18) == 0x18, "WowDb2RawArr18 must be 0x18 bytes");
+
+struct WowDb2Obj28 {
+    WowDb2Pos3 pos;
+    u32 pad0c;
+    void* data;
+    u64 count;
+    u64 cap;
+};
+static_assert(sizeof(WowDb2Obj28) == 0x28, "WowDb2Obj28 must be 0x28 bytes");
+
+struct WowDb2PtrVecRaw {
+    u64* data;
+    u64 count;
+    u64 cap;
+};
+static_assert(sizeof(WowDb2PtrVecRaw) == 0x18, "WowDb2PtrVecRaw must be 0x18 bytes");
+
+struct WowDb2Obj28Inl {
+    WowDb2Pos3 pos;
+    u32 pad0c;
+    WowDb2PtrVecRaw vec;
+};
+static_assert(sizeof(WowDb2Obj28Inl) == 0x28, "WowDb2Obj28Inl must be 0x28 bytes");
 static_assert(offsetof(WowClientDB2, meta) == 0x08, "WowClientDB2::meta must be at +0x08");
 static_assert(offsetof(WowClientDB2, pending_78) == 0x78, "WowClientDB2::pending_78 must be at +0x78");
 static_assert(offsetof(WowClientDB2, notifier) == 0x98, "WowClientDB2::notifier must be at +0x98");
