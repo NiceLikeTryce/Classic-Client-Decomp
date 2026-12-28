@@ -46,6 +46,18 @@ static __forceinline uint64_t bgs_fb_alloc(BgsFbBuf* b) noexcept {
     return pos;
 }
 
+struct BgsFbOffset {
+    uint64_t off;
+};
+
+static __forceinline void bgs_fb_write_rel(u32* slot, const void* target) noexcept {
+    if (target != nullptr) {
+        *slot = static_cast<u32>(reinterpret_cast<uintptr_t>(target) - reinterpret_cast<uintptr_t>(slot));
+    } else {
+        *slot = 0u;
+    }
+}
+
 static __forceinline void bgs_fb_rel(u8* base, u64 target_off, u32* slot) noexcept {
     u8* tgt = base + target_off;
     if (tgt != nullptr) {
@@ -99,51 +111,49 @@ void bgs_fb_send_u8_141A42E90(BgsFbCtx* ctx, const u8* a) noexcept {
     }
 }
 
-void bgs_fb_send_u32_u8_rel_rel_141A42F90(BgsFbCtx* ctx, const u32* a, const u8* v, const u64* r1, const u64* r2) noexcept {
+void bgs_fb_send_u32_u8_rel_rel_141A42F90(BgsFbCtx* ctx, const u32* a, const u8* v, const BgsFbOffset* r1, const BgsFbOffset* r2) noexcept {
     if (!ctx->is_done()) {
         BgsFbStream* sh = ctx->stream();
+        BgsFbOffset vr2 = *r2;
+        BgsFbOffset vr1 = *r1;
         u8 vv = *v;
         u32 va = *a;
-        u64 vr1 = *r1;
-        u64 vr2 = *r2;
         BgsFbBuf* b = sh->buf;
         uint64_t pos = bgs_fb_alloc<4, 16>(b);
         u8* p = b->data + pos;
         *reinterpret_cast<u32*>(p) = va;
         p[4] = vv;
-        bgs_fb_rel(b->data, vr1, reinterpret_cast<u32*>(p + 8));
-        bgs_fb_rel(b->data, vr2, reinterpret_cast<u32*>(p + 12));
+        bgs_fb_write_rel(reinterpret_cast<u32*>(p + 8), b->data + vr1.off);
+        bgs_fb_write_rel(reinterpret_cast<u32*>(p + 12), b->data + vr2.off);
         bgs_fb_finish(ctx, sh, pos);
     }
 }
 
-void bgs_fb_send_4rel_141A431C0(BgsFbCtx* ctx, const u64* r0, const u64* r1, const u64* r2, const u64* r3) noexcept {
+void bgs_fb_send_4rel_141A431C0(BgsFbCtx* ctx, const BgsFbOffset* r0, const BgsFbOffset* r1, const BgsFbOffset* r2, const BgsFbOffset* r3) noexcept {
     if (!ctx->is_done()) {
         BgsFbStream* sh = ctx->stream();
-        u64 v0 = *r0, v1 = *r1, v2 = *r2, v3 = *r3;
+        BgsFbOffset v3 = *r3, v2 = *r2, v1 = *r1, v0 = *r0;
         BgsFbBuf* b = sh->buf;
         uint64_t pos = bgs_fb_alloc<4, 16>(b);
-        u8* base = b->data;
-        u32* p = reinterpret_cast<u32*>(base + pos);
-        bgs_fb_rel(base, v0, p);
-        bgs_fb_rel(b->data, v1, p + 1);
-        bgs_fb_rel(b->data, v2, p + 2);
-        bgs_fb_rel(b->data, v3, p + 3);
+        u32* p = reinterpret_cast<u32*>(b->data + pos);
+        bgs_fb_write_rel(p, b->data + v0.off);
+        bgs_fb_write_rel(p + 1, b->data + v1.off);
+        bgs_fb_write_rel(p + 2, b->data + v2.off);
+        bgs_fb_write_rel(p + 3, b->data + v3.off);
         bgs_fb_finish(ctx, sh, pos);
     }
 }
 
-void bgs_fb_send_rel_u32_u32_141A43310(BgsFbCtx* ctx, const u64* rel, const u32* a, const u32* c) noexcept {
+void bgs_fb_send_rel_u32_u32_141A43310(BgsFbCtx* ctx, const BgsFbOffset* rel, const u32* a, const u32* c) noexcept {
     if (!ctx->is_done()) {
         BgsFbStream* sh = ctx->stream();
-        u32 va = *a;
         u32 vc = *c;
-        u64 vr = *rel;
+        u32 va = *a;
+        BgsFbOffset vr = *rel;
         BgsFbBuf* b = sh->buf;
         uint64_t pos = bgs_fb_alloc<4, 12>(b);
-        u8* base = b->data;
-        u32* p = reinterpret_cast<u32*>(base + pos);
-        bgs_fb_rel(base, vr, p);
+        u32* p = reinterpret_cast<u32*>(b->data + pos);
+        bgs_fb_write_rel(p, b->data + vr.off);
         p[1] = va;
         p[2] = vc;
         bgs_fb_finish(ctx, sh, pos);
@@ -210,18 +220,18 @@ void bgs_fb_send_u32_u32_rel_141A436B0(BgsFbCtx* ctx, const u32* a, const u32* c
     }
 }
 
-void bgs_fb_send_u32_u32_rel2_141A43890(BgsFbCtx* ctx, const u32* a, const u32* c, const u64* rel) noexcept {
+void bgs_fb_send_u32_u32_rel2_141A43890(BgsFbCtx* ctx, const u32* a, const u32* c, const BgsFbOffset* rel) noexcept {
     if (!ctx->is_done()) {
         BgsFbStream* sh = ctx->stream();
-        u32 va = *a;
         u32 vc = *c;
-        u64 vr = *rel;
+        u32 va = *a;
+        BgsFbOffset vr = *rel;
         BgsFbBuf* b = sh->buf;
         uint64_t pos = bgs_fb_alloc<4, 12>(b);
         u32* p = reinterpret_cast<u32*>(b->data + pos);
         p[0] = va;
         p[1] = vc;
-        bgs_fb_rel(b->data, vr, p + 2);
+        bgs_fb_write_rel(p + 2, b->data + vr.off);
         bgs_fb_finish(ctx, sh, pos);
     }
 }
@@ -258,20 +268,20 @@ void bgs_fb_send_u32_u32_f64_141A43A80(BgsFbCtx* ctx, const u32* a, const u32* c
     }
 }
 
-void bgs_fb_send_u32_u32_rel_rel_141A43B70(BgsFbCtx* ctx, const u32* a, const u32* c, const u64* r1, const u64* r2) noexcept {
+void bgs_fb_send_u32_u32_rel_rel_141A43B70(BgsFbCtx* ctx, const u32* a, const u32* c, const BgsFbOffset* r1, const BgsFbOffset* r2) noexcept {
     if (!ctx->is_done()) {
         BgsFbStream* sh = ctx->stream();
+        BgsFbOffset vr2 = *r2;
+        BgsFbOffset vr1 = *r1;
         u32 vc = *c;
         u32 va = *a;
-        u64 vr1 = *r1;
-        u64 vr2 = *r2;
         BgsFbBuf* b = sh->buf;
         uint64_t pos = bgs_fb_alloc<4, 16>(b);
         u8* p = b->data + pos;
         *reinterpret_cast<u32*>(p) = va;
         *reinterpret_cast<u32*>(p + 4) = vc;
-        bgs_fb_rel(b->data, vr1, reinterpret_cast<u32*>(p + 8));
-        bgs_fb_rel(b->data, vr2, reinterpret_cast<u32*>(p + 12));
+        bgs_fb_write_rel(reinterpret_cast<u32*>(p + 8), b->data + vr1.off);
+        bgs_fb_write_rel(reinterpret_cast<u32*>(p + 12), b->data + vr2.off);
         bgs_fb_finish(ctx, sh, pos);
     }
 }
@@ -328,29 +338,28 @@ void bgs_fb_send_3u32_u8_141A43E80(BgsFbCtx* ctx, const u32* a, const u32* c, co
     }
 }
 
-void bgs_fb_send_rel_141A43F80(BgsFbCtx* ctx, const u64* rel) noexcept {
+void bgs_fb_send_rel_141A43F80(BgsFbCtx* ctx, const BgsFbOffset* rel) noexcept {
     if (!ctx->is_done()) {
         BgsFbStream* sh = ctx->stream();
-        u64 vr = *rel;
+        BgsFbOffset vr = *rel;
         BgsFbBuf* b = sh->buf;
         uint64_t pos = bgs_fb_alloc<4, 4>(b);
-        u8* base = b->data;
-        bgs_fb_rel(base, vr, reinterpret_cast<u32*>(base + pos));
+        bgs_fb_write_rel(reinterpret_cast<u32*>(b->data + pos), b->data + vr.off);
         bgs_fb_finish(ctx, sh, pos);
     }
 }
 
-void bgs_fb_send_u32_rel_u32_141A44060(BgsFbCtx* ctx, const u32* a, const u64* rel, const u32* c) noexcept {
+void bgs_fb_send_u32_rel_u32_141A44060(BgsFbCtx* ctx, const u32* a, const BgsFbOffset* rel, const u32* c) noexcept {
     if (!ctx->is_done()) {
         BgsFbStream* sh = ctx->stream();
         u32 va = *a;
         u32 vc = *c;
-        u64 vr = *rel;
+        BgsFbOffset vr = *rel;
         BgsFbBuf* b = sh->buf;
         uint64_t pos = bgs_fb_alloc<4, 12>(b);
         u8* base = b->data;
         *reinterpret_cast<u32*>(base + pos) = va;
-        bgs_fb_rel(b->data, vr, reinterpret_cast<u32*>(base + pos + 4));
+        bgs_fb_write_rel(reinterpret_cast<u32*>(base + pos + 4), b->data + vr.off);
         *reinterpret_cast<u32*>(base + pos + 8) = vc;
         bgs_fb_finish(ctx, sh, pos);
     }
