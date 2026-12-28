@@ -2024,4 +2024,154 @@ extern "C" i32 od_track_scale_14125077C(const OdTrackGuid* g, void* a2, u32 a3, 
     return 1;
 }
 
+extern "C" {
+    bool  u40_ok_14168e200(u32 a);
+    u32   u40_ctx_140518e00();
+    OdInteractUnit* u40_lookup_141485370(const OdCastGuid* g, u32 ctx, const char* file, u32 line);
+    u32   u40_a_1410deda0();
+    u32   u40_b_141243d14();
+    i32   u40_chk1_14124ac00(OdInteractUnit* u);
+    bool  u40_chk2_1412dbd50(OdInteractUnit* u);
+    void  u40_rng_1410cd940(OdInteractUnit* u, u32 id, float* out_a, float* out_b, OdInteractUnit* tgt);
+    float u40_rad_1411ebf20(const OdInteractSub180* s1, const OdInteractSub180* s2);
+    float u40_dist2_1410c0af0(OdInteractUnit* u, const OdInteractVec3* pos);
+    void  u40_err_1415d9a00(u32 id);
+    void  u40_prep_1412c7860(OdInteractUnit* u);
+    i32   u40_has_t_14124a9e0(OdInteractUnit* u);
+    bool  u40_ne_141204970(const OdCastGuid* a, const OdCastGuid* b);
+    u32   u40_time_14097b680();
+    bool  u40_db_1408870c0(void* db, u32 id);
+    bool  u40_can_1410d45b0(OdInteractUnit* u, u32 id, u8 a, u32 b, u64 z);
+    void  u40_fb_14124c314(OdInteractUnit* u, const OdCastGuid* g, i32 a3, i32 a4);
+    bool  u40_loc_14124a170(OdInteractUnit* u);
+    i32   u40_c1_14124ad30(OdInteractUnit* u);
+    i32   u40_c2_14124ac90(OdInteractUnit* u);
+    i32   u40_c3_141249510();
+    bool  u40_c4_141655e40(u32 z);
+    bool  u40_start_1412b8190(OdInteractUnit* u, OdInteractUnit* tgt, u32 z);
+    void  u40_stop_141240b1c(OdInteractUnit* u, u32 f);
+    OdInteractCb* u40_cb_1411f8e2c(void* buf, void* fn);
+    void* u40_reg_140217ea0(void* cb);
+    bool  u40_go_1412d7590(OdInteractUnit* u, OdInteractUnit* tgt);
+    void  u40_set_1410dd6d0(u32 id);
+    void  u40_fin_141253524(OdInteractUnit* u);
+    void  u40_fn_141206128();
+    bool  m5b_get_1412c98e0(OdInteractUnit* u, float* out_a, float* out_b, OdHeightRec** out_r);
+    float m5b_h_141202404(const OdHeightVal* p);
+    void* m5b_g1_1402db5c0(OdInteractUnit* u);
+    float m5b_s_141245d50(void* p);
+    OdMoveHeight* m5b_mv_14124ca80(OdInteractUnit* u);
+    float m5b_z_141244510(OdMoveHeight* m);
+    float m5b_r_141244500(OdMoveHeight* m);
+    void  m5b_box_141203010(OdInteractBox* b, const OdInteractVec3* pos);
+    bool  m5b_hit_1411b1c10(OdMoveHeight* m, const OdInteractBox* b);
+    void  m5b_apply_1411a9690(OdMoveHeight* m, float a, float b, float c, bool d, bool e);
+    extern u8 g_db_40[1];
+    extern const char kFile_40[];
+    extern const float kScale_5b;
+}
+__forceinline float OdInteractSub180::get_rad(const OdInteractSub180* o) const {
+    return u40_rad_1411ebf20(this, o);
+}
+__forceinline OdInteractCb* OdInteractCb::init(void* fn) {
+    OdInteractCb* self = this;
+    return u40_cb_1411f8e2c(self, fn);
+}
+__forceinline float OdHeightVal::get_h() const { return m5b_h_141202404(this); }
+__forceinline bool OdMoveHeight::hit(const OdInteractBox* b) const {
+    return m5b_hit_1411b1c10(const_cast<OdMoveHeight*>(this), b);
+}
+__forceinline void OdMoveHeight::apply(float a, float b, float c, bool d, bool e) {
+    m5b_apply_1411a9690(this, a, b, c, d, e);
+}
+
+extern "C" void od_unit_interact_14124072C(OdInteractUnit* u, const OdCastGuid* g, i32 a3, i32 a4, i32 a5, i32 a6, i32 a7) {
+    if (!u40_ok_14168e200(1)) return;
+    OdInteractUnit* tgt = u40_lookup_141485370(g, u40_ctx_140518e00(), kFile_40, 0x2602);
+    if (!tgt) return;
+    u32 id = 0;
+    if (a7) {
+        u40_a_1410deda0();
+    } else {
+        id = u40_b_141243d14();
+    }
+    if (u40_chk1_14124ac00(u) && !u40_chk2_1412dbd50(u)) {
+        float min_r, max_r;
+        if (id) {
+            u40_rng_1410cd940(u, id, &min_r, &max_r, tgt);
+        } else {
+            max_r = u->sub180.get_rad(tgt ? &tgt->sub180 : nullptr);
+        }
+        OdInteractVec3 pos;
+        if (u40_dist2_1410c0af0(u, tgt->get_pos(&pos)) > max_r * max_r) {
+            if (!a4) {
+                u40_err_1415d9a00(0x95);
+            }
+            return;
+        }
+        u40_prep_1412c7860(u);
+    }
+    if (!u40_has_t_14124a9e0(u) || u40_ne_141204970(g, &u->f11e80)) {
+        u->f11e78 = u40_time_14097b680();
+    }
+    u->f11e80 = *g;
+    bool ok = (u40_db_1408870c0(g_db_40, id) && u40_can_1410d45b0(u, id, 1, 0, 0)) ? 1 : 0;
+    if (!ok) {
+        u40_fb_14124c314(u, g, a5, a6);
+        return;
+    }
+    if (!u40_loc_14124a170(u) || u40_c1_14124ad30(u) || u40_c2_14124ac90(u) || !u40_c3_141249510()) {
+        return;
+    }
+    if (u40_c4_141655e40(0)) {
+        u40_err_1415d9a00(0x97);
+        return;
+    }
+    if (!u40_start_1412b8190(u, tgt, 0)) {
+        if (u40_has_t_14124a9e0(u)) {
+            u40_stop_141240b1c(u, 1);
+        }
+        return;
+    }
+    if (!u->f11d58) {
+        OdInteractCb cb;
+        OdInteractCb* p = &cb;
+        u->f11d58 = u40_reg_140217ea0(u40_cb_1411f8e2c(p, (void*)&u40_fn_141206128));
+    }
+    u->flags_11c9c |= 2;
+    if (!u40_go_1412d7590(u, tgt)) {
+        if (a3) {
+            u->flags_11c9c |= 8;
+        }
+        u40_set_1410dd6d0(id);
+        u40_fin_141253524(u);
+    }
+}
+
+extern "C" i32 od_height_update_14125B5AC(OdInteractUnit* u, float scale, i32 force) {
+    OdHeightRec* r = nullptr;
+    float out_a, out_b;
+    if (!m5b_get_1412c98e0(u, &out_a, &out_b, &r)) return 0;
+    float h = r->f18.get_h();
+    float nh = scale * m5b_s_141245d50(m5b_g1_1402db5c0(u)) + h * kScale_5b;
+    if (!(nh >= r->f18.get_h())) {
+        nh = r->f18.get_h();
+    } else if (!force && u40_loc_14124a170(u)) {
+        OdInteractVec3 pos;
+        OdInteractBox box;
+        m5b_box_141203010(&box, u->get_pos(&pos));
+        box.min_v.z += m5b_z_141244510(m5b_mv_14124ca80(u));
+        box.max_v.z += nh * out_a;
+        box.min_v.x -= m5b_r_141244500(m5b_mv_14124ca80(u));
+        box.max_v.x += m5b_r_141244500(m5b_mv_14124ca80(u));
+        box.min_v.y -= m5b_r_141244500(m5b_mv_14124ca80(u));
+        box.max_v.y += m5b_r_141244500(m5b_mv_14124ca80(u));
+        if (m5b_mv_14124ca80(u)->hit(&box)) {
+            return 0;
+        }
+    }
+    m5b_mv_14124ca80(u)->apply(nh, out_a, out_b, force != 0, force != 0);
+    return 1;
+}
+
 } // namespace wow

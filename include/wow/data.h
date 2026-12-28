@@ -1684,4 +1684,71 @@ struct OdTrackUnit {
 static_assert(offsetof(OdTrackUnit, sub180) == 0x180, "OdTrackUnit::sub180 offset");
 static_assert(offsetof(OdTrackUnit, sube9a0) == 0xe9a0, "OdTrackUnit::sube9a0 offset");
 
+// Verified Tier 1 /Od interact & movement height layouts (0x14124072C 1,007B, 0x14125B5AC 774B, mm=0).
+struct OdInteractVec3 {
+    float x;
+    float y;
+    float z;
+};
+struct OdInteractBox {
+    OdInteractVec3 min_v;
+    OdInteractVec3 max_v;
+};
+struct OdInteractSub180 {
+    u8 pad[1];
+    float get_rad(const OdInteractSub180* o) const;
+};
+struct OdInteractCb {
+    u8 b[0x30];
+    OdInteractCb* init(void* fn);
+};
+struct OdInteractUnit {
+    virtual void v000(); virtual void v008(); virtual void v010(); virtual void v018();
+    virtual void v020(); virtual void v028(); virtual void v030(); virtual void v038();
+    virtual void v040(); virtual void v048(); virtual void v050(); virtual void v058();
+    virtual void v060(); virtual void v068(); virtual void v070(); virtual void v078();
+    virtual void v080(); virtual void v088(); virtual void v090(); virtual void v098();
+    virtual void v0a0(); virtual void v0a8(); virtual void v0b0(); virtual void v0b8();
+    virtual void v0c0(); virtual void v0c8(); virtual void v0d0(); virtual void v0d8();
+    virtual void v0e0(); virtual void v0e8(); virtual void v0f0(); virtual void v0f8();
+    virtual void v100(); virtual void v108(); virtual void v110(); virtual void v118();
+    virtual void v120(); virtual void v128(); virtual void v130(); virtual void v138();
+    virtual void v140(); virtual void v148(); virtual void v150(); virtual void v158();
+    virtual void v160(); virtual void v168(); virtual void v170(); virtual void v178();
+    virtual void v180(); virtual void v188(); virtual void v190(); virtual void v198();
+    virtual void v1a0(); virtual void v1a8(); virtual void v1b0(); virtual void v1b8();
+    virtual OdInteractVec3* get_pos(OdInteractVec3* out) const;
+    u8 pad08[0x178];
+    OdInteractSub180 sub180;          // +0x180
+    u8 pad181[0x11b1b];
+    u32 flags_11c9c;                  // +0x11c9c
+    u8 pad11ca0[0xb8];
+    void* f11d58;                     // +0x11d58
+    u8 pad11d60[0x118];
+    u32 f11e78;                       // +0x11e78
+    u8 pad11e7c[4];
+    OdCastGuid f11e80;                // +0x11e80
+};
+static_assert(offsetof(OdInteractUnit, sub180) == 0x180, "OdInteractUnit::sub180 offset");
+static_assert(offsetof(OdInteractUnit, flags_11c9c) == 0x11c9c, "OdInteractUnit::flags_11c9c offset");
+static_assert(offsetof(OdInteractUnit, f11d58) == 0x11d58, "OdInteractUnit::f11d58 offset");
+static_assert(offsetof(OdInteractUnit, f11e78) == 0x11e78, "OdInteractUnit::f11e78 offset");
+static_assert(offsetof(OdInteractUnit, f11e80) == 0x11e80, "OdInteractUnit::f11e80 offset");
+
+struct OdMoveHeight {
+    u8 pad[1];
+    float get_z() const;
+    float get_r() const;
+    bool hit(const OdInteractBox* b) const;
+    void apply(float a, float b, float c, bool d, bool e);
+};
+struct OdHeightVal {
+    u8 b[1];
+    float get_h() const;
+};
+struct OdHeightRec {
+    u8 pad00[0x18];
+    OdHeightVal f18;                  // +0x18
+};
+
 } // namespace wow
