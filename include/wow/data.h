@@ -1969,4 +1969,65 @@ struct OdSyncUi59 {
     void upd();
 };
 
+// Verified Tier 1 /Od string-copy, table-bounds, unit-cleanup, and node-pkt layouts
+// (0x141246CB4, 0x14125BC98, 0x141241EA8, 0x14124FBBC).
+struct OdBoundsUnit5B {
+    u8 pad[1];
+};
+struct OdBoundsEntryBody {
+    u8 pad[1];
+};
+struct OdBoundsEntry {
+    OdBoundsEntryBody body;
+    i32 get_id();
+};
+struct OdBoundsIterBase {
+    u8 b00[0x08];
+    u64 ptr;
+};
+struct OdBoundsIter {
+    OdBoundsIterBase body;
+    void init_end();
+    OdBoundsIter& operator++();
+    bool operator!=(const OdBoundsIter& o) const;
+    OdBoundsEntry* operator->() const;
+};
+struct OdBoundsTable {
+    u8 pad[1];
+};
+struct OdBoundsUi {
+    u8 pad[1];
+};
+
+struct OdCleanupGuid {
+    float a;
+    float b;
+    float c;
+    float d;
+};
+struct OdCleanupUnit {
+    u8 pad00[0x10];
+    u8 sub10[0x170];
+    u8 sub180[1];
+};
+static_assert(offsetof(OdCleanupUnit, sub10) == 0x10, "OdCleanupUnit::sub10");
+static_assert(offsetof(OdCleanupUnit, sub180) == 0x180, "OdCleanupUnit::sub180");
+
+struct OdNode4F {
+    u32 a;
+    u32 b;
+    u32 c;
+};
+struct OdNodePay4F {
+    u8  key[0x10];
+    u8  val[0x10];
+    u32 a;
+    u32 b;
+    u32 c;
+};
+struct OdNodePkt4F {
+    u8 pad[0x20];
+    u8 buf[1];
+};
+
 } // namespace wow
