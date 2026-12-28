@@ -37,9 +37,11 @@ Always run `python tools/permute_match.py <cpp> <func> --auto-flags --rounds 4 -
   - Real AES key-schedule sizes: `128-bit = 0x170`, `192-bit = 0x1B0`, `256-bit = 0x1F0`.
   - `bgs` payload senders: wrap payload address in a small helper struct; `CodedOutputStream` is `0x20B`, `StringOutputStream` is `0x10B`.
 
-## 3. Structure-First & Hygiene Rules (No Exceptions)
+## 3. Scripts-First, Hybrid Fast Lane, & Structure Rules (No Exceptions)
+- **Scripts-First / Local-First Rule:** Always offload repetitive scanning, compiling, template stride generation, permuting (`tools/permute_match.py --auto-flags`), and matching (`decomp-turbo.exe match --obj`) to **local CPU scripts** instead of manual AI trial-and-error! Only use AI for what scripts cannot automate.
+- **Accuracy-First Hybrid Fast Lane:** Always try **100% byte-exact (`status = matched`)** first via local scripts + 1 permuter pass (keep critical Tier 1 `math`/`core`/`data`/`net` byte-exact!). For non-critical gameplay/UI/render/audio functions whose logic is **100% IDA-verified exact** (zero guesses!) and only blocked by trivial MSVC register coloring after 1 permuter pass, mark honestly as **`status = equivalent`** (separate from `matched`!) instead of burning 20 minutes on compiler roulette.
 - **Stage A (all 27 modules in `docs/GAME_OUTLINE.md` + IDA Pro `.i64`) is COMPLETE.** Work down Stage B (`Tier 1 -> 5`) via `extracted/source_file_queue.json`.
-- Before touching a new module/file: run `python tools/ida_sync.py --outline <module>`, map real descriptive class/field names in `include/wow/<module>.h` (NEVER `f23ac` or hex-named structs!), use `include/wow/stub.h` (`WOW_STUB` / `WOW_STUB_RET`) for unbuilt methods, sync both Zword & IDA via `python tools/sync_zword_names.py`, and verify with `python tools/dk.py --batch` (auto-runs whole-module build check and auto-stages `README.md` + `progress-bar.svg`!).
+- Before touching a new module/file: query live **IDA Pro MCP** (or run `python tools/ida_sync.py --outline <module>`), map real descriptive class/field names in `include/wow/<module>.h` (NEVER `f23ac` or hex-named structs!), use `include/wow/stub.h` (`WOW_STUB` / `WOW_STUB_RET`) for unbuilt methods, sync both Zword & IDA via `python tools/sync_zword_names.py`, and verify with `python tools/dk.py --batch` (auto-runs whole-module build check and auto-stages `README.md` + `progress-bar.svg`!).
 
 ## 4. Append New Reusable Quirks Below (Keep 1–2 Lines Each!)
 - *(Template)* **`Subsystem / Idiom`:** Exact C++ pattern -> exact MSVC 14.28 codegen fix.

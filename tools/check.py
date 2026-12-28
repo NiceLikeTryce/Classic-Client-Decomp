@@ -22,7 +22,7 @@ def validate_repo() -> tuple[bool, list[str]]:
         return False, errors
 
     seen_rva: set[str] = set()
-    valid_statuses = {"todo", "wip", "matched", "lib"}
+    valid_statuses = {"todo", "wip", "matched", "equivalent", "lib"}
     row_count = 0
     with CSV_PATH.open("r", newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)

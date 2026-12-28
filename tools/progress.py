@@ -38,13 +38,21 @@ def sync_readme_and_bar(data: dict) -> None:
         end_tag = "<!-- PROGRESS_END -->"
         if start_tag in txt and end_tag in txt:
             mf = data["matched_functions"]
+            ef = data.get("equivalent_functions", 0)
             tf = data["total_functions"]
             mb = data["matched_bytes"]
+            eb = data.get("equivalent_bytes", 0)
             tb = data["total_bytes"]
+            rebuilt_pct = data.get("rebuilt_percent_bytes", pct)
+            eq_line = (
+                f" Plus `{ef:,}` logic-verified equivalent functions (`{eb:,}` bytes -> **{rebuilt_pct:.2f}%** total rebuilt)."
+                if ef > 0
+                else ""
+            )
             block = (
                 f"{start_tag}\n"
-                f"![Progress bar](docs/progress-bar.svg) **{pct:.2f}%**\n\n"
-                f"Matched `{mf:,}` of `{tf:,}` functions (`{mb:,}` of `{tb:,}` bytes) to 100% exact accuracy.\n"
+                f"![Progress bar](docs/progress-bar.svg) **{rebuilt_pct:.2f}%**\n\n"
+                f"Matched `{mf:,}` of `{tf:,}` functions (`{mb:,}` of `{tb:,}` bytes, `{pct:.2f}%`) to 100% byte-exact accuracy.{eq_line}\n"
                 f"{end_tag}"
             )
             pre = txt.split(start_tag, 1)[0]
@@ -58,11 +66,13 @@ def compute_progress() -> dict:
     total_bytes = 0
     matched_funcs = 0
     matched_bytes = 0
+    equiv_funcs = 0
+    equiv_bytes = 0
     wip_funcs = 0
     wip_bytes = 0
 
     by_unit: dict[str, dict[str, int]] = defaultdict(
-        lambda: {"total_f": 0, "total_b": 0, "matched_f": 0, "matched_b": 0, "wip_f": 0}
+        lambda: {"total_f": 0, "total_b": 0, "matched_f": 0, "matched_b": 0, "equiv_f": 0, "equiv_b": 0, "wip_f": 0}
     )
 
     with CSV_PATH.open("r", newline="", encoding="utf-8") as f:
@@ -80,6 +90,11 @@ def compute_progress() -> dict:
                 matched_bytes += sz
                 u["matched_f"] += 1
                 u["matched_b"] += sz
+            elif st == "equivalent":
+                equiv_funcs += 1
+                equiv_bytes += sz
+                u["equiv_f"] += 1
+                u["equiv_b"] += sz
             elif st == "wip":
                 wip_funcs += 1
                 wip_bytes += sz
@@ -87,18 +102,22 @@ def compute_progress() -> dict:
 
     pct_bytes = (matched_bytes / total_bytes * 100.0) if total_bytes else 0.0
     pct_funcs = (matched_funcs / total_funcs * 100.0) if total_funcs else 0.0
+    rebuilt_pct_bytes = ((matched_bytes + equiv_bytes) / total_bytes * 100.0) if total_bytes else 0.0
 
     return {
         "binary": info.get("binary_name", "WowClassic.exe"),
         "sha256": info.get("sha256", ""),
         "total_functions": total_funcs,
         "matched_functions": matched_funcs,
+        "equivalent_functions": equiv_funcs,
         "wip_functions": wip_funcs,
         "total_bytes": total_bytes,
         "matched_bytes": matched_bytes,
+        "equivalent_bytes": equiv_bytes,
         "wip_bytes": wip_bytes,
         "matched_percent_bytes": round(pct_bytes, 4),
         "matched_percent_functions": round(pct_funcs, 4),
+        "rebuilt_percent_bytes": round(rebuilt_pct_bytes, 4),
         "units": dict(sorted(by_unit.items())),
     }
 
@@ -111,8 +130,9 @@ def main() -> int:
         "# Decompilation Progress",
         "",
         f"- **Target**: `{data['binary']}` (`{data['sha256'][:16]}...`)",
-        f"- **Matched functions**: {data['matched_functions']} / {data['total_functions']} ({data['matched_percent_functions']:.2f}%)",
-        f"- **Matched bytes**: {data['matched_bytes']} / {data['total_bytes']} ({data['matched_percent_bytes']:.2f}%)",
+        f"- **Matched functions (100% byte-exact)**: {data['matched_functions']} / {data['total_functions']} ({data['matched_percent_functions']:.2f}%)",
+        f"- **Matched bytes (100% byte-exact)**: {data['matched_bytes']} / {data['total_bytes']} ({data['matched_percent_bytes']:.2f}%)",
+        f"- **Logic-verified equivalent**: {data['equivalent_functions']} functions ({data['equivalent_bytes']} bytes -> **{data['rebuilt_percent_bytes']:.2f}%** total rebuilt)",
         f"- **Work in progress**: {data['wip_functions']} functions ({data['wip_bytes']} bytes)",
         "",
         "## Top Modules / Blocks",
