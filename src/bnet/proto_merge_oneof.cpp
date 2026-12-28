@@ -725,4 +725,312 @@ bool pb_merge7_ext_1012_141EAE290(PbMerge7ExtDblSub2Str2U64Fix* m, PbCisO* i) no
 bool pb_merge6_fssu_1028_141DAF6A0(PbMerge6FixStrSubStr2U32* m, PbCisO* i) noexcept { return m->MergePartialFromCodedStream(i); }
 }
 
+// ============================================================================
+// Batch: 3 exact zero-overlap JT submessage parsers (+2,949B)
+// ============================================================================
+extern "C" bool pb_read_sub_i43_1(PbCisO* input, void* sub) noexcept;
+extern "C" bool pb_read_sub_i43_2(PbCisO* input, void* sub) noexcept;
+extern "C" bool pb_read_sub_i43_3(PbCisO* input, void* sub) noexcept;
+extern "C" bool pb_read_sub_i43_4(PbCisO* input, void* sub) noexcept;
+extern "C" bool pb_read_sub_i43_5(PbCisO* input, void* sub) noexcept;
+extern "C" bool pb_read_sub_i43_6(PbCisO* input, void* sub) noexcept;
+extern "C" bool pb_read_sub_i43_7(PbCisO* input, void* sub) noexcept;
+extern "C" bool pb_read_sub_i43_8(PbCisO* input, void* sub) noexcept;
+
+__forceinline bool pb_read_msg_inl_i43(void* msg, PbCisO* input, bool (*fn)(void*, PbCisO*) noexcept) noexcept {
+    u32 len;
+    if (!input->ReadVarint32(&len)) return false;
+    if (!input->IncrementRecursionDepth()) return false;
+    i32 limit = input->PushLimit(static_cast<i32>(len));
+    if (!fn(msg, input)) return false;
+    if (!input->ConsumedEntireMessage()) return false;
+    input->PopLimit(limit);
+    input->DecrementRecursionDepth();
+    return true;
+}
+
+extern "C" bool pb_sub_fn1_o(void* sub, PbCisO* input) noexcept;
+extern "C" bool pb_sub_fn2_o(void* sub, PbCisO* input) noexcept;
+extern "C" bool pb_sub_fn3_o(void* sub, PbCisO* input) noexcept;
+extern "C" bool pb_sub_fn4_o(void* sub, PbCisO* input) noexcept;
+extern "C" bool pb_sub_fn5_o(void* sub, PbCisO* input) noexcept;
+
+// 6. 7-field JT (f3..f9: u32, sub, bool x3, u64, sub) — 0x141DB1B40 (1,066B + 28B JT):
+struct PbMerge7F3U32SubBool3U64Sub {
+    void* vtbl;
+    u8 unknown_fields[8];
+    u32 has_bits[1];
+    u32 pad14;
+    void* f4;
+    u32 f3;
+    bool f5;
+    bool f6;
+    bool f7;
+    u8 pad27;
+    u64 f8;
+    void* f9;
+
+    __declspec(noinline) void* mutable_f4() noexcept;
+    __declspec(noinline) void* mutable_f9() noexcept;
+
+    __declspec(noinline) bool MergePartialFromCodedStream(PbCisO* input) noexcept {
+        for (;;) {
+            std::pair<u32, bool> p = input->ReadTagWithCutoff(127);
+            u32 tag = p.first;
+            if (!p.second) goto handle_unusual;
+            switch (static_cast<i32>(tag >> 3)) {
+                case 3:
+                    if (tag == 0x18) {
+                        if (!input->ReadVarint32(&f3)) return false;
+                        has_bits[0] |= 1u;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x22)) goto parse_f4;
+                    break;
+                case 4:
+                    if (tag == 0x22) {
+                    parse_f4:
+                        if (!pb_read_msg_inl_i43(mutable_f4(), input, pb_sub_fn1_o)) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x28)) goto parse_f5;
+                    break;
+                case 5:
+                    if (tag == 0x28) {
+                    parse_f5: {
+                        u64 v;
+                        if (!input->ReadVarint64(&v)) return false;
+                        f5 = (v != 0);
+                        has_bits[0] |= 4u;
+                    }
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x30)) goto parse_f6;
+                    break;
+                case 6:
+                    if (tag == 0x30) {
+                    parse_f6: {
+                        u64 v;
+                        if (!input->ReadVarint64(&v)) return false;
+                        f6 = (v != 0);
+                        has_bits[0] |= 8u;
+                    }
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x38)) goto parse_f7;
+                    break;
+                case 7:
+                    if (tag == 0x38) {
+                    parse_f7: {
+                        u64 v;
+                        if (!input->ReadVarint64(&v)) return false;
+                        f7 = (v != 0);
+                        has_bits[0] |= 0x10u;
+                    }
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x40)) goto parse_f8;
+                    break;
+                case 8:
+                    if (tag == 0x40) {
+                    parse_f8:
+                        if (!input->ReadVarint64(&f8)) return false;
+                        has_bits[0] |= 0x20u;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x4A)) goto parse_f9;
+                    break;
+                case 9:
+                    if (tag == 0x4A) {
+                    parse_f9:
+                        if (!pb_read_msg_inl_i43(mutable_f9(), input, pb_sub_fn2_o)) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectAtEnd()) return true;
+                    break;
+                default:
+                handle_unusual:
+                    if (tag == 0 || (tag & 7) == 4) return true;
+                    if (!pb_skip_field_o(input, tag, unknown_fields)) return false;
+                    break;
+            }
+        }
+    }
+};
+
+// 7. 6-field JT (f1,3,4,5,10,11: sub, u64, sub x4) — 0x141E82600 (956B + 44B JT):
+struct PbMerge6SubU64Sub4 {
+    void* vtbl;
+    u8 unknown_fields[8];
+    u32 has_bits[1];
+    u32 pad14;
+    void* f1;
+    u64 f3;
+    void* f4;
+    void* f5;
+    void* f10;
+    void* f11;
+
+    __declspec(noinline) void* mutable_f1() noexcept;
+    __declspec(noinline) void* mutable_f4() noexcept;
+    __declspec(noinline) void* mutable_f5() noexcept;
+    __declspec(noinline) void* mutable_f10() noexcept;
+    __declspec(noinline) void* mutable_f11() noexcept;
+
+    __declspec(noinline) bool MergePartialFromCodedStream(PbCisO* input) noexcept {
+        for (;;) {
+            std::pair<u32, bool> p = input->ReadTagWithCutoff(127);
+            u32 tag = p.first;
+            if (!p.second) goto handle_unusual;
+            switch (static_cast<i32>(tag >> 3)) {
+                case 1:
+                    if (tag == 0x0A) {
+                        if (!pb_read_sub_i43_1(input, mutable_f1())) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x18)) goto parse_f3;
+                    break;
+                case 3:
+                    if (tag == 0x18) {
+                    parse_f3:
+                        if (!input->ReadVarint64(&f3)) return false;
+                        has_bits[0] |= 2u;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x22)) goto parse_f4;
+                    break;
+                case 4:
+                    if (tag == 0x22) {
+                    parse_f4:
+                        if (!pb_read_msg_inl_i43(mutable_f4(), input, pb_sub_fn3_o)) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x2A)) goto parse_f5;
+                    break;
+                case 5:
+                    if (tag == 0x2A) {
+                    parse_f5:
+                        if (!pb_read_msg_inl_i43(mutable_f5(), input, pb_sub_fn4_o)) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x52)) goto parse_f10;
+                    break;
+                case 10:
+                    if (tag == 0x52) {
+                    parse_f10:
+                        if (!pb_read_msg_inl_i43(mutable_f10(), input, pb_sub_fn5_o)) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x5A)) goto parse_f11;
+                    break;
+                case 11:
+                    if (tag == 0x5A) {
+                    parse_f11:
+                        if (!pb_read_sub_i43_2(input, mutable_f11())) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectAtEnd()) return true;
+                    break;
+                default:
+                handle_unusual:
+                    if (tag == 0 || (tag & 7) == 4) return true;
+                    if (!pb_skip_field_o(input, tag, unknown_fields)) return false;
+                    break;
+            }
+        }
+    }
+};
+
+// 8. 8-field JT (f1..f8: sub2, u32, sub2, u64, bool, sub) — 0x141F254B0 (927B + 32B JT):
+struct PbMerge8Sub2U32Sub2U64BoolSub {
+    void* vtbl;
+    u8 unknown_fields[8];
+    u32 has_bits[1];
+    u32 pad14;
+    void* f1;
+    void* f2;
+    void* f4;
+    void* f5;
+    u32 f3;
+    bool f7;
+    u8 pad3d[3];
+    u64 f6;
+    void* f8;
+
+    __declspec(noinline) void* mutable_f1() noexcept;
+    __declspec(noinline) void* mutable_f2() noexcept;
+    __declspec(noinline) void* mutable_f4() noexcept;
+    __declspec(noinline) void* mutable_f5() noexcept;
+    __declspec(noinline) void* mutable_f8() noexcept;
+
+    __declspec(noinline) bool MergePartialFromCodedStream(PbCisO* input) noexcept {
+        for (;;) {
+            std::pair<u32, bool> p = input->ReadTagWithCutoff(127);
+            u32 tag = p.first;
+            if (!p.second) goto handle_unusual;
+            switch (static_cast<i32>(tag >> 3)) {
+                case 1:
+                    if (tag == 0x0A) {
+                        if (!pb_read_sub_i43_3(input, mutable_f1())) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x12)) goto parse_f2;
+                    break;
+                case 2:
+                    if (tag == 0x12) {
+                    parse_f2:
+                        if (!pb_read_sub_i43_3(input, mutable_f2())) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x18)) goto parse_f3;
+                    break;
+                case 3:
+                    if (tag == 0x18) {
+                    parse_f3:
+                        if (!input->ReadVarint32(&f3)) return false;
+                        has_bits[0] |= 4u;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x22)) goto parse_f4;
+                    break;
+                case 4:
+                    if (tag == 0x22) {
+                    parse_f4:
+                        if (!pb_read_msg_inl_i43(mutable_f4(), input, pb_sub_fn1_o)) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x2A)) goto parse_f5;
+                    break;
+                case 5:
+                    if (tag == 0x2A) {
+                    parse_f5:
+                        if (!pb_read_sub_i43_4(input, mutable_f5())) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x30)) goto parse_f6;
+                    break;
+                case 6:
+                    if (tag == 0x30) {
+                    parse_f6:
+                        if (!input->ReadVarint64(&f6)) return false;
+                        has_bits[0] |= 0x20u;
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x38)) goto parse_f7;
+                    break;
+                case 7:
+                    if (tag == 0x38) {
+                    parse_f7: {
+                        u64 v;
+                        if (!input->ReadVarint64(&v)) return false;
+                        f7 = (v != 0);
+                        has_bits[0] |= 0x40u;
+                    }
+                    } else goto handle_unusual;
+                    if (input->ExpectTag(0x42)) goto parse_f8;
+                    break;
+                case 8:
+                    if (tag == 0x42) {
+                    parse_f8:
+                        if (!pb_read_sub_i43_4(input, mutable_f8())) return false;
+                    } else goto handle_unusual;
+                    if (input->ExpectAtEnd()) return true;
+                    break;
+                default:
+                handle_unusual:
+                    if (tag == 0 || (tag & 7) == 4) return true;
+                    if (!pb_skip_field_o(input, tag, unknown_fields)) return false;
+                    break;
+            }
+        }
+    }
+};
+
+extern "C" {
+bool pb_merge7_f3ub3us_1066_141DB1B40(PbMerge7F3U32SubBool3U64Sub* m, PbCisO* i) noexcept { return m->MergePartialFromCodedStream(i); }
+bool pb_merge6_sus4_956_141E82600(PbMerge6SubU64Sub4* m, PbCisO* i) noexcept { return m->MergePartialFromCodedStream(i); }
+bool pb_merge8_s2us2ubs_927_141F254B0(PbMerge8Sub2U32Sub2U64BoolSub* m, PbCisO* i) noexcept { return m->MergePartialFromCodedStream(i); }
+}
+
 } // namespace wow
