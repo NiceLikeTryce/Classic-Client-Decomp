@@ -114473,9 +114473,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014124060C,0x124060C,288,sub_14124060C,wip,src/game/block_073.cpp,0x02A5EF5C
 0x000000014124072C,0x124072C,1007,od_unit_interact_14124072C,matched,src/data/error_dispatch.cpp,
 0x000000014124107C,0x124107C,44,sub_14124107C,wip,src/game/block_073.cpp,0x029C6E08
-0x00000001412410B0,0x12410B0,53,sub_1412410B0,wip,src/game/block_073.cpp,0x0298F634
-0x00000001412410F0,0x12410F0,53,sub_1412410F0,wip,src/game/block_073.cpp,0x0298F634
-0x0000000141241128,0x1241128,383,sub_141241128,wip,src/game/block_073.cpp,0x02A5EBC8
+0x00000001412410AC,0x12410AC,352,od_table_max_level_1412410AC,matched,src/data/error_dispatch.cpp,
+0x000000014124120C,0x124120C,308,od_slot_msg_14124120C,matched,src/data/error_dispatch.cpp,
 0x0000000141241340,0x01241340,44,odp_msg44_141241340,matched,src/game/od_pack.cpp,
 0x0000000141241408,0x1241408,2163,od_clear_141241408,matched,src/data/error_dispatch.cpp,0x02A5EC8C
 0x0000000141241C7C,0x01241C7C,44,odp_msg44_141241C7C,matched,src/game/od_pack.cpp,
@@ -115146,10 +115145,13 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141259040,0x1259040,67,sub_141259040,wip,src/game/block_073.cpp,0x02A5EBF4
 0x0000000141259084,0x01259084,82,db2_od_send_guid_pkt_59084,matched,src/game/db2_od_wave4_mega.cpp,0x02A5EE50
 0x00000001412590d8,0x012590D8,82,db2_od_send_guid_pkt_590d8,matched,src/game/db2_od_wave4_mega.cpp,
+0x00000001412591C8,0x12591C8,192,od_unit_flag_pkt_1412591C8,matched,src/data/error_dispatch.cpp,
 0x000000014125952C,0x125952C,807,sub_14125952C,todo,src/game/block_073.cpp,0x02A5EE68
-0x0000000141259854,0x1259854,914,sub_141259854,wip,src/game/block_073.cpp,0x02A5EE44
+0x0000000141259854,0x1259854,468,sub_141259854,wip,src/game/block_073.cpp,0x02A5EE44
 0x0000000141259a10,0x01259a10,21,cfg2_141259a10,matched,src/game/cfg_lifter_v2.cpp,
-0x0000000141259BE8,0x1259BE8,152,sub_141259BE8,wip,src/game/block_073.cpp,0x029C6E08
+0x0000000141259A28,0x1259A28,60,od_unit_reg_cb_141259A28,matched,src/data/error_dispatch.cpp,
+0x0000000141259A64,0x1259A64,476,od_unit_scale_apply_141259A64,matched,src/data/error_dispatch.cpp,
+0x0000000141259C40,0x1259C40,67,od_ui_flag_cb_141259C40,matched,src/data/error_dispatch.cpp,
 0x0000000141259C84,0x1259C84,1191,od_toggle_141259C84,matched,src/data/error_dispatch.cpp,
 0x000000014125A12B,0x125A12B,17,sub_141259CC8,todo,src/game/block_073.cpp,0x02A5ECD8
 0x000000014125A13C,0x125A13C,507,sub_14125A13C,wip,src/game/block_073.cpp,0x02A5EC24

@@ -1863,4 +1863,110 @@ struct OdItemErrSmart {
     OdItemErrEntry* operator->() const;
 };
 
+// Verified Tier 1 /Od table-iter, slot-msg, and unit-sync layouts
+// (0x1412410AC, 0x14124120C, 0x1412591C8, 0x141259A28, 0x141259A64, 0x141259C40).
+struct OdIterEntry {
+    u8 pad00[0x08];
+    u8 f08[1];
+};
+struct OdIterBase {
+    u8  b00[0x08];
+    u8  b08[0x2018];
+    u64 ptr;
+    i32 idx;
+    u32 pad202c;
+};
+struct OdIter {
+    OdIterBase body;
+    ~OdIter();
+    void init_end();
+    OdIter& operator++();
+    bool operator!=(const OdIter& o) const;
+    OdIterEntry* operator->() const;
+};
+static_assert(sizeof(OdIter) == 0x2030, "OdIter size");
+static_assert(offsetof(OdIterBase, ptr) == 0x2020, "OdIterBase::ptr");
+static_assert(offsetof(OdIterBase, idx) == 0x2028, "OdIterBase::idx");
+
+struct OdIterTable {
+    u8 pad[1];
+};
+struct OdSlotMsgUnit {
+    u8 pad[1];
+};
+
+struct OdSyncGuid59 {
+    float a;
+    float b;
+    float c;
+    float d;
+};
+struct OdSyncPktA {
+    u8 pad[0x20];
+    u8 buf[0x20];
+    OdSyncPktA();
+    void send();
+    void dtor();
+};
+struct OdSyncPay59 {
+    OdSyncGuid59 g;
+    u8 flag;
+};
+struct OdSyncUnit59 {
+    virtual void v000(); virtual void v008(); virtual void v010(); virtual void v018();
+    virtual void v020(); virtual void v028(); virtual void v030(); virtual void v038();
+    virtual void v040(); virtual void v048(); virtual void v050(); virtual void v058();
+    virtual void v060(); virtual void v068(); virtual void v070(); virtual void v078();
+    virtual void v080(); virtual void v088(); virtual void v090(); virtual void v098();
+    virtual void v0a0(); virtual void v0a8(); virtual void v0b0(); virtual void v0b8();
+    virtual void v0c0(); virtual void v0c8(); virtual void v0d0(); virtual void v0d8();
+    virtual void v0e0(); virtual void v0e8(); virtual void v0f0(); virtual void v0f8();
+    virtual void v100(); virtual void v108(); virtual void v110(); virtual void v118();
+    virtual void v120(); virtual void v128(); virtual void v130(); virtual void v138();
+    virtual void v140(); virtual void v148(); virtual void v150(); virtual void v158();
+    virtual void v160(); virtual void v168(); virtual void v170(); virtual void v178();
+    virtual void v180(); virtual void v188(); virtual void v190(); virtual void v198();
+    virtual void v1a0(); virtual void v1a8(); virtual void v1b0(); virtual void v1b8();
+    virtual OdVec3* get_pos(OdVec3* out) const;
+    virtual void v1c8(); virtual void v1d0();
+    virtual float get_f1d8();
+    virtual void v1e0(); virtual void v1e8(); virtual void v1f0(); virtual void v1f8();
+    virtual void v200(); virtual void v208(); virtual void v210(); virtual void v218();
+    virtual void v220(); virtual void v228(); virtual void v230(); virtual void v238();
+    virtual void v240(); virtual void v248(); virtual void v250(); virtual void v258();
+    virtual void v260(); virtual void v268(); virtual void v270(); virtual void v278();
+    virtual void v280(); virtual void v288(); virtual void v290(); virtual void v298();
+    virtual void v2a0(); virtual void v2a8(); virtual void v2b0(); virtual void v2b8();
+    virtual void v2c0(); virtual void v2c8(); virtual void v2d0(); virtual void v2d8();
+    virtual void v2e0(); virtual void v2e8(); virtual void v2f0(); virtual void v2f8();
+    virtual void v300(); virtual void v308(); virtual void v310(); virtual void v318();
+    virtual void v320(); virtual void v328(); virtual void v330(); virtual void v338();
+    virtual void v340(); virtual void v348(); virtual void v350(); virtual void v358();
+    virtual void v360(); virtual void v368(); virtual void v370(); virtual void v378();
+    virtual void v380(); virtual void v388(); virtual void v390(); virtual void v398();
+    virtual void v3a0(); virtual void v3a8(); virtual void v3b0(); virtual void v3b8();
+    virtual void v3c0(); virtual void v3c8(); virtual void v3d0(); virtual void v3d8();
+    virtual void v3e0();
+    virtual float get_f3e8();
+    u8 pad08[0x08];
+    u8 sub10[0x170];
+    u8 sub180[0x1460];
+    u8 sub15e0[0xd3c0];
+    u8 sube9a0[1];
+};
+static_assert(offsetof(OdSyncUnit59, sub10) == 0x10, "OdSyncUnit59::sub10");
+static_assert(offsetof(OdSyncUnit59, sub180) == 0x180, "OdSyncUnit59::sub180");
+static_assert(offsetof(OdSyncUnit59, sub15e0) == 0x15e0, "OdSyncUnit59::sub15e0");
+static_assert(offsetof(OdSyncUnit59, sube9a0) == 0xe9a0, "OdSyncUnit59::sube9a0");
+
+struct OdSyncMgr59 {
+    u8 pad[1];
+    i32 m1(OdSyncUnit59* u);
+    i32 m2(u8 fl);
+};
+struct OdSyncUi59 {
+    u8 pad[1];
+    void upd();
+};
+
 } // namespace wow
