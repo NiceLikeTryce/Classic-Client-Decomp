@@ -3379,4 +3379,97 @@ struct OdArr499 {
     u32 max_idx;
 };
 
+struct OdArr498 {
+    u8 pad[0x28];
+    u8 sub28[0x20];
+    u32 max_idx;
+};
+
+struct OdGuid591 { float a, b, c, d; };
+struct OdPkt591 {
+    u8 pad[0x20];
+    u8 buf[0x10];
+    OdPkt591();
+    ~OdPkt591();
+    void send();
+};
+struct OdUnit591 { u8 pad[0x180]; u8 sub180[1]; };
+
+struct OdGuid54A { float a, b, c, d; };
+struct OdPay54A { OdGuid54A g1; OdGuid54A g2; u32 val; };
+struct OdPkt54A {
+    u8 pad[0x20];
+    u8 buf[0x28];
+    OdPkt54A();
+    ~OdPkt54A();
+    void send();
+};
+
+struct OdNode5D2 {
+    OdNode5D2* next;
+    u8 key[8];
+};
+
+struct OdSink04A {
+    struct Vt {
+        u8 pad00[0x28];
+        void (*v28)(OdSink04A*, void*);
+        u8 pad30[8];
+        void (*v38)(OdSink04A*, void*);
+    };
+    Vt* vt;
+};
+struct OdObj04A {
+    u8 pad[0x2020];
+    OdSink04A* sink;
+};
+
+struct OdUnit5B9 { u8 pad[0x10]; u8 sub10[1]; };
+
+struct OdRec44D { u8 pad[0xc4]; int16_t id; };
+struct OdRec44D2 { u8 body[1]; };
+struct OdUnit44D { u8 pad[0x180]; u8 sub180[1]; };
+
+struct OdBits454 {
+    u32 mask;
+    bool test(i32 bit) const;
+};
+
+struct OdUnit3E0 {
+    virtual void v000(); virtual void v008(); virtual void v010(); virtual void v018();
+    virtual void v020(); virtual void v028(); virtual void v030(); virtual void v038();
+    virtual void v040(); virtual void v048(); virtual void v050(); virtual void v058();
+    virtual void v060(); virtual void v068(); virtual void v070(); virtual void v078();
+    virtual void v080(); virtual void v088(); virtual void v090(); virtual void v098();
+    virtual void v0a0(); virtual void v0a8(); virtual void v0b0(); virtual void v0b8();
+    virtual void v0c0(); virtual void v0c8(); virtual void v0d0(); virtual void v0d8();
+    virtual void v0e0(); virtual void v0e8(); virtual void v0f0(); virtual void v0f8();
+    virtual void v100(); virtual void v108(); virtual void v110(); virtual void v118();
+    virtual void v120(); virtual void v128(); virtual void v130(); virtual void v138();
+    virtual void v140(); virtual void v148(); virtual void v150(); virtual void v158();
+    virtual void v160(); virtual void v168(); virtual void v170(); virtual void v178();
+    virtual void v180(); virtual void v188(); virtual void v190(); virtual void v198();
+    virtual void v1a0(); virtual void v1a8(); virtual void v1b0(); virtual void v1b8();
+    virtual void v1c0(); virtual void v1c8(); virtual void v1d0(); virtual void v1d8();
+    virtual void v1e0(); virtual void v1e8(); virtual void v1f0(); virtual void v1f8();
+    virtual void v200(); virtual void v208(); virtual void v210(); virtual void v218();
+    virtual void v220();
+    virtual i32  v228();
+};
+struct OdPay3E0C { u8 pad[0x10]; u32 val; };
+struct OdPkt3E0C { u8 pad[0x20]; u8 buf[1]; };
+
+struct OdVec5C6 {
+    void* data;
+    u64 count;
+    u64 cap : 63;
+    u64 flag : 1;
+};
+
+struct OdRec4FA { u8 pad[0x7c]; char name[1]; };
+struct OdPkt4FA { u8 pad[0x20]; u32* id_ptr; };
+
+struct OdPay404L { u8 pad[0x10]; u32 val; u32 mode; };
+struct OdPkt404L { u8 pad[0x20]; u8 buf[1]; };
+
 } // namespace wow
