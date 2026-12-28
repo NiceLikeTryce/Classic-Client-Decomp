@@ -7,16 +7,16 @@ Helpers study their own legal copy of the game program, write matching C++ code,
 ## Progress
 
 <!-- PROGRESS_START -->
-![Progress bar](docs/progress-bar.svg) **26.93%**
+![Progress bar](docs/progress-bar.svg) **27.05%**
 
-Matched `89,763` of `245,122` functions (`11,265,590` of `41,831,449` bytes) to 100% exact accuracy.
+Matched `89,930` of `244,879` functions (`11,307,884` of `41,803,225` bytes) to 100% exact accuracy.
 <!-- PROGRESS_END -->
 
 ## Getting Started (New Contributors & Agents)
 
 Use **[CONTRIBUTING.md](CONTRIBUTING.md)** as the primary instructions for setting up and working on this project (including Quick Start, the recommended toolbelt, and contribution rules).
 
-To pick your own section with zero overlap, see **[docs/CLAIMS.md](docs/CLAIMS.md)**. For live progress details, see [docs/PROGRESS.md](docs/PROGRESS.md). For deeper guides, see [PLAN.md](PLAN.md), [AGENTS.md](AGENTS.md), and [docs/PLAYBOOK.md](docs/PLAYBOOK.md).
+To pick your own section with zero overlap, see **[docs/CLAIMS.md](docs/CLAIMS.md)**. For live progress details, see [docs/PROGRESS.md](docs/PROGRESS.md) and the full 27-section outline in [docs/GAME_OUTLINE.md](docs/GAME_OUTLINE.md). For deeper guides, see [PLAN.md](PLAN.md), [AGENTS.md](AGENTS.md), and [docs/PLAYBOOK.md](docs/PLAYBOOK.md).
 
 ## No Game Files Included
 

@@ -46,7 +46,7 @@ Thank you for helping with the Classic client decompilation! This file is the pr
   - `tools/fuzzy_families.py` + `tools/unified_sweep.py` — Spots hidden template and call-sequence families across the binary.
   - `tools/extract_protos.py`, `tools/bulk_proto_build.py`, `tools/extract_rtti.py`, `tools/gen_master_blueprints.py` — Recovers real `.proto` blueprints (all 65 ranked in `extracted/proto_blzstr40_targets.json`), class names, and shared headers (`include/wow/master_rtti.h`, `include/wow/master_containers.h`).
   - `tools/clean_scratch.py`, `tools/fix_csv_dups.py`, & `tools/fix_csv_overlaps.py` — Keeps `scratch/` clean and `config/functions.csv` free of duplicates and overlapping sub-fragments.
-  - `PLAN.md`, `AGENTS.md`, & `docs/PLAYBOOK.md` — Read before starting a batch for active priorities and proven compiler tricks.
+  - `PLAN.md`, `AGENTS.md`, `docs/GAME_OUTLINE.md`, & `docs/PLAYBOOK.md` — Read before starting a batch for the 5-Tier Roadmap, full 27-module outline, active priorities, and proven compiler tricks.
 - **Optional Extras (Only When Stuck or Preferred):**
   - **IDA Pro** or **Ghidra** for deep manual class, field, and vtable mapping.
   - **x64dbg** for inspecting a running process when static analysis stalls.

@@ -3,8 +3,10 @@
 Generated from canonical `orig/wow_ida_clean.exe` (exact `0x140000000`, `.text` aligned `-0xC00` to `.pdata`, clean `.rdata` preserved with all 94k+ pointers intact).
 
 - **Zero pseudocode middle step**: all unbuilt modules use `WOW_STUB` / `WOW_STUB_RET` stand-ins (`include/wow/stub.h`).
-- **Stage A (Map & Label First)**: all 27 sections have clean blueprints (`include/wow/blueprints/*.h`), stand-in modules (`src/modules/*_module.cpp`), and headers (`include/wow/*.h`).
-- **Stage B (Decompile Second)**: replace stand-ins with 100% exact 1-to-1 code strictly in Tier 1 -> 5 order.
+- **Stage A (COMPLETE)**: all 27/27 sections have aligned IDA Pro outlines (`orig/wow_ida_clean.exe.i64`, 130,050 funcs, 26,282+ named, 1,070+ local types, 2,594 resolved vtable slots), clean blueprints (`include/wow/blueprints/*.h`), stand-in modules (`src/modules/*_module.cpp`), and headers (`include/wow/*.h`).
+- **Stage B (ACTIVE — Tier 1 -> 5 Exact Decompilation)**: replace stand-ins with 100% exact 1-to-1 code strictly down `extracted/source_file_queue.json`, syncing names + struct layouts automatically to both Zword and IDA Pro (`python tools/sync_zword_names.py`) and verifying the whole modular build (`python tools/dk.py --batch`).
+  - **Tier 1 Wins Banked So Far:** `data` `/Od` island (`198` exact, `+71KB`), `data` `WowClientDB2` (`40` exact), `data` `DBCTypes.h` (`10` exact, active!), `core` sorting template sweeps (`68` exact, `+14.8KB`), `bnet` RPC/notify/flatbuf/AES-GCM (`153` exact, `+37KB`).
+  - **Next Tier 1 Queue:** Finish `WoW/Source/DB/DBCTypes.h` (766 funcs / 351KB) -> `Engine/Source/Base/DynamicString.h` (78 funcs / 58KB) -> `blz/mem_shared_ptr.h` -> `StandardDownloaderImpl.cpp` -> then advance cleanly into Tier 2 (`camera`, `input`, `render`, `lighting`, `terrain`, `world`, `animation`)!
 
 ## Tier 1 — Core Foundations
 
