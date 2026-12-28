@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90296 / 244512 (36.93%)
-- **Matched bytes (100% byte-exact)**: 11452568 / 41782247 (27.41%)
+- **Matched functions (100% byte-exact)**: 90297 / 244507 (36.93%)
+- **Matched bytes (100% byte-exact)**: 11453804 / 41782117 (27.41%)
 - **Logic-verified equivalent**: 0 functions (0 bytes -> **27.41%** total rebuilt)
-- **Work in progress**: 123707 functions (23534565 bytes)
+- **Work in progress**: 123704 functions (23533692 bytes)
 
 ## Top Modules / Blocks
 
@@ -26,6 +26,7 @@
 | `src/bnet/proto_merge_types.cpp` | 15 | 15440 | 15 | 0 |
 | `src/bnet/proto_merge_wire.cpp` | 10 | 8668 | 10 | 0 |
 | `src/bnet/repeated_field.cpp` | 14 | 5051 | 14 | 0 |
+| `src/bnet/report_service.cpp` | 1 | 1236 | 1 | 0 |
 | `src/bnet/report_types.cpp` | 2 | 2692 | 2 | 0 |
 | `src/core/blz_containers.cpp` | 7555 | 1589527 | 7555 | 0 |
 | `src/core/blz_fnv_pack2` | 1 | 271 | 1 | 0 |
@@ -49,5 +50,4 @@
 | `src/data/mem_shared_ptr.cpp` | 1 | 187 | 1 | 0 |
 | `src/data/metric_set.cpp` | 8 | 3931 | 8 | 0 |
 | `src/data/state_apply.cpp` | 1 | 3209 | 1 | 0 |
-| `src/data/telemetry_context.cpp` | 4 | 6698 | 4 | 0 |
-| ... (1364 more blocks in `progress.json`) | | | | |
+| ... (1365 more blocks in `progress.json`) | | | | |

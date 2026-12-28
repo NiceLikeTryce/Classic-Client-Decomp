@@ -198435,14 +198435,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141F05110,0x1F05110,171,sub_141F05110,wip,src/game/block_124.cpp,0x0298FA24
 0x0000000141F051C0,0x1F051C0,80,sub_141F051C0,todo,src/game/block_124.cpp,0x0298FA24
 0x0000000141F05210,0x01F05210,121,sub_141F05210,matched,src/game/sweep_templates_36.cpp,
-0x0000000141F0528D,0x1F0528D,8,sub_141F0528D,wip,src/game/block_124.cpp,0x02B1C8A0
-0x0000000141F05295,0x1F05295,360,sub_141F05295,todo,src/game/block_124.cpp,0x02B1C8B8
-0x0000000141F05400,0x1F05400,176,sub_141F05400,wip,src/game/block_124.cpp,0x02B1C8B8
-0x0000000141F05420,0x1F05420,70,sub_141F05420,todo,src/game/block_124.cpp,0x02B1C8CC
-0x0000000141F05466,0x1F05466,105,sub_141F05466,wip,src/game/block_124.cpp,0x02B1C8DC
-0x0000000141F054D0,0x1F054D0,535,sub_141F054D0,wip,src/game/block_124.cpp,0x02A0B6BC
-0x0000000141F056F0,0x1F056F0,63,sub_141F056F0,todo,src/game/block_124.cpp,0x0298F614
-0x0000000141F05730,0x1F05730,64,sub_141F05730,wip,src/game/block_124.cpp,0x0298F614
+0x0000000141F0528D,0x01F0528D,3,sub_141F0528D,wip,src/game/block_124.cpp,0x02B1C8A0
+0x0000000141F05290,0x01F05290,1236,report_submit_req_merge_141F05290,matched,src/bnet/report_service.cpp,
+0x0000000141F05764,0x01F05764,12,sub_141F05764,wip,src/game/block_124.cpp,
 0x0000000141F05770,0x01F05770,130,sub_141F05770,matched,src/game/gx_api.cpp,
 0x0000000141F057F2,0x1F057F2,11,sub_141F057F2,wip,src/game/block_124.cpp,0x0298F634
 0x0000000141F05800,0x01F05800,186,pb_SerializeWithCachedSizes@SubmitReportRequest@v2@report@protocol@bgs,matched,src/lib/bnet_proto_fieldvec/report_service.pb_gs_cpp17_fp.cpp,0x0298F608
