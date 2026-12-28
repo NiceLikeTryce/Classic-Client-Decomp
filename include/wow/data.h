@@ -3316,4 +3316,67 @@ struct OdVec555 {
     u64 size() const;
 };
 
+struct OdElem5EE { u8 b[8]; };
+struct OdVec5EE {
+    OdElem5EE* ptr;
+    u64 count;
+};
+
+struct OdPay503 { u32 f00; u32 f04; };
+struct OdPkt503 {
+    u8 pad[0x20];
+    OdPay503* ptr;
+    OdPkt503();
+    ~OdPkt503();
+    void send();
+};
+struct OdReq503 {
+    u8 pad[0x18];
+    u32 f18;
+    u8 pad1c[4];
+    OdPay503* ptr;
+};
+
+struct OdPay3C7 {
+    u32 f00;
+    u32 f04;
+    u8  f08;
+    u8  f09;
+};
+struct OdPkt3C7 { u8 pad[0x20]; u8 buf[1]; };
+
+struct OdPay3AA {
+    u8 f00[0x34];
+    u8 f34[4];
+    u8 f38;
+};
+struct OdPkt3AA { u8 pad[0x20]; u8 buf[1]; };
+
+struct OdGuid504 { float a, b, c, d; };
+
+struct OdArr501 { u8 pad[8]; u32* data; };
+struct OdPkt501 { u8 pad[0x20]; u8 buf[1]; };
+
+struct OdVec483 { u32 count; u32 pad; u32* ptr; };
+struct OdUnit483 { u8 pad[0x180]; u8 sub180[1]; };
+
+struct OdRec450 { u8 f00[4]; u8 f04[1]; };
+
+struct OdGuid594 { float a, b, c, d; };
+struct OdPkt594 {
+    u8 pad[0x20];
+    u8 buf[0x10];
+    OdPkt594();
+    ~OdPkt594();
+    void send();
+};
+
+struct OdUnit466 { u8 pad[0x11cf0]; u8 map[1]; };
+
+struct OdArr499 {
+    u8 pad[0x28];
+    u8 sub28[0x20];
+    u32 max_idx;
+};
+
 } // namespace wow
