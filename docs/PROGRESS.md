@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90295 / 244513 (36.93%)
-- **Matched bytes (100% byte-exact)**: 11451626 / 41782217 (27.41%)
+- **Matched functions (100% byte-exact)**: 90296 / 244512 (36.93%)
+- **Matched bytes (100% byte-exact)**: 11452568 / 41782247 (27.41%)
 - **Logic-verified equivalent**: 0 functions (0 bytes -> **27.41%** total rebuilt)
-- **Work in progress**: 123709 functions (23535351 bytes)
+- **Work in progress**: 123707 functions (23534565 bytes)
 
 ## Top Modules / Blocks
 
@@ -44,10 +44,10 @@
 | `src/data/dbc_types.cpp` | 70 | 14097 | 70 | 0 |
 | `src/data/error_dispatch.cpp` | 197 | 67838 | 197 | 0 |
 | `src/data/field_registry.cpp` | 7 | 9032 | 7 | 0 |
+| `src/data/flow_control_rules.cpp` | 1 | 942 | 1 | 0 |
 | `src/data/free_list.cpp` | 22 | 9079 | 22 | 0 |
 | `src/data/mem_shared_ptr.cpp` | 1 | 187 | 1 | 0 |
 | `src/data/metric_set.cpp` | 8 | 3931 | 8 | 0 |
 | `src/data/state_apply.cpp` | 1 | 3209 | 1 | 0 |
 | `src/data/telemetry_context.cpp` | 4 | 6698 | 4 | 0 |
-| `src/data/telemetry_events.cpp` | 5 | 10458 | 5 | 0 |
-| ... (1363 more blocks in `progress.json`) | | | | |
+| ... (1364 more blocks in `progress.json`) | | | | |
