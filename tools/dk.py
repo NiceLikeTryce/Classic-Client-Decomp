@@ -161,7 +161,18 @@ def main() -> int:
                 print((mproc.stdout or mproc.stderr or "[RED] Whole-module build failed").strip())
                 return 1
         progress_mod.main()
-        subprocess.run([sys.executable, str(ROOT / "tools" / "auto_prep.py")], cwd=str(ROOT), capture_output=True)
+        # Only refresh auto_prep if brief is stale (>15 min), and run detached so dk.py --batch stays ~2s!
+        brief = ROOT / "scratch" / "next_run_brief.txt"
+        brief_stale = (not brief.is_file()) or ((time.time() - brief.stat().st_mtime) > 900)
+        if brief_stale:
+            creation = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "DETACHED_PROCESS", 0)
+            subprocess.Popen(
+                [sys.executable, str(ROOT / "tools" / "auto_prep.py")],
+                cwd=str(ROOT),
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                creationflags=creation,
+            )
 
     data = progress_mod.compute_progress()
 

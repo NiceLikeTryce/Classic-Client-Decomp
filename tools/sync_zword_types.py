@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import re
 import shutil
 import subprocess
@@ -22,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HDR_DIR = ROOT / "include" / "wow"
 STORE_DIR = ROOT / ".zword-store"
 OUT_H = ROOT / "extracted" / "wow_zword_types.h"
+HASH_FILE = ROOT / "scratch" / "zword_types_hash.txt"
 
 SKIP_HEADERS = {"master_rtti.h", "master_containers.h", "stub.h", "types.h"}
 
@@ -179,15 +181,22 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Sync mapped include/wow/*.h struct layouts into Zword.")
     ap.add_argument("--check", action="store_true", help="Validate C layout with Zword without storing")
     ap.add_argument("--export-only", action="store_true", help="Write extracted/wow_zword_types.h only")
+    ap.add_argument("--force", action="store_true", help="Force Zword types-define even if headers are unchanged")
     args = ap.parse_args()
 
     count, content = build_c_header()
     OUT_H.parent.mkdir(parents=True, exist_ok=True)
     OUT_H.write_text(content, encoding="utf-8")
+    digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
     print(f"Exported {count} verified struct/class layouts -> {OUT_H.relative_to(ROOT)}")
 
     if args.export_only or count == 0:
         return 0
+
+    if not args.check and not args.force and HASH_FILE.is_file():
+        if HASH_FILE.read_text(encoding="utf-8").strip() == digest:
+            print("Zword types unchanged (cached hash match); skipping redundant import.")
+            return 0
 
     zword = shutil.which("zword")
     exe = ROOT / "orig" / "WowClassic.exe"
@@ -213,6 +222,9 @@ def main() -> int:
     proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
     out = (proc.stdout or proc.stderr or "").strip()
     print(f"Zword types-define (rc={proc.returncode}): {out[:400]}")
+    if proc.returncode == 0 and not args.check:
+        HASH_FILE.parent.mkdir(parents=True, exist_ok=True)
+        HASH_FILE.write_text(digest + "\n", encoding="utf-8")
     return 0 if proc.returncode == 0 else 1
 
 

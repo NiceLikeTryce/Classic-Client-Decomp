@@ -22,6 +22,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
 import subprocess
 import sys
@@ -111,6 +112,7 @@ def main() -> int:
     ap.add_argument("--status", action="store_true", help="Show IDA Pro installation and .i64 database status")
     ap.add_argument("--bootstrap", action="store_true", help="Build/update orig/wow_ida_clean.exe.i64 with all names, types, vtables, & tags")
     ap.add_argument("--push", action="store_true", help="Fast ~5s push of latest verified names & include/wow/*.h struct layouts into .i64")
+    ap.add_argument("--force", action="store_true", help="Force --push even if symbols/types hash is unchanged")
     ap.add_argument("--outline", help="Export detailed IDA + Hex-Rays class/vtable/signature outline for a module (e.g. data, combat, unit)")
     ap.add_argument("--source", default="", help="Optional Blizzard source file filter for --outline (e.g. Spell_C.cpp)")
     ap.add_argument("--gui", action="store_true", help="Open orig/wow_ida_clean.exe.i64 in IDA Pro GUI")
@@ -144,7 +146,20 @@ def main() -> int:
         if not ORIG_I64.is_file():
             raise SystemExit("Master .i64 not built yet! Run `python tools/ida_sync.py --bootstrap` first.")
         ensure_prereqs()
-        return run_idat(SCRIPTS_DIR / "push_sync.py", ORIG_I64, "ida_push.log")
+        hash_file = LOG_DIR / "ida_push_hash.txt"
+        h = hashlib.sha256()
+        for fpath in (ROOT / "extracted" / "known_symbols.json", ROOT / "extracted" / "wow_zword_types.h"):
+            if fpath.is_file():
+                h.update(fpath.read_bytes())
+        digest = h.hexdigest()
+        if not args.force and hash_file.is_file() and hash_file.read_text(encoding="utf-8").strip() == digest:
+            print("IDA .i64 symbols & types already up-to-date (cached hash match); skipping redundant push.")
+            return 0
+        rc = run_idat(SCRIPTS_DIR / "push_sync.py", ORIG_I64, "ida_push.log")
+        if rc == 0:
+            hash_file.parent.mkdir(parents=True, exist_ok=True)
+            hash_file.write_text(digest + "\n", encoding="utf-8")
+        return rc
 
     if args.outline:
         if not ORIG_I64.is_file():
