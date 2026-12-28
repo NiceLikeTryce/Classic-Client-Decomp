@@ -44,4 +44,4 @@ Always run `python tools/permute_match.py <cpp> <func> --auto-flags --rounds 4 -
 - Before touching a new module/file: query live **IDA Pro MCP** (or run `python tools/ida_sync.py --outline <module>`), map real descriptive class/field names in `include/wow/<module>.h` (NEVER `f23ac` or hex-named structs!), use `include/wow/stub.h` (`WOW_STUB` / `WOW_STUB_RET`) for unbuilt methods, sync both Zword & IDA via `python tools/sync_zword_names.py`, and verify with `python tools/dk.py --batch` (auto-runs whole-module build check and auto-stages `README.md` + `progress-bar.svg`!).
 
 ## 4. Append New Reusable Quirks Below (Keep 1–2 Lines Each!)
-- *(Template)* **`Subsystem / Idiom`:** Exact C++ pattern -> exact MSVC 14.28 codegen fix.
+- **`bnet` / `protoc 2.6.1` `MergePartialFromCodedStream`:** `ReadTagWithCutoff(127)` returns `if (v - 1 >= cutoff) return {v, false}; return {v, true};` (`dec eax; cmp eax, 0x7f; jae`), `ReadVarint64` stores `*value = *buffer_; ++buffer_;`, and `switch (static_cast<i32>(tag >> 3))` flips `eax`→`ecx` (snapped 7× `506B` = `+3,542B` `mm=0`!).

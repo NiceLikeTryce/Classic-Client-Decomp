@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90051 / 244799 (36.79%)
-- **Matched bytes (100% byte-exact)**: 11329480 / 41789850 (27.11%)
-- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.11%** total rebuilt)
-- **Work in progress**: 124154 functions (23646891 bytes)
+- **Matched functions (100% byte-exact)**: 90061 / 244780 (36.79%)
+- **Matched bytes (100% byte-exact)**: 11333668 / 41788307 (27.12%)
+- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.12%** total rebuilt)
+- **Work in progress**: 124129 functions (23641604 bytes)
 
 ## Top Modules / Blocks
 
@@ -18,7 +18,8 @@
 | `src/bnet/generated/bgs/low/pb/client/account_types.pb.cc` | 1 | 1527 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/club_request.pb.cc` | 1 | 3666 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/connection_service.pb.cc` | 1 | 498 | 1 | 0 |
-| `src/bnet/repeated_field.cpp` | 11 | 4405 | 11 | 0 |
+| `src/bnet/proto_merge.cpp` | 7 | 3542 | 7 | 0 |
+| `src/bnet/repeated_field.cpp` | 14 | 5051 | 14 | 0 |
 | `src/core/blz_containers.cpp` | 7555 | 1589527 | 7555 | 0 |
 | `src/core/blz_fnv_pack2` | 1 | 271 | 1 | 0 |
 | `src/core/blz_make_shared` | 5 | 800 | 5 | 0 |
@@ -49,5 +50,4 @@
 | `src/game/block_005.cpp` | 53 | 98267 | 0 | 38 |
 | `src/game/block_006.cpp` | 1352 | 93234 | 1067 | 215 |
 | `src/game/block_007.cpp` | 1237 | 59188 | 744 | 376 |
-| `src/game/block_008.cpp` | 1166 | 208752 | 40 | 928 |
-| ... (1348 more blocks in `progress.json`) | | | | |
+| ... (1349 more blocks in `progress.json`) | | | | |

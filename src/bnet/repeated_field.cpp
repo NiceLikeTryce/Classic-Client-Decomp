@@ -183,7 +183,35 @@ struct PbMsg20Ufs {
 };
 #pragma pack(pop)
 
-// 6. 0x141E009A0, 0x141F39FF0 (MsgSz=0x80) & 0x141EA9110 (MsgSz=0x88) (360B each):
+// 6. 0x141D9F5C0, 0x141EA8CC0 (Add, 212B x 2) & 0x141DA22B0 (ctor, 58B):
+//    0x50B UnknownFieldSet + zeroed +0x28/+0x30/+0x38 + SharedCtor
+struct PbMsg50Ufs {
+    const void** vtbl;
+    PbUnknownFieldSet ufs;
+    u8 pad10[0x18];
+    u64 f28;
+    u64 f30;
+    u32 f38;
+    u32 pad3c;
+    u8 pad40[0x10];
+    __forceinline PbMsg50Ufs() noexcept : vtbl(kPbMsgVtbl), f28(0), f30(0), f38(0) {
+        pb_msg_shared_ctor_stub(this);
+    }
+};
+
+// Standalone RepeatedPtrField<MsgT>::Add() for out-of-line callers (0x141D9F5C0, 0x141EA8CC0, 0x1403BF8B0):
+template <typename MsgT>
+__declspec(noinline) MsgT* pb_rpf_add_outofline(PbRepeatedMsg<MsgT>* self) noexcept {
+    if (self->current_size < self->allocated_size) return self->elements[self->current_size++];
+    if (self->allocated_size == self->total_size) self->Reserve(self->total_size + 1);
+    void* mem = blz_alloc5(sizeof(MsgT), 0x0B, kPbMsgFile, pb_fnv1a(kPbMsgFile), 0x16C);
+    MsgT* p = mem ? new (mem) MsgT() : nullptr;
+    ++self->allocated_size;
+    self->elements[self->current_size++] = p;
+    return p;
+}
+
+// 7. 0x141E009A0, 0x141F39FF0 (MsgSz=0x80) & 0x141EA9110 (MsgSz=0x88) (360B each):
 //    External ctor returning `this` + `pb_msg_merge_stub`!
 extern "C" void* pb_msg_ctor_ret_stub(void* self) noexcept;
 
@@ -229,6 +257,9 @@ void pb_rf_msg20_ufs_merge_141E6DA60(PbRepeatedMsg<PbMsg20Ufs>* a, const PbRepea
 void pb_rf_ext80_merge_141E009A0(PbRepeatedExtMsg<0x80>* a, const PbRepeatedExtMsg<0x80>* b) noexcept { a->MergeFrom(*b); }
 void pb_rf_ext88_merge_141EA9110(PbRepeatedExtMsg<0x88>* a, const PbRepeatedExtMsg<0x88>* b) noexcept { a->MergeFrom(*b); }
 void pb_rf_ext80_merge_141F39FF0(PbRepeatedExtMsg<0x80>* a, const PbRepeatedExtMsg<0x80>* b) noexcept { a->MergeFrom(*b); }
+PbMsg50Ufs* pb_rf_msg50_ufs_add_141D9F5C0(PbRepeatedMsg<PbMsg50Ufs>* a) noexcept { return pb_rpf_add_outofline(a); }
+PbMsg50Ufs* pb_rf_msg50_ufs_add_141EA8CC0(PbRepeatedMsg<PbMsg50Ufs>* a) noexcept { return pb_rpf_add_outofline(a); }
+PbMsg48* pb_rf_msg48_add_1403BF8B0(PbRepeatedMsg<PbMsg48>* a) noexcept { return pb_rpf_add_outofline(a); }
 }
 
 } // namespace wow
