@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90246 / 244623 (36.89%)
-- **Matched bytes (100% byte-exact)**: 11405047 / 41789455 (27.29%)
+- **Matched functions (100% byte-exact)**: 90255 / 244629 (36.89%)
+- **Matched bytes (100% byte-exact)**: 11405972 / 41789579 (27.29%)
 - **Logic-verified equivalent**: 0 functions (0 bytes -> **27.29%** total rebuilt)
-- **Work in progress**: 123838 functions (23580773 bytes)
+- **Work in progress**: 123838 functions (23580032 bytes)
 
 ## Top Modules / Blocks
 
@@ -28,7 +28,7 @@
 | `src/core/blz_fnv_pack2` | 1 | 271 | 1 | 0 |
 | `src/core/blz_make_shared` | 5 | 800 | 5 | 0 |
 | `src/core/blz_objpool` | 10 | 1760 | 10 | 0 |
-| `src/core/dynamic_string.cpp` | 6 | 814 | 6 | 0 |
+| `src/core/dynamic_string.cpp` | 15 | 1739 | 15 | 0 |
 | `src/core/function_map_dtor.cpp` | 3 | 436 | 3 | 0 |
 | `src/core/sort_algorithms.cpp` | 67 | 14848 | 67 | 0 |
 | `src/core/stl_and_engine` | 18 | 1003 | 18 | 0 |
