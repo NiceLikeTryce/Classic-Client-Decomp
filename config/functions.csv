@@ -114460,8 +114460,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014123e928,0x0123E928,507,db2_od_update_pair_3e928,matched,src/game/db2_od_wave5_mega.cpp,
 0x000000014123ecc0,0x0123ECC0,472,db2_od_notify_23ecc0,matched,src/game/db2_od_wave6_mega.cpp,
 0x000000014123ee98,0x0123EE98,2354,db2_od_emit_entries_3ee98,matched,src/game/db2_od_wave5_mega.cpp,
-0x000000014123F834,0x123F834,139,sub_14123F834,wip,src/game/block_072.cpp,0x02990A9C
-0x000000014123F8C0,0x123F8C0,224,sub_14123F8C0,todo,src/game/block_072.cpp,0x02A5EBC8
+0x000000014123F7CC,0x123F7CC,466,od_spell_mult_send_14123F7CC,matched,src/data/error_dispatch.cpp,
+0x000000014123F99E,0x123F99E,2,sub_14123F8C0,todo,src/game/block_072.cpp,0x02A5EBC8
 0x000000014123F9A0,0x123F9A0,981,od_hit_result_14123F9A0,matched,src/data/error_dispatch.cpp,
 0x000000014123FD75,0x123FD75,139,sub_14123FB2C,wip,src/game/block_072.cpp,0x02A5EE58
 0x000000014123FE00,0x123FE00,656,od_batch_event_14123FE00,matched,src/data/error_dispatch.cpp,
@@ -114650,7 +114650,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141246848,0x1246848,232,sub_141246848,wip,src/game/block_073.cpp,0x02A5ECA8
 0x0000000141246920,0x01246920,12,sub_141246920,matched,src/game/gx_api.cpp,
 0x0000000141246930,0x01246930,13,sub_141246930,matched,src/game/sweep_matched_01.cpp,
-0x00000001412469F0,0x12469F0,433,sub_1412469F0,wip,src/game/block_073.cpp,0x02A5ECA8
+0x000000014124695C,0x124695C,442,od_bag_scale_calc_14124695C,matched,src/data/error_dispatch.cpp,
+0x0000000141246B16,0x1246B16,139,sub_1412469F0,wip,src/game/block_073.cpp,0x02A5ECA8
 0x0000000141246BA4,0x1246BA4,42,sub_141246BA4,wip,src/game/block_073.cpp,0x02A5EBF4
 0x0000000141246BD0,0x1246BD0,104,sub_141246BD0,wip,src/game/block_073.cpp,0x02A5EC04
 0x0000000141246C60,0x1246C60,84,sub_141246C60,wip,src/game/block_073.cpp,0x02A5ECC8
@@ -114980,8 +114981,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014124FDEB,0x124FDEB,53,sub_14124FDA4,wip,src/game/block_073.cpp,0x029902B0
 0x000000014124FE20,0x124FE20,108,sub_14124FE20,todo,src/game/block_073.cpp,0x02A5EEA0
 0x000000014124FE90,0x0124FE90,5,sub_14124FE90,matched,src/game/sweep_matched_01.cpp,0x02A5EEA0
-0x0000000141250028,0x1250028,174,sub_141250028,wip,src/game/block_073.cpp,0x02A54334
-0x00000001412500D8,0x12500D8,174,sub_1412500D8,todo,src/game/block_073.cpp,0x02A54334
+0x000000014124FF4C,0x124FF4C,264,od_unit_req_apply_14124FF4C,matched,src/data/error_dispatch.cpp,
+0x0000000141250054,0x1250054,189,od_pkt_elem_dispatch_141250054,matched,src/data/error_dispatch.cpp,
+0x0000000141250111,0x1250111,117,sub_1412500D8,todo,src/game/block_073.cpp,0x02A54334
 0x0000000141250114,0x1250114,39,od_lin_141250114,matched,src/game/od_linear.cpp,
 0x0000000141250188,0x1250188,113,sub_141250188,wip,src/game/block_073.cpp,0x02A54334
 0x00000001412501FC,0x12501FC,124,sub_1412501FC,wip,src/game/block_073.cpp,0x029902B0
@@ -115203,11 +115205,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014125C514,0x125C514,66,sub_14125C514,wip,src/game/block_073.cpp,0x02990A9C
 0x000000014125C558,0x125C558,116,sub_14125C558,wip,src/game/block_073.cpp,0x02A5EB6C
 0x000000014125C5CC,0x125C5CC,159,sub_14125C5CC,wip,src/game/block_073.cpp,0x02A5EB6C
-0x000000014125C66C,0x125C66C,150,sub_14125C66C,wip,src/game/block_073.cpp,0x029BB2D8
-0x000000014125C704,0x125C704,116,sub_14125C704,todo,src/game/block_073.cpp,0x029B627C
-0x000000014125C778,0x125C778,53,sub_14125C778,wip,src/game/block_073.cpp,0x02A5EB6C
-0x000000014125C7B0,0x125C7B0,89,sub_14125C7B0,wip,src/game/block_073.cpp,0x02A5EB6C
-0x000000014125C838,0x125C838,192,sub_14125C838,wip,src/game/block_073.cpp,0x02A5EB6C
+0x000000014125C66C,0x125C66C,112,sub_14125C66C,wip,src/game/block_073.cpp,0x029BB2D8
+0x000000014125C6DC,0x125C6DC,446,od_move_vec_assign_14125C6DC,matched,src/data/error_dispatch.cpp,
+0x000000014125C89A,0x125C89A,94,sub_14125C838,wip,src/game/block_073.cpp,0x02A5EB6C
 0x000000014125c89c,0x0125C89C,153,db2_od_hashmap_maybe_rehash_c89c,matched,src/game/db2_od_wave2_mega.cpp,
 0x000000014125C8F8,0x125C8F8,192,sub_14125C8F8,wip,src/game/block_073.cpp,0x02A5EB6C
 0x000000014125c938,0x0125C938,153,db2_od_hashmap_maybe_rehash_c938,matched,src/game/db2_od_wave2_mega.cpp,

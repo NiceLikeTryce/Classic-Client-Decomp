@@ -2989,4 +2989,156 @@ extern "C" void od_reloc_blob_apply_141242CAC(OdRelocPkt42* pkt) {
     }
 }
 
+extern "C" {
+    OdPay3F7* g3f_get_140228f80(void* buf);
+    bool      g3f_has_1408870c0(void* db, u32 id);
+    float     g3f_mult_141278e20(OdOptF40Body* o);
+    void      g3f_send_141283b40(OdGuid3F7* g10, OdGuid3F7* g20, OdGuid3F7* g00, u32 f34, u32 f30, i32 f38, i32 f3c);
+    extern u8 g_db_3f7[1];
+
+    u32        f50_ctx_1402a7af0();
+    OdUnit4FF* f50_lookup_141485370(OdGuid3F7* g, u32 ctx, const char* file, u32 line);
+    OdObj4FF*  f50_get_141245cc0(OdUnit4FF* u);
+    u32        f50_hash_14093c0f0(const char* s);
+    void*      f50_tag_14020bca0(u32 sz, u32 align, const char* file, u32 h, u32 line, u32 z);
+    void*      f50_alloc_140415c40(u32 sz, void* tag);
+    void       f50_set_141333610(OdUnit4FF* u, OdObj4FF* o);
+    void       f50_copy_14125365c(void* src, OdObj4FF* dst);
+    OdVec500*  f50_buf_140228f80(void* b);
+    void       f50_ev_1410ddb40(u32 a, u8 b, u32 c, float d, u8 z);
+    void       f50_fin_14109c540();
+    extern const char kFile_4ff[];
+
+    bool         b46_has_141249400(OdUnit46* u, u16 id);
+    u32          b46_cnt_141245d00(OdUnit46* u);
+    OdBag46*     b46_bag_1410beb40(OdUnit46* u, u32 i);
+    OdItemVec46* b46_vec_1411077e0(u32 id, u32* out_n);
+    int16_t      b46_type_141200abc(const OdItem46Body* it);
+    u32          b46_ikey_141200254(const OdItem46Body* it);
+    u32          b46_okey_1407cb750(OdOther46Body* o);
+    i32          b46_val_1411feecc(const OdItem46Body* it);
+    u16          b46_base_1411fd1bc(OdOther46Body* o);
+    extern const float kHundred_46;
+
+    bool v5c_eq_1401ff820(OdMoveVec5C* a, OdMoveVec5C* b);
+    void v5c_assign_1411f9a24(OdMoveVec5C* dst, u64* first, u64* last, u8 tag);
+    void v5c_free_14125d8a0(OdMoveVec5C* dst, u64* p);
+}
+
+__forceinline u8 OdOptF40::has() const { return present; }
+__forceinline float OdOptF40::get_mult() { return g3f_mult_141278e20(&body); }
+static __forceinline void* raw_alloc_4ff(u32 sz) {
+    return f50_alloc_140415c40(sz, f50_tag_14020bca0(sz, 3, kFile_4ff, f50_hash_14093c0f0(kFile_4ff), 0xba3, 0));
+}
+static __forceinline OdObj4FF* alloc_obj_4ff(u32 sz) {
+    OdObj4FF* p = static_cast<OdObj4FF*>(raw_alloc_4ff(sz));
+    return p;
+}
+__forceinline u64 OdVec500::size() const { return count; }
+__forceinline OdElem500& OdVec500::operator[](u32 i) { return ptr[i]; }
+__forceinline OdItem46*& OdItemVec46::operator[](u32 i) { return ptr[i]; }
+__forceinline int16_t OdItem46::get_type() const { return b46_type_141200abc(&body); }
+__forceinline u32 OdItem46::get_key() const { return b46_ikey_141200254(&body); }
+__forceinline i32 OdItem46::get_val() const { return b46_val_1411feecc(&body); }
+__forceinline u32 OdOther46::get_key() { return b46_okey_1407cb750(&body); }
+__forceinline u16 OdOther46::get_base() { return b46_base_1411fd1bc(&body); }
+__forceinline u64* OdMoveVec5C::begin() {
+    u64* p1 = ptr;
+    u64* p2 = p1;
+    u64* p3 = p2;
+    return p3;
+}
+__forceinline u64* OdMoveVec5C::end() {
+    u64* p1 = ptr + count;
+    u64* p2 = p1;
+    u64* p3 = p2;
+    return p3;
+}
+static __forceinline u8 get_tag_5c() {
+    u8 t;
+    u8 t2 = t;
+    return t2;
+}
+
+extern "C" void od_spell_mult_send_14123F7CC(OdPkt3F7* pkt) {
+    OdGuid3F7 g0 = g3f_get_140228f80(pkt->buf)->g00;
+    OdGuid3F7 g2 = g3f_get_140228f80(pkt->buf)->g20;
+    OdGuid3F7 g1 = g3f_get_140228f80(pkt->buf)->g10;
+    u32 f30 = g3f_get_140228f80(pkt->buf)->f30;
+    u32 f34 = g3f_get_140228f80(pkt->buf)->f34;
+    i32 f38 = g3f_get_140228f80(pkt->buf)->f38;
+    i32 f3c = g3f_get_140228f80(pkt->buf)->f3c;
+    if (!g3f_has_1408870c0(g_db_3f7, f34)) return;
+    if (!g3f_has_1408870c0(g_db_3f7, f30)) return;
+    u8 has_opt = g3f_get_140228f80(pkt->buf)->f40.has();
+    if (has_opt) {
+        float m = g3f_get_140228f80(pkt->buf)->f40.get_mult();
+        f38 = static_cast<i32>(static_cast<float>(f38) * m);
+        f3c = static_cast<i32>(static_cast<float>(f3c) * m);
+    }
+    g3f_send_141283b40(&g1, &g2, &g0, f34, f30, f38, f3c);
+}
+
+extern "C" void od_unit_req_apply_14124FF4C(void* self, const OdReq4FF* req) {
+    OdGuid3F7 g = req->g;
+    OdUnit4FF* u = f50_lookup_141485370(&g, f50_ctx_1402a7af0(), kFile_4ff, 0xb9a);
+    if (!u) return;
+    OdObj4FF* o = f50_get_141245cc0(u);
+    if (!o) {
+        o = alloc_obj_4ff(0x60);
+        if (!o) return;
+        f50_set_141333610(u, o);
+    }
+    f50_copy_14125365c(const_cast<u8*>(req->sub10), o);
+    o->f58 = req->f68;
+    o->f5c = req->f6c;
+}
+
+extern "C" void od_pkt_elem_dispatch_141250054(OdPkt500* pkt) {
+    u32 n = static_cast<u32>(f50_buf_140228f80(pkt->buf)->size());
+    for (u32 i = 0; i < n; ++i) {
+        OdElem500* e = &(*f50_buf_140228f80(pkt->buf))[i];
+        f50_ev_1410ddb40(e->f00, e->f0c, e->f04, e->f08, 0);
+    }
+    if (n > 0) {
+        f50_fin_14109c540();
+    }
+}
+
+extern "C" i32 od_bag_scale_calc_14124695C(OdUnit46* u, OdOther46* o) {
+    float sum = 0.0f;
+    if (!o) return 0;
+    if (b46_has_141249400(u, 0xb5)) {
+        for (u32 i = 0; i < b46_cnt_141245d00(u); ++i) {
+            OdBag46* b = b46_bag_1410beb40(u, i);
+            u32 n;
+            OdItemVec46* v = b46_vec_1411077e0(b->id, &n);
+            for (u32 j = 0; j < n; ++j) {
+                OdItem46* it = v->ptr[j];
+                if (it && it->get_type() == 0xb5 && it->get_key() == b46_okey_1407cb750(&o->body)) {
+                    sum += static_cast<float>(it->get_val());
+                }
+            }
+        }
+    }
+    return (static_cast<i32>(static_cast<float>(b46_base_1411fd1bc(&o->body)) * ((kHundred_46 + sum) / kHundred_46)) > 0)
+        ? static_cast<i32>(static_cast<float>(b46_base_1411fd1bc(&o->body)) * ((kHundred_46 + sum) / kHundred_46))
+        : 0;
+}
+
+extern "C" void od_move_vec_assign_14125C6DC(OdMoveVec5C* dst, OdMoveVec5C* src) {
+    if (v5c_eq_1401ff820(dst, src) || src->is_static) {
+        dst->count = 0;
+        u8 t = get_tag_5c();
+        v5c_assign_1411f9a24(dst, src->begin(), src->end(), t);
+        return;
+    }
+    v5c_free_14125d8a0(dst, src->ptr);
+    dst->count = src->count;
+    dst->cap = src->cap;
+    src->ptr = nullptr;
+    src->count = 0;
+    src->cap = 0;
+}
+
 } // namespace wow

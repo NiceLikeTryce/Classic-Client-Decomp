@@ -2098,4 +2098,109 @@ struct OdRelocPkt42 {
     u8 buf[1];
 };
 
+// Verified Tier 1 /Od cast-result, unit-req, elem-pkt, bag-scale, and vec-move layouts
+// (0x14123F7CC, 0x14124FF4C, 0x141250054, 0x14124695C, 0x14125C6DC).
+struct OdGuid3F7 {
+    float a;
+    float b;
+    float c;
+    float d;
+};
+struct OdOptF40Body {
+    u8 b[0x14];
+};
+struct OdOptF40 {
+    OdOptF40Body body;
+    u8 present;
+    u8 has() const;
+    float get_mult();
+};
+struct OdPay3F7 {
+    OdGuid3F7 g00;
+    OdGuid3F7 g10;
+    OdGuid3F7 g20;
+    u32 f30;
+    u32 f34;
+    i32 f38;
+    i32 f3c;
+    OdOptF40 f40;
+};
+struct OdPkt3F7 {
+    u8 pad[0x20];
+    u8 buf[1];
+};
+
+struct OdUnit4FF {
+    u8 pad[1];
+};
+struct OdObj4FF {
+    u8 pad00[0x58];
+    u32 f58;
+    u32 f5c;
+};
+struct OdReq4FF {
+    OdGuid3F7 g;
+    u8 sub10[0x58];
+    u32 f68;
+    u32 f6c;
+};
+struct OdElem500 {
+    u32 f00;
+    u32 f04;
+    float f08;
+    u8 f0c;
+    u8 pad[3];
+};
+static_assert(sizeof(OdElem500) == 0x10, "OdElem500 size");
+struct OdVec500 {
+    OdElem500* ptr;
+    u64 count;
+    u64 size() const;
+    OdElem500& operator[](u32 i);
+};
+struct OdPkt500 {
+    u8 pad[0x20];
+    u8 buf[1];
+};
+
+struct OdUnit46 {
+    u8 pad[1];
+};
+struct OdOther46Body {
+    u8 pad[1];
+};
+struct OdOther46 {
+    OdOther46Body body;
+    u32 get_key();
+    u16 get_base();
+};
+struct OdBag46 {
+    u8 pad00[0x88];
+    u32 id;
+};
+struct OdItem46Body {
+    u8 pad[1];
+};
+struct OdItem46 {
+    OdItem46Body body;
+    int16_t get_type() const;
+    u32 get_key() const;
+    i32 get_val() const;
+};
+struct OdItemVec46 {
+    u32 count;
+    u32 pad04;
+    OdItem46** ptr;
+    OdItem46*& operator[](u32 i);
+};
+
+struct OdMoveVec5C {
+    u64* ptr;
+    u64  count;
+    u64  cap : 63;
+    u64  is_static : 1;
+    u64* begin();
+    u64* end();
+};
+
 } // namespace wow
