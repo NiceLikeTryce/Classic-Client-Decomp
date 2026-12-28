@@ -109,6 +109,13 @@ def run_idat(script_path: Path, target_path: Path, log_name: str, extra_env: dic
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
     dt = time.perf_counter() - t0
+    # Clean up any stray IDA temp pack file (.\.$$$) if IDA ever emitted one
+    stray = ROOT / ".$$$"
+    if stray.is_file():
+        try:
+            stray.unlink()
+        except OSError:
+            pass
     print(f"IDA Pro finished rc={proc.returncode} in {dt:.1f}s")
     if log_path.is_file():
         tail = [ln for ln in log_path.read_text(encoding="utf-8", errors="replace").splitlines() if "[ida_" in ln]

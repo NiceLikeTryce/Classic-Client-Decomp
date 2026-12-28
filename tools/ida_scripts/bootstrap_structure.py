@@ -274,8 +274,9 @@ def main():
         import_module_map_annotations()
         ida_auto.auto_wait()
         export_master_outline()
-        ida_loader.save_database("", 0)
-        log("Database saved cleanly. Done!")
+        idb_path = ida_loader.get_path(ida_loader.PATH_TYPE_IDB) or str(ROOT / "orig" / "wow_ida_clean.exe.i64")
+        ida_loader.save_database(idb_path, 0)
+        log(f"Database saved cleanly -> {idb_path}. Done!")
     except Exception:
         log("ERROR:\n" + traceback.format_exc())
     finally:

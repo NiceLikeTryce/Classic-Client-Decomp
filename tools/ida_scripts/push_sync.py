@@ -122,8 +122,9 @@ def main():
         push_types()
         push_symbols()
         push_source_tags()
-        ida_loader.save_database("", 0)
-        log("Saved updated .i64 cleanly.")
+        idb_path = ida_loader.get_path(ida_loader.PATH_TYPE_IDB) or str(ROOT / "orig" / "wow_ida_clean.exe.i64")
+        ida_loader.save_database(idb_path, 0)
+        log(f"Saved updated .i64 cleanly -> {idb_path}")
     except Exception:
         log("ERROR:\n" + traceback.format_exc())
     finally:

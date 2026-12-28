@@ -404,16 +404,22 @@ fn run_match_mode(root: &Path, exe_override: Option<PathBuf>, obj_paths: &[PathB
         }
     }
 
-    let found: Vec<ExactObjMatch> = compiled
+    let raw_found: Vec<ExactObjMatch> = compiled
         .par_iter()
-        .filter_map(|(sym, fn_bytes, mask)| {
-            let (a_off, needle) = find_anchor(fn_bytes, mask)?;
+        .flat_map(|(sym, fn_bytes, mask)| {
+            let mut hits = Vec::new();
+            let Some((a_off, needle)) = find_anchor(fn_bytes, mask) else {
+                return hits;
+            };
             let sz = fn_bytes.len();
             let mut pos = 0usize;
             while pos + needle.len() <= t_bytes.len() {
-                let rel = t_bytes[pos..]
+                let Some(rel) = t_bytes[pos..]
                     .windows(needle.len())
-                    .position(|w| w == needle.as_slice())?;
+                    .position(|w| w == needle.as_slice())
+                else {
+                    break;
+                };
                 let hit = pos + rel;
                 pos = hit + 1;
                 if hit < a_off {
@@ -437,7 +443,7 @@ fn run_match_mode(root: &Path, exe_override: Option<PathBuf>, obj_paths: &[PathB
                         .get(&va)
                         .map(|(n, s)| (Some(n.clone()), s.clone()))
                         .unwrap_or((None, "unregistered".to_string()));
-                    return Some(ExactObjMatch {
+                    hits.push(ExactObjMatch {
                         symbol: sym.clone(),
                         address: format!("0x{va:016X}"),
                         size: sz,
@@ -446,9 +452,18 @@ fn run_match_mode(root: &Path, exe_override: Option<PathBuf>, obj_paths: &[PathB
                     });
                 }
             }
-            None
+            hits
         })
         .collect();
+
+    // Deduplicate identical (address, size) matches when multiple templates produce identical code
+    let mut seen_hits: HashSet<(String, usize)> = HashSet::new();
+    let mut found: Vec<ExactObjMatch> = Vec::with_capacity(raw_found.len());
+    for m in raw_found {
+        if seen_hits.insert((m.address.clone(), m.size)) {
+            found.push(m);
+        }
+    }
 
     let exact_bytes: usize = found.iter().map(|m| m.size).sum();
     let unmatched_exact: Vec<&ExactObjMatch> = found.iter().filter(|m| m.csv_status != "matched").collect();

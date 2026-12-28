@@ -1,0 +1,525 @@
+#!/usr/bin/env python3
+"""One-button compile, 16-thread exact scan, diff, split-collapse, and bank tool.
+
+Replaces throwaway scratch register_*.py / check_*.py / diff_*.py scripts with
+ONE permanent, safe, atomic local tool covering BOTH:
+  1. 100% byte-exact matching (`status = matched`) via cached MSVC + Rust `decomp-turbo.exe`
+  2. Accuracy-first logic-verified fast lane (`status = equivalent`, strictly separate
+     from `matched`, compile-gated by `tools/build_modules.py`)
+  3. Instant byte-level diffing (`--diff 0x14...`) without writing a scratch script
+
+Usage:
+  # Dry-run compile & 16-thread scan of a module .cpp across all 41.8MB .text:
+  python tools/bank_matches.py src/bnet/proto_merge_from.cpp
+
+  # Compile across ALL 6 Blizzard MSVC profiles and bank exact hits + run dk --batch + sync:
+  python tools/bank_matches.py src/bnet/proto_merge_from.cpp --profile all --apply --dk --sync
+
+  # Quick byte diff of one function against a target VA (replaces throwaway diff_*.py!):
+  python tools/bank_matches.py scratch/test.cpp --diff 0x141E54B90 --func my_func
+
+  # Mark IDA-verified logic-exact non-critical functions as `equivalent` (compile-gated!):
+  python tools/bank_matches.py --equivalent 0x141234560:420:Spell_C__Cast --unit src/combat/spell.cpp --apply --dk
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import csv
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import match as match_mod  # noqa: E402
+from msvc_env import get_msvc_env  # noqa: E402
+from scratch_dir import make_temp_dir  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+CSV_PATH = ROOT / "config" / "functions.csv"
+TURBO_EXE = ROOT / "rust" / "decomp-turbo" / "target" / "release" / "decomp-turbo.exe"
+CANON_BASE = 0x140000000
+NO_WIN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+PROFILES: dict[str, list[str]] = {
+    "O2_cpp17": ["/O2", "/Oi", "/Gy", "/GS-", "/std:c++17"],
+    "O2_cpp14": ["/O2", "/Oi", "/Gy", "/GS-", "/std:c++14"],
+    "Od_Ob1_Os_cpp17": ["/Od", "/Ob1", "/Os", "/Oi", "/Gy", "/GS-", "/std:c++17"],
+    "Od_Ob1_Os_cpp14": ["/Od", "/Ob1", "/Os", "/Oi", "/Gy", "/GS-", "/std:c++14"],
+    "O2_fpfast": ["/O2", "/Oi", "/Gy", "/GS-", "/fp:fast", "/std:c++17"],
+    "O1": ["/O1", "/Oi", "/Gy", "/GS-", "/std:c++17"],
+}
+
+
+def compile_cpp(
+    cpp_path: Path,
+    obj_path: Path,
+    msvc_ver: str,
+    opt_flags: list[str],
+) -> tuple[bool, str]:
+    cl_exe, env = get_msvc_env(msvc_ver)
+    cmd = [
+        cl_exe,
+        "/nologo",
+        "/c",
+        *opt_flags,
+        f'/I{ROOT / "include"}',
+        str(cpp_path),
+        f"/Fo{obj_path}",
+    ]
+    proc = subprocess.run(
+        cmd,
+        capture_output=True,
+        text=True,
+        env=env,
+        cwd=str(ROOT),
+        creationflags=NO_WIN,
+    )
+    if proc.returncode != 0 or not obj_path.is_file():
+        err = (proc.stdout + "\n" + proc.stderr).strip()
+        return False, "\n".join(err.splitlines()[:8])
+    return True, ""
+
+
+def clean_symbol_name(sym: str, va: int) -> str:
+    """Extracts a readable C/C++ symbol name from a COFF mangled name."""
+    s = sym.strip()
+    if s.startswith("?"):
+        # MSVC mangled: ?func@ns@@...
+        m = re.match(r"^\?([^@]+)@", s)
+        if m and m.group(1) and not m.group(1).startswith("?"):
+            return m.group(1)
+    if s and not s.startswith(("?", "$", ".")):
+        return s
+    return f"sub_{va:X}"
+
+
+def run_turbo_match(obj_paths: list[Path], out_json: Path) -> dict:
+    if not TURBO_EXE.is_file():
+        raise SystemExit(
+            f"Missing native Rust matcher {TURBO_EXE}. Build with: cargo build --release --manifest-path rust/decomp-turbo/Cargo.toml"
+        )
+    cmd = [str(TURBO_EXE), "match", "--root", str(ROOT), "--out", str(out_json)]
+    for p in obj_paths:
+        cmd.extend(["--obj", str(p)])
+    proc = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT), creationflags=NO_WIN)
+    if proc.returncode != 0 or not out_json.is_file():
+        raise SystemExit(f"decomp-turbo match failed (rc={proc.returncode}): {proc.stdout}\n{proc.stderr}")
+    return json.loads(out_json.read_text(encoding="utf-8"))
+
+
+def load_csv_rows() -> tuple[list[str], list[dict[str, str]]]:
+    with CSV_PATH.open("r", encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        fields = list(reader.fieldnames or [])
+        rows = list(reader)
+    return fields, rows
+
+
+def atomic_write_csv(fields: list[str], rows: list[dict[str, str]]) -> None:
+    rows.sort(key=lambda r: int(r["address"], 16))
+    tmp = CSV_PATH.with_suffix(".csv.tmp")
+    with tmp.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    os.replace(tmp, CSV_PATH)
+
+
+def plan_csv_updates(
+    rows: list[dict[str, str]],
+    candidates: list[tuple[int, int, str, str]],
+    target_status: str,
+    unit_rel: str,
+) -> tuple[list[dict[str, str]], dict]:
+    """Safely integrates matched/equivalent ranges into functions.csv rows.
+
+    Enforces:
+      - Never overwrites an already-`matched` function with `equivalent` or an overlap
+      - Rejects `-0x1000` historical shift duplicates (same size at va - 0x1000 already matched)
+      - Collapses strictly-contained `todo`/`wip` split fragments cleanly
+      - Rejects partial overlaps with unrelated `matched`/`equivalent` rows
+    """
+    parsed = []
+    matched_va_size: set[tuple[int, int]] = set()
+    protected_intervals: list[tuple[int, int, str]] = []
+    for idx, r in enumerate(rows):
+        va = int(r["address"], 16)
+        sz = int(r["size"])
+        st = r["status"].strip().lower()
+        parsed.append([idx, va, sz, st, r])
+        if st == "matched":
+            matched_va_size.add((va, sz))
+            protected_intervals.append((va, va + sz, r["name"]))
+        elif st == "equivalent" and target_status == "equivalent":
+            protected_intervals.append((va, va + sz, r["name"]))
+
+    # Deduplicate incoming candidates by VA, keeping largest exact span
+    by_va: dict[int, tuple[int, str, str]] = {}
+    for va, sz, sym, _prof in candidates:
+        if sz <= 0:
+            continue
+        prev = by_va.get(va)
+        if prev is None or sz > prev[0]:
+            by_va[va] = (sz, sym, _prof)
+
+    drop_indices: set[int] = set()
+    new_rows: list[dict[str, str]] = []
+    accepted: list[dict] = []
+    skipped: list[dict] = []
+    collapsed_splits = 0
+    net_bytes = 0
+
+    for va in sorted(by_va):
+        sz, sym, prof = by_va[va]
+        end = va + sz
+
+        # 1. Historical -0x1000 shift duplicate guard
+        if (va - 0x1000, sz) in matched_va_size and (va, sz) not in matched_va_size:
+            skipped.append({"va": f"0x{va:016X}", "size": sz, "reason": "shift_-0x1000_dup"})
+            continue
+
+        # 2. Check existing rows touching [va, end)
+        touching = [p for p in parsed if p[1] < end and (p[1] + p[2]) > va and p[0] not in drop_indices]
+
+        # Already exact matched at same VA & size?
+        already_same = [
+            p for p in touching if p[1] == va and p[2] == sz and p[3] == "matched"
+        ]
+        if already_same:
+            skipped.append({"va": f"0x{va:016X}", "size": sz, "reason": "already_matched"})
+            continue
+
+        if target_status == "equivalent":
+            already_eq = [p for p in touching if p[1] == va and p[2] == sz and p[3] == "equivalent"]
+            if already_eq:
+                skipped.append({"va": f"0x{va:016X}", "size": sz, "reason": "already_equivalent"})
+                continue
+
+        # Check conflict against any protected (matched, or equivalent when banking equivalent) interval
+        conflict = False
+        for p in touching:
+            p_va, p_sz, p_st = p[1], p[2], p[3]
+            p_end = p_va + p_sz
+            if p_st == "matched":
+                # Allow strictly-containing exact upgrade ONLY if target_status == "matched"
+                if target_status == "matched" and va <= p_va and p_end <= end and sz > p_sz:
+                    continue
+                conflict = True
+                break
+            if p_st == "equivalent" and target_status == "equivalent":
+                conflict = True
+                break
+            # For todo/wip: refuse partial overhang outside [va, end)
+            if not (va <= p_va and p_end <= end):
+                conflict = True
+                break
+
+        if conflict:
+            skipped.append({"va": f"0x{va:016X}", "size": sz, "reason": "overlap_conflict"})
+            continue
+
+        # Safe to bank! Collapse all strictly contained touching rows.
+        prev_matched_b = sum(p[2] for p in touching if p[3] == "matched")
+        prev_unwind = ""
+        existing_name = ""
+        for p in touching:
+            drop_indices.add(p[0])
+            if p[1] == va:
+                prev_unwind = p[4].get("unwind_rva", "")
+                if p[4].get("name") and not p[4]["name"].startswith("sub_"):
+                    existing_name = p[4]["name"]
+
+        if len(touching) > 1:
+            collapsed_splits += len(touching) - 1
+
+        final_name = existing_name or clean_symbol_name(sym, va)
+        rva_hex = f"0x{va - CANON_BASE:X}"
+        row_obj = {
+            "address": f"0x{va:016X}",
+            "rva": rva_hex,
+            "size": str(sz),
+            "name": final_name,
+            "status": target_status,
+            "unit": unit_rel,
+            "unwind_rva": prev_unwind,
+        }
+        new_rows.append(row_obj)
+        matched_va_size.add((va, sz))
+        gain = sz - prev_matched_b
+        net_bytes += gain
+        accepted.append({
+            "va": f"0x{va:016X}",
+            "size": sz,
+            "net_gain": gain,
+            "name": final_name,
+            "collapsed": max(0, len(touching) - 1),
+            "profile": prof,
+        })
+
+    final_rows = [r for idx, r in enumerate(rows) if idx not in drop_indices]
+    final_rows.extend(new_rows)
+    stats = {
+        "accepted": accepted,
+        "skipped": skipped,
+        "collapsed_splits": collapsed_splits,
+        "net_bytes": net_bytes,
+    }
+    return final_rows, stats
+
+
+def do_diff_mode(cpp_path: Path, va_hex: str, func_filter: str, msvc_ver: str, profile: str) -> int:
+    import pefile
+
+    exe = match_mod.find_unpacked_exe()
+    if not exe:
+        print("[RED] Unpacked binary not found.")
+        return 1
+    va = int(va_hex, 16)
+    rva = va - CANON_BASE
+
+    # Look up expected size in CSV if available
+    _, rows = load_csv_rows()
+    csv_sz = 0
+    for r in rows:
+        if int(r["address"], 16) == va:
+            csv_sz = int(r["size"])
+            break
+
+    flags = PROFILES[profile]
+    with make_temp_dir("bank_diff_") as td:
+        obj = Path(td) / "diff.obj"
+        ok, err = compile_cpp(cpp_path, obj, msvc_ver, flags)
+        if not ok:
+            print(f"[RED] Compile failed ({profile}, MSVC {msvc_ver}):\n{err}")
+            return 1
+        funcs = match_mod.extract_coff_functions(obj)
+
+    chosen = None
+    for sym, fn_bytes, relocs in funcs:
+        if func_filter:
+            if func_filter.lower() in sym.lower():
+                chosen = (sym, fn_bytes, relocs)
+                break
+        elif not sym.startswith("??"):
+            chosen = (sym, fn_bytes, relocs)
+            break
+    if not chosen and funcs:
+        chosen = funcs[0]
+    if not chosen:
+        print("[RED] No compiled functions found in .obj.")
+        return 1
+
+    sym, fn_bytes, relocs = chosen
+    target_sz = csv_sz if csv_sz > 0 else len(fn_bytes)
+    pe = pefile.PE(str(exe), fast_load=True)
+    target = match_mod.read_rva(pe, rva, target_sz)
+    mt, tot = match_mod.compare_bytes(fn_bytes, relocs, target)
+    mm = tot - mt
+    print(f"Target   : 0x{va:016X} (csv_size={csv_sz}B)")
+    print(f"Compiled : {clean_symbol_name(sym, va)} ({len(fn_bytes)}B) [{profile} / MSVC {msvc_ver}]")
+    print(f"Match    : {mt}/{tot} non-reloc bytes ({100.0 * mt / max(1, tot):.2f}%), mm={mm}, len_diff={len(fn_bytes) - target_sz:+d}B")
+    if mm == 0 and len(fn_bytes) == target_sz:
+        print("[GREEN] 100.00% EXACT MATCH!")
+        return 0
+
+    diffs = []
+    n = min(len(fn_bytes), len(target))
+    for i in range(n):
+        if i in relocs:
+            continue
+        if fn_bytes[i] != target[i]:
+            diffs.append((i, fn_bytes[i], target[i]))
+    print(f"First {min(16, len(diffs))} byte diffs (offset: compiled vs orig):")
+    for off, cb, ob in diffs[:16]:
+        print(f"  +0x{off:04X}: got 0x{cb:02X}, want 0x{ob:02X}")
+    return 1
+
+
+def do_equivalent_mode(args: argparse.Namespace) -> int:
+    if not args.unit:
+        print("[RED] --equivalent requires --unit <src/module/file.cpp>.")
+        return 1
+    unit_rel = args.unit.replace("\\", "/")
+    unit_path = ROOT / unit_rel
+    if not unit_path.is_file():
+        print(f"[RED] Missing unit file: {unit_path}")
+        return 1
+
+    # Compile-gate: prove the clean modular build stays 100% green!
+    print("Compile-gating equivalent batch via tools/build_modules.py...")
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "build_modules.py")],
+        cwd=str(ROOT),
+        creationflags=NO_WIN,
+    )
+    if proc.returncode != 0:
+        print("[RED] build_modules.py failed! Fix compile errors before banking equivalent functions.")
+        return 1
+
+    cands: list[tuple[int, int, str, str]] = []
+    for spec in args.equivalent:
+        parts = spec.split(":", 2)
+        if len(parts) < 2:
+            print(f"[RED] Invalid --equivalent spec '{spec}' (expected VA:SIZE[:NAME])")
+            return 1
+        va = int(parts[0], 16)
+        sz = int(parts[1])
+        nm = parts[2] if len(parts) == 3 and parts[2] else f"sub_{va:X}"
+        cands.append((va, sz, nm, "equivalent"))
+
+    fields, rows = load_csv_rows()
+    updated_rows, stats = plan_csv_updates(rows, cands, "equivalent", unit_rel)
+    acc = stats["accepted"]
+    print(
+        f"Equivalent fast-lane plan: {len(acc)} funcs (+{stats['net_bytes']:,}B, "
+        f"{stats['collapsed_splits']} split rows collapsed, {len(stats['skipped'])} skipped)"
+    )
+    for item in acc:
+        print(f"  [EQUIV] {item['va']}  {item['size']:5d}B  {item['name']} -> {unit_rel}")
+    for sk in stats["skipped"]:
+        print(f"  [SKIP]  {sk['va']}  {sk['size']:5d}B  ({sk['reason']})")
+
+    if args.apply and acc:
+        atomic_write_csv(fields, updated_rows)
+        print(f"[BANKED] Wrote {len(acc)} logic-verified equivalent entries to config/functions.csv!")
+        return run_post_hooks(args)
+    if not args.apply:
+        print("(Dry-run only. Re-run with --apply to write config/functions.csv.)")
+    return 0
+
+
+def run_post_hooks(args: argparse.Namespace) -> int:
+    if args.dk:
+        rc = subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "dk.py"), "--batch"],
+            cwd=str(ROOT),
+            creationflags=NO_WIN,
+        ).returncode
+        if rc != 0:
+            return rc
+    if args.sync:
+        rc = subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "sync_zword_names.py")],
+            cwd=str(ROOT),
+            creationflags=NO_WIN,
+        ).returncode
+        if rc != 0:
+            return rc
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="One-button compile, 16-thread exact scan, diff, and bank tool.")
+    ap.add_argument("cpp", nargs="?", help="C++ source file to compile and scan against 41.8MB .text")
+    ap.add_argument("--msvc", default="14.28", help="MSVC toolset version (default: 14.28)")
+    ap.add_argument(
+        "--profile",
+        default="O2_cpp17",
+        choices=[*PROFILES.keys(), "all"],
+        help="Compiler flag profile (default: O2_cpp17; use 'all' to test all 6 Blizzard profiles in parallel)",
+    )
+    ap.add_argument("--unit", default="", help="Override CSV unit path (defaults to relative path of cpp)")
+    ap.add_argument("--diff", default="", help="Quick byte-diff mode against target VA hex (e.g. 0x141E54B90)")
+    ap.add_argument("--func", default="", help="Function name substring for --diff mode")
+    ap.add_argument(
+        "--equivalent",
+        nargs="+",
+        help="Bank IDA-verified logic-exact functions as `equivalent` (format: 0xVA:SIZE[:NAME])",
+    )
+    ap.add_argument("--apply", action="store_true", help="Write accepted matches into config/functions.csv")
+    ap.add_argument("--dk", action="store_true", help="Run tools/dk.py --batch after --apply")
+    ap.add_argument("--sync", action="store_true", help="Run tools/sync_zword_names.py after --apply")
+    args = ap.parse_args()
+
+    if args.equivalent:
+        return do_equivalent_mode(args)
+
+    if not args.cpp:
+        ap.print_help()
+        return 1
+
+    cpp_path = Path(args.cpp)
+    if not cpp_path.is_absolute():
+        cpp_path = ROOT / cpp_path
+    if not cpp_path.is_file():
+        print(f"[RED] File not found: {cpp_path}")
+        return 1
+
+    if args.diff:
+        prof = "O2_cpp17" if args.profile == "all" else args.profile
+        return do_diff_mode(cpp_path, args.diff, args.func, args.msvc, prof)
+
+    unit_rel = args.unit.replace("\\", "/") if args.unit else ""
+    if not unit_rel:
+        try:
+            unit_rel = str(cpp_path.resolve().relative_to(ROOT.resolve())).replace("\\", "/")
+        except ValueError:
+            unit_rel = cpp_path.name
+
+    t0 = time.perf_counter()
+    prof_names = list(PROFILES.keys()) if args.profile == "all" else [args.profile]
+    cands: list[tuple[int, int, str, str]] = []
+
+    with make_temp_dir("bank_scan_") as td:
+        td_path = Path(td)
+        compiled_objs: list[tuple[str, Path]] = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=min(len(prof_names), os.cpu_count() or 4)) as ex:
+            futs = {}
+            for pname in prof_names:
+                obj = td_path / f"unit_{pname}.obj"
+                futs[ex.submit(compile_cpp, cpp_path, obj, args.msvc, PROFILES[pname])] = (pname, obj)
+            for fut in concurrent.futures.as_completed(futs):
+                pname, obj = futs[fut]
+                ok, err = fut.result()
+                if ok:
+                    compiled_objs.append((pname, obj))
+                else:
+                    print(f"[WARN] Compile failed on profile {pname}: {err.splitlines()[0] if err else 'unknown'}")
+
+        if not compiled_objs:
+            print("[RED] Compilation failed on all requested profiles.")
+            return 1
+
+        # Scan every compiled .obj in ONE 16-thread Rust pass per profile so we know which profile hit
+        for pname, obj in compiled_objs:
+            rep_path = td_path / f"report_{pname}.json"
+            rep = run_turbo_match([obj], rep_path)
+            for m in rep.get("matches", []):
+                va = int(m["address"], 16)
+                sz = int(m["size"])
+                cands.append((va, sz, m["symbol"], pname))
+
+    fields, rows = load_csv_rows()
+    updated_rows, stats = plan_csv_updates(rows, cands, "matched", unit_rel)
+    dt = time.perf_counter() - t0
+    acc = stats["accepted"]
+
+    print(
+        f"bank_matches ({cpp_path.name}, {len(prof_names)} profile(s), {dt:.2f}s): "
+        f"{len(acc)} NEW exact matches (+{stats['net_bytes']:,}B net, "
+        f"{stats['collapsed_splits']} split fragments collapsed, {len(stats['skipped'])} skipped)"
+    )
+    for item in acc[:30]:
+        print(
+            f"  [EXACT] {item['va']}  {item['size']:5d}B (net +{item['net_gain']:5d}B, -{item['collapsed']} splits) "
+            f"[{item['profile']}] {item['name']}"
+        )
+    if len(acc) > 30:
+        print(f"  ... and {len(acc) - 30} more exact matches.")
+
+    if args.apply and acc:
+        atomic_write_csv(fields, updated_rows)
+        print(f"[BANKED] Updated config/functions.csv cleanly (+{stats['net_bytes']:,}B net)!")
+        return run_post_hooks(args)
+    if not args.apply and acc:
+        print("(Dry-run only. Re-run with --apply --dk --sync to bank these exact matches!)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
