@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 89962 / 244867 (36.74%)
-- **Matched bytes (100% byte-exact)**: 11312201 / 41800746 (27.06%)
-- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.06%** total rebuilt)
-- **Work in progress**: 124284 functions (23671131 bytes)
+- **Matched functions (100% byte-exact)**: 89978 / 244860 (36.75%)
+- **Matched bytes (100% byte-exact)**: 11314403 / 41798787 (27.07%)
+- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.07%** total rebuilt)
+- **Work in progress**: 124268 functions (23667668 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1469 | 276644 | 27 | 0 |
+| `` | 1482 | 278627 | 43 | 0 |
 | `src/bnet/aes_gcm.cpp` | 41 | 11688 | 41 | 0 |
 | `src/bnet/bgs_flatbuf_senders.cpp` | 18 | 4313 | 18 | 0 |
 | `src/bnet/bgs_notify_senders.cpp` | 24 | 3313 | 24 | 0 |

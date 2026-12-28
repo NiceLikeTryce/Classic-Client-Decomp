@@ -420,4 +420,83 @@ u8* db2_fill_n_u8_1408808C0(u8* dst, ptrdiff_t n, u8 val) noexcept {
 }
 }
 
+// Verified 100.00% mm=0 nested Blz::Vector<Inner> destructors & clear helpers:
+template <size_t ElemSz, size_t PtrOff, int FLine, bool Lit>
+struct DbcInnerVecElem {
+    u8 raw[ElemSz];
+    __forceinline ~DbcInnerVecElem() noexcept {
+        if (*reinterpret_cast<int64_t*>(raw + PtrOff + 0x10) < 0) return;
+        void** pp = reinterpret_cast<void**>(raw + PtrOff);
+        const char* f = Lit ? kDbcTypesFile : kDbcTagExt;
+        dbc_free(*pp, f, FLine, 0);
+        *pp = nullptr;
+    }
+};
+
+template <size_t ElemSz, size_t Off1, size_t Off2, int FLine, bool Lit>
+struct DbcTwoVecElem {
+    u8 raw[ElemSz];
+    __forceinline ~DbcTwoVecElem() noexcept {
+        const char* f = Lit ? kDbcTypesFile : kDbcTagExt;
+        if (*reinterpret_cast<int64_t*>(raw + Off2 + 0x10) >= 0) {
+            void** p2 = reinterpret_cast<void**>(raw + Off2);
+            dbc_free(*p2, f, FLine, 0);
+            *p2 = nullptr;
+        }
+        if (*reinterpret_cast<int64_t*>(raw + Off1 + 0x10) >= 0) {
+            void** p1 = reinterpret_cast<void**>(raw + Off1);
+            dbc_free(*p1, f, FLine, 0);
+            *p1 = nullptr;
+        }
+    }
+};
+
+template <size_t ElemSz, size_t PtrOff, int FLine, bool Lit>
+struct DbcSimplePtrElem {
+    u8 raw[ElemSz];
+    __forceinline ~DbcSimplePtrElem() noexcept {
+        void** pp = reinterpret_cast<void**>(raw + PtrOff);
+        const char* f = Lit ? kDbcTypesFile : kDbcTagExt;
+        dbc_free(*pp, f, FLine, 0);
+    }
+};
+
+template <typename InnerT>
+struct DbcOuterVec {
+    InnerT* data;
+    u64 size;
+    u64 cap_bits;
+    __declspec(noinline) ~DbcOuterVec() noexcept {
+        for (InnerT* p = data, *e = data + size; p != e; ++p) p->~InnerT();
+        if (static_cast<int64_t>(cap_bits) >= 0) {
+            dbc_free(data, kDbcTagExt, -6, 0);
+            data = nullptr;
+        }
+    }
+    __declspec(noinline) void clear() noexcept {
+        for (InnerT* p = data, *e = data + size; p != e; ++p) p->~InnerT();
+        size = 0;
+    }
+};
+
+// Verified 100.00% mm=0 (16 new exact Tier 1 nested Blz::Vector dtors/clears = +2,202B, zero overlap):
+extern "C" {
+void dbc_vec_twovec_38_8_20_dtor_1424A9AC0(DbcOuterVec<DbcTwoVecElem<0x38, 0x08, 0x20, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_f8_e0_dtor_140B67EC0(DbcOuterVec<DbcInnerVecElem<0xF8, 0xE0, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_88_50_dtor_1424A8AD0(DbcOuterVec<DbcInnerVecElem<0x88, 0x50, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_c8_30_dtor_140A42BA0(DbcOuterVec<DbcInnerVecElem<0xC8, 0x30, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_18_00_dtor_140860A00(DbcOuterVec<DbcInnerVecElem<0x18, 0x00, 0xFF, true>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_38_08_dtor_140B67CC0(DbcOuterVec<DbcInnerVecElem<0x38, 0x08, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_38_20_dtor_140B68390(DbcOuterVec<DbcInnerVecElem<0x38, 0x20, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_58_40_dtor_140B67910(DbcOuterVec<DbcInnerVecElem<0x58, 0x40, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_inner_70_48_dtor_140BCA3A0(DbcOuterVec<DbcInnerVecElem<0x70, 0x48, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_simple_28_08_dtor_140427A50(DbcOuterVec<DbcSimplePtrElem<0x28, 0x08, -6, false>>* v) noexcept { v->~DbcOuterVec(); }
+void dbc_vec_flatmap40_clear_14086C920(DbcOuterVec<DbcSimplePtrElem<0x28, 0x08, 0x103, true>>* v) noexcept { v->clear(); }
+void dbc_vec_inner_30_18_clear_140B902F0(DbcOuterVec<DbcInnerVecElem<0x30, 0x18, -6, false>>* v) noexcept { v->clear(); }
+void dbc_vec_inner_18_00_clear_14086C8A0(DbcOuterVec<DbcInnerVecElem<0x18, 0x00, 0xFF, true>>* v) noexcept { v->clear(); }
+void dbc_vec_inner_20_08_clear_140BE2180(DbcOuterVec<DbcInnerVecElem<0x20, 0x08, -6, false>>* v) noexcept { v->clear(); }
+void dbc_vec_inner_28_10_clear_14049A8A0(DbcOuterVec<DbcInnerVecElem<0x28, 0x10, -6, false>>* v) noexcept { v->clear(); }
+void dbc_vec_inner_48_20_clear_1411053D0(DbcOuterVec<DbcInnerVecElem<0x48, 0x20, -6, false>>* v) noexcept { v->clear(); }
+}
+
 } // namespace wow
