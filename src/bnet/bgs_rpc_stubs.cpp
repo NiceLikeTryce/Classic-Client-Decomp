@@ -374,4 +374,149 @@ template BgsRpcCallCtx* bgs_rpc_req_empty<0x6B0917CDu>(BgsRpcStub*, BgsRpcCallCt
 template BgsRpcCallCtx* bgs_rpc_req_empty<0x0AFC8E5Cu>(BgsRpcStub*, BgsRpcCallCtx*, void*, void*, uint64_t) noexcept; // 0x141A48840 (222B)
 template BgsRpcCallCtx* bgs_rpc_msg32_rel<0xC6364D65u>(BgsRpcStub*, BgsRpcCallCtx*, const BgsMsg32Rel*) noexcept;     // 0x141A48BC0 (337B)
 
+// FlatBuffers relative offset handle passed by value (verified ABI match).
+struct BgsFbOffset {
+    uint64_t off;
+};
+
+struct BgsMsgU32U32Rel {
+    u32 a;
+    u32 b;
+    u32 rel;
+};
+
+template <u32 Hash>
+static __forceinline void bgs_rpc_begin_req(BgsRpcStub* self, BgsRpcCallCtx* ctx, void* cb1, void* cb2, uint64_t timeout) noexcept {
+    {
+        BgsWeakPtr ch;
+        ctx->set_target(self->client->get_channel(&ch), self->service);
+        ctx->flags |= 1u;
+        ctx->service_hash = Hash;
+        ctx->token = ctx->next_token();
+    }
+    ctx->bind_response(cb1, cb2, self->user_data, timeout);
+}
+
+static __forceinline void bgs_write_rel_checked(u32* slot, const void* target) noexcept {
+    if (target) {
+        *slot = static_cast<u32>(reinterpret_cast<uintptr_t>(target) - reinterpret_cast<uintptr_t>(slot));
+    } else {
+        *slot = 0;
+    }
+}
+
+static __forceinline void bgs_write_rel_unchecked(u8* base, u32* slot, BgsFbOffset r) noexcept {
+    *slot = static_cast<u32>(reinterpret_cast<uintptr_t>(base) - reinterpret_cast<uintptr_t>(slot) + r.off);
+}
+
+template <u32 ServiceHash>
+BgsRpcCallCtx* bgs_rpc_rel(BgsRpcStub* self, BgsRpcCallCtx* ctx, BgsFbOffset r) noexcept {
+    bgs_rpc_begin<ServiceHash>(self, ctx);
+    if (!ctx->is_done()) {
+        BgsStreamHolder* sh = ctx->stream();
+        BgsPayloadBuf* b = sh->buf;
+        uint64_t pos = bgs_rpc_alloc<4, 4>(b);
+        bgs_write_rel_checked(reinterpret_cast<u32*>(b->data + pos), b->data + r.off);
+        bgs_rpc_end(ctx, sh, pos);
+    }
+    return ctx;
+}
+
+template <u32 ServiceHash>
+BgsRpcCallCtx* bgs_rpc_rel_u32(BgsRpcStub* self, BgsRpcCallCtx* ctx, BgsFbOffset r, u32 v) noexcept {
+    bgs_rpc_begin<ServiceHash>(self, ctx);
+    if (!ctx->is_done()) {
+        BgsStreamHolder* sh = ctx->stream();
+        BgsPayloadBuf* b = sh->buf;
+        uint64_t pos = bgs_rpc_alloc<4, 8>(b);
+        u8* target = b->data + r.off;
+        u8* dst = b->data + pos;
+        if (target) {
+            *reinterpret_cast<u32*>(dst) = static_cast<u32>(target - dst);
+        } else {
+            *reinterpret_cast<u32*>(dst) = 0;
+        }
+        *reinterpret_cast<u32*>(dst + 4) = v;
+        bgs_rpc_end(ctx, sh, pos);
+    }
+    return ctx;
+}
+
+template <u32 ServiceHash>
+BgsRpcCallCtx* bgs_rpc_rel_u32_u32(BgsRpcStub* self, BgsRpcCallCtx* ctx, BgsFbOffset r, u32 v1, u32 v2) noexcept {
+    bgs_rpc_begin<ServiceHash>(self, ctx);
+    if (!ctx->is_done()) {
+        BgsStreamHolder* sh = ctx->stream();
+        BgsPayloadBuf* b = sh->buf;
+        uint64_t pos = bgs_rpc_alloc<4, 12>(b);
+        u32* slot = reinterpret_cast<u32*>(b->data + pos);
+        bgs_write_rel_checked(slot, b->data + r.off);
+        slot[2] = v2;
+        slot[1] = v1;
+        bgs_rpc_end(ctx, sh, pos);
+    }
+    return ctx;
+}
+
+template <u32 ServiceHash>
+BgsRpcCallCtx* bgs_rpc_u32_u32_rel(BgsRpcStub* self, BgsRpcCallCtx* ctx, u32 a, u32 d, BgsFbOffset r) noexcept {
+    bgs_rpc_begin<ServiceHash>(self, ctx);
+    if (!ctx->is_done()) {
+        BgsStreamHolder* sh = ctx->stream();
+        BgsPayloadBuf* b = sh->buf;
+        uint64_t pos = bgs_rpc_alloc<4, 12>(b);
+        BgsMsgU32U32Rel* m = reinterpret_cast<BgsMsgU32U32Rel*>(b->data + pos);
+        m->a = a;
+        m->b = d;
+        bgs_write_rel_unchecked(b->data, &m->rel, r);
+        bgs_rpc_end(ctx, sh, pos);
+    }
+    return ctx;
+}
+
+template <u32 ServiceHash>
+BgsRpcCallCtx* bgs_rpc_req_u32_rel_u32(BgsRpcStub* self, BgsRpcCallCtx* ctx, u32 a, BgsFbOffset r, u32 d, void* cb1, void* cb2, uint64_t timeout) noexcept {
+    bgs_rpc_begin_req<ServiceHash>(self, ctx, cb1, cb2, timeout);
+    if (!ctx->is_done()) {
+        BgsStreamHolder* sh = ctx->stream();
+        BgsPayloadBuf* b = sh->buf;
+        uint64_t pos = bgs_rpc_alloc<4, 12>(b);
+        u8* base = b->data;
+        *reinterpret_cast<u32*>(base + pos) = a;
+        bgs_write_rel_checked(reinterpret_cast<u32*>(base + pos + 4), b->data + r.off);
+        *reinterpret_cast<u32*>(base + pos + 8) = d;
+        bgs_rpc_end(ctx, sh, pos);
+    }
+    return ctx;
+}
+
+template <u32 ServiceHash>
+BgsRpcCallCtx* bgs_rpc_req_u32_u8_rel2(BgsRpcStub* self, BgsRpcCallCtx* ctx, u32 a, u8 b1, BgsFbOffset r1, BgsFbOffset r2, void* cb1, void* cb2, uint64_t timeout) noexcept {
+    bgs_rpc_begin_req<ServiceHash>(self, ctx, cb1, cb2, timeout);
+    if (!ctx->is_done()) {
+        BgsStreamHolder* sh = ctx->stream();
+        BgsPayloadBuf* b = sh->buf;
+        uint64_t pos = bgs_rpc_alloc<4, 16>(b);
+        u8* ptr = b->data + pos;
+        *reinterpret_cast<u32*>(ptr) = a;
+        ptr[4] = b1;
+        bgs_write_rel_checked(reinterpret_cast<u32*>(ptr + 8), b->data + r1.off);
+        bgs_write_rel_checked(reinterpret_cast<u32*>(ptr + 12), b->data + r2.off);
+        bgs_rpc_end(ctx, sh, pos);
+    }
+    return ctx;
+}
+
+// Batch 5 verified 100.00% mm=0 (10 BgsFbOffset RPC stubs, +3,177B):
+template BgsRpcCallCtx* bgs_rpc_rel<0x4E7F6F14u>(BgsRpcStub*, BgsRpcCallCtx*, BgsFbOffset) noexcept;                                     // 0x141A4C140 (282B)
+template BgsRpcCallCtx* bgs_rpc_rel<0xA0A0600Du>(BgsRpcStub*, BgsRpcCallCtx*, BgsFbOffset) noexcept;                                     // 0x141A4C7D0 (282B)
+template BgsRpcCallCtx* bgs_rpc_rel_u32<0x138A2DDAu>(BgsRpcStub*, BgsRpcCallCtx*, BgsFbOffset, u32) noexcept;                            // 0x141A477E0 (301B)
+template BgsRpcCallCtx* bgs_rpc_rel_u32<0x62B9E0A1u>(BgsRpcStub*, BgsRpcCallCtx*, BgsFbOffset, u32) noexcept;                            // 0x141A47F00 (301B)
+template BgsRpcCallCtx* bgs_rpc_rel_u32_u32<0xF38734A9u>(BgsRpcStub*, BgsRpcCallCtx*, BgsFbOffset, u32, u32) noexcept;                   // 0x141A49140 (312B)
+template BgsRpcCallCtx* bgs_rpc_rel_u32_u32<0x67618E78u>(BgsRpcStub*, BgsRpcCallCtx*, BgsFbOffset, u32, u32) noexcept;                   // 0x141A49280 (312B)
+template BgsRpcCallCtx* bgs_rpc_u32_u32_rel<0x303BB3F7u>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32, BgsFbOffset) noexcept;                   // 0x141A49A60 (304B)
+template BgsRpcCallCtx* bgs_rpc_u32_u32_rel<0xFF8C99B2u>(BgsRpcStub*, BgsRpcCallCtx*, u32, u32, BgsFbOffset) noexcept;                   // 0x141A49DD0 (304B)
+template BgsRpcCallCtx* bgs_rpc_req_u32_rel_u32<0x2F501937u>(BgsRpcStub*, BgsRpcCallCtx*, u32, BgsFbOffset, u32, void*, void*, uint64_t) noexcept;     // 0x141A4CD40 (379B)
+template BgsRpcCallCtx* bgs_rpc_req_u32_u8_rel2<0xF014F55Cu>(BgsRpcStub*, BgsRpcCallCtx*, u32, u8, BgsFbOffset, BgsFbOffset, void*, void*, uint64_t) noexcept; // 0x141A486B0 (400B)
+
 } // namespace wow
