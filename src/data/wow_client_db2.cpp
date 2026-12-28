@@ -46,6 +46,11 @@ extern "C" void db2_str_fmt_1402012E0(char* buf, const char* fmt, const char* s,
 extern "C" void db2_open_140864090(void* db, u32 id, const char* buf, bool flag);
 extern "C" bool db2_casc_open_1405AF4D0(u32 id, void** out_h, u32 z);
 extern "C" void db2_free_14020BD90(void* p, const char* file, u32 line, u32 z);
+extern "C" void db2_buf_resize_14086F990(void* buf, u32 n);
+extern "C" u32  db2_str_hash_14020CBB0(const char* s);
+extern "C" i32  db2_strcmp_14050F884(const char* a, const char* b);
+extern "C" void db2_sort_16_14085DC60(WowDb2KeyPair16* first, WowDb2KeyPair16* last, int64_t depth, WowDb2KeyPair16Less pred);
+extern "C" const char kDb2File5D[];
 extern "C" void db2_erase_14086C9B0(void* tbl, void** key);
 extern "C" WowDb2PendingList* db2_get_pend_1408611B0(void* tbl, void** key);
 extern "C" void db2_req_dtor_1405B9B60(void* vtbl, void** data, u32* f10, i32* state);
@@ -386,7 +391,7 @@ extern "C" void db2_make_heap_16_14085F840(WowDb2KeyPair16* first, WowDb2KeyPair
     }
 }
 
-bool WowClientDB2::read_exact_140866920(void* handle, void* dst, u32 size, bool log_on_fail) noexcept {
+__declspec(noinline) bool WowClientDB2::read_exact_140866920(void* handle, void* dst, u32 size, bool log_on_fail) noexcept {
     u32 read_bytes;
     bool ok = db2_casc_read_1405AFBC0(handle, dst, size, &read_bytes, 0, -1);
     if (ok && read_bytes == size) {
@@ -810,6 +815,54 @@ extern "C" void db2_make_heap_ptr_14085F740(void** first, void** last, Db2VoidPr
         db2_pop_heap_hole_ptr(first, top, bottom, first[top], pred);
         if (top == 0) break;
     }
+}
+
+extern "C" void db2_sort_16_wrapper_14085FC00(
+    WowDb2KeyPair16* first, WowDb2KeyPair16* last, WowDb2KeyPair16Less pred) noexcept {
+    db2_sort_16_14085DC60(first, last, last - first, pred);
+}
+
+bool WowClientDB2::load_strings_140865D40(void* handle, bool log_on_fail) noexcept {
+    WowDb2StrHeader* h = str_hdr_120;
+    if (h->has_table_04 != 0 && h->str_size_38 == 0) {
+        return false;
+    }
+    if (h->str_size_38 != 0) {
+        db2_buf_resize_14086F990(&str_buf_10, h->str_count_2c);
+        if (!read_exact_140866920(handle, str_buf_10, str_hdr_120->str_size_38, log_on_fail)) {
+            db2_free_14020BD90(nullptr, kDb2File5D, 0xff, 0);
+            return false;
+        }
+        db2_free_14020BD90(nullptr, kDb2File5D, 0xff, 0);
+    }
+    return true;
+}
+
+static __forceinline WowDb2StrHashSlot* db2_str_map_find(WowDb2StrMap28* m, const char* key) noexcept {
+    u64 step = 0;
+    u32 h = db2_str_hash_14020CBB0(key);
+    u64 idx = static_cast<u64>(h) & (m->cap - 1);
+    WowDb2StrHashSlot* s = m->buckets + idx;
+    while (s->key != nullptr) {
+        if (!(m->tombstones != 0 && s->key == reinterpret_cast<const char*>(1)) &&
+            db2_strcmp_14050F884(s->key, key) == 0) {
+            return s;
+        }
+        ++step;
+        idx = (idx + step) & (m->cap - 1);
+        s = m->buckets + idx;
+    }
+    return m->buckets + m->cap;
+}
+
+void* WowClientDB2::find_section_str_1408646F0(const char* key, i32 sec_idx) noexcept {
+    WowDb2StrMap28* m = &str_maps_160[sec_idx];
+    WowDb2StrHashSlot* it = db2_str_map_find(m, key);
+    WowDb2StrMap28* end_m = &str_maps_160[sec_idx];
+    if (it == end_m->buckets + end_m->cap) {
+        return nullptr;
+    }
+    return it->val;
 }
 
 } // namespace wow

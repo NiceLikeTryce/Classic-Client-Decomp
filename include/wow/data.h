@@ -186,6 +186,34 @@ struct WowDb2KeySlot {
 };
 static_assert(sizeof(WowDb2KeySlot) == 0x28, "WowDb2KeySlot must be 0x28 bytes");
 
+struct WowDb2StrHeader {
+    u32 f00;                          // +0x00
+    u32 has_table_04;                 // +0x04 (verified at 0x140865D60)
+    u8 pad08[0x24];                   // +0x08..+0x2B
+    u32 str_count_2c;                 // +0x2C (verified at 0x140865D84)
+    u8 pad30[0x08];                   // +0x30..+0x37
+    u32 str_size_38;                  // +0x38 (verified at 0x140865D66)
+};
+static_assert(offsetof(WowDb2StrHeader, has_table_04) == 0x04, "WowDb2StrHeader::has_table_04 must be at +0x04");
+static_assert(offsetof(WowDb2StrHeader, str_count_2c) == 0x2C, "WowDb2StrHeader::str_count_2c must be at +0x2C");
+static_assert(offsetof(WowDb2StrHeader, str_size_38) == 0x38, "WowDb2StrHeader::str_size_38 must be at +0x38");
+
+struct WowDb2StrHashSlot {
+    const char* key;                  // +0x00
+    void* val;                        // +0x08
+};
+static_assert(sizeof(WowDb2StrHashSlot) == 0x10, "WowDb2StrHashSlot must be 0x10 bytes");
+
+struct WowDb2StrMap28 {
+    u64 cap;                          // +0x00
+    WowDb2StrHashSlot* buckets;       // +0x08
+    u64 count;                        // +0x10
+    u64 tombstones;                   // +0x18
+    float load_factor;                // +0x20
+    u32 pad24;                        // +0x24
+};
+static_assert(sizeof(WowDb2StrMap28) == 0x28, "WowDb2StrMap28 must be 0x28 bytes");
+
 struct WowDb2HotfixCb {
     void (*fn)(u32 f5c, u32 id, i32 neg1, void* old_rec, void* new_rec);
     u64 ctx;
@@ -214,17 +242,21 @@ struct WowClientDB2 {
     virtual void v138(void* data);
 
     WowDb2Meta* meta;                 // +0x08 (verified at 0x140869A1E)
-    u8 pad10[0x68];                   // +0x10..+0x77
+    void* str_buf_10;                 // +0x10 (verified at 0x140865D87)
+    u8 pad18[0x60];                   // +0x18..+0x77
     u8 pending_78[0x20];              // +0x78..+0x97 (verified at 0x14086458C)
     WowDb2Notifier* notifier;         // +0x98 (verified at 0x140869A5F)
     WowDb2HotfixCb* hotfix_cbs;       // +0xA0 (verified at 0x140869CA0)
     u64 hotfix_cb_count;              // +0xA8 (verified at 0x140869CA7)
-    u8 padB0[0x78];                   // +0xB0..+0x127
+    u8 padB0[0x70];                   // +0xB0..+0x11F
+    WowDb2StrHeader* str_hdr_120;     // +0x120 (verified at 0x140865D4F)
     WowDb2KeySlot* keys_128;          // +0x128 (verified at 0x140868CFB)
     u8 pad130[0x08];                  // +0x130..+0x137
     const u8* record_buf;             // +0x138 (verified at 0x140869A74)
     WowDb2Lookup* lookup;             // +0x140 (verified at 0x14086964E)
-    u8 pad148[0x38];                  // +0x148..+0x17F
+    u8 pad148[0x18];                  // +0x148..+0x15F
+    WowDb2StrMap28* str_maps_160;     // +0x160 (verified at 0x14086470E)
+    u8 pad168[0x18];                  // +0x168..+0x17F
     WowDb2SlotEntry* slots_180;       // +0x180 (verified at 0x140861CCD)
     u8 pad188[0x10];                  // +0x188..+0x197
     i32 active_198;                   // +0x198 (verified at 0x140868D61)
@@ -256,6 +288,8 @@ struct WowClientDB2 {
     void remove_cb_1408634E0(u64 key) noexcept;
     u32 get_record_id_140864320(const void* rec) noexcept;
     u32 read_record_id_raw_140864330(const WowDb2Meta* m) noexcept;
+    bool load_strings_140865D40(void* handle, bool log_on_fail) noexcept;
+    void* find_section_str_1408646F0(const char* key, i32 sec_idx) noexcept;
 };
 
 extern "C" u32 db2_get_field_size_140864280(const WowDb2Meta* m, u32 field_idx) noexcept;
@@ -311,11 +345,14 @@ struct WowDb2Obj28Inl {
 };
 static_assert(sizeof(WowDb2Obj28Inl) == 0x28, "WowDb2Obj28Inl must be 0x28 bytes");
 static_assert(offsetof(WowClientDB2, meta) == 0x08, "WowClientDB2::meta must be at +0x08");
+static_assert(offsetof(WowClientDB2, str_buf_10) == 0x10, "WowClientDB2::str_buf_10 must be at +0x10");
 static_assert(offsetof(WowClientDB2, pending_78) == 0x78, "WowClientDB2::pending_78 must be at +0x78");
 static_assert(offsetof(WowClientDB2, notifier) == 0x98, "WowClientDB2::notifier must be at +0x98");
+static_assert(offsetof(WowClientDB2, str_hdr_120) == 0x120, "WowClientDB2::str_hdr_120 must be at +0x120");
 static_assert(offsetof(WowClientDB2, keys_128) == 0x128, "WowClientDB2::keys_128 must be at +0x128");
 static_assert(offsetof(WowClientDB2, record_buf) == 0x138, "WowClientDB2::record_buf must be at +0x138");
 static_assert(offsetof(WowClientDB2, lookup) == 0x140, "WowClientDB2::lookup must be at +0x140");
+static_assert(offsetof(WowClientDB2, str_maps_160) == 0x160, "WowClientDB2::str_maps_160 must be at +0x160");
 static_assert(offsetof(WowClientDB2, slots_180) == 0x180, "WowClientDB2::slots_180 must be at +0x180");
 static_assert(offsetof(WowClientDB2, active_198) == 0x198, "WowClientDB2::active_198 must be at +0x198");
 static_assert(offsetof(WowClientDB2, record_count) == 0x19C, "WowClientDB2::record_count must be at +0x19C");

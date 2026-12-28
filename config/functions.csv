@@ -54680,8 +54680,10 @@ address,rva,size,name,status,unit,unwind_rva
 0x000000014085F9A0,0x85F9A0,257,db2_sort_heap_ptr_14085F9A0,matched,src/data/wow_client_db2.cpp,
 0x000000014085FAA1,0x85FAA1,15,sub_14085FA90,wip,src/game/block_033.cpp,
 0x000000014085FAB0,0x85FAB0,302,db2_sort_heap_16_14085FAB0,matched,src/data/wow_client_db2.cpp,
-0x000000014085FBDE,0x85FBDE,124,sub_14085FBA6,wip,src/game/block_033.cpp,0x029FBF38
+0x000000014085FBDE,0x85FBDE,34,sub_14085FBA6,wip,src/game/block_033.cpp,0x029FBF38
 0x000000014085FBE0,0x0085FBE0,18,sub_14085FBE0,matched,src/game/gx_api.cpp,
+0x000000014085FC00,0x85FC00,22,db2_sort_16_wrapper_14085FC00,matched,src/data/wow_client_db2.cpp,
+0x000000014085FC16,0x85FC16,68,sub_14085FC16,wip,src/game/block_033.cpp,0x029FBF38
 0x000000014085FC20,0x0085FC20,17,sub_14085FC20,matched,src/game/gx_api.cpp,
 0x000000014085FC5A,0x85FC5A,32,sub_14085FC5A,wip,src/game/block_033.cpp,0x029FBF54
 0x000000014085FC7A,0x85FC7A,7,sub_14085FC7A,wip,src/game/block_033.cpp,0x029FBF64
@@ -54853,7 +54855,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140864340,0x00864340,67,db2_get_bitfield_64,matched,src/game/keystones_mega_w1.cpp,
 0x00000001408643D0,0x8643D0,224,sub_1408643D0,wip,src/game/block_033.cpp,0x029FB46C
 0x00000001408644B0,0x8644B0,316,WowClientDB2::get_record_1408644B0,matched,src/data/wow_client_db2.cpp,
-0x00000001408645EC,0x8645EC,516,sub_1408645EC,wip,src/game/block_033.cpp,0x029FB46C
+0x00000001408645EC,0x8645EC,260,sub_1408645EC,wip,src/game/block_033.cpp,0x029FB46C
+0x00000001408646F0,0x8646F0,252,WowClientDB2::find_section_str_1408646F0,matched,src/data/wow_client_db2.cpp,
+0x00000001408647EC,0x8647EC,4,sub_1408647EC,wip,src/game/block_033.cpp,0x029FB46C
 0x00000001408647F0,0x8647F0,180,WowClientDB2::open_file_1408647F0,matched,src/data/wow_client_db2.cpp,
 0x00000001408648A4,0x8648A4,12,sub_1408648A4,wip,src/game/block_033.cpp,0x029FB46C
 0x00000001408648B0,0x8648B0,18,WowClientDB2::get_slot_size_1408648B0,matched,src/data/wow_client_db2.cpp,
@@ -54877,6 +54881,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140865CC4,0x865CC4,47,sub_140865CC4,wip,src/game/block_033.cpp,0x029FB7CC
 0x0000000140865D00,0x865D00,28,sub_140865D00,wip,src/game/block_033.cpp,0x0298F614
 0x0000000140865d10,0x00865d10,22,cfg2_140865d10,matched,src/game/cfg_lifter_v2.cpp,
+0x0000000140865D40,0x865D40,189,WowClientDB2::load_strings_140865D40,matched,src/data/wow_client_db2.cpp,
 0x0000000140865E60,0x865E60,54,sub_140865E60,wip,src/game/block_033.cpp,0x029FB880
 0x0000000140865E96,0x865E96,15,sub_140865E96,wip,src/game/block_033.cpp,0x029FB88C
 0x0000000140865EA5,0x865EA5,253,sub_140865EA5,todo,src/game/block_033.cpp,0x029FB8A0
