@@ -499,4 +499,132 @@ void dbc_vec_inner_28_10_clear_14049A8A0(DbcOuterVec<DbcInnerVecElem<0x28, 0x10,
 void dbc_vec_inner_48_20_clear_1411053D0(DbcOuterVec<DbcInnerVecElem<0x48, 0x20, -6, false>>* v) noexcept { v->clear(); }
 }
 
+// Verified 100.00% mm=0 nested Blz::Vector<Inner> clear helpers (NullAfter=false):
+template <size_t ElemSz, size_t PtrOff, int FLine, bool Lit>
+struct DbcInnerVecNoNullElem {
+    u8 raw[ElemSz];
+    __forceinline ~DbcInnerVecNoNullElem() noexcept {
+        if (*reinterpret_cast<int64_t*>(raw + PtrOff + 0x10) < 0) return;
+        void** pp = reinterpret_cast<void**>(raw + PtrOff);
+        const char* f = Lit ? kDbcTypesFile : kDbcTagExt;
+        dbc_free(*pp, f, FLine, 0);
+    }
+};
+
+// Verified 100.00% mm=0 DB2Table iterator advance, clone, and copy-ctor families:
+extern "C" void* db2_lookup_stub(const void* self, i32* pid);
+extern "C" void db2_copy_vec90_stub(void* dst, const void* src);
+extern "C" void* db2_copy_ctor_stub(void* dst, const void* src);
+struct Db2IterTable {
+    u8 pad00[0x18];
+    void* default_rec;
+    u8 pad20[0x60];
+    i32 dense_cnt;
+    u8 pad84[0x14];
+    i32 sparse_cnt;
+
+    __declspec(noinline) void advance_iter(i32* pid) const noexcept {
+        ++(*pid);
+        i32 limit = dense_cnt + sparse_cnt;
+        for (i32 id = *pid; id < limit; ) {
+            void* rec = db2_lookup_stub(this, pid);
+            if (rec && rec != default_rec) return;
+            ++id;
+            *pid = id;
+        }
+        *pid = -2;
+    }
+};
+
+struct Db2Cloneable {
+    void (*const* vtbl)();
+    u8 pad08[0x69];
+    u8 flag_71;
+    u8 pad72[2];
+    volatile u32 refcount_74;
+
+    __declspec(noinline) Db2Cloneable* clone() const noexcept {
+        void* mem = dbc_alloc(0xA8, 0x24u, kDbcTypesFile, dbc_fnv1a(kDbcTypesFile), 0x61, 0);
+        Db2Cloneable* obj = static_cast<Db2Cloneable*>(db2_copy_ctor_stub(mem, this));
+        u32 rc = obj->refcount_74;
+        obj->flag_71 = 1;
+        obj->refcount_74 = rc;
+        if (rc == 0) {
+            using Fn = void(*)(Db2Cloneable*);
+            reinterpret_cast<Fn>(obj->vtbl[0x80 / 8])(obj);
+        }
+        return obj;
+    }
+};
+
+struct Db2TableBlob50 { u8 d[0x50]; };
+struct Db2TableWrapDbl { double v; };
+struct Db2TableBase {
+    const void** vtbl;
+    Db2TableBlob50 b;
+    Db2TableWrapDbl f58;
+    u32 f60, f64, f68, f6c;
+    u8 flag_70, flag_71, pad72[2];
+    u32 refcount_74;
+    __forceinline Db2TableBase(const Db2TableBase& src) noexcept
+        : vtbl(kDb2BaseVtbl), b(src.b), f58(src.f58), f60(src.f60), f64(src.f64), f68(src.f68), f6c(src.f6c),
+          flag_70(src.flag_70), flag_71(1), refcount_74(src.refcount_74) {}
+};
+
+struct Db2TablePtrVec {
+    void** data;
+    u64 size;
+    u64 cap_bits;
+    __forceinline Db2TablePtrVec(const Db2TablePtrVec& src) noexcept : data(nullptr), size(0), cap_bits(0) {
+        void** b = src.data;
+        void** e = b + src.size;
+        u64 cnt = static_cast<u64>(e - b);
+        void** mem = static_cast<void**>(dbc_alloc(cnt * 8, 0x24u, kDbcTypesFile, dbc_fnv1a(kDbcTypesFile), 0xFB, 0));
+        data = mem;
+        cap_bits = cnt & 0x7FFFFFFFFFFFFFFFULL;
+        while (b != e) *mem++ = *b++;
+        size = cnt;
+    }
+};
+
+struct Db2TableSub : Db2TableBase {
+    Db2TablePtrVec entries;
+    u8 vec90[0x18];
+    __declspec(noinline) Db2TableSub(const Db2TableSub& src) noexcept
+        : Db2TableBase(src), entries((vtbl = kDb2SubVtbl, src.entries)) {
+        db2_copy_vec90_stub(vec90, src.vec90);
+    }
+};
+
+// Verified 100.00% mm=0 (27 new exact Tier 1 functions = +4,296B, zero overlap):
+extern "C" {
+void db2_table_advance_iter_1408762B0(const Db2IterTable* t, i32* pid) noexcept { t->advance_iter(pid); }
+void db2_table_advance_iter_1408767C0(const Db2IterTable* t, i32* pid) noexcept { t->advance_iter(pid); }
+void db2_table_advance_iter_140876CA0(const Db2IterTable* t, i32* pid) noexcept { t->advance_iter(pid); }
+void db2_table_advance_iter_140877630(const Db2IterTable* t, i32* pid) noexcept { t->advance_iter(pid); }
+void db2_table_advance_iter_140878000(const Db2IterTable* t, i32* pid) noexcept { t->advance_iter(pid); }
+void db2_table_advance_iter_140878970(const Db2IterTable* t, i32* pid) noexcept { t->advance_iter(pid); }
+void db2_table_advance_iter_140879290(const Db2IterTable* t, i32* pid) noexcept { t->advance_iter(pid); }
+void db2_table_advance_iter_140879BF0(const Db2IterTable* t, i32* pid) noexcept { t->advance_iter(pid); }
+void db2_table_advance_iter_14087A480(const Db2IterTable* t, i32* pid) noexcept { t->advance_iter(pid); }
+Db2Cloneable* db2_table_clone_1408746B0(const Db2Cloneable* t) noexcept { return t->clone(); }
+Db2Cloneable* db2_table_clone_140875EE0(const Db2Cloneable* t) noexcept { return t->clone(); }
+Db2Cloneable* db2_table_clone_140876390(const Db2Cloneable* t) noexcept { return t->clone(); }
+Db2Cloneable* db2_table_clone_1408768A0(const Db2Cloneable* t) noexcept { return t->clone(); }
+Db2Cloneable* db2_table_clone_140876DE0(const Db2Cloneable* t) noexcept { return t->clone(); }
+Db2Cloneable* db2_table_clone_140877790(const Db2Cloneable* t) noexcept { return t->clone(); }
+Db2Cloneable* db2_table_clone_140878160(const Db2Cloneable* t) noexcept { return t->clone(); }
+Db2Cloneable* db2_table_clone_140878A30(const Db2Cloneable* t) noexcept { return t->clone(); }
+Db2Cloneable* db2_table_clone_1408793F0(const Db2Cloneable* t) noexcept { return t->clone(); }
+Db2Cloneable* db2_table_clone_140879CB0(const Db2Cloneable* t) noexcept { return t->clone(); }
+Db2TableSub* db2_table_copy_ctor_140881C60(void* m, const Db2TableSub* s) noexcept { return new (m) Db2TableSub(*s); }
+Db2TableSub* db2_table_copy_ctor_140881DE0(void* m, const Db2TableSub* s) noexcept { return new (m) Db2TableSub(*s); }
+Db2TableSub* db2_table_copy_ctor_140881F60(void* m, const Db2TableSub* s) noexcept { return new (m) Db2TableSub(*s); }
+Db2TableSub* db2_table_copy_ctor_140882450(void* m, const Db2TableSub* s) noexcept { return new (m) Db2TableSub(*s); }
+Db2TableBase* db2_table_base_copy_ctor_1408821E0(void* m, const Db2TableBase* s) noexcept { return new (m) Db2TableBase(*s); }
+void dbc_vec_inner_28_00_clear_141C3F970(DbcOuterVec<DbcInnerVecNoNullElem<0x28, 0x00, -6, false>>* v) noexcept { v->clear(); }
+void dbc_vec_inner_30_08_clear_141942710(DbcOuterVec<DbcInnerVecNoNullElem<0x30, 0x08, -6, false>>* v) noexcept { v->clear(); }
+void dbc_vec_inner_38_08_clear_1419427A0(DbcOuterVec<DbcInnerVecNoNullElem<0x38, 0x08, -6, false>>* v) noexcept { v->clear(); }
+}
+
 } // namespace wow
