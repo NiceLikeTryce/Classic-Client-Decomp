@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90284 / 244623 (36.91%)
-- **Matched bytes (100% byte-exact)**: 11425627 / 41784046 (27.34%)
-- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.34%** total rebuilt)
-- **Work in progress**: 123808 functions (23559664 bytes)
+- **Matched functions (100% byte-exact)**: 90286 / 244595 (36.91%)
+- **Matched bytes (100% byte-exact)**: 11429349 / 41783844 (27.35%)
+- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.35%** total rebuilt)
+- **Work in progress**: 123785 functions (23556365 bytes)
 
 ## Top Modules / Blocks
 
@@ -46,8 +46,8 @@
 | `src/data/metric_set.cpp` | 8 | 3931 | 8 | 0 |
 | `src/data/state_apply.cpp` | 1 | 3209 | 1 | 0 |
 | `src/data/telemetry_context.cpp` | 4 | 6698 | 4 | 0 |
+| `src/data/telemetry_events.cpp` | 2 | 3722 | 2 | 0 |
 | `src/data/wow_client_db2.cpp` | 40 | 8480 | 40 | 0 |
 | `src/game/action_11bb.cpp` | 10 | 2870 | 10 | 0 |
 | `src/game/atexit_dtor.cpp` | 70 | 7748 | 70 | 0 |
-| `src/game/bgs_log_error_mega.cpp` | 7 | 3378 | 7 | 0 |
-| ... (1357 more blocks in `progress.json`) | | | | |
+| ... (1358 more blocks in `progress.json`) | | | | |
