@@ -183,6 +183,39 @@ struct PbMsg20Ufs {
 };
 #pragma pack(pop)
 
+// 6. 0x141E009A0, 0x141F39FF0 (MsgSz=0x80) & 0x141EA9110 (MsgSz=0x88) (360B each):
+//    External ctor returning `this` + `pb_msg_merge_stub`!
+extern "C" void* pb_msg_ctor_ret_stub(void* self) noexcept;
+
+template <size_t MsgSz>
+struct PbRepeatedExtMsg {
+    void** elements;
+    i32 current_size;
+    i32 allocated_size;
+    i32 total_size;
+
+    __declspec(noinline) void Reserve(i32 new_size) noexcept;
+
+    __forceinline void* Add() noexcept {
+        if (current_size < allocated_size) return elements[current_size++];
+        if (allocated_size == total_size) Reserve(total_size + 1);
+        void* mem = blz_alloc5(MsgSz, 0x0B, kPbMsgFile, pb_fnv1a(kPbMsgFile), 0x16C);
+        void* p = mem ? pb_msg_ctor_ret_stub(mem) : nullptr;
+        ++allocated_size;
+        elements[current_size++] = p;
+        return p;
+    }
+
+    __declspec(noinline) void MergeFrom(const PbRepeatedExtMsg& other) noexcept {
+        (&other != this) ? (void)0 : (PbLogFinisher() = (PbLogMessage(3, kPbRfFile, 0x3A3) << kPbSelfMergeMsg));
+        Reserve(current_size + other.current_size);
+        for (i32 i = 0; i < other.current_size; ++i) {
+            void* elem = Add();
+            pb_msg_merge_stub(elem, other.elements[i]);
+        }
+    }
+};
+
 // Verified 100.00% mm=0 (Tier 1 bnet google/protobuf/repeated_field.h, zero overlap):
 extern "C" {
 void pb_rf_str_merge_140373850(PbRepeatedStr* a, const PbRepeatedStr* b) noexcept { a->MergeFrom(*b); }
@@ -193,6 +226,9 @@ void pb_rf_msg40_ufs_merge_142234150(PbRepeatedMsg<PbMsg40Ufs>* a, const PbRepea
 void pb_rf_msg20_ufs_merge_141DA0200(PbRepeatedMsg<PbMsg20Ufs>* a, const PbRepeatedMsg<PbMsg20Ufs>* b) noexcept { a->MergeFrom(*b); }
 void pb_rf_msg20_ufs_merge_141DA03B0(PbRepeatedMsg<PbMsg20Ufs>* a, const PbRepeatedMsg<PbMsg20Ufs>* b) noexcept { a->MergeFrom(*b); }
 void pb_rf_msg20_ufs_merge_141E6DA60(PbRepeatedMsg<PbMsg20Ufs>* a, const PbRepeatedMsg<PbMsg20Ufs>* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_ext80_merge_141E009A0(PbRepeatedExtMsg<0x80>* a, const PbRepeatedExtMsg<0x80>* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_ext88_merge_141EA9110(PbRepeatedExtMsg<0x88>* a, const PbRepeatedExtMsg<0x88>* b) noexcept { a->MergeFrom(*b); }
+void pb_rf_ext80_merge_141F39FF0(PbRepeatedExtMsg<0x80>* a, const PbRepeatedExtMsg<0x80>* b) noexcept { a->MergeFrom(*b); }
 }
 
 } // namespace wow
