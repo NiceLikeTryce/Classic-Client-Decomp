@@ -1,9 +1,9 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions**: 89673 / 245134 (36.58%)
-- **Matched bytes**: 11245296 / 41829994 (26.88%)
-- **Work in progress**: 124741 functions (23742989 bytes)
+- **Matched functions**: 89676 / 245135 (36.58%)
+- **Matched bytes**: 11246126 / 41830332 (26.89%)
+- **Work in progress**: 124739 functions (23742634 bytes)
 
 ## Top Modules / Blocks
 
@@ -26,7 +26,7 @@
 | `src/data/error_dispatch.cpp` | 197 | 67838 | 197 | 0 |
 | `src/data/field_registry.cpp` | 7 | 9032 | 7 | 0 |
 | `src/data/state_apply.cpp` | 1 | 3209 | 1 | 0 |
-| `src/data/wow_client_db2.cpp` | 15 | 2590 | 15 | 0 |
+| `src/data/wow_client_db2.cpp` | 18 | 3420 | 18 | 0 |
 | `src/game/action_11bb.cpp` | 10 | 2870 | 10 | 0 |
 | `src/game/atexit_dtor.cpp` | 70 | 7748 | 70 | 0 |
 | `src/game/bgs_log_error_mega.cpp` | 7 | 3378 | 7 | 0 |

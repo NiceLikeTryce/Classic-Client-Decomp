@@ -104,7 +104,12 @@ struct WowDb2Meta {
     u32 id;                           // +0x08 (verified at 0x140861CF7)
     u8 pad0c[0x10];                   // +0x0C..+0x1B
     u8 flag_1c;                       // +0x1C (verified at 0x14086454B)
-    u8 pad1d[0x4F];                   // +0x1D..+0x6B
+    u8 pad1d[0x03];                   // +0x1D..+0x1F
+    const i32* offsets_20;            // +0x20 (verified at 0x14085CF6E)
+    u8 pad28[0x08];                   // +0x28..+0x2F
+    const i32* types_30;              // +0x30 (verified at 0x14085CF47)
+    const u32* flags_38;              // +0x38 (verified at 0x14085CF40)
+    u8 pad40[0x2C];                   // +0x40..+0x6B
     u32 f6c;                          // +0x6C (verified at 0x1408696EF)
     u32 f70;                          // +0x70 (verified at 0x1408696F5)
     u8 pad74[0x14];                   // +0x74..+0x87
@@ -119,6 +124,9 @@ struct WowDb2Meta {
 };
 static_assert(offsetof(WowDb2Meta, id) == 0x08, "WowDb2Meta::id must be at +0x08");
 static_assert(offsetof(WowDb2Meta, flag_1c) == 0x1C, "WowDb2Meta::flag_1c must be at +0x1C");
+static_assert(offsetof(WowDb2Meta, offsets_20) == 0x20, "WowDb2Meta::offsets_20 must be at +0x20");
+static_assert(offsetof(WowDb2Meta, types_30) == 0x30, "WowDb2Meta::types_30 must be at +0x30");
+static_assert(offsetof(WowDb2Meta, flags_38) == 0x38, "WowDb2Meta::flags_38 must be at +0x38");
 static_assert(offsetof(WowDb2Meta, f6c) == 0x6C, "WowDb2Meta::f6c must be at +0x6C");
 static_assert(offsetof(WowDb2Meta, has_hash_88) == 0x88, "WowDb2Meta::has_hash_88 must be at +0x88");
 static_assert(offsetof(WowDb2Meta, hash_seed_90) == 0x90, "WowDb2Meta::hash_seed_90 must be at +0x90");
@@ -226,7 +234,15 @@ struct WowClientDB2 {
     void* open_file_1408647F0(bool log_on_fail) noexcept;
     void release_slot_idx_140868CE0(u32 idx, void* mem) noexcept;
     u32 get_slot_size_1408648B0(u32 idx) noexcept;
+    bool read_exact_140866920(void* handle, void* dst, u32 size, bool log_on_fail) noexcept;
 };
+
+struct WowDb2KeyPair16 {
+    i32 a;
+    i32 b;
+    u64 v;
+};
+static_assert(sizeof(WowDb2KeyPair16) == 0x10, "WowDb2KeyPair16 must be 0x10 bytes");
 
 struct WowDb2Pos3 {
     float x;

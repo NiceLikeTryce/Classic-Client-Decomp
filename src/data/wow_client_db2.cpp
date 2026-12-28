@@ -8,6 +8,13 @@ namespace wow {
 extern "C" void* db2_alloc_14020BCA0(size_t sz, u32 align, const char* file, u32 hash, i32 line, u32 z);
 extern "C" void  db2_copy_18_14086BEB0(void* dst, const void* src);
 extern "C" void  db2_copy_28_14086BDB0(void* dst, const void* src);
+extern "C" bool  db2_casc_read_1405AFBC0(void* handle, void* dst, u32 sz, u32* out_read, u32 z, i32 neg1);
+extern "C" void  db2_get_file_name_1405AC5B0(void* handle, char* buf, u32 sz);
+extern "C" void  db2_str_fmt2_1402012B0(char* buf, const char* fmt, u32 expected, u32 got);
+extern "C" void  db2_log_err_read_1402050D0(u32 cat, u32 a, u32 b, const char* fmt, const char* tbl, const char* fname, const char* err);
+extern "C" bool (*g_db2_should_suppress_err)();
+extern "C" const char kDb2FmtShortRead[];
+extern "C" const char kDb2FmtReadErr[];
 extern "C" const char kDb2FileFill[];
 
 static __forceinline u32 db2_fnv1a(const char* s) noexcept {
@@ -319,6 +326,90 @@ extern "C" WowDb2RawArr18* db2_ucopy_18_14085EEB0(const WowDb2RawArr18* first, c
         }
     }
     return dst;
+}
+
+extern "C" u32 db2_read_field_raw_14085CF40(const u8* rec, const WowDb2Meta* meta, i32 field_idx, i32 arr_idx) noexcept {
+    if (meta->flags_38[field_idx] & 4) {
+        switch (meta->types_30[field_idx]) {
+        case 0: return reinterpret_cast<const u32*>(rec + meta->offsets_20[field_idx])[arr_idx];
+        case 4: return reinterpret_cast<const u8*>(rec + meta->offsets_20[field_idx])[arr_idx];
+        case 5: return reinterpret_cast<const u16*>(rec + meta->offsets_20[field_idx])[arr_idx];
+        default: return 0;
+        }
+    } else {
+        switch (meta->types_30[field_idx]) {
+        case 0: return static_cast<u32>(reinterpret_cast<const i32*>(rec + meta->offsets_20[field_idx])[arr_idx]);
+        case 3: return static_cast<u32>(static_cast<i32>(reinterpret_cast<const float*>(rec + meta->offsets_20[field_idx])[arr_idx]));
+        case 4: return static_cast<u32>(reinterpret_cast<const int8_t*>(rec + meta->offsets_20[field_idx])[arr_idx]);
+        case 5: return static_cast<u32>(reinterpret_cast<const int16_t*>(rec + meta->offsets_20[field_idx])[arr_idx]);
+        default: return 0;
+        }
+    }
+}
+
+static __forceinline bool db2_keypair_less(const WowDb2KeyPair16& x, const WowDb2KeyPair16& y) noexcept {
+    return x.a < y.a || (x.a == y.a && x.b < y.b);
+}
+
+extern "C" void db2_make_heap_16_14085F840(WowDb2KeyPair16* first, WowDb2KeyPair16* last) noexcept {
+    int64_t bottom = last - first;
+    if (bottom < 2) return;
+    int64_t top = (bottom >> 1) - 1;
+    int64_t ridx = 2 * top + 2;
+    for (;;) {
+        WowDb2KeyPair16 val = first[top];
+        int64_t hole = top;
+        int64_t idx = ridx;
+        while (idx < bottom) {
+            const WowDb2KeyPair16& x = first[idx];
+            const WowDb2KeyPair16& y = first[idx - 1];
+            if (db2_keypair_less(x, y)) --idx;
+            first[hole] = first[idx];
+            hole = idx;
+            idx = 2 * idx + 2;
+        }
+        if (idx == bottom) {
+            first[hole] = first[idx - 1];
+            hole = idx - 1;
+        }
+        for (int64_t p = (hole - 1) >> 1; hole > top && db2_keypair_less(first[p], val); p = (hole - 1) >> 1) {
+            first[hole] = first[p];
+            hole = p;
+        }
+        first[hole] = val;
+        if (top == 0) break;
+        --top;
+        ridx -= 2;
+    }
+}
+
+bool WowClientDB2::read_exact_140866920(void* handle, void* dst, u32 size, bool log_on_fail) noexcept {
+    u32 read_bytes;
+    bool ok = db2_casc_read_1405AFBC0(handle, dst, size, &read_bytes, 0, -1);
+    if (ok && read_bytes == size) {
+        return true;
+    }
+    if (log_on_fail) {
+        char err[0x100];
+        char fname[0x40];
+        if (!ok) {
+            db2_errstr_1405ACE10(err, 0x100);
+            db2_get_file_name_1405AC5B0(handle, fname, 0x40);
+            if (!g_db2_should_suppress_err || !g_db2_should_suppress_err()) {
+                char tname[0x104];
+                const char* name = db2_table_name_1423891D0(meta->id, tname, 0x104);
+                db2_log_err_read_1402050D0(0x85100086u, 0, 0, kDb2FmtReadErr, name, fname, err);
+            }
+        } else {
+            db2_str_fmt2_1402012B0(err, kDb2FmtShortRead, size, read_bytes);
+            db2_get_file_name_1405AC5B0(handle, fname, 0x40);
+            char tname[0x104];
+            const char* name = db2_table_name_1423891D0(meta->id, tname, 0x104);
+            db2_log_err_read_1402050D0(0x85100086u, 0, 0, kDb2FmtReadErr, name, fname, err);
+        }
+    }
+    v028(true);
+    return false;
 }
 
 } // namespace wow
