@@ -79,6 +79,28 @@ struct FreeList {
         dist_freelist_unlock(s_lock);
         return n;
     }
+
+    // Inline-chunk variant (no global lock; initial chunk lives inline at +0x08).
+    struct InlinePool {
+        Node* free_head;    // +0x00
+        Chunk inline_chunk; // +0x08
+
+        __declspec(noinline) void grow() noexcept {
+            void* raw = dist_freelist_smem_alloc(
+                sizeof(Chunk), 9, kFreeListFile, freelist_fnv1a(kFreeListFile), 0x89);
+            Chunk* c = raw ? new (raw) Chunk() : nullptr;
+            c->next_chunk = inline_chunk.next_chunk;
+            inline_chunk.next_chunk = c;
+            for (size_t i = 1; i < BlockCount; ++i) {
+                Node* prev = &c->nodes[i - 1];
+                prev->next = &c->nodes[i];
+                prev->owner = c;
+            }
+            c->nodes[BlockCount - 1].next = free_head;
+            c->nodes[BlockCount - 1].owner = c;
+            free_head = &c->nodes[0];
+        }
+    };
 };
 
 template <size_t E, size_t B> u8 FreeList<E, B>::s_lock[0x28];
@@ -95,11 +117,19 @@ template FreeList<0x178, 8>::Node* FreeList<0x178, 8>::alloc() noexcept; // 0x14
 template FreeList<0x070, 8>::Node* FreeList<0x070, 8>::alloc() noexcept; // 0x142194840 (391B, chunk=0x3D0)
 template FreeList<0xFC8, 4>::Node* FreeList<0xFC8, 4>::alloc() noexcept; // 0x1421999D0 (327B, chunk=0x3F50)
 template FreeList<0x098, 4>::Node* FreeList<0x098, 4>::alloc() noexcept; // 0x14219A7E0 & 0x1421A8450 (327B each, chunk=0x290)
+template FreeList<0x020, 4>::Node* FreeList<0x020, 4>::alloc() noexcept; // 0x142199B20 (301B, chunk=0x0B0)
 template FreeList<0x170, 8>::Node* FreeList<0x170, 8>::alloc() noexcept; // 0x1421A7470 (412B, chunk=0xBD0)
+template FreeList<0x248, 8>::Node* FreeList<0x248, 8>::alloc() noexcept; // 0x1421A8900 (412B, chunk=0x1290)
 template FreeList<0x228, 8>::Node* FreeList<0x228, 8>::alloc() noexcept; // 0x1421B6310 (412B, chunk=0x1190)
 template FreeList<0x040, 8>::Node* FreeList<0x040, 8>::alloc() noexcept; // 0x14258A780 (391B, chunk=0x250)
 template FreeList<0x138, 4>::Node* FreeList<0x138, 4>::alloc() noexcept; // 0x14258A910 (327B, chunk=0x510)
 template FreeList<0x048, 4>::Node* FreeList<0x048, 4>::alloc() noexcept; // 0x14258AA60 (306B, chunk=0x150)
 template FreeList<0x030, 8>::Node* FreeList<0x030, 8>::alloc() noexcept; // 0x14258D740 (388B, chunk=0x1D0)
+
+// Inline-chunk FreeList::InlinePool::grow() instantiations.
+template void FreeList<0x030, 16>::InlinePool::grow() noexcept; // 0x142169730 (477B, chunk=0x390)
+template void FreeList<0x060, 32>::InlinePool::grow() noexcept; // 0x1421A3980 (816B, chunk=0xD10)
+template void FreeList<0x070, 32>::InlinePool::grow() noexcept; // 0x1421A68F0 (816B, chunk=0xF10)
+template void FreeList<0x0C0, 16>::InlinePool::grow() noexcept; // 0x1421AAA20 (498B, chunk=0xC90)
 
 } // namespace wow::dist

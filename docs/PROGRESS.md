@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90278 / 244643 (36.90%)
-- **Matched bytes (100% byte-exact)**: 11415657 / 41787152 (27.32%)
-- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.32%** total rebuilt)
-- **Work in progress**: 123830 functions (23570274 bytes)
+- **Matched functions (100% byte-exact)**: 90281 / 244639 (36.90%)
+- **Matched bytes (100% byte-exact)**: 11418948 / 41783425 (27.33%)
+- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.33%** total rebuilt)
+- **Work in progress**: 123824 functions (23564206 bytes)
 
 ## Top Modules / Blocks
 
@@ -41,7 +41,7 @@
 | `src/data/dbc_types.cpp` | 70 | 14097 | 70 | 0 |
 | `src/data/error_dispatch.cpp` | 197 | 67838 | 197 | 0 |
 | `src/data/field_registry.cpp` | 7 | 9032 | 7 | 0 |
-| `src/data/free_list.cpp` | 16 | 5759 | 16 | 0 |
+| `src/data/free_list.cpp` | 22 | 9079 | 22 | 0 |
 | `src/data/mem_shared_ptr.cpp` | 1 | 187 | 1 | 0 |
 | `src/data/metric_set.cpp` | 8 | 3931 | 8 | 0 |
 | `src/data/state_apply.cpp` | 1 | 3209 | 1 | 0 |
