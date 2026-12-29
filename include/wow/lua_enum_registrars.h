@@ -24,7 +24,9 @@ extern "C" {
     void lua_unreg_enum_140C9A580(void* ctx, const char* ename, const char* key);
     void lua_unreg_const_140C9A560(void* ctx, const char* cname, const char* key);
     void lua_unreg_cfunc_140C9A6F0(void* ctx, const char* ns, const char* name);
+    void lua_unreg_cfunc4_140C9A6F0(void* ctx, const char* ns, const char* name, void* fn);
     void lua_unreg_global_140C9A7A0(void* ctx, const char* name);
+    void lua_unreg_global3_140C9A7A0(void* ctx, const char* name, void* fn);
 }
 
 struct LuaScriptRegCtx {
