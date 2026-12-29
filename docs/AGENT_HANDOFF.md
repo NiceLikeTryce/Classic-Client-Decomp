@@ -12,7 +12,7 @@ You need your own legal copy of the target 64-bit Windows v1.14.2 Classic client
 Help me set up and contribute to Classic Client Decomp (GitHub: NiceLikeTryce/Classic-Client-Decomp).
 
 1. Check what is already installed on my PC and skip anything that already works:
-   - Check for Git, Python 3.10+, Visual Studio 2019/2022 C++ Build Tools (MSVC 14.28 / 14.29), Rust/Cargo, Zword, and objdiff. Only install or ask me to install what is missing.
+   - Check for Git, Python 3.10+, Visual Studio 2019/2022 C++ Build Tools (MSVC 14.28 / 14.29), Rust/Cargo, Zword, objdiff / objdiff-cli, sccache, Ninja, native Windows CMake, ripgrep (rg), and fd. Only install or ask me to install what is missing.
    - Check if this repository is already cloned locally (if not, fork/clone it and install Python deps with: pip install -r requirements-dev.txt).
    - Check if my legal v1.14.2 Classic client executable is in orig/. If not, ask me for its path and run .\tools\setup_orig.ps1 -GameDir "<path>" (or copy it into orig/).
    - Run python tools/doctor.py --fix to verify all tools, build rust/decomp-turbo, warm caches, check repo health, and generate scratch/next_run_brief.txt + scratch/handoff_note.txt.
@@ -27,13 +27,13 @@ Help me set up and contribute to Classic Client Decomp (GitHub: NiceLikeTryce/Cl
 
 3. Pick open work cleanly (zero overlap):
    - Pull latest main and create a clean feature branch for your work.
-   - Run python tools/boss_radar.py --all-csv or python tools/source_file_queue.py --top 15 (and python tools/claim.py list) to find the biggest open Tier 1 -> 5 targets, and claim your section with python tools/claim.py claim <unit> <my-github-handle>.
+   - Read scratch/handoff_note.txt, or run `rust/decomp-turbo/target/release/decomp-turbo.exe clusters`, `python tools/boss_radar.py --all-csv`, or `python tools/source_file_queue.py --top 15` (and `python tools/claim.py list`) to find the biggest open Tier 1 -> 5 targets, and claim your section with `python tools/claim.py claim <unit> <my-github-handle>`.
 
 4. Work scripts-first & module-first (accuracy first, go as fast as possible):
-   - Always offload repetitive scanning, compiling, diffing, peeking, and banking to local CPU scripts (`tools/bank_matches.py`, `tools/boss_radar.py`, `tools/clean_ida_dump.py`, `tools/permute_match.py --auto-flags`, `tools/build_modules.py --only <mod>`).
-   - Never use raw pseudocode as a middle step! Stage A (all 27 module outlines & WOW_STUB skeletons) is complete in docs/GAME_OUTLINE.md. If you have live IDA Pro MCP (`ida-pro`), query it first (never close/reopen IDA for syncing); otherwise use Zword + include/wow/.
+   - Always offload repetitive scanning, compiling, diffing, peeking, constant decoding, and banking to local CPU scripts (`decomp-turbo.exe clusters|siblings|match --near`, `tools/bank_matches.py`, `tools/auto_crack_near.py`, `tools/boss_radar.py`, `tools/clean_ida_dump.py`, `tools/permute_match.py --auto-flags`, `tools/build_modules.py --only <mod>` — all auto-accelerated by `sccache`!).
+   - Never use raw pseudocode as a middle step! Stage A (all 27 module outlines & WOW_STUB skeletons) is complete in docs/GAME_OUTLINE.md. If you have live IDA Pro MCP (`ida-pro`), keep it open and query it first (never close/reopen IDA for syncing); otherwise use Zword + include/wow/.
    - Never create numbered *_wave*.cpp / *_b2.cpp batch files, raw byte-offset math dumps, or lazy offset-number field names (like f23ac); use real descriptive names in include/wow/<module>.h and include/wow/stub.h stand-ins for unbuilt methods.
-   - Always try 100% byte-exact (`status = matched`) first via local scripts + ONE run of `python tools/permute_match.py <cpp> <func> --auto-flags --rounds 4 --beam 4 --apply`. Bank exact matches with `python tools/bank_matches.py <cpp> --profile all --apply --dk --sync`.
+   - Always try 100% byte-exact (`status = matched`) first via local scripts + `python tools/auto_crack_near.py <cpp> --apply` (or `permute_match.py --auto-flags`). Bank exact matches with `python tools/bank_matches.py <cpp...> --profile all --near 92 --apply --dk --sync`.
    - For non-critical gameplay/UI/render/audio functions with 100% IDA-verified exact logic blocked only by trivial compiler register coloring, bank honestly via `python tools/bank_matches.py --equivalent-from-cpp <cpp> --apply --dk --sync` (strictly separate from byte-exact `matched`!).
 
 5. Verify and open a Pull Request:
