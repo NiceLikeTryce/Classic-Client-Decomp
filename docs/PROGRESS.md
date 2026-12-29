@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90713 / 225113 (40.30%)
-- **Matched bytes (100% byte-exact)**: 11822534 / 40042984 (29.52%)
-- **Logic-verified equivalent**: 872 functions (1618751 bytes -> **33.57%** total rebuilt)
-- **Work in progress**: 106947 functions (20572023 bytes)
+- **Matched functions (100% byte-exact)**: 90713 / 224926 (40.33%)
+- **Matched bytes (100% byte-exact)**: 11822534 / 40041478 (29.53%)
+- **Logic-verified equivalent**: 883 functions (1652376 bytes -> **33.65%** total rebuilt)
+- **Work in progress**: 106796 functions (20547854 bytes)
 
 ## Top Modules / Blocks
 
@@ -38,6 +38,7 @@
 | `src/bnet/club_client_rpc.cpp` | 22 | 9267 | 21 | 0 |
 | `src/bnet/club_event_broadcast.cpp` | 2 | 1018 | 0 | 0 |
 | `src/bnet/club_event_dispatcher.cpp` | 31 | 29140 | 0 | 0 |
+| `src/bnet/club_message_introsort.cpp` | 1 | 3057 | 0 | 0 |
 | `src/bnet/club_presence_sync.cpp` | 1 | 3817 | 0 | 0 |
 | `src/bnet/club_role.cpp` | 1 | 1036 | 1 | 0 |
 | `src/bnet/club_role_priv.cpp` | 43 | 7224 | 0 | 0 |
@@ -49,5 +50,4 @@
 | `src/bnet/generated/bgs/low/pb/client/account_types.pb.cc` | 1 | 1527 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/club_request.pb.cc` | 1 | 3666 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/connection_service.pb.cc` | 1 | 498 | 1 | 0 |
-| `src/bnet/jam_regional_chat_copy.cpp` | 1 | 3453 | 0 | 0 |
-| ... (1718 more blocks in `progress.json`) | | | | |
+| ... (1729 more blocks in `progress.json`) | | | | |
