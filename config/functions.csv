@@ -88755,7 +88755,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140F0B0E0,0x00F0B0E0,223,sub_140F0B0E0,matched,src/game/gx_api.cpp,
 0x0000000140F0B1C0,0x00F0B1C0,223,sub_140F0B1C0,matched,src/game/gx_api.cpp,
 0x0000000140F0B420,0x00F0B420,287,lua_push_struct_140f0b420,matched,src/game/lua_struct_push.cpp,
-0x0000000140F0B680,0xF0B680,825,sub_140F0B680,wip,src/game/block_060.cpp,0x02A43308
+0x0000000140F0B540,0xF0B540,357,lua_read_map_poi_seq_140F0B540,equivalent,src/ui/lua_table_readers_w7.cpp,
+0x0000000140F0B6A5,0xF0B6A5,788,sub_140F0B680,wip,src/game/block_060.cpp,0x02A43308
 0x0000000140F0B9C0,0xF0B9C0,160,sub_140F0B9C0,todo,src/game/block_060.cpp,0x02A43308
 0x0000000140F0BA60,0x00F0BA60,104,sub_140F0BA60,matched,src/game/gx_api.cpp,
 0x0000000140F0BAC8,0xF0BAC8,8,sub_140F0BAC8,todo,src/game/block_060.cpp,
@@ -89282,10 +89283,8 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140F3E9D0,0xF3E9D0,431,sub_140F3E9D0,wip,src/game/block_060.cpp,0x02A1D414
 0x0000000140F3F170,0x00F3F170,5,sub_140F3F170,matched,src/game/gx_api.cpp,
 0x0000000140F3F5D0,0x00F3F5D0,1455,lua_push_struct_140f3f5d0,matched,src/game/lua_struct_push.cpp,
-0x0000000140F40670,0xF40670,809,sub_140F40670,wip,src/game/block_060.cpp,0x02A44268
-0x0000000140F40999,0xF40999,202,sub_140F40999,todo,src/game/block_061.cpp,0x02A4427C
-0x0000000140F40A70,0xF40A70,2170,sub_140F40A70,todo,src/game/block_061.cpp,0x029C4640
-0x0000000140F412F0,0xF412F0,896,sub_140F412F0,todo,src/game/block_061.cpp,0x02A36100
+0x0000000140F40640,0xF40640,4133,lua_read_spell_visual_effect_140F40640,equivalent,src/ui/lua_table_readers_w7.cpp,
+0x0000000140F41665,0xF41665,11,sub_140F412F0,todo,src/game/block_061.cpp,0x02A36100
 0x0000000140F41670,0xF41670,2170,lua_script_register_140F41670,matched,src/ui/lua_script_enums_ui.cpp,
 0x0000000140F41EEA,0xF41EEA,248,sub_140F41DA0,todo,src/game/block_061.cpp,0x029C4640
 0x0000000140F41FF0,0xF41FF0,145,sub_140F41FF0,todo,src/game/block_061.cpp,0x0298F634
