@@ -17,6 +17,7 @@ struct PositionerVec3 {
     f32 y;
     f32 z;
 };
+static_assert(sizeof(PositionerVec3) == 12, "PositionerVec3 size mismatch");
 
 struct PositionerMat4 {
     f32 m[16];
@@ -56,6 +57,97 @@ static_assert(offsetof(Positioner, transport) == 0x50, "Positioner::transport mu
 static_assert(offsetof(Positioner, matrix) == 0x58, "Positioner::matrix must be at +0x58");
 static_assert(offsetof(Positioner, time_base_a) == 0xB8, "Positioner::time_base_a must be at +0xB8");
 static_assert(offsetof(Positioner, time_base_b) == 0xBC, "Positioner::time_base_b must be at +0xBC");
+
+// Engine/Source/Os/SockAddr.h shared blueprints
+struct CoreSockAddr {
+    union {
+        u8* dynamicHost;
+        u32 ipv4;
+        u64 words[2];
+    };                      // +0x00..+0x0F
+    u32 addressKind;        // +0x10 (1=IPv4, 2=IPv6, 3=heap hostname)
+    u32 pad14;              // +0x14
+};
+static_assert(sizeof(CoreSockAddr) == 24, "CoreSockAddr size mismatch");
+static_assert(offsetof(CoreSockAddr, addressKind) == 16, "CoreSockAddr::addressKind");
+
+struct CoreSockAddrWithHost {
+    CoreSockAddr addr;      // +0x00..+0x17
+    u16 port;               // +0x18 (24)
+    char hostText[256];     // +0x1A..+0x119 (26..281)
+    u8 pad11A[6];           // +0x11A..+0x11F
+};
+static_assert(offsetof(CoreSockAddrWithHost, port) == 24, "CoreSockAddrWithHost::port");
+static_assert(offsetof(CoreSockAddrWithHost, hostText) == 26, "CoreSockAddrWithHost::hostText");
+
+// Storm/H/SMemNew.h shared blueprints
+struct CoreSmallVecHeader {
+    void* data;             // +0x00
+    u64 size;               // +0x08
+    u64 capFlags;           // +0x10 (bit 63 = inline flag, low 63 bits = capacity)
+};
+static_assert(sizeof(CoreSmallVecHeader) == 24, "CoreSmallVecHeader size mismatch");
+static_assert(offsetof(CoreSmallVecHeader, capFlags) == 16, "CoreSmallVecHeader::capFlags");
+
+struct CorePrismCmdListA {
+    u64 activeToken;        // +0x00
+    u64 pad08[2];           // +0x08..+0x17
+    u64 subState[6];        // +0x18..+0x47 (qword[3..8])
+    void* bufPairsData;     // +0x48 (qword[9])
+    u64 bufPairsCount;      // +0x50 (qword[10])
+    std::int64_t bufPairsCap; // +0x58 (qword[11])
+    void* ownedBlock;       // +0x60 (qword[12])
+};
+static_assert(offsetof(CorePrismCmdListA, bufPairsData) == 72, "CorePrismCmdListA::bufPairsData");
+static_assert(offsetof(CorePrismCmdListA, ownedBlock) == 96, "CorePrismCmdListA::ownedBlock");
+
+struct CorePrismCmdListB {
+    u64 activeToken;        // +0x00
+    u64 pad08;              // +0x08
+    void* texStateData;     // +0x10 (qword[2])
+    u64 pad18[4];           // +0x18..+0x37
+    void* bufStateData;     // +0x38 (qword[7])
+    u64 pad40[4];           // +0x40..+0x5F
+    u64 subState[6];        // +0x60..+0x8F (qword[12..17])
+    void* bufPairsData;     // +0x90 (qword[18])
+    u64 bufPairsCount;      // +0x98 (qword[19])
+    std::int64_t bufPairsCap; // +0xA0 (qword[20])
+    void* ownedBlock;       // +0xA8 (qword[21])
+};
+static_assert(offsetof(CorePrismCmdListB, texStateData) == 16, "CorePrismCmdListB::texStateData");
+static_assert(offsetof(CorePrismCmdListB, bufStateData) == 56, "CorePrismCmdListB::bufStateData");
+static_assert(offsetof(CorePrismCmdListB, bufPairsData) == 144, "CorePrismCmdListB::bufPairsData");
+static_assert(offsetof(CorePrismCmdListB, ownedBlock) == 168, "CorePrismCmdListB::ownedBlock");
+
+struct BlzDequeBase {
+    u8** map;               // +0x00
+    u64 mapSize;            // +0x08
+    u64 offset;             // +0x10
+    u64 size;               // +0x18
+};
+static_assert(sizeof(BlzDequeBase) == 32, "BlzDequeBase size mismatch");
+static_assert(offsetof(BlzDequeBase, mapSize) == 8, "BlzDequeBase::mapSize");
+static_assert(offsetof(BlzDequeBase, offset) == 16, "BlzDequeBase::offset");
+static_assert(offsetof(BlzDequeBase, size) == 24, "BlzDequeBase::size");
+
+struct TransXmlBuffer {
+    u8* data;               // +0x00
+    u32 length;             // +0x08
+    u32 capacity;           // +0x0C
+};
+static_assert(sizeof(TransXmlBuffer) == 16, "TransXmlBuffer size mismatch");
+static_assert(offsetof(TransXmlBuffer, length) == 8, "TransXmlBuffer::length");
+static_assert(offsetof(TransXmlBuffer, capacity) == 12, "TransXmlBuffer::capacity");
+
+void SockAddrStaticDtor();
+u64 SockAddrResetZero(CoreSockAddr* addr);
+u64 SockAddrResetTrue(CoreSockAddr* addr);
+u64 SockAddrSetIpv6Loopback(CoreSockAddr* addr);
+void* SockAddrResetWithHostBuf(CoreSockAddrWithHost* entry);
+u64 SockAddrSetIpv4(CoreSockAddr* addr, u32 ipv4);
+std::int64_t PrismCmdListStateDtorA(CorePrismCmdListA* state);
+void PrismCmdListStateDtorB(CorePrismCmdListB* state);
+void* TransXmlBufferAssign(TransXmlBuffer* buf, const void* src, u32 len);
 
 // === BEGIN AUTO-VERIFIED IDA OUTLINE ===
 // Tier 1 | 759 classes, 71 source files, 4037 vtables (canonical 0x140000000).
