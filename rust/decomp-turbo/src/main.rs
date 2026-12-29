@@ -127,6 +127,17 @@ struct ClusterReport {
 }
 
 #[derive(Serialize)]
+struct NearObjMatch {
+    symbol: String,
+    address: String,
+    size: usize,
+    mismatches: usize,
+    match_pct: f64,
+    csv_name: Option<String>,
+    csv_status: String,
+}
+
+#[derive(Serialize)]
 struct ObjMatchReport {
     elapsed_ms: u128,
     obj_files: usize,
@@ -136,6 +147,7 @@ struct ObjMatchReport {
     unmatched_exact_matches: usize,
     unmatched_exact_bytes: usize,
     matches: Vec<ExactObjMatch>,
+    near_misses: Vec<NearObjMatch>,
 }
 
 fn find_text_section(raw: &[u8]) -> Result<PeText, String> {
@@ -430,7 +442,13 @@ fn find_anchor(bytes: &[u8], mask: &[bool]) -> Option<(usize, Vec<u8>)> {
     }
 }
 
-fn run_match_mode(root: &Path, exe_override: Option<PathBuf>, obj_paths: &[PathBuf], out_path: Option<PathBuf>) {
+fn run_match_mode(
+    root: &Path,
+    exe_override: Option<PathBuf>,
+    obj_paths: &[PathBuf],
+    out_path: Option<PathBuf>,
+    near_min_pct: Option<f64>,
+) {
     let t0 = Instant::now();
     let exe_path = exe_override
         .or_else(|| find_default_exe(root))
@@ -482,7 +500,7 @@ fn run_match_mode(root: &Path, exe_override: Option<PathBuf>, obj_paths: &[PathB
         }
     }
 
-    let raw_found: Vec<ExactObjMatch> = if indexed.is_empty() || t_bytes.len() < 4 {
+    let raw_pairs: Vec<(Option<ExactObjMatch>, Option<NearObjMatch>)> = if indexed.is_empty() || t_bytes.len() < 4 {
         Vec::new()
     } else {
         // Split 41.8MB .text into parallel chunks across all CPU cores (single pass!)
@@ -494,7 +512,7 @@ fn run_match_mode(root: &Path, exe_override: Option<PathBuf>, obj_paths: &[PathB
             .flat_map(|ci| {
                 let start = ci * chunk_sz;
                 let end = ((ci + 1) * chunk_sz).min(max_start + 1);
-                let mut local_hits: Vec<ExactObjMatch> = Vec::new();
+                let mut local_hits: Vec<(Option<ExactObjMatch>, Option<NearObjMatch>)> = Vec::new();
                 for pos in start..end {
                     let k2 = (t_bytes[pos] as usize) | ((t_bytes[pos + 1] as usize) << 8);
                     if (bloom16[k2 >> 6] & (1u64 << (k2 & 63))) == 0 {
@@ -511,11 +529,13 @@ fn run_match_mode(root: &Path, exe_override: Option<PathBuf>, obj_paths: &[PathB
                     };
                     for &fi in cands {
                         let item = &indexed[fi];
-                        let nlen = item.needle.len();
-                        if pos + nlen > t_bytes.len()
-                            || &t_bytes[pos..pos + nlen] != item.needle.as_slice()
-                        {
-                            continue;
+                        if near_min_pct.is_none() {
+                            let nlen = item.needle.len();
+                            if pos + nlen > t_bytes.len()
+                                || &t_bytes[pos..pos + nlen] != item.needle.as_slice()
+                            {
+                                continue;
+                            }
                         }
                         if pos < item.a_off {
                             continue;
@@ -526,26 +546,84 @@ fn run_match_mode(root: &Path, exe_override: Option<PathBuf>, obj_paths: &[PathB
                             continue;
                         }
                         let slice = &t_bytes[cand_off..cand_off + sz];
-                        let mut ok = true;
-                        for k in 0..sz {
-                            if !item.mask[k] && slice[k] != item.fn_bytes[k] {
-                                ok = false;
-                                break;
+                        if let Some(min_pct) = near_min_pct {
+                            let mut non_reloc = 0usize;
+                            let mut mm = 0usize;
+                            let max_mm = ((sz as f64) * (1.0 - min_pct / 100.0)).ceil() as usize + 2;
+                            for k in 0..sz {
+                                if !item.mask[k] {
+                                    non_reloc += 1;
+                                    if slice[k] != item.fn_bytes[k] {
+                                        mm += 1;
+                                        if mm > max_mm {
+                                            break;
+                                        }
+                                    }
+                                }
                             }
-                        }
-                        if ok {
-                            let va = text.va + cand_off as u64;
-                            let (csv_name, csv_status) = by_va
-                                .get(&va)
-                                .map(|(n, s)| (Some(n.clone()), s.clone()))
-                                .unwrap_or((None, "unregistered".to_string()));
-                            local_hits.push(ExactObjMatch {
-                                symbol: item.sym.to_string(),
-                                address: format!("0x{va:016X}"),
-                                size: sz,
-                                csv_name,
-                                csv_status,
-                            });
+                            if mm == 0 {
+                                let va = text.va + cand_off as u64;
+                                let (csv_name, csv_status) = by_va
+                                    .get(&va)
+                                    .map(|(n, s)| (Some(n.clone()), s.clone()))
+                                    .unwrap_or((None, "unregistered".to_string()));
+                                local_hits.push((
+                                    Some(ExactObjMatch {
+                                        symbol: item.sym.to_string(),
+                                        address: format!("0x{va:016X}"),
+                                        size: sz,
+                                        csv_name,
+                                        csv_status,
+                                    }),
+                                    None,
+                                ));
+                            } else if mm <= max_mm && non_reloc > 0 && sz >= 48 {
+                                let pct = 100.0 * ((non_reloc - mm) as f64) / (non_reloc as f64);
+                                if pct >= min_pct {
+                                    let va = text.va + cand_off as u64;
+                                    if let Some((cn, cs)) = by_va.get(&va) {
+                                        if cs != "matched" {
+                                            local_hits.push((
+                                                None,
+                                                Some(NearObjMatch {
+                                                    symbol: item.sym.to_string(),
+                                                    address: format!("0x{va:016X}"),
+                                                    size: sz,
+                                                    mismatches: mm,
+                                                    match_pct: (pct * 100.0).round() / 100.0,
+                                                    csv_name: Some(cn.clone()),
+                                                    csv_status: cs.clone(),
+                                                }),
+                                            ));
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            let mut ok = true;
+                            for k in 0..sz {
+                                if !item.mask[k] && slice[k] != item.fn_bytes[k] {
+                                    ok = false;
+                                    break;
+                                }
+                            }
+                            if ok {
+                                let va = text.va + cand_off as u64;
+                                let (csv_name, csv_status) = by_va
+                                    .get(&va)
+                                    .map(|(n, s)| (Some(n.clone()), s.clone()))
+                                    .unwrap_or((None, "unregistered".to_string()));
+                                local_hits.push((
+                                    Some(ExactObjMatch {
+                                        symbol: item.sym.to_string(),
+                                        address: format!("0x{va:016X}"),
+                                        size: sz,
+                                        csv_name,
+                                        csv_status,
+                                    }),
+                                    None,
+                                ));
+                            }
                         }
                     }
                 }
@@ -554,14 +632,37 @@ fn run_match_mode(root: &Path, exe_override: Option<PathBuf>, obj_paths: &[PathB
             .collect()
     };
 
-    // Deduplicate identical (address, size) matches when multiple templates produce identical code
+    // Deduplicate identical (address, size) matches and keep best near-miss per address
     let mut seen_hits: HashSet<(String, usize)> = HashSet::new();
-    let mut found: Vec<ExactObjMatch> = Vec::with_capacity(raw_found.len());
-    for m in raw_found {
-        if seen_hits.insert((m.address.clone(), m.size)) {
-            found.push(m);
+    let mut found: Vec<ExactObjMatch> = Vec::new();
+    let mut best_near: HashMap<String, NearObjMatch> = HashMap::new();
+    for (ex, nr) in raw_pairs {
+        if let Some(m) = ex {
+            if seen_hits.insert((m.address.clone(), m.size)) {
+                found.push(m);
+            }
+        }
+        if let Some(n) = nr {
+            let replace = match best_near.get(&n.address) {
+                None => true,
+                Some(prev) => n.match_pct > prev.match_pct || (n.match_pct == prev.match_pct && n.size > prev.size),
+            };
+            if replace {
+                best_near.insert(n.address.clone(), n);
+            }
         }
     }
+    let exact_addrs: HashSet<String> = found.iter().map(|m| m.address.clone()).collect();
+    let mut near_misses: Vec<NearObjMatch> = best_near
+        .into_values()
+        .filter(|n| !exact_addrs.contains(&n.address))
+        .collect();
+    near_misses.sort_by(|a, b| {
+        b.match_pct
+            .total_cmp(&a.match_pct)
+            .then_with(|| b.size.cmp(&a.size))
+    });
+    near_misses.truncate(60);
 
     let exact_bytes: usize = found.iter().map(|m| m.size).sum();
     let unmatched_exact: Vec<&ExactObjMatch> = found.iter().filter(|m| m.csv_status != "matched").collect();
@@ -577,6 +678,7 @@ fn run_match_mode(root: &Path, exe_override: Option<PathBuf>, obj_paths: &[PathB
         unmatched_exact_matches: unmatched_exact.len(),
         unmatched_exact_bytes: unmatched_bytes,
         matches: found,
+        near_misses,
     };
 
     if let Some(op) = out_path {
@@ -587,15 +689,28 @@ fn run_match_mode(root: &Path, exe_override: Option<PathBuf>, obj_paths: &[PathB
     }
 
     println!(
-        "decomp-turbo match: scanned {} compiled funcs from {} .obj across 41MB .text in {}ms -> {} EXACT ({}B) [unmatched: {} / {}B]",
+        "decomp-turbo match: scanned {} compiled funcs from {} .obj across 41MB .text in {}ms -> {} EXACT ({}B) [unmatched: {} / {}B]{}",
         report.compiled_funcs,
         report.obj_files,
         report.elapsed_ms,
         report.exact_matches,
         report.exact_bytes,
         report.unmatched_exact_matches,
-        report.unmatched_exact_bytes
+        report.unmatched_exact_bytes,
+        if near_min_pct.is_some() {
+            format!(" | {} NEAR-MISSES", report.near_misses.len())
+        } else {
+            String::new()
+        }
     );
+    if near_min_pct.is_some() {
+        for nm in report.near_misses.iter().take(12) {
+            println!(
+                "  [NEAR {:6.2}% mm={:<2}] {}  {:5}B  {}",
+                nm.match_pct, nm.mismatches, nm.address, nm.size, nm.symbol
+            );
+        }
+    }
 }
 
 fn parse_hex_u64(s: &str) -> Option<u64> {
@@ -944,6 +1059,7 @@ fn main() {
     let mut match_mode = false;
     let mut siblings_mode = false;
     let mut clusters_mode = false;
+    let mut near_min_pct: Option<f64> = None;
     let mut seed_va: Option<u64> = None;
     let mut req_callees: Vec<u64> = Vec::new();
     let mut obj_paths: Vec<PathBuf> = Vec::new();
@@ -1002,6 +1118,10 @@ fn main() {
                 exe_override = Some(PathBuf::from(&args[i + 1]));
                 i += 2;
             }
+            "--near" if i + 1 < args.len() => {
+                near_min_pct = args[i + 1].parse::<f64>().ok();
+                i += 2;
+            }
             "--obj" if i + 1 < args.len() => {
                 obj_paths.push(PathBuf::from(&args[i + 1]));
                 i += 2;
@@ -1015,7 +1135,7 @@ fn main() {
     }
 
     if match_mode {
-        run_match_mode(&root, exe_override, &obj_paths, out_path);
+        run_match_mode(&root, exe_override, &obj_paths, out_path, near_min_pct);
         return;
     }
     if siblings_mode {
