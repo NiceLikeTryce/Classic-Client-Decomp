@@ -27,15 +27,14 @@ Help me set up and contribute to Classic Client Decomp (GitHub: NiceLikeTryce/Cl
 
 3. Pick open work cleanly (zero overlap):
    - Pull latest main and create a clean feature branch for your work.
-   - Run python tools/source_file_queue.py --top 15 (or python tools/claim.py list) to find the biggest open Tier 1 -> 5 Blizzard source file, and claim it with python tools/claim.py claim <unit> <my-github-handle>.
+   - Run python tools/boss_radar.py --all-csv or python tools/source_file_queue.py --top 15 (and python tools/claim.py list) to find the biggest open Tier 1 -> 5 targets, and claim your section with python tools/claim.py claim <unit> <my-github-handle>.
 
-4. Work module-first & match code to 100% exact accuracy:
-   - Never use raw pseudocode as a middle step! Stage A (all 27 module outlines & WOW_STUB skeletons) is complete in docs/GAME_OUTLINE.md. If you have IDA Pro, run python tools/ida_sync.py --outline <module> first; otherwise inspect classes/fields in Zword + include/wow/.
-   - Never create numbered *_wave*.cpp files or lazy offset-number field names (like f23ac); use real descriptive names in include/wow/<module>.h and include/wow/stub.h stand-ins for unbuilt methods.
-   - Sync both verified names and struct layouts back via python tools/sync_zword_names.py (auto-pushes to IDA Pro too if configured).
-   - For 85%+ near-misses, run: python tools/permute_match.py <cpp> <func> --auto-flags --rounds 4 --beam 4 --apply (auto-detects all 6 Blizzard compiler profiles including /O2, /Od /Ob1 /Os /Oi, /std:c++14, and /fp:fast!).
-   - Whenever you crack a generic template helper, sweep it across all common strides with rust/decomp-turbo/target/release/decomp-turbo.exe match --obj.
-   - Only mark functions as matched in config/functions.csv when they are 100.00% byte-exact with zero guesses, duplicates, or overlapping sub-fragments.
+4. Work scripts-first & module-first (accuracy first, go as fast as possible):
+   - Always offload repetitive scanning, compiling, diffing, peeking, and banking to local CPU scripts (`tools/bank_matches.py`, `tools/boss_radar.py`, `tools/clean_ida_dump.py`, `tools/permute_match.py --auto-flags`, `tools/build_modules.py --only <mod>`).
+   - Never use raw pseudocode as a middle step! Stage A (all 27 module outlines & WOW_STUB skeletons) is complete in docs/GAME_OUTLINE.md. If you have live IDA Pro MCP (`ida-pro`), query it first (never close/reopen IDA for syncing); otherwise use Zword + include/wow/.
+   - Never create numbered *_wave*.cpp / *_b2.cpp batch files, raw byte-offset math dumps, or lazy offset-number field names (like f23ac); use real descriptive names in include/wow/<module>.h and include/wow/stub.h stand-ins for unbuilt methods.
+   - Always try 100% byte-exact (`status = matched`) first via local scripts + ONE run of `python tools/permute_match.py <cpp> <func> --auto-flags --rounds 4 --beam 4 --apply`. Bank exact matches with `python tools/bank_matches.py <cpp> --profile all --apply --dk --sync`.
+   - For non-critical gameplay/UI/render/audio functions with 100% IDA-verified exact logic blocked only by trivial compiler register coloring, bank honestly via `python tools/bank_matches.py --equivalent-from-cpp <cpp> --apply --dk --sync` (strictly separate from byte-exact `matched`!).
 
 5. Verify and open a Pull Request:
    - Run: python tools/dk.py --batch

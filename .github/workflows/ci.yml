@@ -15,12 +15,13 @@ jobs:
           python-version: "3.12"
       - name: Ensure no forbidden binaries are tracked
         run: |
-          if git ls-files | grep -E '\.(exe|dll|lib|obj|pdb|iso|zip|7z|rar)$|^(orig|extracted|scratch)/'; then
+          if git ls-files | grep -E '\.(exe|dll|lib|obj|pdb|iso|zip|7z|rar|\$\$\$)$|^(orig|extracted|scratch)/'; then
             echo "Forbidden binary or local scratch file found in git!"
             exit 1
           fi
-      - name: Run decomp tool checks and unit tests
+      - name: Run decomp tool checks, syntax checks, and unit tests
         run: |
+          python -m py_compile tools/dk.py tools/check.py tools/progress.py tools/bank_matches.py tools/boss_radar.py tools/build_modules.py tools/clean_ida_dump.py tools/func_cache.py
           python tools/check.py
           python tools/progress.py
           python -m unittest discover -s tests -v

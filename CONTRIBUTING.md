@@ -35,10 +35,14 @@ Thank you for helping with the Classic client decompilation! This file is the pr
 - **Built-in Rust Whale Radar & Exact Matcher (`rust/decomp-turbo/`):** Uses `iced-x86` and `rayon` to scan and rank large/giant unmatched functions in milliseconds AND run 16-thread exact `.obj` matching (`cargo build --release` inside `rust/decomp-turbo/`).
 - **Built-in Project Helper Kit:**
   - `include/wow/stub.h` — Clean `WOW_STUB` / `WOW_STUB_RET` stand-in macros for unbuilt module methods (replaces messy pseudocode while mapping whole modules and classes).
-  - `tools/dk.py` — One-button `[GREEN]` / `[RED]` checker (cached compile, exact verification, repo check, and progress update).
-  - `tools/ida_sync.py` + `tools/ida_env.py` — Optional IDA Pro Structure-First driver: builds a canonical `orig/wow_world_module.i64` pre-loaded with all verified names, `include/wow/*.h` struct layouts, RTTI vtables, and Blizzard source-file tags, and exports clean per-module class/vtable/signature outlines (`--outline <module>`).
-  - `tools/source_file_queue.py` — Ranks all 727+ open original Blizzard source files by Tier 1 -> 5 for file-by-file decompilation.
-  - `tools/build_modules.py` — Whole-module build & unified cross-header check (runs automatically inside `tools/dk.py --batch`).
+  - `tools/bank_matches.py` — One-button peek (`--peek 0xVA`), byte diff (`--diff 0xVA`), 16-thread exact scanner/banker (`<cpp> --profile all --apply --dk --sync`), and whole-file fast-lane banker (`--equivalent-from-cpp <cpp> --apply --dk --sync`) with automatic duplicate cleanup and scoreboard sync.
+  - `tools/boss_radar.py` — Pre-computes zero-overlap Tier 1–4 Mega-Bosses (`extracted/mega_boss_queue.json`, `--all-csv` for all 220+ unmapped `>=3KB` giants, `--check 0xVA...` for instant overlap checks).
+  - `tools/clean_ida_dump.py` — Instant summarizer, callee resolver, offset extractor, and line slicer for large IDA Pro MCP decompile outputs.
+  - `tools/dk.py` — One-button `[GREEN]` / `[RED]` checker (cached compile, hygiene guard, repo check, progress update, and auto-staged scoreboard files).
+  - `tools/ida_sync.py` + `tools/ida_env.py` — Optional IDA Pro Structure-First driver (and live `ida-pro` MCP compatible — auto-skips headless push cleanly while live IDA is open!).
+  - `tools/source_file_queue.py` — Ranks all 748+ open original Blizzard source files by Tier 1 -> 5 for file-by-file decompilation.
+  - `tools/build_modules.py` — Content-hash cached whole-module build & unified cross-header check (supports `--only <module>`, runs in `0.02s` when cached inside `tools/dk.py --batch`).
+  - `tools/proto_bulk_sweep.py` + `tools/sweep_rapidjson.py` — Local CPU bulk generators/sweepers for all 65 Battle.net `.proto` blueprints and official RapidJSON v1.1.0.
   - `tools/sync_zword_names.py` + `tools/sync_zword_types.py` — Exports verified function names AND `include/wow/*.h` struct layouts back into Zword so unknown functions show real callee and field names.
   - `tools/permute_match.py` + `tools/batch_compile.py` — Multi-core mega-pack auto-tweaker (`--auto-flags`, supports `#include` headers, defaults to MSVC `14.28`, auto-detects `/O2`, `/Od /Ob1 /Os /Oi`, `/fp:fast`, `/O1`).
   - `tools/auto_prep.py` — Refreshes your ranked target brief (`scratch/next_run_brief.txt`) and compact relay baton (`scratch/handoff_note.txt`).
@@ -57,6 +61,6 @@ Thank you for helping with the Classic client decompilation! This file is the pr
 
 1. **Never commit copyrighted files** (client `.exe`, `.dll`, game data, `orig/`, `extracted/`, `scratch/`, or leaked material).
 2. **Claim before you work** using `python tools/claim.py` so two contributors do not duplicate the same block.
-3. **100% exact matches only:** Never guess addresses, values, or mark near-misses as `matched`.
-4. **Work module-first & keep the repo tidy:** Map classes, field names, and virtual tables in `include/wow/` first, use `include/wow/stub.h` stand-ins instead of messy pseudocode or throwaway placeholder structs, and put throwaway experiments in `scratch/` (never `tools/`).
+3. **Accuracy-first (exact first, honest fast lane when needed):** Always attempt 100% byte-exact (`status = matched`) first (especially on critical Tier 1 `math`/`core`/`data`/`net` foundations). Never guess addresses or fake `matched`; non-critical 100% IDA-verified functions blocked only by trivial compiler register coloring may be banked honestly as `status = equivalent` (tracked separately from `matched`) via `tools/bank_matches.py --equivalent-from-cpp`.
+4. **Scripts-first, module-first & keep the repo tidy:** Run bulk sweeps and checks locally via scripts (`tools/bank_matches.py`, `tools/boss_radar.py`, `tools/clean_ida_dump.py`, `tools/permute_match.py --auto-flags`), map classes and field names in `include/wow/` first (never numbered `*_wave*.cpp`/`*_b2.cpp` batch files or raw byte-offset math), use `include/wow/stub.h` stand-ins instead of messy pseudocode, and put throwaway experiments in `scratch/` (never `tools/`).
 5. **Open a Pull Request:** Commit under your own GitHub account (never list AI tools as contributors), run `python tools/dk.py --batch` and `python -m unittest discover -s tests`, and include brief patch notes in your PR.
