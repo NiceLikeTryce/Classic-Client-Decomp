@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 229042,
+  "total_functions": 229033,
   "matched_functions": 90457,
-  "equivalent_functions": 157,
-  "wip_functions": 110873,
-  "total_bytes": 40083679,
+  "equivalent_functions": 194,
+  "wip_functions": 110850,
+  "total_bytes": 40075839,
   "matched_bytes": 11527951,
-  "equivalent_bytes": 67208,
-  "wip_bytes": 22033790,
-  "matched_percent_bytes": 28.7597,
-  "matched_percent_functions": 39.4936,
-  "rebuilt_percent_bytes": 28.9274,
+  "equivalent_bytes": 84061,
+  "wip_bytes": 22014399,
+  "matched_percent_bytes": 28.7653,
+  "matched_percent_functions": 39.4952,
+  "rebuilt_percent_bytes": 28.9751,
   "units": {
     "": {
       "total_f": 1417,
@@ -1373,13 +1373,13 @@
       "wip_f": 987
     },
     "src/game/block_078.cpp": {
-      "total_f": 1366,
-      "total_b": 222540,
+      "total_f": 1354,
+      "total_b": 221062,
       "matched_f": 75,
       "matched_b": 1735,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1036
+      "wip_f": 1028
     },
     "src/game/block_079.cpp": {
       "total_f": 1351,
@@ -1391,22 +1391,22 @@
       "wip_f": 1125
     },
     "src/game/block_080.cpp": {
-      "total_f": 1425,
-      "total_b": 233660,
+      "total_f": 1414,
+      "total_b": 230222,
       "matched_f": 90,
       "matched_b": 1294,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1102
+      "wip_f": 1098
     },
     "src/game/block_081.cpp": {
-      "total_f": 949,
-      "total_b": 143784,
+      "total_f": 926,
+      "total_b": 124007,
       "matched_f": 125,
       "matched_b": 5814,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 687
+      "wip_f": 676
     },
     "src/game/block_082.cpp": {
       "total_f": 1122,
@@ -4172,12 +4172,12 @@
       "wip_f": 0
     },
     "src/game/param_table_init.cpp": {
-      "total_f": 10,
-      "total_b": 4714,
+      "total_f": 47,
+      "total_b": 21567,
       "matched_f": 0,
       "matched_b": 0,
-      "equiv_f": 10,
-      "equiv_b": 4714,
+      "equiv_f": 47,
+      "equiv_b": 21567,
       "wip_f": 0
     },
     "src/game/parse_u64.cpp": {
