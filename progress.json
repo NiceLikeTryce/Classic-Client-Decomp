@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 228735,
+  "total_functions": 228704,
   "matched_functions": 90469,
-  "equivalent_functions": 447,
-  "wip_functions": 110397,
-  "total_bytes": 40053353,
+  "equivalent_functions": 449,
+  "wip_functions": 110368,
+  "total_bytes": 40050157,
   "matched_bytes": 11529336,
-  "equivalent_bytes": 208746,
-  "wip_bytes": 21884768,
-  "matched_percent_bytes": 28.7849,
-  "matched_percent_functions": 39.5519,
-  "rebuilt_percent_bytes": 29.3061,
+  "equivalent_bytes": 224055,
+  "wip_bytes": 21866992,
+  "matched_percent_bytes": 28.7872,
+  "matched_percent_functions": 39.5572,
+  "rebuilt_percent_bytes": 29.3467,
   "units": {
     "": {
       "total_f": 1417,
@@ -508,6 +508,15 @@
       "equiv_b": 0,
       "wip_f": 0
     },
+    "src/data/char_component_texture_layout.cpp": {
+      "total_f": 1,
+      "total_b": 8453,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 8453,
+      "wip_f": 0
+    },
     "src/data/data_od_island.cpp": {
       "total_f": 104,
       "total_b": 10642,
@@ -824,13 +833,13 @@
       "wip_f": 931
     },
     "src/game/block_016.cpp": {
-      "total_f": 1621,
-      "total_b": 235145,
+      "total_f": 1606,
+      "total_b": 227827,
       "matched_f": 164,
       "matched_b": 3128,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1211
+      "wip_f": 1198
     },
     "src/game/block_017.cpp": {
       "total_f": 1704,
@@ -887,13 +896,13 @@
       "wip_f": 827
     },
     "src/game/block_023.cpp": {
-      "total_f": 865,
-      "total_b": 228990,
+      "total_f": 847,
+      "total_b": 217803,
       "matched_f": 23,
       "matched_b": 411,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 722
+      "wip_f": 706
     },
     "src/game/block_024.cpp": {
       "total_f": 781,
@@ -7733,6 +7742,15 @@
       "matched_b": 762,
       "equiv_f": 37,
       "equiv_b": 7096,
+      "wip_f": 0
+    },
+    "src/render/gx_device_d3d12.cpp": {
+      "total_f": 1,
+      "total_b": 6856,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 6856,
       "wip_f": 0
     },
     "src/sound/fmod_celt.cpp": {
