@@ -82,6 +82,29 @@ struct ExactObjMatch {
 }
 
 #[derive(Serialize)]
+struct SiblingEntry {
+    real_va: String,
+    ida_va: String,
+    name: String,
+    size: usize,
+    unit: String,
+    insn_count: usize,
+    branch_count: usize,
+    call_count: usize,
+    callees: Vec<String>,
+}
+
+#[derive(Serialize)]
+struct SiblingReport {
+    elapsed_ms: u128,
+    seed_va: Option<String>,
+    required_callees: Vec<String>,
+    total_matches: usize,
+    total_bytes: usize,
+    siblings: Vec<SiblingEntry>,
+}
+
+#[derive(Serialize)]
 struct ObjMatchReport {
     elapsed_ms: u128,
     obj_files: usize,
@@ -553,14 +576,210 @@ fn run_match_mode(root: &Path, exe_override: Option<PathBuf>, obj_paths: &[PathB
     );
 }
 
+fn parse_hex_u64(s: &str) -> Option<u64> {
+    let t = s
+        .trim()
+        .strip_prefix("0x")
+        .or_else(|| s.trim().strip_prefix("0X"))
+        .unwrap_or(s.trim());
+    u64::from_str_radix(t, 16).ok()
+}
+
+fn extract_direct_callees(code: &[u8], va: u64) -> (usize, usize, usize, Vec<u64>) {
+    let mut decoder = Decoder::with_ip(64, code, va, DecoderOptions::NONE);
+    let mut insns = 0usize;
+    let mut branches = 0usize;
+    let mut calls = 0usize;
+    let mut targets: Vec<u64> = Vec::new();
+    let mut seen: HashSet<u64> = HashSet::new();
+    while decoder.can_decode() {
+        let insn = decoder.decode();
+        if insn.is_invalid() {
+            break;
+        }
+        insns += 1;
+        match insn.flow_control() {
+            FlowControl::ConditionalBranch => branches += 1,
+            FlowControl::Call => {
+                calls += 1;
+                let t = insn.near_branch_target();
+                if t >= CANON_BASE && seen.insert(t) {
+                    targets.push(t);
+                }
+            }
+            _ => {}
+        }
+    }
+    (insns, branches, calls, targets)
+}
+
+fn run_siblings_mode(
+    root: &Path,
+    exe_override: Option<PathBuf>,
+    seed_va: Option<u64>,
+    req_callees: &[u64],
+    min_size: usize,
+    max_branches: usize,
+    out_path: Option<PathBuf>,
+) {
+    let t0 = Instant::now();
+    let exe_path = exe_override
+        .or_else(|| find_default_exe(root))
+        .expect("Unpacked WoW binary not found");
+    let raw = fs::read(&exe_path).expect("Failed to read binary");
+    let text = find_text_section(&raw).expect("Failed to parse PE .text");
+    let t_bytes = &raw[text.raw_off..text.raw_off + text.raw_len];
+
+    let csv_path = root.join("config").join("functions.csv");
+    let (unmatched, by_va) = parse_csv_all(&csv_path).expect("Failed to parse CSV");
+
+    // Build sorted protected intervals (matched/equivalent) so every returned sibling is strictly prot=0
+    let mut prot: Vec<(u64, u64)> = Vec::new();
+    if let Ok(csv_text) = fs::read_to_string(&csv_path) {
+        let mut lines = csv_text.lines();
+        if let Some(hdr) = lines.next() {
+            let cols: Vec<&str> = hdr.split(',').collect();
+            let ia = cols.iter().position(|c| c.trim() == "address");
+            let isz = cols.iter().position(|c| c.trim() == "size");
+            let ist = cols.iter().position(|c| c.trim() == "status");
+            if let (Some(ia), Some(isz), Some(ist)) = (ia, isz, ist) {
+                for ln in lines {
+                    let p: Vec<&str> = ln.split(',').collect();
+                    if p.len() <= ist || p.len() <= isz {
+                        continue;
+                    }
+                    let st = p[ist].trim();
+                    if st.eq_ignore_ascii_case("matched") || st.eq_ignore_ascii_case("equivalent") {
+                        if let (Some(va), Ok(sz)) = (parse_hex_u64(p[ia]), p[isz].trim().parse::<u64>()) {
+                            prot.push((va, va + sz));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    prot.sort_unstable();
+
+    let mut targets: Vec<u64> = req_callees.to_vec();
+    if let Some(sva) = seed_va {
+        // Resolve seed size from CSV (either unmatched or already matched)
+        let seed_sz = unmatched
+            .iter()
+            .find(|r| r.addr == sva)
+            .map(|r| r.size)
+            .unwrap_or(512);
+        if sva >= text.va {
+            let off = (sva - text.va) as usize;
+            if off + seed_sz <= t_bytes.len() {
+                let (_, _, _, seed_calls) = extract_direct_callees(&t_bytes[off..off + seed_sz], sva);
+                for c in seed_calls {
+                    if !targets.contains(&c) {
+                        targets.push(c);
+                    }
+                }
+            }
+        }
+    }
+
+    if targets.is_empty() {
+        eprintln!("siblings mode requires --callee 0x14... and/or --va 0x14...");
+        return;
+    }
+
+    let mut hits: Vec<SiblingEntry> = unmatched
+        .par_iter()
+        .filter_map(|r| {
+            if r.size < min_size || r.addr < text.va {
+                return None;
+            }
+            let off = (r.addr - text.va) as usize;
+            if off + r.size > t_bytes.len() {
+                return None;
+            }
+            // Zero-overlap check against protected matched/equivalent intervals
+            let end = r.addr + r.size as u64;
+            let idx = prot.partition_point(|&(ps, _)| ps < end);
+            let lo = idx.saturating_sub(8);
+            let hi = (idx + 2).min(prot.len());
+            for &(ps, pe) in &prot[lo..hi] {
+                if ps < end && pe > r.addr {
+                    return None;
+                }
+            }
+            let (insns, branches, calls, callees) = extract_direct_callees(&t_bytes[off..off + r.size], r.addr);
+            if branches > max_branches {
+                return None;
+            }
+            // Match if function calls ALL required callees (when --callee given) or >=1 seed callee (when --va only)
+            let ok = if !req_callees.is_empty() {
+                req_callees.iter().all(|req| callees.contains(req))
+            } else {
+                let shared = targets.iter().filter(|t| callees.contains(t)).count();
+                shared >= targets.len().clamp(1, 2)
+            };
+            if !ok {
+                return None;
+            }
+            Some(SiblingEntry {
+                real_va: r.addr_hex.clone(),
+                ida_va: format!("0x{:X}", r.addr.saturating_sub(0xC00)),
+                name: r.name.clone(),
+                size: r.size,
+                unit: r.unit.clone(),
+                insn_count: insns,
+                branch_count: branches,
+                call_count: calls,
+                callees: callees.into_iter().take(8).map(|c| format_callee(c, &by_va)).collect(),
+            })
+        })
+        .collect();
+
+    hits.sort_by_key(|h| std::cmp::Reverse(h.size));
+    let total_bytes: usize = hits.iter().map(|h| h.size).sum();
+    let elapsed_ms = t0.elapsed().as_millis();
+
+    let report = SiblingReport {
+        elapsed_ms,
+        seed_va: seed_va.map(|v| format!("0x{v:X}")),
+        required_callees: targets.iter().map(|&c| format_callee(c, &by_va)).collect(),
+        total_matches: hits.len(),
+        total_bytes,
+        siblings: hits,
+    };
+
+    let out_file = out_path.unwrap_or_else(|| root.join("scratch").join("siblings.json"));
+    if let Some(parent) = out_file.parent() {
+        let _ = fs::create_dir_all(parent);
+    }
+    fs::write(&out_file, serde_json::to_string_pretty(&report).unwrap()).expect("Failed writing siblings JSON");
+
+    println!(
+        "decomp-turbo siblings: found {} zero-overlap funcs ({}B) in {}ms -> {}",
+        report.total_matches,
+        report.total_bytes,
+        report.elapsed_ms,
+        out_file.display()
+    );
+    for s in report.siblings.iter().take(15) {
+        println!(
+            "  {:6}B | REAL={} (IDA={}) | br={:<3} calls={:<3} | {}",
+            s.size, s.real_va, s.ida_va, s.branch_count, s.call_count, s.name
+        );
+    }
+}
+
 fn main() {
     let t0 = Instant::now();
     let args: Vec<String> = env::args().collect();
     let mut root = env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
     let mut min_size: usize = 512;
+    let mut max_branches: usize = 999999;
     let mut out_path: Option<PathBuf> = None;
     let mut exe_override: Option<PathBuf> = None;
     let mut match_mode = false;
+    let mut siblings_mode = false;
+    let mut seed_va: Option<u64> = None;
+    let mut req_callees: Vec<u64> = Vec::new();
     let mut obj_paths: Vec<PathBuf> = Vec::new();
 
     let mut i = 1;
@@ -568,6 +787,11 @@ fn main() {
         match args[i].as_str() {
             "match" => {
                 match_mode = true;
+                i += 1;
+            }
+            "siblings" => {
+                siblings_mode = true;
+                min_size = 32;
                 i += 1;
             }
             "whales" => {
@@ -578,7 +802,21 @@ fn main() {
                 i += 2;
             }
             "--min-size" if i + 1 < args.len() => {
-                min_size = args[i + 1].parse().unwrap_or(512);
+                min_size = args[i + 1].parse().unwrap_or(min_size);
+                i += 2;
+            }
+            "--max-branches" if i + 1 < args.len() => {
+                max_branches = args[i + 1].parse().unwrap_or(999999);
+                i += 2;
+            }
+            "--va" if i + 1 < args.len() => {
+                seed_va = parse_hex_u64(&args[i + 1]);
+                i += 2;
+            }
+            "--callee" if i + 1 < args.len() => {
+                if let Some(v) = parse_hex_u64(&args[i + 1]) {
+                    req_callees.push(v);
+                }
                 i += 2;
             }
             "--out" if i + 1 < args.len() => {
@@ -603,6 +841,10 @@ fn main() {
 
     if match_mode {
         run_match_mode(&root, exe_override, &obj_paths, out_path);
+        return;
+    }
+    if siblings_mode {
+        run_siblings_mode(&root, exe_override, seed_va, &req_callees, min_size, max_branches, out_path);
         return;
     }
 

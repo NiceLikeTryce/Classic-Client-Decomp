@@ -36,6 +36,7 @@ PROTECTED = {
     "oss_src",
     "proto_gen",
     "fast_tmp",
+    "sccache_cache",
 }
 
 

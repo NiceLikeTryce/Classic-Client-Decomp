@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 228562,
-  "matched_functions": 90654,
-  "equivalent_functions": 461,
-  "wip_functions": 110121,
-  "total_bytes": 40121917,
-  "matched_bytes": 11790903,
-  "equivalent_bytes": 389646,
-  "wip_bytes": 21650041,
-  "matched_percent_bytes": 29.3877,
-  "matched_percent_functions": 39.6628,
-  "rebuilt_percent_bytes": 30.3588,
+  "total_functions": 228494,
+  "matched_functions": 90660,
+  "equivalent_functions": 462,
+  "wip_functions": 110064,
+  "total_bytes": 40120252,
+  "matched_bytes": 11798814,
+  "equivalent_bytes": 390562,
+  "wip_bytes": 21641395,
+  "matched_percent_bytes": 29.4086,
+  "matched_percent_functions": 39.6772,
+  "rebuilt_percent_bytes": 30.3821,
   "units": {
     "": {
       "total_f": 1419,
@@ -445,6 +445,15 @@
       "equiv_b": 4184,
       "wip_f": 0
     },
+    "src/core/engine_cvars.cpp": {
+      "total_f": 3,
+      "total_b": 4145,
+      "matched_f": 3,
+      "matched_b": 4145,
+      "equiv_f": 0,
+      "equiv_b": 0,
+      "wip_f": 0
+    },
     "src/core/function_map_dtor.cpp": {
       "total_f": 3,
       "total_b": 436,
@@ -779,13 +788,13 @@
       "wip_f": 910
     },
     "src/game/block_009.cpp": {
-      "total_f": 1064,
-      "total_b": 224350,
+      "total_f": 1040,
+      "total_b": 221740,
       "matched_f": 27,
       "matched_b": 780,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 831
+      "wip_f": 810
     },
     "src/game/block_010.cpp": {
       "total_f": 1232,
@@ -914,13 +923,13 @@
       "wip_f": 696
     },
     "src/game/block_024.cpp": {
-      "total_f": 781,
-      "total_b": 202159,
+      "total_f": 780,
+      "total_b": 201643,
       "matched_f": 4,
       "matched_b": 37,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 587
+      "wip_f": 586
     },
     "src/game/block_025.cpp": {
       "total_f": 546,
@@ -941,13 +950,13 @@
       "wip_f": 421
     },
     "src/game/block_027.cpp": {
-      "total_f": 1592,
-      "total_b": 204096,
+      "total_f": 1588,
+      "total_b": 203450,
       "matched_f": 39,
       "matched_b": 1235,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1289
+      "wip_f": 1286
     },
     "src/game/block_028.cpp": {
       "total_f": 584,
@@ -1400,13 +1409,13 @@
       "wip_f": 974
     },
     "src/game/block_078.cpp": {
-      "total_f": 1354,
-      "total_b": 221062,
+      "total_f": 1348,
+      "total_b": 220566,
       "matched_f": 75,
       "matched_b": 1735,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1028
+      "wip_f": 1025
     },
     "src/game/block_079.cpp": {
       "total_f": 1351,
@@ -1481,22 +1490,22 @@
       "wip_f": 640
     },
     "src/game/block_087.cpp": {
-      "total_f": 1223,
-      "total_b": 188117,
+      "total_f": 1220,
+      "total_b": 187660,
       "matched_f": 23,
       "matched_b": 757,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 947
+      "wip_f": 944
     },
     "src/game/block_088.cpp": {
-      "total_f": 1102,
-      "total_b": 219237,
+      "total_f": 1072,
+      "total_b": 215076,
       "matched_f": 34,
       "matched_b": 612,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 865
+      "wip_f": 845
     },
     "src/game/block_089.cpp": {
       "total_f": 1317,
@@ -1589,13 +1598,13 @@
       "wip_f": 905
     },
     "src/game/block_099.cpp": {
-      "total_f": 1464,
-      "total_b": 225459,
+      "total_f": 1457,
+      "total_b": 223853,
       "matched_f": 33,
       "matched_b": 1041,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1153
+      "wip_f": 1147
     },
     "src/game/block_100.cpp": {
       "total_f": 1566,
@@ -11450,6 +11459,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 18138,
+      "wip_f": 0
+    },
+    "src/ui/subsystem_cvars.cpp": {
+      "total_f": 4,
+      "total_b": 4682,
+      "matched_f": 3,
+      "matched_b": 3766,
+      "equiv_f": 1,
+      "equiv_b": 916,
       "wip_f": 0
     },
     "src/world/gameobject_factory.cpp": {

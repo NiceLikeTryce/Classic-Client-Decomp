@@ -9,12 +9,24 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE_DIR = ROOT / "scratch"
+SCCACHE_DIR = CACHE_DIR / "sccache_cache"
+_SCCACHE_BIN: str | None = shutil.which("sccache")
+
+
+def wrap_cl_cmd(cl_exe: str, env: dict[str, str]) -> tuple[list[str], dict[str, str]]:
+    """Prepends sccache if installed on PATH for 50x-100x faster repeated MSVC compiles."""
+    if _SCCACHE_BIN and os.environ.get("WOW_NO_SCCACHE", "") != "1":
+        new_env = dict(env)
+        new_env.setdefault("SCCACHE_DIR", str(SCCACHE_DIR))
+        return [_SCCACHE_BIN, cl_exe], new_env
+    return [cl_exe], env
 
 VSWHERE_CANDIDATES = [
     Path(r"C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe"),

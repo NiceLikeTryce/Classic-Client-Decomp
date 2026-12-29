@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import match as m  # noqa: E402
-from msvc_env import get_msvc_env  # noqa: E402
+from msvc_env import get_msvc_env, wrap_cl_cmd  # noqa: E402
 from scratch_dir import make_temp_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -50,9 +50,10 @@ def _compile_file(
     flags = list(opt_flags) if opt_flags else list(DEFAULT_OPT_FLAGS)
     if not any(f.lower().startswith("/std:") for f in flags):
         flags.append("/std:c++17")
+    cl_prefix, env = wrap_cl_cmd(cl_exe, env)
     proc = subprocess.run(
         [
-            cl_exe,
+            *cl_prefix,
             "/nologo",
             "/c",
             *flags,

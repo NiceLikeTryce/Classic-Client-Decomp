@@ -31,7 +31,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from msvc_env import get_msvc_env  # noqa: E402
+from msvc_env import get_msvc_env, wrap_cl_cmd  # noqa: E402
 from scratch_dir import make_temp_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -70,9 +70,10 @@ def collect_wow_headers() -> list[Path]:
 
 def _compile_one(args: tuple[Path, Path, str, dict[str, str]]) -> tuple[str, bool, str]:
     cpp, obj, cl_exe, env = args
+    cl_prefix, env = wrap_cl_cmd(cl_exe, env)
     proc = subprocess.run(
         [
-            cl_exe,
+            *cl_prefix,
             "/nologo",
             "/c",
             "/O2",

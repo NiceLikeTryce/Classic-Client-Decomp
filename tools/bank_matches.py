@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import csv
+import difflib
 import json
 import os
 import re
@@ -42,7 +43,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import match as match_mod  # noqa: E402
-from msvc_env import get_msvc_env  # noqa: E402
+from msvc_env import get_msvc_env, wrap_cl_cmd  # noqa: E402
 from scratch_dir import make_temp_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -68,8 +69,9 @@ def compile_cpp(
     opt_flags: list[str],
 ) -> tuple[bool, str]:
     cl_exe, env = get_msvc_env(msvc_ver)
+    cl_prefix, env = wrap_cl_cmd(cl_exe, env)
     cmd = [
-        cl_exe,
+        *cl_prefix,
         "/nologo",
         "/c",
         *opt_flags,
@@ -540,16 +542,51 @@ def do_diff_mode(cpp_path: Path, va_hex: str, func_filter: str, msvc_ver: str, p
     except OSError:
         pass
 
-    diffs = []
-    n = min(len(fn_bytes), len(target))
-    for i in range(n):
-        if i in relocs:
-            continue
-        if fn_bytes[i] != target[i]:
-            diffs.append((i, fn_bytes[i], target[i]))
-    print(f"First {min(16, len(diffs))} byte diffs (offset: compiled vs orig):")
-    for off, cb, ob in diffs[:16]:
-        print(f"  +0x{off:04X}: got 0x{cb:02X}, want 0x{ob:02X}")
+    # Side-by-side Capstone instruction-level assembly diff (much clearer than raw hex!)
+    printed_asm = False
+    try:
+        import capstone  # type: ignore
+
+        md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+
+        def _norm_insns(buf: bytes) -> list[str]:
+            out = []
+            for ins in md.disasm(buf, 0):
+                # Mask rip-relative / call target addresses so reloc diffs don't clutter structural diffs
+                op = re.sub(r"0x[0-9a-fA-F]{4,}", "0xREL", ins.op_str) if ins.mnemonic in ("call", "jmp") or "[rip" in ins.op_str else ins.op_str
+                out.append(f"{ins.mnemonic:<7} {op}")
+            return out
+
+        got_asm = _norm_insns(fn_bytes)
+        want_asm = _norm_insns(target)
+        sm = difflib.SequenceMatcher(None, got_asm, want_asm)
+        diff_lines = []
+        for tag, i1, i2, j1, j2 in sm.get_opcodes():
+            if tag == "equal":
+                continue
+            for k in range(i1, i2):
+                diff_lines.append(f"  - [got  #{k:03d}] {got_asm[k]}")
+            for k in range(j1, j2):
+                diff_lines.append(f"  + [want #{k:03d}] {want_asm[k]}")
+        if diff_lines:
+            print(f"Instruction diff ({len(diff_lines)} changed lines, showing first 24):")
+            for dl in diff_lines[:24]:
+                print(dl)
+            printed_asm = True
+    except ImportError:
+        pass
+
+    if not printed_asm:
+        diffs = []
+        n = min(len(fn_bytes), len(target))
+        for i in range(n):
+            if i in relocs:
+                continue
+            if fn_bytes[i] != target[i]:
+                diffs.append((i, fn_bytes[i], target[i]))
+        print(f"First {min(16, len(diffs))} byte diffs (offset: compiled vs orig):")
+        for off, cb, ob in diffs[:16]:
+            print(f"  +0x{off:04X}: got 0x{cb:02X}, want 0x{ob:02X}")
 
     if cnt >= 2:
         try:
