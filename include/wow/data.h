@@ -1398,6 +1398,305 @@ void BnlDlServerSetLogPerformance(BnlDlServerPerfEntry* entry);
 void BnlTlsNetworkRegisterServerKey(BnlTlsNetworkImpl* net, const char* hostName,
                                     const void* certBuf, u64 certLen, const void* keyBuf, u64 keyLen);
 
+// --- High-Yield Tier 1 Data Wave 3 Shared Blueprints ---
+
+struct TactVfsFileTreeState {
+    const void* vtable;             // +0x00
+    volatile long refCount;         // +0x08
+    u32 pad0C;                      // +0x0C
+    u64 pad10[2];                   // +0x10..+0x1F
+    void* encodingHandler;          // +0x20 (32)
+    u64 pad28[6];                   // +0x28..+0x57
+    u64 subManifestArgA;            // +0x58 (88)
+    u64 subManifestArgB;            // +0x60 (96)
+    u64 subManifestArgC;            // +0x68 (104)
+    u64 pad70;                      // +0x70
+    u8 allowTraversal;              // +0x78 (120)
+    u8 pad79[7];                    // +0x79..+0x7F
+    void* manifestReader;           // +0x80 (128)
+    u64 rootPathMeta;               // +0x88 (136)
+};
+static_assert(offsetof(TactVfsFileTreeState, encodingHandler) == 32, "TactVfsFileTreeState::encodingHandler");
+static_assert(offsetof(TactVfsFileTreeState, allowTraversal) == 120, "TactVfsFileTreeState::allowTraversal");
+static_assert(offsetof(TactVfsFileTreeState, manifestReader) == 128, "TactVfsFileTreeState::manifestReader");
+
+struct TactVfsFileOpenArgs {
+    TactVfsCFileOwner* owner;       // +0x00
+};
+static_assert(sizeof(TactVfsFileOpenArgs) == 8, "TactVfsFileOpenArgs size mismatch");
+
+struct TactEncryptedCodecNode {
+    u8 keyBytes[16];                // +0x00..+0x0F
+    u64 keyLen;                     // +0x10 (16)
+    u8 ivBytes[16];                 // +0x18..+0x27 (24..39)
+    u64 ivLen;                      // +0x28 (40)
+    u64 pad30;                      // +0x30
+    u32 cipherMode;                 // +0x38 (56)
+    u8 pad3C[284];                  // +0x3C..+0x157
+    u64 headerBytesConsumed;        // +0x158 (344)
+    void* innerDecoder;             // +0x160 (352)
+    u16 stateFlags;                 // +0x168 (360)
+    u8 pad16A[6];                   // +0x16A..+0x16F
+    void* slabHeader;               // +0x170 (368)
+};
+static_assert(sizeof(TactEncryptedCodecNode) == 376, "TactEncryptedCodecNode size mismatch");
+static_assert(offsetof(TactEncryptedCodecNode, cipherMode) == 56, "TactEncryptedCodecNode::cipherMode");
+static_assert(offsetof(TactEncryptedCodecNode, innerDecoder) == 352, "TactEncryptedCodecNode::innerDecoder");
+static_assert(offsetof(TactEncryptedCodecNode, slabHeader) == 368, "TactEncryptedCodecNode::slabHeader");
+
+struct TactDirIterNode {
+    const void* vtable;             // +0x00
+    volatile long refCount;         // +0x08
+    u32 pad0C;                      // +0x0C
+    u8 mutex[8];                    // +0x10 (16)
+    void* fsHost;                   // +0x18 (24)
+    void* dirHandle;                // +0x20 (32)
+    u8 entryData[260];              // +0x28..+0x12B (40..299)
+    u8 endReached;                  // +0x12C (300)
+    u8 pad12D[3];                   // +0x12D..+0x12F
+    u32 iterError;                  // +0x130 (304)
+    u32 pad134;                     // +0x134
+    void* slabHeader;               // +0x138 (312)
+};
+static_assert(sizeof(TactDirIterNode) == 320, "TactDirIterNode size mismatch");
+static_assert(offsetof(TactDirIterNode, dirHandle) == 32, "TactDirIterNode::dirHandle");
+static_assert(offsetof(TactDirIterNode, endReached) == 300, "TactDirIterNode::endReached");
+static_assert(offsetof(TactDirIterNode, slabHeader) == 312, "TactDirIterNode::slabHeader");
+
+struct TactPatchStatNode {
+    TactPatchStatNode* parent;      // +0x00
+    TactPatchStatNode* left;        // +0x08
+    TactPatchStatNode* right;       // +0x10
+    u64 pad18;                      // +0x18
+    u32 tactError;                  // +0x20 (dword[8])
+    u32 pad24;                      // +0x24
+    u32 occurrenceCount;            // +0x28 (dword[10])
+    u32 pad2C;                      // +0x2C
+    const char* pkeysStr;           // +0x30 (qword[6])
+};
+static_assert(offsetof(TactPatchStatNode, tactError) == 32, "TactPatchStatNode::tactError");
+static_assert(offsetof(TactPatchStatNode, occurrenceCount) == 40, "TactPatchStatNode::occurrenceCount");
+static_assert(offsetof(TactPatchStatNode, pkeysStr) == 48, "TactPatchStatNode::pkeysStr");
+
+struct TactPatchErrorGroupNode {
+    TactPatchErrorGroupNode* parent;// +0x00
+    TactPatchErrorGroupNode* left;  // +0x08
+    TactPatchErrorGroupNode* right; // +0x10
+    u64 pad18;                      // +0x18
+    const char* errorLabel;         // +0x20 (qword[4])
+    u64 pad28[4];                   // +0x28..+0x47
+    TactPatchStatNode* statTreeHead;// +0x48 (qword[9])
+};
+static_assert(offsetof(TactPatchErrorGroupNode, errorLabel) == 32, "TactPatchErrorGroupNode::errorLabel");
+static_assert(offsetof(TactPatchErrorGroupNode, statTreeHead) == 72, "TactPatchErrorGroupNode::statTreeHead");
+
+struct TactPatchHandlerObj {
+    const void* vtable;             // +0x00
+    u64 pad08;                      // +0x08
+    void* refDepA;                  // +0x10 (qword[2])
+    void* refDepB;                  // +0x18 (qword[3])
+    void* refDepC;                  // +0x20 (qword[4])
+    u64 pad28[20];                  // +0x28..+0xC7
+    TactPatchErrorGroupNode* treeRoot; // +0xC8 (qword[25])
+    TactPatchErrorGroupNode* treeFirst;// +0xD0 (qword[26])
+};
+static_assert(offsetof(TactPatchHandlerObj, refDepC) == 32, "TactPatchHandlerObj::refDepC");
+static_assert(offsetof(TactPatchHandlerObj, treeRoot) == 200, "TactPatchHandlerObj::treeRoot");
+
+struct TactResidencyReq {
+    u32 flags;                      // +0x00
+    u32 pad04;                      // +0x04
+    u64 pad08[3];                   // +0x08..+0x1F
+    u64* outSpans;                  // +0x20 (32)
+    u64 spanOffset;                 // +0x28 (40)
+    u64 spanLength;                 // +0x30 (48)
+    u64 maxSpans;                   // +0x38 (56)
+    u64 outSpanCount;               // +0x40 (64)
+};
+static_assert(offsetof(TactResidencyReq, outSpans) == 32, "TactResidencyReq::outSpans");
+static_assert(offsetof(TactResidencyReq, outSpanCount) == 64, "TactResidencyReq::outSpanCount");
+
+struct TactEncodedFileBase {
+    u8 pad00[72];                   // +0x00..+0x47
+    u64 logicalFileSize;            // +0x48 (72)
+    u8 pad50[72];                   // +0x50..+0x97
+    void* underlyingFile;           // +0x98 (152)
+    u64 padA0[2];                   // +0xA0..+0xAF
+    u8 decoderState[64];            // +0xB0 (176)
+};
+static_assert(offsetof(TactEncodedFileBase, logicalFileSize) == 72, "TactEncodedFileBase::logicalFileSize");
+static_assert(offsetof(TactEncodedFileBase, underlyingFile) == 152, "TactEncodedFileBase::underlyingFile");
+static_assert(offsetof(TactEncodedFileBase, decoderState) == 176, "TactEncodedFileBase::decoderState");
+
+struct TactVfsManifestLinkReader {
+    const u8* manifestBuf;          // +0x00
+    u64 pad08[6];                   // +0x08..+0x37
+    u64 fileTableBase;              // +0x38 (qword[7])
+    u64 fileTableSize;              // +0x40 (qword[8])
+};
+static_assert(offsetof(TactVfsManifestLinkReader, fileTableBase) == 56, "TactVfsManifestLinkReader::fileTableBase");
+
+struct TactQueryFileObj {
+    u64 pad00[2];                   // +0x00..+0x0F
+    TactHashKey24 fileKey;          // +0x10..+0x27 (16..39)
+    u64 pad28[8];                   // +0x28..+0x67
+    void* handler;                  // +0x68 (104)
+    u64 fileSize;                   // +0x70 (112)
+    u64 writePos;                   // +0x78 (120)
+    u32 stickyError;                // +0x80 (128)
+    u32 pad84;                      // +0x84
+    u8 queryCtx[48];                // +0x88..+0xB7 (136..183)
+    u32 queryFlags;                 // +0xB8 (184)
+    u8 readOnlyFlag;                // +0xBC (188)
+    u8 padBD[3];                    // +0xBD..+0xBF
+};
+static_assert(offsetof(TactQueryFileObj, handler) == 104, "TactQueryFileObj::handler");
+static_assert(offsetof(TactQueryFileObj, stickyError) == 128, "TactQueryFileObj::stickyError");
+static_assert(offsetof(TactQueryFileObj, readOnlyFlag) == 188, "TactQueryFileObj::readOnlyFlag");
+
+struct TactEncodingQueryParams {
+    u32 opFlags;                    // +0x00
+    TactHashKey24 ckey;             // +0x04..+0x1B
+    u32 pad1C;                      // +0x1C
+    u64 spanOffset;                 // +0x20 (32)
+    u64 spanLength;                 // +0x28 (40)
+    u64 pad30;                      // +0x30
+    void* dataPtr;                  // +0x38 (56)
+    u64 pad40;                      // +0x40
+    u32 queryFlags;                 // +0x48 (72)
+    u32 pad4C;                      // +0x4C
+};
+static_assert(offsetof(TactEncodingQueryParams, dataPtr) == 56, "TactEncodingQueryParams::dataPtr");
+static_assert(offsetof(TactEncodingQueryParams, queryFlags) == 72, "TactEncodingQueryParams::queryFlags");
+
+struct TactPsvHeaderColDesc {
+    const char* name;               // +0x00
+    u32 fieldType;                  // +0x08
+    u32 colIndex;                   // +0x0C
+    u32 widthBits;                  // +0x10
+    u32 pad14;                      // +0x14
+};
+static_assert(sizeof(TactPsvHeaderColDesc) == 24, "TactPsvHeaderColDesc size mismatch");
+
+struct TactPsvHeaderObj {
+    u64 pad00[2];                   // +0x00..+0x0F
+    TactPsvHeaderColDesc* cols;     // +0x10 (qword[2])
+    u64 colCount;                   // +0x18 (qword[3])
+    char* rawLineBuf;               // +0x20 (qword[4])
+};
+static_assert(offsetof(TactPsvHeaderObj, cols) == 16, "TactPsvHeaderObj::cols");
+static_assert(offsetof(TactPsvHeaderObj, rawLineBuf) == 32, "TactPsvHeaderObj::rawLineBuf");
+
+struct TactPsvHookNode {
+    TactPsvHookNode* prev;          // +0x00
+    TactPsvHookNode* next;          // +0x08
+    u64 hookFnSlot;                 // +0x10 (16)
+};
+static_assert(sizeof(TactPsvHookNode) == 24, "TactPsvHookNode size mismatch");
+
+struct TactPsvReaderObj {
+    u64 pad00;                      // +0x00
+    u8 headerState[152];            // +0x08..+0x9F (8..159)
+    TactPsvFieldVec columns;        // +0xA0..+0xB7 (160..183 -> qword[20..22])
+    TactPsvHookNode hookList;       // +0xB8..+0xCF (184..207)
+    u64 padD0[3];                   // +0xD0..+0xE7
+    u8 hooksDoneFlag;               // +0xE8 (232)
+    u8 padE9[7];                    // +0xE9..+0xEF
+};
+static_assert(offsetof(TactPsvReaderObj, columns) == 160, "TactPsvReaderObj::columns");
+static_assert(offsetof(TactPsvReaderObj, hookList) == 184, "TactPsvReaderObj::hookList");
+static_assert(offsetof(TactPsvReaderObj, hooksDoneFlag) == 232, "TactPsvReaderObj::hooksDoneFlag");
+
+struct TactIndexReconBucket {
+    u32 totalRecords;               // +0x00
+    u32 pad04;                      // +0x04
+    u8* chunks[2048];               // +0x08..
+};
+static_assert(offsetof(TactIndexReconBucket, chunks) == 8, "TactIndexReconBucket::chunks");
+
+struct TactIndexReconstructor {
+    u64 pad00;                      // +0x00
+    TactIndexReconBucket* bucket;   // +0x08
+};
+static_assert(offsetof(TactIndexReconstructor, bucket) == 8, "TactIndexReconstructor::bucket");
+
+struct TactClientHandlerObj {
+    u64 pad00[2];                   // +0x00..+0x0F
+    const void* statusSinkVt;       // +0x10 (qword[2])
+    u64 pad18;                      // +0x18
+    void* observer;                 // +0x20 (qword[4])
+    u64 pad28[117];                 // +0x28..+0x3CF
+    TactHashKey24 cdnConfigKey;     // +0x3D0..+0x3E7 (qword[122..124] = +976)
+    TactHashKey24* archivesA;       // +0x3E8 (qword[125])
+    u64 pad3F0;                     // +0x3F0 (qword[126])
+    u64 archivesACount;             // +0x3F8 (qword[127])
+    TactHashKey24* archivesB;       // +0x400 (qword[128])
+    u64 pad408;                     // +0x408 (qword[129])
+    u64 archivesBCount;             // +0x410 (qword[130])
+    u64 pad418[40];                 // +0x418..+0x557
+    void* fetcherCtx;               // +0x558 (qword[171])
+};
+static_assert(offsetof(TactClientHandlerObj, cdnConfigKey) == 976, "TactClientHandlerObj::cdnConfigKey");
+static_assert(offsetof(TactClientHandlerObj, archivesACount) == 1016, "TactClientHandlerObj::archivesACount");
+static_assert(offsetof(TactClientHandlerObj, fetcherCtx) == 1368, "TactClientHandlerObj::fetcherCtx");
+
+struct BnlSharedSocketPair {
+    void* socketObj;                // +0x00
+    TactSharedCtrl* ctrl;           // +0x08
+};
+static_assert(sizeof(BnlSharedSocketPair) == 16, "BnlSharedSocketPair size mismatch");
+
+struct Db2MountDisplaySlots {
+    u32 slotCount;                  // +0x00
+    u16 flags;                      // +0x04
+    u16 pad06;                      // +0x06
+    void* records[5];               // +0x08..+0x2F (8..47)
+};
+static_assert(sizeof(Db2MountDisplaySlots) == 48, "Db2MountDisplaySlots size mismatch");
+
+struct Db2AuraVisualEntry {
+    u8 pad00[60];                   // +0x00..+0x3B
+    u32 spellId;                    // +0x3C (60)
+    u8 pad40[36];                   // +0x40..+0x63
+    u32 auraFlags;                  // +0x64 (100)
+};
+static_assert(offsetof(Db2AuraVisualEntry, spellId) == 60, "Db2AuraVisualEntry::spellId");
+static_assert(offsetof(Db2AuraVisualEntry, auraFlags) == 100, "Db2AuraVisualEntry::auraFlags");
+
+// Wave 3 Tier 1 [data] Function Declarations (25 heavyweights)
+u32 TactVfsFileTreeOpen(TactVfsFileTreeState* tree, void** outFile, const void* pathSpec, u32 openFlags);
+u32 TactFreeListCreateEncryptedCodec(TactEncryptedCodecNode** outCodec, const u8* hdrBuf, u64 hdrLen,
+                                     u64* outConsumed, u64* outNeedBytes, void* keyProvider, u64 keyCtx);
+u32 TactFreeListOpenDirectoryIter(void* fsHost, TactDirIterNode** outIter, const void* pathSpec);
+u32 TactVfsCFileOpenWithPatch(TactVfsFileOpenArgs* args, void* queryCtrl, TactVfsCFileContext* ctx);
+const void* TactPatchHandlerDestroyAndLog(TactPatchHandlerObj* handler);
+u32 TactEncodedFileQueryResidency(TactEncodedFileBase* file, TactResidencyReq* req);
+void* TactVfsManifestReadLinkTarget(TactVfsManifestLinkReader* reader, void* outPath, u64 entryOffset);
+u32 TactQueryFileWriteSpan(TactQueryFileObj* file, const void* dataBuf, u64 writeLen);
+TactQueryResult32* TactEncodingHandlerDispatchQuery(TactEncodingHandlerHost* host, TactQueryResult32* outRes,
+                                                    const TactEncodingQueryParams* params,
+                                                    const TactHashKey24* ekey, u64 totalSize);
+
+u64* BnlMutexCreateNamedHandle(u64* outHandle, const char* rawName, u8* outCreatedNew,
+                               u32* outWinError, u8 initialOwner);
+u32 TactContainerMapIndexError(u32 indexErr);
+u8 TactPsvReadStreamRows(TactPsvReaderObj* reader, void* stream, void* outRowList, void* metaSink);
+void TactIndexReconstructorScanBuffer(TactIndexReconstructor* recon, const u8* buf, u64 bufLen, u64 baseOffset);
+u8 TactPsvHeaderParseColumns(TactPsvHeaderObj* hdr);
+u32 BnlNetworkWrapAcceptedSocket(BnlNetworkImpl* net, BnlSharedSocketPair* outSock, void* factoryCtx, u64 osHandle);
+u64 TactPsvAddFlavorStringColumn(TactPsvReaderObj* reader, const char* colName, i32 memberOff, i32 requiredFlag);
+u32 TactEncoderFrameInitSingleBlock(TactEncoderFrameState** outFrame, u64 unused, i32 rawFlag, void* codec);
+u32 TactClientHandlerLoadCdnConfig(TactClientHandlerObj* client);
+
+u8 Db2UnitSpellVisualRefresh(void* unitObj);
+u32 Db2SpellKitGetCastDelay(void* casterObj, i32 spellVisualKitId);
+u64 SplineMoveStateApplyUpdate(void* moveState, i32 serverTime, const void* packetData);
+void Db2CreatureDisplayBuildModel(void* modelSink, u32 displayId, const u32* customChoices);
+Db2MountDisplaySlots* Db2LookupMountDisplaySlots(Db2MountDisplaySlots* outSlots, i32 mountId, u8 flag);
+u32 Db2LuaGetCharFeatureInfo(void* luaState, i32 chrModelId, u32 raceBit, i32 skipIndex,
+                             i32 ownedMask, i32 filterMask, i32 activeMask);
+u8 Db2AuraHasVisualFlag(void* unusedHost, i32 includeHidden, const Db2AuraVisualEntry* aura);
+
 struct TactEncodingWrapper {
     u8 pad0[0x10];                    // +0x00..+0x0F
     TactEncodingTable* impl;          // +0x10 (verified at 0x14217ACD0..0x14217AD60)
