@@ -43,8 +43,18 @@ extern "C" {
     void  dl_prune_hosts_142554150(StandardDownloader* self, const int64_t* now);
     void  dl_pump_pending_142554070(StandardDownloader* self);
     void  dl_schedule_tick_142553520(StandardDownloader* self);
+    void  dl_lock_init_1404E0D20(void* lock);
+    void* dl_smem_alloc_plain_14020A0E0(size_t sz, int align, const char* file, u32 hash, int line);
+    void* dl_pool_new_14254A430(void* pool, size_t sz);
+    const char* dl_server_set_name_140535CE0(void* server_set);
+    void  dl_cancel_pending_for_set_142547BD0(DlDownloadList* list, DlSharedPtr* server_set);
+    void* dl_server_set_ctor_142557420(void* mem, const DlServerSetCreateParams* params);
     extern void* g_dl_shutdown_task_vtable;
     extern void* g_dl_shutdown_cb_task_vtable;
+    extern void* g_dl_tick_freelist_vtable;
+    extern void* g_dl_tick_task_vtable;
+    extern void* g_dl_host_tracker_vtable;
+    extern void* g_dl_server_set_ref_vtable;
 }
 
 static const char kDlFile[] =
@@ -736,6 +746,455 @@ extern "C" void dl_remove_fetch_14254F690(DlDownloadState* dl, u64 fetch_id) noe
             reinterpret_cast<RelFn>(vtbl[3])(owner_ref);
         }
     }
+}
+
+static const char kDlActiveListTag[] =
+    ".?AU?$list_node@V?$intrusive_ptr@VActiveDownload@StandardDownloaderImpl@bnl@@@blz@@@blz@@";
+static const char kDlServerSetListTag[] =
+    ".?AU?$list_node@V?$shared_ptr@VStandardDownloadServerSet@bnl@@@blz@@@blz@@";
+static const char kDlSharedPtrFile[] =
+    "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Build-Packages\\blz\\3.11.6\\include\\blz\\mem_shared_ptr.h";
+
+static __forceinline void dl_release_shared(DlRefCount* ref) noexcept {
+    if (ref && _InterlockedExchangeAdd(&ref->strong, -1) == 1) {
+        using RelFn = void (*)(DlRefCount*);
+        auto vtbl = *reinterpret_cast<void***>(ref);
+        reinterpret_cast<RelFn>(vtbl[2])(ref);
+        if (_InterlockedExchangeAdd(&ref->weak, -1) == 1) {
+            reinterpret_cast<RelFn>(vtbl[3])(ref);
+        }
+    }
+}
+
+static __forceinline void dl_release_weak(DlRefCount* ref) noexcept {
+    if (ref && _InterlockedExchangeAdd(&ref->weak, -1) == 1) {
+        using RelFn = void (*)(DlRefCount*);
+        auto vtbl = *reinterpret_cast<void***>(ref);
+        reinterpret_cast<RelFn>(vtbl[3])(ref);
+    }
+}
+
+static __forceinline bool dl_lock_weak(DlRefCount* ref, void* src_ptr, void** out_ptr, DlRefCount** out_ref) noexcept {
+    if (ref) {
+        for (;;) {
+            long s = ref->strong;
+            if (!s) break;
+            if (_InterlockedCompareExchange(&ref->strong, s + 1, s) == s) {
+                *out_ptr = src_ptr;
+                *out_ref = ref;
+                return true;
+            }
+        }
+    }
+    *out_ptr = nullptr;
+    *out_ref = nullptr;
+    return false;
+}
+
+static __forceinline void dl_cstr_eq_len(const char* a, u64 a_len, const char* b, bool* eq) noexcept {
+    u64 b_len = 0;
+    while (b[b_len]) ++b_len;
+    u64 cmp_len = b_len < a_len ? b_len : a_len;
+    bool same = true;
+    for (u64 i = 0; i < cmp_len; ++i) {
+        if (a[i] != b[i]) { same = false; break; }
+    }
+    *eq = same && (static_cast<u32>(a_len) == static_cast<u32>(b_len));
+}
+
+// 0x14254C900 (REAL_VA 0x14254D500, 1,297B) - StandardDownloaderImpl::CancelByHost
+extern "C" void dl_cancel_by_host_14254D500(StandardDownloader* self, const DlBlzString* host_name) noexcept {
+    DlListHead to_cancel;
+    to_cancel.prev = reinterpret_cast<DlListNode*>(&to_cancel);
+    to_cancel.next = reinterpret_cast<DlListNode*>(&to_cancel);
+    u64 cancel_count = 0;
+    DlSharedPtr matched_set = {nullptr, nullptr};
+
+    dl_lock_1404E0D10(self->host_lock);
+    DlServerSetNode* found = nullptr;
+    for (DlServerSetNode* n = self->server_sets.next;
+         n != reinterpret_cast<DlServerSetNode*>(&self->server_sets);
+         n = n->next) {
+        const char* nm = dl_server_set_name_140535CE0(n->set.ptr);
+        bool eq = false;
+        dl_cstr_eq_len(host_name->data, host_name->size, nm, &eq);
+        if (eq) { found = n; break; }
+    }
+
+    if (!found) {
+        dl_unlock_1404E0D40(self->host_lock);
+    } else {
+        void* p = nullptr;
+        DlRefCount* r = nullptr;
+        dl_lock_weak(found->set.ref, found->set.ptr, &p, &r);
+        DlRefCount* old = matched_set.ref;
+        matched_set.ptr = p;
+        matched_set.ref = r;
+        dl_release_shared(old);
+        dl_unlock_1404E0D40(self->host_lock);
+
+        for (DlListNode* n = self->active_downloads.head.next;
+             n != reinterpret_cast<DlListNode*>(&self->active_downloads.head);
+             n = n->next) {
+            auto* dl = static_cast<DlDownloadState*>(n->value);
+            void* dp = nullptr;
+            DlRefCount* dr = nullptr;
+            bool match = false;
+            if (dl_lock_weak(dl->m_owner_ref, dl->m_owner, &dp, &dr)) {
+                match = (dp == matched_set.ptr);
+                dl_release_shared(dr);
+            } else {
+                match = (matched_set.ptr == nullptr);
+            }
+            if (match) {
+                u32 h = dl_fnv1a_32(kDlActiveListTag);
+                auto* cn = static_cast<DlListNode*>(
+                    dl_smem_alloc_hash_14020B0A0(sizeof(DlListNode), 11, kDlActiveListTag, h, -6, 0));
+                if (cn) {
+                    cn->value = dl;
+                    _InterlockedExchangeAdd(&dl->refs, 1);
+                }
+                cn->prev = to_cancel.prev;
+                cn->next = reinterpret_cast<DlListNode*>(&to_cancel);
+                to_cancel.prev = cn;
+                cn->prev->next = cn;
+                ++cancel_count;
+            }
+        }
+
+        for (DlListNode* cn = to_cancel.next; cn != reinterpret_cast<DlListNode*>(&to_cancel); cn = cn->next) {
+            auto* dl = static_cast<DlDownloadState*>(cn->value);
+            dl_mark_cancelled_14254EDB0(dl, 1);
+            for (DlFetchNode* f = dl->m_fetch_head.next;
+                 f != reinterpret_cast<DlFetchNode*>(&dl->m_fetch_head);
+                 f = f->next) {
+                if (!f->cancelled) {
+                    u32 err = dl_cancel_fetch_14254B730(dl, f->fetch_id);
+                    if (err) dl_log_cancel_err(f->fetch_id, err, 1524);
+                    f->cancelled = 1;
+                }
+            }
+        }
+        dl_cancel_pending_for_set_142547BD0(&self->pending_downloads, &matched_set);
+    }
+
+    DlListNode* cur = to_cancel.next;
+    to_cancel.next = reinterpret_cast<DlListNode*>(&to_cancel);
+    to_cancel.prev = reinterpret_cast<DlListNode*>(&to_cancel);
+    cancel_count = 0;
+    while (cur != reinterpret_cast<DlListNode*>(&to_cancel)) {
+        DlListNode* next = cur->next;
+        auto* dl = static_cast<DlDownloadState*>(cur->value);
+        if (dl && _InterlockedExchangeAdd(&dl->refs, -1) == 1) {
+            using DtorFn = void (*)(DlDownloadState*);
+            auto vtbl = *reinterpret_cast<void***>(dl);
+            reinterpret_cast<DtorFn>(vtbl[6])(dl);
+        }
+        dl_smem_free_14020B190(cur, kDlActiveListTag, -6, 0);
+        cur = next;
+    }
+    dl_release_shared(matched_set.ref);
+}
+
+// 0x142553520 (REAL_VA 0x142554120, 910B) - StandardDownloaderImpl::ScheduleTick
+extern "C" void dl_schedule_tick_impl_142554120(StandardDownloader* self) noexcept {
+    if (self->tick_scheduled) return;
+    int64_t now = dl_perf_ms_1404E46F0(dl_perf_counter_1404E4780());
+    void* obj = nullptr;
+    DlRefCount* weak_ref = nullptr;
+    if (dl_lock_weak(self->self_ref, self->self_ptr, &obj, &weak_ref)) {
+        _InterlockedExchangeAdd(&weak_ref->weak, 1);
+        dl_release_shared(weak_ref);
+    }
+
+    DlTickFreeList* fl = self->tick_free_list;
+    if (!fl) {
+        u32 h = dl_fnv1a_32(kDlFile);
+        fl = static_cast<DlTickFreeList*>(dl_smem_alloc_plain_14020A0E0(sizeof(DlTickFreeList), 9, kDlFile, h, 413));
+        if (fl) {
+            fl->refs = 0;
+            fl->vtable = &g_dl_tick_freelist_vtable;
+            dl_lock_init_1404E0D20(fl->lock);
+            fl->pool_cap = 0;
+            fl->pool_idx = 0;
+            fl->slots[0] = nullptr;
+            fl->slots[1] = nullptr;
+            _InterlockedIncrement(&fl->refs);
+        }
+        if (self->tick_free_list && _InterlockedExchangeAdd(&self->tick_free_list->refs, -1) == 1) {
+            using DelFn = void (*)(DlTickFreeList*, int);
+            auto vtbl = *reinterpret_cast<void***>(self->tick_free_list);
+            reinterpret_cast<DelFn>(vtbl[0])(self->tick_free_list, 1);
+        }
+        self->tick_free_list = fl;
+        if (!fl) dl_assert_1402044D0(-2062548858, 0, 0, "freeList != nullptr");
+    }
+
+    _InterlockedIncrement(&fl->refs);
+    DlRefCount* held_ref = weak_ref;
+    if (weak_ref) _InterlockedExchangeAdd(&weak_ref->weak, 1);
+    dl_lock_1404E0D10(fl->lock);
+    DlTickTask* task = nullptr;
+    if ((!fl->pool_cap || fl->pool_cap == sizeof(DlTickTask)) && fl->pool_idx < 2) {
+        fl->pool_cap = sizeof(DlTickTask);
+        if (!fl->slots[fl->pool_idx]) {
+            void* mem = dl_pool_new_14254A430(fl, sizeof(DlTickTask));
+            void* old = fl->slots[fl->pool_idx];
+            fl->slots[fl->pool_idx] = mem;
+            if (old) dl_smem_free_plain_14020A400(old);
+        }
+        ++fl->pool_idx;
+        task = static_cast<DlTickTask*>(fl->slots[fl->pool_idx - 1]);
+    } else {
+        task = static_cast<DlTickTask*>(dl_pool_new_14254A430(fl, sizeof(DlTickTask)));
+    }
+    dl_unlock_1404E0D40(fl->lock);
+
+    if (task) {
+        held_ref = nullptr;
+        task->self = obj;
+        task->vtable = &g_dl_tick_task_vtable;
+        task->pad08 = 0;
+        task->refs = 0;
+        task->self_ref = weak_ref;
+        task->free_list = fl;
+        _InterlockedExchangeAdd(&task->refs, 1);
+    }
+    if (held_ref) dl_release_weak(held_ref);
+
+    _InterlockedExchangeAdd64(&self->tick_scheduled, 1);
+    int64_t when = now + self->low_speed_threshold;
+    using SchedFn = void (*)(void*, const int64_t*, DlTickTask**);
+    auto qvtbl = *reinterpret_cast<void***>(self->dep_d.ptr);
+    reinterpret_cast<SchedFn>(qvtbl[2])(self->dep_d.ptr, &when, &task);
+
+    if (task && _InterlockedExchangeAdd(&task->refs, -1) == 1) {
+        using DelFn = void (*)(DlTickTask*, int);
+        auto tvtbl = *reinterpret_cast<void***>(task);
+        reinterpret_cast<DelFn>(tvtbl[0])(task, 1);
+    }
+    dl_release_weak(weak_ref);
+}
+
+// 0x142548910 (REAL_VA 0x142549510, 1,535B) - StandardDownloaderImpl::StandardDownloaderImpl
+extern "C" StandardDownloader* dl_ctor_142549510(
+    StandardDownloader* self,
+    DlRefCount* owner_wrap,
+    DlSharedPtr* d1,
+    DlSharedPtr* d2,
+    DlSharedPtr* d3,
+    DlSharedPtr* d4,
+    const DlConfigParams* cfg) noexcept {
+    self->self_ptr = nullptr;
+    self->self_ref = nullptr;
+    dl_lock_init_1404E0D20(self->host_lock);
+
+    if (owner_wrap) {
+        auto* ow_ref = *reinterpret_cast<DlRefCount**>(reinterpret_cast<u8*>(owner_wrap) + 16);
+        void* ow_ptr = *reinterpret_cast<void**>(reinterpret_cast<u8*>(owner_wrap) + 8);
+        void* p = nullptr;
+        DlRefCount* r = nullptr;
+        if (dl_lock_weak(ow_ref, ow_ptr, &p, &r)) {
+            void* p2 = nullptr;
+            DlRefCount* r2 = nullptr;
+            dl_lock_weak(r, p, &p2, &r2);
+            self->weak_owner.ptr = p2;
+            self->weak_owner.ref = ow_ref;
+            _InterlockedExchangeAdd(&ow_ref->weak, 1);
+            dl_release_shared(r);
+        } else {
+            self->weak_owner.ptr = nullptr;
+            self->weak_owner.ref = nullptr;
+        }
+    } else {
+        self->weak_owner.ptr = nullptr;
+        self->weak_owner.ref = nullptr;
+    }
+
+    self->dep_a = *d1; d1->ptr = nullptr; d1->ref = nullptr;
+    self->dep_b = *d2; d2->ptr = nullptr; d2->ref = nullptr;
+    self->dep_c = *d3; d3->ptr = nullptr; d3->ref = nullptr;
+    self->dep_d = *d4; d4->ptr = nullptr; d4->ref = nullptr;
+
+    u32 h = dl_fnv1a_32(kDlFile);
+    void* ht = dl_smem_alloc_plain_14020A0E0(368, 9, kDlFile, h, 54);
+    if (ht) {
+        auto* b = static_cast<u8*>(ht);
+        *reinterpret_cast<volatile long*>(b + 8) = 0;
+        *reinterpret_cast<void**>(b) = &g_dl_host_tracker_vtable;
+        dl_lock_init_1404E0D20(b + 16);
+        *reinterpret_cast<u64*>(b + 24) = 32;
+        *reinterpret_cast<void**>(b + 40) = b + 64;
+        *reinterpret_cast<u64*>(b + 32) = 0;
+        *reinterpret_cast<u64*>(b + 48) = 0;
+        *reinterpret_cast<u64*>(b + 56) = 0x8000000000000010ULL;
+        *reinterpret_cast<u64*>(b + 320) = 0;
+        *reinterpret_cast<void**>(b + 336) = b + 336;
+        *reinterpret_cast<void**>(b + 344) = b + 336;
+        *reinterpret_cast<void**>(b + 328) = b + 16;
+        *reinterpret_cast<u64*>(b + 352) = 0;
+        dl_lock_init_1404E0D20(b + 360);
+        self->host_tracker = ht;
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(b + 8));
+    } else {
+        self->host_tracker = nullptr;
+    }
+
+    dl_lock_init_1404E0D20(self->tracker_lock);
+    self->tracker_buf_ptr = self->tracker_inline;
+    self->tracker_cfg_78 = 32;
+    self->tracker_cfg_80 = 0;
+    self->tracker_buf_sz = 0;
+    self->tracker_buf_cap = 0x8000000000000010ULL;
+    self->tracker_end_1A0 = 0;
+
+    self->low_speed_threshold = cfg->cfg_20 > 10000000 ? cfg->cfg_20 : 10000000;
+    self->start_soft_timeout = static_cast<int64_t>(cfg->cfg_28);
+    self->start_hard_timeout = static_cast<int64_t>(cfg->cfg_30);
+    self->deliver_soft_timeout = static_cast<int64_t>(cfg->cfg_38);
+    self->deliver_hard_timeout = static_cast<int64_t>(cfg->cfg_40);
+    self->cfg_1D8 = cfg->cfg_48;
+    self->cfg_1E0 = cfg->cfg_50;
+    self->cfg_1E8 = cfg->cfg_58;
+    self->cfg_1F0 = cfg->cfg_60;
+    self->cfg_1F8 = cfg->cfg_68;
+    self->cfg_200 = 0x4072C00000000000ULL;
+    self->cfg_208 = cfg->cfg_70;
+    self->cfg_210 = cfg->cfg_78;
+    self->cfg_218 = cfg->cfg_80;
+    self->cfg_220 = cfg->cfg_88;
+    self->cfg_228 = cfg->cfg_90 < 4 ? cfg->cfg_90 : 4;
+    self->cfg_230 = cfg->cfg_98;
+    self->stall_report_delay = static_cast<int64_t>(cfg->cfg_A8);
+    self->proxy_bypass = cfg->cfg_B0;
+    self->host_update_interval = static_cast<int64_t>(cfg->cfg_B8);
+    self->listeners_begin = nullptr;
+    self->listeners_count = 0;
+    self->listeners_cap = 0;
+    dl_lock_init_1404E0D20(self->listener_lock);
+    self->server_set_dirty = 0;
+    self->host_list_head.prev = reinterpret_cast<DlListNode*>(&self->host_list_head);
+    self->host_list_head.next = reinterpret_cast<DlListNode*>(&self->host_list_head);
+    self->host_list_count = 0;
+    self->server_sets.prev = reinterpret_cast<DlServerSetNode*>(&self->server_sets);
+    self->server_sets.next = reinterpret_cast<DlServerSetNode*>(&self->server_sets);
+    self->server_set_count = 0;
+    dl_lock_init_1404E0D20(self->pool_lock);
+    self->pool_2D0 = 32;
+    self->pool_2D8 = 0;
+    self->pool_2E0 = self->pool_inline;
+    self->pool_2E8 = 0;
+    self->pool_2F0 = 0x8000000000000010ULL;
+    self->pool_3F8 = 0;
+    self->active_downloads.alloc = self->pool_lock;
+    self->active_downloads.head.prev = reinterpret_cast<DlListNode*>(&self->active_downloads.head);
+    self->active_downloads.head.next = reinterpret_cast<DlListNode*>(&self->active_downloads.head);
+    self->active_downloads.count = 0;
+    self->pending_downloads.alloc = self->pool_lock;
+    self->pending_downloads.head.prev = reinterpret_cast<DlListNode*>(&self->pending_downloads.head);
+    self->pending_downloads.head.next = reinterpret_cast<DlListNode*>(&self->pending_downloads.head);
+    self->pending_downloads.count = 0;
+    self->retired_downloads.alloc = self->pool_lock;
+    self->retired_downloads.head.prev = reinterpret_cast<DlListNode*>(&self->retired_downloads.head);
+    self->retired_downloads.head.next = reinterpret_cast<DlListNode*>(&self->retired_downloads.head);
+    self->retired_downloads.count = 0;
+    self->next_dl_id = 1;
+    self->init_time = dl_perf_ms_1404E46F0(dl_perf_counter_1404E4780());
+    dl_lock_init_1404E0D20(self->tick_lock);
+    self->tick_pending_flag = 0;
+    self->last_stall_time = 0;
+    self->stall_reported = 0;
+    self->tick_scheduled = 0;
+    self->last_host_update_time = 0;
+    self->tick_free_list = nullptr;
+    self->cfg_4C8 = cfg->cfg_1C;
+    dl_lock_init_1404E0D20(self->extra_lock);
+    self->owner_backptr = owner_wrap ? (reinterpret_cast<u8*>(owner_wrap) + 24) : nullptr;
+    self->extra_tree_a.root = nullptr;
+    self->extra_tree_a.left = reinterpret_cast<DlRbNode*>(&self->extra_tree_a);
+    self->extra_tree_a.right = reinterpret_cast<DlRbNode*>(&self->extra_tree_a);
+    self->extra_tree_a.count = 0;
+    self->no_cache_methods.root = nullptr;
+    self->no_cache_methods.left = reinterpret_cast<DlRbNode*>(&self->no_cache_methods);
+    self->no_cache_methods.right = reinterpret_cast<DlRbNode*>(&self->no_cache_methods);
+    self->no_cache_methods.count = 0;
+    return self;
+}
+
+// 0x14254F2D0 (REAL_VA 0x14254FED0, 1,177B) - StandardDownloaderImpl::GetOrCreateServerSet
+extern "C" DlSharedPtr* dl_get_or_create_server_set_14254FED0(
+    StandardDownloader* self,
+    DlSharedPtr* out,
+    const char* name_arg) noexcept {
+    dl_lock_1404E0D10(self->host_lock);
+    const char* name = name_arg ? name_arg : "default";
+    for (DlServerSetNode* n = self->server_sets.next;
+         n != reinterpret_cast<DlServerSetNode*>(&self->server_sets);
+         n = n->next) {
+        const char* existing = dl_server_set_name_140535CE0(n->set.ptr);
+        const char* a = name;
+        const char* b = existing;
+        while (*b && *a == *b) { ++a; ++b; }
+        if (*a == *b) {
+            dl_lock_weak(n->set.ref, n->set.ptr, &out->ptr, &out->ref);
+            dl_unlock_1404E0D40(self->host_lock);
+            return out;
+        }
+    }
+
+    DlServerSetCreateParams params{};
+    params.name = name;
+    params.p1 = 2;
+    params.p2 = 0x4000;
+    params.p3 = 3;
+    params.p4 = 86400000000000ULL;
+    dl_lock_weak(self->self_ref, self->self_ptr, &params.owner.ptr, &params.owner.ref);
+
+    u32 h1 = dl_fnv1a_32(kDlFile);
+    void* mem = dl_smem_alloc_plain_14020A0E0(320, 9, kDlFile, h1, 204);
+    void* set_obj = mem ? dl_server_set_ctor_142557420(mem, &params) : nullptr;
+
+    u32 h2 = dl_fnv1a_32(kDlSharedPtrFile);
+    auto* ctrl = static_cast<DlRefCount*>(dl_smem_alloc_plain_14020A0E0(24, 11, kDlSharedPtrFile, h2, 599));
+    if (ctrl) {
+        ctrl->strong = 1;
+        ctrl->weak = 1;
+        ctrl->vtable = &g_dl_server_set_ref_vtable;
+        *reinterpret_cast<void**>(reinterpret_cast<u8*>(ctrl) + 16) = set_obj;
+    }
+
+    if (set_obj) {
+        auto* weak_slot = reinterpret_cast<DlSharedPtr*>(reinterpret_cast<u8*>(set_obj) + 8);
+        if (ctrl) _InterlockedExchangeAdd(&ctrl->weak, 1);
+        DlRefCount* old_w = weak_slot->ref;
+        weak_slot->ptr = set_obj;
+        weak_slot->ref = ctrl;
+        dl_release_weak(old_w);
+    }
+
+    u32 h3 = dl_fnv1a_32(kDlServerSetListTag);
+    auto* node = static_cast<DlServerSetNode*>(
+        dl_smem_alloc_hash_14020B0A0(sizeof(DlServerSetNode), 11, kDlServerSetListTag, h3, -6, 0));
+    if (node) {
+        node->set.ptr = set_obj;
+        node->set.ref = ctrl;
+        ctrl = nullptr;
+    }
+    node->prev = self->server_sets.prev;
+    node->next = reinterpret_cast<DlServerSetNode*>(&self->server_sets);
+    self->server_sets.prev = node;
+    node->prev->next = node;
+    ++self->server_set_count;
+    self->server_set_dirty = 0;
+
+    dl_lock_weak(self->server_sets.prev->set.ref, self->server_sets.prev->set.ptr, &out->ptr, &out->ref);
+    dl_release_shared(ctrl);
+    dl_release_shared(params.extra_c.ref);
+    dl_release_shared(params.extra_b.ref);
+    dl_release_shared(params.extra_a.ref);
+    dl_release_shared(params.owner.ref);
+    dl_unlock_1404E0D40(self->host_lock);
+    return out;
 }
 
 } // namespace wow
