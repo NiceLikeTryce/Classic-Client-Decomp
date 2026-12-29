@@ -74,7 +74,7 @@ class DecompToolsTest(unittest.TestCase):
         self.assertEqual(len(out), 2)
 
     def test_boss_radar_and_clean_ida_dump_cli(self) -> None:
-        for script in ("boss_radar.py", "clean_ida_dump.py", "bank_matches.py"):
+        for script in ("boss_radar.py", "clean_ida_dump.py", "bank_matches.py", "dept_progress.py", "check_module_links.py"):
             res = subprocess.run(
                 [sys.executable, str(ROOT / "tools" / script), "--help"],
                 capture_output=True,
@@ -82,6 +82,67 @@ class DecompToolsTest(unittest.TestCase):
                 check=False,
             )
             self.assertEqual(res.returncode, 0, f"{script} --help failed: {res.stderr}")
+
+    def test_check_module_links_1to1_accuracy_guards(self) -> None:
+        import tempfile
+
+        sys.path.insert(0, str(ROOT / "tools"))
+        import check_module_links as cml  # type: ignore
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "include" / "wow").mkdir(parents=True)
+            (root / "src" / "data").mkdir(parents=True)
+            (root / "include" / "wow" / "data.h").write_text("#pragma once\nnamespace wow { void SharedOk(); }\n", encoding="utf-8")
+
+            # Bad isolated mini-header with fake *Env wrapper, dup core type, lazy field name, and missing static_assert
+            bad_h = root / "include" / "wow" / "one_func_bad.h"
+            bad_h.write_text(
+                "#pragma once\n"
+                "struct FakeVec3 { float x; float y; float z; };\n"
+                "struct BrokenStruct { int a; int fieldBDC; int c; };\n"
+                "struct BadEnv { void (*a)(); void (*b)(); void (*c)(); };\n"
+                "void OnlyOneFunc(const BadEnv* env);\n",
+                encoding="utf-8",
+            )
+            # Two cpps with conflicting extern signatures, missing dept header, and unanchored extern
+            bad_c1 = root / "src" / "data" / "a.cpp"
+            bad_c1.write_text(
+                '#include "wow/one_func_bad.h"\n'
+                "extern int HelperFn(int x); // 0x140012340\n"
+                "extern void UnanchoredFn();\n"
+                "void OnlyOneFunc(const BadEnv* env) { HelperFn(1); UnanchoredFn(); }\n",
+                encoding="utf-8",
+            )
+            bad_c2 = root / "src" / "data" / "b.cpp"
+            bad_c2.write_text(
+                '#include "wow/data.h"\n'
+                "extern void HelperFn(void* p, int x); // 0x140012340\n",
+                encoding="utf-8",
+            )
+
+            ok, issues, _ = cml.run_check("files", [str(bad_h), str(bad_c1), str(bad_c2)], root=root)
+            self.assertFalse(ok)
+            joined = "\n".join(issues)
+            self.assertIn("ABI violation", joined)
+            self.assertIn("duplicate core type", joined)
+            self.assertIn("lazy placeholder", joined)
+            self.assertIn("static_assert", joined)
+            self.assertIn("mini-header", joined)
+            self.assertIn("shared department header", joined)
+            self.assertIn("unanchored extern", joined)
+            self.assertIn("extern signature conflict", joined)
+
+            # Clean shared-header file passes 100%
+            good_c = root / "src" / "data" / "clean.cpp"
+            good_c.write_text(
+                '#include "wow/data.h"\n'
+                "extern int ExactHelper(int x); // 0x140055550\n"
+                "namespace wow { void SharedOk() { ExactHelper(1); } }\n",
+                encoding="utf-8",
+            )
+            ok2, issues2, _ = cml.run_check("files", [str(good_c)], root=root)
+            self.assertTrue(ok2, f"Expected clean file to pass, got: {issues2}")
 
 
 if __name__ == "__main__":

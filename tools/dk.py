@@ -30,6 +30,7 @@ import pefile
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_modules as build_modules_mod  # noqa: E402
 import check as check_mod  # noqa: E402
+import check_module_links as link_check_mod  # noqa: E402
 import match as match_mod  # noqa: E402
 import progress as progress_mod  # noqa: E402
 from scratch_dir import make_temp_dir  # noqa: E402
@@ -163,6 +164,10 @@ def main() -> int:
         hygiene = check_new_module_hygiene()
         if hygiene:
             print(f"[RED] Module-first hygiene failed: {'; '.join(hygiene[:3])}")
+            return 1
+        link_ok, link_issues, _ = link_check_mod.run_check("new")
+        if not link_ok:
+            print(f"[RED] Module links & 1-to-1 accuracy failed: {'; '.join(link_issues[:3])}")
             return 1
         # Run whole-module build check in-process (0.02s cached, zero subprocess overhead or console flash!)
         prev_argv = sys.argv

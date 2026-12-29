@@ -90,6 +90,7 @@ def main() -> None:
         "clusters": (_run_clusters,),
     }
     if has_mmap:
+        jobs["depts"] = (run_tool, "dept_progress.py")
         jobs["src_queue"] = (run_tool, "source_file_queue.py", "--top", "15")
         jobs["bosses"] = (run_tool, "boss_radar.py", "--top", "15")
 
@@ -106,12 +107,14 @@ def main() -> None:
     clusters = results.get("clusters", "")
     fuzzy = results.get("fuzzy", "")
     unified = results.get("unified", "")
+    depts = results.get("depts", "")
     src_queue = results.get("src_queue", "")
     bosses = results.get("bosses", "")
     targets = results.get("targets", "")
     brief = (
         f"Updated: {stamp}\n"
         f"=== PROGRESS ===\n{progress}\n\n"
+        f"=== DEPARTMENT COMPLETION BOARD (Finish ONE Department at a Time, Tiers 1 -> 5!) ===\n{depts}\n\n"
         f"=== BULK-SWEEP CALLEE JACKPOT CLUSTERS (decomp-turbo clusters, ALL 110k+ zero-overlap funcs!) ===\n{clusters}\n\n"
         f"=== ZERO-OVERLAP MEGA-BOSS RADAR (Tier 1 -> 4, REAL_VA & IDA_VA Pre-Verified!) ===\n{bosses}\n\n"
         f"=== ORIGINAL BLIZZARD SOURCE-FILE QUEUE (Tier 1 -> 5, File-by-File!) ===\n{src_queue}\n\n"
@@ -125,6 +128,7 @@ def main() -> None:
     OUT.write_text(brief, encoding="utf-8")
 
     # Also write a tiny "relay baton" handoff note for instant fresh/compacted chat resumes
+    dept_lines = [ln for ln in depts.splitlines() if "DEPARTMENT COMPLETION" in ln or "[FOCUS]" in ln or "[RUST-READY]" in ln or "[T1 " in ln][:8]
     ks_lines = [ln for ln in keystones.splitlines() if "called by" in ln][:4]
     sf_lines = [ln for ln in src_queue.splitlines() if "[T" in ln][:5]
     boss_lines = [ln for ln in bosses.splitlines() if "REAL=" in ln][:6]
@@ -134,6 +138,7 @@ def main() -> None:
     handoff_txt = (
         f"# Relay Baton (Updated {stamp})\n"
         f"Progress: {progress}\n\n"
+        f"## Active Department Focus (Finish ONE Department at a Time, 50/50 Exact + Rebuild!)\n" + ("\n".join(dept_lines) if dept_lines else "(run dept_progress.py)") + "\n\n"
         f"## Last 4 Commits\n{recent}\n\n"
         f"## Top Bulk-Sweep Jackpot Clusters (decomp-turbo clusters)\n" + ("\n".join(cluster_lines) if cluster_lines else "(run decomp-turbo clusters)") + "\n\n"
         f"## Top Zero-Overlap Mega-Bosses (REAL_VA & IDA_VA Ready!)\n" + ("\n".join(boss_lines) if boss_lines else "(run boss_radar.py)") + "\n\n"
@@ -146,6 +151,7 @@ def main() -> None:
         f"- IDA dump + inline .rdata floats/strings: `python tools/clean_ida_dump.py <dump> --summary|--globals|--lines 1:150`\n"
         f"- Scan/diff/bank/auto-crack (sccache-cached): `python tools/bank_matches.py <cpp...> --profile all --near 92 --apply --dk --sync` | `python tools/auto_crack_near.py <cpp> --apply`\n"
         f"- Fast single-module compile: `python tools/build_modules.py --only net,ui,render` (0.02s cached!)\n"
+        f"- Department completion & link check: `python tools/dept_progress.py --dept <name>` | `python tools/check_module_links.py --new`\n"
     )
     HANDOFF.write_text(handoff_txt, encoding="utf-8")
     print(f"Wrote {OUT} ({len(brief)} bytes) + {HANDOFF} ({len(handoff_txt)} bytes)")
