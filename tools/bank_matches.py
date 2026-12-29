@@ -424,12 +424,41 @@ def do_diff_mode(cpp_path: Path, va_hex: str, func_filter: str, msvc_ver: str, p
     target = match_mod.read_rva(pe, rva, target_sz)
     mt, tot = match_mod.compare_bytes(fn_bytes, relocs, target)
     mm = tot - mt
+    pct = 100.0 * mt / max(1, tot)
+    clean_nm = clean_symbol_name(sym, va)
     print(f"Target   : 0x{va:016X} (csv_size={csv_sz}B)")
-    print(f"Compiled : {clean_symbol_name(sym, va)} ({len(fn_bytes)}B) [{profile} / MSVC {msvc_ver}]")
-    print(f"Match    : {mt}/{tot} non-reloc bytes ({100.0 * mt / max(1, tot):.2f}%), mm={mm}, len_diff={len(fn_bytes) - target_sz:+d}B")
+    print(f"Compiled : {clean_nm} ({len(fn_bytes)}B) [{profile} / MSVC {msvc_ver}]")
+    print(f"Match    : {mt}/{tot} non-reloc bytes ({pct:.2f}%), mm={mm}, len_diff={len(fn_bytes) - target_sz:+d}B")
+
+    # Track consecutive manual --diff attempts per VA (30-min rolling window)
+    tweak_file = ROOT / "scratch" / "diff_tweak_counts.json"
+    va_key = f"0x{va:016X}"
+    now_ts = time.time()
+    tweak_data: dict[str, dict] = {}
+    if tweak_file.is_file():
+        try:
+            raw_td = json.loads(tweak_file.read_text(encoding="utf-8"))
+            tweak_data = {k: v for k, v in raw_td.items() if now_ts - float(v.get("ts", 0)) < 1800}
+        except Exception:
+            tweak_data = {}
+
     if mm == 0 and len(fn_bytes) == target_sz:
+        tweak_data.pop(va_key, None)
+        try:
+            tweak_file.parent.mkdir(parents=True, exist_ok=True)
+            tweak_file.write_text(json.dumps(tweak_data), encoding="utf-8")
+        except OSError:
+            pass
         print("[GREEN] 100.00% EXACT MATCH!")
         return 0
+
+    cnt = int(tweak_data.get(va_key, {}).get("count", 0)) + 1
+    tweak_data[va_key] = {"count": cnt, "ts": now_ts}
+    try:
+        tweak_file.parent.mkdir(parents=True, exist_ok=True)
+        tweak_file.write_text(json.dumps(tweak_data), encoding="utf-8")
+    except OSError:
+        pass
 
     diffs = []
     n = min(len(fn_bytes), len(target))
@@ -441,6 +470,19 @@ def do_diff_mode(cpp_path: Path, va_hex: str, func_filter: str, msvc_ver: str, p
     print(f"First {min(16, len(diffs))} byte diffs (offset: compiled vs orig):")
     for off, cb, ob in diffs[:16]:
         print(f"  +0x{off:04X}: got 0x{cb:02X}, want 0x{ob:02X}")
+
+    if cnt >= 2:
+        try:
+            rel_cpp = str(cpp_path.resolve().relative_to(ROOT.resolve())).replace("\\", "/")
+        except ValueError:
+            rel_cpp = str(cpp_path)
+        print(f"\n[SPEED NUDGE] You have manually diffed {va_key} {cnt}x in 30m (1-Try Hand-Tweak Limit!).")
+        print(f"  -> Run 8-core auto-mixer NOW: python tools/permute_match.py {rel_cpp} {clean_nm} --auto-flags --rounds 4 --beam 4 --apply")
+        if pct >= 90.0:
+            print(
+                f"  -> Or if 100% IDA-verified logic on non-critical code, bank fast-lane NOW: "
+                f"python tools/bank_matches.py --equivalent {va_key}:{target_sz}:{clean_nm} --unit {rel_cpp} --apply --dk --sync"
+            )
     return 1
 
 

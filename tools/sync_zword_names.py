@@ -131,7 +131,7 @@ def main() -> None:
             )
             iout = (iproc.stdout or iproc.stderr or "").strip()
             for ln in iout.splitlines():
-                if "[ida_push]" in ln or "IDA Pro finished" in ln:
+                if "[ida_push]" in ln or "IDA Pro finished" in ln or "already up-to-date" in ln:
                     print(ln)
 
 

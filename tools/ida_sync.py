@@ -75,6 +75,15 @@ def ensure_clean_ida_pe(rebuild: bool = False) -> Path:
     return ORIG_CLEAN_EXE
 
 
+def is_i64_locked_live() -> bool:
+    """Detects whether live IDA Pro MCP (idalib-mcp) or IDA GUI currently has the .i64 open."""
+    stem = ORIG_I64.parent / ORIG_I64.stem  # orig/wow_ida_clean.exe
+    for ext in (".id0", ".id1", ".id2", ".nam", ".til"):
+        if Path(str(stem) + ext).exists():
+            return True
+    return False
+
+
 def ensure_prereqs() -> None:
     """Refresh known_symbols.json and wow_zword_types.h before feeding IDA."""
     no_win = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -168,6 +177,12 @@ def main() -> int:
     if args.push:
         if not ORIG_I64.is_file():
             raise SystemExit("Master .i64 not built yet! Run `python tools/ida_sync.py --bootstrap` first.")
+        if not args.force and is_i64_locked_live():
+            print(
+                "[ida_push] Live IDA Pro session (MCP/GUI) already has wow_ida_clean.exe.i64 open; "
+                "skipping headless push cleanly (keep live IDA open, no need to call idb_close/idb_open!)."
+            )
+            return 0
         ensure_prereqs()
         hash_file = LOG_DIR / "ida_push_hash.txt"
         h = hashlib.sha256()
