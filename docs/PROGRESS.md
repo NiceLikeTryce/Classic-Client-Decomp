@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90617 / 228561 (39.65%)
-- **Matched bytes (100% byte-exact)**: 11767015 / 40125449 (29.33%)
-- **Logic-verified equivalent**: 460 functions (370943 bytes -> **30.25%** total rebuilt)
-- **Work in progress**: 110151 functions (21685349 bytes)
+- **Matched functions (100% byte-exact)**: 90654 / 228583 (39.66%)
+- **Matched bytes (100% byte-exact)**: 11790903 / 40121588 (29.39%)
+- **Logic-verified equivalent**: 460 functions (370943 bytes -> **30.31%** total rebuilt)
+- **Work in progress**: 110139 functions (21667691 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1417 | 280737 | 43 | 0 |
+| `` | 1419 | 278735 | 43 | 0 |
 | `src/bnet/account_types.cpp` | 2 | 1292 | 2 | 0 |
 | `src/bnet/aes_gcm.cpp` | 41 | 11688 | 41 | 0 |
 | `src/bnet/aurora_register_handler.cpp` | 7 | 2226 | 0 | 0 |
@@ -50,4 +50,4 @@
 | `src/bnet/repeated_field.cpp` | 35 | 12770 | 35 | 0 |
 | `src/bnet/report_service.cpp` | 1 | 1236 | 1 | 0 |
 | `src/bnet/report_types.cpp` | 2 | 2692 | 2 | 0 |
-| ... (1426 more blocks in `progress.json`) | | | | |
+| ... (1427 more blocks in `progress.json`) | | | | |
