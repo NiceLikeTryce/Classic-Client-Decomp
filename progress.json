@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 229213,
+  "total_functions": 229220,
   "matched_functions": 90451,
-  "equivalent_functions": 0,
-  "wip_functions": 111112,
-  "total_bytes": 40108607,
+  "equivalent_functions": 43,
+  "wip_functions": 111098,
+  "total_bytes": 40109024,
   "matched_bytes": 11526823,
-  "equivalent_bytes": 0,
-  "wip_bytes": 22113150,
-  "matched_percent_bytes": 28.739,
-  "matched_percent_functions": 39.4615,
-  "rebuilt_percent_bytes": 28.739,
+  "equivalent_bytes": 7224,
+  "wip_bytes": 22107189,
+  "matched_percent_bytes": 28.7387,
+  "matched_percent_functions": 39.4603,
+  "rebuilt_percent_bytes": 28.7567,
   "units": {
     "": {
       "total_f": 1418,
@@ -110,6 +110,15 @@
       "matched_b": 1036,
       "equiv_f": 0,
       "equiv_b": 0,
+      "wip_f": 0
+    },
+    "src/bnet/club_role_priv.cpp": {
+      "total_f": 43,
+      "total_b": 7224,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 43,
+      "equiv_b": 7224,
       "wip_f": 0
     },
     "src/bnet/club_types_merge.cpp": {
@@ -1670,13 +1679,13 @@
       "wip_f": 430
     },
     "src/game/block_119.cpp": {
-      "total_f": 528,
-      "total_b": 68127,
+      "total_f": 492,
+      "total_b": 61320,
       "matched_f": 106,
       "matched_b": 25860,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 334
+      "wip_f": 320
     },
     "src/game/block_120.cpp": {
       "total_f": 656,

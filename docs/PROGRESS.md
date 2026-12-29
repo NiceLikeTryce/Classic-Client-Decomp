@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90451 / 229213 (39.46%)
-- **Matched bytes (100% byte-exact)**: 11526823 / 40108607 (28.74%)
-- **Logic-verified equivalent**: 0 functions (0 bytes -> **28.74%** total rebuilt)
-- **Work in progress**: 111112 functions (22113150 bytes)
+- **Matched functions (100% byte-exact)**: 90451 / 229220 (39.46%)
+- **Matched bytes (100% byte-exact)**: 11526823 / 40109024 (28.74%)
+- **Logic-verified equivalent**: 43 functions (7224 bytes -> **28.76%** total rebuilt)
+- **Work in progress**: 111098 functions (22107189 bytes)
 
 ## Top Modules / Blocks
 
@@ -21,6 +21,7 @@
 | `src/bnet/channel_id.cpp` | 1 | 506 | 1 | 0 |
 | `src/bnet/club_client_rpc.cpp` | 21 | 8907 | 21 | 0 |
 | `src/bnet/club_role.cpp` | 1 | 1036 | 1 | 0 |
+| `src/bnet/club_role_priv.cpp` | 43 | 7224 | 0 | 0 |
 | `src/bnet/club_types_merge.cpp` | 5 | 2545 | 5 | 0 |
 | `src/bnet/descriptor_hash_map.cpp` | 9 | 4614 | 9 | 0 |
 | `src/bnet/descriptor_options.cpp` | 3 | 5820 | 3 | 0 |
@@ -49,5 +50,4 @@
 | `src/core/blz_make_shared` | 5 | 800 | 5 | 0 |
 | `src/core/blz_objpool` | 10 | 1760 | 10 | 0 |
 | `src/core/dynamic_string.cpp` | 15 | 1739 | 15 | 0 |
-| `src/core/function_map_dtor.cpp` | 3 | 436 | 3 | 0 |
-| ... (1382 more blocks in `progress.json`) | | | | |
+| ... (1383 more blocks in `progress.json`) | | | | |
