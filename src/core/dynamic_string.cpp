@@ -8,6 +8,7 @@
 namespace wow {
 
 extern "C" void dbc_free(void* ptr, const char* file, int line, u32 flags);
+extern "C" void* smem_alloc_hash(size_t size, int align_flag, const char* tag, u32 hash, int line, int flags);
 extern "C" void smem_delete_sized(void* ptr, size_t sz);
 extern "C" void sub_1423639C0(void* p);
 extern "C" void sub_140A424E0(void* p);
@@ -358,6 +359,210 @@ void dynstr_creature_display_dtor_1406DA8A0(JamCreatureDisplayDesc* p) noexcept 
     p->name2.~DynamicString();
     p->name1.~DynamicString();
     p->name0.~DynamicString();
+}
+} // extern "C"
+
+static __forceinline u32 dynstr_fnv1a_32(const char* s) noexcept {
+    u32 h = 0x811C9DC5u;
+    const unsigned char* p = reinterpret_cast<const unsigned char*>(s);
+    for (u32 c = *p; c; c = *++p) {
+        h = (c ^ h) * 0x01000193u;
+    }
+    return h;
+}
+
+static __forceinline void dynstr_move_construct(DynamicString* dst, DynamicString* src) noexcept {
+    dst->data = nullptr;
+    dst->len = 0;
+    dst->owned = 0;
+    if (src != dst) {
+        sub_1423639C0(dst);
+        dst->data = src->data;
+        dst->len = src->len;
+        dst->owned = src->owned;
+        src->owned = 0;
+    }
+}
+
+struct JamCliPartyPlayerInfo {
+    u8            head[0x31];
+    u8            pad31[7];
+    DynamicString name;
+    u8            tail[0x17];
+    u8            pad5F;
+
+    __forceinline ~JamCliPartyPlayerInfo() noexcept { name.~DynamicString(); }
+    __forceinline void move_construct(JamCliPartyPlayerInfo& src) noexcept {
+        for (size_t i = 0; i < 49; ++i) head[i] = src.head[i];
+        dynstr_move_construct(&name, &src.name);
+        for (size_t i = 0; i < 23; ++i) tail[i] = src.tail[i];
+    }
+};
+static_assert(sizeof(JamCliPartyPlayerInfo) == 96, "JamCliPartyPlayerInfo must be 96 bytes");
+static_assert(offsetof(JamCliPartyPlayerInfo, name) == 56, "name at +56");
+
+struct DropSimulationProgressiveEvent {
+    u32           id;
+    u32           pad04;
+    DynamicString name;
+    u8            flag;
+    u8            pad19[7];
+    u32           a;
+    u32           b;
+
+    __forceinline ~DropSimulationProgressiveEvent() noexcept { name.~DynamicString(); }
+    __forceinline void move_construct(DropSimulationProgressiveEvent& src) noexcept {
+        id = src.id;
+        dynstr_move_construct(&name, &src.name);
+        flag = src.flag;
+        a = src.a;
+        b = src.b;
+    }
+};
+static_assert(sizeof(DropSimulationProgressiveEvent) == 40, "DropSimulationProgressiveEvent must be 40 bytes");
+static_assert(offsetof(DropSimulationProgressiveEvent, name) == 8, "name at +8");
+
+struct JamBnetChallengeSubmissionInput {
+    u8            head[0x41];
+    u8            pad41[7];
+    DynamicString text;
+
+    __forceinline ~JamBnetChallengeSubmissionInput() noexcept { text.~DynamicString(); }
+    __forceinline void move_construct(JamBnetChallengeSubmissionInput& src) noexcept {
+        for (size_t i = 0; i < 65; ++i) head[i] = src.head[i];
+        dynstr_move_construct(&text, &src.text);
+    }
+};
+static_assert(sizeof(JamBnetChallengeSubmissionInput) == 88, "JamBnetChallengeSubmissionInput must be 88 bytes");
+static_assert(offsetof(JamBnetChallengeSubmissionInput, text) == 72, "text at +72");
+
+struct JamClientLuaTableEntry {
+    u32           kind;
+    u8            flag;
+    u8            pad05[3];
+    u32           num;
+    u32           pad0C;
+    DynamicString str;
+
+    __forceinline ~JamClientLuaTableEntry() noexcept { str.~DynamicString(); }
+    __forceinline void move_construct(JamClientLuaTableEntry& src) noexcept {
+        kind = src.kind;
+        flag = src.flag;
+        num = src.num;
+        dynstr_move_construct(&str, &src.str);
+    }
+};
+static_assert(sizeof(JamClientLuaTableEntry) == 32, "JamClientLuaTableEntry must be 32 bytes");
+static_assert(offsetof(JamClientLuaTableEntry, str) == 16, "str at +16");
+
+struct JamDynamicString {
+    DynamicString s;
+
+    __forceinline ~JamDynamicString() noexcept { s.~DynamicString(); }
+    __forceinline void move_construct(JamDynamicString& src) noexcept {
+        dynstr_move_construct(&s, &src.s);
+    }
+};
+static_assert(sizeof(JamDynamicString) == 16, "JamDynamicString must be 16 bytes");
+
+struct JamDynStrErase112 {
+    u64           id;
+    u8            bytes[9];
+    u8            pad11[7];
+    u8            mid[32];
+    DynamicString text;
+    u64           tail_q[3];
+    u32           tail_d[4];
+
+    __forceinline ~JamDynStrErase112() noexcept { text.~DynamicString(); }
+    __forceinline void move_assign(JamDynStrErase112& src) noexcept {
+        id = src.id;
+        for (size_t i = 0; i < 9; ++i) bytes[i] = src.bytes[i];
+        for (size_t i = 0; i < 32; ++i) mid[i] = src.mid[i];
+        if (&src.text != &text) {
+            sub_1423639C0(&text);
+            text.data = src.text.data;
+            text.owned = src.text.owned;
+            text.len = src.text.len;
+            src.text.owned = 0;
+        }
+        for (size_t i = 0; i < 3; ++i) tail_q[i] = src.tail_q[i];
+        for (size_t i = 0; i < 4; ++i) tail_d[i] = src.tail_d[i];
+    }
+};
+static_assert(sizeof(JamDynStrErase112) == 112, "JamDynStrErase112 must be 112 bytes");
+static_assert(offsetof(JamDynStrErase112, text) == 56, "text at +56");
+
+template <typename T>
+static __forceinline u64 dynstr_vec_reserve(DynStrVec<T>* v, u64 new_cap, const char* type_tag) noexcept {
+    u64 cap_bits = v->cap_bits;
+    u64 old_cap = cap_bits & 0x7FFFFFFFFFFFFFFFULL;
+    if (new_cap > old_cap) {
+        u64 grow = old_cap + ((cap_bits >> 1) & 0x3FFFFFFFFFFFFFFFULL);
+        if (grow < new_cap) grow = new_cap;
+        v->cap_bits = cap_bits ^ ((grow ^ cap_bits) & 0x7FFFFFFFFFFFFFFFULL);
+        u32 h = dynstr_fnv1a_32(type_tag);
+        T* new_buf = static_cast<T*>(smem_alloc_hash(sizeof(T) * grow, 11, type_tag, h, -6, 0));
+        T* old_buf = v->data;
+        u64 n = v->size;
+        T* end = old_buf + n;
+        T* dst = new_buf;
+        for (T* src = old_buf; src != end; ++src, ++dst) {
+            if (dst) dst->move_construct(*src);
+        }
+        T* d_end = v->data + v->size;
+        for (T* cur = v->data; cur != d_end; ++cur) {
+            cur->~T();
+        }
+        u64 cb2 = v->cap_bits;
+        if (static_cast<int64_t>(cb2) >= 0) {
+            dbc_free(v->data, type_tag, -6, 0);
+            cb2 = v->cap_bits;
+        }
+        u64 res = cb2 & 0x7FFFFFFFFFFFFFFFULL;
+        v->data = new_buf;
+        v->cap_bits = res;
+        return res;
+    }
+    return old_cap;
+}
+
+static const char kTagPartyPlayer[] = ".?AUJamCliPartyPlayerInfo@@";
+static const char kTagDropSim[] = ".?AUDropSimulationProgressiveEvent@@";
+static const char kTagChallengeSub[] = ".?AUJSONBnetChallengeSubmissionInput@@";
+static const char kTagLuaEntry[] = ".?AUJamClientLuaTableEntry@@";
+static const char kTagJamDynStr[] = ".?AVJamDynamicString@@";
+
+// Batch 3 (Tier 1 core DynamicString.h TSGrowableArray::reserve & erase):
+extern "C" {
+u64 dynstr_reserve_party_player_140B6CBC0(DynStrVec<JamCliPartyPlayerInfo>* v, u64 cap) noexcept {
+    return dynstr_vec_reserve(v, cap, kTagPartyPlayer);
+}
+u64 dynstr_reserve_drop_sim_140B6B200(DynStrVec<DropSimulationProgressiveEvent>* v, u64 cap) noexcept {
+    return dynstr_vec_reserve(v, cap, kTagDropSim);
+}
+u64 dynstr_reserve_challenge_sub_141706220(DynStrVec<JamBnetChallengeSubmissionInput>* v, u64 cap) noexcept {
+    return dynstr_vec_reserve(v, cap, kTagChallengeSub);
+}
+u64 dynstr_reserve_lua_entry_140C847D0(DynStrVec<JamClientLuaTableEntry>* v, u64 cap) noexcept {
+    return dynstr_vec_reserve(v, cap, kTagLuaEntry);
+}
+u64 dynstr_reserve_jam_dynstr_140B706F0(DynStrVec<JamDynamicString>* v, u64 cap) noexcept {
+    return dynstr_vec_reserve(v, cap, kTagJamDynStr);
+}
+JamDynStrErase112* dynstr_erase_112_140B6A7F0(DynStrVec<JamDynStrErase112>* v, JamDynStrErase112* first, JamDynStrErase112* last) noexcept {
+    if (first == last) return last;
+    JamDynStrErase112* dst = first;
+    JamDynStrErase112* end = v->data + v->size;
+    for (JamDynStrErase112* src = last; src != end; ++src, ++dst) {
+        dst->move_assign(*src);
+    }
+    JamDynStrErase112* d_end = v->data + v->size;
+    for (JamDynStrErase112* cur = dst; cur != d_end; ++cur) {
+        cur->~JamDynStrErase112();
+    }
+    v->size = static_cast<u64>(dst - v->data);
+    return first;
 }
 }
 
