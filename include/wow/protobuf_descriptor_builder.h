@@ -57,21 +57,187 @@ struct PbRbTree {
 };
 static_assert(sizeof(PbRbTree<PbRbNodeStr>) == 40, "PbRbTree must be 40 bytes");
 
-struct PbMessageDescriptor {
-    PbString* name;
-    PbString* full_name;
+struct PbDescriptorPool;
+struct PbFileDescriptor;
+struct PbMessageDescriptor;
+struct PbFieldDescriptor;
+
+struct PbOneofDescriptor {
+    PbString*            name;
+    PbString*            full_name;
+    PbMessageDescriptor* containing_type;
+    int32_t              index;
+    int32_t              field_count;
+    void*                fields;
 };
+static_assert(sizeof(PbOneofDescriptor) == 40, "PbOneofDescriptor must be 40 bytes");
+static_assert(offsetof(PbOneofDescriptor, field_count) == 28, "field_count at +28");
+
+struct PbExtensionRange {
+    int32_t start;
+    int32_t end;
+};
+static_assert(sizeof(PbExtensionRange) == 8, "PbExtensionRange must be 8 bytes");
+
+struct PbMessageDescriptor {
+    PbString*            name;
+    PbString*            full_name;
+    PbFileDescriptor*    file;
+    PbMessageDescriptor* containing_type;
+    void*                options;
+    u16                  flags;
+    u16                  pad2A;
+    int32_t              field_count;
+    PbFieldDescriptor*   fields;
+    int32_t              oneof_decl_count;
+    u32                  pad3C;
+    PbOneofDescriptor*   oneof_decls;
+    int32_t              nested_type_count;
+    u32                  pad4C;
+    PbMessageDescriptor* nested_types;
+    int32_t              enum_type_count;
+    u32                  pad5C;
+    void*                enum_types;
+    int32_t              extension_range_count;
+    u32                  pad6C;
+    PbExtensionRange*    extension_ranges;
+    int32_t              extension_count;
+    u32                  pad7C;
+    PbFieldDescriptor*   extensions;
+};
+static_assert(sizeof(PbMessageDescriptor) == 136, "PbMessageDescriptor must be 136 bytes");
 static_assert(offsetof(PbMessageDescriptor, full_name) == 8, "full_name at +8");
+static_assert(offsetof(PbMessageDescriptor, field_count) == 44, "field_count at +44");
+static_assert(offsetof(PbMessageDescriptor, oneof_decl_count) == 56, "oneof_decl_count at +56");
+static_assert(offsetof(PbMessageDescriptor, oneof_decls) == 64, "oneof_decls at +64");
+static_assert(offsetof(PbMessageDescriptor, nested_types) == 80, "nested_types at +80");
+static_assert(offsetof(PbMessageDescriptor, extension_ranges) == 112, "extension_ranges at +112");
+static_assert(offsetof(PbMessageDescriptor, extensions) == 128, "extensions at +128");
 
 struct PbFieldDescriptor {
-    u8                   pad00[64];
+    PbString*            name;
+    PbString*            full_name;
+    PbString*            lowercase_name;
+    PbString*            camelcase_name;
+    PbFileDescriptor*    file;
+    int32_t              number;
+    int32_t              type;
+    int32_t              label;
+    u8                   is_extension;
+    u8                   pad35[11];
     PbMessageDescriptor* containing_type;
-    u8                   pad48[64];
+    PbOneofDescriptor*   containing_oneof;
+    PbMessageDescriptor* extension_scope;
+    void*                message_type;
+    void*                enum_type;
+    void*                default_value_enum;
+    void*                options;
+    u8                   has_default_value;
+    u8                   pad79[7];
+    union {
+        int32_t   i32;
+        int64_t   i64;
+        u32       u32v;
+        u64       u64v;
+        float     f32v;
+        double    f64v;
+        u8        b;
+        PbString* str;
+    } default_val;
 };
 static_assert(sizeof(PbFieldDescriptor) == 136, "PbFieldDescriptor must be 136 bytes");
+static_assert(offsetof(PbFieldDescriptor, file) == 32, "file at +32");
+static_assert(offsetof(PbFieldDescriptor, number) == 40, "number at +40");
+static_assert(offsetof(PbFieldDescriptor, is_extension) == 52, "is_extension at +52");
 static_assert(offsetof(PbFieldDescriptor, containing_type) == 64, "containing_type at +64");
+static_assert(offsetof(PbFieldDescriptor, containing_oneof) == 72, "containing_oneof at +72");
+static_assert(offsetof(PbFieldDescriptor, extension_scope) == 80, "extension_scope at +80");
+static_assert(offsetof(PbFieldDescriptor, options) == 112, "options at +112");
+static_assert(offsetof(PbFieldDescriptor, has_default_value) == 120, "has_default_value at +120");
+static_assert(offsetof(PbFieldDescriptor, default_val) == 128, "default_val at +128");
 
-struct PbDescriptorPool;
+struct PbOneofDeclProto {
+    u8        pad00[24];
+    PbString* name;
+};
+
+struct PbExtensionRangeProto {
+    u8      pad00[24];
+    int32_t start;
+    int32_t end;
+};
+
+struct PbFieldDescriptorProto {
+    u8        pad00[16];
+    u32       has_bits;
+    u32       pad14;
+    PbString* name;
+    int32_t   number;
+    int32_t   label;
+    u8        pad28[16];
+    int32_t   type;
+    int32_t   oneof_index;
+    PbString* default_value;
+    void*     options;
+};
+static_assert(offsetof(PbFieldDescriptorProto, name) == 24, "name at +24");
+static_assert(offsetof(PbFieldDescriptorProto, number) == 32, "number at +32");
+static_assert(offsetof(PbFieldDescriptorProto, label) == 36, "label at +36");
+static_assert(offsetof(PbFieldDescriptorProto, type) == 56, "type at +56");
+static_assert(offsetof(PbFieldDescriptorProto, oneof_index) == 60, "oneof_index at +60");
+static_assert(offsetof(PbFieldDescriptorProto, default_value) == 64, "default_value at +64");
+static_assert(offsetof(PbFieldDescriptorProto, options) == 72, "options at +72");
+
+struct PbDescriptorProto {
+    u8                      pad00[16];
+    u32                     has_bits;
+    u32                     pad14;
+    PbString*               name;
+    PbFieldDescriptorProto** fields;
+    int32_t                 field_count;
+    u32                     pad2C[3];
+    PbFieldDescriptorProto** extensions;
+    int32_t                 extension_count;
+    u32                     pad44[3];
+    PbDescriptorProto**     nested_types;
+    int32_t                 nested_type_count;
+    u32                     pad5C[3];
+    void**                  enum_types;
+    int32_t                 enum_type_count;
+    u32                     pad74[3];
+    PbExtensionRangeProto** extension_ranges;
+    int32_t                 extension_range_count;
+    u32                     pad8C[3];
+    PbOneofDeclProto**      oneof_decls;
+    int32_t                 oneof_decl_count;
+    u32                     padA4[3];
+    void*                   options;
+};
+static_assert(offsetof(PbDescriptorProto, fields) == 32, "fields at +32");
+static_assert(offsetof(PbDescriptorProto, field_count) == 40, "field_count at +40");
+static_assert(offsetof(PbDescriptorProto, extensions) == 56, "extensions at +56");
+static_assert(offsetof(PbDescriptorProto, extension_count) == 64, "extension_count at +64");
+static_assert(offsetof(PbDescriptorProto, nested_types) == 80, "nested_types at +80");
+static_assert(offsetof(PbDescriptorProto, nested_type_count) == 88, "nested_type_count at +88");
+static_assert(offsetof(PbDescriptorProto, enum_types) == 104, "enum_types at +104");
+static_assert(offsetof(PbDescriptorProto, enum_type_count) == 112, "enum_type_count at +112");
+static_assert(offsetof(PbDescriptorProto, extension_ranges) == 128, "extension_ranges at +128");
+static_assert(offsetof(PbDescriptorProto, extension_range_count) == 136, "extension_range_count at +136");
+static_assert(offsetof(PbDescriptorProto, oneof_decls) == 152, "oneof_decls at +152");
+static_assert(offsetof(PbDescriptorProto, oneof_decl_count) == 160, "oneof_decl_count at +160");
+static_assert(offsetof(PbDescriptorProto, options) == 176, "options at +176");
+
+struct PbSubArg {
+    const char* ptr;
+    int32_t     len;
+    u32         pad0C;
+};
+
+struct PbSymbol {
+    u32   type;
+    u32   pad04;
+    void* ptr;
+};
 
 struct PbFileDescriptor {
     PbString*          name;
