@@ -206,11 +206,14 @@ def plan_csv_updates(
                 skipped.append({"va": f"0x{va:016X}", "size": sz, "reason": "already_equivalent"})
                 continue
 
-        # Check conflict against any protected (matched, or equivalent when banking equivalent) interval
+        # Check conflict against any protected (matched, lib, or equivalent when banking equivalent) interval
         conflict = False
         for p in touching:
             p_va, p_sz, p_st = p[1], p[2], p[3]
             p_end = p_va + p_sz
+            if p_st == "lib":
+                conflict = True
+                break
             if p_st == "matched":
                 # Allow strictly-containing exact upgrade ONLY if target_status == "matched"
                 if target_status == "matched" and va <= p_va and p_end <= end and sz > p_sz:
@@ -220,8 +223,8 @@ def plan_csv_updates(
             if p_st == "equivalent" and target_status == "equivalent":
                 conflict = True
                 break
-            # For todo/wip: refuse partial overhang outside [va, end)
-            if not (va <= p_va and p_end <= end):
+            # For todo/wip: allow clean overhang trimming when banking IDA-verified equivalent rows
+            if target_status != "equivalent" and not (va <= p_va and p_end <= end):
                 conflict = True
                 break
 
@@ -229,12 +232,13 @@ def plan_csv_updates(
             skipped.append({"va": f"0x{va:016X}", "size": sz, "reason": "overlap_conflict"})
             continue
 
-        # Safe to bank! Collapse all strictly contained touching rows.
+        # Safe to bank! Collapse strictly contained touching rows (and trim todo/wip overhangs later for equivalent).
         prev_matched_b = sum(p[2] for p in touching if p[3] == "matched")
         prev_unwind = ""
         existing_name = ""
         for p in touching:
-            drop_indices.add(p[0])
+            if target_status != "equivalent" or (va <= p[1] and p[1] + p[2] <= end):
+                drop_indices.add(p[0])
             if p[1] == va:
                 prev_unwind = p[4].get("unwind_rva", "")
                 if p[4].get("name") and not p[4]["name"].startswith("sub_"):
@@ -267,7 +271,45 @@ def plan_csv_updates(
             "profile": prof,
         })
 
-    final_rows = [r for idx, r in enumerate(rows) if idx not in drop_indices]
+    if target_status == "equivalent" and new_rows:
+        t_ivs = [(int(r["address"], 16), int(r["address"], 16) + int(r["size"])) for r in new_rows]
+        final_rows = []
+        for idx, r in enumerate(rows):
+            if idx in drop_indices:
+                continue
+            r_st = r.get("status", "").strip().lower()
+            if r_st in ("matched", "equivalent", "lib"):
+                final_rows.append(r)
+                continue
+            rs = int(r["address"], 16)
+            re_ = rs + int(r["size"])
+            segs = [(rs, re_)]
+            changed = False
+            for ts, te in t_ivs:
+                nxt = []
+                for a, b in segs:
+                    if a < te and b > ts:
+                        changed = True
+                        if a < ts:
+                            nxt.append((a, ts))
+                        if b > te:
+                            nxt.append((te, b))
+                    else:
+                        nxt.append((a, b))
+                segs = nxt
+            if not changed:
+                final_rows.append(r)
+            else:
+                for k, (a, b) in enumerate(segs):
+                    nr = dict(r)
+                    nr["address"] = f"0x{a:016X}"
+                    nr["rva"] = f"0x{a - CANON_BASE:X}"
+                    nr["size"] = str(b - a)
+                    if k > 0:
+                        nr["name"] = f"sub_{a:X}"
+                    final_rows.append(nr)
+    else:
+        final_rows = [r for idx, r in enumerate(rows) if idx not in drop_indices]
     final_rows.extend(new_rows)
     stats = {
         "accepted": accepted,

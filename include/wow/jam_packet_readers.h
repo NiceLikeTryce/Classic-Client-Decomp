@@ -271,6 +271,367 @@ struct JamStr5Finite2FPacket {
 };
 static_assert(offsetof(JamStr5Finite2FPacket, x) == 36);
 
+struct JamFiveU32Entry {
+    u32 f0;
+    u32 f1;
+    u32 f2;
+    u32 f3;
+    u32 f4;
+};
+static_assert(sizeof(JamFiveU32Entry) == 20);
+
+struct JamFiveU32ListPacket {
+    u8                      pad00[32];
+    JamVec<JamFiveU32Entry> entries;
+};
+
+struct JamStr6Str4Entry {
+    u32  id;
+    u32  flags;
+    u32  name_len;
+    char pad0C[60];
+    u32  code_len;
+    char pad4C[12];
+};
+static_assert(offsetof(JamStr6Str4Entry, name_len) == 8);
+static_assert(offsetof(JamStr6Str4Entry, code_len) == 72);
+static_assert(sizeof(JamStr6Str4Entry) == 88);
+
+struct JamStr10ListPacket {
+    u32                      id;
+    u32                      sub_id;
+    u8                       header_buf[8];
+    u32                      text_len;
+    u32                      pad14;
+    JamVec<JamStr6Str4Entry> items;
+};
+static_assert(offsetof(JamStr10ListPacket, text_len) == 16);
+static_assert(offsetof(JamStr10ListPacket, items) == 24);
+
+struct JamGuidElem320Packet {
+    u8         hdr[16];
+    JamVec<u8> entries;
+};
+
+struct JamTwoU32Str12Packet {
+    u32 field0;
+    u32 field4;
+    u32 text_len;
+};
+
+struct JamGuidStr11Packet {
+    WowGuid guid;
+    u32     text_len;
+};
+
+struct JamStr7Str12Packet {
+    u32  len1;
+    char pad04[124];
+    u32  len2;
+};
+static_assert(offsetof(JamStr7Str12Packet, len2) == 128);
+
+struct JamU32GuidStr10Packet {
+    u8      pad00[32];
+    u32     id;
+    u32     text_len;
+    char    pad28[1024];
+    WowGuid guid;
+};
+static_assert(offsetof(JamU32GuidStr10Packet, text_len) == 36);
+static_assert(offsetof(JamU32GuidStr10Packet, guid) == 1064);
+
+struct JamDualU64ListPacket {
+    u8          pad00[32];
+    JamVec<u64> list_a;
+    JamVec<u64> list_b;
+};
+static_assert(offsetof(JamDualU64ListPacket, list_b) == 56);
+
+struct JamU64TwoU32Entry {
+    u64 id;
+    u32 a;
+    u32 b;
+};
+static_assert(sizeof(JamU64TwoU32Entry) == 16);
+
+struct JamU64TwoU32ListPacket {
+    u8                        pad00[32];
+    JamVec<JamU64TwoU32Entry> entries;
+};
+
+struct JamCheckedU32VecPacket {
+    JamVec<u32> values;
+    u32         tail;
+};
+static_assert(offsetof(JamCheckedU32VecPacket, tail) == 24);
+
+struct JamGuidTwoVec3FloatPacket {
+    WowGuid guid;
+    u8      flag;
+    u8      pad11[3];
+    u32     id;
+    u32     a;
+    u32     b;
+    float   pos_x;
+    float   pos_y;
+    float   pos_z;
+    u32     c;
+    u32     d;
+    u32     e;
+    float   vel_x;
+    float   vel_y;
+    float   vel_z;
+};
+static_assert(offsetof(JamGuidTwoVec3FloatPacket, flag) == 16);
+static_assert(offsetof(JamGuidTwoVec3FloatPacket, pos_x) == 32);
+static_assert(offsetof(JamGuidTwoVec3FloatPacket, vel_z) == 64);
+
+struct JamEntry1168 {
+    WowGuid guid;
+    u32     id;
+    u32     len1;
+    char    pad18[96];
+    u32     stat0;
+    u32     stat1;
+    u32     stat2;
+    u32     stat3;
+    u32     stat4;
+    u32     len2;
+    char    pad90[1024];
+};
+static_assert(offsetof(JamEntry1168, len1) == 20);
+static_assert(offsetof(JamEntry1168, stat0) == 120);
+static_assert(offsetof(JamEntry1168, len2) == 140);
+static_assert(sizeof(JamEntry1168) == 1168);
+
+struct JamEntry1168ListPacket {
+    u8                   pad00[32];
+    u32                  id;
+    u32                  pad24;
+    JamVec<JamEntry1168> entries;
+};
+static_assert(offsetof(JamEntry1168ListPacket, entries) == 40);
+
+struct JamGuildStr68Entry {
+    u32  id;
+    u32  text_len;
+    char pad08[60];
+};
+static_assert(sizeof(JamGuildStr68Entry) == 68);
+
+struct JamGuildStr2048Entry {
+    u32  len_a;
+    char pad04[1020];
+    u32  len_b;
+    char pad404[1020];
+};
+static_assert(offsetof(JamGuildStr2048Entry, len_b) == 1024);
+static_assert(sizeof(JamGuildStr2048Entry) == 2048);
+
+struct JamBattlegroundInfoPacket {
+    u8                           flag0;
+    u8                           pad01[7];
+    u64                          id8;
+    WowGuid                      guid16;
+    u32                          val32;
+    u32                          main_len;
+    u8                           pad28[1020];
+    u32                          stats[10];
+    u32                          pad44C;
+    JamVec<JamGuildStr68Entry>   short_list;
+    JamVec<JamGuildStr2048Entry> pair_list;
+    u8                           opt_a_buf[192];
+    u8                           has_opt_a;
+    u8                           pad541[7];
+    u8                           opt_b_buf[800];
+    u8                           has_opt_b;
+    u8                           pad869[7];
+    u32                          opt_c_val;
+    u32                          pad874;
+    WowGuid                      opt_c_guid1;
+    WowGuid                      opt_c_guid2;
+    u32                          opt_c_stats[7];
+    u8                           pad8B4[4];
+    u8                           has_opt_c;
+    u8                           pad8B9[7];
+    JamVec<u8>                   sub264_list;
+    JamVec<u8>                   sub448_list;
+};
+static_assert(offsetof(JamBattlegroundInfoPacket, main_len) == 36);
+static_assert(offsetof(JamBattlegroundInfoPacket, stats) == 1060);
+static_assert(offsetof(JamBattlegroundInfoPacket, short_list) == 1104);
+static_assert(offsetof(JamBattlegroundInfoPacket, pair_list) == 1128);
+static_assert(offsetof(JamBattlegroundInfoPacket, has_opt_a) == 1344);
+static_assert(offsetof(JamBattlegroundInfoPacket, has_opt_b) == 2152);
+static_assert(offsetof(JamBattlegroundInfoPacket, opt_c_val) == 2160);
+static_assert(offsetof(JamBattlegroundInfoPacket, has_opt_c) == 2232);
+static_assert(offsetof(JamBattlegroundInfoPacket, sub264_list) == 2240);
+static_assert(offsetof(JamBattlegroundInfoPacket, sub448_list) == 2264);
+
+struct JamInstanceUpdatePacket {
+    u8         pad00[32];
+    u32        id0;
+    u32        id1;
+    JamVec<u8> list200_a;
+    JamVec<u8> list200_b;
+    JamVec<u8> list144;
+    JamVec<u8> list32;
+    u32        opt0;
+    u8         has_opt0;
+    u8         pad8D[3];
+    u32        opt1;
+    u8         has_opt1;
+    u8         pad95[3];
+    u32        opt2;
+    u8         has_opt2;
+    u8         pad9D[3];
+    JamVec<u32> u32_a;
+    JamVec<u32> u32_b;
+    JamVec<u8>  bits_vec;
+};
+static_assert(offsetof(JamInstanceUpdatePacket, list144) == 88);
+static_assert(offsetof(JamInstanceUpdatePacket, list32) == 112);
+static_assert(offsetof(JamInstanceUpdatePacket, has_opt0) == 140);
+static_assert(offsetof(JamInstanceUpdatePacket, has_opt1) == 148);
+static_assert(offsetof(JamInstanceUpdatePacket, has_opt2) == 156);
+static_assert(offsetof(JamInstanceUpdatePacket, u32_a) == 160);
+static_assert(offsetof(JamInstanceUpdatePacket, u32_b) == 184);
+static_assert(offsetof(JamInstanceUpdatePacket, bits_vec) == 208);
+
+struct JamSixStringRecordPacket {
+    u32  id;
+    u16  kind;
+    u32  len1;
+    char pad0A[396];
+    u32  len2;
+    char pad19A[396];
+    u32  len3;
+    char pad32A[96];
+    u32  len4;
+    char pad38E[396];
+    u32  len5;
+    char pad51E[1596];
+    u32  len6;
+    char padB5E[126];
+    u32  stat0;
+    u32  stat1;
+    u32  opt_val;
+    u8   has_opt;
+    u8   padBE9[3];
+    u32  stat2;
+    u32  stat3;
+    u32  stat4;
+    u8   tag;
+    u8   padBFD[3];
+    u32  stat5;
+    u8   sub_buf[136];
+    u8   has_sub;
+};
+static_assert(offsetof(JamSixStringRecordPacket, len1) == 6);
+static_assert(offsetof(JamSixStringRecordPacket, len2) == 406);
+static_assert(offsetof(JamSixStringRecordPacket, len3) == 806);
+static_assert(offsetof(JamSixStringRecordPacket, len4) == 906);
+static_assert(offsetof(JamSixStringRecordPacket, len5) == 1306);
+static_assert(offsetof(JamSixStringRecordPacket, len6) == 2906);
+static_assert(offsetof(JamSixStringRecordPacket, opt_val) == 3044);
+static_assert(offsetof(JamSixStringRecordPacket, has_opt) == 3048);
+static_assert(offsetof(JamSixStringRecordPacket, sub_buf) == 3072);
+static_assert(offsetof(JamSixStringRecordPacket, has_sub) == 3208);
+
+struct JamBundleCheckPacket {
+    u8         tag;
+    u8         pad01[3];
+    u32        id;
+    u8         header_buf[120];
+    JamVec<u8> list16;
+    JamVec<u8> list128;
+    u32        stats[4];
+    u8         flag;
+};
+static_assert(offsetof(JamBundleCheckPacket, list16) == 128);
+static_assert(offsetof(JamBundleCheckPacket, list128) == 152);
+static_assert(offsetof(JamBundleCheckPacket, stats) == 176);
+static_assert(offsetof(JamBundleCheckPacket, flag) == 192);
+
+struct JamCalendarStr160Entry {
+    u32  id;
+    u32  name_len;
+    char pad08[124];
+    u32  s0;
+    u32  s1;
+    u32  s2;
+    u32  s3;
+    u32  s4;
+    u32  s5;
+    u16  flag;
+    u16  pad9E;
+};
+static_assert(offsetof(JamCalendarStr160Entry, s0) == 132);
+static_assert(offsetof(JamCalendarStr160Entry, flag) == 156);
+static_assert(sizeof(JamCalendarStr160Entry) == 160);
+
+struct JamCalendarStr204Entry {
+    u32  id;
+    u32  text_len;
+    char pad08[196];
+};
+static_assert(sizeof(JamCalendarStr204Entry) == 204);
+
+struct JamCalendarPairGuidEntry {
+    WowGuid a;
+    WowGuid b;
+    u64     id0;
+    u64     id1;
+    u64     id2;
+    u32     flags;
+    u32     pad3C;
+};
+static_assert(sizeof(JamCalendarPairGuidEntry) == 64);
+
+struct JamCalendarStatePacket {
+    u32                              val0;
+    u32                              val4;
+    u32                              val8;
+    u32                              valC;
+    JamVec<u8>                       list848;
+    u32                              val40;
+    u32                              val44;
+    u32                              val48;
+    u32                              pad34;
+    JamVec<JamCalendarStr160Entry>   list160;
+    u32                              val80;
+    u32                              name_len;
+    char                             pad58[124];
+    u8                               sub_buf[132];
+    u32                              val344;
+    u32                              len_a;
+    char                             pad160[60];
+    u32                              val412;
+    u32                              len_b;
+    char                             pad1A4[252];
+    JamVec<u8>                       list1552;
+    JamVec<u8>                       list2688;
+    JamVec<JamCalendarStr204Entry>   list204;
+    JamVec<JamCalendarPairGuidEntry> list64;
+    u32                              stats3[3];
+    u32                              stats5[5];
+};
+static_assert(offsetof(JamCalendarStatePacket, list848) == 16);
+static_assert(offsetof(JamCalendarStatePacket, list160) == 56);
+static_assert(offsetof(JamCalendarStatePacket, name_len) == 84);
+static_assert(offsetof(JamCalendarStatePacket, sub_buf) == 212);
+static_assert(offsetof(JamCalendarStatePacket, val344) == 344);
+static_assert(offsetof(JamCalendarStatePacket, len_a) == 348);
+static_assert(offsetof(JamCalendarStatePacket, val412) == 412);
+static_assert(offsetof(JamCalendarStatePacket, len_b) == 416);
+static_assert(offsetof(JamCalendarStatePacket, list1552) == 672);
+static_assert(offsetof(JamCalendarStatePacket, list2688) == 696);
+static_assert(offsetof(JamCalendarStatePacket, list204) == 720);
+static_assert(offsetof(JamCalendarStatePacket, list64) == 744);
+static_assert(offsetof(JamCalendarStatePacket, stats3) == 768);
+static_assert(offsetof(JamCalendarStatePacket, stats5) == 780);
+
 #pragma pack(pop)
 
 } // namespace wow
