@@ -1,16 +1,17 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90712 / 227228 (39.92%)
-- **Matched bytes (100% byte-exact)**: 11822515 / 40069404 (29.51%)
-- **Logic-verified equivalent**: 734 functions (1092914 bytes -> **32.23%** total rebuilt)
-- **Work in progress**: 108760 functions (21004620 bytes)
+- **Matched functions (100% byte-exact)**: 90712 / 227093 (39.94%)
+- **Matched bytes (100% byte-exact)**: 11822515 / 40078089 (29.50%)
+- **Logic-verified equivalent**: 740 functions (1130089 bytes -> **32.32%** total rebuilt)
+- **Work in progress**: 108652 functions (20984455 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
 | `` | 1419 | 277541 | 43 | 0 |
+| `src/animation/actor_map_grid.cpp` | 1 | 6345 | 0 | 0 |
 | `src/animation/effect_client_update.cpp` | 1 | 3276 | 0 | 0 |
 | `src/animation/m2_scene_update.cpp` | 1 | 3840 | 0 | 0 |
 | `src/animation/m2_shared_load_sequence.cpp` | 1 | 1891 | 0 | 0 |
@@ -49,5 +50,4 @@
 | `src/bnet/proto_merge.cpp` | 37 | 19865 | 37 | 0 |
 | `src/bnet/proto_merge_batch2.cpp` | 4 | 1535 | 4 | 0 |
 | `src/bnet/proto_merge_ext.cpp` | 17 | 10617 | 17 | 0 |
-| `src/bnet/proto_merge_from.cpp` | 24 | 15396 | 24 | 0 |
-| ... (1581 more blocks in `progress.json`) | | | | |
+| ... (1587 more blocks in `progress.json`) | | | | |
