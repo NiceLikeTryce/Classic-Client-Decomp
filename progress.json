@@ -1,21 +1,21 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 224773,
-  "matched_functions": 90713,
-  "equivalent_functions": 894,
-  "wip_functions": 106667,
-  "total_bytes": 40040101,
-  "matched_bytes": 11822534,
-  "equivalent_bytes": 1685524,
-  "wip_bytes": 20521322,
-  "matched_percent_bytes": 29.5267,
-  "matched_percent_functions": 40.3576,
-  "rebuilt_percent_bytes": 33.7363,
+  "total_functions": 224755,
+  "matched_functions": 90726,
+  "equivalent_functions": 922,
+  "wip_functions": 106618,
+  "total_bytes": 40038955,
+  "matched_bytes": 11824914,
+  "equivalent_bytes": 1698697,
+  "wip_bytes": 20506381,
+  "matched_percent_bytes": 29.5335,
+  "matched_percent_functions": 40.3666,
+  "rebuilt_percent_bytes": 33.7761,
   "units": {
     "": {
       "total_f": 1418,
-      "total_b": 276894,
+      "total_b": 276791,
       "matched_f": 43,
       "matched_b": 5396,
       "equiv_f": 0,
@@ -1796,13 +1796,13 @@
       "wip_f": 884
     },
     "src/game/block_009.cpp": {
-      "total_f": 1001,
-      "total_b": 217356,
+      "total_f": 968,
+      "total_b": 210149,
       "matched_f": 27,
       "matched_b": 780,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 780
+      "wip_f": 749
     },
     "src/game/block_010.cpp": {
       "total_f": 1158,
@@ -2111,13 +2111,13 @@
       "wip_f": 1172
     },
     "src/game/block_044.cpp": {
-      "total_f": 1218,
-      "total_b": 169759,
+      "total_f": 1215,
+      "total_b": 168989,
       "matched_f": 55,
       "matched_b": 3558,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 974
+      "wip_f": 972
     },
     "src/game/block_045.cpp": {
       "total_f": 1486,
@@ -2148,7 +2148,7 @@
     },
     "src/game/block_048.cpp": {
       "total_f": 1217,
-      "total_b": 186377,
+      "total_b": 186016,
       "matched_f": 15,
       "matched_b": 533,
       "equiv_f": 0,
@@ -2354,13 +2354,13 @@
       "wip_f": 962
     },
     "src/game/block_071.cpp": {
-      "total_f": 1396,
-      "total_b": 200431,
+      "total_f": 1389,
+      "total_b": 198688,
       "matched_f": 93,
       "matched_b": 1925,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1092
+      "wip_f": 1087
     },
     "src/game/block_072.cpp": {
       "total_f": 134,
@@ -2732,13 +2732,13 @@
       "wip_f": 816
     },
     "src/game/block_113.cpp": {
-      "total_f": 1026,
-      "total_b": 143080,
+      "total_f": 1010,
+      "total_b": 136565,
       "matched_f": 93,
       "matched_b": 2269,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 784
+      "wip_f": 773
     },
     "src/game/block_114.cpp": {
       "total_f": 1185,
@@ -8770,6 +8770,15 @@
       "equiv_b": 0,
       "wip_f": 0
     },
+    "src/net/jam_datastore_readers.cpp": {
+      "total_f": 4,
+      "total_b": 1259,
+      "matched_f": 2,
+      "matched_b": 453,
+      "equiv_f": 2,
+      "equiv_b": 806,
+      "wip_f": 0
+    },
     "src/net/jam_dispatch.cpp": {
       "total_f": 2,
       "total_b": 2716,
@@ -8869,6 +8878,33 @@
       "equiv_b": 7096,
       "wip_f": 0
     },
+    "src/net/net_client.cpp": {
+      "total_f": 5,
+      "total_b": 1395,
+      "matched_f": 2,
+      "matched_b": 481,
+      "equiv_f": 3,
+      "equiv_b": 914,
+      "wip_f": 0
+    },
+    "src/net/net_internal.cpp": {
+      "total_f": 2,
+      "total_b": 640,
+      "matched_f": 1,
+      "matched_b": 174,
+      "equiv_f": 1,
+      "equiv_b": 466,
+      "wip_f": 0
+    },
+    "src/net/packet_pipe.cpp": {
+      "total_f": 20,
+      "total_b": 9314,
+      "matched_f": 5,
+      "matched_b": 533,
+      "equiv_f": 15,
+      "equiv_b": 8781,
+      "wip_f": 0
+    },
     "src/net/pb_extension_set.cpp": {
       "total_f": 1,
       "total_b": 3572,
@@ -8885,6 +8921,33 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 6559,
+      "wip_f": 0
+    },
+    "src/net/wdatastore.cpp": {
+      "total_f": 3,
+      "total_b": 859,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 859,
+      "wip_f": 0
+    },
+    "src/net/websocket_connection.cpp": {
+      "total_f": 2,
+      "total_b": 539,
+      "matched_f": 1,
+      "matched_b": 307,
+      "equiv_f": 1,
+      "equiv_b": 232,
+      "wip_f": 0
+    },
+    "src/net/wow_connection.cpp": {
+      "total_f": 5,
+      "total_b": 1547,
+      "matched_f": 2,
+      "matched_b": 432,
+      "equiv_f": 3,
+      "equiv_b": 1115,
       "wip_f": 0
     },
     "src/net/wow_connection_net_run.cpp": {

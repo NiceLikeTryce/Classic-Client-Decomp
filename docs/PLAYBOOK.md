@@ -40,3 +40,4 @@ Always run `python tools/permute_match.py <cpp> <func> --auto-flags --rounds 4 -
 
 ## 3. Append New Reusable Quirks Below (Keep 1–2 Lines Each — Workflow Rules Belong in `PLAN.md`!)
 *(Keep entries general and reusable across future modules; archive finished wave logs into `docs/PLAYBOOK_ARCHIVE.md` whenever this file approaches 8KB.)*
+- **`SMemAlloc` inline FNV-1a path hash (`1.09MB` / 2,497 funcs):** Store path literals as `constexpr char kPath[] = "D:\\..."` (array, NOT `const char*`) and pass to `__forceinline` `for (const char* p = s;;) { u32 c = (u8)*p++; if (!c) return h; h = (c ^ h) * 16777619u; }` so MSVC peels `'D' (0x44)`, skips entry null-check, and reuses `eax == 0` for `flags` (`lea edx, [rax+3]`). `SMemFree` takes 4 args `(ptr, file, line, 0)`.
