@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90711 / 227693 (39.84%)
-- **Matched bytes (100% byte-exact)**: 11822484 / 40068713 (29.51%)
-- **Logic-verified equivalent**: 705 functions (916223 bytes -> **31.79%** total rebuilt)
-- **Work in progress**: 109159 functions (21142309 bytes)
+- **Matched functions (100% byte-exact)**: 90711 / 227597 (39.86%)
+- **Matched bytes (100% byte-exact)**: 11822484 / 40069507 (29.50%)
+- **Logic-verified equivalent**: 711 functions (949194 bytes -> **31.87%** total rebuilt)
+- **Work in progress**: 109073 functions (21122632 bytes)
 
 ## Top Modules / Blocks
 
@@ -49,5 +49,5 @@
 | `src/bnet/proto_merge_types.cpp` | 15 | 15440 | 15 | 0 |
 | `src/bnet/proto_merge_wire.cpp` | 10 | 8668 | 10 | 0 |
 | `src/bnet/protobuf_descriptor_builder.cpp` | 4 | 19856 | 0 | 0 |
-| `src/bnet/protobuf_option_interpreter.cpp` | 2 | 7726 | 0 | 0 |
-| ... (1554 more blocks in `progress.json`) | | | | |
+| `src/bnet/protobuf_option_interpreter.cpp` | 3 | 13230 | 0 | 0 |
+| ... (1558 more blocks in `progress.json`) | | | | |

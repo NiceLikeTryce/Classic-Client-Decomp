@@ -58,6 +58,21 @@ void  PbOptTextPrintScalarValue(
           int32_t repIdx, TactInlineString* outStr);
 void  PbOptStrVecReserve(ProtoStringVec* vec);
 void  PbOptStrMoveConstruct(TactInlineString* dst, TactInlineString* src);
+void  PbOptSetInt64(ProtoOptionInterpreter* interp, uint32_t fieldNum, uint64_t val, int32_t fieldType, void* unknownFields);
+void  PbOptSetInt32(ProtoOptionInterpreter* interp, uint32_t fieldNum, int32_t val, int32_t fieldType, void* unknownFields);
+void  PbOptAddFixed64(void* unknownFields, uint32_t fieldNum, uint64_t val);
+void  PbOptAddFixed32(void* unknownFields, uint32_t fieldNum, uint32_t val);
+void  PbOptAddVarint(void* unknownFields, uint32_t fieldNum, uint64_t val);
+void  PbOptAddStringUnknownField(void* unknownFields, uint32_t fieldNum, const TactInlineString* val);
+bool  PbOptSetAggregateOption(ProtoOptionInterpreter* interp, const ProtoFieldDescriptor* field, void* unknownFields);
+bool  PbOptAddValueError(ProtoOptionInterpreter* interp, const TactInlineString* msg);
+void  PbOptInitGeneratedPoolOnce();
+void  PbOptFindNestedEnumValue(
+          void* symbolTables, void* outSym, const ProtoEnumDescriptor* enumDesc,
+          const TactInlineString* name, int32_t symType);
+void  PbOptStrTruncate(TactInlineString* str, uint64_t newLen);
+
+extern void* g_pbGeneratedPool;
 
 extern const int32_t g_pbFieldTypeToCppType[];
 extern const char    g_pbFieldDescriptorPtrTypeTag[];
@@ -505,6 +520,261 @@ bool ProtobufFormatOptionsToStrings(int32_t indentLevel, const ProtoMessage* opt
         TactFreeTagged(fields.data, g_pbFieldDescriptorPtrTypeTag, pb_opt_interp_detail::kDefaultFreeLine);
     }
     return hasAny;
+}
+
+namespace pb_opt_set_detail {
+
+static bool ReportOptionError(
+    ProtoOptionInterpreter* interp, const char* prefix, const TactInlineString* nameStr) {
+    TactInlineString msg{};
+    pb_opt_interp_detail::InitEmptyStr(msg);
+    pb_opt_interp_detail::AssignLit(msg, prefix, std::strlen(prefix));
+    PbOptStrAppend(&msg, nameStr->data, nameStr->length);
+    PbOptStrAppend(&msg, "\".", 2);
+    PbOptAddError(interp->builder, &interp->file->fileName, interp->option, 8, &msg);
+    pb_opt_interp_detail::DestroyStr(msg);
+    return false;
+}
+
+static bool ReportValueError(
+    ProtoOptionInterpreter* interp, const char* prefix, const TactInlineString* nameStr) {
+    TactInlineString msg{};
+    pb_opt_interp_detail::InitEmptyStr(msg);
+    pb_opt_interp_detail::AssignLit(msg, prefix, std::strlen(prefix));
+    PbOptStrAppend(&msg, nameStr->data, nameStr->length);
+    PbOptStrAppend(&msg, "\".", 2);
+    bool r = PbOptAddValueError(interp, &msg);
+    pb_opt_interp_detail::DestroyStr(msg);
+    return r;
+}
+
+static void LogInvalidWireType(const char* prefix, uint32_t wireType, uint64_t line) {
+    alignas(8) uint8_t logBuf[64]{};
+    double dummy = 0.0;
+    void* s = PbOptLogInit(logBuf, 3, pb_opt_interp_detail::kDescriptorSrc, line);
+    s = PbOptLogStrLit(s, prefix);
+    s = PbOptLogUint32(s, wireType);
+    PbOptLogFinish(&dummy, s);
+    PbOptLogDestroy(logBuf);
+}
+
+} // namespace pb_opt_set_detail
+
+bool ProtobufOptionInterpreterSetOptionValue(
+    ProtoOptionInterpreter* interp, const ProtoFieldDescriptor* field, void* unknownFields) {
+    ProtoUninterpretedOption* opt = interp->option;
+    uint32_t fieldType = static_cast<uint32_t>(field->type);
+
+    switch (fieldType) {
+        case 1U: { // TYPE_DOUBLE
+            double dblVal = 0.0;
+            if ((opt->hasBits & 0x10U) != 0) {
+                dblVal = opt->doubleValue;
+            } else if ((opt->hasBits & 4U) != 0) {
+                dblVal = static_cast<double>(opt->positiveIntValue);
+            } else if ((opt->hasBits & 8U) != 0) {
+                dblVal = static_cast<double>(opt->negativeIntValue);
+            } else {
+                return pb_opt_set_detail::ReportOptionError(
+                    interp, "Value must be number for double option \"", field->fullName);
+            }
+            uint64_t rawBits = 0;
+            std::memcpy(&rawBits, &dblVal, sizeof(rawBits));
+            PbOptAddFixed64(unknownFields, field->number, rawBits);
+            return true;
+        }
+        case 2U: { // TYPE_FLOAT
+            float fltVal = 0.0f;
+            if ((opt->hasBits & 0x10U) != 0) {
+                fltVal = static_cast<float>(opt->doubleValue);
+            } else if ((opt->hasBits & 4U) != 0) {
+                fltVal = static_cast<float>(opt->positiveIntValue);
+            } else if ((opt->hasBits & 8U) != 0) {
+                fltVal = static_cast<float>(opt->negativeIntValue);
+            } else {
+                return pb_opt_set_detail::ReportOptionError(
+                    interp, "Value must be number for float option \"", field->fullName);
+            }
+            uint32_t rawBits = 0;
+            std::memcpy(&rawBits, &fltVal, sizeof(rawBits));
+            PbOptAddFixed32(unknownFields, field->number, rawBits);
+            return true;
+        }
+        case 3U:  // TYPE_INT64
+        case 16U: // TYPE_SFIXED64
+        case 18U: { // TYPE_SINT64
+            uint64_t val = 0;
+            if ((opt->hasBits & 4U) != 0) {
+                if (opt->positiveIntValue > 0x7FFFFFFFFFFFFFFFULL) {
+                    return pb_opt_set_detail::ReportOptionError(
+                        interp, "Value out of range for int64 option \"", field->fullName);
+                }
+                val = opt->positiveIntValue;
+            } else if ((opt->hasBits & 8U) != 0) {
+                val = static_cast<uint64_t>(opt->negativeIntValue);
+            } else {
+                return pb_opt_set_detail::ReportOptionError(
+                    interp, "Value must be integer for int64 option \"", field->fullName);
+            }
+            PbOptSetInt64(interp, field->number, val, static_cast<int32_t>(fieldType), unknownFields);
+            return true;
+        }
+        case 4U: // TYPE_UINT64
+        case 6U: { // TYPE_FIXED64
+            if ((opt->hasBits & 4U) == 0) {
+                return pb_opt_set_detail::ReportOptionError(
+                    interp, "Value must be non-negative integer for uint64 option \"", field->fullName);
+            }
+            if (fieldType == 4U) {
+                PbOptAddVarint(unknownFields, field->number, opt->positiveIntValue);
+            } else if (fieldType == 6U) {
+                PbOptAddFixed64(unknownFields, field->number, opt->positiveIntValue);
+            } else {
+                pb_opt_set_detail::LogInvalidWireType("Invalid wire type for CPPTYPE_UINT64: ", fieldType, 5404);
+            }
+            return true;
+        }
+        case 5U:  // TYPE_INT32
+        case 15U: // TYPE_SFIXED32
+        case 17U: { // TYPE_SINT32
+            int64_t val = 0;
+            if ((opt->hasBits & 4U) != 0) {
+                if (opt->positiveIntValue > 0x7FFFFFFFULL) {
+                    return pb_opt_set_detail::ReportOptionError(
+                        interp, "Value out of range for int32 option \"", field->fullName);
+                }
+                val = static_cast<int64_t>(opt->positiveIntValue);
+            } else if ((opt->hasBits & 8U) != 0) {
+                if (opt->negativeIntValue < static_cast<int64_t>(0xFFFFFFFF80000000ULL)) {
+                    return pb_opt_set_detail::ReportOptionError(
+                        interp, "Value out of range for int32 option \"", field->fullName);
+                }
+                val = opt->negativeIntValue;
+            } else {
+                return pb_opt_set_detail::ReportOptionError(
+                    interp, "Value must be integer for int32 option \"", field->fullName);
+            }
+            PbOptSetInt32(interp, field->number, static_cast<int32_t>(val), static_cast<int32_t>(fieldType), unknownFields);
+            return true;
+        }
+        case 7U:  // TYPE_FIXED32
+        case 13U: { // TYPE_UINT32
+            if ((opt->hasBits & 4U) == 0) {
+                return pb_opt_set_detail::ReportOptionError(
+                    interp, "Value must be non-negative integer for uint32 option \"", field->fullName);
+            }
+            if (opt->positiveIntValue > 0xFFFFFFFFULL) {
+                return pb_opt_set_detail::ReportOptionError(
+                    interp, "Value out of range for uint32 option \"", field->name);
+            }
+            if (fieldType == 7U) {
+                PbOptAddFixed32(unknownFields, field->number, static_cast<uint32_t>(opt->positiveIntValue));
+            } else if (fieldType == 13U) {
+                PbOptAddVarint(unknownFields, field->number, static_cast<uint32_t>(opt->positiveIntValue));
+            } else {
+                pb_opt_set_detail::LogInvalidWireType("Invalid wire type for CPPTYPE_UINT32: ", fieldType, 5387);
+            }
+            return true;
+        }
+        case 8U: { // TYPE_BOOL
+            if ((opt->hasBits & 2U) == 0) {
+                return pb_opt_set_detail::ReportOptionError(
+                    interp, "Value must be identifier for boolean option \"", field->fullName);
+            }
+            const TactInlineString* id = opt->identifierValue;
+            if (id->length == 4 && std::memcmp(id->data, "true", 4) == 0) {
+                PbOptAddVarint(unknownFields, field->number, 1);
+                return true;
+            }
+            if (id->length == 5 && std::memcmp(id->data, "false", 5) == 0) {
+                PbOptAddVarint(unknownFields, field->number, 0);
+                return true;
+            }
+            return pb_opt_set_detail::ReportValueError(
+                interp, "Value must be \"true\" or \"false\" for boolean option \"", field->fullName);
+        }
+        case 9U:  // TYPE_STRING
+        case 12U: { // TYPE_BYTES
+            if ((opt->hasBits & 0x20U) == 0) {
+                return pb_opt_set_detail::ReportValueError(
+                    interp, "Value must be quoted string for string option \"", field->fullName);
+            }
+            PbOptAddStringUnknownField(unknownFields, field->number, opt->stringValue);
+            return true;
+        }
+        case 10U: // TYPE_GROUP
+        case 11U: // TYPE_MESSAGE
+            return PbOptSetAggregateOption(interp, field, unknownFields);
+        case 14U: { // TYPE_ENUM
+            if ((opt->hasBits & 2U) == 0) {
+                return pb_opt_set_detail::ReportValueError(
+                    interp, "Value must be identifier for enum-valued option \"", field->fullName);
+            }
+            const ProtoEnumDescriptor* enumType = field->enumType;
+            const TactInlineString* ident = opt->identifierValue;
+            const ProtoEnumValueDescriptor* enumVal = nullptr;
+
+            PbOptInitGeneratedPoolOnce();
+            void* enumFilePool = *reinterpret_cast<void* const*>(
+                reinterpret_cast<const uint8_t*>(enumType->file) + 16);
+            if (enumFilePool == g_pbGeneratedPool) {
+                pb_opt_interp_detail::SymbolLookupResult sym{};
+                PbOptFindNestedEnumValue(enumType->file->symbolTables, &sym, enumType, ident, 5);
+                if (sym.kind != 0) {
+                    enumVal = static_cast<const ProtoEnumValueDescriptor*>(sym.ptr);
+                }
+            } else {
+                TactInlineString scopedName{};
+                pb_opt_interp_detail::InitEmptyStr(scopedName);
+                pb_opt_interp_detail::AppendBytes(scopedName, enumType->fullName->data, enumType->fullName->length);
+                PbOptStrTruncate(&scopedName, scopedName.length - enumType->name->length);
+                PbOptStrAppend(&scopedName, ident->data, ident->length);
+
+                pb_opt_interp_detail::SymbolLookupResult sym{};
+                PbOptFindSymbolNoDeps(interp->builder, &sym, interp->builder->pool, &scopedName);
+                if (sym.kind == 5) {
+                    const auto* foundVal = static_cast<const ProtoEnumValueDescriptor*>(sym.ptr);
+                    if (foundVal->type != enumType) {
+                        TactInlineString err{};
+                        pb_opt_interp_detail::InitEmptyStr(err);
+                        pb_opt_interp_detail::AssignLit(err, "Enum type \"", 11);
+                        PbOptStrAppend(&err, enumType->fullName->data, enumType->fullName->length);
+                        PbOptStrAppend(&err, "\" has no value named \"", 22);
+                        PbOptStrAppend(&err, ident->data, ident->length);
+                        PbOptStrAppend(&err, "\" for option \"", 14);
+                        PbOptStrAppend(&err, field->fullName->data, field->fullName->length);
+                        PbOptStrAppend(&err, "\". This appears to be a value from a sibling type.", 50);
+                        bool r = PbOptAddValueError(interp, &err);
+                        pb_opt_interp_detail::DestroyStr(err);
+                        pb_opt_interp_detail::DestroyStr(scopedName);
+                        return r;
+                    }
+                    enumVal = foundVal;
+                }
+                pb_opt_interp_detail::DestroyStr(scopedName);
+            }
+
+            if (enumVal != nullptr) {
+                PbOptAddVarint(unknownFields, field->number, static_cast<uint64_t>(static_cast<int64_t>(enumVal->number)));
+                return true;
+            }
+
+            TactInlineString err{};
+            pb_opt_interp_detail::InitEmptyStr(err);
+            pb_opt_interp_detail::AssignLit(err, "Enum type \"", 11);
+            PbOptStrAppend(&err, enumType->fullName->data, enumType->fullName->length);
+            PbOptStrAppend(&err, "\" has no value named \"", 22);
+            PbOptStrAppend(&err, ident->data, ident->length);
+            PbOptStrAppend(&err, "\" for option \"", 14);
+            PbOptStrAppend(&err, field->fullName->data, field->fullName->length);
+            PbOptStrAppend(&err, "\".", 2);
+            bool r = PbOptAddValueError(interp, &err);
+            pb_opt_interp_detail::DestroyStr(err);
+            return r;
+        }
+        default:
+            return true;
+    }
 }
 
 } // namespace wow

@@ -98,6 +98,82 @@ void     SpellVisualKitInitExtra(void* extra);
 void     ClientSpellCastPlayVisualKit(ClientSpellCastObj* castObj, const void* kitDesc);
 void     SpellVisualKitDestroyArgs(void* argsBuf);
 
+// SpellGo externs
+void     SpellGoResetCasterFacing(const SpellClientGuid128* casterGuid);
+bool     SpellDb2HasRecord(void* db, uint32_t spellId);
+int64_t  SpellGoFinalizeCast(ClientSpellCastObj* castObj);
+int64_t  SpellGoFinishUnitCast(void* caster, ClientSpellCastObj* castObj, uint8_t flag, uint64_t zero);
+bool     SpellGoValidateTransport(const SpellClientGuid128* transportGuid, void* matrixBuf);
+void*    SpellGoGetCategoriesRecord(uint32_t spellId, uint32_t diffId);
+void*    SpellGoGetCooldownsRecord(uint32_t spellId, uint32_t diffId);
+void*    SpellGoGetInterruptsRecord(uint32_t spellId, uint32_t diffId);
+int16_t  Db2SpellCatGetCategory(void* rec);
+int16_t  Db2SpellCatGetStartRecoveryCat(void* rec);
+int16_t  Db2SpellCatGetChargeCategory(void* rec);
+int32_t  Db2SpellCdGetCategoryRecovery(void* rec);
+int32_t  Db2SpellCdGetRecoveryTime(void* rec);
+int32_t  Db2SpellCdGetStartRecoveryTime(void* rec);
+uint16_t Db2SpellInterruptGetFlags(void* rec);
+void     UnitSetPowerNegativeCost(void* unit, int32_t amount);
+void     UnitTouchManaRegen(void* unit);
+void     UnitConsumePowerCost(void* unit, uint8_t powerType, int32_t amount, int32_t a4, int32_t a5);
+void     UiApplyComboPointsUpdate(const void* comboData, uint8_t flag);
+void     SpellGoNotifyUnitCastEvent(void* unit, ClientSpellCastObj* castObj, uint64_t eventId);
+void     SpellGoNotifyProcVisual(const SpellClientGuid128* itemGuid, uint32_t spellId);
+void     SpellGoRecordCombatLog(const SpellClientGuid128* casterGuid, const SpellClientGuid128* targetGuid, uint32_t spellId, int64_t extraCtx);
+uint8_t  SpellGoCheckGlobalCooldownFlag(uint32_t spellId, const SpellClientGuid128* itemGuid);
+const SpellClientGuid128* SpellGoGetActivePlayerGuid();
+void*    SpellGoGetActivePlayer();
+void*    UnitGetCharmerOrOwner(void* unit);
+void     UnitApplySpellCooldownMods(void* unit, uint32_t spellId, int32_t* recovery, int32_t* catRecovery, float* scale);
+void     UiNotifyPlayerSpellCast(uint32_t spellId);
+uint32_t SpellEffectGetAuraType(void* effRec);
+void     UnitNotifyOpenGameObject(void* unit, const SpellClientGuid128* goGuid);
+bool     UiIsAutoLootInteractEnabled();
+void     UnitSetLootInteractTimer(void* unit, uint32_t value);
+bool     UiIsAutoAttackSpellEnabled();
+bool     UnitIsAutoAttacking(void* unit);
+const SpellClientGuid128* SpellGoGetCurrentTargetGuid(void* targetMgr);
+void     UnitStartAutoAttackForSpell(void* unit, uint32_t spellId, int32_t a3);
+int32_t  SpellGoGetTimestampMs();
+void     SpellGoApplyCategoryRecoveryMod(int32_t* catRec, uint32_t spellId, int32_t a3, int32_t a4);
+bool     SpellGoGetPlayerMod(uint32_t spellId, uint64_t modOp, float* outAdd, float* outMul);
+bool     UnitHasNoCooldownAura(void* unit, uint64_t auraType, uint32_t spellId);
+void     SpellHistoryTouch(void* historyMgr);
+void     SpellHistoryNormalizeGuid(SpellClientGuid128* outGuid, const SpellClientGuid128* inGuid);
+void     SpellHistoryAddCooldown(
+             void* historyMgr, uint32_t spellId, uint32_t itemId, int32_t unused, int32_t startMs,
+             int32_t recoveryMs, uint32_t categoryId, int32_t catStartMs, int32_t catRecoveryMs,
+             uint8_t onHold, int32_t a11, int32_t gcdCategory, int32_t gcdDuration, const SpellClientGuid128* castGuid);
+void     SpellHistoryConsumeCharge(void* historyMgr, uint32_t chargeCat, uint32_t spellId, uint8_t flag);
+void     UiNotifyActionBarCooldowns();
+void     UiNotifySpellBookCooldowns();
+void     UiNotifyPlayerCooldownUpdate();
+void     UiNotifyPetCooldownUpdate();
+uint32_t ItemGetPrimarySpellId(void* itemObj, uint64_t idx);
+uint32_t ItemIdGetPrimarySpellId(uint32_t itemId);
+void     ItemGetCooldownOverrides(void* itemObj, int32_t* outRec, int32_t* outCatRec, float* outCatId);
+void     ItemIdGetCooldownOverrides(uint32_t itemId, int32_t* outRec, int32_t* outCatRec, float* outCatId);
+void     SpellGoApplyItemCategoryMod(int32_t* catRec, uint32_t catId, int32_t a3);
+void     UnitDrainItemCooldownList(void* unit, int32_t* rec, uint32_t catId);
+void*    Db2SpellCategoryLookup(void* db, uint32_t catId, uint64_t a3, uint8_t* outCtx);
+uint8_t  Db2SpellCategoryGetFlags(void* rec);
+int32_t  SpellGoApplyHasteToCooldown(int32_t cd, uint64_t zero, uint32_t hasteVal);
+int32_t  ActivePlayerGetCategoryBonusReduction(void* player, uint32_t catId);
+void     SpellGoInitVisualBuilder(void* builder, ClientSpellCastObj* castObj, uint32_t visualXData);
+bool     SpellGoVisualBuilderHasTargets(void* builder, uint8_t* outUseHitOnly);
+void*    ClientSpellCastGetVisualState(ClientSpellCastObj* castObj);
+void     SpellVisualAttachTargets(void* visObj, uint32_t count, const SpellClientGuid128* targets);
+
+extern void*      g_db2SpellTable;
+extern void*      g_db2SpellCategoryTable;
+extern uint32_t   g_spellGoInterruptFlag;
+extern void*      g_playerSpellHistory;
+extern void*      g_petSpellHistory;
+extern void*      g_targetSelectionMgr;
+extern void*      g_lootInteractConfig;
+extern const uint8_t g_identityMatrix4x4[64];
+
 extern void*      g_spellCooldownMgr;
 extern uint32_t   g_objectTypeFlagsTable[];
 extern uint32_t   g_pendingSpellEffect446Id;
@@ -713,6 +789,405 @@ int64_t ClientSpellCastPlayImpactVisuals(ClientSpellCastObj* castObj, const Spel
         TactFreeTagged(range.bufPtr, spell_cast_detail::kDbcTypesSrc, 255);
     }
     return 0;
+}
+
+int64_t SpellClientHandleSpellGo(ClientSpellCastObj* castObj, const SpellGoPacketData* goPacket, int64_t extraCtx) {
+    auto* caster = static_cast<spell_cast_detail::ObjectBase*>(
+        SpellCastLookupObject(&castObj->casterGuid, 8, spell_cast_detail::kSpellCSrc, 9478));
+
+    if ((castObj->targetFlags & 0x40U) != 0 && goPacket->resetFacingFlag != 0) {
+        SpellGoResetCasterFacing(&castObj->casterGuid);
+    }
+
+    if (!SpellDb2HasRecord(&g_db2SpellTable, castObj->spellId)) {
+        return SpellGoFinalizeCast(castObj);
+    }
+
+    auto finishGo = [&]() -> int64_t {
+        if ((castObj->castFlagsEx & 1) == 0 && caster != nullptr) {
+            return SpellGoFinishUnitCast(caster, castObj, 1, 0);
+        }
+        return SpellGoFinalizeCast(castObj);
+    };
+
+    if ((castObj->destTransportGuid.hi >> 58) != 0) {
+        uint8_t mat[64]{};
+        std::memcpy(mat, g_identityMatrix4x4, 64);
+        if (!SpellGoValidateTransport(&castObj->destTransportGuid, mat)) {
+            return finishGo();
+        }
+    }
+    if ((castObj->sourceTransportGuid.hi >> 58) != 0) {
+        uint8_t mat[64]{};
+        std::memcpy(mat, g_identityMatrix4x4, 64);
+        if (!SpellGoValidateTransport(&castObj->sourceTransportGuid, mat)) {
+            return finishGo();
+        }
+    }
+
+    uint32_t diffId = SpellGetActiveDifficulty();
+    void* spellMisc = SpellCastGetMiscRecord(castObj->spellId);
+
+    uint32_t categoryId = 0;
+    int32_t startRecoveryCat = 0;
+    uint32_t chargeCategory = 0;
+    int32_t catRecoveryMs = 0;
+    int32_t recoveryMs = 0;
+    int32_t startRecoveryMs = 0;
+
+    if (void* catRec = SpellGoGetCategoriesRecord(castObj->spellId, diffId)) {
+        categoryId = static_cast<uint32_t>(static_cast<int32_t>(Db2SpellCatGetCategory(catRec)));
+        startRecoveryCat = static_cast<int32_t>(Db2SpellCatGetStartRecoveryCat(catRec));
+        chargeCategory = static_cast<uint32_t>(static_cast<int32_t>(Db2SpellCatGetChargeCategory(catRec)));
+    }
+    if ((castObj->castFlags & 0x200U) == 0) {
+        if (void* cdRec = SpellGoGetCooldownsRecord(castObj->spellId, diffId)) {
+            catRecoveryMs = Db2SpellCdGetCategoryRecovery(cdRec);
+            recoveryMs = Db2SpellCdGetRecoveryTime(cdRec);
+            startRecoveryMs = Db2SpellCdGetStartRecoveryTime(cdRec);
+        }
+    }
+
+    if (caster != nullptr && (castObj->castFlagsEx & 0x800) != 0) {
+        for (uint32_t i = 0; i < goPacket->powerCostCount; ++i) {
+            uint8_t pType = goPacket->powerCosts[i].powerType;
+            int32_t pAmt = goPacket->powerCosts[i].amount;
+            bool skipPower = ((*reinterpret_cast<const uint32_t*>(caster->unitFieldsA + 360) & 0x100U) != 0);
+            if (pType == 0xFE) {
+                if (!skipPower) {
+                    UnitSetPowerNegativeCost(caster, pAmt);
+                }
+            } else if (pType == 5) {
+                const SpellClientGuid128* activeGuid = SpellGoGetActivePlayerGuid();
+                if (activeGuid->lo == castObj->casterGuid.lo && activeGuid->hi == castObj->casterGuid.hi &&
+                    (castObj->castFlagsEx & 0x200000) != 0 && goPacket->hasComboUpdate != 0) {
+                    UiApplyComboPointsUpdate(goPacket->comboUpdateData, 1);
+                }
+            } else {
+                if (pType == 0) {
+                    UnitTouchManaRegen(caster);
+                }
+                if (!skipPower) {
+                    UnitConsumePowerCost(caster, pType, pAmt, 0, 1);
+                }
+            }
+        }
+    }
+
+    if ((castObj->castFlagsEx & 1) == 0) {
+        g_spellGoInterruptFlag = 0;
+        SpellGoNotifyUnitCastEvent(caster, castObj, 297);
+    }
+    if ((castObj->castFlagsEx & 1) != 0 && !SpellMiscHasAttr(spellMisc, 7, 0x80000000ULL)) {
+        if (SpellMiscHasAttr(spellMisc, 6, 64ULL)) {
+            SpellGoNotifyProcVisual(&castObj->itemOrCasterGuid, castObj->spellId);
+        }
+    } else {
+        SpellGoRecordCombatLog(&castObj->casterGuid, &castObj->targetGuid, castObj->spellId, extraCtx);
+    }
+
+    float cdScale = 1.0f;
+    uint8_t onHoldFlag = SpellGoCheckGlobalCooldownFlag(castObj->spellId, &castObj->itemOrCasterGuid);
+    const SpellClientGuid128* activeGuid = SpellGoGetActivePlayerGuid();
+    bool isActivePlayerCaster =
+        (activeGuid->lo == castObj->casterGuid.lo && activeGuid->hi == castObj->casterGuid.hi);
+
+    auto normalizeCastGuid = [&]() -> SpellClientGuid128 {
+        SpellClientGuid128 g = castObj->castGuid;
+        uint32_t hiType = static_cast<uint32_t>(g.hi >> 58);
+        if (hiType != 47 && hiType != 0) {
+            SpellClientGuid128 zero{};
+            SpellHistoryNormalizeGuid(&g, &zero);
+        }
+        return g;
+    };
+
+    if (!isActivePlayerCaster && caster != nullptr && UnitGetCharmerOrOwner(caster) == SpellGoGetActivePlayer()) {
+        UnitApplySpellCooldownMods(caster, castObj->spellId, &recoveryMs, &catRecoveryMs, &cdScale);
+    } else if (isActivePlayerCaster) {
+        if (activeGuid->lo == castObj->itemOrCasterGuid.lo &&
+            activeGuid->hi == castObj->itemOrCasterGuid.hi &&
+            (castObj->castFlagsEx & 0x41) == 0) {
+            UiNotifyPlayerSpellCast(castObj->spellId);
+        }
+
+        uint32_t effectCount = 0;
+        auto* effectList = static_cast<spell_cast_detail::EffectArrayHeader*>(
+            SpellCastGetEffectList(castObj->spellId, &effectCount));
+
+        for (uint32_t i = 0; i < effectCount; ++i) {
+            void* eff = effectList->effects[i];
+            if (eff != nullptr) {
+                uint32_t aura = SpellEffectGetAuraType(eff);
+                if (aura == 33U || aura == 59U) {
+                    if (goPacket->hitTargetCount == 1) {
+                        void* go = SpellCastLookupObject(goPacket->hitTargets, 64, spell_cast_detail::kSpellCSrc, 9592);
+                        if (go != nullptr) {
+                            const auto* goFields = *reinterpret_cast<const uint8_t* const*>(
+                                reinterpret_cast<const uint8_t*>(go) + 384);
+                            uint8_t goType = goFields[65];
+                            if (goType == 3 || goType == 50) {
+                                UnitNotifyOpenGameObject(caster, goPacket->hitTargets);
+                            }
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+
+        bool triggeredInteract = false;
+        for (uint32_t i = 0; i < effectCount; ++i) {
+            void* eff = effectList->effects[i];
+            if (eff == nullptr) {
+                continue;
+            }
+            uint32_t effType = SpellEffectGetType(eff);
+            bool matchInteract = (effType == 71 || effType == 95 || effType == 116 || effType == 261);
+            if (!matchInteract && (effType == 99 || effType == 127 || effType == 158) && UiIsAutoLootInteractEnabled()) {
+                matchInteract = true;
+            }
+            if (matchInteract) {
+                triggeredInteract = true;
+                if (reinterpret_cast<const uint8_t*>(caster)[73288] == 0) {
+                    uint32_t cfgVal = *reinterpret_cast<const uint32_t*>(
+                        static_cast<const uint8_t*>(g_lootInteractConfig) + 92);
+                    UnitSetLootInteractTimer(caster, cfgVal);
+                }
+                break;
+            }
+        }
+        if (triggeredInteract && UiIsAutoAttackSpellEnabled()) {
+            UnitSetLootInteractTimer(caster, 1);
+        }
+
+        uint16_t interruptFlags = 0;
+        if (void* intRec = SpellGoGetInterruptsRecord(castObj->spellId, diffId)) {
+            interruptFlags = Db2SpellInterruptGetFlags(intRec);
+        }
+        bool shouldStartAutoAttack =
+            SpellMiscHasAttr(spellMisc, 2, 0x100000ULL) ||
+            ((SpellMiscHasAttr(spellMisc, 0, 1028ULL) ||
+              SpellMiscHasAttr(spellMisc, 1, 512ULL) ||
+              SpellMiscHasAttr(spellMisc, 2, 0x100000ULL)) &&
+             (interruptFlags & 8U) != 0);
+        if (shouldStartAutoAttack && !UnitIsAutoAttacking(caster) && goPacket->hitTargetCount != 0) {
+            const SpellClientGuid128& firstHit = goPacket->hitTargets[0];
+            if ((firstHit.hi >> 58) != 0) {
+                const SpellClientGuid128* curTgt = SpellGoGetCurrentTargetGuid(&g_targetSelectionMgr);
+                if (curTgt->lo == firstHit.lo && curTgt->hi == firstHit.hi) {
+                    UnitStartAutoAttackForSpell(caster, castObj->spellId, 0);
+                }
+            }
+        }
+
+        uint32_t itemId = 0;
+        auto* itemObj = static_cast<spell_cast_detail::ObjectBase*>(
+            SpellCastLookupObject(&castObj->itemOrCasterGuid, 2, spell_cast_detail::kSpellCSrc, 9653));
+        if (itemObj != nullptr) {
+            itemId = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(itemObj->guidPtr) + 16);
+        }
+        if (itemId == 0 && (castObj->castFlags & 0x8000U) != 0) {
+            itemId = castObj->fallbackItemId;
+        }
+
+        if (castObj->castFlagsEx >= 0 && (castObj->castFlags & 1U) == 0 &&
+            !SpellMiscHasAttr(spellMisc, 12, 0x800000ULL)) {
+            int32_t nowMs = SpellGoGetTimestampMs();
+            if (castObj->overrideStartTime != 0 && (castObj->castFlags & 0x10U) != 0) {
+                nowMs = static_cast<int32_t>(castObj->overrideStartTime);
+            }
+
+            if (castObj->casterGuid.lo == castObj->itemOrCasterGuid.lo &&
+                castObj->casterGuid.hi == castObj->itemOrCasterGuid.hi &&
+                (castObj->castFlags & 0x8000U) == 0) {
+                int32_t effCatCd = catRecoveryMs;
+                SpellGoApplyCategoryRecoveryMod(&effCatCd, castObj->spellId, 0, 0);
+                int32_t effRecCd = recoveryMs;
+                float addMod = 0.0f;
+                float mulMod = 1.0f;
+                if (SpellGoGetPlayerMod(castObj->spellId, 11, &addMod, &mulMod)) {
+                    effRecCd = static_cast<int32_t>((static_cast<float>(effRecCd) + addMod) * mulMod);
+                }
+                if (effRecCd < 0) effRecCd = 0;
+                if (effCatCd < 0) effCatCd = 0;
+                if (caster != nullptr) {
+                    float dummyScale = 1.0f;
+                    UnitApplySpellCooldownMods(caster, castObj->spellId, &effRecCd, &effCatCd, &dummyScale);
+                    if (UnitHasNoCooldownAura(caster, 383, castObj->spellId)) {
+                        effRecCd = 0;
+                        effCatCd = 0;
+                    }
+                }
+                if (effCatCd < 0) effCatCd = 0;
+
+                SpellHistoryTouch(&g_playerSpellHistory);
+                SpellClientGuid128 normGuid = normalizeCastGuid();
+                SpellHistoryAddCooldown(
+                    &g_playerSpellHistory, castObj->spellId, 0, 0, nowMs, effRecCd,
+                    categoryId, nowMs, effCatCd, onHoldFlag, 0, 0, 0, &normGuid);
+                if ((castObj->castFlags & 4U) == 0) {
+                    SpellHistoryConsumeCharge(&g_playerSpellHistory, chargeCategory, castObj->spellId, 1);
+                }
+                UiNotifyActionBarCooldowns();
+                if (onHoldFlag != 0) {
+                    UiNotifySpellBookCooldowns();
+                }
+                UiNotifyPlayerCooldownUpdate();
+            } else if (itemId != 0) {
+                bool matchesPrimary =
+                    (itemObj != nullptr && ItemGetPrimarySpellId(itemObj, 0) == castObj->spellId) ||
+                    ItemIdGetPrimarySpellId(itemId) == castObj->spellId;
+                if (matchesPrimary) {
+                    int32_t itemRec = -1;
+                    int32_t itemCatRec = -1;
+                    float rawCatId = 0.0f;
+                    if (itemObj != nullptr) {
+                        ItemGetCooldownOverrides(itemObj, &itemRec, &itemCatRec, &rawCatId);
+                    } else {
+                        ItemIdGetCooldownOverrides(itemId, &itemRec, &itemCatRec, &rawCatId);
+                    }
+                    uint32_t itemCatId = 0;
+                    std::memcpy(&itemCatId, &rawCatId, sizeof(itemCatId));
+                    if (itemRec < 0) itemRec = recoveryMs;
+                    if (static_cast<int32_t>(itemCatId) <= 0) itemCatId = categoryId;
+                    if (itemCatRec < 0) itemCatRec = catRecoveryMs;
+
+                    if (caster != nullptr) {
+                        float haste = *reinterpret_cast<const float*>(caster->unitFieldsA + 468);
+                        itemRec = static_cast<int32_t>(static_cast<float>(itemRec) * haste);
+                        itemCatRec = static_cast<int32_t>(static_cast<float>(itemCatRec) * haste);
+                        SpellGoApplyItemCategoryMod(&itemCatRec, itemCatId, 0);
+                        int32_t origRec = itemRec;
+                        UnitDrainItemCooldownList(caster, &itemRec, itemCatId);
+                        if (itemRec < origRec) {
+                            itemCatRec = itemRec;
+                        }
+                        if (UnitHasNoCooldownAura(caster, 383, castObj->spellId)) {
+                            itemCatRec = 0;
+                            itemRec = 0;
+                        }
+                    } else {
+                        SpellGoApplyItemCategoryMod(&itemCatRec, itemCatId, 0);
+                    }
+
+                    SpellHistoryTouch(&g_playerSpellHistory);
+                    SpellClientGuid128 normGuid = normalizeCastGuid();
+                    SpellHistoryAddCooldown(
+                        &g_playerSpellHistory, castObj->spellId, itemId, 0, nowMs, itemRec,
+                        itemCatId, nowMs, itemCatRec, onHoldFlag, 0, 0, 0, &normGuid);
+                    SpellHistoryConsumeCharge(&g_playerSpellHistory, chargeCategory, castObj->spellId, 1);
+                }
+                UiNotifyActionBarCooldowns();
+                if (onHoldFlag != 0) {
+                    UiNotifySpellBookCooldowns();
+                }
+                UiNotifyPlayerCooldownUpdate();
+            }
+        }
+    }
+
+    if (caster != nullptr && (castObj->castFlags & 0x100U) == 0) {
+        const auto* charmerGuid = reinterpret_cast<const SpellClientGuid128*>(caster->unitFieldsA + 48);
+        const SpellClientGuid128* ownerGuid =
+            ((charmerGuid->hi >> 58) != 0)
+                ? charmerGuid
+                : reinterpret_cast<const SpellClientGuid128*>(caster->unitFieldsA + 64);
+        if (activeGuid->lo == ownerGuid->lo && activeGuid->hi == ownerGuid->hi) {
+            int32_t petRec = recoveryMs;
+            int32_t petCatRec = catRecoveryMs;
+            float addMod = 0.0f;
+            float mulMod = 1.0f;
+            if (SpellGoGetPlayerMod(castObj->spellId, 11, &addMod, &mulMod)) {
+                petRec = static_cast<int32_t>((static_cast<float>(petRec) + addMod) * mulMod);
+            }
+            if (!SpellMiscHasAttr(spellMisc, 6, 0x80000000ULL) &&
+                SpellGoGetPlayerMod(castObj->spellId, 11, &addMod, &mulMod)) {
+                petCatRec = static_cast<int32_t>((static_cast<float>(petCatRec) + addMod) * mulMod);
+            }
+
+            if (void* activePlayer = SpellGoGetActivePlayer()) {
+                uint8_t dbCtx[4]{};
+                void* catDbRec = Db2SpellCategoryLookup(&g_db2SpellCategoryTable, categoryId, 0, dbCtx);
+                if (catDbRec != nullptr && (Db2SpellCategoryGetFlags(static_cast<uint8_t*>(catDbRec) + 4) & 8U) != 0) {
+                    const auto* hasteBlock = *reinterpret_cast<const uint8_t* const*>(
+                        static_cast<const uint8_t*>(activePlayer) + 73400);
+                    petCatRec = SpellGoApplyHasteToCooldown(
+                        petCatRec, 0, *reinterpret_cast<const uint32_t*>(hasteBlock + 8600));
+                }
+                if (categoryId != 0 && (static_cast<const uint8_t*>(activePlayer)[59318] & 0x20U) != 0) {
+                    int32_t reduction = ActivePlayerGetCategoryBonusReduction(activePlayer, categoryId);
+                    petCatRec = (reduction <= petCatRec) ? (petCatRec - reduction) : 0;
+                }
+            }
+
+            int32_t nowMs = SpellGoGetTimestampMs();
+            if (castObj->overrideStartTime != 0 && (castObj->castFlags & 0x10U) != 0) {
+                nowMs = static_cast<int32_t>(castObj->overrideStartTime);
+            }
+            int32_t petGcd = 0;
+            if ((castObj->castFlagsEx & 0x40000) == 0) {
+                petGcd = startRecoveryMs;
+                if ((startRecoveryMs != 0 || startRecoveryCat != 0) &&
+                    SpellGoGetPlayerMod(castObj->spellId, 21, &addMod, &mulMod)) {
+                    petGcd = static_cast<int32_t>((static_cast<float>(startRecoveryMs) + addMod) * mulMod);
+                }
+            }
+
+            SpellHistoryTouch(&g_petSpellHistory);
+            SpellClientGuid128 normGuid = normalizeCastGuid();
+            SpellHistoryAddCooldown(
+                &g_petSpellHistory, castObj->spellId, 0, 0, nowMs, petRec,
+                categoryId, nowMs, petCatRec, onHoldFlag, 0, startRecoveryCat, petGcd, &normGuid);
+            SpellHistoryConsumeCharge(&g_petSpellHistory, chargeCategory, castObj->spellId, 1);
+            UiNotifyActionBarCooldowns();
+            if (onHoldFlag != 0) {
+                UiNotifySpellBookCooldowns();
+            }
+            UiNotifyPetCooldownUpdate();
+        }
+    }
+
+    uint8_t visBuilder[24]{};
+    SpellGoInitVisualBuilder(visBuilder, castObj, castObj->visualXData);
+    uint8_t useHitOnly = 0;
+    if (SpellGoVisualBuilderHasTargets(visBuilder, &useHitOnly)) {
+        uint32_t totalTargets = static_cast<uint32_t>(goPacket->hitTargetCount) + goPacket->missTargetCount;
+        SpellClientGuid128 stackTargets[64]{};
+        uint32_t cap = (totalTargets < 64U) ? totalTargets : 64U;
+        uint32_t outIdx = 0;
+
+        if ((castObj->castFlagsEx & 0x400) != 0) {
+            for (uint32_t i = 0; i < goPacket->missTargetCount && outIdx < cap; ++i) {
+                stackTargets[outIdx++] = goPacket->missTargets[i];
+            }
+            for (uint64_t i = 0; i < goPacket->hitTargetCount && outIdx < cap; ++i) {
+                stackTargets[outIdx++] = goPacket->hitTargets[i];
+            }
+        } else {
+            for (uint64_t i = 0; i < goPacket->hitTargetCount && outIdx < cap; ++i) {
+                stackTargets[outIdx++] = goPacket->hitTargets[i];
+            }
+            for (uint32_t i = 0; i < goPacket->missTargetCount && outIdx < cap; ++i) {
+                stackTargets[outIdx++] = goPacket->missTargets[i];
+            }
+        }
+
+        if (void* visState = ClientSpellCastGetVisualState(castObj)) {
+            void* visObj = *reinterpret_cast<void**>(static_cast<uint8_t*>(visState) + 8);
+            bool hitOnlyUsed = false;
+            if (useHitOnly != 0 && goPacket->hitTargetCount != 0) {
+                SpellVisualAttachTargets(visObj, static_cast<uint32_t>(goPacket->hitTargetCount), goPacket->hitTargets);
+                hitOnlyUsed = true;
+            } else {
+                SpellVisualAttachTargets(visObj, outIdx, stackTargets);
+            }
+            uint8_t flagBit = ((castObj->targetFlags & 0x40U) != 0 && !hitOnlyUsed) ? 2 : 0;
+            castObj->visualStateFlags = static_cast<uint8_t>((castObj->visualStateFlags & ~2U) | flagBit);
+        }
+    }
+
+    return finishGo();
 }
 
 } // namespace wow
