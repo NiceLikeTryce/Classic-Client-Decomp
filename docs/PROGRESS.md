@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90463 / 228915 (39.52%)
-- **Matched bytes (100% byte-exact)**: 11528477 / 40066920 (28.77%)
-- **Logic-verified equivalent**: 389 functions (158798 bytes -> **29.17%** total rebuilt)
-- **Work in progress**: 110592 functions (21941034 bytes)
+- **Matched functions (100% byte-exact)**: 90466 / 228905 (39.52%)
+- **Matched bytes (100% byte-exact)**: 11528777 / 40065710 (28.77%)
+- **Logic-verified equivalent**: 412 functions (163831 bytes -> **29.18%** total rebuilt)
+- **Work in progress**: 110563 functions (21934805 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1417 | 282648 | 43 | 0 |
+| `` | 1417 | 282554 | 43 | 0 |
 | `src/bnet/account_types.cpp` | 2 | 1292 | 2 | 0 |
 | `src/bnet/aes_gcm.cpp` | 41 | 11688 | 41 | 0 |
 | `src/bnet/aurora_register_handler.cpp` | 7 | 2226 | 0 | 0 |
