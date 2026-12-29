@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90713 / 224926 (40.33%)
-- **Matched bytes (100% byte-exact)**: 11822534 / 40041478 (29.53%)
-- **Logic-verified equivalent**: 883 functions (1652376 bytes -> **33.65%** total rebuilt)
-- **Work in progress**: 106796 functions (20547854 bytes)
+- **Matched functions (100% byte-exact)**: 90713 / 224773 (40.36%)
+- **Matched bytes (100% byte-exact)**: 11822534 / 40040101 (29.53%)
+- **Logic-verified equivalent**: 894 functions (1685524 bytes -> **33.74%** total rebuilt)
+- **Work in progress**: 106667 functions (20521322 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1419 | 276968 | 43 | 0 |
+| `` | 1418 | 276894 | 43 | 0 |
 | `src/animation/actor_map_grid.cpp` | 1 | 6345 | 0 | 0 |
 | `src/animation/effect_client_update.cpp` | 1 | 3276 | 0 | 0 |
 | `src/animation/m2_scene_update.cpp` | 1 | 3840 | 0 | 0 |
@@ -50,4 +50,4 @@
 | `src/bnet/generated/bgs/low/pb/client/account_types.pb.cc` | 1 | 1527 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/club_request.pb.cc` | 1 | 3666 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/connection_service.pb.cc` | 1 | 498 | 1 | 0 |
-| ... (1729 more blocks in `progress.json`) | | | | |
+| ... (1740 more blocks in `progress.json`) | | | | |
