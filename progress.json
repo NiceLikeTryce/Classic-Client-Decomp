@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 228342,
+  "total_functions": 228337,
   "matched_functions": 90706,
-  "equivalent_functions": 508,
-  "wip_functions": 109865,
-  "total_bytes": 40119900,
+  "equivalent_functions": 509,
+  "wip_functions": 109859,
+  "total_bytes": 40119946,
   "matched_bytes": 11812277,
-  "equivalent_bytes": 526459,
-  "wip_bytes": 21519015,
+  "equivalent_bytes": 531647,
+  "wip_bytes": 21513873,
   "matched_percent_bytes": 29.4424,
-  "matched_percent_functions": 39.7237,
-  "rebuilt_percent_bytes": 30.7547,
+  "matched_percent_functions": 39.7246,
+  "rebuilt_percent_bytes": 30.7675,
   "units": {
     "": {
       "total_f": 1419,
@@ -407,6 +407,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 5571,
+      "wip_f": 0
+    },
+    "src/combat/spell_visual_bolt.cpp": {
+      "total_f": 1,
+      "total_b": 5188,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 5188,
       "wip_f": 0
     },
     "src/combat/unit_combat_log.cpp": {
@@ -941,13 +950,13 @@
       "wip_f": 696
     },
     "src/game/block_024.cpp": {
-      "total_f": 780,
-      "total_b": 201643,
+      "total_f": 774,
+      "total_b": 196501,
       "matched_f": 4,
       "matched_b": 37,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 586
+      "wip_f": 580
     },
     "src/game/block_025.cpp": {
       "total_f": 546,
