@@ -18,6 +18,9 @@ Usage:
   # Quick byte diff of one function against a target VA (replaces throwaway diff_*.py!):
   python tools/bank_matches.py scratch/test.cpp --diff 0x141E54B90 --func my_func
 
+  # Quick peek at ANY address (symbol-annotated disassembly + strings + CSV splits):
+  python tools/bank_matches.py --peek 0x141E54B90 [--bytes 256]
+
   # Mark IDA-verified logic-exact non-critical functions as `equivalent` (compile-gated!):
   python tools/bank_matches.py --equivalent 0x141234560:420:Spell_C__Cast --unit src/combat/spell.cpp --apply --dk
 """
@@ -272,6 +275,107 @@ def plan_csv_updates(
     return final_rows, stats
 
 
+def do_peek_mode(va_hex: str, override_bytes: int) -> int:
+    """Instant symbol- & string-annotated disassembly of any VA (replaces throwaway peek scripts!)."""
+    import pefile
+
+    exe = match_mod.find_unpacked_exe()
+    if not exe:
+        print("[RED] Unpacked binary not found.")
+        return 1
+    va = int(va_hex, 16)
+    rva = va - CANON_BASE
+
+    _, rows = load_csv_rows()
+    csv_row = None
+    nearby: list[dict[str, str]] = []
+    for r in rows:
+        r_va = int(r["address"], 16)
+        r_sz = int(r["size"])
+        if r_va == va:
+            csv_row = r
+        elif r_va <= va < r_va + r_sz:
+            csv_row = r
+        if va <= r_va < va + max(override_bytes, 256):
+            nearby.append(r)
+
+    size = override_bytes if override_bytes > 0 else (int(csv_row["size"]) if csv_row else 256)
+    pe = pefile.PE(str(exe), fast_load=True)
+    code = match_mod.read_rva(pe, rva, size)
+
+    # Load known verified symbols for inline call/lea annotation
+    sym_map: dict[int, str] = {}
+    sym_path = ROOT / "extracted" / "known_symbols.json"
+    if sym_path.is_file():
+        try:
+            for k, v in json.loads(sym_path.read_text(encoding="utf-8")).items():
+                sym_map[int(k, 16)] = v
+        except Exception:
+            pass
+
+    def _try_rdata_str(target_va: int) -> str:
+        t_rva = target_va - CANON_BASE
+        if t_rva <= 0:
+            return ""
+        try:
+            raw = pe.get_data(t_rva, 72)
+        except Exception:
+            return ""
+        if not raw or raw[0] < 0x20 or raw[0] > 0x7E:
+            return ""
+        end = raw.find(b"\x00")
+        if end < 3:
+            return ""
+        chunk = raw[:end]
+        if all(0x20 <= b <= 0x7E or b in (9, 10, 13) for b in chunk):
+            return repr(chunk.decode("ascii", errors="ignore")[:64])
+        return ""
+
+    if csv_row:
+        print(
+            f"PEEK {csv_row['address']} | size={csv_row['size']}B | status={csv_row['status']} "
+            f"| name={csv_row['name']} | unit={csv_row['unit']}"
+        )
+    else:
+        print(f"PEEK 0x{va:016X} | size={size}B | (not exact CSV start)")
+    if len(nearby) > 1:
+        print(f"  CSV rows in range ({len(nearby)}): " + ", ".join(f"{r['address']}({r['size']}B,{r['status']})" for r in nearby[:8]))
+
+    try:
+        import capstone  # type: ignore
+
+        md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+        for insn in md.disasm(code, va):
+            note = ""
+            # Resolve direct call/jmp targets & RIP-relative addresses
+            if insn.mnemonic in ("call", "jmp") and insn.op_str.startswith("0x"):
+                try:
+                    tva = int(insn.op_str, 16)
+                    if tva in sym_map:
+                        note = f"  ; {sym_map[tva]}"
+                except ValueError:
+                    pass
+            elif "[rip + 0x" in insn.op_str or "[rip - 0x" in insn.op_str:
+                m = re.search(r"\[rip ([+-]) 0x([0-9a-fA-F]+)\]", insn.op_str)
+                if m:
+                    delta = int(m.group(2), 16) * (1 if m.group(1) == "+" else -1)
+                    tva = insn.address + insn.size + delta
+                    if tva in sym_map:
+                        note = f"  ; {sym_map[tva]} (0x{tva:X})"
+                    else:
+                        s_lit = _try_rdata_str(tva)
+                        if s_lit:
+                            note = f"  ; str={s_lit} (0x{tva:X})"
+                        else:
+                            note = f"  ; 0x{tva:X}"
+            print(f"  +0x{insn.address - va:03X}  0x{insn.address:X}:  {insn.mnemonic:<7} {insn.op_str}{note}")
+    except ImportError:
+        for off in range(0, len(code), 16):
+            chunk = code[off : off + 16]
+            print(f"  +0x{off:03X}: {' '.join(f'{b:02X}' for b in chunk)}")
+    return 0
+
+
 def do_diff_mode(cpp_path: Path, va_hex: str, func_filter: str, msvc_ver: str, profile: str) -> int:
     import pefile
 
@@ -425,6 +529,8 @@ def main() -> int:
     )
     ap.add_argument("--unit", default="", help="Override CSV unit path (defaults to relative path of cpp)")
     ap.add_argument("--diff", default="", help="Quick byte-diff mode against target VA hex (e.g. 0x141E54B90)")
+    ap.add_argument("--peek", default="", help="Quick symbol- & string-annotated disassembly of target VA hex")
+    ap.add_argument("--bytes", type=int, default=0, help="Optional byte length override for --peek")
     ap.add_argument("--func", default="", help="Function name substring for --diff mode")
     ap.add_argument(
         "--equivalent",
@@ -435,6 +541,9 @@ def main() -> int:
     ap.add_argument("--dk", action="store_true", help="Run tools/dk.py --batch after --apply")
     ap.add_argument("--sync", action="store_true", help="Run tools/sync_zword_names.py after --apply")
     args = ap.parse_args()
+
+    if args.peek:
+        return do_peek_mode(args.peek, args.bytes)
 
     if args.equivalent:
         return do_equivalent_mode(args)
