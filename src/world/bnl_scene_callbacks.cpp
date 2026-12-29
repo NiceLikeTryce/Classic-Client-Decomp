@@ -84,6 +84,7 @@ extern BnlRapidJsonMember* RapidJsonFindMember(const BnlRapidJsonValue* obj, con
 extern void BnlDecodeUtf8ToInlineStr(TactInlineString* outStr, const char* src, bool* outFlag);
 extern void TactFreeTagged(void* ptr, const char* tag, uint64_t line);
 extern void TactLogBegin(TactLogRecord* rec, const char* file, uint64_t line);
+extern void TactLogAppendInt(TactLogRecord* rec, uint32_t value);
 extern void TactLogCommit(TactLogRecord* rec);
 extern int64_t TactLogFlush(TactLogRecord* rec);
 extern BnlRapidJsonValue g_bnlRapidJsonNullFallback;
@@ -288,6 +289,154 @@ int64_t BnlSceneHandleResizeSharedTextureRequest(BnlSceneMessageDispatcher* disp
     using OnResizeTexFn = int64_t(__fastcall*)(void*, int32_t*, BnlSceneSizeI32*, int64_t*);
     void** vtbl = *reinterpret_cast<void***>(cbObj);
     return reinterpret_cast<OnResizeTexFn>(vtbl[1])(cbObj, &texId, &size, &handleVal);
+}
+
+struct BnlScenePointI32 {
+    int32_t x;
+    int32_t y;
+};
+
+int64_t BnlSceneHandleMouseWheelEvent(BnlSceneMessageDispatcher* dispatcher,
+                                      const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_scene_ime_detail::HasMember(jsonObj, "delta", 5) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "x_pos", 5) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "y_pos", 5) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "modifiers", 9)) {
+        TactLogRecord rec{};
+        rec.state = 0;
+        rec.format = "Received scene mouse wheel event with missing fields.";
+        rec.buffer = rec.inlineText;
+        rec.capacity = 512;
+        rec.length = 0;
+        rec.severity = 4;
+        rec.category = "BNL_Scene";
+        TactLogBegin(&rec, bnl_scene_ime_detail::kSceneMsgSrc, 585);
+        TactLogCommit(&rec);
+        return TactLogFlush(&rec);
+    }
+
+    int32_t modifiers = static_cast<int32_t>(
+        bnl_scene_ime_detail::FindValueOrNull(jsonObj, "modifiers", 9)->container.length);
+    BnlScenePointI32 pos{};
+    pos.x = static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "x_pos", 5)->container.length);
+    pos.y = static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "y_pos", 5)->container.length);
+    int32_t delta = static_cast<int32_t>(
+        bnl_scene_ime_detail::FindValueOrNull(jsonObj, "delta", 5)->container.length);
+
+    void* cbObj = &dispatcher->onMouseWheelCallback;
+    if ((dispatcher->onMouseWheelCallback.taggedVtbl & 1ULL) != 0) {
+        cbObj = reinterpret_cast<void*>(dispatcher->onMouseWheelCallback.taggedVtbl & ~1ULL);
+    }
+    using OnMouseWheelFn = int64_t(__fastcall*)(void*, int32_t*, BnlScenePointI32*, int32_t*);
+    void** vtbl = *reinterpret_cast<void***>(cbObj);
+    return reinterpret_cast<OnMouseWheelFn>(vtbl[1])(cbObj, &delta, &pos, &modifiers);
+}
+
+int64_t BnlSceneHandleImeStateChanged(BnlSceneMessageDispatcher* dispatcher,
+                                      const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_scene_ime_detail::HasMember(jsonObj, "input_type", 10) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "surrounding_text", 16)) {
+        TactLogRecord rec{};
+        rec.state = 0;
+        rec.format = "Received ImeStateChanged with missing fields.";
+        rec.buffer = rec.inlineText;
+        rec.capacity = 512;
+        rec.length = 0;
+        rec.severity = 4;
+        rec.category = "BNL_Browser";
+        TactLogBegin(&rec, bnl_scene_ime_detail::kSceneMsgSrc, 819);
+        TactLogCommit(&rec);
+        return TactLogFlush(&rec);
+    }
+
+    uint32_t inputType = bnl_scene_ime_detail::FindValueOrNull(jsonObj, "input_type", 10)->container.length;
+    if (inputType > 16u) {
+        TactLogRecord rec{};
+        rec.state = 0;
+        rec.format = "Received invalid IME input type. | Type: '%d'";
+        rec.buffer = rec.inlineText;
+        rec.capacity = 512;
+        rec.length = 0;
+        rec.severity = 4;
+        rec.category = "BNL_Scene";
+        TactLogBegin(&rec, bnl_scene_ime_detail::kSceneMsgSrc, 844);
+        uint32_t badType = bnl_scene_ime_detail::FindValueOrNull(jsonObj, "input_type", 10)->container.length;
+        TactLogAppendInt(&rec, badType);
+        TactLogCommit(&rec);
+        return TactLogFlush(&rec);
+    }
+
+    const BnlRapidJsonValue* textVal = bnl_scene_ime_detail::FindValueOrNull(jsonObj, "surrounding_text", 16);
+    const char* textPtr = ((textVal->shortStr.flags & 0x1000U) != 0)
+                              ? textVal->shortStr.inlineChars
+                              : reinterpret_cast<const char*>(
+                                    textVal->container.ptrAndFlags & bnl_scene_ime_detail::kPtrMask);
+
+    TactInlineString decodedText{};
+    bool tmpFlag = false;
+    BnlDecodeUtf8ToInlineStr(&decodedText, textPtr, &tmpFlag);
+
+    int32_t typeArg = static_cast<int32_t>(inputType);
+    void* cbObj = &dispatcher->onImeStateChangedCallback;
+    if ((dispatcher->onImeStateChangedCallback.taggedVtbl & 1ULL) != 0) {
+        cbObj = reinterpret_cast<void*>(dispatcher->onImeStateChangedCallback.taggedVtbl & ~1ULL);
+    }
+    using OnImeStateFn = void(__fastcall*)(void*, int32_t*, TactInlineString*);
+    void** vtbl = *reinterpret_cast<void***>(cbObj);
+    reinterpret_cast<OnImeStateFn>(vtbl[1])(cbObj, &typeArg, &decodedText);
+
+    if (static_cast<int64_t>(decodedText.capacityAndFlags) >= 0) {
+        TactFreeTagged(decodedText.data, g_tactAllocTagString, bnl_scene_ime_detail::kDefaultFreeLine);
+    }
+    return 0;
+}
+
+int64_t BnlSceneHandleTextSelectionChanged(BnlSceneMessageDispatcher* dispatcher,
+                                           const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_scene_ime_detail::HasMember(jsonObj, "text", 4) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "offset", 6) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "range_from", 10) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "range_to", 8)) {
+        TactLogRecord rec{};
+        rec.state = 0;
+        rec.format = "Received page TextSelectionChanged with missing fields.";
+        rec.buffer = rec.inlineText;
+        rec.capacity = 512;
+        rec.length = 0;
+        rec.severity = 4;
+        rec.category = "BNL_Browser";
+        TactLogBegin(&rec, bnl_scene_ime_detail::kSceneMsgSrc, 860);
+        TactLogCommit(&rec);
+        return TactLogFlush(&rec);
+    }
+
+    BnlSceneRangeI32 range{};
+    range.from = static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "range_from", 10)->container.length);
+    range.to = static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "range_to", 8)->container.length);
+    int32_t offset = static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "offset", 6)->container.length);
+
+    const BnlRapidJsonValue* textVal = bnl_scene_ime_detail::FindValueOrNull(jsonObj, "text", 4);
+    const char* textPtr = ((textVal->shortStr.flags & 0x1000U) != 0)
+                              ? textVal->shortStr.inlineChars
+                              : reinterpret_cast<const char*>(
+                                    textVal->container.ptrAndFlags & bnl_scene_ime_detail::kPtrMask);
+
+    TactInlineString decodedText{};
+    bool tmpFlag = false;
+    BnlDecodeUtf8ToInlineStr(&decodedText, textPtr, &tmpFlag);
+
+    void* cbObj = &dispatcher->onTextSelectionChangedCallback;
+    if ((dispatcher->onTextSelectionChangedCallback.taggedVtbl & 1ULL) != 0) {
+        cbObj = reinterpret_cast<void*>(dispatcher->onTextSelectionChangedCallback.taggedVtbl & ~1ULL);
+    }
+    using OnTextSelFn = void(__fastcall*)(void*, TactInlineString*, int32_t*, BnlSceneRangeI32*);
+    void** vtbl = *reinterpret_cast<void***>(cbObj);
+    reinterpret_cast<OnTextSelFn>(vtbl[1])(cbObj, &decodedText, &offset, &range);
+
+    if (static_cast<int64_t>(decodedText.capacityAndFlags) >= 0) {
+        TactFreeTagged(decodedText.data, g_tactAllocTagString, bnl_scene_ime_detail::kDefaultFreeLine);
+    }
+    return 0;
 }
 
 } // namespace wow
