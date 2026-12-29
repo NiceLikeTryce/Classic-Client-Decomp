@@ -86,6 +86,13 @@ static_assert(offsetof(ProtoOptionInterpreter, option) == 16, "option");
 
 struct ProtoMessage;
 
+struct ProtoStringVec {
+    TactInlineString* data;
+    uint64_t          count;
+    int64_t           capacityAndFlags;
+};
+
 bool ProtobufOptionInterpreterInterpretSingleOption(ProtoOptionInterpreter* interp, ProtoMessage* options);
+bool ProtobufFormatOptionsToStrings(int32_t indentLevel, const ProtoMessage* options, ProtoStringVec* outLines);
 
 } // namespace wow

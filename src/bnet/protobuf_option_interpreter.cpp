@@ -48,6 +48,16 @@ void* PbOptLogInlineStr(void* logMsg, const TactInlineString* s);
 void* PbOptLogUint32(void* logMsg, uint32_t val);
 void  PbOptLogFinish(void* finisher, void* logMsg);
 void  PbOptLogDestroy(void* logMsg);
+void  PbOptTextPrinterInit(void* printer);
+void  PbOptTextPrinterDestroy(void* printer);
+void  PbOptTextPrinterPrintFieldValue(
+          void* printer, const ProtoMessage* msg, const ProtoFieldDescriptor* field,
+          int32_t repIdx, TactInlineString* outStr);
+void  PbOptTextPrintScalarValue(
+          const ProtoMessage* msg, const ProtoFieldDescriptor* field,
+          int32_t repIdx, TactInlineString* outStr);
+void  PbOptStrVecReserve(ProtoStringVec* vec);
+void  PbOptStrMoveConstruct(TactInlineString* dst, TactInlineString* src);
 
 extern const int32_t g_pbFieldTypeToCppType[];
 extern const char    g_pbFieldDescriptorPtrTypeTag[];
@@ -402,6 +412,99 @@ cleanup:
         TactFreeTagged(intermediateFields.data, g_pbFieldDescriptorPtrTypeTag, pb_opt_interp_detail::kDefaultFreeLine);
     }
     return resultOk;
+}
+
+bool ProtobufFormatOptionsToStrings(int32_t indentLevel, const ProtoMessage* options, ProtoStringVec* outLines) {
+    for (uint64_t i = 0; i < outLines->count; ++i) {
+        pb_opt_interp_detail::DestroyStr(outLines->data[i]);
+    }
+    outLines->count = 0;
+
+    using GetReflFn = void*(__fastcall*)(const ProtoMessage*);
+    void* refl = reinterpret_cast<GetReflFn>((*reinterpret_cast<void* const* const*>(options))[17])(options);
+
+    pb_opt_interp_detail::FieldPtrVec fields{};
+    using ListFieldsFn = void(__fastcall*)(void*, const ProtoMessage*, pb_opt_interp_detail::FieldPtrVec*);
+    reinterpret_cast<ListFieldsFn>((*reinterpret_cast<void***>(refl))[15])(refl, options, &fields);
+
+    for (uint64_t i = 0; i < fields.count; ++i) {
+        ProtoFieldDescriptor* field = fields.data[i];
+        bool isRepeated = (field->label == 3);
+        int32_t count = 1;
+        if (isRepeated) {
+            using FieldSizeFn = int32_t(__fastcall*)(void*, const ProtoMessage*, const ProtoFieldDescriptor*);
+            count = reinterpret_cast<FieldSizeFn>((*reinterpret_cast<void***>(refl))[5])(refl, options, field);
+        }
+
+        for (int32_t repIdx = 0; repIdx < count; ++repIdx) {
+            TactInlineString valueStr{};
+            pb_opt_interp_detail::InitEmptyStr(valueStr);
+
+            if (g_pbFieldTypeToCppType[field->type] == 10) {
+                TactInlineString subStr{};
+                pb_opt_interp_detail::InitEmptyStr(subStr);
+                alignas(8) uint8_t printerBuf[64]{};
+                PbOptTextPrinterInit(printerBuf);
+                *reinterpret_cast<int32_t*>(printerBuf) = indentLevel + 1;
+                PbOptTextPrinterPrintFieldValue(printerBuf, options, field, isRepeated ? repIdx : -1, &subStr);
+
+                pb_opt_interp_detail::AppendBytes(valueStr, "{\n", 2);
+                pb_opt_interp_detail::AppendBytes(valueStr, subStr.data, subStr.length);
+                uint64_t padSpaces = static_cast<uint64_t>(2LL * indentLevel);
+                uint64_t afterSpaces = valueStr.length + padSpaces;
+                PbOptStrReserve(&valueStr, afterSpaces);
+                if (padSpaces != 0) {
+                    std::memset(valueStr.data + valueStr.length, ' ', padSpaces);
+                }
+                valueStr.data[afterSpaces] = '\0';
+                valueStr.length = afterSpaces;
+                pb_opt_interp_detail::AppendBytes(valueStr, "}", 1);
+
+                PbOptTextPrinterDestroy(printerBuf);
+                pb_opt_interp_detail::DestroyStr(subStr);
+            } else {
+                PbOptTextPrintScalarValue(options, field, isRepeated ? repIdx : -1, &valueStr);
+            }
+
+            TactInlineString fieldName{};
+            pb_opt_interp_detail::InitEmptyStr(fieldName);
+            const auto* fieldNamePtrs = reinterpret_cast<const TactInlineString* const*>(field);
+            if (field->isExtension) {
+                const TactInlineString* fullExtName = fieldNamePtrs[1];
+                pb_opt_interp_detail::AssignLit(fieldName, "(.", 2);
+                PbOptStrAppend(&fieldName, fullExtName->data, fullExtName->length);
+                pb_opt_interp_detail::AppendBytes(fieldName, ")", 1);
+            } else {
+                const TactInlineString* shortName = fieldNamePtrs[0];
+                pb_opt_interp_detail::AppendBytes(fieldName, shortName->data, shortName->length);
+            }
+
+            TactInlineString line{};
+            pb_opt_interp_detail::InitEmptyStr(line);
+            pb_opt_interp_detail::AppendBytes(line, fieldName.data, fieldName.length);
+            PbOptStrAppend(&line, " = ", 3);
+            pb_opt_interp_detail::AppendBytes(line, valueStr.data, valueStr.length);
+
+            uint64_t cap = static_cast<uint64_t>(outLines->capacityAndFlags) & 0x7FFFFFFFFFFFFFFFULL;
+            if (outLines->count == cap) {
+                PbOptStrVecReserve(outLines);
+            }
+            if (&outLines->data[outLines->count] != nullptr) {
+                PbOptStrMoveConstruct(&outLines->data[outLines->count], &line);
+            }
+            ++outLines->count;
+
+            pb_opt_interp_detail::DestroyStr(line);
+            pb_opt_interp_detail::DestroyStr(fieldName);
+            pb_opt_interp_detail::DestroyStr(valueStr);
+        }
+    }
+
+    bool hasAny = (outLines->count != 0);
+    if (fields.capacityAndFlags >= 0) {
+        TactFreeTagged(fields.data, g_pbFieldDescriptorPtrTypeTag, pb_opt_interp_detail::kDefaultFreeLine);
+    }
+    return hasAny;
 }
 
 } // namespace wow
