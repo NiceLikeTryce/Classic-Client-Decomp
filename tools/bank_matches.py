@@ -223,21 +223,18 @@ def plan_csv_updates(
             if p_st == "equivalent" and target_status == "equivalent":
                 conflict = True
                 break
-            # For todo/wip: allow clean overhang trimming when banking IDA-verified equivalent rows
-            if target_status != "equivalent" and not (va <= p_va and p_end <= end):
-                conflict = True
-                break
+            # For todo/wip: allow clean overhang trimming for IDA/byte-verified rows (never touches matched/equivalent/lib!)
 
         if conflict:
             skipped.append({"va": f"0x{va:016X}", "size": sz, "reason": "overlap_conflict"})
             continue
 
-        # Safe to bank! Collapse strictly contained touching rows (and trim todo/wip overhangs later for equivalent).
+        # Safe to bank! Collapse strictly contained touching rows (and trim todo/wip overhangs later).
         prev_matched_b = sum(p[2] for p in touching if p[3] == "matched")
         prev_unwind = ""
         existing_name = ""
         for p in touching:
-            if target_status != "equivalent" or (va <= p[1] and p[1] + p[2] <= end):
+            if va <= p[1] and p[1] + p[2] <= end:
                 drop_indices.add(p[0])
             if p[1] == va:
                 prev_unwind = p[4].get("unwind_rva", "")
@@ -271,7 +268,7 @@ def plan_csv_updates(
             "profile": prof,
         })
 
-    if target_status == "equivalent" and new_rows:
+    if new_rows:
         t_ivs = [(int(r["address"], 16), int(r["address"], 16) + int(r["size"])) for r in new_rows]
         final_rows = []
         for idx, r in enumerate(rows):
