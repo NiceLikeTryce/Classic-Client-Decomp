@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90362 / 244211 (37.00%)
-- **Matched bytes (100% byte-exact)**: 11500474 / 41775185 (27.53%)
-- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.53%** total rebuilt)
-- **Work in progress**: 123391 functions (23485877 bytes)
+- **Matched functions (100% byte-exact)**: 90373 / 244182 (37.01%)
+- **Matched bytes (100% byte-exact)**: 11506977 / 41775911 (27.54%)
+- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.54%** total rebuilt)
+- **Work in progress**: 123359 functions (23480642 bytes)
 
 ## Top Modules / Blocks
 
@@ -17,6 +17,7 @@
 | `src/bnet/bgs_flatbuf_senders.cpp` | 18 | 4313 | 18 | 0 |
 | `src/bnet/bgs_notify_senders.cpp` | 24 | 3313 | 24 | 0 |
 | `src/bnet/bgs_rpc_stubs.cpp` | 70 | 18122 | 70 | 0 |
+| `src/bnet/bnet_parse_batch.cpp` | 5 | 3214 | 5 | 0 |
 | `src/bnet/channel_id.cpp` | 1 | 506 | 1 | 0 |
 | `src/bnet/club_role.cpp` | 1 | 1036 | 1 | 0 |
 | `src/bnet/club_types_merge.cpp` | 5 | 2545 | 5 | 0 |
@@ -32,7 +33,8 @@
 | `src/bnet/proto_merge_oneof.cpp` | 9 | 9689 | 9 | 0 |
 | `src/bnet/proto_merge_types.cpp` | 15 | 15440 | 15 | 0 |
 | `src/bnet/proto_merge_wire.cpp` | 10 | 8668 | 10 | 0 |
-| `src/bnet/rapidjson_doc.cpp` | 17 | 2272 | 17 | 0 |
+| `src/bnet/rapidjson_doc.cpp` | 23 | 4781 | 23 | 0 |
+| `src/bnet/reflection_ops.cpp` | 3 | 855 | 3 | 0 |
 | `src/bnet/repeated_field.cpp` | 35 | 12770 | 35 | 0 |
 | `src/bnet/report_service.cpp` | 1 | 1236 | 1 | 0 |
 | `src/bnet/report_types.cpp` | 2 | 2692 | 2 | 0 |
@@ -48,6 +50,4 @@
 | `src/core/sort_algorithms.cpp` | 67 | 14848 | 67 | 0 |
 | `src/core/stl_and_engine` | 18 | 1003 | 18 | 0 |
 | `src/core/stl_blz_pack4` | 11 | 469 | 11 | 0 |
-| `src/core/stl_blz_strides` | 7 | 542 | 7 | 0 |
-| `src/core/stl_maps_deques` | 2 | 649 | 2 | 0 |
-| ... (1377 more blocks in `progress.json`) | | | | |
+| ... (1379 more blocks in `progress.json`) | | | | |
