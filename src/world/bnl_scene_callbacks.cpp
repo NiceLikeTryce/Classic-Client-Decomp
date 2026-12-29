@@ -204,4 +204,90 @@ int64_t BnlSceneHandleImeSetEvent(BnlSceneMessageDispatcher* dispatcher,
     return 0;
 }
 
+struct BnlSceneRectI32 {
+    int32_t x;
+    int32_t y;
+    int32_t width;
+    int32_t height;
+};
+
+struct BnlSceneSizeI32 {
+    int32_t width;
+    int32_t height;
+};
+
+int64_t BnlSceneHandleAddTextureRequest(BnlSceneMessageDispatcher* dispatcher,
+                                        const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_scene_ime_detail::HasMember(jsonObj, "id", 2) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "x_pos", 5) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "y_pos", 5) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "width", 5) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "height", 6) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "handle", 6)) {
+        TactLogRecord rec{};
+        rec.state = 0;
+        rec.format = "Received add texture request with missing fields.";
+        rec.buffer = rec.inlineText;
+        rec.capacity = 512;
+        rec.length = 0;
+        rec.severity = 4;
+        rec.category = "BNL_Scene";
+        TactLogBegin(&rec, bnl_scene_ime_detail::kSceneMsgSrc, 662);
+        TactLogCommit(&rec);
+        return TactLogFlush(&rec);
+    }
+
+    int64_t handleVal = static_cast<int64_t>(
+        bnl_scene_ime_detail::FindValueOrNull(jsonObj, "handle", 6)->container.ptrAndFlags);
+    BnlSceneRectI32 rect{};
+    rect.x = static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "x_pos", 5)->container.length);
+    rect.y = static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "y_pos", 5)->container.length);
+    rect.width = static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "width", 5)->container.length);
+    rect.height = static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "height", 6)->container.length);
+    int32_t texId = static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "id", 2)->container.length);
+
+    void* cbObj = &dispatcher->onAddTextureCallback;
+    if ((dispatcher->onAddTextureCallback.taggedVtbl & 1ULL) != 0) {
+        cbObj = reinterpret_cast<void*>(dispatcher->onAddTextureCallback.taggedVtbl & ~1ULL);
+    }
+    using OnAddTextureFn = int64_t(__fastcall*)(void*, int32_t*, BnlSceneRectI32*, int64_t*);
+    void** vtbl = *reinterpret_cast<void***>(cbObj);
+    return reinterpret_cast<OnAddTextureFn>(vtbl[1])(cbObj, &texId, &rect, &handleVal);
+}
+
+int64_t BnlSceneHandleResizeSharedTextureRequest(BnlSceneMessageDispatcher* dispatcher,
+                                                 const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_scene_ime_detail::HasMember(jsonObj, "id", 2) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "width", 5) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "height", 6) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "handle", 6)) {
+        TactLogRecord rec{};
+        rec.state = 0;
+        rec.format = "Received resize SharedTexture request with missing fields.";
+        rec.buffer = rec.inlineText;
+        rec.capacity = 512;
+        rec.length = 0;
+        rec.severity = 4;
+        rec.category = "BNL_Scene";
+        TactLogBegin(&rec, bnl_scene_ime_detail::kSceneMsgSrc, 700);
+        TactLogCommit(&rec);
+        return TactLogFlush(&rec);
+    }
+
+    int64_t handleVal = static_cast<int64_t>(
+        bnl_scene_ime_detail::FindValueOrNull(jsonObj, "handle", 6)->container.ptrAndFlags);
+    BnlSceneSizeI32 size{};
+    size.width = static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "width", 5)->container.length);
+    size.height = static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "height", 6)->container.length);
+    int32_t texId = static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "id", 2)->container.length);
+
+    void* cbObj = &dispatcher->onResizeSharedTextureCallback;
+    if ((dispatcher->onResizeSharedTextureCallback.taggedVtbl & 1ULL) != 0) {
+        cbObj = reinterpret_cast<void*>(dispatcher->onResizeSharedTextureCallback.taggedVtbl & ~1ULL);
+    }
+    using OnResizeTexFn = int64_t(__fastcall*)(void*, int32_t*, BnlSceneSizeI32*, int64_t*);
+    void** vtbl = *reinterpret_cast<void***>(cbObj);
+    return reinterpret_cast<OnResizeTexFn>(vtbl[1])(cbObj, &texId, &size, &handleVal);
+}
+
 } // namespace wow
