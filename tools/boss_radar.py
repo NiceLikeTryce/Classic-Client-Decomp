@@ -47,6 +47,7 @@ SKIP_PREFIXES = (
 def main() -> int:
     ap = argparse.ArgumentParser(description="Pre-compute zero-overlap Tier 1->5 Mega-Bosses with REAL_VA & IDA_VA.")
     ap.add_argument("--min-size", type=int, default=2048, help="Minimum byte size (default: 2048)")
+    ap.add_argument("--max-size", type=int, default=0, help="Optional maximum byte size filter (0 = unlimited)")
     ap.add_argument("--top", type=int, default=20, help="Rows to print to stdout (default: 20)")
     ap.add_argument("--module", default="", help="Optional module filter (e.g. --module data)")
     ap.add_argument("--all-csv", action="store_true", help="Also print top unmapped CSV mega-bosses across the whole binary")
@@ -118,7 +119,7 @@ def main() -> int:
                     if real_va in seen_real_va:
                         continue
                     sz, st, csv_nm, unit = csv_by_va[real_va]
-                    if sz < args.min_size or st in ("matched", "equivalent"):
+                    if sz < args.min_size or (args.max_size and sz > args.max_size) or st in ("matched", "equivalent"):
                         continue
                     real_hex = f"0x{real_va:X}"
                     if real_hex.upper() in SKIP_PREFIXES:
@@ -144,11 +145,11 @@ def main() -> int:
     # Also compute a pure size-ranked top list across Tiers 1..4
     by_size = sorted([b for b in bosses if b["tier"] <= 4], key=lambda b: -b["size"])
 
-    # Also collect top unmapped zero-overlap CSV giants (>= 3000B) across the full 40MB binary!
+    # Also collect top unmapped zero-overlap CSV giants across the full 40MB binary!
     all_csv_bosses: list[dict] = []
-    min_all = max(3000, args.min_size)
+    min_all = args.min_size if args.all_csv else max(3000, args.min_size)
     for rva_va, (sz, st, nm, unit) in csv_by_va.items():
-        if sz < min_all or st in ("matched", "equivalent") or rva_va in seen_real_va:
+        if sz < min_all or (args.max_size and sz > args.max_size) or st in ("matched", "equivalent") or rva_va in seen_real_va:
             continue
         if f"0x{rva_va:X}".upper() in SKIP_PREFIXES:
             continue

@@ -17,10 +17,13 @@ import argparse
 import collections
 import json
 import re
+import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SYMS_PATH = ROOT / "extracted" / "known_symbols.json"
+CANON_BASE = 0x140000000
+GLOBAL_REF_RE = re.compile(r"\b(dword|qword|xmmword|flt|dbl|unk|byte|word|off)_([0-9A-Fa-f]{9})\b")
 
 
 def load_code_from_dump(path: Path) -> tuple[str, str]:
@@ -60,6 +63,67 @@ def load_symbols() -> dict[int, str]:
     return out
 
 
+def load_pe_reader():
+    """Loads orig/WowClassic.exe (intact .rdata at canonical 0x140000000) for instant constant decoding."""
+    exe = ROOT / "orig" / "WowClassic.exe"
+    if not exe.is_file():
+        return None
+    try:
+        import pefile  # type: ignore
+
+        return pefile.PE(str(exe), fast_load=True)
+    except Exception:
+        return None
+
+
+def decode_global_ref(pe, kind: str, va: int, syms: dict[int, str]) -> str:
+    if va in syms:
+        return syms[va]
+    if pe is None or va < CANON_BASE:
+        return ""
+    rva = va - CANON_BASE
+    try:
+        raw = pe.get_data(rva, 64)
+    except Exception:
+        return ""
+    if not raw:
+        return ""
+    if kind in ("dword", "flt") and len(raw) >= 4:
+        u = struct.unpack_from("<I", raw, 0)[0]
+        f = struct.unpack_from("<f", raw, 0)[0]
+        if 1e-6 <= abs(f) <= 1e9 and f == f:
+            return f"f32={f:g} (0x{u:X})"
+        return f"u32=0x{u:X} ({u})"
+    if kind in ("qword", "dbl") and len(raw) >= 8:
+        u = struct.unpack_from("<Q", raw, 0)[0]
+        d = struct.unpack_from("<d", raw, 0)[0]
+        if 1e-9 <= abs(d) <= 1e12 and d == d:
+            return f"f64={d:g} (0x{u:X})"
+        return f"u64=0x{u:X}"
+    if kind == "xmmword" and len(raw) >= 16:
+        fs = struct.unpack_from("<4f", raw, 0)
+        us = struct.unpack_from("<4I", raw, 0)
+        if all(x == x and abs(x) <= 1e9 for x in fs):
+            return f"f32x4=[{fs[0]:g}, {fs[1]:g}, {fs[2]:g}, {fs[3]:g}]"
+        return f"u32x4=[0x{us[0]:X}, 0x{us[1]:X}, 0x{us[2]:X}, 0x{us[3]:X}]"
+    if kind in ("unk", "byte", "off"):
+        # Check printable ASCII string first
+        nul = raw.find(b"\x00")
+        if nul >= 3:
+            chunk = raw[:nul]
+            if all(0x20 <= b <= 0x7E or b in (9, 10, 13) for b in chunk):
+                return f"str={chunk.decode('ascii', errors='ignore')[:56]!r}"
+        if kind == "off" and len(raw) >= 8:
+            ptr = struct.unpack_from("<Q", raw, 0)[0]
+            if ptr in syms:
+                return f"ptr->{syms[ptr]}"
+            return f"ptr=0x{ptr:X}"
+        if len(raw) >= 4:
+            u = struct.unpack_from("<I", raw, 0)[0]
+            return f"u32=0x{u:X}"
+    return ""
+
+
 def strip_line_nums(code: str) -> list[str]:
     out = []
     for ln in code.splitlines():
@@ -75,6 +139,8 @@ def main() -> int:
     ap.add_argument("--lines", default="", help="Clean line slice (1-indexed inclusive, e.g. 1:120)")
     ap.add_argument("--callees", action="store_true", help="List all called functions with resolved known_symbols.json names")
     ap.add_argument("--offsets", action="store_true", help="List all accessed struct offsets on arguments (a1..a6)")
+    ap.add_argument("--globals", action="store_true", help="Decode all .rdata dword_/xmmword_/dbl_/unk_ constants from orig/WowClassic.exe")
+    ap.add_argument("--no-resolve", action="store_true", help="Skip inline .rdata constant comments when printing --lines")
     args = ap.parse_args()
 
     p = Path(args.dump_file)
@@ -85,8 +151,9 @@ def main() -> int:
     header, code = load_code_from_dump(p)
     lines = strip_line_nums(code)
     syms = load_symbols()
+    pe = None if args.no_resolve else load_pe_reader()
 
-    if not (args.summary or args.lines or args.callees or args.offsets):
+    if not (args.summary or args.lines or args.callees or args.offsets or args.globals):
         args.summary = True
 
     if args.summary:
@@ -144,13 +211,35 @@ def main() -> int:
                 extra = f" ... (+{len(vals) - 30} more)" if len(vals) > 30 else ""
                 print(f"  {arg}: {fmt}{extra}")
 
+    if args.summary or args.globals:
+        seen_g: dict[str, str] = {}
+        for gm in GLOBAL_REF_RE.finditer(code):
+            tok = gm.group(0)
+            if tok in seen_g:
+                continue
+            val = decode_global_ref(pe, gm.group(1), int(gm.group(2), 16), syms)
+            if val:
+                seen_g[tok] = val
+        if seen_g:
+            print(f"\nDecoded .rdata globals ({len(seen_g)}):")
+            for tok, val in list(seen_g.items())[:25]:
+                print(f"  {tok:<22s} = {val}")
+
     if args.lines:
         parts = args.lines.split(":", 1)
         s = max(1, int(parts[0]))
         e = int(parts[1]) if len(parts) > 1 and parts[1] else len(lines)
         print(f"\n--- Lines {s}..{min(e, len(lines))} of {len(lines)} ---")
         for i in range(s - 1, min(e, len(lines))):
-            print(f"{i + 1:4d}: {lines[i]}")
+            ln = lines[i]
+            notes = []
+            if pe is not None:
+                for gm in GLOBAL_REF_RE.finditer(ln):
+                    val = decode_global_ref(pe, gm.group(1), int(gm.group(2), 16), syms)
+                    if val:
+                        notes.append(f"{gm.group(0)}={val}")
+            suffix = f"  // {'; '.join(notes[:3])}" if notes else ""
+            print(f"{i + 1:4d}: {ln}{suffix}")
     return 0
 
 

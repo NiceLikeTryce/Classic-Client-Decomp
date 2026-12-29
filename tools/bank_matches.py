@@ -106,12 +106,14 @@ def clean_symbol_name(sym: str, va: int) -> str:
     return f"sub_{va:X}"
 
 
-def run_turbo_match(obj_paths: list[Path], out_json: Path) -> dict:
+def run_turbo_match(obj_paths: list[Path], out_json: Path, near_pct: float = 0.0) -> dict:
     if not TURBO_EXE.is_file():
         raise SystemExit(
             f"Missing native Rust matcher {TURBO_EXE}. Build with: cargo build --release --manifest-path rust/decomp-turbo/Cargo.toml"
         )
     cmd = [str(TURBO_EXE), "match", "--root", str(ROOT), "--out", str(out_json)]
+    if near_pct > 0.0:
+        cmd.extend(["--near", str(near_pct)])
     for p in obj_paths:
         cmd.extend(["--obj", str(p)])
     proc = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT), creationflags=NO_WIN)
@@ -757,6 +759,7 @@ def main() -> int:
         help="Auto-extract all annotated functions from a module .cpp file and bank them as `equivalent` in one click",
     )
     ap.add_argument("--apply", action="store_true", help="Write accepted matches into config/functions.csv")
+    ap.add_argument("--near", type=float, default=0.0, help="Also report unmatched near-misses >= PCT%% (e.g. --near 92)")
     ap.add_argument("--dk", action="store_true", help="Run tools/dk.py --batch after --apply")
     ap.add_argument("--sync", action="store_true", help="Run tools/sync_zword_names.py after --apply")
     args = ap.parse_args()
@@ -792,6 +795,7 @@ def main() -> int:
     prof_names = list(PROFILES.keys()) if args.profile == "all" else [args.profile]
     per_file_cands: dict[str, list[tuple[int, int, str, str]]] = {}
 
+    all_nears: list[dict] = []
     with make_temp_dir("bank_scan_") as td:
         td_path = Path(td)
         compile_jobs: list[tuple[int, Path, str, Path]] = []
@@ -829,7 +833,8 @@ def main() -> int:
                     unit_rel = cp.name
             # Single-pass Rust scan across all compiled profiles for this .cpp!
             rep_path = td_path / f"report_f{fi}.json"
-            rep = run_turbo_match([obj for _, obj in compiled_objs], rep_path)
+            rep = run_turbo_match([obj for _, obj in compiled_objs], rep_path, near_pct=args.near)
+            all_nears.extend(rep.get("near_misses", []))
             tag = "multi" if len(compiled_objs) > 1 else compiled_objs[0][0]
             per_file_cands[unit_rel] = [
                 (int(m["address"], 16), int(m["size"]), m["symbol"], tag)
@@ -863,6 +868,11 @@ def main() -> int:
         )
     if len(total_acc) > 30:
         print(f"  ... and {len(total_acc) - 30} more exact matches.")
+    if all_nears:
+        all_nears.sort(key=lambda x: (-float(x["match_pct"]), -int(x["size"])))
+        print(f"Near-misses (>={args.near:.0f}%): {len(all_nears)} crackable candidates (top 10):")
+        for nm in all_nears[:10]:
+            print(f"  [NEAR {nm['match_pct']:6.2f}% mm={nm['mismatches']:<2}] {nm['address']}  {nm['size']:5d}B  {nm['symbol']}")
 
     if args.apply and total_acc:
         atomic_write_csv(fields, cur_rows)
