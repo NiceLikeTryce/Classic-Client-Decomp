@@ -404,57 +404,110 @@ fn run_match_mode(root: &Path, exe_override: Option<PathBuf>, obj_paths: &[PathB
         }
     }
 
-    let raw_found: Vec<ExactObjMatch> = compiled
-        .par_iter()
-        .flat_map(|(sym, fn_bytes, mask)| {
-            let mut hits = Vec::new();
-            let Some((a_off, needle)) = find_anchor(fn_bytes, mask) else {
-                return hits;
-            };
-            let sz = fn_bytes.len();
-            let mut pos = 0usize;
-            while pos + needle.len() <= t_bytes.len() {
-                let Some(rel) = t_bytes[pos..]
-                    .windows(needle.len())
-                    .position(|w| w == needle.as_slice())
-                else {
-                    break;
-                };
-                let hit = pos + rel;
-                pos = hit + 1;
-                if hit < a_off {
-                    continue;
-                }
-                let cand_off = hit - a_off;
-                if cand_off + sz > t_bytes.len() {
-                    continue;
-                }
-                let slice = &t_bytes[cand_off..cand_off + sz];
-                let mut ok = true;
-                for k in 0..sz {
-                    if !mask[k] && slice[k] != fn_bytes[k] {
-                        ok = false;
-                        break;
+    // Build a single-pass 4-byte anchor index over all compiled functions so scanning
+    // 1,000+ functions across 41.8MB .text is O(text_len) instead of O(funcs * text_len)!
+    struct IndexedFunc<'a> {
+        sym: &'a str,
+        fn_bytes: &'a [u8],
+        mask: &'a [bool],
+        a_off: usize,
+        needle: Vec<u8>,
+    }
+
+    let mut indexed: Vec<IndexedFunc<'_>> = Vec::with_capacity(compiled.len());
+    let mut by_prefix4: HashMap<u32, Vec<usize>> = HashMap::new();
+    let mut bloom16 = vec![0u64; 1024]; // 65,536-bit fast L1 filter on first 2 bytes
+
+    for (sym, fn_bytes, mask) in &compiled {
+        if let Some((a_off, needle)) = find_anchor(fn_bytes, mask) {
+            if needle.len() >= 4 {
+                let k2 = u16::from_le_bytes([needle[0], needle[1]]) as usize;
+                bloom16[k2 >> 6] |= 1u64 << (k2 & 63);
+                let k4 = u32::from_le_bytes([needle[0], needle[1], needle[2], needle[3]]);
+                let idx = indexed.len();
+                indexed.push(IndexedFunc {
+                    sym: sym.as_str(),
+                    fn_bytes: fn_bytes.as_slice(),
+                    mask: mask.as_slice(),
+                    a_off,
+                    needle,
+                });
+                by_prefix4.entry(k4).or_default().push(idx);
+            }
+        }
+    }
+
+    let raw_found: Vec<ExactObjMatch> = if indexed.is_empty() || t_bytes.len() < 4 {
+        Vec::new()
+    } else {
+        // Split 41.8MB .text into parallel chunks across all CPU cores (single pass!)
+        let chunk_sz: usize = 1024 * 1024; // 1MB chunks -> ~42 parallel tasks
+        let max_start = t_bytes.len() - 4;
+        let num_chunks = (max_start / chunk_sz) + 1;
+        (0..num_chunks)
+            .into_par_iter()
+            .flat_map(|ci| {
+                let start = ci * chunk_sz;
+                let end = ((ci + 1) * chunk_sz).min(max_start + 1);
+                let mut local_hits: Vec<ExactObjMatch> = Vec::new();
+                for pos in start..end {
+                    let k2 = (t_bytes[pos] as usize) | ((t_bytes[pos + 1] as usize) << 8);
+                    if (bloom16[k2 >> 6] & (1u64 << (k2 & 63))) == 0 {
+                        continue;
+                    }
+                    let k4 = u32::from_le_bytes([
+                        t_bytes[pos],
+                        t_bytes[pos + 1],
+                        t_bytes[pos + 2],
+                        t_bytes[pos + 3],
+                    ]);
+                    let Some(cands) = by_prefix4.get(&k4) else {
+                        continue;
+                    };
+                    for &fi in cands {
+                        let item = &indexed[fi];
+                        let nlen = item.needle.len();
+                        if pos + nlen > t_bytes.len()
+                            || &t_bytes[pos..pos + nlen] != item.needle.as_slice()
+                        {
+                            continue;
+                        }
+                        if pos < item.a_off {
+                            continue;
+                        }
+                        let cand_off = pos - item.a_off;
+                        let sz = item.fn_bytes.len();
+                        if cand_off + sz > t_bytes.len() {
+                            continue;
+                        }
+                        let slice = &t_bytes[cand_off..cand_off + sz];
+                        let mut ok = true;
+                        for k in 0..sz {
+                            if !item.mask[k] && slice[k] != item.fn_bytes[k] {
+                                ok = false;
+                                break;
+                            }
+                        }
+                        if ok {
+                            let va = text.va + cand_off as u64;
+                            let (csv_name, csv_status) = by_va
+                                .get(&va)
+                                .map(|(n, s)| (Some(n.clone()), s.clone()))
+                                .unwrap_or((None, "unregistered".to_string()));
+                            local_hits.push(ExactObjMatch {
+                                symbol: item.sym.to_string(),
+                                address: format!("0x{va:016X}"),
+                                size: sz,
+                                csv_name,
+                                csv_status,
+                            });
+                        }
                     }
                 }
-                if ok {
-                    let va = text.va + cand_off as u64;
-                    let (csv_name, csv_status) = by_va
-                        .get(&va)
-                        .map(|(n, s)| (Some(n.clone()), s.clone()))
-                        .unwrap_or((None, "unregistered".to_string()));
-                    hits.push(ExactObjMatch {
-                        symbol: sym.clone(),
-                        address: format!("0x{va:016X}"),
-                        size: sz,
-                        csv_name,
-                        csv_status,
-                    });
-                }
-            }
-            hits
-        })
-        .collect();
+                local_hits
+            })
+            .collect()
+    };
 
     // Deduplicate identical (address, size) matches when multiple templates produce identical code
     let mut seen_hits: HashSet<(String, usize)> = HashSet::new();

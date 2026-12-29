@@ -88,12 +88,18 @@ def generate_variants(source: str, func_name: str) -> list[tuple[str, str]]:
             seen.add(new_body)
             variants.append((label, prefix + new_body + suffix))
 
-    # 1. Integer / signedness / width swaps
+    # 1. Integer / signedness / width swaps (including modern wow/types.h u32/i32/u64/i64 shorthands!)
     type_swaps = [
         ("int32_t", "uint32_t"),
         ("uint32_t", "int32_t"),
         ("int64_t", "uint64_t"),
         ("uint64_t", "int64_t"),
+        ("i32 ", "u32 "),
+        ("u32 ", "i32 "),
+        ("i64 ", "u64 "),
+        ("u64 ", "i64 "),
+        ("u32 ", "size_t "),
+        ("i32 ", "size_t "),
         ("int ", "uint32_t "),
         ("int ", "unsigned int "),
         ("unsigned int", "int"),
