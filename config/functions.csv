@@ -61331,10 +61331,14 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140A3F4AA,0xA3F4AA,29,sub_140A3F4AA,wip,src/game/block_040.cpp,0x0298F608
 0x0000000140A3F4B0,0x00A3F4B0,26,pkt_s28_140a3f4b0,matched,src/game/pkt_sub28.cpp,
 0x0000000140A3F4D0,0x00A3F4D0,23,sub_140A3F4D0,matched,src/game/gx_api.cpp,0x0298F608
-0x0000000140A3F990,0xA3F990,100,sub_140A3F990,wip,src/game/block_040.cpp,0x0298F710
-0x0000000140A3FA00,0xA3FA00,53,sub_140A3FA00,todo,src/game/block_040.cpp,0x02990DB8
-0x0000000140A3FA40,0xA3FA40,10,sub_140A3FA40,wip,src/game/block_040.cpp,0x029954EC
-0x0000000140A3FA4A,0xA3FA4A,81,sub_140A3FA4A,wip,src/game/block_040.cpp,0x02A17110
+0x0000000140A3F5F0,0xA3F5F0,188,sub_140A3F5F0,matched,src/net/bit_writer.cpp,
+0x0000000140A3F6B0,0xA3F6B0,188,sub_140A3F6B0,matched,src/net/bit_writer.cpp,
+0x0000000140A3F770,0xA3F770,188,sub_140A3F770,matched,src/net/bit_writer.cpp,
+0x0000000140A3F830,0xA3F830,188,sub_140A3F830,matched,src/net/bit_writer.cpp,
+0x0000000140A3F8F0,0x00A3F8F0,188,BitWriter_PutBits6_140A3F8F0,matched,src/net/bit_writer.cpp,
+0x0000000140A3F9AC,0x00A3F9AC,4,sub_140A3F990,wip,src/game/block_040.cpp,0x0298F710
+0x0000000140A3F9B0,0x00A3F9B0,188,BitWriter_PutBits7_140A3F9B0,matched,src/net/bit_writer.cpp,
+0x0000000140A3FA6C,0x00A3FA6C,47,sub_140A3FA4A,wip,src/game/block_040.cpp,0x02A17110
 0x0000000140A3FA9B,0xA3FA9B,1,sub_140A3FA9B,todo,src/game/block_040.cpp,0x02A17128
 0x0000000140A3FAA0,0xA3FAA0,14,sub_140A3FAA0,wip,src/game/block_040.cpp,0x029982A0
 0x0000000140A3FAAE,0xA3FAAE,446,sub_140A3FAAE,wip,src/game/block_040.cpp,0x02A17138
@@ -166243,7 +166247,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141BE0980,0x1BE0980,463,club_send_u64_sub_141BE0A90,matched,src/bnet/club_client_rpc.cpp,
 0x0000000141BE0B50,0x1BE0B50,453,club_send_u64_sub72_141BE0B50,matched,src/bnet/club_client_rpc.cpp,
 0x0000000141BE0D20,0x1BE0D20,343,sub_141BE0D20,matched,src/bnet/club_client_rpc.cpp,
-0x0000000141BE0E80,0x1BE0E80,360,sub_141BE0E80,todo,,
+0x0000000141BE0E80,0x01BE0E80,360,ClubClient_SendU64Cb24_141BE0E80,equivalent,src/bnet/club_client_rpc.cpp,
 0x0000000141BE0FF0,0x1BE0FF0,680,club_send_range_141BE0FF0,matched,src/bnet/club_client_rpc.cpp,
 0x0000000141BE12A0,0x1BE12A0,343,sub_141BE12A0,matched,src/bnet/club_client_rpc.cpp,
 0x0000000141BE1400,0x1BE1400,655,sub_141BE1400,todo,,

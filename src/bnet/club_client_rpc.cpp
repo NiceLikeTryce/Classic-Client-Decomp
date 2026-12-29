@@ -347,11 +347,11 @@ struct ClubReqU64 {
 
 // 4c. 0x141BE0E80 (360B): ClubClient::SendRequest (agent + u64, cb24)
 bool club_send_u64_cb24_141BE0E80(ClubClient* self, const void* agent_id, u64 club_id, u8 flag) noexcept {
-    ClubCap24 cap;
     ClubReqU64 req;
     club_sub_assign1(req.mut_agent(8557), agent_id);
     req.has_bits |= 2u;
     req.f2 = club_id;
+    ClubCap24 cap;
     cap.flag = flag;
     cap.self = self;
     cap.club_id = club_id;

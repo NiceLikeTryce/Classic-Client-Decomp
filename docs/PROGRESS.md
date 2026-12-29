@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90451 / 229038 (39.49%)
-- **Matched bytes (100% byte-exact)**: 11526823 / 40082744 (28.76%)
-- **Logic-verified equivalent**: 156 functions (66848 bytes -> **28.92%** total rebuilt)
-- **Work in progress**: 110874 functions (22033930 bytes)
+- **Matched functions (100% byte-exact)**: 90457 / 229042 (39.49%)
+- **Matched bytes (100% byte-exact)**: 11527951 / 40083679 (28.76%)
+- **Logic-verified equivalent**: 157 functions (67208 bytes -> **28.93%** total rebuilt)
+- **Work in progress**: 110873 functions (22033790 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1418 | 283066 | 43 | 0 |
+| `` | 1417 | 282706 | 43 | 0 |
 | `src/bnet/account_types.cpp` | 2 | 1292 | 2 | 0 |
 | `src/bnet/aes_gcm.cpp` | 41 | 11688 | 41 | 0 |
 | `src/bnet/aurora_register_handler.cpp` | 7 | 2226 | 0 | 0 |
@@ -22,7 +22,7 @@
 | `src/bnet/blz_map_erase.cpp` | 4 | 1400 | 0 | 0 |
 | `src/bnet/bnet_parse_batch.cpp` | 5 | 3214 | 5 | 0 |
 | `src/bnet/channel_id.cpp` | 1 | 506 | 1 | 0 |
-| `src/bnet/club_client_rpc.cpp` | 21 | 8907 | 21 | 0 |
+| `src/bnet/club_client_rpc.cpp` | 22 | 9267 | 21 | 0 |
 | `src/bnet/club_event_broadcast.cpp` | 2 | 1018 | 0 | 0 |
 | `src/bnet/club_event_dispatcher.cpp` | 31 | 29140 | 0 | 0 |
 | `src/bnet/club_role.cpp` | 1 | 1036 | 1 | 0 |
@@ -50,4 +50,4 @@
 | `src/bnet/report_service.cpp` | 1 | 1236 | 1 | 0 |
 | `src/bnet/report_types.cpp` | 2 | 2692 | 2 | 0 |
 | `src/bnet/rpc_types.cpp` | 1 | 3072 | 1 | 0 |
-| ... (1399 more blocks in `progress.json`) | | | | |
+| ... (1400 more blocks in `progress.json`) | | | | |

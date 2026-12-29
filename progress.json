@@ -1,21 +1,21 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 229038,
-  "matched_functions": 90451,
-  "equivalent_functions": 156,
-  "wip_functions": 110874,
-  "total_bytes": 40082744,
-  "matched_bytes": 11526823,
-  "equivalent_bytes": 66848,
-  "wip_bytes": 22033930,
-  "matched_percent_bytes": 28.7576,
-  "matched_percent_functions": 39.4917,
-  "rebuilt_percent_bytes": 28.9243,
+  "total_functions": 229042,
+  "matched_functions": 90457,
+  "equivalent_functions": 157,
+  "wip_functions": 110873,
+  "total_bytes": 40083679,
+  "matched_bytes": 11527951,
+  "equivalent_bytes": 67208,
+  "wip_bytes": 22033790,
+  "matched_percent_bytes": 28.7597,
+  "matched_percent_functions": 39.4936,
+  "rebuilt_percent_bytes": 28.9274,
   "units": {
     "": {
-      "total_f": 1418,
-      "total_b": 283066,
+      "total_f": 1417,
+      "total_b": 282706,
       "matched_f": 43,
       "matched_b": 5396,
       "equiv_f": 0,
@@ -122,12 +122,12 @@
       "wip_f": 0
     },
     "src/bnet/club_client_rpc.cpp": {
-      "total_f": 21,
-      "total_b": 8907,
+      "total_f": 22,
+      "total_b": 9267,
       "matched_f": 21,
       "matched_b": 8907,
-      "equiv_f": 0,
-      "equiv_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 360,
       "wip_f": 0
     },
     "src/bnet/club_event_broadcast.cpp": {
@@ -1031,13 +1031,13 @@
       "wip_f": 957
     },
     "src/game/block_040.cpp": {
-      "total_f": 1555,
-      "total_b": 240777,
+      "total_f": 1553,
+      "total_b": 240584,
       "matched_f": 47,
       "matched_b": 1413,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1239
+      "wip_f": 1238
     },
     "src/game/block_041.cpp": {
       "total_f": 1385,
@@ -7614,6 +7614,15 @@
       "total_b": 922,
       "matched_f": 11,
       "matched_b": 922,
+      "equiv_f": 0,
+      "equiv_b": 0,
+      "wip_f": 0
+    },
+    "src/net/bit_writer.cpp": {
+      "total_f": 6,
+      "total_b": 1128,
+      "matched_f": 6,
+      "matched_b": 1128,
       "equiv_f": 0,
       "equiv_b": 0,
       "wip_f": 0
