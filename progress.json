@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 228295,
-  "matched_functions": 90706,
-  "equivalent_functions": 519,
-  "wip_functions": 109818,
-  "total_bytes": 40118770,
-  "matched_bytes": 11813393,
-  "equivalent_bytes": 559308,
-  "wip_bytes": 21487021,
-  "matched_percent_bytes": 29.446,
-  "matched_percent_functions": 39.7319,
-  "rebuilt_percent_bytes": 30.8402,
+  "total_functions": 228294,
+  "matched_functions": 90707,
+  "equivalent_functions": 521,
+  "wip_functions": 109817,
+  "total_bytes": 40117522,
+  "matched_bytes": 11814083,
+  "equivalent_bytes": 562194,
+  "wip_bytes": 21484807,
+  "matched_percent_bytes": 29.4487,
+  "matched_percent_functions": 39.7325,
+  "rebuilt_percent_bytes": 30.8501,
   "units": {
     "": {
       "total_f": 1419,
@@ -1247,13 +1247,13 @@
       "wip_f": 235
     },
     "src/game/block_057.cpp": {
-      "total_f": 426,
-      "total_b": 197006,
+      "total_f": 425,
+      "total_b": 194696,
       "matched_f": 11,
       "matched_b": 983,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 317
+      "wip_f": 318
     },
     "src/game/block_058.cpp": {
       "total_f": 369,
@@ -1292,13 +1292,13 @@
       "wip_f": 283
     },
     "src/game/block_062.cpp": {
-      "total_f": 466,
-      "total_b": 180963,
+      "total_f": 464,
+      "total_b": 179127,
       "matched_f": 28,
       "matched_b": 1233,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 332
+      "wip_f": 331
     },
     "src/game/block_063.cpp": {
       "total_f": 281,
@@ -1310,13 +1310,13 @@
       "wip_f": 187
     },
     "src/game/block_064.cpp": {
-      "total_f": 339,
-      "total_b": 228610,
+      "total_f": 338,
+      "total_b": 227932,
       "matched_f": 2,
       "matched_b": 10,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 245
+      "wip_f": 244
     },
     "src/game/block_065.cpp": {
       "total_f": 1726,
@@ -11603,6 +11603,15 @@
       "matched_b": 1161,
       "equiv_f": 8,
       "equiv_b": 16976,
+      "wip_f": 0
+    },
+    "src/ui/lua_table_readers_w3.cpp": {
+      "total_f": 3,
+      "total_b": 3576,
+      "matched_f": 1,
+      "matched_b": 690,
+      "equiv_f": 2,
+      "equiv_b": 2886,
       "wip_f": 0
     },
     "src/ui/minimap_render.cpp": {
