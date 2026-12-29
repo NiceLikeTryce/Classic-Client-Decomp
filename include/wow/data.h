@@ -2304,6 +2304,140 @@ u64 BnlHttpFetcherInitPeriodicUpdate(void* fetcherObj);
 TelemetryEnqueueResult* TelemetrySerializeAndDispatchMessage(void* enqueuerObj, TelemetryEnqueueResult* outRes,
                                                              void* topicPair, void* msgObj, void* optCtx, void* optMeta);
 
+// --- High-Yield Tier 1 Data Wave 7 Shared Blueprints ---
+
+struct WowGuid16 {
+    u64 lo;                     // +0x00
+    u64 hi;                     // +0x08
+    bool operator==(const WowGuid16& o) const { return lo == o.lo && hi == o.hi; }
+    bool operator!=(const WowGuid16& o) const { return lo != o.lo || hi != o.hi; }
+};
+static_assert(sizeof(WowGuid16) == 16, "WowGuid16 size");
+
+struct SpellCastParams32 {
+    u32 overrideSpellId;        // +0x00
+    u16 castFlags;              // +0x04
+    u16 pad06;                  // +0x06
+    u32 rankIndex;              // +0x08
+    u32 miscParamA;             // +0x0C
+    u32 miscParamB;             // +0x10
+    u16 pad14;                  // +0x14
+    u8 skipRangeCheck;          // +0x16 (22)
+    u8 isTargetSelfFlag;        // +0x17 (23)
+    u8 isCursorTargetFlag;      // +0x18 (24)
+    u8 isTriggeredFlag;         // +0x19 (25)
+    u8 pad1A[6];                // +0x1A..+0x1F
+};
+static_assert(offsetof(SpellCastParams32, skipRangeCheck) == 22, "SpellCastParams32::skipRangeCheck");
+static_assert(offsetof(SpellCastParams32, isTriggeredFlag) == 25, "SpellCastParams32::isTriggeredFlag");
+
+struct TactEncoderStateObj {
+    i32 codecMode;              // +0x00 (0=raw, 1=frame, 2=z, 3=encrypt)
+    u32 pad04;                  // +0x04
+    void* codecImpl;            // +0x08
+    u64 totalInputSize;         // +0x10 (16)
+    u64 bytesConsumed;          // +0x18 (24)
+    u64 bytesProduced;          // +0x20 (32)
+};
+static_assert(sizeof(TactEncoderStateObj) == 40, "TactEncoderStateObj size");
+
+struct TactEncryptionKeyEntry48 {
+    u8 keyIdLen;                // +0x00
+    u8 keyIdBytes[23];          // +0x01..+0x17
+    u8 keyValLen;               // +0x18 (24)
+    u8 keyValBytes[23];         // +0x19..+0x2F
+};
+static_assert(sizeof(TactEncryptionKeyEntry48) == 48, "TactEncryptionKeyEntry48 size");
+
+struct TactKeyringObj {
+    u64 pad00;                  // +0x00
+    TactEncryptionKeyEntry48* keys; // +0x08
+    u64 count;                  // +0x10
+    u64 capFlags;               // +0x18
+};
+static_assert(sizeof(TactKeyringObj) == 32, "TactKeyringObj size");
+
+struct PsvColumnDef24 {
+    char* name;                 // +0x00
+    i32 typeCode;               // +0x08
+    u32 colIndex;               // +0x0C
+    i32 fieldWidth;             // +0x10
+    u32 pad14;                  // +0x14
+};
+static_assert(sizeof(PsvColumnDef24) == 24, "PsvColumnDef24 size");
+
+struct PsvHeaderObj {
+    u64 pad00[2];               // +0x00..+0x0F
+    PsvColumnDef24* columns;    // +0x10 (qword[2])
+    u64 columnCount;            // +0x18 (qword[3])
+    char* namePool;             // +0x20 (qword[4])
+};
+static_assert(offsetof(PsvHeaderObj, columns) == 16, "PsvHeaderObj::columns");
+
+struct TactCdnConfigObj {
+    u8 pad00[24];               // +0x00..+0x17
+    TactHashKey24* mainArchives;// +0x18 (24)
+    u64* mainArchiveSizes;      // +0x20 (32)
+    u64 mainArchiveCount;       // +0x28 (40)
+    TactHashKey24* patchArchives;// +0x30 (48)
+    u64* patchArchiveSizes;     // +0x38 (56)
+    u64 patchArchiveCount;      // +0x40 (64)
+};
+static_assert(offsetof(TactCdnConfigObj, patchArchives) == 48, "TactCdnConfigObj::patchArchives");
+
+struct TactEncoderZStateObj {
+    u8 zstreamRaw[88];          // +0x00..+0x57
+    void* customCodec;          // +0x58 (88)
+    i32 mode;                   // +0x60 (96)
+    u32 pad64;                  // +0x64
+    u64 customParam;            // +0x68 (104)
+    i32 level;                  // +0x70 (112)
+    i32 windowBits;             // +0x74 (116)
+    u8 initialized;             // +0x78 (120)
+    u8 pad79[7];                // +0x79..+0x7F
+};
+static_assert(offsetof(TactEncoderZStateObj, customCodec) == 88, "TactEncoderZStateObj::customCodec");
+static_assert(offsetof(TactEncoderZStateObj, initialized) == 120, "TactEncoderZStateObj::initialized");
+
+// Wave 7 Tier 1 [data] Function Declarations (28 clean zero-overlap heavyweights = 29.0KB)
+u8 SpellCastValidateAndDispatch(void* casterUnit, u32 spellId, void* itemObj, const WowGuid16* targetGuid,
+                                const SpellCastParams32* castParams, void* existingCastObj);
+void SpellVisualSpawnMissileEffect(const void* missileDesc);
+void SpellVisualAttachTargetKits(void* targetUnit, i32 castId, u32 visualId, i32 overrideFlag,
+                                 i32 kitType, const void* castData, const u32* activeFlagPtr, i32 extraArg);
+u8 Db2CollectSpellCategoryRewards(u32 categoryId, i32 rewardKind, void** outCollector);
+
+TactQueryResult32* TactConfigHandlerQuery(void* handlerObj, TactQueryResult32* outRes, const void* queryParams);
+TactQueryResult32* TactDirectoryHandlerReadData(void* dirHandler, TactQueryResult32* outRes,
+                                                const void* queryParams, const char* filePath);
+u32 TactEncoderEncodeBuffer(TactEncoderStateObj* encoder, const u8* inputData, u64 inputLen,
+                            u8** outBuf, u64* outLen);
+u8 TactKeyringAddEncryptionKey(TactKeyringObj* keyring, const TactEncryptionKeyEntry48* entry);
+u8 TactVfsManifestInitTraversal(const void* manifestReader, void* iterState, u64 rootPathOff, const void* rootPath);
+u32 TactEncodingTableEnumerateAll(const void* encodingTable, void* visitorObj, u8 resolveSpecs);
+u32 TactVfsFileTreeGetInfo(void* vfsTree, TactDirEntryStat* outInfo, const void* pathObj);
+u32 PsvHeaderAddColumn(PsvHeaderObj* header, const char* colName, i32 colType, i32 colWidth);
+u32 TactReadOnlyClientQueryKeyStatus(void* clientHandler, const TactHashKey24* ckeys,
+                                     void* outStatuses, u64 count, i32 queryMode);
+void TactCdnConfigSetArchives(TactCdnConfigObj* cfg, const TactHashKey24* keys, const u64* sizes,
+                              u64 count, u8 isPatchList);
+u32 TactClientHandlerLoadPatchConfig(void* clientHandler, const void* initCfg);
+void TactActionCreateDispatch(void** outAction, void* queueToken, void** ownerWeakPair, void* argA, void* callbackObj);
+u32 TactReadOnlyClientFetchTextFile(void* clientHandler, void** storageRef, const TactHashKey24* key,
+                                    char** outTextBuf, u64* outTextLen, i32 queryFlags);
+void TactAsyncStreamerCancelByTag(void* streamerList, void* cancelSink, u64 filterTag);
+void TactEncoderZInitStream(TactEncoderZStateObj* state, u64 inputSize, u8 autoWindowBits);
+void* TactFreeListAllocNode120();
+
+void* BnlTlsFilterCssLCtor(void* self, void* moveConfig);
+void BnlDownloadServerSetTriggerProbes(void* serverSetObj, u8 includeActive, u8 includeInactive);
+void BnlWebServerHandleAuthorizedRequest(void* sessionObj, void* requestObj);
+void BnlStdNetworkBindTransportServices(void* netInitObj);
+void TelemetryContextPbMergeFrom(void* dstMsg, const void* srcMsg);
+u32 BnlCreateThroughputSocketNetwork(Db2SharedPtrPair* outNet, const void* configObj);
+void BnlHttpFetcherReapTimedOutConnections(void* fetcherObj);
+void TelemetryReportFinalStatistics(void* reporterObj);
+
 struct TactEncodingWrapper {
     u8 pad0[0x10];                    // +0x00..+0x0F
     TactEncodingTable* impl;          // +0x10 (verified at 0x14217ACD0..0x14217AD60)

@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90731 / 224556 (40.40%)
-- **Matched bytes (100% byte-exact)**: 11825755 / 40001586 (29.56%)
-- **Logic-verified equivalent**: 1119 functions (1883127 bytes -> **34.27%** total rebuilt)
-- **Work in progress**: 106293 functions (20316312 bytes)
+- **Matched functions (100% byte-exact)**: 90731 / 224469 (40.42%)
+- **Matched bytes (100% byte-exact)**: 11825755 / 39998849 (29.57%)
+- **Logic-verified equivalent**: 1147 functions (1912137 bytes -> **34.35%** total rebuilt)
+- **Work in progress**: 106200 functions (20288920 bytes)
 
 ## Top Modules / Blocks
 
@@ -50,4 +50,4 @@
 | `src/bnet/generated/bgs/low/pb/client/account_types.pb.cc` | 1 | 1527 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/club_request.pb.cc` | 1 | 3666 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/connection_service.pb.cc` | 1 | 498 | 1 | 0 |
-| ... (1773 more blocks in `progress.json`) | | | | |
+| ... (1776 more blocks in `progress.json`) | | | | |
