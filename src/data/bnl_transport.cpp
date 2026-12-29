@@ -86,8 +86,8 @@ inline void CloseShmemChannel(BnlShmemChannel* chan) {
         bnl_operator_delete(map, sizeof(BnlShmemMapping));
     }
     BnlShmemStreamHolder* lockObj = chan->lockObj;
-    chan->stateA = 0;
-    chan->stateB = 0;
+    chan->commonBlockPtr = nullptr;
+    chan->commonBlockLen = 0;
     chan->readOffset = 0;
     if (lockObj != nullptr) {
         bnl_shmem_unlock(lockObj);

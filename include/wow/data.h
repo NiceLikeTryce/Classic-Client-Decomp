@@ -534,9 +534,19 @@ static_assert(offsetof(TactDownloadMgr, downloader) == 64, "TactDownloadMgr::dow
 struct BnlShmemMapping {
     u8 pad00[40];           // +0x00..+0x27
     u8* baseAddress;        // +0x28 (40)
-    u64 pad30;              // +0x30
+    u64 mappedSize;         // +0x30 (48)
 };
 static_assert(sizeof(BnlShmemMapping) == 56, "BnlShmemMapping size mismatch");
+static_assert(offsetof(BnlShmemMapping, mappedSize) == 48, "BnlShmemMapping::mappedSize");
+
+struct BnlShmemHeader {
+    u32 version;            // +0x00
+    u32 totalSize;          // +0x04
+    u32 commonBlockSize;    // +0x08
+    u32 processDataOffset;  // +0x0C
+    u64 generation;         // +0x10
+};
+static_assert(sizeof(BnlShmemHeader) == 24, "BnlShmemHeader size mismatch");
 
 struct BnlShmemStreamHolder {
     u8 pad00[32];           // +0x00..+0x1F
@@ -546,17 +556,21 @@ struct BnlShmemStreamHolder {
 static_assert(sizeof(BnlShmemStreamHolder) == 56, "BnlShmemStreamHolder size mismatch");
 
 struct BnlShmemChannel {
-    u64 pad00[12];                  // +0x00..+0x5F
+    const char* filePath;           // +0x00 (qword[0])
+    u64 pad08[11];                  // +0x08..+0x5F
     BnlShmemMapping* mapping;       // +0x60 (qword[12])
-    u64 pad68;                      // +0x68 (qword[13])
-    u64 stateA;                     // +0x70 (qword[14])
-    u64 stateB;                     // +0x78 (qword[15])
+    u64 boundSize;                  // +0x68 (qword[13])
+    u8* commonBlockPtr;             // +0x70 (qword[14])
+    u64 commonBlockLen;             // +0x78 (qword[15])
     u64 readOffset;                 // +0x80 (qword[16])
     u64 expectedGen;                // +0x88 (qword[17])
     BnlShmemStreamHolder* lockObj;  // +0x90 (qword[18])
 };
 static_assert(offsetof(BnlShmemChannel, mapping) == 96, "BnlShmemChannel::mapping");
+static_assert(offsetof(BnlShmemChannel, boundSize) == 104, "BnlShmemChannel::boundSize");
+static_assert(offsetof(BnlShmemChannel, commonBlockPtr) == 112, "BnlShmemChannel::commonBlockPtr");
 static_assert(offsetof(BnlShmemChannel, readOffset) == 128, "BnlShmemChannel::readOffset");
+static_assert(offsetof(BnlShmemChannel, expectedGen) == 136, "BnlShmemChannel::expectedGen");
 static_assert(offsetof(BnlShmemChannel, lockObj) == 144, "BnlShmemChannel::lockObj");
 
 struct BnlTimerEntry {
@@ -578,23 +592,45 @@ struct BnlNetworkImpl {
     u8 pad50[32];                   // +0x50..+0x6F
     void* wakeupSink;               // +0x70 (112)
     u8 pad78[16];                   // +0x78..+0x87
-    u8 mutex[48];                   // +0x88 (136)
+    u8 mutex[8];                    // +0x88 (136)
+    u8 condVar[8];                  // +0x90 (144)
+    void*** dispatchBuckets;        // +0x98 (152)
+    u64 dispatchBucketCap;          // +0xA0 (160)
+    u64 dispatchHeadIdx;            // +0xA8 (168)
+    u64 dispatchCount;              // +0xB0 (176)
     BnlTimerEntry* timersData;      // +0xB8 (184)
     u64 timersCount;                // +0xC0 (192)
-    u8 padC8[104];                  // +0xC8..+0x12F
+    u8 padC8[16];                   // +0xC8..+0xD7
+    u64 pendingConnectCount;        // +0xD8 (216)
+    u8 padE0[16];                   // +0xE0..+0xEF
+    u64 pendingAcceptCount;         // +0xF0 (240)
+    u8 padF8[16];                   // +0xF8..+0x107
+    u64 pendingRecvCount;           // +0x108 (264)
+    u8 pad110[16];                  // +0x110..+0x11F
+    u64 pendingSendCount;           // +0x120 (288)
+    u8 pad128[8];                   // +0x128..+0x12F
     std::int64_t nextWakeupTime;    // +0x130 (304)
-    u8 pad138[4];                   // +0x138..+0x13B
+    u32 pollErrorCount;             // +0x138 (312)
     u8 activeThreadFlag;            // +0x13C (316)
     u8 shutdownFlag;                // +0x13D (317)
-    u8 pad13E[2];                   // +0x13E..+0x13F
+    u8 shutdownSignaled;            // +0x13E (318)
+    u8 pad13F;                      // +0x13F
 };
 static_assert(offsetof(BnlNetworkImpl, initState) == 40, "BnlNetworkImpl::initState");
 static_assert(offsetof(BnlNetworkImpl, dispatcherPtr) == 64, "BnlNetworkImpl::dispatcherPtr");
 static_assert(offsetof(BnlNetworkImpl, wakeupSink) == 112, "BnlNetworkImpl::wakeupSink");
 static_assert(offsetof(BnlNetworkImpl, mutex) == 136, "BnlNetworkImpl::mutex");
+static_assert(offsetof(BnlNetworkImpl, condVar) == 144, "BnlNetworkImpl::condVar");
+static_assert(offsetof(BnlNetworkImpl, dispatchBuckets) == 152, "BnlNetworkImpl::dispatchBuckets");
+static_assert(offsetof(BnlNetworkImpl, dispatchCount) == 176, "BnlNetworkImpl::dispatchCount");
 static_assert(offsetof(BnlNetworkImpl, timersData) == 184, "BnlNetworkImpl::timersData");
+static_assert(offsetof(BnlNetworkImpl, timersCount) == 192, "BnlNetworkImpl::timersCount");
+static_assert(offsetof(BnlNetworkImpl, pendingConnectCount) == 216, "BnlNetworkImpl::pendingConnectCount");
+static_assert(offsetof(BnlNetworkImpl, pendingSendCount) == 288, "BnlNetworkImpl::pendingSendCount");
 static_assert(offsetof(BnlNetworkImpl, nextWakeupTime) == 304, "BnlNetworkImpl::nextWakeupTime");
+static_assert(offsetof(BnlNetworkImpl, pollErrorCount) == 312, "BnlNetworkImpl::pollErrorCount");
 static_assert(offsetof(BnlNetworkImpl, shutdownFlag) == 317, "BnlNetworkImpl::shutdownFlag");
+static_assert(offsetof(BnlNetworkImpl, shutdownSignaled) == 318, "BnlNetworkImpl::shutdownSignaled");
 
 struct BnlHttpRequest {
     u8 pad00[24];           // +0x00..+0x17
@@ -827,9 +863,12 @@ struct TactEncodingEntry {
 static_assert(sizeof(TactEncodingEntry) == 0x30, "TactEncodingEntry must be 48 bytes");
 
 struct TactEncodingTable {
-    u8 pad0[0x88];                    // +0x00..+0x87
+    u8 pad0[0x10];                    // +0x00..+0x0F
+    u8 loadedFlag;                    // +0x10 (verified at 0x14217B113)
+    u8 pad11[0x77];                   // +0x11..+0x87
     void* field_88;                   // +0x88 (verified at 0x14217AD60)
-    u8 pad90[0x10];                   // +0x90..+0x9F
+    u8 pad90[0x08];                   // +0x90..+0x97
+    u64 ckey_size;                    // +0x98 (verified at 0x14217B016)
     u64 ekey_size;                    // +0xA0 (verified at 0x14217AD93)
     u8 padA8[0xA0];                   // +0xA8..+0x147
     TactEncodingEntry* entries;       // +0x148 (verified at 0x14217B17D)
@@ -843,13 +882,521 @@ struct TactEncodingTable {
                                u64 csize, u64 esize, const char* espec) noexcept;
     void enum_all_14217B100(const void* visitor, bool flag) const noexcept;
 };
+static_assert(offsetof(TactEncodingTable, loadedFlag) == 0x10, "TactEncodingTable::loadedFlag must be at +0x10");
 static_assert(offsetof(TactEncodingTable, field_88) == 0x88, "TactEncodingTable::field_88 must be at +0x88");
+static_assert(offsetof(TactEncodingTable, ckey_size) == 0x98, "TactEncodingTable::ckey_size must be at +0x98");
 static_assert(offsetof(TactEncodingTable, ekey_size) == 0xA0, "TactEncodingTable::ekey_size must be at +0xA0");
 static_assert(offsetof(TactEncodingTable, entries) == 0x148, "TactEncodingTable::entries must be at +0x148");
 static_assert(offsetof(TactEncodingTable, entry_count) == 0x150, "TactEncodingTable::entry_count must be at +0x150");
 static_assert(offsetof(TactEncodingTable, field_170) == 0x170, "TactEncodingTable::field_170 must be at +0x170");
 static_assert(offsetof(TactEncodingTable, specials) == 0x178, "TactEncodingTable::specials must be at +0x178");
 static_assert(offsetof(TactEncodingTable, special_count) == 0x208, "TactEncodingTable::special_count must be at +0x208");
+
+// --- High-Yield Tier 1 Data Wave 2 Shared Blueprints ---
+
+struct TactLogEntry {
+    void* parentLog;        // +0x00
+    const char* fmt;        // +0x08
+    char* writePtr;         // +0x10
+    u64 bufCap;             // +0x18
+    u64 bufLen;             // +0x20
+    i32 level;              // +0x28
+    u32 pad2C;              // +0x2C
+    const char* category;   // +0x30
+    char inlineBuf[520];    // +0x38
+};
+static_assert(offsetof(TactLogEntry, category) == 48, "TactLogEntry::category");
+static_assert(offsetof(TactLogEntry, inlineBuf) == 56, "TactLogEntry::inlineBuf");
+
+struct TactBlzString40 {
+    char* data;             // +0x00
+    u64 length;             // +0x08
+    std::int64_t capFlags;  // +0x10
+    char inlineBuf[16];     // +0x18
+};
+static_assert(sizeof(TactBlzString40) == 40, "TactBlzString40 size mismatch");
+
+struct TactBlzStringVec {
+    TactBlzString40* data;  // +0x00
+    u64 count;              // +0x08
+    std::int64_t capFlags;  // +0x10
+};
+static_assert(sizeof(TactBlzStringVec) == 24, "TactBlzStringVec size mismatch");
+
+struct TactInstallCdnEntry {
+    u64 pad00[5];               // +0x00..+0x27
+    const char* branchName;     // +0x28 (qword[5])
+    u64 pad30[25];              // +0x30..+0xF7
+    TactBlzString40* hosts;     // +0xF8 (qword[31])
+    u64 hostCount;              // +0x100 (qword[32])
+    u64 hostCapFlags;           // +0x108 (qword[33])
+    TactBlzString40* servers;   // +0x110 (qword[34])
+    u64 serverCount;            // +0x118 (qword[35])
+};
+static_assert(offsetof(TactInstallCdnEntry, branchName) == 40, "TactInstallCdnEntry::branchName");
+static_assert(offsetof(TactInstallCdnEntry, hosts) == 248, "TactInstallCdnEntry::hosts");
+static_assert(offsetof(TactInstallCdnEntry, servers) == 272, "TactInstallCdnEntry::servers");
+
+struct TactKeyMapHeader {
+    u16 revision;           // +0x00
+    u8 bucketIndex;         // +0x02
+    u8 flags;               // +0x03
+    u8 entrySizeBytes;      // +0x04
+    u8 entryOffsetBytes;    // +0x05
+    u8 entryKeyBytes;       // +0x06
+    u8 pad07;               // +0x07
+};
+static_assert(sizeof(TactKeyMapHeader) == 8, "TactKeyMapHeader size mismatch");
+
+struct TactKeyMapSectionHdr {
+    u32 sectionSize;        // +0x00
+    u32 sectionHash;        // +0x04
+};
+static_assert(sizeof(TactKeyMapSectionHdr) == 8, "TactKeyMapSectionHdr size mismatch");
+
+struct TactKeyMappingTable {
+    u32 bucketId;                       // +0x00
+    u32 pad04;                          // +0x04
+    const char* filePath;               // +0x08
+    void* nameBuilder;                  // +0x10
+    u8 mappedFile[56];                  // +0x18..+0x4F
+    u32 version;                        // +0x50 (80)
+    u32 fileSize;                       // +0x54 (84)
+    u8* fileBuffer;                     // +0x58 (88)
+    TactKeyMapSectionHdr* headerSec;    // +0x60 (96)
+    TactKeyMapSectionHdr* entrySec;     // +0x68 (104)
+    TactKeyMapHeader* headerData;       // +0x70 (112)
+    u8* entryData;                      // +0x78 (120)
+    u8* updatePages;                    // +0x80 (128)
+    u32 entryCount;                     // +0x88 (136)
+    u32 updatePageCount;                // +0x8C (140)
+    u8 dirtyFlag;                       // +0x90 (144)
+    u8 pad91[7];                        // +0x91..+0x97
+};
+static_assert(offsetof(TactKeyMappingTable, version) == 80, "TactKeyMappingTable::version");
+static_assert(offsetof(TactKeyMappingTable, fileBuffer) == 88, "TactKeyMappingTable::fileBuffer");
+static_assert(offsetof(TactKeyMappingTable, headerData) == 112, "TactKeyMappingTable::headerData");
+static_assert(offsetof(TactKeyMappingTable, updatePages) == 128, "TactKeyMappingTable::updatePages");
+static_assert(offsetof(TactKeyMappingTable, dirtyFlag) == 144, "TactKeyMappingTable::dirtyFlag");
+
+struct TactArchiveEntrySpan {
+    u64 offset;             // +0x00
+    u64 encodedSize;        // +0x08
+};
+static_assert(sizeof(TactArchiveEntrySpan) == 16, "TactArchiveEntrySpan size mismatch");
+
+struct TactStaticArchiveBuilder {
+    u32 offsetBytes;                // +0x00
+    u32 sizeBytes;                  // +0x04
+    u32 keyBytes;                   // +0x08
+    u32 entryCount;                 // +0x0C
+    TactHashKey24* keys;            // +0x10 (16)
+    TactArchiveEntrySpan* spans;    // +0x18 (24)
+    u8 armadilloKey[32];            // +0x20..+0x3F (32..63)
+    u32 armadilloKeySize;           // +0x40 (64)
+    u8 archiveKey[24];              // +0x44..+0x5B (68..91)
+};
+static_assert(offsetof(TactStaticArchiveBuilder, keys) == 16, "TactStaticArchiveBuilder::keys");
+static_assert(offsetof(TactStaticArchiveBuilder, armadilloKeySize) == 64, "TactStaticArchiveBuilder::armadilloKeySize");
+static_assert(offsetof(TactStaticArchiveBuilder, archiveKey) == 68, "TactStaticArchiveBuilder::archiveKey");
+
+struct TactMultiProcBucketLock {
+    u8 mutex[8];            // +0x00
+    u64 ownerThread;        // +0x08
+};
+static_assert(sizeof(TactMultiProcBucketLock) == 16, "TactMultiProcBucketLock size mismatch");
+
+struct TactKeySpan16 {
+    u64 offset;             // +0x00
+    u32 size;               // +0x08
+    u32 flags;              // +0x0C
+};
+static_assert(sizeof(TactKeySpan16) == 16, "TactKeySpan16 size mismatch");
+
+struct TactMultiProcIndex {
+    u64 pad00;                              // +0x00
+    void* buckets[16];                      // +0x08..+0x87 (8..135)
+    const char* rootDir;                    // +0x88 (136)
+    u64 lockOwnerThread;                    // +0x90 (144)
+    u32 lockRecursion;                      // +0x98 (152)
+    u32 pad9C;                              // +0x9C
+    TactMultiProcBucketLock bucketLocks[16];// +0xA0..+0x19F (160..415)
+    u8 sharedMem[40];                       // +0x1A0..+0x1C7 (416..455)
+    u32* lockInfo;                          // +0x1C8 (456)
+    u64 pad1D0;                             // +0x1D0 (464)
+    u8 writerLock[52];                      // +0x1D8..+0x20B (472..523)
+    u32 writerLockError;                    // +0x20C (524)
+    u32 (*segmentInitCb)(void*, u32, u32, u8); // +0x210 (528)
+    void* segmentInitCtx;                   // +0x218 (536)
+    u32 segmentSize;                        // +0x220 (544)
+    u8 readOnlyMode;                        // +0x224 (548)
+    u8 pad225[3];                           // +0x225..+0x227
+    u32 allocAlignment;                     // +0x228 (552)
+};
+static_assert(offsetof(TactMultiProcIndex, rootDir) == 136, "TactMultiProcIndex::rootDir");
+static_assert(offsetof(TactMultiProcIndex, lockRecursion) == 152, "TactMultiProcIndex::lockRecursion");
+static_assert(offsetof(TactMultiProcIndex, bucketLocks) == 160, "TactMultiProcIndex::bucketLocks");
+static_assert(offsetof(TactMultiProcIndex, sharedMem) == 416, "TactMultiProcIndex::sharedMem");
+static_assert(offsetof(TactMultiProcIndex, writerLock) == 472, "TactMultiProcIndex::writerLock");
+static_assert(offsetof(TactMultiProcIndex, segmentInitCb) == 528, "TactMultiProcIndex::segmentInitCb");
+static_assert(offsetof(TactMultiProcIndex, readOnlyMode) == 548, "TactMultiProcIndex::readOnlyMode");
+static_assert(offsetof(TactMultiProcIndex, allocAlignment) == 552, "TactMultiProcIndex::allocAlignment");
+
+// Exact layout for TactStreamDownloadCtx (downloader +16, cdnPath +32, armadilloKey +72, armadilloKeySize +104)
+struct TactStreamDownloadCtx {
+    u64 pad00[2];                   // +0x00..+0x0F
+    void* downloader;               // +0x10 (16)
+    TactSharedCtrl* downloaderCtrl; // +0x18 (24)
+    const char* cdnPath;            // +0x20 (32)
+    u8 pad28[32];                   // +0x28..+0x47
+    u8 armadilloKey[32];            // +0x48..+0x67 (72..103)
+    u32 armadilloKeySize;           // +0x68 (104)
+    u32 pad6C;                      // +0x6C
+};
+static_assert(offsetof(TactStreamDownloadCtx, downloader) == 16, "TactStreamDownloadCtx::downloader");
+static_assert(offsetof(TactStreamDownloadCtx, cdnPath) == 32, "TactStreamDownloadCtx::cdnPath");
+static_assert(offsetof(TactStreamDownloadCtx, armadilloKey) == 72, "TactStreamDownloadCtx::armadilloKey");
+static_assert(offsetof(TactStreamDownloadCtx, armadilloKeySize) == 104, "TactStreamDownloadCtx::armadilloKeySize");
+
+struct TactPsvColHead {
+    const void* vtable;             // +0x00
+    TactBlzString40 name;           // +0x08..+0x2F (8..47)
+    u32 requiredFlag;               // +0x30 (48)
+    i32 columnIndex;                // +0x34 (52)
+    u8 parsedFlag;                  // +0x38 (56)
+    u8 pad39[7];                    // +0x39..+0x3F
+};
+static_assert(sizeof(TactPsvColHead) == 64, "TactPsvColHead size mismatch");
+
+struct TactPsvStrCol : TactPsvColHead {
+    TactBlzString40 defaultValue;   // +0x40..+0x67 (64..103)
+    i32 memberOffset;               // +0x68 (104)
+    u32 pad6C;                      // +0x6C
+};
+static_assert(sizeof(TactPsvStrCol) == 112, "TactPsvStrCol size mismatch");
+static_assert(offsetof(TactPsvStrCol, memberOffset) == 104, "TactPsvStrCol::memberOffset");
+
+struct TactPsvVecCol : TactPsvColHead {
+    u64 defaultData;                // +0x40 (64)
+    u64 defaultCount;               // +0x48 (72)
+    u64 defaultCap;                 // +0x50 (80)
+    i32 memberOffset;               // +0x58 (88)
+    u32 pad5C;                      // +0x5C
+};
+static_assert(sizeof(TactPsvVecCol) == 96, "TactPsvVecCol size mismatch");
+static_assert(offsetof(TactPsvVecCol, memberOffset) == 88, "TactPsvVecCol::memberOffset");
+
+struct TactPsvCdnSchema {
+    u8 pad00[168];                  // +0x00..+0xA7
+    TactPsvFieldVec columns;        // +0xA8 (168)
+};
+static_assert(offsetof(TactPsvCdnSchema, columns) == 168, "TactPsvCdnSchema::columns");
+
+struct TactQueryResult32 {
+    u32 status;                     // +0x00
+    u32 pad04;                      // +0x04
+    u64 bytesTransferred;           // +0x08
+    u64 totalSize;                  // +0x10
+    u32 extraInfo;                  // +0x18
+    u8 completedFlag;               // +0x1C
+    u8 pad1D[3];                    // +0x1D..+0x1F
+};
+static_assert(sizeof(TactQueryResult32) == 32, "TactQueryResult32 size mismatch");
+
+struct TactDirectoryQueryReq {
+    u8 pad00[32];                   // +0x00..+0x1F
+    u64 spanOffset;                 // +0x20 (32)
+    u64 spanSize;                   // +0x28 (40)
+    u8 pad30[24];                   // +0x30..+0x47
+    u32 queryFlags;                 // +0x48 (72)
+    u32 pad4C;                      // +0x4C
+};
+static_assert(offsetof(TactDirectoryQueryReq, spanOffset) == 32, "TactDirectoryQueryReq::spanOffset");
+static_assert(offsetof(TactDirectoryQueryReq, queryFlags) == 72, "TactDirectoryQueryReq::queryFlags");
+
+struct TactEncoderBlockDesc {
+    u32 encodedSize;                // +0x00
+    u32 rawSize;                    // +0x04
+    u8 checksum[16];                // +0x08..+0x17
+    u64 pad18;                      // +0x18
+    void* codec;                    // +0x20 (32)
+};
+static_assert(sizeof(TactEncoderBlockDesc) == 40, "TactEncoderBlockDesc size mismatch");
+
+struct TactEncoderFrameState {
+    u32 currentBlock;               // +0x00
+    u32 pad04;                      // +0x04
+    u8* stagingBuf;                 // +0x08 (qword[1])
+    u64 stagingCap;                 // +0x10 (qword[2])
+    u64 stagingWritePos;            // +0x18 (qword[3])
+    u64 stagingReadPos;             // +0x20 (qword[4])
+    u64 blockInputConsumed;         // +0x28 (qword[5])
+    u64 blockOutputProduced;        // +0x30 (qword[6])
+    u8 md5State[104];               // +0x38..+0x9F (dword[14]..)
+    u64 lastEncodedChunk;           // +0xA0 (qword[20])
+    TactEncoderBlockDesc* blocks;   // +0xA8 (qword[21])
+    u64 blockCount;                 // +0xB0 (qword[22])
+};
+static_assert(offsetof(TactEncoderFrameState, stagingBuf) == 8, "TactEncoderFrameState::stagingBuf");
+static_assert(offsetof(TactEncoderFrameState, blockInputConsumed) == 40, "TactEncoderFrameState::blockInputConsumed");
+static_assert(offsetof(TactEncoderFrameState, md5State) == 56, "TactEncoderFrameState::md5State");
+static_assert(offsetof(TactEncoderFrameState, blocks) == 168, "TactEncoderFrameState::blocks");
+
+struct TactVfsManifestStackEntry {
+    u64 beginRel;                   // +0x00
+    u64 endRel;                     // +0x08
+    u8 descendedFlag;               // +0x10
+    u8 pad11[7];                    // +0x11..+0x17
+    u64 savedCursor;                // +0x18 (24)
+    u8 pad20[24];                   // +0x20..+0x37
+};
+static_assert(sizeof(TactVfsManifestStackEntry) == 56, "TactVfsManifestStackEntry size mismatch");
+
+struct TactVfsManifestBuf {
+    const u8* manifestBuf;          // +0x00
+    u64 pad08[4];                   // +0x08..+0x27
+    u64 pathTableBase;              // +0x28 (qword[5])
+};
+static_assert(offsetof(TactVfsManifestBuf, pathTableBase) == 40, "TactVfsManifestBuf::pathTableBase");
+
+struct TactVfsIterState {
+    u8 pad00[112];                      // +0x00..+0x6F
+    u16 segmentDepth;                   // +0x70 (112)
+    u8 pad72[6];                        // +0x72..+0x77
+    u8 pathPrefix[16];                  // +0x78 (120)
+    u64 emittedIndex;                   // +0x88 (136)
+    u8 pad90[3600];                     // +0x90..+0xE9F
+    TactVfsManifestStackEntry* stack;   // +0xEA0 (3744)
+    u64 stackCap;                       // +0xEA8 (3752)
+    u64 stackDepth;                     // +0xEB0 (3760)
+};
+static_assert(offsetof(TactVfsIterState, segmentDepth) == 112, "TactVfsIterState::segmentDepth");
+static_assert(offsetof(TactVfsIterState, emittedIndex) == 136, "TactVfsIterState::emittedIndex");
+static_assert(offsetof(TactVfsIterState, stack) == 3744, "TactVfsIterState::stack");
+static_assert(offsetof(TactVfsIterState, stackDepth) == 3760, "TactVfsIterState::stackDepth");
+
+struct TactEncodingDecoderObj {
+    u8 pad00[72];                   // +0x00..+0x47
+    u64 headerParsed;               // +0x48 (72)
+    u8 pad50[49];                   // +0x50..+0x80
+    u8 hasKeySpec;                  // +0x81 (129)
+    u8 pad82[6];                    // +0x82..+0x87
+};
+static_assert(offsetof(TactEncodingDecoderObj, headerParsed) == 72, "TactEncodingDecoderObj::headerParsed");
+static_assert(offsetof(TactEncodingDecoderObj, hasKeySpec) == 129, "TactEncodingDecoderObj::hasKeySpec");
+
+struct TactEncodingStreamCtx {
+    u8 pad00[44];                   // +0x00..+0x2B
+    TactHashKey24 ekey;             // +0x2C..+0x43 (44..67)
+    u32 pad44;                      // +0x44
+    u8* ioBuffer;                   // +0x48 (72)
+    u64 ioBufferCap;                // +0x50 (80)
+    u64 ioBufferFilled;             // +0x58 (88)
+    u8 pad60[24];                   // +0x60..+0x77
+    u64 expectedESize;              // +0x78 (120)
+    u8 sizeVerified;                // +0x80 (128)
+    u8 pad81[7];                    // +0x81..+0x87
+    u64 streamReadOffset;           // +0x88 (136)
+    TactEncodingDecoderObj* decoder;// +0x90 (144)
+};
+static_assert(offsetof(TactEncodingStreamCtx, ekey) == 44, "TactEncodingStreamCtx::ekey");
+static_assert(offsetof(TactEncodingStreamCtx, ioBuffer) == 72, "TactEncodingStreamCtx::ioBuffer");
+static_assert(offsetof(TactEncodingStreamCtx, expectedESize) == 120, "TactEncodingStreamCtx::expectedESize");
+static_assert(offsetof(TactEncodingStreamCtx, decoder) == 144, "TactEncodingStreamCtx::decoder");
+
+struct TactEncodingHandlerHost {
+    u64 pad00;                      // +0x00
+    void* lowerHandler;             // +0x08
+};
+static_assert(offsetof(TactEncodingHandlerHost, lowerHandler) == 8, "TactEncodingHandlerHost::lowerHandler");
+
+struct TactVfsCFileContext {
+    void* encodingHandler;          // +0x00
+    void* patchHandler;             // +0x08
+    void* manifestReader;           // +0x10
+    u64 entryHandle;                // +0x18
+};
+static_assert(sizeof(TactVfsCFileContext) == 32, "TactVfsCFileContext size mismatch");
+
+struct TactVfsCFileOwner {
+    u8 pad00[360];                  // +0x00..+0x167
+    void* underlyingFile;           // +0x168 (360)
+};
+static_assert(offsetof(TactVfsCFileOwner, underlyingFile) == 360, "TactVfsCFileOwner::underlyingFile");
+
+struct TactVfsCFileFetchArgs {
+    TactVfsCFileOwner* owner;       // +0x00
+    u64 fetchArg;                   // +0x08
+};
+static_assert(sizeof(TactVfsCFileFetchArgs) == 16, "TactVfsCFileFetchArgs size mismatch");
+
+struct TactVfsCFileReadArgs {
+    u8* hasReadFlag;                // +0x00
+    u64* inOutSizePtr;              // +0x08
+    const u64* origSizePtr;         // +0x10
+    TactVfsCFileOwner* owner;       // +0x18
+    const u64* offsetPtr;           // +0x20
+    void** dstBufPtr;               // +0x28
+};
+static_assert(sizeof(TactVfsCFileReadArgs) == 48, "TactVfsCFileReadArgs size mismatch");
+
+struct BnlHttpRecvConn {
+    u8 pad00[2224];                 // +0x00..+0x8AF
+    u8* recvBufferData;             // +0x8B0 (2224 = qword[278])
+    u64 recvBufferSize;             // +0x8B8 (2232 = qword[279])
+    u8 pad8C0[2056];                // +0x8C0..+0x10C7
+    u64 recvBufferOffset;           // +0x10C8 (4296 = qword[537])
+};
+static_assert(offsetof(BnlHttpRecvConn, recvBufferData) == 2224, "BnlHttpRecvConn::recvBufferData");
+static_assert(offsetof(BnlHttpRecvConn, recvBufferSize) == 2232, "BnlHttpRecvConn::recvBufferSize");
+static_assert(offsetof(BnlHttpRecvConn, recvBufferOffset) == 4296, "BnlHttpRecvConn::recvBufferOffset");
+
+struct BnlHttpFetchJob {
+    u8 pad00[24];                   // +0x00..+0x17
+    u64 fetchId;                    // +0x18 (24)
+    u8 pad20[72];                   // +0x20..+0x67
+    u8 requestPath[208];            // +0x68..+0x137 (104..311)
+    u64 requestOffset;              // +0x138 (312)
+    u64 requestSize;                // +0x140 (320)
+    u8 pad148[24];                  // +0x148..+0x15F
+    void* targetSink;               // +0x160 (352)
+    u8 pad168[24];                  // +0x168..+0x17F
+    BnlHttpRecvConn* conn;          // +0x180 (384)
+    u64 pad188;                     // +0x188
+    void* transferDecoder;          // +0x190 (400)
+    u8 pad198[272];                 // +0x198..+0x2A7
+    u8 discardBody;                 // +0x2A8 (680)
+    u8 pad2A9[103];                 // +0x2A9..+0x30F
+    u64 bytesWritten;               // +0x310 (784)
+    u64 expectedContentLength;      // +0x318 (792)
+};
+static_assert(offsetof(BnlHttpFetchJob, fetchId) == 24, "BnlHttpFetchJob::fetchId");
+static_assert(offsetof(BnlHttpFetchJob, requestOffset) == 312, "BnlHttpFetchJob::requestOffset");
+static_assert(offsetof(BnlHttpFetchJob, targetSink) == 352, "BnlHttpFetchJob::targetSink");
+static_assert(offsetof(BnlHttpFetchJob, conn) == 384, "BnlHttpFetchJob::conn");
+static_assert(offsetof(BnlHttpFetchJob, transferDecoder) == 400, "BnlHttpFetchJob::transferDecoder");
+static_assert(offsetof(BnlHttpFetchJob, discardBody) == 680, "BnlHttpFetchJob::discardBody");
+static_assert(offsetof(BnlHttpFetchJob, bytesWritten) == 784, "BnlHttpFetchJob::bytesWritten");
+static_assert(offsetof(BnlHttpFetchJob, expectedContentLength) == 792, "BnlHttpFetchJob::expectedContentLength");
+
+struct BnlTlsServerKeyNode {
+    BnlTlsServerKeyNode* prev;      // +0x00
+    BnlTlsServerKeyNode* next;      // +0x08
+    TactBlzString40 hostName;       // +0x10..+0x37 (qword[2..6])
+    u8* certData;                   // +0x38 (qword[7])
+    u64 certLen;                    // +0x40 (qword[8])
+    u8* keyData;                    // +0x48 (qword[9])
+    u64 keyLen;                     // +0x50 (qword[10])
+};
+static_assert(sizeof(BnlTlsServerKeyNode) == 88, "BnlTlsServerKeyNode size mismatch");
+static_assert(offsetof(BnlTlsServerKeyNode, certData) == 56, "BnlTlsServerKeyNode::certData");
+static_assert(offsetof(BnlTlsServerKeyNode, keyData) == 72, "BnlTlsServerKeyNode::keyData");
+
+struct BnlTlsServerKeyList {
+    BnlTlsServerKeyNode* prev;      // +0x00
+    BnlTlsServerKeyNode* next;      // +0x08
+    u64 count;                      // +0x10
+};
+static_assert(sizeof(BnlTlsServerKeyList) == 24, "BnlTlsServerKeyList size mismatch");
+
+struct BnlTlsNetworkImpl {
+    u8 pad00[32];                   // +0x00..+0x1F
+    u8 mutex[24];                   // +0x20..+0x37 (32..55)
+    BnlTlsServerKeyList serverKeys; // +0x38 (56)
+};
+static_assert(offsetof(BnlTlsNetworkImpl, mutex) == 32, "BnlTlsNetworkImpl::mutex");
+static_assert(offsetof(BnlTlsNetworkImpl, serverKeys) == 56, "BnlTlsNetworkImpl::serverKeys");
+
+struct BnlDlServerPerfEntry {
+    void* serverDesc;               // +0x00 (hostname at +184)
+    u64 ipAddrStorage[4];           // +0x08..+0x27
+    u64 totalBytes;                 // +0x28 (qword[5])
+    u64 pad30[7];                   // +0x30..+0x67
+    u64 throughputMetricA[3];       // +0x68 (qword[13])
+    u64 throughputMetricB[3];       // +0x80 (qword[16])
+};
+static_assert(offsetof(BnlDlServerPerfEntry, totalBytes) == 40, "BnlDlServerPerfEntry::totalBytes");
+static_assert(offsetof(BnlDlServerPerfEntry, throughputMetricA) == 104, "BnlDlServerPerfEntry::throughputMetricA");
+static_assert(offsetof(BnlDlServerPerfEntry, throughputMetricB) == 128, "BnlDlServerPerfEntry::throughputMetricB");
+
+struct Db2AnimHost {
+    u64 pad00;                      // +0x00
+    void* modelCtx;                 // +0x08
+};
+static_assert(offsetof(Db2AnimHost, modelCtx) == 8, "Db2AnimHost::modelCtx");
+
+struct Db2AnimStateInput {
+    u8 pad00[88];                   // +0x00..+0x57
+    u8 boneGroupId;                 // +0x58 (88)
+    u8 pad59;                       // +0x59
+    u16 fallbackAnimId;             // +0x5A (90)
+    u8 pad5C[188];                  // +0x5C..+0x117
+    i32 variationSeed;              // +0x118 (280)
+};
+static_assert(offsetof(Db2AnimStateInput, boneGroupId) == 88, "Db2AnimStateInput::boneGroupId");
+static_assert(offsetof(Db2AnimStateInput, fallbackAnimId) == 90, "Db2AnimStateInput::fallbackAnimId");
+static_assert(offsetof(Db2AnimStateInput, variationSeed) == 280, "Db2AnimStateInput::variationSeed");
+
+struct AuroraMapSlot {
+    u64 bucketCap;                  // +0x00
+    void* buckets;                  // +0x08
+    u64 count;                      // +0x10
+    f32 maxLoadFactor;              // +0x18
+    u32 pad1C;                      // +0x1C
+};
+static_assert(sizeof(AuroraMapSlot) == 32, "AuroraMapSlot size mismatch");
+
+struct AuroraDispatcherHost {
+    u8 pad00[64];                   // +0x00..+0x3F
+    void* clientService;            // +0x40 (64)
+    AuroraMapSlot mapA;             // +0x48 (72)
+    AuroraMapSlot mapB;             // +0x68 (104)
+    AuroraMapSlot mapC;             // +0x88 (136)
+};
+static_assert(offsetof(AuroraDispatcherHost, clientService) == 64, "AuroraDispatcherHost::clientService");
+static_assert(offsetof(AuroraDispatcherHost, mapA) == 72, "AuroraDispatcherHost::mapA");
+static_assert(offsetof(AuroraDispatcherHost, mapB) == 104, "AuroraDispatcherHost::mapB");
+static_assert(offsetof(AuroraDispatcherHost, mapC) == 136, "AuroraDispatcherHost::mapC");
+
+// Wave 2 Tier 1 [data] Function Declarations (25 heavyweights)
+TactBlzStringVec* TactInstallInfoGetCdnServers(TactInstallCdnEntry* entry, TactBlzStringVec* outServers,
+                                               const TactBlzString40* kindFilter);
+u32 TactKeyMappingTableBindFile(TactKeyMappingTable* table, u32 version);
+u32 TactStaticArchiveWriteIndex(TactStaticArchiveBuilder* builder, const char* outPath, TactHashKey24* outKey);
+u32 TactStreamingDownloadAndStore(void* unusedA1, TactStreamDownloadCtx* ctx, const TactHashKey24* key,
+                                  u64 totalSize, u32 priority, void* progressCb, void** storageHandler,
+                                  const char* subPath);
+u32 TactMultiProcIndexAllocateKey(TactMultiProcIndex* idx, TactKeySpan16* outSpan, const void* keyData,
+                                  i32 allocSize, u64* commitPred, u8 channel);
+u32 TactMultiProcIndexInitStorage(TactMultiProcIndex* idx, u8 openFlags, void* initCtx, i32 a4, i32 alignUnits);
+u64 TactPsvRegisterCdnColumns(TactPsvCdnSchema* schema);
+u32 TactKeyringLoadBuffer(void* keyring, const void* buf, u64 bufLen);
+
+TactQueryResult32* TactEncodingInitDecoderStream(TactEncodingHandlerHost* host, TactQueryResult32* outRes,
+                                                 TactEncodingStreamCtx* streamCtx, i32 queryFlags,
+                                                 u8* outProgressed, void* fileMeta, void* userCtx);
+u32 TactVfsCFileReadWithPatch(TactVfsCFileReadArgs* args, void* queryCtrl, TactVfsCFileContext* ctx);
+u32 TactVfsCFileFetchWithPatch(TactVfsCFileFetchArgs* args, void* queryCtrl, TactVfsCFileContext* ctx);
+u32 TactEncoderFrameProcess(TactEncoderFrameState* frame, const u8* inBuf, u64* inOutInLen,
+                            u8* outBuf, u64* inOutOutLen);
+TactQueryResult32* TactDirectoryDeleteOrRead(void* handler, TactQueryResult32* outRes,
+                                             const TactDirectoryQueryReq* req, const char* filePath);
+u32 TactEncoderCreateZlib(void** outEncoder, u64 blockSize, const char** args, u64 argCount);
+u32 TactEncodingTableLookupEKeys(TactEncodingTable* table, const TactHashKey24* ckey, u64* outCSize,
+                                 TactHashKey24* outEKeys, u64 maxEKeys, u64* outEKeyCount);
+u8 TactVfsManifestReadNext(TactVfsManifestBuf* reader, TactVfsIterState* state, void* outEntry, u8 skipDir);
+
+u8 WowClientDB2LoadTableFile(WowClientDB2* db2, void* fileHandle, u8 strictCheck);
+AuroraDispatcherHost* AuroraDispatcherRegisterHandlers(AuroraDispatcherHost* host, void* routerMap);
+u8 BnlHttpFetcherProcessBody(BnlHttpFetchJob* job);
+u32 Db2ResolveAnimStateFlags(Db2AnimHost* host, void* animRec, const Db2AnimStateInput* input,
+                             i32* outAnimId, void* extraOut);
+u8 BnlNetworkPollOnce(BnlNetworkImpl* net);
+u32 BnlShmemValidateHeader(BnlShmemChannel* chan);
+u32 BnlShmemReadProcessBlock(BnlShmemChannel* chan, i32 procSlot, u8** outBuf, u64* outSize);
+void BnlDlServerSetLogPerformance(BnlDlServerPerfEntry* entry);
+void BnlTlsNetworkRegisterServerKey(BnlTlsNetworkImpl* net, const char* hostName,
+                                    const void* certBuf, u64 certLen, const void* keyBuf, u64 keyLen);
 
 struct TactEncodingWrapper {
     u8 pad0[0x10];                    // +0x00..+0x0F
