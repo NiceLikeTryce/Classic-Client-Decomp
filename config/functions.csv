@@ -61678,9 +61678,9 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000140A44A10,0xA44A10,89,sub_140A44A10,wip,src/game/block_041.cpp,0x0298F634
 0x0000000140A44A70,0xA44A70,213,sub_140A44A70,wip,src/game/block_041.cpp,0x0298F754
 0x0000000140A44B50,0xA44B50,12,sub_140A44B50,wip,src/game/block_041.cpp,0x0298F634
-0x0000000140A44B60,0xA44B60,112,sub_140A44B60,wip,src/game/block_041.cpp,0x0298F634
-0x0000000140A44BF0,0xA44BF0,53,sub_140A44BF0,wip,src/game/block_041.cpp,0x0298F634
-0x0000000140A44C30,0xA44C30,160,sub_140A44C30,wip,src/game/block_041.cpp,0x0298F754
+0x0000000140A44B60,0xA44B60,48,sub_140A44B60,wip,src/game/block_041.cpp,0x0298F634
+0x0000000140A44B90,0xA44B90,257,dynstr_raf_reward_dtor_140A43F90,matched,src/core/dynamic_string.cpp,
+0x0000000140A44C91,0xA44C91,63,sub_140A44C30,wip,src/game/block_041.cpp,0x0298F754
 0x0000000140A44CA0,0x00A44CA0,53,sub_140A44CA0,matched,src/game/gx_api.cpp,
 0x0000000140a44ce0,0x00a44ce0,32,cfg2_140a44ce0,matched,src/game/cfg_lifter_v2.cpp,
 0x0000000140A44D00,0x00A44D00,109,sub_140A44D00,matched,src/game/sv_multi_dtor.cpp,
@@ -136922,7 +136922,11 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141703AC0,0x1703AC0,108,sub_141703AC0,wip,src/game/block_092.cpp,0x02992AD4
 0x0000000141703B30,0x1703B30,57,sub_141703B30,wip,src/game/block_092.cpp,0x02992AD4
 0x0000000141703B70,0x1703B70,53,sub_141703B70,wip,src/game/block_092.cpp,0x0298F634
-0x0000000141703BB0,0x1703BB0,440,sub_141703BB0,todo,src/game/block_092.cpp,0x02AA8AA0
+0x0000000141703BB0,0x1703BB0,64,sub_141703BB0,todo,src/game/block_092.cpp,0x02AA8AA0
+0x0000000141703BF0,0x1703BF0,131,sub_141703BF0,matched,src/core/dynamic_string.cpp,
+0x0000000141703C73,0x1703C73,13,sub_141703C73,todo,src/game/block_092.cpp,0x02AA8AA0
+0x0000000141703C80,0x1703C80,171,dynstr_bnet_form_dtor_141703080,matched,src/core/dynamic_string.cpp,
+0x0000000141703D2B,0x1703D2B,61,sub_141703D2B,todo,src/game/block_092.cpp,0x02AA8AA0
 0x0000000141703D70,0x01703D70,60,sub_141703D70,matched,src/game/block_092.cpp,0x02AA8AA0
 0x0000000141703DB0,0x1703DB0,28,sub_141703DB0,wip,src/game/block_092.cpp,0x02AA8AA0
 0x0000000141703DD0,0x1703DD0,22,sub_141703DD0,wip,src/game/block_092.cpp,0x02AA8AA0
