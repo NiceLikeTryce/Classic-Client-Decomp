@@ -63,6 +63,10 @@ extern "C" {
     void  dl_url_set_path_14212B8D0(DlUrlBuf* url, const void* rel);
     void  dl_complete_download_142550160(DlDownloadState* dl, u32 err, u64 fetch_id);
     extern void* g_dl_shutdown_waiter_ref_vtable;
+    extern void* g_dl_fail_notify_vtable;
+    extern void* g_dl_fail_cb_vtable;
+    extern void* g_dl_start_task_vtable;
+    extern void* g_dl_active_dl_vtable;
     extern void* g_dl_shutdown_task_vtable;
     extern void* g_dl_shutdown_cb_task_vtable;
     extern void* g_dl_tick_freelist_vtable;
@@ -1581,6 +1585,300 @@ extern "C" void dl_fetch_end_14254EBC0(DlDownloadState* dl, u64 fetch_id, u32 er
     }
     dl_release_shared(set_ref);
     dl_release_shared(owner_ref);
+}
+
+struct DlRequest {
+    u32         kind;
+    u32         pad04;
+    const char* server_set_name;
+    u8          url[208];
+    u64         req_offset;
+    u64         req_size;
+    u64         req_flags_64;
+    u32         req_32_a;
+    u32         req_32_b;
+};
+static_assert(offsetof(DlRequest, server_set_name) == 8, "server_set_name at +8");
+static_assert(offsetof(DlRequest, url) == 16, "url at +16");
+static_assert(offsetof(DlRequest, req_offset) == 224, "req_offset at +224");
+static_assert(offsetof(DlRequest, req_size) == 232, "req_size at +232");
+static_assert(offsetof(DlRequest, req_flags_64) == 240, "req_flags_64 at +240");
+
+struct DlNotifyTask {
+    void*         vtable;
+    u8            pad08;
+    u8            pad09[3];
+    volatile long refs;
+    DlRefCount*   target;
+    u64           download_id;
+};
+static_assert(sizeof(DlNotifyTask) == 32, "DlNotifyTask must be 32 bytes");
+
+struct DlFailCbTask {
+    void*         vtable;
+    u8            pad08;
+    u8            pad09[3];
+    volatile long refs;
+    DlRefCount*   target;
+    u64           download_id;
+    DlRefCount*   cb;
+    u64           err_code;
+};
+static_assert(sizeof(DlFailCbTask) == 48, "DlFailCbTask must be 48 bytes");
+
+struct DlStartTask {
+    void*         vtable;
+    u8            pad08;
+    u8            pad09[3];
+    volatile long refs;
+    void*         self;
+    DlRefCount*   self_ref;
+    DlRefCount*   dl_ref;
+};
+static_assert(sizeof(DlStartTask) == 40, "DlStartTask must be 40 bytes");
+
+struct DlHostTracker {
+    u8         pad00[0x148];
+    void*      alloc;
+    DlListHead active_head;
+    u64        active_count;
+    u8         lock[8];
+};
+static_assert(offsetof(DlHostTracker, alloc) == 328, "alloc at +328");
+static_assert(offsetof(DlHostTracker, active_head) == 336, "active_head at +336");
+static_assert(offsetof(DlHostTracker, active_count) == 352, "active_count at +352");
+static_assert(offsetof(DlHostTracker, lock) == 360, "lock at +360");
+
+static __forceinline void dl_post_zero_or_invalid(
+    StandardDownloader* self,
+    DlRefCount* target,
+    u64 dl_id,
+    u64 err_code,
+    DlRefCount** cb_slot) noexcept {
+    void* queue = self->dep_a.ref;
+    auto qvtbl = *reinterpret_cast<void***>(queue);
+
+    _InterlockedIncrement(&target->strong);
+    DlRefCount* held_t = target;
+    auto* nt = static_cast<DlNotifyTask*>(dl_alloc_142546610(sizeof(DlNotifyTask)));
+    if (nt) {
+        nt->pad08 = 0;
+        nt->refs = 0;
+        nt->vtable = &g_dl_fail_notify_vtable;
+        nt->target = target;
+        nt->download_id = dl_id;
+        _InterlockedExchangeAdd(&nt->refs, 1);
+        held_t = nullptr;
+    }
+    using PostNtFn = void (*)(void*, DlNotifyTask**);
+    reinterpret_cast<PostNtFn>(qvtbl[5])(queue, &nt);
+    if (nt && _InterlockedExchangeAdd(&nt->refs, -1) == 1) {
+        using DelFn = void (*)(DlNotifyTask*, int);
+        reinterpret_cast<DelFn>((*reinterpret_cast<void***>(nt))[0])(nt, 1);
+    }
+    if (held_t && _InterlockedExchangeAdd(&held_t->strong, -1) == 1) {
+        using DelFn = void (*)(DlRefCount*, int);
+        reinterpret_cast<DelFn>((*reinterpret_cast<void***>(held_t))[0])(held_t, 1);
+    }
+
+    held_t = target;
+    _InterlockedIncrement(&target->strong);
+    DlRefCount* cb = *cb_slot;
+    if (cb) _InterlockedExchangeAdd(&cb->weak, 1);
+    auto* ft = static_cast<DlFailCbTask*>(dl_alloc_142546610(sizeof(DlFailCbTask)));
+    if (ft) {
+        ft->pad08 = 0;
+        ft->refs = 0;
+        ft->vtable = &g_dl_fail_cb_vtable;
+        ft->err_code = err_code;
+        ft->target = target;
+        ft->download_id = dl_id;
+        ft->cb = cb;
+        _InterlockedExchangeAdd(&ft->refs, 1);
+        held_t = nullptr;
+        cb = nullptr;
+    }
+    using PostFtFn = void (*)(void*, DlFailCbTask**);
+    reinterpret_cast<PostFtFn>(qvtbl[5])(queue, &ft);
+    if (ft && _InterlockedExchangeAdd(&ft->refs, -1) == 1) {
+        using DelFn = void (*)(DlFailCbTask*, int);
+        reinterpret_cast<DelFn>((*reinterpret_cast<void***>(ft))[0])(ft, 1);
+    }
+    if (cb && _InterlockedExchangeAdd(&cb->weak, -1) == 1) {
+        using DelFn = void (*)(DlRefCount*, int);
+        reinterpret_cast<DelFn>((*reinterpret_cast<void***>(cb))[0])(cb, 1);
+    }
+    if (held_t && _InterlockedExchangeAdd(&held_t->strong, -1) == 1) {
+        using DelFn = void (*)(DlRefCount*, int);
+        reinterpret_cast<DelFn>((*reinterpret_cast<void***>(held_t))[0])(held_t, 1);
+    }
+    using PostCbFn = void (*)(void*, DlRefCount**);
+    reinterpret_cast<PostCbFn>(qvtbl[5])(queue, cb_slot);
+    if (_InterlockedExchangeAdd(&target->strong, -1) == 1) {
+        using DelFn = void (*)(DlRefCount*, int);
+        reinterpret_cast<DelFn>((*reinterpret_cast<void***>(target))[0])(target, 1);
+    }
+}
+
+// 0x14254D550 (REAL_VA 0x14254E150, 2,662B) - StandardDownloaderImpl::StartDownload
+extern "C" int64_t dl_start_download_14254E150(
+    StandardDownloader* self,
+    const DlRequest* req,
+    DlRefCount* target,
+    u64 err_ctx,
+    DlRefCount** cb_slot) noexcept {
+    int64_t dl_id = _InterlockedExchangeAdd64(reinterpret_cast<volatile int64_t*>(&self->next_dl_id), 1);
+    const char* set_name = req->server_set_name ? req->server_set_name : "default";
+    using PreFn = void (*)(DlRefCount*, int64_t, const DlRequest*);
+    reinterpret_cast<PreFn>((*reinterpret_cast<void***>(target))[1])(target, dl_id, req);
+
+    if (!req->req_flags_64 && req->kind == 1) {
+        _InterlockedIncrement(&target->strong);
+        DlLogBuf log;
+        dl_log_begin(&log, "zero size download request", 4, 247);
+        dl_log_end_1403DFB00(&log);
+        dl_log_flush_1403DDFD0(&log);
+        dl_post_zero_or_invalid(self, target, static_cast<u64>(dl_id), err_ctx, cb_slot);
+        return dl_id;
+    }
+
+    dl_lock_1404E0D10(self->host_lock);
+    DlServerSetNode* found = nullptr;
+    for (DlServerSetNode* n = self->server_sets.next;
+         n != reinterpret_cast<DlServerSetNode*>(&self->server_sets);
+         n = n->next) {
+        const char* existing = dl_server_set_name_140535CE0(n->set.ptr);
+        const char* a = set_name;
+        const char* b = existing;
+        while (*b && *a == *b) { ++a; ++b; }
+        if (*a == *b) { found = n; break; }
+    }
+
+    if (!found) {
+        _InterlockedIncrement(&target->strong);
+        DlLogBuf log;
+        dl_log_begin(&log, "invalid server set '%s' in download request", 4, 273);
+        dl_log_str_1403DDDA0(&log, set_name);
+        dl_log_end_1403DFB00(&log);
+        dl_log_flush_1403DDFD0(&log);
+        dl_post_zero_or_invalid(self, target, static_cast<u64>(dl_id), err_ctx, cb_slot);
+        dl_unlock_1404E0D40(self->host_lock);
+        return dl_id;
+    }
+
+    void* set_ptr = nullptr;
+    DlRefCount* set_ref = nullptr;
+    dl_lock_weak(found->set.ref, found->set.ptr, &set_ptr, &set_ref);
+    dl_unlock_1404E0D40(self->host_lock);
+
+    void* owner_ptr = nullptr;
+    DlRefCount* owner_ref = nullptr;
+    dl_lock_weak(self->self_ref, self->self_ptr, &owner_ptr, &owner_ref);
+
+    auto* ht = static_cast<DlHostTracker*>(self->host_tracker);
+    dl_lock_1404E0D10(ht->lock);
+    auto* raw_node = static_cast<u8*>(dl_pool_alloc_14255E400(ht->alloc, 66088));
+    auto* dl = reinterpret_cast<DlDownloadState*>(raw_node + 16);
+    if (raw_node) {
+        if (set_ref) _InterlockedExchangeAdd(&set_ref->weak, 1);
+        dl->refs = 0;
+        dl->vtable = &g_dl_active_dl_vtable;
+        *reinterpret_cast<void**>(raw_node + 32) = ht;
+        if (ht) _InterlockedIncrement(reinterpret_cast<volatile long*>(reinterpret_cast<u8*>(ht) + 8));
+        *reinterpret_cast<int64_t*>(raw_node + 40) = dl_id;
+        *reinterpret_cast<u32*>(raw_node + 48) = req->kind;
+        *reinterpret_cast<const char**>(raw_node + 56) = req->server_set_name;
+        dl_url_copy_14212B4B0(reinterpret_cast<DlUrlBuf*>(raw_node + 64), req->url);
+        *reinterpret_cast<u64*>(raw_node + 272) = req->req_offset;
+        *reinterpret_cast<u64*>(raw_node + 280) = req->req_size;
+        *reinterpret_cast<u64*>(raw_node + 288) = req->req_flags_64;
+        *reinterpret_cast<u32*>(raw_node + 296) = req->req_32_a;
+        *reinterpret_cast<u32*>(raw_node + 300) = req->req_32_b;
+        *reinterpret_cast<DlRefCount**>(raw_node + 304) = target;
+        _InterlockedIncrement(&target->strong);
+        *reinterpret_cast<u64*>(raw_node + 312) = err_ctx;
+        *reinterpret_cast<DlRefCount**>(raw_node + 320) = *cb_slot;
+        *cb_slot = nullptr;
+        *reinterpret_cast<u16*>(raw_node + 328) = 0;
+        raw_node[330] = 0;
+        *reinterpret_cast<u16*>(raw_node + 332) = 0;
+        raw_node[331] = static_cast<u8>(req->req_32_b & 1u);
+        *reinterpret_cast<u64*>(raw_node + 336) = 0;
+        *reinterpret_cast<u64*>(raw_node + 344) = req->req_size;
+        dl->m_fetch_alloc = reinterpret_cast<u8*>(owner_ptr) + 112;
+        dl->m_fetch_head.prev = reinterpret_cast<DlFetchNode*>(&dl->m_fetch_head);
+        dl->m_fetch_head.next = reinterpret_cast<DlFetchNode*>(&dl->m_fetch_head);
+        *reinterpret_cast<u64*>(raw_node + 352) = ~0ULL;
+        *reinterpret_cast<u64*>(raw_node + 360) = ~0ULL;
+        dl->m_buffer_offset = 0;
+        dl->m_buffer_fetch_id = ~0ULL;
+        dl->m_fetch_count = 0;
+        dl->m_active_fetch_count = 0;
+        dl->m_retry_flag = 0;
+        dl->m_owner = owner_ptr;
+        dl->m_owner_ref = owner_ref;
+        if (owner_ref) _InterlockedExchangeAdd(&owner_ref->weak, 1);
+        dl->m_set_ptr = set_ptr;
+        dl->m_set_ref = set_ref;
+        if (set_ref) {
+            _InterlockedExchangeAdd(&set_ref->weak, 1);
+            dl_release_weak(set_ref);
+        }
+    }
+
+    auto* ln = reinterpret_cast<DlListNode*>(raw_node);
+    ln->prev = ht->active_head.prev;
+    ln->next = reinterpret_cast<DlListNode*>(&ht->active_head);
+    ht->active_head.prev = ln;
+    ln->prev->next = ln;
+    ++ht->active_count;
+    DlRefCount* dl_ref = reinterpret_cast<DlRefCount*>(dl);
+    if (dl_ref) _InterlockedExchangeAdd(&dl_ref->strong, 1);
+    dl_unlock_1404E0D40(ht->lock);
+    dl_release_shared(owner_ref);
+
+    void* weak_self = nullptr;
+    DlRefCount* weak_ref = nullptr;
+    if (dl_lock_weak(self->self_ref, self->self_ptr, &weak_self, &weak_ref)) {
+        _InterlockedExchangeAdd(&weak_ref->weak, 1);
+        dl_release_shared(weak_ref);
+    }
+    DlRefCount* held_ref = weak_ref;
+    if (weak_ref) _InterlockedExchangeAdd(&weak_ref->weak, 1);
+    DlRefCount* held_dl = dl_ref;
+    if (dl_ref) _InterlockedExchangeAdd(&dl_ref->strong, 1);
+
+    auto* st = static_cast<DlStartTask*>(dl_alloc_142546610(sizeof(DlStartTask)));
+    if (st) {
+        st->pad08 = 0;
+        st->refs = 0;
+        st->vtable = &g_dl_start_task_vtable;
+        st->self = weak_self;
+        st->self_ref = weak_ref;
+        st->dl_ref = dl_ref;
+        _InterlockedExchangeAdd(&st->refs, 1);
+        held_dl = nullptr;
+        held_ref = nullptr;
+    }
+    void* queue = self->dep_a.ref;
+    using PostStFn = void (*)(void*, DlStartTask**);
+    reinterpret_cast<PostStFn>((*reinterpret_cast<void***>(queue))[5])(queue, &st);
+    if (st && _InterlockedExchangeAdd(&st->refs, -1) == 1) {
+        using DelFn = void (*)(DlStartTask*, int);
+        reinterpret_cast<DelFn>((*reinterpret_cast<void***>(st))[0])(st, 1);
+    }
+    if (held_dl && _InterlockedExchangeAdd(&held_dl->strong, -1) == 1) {
+        using RelFn = void (*)(DlRefCount*);
+        reinterpret_cast<RelFn>((*reinterpret_cast<void***>(held_dl))[6])(held_dl);
+    }
+    dl_release_weak(held_ref);
+    dl_release_weak(weak_ref);
+    if (dl_ref && _InterlockedExchangeAdd(&dl_ref->strong, -1) == 1) {
+        using RelFn = void (*)(DlRefCount*);
+        reinterpret_cast<RelFn>((*reinterpret_cast<void***>(dl_ref))[6])(dl_ref);
+    }
+    dl_release_shared(set_ref);
+    return dl_id;
 }
 
 } // namespace wow
