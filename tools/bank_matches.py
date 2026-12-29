@@ -127,13 +127,51 @@ def load_csv_rows() -> tuple[list[str], list[dict[str, str]]]:
 
 
 def atomic_write_csv(fields: list[str], rows: list[dict[str, str]]) -> None:
-    rows.sort(key=lambda r: int(r["address"], 16))
+    # Deduplicate by RVA automatically (prefer matched > equivalent > larger size) and sync binary_info.json!
+    rank = {"matched": 3, "equivalent": 2, "lib": 1, "wip": 0, "todo": 0}
+    best_by_rva: dict[str, dict[str, str]] = {}
+    for row in rows:
+        addr_s = (row.get("address") or "").strip()
+        rva = (row.get("rva") or "").strip()
+        if not rva and addr_s:
+            try:
+                v = int(addr_s, 16)
+                if v >= CANON_BASE:
+                    rva = f"0x{v - CANON_BASE:X}"
+                    row["rva"] = rva
+            except ValueError:
+                continue
+        if not rva:
+            continue
+        prev = best_by_rva.get(rva)
+        if prev is None:
+            best_by_rva[rva] = row
+        else:
+            pr = rank.get(prev.get("status", "").strip().lower(), 0)
+            cr = rank.get(row.get("status", "").strip().lower(), 0)
+            ps = int(prev.get("size") or 0)
+            cs = int(row.get("size") or 0)
+            if cr > pr or (cr == pr and cs > ps):
+                best_by_rva[rva] = row
+
+    cleaned = sorted(best_by_rva.values(), key=lambda r: int(r["address"], 16))
     tmp = CSV_PATH.with_suffix(".csv.tmp")
     with tmp.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows(cleaned)
     os.replace(tmp, CSV_PATH)
+
+    info_path = ROOT / "config" / "binary_info.json"
+    if info_path.is_file():
+        try:
+            info = json.loads(info_path.read_text(encoding="utf-8"))
+            base = int(info.get("total_pdata_functions", 0))
+            if base > 0:
+                info["split_extra_entries"] = len(cleaned) - base
+                info_path.write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
+        except Exception:
+            pass
 
 
 def plan_csv_updates(

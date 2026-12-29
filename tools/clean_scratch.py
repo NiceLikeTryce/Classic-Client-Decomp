@@ -25,6 +25,8 @@ PROTECTED = {
     "ida_config.json",
     "ida_push_hash.txt",
     "zword_types_hash.txt",
+    "build_modules_cache.json",
+    "diff_tweak_counts.json",
     "msvc_env_1428.json",
     "msvc_env_1429.json",
     "functions_cache.sqlite",

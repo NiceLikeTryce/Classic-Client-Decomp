@@ -21,6 +21,8 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import hashlib
+import json
 import os
 import re
 import subprocess
@@ -33,6 +35,7 @@ from msvc_env import get_msvc_env  # noqa: E402
 from scratch_dir import make_temp_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+CACHE_PATH = ROOT / "scratch" / "build_modules_cache.json"
 LEGACY_DIRS = {"game"}
 
 
@@ -93,47 +96,104 @@ def _compile_one(args: tuple[Path, Path, str, dict[str, str]]) -> tuple[str, boo
     return (rel, False, msg)
 
 
+def _sha256_file(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _headers_digest(headers: list[Path]) -> str:
+    h = hashlib.sha256()
+    for hp in headers:
+        h.update(hp.name.encode("utf-8"))
+        h.update(b"\0")
+        h.update(hp.read_bytes())
+        h.update(b"\0")
+    return h.hexdigest()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Whole-module build & cross-header integrity check.")
     ap.add_argument("--msvc", default="14.28", help="MSVC version (default: 14.28)")
     ap.add_argument("--workers", type=int, default=min(8, max(2, (os.cpu_count() or 8) // 2)))
+    ap.add_argument("--full", action="store_true", help="Ignore incremental cache and recompile every file")
     args = ap.parse_args()
 
     t0 = time.perf_counter()
-    cl_exe, env = get_msvc_env(args.msvc)
     sources = collect_module_sources()
     headers = collect_wow_headers()
+    hdr_hash = _headers_digest(headers)
 
+    cache: dict = {}
+    if not args.full and CACHE_PATH.is_file():
+        try:
+            cache = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            cache = {}
+
+    headers_unchanged = (
+        cache.get("msvc") == args.msvc
+        and cache.get("headers_hash") == hdr_hash
+    )
+    cached_files: dict[str, str] = cache.get("files", {}) if headers_unchanged else {}
+
+    src_hashes: dict[str, str] = {}
+    dirty_sources: list[Path] = []
+    for src in sources:
+        rel = str(src.relative_to(ROOT)).replace("\\", "/")
+        sh = _sha256_file(src)
+        src_hashes[rel] = sh
+        if cached_files.get(rel) != sh:
+            dirty_sources.append(src)
+
+    if headers_unchanged and not dirty_sources:
+        dt = time.perf_counter() - t0
+        print(
+            f"[GREEN] Whole-module build OK (cached) | {len(headers)} headers + {len(sources)} module .cpp files "
+            f"(MSVC {args.msvc}, {dt:.2f}s)"
+        )
+        return 0
+
+    cl_exe, env = get_msvc_env(args.msvc)
     failures: list[tuple[str, str]] = []
     with make_temp_dir("mod_build_") as td:
         tmp = Path(td)
-        # 1. Combined cross-header inclusion test
-        hdr_cpp = tmp / "_all_wow_headers.cpp"
-        inc_lines = [f'#include "wow/{h.name}"' for h in headers]
-        inc_lines.append("int _wow_header_check_anchor() { return 0; }\n")
-        hdr_cpp.write_text("\n".join(inc_lines), encoding="utf-8")
+        tasks: list[tuple[Path, Path, str, dict[str, str]]] = []
+        if not headers_unchanged:
+            # 1. Combined cross-header inclusion test
+            hdr_cpp = tmp / "_all_wow_headers.cpp"
+            inc_lines = [f'#include "wow/{h.name}"' for h in headers]
+            inc_lines.append("int _wow_header_check_anchor() { return 0; }\n")
+            hdr_cpp.write_text("\n".join(inc_lines), encoding="utf-8")
+            tasks.append((hdr_cpp, tmp / "_all_wow_headers.obj", cl_exe, env))
 
-        tasks: list[tuple[Path, Path, str, dict[str, str]]] = [
-            (hdr_cpp, tmp / "_all_wow_headers.obj", cl_exe, env)
-        ]
-        for idx, src in enumerate(sources):
+        for idx, src in enumerate(dirty_sources):
             tasks.append((src, tmp / f"m_{idx}_{src.stem}.obj", cl_exe, env))
 
-        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=min(args.workers, max(1, len(tasks)))) as pool:
             for rel, ok, msg in pool.map(_compile_one, tasks):
                 if not ok:
                     failures.append((rel, msg))
 
     dt = time.perf_counter() - t0
     if failures:
-        print(f"[RED] Whole-module build failed ({len(failures)}/{len(sources) + 1} failed, {dt:.2f}s):")
+        print(f"[RED] Whole-module build failed ({len(failures)}/{len(tasks)} failed, {dt:.2f}s):")
         for rel, msg in failures[:8]:
             print(f"  FAIL {rel}: {msg}")
         return 1
 
+    try:
+        CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        CACHE_PATH.write_text(
+            json.dumps({"msvc": args.msvc, "headers_hash": hdr_hash, "files": src_hashes}, indent=2),
+            encoding="utf-8",
+        )
+    except OSError:
+        pass
+
+    rebuilt_cnt = len(dirty_sources) + (0 if headers_unchanged else 1)
+    skipped_cnt = len(sources) - len(dirty_sources)
     print(
         f"[GREEN] Whole-module build OK | {len(headers)} headers unified + {len(sources)} module .cpp files "
-        f"(MSVC {args.msvc}, {dt:.2f}s)"
+        f"({rebuilt_cnt} built, {skipped_cnt} cached, MSVC {args.msvc}, {dt:.2f}s)"
     )
     return 0
 
