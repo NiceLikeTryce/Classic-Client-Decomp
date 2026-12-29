@@ -33,6 +33,8 @@ void    BnlBrwParseAssetResponse(void* outResp, const BnlRapidJsonValue* val);
 int64_t BnlBrwDestroyInitConfig(void* cfg);
 void*   BnlBrwParseHeaderMap(void* outMap, const BnlRapidJsonValue* val);
 void    BnlBrwLogAppendInt(TactLogRecord* rec, uint32_t value);
+void*   BnlBrwParseCookie(void* outCookie, const BnlRapidJsonValue* val);
+int64_t BnlBrwDestroyCookie(void* cookie);
 
 extern const char g_BnlBrwStringTypeTag[];
 extern const char g_BnlBrwJsVarTypeTag[];
@@ -910,6 +912,319 @@ int64_t BnlBrowserHandleAssetUrlRequest(BnlBrowserHandlerTable* tbl, const BnlRa
     bnl_brw_hdl_detail::DestroyHeaderMap(req.headers);
     bnl_brw_hdl_detail::DestroyInlineStr(req.url);
     return 0;
+}
+
+int64_t BnlBrowserHandleGetHostZoom(BnlBrowserHandlerTable* tbl, const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_brw_hdl_detail::HasMember(jsonObj, "host", 4) ||
+        !bnl_brw_hdl_detail::HasMember(jsonObj, "guid", 4)) {
+        return bnl_brw_hdl_detail::LogMsg("Received get host zoom message with missing fields.", 1333, 4);
+    }
+
+    uint64_t guid = bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "guid", 4)->container.ptrAndFlags;
+    TactInlineString hostStr{};
+    bnl_brw_hdl_detail::CopyToInlineStr(hostStr, bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "host", 4));
+
+    void* cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onGetHostZoom);
+    using Fn = void(__fastcall*)(void*, TactInlineString*, uint64_t*);
+    reinterpret_cast<Fn>((*reinterpret_cast<void***>(cb))[1])(cb, &hostStr, &guid);
+
+    bnl_brw_hdl_detail::DestroyInlineStr(hostStr);
+    return 0;
+}
+
+int64_t BnlBrowserHandleSetCookie(BnlBrowserHandlerTable* tbl, const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_brw_hdl_detail::HasMember(jsonObj, "url", 3) ||
+        !bnl_brw_hdl_detail::HasMember(jsonObj, "cookie", 6)) {
+        return bnl_brw_hdl_detail::LogMsg("Received set cookie with missing fields.", 1173, 4);
+    }
+
+    alignas(8) uint8_t cookieStorage[608]{};
+    void* cookiePtr = BnlBrwParseCookie(cookieStorage, bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "cookie", 6));
+
+    TactInlineString urlStr{};
+    bnl_brw_hdl_detail::CopyToInlineStr(urlStr, bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "url", 3));
+
+    void* cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onSetCookie);
+    using Fn = void(__fastcall*)(void*, TactInlineString*, void*);
+    reinterpret_cast<Fn>((*reinterpret_cast<void***>(cb))[1])(cb, &urlStr, cookiePtr);
+
+    bnl_brw_hdl_detail::DestroyInlineStr(urlStr);
+    return BnlBrwDestroyCookie(cookieStorage);
+}
+
+int64_t BnlBrowserHandleSchemeLoadBegin(BnlBrowserHandlerTable* tbl, const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_brw_hdl_detail::HasMember(jsonObj, "url", 3)) {
+        return bnl_brw_hdl_detail::LogMsg("Received on scheme load begin message with missing fields.", 1863, 4);
+    }
+
+    void* cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onSchemeLoadBegin);
+    if (cb == nullptr) {
+        bnl_brw_hdl_detail::LogMsg("[OnSchemeLoadBegin] callback not assigned.", 1870, 2);
+    }
+
+    TactInlineString urlStr{};
+    bnl_brw_hdl_detail::CopyToInlineStr(urlStr, bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "url", 3));
+
+    cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onSchemeLoadBegin);
+    using Fn = void(__fastcall*)(void*, TactInlineString*);
+    reinterpret_cast<Fn>((*reinterpret_cast<void***>(cb))[1])(cb, &urlStr);
+
+    bnl_brw_hdl_detail::DestroyInlineStr(urlStr);
+    return 0;
+}
+
+int64_t BnlBrowserHandlePageLoadBegin(BnlBrowserHandlerTable* tbl, const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_brw_hdl_detail::HasMember(jsonObj, "new_url", 7)) {
+        return bnl_brw_hdl_detail::LogMsg("Received page load begin with missing fields.", 1463, 4);
+    }
+
+    void* cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onPageLoadBegin);
+    if (cb == nullptr) {
+        return bnl_brw_hdl_detail::LogMsg("[OnPageLoadBegin] callback not assigned.", 1470, 2);
+    }
+
+    TactInlineString newUrl{};
+    bnl_brw_hdl_detail::CopyToInlineStr(newUrl, bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "new_url", 7));
+
+    using Fn = void(__fastcall*)(void*, TactInlineString*);
+    reinterpret_cast<Fn>((*reinterpret_cast<void***>(cb))[1])(cb, &newUrl);
+
+    bnl_brw_hdl_detail::DestroyInlineStr(newUrl);
+    return 0;
+}
+
+int64_t BnlBrowserHandleTitleChanged(BnlBrowserHandlerTable* tbl, const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_brw_hdl_detail::HasMember(jsonObj, "title", 5)) {
+        return bnl_brw_hdl_detail::LogMsg("Received browser title change with missing fields.", 1611, 4);
+    }
+
+    void* cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onTitleChanged);
+    if (cb == nullptr) {
+        return bnl_brw_hdl_detail::LogMsg("[OnTitleChanged] callback not assigned.", 1618, 2);
+    }
+
+    TactInlineString titleStr{};
+    bnl_brw_hdl_detail::CopyToInlineStr(titleStr, bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "title", 5));
+
+    using Fn = void(__fastcall*)(void*, TactInlineString*);
+    reinterpret_cast<Fn>((*reinterpret_cast<void***>(cb))[1])(cb, &titleStr);
+
+    bnl_brw_hdl_detail::DestroyInlineStr(titleStr);
+    return 0;
+}
+
+int64_t BnlBrowserHandleCursorRequest(BnlBrowserHandlerTable* tbl, const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_brw_hdl_detail::HasMember(jsonObj, "cursor", 6)) {
+        return bnl_brw_hdl_detail::LogMsg("Received browser request cursor with missing fields.", 1737, 4);
+    }
+
+    int32_t cursor = static_cast<int32_t>(bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "cursor", 6)->container.length);
+    if (static_cast<uint32_t>(cursor) > 12U) {
+        TactLogRecord rec{};
+        rec.format = "Received invalid cursor type. | Type: '%d'";
+        rec.buffer = rec.inlineText;
+        rec.capacity = 512;
+        rec.severity = 4;
+        rec.category = "BNL_Browser";
+        TactLogBegin(&rec, bnl_brw_hdl_detail::kBrowserMsgSrc, 1759);
+        uint32_t badVal = bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "bar", 3)->container.length;
+        BnlBrwLogAppendInt(&rec, badVal);
+        TactLogCommit(&rec);
+        return TactLogFlush(&rec);
+    }
+
+    void* cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onCursorRequest);
+    if (cb == nullptr) {
+        return bnl_brw_hdl_detail::LogMsg("[OnCursorRequest] callback not assigned.", 1766, 2);
+    }
+
+    using Fn = int64_t(__fastcall*)(void*, int32_t*);
+    return reinterpret_cast<Fn>((*reinterpret_cast<void***>(cb))[1])(cb, &cursor);
+}
+
+int64_t BnlBrowserHandleAudioStateChanged(BnlBrowserHandlerTable* tbl, const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_brw_hdl_detail::HasMember(jsonObj, "state", 5)) {
+        return bnl_brw_hdl_detail::LogMsg("Received browser audio state change with missing fields.", 1630, 4);
+    }
+
+    uint32_t state = bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "state", 5)->container.length;
+    if (state >= 2U) {
+        TactLogRecord rec{};
+        rec.format = "Received invalid mute state. | Type: '%d'";
+        rec.buffer = rec.inlineText;
+        rec.capacity = 512;
+        rec.severity = 4;
+        rec.category = "BNL_Browser";
+        TactLogBegin(&rec, bnl_brw_hdl_detail::kBrowserMsgSrc, 1640);
+        uint32_t badVal = bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "bar", 3)->container.length;
+        BnlBrwLogAppendInt(&rec, badVal);
+        TactLogCommit(&rec);
+        return TactLogFlush(&rec);
+    }
+
+    void* cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onAudioStateChanged);
+    if (cb == nullptr) {
+        return bnl_brw_hdl_detail::LogMsg("[OnAudioStateChanged] callback not assigned.", 1647, 2);
+    }
+
+    int32_t stateArg = static_cast<int32_t>(state);
+    using Fn = int64_t(__fastcall*)(void*, int32_t*);
+    return reinterpret_cast<Fn>((*reinterpret_cast<void***>(cb))[1])(cb, &stateArg);
+}
+
+int64_t BnlBrowserHandleScrollPositionChanged(BnlBrowserHandlerTable* tbl, const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_brw_hdl_detail::HasMember(jsonObj, "x", 1) ||
+        !bnl_brw_hdl_detail::HasMember(jsonObj, "y", 1)) {
+        return bnl_brw_hdl_detail::LogMsg("Received browser scroll position change with missing fields.", 1573, 4);
+    }
+
+    void* cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onScrollPositionChanged);
+    if (cb == nullptr) {
+        return bnl_brw_hdl_detail::LogMsg("[OnScrollPositionChanged] callback not assigned.", 1580, 2);
+    }
+
+    int32_t pt[2];
+    pt[1] = static_cast<int32_t>(bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "y", 1)->container.length);
+    pt[0] = static_cast<int32_t>(bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "x", 1)->container.length);
+    using Fn = int64_t(__fastcall*)(void*, int32_t*);
+    return reinterpret_cast<Fn>((*reinterpret_cast<void***>(cb))[1])(cb, pt);
+}
+
+int64_t BnlBrowserHandleScrollSizeChanged(BnlBrowserHandlerTable* tbl, const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_brw_hdl_detail::HasMember(jsonObj, "x", 1) ||
+        !bnl_brw_hdl_detail::HasMember(jsonObj, "y", 1)) {
+        return bnl_brw_hdl_detail::LogMsg("Received browser scroll position change with missing fields.", 1592, 4);
+    }
+
+    void* cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onScrollSizeChanged);
+    if (cb == nullptr) {
+        return bnl_brw_hdl_detail::LogMsg("[OnScrollSizedChanged] callback not assigned.", 1599, 2);
+    }
+
+    int32_t sz[2];
+    sz[1] = static_cast<int32_t>(bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "y", 1)->container.length);
+    sz[0] = static_cast<int32_t>(bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "x", 1)->container.length);
+    using Fn = int64_t(__fastcall*)(void*, int32_t*);
+    return reinterpret_cast<Fn>((*reinterpret_cast<void***>(cb))[1])(cb, sz);
+}
+
+int64_t BnlBrowserHandleSetAudioMute(BnlBrowserHandlerTable* tbl, const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_brw_hdl_detail::HasMember(jsonObj, "state", 5)) {
+        return bnl_brw_hdl_detail::LogMsg("Received browser set audio mute with missing fields.", 1301, 4);
+    }
+
+    uint32_t state = bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "state", 5)->container.length;
+    if (state >= 2U) {
+        TactLogRecord rec{};
+        rec.format = "Received invalid mute state. | Type: '%d'";
+        rec.buffer = rec.inlineText;
+        rec.capacity = 512;
+        rec.severity = 4;
+        rec.category = "BNL_Browser";
+        TactLogBegin(&rec, bnl_brw_hdl_detail::kBrowserMsgSrc, 1311);
+        uint32_t badVal = bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "bar", 3)->container.length;
+        BnlBrwLogAppendInt(&rec, badVal);
+        TactLogCommit(&rec);
+        return TactLogFlush(&rec);
+    }
+
+    int32_t stateArg = static_cast<int32_t>(state);
+    void* cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onSetAudioMute);
+    using Fn = int64_t(__fastcall*)(void*, int32_t*);
+    return reinterpret_cast<Fn>((*reinterpret_cast<void***>(cb))[1])(cb, &stateArg);
+}
+
+int64_t BnlBrowserHandleSetScrollPosition(BnlBrowserHandlerTable* tbl, const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_brw_hdl_detail::HasMember(jsonObj, "x", 1) ||
+        !bnl_brw_hdl_detail::HasMember(jsonObj, "y", 1)) {
+        return bnl_brw_hdl_detail::LogMsg("Received set scroll position message with missing fields.", 1367, 4);
+    }
+
+    int32_t yVal = static_cast<int32_t>(bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "y", 1)->container.length);
+    int32_t xVal = static_cast<int32_t>(bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "x", 1)->container.length);
+    void* cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onSetScrollPosition);
+    using Fn = int64_t(__fastcall*)(void*, int32_t*, int32_t*);
+    return reinterpret_cast<Fn>((*reinterpret_cast<void***>(cb))[1])(cb, &xVal, &yVal);
+}
+
+int64_t BnlBrowserHandleRegisterMatchingScheme(BnlBrowserHandlerTable* tbl, const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_brw_hdl_detail::HasMember(jsonObj, "scheme", 6)) {
+        return bnl_brw_hdl_detail::LogMsg(
+            "Received a register matching scheme request entry with missing fields.", 1217, 4);
+    }
+
+    TactInlineString schemeStr{};
+    bnl_brw_hdl_detail::CopyToInlineStr(schemeStr, bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "scheme", 6));
+
+    void* cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onRegisterMatchingScheme);
+    using Fn = void(__fastcall*)(void*, TactInlineString*);
+    reinterpret_cast<Fn>((*reinterpret_cast<void***>(cb))[1])(cb, &schemeStr);
+
+    bnl_brw_hdl_detail::DestroyInlineStr(schemeStr);
+    return 0;
+}
+
+int64_t BnlBrowserHandleRegisterAssetUrl(BnlBrowserHandlerTable* tbl, const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_brw_hdl_detail::HasMember(jsonObj, "key", 3)) {
+        return bnl_brw_hdl_detail::LogMsg("Received register asset URL with missing fields.", 1147, 4);
+    }
+
+    TactInlineString keyStr{};
+    bnl_brw_hdl_detail::CopyToInlineStr(keyStr, bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "key", 3));
+
+    void* cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onRegisterAssetUrl);
+    using Fn = void(__fastcall*)(void*, TactInlineString*);
+    reinterpret_cast<Fn>((*reinterpret_cast<void***>(cb))[1])(cb, &keyStr);
+
+    bnl_brw_hdl_detail::DestroyInlineStr(keyStr);
+    return 0;
+}
+
+int64_t BnlBrowserHandleGetZoom(BnlBrowserHandlerTable* tbl, const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_brw_hdl_detail::HasMember(jsonObj, "zoom", 4)) {
+        return bnl_brw_hdl_detail::LogMsg("Received browser get zoom level with missing fields.", 1659, 4);
+    }
+
+    void* cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onGetZoom);
+    if (cb == nullptr) {
+        return bnl_brw_hdl_detail::LogMsg("[OnGetZoom] callback not assigned.", 1666, 2);
+    }
+
+    double zoomVal = BnlBrwJsonGetDouble(bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "zoom", 4));
+    using Fn = int64_t(__fastcall*)(void*, double*);
+    return reinterpret_cast<Fn>((*reinterpret_cast<void***>(cb))[1])(cb, &zoomVal);
+}
+
+int64_t BnlBrowserHandleDisconnectReason(BnlBrowserHandlerTable* tbl, const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_brw_hdl_detail::HasMember(jsonObj, "reason", 6)) {
+        return bnl_brw_hdl_detail::LogMsg(
+            "Received browser termination error message with missing fields.", 1415, 4);
+    }
+
+    void* cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onBrowserDisconnectReason);
+    if (cb == nullptr) {
+        return bnl_brw_hdl_detail::LogMsg("[onBrowserDisconnectReason] callback not assigned.", 1422, 2);
+    }
+
+    int32_t reason = static_cast<int32_t>(bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "reason", 6)->container.length);
+    using Fn = int64_t(__fastcall*)(void*, int32_t*);
+    return reinterpret_cast<Fn>((*reinterpret_cast<void***>(cb))[1])(cb, &reason);
+}
+
+int64_t BnlBrowserHandleAssetUrlComplete(BnlBrowserHandlerTable* tbl, const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_brw_hdl_detail::HasMember(jsonObj, "request_id", 10)) {
+        return bnl_brw_hdl_detail::LogMsg("Received asset url complete with missing fields.", 1803, 4);
+    }
+
+    void* cb = bnl_brw_hdl_detail::ResolveSlot(tbl->onAssetUrlComplete);
+    if (cb == nullptr) {
+        return bnl_brw_hdl_detail::LogMsg("[AssetUrlComplete] callback not assigned.", 1810, 2);
+    }
+
+    int32_t reqId =
+        static_cast<int32_t>(bnl_brw_hdl_detail::FindValueOrNull(jsonObj, "request_id", 10)->container.length);
+    using Fn = int64_t(__fastcall*)(void*, int32_t*);
+    return reinterpret_cast<Fn>((*reinterpret_cast<void***>(cb))[1])(cb, &reqId);
 }
 
 } // namespace wow
