@@ -632,6 +632,156 @@ static_assert(offsetof(JamCalendarStatePacket, list64) == 744);
 static_assert(offsetof(JamCalendarStatePacket, stats3) == 768);
 static_assert(offsetof(JamCalendarStatePacket, stats5) == 780);
 
+struct JamStats15FlagEntry {
+    u32 vals[15];
+    u8  flag;
+    u8  pad3D[3];
+};
+static_assert(offsetof(JamStats15FlagEntry, flag) == 60);
+static_assert(sizeof(JamStats15FlagEntry) == 64);
+
+struct JamSixStatsBlockPacket {
+    u8                  pad00[32];
+    JamStats15FlagEntry blocks[6];
+};
+static_assert(offsetof(JamSixStatsBlockPacket, blocks) == 32);
+
+struct JamU32OptSubWidePacket {
+    u8  pad00[32];
+    u32 id;
+    u8  present;
+    u8  pad25[3];
+    u8  sub_buf[64];
+};
+static_assert(offsetof(JamU32OptSubWidePacket, sub_buf) == 40);
+
+struct JamTreeNodePacket {
+    u32         id_a;
+    u32         id_b;
+    JamVec<u32> list_a;
+    JamVec<u32> list_b;
+    JamVec<u8>  children;
+};
+static_assert(offsetof(JamTreeNodePacket, list_b) == 32);
+static_assert(offsetof(JamTreeNodePacket, children) == 56);
+static_assert(sizeof(JamTreeNodePacket) == 80);
+
+struct JamOptPairU32Packet {
+    u32 a;
+    u32 b;
+    u64 id;
+    u32 c;
+    u32 opt0;
+    u32 opt1;
+    u8  has_opt;
+};
+static_assert(offsetof(JamOptPairU32Packet, has_opt) == 28);
+
+struct JamTwoBoundedSubStrPacket {
+    u8  buf1[8];
+    u32 len1;
+    u32 pad0C;
+    u8  buf2[8];
+    u32 len2;
+};
+static_assert(offsetof(JamTwoBoundedSubStrPacket, len1) == 8);
+static_assert(offsetof(JamTwoBoundedSubStrPacket, len2) == 24);
+
+struct JamRawBlob24U32Packet {
+    u8   pad00[32];
+    u32* buf;
+};
+static_assert(offsetof(JamRawBlob24U32Packet, buf) == 32);
+
+struct JamU32Vec4StatsTagPacket {
+    u32         id;
+    u32         pad04;
+    JamVec<u32> values;
+    u32         stats[4];
+    u8          tag;
+};
+static_assert(offsetof(JamU32Vec4StatsTagPacket, stats) == 32);
+static_assert(offsetof(JamU32Vec4StatsTagPacket, tag) == 48);
+
+struct JamChatMessageRecordPacket {
+    u8      pad00[32];
+    u8      flag0;
+    u8      pad21[7];
+    WowGuid guid1;
+    WowGuid guid2;
+    u32     id;
+    u32     text_len;
+    char    pad50[509];
+    u8      flag589;
+    u8      pad24E[2];
+    u32     stat0;
+    u32     stat1;
+    u32     stat2;
+    u8      flag604;
+};
+static_assert(offsetof(JamChatMessageRecordPacket, guid1) == 40);
+static_assert(offsetof(JamChatMessageRecordPacket, text_len) == 76);
+static_assert(offsetof(JamChatMessageRecordPacket, flag589) == 589);
+static_assert(offsetof(JamChatMessageRecordPacket, flag604) == 604);
+
+struct JamTwoU64GuidStr12Packet {
+    u64     id0;
+    u64     id1;
+    WowGuid guid;
+    u32     text_len;
+};
+static_assert(offsetof(JamTwoU64GuidStr12Packet, guid) == 16);
+static_assert(offsetof(JamTwoU64GuidStr12Packet, text_len) == 32);
+
+struct JamGuidStatsTwoStrPacket {
+    WowGuid guid;
+    u32     id;
+    u32     len1;
+    char    pad18[96];
+    u32     stats[5];
+    u32     len2;
+};
+static_assert(offsetof(JamGuidStatsTwoStrPacket, len1) == 20);
+static_assert(offsetof(JamGuidStatsTwoStrPacket, stats) == 120);
+static_assert(offsetof(JamGuidStatsTwoStrPacket, len2) == 140);
+
+struct JamOpt4GuidEntry {
+    WowGuid guid;
+    u32     id;
+    u8      tag;
+    u8      pad15[3];
+    u64     opt_u64;
+    u8      has_u64;
+    u8      pad21[7];
+    u32     opt_a;
+    u8      has_a;
+    u8      pad2D[3];
+    u32     opt_b;
+    u8      has_b;
+    u8      pad35[3];
+    u8      opt_u8;
+    u8      has_u8;
+    u8      pad3A[6];
+};
+static_assert(offsetof(JamOpt4GuidEntry, has_u64) == 32);
+static_assert(offsetof(JamOpt4GuidEntry, has_a) == 44);
+static_assert(offsetof(JamOpt4GuidEntry, has_b) == 52);
+static_assert(offsetof(JamOpt4GuidEntry, has_u8) == 57);
+static_assert(sizeof(JamOpt4GuidEntry) == 64);
+
+struct JamOpt4GuidListPacket {
+    u8                       pad00[32];
+    u32                      id;
+    u32                      pad24;
+    u64                      opt_id;
+    u8                       has_opt;
+    u8                       pad31[7];
+    JamVec<JamOpt4GuidEntry> entries;
+};
+static_assert(offsetof(JamOpt4GuidListPacket, opt_id) == 40);
+static_assert(offsetof(JamOpt4GuidListPacket, has_opt) == 48);
+static_assert(offsetof(JamOpt4GuidListPacket, entries) == 56);
+
 #pragma pack(pop)
 
 } // namespace wow

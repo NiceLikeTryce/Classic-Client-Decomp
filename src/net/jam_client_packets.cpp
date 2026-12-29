@@ -71,6 +71,10 @@ extern "C" {
     u8   jam_read_sub_140BB9080(void* elem, CDataStore* ds, u8 ver) noexcept;
     u8   jam_read_sub_140BB8FE0(void* obj) noexcept;
     u8   jam_read_sub_140BB7F70(void* obj) noexcept;
+    u8   jam_read_sub_140B96640(void* obj, CDataStore* ds, u8 ver) noexcept;
+    void jam_vec_resize_140C119B0(void* vec, u32 count) noexcept;
+    void jam_vec_resize_140C470A0(void* vec, u32 count) noexcept;
+    void cdatastore_get_raw_alloc_1405B98B0(CDataStore* ds, void* out, u32 len) noexcept;
     extern void* g_jam_vtbl_14278D9B0;
 }
 
@@ -731,6 +735,177 @@ extern "C" __declspec(noinline) bool jam_read_140BC8DA0(JamCalendarStatePacket* 
         if (h->read > h->size || !has_nul_within(&e.text_len, 0xC8u)) return false;
     }
     return h->read <= h->size && jam_read_sub_140BB8FE0(pkt) != 0 && jam_read_sub_140BB7F70(pkt) != 0;
+}
+
+// 0x1424EA890 (436B)
+extern "C" __declspec(noinline) u8 jam_read_1424EA890(JamSixStatsBlockPacket* pkt, CDataStore* ds) noexcept {
+    u8 last = 0;
+    for (int b = 0; b < 6; ++b) {
+        JamStats15FlagEntry& e = pkt->blocks[b];
+        for (int i = 0; i < 15; ++i) e.vals[i] = ds_u32(ds);
+        JamBitReader br(ds);
+        last = br.read_bit();
+        e.flag = last;
+    }
+    return last;
+}
+
+// 0x140C19280 (118B)
+extern "C" __declspec(noinline) u8 jam_read_140C19280(JamU32OptSubWidePacket* pkt, CDataStore* ds, u8 ver) noexcept {
+    pkt->id = ds_u32(ds);
+    JamBitReader br(ds);
+    pkt->present = br.read_bit();
+    if (pkt->present) return jam_read_sub_140B96640(pkt->sub_buf, ds, ver);
+    return pkt->present;
+}
+
+// 0x140BEAAA0 (355B)
+extern "C" __declspec(noinline) void jam_read_140BEAAA0(JamTreeNodePacket* pkt, CDataStore* ds, u8 ver) noexcept {
+    pkt->id_a = ds_u32(ds);
+    pkt->id_b = ds_u32(ds);
+    jam_vec_resize_1402C90F0(&pkt->list_a, ds_u32(ds));
+    jam_vec_resize_1402C90F0(&pkt->list_b, ds_u32(ds));
+    jam_vec_resize_140C119B0(&pkt->children, ds_u32(ds));
+    for (i32 i = 0; i < pkt->list_a.count; ++i) pkt->list_a.data[i] = ds_u32(ds);
+    for (i32 i = 0; i < pkt->list_b.count; ++i) pkt->list_b.data[i] = ds_u32(ds);
+    for (i32 i = 0; i < pkt->children.count; ++i)
+        jam_read_140BEAAA0(reinterpret_cast<JamTreeNodePacket*>(pkt->children.data + i * 80), ds, ver);
+}
+
+// 0x140BC02E0 (264B)
+extern "C" __declspec(noinline) bool jam_read_140BC02E0(JamOptPairU32Packet* pkt, CDataStore* ds) noexcept {
+    pkt->a = ds_u32(ds);
+    pkt->b = ds_u32(ds);
+    pkt->id = ds_u64(ds);
+    pkt->c = ds_u32(ds);
+    JamBitReader br(ds);
+    u8 bit = br.read_bit();
+    if (pkt->has_opt != bit) pkt->has_opt = bit;
+    auto* h = reinterpret_cast<const DsHead*>(ds);
+    if (pkt->has_opt) {
+        pkt->opt0 = ds_u32(ds);
+        pkt->opt1 = ds_u32(ds);
+        if (h->read > h->size) return false;
+    }
+    return h->read <= h->size;
+}
+
+// 0x140C0B830 (260B)
+extern "C" __declspec(noinline) bool jam_read_140C0B830(JamTwoBoundedSubStrPacket* pkt, CDataStore* ds, u8 ver) noexcept {
+    pkt->len1 = ds_u8(ds);
+    if (pkt->len1 > 0x80u) return false;
+    JamBitReader br(ds);
+    pkt->len2 = br.read_bits(10);
+    if (pkt->len2 > 0x200u) return false;
+    if (!jam_read_sub_141C48D90(pkt->buf1, ds, pkt->len1, ver)) return false;
+    if (!jam_read_sub_141C48D90(pkt->buf2, ds, pkt->len2, ver)) return false;
+    auto* h = reinterpret_cast<const DsHead*>(ds);
+    return h->read <= h->size &&
+           jam_read_sub_141C49A70(pkt->buf1, 128) &&
+           jam_read_sub_141C49A70(pkt->buf2, 512);
+}
+
+// 0x1424ED920 (401B)
+extern "C" __declspec(noinline) bool jam_read_1424ED920(JamStats15FlagEntry* pkt, CDataStore* ds) noexcept {
+    for (int i = 0; i < 15; ++i) pkt->vals[i] = ds_u32(ds);
+    JamBitReader br(ds);
+    pkt->flag = br.read_bit();
+    auto* h = reinterpret_cast<const DsHead*>(ds);
+    return h->read <= h->size;
+}
+
+// 0x140C3BB60 (279B)
+extern "C" __declspec(noinline) void jam_read_140C3BB60(JamRawBlob24U32Packet* pkt, CDataStore* ds, u8 raw_mode) noexcept {
+    auto* h = reinterpret_cast<const DsHead*>(ds);
+    if (raw_mode) {
+        cdatastore_get_raw_alloc_1405B98B0(ds, &pkt->buf, h->size - h->read);
+    } else {
+        for (int i = 0; i < 24; ++i) pkt->buf[i] = ds_u32(ds);
+    }
+}
+
+// 0x140B990B0 (282B)
+extern "C" __declspec(noinline) void jam_read_140B990B0(JamU32Vec4StatsTagPacket* pkt, CDataStore* ds) noexcept {
+    pkt->id = ds_u32(ds);
+    jam_vec_resize_1402C90F0(&pkt->values, ds_u32(ds));
+    for (int i = 0; i < 4; ++i) pkt->stats[i] = ds_u32(ds);
+    pkt->tag = ds_u8(ds);
+    for (i32 i = 0; i < pkt->values.count; ++i) pkt->values.data[i] = ds_u32(ds);
+}
+
+// 0x140B2FBF0 (290B)
+extern "C" __declspec(noinline) void jam_read_140B2FBF0(JamChatMessageRecordPacket* pkt, CDataStore* ds) noexcept {
+    pkt->flag0 = ds_u8(ds);
+    cdatastore_get_guid(ds, &pkt->guid1);
+    cdatastore_get_guid(ds, &pkt->guid2);
+    pkt->id = ds_u32(ds);
+    pkt->flag589 = ds_u8(ds);
+    pkt->stat0 = ds_u32(ds);
+    pkt->stat1 = ds_u32(ds);
+    pkt->stat2 = ds_u32(ds);
+    JamBitReader br(ds);
+    pkt->text_len = br.read_bits(10);
+    pkt->flag604 = br.read_bit();
+    ds_cstr(ds, &pkt->text_len, pkt->text_len);
+}
+
+// 0x140A7DF50 (256B)
+extern "C" __declspec(noinline) bool jam_read_140A7DF50(JamTwoU64GuidStr12Packet* pkt, CDataStore* ds) noexcept {
+    pkt->id0 = ds_u64(ds);
+    pkt->id1 = ds_u64(ds);
+    cdatastore_get_guid(ds, &pkt->guid);
+    u64 hi = guid_type(pkt->guid);
+    if (hi != 28 && hi != 0) return false;
+    JamBitReader br(ds);
+    pkt->text_len = br.read_bits(12);
+    if (pkt->text_len >= 0x801u) return false;
+    ds_cstr(ds, &pkt->text_len, pkt->text_len);
+    auto* h = reinterpret_cast<const DsHead*>(ds);
+    return h->read <= h->size && has_nul_within(&pkt->text_len, 0x801u);
+}
+
+// 0x140C44A20 (487B)
+extern "C" __declspec(noinline) bool jam_read_140C44A20(JamGuidStatsTwoStrPacket* pkt, CDataStore* ds) noexcept {
+    cdatastore_get_guid(ds, &pkt->guid);
+    u64 hi = guid_type(pkt->guid);
+    if (hi != 28 && hi != 0) return false;
+    pkt->id = ds_u32(ds);
+    for (int i = 0; i < 5; ++i) pkt->stats[i] = ds_u32(ds);
+    JamBitReader br(ds);
+    pkt->len1 = br.read_bits(7);
+    if (pkt->len1 >= 0x61u) return false;
+    pkt->len2 = br.read_bits(10);
+    ds_cstr(ds, &pkt->len1, pkt->len1);
+    ds_cstr(ds, &pkt->len2, pkt->len2);
+    auto* h = reinterpret_cast<const DsHead*>(ds);
+    return h->read <= h->size &&
+           has_nul_within(&pkt->len1, 0x61u) &&
+           has_nul_within(&pkt->len2, 0x400u);
+}
+
+// 0x140C3B4D0 (516B)
+extern "C" __declspec(noinline) void jam_read_140C3B4D0(JamOpt4GuidListPacket* pkt, CDataStore* ds) noexcept {
+    pkt->id = ds_u32(ds);
+    jam_vec_resize_140C470A0(&pkt->entries, ds_u32(ds));
+    JamBitReader br(ds);
+    u8 bit = br.read_bit();
+    if (pkt->has_opt != bit) pkt->has_opt = bit;
+    for (i32 i = 0; i < pkt->entries.count; ++i) {
+        JamOpt4GuidEntry& e = pkt->entries.data[i];
+        cdatastore_get_guid(ds, &e.guid);
+        e.id = ds_u32(ds);
+        e.tag = ds_u8(ds);
+        JamBitReader br2(ds);
+        u8 b0 = br2.read_bit(); if (e.has_u64 != b0) e.has_u64 = b0;
+        u8 b1 = br2.read_bit(); if (e.has_a != b1) e.has_a = b1;
+        u8 b2 = br2.read_bit(); if (e.has_b != b2) e.has_b = b2;
+        u8 b3 = br2.read_bit(); if (e.has_u8 != b3) e.has_u8 = b3;
+        if (e.has_u64) e.opt_u64 = ds_u64(ds);
+        if (e.has_a) e.opt_a = ds_u32(ds);
+        if (e.has_b) e.opt_b = ds_u32(ds);
+        if (e.has_u8) e.opt_u8 = ds_u8(ds);
+    }
+    if (pkt->has_opt) pkt->opt_id = ds_u64(ds);
 }
 
 } // namespace wow
