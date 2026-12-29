@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90712 / 226475 (40.05%)
-- **Matched bytes (100% byte-exact)**: 11822515 / 40075120 (29.50%)
-- **Logic-verified equivalent**: 780 functions (1314806 bytes -> **32.78%** total rebuilt)
-- **Work in progress**: 108102 functions (20841976 bytes)
+- **Matched functions (100% byte-exact)**: 90712 / 226357 (40.07%)
+- **Matched bytes (100% byte-exact)**: 11822515 / 40066796 (29.51%)
+- **Logic-verified equivalent**: 792 functions (1345695 bytes -> **32.87%** total rebuilt)
+- **Work in progress**: 107993 functions (20807780 bytes)
 
 ## Top Modules / Blocks
 
@@ -50,4 +50,4 @@
 | `src/bnet/presence_map_clear.cpp` | 2 | 764 | 0 | 0 |
 | `src/bnet/proto_merge.cpp` | 37 | 19865 | 37 | 0 |
 | `src/bnet/proto_merge_batch2.cpp` | 4 | 1535 | 4 | 0 |
-| ... (1626 more blocks in `progress.json`) | | | | |
+| ... (1638 more blocks in `progress.json`) | | | | |
