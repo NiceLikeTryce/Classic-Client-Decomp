@@ -7,9 +7,9 @@ Helpers study their own legal copy of the game program, write matching C++ code,
 ## Progress
 
 <!-- PROGRESS_START -->
-![Progress bar](docs/progress-bar.svg) **33.31%**
+![Progress bar](docs/progress-bar.svg) **33.40%**
 
-Matched `90,712` of `225,588` functions (`11,822,515` of `40,056,518` bytes, `29.51%`) to 100% byte-exact accuracy. Plus `842` logic-verified equivalent functions (`1,522,236` bytes -> **33.31%** total rebuilt).
+Matched `90,712` of `225,410` functions (`11,822,515` of `40,054,504` bytes, `29.52%`) to 100% byte-exact accuracy. Plus `852` logic-verified equivalent functions (`1,555,109` bytes -> **33.40%** total rebuilt).
 <!-- PROGRESS_END -->
 
 ## Getting Started (New Contributors & Agents)

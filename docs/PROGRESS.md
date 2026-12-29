@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90712 / 225588 (40.21%)
-- **Matched bytes (100% byte-exact)**: 11822515 / 40056518 (29.51%)
-- **Logic-verified equivalent**: 842 functions (1522236 bytes -> **33.31%** total rebuilt)
-- **Work in progress**: 107356 functions (20664467 bytes)
+- **Matched functions (100% byte-exact)**: 90712 / 225410 (40.24%)
+- **Matched bytes (100% byte-exact)**: 11822515 / 40054504 (29.52%)
+- **Logic-verified equivalent**: 852 functions (1555109 bytes -> **33.40%** total rebuilt)
+- **Work in progress**: 107201 functions (20636678 bytes)
 
 ## Top Modules / Blocks
 
@@ -50,4 +50,4 @@
 | `src/bnet/jam_regional_chat_copy.cpp` | 1 | 3453 | 0 | 0 |
 | `src/bnet/pb_new_sweep.cpp` | 54 | 7497 | 54 | 0 |
 | `src/bnet/presence_map_clear.cpp` | 2 | 764 | 0 | 0 |
-| ... (1688 more blocks in `progress.json`) | | | | |
+| ... (1698 more blocks in `progress.json`) | | | | |
