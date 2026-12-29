@@ -112,6 +112,7 @@ def compute_departments(root: Path = ROOT) -> dict:
         total_f = matched_f = equiv_f = 0
         total_b = matched_b = equiv_b = 0
         open_files: list[dict] = []
+        open_funcs_list: list[dict] = []
 
         for sf in mdata.get("source_file_refs", []):
             sf_path = sf.get("path", "")
@@ -142,6 +143,12 @@ def compute_departments(root: Path = ROOT) -> dict:
                     sf_done_b += sz
                 else:
                     sf_open_f += 1
+                    open_funcs_list.append({
+                        "size": sz,
+                        "ida_va": f"0x{va:016X}",
+                        "real_va": f"0x{va + 0xC00:016X}",
+                        "path": sf_path,
+                    })
             if sf_open_f > 0:
                 open_files.append({
                     "path": sf_path,
@@ -152,6 +159,7 @@ def compute_departments(root: Path = ROOT) -> dict:
                 })
 
         open_files.sort(key=lambda x: -x["open_bytes"])
+        open_funcs_list.sort(key=lambda x: -x["size"])
         exact_pct = round(100.0 * matched_b / total_b, 1) if total_b else 0.0
         rebuilt_pct = round(100.0 * (matched_b + equiv_b) / total_b, 1) if total_b else 0.0
         ust = unit_stats.get(name, {"matched_b": 0, "equiv_b": 0, "matched_f": 0, "equiv_f": 0})
@@ -176,16 +184,17 @@ def compute_departments(root: Path = ROOT) -> dict:
             "unit_rebuilt_bytes": ust["matched_b"] + ust["equiv_b"],
             "rust_ready": bool(total_b > 0 and rebuilt_pct >= 90.0),
             "top_open_files": open_files[:8],
+            "top_open_funcs": open_funcs_list[:15],
         })
 
-    # Recommend the lowest-tier department with open mapped work that is closest to finishing (or highest-value Tier 1)
-    open_depts = [d for d in depts_out if d["open_bytes"] > 0]
+    # Recommend the lowest-tier NOT-YET-RUST-READY department with open mapped work
+    open_depts = [d for d in depts_out if d["open_bytes"] > 0 and not d["rust_ready"]]
     recommended = None
     if open_depts:
         min_tier = min(d["tier"] for d in open_depts)
         tier_candidates = [d for d in open_depts if d["tier"] == min_tier]
-        # Finish small quick-win foundations in the current tier first (<=25KB), then closest-to-100% departments!
-        tier_candidates.sort(key=lambda d: (d["open_bytes"] > 25000, -d["rebuilt_pct"], d["open_bytes"]))
+        # Prefer departments with biggest top-12 yield & closest to Rust-Ready in current tier
+        tier_candidates.sort(key=lambda d: (-sum(f["size"] for f in d["top_open_funcs"][:12]), -d["rebuilt_pct"]))
         recommended = tier_candidates[0]["department"]
 
     return {
@@ -200,6 +209,7 @@ def main() -> int:
     ap.add_argument("--tier", type=int, default=0, help="Filter to a single tier (1-5)")
     ap.add_argument("--dept", default="", help="Show detailed open files for one department")
     ap.add_argument("--top-files", type=int, default=10, help="Max open source files to list with --dept")
+    ap.add_argument("--top-funcs", type=int, default=15, help="Max largest open functions to list with --dept")
     args = ap.parse_args()
 
     report = compute_departments(ROOT)
@@ -213,6 +223,8 @@ def main() -> int:
             print(f"Unknown department: {args.dept}")
             return 1
         d = hits[0]
+        top_fns = d.get("top_open_funcs", [])[: args.top_funcs]
+        top_sum = sum(f["size"] for f in top_fns)
         print(
             f"[T{d['tier']} {d['department']}] exact={d['exact_pct']:.1f}% | rebuilt={d['rebuilt_pct']:.1f}% | "
             f"open={d['open_funcs']} funcs ({d['open_bytes']:,}B) | header={d['shared_header']} | rust_ready={d['rust_ready']}"
@@ -222,6 +234,10 @@ def main() -> int:
                 f"  - {sf['path']} | open={sf['open_funcs']} ({sf['open_bytes']:,}B) | "
                 f"exact={sf['exact_pct']:.1f}% rebuilt={sf['rebuilt_pct']:.1f}%"
             )
+        if top_fns:
+            print(f"  TOP {len(top_fns)} LARGEST OPEN FUNCS ({top_sum:,}B total — tackle these first!):")
+            for fn in top_fns:
+                print(f"    {fn['size']:6d}B | REAL={fn['real_va']} (IDA={fn['ida_va']}) | {fn['path']}")
         return 0
 
     if args.tier:

@@ -129,6 +129,27 @@ def main() -> None:
 
     # Also write a tiny "relay baton" handoff note for instant fresh/compacted chat resumes
     dept_lines = [ln for ln in depts.splitlines() if "DEPARTMENT COMPLETION" in ln or "[FOCUS]" in ln or "[RUST-READY]" in ln or "[T1 " in ln][:8]
+    focus_funcs_block = ""
+    dp_json = ROOT / "extracted" / "department_progress.json"
+    if dp_json.is_file():
+        try:
+            import json as _json
+            _dp = _json.loads(dp_json.read_text(encoding="utf-8"))
+            _rec = _dp.get("recommended_focus_department")
+            _rec_d = next((x for x in _dp.get("departments", []) if x.get("department") == _rec), None)
+            if _rec_d and _rec_d.get("top_open_funcs"):
+                _top12 = _rec_d["top_open_funcs"][:12]
+                _sum12 = sum(x["size"] for x in _top12)
+                focus_funcs_block = (
+                    f"\n## Top 12 LARGEST Open Functions in Active Department [{_rec}] ({_sum12:,}B — target 25KB-60KB+/run!)\n"
+                    + "\n".join(
+                        f"  {x['size']:6d}B | REAL={x['real_va']} (IDA={x['ida_va']}) | {x['path']}"
+                        for x in _top12
+                    )
+                    + "\n"
+                )
+        except Exception:
+            pass
     ks_lines = [ln for ln in keystones.splitlines() if "called by" in ln][:4]
     sf_lines = [ln for ln in src_queue.splitlines() if "[T" in ln][:5]
     boss_lines = [ln for ln in bosses.splitlines() if "REAL=" in ln][:6]
@@ -138,7 +159,8 @@ def main() -> None:
     handoff_txt = (
         f"# Relay Baton (Updated {stamp})\n"
         f"Progress: {progress}\n\n"
-        f"## Active Department Focus (Finish ONE Department at a Time, 50/50 Exact + Rebuild!)\n" + ("\n".join(dept_lines) if dept_lines else "(run dept_progress.py)") + "\n\n"
+        f"## Active Department Focus (Finish ONE Department at a Time, 50/50 Exact + Rebuild!)\n" + ("\n".join(dept_lines) if dept_lines else "(run dept_progress.py)") + "\n"
+        + focus_funcs_block + "\n"
         f"## Last 4 Commits\n{recent}\n\n"
         f"## Top Bulk-Sweep Jackpot Clusters (decomp-turbo clusters)\n" + ("\n".join(cluster_lines) if cluster_lines else "(run decomp-turbo clusters)") + "\n\n"
         f"## Top Zero-Overlap Mega-Bosses (REAL_VA & IDA_VA Ready!)\n" + ("\n".join(boss_lines) if boss_lines else "(run boss_radar.py)") + "\n\n"
