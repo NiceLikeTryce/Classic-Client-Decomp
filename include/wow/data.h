@@ -2169,6 +2169,141 @@ u32 BnlCreateStandardNetwork(Db2SharedPtrPair* outNet, const u64* configWords);
 u32 BnlCreateWindowsProxyService(Db2SharedPtrPair* outService);
 u64 BnlHttpFetcherRequestShutdown(void** fetcherWeakSelf);
 
+// --- High-Yield Tier 1 Data Wave 6 Shared Blueprints ---
+
+struct Db2CompositeVisualIterItem {
+    i32 visualId;               // +0x00
+    u32 pad04;                  // +0x04
+    void* relationRecord;       // +0x08
+    void* spellVisualRecord;    // +0x10
+    u64 kitPayloadLo;           // +0x18
+    u64 kitPayloadHi;           // +0x20
+};
+static_assert(sizeof(Db2CompositeVisualIterItem) == 40, "Db2CompositeVisualIterItem size");
+
+struct Db2CompositeVisualDesc {
+    i32 visualIds[2];           // +0x00..+0x07
+    u32 visualMasks[2];         // +0x08..+0x0F
+    u32 combinedMask;           // +0x10 (16)
+    u8 entryCount;              // +0x14 (20)
+    u8 flags;                   // +0x15 (21)
+    u8 pad16[2];                // +0x16..+0x17
+};
+static_assert(offsetof(Db2CompositeVisualDesc, combinedMask) == 16, "Db2CompositeVisualDesc::combinedMask");
+static_assert(offsetof(Db2CompositeVisualDesc, flags) == 21, "Db2CompositeVisualDesc::flags");
+
+struct Db2CompositeVisualIterHost {
+    i32 currentIndex;                   // +0x00
+    u32 pad04;                          // +0x04
+    Db2CompositeVisualIterItem* items;  // +0x08
+    u64 count;                          // +0x10
+    u64 capFlags;                       // +0x18
+    u8 pad20[1280];                     // +0x20..+0x51F
+    const Db2CompositeVisualDesc* desc; // +0x520 (1312)
+    u32 bitA;                           // +0x528 (1320)
+    u32 bitB;                           // +0x52C (1324)
+    u8 filterCtxA[16];                  // +0x530 (1328)
+    u8 filterCtxB[16];                  // +0x540 (1344)
+    u8 filterEnabled;                   // +0x550 (1360)
+    u8 pad551[7];                       // +0x551..+0x557
+};
+static_assert(offsetof(Db2CompositeVisualIterHost, desc) == 1312, "Db2CompositeVisualIterHost::desc");
+static_assert(offsetof(Db2CompositeVisualIterHost, filterEnabled) == 1360, "Db2CompositeVisualIterHost::filterEnabled");
+
+struct TactClientInitConfig {
+    void* installInfo;          // +0x00
+    u64 pad08;                  // +0x08
+    void* busyCallback;         // +0x10 (16)
+    const char* dataDir;        // +0x18 (24)
+    u8 pad20[202];              // +0x20..+0xE9
+    u8 skipArchiveInit;         // +0xEA (234)
+    u8 padEB[71];               // +0xEB..+0x131
+    u16 busyTimeoutSec;         // +0x132 (306)
+};
+static_assert(offsetof(TactClientInitConfig, dataDir) == 24, "TactClientInitConfig::dataDir");
+static_assert(offsetof(TactClientInitConfig, skipArchiveInit) == 234, "TactClientInitConfig::skipArchiveInit");
+static_assert(offsetof(TactClientInitConfig, busyTimeoutSec) == 306, "TactClientInitConfig::busyTimeoutSec");
+
+struct TactDirEntryStat {
+    u32 validMask;              // +0x00
+    u8 isDirectory;             // +0x04
+    u8 pad05[3];                // +0x05..+0x07
+    u64 modTime;                // +0x08
+    std::int64_t fileSize;      // +0x10
+};
+static_assert(sizeof(TactDirEntryStat) == 24, "TactDirEntryStat size");
+
+struct TactKeyMappingBucket {
+    i32 bucketIndex;            // +0x00
+    u32 pad04;                  // +0x04
+    const char* filePath;       // +0x08
+    char* versionDigitsPtr;     // +0x10 (16)
+    u8 shmemState[56];          // +0x18..+0x4F
+    u64 stateWords[8];          // +0x50..+0x8F
+    u16 tailFlags;              // +0x90 (144)
+    u8 pad92[6];                // +0x92..+0x97
+};
+static_assert(offsetof(TactKeyMappingBucket, stateWords) == 80, "TactKeyMappingBucket::stateWords");
+static_assert(offsetof(TactKeyMappingBucket, tailFlags) == 144, "TactKeyMappingBucket::tailFlags");
+
+struct BnlShmemFileObj {
+    u64 defaultSize;            // +0x00
+    u32 lockTimeoutMs;          // +0x08
+    u32 pad0C;                  // +0x0C
+    u8 checkDriveType;          // +0x10 (16)
+    u8 openExtraFlag;           // +0x11 (17)
+    u8 pad12[6];                // +0x12..+0x17
+    std::int64_t fileHandle;    // +0x18 (24)
+    void* mapHandle;            // +0x20 (32)
+    void* mappedView;           // +0x28 (40)
+    u64 mappedSize;             // +0x30 (48)
+};
+static_assert(offsetof(BnlShmemFileObj, fileHandle) == 24, "BnlShmemFileObj::fileHandle");
+static_assert(offsetof(BnlShmemFileObj, mappedView) == 40, "BnlShmemFileObj::mappedView");
+static_assert(offsetof(BnlShmemFileObj, mappedSize) == 48, "BnlShmemFileObj::mappedSize");
+
+// Wave 6 Tier 1 [data] Function Declarations (33 clean zero-overlap heavyweights)
+void* Db2BuildCompositeSpellVisualIter(Db2CompositeVisualIterHost* host, void* outIter);
+void Db2SyncSpellActionBarOverrides();
+void WowClientDB2UnloadTable(void* db2Table, u8 reportError);
+u32 Db2PushSpellCategoryNamesLua(void* luaState);
+u64 Db2PopulateArenaSessionState(const void* packetObj);
+u8 Db2SpellHasNonZeroEffectType6Field(i32 spellId);
+u32 Db2FindSpellEffectType5Param(i32 spellId);
+u64 WowClientDB2InitCachePools();
+void Db2EvaluateSpellAuraModifiers(i32 auraFlags, const i32* spellKeyPtr, void* outResult);
+u32 Db2FindSpellEffectType6ValidU32(i32 spellId);
+u32 Db2CountKnownTalentCriteria(void* unitObj);
+u32 Db2CountMatchingSpellPowerEntries(const void* spellRecord, i32 targetPowerType);
+void Db2ResolveCreatureDisplayOverride(void* unitObj, u32* inOutDisplayId);
+
+void** TactClientHandlerCreate(void** outHandler, const TactClientInitConfig* cfg, i32* outErr, void* auxArg);
+u32 TactFileOpenFromFreeList(void* dirObj, void** outFilePtr, const char* path, void* nameRef, u8 modeFlags);
+u32 TactDecoderGetSpan(const TactDecoderBoundsObj* decoder, u64 logicalOff, u64 logicalLen,
+                       u64* outDecOff, u64* outRawOff, u64* outRawLen, u64* outFrameOff, u64* outFlags);
+TactQueryResult32* TactCompletionHandlerQuery(void* handlerObj, TactQueryResult32* outRes, void* requestObj);
+u64 BlpFileDecodeMipChain(void* blpFile, u32 targetFormat, void** inOutMipArray, u32 startMip);
+u32 TactDirIterStatEntry(void* dirIter, TactDirEntryStat* outStat);
+void** TactPatchStorageHandlerCreate(void** outHandler, void** storageRef, i32* outErr);
+u32 TactDecoderGetOutputBlockSpan(const TactDecoderBoundsObj* decoder, u64 encodedOff, u64 encodedLen,
+                                  u64* outLogicalOff, u64* outLogicalLen);
+u32 TactClientHandlerInitArchiveComponent(void* clientHandler, const TactClientInitConfig* cfg);
+u8 TactVfsManifestReadNodePath(const u8* const* manifestBufPtr, void* outPathObj, u64* inOutOffset, u64 limitSize);
+TactKeyMappingBucket* TactKeyMappingBucketCtor(TactKeyMappingBucket* self, const char* dirPath, i32 bucketIndex);
+
+u32 BnlDownloadServerSetAddServer(void* serverSetObj, const void* endpointSpec, u64* outHostId,
+                                  u32* outErr, void** completionCb);
+u32 BnlShmemFileOpen(BnlShmemFileObj* shmem, const char* filePath, void* initCallback, i32 openFlags);
+u64 BnlHttpFetcherOnResponseHeaders(void* fetchOp, u32 httpErr, void* headersObj, u8 isHeadReq);
+u32 BnlCreateStandardProxyInfoService(Db2SharedPtrPair* outService, const void* configObj);
+TelemetryEnqueueResult* TelemetryEnqueueMessageWithTopic(void* enqueuerObj, TelemetryEnqueueResult* outRes,
+                                                         const void* topicName, void* msgObj, void* optMeta);
+u64 BnlStandardNetworkPostTimerAction(void* netObj, const std::int64_t* fireTimeNs, void* actionObj);
+u32 BnlThroughputNetworkCreatePollSet(void* throughputNet, void** outPollSet);
+u64 BnlHttpFetcherInitPeriodicUpdate(void* fetcherObj);
+TelemetryEnqueueResult* TelemetrySerializeAndDispatchMessage(void* enqueuerObj, TelemetryEnqueueResult* outRes,
+                                                             void* topicPair, void* msgObj, void* optCtx, void* optMeta);
+
 struct TactEncodingWrapper {
     u8 pad0[0x10];                    // +0x00..+0x0F
     TactEncodingTable* impl;          // +0x10 (verified at 0x14217ACD0..0x14217AD60)
