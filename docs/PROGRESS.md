@@ -1,19 +1,21 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90711 / 227597 (39.86%)
-- **Matched bytes (100% byte-exact)**: 11822484 / 40069507 (29.50%)
-- **Logic-verified equivalent**: 711 functions (949194 bytes -> **31.87%** total rebuilt)
-- **Work in progress**: 109073 functions (21122632 bytes)
+- **Matched functions (100% byte-exact)**: 90711 / 227446 (39.88%)
+- **Matched bytes (100% byte-exact)**: 11822484 / 40062985 (29.51%)
+- **Logic-verified equivalent**: 722 functions (1002156 bytes -> **32.01%** total rebuilt)
+- **Work in progress**: 108938 functions (21074732 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1419 | 278485 | 43 | 0 |
+| `` | 1419 | 277541 | 43 | 0 |
 | `src/animation/effect_client_update.cpp` | 1 | 3276 | 0 | 0 |
 | `src/animation/m2_scene_update.cpp` | 1 | 3840 | 0 | 0 |
 | `src/animation/m2_shared_load_sequence.cpp` | 1 | 1891 | 0 | 0 |
+| `src/animation/object_display_visual_kit.cpp` | 1 | 4256 | 0 | 0 |
+| `src/animation/spell_visual_transform.cpp` | 1 | 4016 | 0 | 0 |
 | `src/bnet/account_types.cpp` | 2 | 1292 | 2 | 0 |
 | `src/bnet/aes_gcm.cpp` | 41 | 11688 | 41 | 0 |
 | `src/bnet/aurora_register_handler.cpp` | 7 | 2226 | 0 | 0 |
@@ -23,6 +25,7 @@
 | `src/bnet/bgs_notify_senders.cpp` | 24 | 3313 | 24 | 0 |
 | `src/bnet/bgs_rpc_stubs.cpp` | 70 | 18122 | 70 | 0 |
 | `src/bnet/blz_map_erase.cpp` | 4 | 1400 | 0 | 0 |
+| `src/bnet/bnet_account_types_pb.cpp` | 1 | 5001 | 0 | 0 |
 | `src/bnet/bnet_parse_batch.cpp` | 5 | 3214 | 5 | 0 |
 | `src/bnet/bnet_web_auth.cpp` | 2 | 7373 | 0 | 0 |
 | `src/bnet/channel_id.cpp` | 1 | 506 | 1 | 0 |
@@ -47,7 +50,4 @@
 | `src/bnet/proto_merge_from.cpp` | 24 | 15396 | 24 | 0 |
 | `src/bnet/proto_merge_oneof.cpp` | 9 | 9689 | 9 | 0 |
 | `src/bnet/proto_merge_types.cpp` | 15 | 15440 | 15 | 0 |
-| `src/bnet/proto_merge_wire.cpp` | 10 | 8668 | 10 | 0 |
-| `src/bnet/protobuf_descriptor_builder.cpp` | 4 | 19856 | 0 | 0 |
-| `src/bnet/protobuf_option_interpreter.cpp` | 3 | 13230 | 0 | 0 |
-| ... (1558 more blocks in `progress.json`) | | | | |
+| ... (1569 more blocks in `progress.json`) | | | | |
