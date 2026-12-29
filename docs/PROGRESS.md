@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90712 / 226357 (40.07%)
-- **Matched bytes (100% byte-exact)**: 11822515 / 40066796 (29.51%)
-- **Logic-verified equivalent**: 792 functions (1345695 bytes -> **32.87%** total rebuilt)
-- **Work in progress**: 107993 functions (20807780 bytes)
+- **Matched functions (100% byte-exact)**: 90712 / 226163 (40.11%)
+- **Matched bytes (100% byte-exact)**: 11822515 / 40064093 (29.51%)
+- **Logic-verified equivalent**: 801 functions (1379638 bytes -> **32.95%** total rebuilt)
+- **Work in progress**: 107841 functions (20779234 bytes)
 
 ## Top Modules / Blocks
 
@@ -36,6 +36,7 @@
 | `src/bnet/club_client_rpc.cpp` | 22 | 9267 | 21 | 0 |
 | `src/bnet/club_event_broadcast.cpp` | 2 | 1018 | 0 | 0 |
 | `src/bnet/club_event_dispatcher.cpp` | 31 | 29140 | 0 | 0 |
+| `src/bnet/club_presence_sync.cpp` | 1 | 3817 | 0 | 0 |
 | `src/bnet/club_role.cpp` | 1 | 1036 | 1 | 0 |
 | `src/bnet/club_role_priv.cpp` | 43 | 7224 | 0 | 0 |
 | `src/bnet/club_types_merge.cpp` | 5 | 2545 | 5 | 0 |
@@ -49,5 +50,4 @@
 | `src/bnet/pb_new_sweep.cpp` | 54 | 7497 | 54 | 0 |
 | `src/bnet/presence_map_clear.cpp` | 2 | 764 | 0 | 0 |
 | `src/bnet/proto_merge.cpp` | 37 | 19865 | 37 | 0 |
-| `src/bnet/proto_merge_batch2.cpp` | 4 | 1535 | 4 | 0 |
-| ... (1638 more blocks in `progress.json`) | | | | |
+| ... (1647 more blocks in `progress.json`) | | | | |
