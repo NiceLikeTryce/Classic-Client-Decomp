@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90451 / 229051 (39.49%)
-- **Matched bytes (100% byte-exact)**: 11526823 / 40088375 (28.75%)
-- **Logic-verified equivalent**: 111 functions (51716 bytes -> **28.88%** total rebuilt)
-- **Work in progress**: 110919 functions (22051447 bytes)
+- **Matched functions (100% byte-exact)**: 90451 / 229035 (39.49%)
+- **Matched bytes (100% byte-exact)**: 11526823 / 40087548 (28.75%)
+- **Logic-verified equivalent**: 119 functions (54890 bytes -> **28.89%** total rebuilt)
+- **Work in progress**: 110900 functions (22047895 bytes)
 
 ## Top Modules / Blocks
 
@@ -23,6 +23,7 @@
 | `src/bnet/bnet_parse_batch.cpp` | 5 | 3214 | 5 | 0 |
 | `src/bnet/channel_id.cpp` | 1 | 506 | 1 | 0 |
 | `src/bnet/club_client_rpc.cpp` | 21 | 8907 | 21 | 0 |
+| `src/bnet/club_event_broadcast.cpp` | 2 | 1018 | 0 | 0 |
 | `src/bnet/club_event_dispatcher.cpp` | 31 | 29140 | 0 | 0 |
 | `src/bnet/club_role.cpp` | 1 | 1036 | 1 | 0 |
 | `src/bnet/club_role_priv.cpp` | 43 | 7224 | 0 | 0 |
@@ -34,6 +35,7 @@
 | `src/bnet/generated/bgs/low/pb/client/club_request.pb.cc` | 1 | 3666 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/connection_service.pb.cc` | 1 | 498 | 1 | 0 |
 | `src/bnet/pb_new_sweep.cpp` | 54 | 7497 | 54 | 0 |
+| `src/bnet/presence_map_clear.cpp` | 2 | 764 | 0 | 0 |
 | `src/bnet/proto_merge.cpp` | 37 | 19865 | 37 | 0 |
 | `src/bnet/proto_merge_batch2.cpp` | 4 | 1535 | 4 | 0 |
 | `src/bnet/proto_merge_ext.cpp` | 17 | 10617 | 17 | 0 |
@@ -48,6 +50,4 @@
 | `src/bnet/report_types.cpp` | 2 | 2692 | 2 | 0 |
 | `src/bnet/rpc_types.cpp` | 1 | 3072 | 1 | 0 |
 | `src/bnet/telemetry_merge_from.cpp` | 5 | 3752 | 5 | 0 |
-| `src/bnet/user_manager_types.cpp` | 1 | 802 | 1 | 0 |
-| `src/core/blz_containers.cpp` | 7555 | 1589527 | 7555 | 0 |
-| ... (1387 more blocks in `progress.json`) | | | | |
+| ... (1390 more blocks in `progress.json`) | | | | |
