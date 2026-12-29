@@ -64,6 +64,7 @@ def main() -> int:
         ("objdiff", "objdiff (side-by-side diff GUI)", False),
         ("objdiff-cli", "objdiff-cli (CLI diff checker)", False),
         ("ninja", "Ninja (fast parallel builds)", False),
+        ("cmake", "CMake (native modular static library builds)", False),
         ("sccache", "sccache (99x faster cached MSVC compiles)", False),
         ("rg", "ripgrep (20x faster code search)", False),
         ("fd", "fd (instant file finder)", False),
