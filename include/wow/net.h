@@ -44,6 +44,8 @@ static_assert(offsetof(PacketBuffer, tailRoom) == 24, "PacketBuffer::tailRoom");
 
 struct PacketPipeRefVtable {
     void (*Destroy)(void* self, u64 flags);
+    u64 slot1;
+    void (*OnRecv)(void* self, PacketBuffer* buf);
 };
 
 struct PacketPipeRefObj {
@@ -208,6 +210,9 @@ struct WowConnCallbackVtable {
 struct WowConnHandlerVtable {
     u64 slot0;
     void (*OnAccept)(void* self, void* listenerConn, void* acceptedConn, u32 timestamp, const void* remoteAddr);
+    void (*OnConnect)(void* self, void* conn, u32 timestamp, const void* addr);
+    void (*OnClose)(void* self, void* conn, u32 timestamp, const void* addr);
+    void (*OnData)(void* self, void* conn, u32 timestamp, void* packetBuf);
 };
 
 struct WowConnHandler {
@@ -232,11 +237,13 @@ struct WowConnQueuedPacket {
     WowConnListNode link;   // +0x00
     u32 timestamp;          // +0x10
     i32 payloadSize;        // +0x14
-    u64 reserved18;         // +0x18
+    i32 direction;          // +0x18 (1 = incoming, 0 = outgoing)
+    u32 pad1C;              // +0x1C
 };
 static_assert(sizeof(WowConnQueuedPacket) == 32, "WowConnQueuedPacket size mismatch");
 static_assert(offsetof(WowConnQueuedPacket, timestamp) == 16, "WowConnQueuedPacket::timestamp");
 static_assert(offsetof(WowConnQueuedPacket, payloadSize) == 20, "WowConnQueuedPacket::payloadSize");
+static_assert(offsetof(WowConnQueuedPacket, direction) == 24, "WowConnQueuedPacket::direction");
 
 struct WowConnDefaultPipe {
     const void* vtable;     // +0x00
@@ -256,9 +263,13 @@ struct WowConnection {
     u64 reserved018[6];             // +0x018..+0x047
     u64 callbackSlotA[5];           // +0x048..+0x06F (qword[9..13])
     u64 callbackSlotB[5];           // +0x070..+0x097 (qword[14..18])
-    u64 pad098[2];                  // +0x098..+0x0A7
+    u32 pad098;                     // +0x098
+    u32 maxRecvQueueBytes;          // +0x09C (156)
+    u32 lastQueueCheckMs;           // +0x0A0 (160)
+    u32 pad0A4;                     // +0x0A4
     WowConnListNode sendQueue;      // +0x0A8 (qword[21..22])
-    u64 pad0B8;                     // +0x0B8
+    i32 connectionParam;            // +0x0B8 (184)
+    u32 pad0BC;                     // +0x0BC
     std::int64_t socketHandle;      // +0x0C0 (qword[24])
     u64 pad0C8;                     // +0x0C8
     u32 pad0D0;                     // +0x0D0
@@ -267,7 +278,8 @@ struct WowConnection {
     PacketPipeRefObj* pipeRef;      // +0x0E0 (qword[28])
     u64 pad0E8[2];                  // +0x0E8..+0x0F7
     WowConnSockAddr localAddr;      // +0x0F8 (qword[31..33])
-    u8 pad110[24];                  // +0x110..+0x127 (localPort at +0x110)
+    u16 localPort;                  // +0x110 (272)
+    u8 pad112[22];                  // +0x112..+0x127
     WowConnSockAddr remoteAddr;     // +0x128 (qword[37..39])
     u64 pad140[2];                  // +0x140..+0x14F
     u8 peerAddrRaw[32];             // +0x150 (qword[42..45])
@@ -281,20 +293,29 @@ struct WowConnection {
     u64 intrusivePrev;              // +0x1D8 (qword[59])
     u64 pad1E0;                     // +0x1E0
     u8 ioLock[40];                  // +0x1E8 (wchar_t + 244 / qword[61])
-    u8 pad210[62];                  // +0x210..+0x24D
+    u8 pad210[40];                  // +0x210..+0x237
+    u64 totalBytesReceived;         // +0x238 (568)
+    u8 pad240[9];                   // +0x240..+0x248
+    u8 pollCloseRequested;          // +0x249 (585)
+    u8 pad24A[4];                   // +0x24A..+0x24D
     u8 closingFlag;                 // +0x24E (590)
     u8 pad24F;                      // +0x24F
 };
 static_assert(sizeof(WowConnection) == 592, "WowConnection size mismatch");
 static_assert(offsetof(WowConnection, callbackSlotA) == 72, "WowConnection::callbackSlotA");
 static_assert(offsetof(WowConnection, callbackSlotB) == 112, "WowConnection::callbackSlotB");
+static_assert(offsetof(WowConnection, maxRecvQueueBytes) == 156, "WowConnection::maxRecvQueueBytes");
 static_assert(offsetof(WowConnection, sendQueue) == 168, "WowConnection::sendQueue");
+static_assert(offsetof(WowConnection, connectionParam) == 184, "WowConnection::connectionParam");
 static_assert(offsetof(WowConnection, socketHandle) == 192, "WowConnection::socketHandle");
 static_assert(offsetof(WowConnection, handler) == 216, "WowConnection::handler");
 static_assert(offsetof(WowConnection, localAddr) == 248, "WowConnection::localAddr");
+static_assert(offsetof(WowConnection, localPort) == 272, "WowConnection::localPort");
 static_assert(offsetof(WowConnection, remoteAddr) == 296, "WowConnection::remoteAddr");
 static_assert(offsetof(WowConnection, stateLock) == 408, "WowConnection::stateLock");
 static_assert(offsetof(WowConnection, ioLock) == 488, "WowConnection::ioLock");
+static_assert(offsetof(WowConnection, totalBytesReceived) == 568, "WowConnection::totalBytesReceived");
+static_assert(offsetof(WowConnection, pollCloseRequested) == 585, "WowConnection::pollCloseRequested");
 static_assert(offsetof(WowConnection, closingFlag) == 590, "WowConnection::closingFlag");
 
 struct WowListener {
@@ -355,17 +376,47 @@ struct WebSocketSharedBuffer {
 };
 static_assert(sizeof(WebSocketSharedBuffer) == 16, "WebSocketSharedBuffer size mismatch");
 
+struct WebSocketHandlerVtable {
+    void (*Destroy)(void* self, std::int64_t flags);
+    u8 (*StartClientHandshake)(void* self, void* req, void* cb);
+    u8 (*StartServerHandshake)(void* self, void* req, void* cb);
+};
+static_assert(offsetof(WebSocketHandlerVtable, StartClientHandshake) == 8, "StartClientHandshake");
+static_assert(offsetof(WebSocketHandlerVtable, StartServerHandshake) == 16, "StartServerHandshake");
+
+struct WebSocketHandler {
+    const WebSocketHandlerVtable* vtable;
+};
+
+struct WebSocketInlineCallbackVtable {
+    void (*Destroy)(void* self, u32 flags);
+    u64 (*Invoke)(void* self, void* codePtr, const char** msgPtr);
+};
+
 struct WebSocketOwner {
-    u64 pad00;              // +0x00
-    u64 mutex;              // +0x08
-    WowConnection* conn;    // +0x10
+    u64 pad00;                      // +0x00
+    u64 mutex;                      // +0x08
+    WowConnection* conn;            // +0x10
+    u64 pad18;                      // +0x18
+    WebSocketHandler* handler;      // +0x20 (32)
+    u8 pad28[48];                   // +0x28..+0x57
+    char* protocolPtr;              // +0x58 (88)
+    u64 protocolLen;                // +0x60 (96)
+    u64 protocolCapFlags;           // +0x68 (104)
+    char protocolInline[16];        // +0x70..+0x7F
+    u8 pad80[112];                  // +0x80..+0xEF
+    u64 errorCallbackSlot[5];       // +0xF0 (240)
 };
 static_assert(offsetof(WebSocketOwner, mutex) == 8, "WebSocketOwner::mutex");
 static_assert(offsetof(WebSocketOwner, conn) == 16, "WebSocketOwner::conn");
+static_assert(offsetof(WebSocketOwner, handler) == 32, "WebSocketOwner::handler");
+static_assert(offsetof(WebSocketOwner, protocolPtr) == 88, "WebSocketOwner::protocolPtr");
+static_assert(offsetof(WebSocketOwner, errorCallbackSlot) == 240, "WebSocketOwner::errorCallbackSlot");
 
 // WowConnection operations
 std::int64_t WowConnectionDestroy(WowConnection* conn);
 WowConnQueuedPacket* WowConnectionAllocQueuedPacket(u32 payloadSize);
+std::int64_t WowConnectionCheckAccept(WowConnection* listener);
 WowConnection* WowConnectionCreate(void* handler, void* pipe, u64 flags, std::int64_t extra);
 void WowConnectionInitSubsystem(u8 (*verifyFn)(const void*), std::int64_t param2,
                                 u32 threadCount, u8 flag4, std::int64_t param5);
@@ -381,6 +432,14 @@ std::int64_t NetEventQueueReleaseNode(WDataStoreBufferPool* pool, NetEventQueueN
 // WebSocketConnection operations
 WowConnection** WebSocketCreateConnection(WebSocketOwner* owner, WowConnection** outConn);
 WebSocketSharedBuffer* WebSocketAllocSharedBuffer(WebSocketSharedBuffer* outBuf, u32 byteSize);
+u64 WebSocketOnConnected(WebSocketOwner* owner, std::int64_t arg2, WowConnection* conn,
+                         std::int64_t arg4, WebSocketHandler* remoteAddrObj);
+
+// CurlThunks operations (WoW/Source/WowServices/CurlThunks.cpp)
+void* CurlCallocThunk(u64 count, u64 elemSize);
+void* CurlMallocThunk(u32 size);
+void* CurlReallocThunk(void* ptr, u32 size);
+u16* CurlWcsdupThunk(const u16* src);
 
 // NetClient shared blueprints (WoW/Source/Net/NetClient/NetClient.cpp)
 struct NetZlibStream {
@@ -411,29 +470,182 @@ struct NetConnectEvent {
 };
 static_assert(offsetof(NetConnectEvent, protocolType) == 16, "NetConnectEvent::protocolType");
 
+struct NetClientHeldNode {
+    NetClientHeldNode* next;                // +0x00
+    NetClientHeldNode* prev;                // +0x08
+    i32 channelArg;                         // +0x10 (16)
+    u32 pad14;                              // +0x14
+    const void* dsVtable;                   // +0x18 (24)
+    u8* dsBuffer;                           // +0x20 (32)
+    u32 dsBaseOffset;                       // +0x28 (40)
+    u32 dsAllocSize;                        // +0x2C (44)
+    u32 dsWriteSize;                        // +0x30 (48)
+    i32 dsReadOffset;                       // +0x34 (52)
+};
+static_assert(sizeof(NetClientHeldNode) == 56, "NetClientHeldNode size mismatch");
+static_assert(offsetof(NetClientHeldNode, dsVtable) == 24, "NetClientHeldNode::dsVtable");
+static_assert(offsetof(NetClientHeldNode, dsReadOffset) == 52, "NetClientHeldNode::dsReadOffset");
+
+struct NetClientHeldList {
+    u64 linkOffset;                         // +0x00
+    NetClientHeldNode* tail;                // +0x08
+    NetClientHeldNode* head;                // +0x10
+};
+static_assert(sizeof(NetClientHeldList) == 24, "NetClientHeldList size mismatch");
+
+struct NetClientChannelState {
+    u8 flags;                               // +0x00
+    u8 pad01[48];                           // +0x01..+0x30
+};
+static_assert(sizeof(NetClientChannelState) == 49, "NetClientChannelState size mismatch");
+
 struct NetClient {
-    u8 pad00[152];                          // +0x00..+0x97
+    u8 pad00[112];                          // +0x00..+0x6F
+    u8 stateMutex[40];                      // +0x70 (112)
     i32 netState;                           // +0x98 (152)
     u32 pad9C;                              // +0x9C
     void* eventQueue;                       // +0xA0 (160)
-    u8 padA8[212];                          // +0xA8..+0x17B
+    u8 padA8[184];                          // +0xA8..+0x15F
+    u64 redirectKeys[2];                    // +0x160 (352)
+    u32 bytesSentTotal;                     // +0x170 (368)
+    u8 pad174[8];                           // +0x174..+0x17B
     i32 connectionParam;                    // +0x17C (380)
     u8 pad180[16];                          // +0x180..+0x18F
     WowConnection* connections[4];          // +0x190 (400)
-    NetZlibStream* inflateStreams[5];       // +0x1B0 (432)
+    NetZlibStream* inflateStreams[4];       // +0x1B0 (432)
+    NetClientHeldList heldLists[2];         // +0x1D0 (464) -> tail at +472 / +496
+    u32 redirectTokens[2];                  // +0x200 (512)
+    u8 channelFlags[2];                     // +0x208 (520)
+    NetClientChannelState channelStates[4]; // +0x20A (522)
+    u8 pad2CE[74];                          // +0x2CE..+0x317
+    u8 rsaVerifyKey[64];                    // +0x318 (792)
 };
+static_assert(offsetof(NetClient, bytesSentTotal) == 368, "NetClient::bytesSentTotal");
+static_assert(offsetof(NetClient, heldLists) == 464, "NetClient::heldLists");
+static_assert(offsetof(NetClient, channelStates) == 522, "NetClient::channelStates");
+static_assert(offsetof(NetClient, stateMutex) == 112, "NetClient::stateMutex");
 static_assert(offsetof(NetClient, netState) == 152, "NetClient::netState");
 static_assert(offsetof(NetClient, eventQueue) == 160, "NetClient::eventQueue");
+static_assert(offsetof(NetClient, redirectKeys) == 352, "NetClient::redirectKeys");
 static_assert(offsetof(NetClient, connectionParam) == 380, "NetClient::connectionParam");
 static_assert(offsetof(NetClient, connections) == 400, "NetClient::connections");
 static_assert(offsetof(NetClient, inflateStreams) == 432, "NetClient::inflateStreams");
+static_assert(offsetof(NetClient, redirectTokens) == 512, "NetClient::redirectTokens");
+static_assert(offsetof(NetClient, channelFlags) == 520, "NetClient::channelFlags");
+static_assert(offsetof(NetClient, rsaVerifyKey) == 792, "NetClient::rsaVerifyKey");
+
+struct NetRedirectRequest {
+    u64 pad00;                              // +0x00
+    NetClient* client;                      // +0x08
+    WowConnection* sourceConn;              // +0x10 (16)
+    u64 pad18;                              // +0x18
+    u8 targetAddrBytes[16];                 // +0x20 (32)
+    u32 targetAddrType;                     // +0x30 (48)
+    u32 pad34;                              // +0x34
+    u16 targetPort;                         // +0x38 (56)
+    u8 signature[262];                      // +0x3A (58..319)
+    u32 redirectToken;                      // +0x140 (320)
+    u8 channelIndex;                        // +0x144 (324)
+    u8 pad145[3];                           // +0x145..+0x147
+    u64 redirectKey;                        // +0x148 (328)
+};
+static_assert(offsetof(NetRedirectRequest, client) == 8, "NetRedirectRequest::client");
+static_assert(offsetof(NetRedirectRequest, targetAddrBytes) == 32, "NetRedirectRequest::targetAddrBytes");
+static_assert(offsetof(NetRedirectRequest, targetAddrType) == 48, "NetRedirectRequest::targetAddrType");
+static_assert(offsetof(NetRedirectRequest, targetPort) == 56, "NetRedirectRequest::targetPort");
+static_assert(offsetof(NetRedirectRequest, signature) == 58, "NetRedirectRequest::signature");
+static_assert(offsetof(NetRedirectRequest, redirectToken) == 320, "NetRedirectRequest::redirectToken");
+static_assert(offsetof(NetRedirectRequest, channelIndex) == 324, "NetRedirectRequest::channelIndex");
+static_assert(offsetof(NetRedirectRequest, redirectKey) == 328, "NetRedirectRequest::redirectKey");
 
 void* NetClientZlibAlloc(void* opaque, u32 items, u32 size);
 std::int64_t NetClientInitInflateStream(NetClient* client, i32 connIndex);
 u32 NetClientInitialize(NetClient* client);
 std::int64_t NetClientOnConnected(NetClient* client, const NetConnectEvent* ev, u16 port);
+std::int64_t NetClientOnConnectedLocked(NetClient* client, const NetConnectEvent* ev);
+std::int64_t NetClientDisconnect(NetClient* client, u32 reason);
+std::int64_t NetClientConnectToRedirect(const NetRedirectRequest* req);
 std::int64_t NetClientDecompressPacket(NetClient* client, WowConnection* conn,
                                        const u32* header, i32 packetLen);
+struct CDataStore;
+
+std::int64_t NetClientProcessIncomingPacket(NetClient* client, WowConnection* conn, i32 flags,
+                                            u16* payload, u64 size);
+std::int64_t NetClientSendDataStore(NetClient* client, CDataStore* ds, i32 channelMode);
+std::int64_t NetClientSendSerializableMessage(NetClient* client, void* msgObj, WowConnection* conn);
+
+// Additional WowConnection / PacketPipe / WebSocket / HTTP / SSL BIO blueprints
+struct SslBioContext {
+    u64 pad00;                              // +0x00
+    WowConnection* conn;                    // +0x08
+    i32 state;                              // +0x10 (16; 1 = connected)
+    u32 pad14;                              // +0x14
+};
+static_assert(offsetof(SslBioContext, conn) == 8, "SslBioContext::conn");
+static_assert(offsetof(SslBioContext, state) == 16, "SslBioContext::state");
+
+struct WebSocketConnBox {
+    u64 pad00;                              // +0x00
+    u8 lock[8];                             // +0x08
+    WowConnection* conn;                    // +0x10 (16)
+};
+static_assert(offsetof(WebSocketConnBox, conn) == 16, "WebSocketConnBox::conn");
+
+struct WebSocketConnWrapper {
+    u64 pad00;                              // +0x00
+    WowConnection* conn;                    // +0x08
+};
+static_assert(offsetof(WebSocketConnWrapper, conn) == 8, "WebSocketConnWrapper::conn");
+
+struct WebSocketLockedWrapper {
+    u64 pad00;                              // +0x00
+    WebSocketConnBox* box;                  // +0x08
+};
+static_assert(offsetof(WebSocketLockedWrapper, box) == 8, "WebSocketLockedWrapper::box");
+
+struct WebSocketFramePayload {
+    u64 pad00;                              // +0x00
+    u8* data;                               // +0x08
+    i32 length;                             // +0x10 (16)
+    u32 pad14;                              // +0x14
+};
+static_assert(offsetof(WebSocketFramePayload, data) == 8, "WebSocketFramePayload::data");
+static_assert(offsetof(WebSocketFramePayload, length) == 16, "WebSocketFramePayload::length");
+
+struct HttpRequestVtable {
+    u64 slot0;
+    u64 slot1;
+    void (*AppendRaw)(void* self, const char* text);
+};
+
+struct HttpRequestBuffer {
+    const HttpRequestVtable* vtable;        // +0x00
+    u8* headerData;                         // +0x08
+    i32 headerLen;                          // +0x10 (16)
+    u32 pad14;                              // +0x14
+    u8 pad18[32];                           // +0x18..+0x37
+    u8* bodyData;                           // +0x38 (56)
+    i32 bodyLen;                            // +0x40 (64)
+    u32 pad44;                              // +0x44
+    u8 pad48[24];                           // +0x48..+0x5F
+    const char* method;                     // +0x60 (96)
+    const char* uri;                        // +0x68 (104)
+    const char* host;                       // +0x70 (112)
+    const char* headers[22];                // +0x78 (120)
+};
+static_assert(offsetof(HttpRequestBuffer, bodyData) == 56, "HttpRequestBuffer::bodyData");
+static_assert(offsetof(HttpRequestBuffer, method) == 96, "HttpRequestBuffer::method");
+static_assert(offsetof(HttpRequestBuffer, headers) == 120, "HttpRequestBuffer::headers");
+
+std::int64_t WowConnectionProcessDelayedPackets(WowConnection* conn);
+std::int64_t WowConnectionPollRead(WowConnection* conn);
+std::int64_t PacketPipeSendPrefixedLength(PacketPipe* pipe, const PacketBuffer* bufs, i32 count);
+std::int64_t SslBioWriteDirect(SslBioContext* bio, u8* data, u64 len, u64* outWritten);
+std::int64_t SslBioWriteFromHandle(void* handle, u8* data, u64 len, u64* outWritten);
+std::int64_t WebSocketSendPacketView(WebSocketConnWrapper* wrapper, u8* const* dataPtr, const i32* lenPtr);
+std::int64_t WebSocketSendPacketViewLocked(WebSocketLockedWrapper* wrapper, u8* const* dataPtr, const i32* lenPtr);
+std::int64_t WebSocketSendPongFrame(void* wsConn, const WebSocketFramePayload* payload);
+u32 HttpRequestSerializeAndSend(HttpRequestBuffer* req, WowConnection* conn);
 
 // CDataStore header layout (shared across JAM packet readers/writers)
 struct CDataStore {
@@ -496,10 +708,187 @@ struct JamMirrorBlock17 {
 };
 static_assert(sizeof(JamMirrorBlock17) == 68, "JamMirrorBlock17 size mismatch");
 
+struct JamMirrorBlock4 {
+    u32 idA;                // +0x00
+    f32 floatA;             // +0x04
+    u32 idB;                // +0x08
+    u32 idC;                // +0x0C
+};
+static_assert(sizeof(JamMirrorBlock4) == 16, "JamMirrorBlock4 size mismatch");
+
+#pragma pack(push, 1)
+template <std::size_t N>
+union JamStringSlot {
+    u32 len;
+    char text[N];
+};
+#pragma pack(pop)
+
+struct JamChatReportPayload {
+    u8 pad00[32];               // +0x00..+0x1F
+    u64 accountGuidLo;          // +0x20 (32)
+    u64 accountGuidHi;          // +0x28 (40)
+    JamStringSlot<129> sender;  // +0x30 (48)
+    JamStringSlot<1027> message;// +0xB1 (177)
+    u32 reportVal0;             // +0x4B4 (1204)
+    u32 reportVal1;             // +0x4B8 (1208)
+    u32 reportVal2;             // +0x4BC (1212)
+    u32 reportVal3;             // +0x4C0 (1216)
+    u32 reportVal4;             // +0x4C4 (1220)
+    u8 categoryByte;            // +0x4C8 (1224)
+    u8 flagBit;                 // +0x4C9 (1225)
+    u8 pad4CA[2];
+};
+static_assert(offsetof(JamChatReportPayload, sender) == 48, "JamChatReportPayload::sender");
+static_assert(offsetof(JamChatReportPayload, message) == 177, "JamChatReportPayload::message");
+static_assert(offsetof(JamChatReportPayload, reportVal0) == 1204, "JamChatReportPayload::reportVal0");
+static_assert(offsetof(JamChatReportPayload, categoryByte) == 1224, "JamChatReportPayload::categoryByte");
+
+struct JamGuildRosterEntry {
+    u32 entryId;                // +0x00
+    JamStringSlot<260> member;  // +0x04..+0x107
+    u32 rosterVal0;             // +0x108 (264)
+    u32 rosterVal1;             // +0x10C (268)
+    u32 rosterVal2;             // +0x110 (272)
+    u32 rosterVal3;             // +0x114 (276)
+    u32 rosterVal4;             // +0x118 (280)
+    u8 statusByte;              // +0x11C (284)
+    u8 pad11D[3];
+    u32 trailingValue;          // +0x120 (288)
+};
+static_assert(offsetof(JamGuildRosterEntry, member) == 4, "JamGuildRosterEntry::member");
+static_assert(offsetof(JamGuildRosterEntry, rosterVal0) == 264, "JamGuildRosterEntry::rosterVal0");
+static_assert(offsetof(JamGuildRosterEntry, statusByte) == 284, "JamGuildRosterEntry::statusByte");
+static_assert(offsetof(JamGuildRosterEntry, trailingValue) == 288, "JamGuildRosterEntry::trailingValue");
+
+struct JamTwoPackedStrings {
+    JamStringSlot<128> first;   // +0x00
+    JamStringSlot<128> second;  // +0x80 (128)
+};
+static_assert(offsetof(JamTwoPackedStrings, second) == 128, "JamTwoPackedStrings::second");
+
+struct JamFivePackedStrings {
+    JamStringSlot<257> title;   // +0x00..+0x100
+    u8 highBitFlag;             // +0x101 (257)
+    u8 pad102[6];               // +0x102..+0x107
+    u8 guidBytes[16];           // +0x108 (264 = dword[66])
+    JamStringSlot<52> author;   // +0x118 (280 = dword[70])
+    u32 metaVal0;               // +0x14C (332)
+    u32 metaVal1;               // +0x150
+    u32 metaVal2;               // +0x154
+    u32 metaVal3;               // +0x158
+    u32 metaVal4;               // +0x15C
+    u32 metaVal5;               // +0x160
+    u32 metaVal6;               // +0x164
+    u32 metaVal7;               // +0x168
+    u32 metaVal8;               // +0x16C
+    JamStringSlot<128> bodyA;   // +0x170 (368 = dword[92])
+    JamStringSlot<128> bodyB;   // +0x1F0 (496 = dword[124])
+    JamStringSlot<128> bodyC;   // +0x270 (624 = dword[156])
+};
+static_assert(offsetof(JamFivePackedStrings, highBitFlag) == 257, "JamFivePackedStrings::highBitFlag");
+static_assert(offsetof(JamFivePackedStrings, guidBytes) == 264, "JamFivePackedStrings::guidBytes");
+static_assert(offsetof(JamFivePackedStrings, author) == 280, "JamFivePackedStrings::author");
+static_assert(offsetof(JamFivePackedStrings, metaVal0) == 332, "JamFivePackedStrings::metaVal0");
+static_assert(offsetof(JamFivePackedStrings, bodyA) == 368, "JamFivePackedStrings::bodyA");
+static_assert(offsetof(JamFivePackedStrings, bodyB) == 496, "JamFivePackedStrings::bodyB");
+static_assert(offsetof(JamFivePackedStrings, bodyC) == 624, "JamFivePackedStrings::bodyC");
+
+struct JamMirrorBlock23 {
+    u32 idA;                // +0x00
+    u32 idB;                // +0x04
+    f32 floatsA[9];         // +0x08..+0x2B
+    u32 flagsA;             // +0x2C
+    f32 floatsB[9];         // +0x30..+0x53
+    u32 flagsB;             // +0x54
+    u32 flagsC;             // +0x58
+};
+static_assert(sizeof(JamMirrorBlock23) == 92, "JamMirrorBlock23 size mismatch");
+
+struct JamStatString12 {
+    u8 pad00[32];               // +0x00..+0x1F
+    u32 headerId;               // +0x20 (dword[8])
+    JamStringSlot<128> text;    // +0x24..+0xA3 (dword[9..40])
+    u32 stats[11];              // +0xA4..+0xCF (dword[41..51])
+};
+static_assert(offsetof(JamStatString12, headerId) == 32, "JamStatString12::headerId");
+static_assert(offsetof(JamStatString12, text) == 36, "JamStatString12::text");
+static_assert(offsetof(JamStatString12, stats) == 164, "JamStatString12::stats");
+
+struct JamStatString13 {
+    u8 pad00[32];               // +0x00..+0x1F
+    u32 stats[13];              // +0x20..+0x53 (dword[8..20])
+    JamStringSlot<256> text;    // +0x54..+0x153 (dword[21])
+};
+static_assert(offsetof(JamStatString13, stats) == 32, "JamStatString13::stats");
+static_assert(offsetof(JamStatString13, text) == 84, "JamStatString13::text");
+
+struct JamStatString7 {
+    u8 pad00[32];               // +0x00..+0x1F
+    u32 valuesA[5];             // +0x20..+0x33 (32..48)
+    u8 modeByte;                // +0x34 (52)
+    u8 pad35[3];                // +0x35..+0x37
+    u32 valuesB[2];             // +0x38..+0x3F (56..60)
+    JamStringSlot<256> text;    // +0x40 (64)
+};
+static_assert(offsetof(JamStatString7, modeByte) == 52, "JamStatString7::modeByte");
+static_assert(offsetof(JamStatString7, text) == 64, "JamStatString7::text");
+
+struct JamProfileBlock {
+    u32 id0;                    // +0x00
+    u32 id1;                    // +0x04
+    JamStringSlot<64> nameA;    // +0x08..+0x47
+    u32 statsA[7];              // +0x48..+0x63 (72..96)
+    u32 pad64;                  // +0x64
+    u64 timestamp;              // +0x68 (104)
+    JamStringSlot<64> nameB;    // +0x70..+0xAF (112)
+    u32 statsB[3];              // +0xB0..+0xBB (176..184)
+    JamStringSlot<64> nameC;    // +0xBC..+0xFB (188)
+    u8 extraBytes[32];          // +0xFC..+0x11B (252)
+};
+static_assert(offsetof(JamProfileBlock, statsA) == 72, "JamProfileBlock::statsA");
+static_assert(offsetof(JamProfileBlock, timestamp) == 104, "JamProfileBlock::timestamp");
+static_assert(offsetof(JamProfileBlock, nameB) == 112, "JamProfileBlock::nameB");
+static_assert(offsetof(JamProfileBlock, statsB) == 176, "JamProfileBlock::statsB");
+static_assert(offsetof(JamProfileBlock, nameC) == 188, "JamProfileBlock::nameC");
+static_assert(offsetof(JamProfileBlock, extraBytes) == 252, "JamProfileBlock::extraBytes");
+
+struct JamMailEntry {
+    u8 pad00[32];               // +0x00..+0x1F
+    u8 senderGuid[16];          // +0x20 (32)
+    u8 receiverGuid[16];        // +0x30 (48)
+    JamStringSlot<312> subject; // +0x40..+0x177 (64..375)
+    u8 subBlockA[72];           // +0x178..+0x1BF (376..447)
+    u8 subBlockB[352];          // +0x1C0..+0x31F (448..799)
+    u64 mailTimestamp;          // +0x320 (800)
+    u8 flagA;                   // +0x328 (808)
+    u8 flagB;                   // +0x329 (809)
+    u8 mailType;                // +0x32A (810)
+    u8 pad32B;                  // +0x32B
+    u32 mailId;                 // +0x32C (812)
+    u32 flags;                  // +0x330 (816)
+};
+static_assert(offsetof(JamMailEntry, subject) == 64, "JamMailEntry::subject");
+static_assert(offsetof(JamMailEntry, subBlockA) == 376, "JamMailEntry::subBlockA");
+static_assert(offsetof(JamMailEntry, subBlockB) == 448, "JamMailEntry::subBlockB");
+static_assert(offsetof(JamMailEntry, mailTimestamp) == 800, "JamMailEntry::mailTimestamp");
+static_assert(offsetof(JamMailEntry, mailId) == 812, "JamMailEntry::mailId");
+
 bool JamReadPacketU8_12U32_Bit(JamStatsPacketPayload* out, CDataStore* ds);
-void* JamReadMirrorBlock8Fields(JamMirrorHolder* holder, CDataStore* ds, u8 rawCopy);
-void* JamReadMirrorBlock12Fields(JamMirrorHolder* holder, CDataStore* ds, u8 rawCopy);
-void* JamReadMirrorBlock17Fields(JamMirrorHolder* holder, CDataStore* ds, u8 rawCopy);
+void JamReadMirrorBlock4Fields(JamMirrorHolder* holder, CDataStore* ds, bool rawCopy);
+void JamReadMirrorBlock8Fields(JamMirrorHolder* holder, CDataStore* ds, bool rawCopy);
+void JamReadMirrorBlock12Fields(JamMirrorHolder* holder, CDataStore* ds, bool rawCopy);
+void JamReadMirrorBlock17Fields(JamMirrorHolder* holder, CDataStore* ds, bool rawCopy);
+void JamReadMirrorBlock23Fields(JamMirrorHolder* holder, CDataStore* ds, bool rawCopy);
+CDataStore* JamReadChatReportPayload(JamChatReportPayload* out, CDataStore* ds);
+CDataStore* JamReadGuildRosterEntry(JamGuildRosterEntry* out, CDataStore* ds);
+CDataStore* JamReadTwoPackedStrings(JamTwoPackedStrings* out, CDataStore* ds);
+CDataStore* JamReadFivePackedStrings(JamFivePackedStrings* out, CDataStore* ds);
+CDataStore* JamReadStatString12(JamStatString12* out, CDataStore* ds);
+CDataStore* JamReadStatString13(JamStatString13* out, CDataStore* ds);
+CDataStore* JamReadStatString7(JamStatString7* out, CDataStore* ds);
+CDataStore* JamReadProfileBlock(JamProfileBlock* out, CDataStore* ds);
+CDataStore* JamReadMailEntry(JamMailEntry* out, CDataStore* ds, u8 modeFlag);
 
 // === BEGIN AUTO-VERIFIED IDA OUTLINE ===
 // Tier 1 | 44 classes, 10 source files, 12 vtables (canonical 0x140000000).

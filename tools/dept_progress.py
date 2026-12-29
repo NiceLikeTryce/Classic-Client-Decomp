@@ -18,6 +18,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import bisect
 import csv
 import json
 from pathlib import Path
@@ -85,6 +86,23 @@ def compute_departments(root: Path = ROOT) -> dict:
                         d["equiv_b"] += sz
                         d["equiv_f"] += 1
 
+    # Build sorted interval index for canonical REAL VAs (module_map uses IDA VAs = REAL - 0xC00)
+    intervals = sorted((va, va + sz, st, sz, unit) for va, (st, sz, unit) in live_by_va.items())
+    interval_starts = [x[0] for x in intervals]
+
+    def lookup_live(ida_va: int, fallback_st: str, fallback_sz: int) -> tuple[str, int]:
+        real_va = ida_va + 0xC00
+        if real_va in live_by_va:
+            st, sz, _ = live_by_va[real_va]
+            return st, sz
+        idx = bisect.bisect_right(interval_starts, real_va) - 1
+        if idx >= 0 and intervals[idx][0] <= real_va < intervals[idx][1]:
+            return intervals[idx][2], fallback_sz
+        if ida_va in live_by_va:
+            st, sz, _ = live_by_va[ida_va]
+            return st, sz
+        return fallback_st, fallback_sz
+
     mmap = json.loads(mod_map_path.read_text(encoding="utf-8")) if mod_map_path.is_file() else {"modules": {}}
     depts_out: list[dict] = []
 
@@ -109,7 +127,7 @@ def compute_departments(root: Path = ROOT) -> dict:
                 if va in seen_vas:
                     continue
                 seen_vas.add(va)
-                st, sz, _ = live_by_va.get(va, (fn.get("status", "todo"), int(fn.get("size", 0)), ""))
+                st, sz = lookup_live(va, fn.get("status", "todo"), int(fn.get("size", 0)))
                 total_f += 1
                 total_b += sz
                 sf_total_b += sz

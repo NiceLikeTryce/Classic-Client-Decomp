@@ -23,6 +23,8 @@ const void* net_memchr(const void* buf, i32 ch, u64 len);                       
 u64 net_packet_pipe_destroy_base(PacketPipe* pipe);                                        // 0x140255720
 i64 net_wowconn_on_recv(void* connection, PacketBuffer* buf);                              // 0x140252BA0
 i64 net_wowconn_send_raw(void* connection, PacketBuffer* bufs, u32 count);                 // 0x140252F90
+i64 net_wowconn_send_packet(void* connection, PacketBuffer* bufs, u32 count);              // 0x1402532E0
+SslBioContext* net_ssl_lookup_bio(void* handle);                                           // 0x1425454E0
 i64 net_wowconn_abort(void* connection);                                                   // 0x140250EE0
 u8 net_aes_gcm_start_sw(void* ctx, void* state, const void* iv, u64 ivLen);                // 0x142106810
 void net_aes_gcm_encrypt_sw(void* ctx, void* state, u8* data, u32 len);                    // 0x142104780
@@ -964,6 +966,59 @@ i64 PacketPipeCliSvrSwSend(PacketPipeCliSvr<8608>* pipe, const PacketBuffer* buf
 // 0x141C50CA0 (857B)
 i64 PacketPipeCliSvrHwSend(PacketPipeCliSvr<480>* pipe, const PacketBuffer* bufs, i32 count) {
     return CliSvrSendImpl(pipe, bufs, count);
+}
+
+// 0x1402564A0 (377B)
+i64 PacketPipeSendPrefixedLength(PacketPipe* pipe, const PacketBuffer* bufs, i32 count) {
+    PacketBuffer* local = static_cast<PacketBuffer*>(_alloca(sizeof(PacketBuffer) * static_cast<size_t>(count)));
+    CopyShallowBuffers(local, bufs, count);
+    const u32 totalLen = PacketBufferTotalLength(bufs, count) + 8u;
+    u8* hdr = PacketBufferReservePrefix(local, 8);
+    hdr[0] = static_cast<u8>(totalLen);
+    hdr[1] = static_cast<u8>(totalLen >> 8);
+    hdr[2] = static_cast<u8>(totalLen >> 16);
+    hdr[3] = static_cast<u8>(totalLen >> 24);
+    hdr[4] = 0;
+    hdr[5] = 0;
+    hdr[6] = 0;
+    hdr[7] = 0;
+    i64 res = net_wowconn_send_raw(pipe->connection, local, static_cast<u32>(count));
+    FreePacketBufferSlice(local, count);
+    return res;
+}
+
+// 0x142545EF0 (117B)
+i64 SslBioWriteDirect(SslBioContext* bio, u8* data, u64 len, u64* outWritten) {
+    if (bio->state != 1) {
+        return 1;
+    }
+    PacketBuffer pkt{};
+    pkt.data = data;
+    pkt.ownedBuffer = nullptr;
+    pkt.length = static_cast<i32>(len);
+    net_wowconn_send_packet(bio->conn, &pkt, 1);
+    net_smem_free(pkt.ownedBuffer, kPacketPipeHeaderPath, 34, 0);
+    *outWritten = len;
+    return 0;
+}
+
+// 0x142545F70 (154B)
+i64 SslBioWriteFromHandle(void* handle, u8* data, u64 len, u64* outWritten) {
+    SslBioContext* bio = net_ssl_lookup_bio(handle);
+    if (bio == nullptr) {
+        return 1012;
+    }
+    if (bio->state != 1) {
+        return 1;
+    }
+    PacketBuffer pkt{};
+    pkt.data = data;
+    pkt.ownedBuffer = nullptr;
+    pkt.length = static_cast<i32>(len);
+    net_wowconn_send_packet(bio->conn, &pkt, 1);
+    net_smem_free(pkt.ownedBuffer, kPacketPipeHeaderPath, 34, 0);
+    *outWritten = len;
+    return 0;
 }
 
 } // namespace wow
