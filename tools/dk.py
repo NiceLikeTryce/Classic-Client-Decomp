@@ -124,11 +124,19 @@ def check_new_module_hygiene() -> list[str]:
         is_fresh_new = code == "??" and (now - os.path.getmtime(p)) < 1800
         if not (is_staged_new or is_fresh_new):
             continue
-        if re.search(r"wave\d+", p.name, re.IGNORECASE):
-            issues.append(f"{rel}: banned numbered wave file (put code in a real module file instead)")
+        if re.search(r"(?:wave\d+|_b\d+|_batch\d+|_part\d+)", p.name, re.IGNORECASE):
+            issues.append(
+                f"{rel}: banned numbered wave/batch file (put code in a real named module/Blizzard source file instead)"
+            )
         txt = p.read_text(encoding="utf-8", errors="replace")
         if '#include "wow/' not in txt:
             issues.append(f"{rel}: must #include its real module header from include/wow/ (and wow/stub.h for unbuilt methods)")
+        # Guard against raw byte-offset math dumps instead of real named classes/structs
+        raw_off_casts = len(re.findall(r"reinterpret_cast<[^>]+>\([^)\n]*\+\s*(?:0x[0-9a-fA-F]+|\d+)\)", txt))
+        if raw_off_casts >= 12 and not rel.startswith("src/bnet/proto_"):
+            issues.append(
+                f"{rel}: {raw_off_casts} raw byte-offset casts detected; define real named class/struct fields in include/wow/<module>.h first"
+            )
     return issues
 
 

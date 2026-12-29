@@ -21,7 +21,10 @@ Usage:
   # Quick peek at ANY address (symbol-annotated disassembly + strings + CSV splits):
   python tools/bank_matches.py --peek 0x141E54B90 [--bytes 256]
 
-  # Mark IDA-verified logic-exact non-critical functions as `equivalent` (compile-gated!):
+  # Mark a whole module .cpp file of IDA-verified fast-lane functions in ONE click:
+  python tools/bank_matches.py --equivalent-from-cpp src/ui/tooltip.cpp --apply --dk --sync
+
+  # Mark individual IDA-verified logic-exact non-critical functions as `equivalent`:
   python tools/bank_matches.py --equivalent 0x141234560:420:Spell_C__Cast --unit src/combat/spell.cpp --apply --dk
 """
 from __future__ import annotations
@@ -486,6 +489,55 @@ def do_diff_mode(cpp_path: Path, va_hex: str, func_filter: str, msvc_ver: str, p
     return 1
 
 
+def do_equivalent_from_cpp(args: argparse.Namespace) -> int:
+    """Auto-extracts all IDA-verified functions from a clean modular .cpp file and banks as `equivalent`."""
+    cpp_path = Path(args.equivalent_from_cpp)
+    if not cpp_path.is_absolute():
+        cpp_path = ROOT / cpp_path
+    if not cpp_path.is_file():
+        print(f"[RED] Missing file: {cpp_path}")
+        return 1
+    try:
+        unit_rel = str(cpp_path.resolve().relative_to(ROOT.resolve())).replace("\\", "/")
+    except ValueError:
+        unit_rel = cpp_path.name
+
+    txt = cpp_path.read_text(encoding="utf-8", errors="replace")
+    _, rows = load_csv_rows()
+    csv_by_va: dict[int, tuple[int, str]] = {}
+    for r in rows:
+        csv_by_va[int(r["address"], 16)] = (int(r["size"]), r["name"])
+
+    # Match ONLY real function DEFINITIONS (ending in `{`, NEVER `extern "C"` `;` forward declarations!)
+    found: dict[int, tuple[int, str]] = {}
+    for m in re.finditer(
+        r"//\s*(0x14[0-9A-Fa-f]{7})\s*\((\d+)B\)[^\n]*\n(?:[^\n]*\n){0,3}?[^\n]*\b([A-Za-z_][A-Za-z0-9_]*)\s*\([^;{}]*\)\s*(?:const\s*)?(?:noexcept\s*)?\{",
+        txt,
+    ):
+        va = int(m.group(1), 16)
+        sz = int(m.group(2))
+        nm = m.group(3)
+        found[va] = (sz, nm)
+    for m in re.finditer(
+        r"\b([A-Za-z_][A-Za-z0-9_]*_(14[0-9A-Fa-f]{7}))\s*\([^;{}]*\)\s*(?:const\s*)?(?:noexcept\s*)?\{",
+        txt,
+    ):
+        va = int(m.group(2), 16)
+        if va not in found:
+            csv_sz = csv_by_va.get(va, (0, ""))[0]
+            if csv_sz > 0:
+                found[va] = (csv_sz, m.group(1))
+
+    if not found:
+        print(f"[RED] No annotated `// 0x14... (NNNB)` or `name_14...(` functions found in {unit_rel}.")
+        return 1
+
+    args.unit = unit_rel
+    args.equivalent = [f"0x{va:X}:{sz}:{nm}" for va, (sz, nm) in sorted(found.items())]
+    print(f"Auto-extracted {len(args.equivalent)} IDA-verified functions from {unit_rel}!")
+    return do_equivalent_mode(args)
+
+
 def do_equivalent_mode(args: argparse.Namespace) -> int:
     if not args.unit:
         print("[RED] --equivalent requires --unit <src/module/file.cpp>.")
@@ -495,6 +547,12 @@ def do_equivalent_mode(args: argparse.Namespace) -> int:
     if not unit_path.is_file():
         print(f"[RED] Missing unit file: {unit_path}")
         return 1
+
+    if unit_rel.startswith(("src/math/", "src/core/", "src/data/", "src/net/")):
+        print(
+            f"[NOTE] {unit_rel} is in Tier 1 foundations: remember to try 100% exact (`matched` + 1 permuter pass) "
+            "FIRST and use clean named structs from include/wow/ before banking as `equivalent`!"
+        )
 
     # Compile-gate: prove the clean modular build stays 100% green!
     print("Compile-gating equivalent batch via tools/build_modules.py...")
@@ -579,6 +637,11 @@ def main() -> int:
         nargs="+",
         help="Bank IDA-verified logic-exact functions as `equivalent` (format: 0xVA:SIZE[:NAME])",
     )
+    ap.add_argument(
+        "--equivalent-from-cpp",
+        default="",
+        help="Auto-extract all annotated functions from a module .cpp file and bank them as `equivalent` in one click",
+    )
     ap.add_argument("--apply", action="store_true", help="Write accepted matches into config/functions.csv")
     ap.add_argument("--dk", action="store_true", help="Run tools/dk.py --batch after --apply")
     ap.add_argument("--sync", action="store_true", help="Run tools/sync_zword_names.py after --apply")
@@ -586,6 +649,9 @@ def main() -> int:
 
     if args.peek:
         return do_peek_mode(args.peek, args.bytes)
+
+    if args.equivalent_from_cpp:
+        return do_equivalent_from_cpp(args)
 
     if args.equivalent:
         return do_equivalent_mode(args)
