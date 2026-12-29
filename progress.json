@@ -1,21 +1,21 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 244171,
-  "matched_functions": 90375,
+  "total_functions": 244149,
+  "matched_functions": 90389,
   "equivalent_functions": 0,
-  "wip_functions": 123348,
-  "total_bytes": 41774194,
-  "matched_bytes": 11509227,
+  "wip_functions": 123300,
+  "total_bytes": 41768079,
+  "matched_bytes": 11514768,
   "equivalent_bytes": 0,
-  "wip_bytes": 23476899,
-  "matched_percent_bytes": 27.551,
-  "matched_percent_functions": 37.013,
-  "rebuilt_percent_bytes": 27.551,
+  "wip_bytes": 23457036,
+  "matched_percent_bytes": 27.5683,
+  "matched_percent_functions": 37.0221,
+  "rebuilt_percent_bytes": 27.5683,
   "units": {
     "": {
-      "total_f": 1478,
-      "total_b": 277389,
+      "total_f": 1503,
+      "total_b": 290954,
       "matched_f": 43,
       "matched_b": 5396,
       "equiv_f": 0,
@@ -90,6 +90,15 @@
       "total_b": 506,
       "matched_f": 1,
       "matched_b": 506,
+      "equiv_f": 0,
+      "equiv_b": 0,
+      "wip_f": 0
+    },
+    "src/bnet/club_client_rpc.cpp": {
+      "total_f": 14,
+      "total_b": 5541,
+      "matched_f": 14,
+      "matched_b": 5541,
       "equiv_f": 0,
       "equiv_b": 0,
       "wip_f": 0
@@ -1571,13 +1580,13 @@
       "wip_f": 1007
     },
     "src/game/block_111.cpp": {
-      "total_f": 1299,
-      "total_b": 226016,
+      "total_f": 1238,
+      "total_b": 200795,
       "matched_f": 14,
       "matched_b": 397,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1031
+      "wip_f": 983
     },
     "src/game/block_112.cpp": {
       "total_f": 1261,
