@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90451 / 229041 (39.49%)
-- **Matched bytes (100% byte-exact)**: 11526823 / 40087585 (28.75%)
-- **Logic-verified equivalent**: 126 functions (57497 bytes -> **28.90%** total rebuilt)
-- **Work in progress**: 110899 functions (22045325 bytes)
+- **Matched functions (100% byte-exact)**: 90451 / 229044 (39.49%)
+- **Matched bytes (100% byte-exact)**: 11526823 / 40087763 (28.75%)
+- **Logic-verified equivalent**: 130 functions (58582 bytes -> **28.90%** total rebuilt)
+- **Work in progress**: 110898 functions (22044717 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1418 | 283131 | 43 | 0 |
+| `` | 1418 | 283066 | 43 | 0 |
 | `src/bnet/account_types.cpp` | 2 | 1292 | 2 | 0 |
 | `src/bnet/aes_gcm.cpp` | 41 | 11688 | 41 | 0 |
 | `src/bnet/aurora_register_handler.cpp` | 7 | 2226 | 0 | 0 |
@@ -30,6 +30,7 @@
 | `src/bnet/club_types_merge.cpp` | 5 | 2545 | 5 | 0 |
 | `src/bnet/descriptor_hash_map.cpp` | 9 | 4614 | 9 | 0 |
 | `src/bnet/descriptor_options.cpp` | 3 | 5820 | 3 | 0 |
+| `src/bnet/device_flag_toggle.cpp` | 1 | 284 | 0 | 0 |
 | `src/bnet/game_utilities_types.cpp` | 1 | 490 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/account_types.pb.cc` | 1 | 1527 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/club_request.pb.cc` | 1 | 3666 | 1 | 0 |
@@ -49,5 +50,4 @@
 | `src/bnet/report_service.cpp` | 1 | 1236 | 1 | 0 |
 | `src/bnet/report_types.cpp` | 2 | 2692 | 2 | 0 |
 | `src/bnet/rpc_types.cpp` | 1 | 3072 | 1 | 0 |
-| `src/bnet/telemetry_merge_from.cpp` | 5 | 3752 | 5 | 0 |
-| ... (1393 more blocks in `progress.json`) | | | | |
+| ... (1396 more blocks in `progress.json`) | | | | |
