@@ -128,17 +128,24 @@ def main() -> None:
     ks_lines = [ln for ln in keystones.splitlines() if "called by" in ln][:4]
     sf_lines = [ln for ln in src_queue.splitlines() if "[T" in ln][:5]
     boss_lines = [ln for ln in bosses.splitlines() if "REAL=" in ln][:6]
+    cluster_lines = [ln for ln in clusters.splitlines() if "callee=" in ln][:6]
     whale_lines = [ln for ln in whales.splitlines() if "sample=" in ln or "branches=" in ln][:4]
     recent = git_recent(4)
     handoff_txt = (
         f"# Relay Baton (Updated {stamp})\n"
         f"Progress: {progress}\n\n"
         f"## Last 4 Commits\n{recent}\n\n"
+        f"## Top Bulk-Sweep Jackpot Clusters (decomp-turbo clusters)\n" + ("\n".join(cluster_lines) if cluster_lines else "(run decomp-turbo clusters)") + "\n\n"
         f"## Top Zero-Overlap Mega-Bosses (REAL_VA & IDA_VA Ready!)\n" + ("\n".join(boss_lines) if boss_lines else "(run boss_radar.py)") + "\n\n"
         f"## Top Original Blizzard Source Files (Tier 1 -> 5)\n" + ("\n".join(sf_lines) if sf_lines else "(run source_file_queue.py)") + "\n\n"
         f"## Top Keystone Unlockers (Match & sync to Zword first!)\n" + ("\n".join(ks_lines) if ks_lines else "(none)") + "\n\n"
         f"## Top Untouched Whales\n" + ("\n".join(whale_lines) if whale_lines else "(run decomp-turbo)") + "\n\n"
-        f"Next: Read PLAN.md + scratch/next_run_brief.txt and attack the biggest % progress win.\n"
+        f"## Fast Local Tool Cheat Card (NEVER write throwaway scout/dump/pefile scripts!)\n"
+        f"- Sibling cousins (172ms): `rust/decomp-turbo/target/release/decomp-turbo.exe siblings --callee 0x14...` (or `--va 0x14...`)\n"
+        f"- Boss range & overlap check: `python tools/boss_radar.py --all-csv --min-size 4000 --max-size 6000` / `--check 0xVA...`\n"
+        f"- IDA dump + inline .rdata floats/strings: `python tools/clean_ida_dump.py <dump> --summary|--globals|--lines 1:150`\n"
+        f"- Scan/diff/bank/auto-crack (sccache-cached): `python tools/bank_matches.py <cpp...> --profile all --near 92 --apply --dk --sync` | `python tools/auto_crack_near.py <cpp> --apply`\n"
+        f"- Fast single-module compile: `python tools/build_modules.py --only net,ui,render` (0.02s cached!)\n"
     )
     HANDOFF.write_text(handoff_txt, encoding="utf-8")
     print(f"Wrote {OUT} ({len(brief)} bytes) + {HANDOFF} ({len(handoff_txt)} bytes)")
