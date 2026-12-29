@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 229218,
-  "matched_functions": 90450,
+  "total_functions": 229213,
+  "matched_functions": 90451,
   "equivalent_functions": 0,
-  "wip_functions": 111114,
-  "total_bytes": 40108474,
-  "matched_bytes": 11525631,
+  "wip_functions": 111112,
+  "total_bytes": 40108607,
+  "matched_bytes": 11526823,
   "equivalent_bytes": 0,
-  "wip_bytes": 22113766,
-  "matched_percent_bytes": 28.7361,
-  "matched_percent_functions": 39.4603,
-  "rebuilt_percent_bytes": 28.7361,
+  "wip_bytes": 22113150,
+  "matched_percent_bytes": 28.739,
+  "matched_percent_functions": 39.4615,
+  "rebuilt_percent_bytes": 28.739,
   "units": {
     "": {
       "total_f": 1418,
@@ -189,6 +189,15 @@
       "total_b": 19865,
       "matched_f": 37,
       "matched_b": 19865,
+      "equiv_f": 0,
+      "equiv_b": 0,
+      "wip_f": 0
+    },
+    "src/bnet/proto_merge_batch2.cpp": {
+      "total_f": 4,
+      "total_b": 1535,
+      "matched_f": 4,
+      "matched_b": 1535,
       "equiv_f": 0,
       "equiv_b": 0,
       "wip_f": 0
@@ -1679,13 +1688,13 @@
       "wip_f": 425
     },
     "src/game/block_121.cpp": {
-      "total_f": 629,
-      "total_b": 89831,
-      "matched_f": 107,
-      "matched_b": 17274,
+      "total_f": 623,
+      "total_b": 88722,
+      "matched_f": 105,
+      "matched_b": 16937,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 465
+      "wip_f": 463
     },
     "src/game/block_122.cpp": {
       "total_f": 766,
@@ -1715,8 +1724,8 @@
       "wip_f": 626
     },
     "src/game/block_125.cpp": {
-      "total_f": 1336,
-      "total_b": 186794,
+      "total_f": 1334,
+      "total_b": 186507,
       "matched_f": 66,
       "matched_b": 5786,
       "equiv_f": 0,
@@ -3587,10 +3596,10 @@
       "wip_f": 0
     },
     "src/game/gx_api.cpp": {
-      "total_f": 29936,
-      "total_b": 1349441,
-      "matched_f": 29936,
-      "matched_b": 1349441,
+      "total_f": 29935,
+      "total_b": 1349435,
+      "matched_f": 29935,
+      "matched_b": 1349435,
       "equiv_f": 0,
       "equiv_b": 0,
       "wip_f": 0
