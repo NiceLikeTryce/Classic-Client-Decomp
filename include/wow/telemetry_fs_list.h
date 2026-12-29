@@ -45,9 +45,18 @@ struct TelemetryDirEntry {
     uint8_t     isDirectory;
 };
 
+struct TelemetryByteBuffer {
+    const void* data;
+    uint64_t    size;
+};
+
 TelemetryStringVec* TelemetryFsListFiles(TelemetryStringVec* outFiles,
                                          const TactInlineString* dirPath,
                                          const TactInlineString* extensionFilter,
                                          uint8_t recursive);
+
+bool TelemetryFsWriteFile(const TactInlineString* baseDir,
+                          const TactInlineString* relPath,
+                          const TelemetryByteBuffer* payload);
 
 } // namespace wow

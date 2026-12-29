@@ -20,10 +20,20 @@ uint8_t* TelemetryPathTreeGetOrInsert(TelemetryPathTree* tree, const TactInlineS
 void     TelemetryPathTreeRebalance(TelemetryPathTree* tree, TelemetryPathTreeNode* node);
 void     TelemetryPathTreeDestroySubtree(TelemetryPathTree* tree, TelemetryPathTreeNode* node);
 void     TelemetryStringVecReserve(TelemetryStringVec* vec);
+void     TelemetrySplitDirAndFile(const TactInlineString* fullPath, TactInlineString* outDir, TactInlineString* outFile);
+void     TelemetryGetCurrentWorkingDir(TactInlineString* outCwd, uint64_t flags);
+void     TelemetrySplitPathViews(void* outViewsVec, const void* strView, const TactInlineString* sep);
+uint8_t  TelemetryDirExists(const char* path);
+void     TelemetryCreateDirectory(const char* path, uint64_t flags);
+void     TelemetryFileHandleInit(void* fileObj);
+uint32_t TelemetryFileOpenWrite(void* fileObj, const char* path, uint64_t modeFlags);
+int32_t  TelemetryFileWriteBytes(void* fileObj, const void* data, uint32_t size, int32_t* outWritten);
+void     TelemetryFileHandleClose(void* fileObj);
 
 extern const char g_TelemetryDefaultTag[];
 extern const char g_TelemetryRbNodeTag[];
 extern const char g_TelemetryStringTypeTag[];
+extern const char g_TelemetryStringViewTag[];
 }
 
 namespace telemetry_fs_detail {
@@ -340,6 +350,149 @@ TelemetryStringVec* TelemetryFsListFiles(TelemetryStringVec* outFiles,
 
     telemetry_fs_detail::DestroyStr(normDir);
     return outFiles;
+}
+
+struct TelemetryStrView {
+    const char* data;
+    uint64_t    length;
+};
+
+struct TelemetryStrViewVec {
+    TelemetryStrView* data;
+    uint64_t          count;
+    int64_t           capacityAndFlags;
+};
+
+bool TelemetryFsWriteFile(const TactInlineString* baseDir,
+                          const TactInlineString* relPath,
+                          const TelemetryByteBuffer* payload)
+{
+    if (relPath->length == 0) {
+        return false;
+    }
+
+    TactInlineString dirPart{};
+    TactInlineString filePart{};
+    telemetry_fs_detail::InitEmptyStr(dirPart);
+    telemetry_fs_detail::InitEmptyStr(filePart);
+
+    TactInlineString fullPath{};
+    TelemetryNormalizeDirPath(&fullPath, baseDir, relPath, 0);
+    TelemetrySplitDirAndFile(&fullPath, &dirPart, &filePart);
+
+    if (dirPart.length != 0) {
+        TactInlineString targetDir{};
+        telemetry_fs_detail::InitEmptyStr(targetDir);
+        TelemetryStrReserve(&targetDir, dirPart.length);
+        TelemetryMemCopy(targetDir.data, dirPart.data, dirPart.length);
+        targetDir.data[dirPart.length] = '\0';
+        targetDir.length = dirPart.length;
+
+        bool isAbsolute = (targetDir.data[0] == '\\') || (targetDir.length > 1 && targetDir.data[1] == ':');
+        if (!isAbsolute) {
+            TactInlineString cwd{};
+            TelemetryGetCurrentWorkingDir(&cwd, 0);
+            if (dirPart.length != 0) {
+                bool dirIsAbs = (dirPart.data[0] == '\\') || (dirPart.length > 1 && dirPart.data[1] == ':');
+                if (dirIsAbs) {
+                    TelemetryStrReserve(&cwd, dirPart.length);
+                    TelemetryMemCopy(cwd.data, dirPart.data, dirPart.length);
+                    cwd.data[dirPart.length] = '\0';
+                    cwd.length = dirPart.length;
+                    if (cwd.data[cwd.length - 1] != '\\') {
+                        TelemetryStrReserve(&cwd, cwd.length + 1);
+                        cwd.data[cwd.length] = '\\';
+                        cwd.data[cwd.length + 1] = '\0';
+                        ++cwd.length;
+                    }
+                } else {
+                    uint64_t combined = cwd.length + dirPart.length;
+                    TelemetryStrReserve(&cwd, combined);
+                    TelemetryMemCopy(cwd.data + cwd.length, dirPart.data, dirPart.length);
+                    cwd.data[combined] = '\0';
+                    cwd.length = combined;
+                    TelemetryStrReserve(&cwd, combined + 1);
+                    cwd.data[combined] = '\\';
+                    cwd.data[combined + 1] = '\0';
+                    cwd.length = combined + 1;
+                }
+            }
+            telemetry_fs_detail::DestroyStr(targetDir);
+            telemetry_fs_detail::InitEmptyStr(targetDir);
+            TelemetryStrReserve(&targetDir, cwd.length);
+            if (cwd.length != 0) {
+                TelemetryMemCopy(targetDir.data, cwd.data, cwd.length);
+            }
+            targetDir.data[cwd.length] = '\0';
+            targetDir.length = cwd.length;
+            telemetry_fs_detail::DestroyStr(cwd);
+        }
+
+        if (targetDir.length != 0 && targetDir.data[targetDir.length - 1] != '\\') {
+            TelemetryStrReserve(&targetDir, targetDir.length + 1);
+            targetDir.data[targetDir.length] = '\\';
+            targetDir.data[targetDir.length + 1] = '\0';
+            ++targetDir.length;
+        }
+
+        TactInlineString sep{};
+        telemetry_fs_detail::InitEmptyStr(sep);
+        TelemetryStrReserve(&sep, 1);
+        sep.data[0] = '\\';
+        sep.data[1] = '\0';
+        sep.length = 1;
+
+        TelemetryStrView fullView{targetDir.data, targetDir.length};
+        TelemetryStrViewVec parts{};
+        TelemetrySplitPathViews(&parts, &fullView, &sep);
+
+        TactInlineString buildPath{};
+        telemetry_fs_detail::InitEmptyStr(buildPath);
+        TelemetryStrReserve(&buildPath, 0);
+
+        for (uint64_t i = 0; i < parts.count; ++i) {
+            uint64_t nextLen = buildPath.length + parts.data[i].length;
+            TelemetryStrReserve(&buildPath, nextLen);
+            if (parts.data[i].length != 0) {
+                TelemetryMemCopy(buildPath.data + buildPath.length, parts.data[i].data, parts.data[i].length);
+            }
+            buildPath.data[nextLen] = '\0';
+            buildPath.length = nextLen;
+
+            uint64_t withSep = buildPath.length + sep.length;
+            TelemetryStrReserve(&buildPath, withSep);
+            TelemetryMemCopy(buildPath.data + buildPath.length, sep.data, sep.length);
+            buildPath.data[withSep] = '\0';
+            buildPath.length = withSep;
+
+            if (TelemetryDirExists(buildPath.data) == 0) {
+                TelemetryCreateDirectory(buildPath.data, 0);
+            }
+        }
+
+        telemetry_fs_detail::DestroyStr(buildPath);
+        if (parts.capacityAndFlags >= 0) {
+            TelemetryFreeTagged(parts.data, g_TelemetryStringViewTag, telemetry_fs_detail::kDefaultFreeLine);
+        }
+        telemetry_fs_detail::DestroyStr(sep);
+        telemetry_fs_detail::DestroyStr(targetDir);
+    }
+
+    uint8_t fileHandleBuf[64]{};
+    TelemetryFileHandleInit(fileHandleBuf);
+    bool success = false;
+    if (TelemetryFileOpenWrite(fileHandleBuf, fullPath.data, 4) == 0) {
+        int32_t written = 0;
+        int32_t writeErr = TelemetryFileWriteBytes(fileHandleBuf, payload->data, static_cast<uint32_t>(payload->size), &written);
+        TelemetryFileHandleClose(fileHandleBuf);
+        success = (writeErr == 0);
+    }
+    TelemetryFileHandleClose(fileHandleBuf);
+
+    telemetry_fs_detail::DestroyStr(fullPath);
+    telemetry_fs_detail::DestroyStr(filePart);
+    telemetry_fs_detail::DestroyStr(dirPart);
+    return success;
 }
 
 } // namespace wow
