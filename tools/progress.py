@@ -20,13 +20,21 @@ SVG_BAR_PATH = ROOT / "docs" / "progress-bar.svg"
 def sync_readme_and_bar(data: dict) -> None:
     """Keep docs/progress-bar.svg and README.md live progress section in sync automatically."""
     pct = data["matched_percent_bytes"]
-    fill_w = round(320.0 * max(0.0, min(100.0, pct)) / 100.0, 2)
+    rebuilt_pct = data.get("rebuilt_percent_bytes", pct)
+    exact_w = round(320.0 * max(0.0, min(100.0, pct)) / 100.0, 2)
+    rebuilt_w = round(320.0 * max(0.0, min(100.0, rebuilt_pct)) / 100.0, 2)
+    equiv_rect = (
+        f'  <rect x="0" y="0" width="{rebuilt_w}" height="16" rx="8" ry="8" fill="#56d364"/>\n'
+        if rebuilt_w > exact_w
+        else ""
+    )
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="320" height="16" role="img" '
-        f'aria-label="Decompilation progress: {pct:.2f}%">\n'
-        f'  <title>Decompilation progress: {pct:.2f}%</title>\n'
+        f'aria-label="Decompilation progress: {rebuilt_pct:.2f}% ({pct:.2f}% exact)">\n'
+        f'  <title>Decompilation progress: {rebuilt_pct:.2f}% ({pct:.2f}% exact)</title>\n'
         f'  <rect x="0" y="0" width="320" height="16" rx="8" ry="8" fill="#8b949e" fill-opacity="0.28"/>\n'
-        f'  <rect x="0" y="0" width="{fill_w}" height="16" rx="8" ry="8" fill="#2da44e"/>\n'
+        f'{equiv_rect}'
+        f'  <rect x="0" y="0" width="{exact_w}" height="16" rx="8" ry="8" fill="#2da44e"/>\n'
         f"</svg>\n"
     )
     SVG_BAR_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -76,10 +84,14 @@ def compute_progress() -> dict:
     )
 
     with CSV_PATH.open("r", newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            sz = int(row["size"])
-            st = row["status"].strip().lower()
-            unit = row["unit"].strip()
+        reader = csv.reader(f)
+        header = next(reader, None) or []
+        col = {name.strip(): idx for idx, name in enumerate(header)}
+        i_sz, i_st, i_unit = col["size"], col["status"], col["unit"]
+        for row in reader:
+            sz = int(row[i_sz])
+            st = row[i_st].strip().lower()
+            unit = row[i_unit].strip()
             total_funcs += 1
             total_bytes += sz
             u = by_unit[unit]
@@ -122,7 +134,7 @@ def compute_progress() -> dict:
     }
 
 
-def main() -> int:
+def update_progress() -> dict:
     data = compute_progress()
     JSON_PROGRESS.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
@@ -160,8 +172,13 @@ def main() -> int:
     sync_readme_and_bar(data)
     print(
         f"matched {data['matched_functions']} of {data['total_functions']} functions "
-        f"({data['matched_bytes']} of {data['total_bytes']} bytes, {data['matched_percent_bytes']:.2f}%)"
+        f"({data['matched_bytes']} of {data['total_bytes']} bytes, {data['matched_percent_bytes']:.2f}% exact / {data['rebuilt_percent_bytes']:.2f}% rebuilt)"
     )
+    return data
+
+
+def main() -> int:
+    update_progress()
     return 0
 
 

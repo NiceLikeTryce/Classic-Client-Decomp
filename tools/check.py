@@ -25,18 +25,24 @@ def validate_repo() -> tuple[bool, list[str]]:
     valid_statuses = {"todo", "wip", "matched", "equivalent", "lib"}
     row_count = 0
     with CSV_PATH.open("r", newline="", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
+        reader = csv.reader(f)
+        header = next(reader, None)
+        if not header:
+            errors.append("Empty config/functions.csv")
+            return False, errors
+        col = {name.strip(): idx for idx, name in enumerate(header)}
+        i_rva, i_sz, i_st = col["rva"], col["size"], col["status"]
         for row in reader:
             row_count += 1
-            rva = row["rva"]
+            rva = row[i_rva]
             if rva in seen_rva:
                 errors.append(f"Duplicate RVA {rva}")
                 break
             seen_rva.add(rva)
-            if row["status"].strip().lower() not in valid_statuses:
-                errors.append(f"Invalid status {row['status']} at {rva}")
+            if row[i_st].strip().lower() not in valid_statuses:
+                errors.append(f"Invalid status {row[i_st]} at {rva}")
                 break
-            if int(row["size"]) <= 0:
+            if int(row[i_sz]) <= 0:
                 errors.append(f"Non-positive size at {rva}")
                 break
 

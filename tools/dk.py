@@ -28,6 +28,7 @@ from pathlib import Path
 import pefile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_modules as build_modules_mod  # noqa: E402
 import check as check_mod  # noqa: E402
 import match as match_mod  # noqa: E402
 import progress as progress_mod  # noqa: E402
@@ -157,18 +158,22 @@ def main() -> int:
         print(f"[RED] Repo check failed: {'; '.join(errors[:3])}")
         return 1
 
+    data = None
     if args.batch:
         hygiene = check_new_module_hygiene()
         if hygiene:
             print(f"[RED] Module-first hygiene failed: {'; '.join(hygiene[:3])}")
             return 1
-        mod_build = ROOT / "tools" / "build_modules.py"
-        if mod_build.is_file():
-            mproc = subprocess.run([sys.executable, str(mod_build), "--msvc", args.msvc], cwd=str(ROOT), capture_output=True, text=True)
-            if mproc.returncode != 0:
-                print((mproc.stdout or mproc.stderr or "[RED] Whole-module build failed").strip())
-                return 1
-        progress_mod.main()
+        # Run whole-module build check in-process (0.02s cached, zero subprocess overhead or console flash!)
+        prev_argv = sys.argv
+        try:
+            sys.argv = ["build_modules.py", "--msvc", args.msvc]
+            mrc = build_modules_mod.main()
+        finally:
+            sys.argv = prev_argv
+        if mrc != 0:
+            return 1
+        data = progress_mod.update_progress()
         # Auto-stage the generated scoreboard files so README.md and progress-bar.svg never lag behind on GitHub
         no_win = getattr(subprocess, "CREATE_NO_WINDOW", 0)
         subprocess.run(
@@ -191,12 +196,14 @@ def main() -> int:
                 creationflags=no_win,
             )
 
-    data = progress_mod.compute_progress()
+    if data is None:
+        data = progress_mod.compute_progress()
 
     dt = time.perf_counter() - t0
+    reb = data.get("rebuilt_percent_bytes", data["matched_percent_bytes"])
     print(
-        f"[GREEN] Repo OK | {data['matched_functions']:,}/{data['total_functions']:,} funcs | "
-        f"{data['matched_bytes']:,}/{data['total_bytes']:,}B ({data['matched_percent_bytes']:.2f}%) | {dt:.2f}s"
+        f"[GREEN] Repo OK | {data['matched_functions']:,}/{data['total_functions']:,} exact "
+        f"({data['matched_percent_bytes']:.2f}%) | {reb:.2f}% rebuilt | {dt:.2f}s"
     )
     return 0
 
