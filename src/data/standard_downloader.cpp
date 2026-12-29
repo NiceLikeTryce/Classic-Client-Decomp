@@ -34,7 +34,7 @@ extern "C" {
     void  dl_smem_free_14020B190(void* ptr, const char* tag, int line, int flags);
     void  dl_smem_free_plain_14020A400(void* ptr);
     void  dl_url_init_14212B630(DlUrlBuf* url, const char* ptr);
-    void  dl_log_url_142586DD0(DlLogBuf* log, const DlUrlBuf* url);
+    void* dl_log_url_142586DD0(void* log, const DlUrlBuf* url);
     void  dl_url_copy_14212B4B0(DlUrlBuf* dst, const void* src);
     void  dl_hash_chunk_142290F30(void* hasher, void* target_ctx, u64 offset);
     void  dl_log_bool_1403DDF00(DlLogBuf* log, u8 val);
@@ -49,6 +49,20 @@ extern "C" {
     const char* dl_server_set_name_140535CE0(void* server_set);
     void  dl_cancel_pending_for_set_142547BD0(DlDownloadList* list, DlSharedPtr* server_set);
     void* dl_server_set_ctor_142557420(void* mem, const DlServerSetCreateParams* params);
+    void  dl_clear_pending_142554560(DlDownloadList* list);
+    void  dl_vec_reserve_142554B30(void* vec, u64 cap);
+    void  dl_clear_server_sets_1425545F0(DlServerSetHead* sets);
+    void  dl_shutdown_waiter_run_142551CE0(void* waiter);
+    DlListNode* dl_retry_alloc_142554300(void* list);
+    void  dl_retry_entry_init_1425573A0(void* dst, const void* src, const int64_t* expire);
+    void  dl_retry_entry_done_142557310(void* dst, const void* src, const int64_t* expire);
+    void* dl_log_host_1425712C0(DlLogBuf* log, const void* addr_obj);
+    void* dl_log_double_1403DDD00(void* log);
+    void  dl_host_penalty_142554CB0(void* tracker, const void* cfg, const int64_t* now);
+    void  dl_url_make_rel_14212BEE0(void* out, int a2, int a3, int a4, int a5, u64 ptr, u64 len, u64 flags);
+    void  dl_url_set_path_14212B8D0(DlUrlBuf* url, const void* rel);
+    void  dl_complete_download_142550160(DlDownloadState* dl, u32 err, u64 fetch_id);
+    extern void* g_dl_shutdown_waiter_ref_vtable;
     extern void* g_dl_shutdown_task_vtable;
     extern void* g_dl_shutdown_cb_task_vtable;
     extern void* g_dl_tick_freelist_vtable;
@@ -534,7 +548,7 @@ extern "C" u8 dl_flush_14254FB10(DlDownloadState* dl, const DlFetchFlushArg* fet
             dl_log_begin(&log, "download rejected by target on Flush", 2, 2491);
             dl_log_end_1403DFB00(&log);
             dl_log_flush_1403DDFD0(&log);
-        } else if (dl->m_has_hasher) {
+        } else if (dl->m_retrying) {
             dl_hash_chunk_142290F30(dl->m_hasher, chunk.target_ctx, chunk.offset);
         }
         auto* url = reinterpret_cast<DlUrlBuf*>(chunk.host_url);
@@ -1195,6 +1209,378 @@ extern "C" DlSharedPtr* dl_get_or_create_server_set_14254FED0(
     dl_release_shared(params.owner.ref);
     dl_unlock_1404E0D40(self->host_lock);
     return out;
+}
+
+struct DlSharedVec {
+    DlSharedPtr* data;
+    u64          count;
+    u64          cap_bits;
+};
+static_assert(sizeof(DlSharedVec) == 24, "DlSharedVec must be 24 bytes");
+
+struct DlShutdownWaiter {
+    DlSharedPtr self_weak;
+    DlSharedVec server_sets;
+    DlRefCount* cb;
+};
+static_assert(sizeof(DlShutdownWaiter) == 48, "DlShutdownWaiter must be 48 bytes");
+
+// 0x14254CE20 (REAL_VA 0x14254DA20, 1,803B) - StandardDownloaderImpl::ShutdownInternal
+extern "C" void dl_shutdown_internal_14254DA20(StandardDownloader* self, DlRefCount** cb_slot) noexcept {
+    DlLogBuf log;
+    dl_log_begin(&log, "shutdown: canceling %d active downloads", 0, 1554);
+    dl_log_int_1403DDEB0(&log, static_cast<int64_t>(self->active_downloads.count));
+    dl_log_end_1403DFB00(&log);
+    dl_log_flush_1403DDFD0(&log);
+
+    DlListHead to_cancel;
+    to_cancel.prev = reinterpret_cast<DlListNode*>(&to_cancel);
+    to_cancel.next = reinterpret_cast<DlListNode*>(&to_cancel);
+    u64 cancel_count = 0;
+    void* pool = self->active_downloads.alloc;
+
+    for (DlListNode* n = self->active_downloads.head.next;
+         n != reinterpret_cast<DlListNode*>(&self->active_downloads.head);
+         n = n->next) {
+        auto* cn = static_cast<DlListNode*>(dl_pool_alloc_14255E400(pool, sizeof(DlListNode)));
+        if (cn) {
+            auto* dl = static_cast<DlDownloadState*>(n->value);
+            cn->value = dl;
+            if (dl) _InterlockedExchangeAdd(&dl->refs, 1);
+        }
+        cn->prev = to_cancel.prev;
+        cn->next = reinterpret_cast<DlListNode*>(&to_cancel);
+        to_cancel.prev = cn;
+        cn->prev->next = cn;
+        ++cancel_count;
+    }
+
+    for (DlListNode* cn = to_cancel.next; cn != reinterpret_cast<DlListNode*>(&to_cancel); cn = cn->next) {
+        auto* dl = static_cast<DlDownloadState*>(cn->value);
+        dl_mark_cancelled_14254EDB0(dl, 1);
+        for (DlFetchNode* f = dl->m_fetch_head.next;
+             f != reinterpret_cast<DlFetchNode*>(&dl->m_fetch_head);
+             f = f->next) {
+            if (!f->cancelled) {
+                u32 err = dl_cancel_fetch_14254B730(dl, f->fetch_id);
+                if (err) dl_log_cancel_err(f->fetch_id, err, 1569);
+                f->cancelled = 1;
+            }
+        }
+    }
+
+    DlListNode* cur = to_cancel.next;
+    to_cancel.next = reinterpret_cast<DlListNode*>(&to_cancel);
+    to_cancel.prev = reinterpret_cast<DlListNode*>(&to_cancel);
+    cancel_count = 0;
+    while (cur != reinterpret_cast<DlListNode*>(&to_cancel)) {
+        DlListNode* next = cur->next;
+        auto* dl = static_cast<DlDownloadState*>(cur->value);
+        if (dl && _InterlockedExchangeAdd(&dl->refs, -1) == 1) {
+            using DtorFn = void (*)(DlDownloadState*);
+            auto vtbl = *reinterpret_cast<void***>(dl);
+            reinterpret_cast<DtorFn>(vtbl[6])(dl);
+        }
+        dl_pool_free_14255E530(pool, cur, 0);
+        cur = next;
+    }
+
+    dl_log_begin(&log, "shutdown: canceling %d pending downloads", 0, 1579);
+    dl_log_int_1403DDEB0(&log, static_cast<int64_t>(self->pending_downloads.count));
+    dl_log_end_1403DFB00(&log);
+    dl_log_flush_1403DDFD0(&log);
+
+    for (DlListNode* n = self->pending_downloads.head.next;
+         n != reinterpret_cast<DlListNode*>(&self->pending_downloads.head);
+         n = n->next) {
+        dl_mark_cancelled_14254EDB0(static_cast<DlDownloadState*>(n->value), 1);
+    }
+    dl_clear_pending_142554560(&self->pending_downloads);
+
+    dl_log_begin(&log, "shutdown: fetcher shutdown", 0, 1586);
+    dl_log_end_1403DFB00(&log);
+    dl_log_flush_1403DDFD0(&log);
+
+    void* locked_self = nullptr;
+    DlRefCount* locked_ref = nullptr;
+    dl_lock_weak(self->self_ref, self->self_ptr, &locked_self, &locked_ref);
+    auto* owner = static_cast<StandardDownloader*>(locked_self);
+
+    u32 h1 = dl_fnv1a_32(kDlFile);
+    auto* waiter = static_cast<DlShutdownWaiter*>(
+        dl_smem_alloc_plain_14020A0E0(sizeof(DlShutdownWaiter), 9, kDlFile, h1, 1619));
+    if (waiter) {
+        waiter->self_weak = {nullptr, nullptr};
+        waiter->server_sets = {nullptr, 0, 0};
+        waiter->cb = *cb_slot;
+        if (waiter->cb) _InterlockedExchangeAdd(&waiter->cb->weak, 1);
+        dl_vec_reserve_142554B30(&waiter->server_sets, owner->server_set_count);
+        for (DlServerSetNode* sn = owner->server_sets.next;
+             sn != reinterpret_cast<DlServerSetNode*>(&owner->server_sets);
+             sn = sn->next) {
+            u64 cap = waiter->server_sets.cap_bits & 0x7FFFFFFFFFFFFFFFULL;
+            if (waiter->server_sets.count == cap) {
+                dl_vec_reserve_142554B30(&waiter->server_sets, cap + 1);
+            }
+            DlSharedPtr* slot = &waiter->server_sets.data[waiter->server_sets.count];
+            *slot = sn->set;
+            sn->set = {nullptr, nullptr};
+            ++waiter->server_sets.count;
+        }
+    }
+
+    u32 h2 = dl_fnv1a_32(kDlSharedPtrFile);
+    auto* ctrl = static_cast<DlRefCount*>(
+        dl_smem_alloc_plain_14020A0E0(24, 11, kDlSharedPtrFile, h2, 599));
+    if (ctrl) {
+        ctrl->strong = 1;
+        ctrl->weak = 1;
+        ctrl->vtable = &g_dl_shutdown_waiter_ref_vtable;
+        *reinterpret_cast<void**>(reinterpret_cast<u8*>(ctrl) + 16) = waiter;
+    }
+
+    if (waiter) {
+        if (ctrl) _InterlockedExchangeAdd(&ctrl->weak, 1);
+        DlRefCount* old_w = waiter->self_weak.ref;
+        waiter->self_weak.ptr = waiter;
+        waiter->self_weak.ref = ctrl;
+        dl_release_weak(old_w);
+    }
+
+    dl_clear_server_sets_1425545F0(&owner->server_sets);
+    dl_shutdown_waiter_run_142551CE0(waiter);
+    dl_release_shared(ctrl);
+    dl_release_shared(locked_ref);
+}
+
+// 0x14254DFC0 (REAL_VA 0x14254EBC0, 2,768B) - ActiveDownload::End
+extern "C" void dl_fetch_end_14254EBC0(DlDownloadState* dl, u64 fetch_id, u32 err) noexcept {
+    DlFetchNode* found = dl->m_fetch_head.next;
+    while (found != reinterpret_cast<DlFetchNode*>(&dl->m_fetch_head) && found->fetch_id != fetch_id) {
+        found = found->next;
+    }
+    if (found == reinterpret_cast<DlFetchNode*>(&dl->m_fetch_head)) {
+        dl_assert_1402044D0(-2062548858, 0, 0, "it != m_fetch.end()");
+    }
+
+    void* owner_ptr = nullptr;
+    DlRefCount* owner_ref = nullptr;
+    dl_lock_weak(dl->m_owner_ref, dl->m_owner, &owner_ptr, &owner_ref);
+    void* set_ptr = nullptr;
+    DlRefCount* set_ref = nullptr;
+    dl_lock_weak(dl->m_set_ref, dl->m_set_ptr, &set_ptr, &set_ref);
+
+    auto* owner = static_cast<StandardDownloader*>(owner_ptr);
+    u32 dl_err = 0;
+    if (!owner || !set_ptr) {
+        dl_remove_fetch_14254F690(dl, fetch_id);
+        dl_release_shared(set_ref);
+        dl_release_shared(owner_ref);
+        return;
+    }
+
+    DlLogBuf log;
+    dl_log_begin(&log, "End() called for fetch ID %d of download %d: %s", 0, 2176);
+    const char* err_str = dl_err_str_14255CD90(err);
+    void* s1 = dl_log_int_1403DDEB0(&log, static_cast<int64_t>(fetch_id));
+    void* s2 = dl_log_int_1403DDEB0(s1, static_cast<int64_t>(dl->download_id));
+    dl_log_str_1403DDDA0(s2, err_str);
+    dl_log_end_1403DFB00(&log);
+    dl_log_flush_1403DDFD0(&log);
+
+    dl_lock_1404E0D10(owner->listener_lock);
+    for (u64 i = 0; i < owner->listeners_count; ++i) {
+        using EndFn = void (*)(void*);
+        auto lvtbl = *reinterpret_cast<void***>(owner->listeners_begin[i]);
+        reinterpret_cast<EndFn>(lvtbl[7])(owner->listeners_begin[i]);
+    }
+    dl_unlock_1404E0D40(owner->listener_lock);
+
+    u32 mapped_err = 0;
+    bool apply_penalty = false;
+    switch (err) {
+        case 2u:
+            dl_err = dl->m_rejected ? 4u : 0u;
+            mapped_err = dl_err;
+            if (!dl->m_rejected) err = 1u;
+            break;
+        case 3u:
+        case 4u:
+        case 14u: {
+            dl_log_begin(&log, "internal error: unexpected fetch error for download %d: %s", 4, 2242);
+            const char* es = dl_err_str_14255CD90(err);
+            void* ls = dl_log_int_1403DDEB0(&log, static_cast<int64_t>(dl->download_id));
+            dl_log_str_1403DDDA0(ls, es);
+            dl_log_end_1403DFB00(&log);
+            dl_log_flush_1403DDFD0(&log);
+            dl_err = 2u;
+            mapped_err = 2u;
+            break;
+        }
+        case 5u:
+        case 6u: {
+            int64_t now = dl_perf_ms_1404E46F0(dl_perf_counter_1404E4780());
+            int64_t exp = now + static_cast<int64_t>(owner->cfg_200);
+            auto* rq = reinterpret_cast<DlListHead*>(found->host->retry_queue);
+            DlListNode* n = dl_retry_alloc_142554300(rq);
+            if (n) dl_retry_entry_init_1425573A0(&n->value, reinterpret_cast<u8*>(dl) + 48, &exp);
+            n->prev = rq->prev;
+            n->next = reinterpret_cast<DlListNode*>(rq);
+            rq->prev = n;
+            n->prev->next = n;
+            ++*reinterpret_cast<u64*>(reinterpret_cast<u8*>(rq) + 16);
+            u8 dummy = 0;
+            dl_update_fetch_timeouts_1425538B0(owner, dl, &now, &dummy);
+            apply_penalty = true;
+            break;
+        }
+        case 7u:
+        case 8u:
+        case 9u:
+        case 10u:
+        case 11u:
+            apply_penalty = true;
+            break;
+        case 12u: {
+            dl_log_begin(&log, "internal error: fetcher failed for download %d: %s", 4, 2268);
+            const char* es = dl_err_str_14255CD90(12u);
+            void* ls = dl_log_int_1403DDEB0(&log, static_cast<int64_t>(dl->download_id));
+            dl_log_str_1403DDDA0(ls, es);
+            dl_log_end_1403DFB00(&log);
+            dl_log_flush_1403DDFD0(&log);
+            break;
+        }
+        case 13u:
+            dl_assert_1402044D0(-2062548858, 0, 0, "fetchError != FETCH_ERR_PLATFORM_NOT_SUPPORTED");
+            break;
+        default:
+            break;
+    }
+
+    if (apply_penalty) {
+        dl_log_begin(&log, "applying error penalty to host %s (multiplier %f), fetch ID %d, download %d", 1, 2303);
+        char host_buf[128];
+        DlLogBuf hlog{};
+        hlog.fmt = "%s<%d>";
+        hlog.buf = host_buf;
+        hlog.capacity = sizeof(host_buf);
+        void* hs = dl_log_host_1425712C0(&hlog, found->host->addr_obj);
+        dl_log_int_1403DDEB0(hs, static_cast<int64_t>(found->host->host_port));
+        dl_log_flush_1403DDFD0(&hlog);
+        void* p1 = dl_log_str_1403DDDA0(&log, host_buf);
+        void* p2 = dl_log_double_1403DDD00(p1);
+        void* p3 = dl_log_int_1403DDEB0(p2, static_cast<int64_t>(found->fetch_id));
+        dl_log_int_1403DDEB0(p3, static_cast<int64_t>(dl->download_id));
+        dl_log_end_1403DFB00(&log);
+        dl_log_flush_1403DDFD0(&log);
+        int64_t now = dl_perf_ms_1404E46F0(dl_perf_counter_1404E4780());
+        dl_host_penalty_142554CB0(found->host->error_tracker, &owner->host_update_interval, &now);
+    }
+
+    if (fetch_id == dl->m_buffer_fetch_id) {
+        DlFetchFlushArg farg = {found->fetch_id, found->host, found->range_a, found->range_b, found->range_c, found->range_flags};
+        dl_flush_14254FB10(dl, &farg);
+    }
+    if (!mapped_err && dl->m_rejected) dl_err = 4u;
+
+    if (dl->m_retry_flag && !dl->m_fetch_count && err) {
+        if (dl_err) {
+            dl_mark_cancelled_14254EDB0(dl, static_cast<int>(dl_err));
+            dl_remove_fetch_14254F690(dl, fetch_id);
+            dl_release_shared(set_ref);
+            dl_release_shared(owner_ref);
+            return;
+        }
+        if (!dl->m_retrying) {
+            dl_mark_cancelled_14254EDB0(dl, 8);
+            dl_remove_fetch_14254F690(dl, fetch_id);
+            dl_release_shared(set_ref);
+            dl_release_shared(owner_ref);
+            return;
+        }
+        struct DlRelPath { u8 pad[0x88]; void* buf; };
+        DlRelPath rel{};
+        dl_url_make_rel_14212BEE0(&rel, 0, 0, 0, 0, dl->m_req_path_ptr, dl->m_req_path_len, 0);
+        DlUrlBuf url{};
+        dl_url_copy_14212B4B0(&url, (*dl->m_retry_host_slot)->addr_data);
+        dl_url_set_path_14212B8D0(&url, &rel);
+        dl_log_begin(&log, "dropping retry flag for download ID %s (%s, offset %s, size %s)", 3, 2335);
+        void* l1 = dl_log_int_1403DDEB0(&log, static_cast<int64_t>(dl->download_id));
+        void* l2 = dl_log_url_142586DD0(l1, &url);
+        void* l3 = dl_log_int_1403DDEB0(l2, static_cast<int64_t>(dl->m_req_offset));
+        dl_log_int_1403DDEB0(l3, static_cast<int64_t>(dl->m_req_size));
+        dl_log_end_1403DFB00(&log);
+        dl_log_flush_1403DDFD0(&log);
+        if (url.buf) dl_smem_free_plain_14020A400(url.buf);
+        if (rel.buf) dl_smem_free_plain_14020A400(rel.buf);
+        dl->m_retrying = 0;
+        dl->m_retry_host_slot = nullptr;
+        dl->m_retry_flag = 0;
+    } else if (dl_err) {
+        dl_mark_cancelled_14254EDB0(dl, static_cast<int>(dl_err));
+        dl_remove_fetch_14254F690(dl, fetch_id);
+        dl_release_shared(set_ref);
+        dl_release_shared(owner_ref);
+        return;
+    }
+
+    if (err && err != 1u) {
+        dl_remove_fetch_14254F690(dl, fetch_id);
+        dl_release_shared(set_ref);
+        dl_release_shared(owner_ref);
+        return;
+    }
+
+    --dl->m_active_fetch_count;
+    if (err) {
+        dl_remove_fetch_14254F690(dl, fetch_id);
+        dl_release_shared(set_ref);
+        dl_release_shared(owner_ref);
+        return;
+    }
+
+    bool retry_tick = false;
+    if (!dl->m_complete) {
+        if (dl->m_expected_size == ~0ULL || dl->m_offset - dl->m_req_offset == dl->m_expected_size) {
+            *dl->status_out = 0;
+            dl_complete_download_142550160(dl, 0, fetch_id);
+        } else {
+            dl_log_begin(&log, "download %d incomplete as fetch ID %d completes (request offset/size %d/%s, download size %d, complete %d)", 0, 2385);
+            u64 got = dl->m_offset - dl->m_req_offset;
+            void* a1 = dl_log_int_1403DDEB0(&log, static_cast<int64_t>(dl->download_id));
+            void* a2 = dl_log_int_1403DDEB0(a1, static_cast<int64_t>(fetch_id));
+            void* a3 = dl_log_int_1403DDEB0(a2, static_cast<int64_t>(dl->m_req_offset));
+            void* a4 = dl_log_int_1403DDEB0(a3, static_cast<int64_t>(dl->m_req_size));
+            void* a5 = dl_log_int_1403DDEB0(a4, static_cast<int64_t>(dl->m_expected_size));
+            dl_log_int_1403DDEB0(a5, static_cast<int64_t>(got));
+            dl_log_end_1403DFB00(&log);
+            dl_log_flush_1403DDFD0(&log);
+            retry_tick = true;
+        }
+    }
+
+    if (dl->m_retrying) {
+        if (!dl->m_retry_host_slot) dl_assert_1402044D0(-2062548858, 0, 0, "m_retryHost != nullptr");
+        int64_t now = dl_perf_ms_1404E46F0(dl_perf_counter_1404E4780());
+        int64_t exp = now + static_cast<int64_t>(owner->cfg_208);
+        auto* rq = reinterpret_cast<DlListHead*>(reinterpret_cast<u8*>(dl->m_retry_host_slot) + 128);
+        DlListNode* n = dl_retry_alloc_142554300(rq);
+        if (n) dl_retry_entry_done_142557310(&n->value, reinterpret_cast<u8*>(dl) + 32, &exp);
+        n->prev = rq->prev;
+        n->next = reinterpret_cast<DlListNode*>(rq);
+        rq->prev = n;
+        n->prev->next = n;
+        ++*reinterpret_cast<u64*>(reinterpret_cast<u8*>(rq) + 16);
+    }
+
+    dl_remove_fetch_14254F690(dl, fetch_id);
+    if (dl->m_complete) {
+        dl_retire_download_142551DE0(dl, &owner);
+    } else if (retry_tick) {
+        dl_tick_1425520E0(owner);
+    }
+    dl_release_shared(set_ref);
+    dl_release_shared(owner_ref);
 }
 
 } // namespace wow
