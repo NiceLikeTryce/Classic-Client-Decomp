@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90469 / 228689 (39.56%)
-- **Matched bytes (100% byte-exact)**: 11529336 / 40046725 (28.79%)
-- **Logic-verified equivalent**: 451 functions (279271 bytes -> **29.49%** total rebuilt)
-- **Work in progress**: 110353 functions (21844150 bytes)
+- **Matched functions (100% byte-exact)**: 90469 / 228680 (39.56%)
+- **Matched bytes (100% byte-exact)**: 11529336 / 40046791 (28.79%)
+- **Logic-verified equivalent**: 453 functions (291367 bytes -> **29.52%** total rebuilt)
+- **Work in progress**: 110342 functions (21835346 bytes)
 
 ## Top Modules / Blocks
 
@@ -44,10 +44,10 @@
 | `src/bnet/proto_merge_oneof.cpp` | 9 | 9689 | 9 | 0 |
 | `src/bnet/proto_merge_types.cpp` | 15 | 15440 | 15 | 0 |
 | `src/bnet/proto_merge_wire.cpp` | 10 | 8668 | 10 | 0 |
+| `src/bnet/protobuf_descriptor_builder.cpp` | 2 | 12096 | 0 | 0 |
 | `src/bnet/rapidjson_doc.cpp` | 23 | 4781 | 23 | 0 |
 | `src/bnet/reflection_ops.cpp` | 5 | 3105 | 5 | 0 |
 | `src/bnet/repeated_field.cpp` | 35 | 12770 | 35 | 0 |
 | `src/bnet/report_service.cpp` | 1 | 1236 | 1 | 0 |
 | `src/bnet/report_types.cpp` | 2 | 2692 | 2 | 0 |
-| `src/bnet/rpc_types.cpp` | 1 | 3072 | 1 | 0 |
-| ... (1417 more blocks in `progress.json`) | | | | |
+| ... (1418 more blocks in `progress.json`) | | | | |
