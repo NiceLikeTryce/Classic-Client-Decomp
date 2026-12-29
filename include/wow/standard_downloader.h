@@ -171,13 +171,17 @@ struct DlDownloadState {
     int           pad0C;
     u64           pad10;
     u64           download_id;
-    u8            pad20[0xC8];
+    u32           kind;
+    u32           pad24;
+    const char*   server_set_name;
+    u8            req_url[184];
     u64           m_req_path_ptr;
     u64           m_req_path_len;
-    u8            padF8[0x10];
+    u64           padF8;
+    u64           m_req_tag;
     u64           m_req_offset;
     u64           m_req_size;
-    u8            pad118[4];
+    u32           m_req_priority;
     u32           flags;
     void*         target;
     u32*          status_out;
@@ -186,13 +190,13 @@ struct DlDownloadState {
     u8            m_complete;
     u8            m_rejected;
     u8            m_retrying;
-    u8            pad13C;
+    u8            m_use_fallback;
     u8            m_retired_tracked;
     u8            pad13E[0x02];
     DlHostInfo**  m_retry_host_slot;
     u64           m_offset;
     u64           m_expected_size;
-    u8            pad158[0x08];
+    u64           m_total_size;
     u8            m_target_ctx[0xFFFC];
     u32           pad1015C;
     u64           m_buffer_offset;
@@ -266,6 +270,107 @@ struct DlRbNode {
 static_assert(sizeof(DlRbNode) == 80, "DlRbNode must be 80 bytes");
 static_assert(offsetof(DlRbNode, key) == 32, "key at +32");
 static_assert(offsetof(DlRbNode, mask) == 72, "mask at +72");
+
+struct DlHostAddr {
+    u64 a;
+    u64 b;
+    u64 c;
+    u32 d;
+    u32 pad1C;
+};
+static_assert(sizeof(DlHostAddr) == 32, "DlHostAddr must be 32 bytes");
+
+struct DlFullUrl {
+    u64   header[17];
+    void* alloc_buf;
+    u64   alloc_pad;
+    u64   scheme_ptr;
+    u64   field_A0;
+    u64   field_A8;
+    u32   field_B0;
+    u32   padB4;
+    u64   field_B8;
+    u64   field_C0;
+    u64   field_C8;
+};
+static_assert(sizeof(DlFullUrl) == 208, "DlFullUrl must be 208 bytes");
+static_assert(offsetof(DlFullUrl, alloc_buf) == 136, "alloc_buf at +136");
+static_assert(offsetof(DlFullUrl, scheme_ptr) == 152, "scheme_ptr at +152");
+
+struct DlServerEntry {
+    u8    pad00[16];
+    u8    base_url[212];
+    u8    is_fallback;
+    u8    padE5[11];
+    void* fetcher_iface;
+    u64   padF8;
+    u8    is_proxy;
+};
+static_assert(offsetof(DlServerEntry, base_url) == 16, "base_url at +16");
+static_assert(offsetof(DlServerEntry, is_fallback) == 228, "is_fallback at +228");
+static_assert(offsetof(DlServerEntry, fetcher_iface) == 240, "fetcher_iface at +240");
+static_assert(offsetof(DlServerEntry, is_proxy) == 256, "is_proxy at +256");
+
+struct DlFetchHostEntry {
+    DlServerEntry* server;
+    DlHostAddr     addr;
+};
+
+struct DlFetchParams {
+    u32               op_kind;
+    u32               pad04;
+    DlHostAddr        host_addr;
+    DlFullUrl         url;
+    u64               offset;
+    u64               size;
+    int64_t           unk_neg1;
+    u64               tag;
+    u32               priority;
+    u32               fetch_flags;
+    DlFetchHostEntry* host_entry;
+};
+static_assert(offsetof(DlFetchParams, host_addr) == 8, "host_addr at +8");
+static_assert(offsetof(DlFetchParams, url) == 40, "url at +40");
+static_assert(offsetof(DlFetchParams, offset) == 248, "offset at +248");
+static_assert(offsetof(DlFetchParams, size) == 256, "size at +256");
+static_assert(offsetof(DlFetchParams, tag) == 272, "tag at +272");
+static_assert(offsetof(DlFetchParams, fetch_flags) == 284, "fetch_flags at +284");
+static_assert(offsetof(DlFetchParams, host_entry) == 288, "host_entry at +288");
+
+struct DlFetchCbTask {
+    void*         vtable;
+    u8            flag;
+    u8            pad09[3];
+    volatile long refs;
+    u64           payload;
+};
+static_assert(sizeof(DlFetchCbTask) == 24, "DlFetchCbTask must be 24 bytes");
+
+struct DlBeginResource {
+    DlHostAddr addr;
+    DlFullUrl  url;
+    u64        offset;
+    u64        size;
+    u64        total_size;
+};
+static_assert(offsetof(DlBeginResource, url) == 32, "url at +32");
+static_assert(offsetof(DlBeginResource, offset) == 240, "offset at +240");
+static_assert(offsetof(DlBeginResource, size) == 248, "size at +248");
+static_assert(offsetof(DlBeginResource, total_size) == 256, "total_size at +256");
+
+struct DlBeginMeta {
+    u64 download_id;
+    u64 offset;
+    u64 expected_size;
+    u64 total_size;
+};
+
+struct DlRelUrlBuf {
+    u8    raw[136];
+    void* alloc_buf;
+    u8    tail[64];
+};
+static_assert(offsetof(DlRelUrlBuf, alloc_buf) == 136, "alloc_buf at +136");
 
 struct DlRbTree {
     DlRbNode* root;
@@ -481,7 +586,9 @@ struct StandardDownloader {
     u64              pad550;
     u64              pad558;
     DlRbTree         no_cache_methods;
+    u64              fallback_download_count;
 };
+static_assert(offsetof(StandardDownloader, fallback_download_count) == 1416, "fallback_download_count at +1416");
 static_assert(offsetof(StandardDownloader, host_lock) == 16, "host_lock at +16");
 static_assert(offsetof(StandardDownloader, dep_d) == 88, "dep_d at +88");
 static_assert(offsetof(StandardDownloader, host_tracker) == 104, "host_tracker at +104");

@@ -1,6 +1,7 @@
 // Blizzard bnl_downloader StandardDownloaderImpl.cpp (WowClassic 1.14.2, Tier 1 data).
 // Covers 0x1425538B0 (1,975B), 0x14254C710 (487B), 0x142551FA0 (455B) = 2,917B (zero protected overlaps).
 #include "wow/standard_downloader.h"
+#include <cstring>
 #include <intrin.h>
 
 namespace wow {
@@ -61,7 +62,15 @@ extern "C" {
     void  dl_host_penalty_142554CB0(void* tracker, const void* cfg, const int64_t* now);
     void  dl_url_make_rel_14212BEE0(void* out, int a2, int a3, int a4, int a5, u64 ptr, u64 len, u64 flags);
     void  dl_url_set_path_14212B8D0(DlUrlBuf* url, const void* rel);
+    void  dl_url_move_14212B350(void* dst, void* src);
     void  dl_complete_download_142550160(DlDownloadState* dl, u32 err, u64 fetch_id);
+    u8    dl_fallback_enabled_142559600();
+    u32   dl_select_hosts_1425517F0(StandardDownloader* self, DlSharedPtr* server_set, DlDownloadState* dl, int flags, DlFetchHostEntry** out_hosts, u64* out_num_hosts, u64* out_num_avail);
+    const char* dl_op_kind_str_14255E210(u32 op_kind);
+    const char* dl_select_err_str_14212B230(u32 err);
+    u8*   dl_find_fetch_by_id_14254FAC0(DlDownloadState* dl, u64 fetch_id);
+    void  dl_hasher_reset_140364A70(void* hasher);
+    extern void* g_dl_fetch_cb_vtable;
     extern void* g_dl_shutdown_waiter_ref_vtable;
     extern void* g_dl_fail_notify_vtable;
     extern void* g_dl_fail_cb_vtable;
@@ -1879,6 +1888,493 @@ extern "C" int64_t dl_start_download_14254E150(
     }
     dl_release_shared(set_ref);
     return dl_id;
+}
+
+static __forceinline void dl_log_from_host(const DlBeginResource* res, int level, int line) noexcept {
+    DlLogBuf log;
+    dl_log_begin(&log, " from %s, %s", level, line);
+    void* s = dl_log_host_1425712C0(&log, &res->addr);
+    dl_log_url_142586DD0(s, reinterpret_cast<const DlUrlBuf*>(&res->url));
+    dl_log_end_1403DFB00(&log);
+    dl_log_flush_1403DDFD0(&log);
+}
+
+// 0x142552420 (REAL_VA 0x142553020, 4,198B) - StandardDownloaderImpl::StartFetch
+extern "C" void dl_start_fetch_142553020(StandardDownloader* self, DlDownloadState* dl, int flags) noexcept {
+    DlFetchParams params{};
+    params.op_kind = 1;
+    params.offset = 0;
+    params.size = ~0ULL;
+    params.unk_neg1 = -1;
+    params.tag = dl->m_req_tag;
+    params.fetch_flags = dl->m_retrying ? 2u : 0u;
+
+    const char* path = reinterpret_cast<const char*>(dl->m_req_path_ptr);
+    u64 path_len = 0;
+    if (path && *path) {
+        while (path[path_len]) ++path_len;
+    }
+    DlSmallStr key{};
+    dl_small_str_ctor_140200210(&key, path, path_len);
+
+    // Lower-bound lookup in self->no_cache_methods RB-tree
+    DlRbNode* end_node = reinterpret_cast<DlRbNode*>(&self->no_cache_methods);
+    DlRbNode* cur = self->no_cache_methods.root;
+    DlRbNode* best = end_node;
+    while (cur) {
+        auto* kdata = *reinterpret_cast<const char* const*>(cur->key);
+        u64 klen = *reinterpret_cast<const u64*>(cur->key + 8);
+        size_t n = key.size < klen ? static_cast<size_t>(key.size) : static_cast<size_t>(klen);
+        int cmp = n ? std::memcmp(kdata, key.data, n) : 0;
+        bool less = cmp != 0 ? (cmp < 0) : (static_cast<int>(klen) - static_cast<int>(key.size) < 0);
+        if (less) {
+            cur = cur->right;
+        } else {
+            best = cur;
+            cur = cur->left;
+        }
+    }
+    if (best != end_node) {
+        auto* kdata = *reinterpret_cast<const char* const*>(best->key);
+        u64 klen = *reinterpret_cast<const u64*>(best->key + 8);
+        size_t n = klen < key.size ? static_cast<size_t>(klen) : static_cast<size_t>(key.size);
+        int cmp = n ? std::memcmp(key.data, kdata, n) : 0;
+        bool less = cmp != 0 ? (cmp < 0) : (static_cast<int>(key.size) - static_cast<int>(klen) < 0);
+        if (less) best = end_node;
+    }
+    if (key.cap_bits >= 0) {
+        dl_smem_free_14020B190(key.data, ".D", -6, 0);
+    }
+    if (best != end_node) {
+        params.fetch_flags |= best->mask;
+    }
+
+    DlSharedPtr server_set{};
+    if (!dl_lock_weak(dl->m_set_ref, dl->m_set_ptr, &server_set.ptr, &server_set.ref)) {
+        if (params.url.alloc_buf) dl_smem_free_plain_14020A400(params.url.alloc_buf);
+        return;
+    }
+
+    if (server_set.ptr) {
+        dl->m_use_fallback = ((params.fetch_flags & 6u) == 6u && dl_fallback_enabled_142559600()) ? 1u : 0u;
+        DlFetchHostEntry* hosts[4]{};
+        u64 num_hosts = 0;
+        u64 num_avail = 0;
+        u32 sel_err = dl_select_hosts_1425517F0(self, &server_set, dl, flags, hosts, &num_hosts, &num_avail);
+        if (num_hosts > num_avail && !sel_err) {
+            dl_assert_1402044D0(-2062548858, 0, 0, "numHosts <= numHostsAvailable || error != DOWNLOAD_OK");
+        }
+        if (sel_err) {
+            DlLogBuf log;
+            dl_log_begin(&log, "failed to select host for download %d: %s", 4, 917);
+            const char* estr = dl_select_err_str_14212B230(sel_err);
+            void* s = dl_log_int_1403DDEB0(&log, static_cast<int64_t>(dl->download_id));
+            dl_log_str_1403DDDA0(s, estr);
+            dl_log_end_1403DFB00(&log);
+            dl_log_flush_1403DDFD0(&log);
+            dl_mark_cancelled_14254EDB0(dl, static_cast<int>(sel_err));
+            dl_release_shared(server_set.ref);
+            if (params.url.alloc_buf) dl_smem_free_plain_14020A400(params.url.alloc_buf);
+            return;
+        }
+        if (!num_hosts) {
+            if (dl->m_fetch_count) {
+                DlLogBuf log;
+                dl_log_begin(&log, "no additional hosts available for download %d", 0, 944);
+                dl_log_int_1403DDEB0(&log, static_cast<int64_t>(dl->download_id));
+                dl_log_end_1403DFB00(&log);
+                dl_log_flush_1403DDFD0(&log);
+            } else {
+                DlListNode* active_end = reinterpret_cast<DlListNode*>(&self->active_downloads.head);
+                DlListNode* it = self->active_downloads.head.next;
+                while (it != active_end && it->value != dl) it = it->next;
+                if (it == active_end) {
+                    dl_assert_1402044D0(-2062548858, 0, 0, "it != m_activeDownloads.end()");
+                }
+                DlListNode* pend_end = reinterpret_cast<DlListNode*>(&self->pending_downloads.head);
+                if (pend_end != it && pend_end != it->next) {
+                    ++self->pending_downloads.count;
+                    --self->active_downloads.count;
+                    DlListNode* nxt = it->next;
+                    it->prev->next = nxt;
+                    nxt->prev->next = pend_end;
+                    pend_end->prev->next = it;
+                    DlListNode* old_prev = pend_end->prev;
+                    pend_end->prev = nxt->prev;
+                    nxt->prev = it->prev;
+                    it->prev = old_prev;
+                }
+                DlLogBuf log;
+                dl_log_begin(&log, "no host available for download %d, moved to pending", 1, 939);
+                dl_log_int_1403DDEB0(&log, static_cast<int64_t>(dl->download_id));
+                dl_log_end_1403DFB00(&log);
+                dl_log_flush_1403DDFD0(&log);
+            }
+            dl_release_shared(server_set.ref);
+            if (params.url.alloc_buf) dl_smem_free_plain_14020A400(params.url.alloc_buf);
+            return;
+        }
+
+        u64 max_per_host = self->cfg_230;
+        u64 max_attempts = self->cfg_228;
+        if (!dl->m_retrying) max_per_host *= num_avail;
+        if (max_per_host < max_attempts) max_attempts = max_per_host;
+
+        if (dl->m_active_fetch_count >= max_attempts || dl->m_retry_flag) {
+            DlLogBuf log;
+            dl_log_begin(&log, "fetch limit exceeded for download ID %d (%d/%d attempts)", 2, 963);
+            void* s = dl_log_int_1403DDEB0(&log, static_cast<int64_t>(dl->download_id));
+            s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(dl->m_active_fetch_count));
+            dl_log_int_1403DDEB0(s, static_cast<int64_t>(max_attempts));
+            dl_log_end_1403DFB00(&log);
+            dl_log_flush_1403DDFD0(&log);
+            dl->m_retry_flag = 1;
+            if (!dl->m_fetch_count) {
+                DlLogBuf flog;
+                dl_log_begin(&flog, "failing download ID %d: fetch limit exceeded", 4, 971);
+                dl_log_int_1403DDEB0(&flog, static_cast<int64_t>(dl->download_id));
+                dl_log_end_1403DFB00(&flog);
+                dl_log_flush_1403DDFD0(&flog);
+                dl_mark_cancelled_14254EDB0(dl, 8);
+            }
+            dl_release_shared(server_set.ref);
+            if (params.url.alloc_buf) dl_smem_free_plain_14020A400(params.url.alloc_buf);
+            return;
+        }
+
+        if (dl->kind == 1 && (dl->flags & 4u) && dl->m_offset != dl->m_req_offset) {
+            dl->m_offset = dl->m_req_offset;
+            DlLogBuf log;
+            dl_log_begin(&log, "dynamic content, restarting at offset %d", 0, 993);
+            dl_log_int_1403DDEB0(&log, static_cast<int64_t>(dl->m_offset));
+            dl_log_end_1403DFB00(&log);
+            dl_log_flush_1403DDFD0(&log);
+        }
+
+        if (dl->kind == 1) {
+            params.op_kind = 1;
+            u64 rem = dl->m_expected_size != ~0ULL ? dl->m_expected_size : dl->m_req_size;
+            if (dl->m_offset > dl->m_req_offset) {
+                params.offset = dl->m_offset;
+                if (dl->m_req_size == ~0ULL) {
+                    rem = ~0ULL;
+                } else {
+                    if (dl->m_offset - dl->m_req_offset > rem) {
+                        dl_assert_1402044D0(-2062548858, 0, 0, "download.m_offset - download.m_request.offset <= size");
+                    }
+                    rem += dl->m_req_offset - dl->m_offset;
+                }
+            } else {
+                params.offset = dl->m_req_offset;
+            }
+            params.size = rem;
+        } else if (dl->kind == 2) {
+            params.op_kind = 2;
+        } else {
+            dl_mark_cancelled_14254EDB0(dl, 3);
+            dl_release_shared(server_set.ref);
+            if (params.url.alloc_buf) dl_smem_free_plain_14020A400(params.url.alloc_buf);
+            return;
+        }
+
+        params.priority = dl->m_req_priority;
+        if ((dl->flags & 6u) && num_hosts > 1) {
+            DlLogBuf log;
+            dl_log_begin(&log, "download %d restricted to one fetch operation", 2, 1048);
+            dl_log_int_1403DDEB0(&log, static_cast<int64_t>(dl->download_id));
+            dl_log_end_1403DFB00(&log);
+            dl_log_flush_1403DDFD0(&log);
+            num_hosts = 1;
+        }
+
+        for (u64 i = 0; i < num_hosts; ++i) {
+            DlFetchHostEntry* entry = hosts[i];
+            if (dl->m_active_fetch_count >= max_attempts) {
+                dl->m_retry_flag = 1;
+                DlRelUrlBuf rel{};
+                dl_url_make_rel_14212BEE0(&rel, 0, 0, 0, 0, dl->m_req_path_ptr, dl->m_req_path_len, 0);
+                DlFullUrl combined{};
+                dl_url_copy_14212B4B0(reinterpret_cast<DlUrlBuf*>(&combined), entry->server->base_url);
+                dl_url_set_path_14212B8D0(reinterpret_cast<DlUrlBuf*>(&combined), &rel);
+                DlLogBuf log;
+                dl_log_begin(&log, "fetch attempt limit reached for download request ID %d, (%s, offset %s, size %s, %d/%d attempts)", 3, 1062);
+                void* s = dl_log_int_1403DDEB0(&log, static_cast<int64_t>(dl->download_id));
+                s = dl_log_url_142586DD0(s, reinterpret_cast<const DlUrlBuf*>(&combined));
+                s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(dl->m_req_offset));
+                s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(dl->m_req_size));
+                s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(dl->m_active_fetch_count));
+                dl_log_int_1403DDEB0(s, static_cast<int64_t>(max_attempts));
+                dl_log_end_1403DFB00(&log);
+                dl_log_flush_1403DDFD0(&log);
+                if (combined.alloc_buf) dl_smem_free_plain_14020A400(combined.alloc_buf);
+                if (rel.alloc_buf) dl_smem_free_plain_14020A400(rel.alloc_buf);
+                break;
+            }
+
+            params.host_entry = entry;
+            ++dl->m_active_fetch_count;
+            params.host_addr = entry->addr;
+
+            DlRelUrlBuf rel{};
+            dl_url_make_rel_14212BEE0(&rel, 0, 0, 0, 0, dl->m_req_path_ptr, dl->m_req_path_len, 0);
+            DlFullUrl tmp{};
+            dl_url_copy_14212B4B0(reinterpret_cast<DlUrlBuf*>(&tmp), entry->server->base_url);
+            dl_url_set_path_14212B8D0(reinterpret_cast<DlUrlBuf*>(&tmp), &rel);
+            dl_url_move_14212B350(&params.url, &tmp);
+            if (tmp.alloc_buf) dl_smem_free_plain_14020A400(tmp.alloc_buf);
+            if (rel.alloc_buf) dl_smem_free_plain_14020A400(rel.alloc_buf);
+
+            if (entry->server->is_proxy) {
+                if (!params.url.scheme_ptr) {
+                    DlFullUrl http_base{};
+                    dl_url_init_14212B630(reinterpret_cast<DlUrlBuf*>(&http_base), "http:");
+                    DlFullUrl merged{};
+                    dl_url_copy_14212B4B0(reinterpret_cast<DlUrlBuf*>(&merged), &http_base);
+                    dl_url_set_path_14212B8D0(reinterpret_cast<DlUrlBuf*>(&merged), &params.url);
+                    dl_url_move_14212B350(&params.url, &merged);
+                    if (merged.alloc_buf) dl_smem_free_plain_14020A400(merged.alloc_buf);
+                    if (http_base.alloc_buf) dl_smem_free_plain_14020A400(http_base.alloc_buf);
+                }
+                params.fetch_flags |= 1u;
+            }
+
+            if (entry->server->is_fallback) {
+                ++self->fallback_download_count;
+                DlLogBuf log;
+                dl_log_begin(&log, "Download by using fallback server: %s(%s), offset=%d, size=%d", 2, 1088);
+                void* s = dl_log_host_1425712C0(&log, &params.host_addr);
+                s = dl_log_url_142586DD0(s, reinterpret_cast<const DlUrlBuf*>(&params.url));
+                s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(params.offset));
+                dl_log_int_1403DDEB0(s, static_cast<int64_t>(params.size));
+                dl_log_end_1403DFB00(&log);
+                dl_log_flush_1403DDFD0(&log);
+            }
+
+            {
+                DlLogBuf log;
+                dl_log_begin(&log, "requesting resource '%s' from host address %s, tag %d, %s, offset=%d, size=%d", 0, 1095);
+                const char* kind_str = dl_op_kind_str_14255E210(params.op_kind);
+                void* s = dl_log_url_142586DD0(&log, reinterpret_cast<const DlUrlBuf*>(&params.url));
+                s = dl_log_host_1425712C0(static_cast<DlLogBuf*>(s), &params.host_addr);
+                s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(params.tag));
+                s = dl_log_str_1403DDDA0(s, kind_str);
+                s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(params.offset));
+                dl_log_int_1403DDEB0(s, static_cast<int64_t>(params.size));
+                dl_log_end_1403DFB00(&log);
+                dl_log_flush_1403DDFD0(&log);
+            }
+
+            auto* cb = static_cast<DlFetchCbTask*>(dl_alloc_142546610(sizeof(DlFetchCbTask)));
+            if (cb) {
+                cb->refs = 0;
+                cb->flag = 0;
+                cb->vtable = &g_dl_fetch_cb_vtable;
+                cb->payload = 0;
+                _InterlockedExchangeAdd(&cb->refs, 1);
+            }
+            void* fetcher = entry->server->fetcher_iface;
+            using StartFetchFn = int64_t (*)(void*, DlFetchParams*, DlDownloadState*, u64*, DlFetchCbTask**);
+            int64_t ok = reinterpret_cast<StartFetchFn>((*reinterpret_cast<void***>(fetcher))[1])(
+                fetcher, &params, dl, cb ? &cb->payload : nullptr, &cb);
+            if (cb && _InterlockedExchangeAdd(&cb->refs, -1) == 1) {
+                using DelFn = void (*)(DlFetchCbTask*);
+                reinterpret_cast<DelFn>((*reinterpret_cast<void***>(cb))[0])(cb);
+            }
+            if (!ok) {
+                DlLogBuf log;
+                dl_log_begin(&log, "failed to start fetch operation for download %d", 4, 1106);
+                dl_log_int_1403DDEB0(&log, static_cast<int64_t>(dl->download_id));
+                dl_log_end_1403DFB00(&log);
+                dl_log_flush_1403DDFD0(&log);
+                dl_mark_cancelled_14254EDB0(dl, 2);
+                break;
+            }
+        }
+    }
+
+    dl_release_shared(server_set.ref);
+    if (params.url.alloc_buf) dl_smem_free_plain_14020A400(params.url.alloc_buf);
+}
+
+// 0x14254A4A0 (REAL_VA 0x14254B0A0, 3,234B) - StandardDownloaderImpl::Begin
+extern "C" u8 dl_begin_14254B0A0(DlDownloadState* dl, u64 fetch_id, const DlBeginResource* res) noexcept {
+    {
+        DlLogBuf log;
+        dl_log_begin(&log, "Begin() called for fetch ID %d of download %d: resource.offset=%d, resource.size=%d, resource.totalSize=%d", 0, 1753);
+        void* s = dl_log_int_1403DDEB0(&log, static_cast<int64_t>(fetch_id));
+        s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(dl->download_id));
+        s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(res->offset));
+        s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(res->size));
+        dl_log_int_1403DDEB0(s, static_cast<int64_t>(res->total_size));
+        dl_log_end_1403DFB00(&log);
+        dl_log_flush_1403DDFD0(&log);
+    }
+
+    if (dl->m_rejected) return 0;
+
+    if (res->offset < dl->m_req_offset) {
+        const char* set_name = dl->server_set_name ? dl->server_set_name : "default";
+        DlLogBuf log;
+        dl_log_begin(&log, "data rejected for set '%s', path '%s', offset %d: received resource offset %d", 4, 1777);
+        void* s = dl_log_str_1403DDDA0(&log, set_name);
+        s = dl_log_url_142586DD0(s, reinterpret_cast<const DlUrlBuf*>(dl->req_url));
+        s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(dl->m_req_offset));
+        dl_log_int_1403DDEB0(s, static_cast<int64_t>(res->offset));
+        dl_log_end_1403DFB00(&log);
+        dl_log_flush_1403DDFD0(&log);
+        dl_log_from_host(res, 4, 1782);
+        return 0;
+    }
+
+    if (res->offset > dl->m_offset) {
+        const char* set_name = dl->server_set_name ? dl->server_set_name : "default";
+        DlLogBuf log;
+        dl_log_begin(&log, "data rejected for set '%s', path '%s': skipped content", 4, 1793);
+        void* s = dl_log_str_1403DDDA0(&log, set_name);
+        dl_log_url_142586DD0(s, reinterpret_cast<const DlUrlBuf*>(dl->req_url));
+        dl_log_end_1403DFB00(&log);
+        dl_log_flush_1403DDFD0(&log);
+        dl_log_from_host(res, 4, 1796);
+        return 0;
+    }
+
+    u8* fetch_payload = dl_find_fetch_by_id_14254FAC0(dl, fetch_id);
+    auto* fetch_node = reinterpret_cast<DlFetchNode*>(fetch_payload - offsetof(DlFetchNode, fetch_id));
+
+    if (dl->m_started) {
+        if (dl->m_total_size == ~0ULL && res->total_size != ~0ULL) {
+            dl->m_total_size = res->total_size;
+        }
+        u64 exp_sz = dl->m_expected_size;
+        if (exp_sz == ~0ULL && res->total_size != ~0ULL) {
+            exp_sz = res->total_size - res->offset;
+            if (dl->m_req_size < exp_sz) exp_sz = dl->m_req_size;
+            dl->m_expected_size = exp_sz;
+        }
+        if (exp_sz < res->size && res->size != ~0ULL) {
+            if (dl->flags & 4u) {
+                DlLogBuf log;
+                dl_log_begin(&log, "adjusting download size for fetch ID %d of download %d to %d (dynamic content)", 2, 1895);
+                void* s = dl_log_int_1403DDEB0(&log, static_cast<int64_t>(fetch_id));
+                s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(dl->download_id));
+                dl_log_int_1403DDEB0(s, static_cast<int64_t>(res->size));
+                dl_log_end_1403DFB00(&log);
+                dl_log_flush_1403DDFD0(&log);
+                dl->m_expected_size = res->size;
+            } else {
+                DlLogBuf log;
+                dl_log_begin(&log, "inconsistent download size reported for fetch ID %d of download %d (expected %d, got %d)", 3, 1882);
+                void* s = dl_log_int_1403DDEB0(&log, static_cast<int64_t>(fetch_id));
+                s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(dl->download_id));
+                s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(dl->m_expected_size));
+                dl_log_int_1403DDEB0(s, static_cast<int64_t>(res->size));
+                dl_log_end_1403DFB00(&log);
+                dl_log_flush_1403DDFD0(&log);
+                dl_log_from_host(res, 3, 1887);
+            }
+        }
+        if (dl->m_total_size != res->total_size && res->total_size != ~0ULL) {
+            if (dl->flags & 4u) {
+                DlLogBuf log;
+                dl_log_begin(&log, "adjusting download size for fetch ID %d of download %d to %d (dynamic content)", 2, 1921);
+                void* s = dl_log_int_1403DDEB0(&log, static_cast<int64_t>(fetch_id));
+                s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(dl->download_id));
+                dl_log_int_1403DDEB0(s, static_cast<int64_t>(res->total_size));
+                dl_log_end_1403DFB00(&log);
+                dl_log_flush_1403DDFD0(&log);
+                dl->m_total_size = res->total_size;
+            } else {
+                DlLogBuf log;
+                dl_log_begin(&log, "inconsistent resource size reported for fetch ID %d of download %d (expected %d, got %d)", 3, 1908);
+                void* s = dl_log_int_1403DDEB0(&log, static_cast<int64_t>(fetch_id));
+                s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(dl->download_id));
+                s = dl_log_int_1403DDEB0(s, static_cast<int64_t>(dl->m_total_size));
+                dl_log_int_1403DDEB0(s, static_cast<int64_t>(res->total_size));
+                dl_log_end_1403DFB00(&log);
+                dl_log_flush_1403DDFD0(&log);
+                dl_log_from_host(res, 3, 1913);
+            }
+        }
+    } else {
+        if (dl->m_complete) {
+            dl_assert_1402044D0(-2062548858, 0, 0, "!m_complete");
+        }
+        u64 exp_sz = ~0ULL;
+        if (res->total_size != ~0ULL) {
+            exp_sz = res->total_size - res->offset;
+            if (dl->m_req_size < exp_sz) exp_sz = dl->m_req_size;
+        }
+        DlBeginMeta meta{ dl->download_id, dl->m_req_offset, exp_sz, res->total_size };
+        using BeginTargetFn = u8 (*)(void*, u64, const DlBeginMeta*);
+        if (!reinterpret_cast<BeginTargetFn>((*reinterpret_cast<void***>(dl->target))[2])(dl->target, dl->download_id, &meta)) {
+            DlLogBuf log;
+            dl_log_begin(&log, "download rejected by target on Begin", 2, 1829);
+            dl_log_end_1403DFB00(&log);
+            dl_log_flush_1403DDFD0(&log);
+            dl->m_rejected = 1;
+            return 0;
+        }
+        dl->m_expected_size = exp_sz;
+        dl->m_total_size = res->total_size;
+        dl->m_started = 1;
+        if (dl->m_retrying) {
+            if (dl->m_retry_host_slot) {
+                dl_assert_1402044D0(-2062548858, 0, 0, "m_retryHost == nullptr");
+            }
+            dl_hasher_reset_140364A70(dl->m_hasher);
+            dl->m_retry_host_slot = reinterpret_cast<DlHostInfo**>(fetch_node->host);
+            for (DlFetchNode* n = dl->m_fetch_head.next;
+                 n != reinterpret_cast<DlFetchNode*>(&dl->m_fetch_head);
+                 n = n->next) {
+                if (!n->cancelled && n->fetch_id != fetch_id &&
+                    reinterpret_cast<DlHostInfo**>(n->host) != dl->m_retry_host_slot) {
+                    u32 err = dl_cancel_fetch_14254B730(dl, n->fetch_id);
+                    if (err) {
+                        dl_log_cancel_err(n->fetch_id, err, 1855);
+                        dl_log_from_host(res, 4, 1858);
+                    }
+                    n->cancelled = 1;
+                }
+            }
+        }
+    }
+
+    int64_t now = dl_perf_ms_1404E46F0(dl_perf_counter_1404E4780());
+    fetch_node->last_data_time = now;
+    fetch_node->last_penalty_time = now;
+    fetch_node->has_data = 1;
+    fetch_node->start_soft_timeout = 0;
+    if (fetch_node->data_soft_timeout) {
+        dl_assert_1402044D0(-2062548858, 0, 0, "!fetch.dataTimeout");
+    }
+
+    if (dl->kind == 2 && !dl->m_complete) {
+        DlLogBuf log;
+        dl_log_begin(&log, "download ID %d (size request) complete on Begin() call", 1, 1940);
+        dl_log_int_1403DDEB0(&log, static_cast<int64_t>(dl->download_id));
+        dl_log_end_1403DFB00(&log);
+        dl_log_flush_1403DDFD0(&log);
+        *dl->status_out = 0;
+        dl_complete_download_142550160(dl, 0, fetch_id);
+    }
+
+    void* owner_ptr = nullptr;
+    DlRefCount* owner_ref = nullptr;
+    if (dl_lock_weak(dl->m_owner_ref, dl->m_owner, &owner_ptr, &owner_ref)) {
+        if (owner_ptr) {
+            auto* owner = static_cast<StandardDownloader*>(owner_ptr);
+            dl_lock_1404E0D10(owner->listener_lock);
+            void** it = owner->listeners_begin;
+            void** end = it + owner->listeners_count;
+            for (; it != end; ++it) {
+                using NotifyFn = void (*)(void*);
+                reinterpret_cast<NotifyFn>((*reinterpret_cast<void***>(*it))[5])(*it);
+            }
+            dl_unlock_1404E0D40(owner->listener_lock);
+        }
+        dl_release_shared(owner_ref);
+    }
+    return 1;
 }
 
 } // namespace wow
