@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90396 / 229201 (39.44%)
-- **Matched bytes (100% byte-exact)**: 11518134 / 40109967 (28.72%)
-- **Logic-verified equivalent**: 0 functions (0 bytes -> **28.72%** total rebuilt)
-- **Work in progress**: 111136 functions (22120114 bytes)
+- **Matched functions (100% byte-exact)**: 90450 / 229218 (39.46%)
+- **Matched bytes (100% byte-exact)**: 11525631 / 40108474 (28.74%)
+- **Logic-verified equivalent**: 0 functions (0 bytes -> **28.74%** total rebuilt)
+- **Work in progress**: 111114 functions (22113766 bytes)
 
 ## Top Modules / Blocks
 
@@ -28,6 +28,7 @@
 | `src/bnet/generated/bgs/low/pb/client/account_types.pb.cc` | 1 | 1527 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/club_request.pb.cc` | 1 | 3666 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/connection_service.pb.cc` | 1 | 498 | 1 | 0 |
+| `src/bnet/pb_new_sweep.cpp` | 54 | 7497 | 54 | 0 |
 | `src/bnet/proto_merge.cpp` | 37 | 19865 | 37 | 0 |
 | `src/bnet/proto_merge_ext.cpp` | 17 | 10617 | 17 | 0 |
 | `src/bnet/proto_merge_from.cpp` | 24 | 15396 | 24 | 0 |
@@ -49,5 +50,4 @@
 | `src/core/dynamic_string.cpp` | 15 | 1739 | 15 | 0 |
 | `src/core/function_map_dtor.cpp` | 3 | 436 | 3 | 0 |
 | `src/core/sort_algorithms.cpp` | 67 | 14848 | 67 | 0 |
-| `src/core/stl_and_engine` | 18 | 1003 | 18 | 0 |
-| ... (1380 more blocks in `progress.json`) | | | | |
+| ... (1381 more blocks in `progress.json`) | | | | |
