@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90712 / 226734 (40.01%)
-- **Matched bytes (100% byte-exact)**: 11822515 / 40080121 (29.50%)
-- **Logic-verified equivalent**: 762 functions (1240261 bytes -> **32.59%** total rebuilt)
-- **Work in progress**: 108329 functions (20897373 bytes)
+- **Matched functions (100% byte-exact)**: 90712 / 226603 (40.03%)
+- **Matched bytes (100% byte-exact)**: 11822515 / 40080371 (29.50%)
+- **Logic-verified equivalent**: 771 functions (1278777 bytes -> **32.69%** total rebuilt)
+- **Work in progress**: 108213 functions (20871125 bytes)
 
 ## Top Modules / Blocks
 
@@ -28,6 +28,7 @@
 | `src/bnet/bgs_rpc_stubs.cpp` | 70 | 18122 | 70 | 0 |
 | `src/bnet/blz_map_erase.cpp` | 4 | 1400 | 0 | 0 |
 | `src/bnet/bnet_account_types_pb.cpp` | 1 | 5001 | 0 | 0 |
+| `src/bnet/bnet_auth_submit.cpp` | 1 | 4376 | 0 | 0 |
 | `src/bnet/bnet_club_request_pb.cpp` | 1 | 11398 | 0 | 0 |
 | `src/bnet/bnet_parse_batch.cpp` | 5 | 3214 | 5 | 0 |
 | `src/bnet/bnet_web_auth.cpp` | 2 | 7373 | 0 | 0 |
@@ -49,5 +50,4 @@
 | `src/bnet/presence_map_clear.cpp` | 2 | 764 | 0 | 0 |
 | `src/bnet/proto_merge.cpp` | 37 | 19865 | 37 | 0 |
 | `src/bnet/proto_merge_batch2.cpp` | 4 | 1535 | 4 | 0 |
-| `src/bnet/proto_merge_ext.cpp` | 17 | 10617 | 17 | 0 |
-| ... (1608 more blocks in `progress.json`) | | | | |
+| ... (1617 more blocks in `progress.json`) | | | | |
