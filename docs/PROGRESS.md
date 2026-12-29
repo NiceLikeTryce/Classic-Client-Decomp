@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90712 / 225410 (40.24%)
-- **Matched bytes (100% byte-exact)**: 11822515 / 40054504 (29.52%)
-- **Logic-verified equivalent**: 852 functions (1555109 bytes -> **33.40%** total rebuilt)
-- **Work in progress**: 107201 functions (20636678 bytes)
+- **Matched functions (100% byte-exact)**: 90712 / 225265 (40.27%)
+- **Matched bytes (100% byte-exact)**: 11822515 / 40047407 (29.52%)
+- **Logic-verified equivalent**: 862 functions (1587447 bytes -> **33.49%** total rebuilt)
+- **Work in progress**: 107076 functions (20601944 bytes)
 
 ## Top Modules / Blocks
 
@@ -31,6 +31,8 @@
 | `src/bnet/bnet_auth_submit.cpp` | 1 | 4376 | 0 | 0 |
 | `src/bnet/bnet_club_request_pb.cpp` | 1 | 11398 | 0 | 0 |
 | `src/bnet/bnet_parse_batch.cpp` | 5 | 3214 | 5 | 0 |
+| `src/bnet/bnet_parse_cert_subject.cpp` | 1 | 3226 | 0 | 0 |
+| `src/bnet/bnet_parse_signing_certs.cpp` | 1 | 3235 | 0 | 0 |
 | `src/bnet/bnet_web_auth.cpp` | 2 | 7373 | 0 | 0 |
 | `src/bnet/channel_id.cpp` | 1 | 506 | 1 | 0 |
 | `src/bnet/club_client_rpc.cpp` | 22 | 9267 | 21 | 0 |
@@ -48,6 +50,4 @@
 | `src/bnet/generated/bgs/low/pb/client/club_request.pb.cc` | 1 | 3666 | 1 | 0 |
 | `src/bnet/generated/bgs/low/pb/client/connection_service.pb.cc` | 1 | 498 | 1 | 0 |
 | `src/bnet/jam_regional_chat_copy.cpp` | 1 | 3453 | 0 | 0 |
-| `src/bnet/pb_new_sweep.cpp` | 54 | 7497 | 54 | 0 |
-| `src/bnet/presence_map_clear.cpp` | 2 | 764 | 0 | 0 |
-| ... (1698 more blocks in `progress.json`) | | | | |
+| ... (1708 more blocks in `progress.json`) | | | | |
