@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90451 / 229054 (39.49%)
-- **Matched bytes (100% byte-exact)**: 11526823 / 40087884 (28.75%)
-- **Logic-verified equivalent**: 100 functions (48090 bytes -> **28.87%** total rebuilt)
-- **Work in progress**: 110928 functions (22054230 bytes)
+- **Matched functions (100% byte-exact)**: 90451 / 229051 (39.49%)
+- **Matched bytes (100% byte-exact)**: 11526823 / 40088375 (28.75%)
+- **Logic-verified equivalent**: 111 functions (51716 bytes -> **28.88%** total rebuilt)
+- **Work in progress**: 110919 functions (22051447 bytes)
 
 ## Top Modules / Blocks
 
@@ -13,11 +13,13 @@
 | `` | 1418 | 283131 | 43 | 0 |
 | `src/bnet/account_types.cpp` | 2 | 1292 | 2 | 0 |
 | `src/bnet/aes_gcm.cpp` | 41 | 11688 | 41 | 0 |
+| `src/bnet/aurora_register_handler.cpp` | 7 | 2226 | 0 | 0 |
 | `src/bnet/authentication_service.cpp` | 1 | 2464 | 1 | 0 |
 | `src/bnet/bgs_filter_dispatch.cpp` | 26 | 11726 | 0 | 0 |
 | `src/bnet/bgs_flatbuf_senders.cpp` | 18 | 4313 | 18 | 0 |
 | `src/bnet/bgs_notify_senders.cpp` | 24 | 3313 | 24 | 0 |
 | `src/bnet/bgs_rpc_stubs.cpp` | 70 | 18122 | 70 | 0 |
+| `src/bnet/blz_map_erase.cpp` | 4 | 1400 | 0 | 0 |
 | `src/bnet/bnet_parse_batch.cpp` | 5 | 3214 | 5 | 0 |
 | `src/bnet/channel_id.cpp` | 1 | 506 | 1 | 0 |
 | `src/bnet/club_client_rpc.cpp` | 21 | 8907 | 21 | 0 |
@@ -48,6 +50,4 @@
 | `src/bnet/telemetry_merge_from.cpp` | 5 | 3752 | 5 | 0 |
 | `src/bnet/user_manager_types.cpp` | 1 | 802 | 1 | 0 |
 | `src/core/blz_containers.cpp` | 7555 | 1589527 | 7555 | 0 |
-| `src/core/blz_fnv_pack2` | 1 | 271 | 1 | 0 |
-| `src/core/blz_make_shared` | 5 | 800 | 5 | 0 |
-| ... (1385 more blocks in `progress.json`) | | | | |
+| ... (1387 more blocks in `progress.json`) | | | | |
