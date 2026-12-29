@@ -65,7 +65,9 @@ struct Db2Storage {
     Db2ColumnMeta*  columns;
     u8              pad18[16];
     Db2PalletSlot*  pallets;
-    u8              pad30[40];
+    u8              pad30[16];
+    u32**           pallet_arrays;
+    u8              pad48[16];
     Db2CommonMap*   common_maps;
     u8              pad60[224];
     Db2SectionView* section_view;
@@ -120,6 +122,135 @@ struct CharComponentLayoutArray {
     CharComponentTextureLayout* data;
     u64                         count;
     u64                         cap_bits;
+};
+
+struct CharTexSlotNode {
+    CharTexSlotNode* next;
+    u32              key;
+    u32              pad0C;
+    u32              pad10;
+    u32              item_id;
+};
+static_assert(offsetof(CharTexSlotNode, key) == 8, "key at +8");
+static_assert(offsetof(CharTexSlotNode, item_id) == 20, "item_id at +20");
+
+struct CharTexEquipState {
+    u8  pad00[468];
+    u32 geoset_groups[7][3];
+    u8  pad228[204];
+    u32 chest_slots[3];
+    u32 robe_slots[3];
+};
+static_assert(offsetof(CharTexEquipState, geoset_groups) == 468, "geoset_groups at +468");
+static_assert(offsetof(CharTexEquipState, chest_slots) == 756, "chest_slots at +756");
+static_assert(offsetof(CharTexEquipState, robe_slots) == 768, "robe_slots at +768");
+
+struct CharTexBuildParams {
+    u32                      race_id;
+    u8                       sex_id;
+    u8                       pad05[3];
+    u32                      variation_id;
+    u8                       pad0C[52];
+    u64                      section_map_cap;
+    CharTexSlotNode**        section_map_buckets;
+    u8                       pad50[56];
+    const CharTexEquipState* equip_state;
+    u8                       pad90;
+    u8                       priority_flag;
+    u8                       sync_build;
+    u8                       pad93;
+    u8                       hide_underlayer;
+    u8                       pad95[3];
+    u8                       mip_flag;
+    u8                       pad99[3];
+    u8                       channel_formats[3];
+};
+static_assert(offsetof(CharTexBuildParams, variation_id) == 8, "variation_id at +8");
+static_assert(offsetof(CharTexBuildParams, section_map_cap) == 64, "section_map_cap at +64");
+static_assert(offsetof(CharTexBuildParams, section_map_buckets) == 72, "section_map_buckets at +72");
+static_assert(offsetof(CharTexBuildParams, equip_state) == 136, "equip_state at +136");
+static_assert(offsetof(CharTexBuildParams, priority_flag) == 145, "priority_flag at +145");
+static_assert(offsetof(CharTexBuildParams, sync_build) == 146, "sync_build at +146");
+static_assert(offsetof(CharTexBuildParams, hide_underlayer) == 148, "hide_underlayer at +148");
+static_assert(offsetof(CharTexBuildParams, mip_flag) == 152, "mip_flag at +152");
+static_assert(offsetof(CharTexBuildParams, channel_formats) == 156, "channel_formats at +156");
+
+struct CharTexComposer {
+    u32                         target_type;
+    u32                         pad04;
+    u32                         pad08;
+    u16                         tex_width;
+    u16                         pad0E;
+    u16                         tex_height;
+    u16                         pad12;
+    u32                         layout_id;
+    u32                         pad18;
+    u32                         pad1C;
+    CharComponentTextureSection sections[20];
+    void*                       channel_ops[3];
+    void*                       async_handles[3];
+    void*                       resolved_textures[3];
+    u32                         pending_count;
+    u32                         active_count;
+    u8                          channel_used[3];
+    u8                          pad253;
+};
+static_assert(offsetof(CharTexComposer, tex_width) == 12, "tex_width at +12");
+static_assert(offsetof(CharTexComposer, tex_height) == 16, "tex_height at +16");
+static_assert(offsetof(CharTexComposer, layout_id) == 20, "layout_id at +20");
+static_assert(offsetof(CharTexComposer, sections) == 32, "sections at +32");
+static_assert(offsetof(CharTexComposer, channel_ops) == 512, "channel_ops at +512");
+static_assert(offsetof(CharTexComposer, async_handles) == 536, "async_handles at +536");
+static_assert(offsetof(CharTexComposer, resolved_textures) == 560, "resolved_textures at +560");
+static_assert(offsetof(CharTexComposer, pending_count) == 584, "pending_count at +584");
+static_assert(offsetof(CharTexComposer, active_count) == 588, "active_count at +588");
+static_assert(offsetof(CharTexComposer, channel_used) == 592, "channel_used at +592");
+
+struct ComponentTextureSet {
+    u32 channels[3];
+};
+static_assert(sizeof(ComponentTextureSet) == 12, "ComponentTextureSet must be 12 bytes");
+
+struct TexOpArea {
+    u64 wh;
+    u64 xy_dst;
+    u64 xy_src;
+    u64 xy_extra;
+};
+static_assert(sizeof(TexOpArea) == 32, "TexOpArea must be 32 bytes");
+
+struct TexOpAreaInlineVec {
+    TexOpArea* data;
+    u64        count;
+    u64        cap_bits;
+    TexOpArea  inline_buf[8];
+};
+
+struct TexOpAreaList {
+    u8                flags[4];
+    u32               pad04;
+    TexOpAreaInlineVec areas;
+};
+
+struct TexOpAreaHeapVec {
+    TexOpArea* data;
+    u64        count;
+    u64        cap_bits;
+};
+
+struct CharTexCallback {
+    void*            vtable;
+    CharTexComposer* composer;
+    u32              channel;
+    u32              pad14;
+};
+
+struct CharTexImmediateNode {
+    void*                 vtable;
+    CharTexImmediateNode* prev;
+    CharTexImmediateNode* next;
+    u64                   pad18;
+    u32                   pad20;
 };
 
 } // namespace wow
