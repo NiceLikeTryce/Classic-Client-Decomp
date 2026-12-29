@@ -24,6 +24,9 @@ extern "C" {
     u8   jam_write_sub_140BAA7B0(const void* sub, CDataStore* ds) noexcept;
     u8   jam_write_sub_140BAA5E0(const void* sub, CDataStore* ds) noexcept;
     u8   jam_write_sub_140BFCFA0(const void* sub, CDataStore* ds) noexcept;
+    u8   jam_write_sub_140C49EC0(const void* sub, CDataStore* ds) noexcept;
+    u8   jam_write_sub_140BFCAE0(const void* sub, CDataStore* ds) noexcept;
+    u8   jam_write_sub_140BA8490(const void* sub, CDataStore* ds) noexcept;
 }
 
 struct JamBitWriter {
@@ -525,6 +528,268 @@ extern "C" __declspec(noinline) bool jam_write_140BFD8D0(const u8* pkt, CDataSto
     bw.write_bit(pkt[25]);
     bw.flush();
     return jam_write_sub_140BFCFA0(pkt + 32, ds) != 0;
+}
+
+// 0x140BB0F40 (1,066B): 4 strings + string list + 4 optional flags + trailing u32 triple
+extern "C" __declspec(noinline) bool jam_write_140BB0F40(const u32* pkt, CDataStore* ds) noexcept {
+    const u8* b = reinterpret_cast<const u8*>(pkt);
+    cdatastore_put_u32(ds, pkt[0]);
+    cdatastore_put_u32(ds, pkt[1]);
+    cdatastore_put_u64(ds, *reinterpret_cast<const u64*>(pkt + 168));
+    cdatastore_put_u32(ds, pkt[170]);
+    JamBitWriter bw(ds);
+    u32 l1 = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(b + 8)));
+    u32 l2 = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(b + 57)));
+    u32 l3 = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(b + 314)));
+    u32 l4 = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(b + 411)));
+    bw.write_bits(l1, 6); bw.write_bits(l2, 9); bw.write_bits(l3, 7); bw.write_bits(l4, 9);
+    bw.write_bits(pkt[174], 3);
+    bw.write_bit(b[712]); bw.write_bit(b[713]); bw.write_bit(b[714]); bw.write_bit(b[728]);
+    bw.flush();
+    const char* arr = *reinterpret_cast<const char* const*>(pkt + 172);
+    for (i32 i = 0; i < static_cast<i32>(pkt[174]); ++i) {
+        const char* s = arr + i * 128;
+        u32 ls = static_cast<u32>(std::strlen(s));
+        JamBitWriter lb(ds); lb.write_bits(ls, 7); lb.flush();
+        cdatastore_put_bytes(ds, s, ls);
+    }
+    cdatastore_put_bytes(ds, b + 8, l1);
+    cdatastore_put_bytes(ds, b + 57, l2);
+    cdatastore_put_bytes(ds, b + 314, l3);
+    cdatastore_put_bytes(ds, b + 411, l4);
+    if (b[728]) {
+        cdatastore_put_u32(ds, pkt[179]); cdatastore_put_u32(ds, pkt[180]); cdatastore_put_u32(ds, pkt[181]);
+    }
+    return true;
+}
+
+// 0x140BB3D30 (703B): 2 strings + 4 flags + entry array
+extern "C" __declspec(noinline) bool jam_write_140BB3D30(const u32* pkt, CDataStore* ds) noexcept {
+    const u8* b = reinterpret_cast<const u8*>(pkt);
+    cdatastore_put_u32(ds, pkt[0]);
+    cdatastore_put_u32(ds, pkt[103]);
+    cdatastore_put_u32(ds, pkt[104]);
+    cdatastore_put_u32(ds, pkt[208]);
+    u32 l1 = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(b + 4)));
+    u32 l2 = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(b + 420)));
+    JamBitWriter bw(ds);
+    bw.write_bits(l1, 9);
+    bw.write_bit(b[404]); bw.write_bit(b[405]); bw.write_bit(b[406]); bw.write_bit(b[407]); bw.write_bit(b[408]);
+    bw.write_bits(l2, 9);
+    bw.flush();
+    const u8* arr = *reinterpret_cast<const u8* const*>(pkt + 206);
+    for (i32 i = 0; i < static_cast<i32>(pkt[208]); ++i) {
+        const u8* e = arr + i * 12;
+        cdatastore_put_u32(ds, *reinterpret_cast<const u32*>(e));
+        cdatastore_put_float(ds, 0.0f);
+        JamBitWriter eb(ds); eb.write_bit(e[4]); eb.flush();
+    }
+    cdatastore_put_bytes(ds, b + 4, l1);
+    cdatastore_put_bytes(ds, b + 420, l2);
+    return true;
+}
+
+// 0x140BF93D0 (637B): array of optional-field entries (stride 3088B)
+extern "C" __declspec(noinline) bool jam_write_140BF93D0(const u8* pkt, CDataStore* ds) noexcept {
+    i32 n = *reinterpret_cast<const i32*>(pkt + 8);
+    cdatastore_put_u32(ds, static_cast<u32>(n));
+    const u8* arr = *reinterpret_cast<const u8* const*>(pkt);
+    for (i32 i = 0; i < n; ++i) {
+        const u8* e = arr + i * 3088;
+        cdatastore_put_u64(ds, *reinterpret_cast<const u64*>(e));
+        cdatastore_put_guid(ds, e + 8);
+        u32 l = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(e + 88)));
+        JamBitWriter bw(ds);
+        bw.write_bit(e[32]); bw.write_bit(e[56]); bw.write_bit(e[76]); bw.write_bit(e[84]);
+        bw.write_bits(l, 12);
+        bw.flush();
+        if (e[32]) cdatastore_put_u64(ds, *reinterpret_cast<const u64*>(e + 24));
+        if (e[56]) cdatastore_put_guid(ds, e + 40);
+        if (e[76]) {
+            cdatastore_put_u32(ds, *reinterpret_cast<const u32*>(e + 64));
+            cdatastore_put_u16(ds, *reinterpret_cast<const u16*>(e + 72));
+            cdatastore_put_u8(ds, e[68]);
+        }
+        if (e[84]) cdatastore_put_u32(ds, *reinterpret_cast<const u32*>(e + 80));
+        cdatastore_put_bytes(ds, e + 88, l);
+    }
+    return true;
+}
+
+// 0x140A9FEC0 (542B): guid + byte blob + string + 3-bit sub list + trailing bytes
+extern "C" __declspec(noinline) bool jam_write_140A9FEC0(const u8* pkt, CDataStore* ds) noexcept {
+    cdatastore_put_u32(ds, *reinterpret_cast<const u32*>(pkt + 32));
+    cdatastore_put_guid(ds, pkt + 40);
+    cdatastore_put_u8(ds, pkt[56]); cdatastore_put_u8(ds, pkt[57]);
+    cdatastore_put_u32(ds, *reinterpret_cast<const u32*>(pkt + 60));
+    cdatastore_put_u8(ds, pkt[64]);
+    i32 nb = *reinterpret_cast<const i32*>(pkt + 80);
+    cdatastore_put_u32(ds, static_cast<u32>(nb));
+    cdatastore_put_u8(ds, pkt[96]);
+    const u8* bptr = *reinterpret_cast<const u8* const*>(pkt + 72);
+    for (i32 i = 0; i < nb; ++i) cdatastore_put_u8(ds, bptr[i]);
+    u32 sl = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(pkt + 97)));
+    JamBitWriter b1(ds); b1.write_bits(sl, 8); b1.flush();
+    cdatastore_put_bytes(ds, pkt + 97, sl);
+    u32 nsub = *reinterpret_cast<const u32*>(pkt + 368);
+    JamBitWriter b2(ds); b2.write_bits(nsub, 3); b2.write_bit(pkt[384]); b2.write_bit(pkt[385]); b2.flush();
+    bool ok = true;
+    const u8* subs = *reinterpret_cast<const u8* const*>(pkt + 360);
+    for (i32 i = 0; i < static_cast<i32>(nsub); ++i) ok = (jam_write_sub_140BA8490(subs + i * 32, ds) != 0) && ok;
+    cdatastore_put_u32(ds, *reinterpret_cast<const u32*>(pkt + 416));
+    cdatastore_put_bytes(ds, *reinterpret_cast<const void* const*>(pkt + 400), *reinterpret_cast<const u32*>(pkt + 416));
+    return ok;
+}
+
+// 0x140C6A2C0 (496B): 7 u32 + 3 flags + optional header block & 2 floats
+extern "C" __declspec(noinline) bool jam_write_140C6A2C0(const u32* pkt, CDataStore* ds) noexcept {
+    const u8* b = reinterpret_cast<const u8*>(pkt);
+    for (int i = 0; i < 7; ++i) cdatastore_put_u32(ds, pkt[i]);
+    JamBitWriter bw(ds);
+    bw.write_bit(b[28]); bw.write_bit(b[40]); bw.write_bit(b[64]);
+    bw.flush();
+    if (b[64]) {
+        const u16* w = reinterpret_cast<const u16*>(pkt);
+        cdatastore_put_u16(ds, w[22]); cdatastore_put_u16(ds, w[23]); cdatastore_put_u16(ds, w[24]);
+        for (int off = 56; off <= 60; ++off) cdatastore_put_u8(ds, b[off]);
+        JamBitWriter b2(ds); b2.write_bits(pkt[13], 4); b2.write_bit(b[61]); b2.flush();
+    }
+    if (b[40]) { cdatastore_put_float(ds, 0.0f); cdatastore_put_float(ds, 0.0f); }
+    return true;
+}
+
+// 0x140A6D560 (418B): 2 strings + 3-bit flag + 2 u64 + 3 u32
+extern "C" __declspec(noinline) bool jam_write_140A6D560(const u8* pkt, CDataStore* ds) noexcept {
+    u32 l1 = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(pkt + 32)));
+    u32 l2 = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(pkt + 129)));
+    JamBitWriter bw(ds);
+    bw.write_bits(l1, 7); bw.write_bits(l2, 12);
+    bw.write_bits(*reinterpret_cast<const u32*>(pkt + 2192), 3);
+    bw.flush();
+    cdatastore_put_u64(ds, *reinterpret_cast<const u64*>(pkt + 2184));
+    cdatastore_put_u64(ds, *reinterpret_cast<const u64*>(pkt + 2200));
+    cdatastore_put_u32(ds, *reinterpret_cast<const u32*>(pkt + 2208));
+    cdatastore_put_u32(ds, *reinterpret_cast<const u32*>(pkt + 2212));
+    cdatastore_put_u32(ds, *reinterpret_cast<const u32*>(pkt + 2216));
+    cdatastore_put_bytes(ds, pkt + 32, l1);
+    cdatastore_put_bytes(ds, pkt + 129, l2);
+    return true;
+}
+
+// 0x140C429E0 (410B): guid + 6 u32 + 2 strings
+extern "C" __declspec(noinline) bool jam_write_140C429E0(const u32* pkt, CDataStore* ds) noexcept {
+    const u8* b = reinterpret_cast<const u8*>(pkt);
+    cdatastore_put_guid(ds, pkt);
+    cdatastore_put_u32(ds, pkt[4]);
+    for (int i = 30; i <= 34; ++i) cdatastore_put_u32(ds, pkt[i]);
+    u32 l1 = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(b + 20)));
+    u32 l2 = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(b + 140)));
+    JamBitWriter bw(ds);
+    bw.write_bits(l1, 7); bw.write_bits(l2, 10); bw.flush();
+    cdatastore_put_bytes(ds, b + 20, l1);
+    cdatastore_put_bytes(ds, b + 140, l2);
+    return true;
+}
+
+// 0x1424CFE40 (377B, opcode 14305): two 7/9-bit length-prefixed strings
+extern "C" __declspec(noinline) bool jam_write_1424CFE40(const JamPacketTwoStr* pkt, CDataStore* ds) noexcept {
+    return jam_write_two_str<14305>(pkt, ds);
+}
+
+// 0x140BB08F0 (368B): 2 u32 + 4 optional flags + optional sub/u64/u32
+extern "C" __declspec(noinline) bool jam_write_140BB08F0(const u32* pkt, CDataStore* ds) noexcept {
+    const u8* b = reinterpret_cast<const u8*>(pkt);
+    cdatastore_put_u32(ds, pkt[0]); cdatastore_put_u32(ds, pkt[1]);
+    JamBitWriter bw(ds);
+    bw.write_bit(b[16]); bw.write_bit(b[32]); bw.write_bit(b[44]); bw.write_bit(b[168]); bw.flush();
+    bool ok = true;
+    if (b[168]) ok = jam_write_sub_140C49EC0(pkt + 12, ds) != 0;
+    if (b[16])  cdatastore_put_u64(ds, *reinterpret_cast<const u64*>(pkt + 2));
+    if (b[32])  cdatastore_put_u64(ds, *reinterpret_cast<const u64*>(pkt + 6));
+    if (b[44])  cdatastore_put_u32(ds, pkt[10]);
+    return ok;
+}
+
+// 0x140BFD570 (368B): header + 3 arrays of 144B sub-messages
+extern "C" __declspec(noinline) bool jam_write_140BFD570(const u32* pkt, CDataStore* ds) noexcept {
+    for (int i = 0; i < 4; ++i) cdatastore_put_u32(ds, pkt[i]);
+    cdatastore_put_u64(ds, *reinterpret_cast<const u64*>(pkt + 4));
+    cdatastore_put_u64(ds, *reinterpret_cast<const u64*>(pkt + 6));
+    cdatastore_put_u32(ds, pkt[8]); cdatastore_put_u32(ds, pkt[9]);
+    cdatastore_put_u32(ds, pkt[12]); cdatastore_put_u32(ds, pkt[18]); cdatastore_put_u32(ds, pkt[24]);
+    bool ok = true;
+    auto write_list = [&](u32 count, const u8* ptr) {
+        for (i32 i = 0; i < static_cast<i32>(count); ++i)
+            ok = (jam_write_sub_140BFCAE0(ptr + i * 144, ds) != 0) && ok;
+    };
+    write_list(pkt[12], *reinterpret_cast<const u8* const*>(pkt + 10));
+    write_list(pkt[18], *reinterpret_cast<const u8* const*>(pkt + 16));
+    write_list(pkt[24], *reinterpret_cast<const u8* const*>(pkt + 22));
+    return ok;
+}
+
+// 0x140A6F6A0 (362B): list of string pairs + u32 (stride 132B)
+extern "C" __declspec(noinline) bool jam_write_140A6F6A0(const u8* pkt, CDataStore* ds) noexcept {
+    i32 n = *reinterpret_cast<const i32*>(pkt + 40);
+    JamBitWriter bw(ds); bw.write_bits(static_cast<u32>(n), 10); bw.flush();
+    const u8* arr = *reinterpret_cast<const u8* const*>(pkt + 32);
+    for (i32 i = 0; i < n; ++i) {
+        const u8* e = arr + i * 132;
+        u32 l1 = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(e)));
+        u32 l2 = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(e + 64)));
+        JamBitWriter eb(ds); eb.write_bits(l1, 6); eb.write_bits(l2, 6); eb.flush();
+        cdatastore_put_u32(ds, *reinterpret_cast<const u32*>(e + 128));
+        cdatastore_put_bytes(ds, e, l1);
+        cdatastore_put_bytes(ds, e + 64, l2);
+    }
+    return true;
+}
+
+// 0x140B58720 (340B): 2 guids + scalars + 10-bit string + 1 flag bit
+extern "C" __declspec(noinline) bool jam_write_140B58720(const u8* pkt, CDataStore* ds) noexcept {
+    cdatastore_put_guid(ds, pkt);
+    cdatastore_put_guid(ds, pkt + 16);
+    for (int off = 32; off <= 40; off += 4) cdatastore_put_u32(ds, *reinterpret_cast<const u32*>(pkt + off));
+    cdatastore_put_u8(ds, pkt[557]);
+    for (int off = 560; off <= 568; off += 4) cdatastore_put_u32(ds, *reinterpret_cast<const u32*>(pkt + off));
+    u32 l = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(pkt + 44)));
+    JamBitWriter bw(ds); bw.write_bits(l, 10); bw.write_bit(pkt[572]); bw.flush();
+    cdatastore_put_bytes(ds, pkt + 44, l);
+    return true;
+}
+
+// 0x140BADB70 (288B): 2 guids + 4 scalars + 2 strings
+extern "C" __declspec(noinline) bool jam_write_140BADB70(const u8* pkt, CDataStore* ds) noexcept {
+    cdatastore_put_guid(ds, pkt);
+    cdatastore_put_guid(ds, pkt + 16);
+    cdatastore_put_u32(ds, *reinterpret_cast<const u32*>(pkt + 32));
+    cdatastore_put_u32(ds, *reinterpret_cast<const u32*>(pkt + 36));
+    cdatastore_put_u32(ds, *reinterpret_cast<const u32*>(pkt + 40));
+    cdatastore_put_u16(ds, *reinterpret_cast<const u16*>(pkt + 44));
+    cdatastore_put_u32(ds, *reinterpret_cast<const u32*>(pkt + 48));
+    u32 l1 = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(pkt + 56)));
+    u32 l2 = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(pkt + 105)));
+    JamBitWriter bw(ds); bw.write_bits(l1, 6); bw.write_bits(l2, 7); bw.flush();
+    cdatastore_put_bytes(ds, pkt + 56, l1);
+    cdatastore_put_bytes(ds, pkt + 105, l2);
+    return true;
+}
+
+// 0x140C284A0 (272B): header + u32 array + 8-bit string
+extern "C" __declspec(noinline) bool jam_write_140C284A0(const u32* pkt, CDataStore* ds) noexcept {
+    const u8* b = reinterpret_cast<const u8*>(pkt);
+    cdatastore_put_u32(ds, pkt[0]);
+    cdatastore_put_u8(ds, b[4]); cdatastore_put_u8(ds, b[5]);
+    for (int i = 2; i <= 5; ++i) cdatastore_put_u32(ds, pkt[i]);
+    cdatastore_put_float(ds, 0.0f);
+    i32 n = static_cast<i32>(pkt[74]);
+    cdatastore_put_u32(ds, static_cast<u32>(n));
+    const u32* arr = *reinterpret_cast<const u32* const*>(pkt + 72);
+    for (i32 i = 0; i < n; ++i) cdatastore_put_u32(ds, arr[i]);
+    u32 l = static_cast<u32>(std::strlen(reinterpret_cast<const char*>(b + 28)));
+    JamBitWriter bw(ds); bw.write_bits(l, 8); bw.flush();
+    cdatastore_put_bytes(ds, b + 28, l);
+    return true;
 }
 
 } // namespace wow
