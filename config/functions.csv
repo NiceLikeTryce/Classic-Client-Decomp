@@ -174787,14 +174787,14 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141BE3DEB,0x1BE3DEB,5,sub_141BE3DEB,todo,,
 0x0000000141BE3DF0,0x1BE3DF0,465,sub_141BE3DF0,matched,src/bnet/club_client_rpc.cpp,
 0x0000000141BE3FD0,0x1BE3FD0,343,sub_141BE3FD0,matched,src/bnet/club_client_rpc.cpp,
-0x0000000141BE4130,0x1BE4130,370,sub_141BE4130,todo,,
-0x0000000141BE42B0,0x1BE42B0,248,sub_141BE42B0,todo,,
+0x0000000141BE4130,0x1BE4130,370,club_set_stream_focus_141BE4130,matched,src/bnet/club_client_rpc.cpp,
+0x0000000141BE42B0,0x1BE42B0,248,club_send_2u64_i32_nocb_141BE42B0,matched,src/bnet/club_client_rpc.cpp,
 0x0000000141BE43B0,0x1BE43B0,335,sub_141BE43B0,todo,,
 0x0000000141BE4500,0x1BE4500,430,club_membership_sub_141BE4500,matched,src/bnet/club_client_rpc.cpp,
 0x0000000141BE46B0,0x1BE46B0,383,sub_141BE46B0,todo,,
 0x0000000141BE4830,0x1BE4830,602,sub_141BE4830,todo,,
 0x0000000141BE4A90,0x1BE4A90,315,club_send_u64_nocap_141BE4A90,matched,src/bnet/club_client_rpc.cpp,
-0x0000000141BE4BD0,0x1BE4BD0,156,sub_141BE4BD0,todo,,
+0x0000000141BE4BD0,0x1BE4BD0,156,club_membership_unsub_141BE4BD0,matched,src/bnet/club_client_rpc.cpp,
 0x0000000141BE4D00,0x1BE4D00,23,sub_141BE4D00,wip,src/game/block_111.cpp,0x02AF2430
 0x0000000141BE4D20,0x1BE4D20,38,sub_141BE4D20,wip,src/game/block_111.cpp,0x02AF3FD0
 0x0000000141BE4D46,0x1BE4D46,31,sub_141BE4D46,wip,src/game/block_111.cpp,0x02AF3FE0

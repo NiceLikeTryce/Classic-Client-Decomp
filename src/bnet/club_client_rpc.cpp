@@ -584,6 +584,345 @@ bool club_send_notify_141BE46B0(ClubClient* self, const void* agent_id, u64 club
     return club_rpc_send(self->handler_table, 0xE273DE0E40000064ULL, &req, &cb) != 0;
 }
 
+struct ClubReqEmpty {
+    u8 opaque[0x20];
+    __forceinline ClubReqEmpty() noexcept { club_req_ctor(this); }
+    __forceinline ~ClubReqEmpty() noexcept { club_req_dtor(this); }
+};
+
+struct ClubReq2U64I32 {
+    u8    opaque[0x10];
+    u32   has_bits;
+    u32   pad14;
+    void* agent_id;
+    u64   f2;
+    u64   f3;
+    i32   f4;
+    u32   pad34;
+    __forceinline ClubReq2U64I32() noexcept { club_req_ctor(this); }
+    __forceinline ~ClubReq2U64I32() noexcept { club_req_dtor(this); }
+    __forceinline void* mut_agent(i32 line) noexcept {
+        void* cur = agent_id;
+        has_bits |= 1u;
+        if (!cur) {
+            void* p = club_smem_alloc(0x28, 0xB, kClubReqPbH, club_fnv1a(kClubReqPbH), line);
+            cur = p ? club_sub_ctor1(p) : nullptr;
+            agent_id = cur;
+        }
+        return cur;
+    }
+};
+
+struct ClubReq2U64U8 {
+    u8    opaque[0x10];
+    u32   has_bits;
+    u32   pad14;
+    void* agent_id;
+    u64   f2;
+    u64   f3;
+    u8    f4;
+    u8    pad31[7];
+    __forceinline ClubReq2U64U8() noexcept { club_req_ctor(this); }
+    __forceinline ~ClubReq2U64U8() noexcept { club_req_dtor(this); }
+    __forceinline void* mut_agent(i32 line) noexcept {
+        void* cur = agent_id;
+        has_bits |= 1u;
+        if (!cur) {
+            void* p = club_smem_alloc(0x28, 0xB, kClubReqPbH, club_fnv1a(kClubReqPbH), line);
+            cur = p ? club_sub_ctor1(p) : nullptr;
+            agent_id = cur;
+        }
+        return cur;
+    }
+};
+
+struct ClubCapPtrU64 {
+    ClubClient* self;
+    u64         club_id;
+};
+
+struct ClubCbFuncPtrU64 {
+    uintptr_t storage[5];
+    __forceinline ClubCbFuncPtrU64(void* vtbl, ClubCapPtrU64 cap) noexcept {
+        *reinterpret_cast<ClubCapPtrU64*>(&storage[1]) = cap;
+        storage[0] = reinterpret_cast<uintptr_t>(vtbl);
+    }
+    __forceinline ~ClubCbFuncPtrU64() noexcept {
+        void* obj = (storage[0] & 1u)
+            ? reinterpret_cast<void*>(storage[0] & ~uintptr_t(1u))
+            : static_cast<void*>(&storage[0]);
+        if (obj) {
+            using DtorFn = void (*)(void*, i32);
+            (*reinterpret_cast<DtorFn**>(obj))[0](obj, 0);
+            if (storage[0] & 1u) {
+                club_smem_free(reinterpret_cast<void*>(storage[0] & ~uintptr_t(1u)), nullptr, -6, 0);
+            }
+            storage[0] = 1;
+        }
+    }
+};
+
+struct ClubCapStreamFocus {
+    ClubClient* self;
+    u64         f2;
+    u8          flag;
+    u64         f3;
+};
+
+struct ClubCbFuncStreamFocus {
+    uintptr_t storage[5];
+    __forceinline ClubCbFuncStreamFocus(void* vtbl, ClubCapStreamFocus cap) noexcept {
+        storage[0] = reinterpret_cast<uintptr_t>(vtbl);
+        *reinterpret_cast<ClubCapStreamFocus*>(&storage[1]) = cap;
+    }
+    __forceinline ~ClubCbFuncStreamFocus() noexcept {
+        void* obj = (storage[0] & 1u)
+            ? reinterpret_cast<void*>(storage[0] & ~uintptr_t(1u))
+            : static_cast<void*>(&storage[0]);
+        if (obj) {
+            using DtorFn = void (*)(void*, i32);
+            (*reinterpret_cast<DtorFn**>(obj))[0](obj, 0);
+            if (storage[0] & 1u) {
+                club_smem_free(reinterpret_cast<void*>(storage[0] & ~uintptr_t(1u)), nullptr, -6, 0);
+            }
+            storage[0] = 1;
+        }
+    }
+};
+
+// 4m. 0x141BE4BD0 (156B): ClubMembershipClient::Unsubscribe (empty req, self-capture cb)
+bool club_membership_unsub_141BE4BD0(ClubClient* self) noexcept {
+    ClubReqEmpty req;
+    ClubCbFuncPtr cb(g_club_cb_vtable1, self);
+    return club_rpc_send(self->handler_table, 0x94B9478640000002ULL, &req, &cb) != 0;
+}
+
+// 4n. 0x141BE42B0 (248B): ClubClient::SendRequest (agent + 2x u64 + i32, nocb)
+bool club_send_2u64_i32_nocb_141BE42B0(ClubClient* self, const void* agent_id, u64 f2, u64 f3, i32 f4) noexcept {
+    ClubReq2U64I32 req;
+    club_sub_assign1(req.mut_agent(14580), agent_id);
+    req.has_bits |= 0xEu;
+    req.f2 = f2;
+    req.f3 = f3;
+    req.f4 = f4;
+    return club_rpc_send_nocb(self->handler_table, 0xE273DE0E4000009AULL, &req) != 0;
+}
+
+// 4o. 0x141BE43B0 (335B): ClubClient::SendRequest (agent + u64, {self, club_id} cb)
+bool club_send_u64_cap16_141BE43B0(ClubClient* self, const void* agent_id, u64 club_id) noexcept {
+    ClubReqU64 req;
+    club_sub_assign1(req.mut_agent(8305), agent_id);
+    req.has_bits |= 2u;
+    ClubCapPtrU64 cap;
+    cap.self = self;
+    cap.club_id = club_id;
+    ClubCbFuncPtrU64 cb(g_club_cb_vtable1, cap);
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&req) + 0x20) = club_id;
+    return club_rpc_send(self->handler_table, 0xE273DE0E40000001ULL, &req, &cb) != 0;
+}
+
+// 4p. 0x141BE4130 (370B): ClubClient::SetStreamFocus
+bool club_set_stream_focus_141BE4130(ClubClient* self, const void* agent_id, u64 f2, u64 f3, u8 flag) noexcept {
+    ClubReq2U64U8 req;
+    club_sub_assign1(req.mut_agent(13792), agent_id);
+    req.has_bits |= 0xEu;
+    req.f2 = f2;
+    req.f3 = f3;
+    req.f4 = flag;
+    ClubCapStreamFocus cap;
+    cap.self = self;
+    cap.f2 = f2;
+    cap.flag = flag;
+    cap.f3 = f3;
+    ClubCbFuncStreamFocus cb(g_club_cb_vtable1, cap);
+    return club_rpc_send(self->handler_table, 0xE273DE0E4000006BULL, &req, &cb) != 0;
+}
+
+static const char kClubMemberPbH[] =
+    "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Battle.net.aurora\\"
+    "include\\bgs\\low\\pb\\client\\club_member.pb.h";
+
+struct ClubPbStr {
+    char*   data;
+    u64     len;
+    u64     cap;
+    char    buf[16];
+};
+
+struct ClubReqAgentStr {
+    u8         opaque[0x10];
+    u32        has_bits;
+    u32        pad14;
+    void*      agent_id;
+    ClubPbStr* str;
+    __forceinline ClubReqAgentStr() noexcept { club_req_ctor(this); }
+    __forceinline ~ClubReqAgentStr() noexcept { club_req_dtor(this); }
+    __forceinline void* mut_agent(i32 line) noexcept {
+        void* cur = agent_id;
+        has_bits |= 1u;
+        if (!cur) {
+            void* p = club_smem_alloc(0x28, 0xB, kClubReqPbH, club_fnv1a(kClubReqPbH), line);
+            cur = p ? club_sub_ctor1(p) : nullptr;
+            agent_id = cur;
+        }
+        return cur;
+    }
+};
+
+struct ClubRepI32 {
+    i32* data;
+    i32  size;
+    i32  cap;
+    __forceinline void add(i32 v) noexcept {
+        extern void club_rep_i32_reserve(ClubRepI32* self, i32 new_cap) noexcept;
+        if (size == cap) {
+            club_rep_i32_reserve(this, cap + 1);
+        }
+        data[size++] = v;
+    }
+};
+
+struct ClubMemberSub {
+    u8         opaque[0x10];
+    u32        has_bits;
+    u32        pad14;
+    void*      member_id;
+    ClubRepI32 roles;
+    u8         pad30[8];
+    __forceinline void* mut_member_id() noexcept {
+        has_bits |= 1u;
+        if (!member_id) {
+            void* p = club_smem_alloc(40, 0xB, kClubMemberPbH, club_fnv1a(kClubMemberPbH), 2825);
+            member_id = p ? club_sub_ctor1(p) : nullptr;
+        }
+        return member_id;
+    }
+};
+
+extern "C" {
+    extern ClubPbStr* g_club_empty_str;
+    void club_str_assign(ClubPbStr* dst, const char* src, u64 len) noexcept;
+    void club_rep_i32_reserve(ClubRepI32* self, i32 new_cap) noexcept;
+}
+
+// 4q. 0x141BE3900 (446B): ClubClient::SendRequest (agent + 2x u64 + 40B sub1, simple cb)
+bool club_send_2u64_sub1_141BE3900(ClubClient* self, const void* agent_id, u64 f2, u64 f3, const void* sub_src, u8 flag) noexcept {
+    ClubReq2U64Sub req;
+    club_sub_assign1(req.mut_agent(15730), agent_id);
+    req.has_bits |= 0xEu;
+    req.f2 = f2;
+    req.f3 = f3;
+    void* sub = req.sub2;
+    if (!sub) {
+        u32 h = 0x811c9dc5u;
+        for (const char* p = kClubReqPbH; ; ) {
+            u32 c = static_cast<u8>(*p++);
+            if (!c) break;
+            h = (c ^ h) * 0x01000193u;
+        }
+        void* p = club_smem_alloc(40, 0xB, kClubReqPbH, h, 15819);
+        sub = p ? club_sub_ctor1(p) : nullptr;
+        req.sub2 = sub;
+    }
+    club_sub_assign1(sub, sub_src);
+    ClubCbFunc cb(g_club_cb_vtable1, flag);
+    return club_rpc_send(self->handler_table, 0xE273DE0E4000006DULL, &req, &cb) != 0;
+}
+
+// 4r. 0x141BE3C10 (475B): ClubClient::SendRequest (agent + string, simple cb)
+bool club_send_agent_str_141BE3C10(ClubClient* self, const void* agent_id, const ClubPbStr* src, u8 flag) noexcept {
+    ClubReqAgentStr req;
+    club_sub_assign1(req.mut_agent(11922), agent_id);
+    ClubPbStr* s = req.str;
+    req.has_bits |= 2u;
+    if (s == g_club_empty_str) {
+        u32 h = 0x811c9dc5u;
+        const char* fp = kClubReqPbH;
+        u32 c;
+        for (;;) {
+            c = static_cast<u8>(*fp++);
+            if (!c) break;
+            h = (c ^ h) * 0x01000193u;
+        }
+        void* p = club_smem_alloc(40, 0xB, kClubReqPbH, h, 11966);
+        s = static_cast<ClubPbStr*>(p);
+        if (s) {
+            s->len = 0;
+            char* b = s->buf;
+            s->cap = 0x800000000000000FuLL;
+            s->data = b;
+            *b = static_cast<char>(c);
+        } else {
+            s = nullptr;
+        }
+        req.str = s;
+    }
+    if (s != src) {
+        club_str_assign(s, src->data, src->len);
+    }
+    ClubCbFunc cb(g_club_cb_vtable1, flag);
+    return club_rpc_send(self->handler_table, 0xE273DE0E40000048ULL, &req, &cb) != 0;
+}
+
+// 4s. 0x141BE4830 (602B): ClubClient::AssignRole (agent + u64 + member_id + role, nocb)
+bool club_assign_role_141BE4830(ClubClient* self, const void* agent_id, u64 club_id, const void* member_id, i32 role) noexcept {
+    ClubReqU64Sub req;
+    club_sub_assign1(req.mut_agent(10249), agent_id);
+    req.has_bits |= 6u;
+    req.f2 = club_id;
+    ClubMemberSub* sub = static_cast<ClubMemberSub*>(req.sub2);
+    if (!sub) {
+        void* p = club_smem_alloc(56, 0xB, kClubReqPbH, club_fnv1a(kClubReqPbH), 10314);
+        if (p) {
+            sub = static_cast<ClubMemberSub*>(club_sub_ctor2(p));
+            req.sub2 = sub;
+        } else {
+            sub = nullptr;
+            req.sub2 = nullptr;
+        }
+    }
+    club_sub_assign1(sub->mut_member_id(), member_id);
+    req.has_bits |= 4u;
+    sub = static_cast<ClubMemberSub*>(req.sub2);
+    if (!sub) {
+        void* p = club_smem_alloc(56, 0xB, kClubReqPbH, club_fnv1a(kClubReqPbH), 10314);
+        sub = p ? static_cast<ClubMemberSub*>(club_sub_ctor2(p)) : nullptr;
+        req.sub2 = sub;
+    }
+    sub->roles.add(role);
+    return club_rpc_send_nocb(self->handler_table, 0xE273DE0E40000026ULL, &req) != 0;
+}
+
+// 4t. 0x141BE01E0 (686B): ClubClient::AssignRoleCb (twin of 0x141BE4830 + ClubCbFunc)
+bool club_assign_role_cb_141BE01E0(ClubClient* self, const void* agent_id, u64 club_id, const void* member_id, i32 role, u8 flag) noexcept {
+    ClubReqU64Sub req;
+    club_sub_assign1(req.mut_agent(10139), agent_id);
+    req.has_bits |= 6u;
+    req.f2 = club_id;
+    ClubMemberSub* sub = static_cast<ClubMemberSub*>(req.sub2);
+    if (!sub) {
+        void* p = club_smem_alloc(56, 0xB, kClubReqPbH, club_fnv1a(kClubReqPbH), 10204);
+        if (p) {
+            sub = static_cast<ClubMemberSub*>(club_sub_ctor2(p));
+            req.sub2 = sub;
+        } else {
+            sub = nullptr;
+            req.sub2 = nullptr;
+        }
+    }
+    club_sub_assign1(sub->mut_member_id(), member_id);
+    req.has_bits |= 4u;
+    sub = static_cast<ClubMemberSub*>(req.sub2);
+    if (!sub) {
+        void* p = club_smem_alloc(56, 0xB, kClubReqPbH, club_fnv1a(kClubReqPbH), 10204);
+        sub = p ? static_cast<ClubMemberSub*>(club_sub_ctor2(p)) : nullptr;
+        req.sub2 = sub;
+    }
+    sub->roles.add(role);
+    ClubCbFunc cb(g_club_cb_vtable1, flag);
+    return club_rpc_send(self->handler_table, 0xE273DE0E40000025ULL, &req, &cb) != 0;
+}
+
 // -----------------------------------------------------------------------------
 // Tracked ClubClient requests (shared_ptr control block + optional hash clear)
 // -----------------------------------------------------------------------------

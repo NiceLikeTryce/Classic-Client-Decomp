@@ -1,8 +1,8 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90389 / 244149 (37.02%)
-- **Matched bytes (100% byte-exact)**: 11514768 / 41768079 (27.57%)
+- **Matched functions (100% byte-exact)**: 90392 / 244149 (37.02%)
+- **Matched bytes (100% byte-exact)**: 11515542 / 41768079 (27.57%)
 - **Logic-verified equivalent**: 0 functions (0 bytes -> **27.57%** total rebuilt)
 - **Work in progress**: 123300 functions (23457036 bytes)
 
@@ -10,7 +10,7 @@
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1503 | 290954 | 43 | 0 |
+| `` | 1500 | 290180 | 43 | 0 |
 | `src/bnet/account_types.cpp` | 2 | 1292 | 2 | 0 |
 | `src/bnet/aes_gcm.cpp` | 41 | 11688 | 41 | 0 |
 | `src/bnet/authentication_service.cpp` | 1 | 2464 | 1 | 0 |
@@ -19,7 +19,7 @@
 | `src/bnet/bgs_rpc_stubs.cpp` | 70 | 18122 | 70 | 0 |
 | `src/bnet/bnet_parse_batch.cpp` | 5 | 3214 | 5 | 0 |
 | `src/bnet/channel_id.cpp` | 1 | 506 | 1 | 0 |
-| `src/bnet/club_client_rpc.cpp` | 14 | 5541 | 14 | 0 |
+| `src/bnet/club_client_rpc.cpp` | 17 | 6315 | 17 | 0 |
 | `src/bnet/club_role.cpp` | 1 | 1036 | 1 | 0 |
 | `src/bnet/club_types_merge.cpp` | 5 | 2545 | 5 | 0 |
 | `src/bnet/descriptor_hash_map.cpp` | 9 | 4614 | 9 | 0 |
