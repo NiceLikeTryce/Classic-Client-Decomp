@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 228903,
+  "total_functions": 228894,
   "matched_functions": 90469,
-  "equivalent_functions": 422,
-  "wip_functions": 110549,
-  "total_bytes": 40065633,
+  "equivalent_functions": 427,
+  "wip_functions": 110537,
+  "total_bytes": 40065930,
   "matched_bytes": 11529336,
-  "equivalent_bytes": 170183,
-  "wip_bytes": 21929514,
-  "matched_percent_bytes": 28.7761,
-  "matched_percent_functions": 39.5229,
-  "rebuilt_percent_bytes": 29.2009,
+  "equivalent_bytes": 172591,
+  "wip_bytes": 21928172,
+  "matched_percent_bytes": 28.7759,
+  "matched_percent_functions": 39.5244,
+  "rebuilt_percent_bytes": 29.2067,
   "units": {
     "": {
       "total_f": 1417,
@@ -428,12 +428,12 @@
       "wip_f": 0
     },
     "src/core/dynamic_string.cpp": {
-      "total_f": 26,
-      "total_b": 5934,
+      "total_f": 27,
+      "total_b": 6482,
       "matched_f": 18,
       "matched_b": 2298,
-      "equiv_f": 8,
-      "equiv_b": 3636,
+      "equiv_f": 9,
+      "equiv_b": 4184,
       "wip_f": 0
     },
     "src/core/function_map_dtor.cpp": {
@@ -1121,13 +1121,13 @@
       "wip_f": 967
     },
     "src/game/block_050.cpp": {
-      "total_f": 511,
-      "total_b": 129853,
+      "total_f": 509,
+      "total_b": 129593,
       "matched_f": 83,
       "matched_b": 2878,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 329
+      "wip_f": 327
     },
     "src/game/block_051.cpp": {
       "total_f": 433,
@@ -1481,13 +1481,13 @@
       "wip_f": 1064
     },
     "src/game/block_090.cpp": {
-      "total_f": 1463,
-      "total_b": 251683,
+      "total_f": 1451,
+      "total_b": 249832,
       "matched_f": 30,
       "matched_b": 757,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1178
+      "wip_f": 1168
     },
     "src/game/block_091.cpp": {
       "total_f": 1429,
@@ -11306,6 +11306,15 @@
       "matched_b": 42,
       "equiv_f": 0,
       "equiv_b": 0,
+      "wip_f": 0
+    },
+    "src/ui/battlepay_ui.cpp": {
+      "total_f": 4,
+      "total_b": 1860,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 1860,
       "wip_f": 0
     },
     "third_party/SDL2-2.0.16/SDL_events.c": {

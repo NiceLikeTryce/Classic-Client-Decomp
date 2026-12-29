@@ -14,6 +14,10 @@ extern "C" void sub_1423639C0(void* p);
 extern "C" void sub_140A424E0(void* p);
 extern "C" void sub_140A409E0(void* first, void* last, u8 unused);
 extern "C" void sub_140A41A40(void* p);
+extern "C" void cdatastore_get_u8_1405B8480(void* ds, u8* out);
+extern "C" void cdatastore_get_u32_1405B8520(void* ds, u32* out);
+struct DynamicString;
+extern "C" void jam_read_str_141C48D90(DynamicString* s, void* ds, u32 len, u8 flag);
 extern const char kDbcTagExt[];
 static const char kDynStrFile[] = "DynamicString.h";
 
@@ -563,6 +567,68 @@ JamDynStrErase112* dynstr_erase_112_140B6A7F0(DynStrVec<JamDynStrErase112>* v, J
     }
     v->size = static_cast<u64>(dst - v->data);
     return first;
+}
+
+struct JamLuaTablePacket {
+    u8                                 header[0x20];
+    DynamicString                      name;
+    DynStrVec<JamClientLuaTableEntry>  entries;
+};
+static_assert(offsetof(JamLuaTablePacket, name) == 0x20, "name at +0x20");
+static_assert(offsetof(JamLuaTablePacket, entries) == 0x30, "entries at +0x30");
+
+// 0x140C828A0 (REAL_VA 0x140C834A0, 548B) - JamLuaTableValue::Read
+void jam_lua_table_read_140C834A0(JamLuaTablePacket* pkt, void* ds, u8 flag) noexcept {
+    u8 bits = 0;
+    cdatastore_get_u8_1405B8480(ds, &bits);
+    pkt->name.len = static_cast<u32>(bits) >> 2;
+    u32 count = 0;
+    cdatastore_get_u32_1405B8520(ds, &count);
+    u64 old_sz = pkt->entries.size;
+    if (count > old_sz) {
+        dynstr_vec_reserve(&pkt->entries, count, kTagLuaEntry);
+        JamClientLuaTableEntry* cur = pkt->entries.data + old_sz;
+        JamClientLuaTableEntry* end = pkt->entries.data + count;
+        for (; cur != end; ++cur) {
+            cur->str.data = nullptr;
+            cur->str.len = 0;
+            cur->str.owned = 0;
+        }
+        pkt->entries.size = count;
+    } else if (count < old_sz) {
+        JamClientLuaTableEntry* cur = pkt->entries.data + count;
+        JamClientLuaTableEntry* end = pkt->entries.data + old_sz;
+        for (; cur != end; ++cur) {
+            cur->~JamClientLuaTableEntry();
+        }
+        pkt->entries.size = count;
+    }
+    jam_read_str_141C48D90(&pkt->name, ds, pkt->name.len, flag);
+    for (int i = 0; i < static_cast<int>(pkt->entries.size); ++i) {
+        JamClientLuaTableEntry& e = pkt->entries.data[i];
+        u8 b1 = 0;
+        cdatastore_get_u8_1405B8480(ds, &b1);
+        u8 shifted = static_cast<u8>(b1 << 2);
+        e.kind = static_cast<u32>(b1) >> 6;
+        if (e.kind == 1) {
+            e.flag = shifted >= 0x80u ? 1 : 0;
+        } else {
+            if (e.kind == 3) {
+                u8 b2 = 0;
+                cdatastore_get_u8_1405B8480(ds, &b2);
+                u32 len = (8u * (shifted | (static_cast<u32>(b2) >> 6))) | (static_cast<u8>(b2 << 2) >> 5);
+                e.str.len = len;
+                if (e.kind == 3) {
+                    jam_read_str_141C48D90(&e.str, ds, len, flag);
+                }
+            }
+            if (e.kind == 2) {
+                u32 num = 0;
+                cdatastore_get_u32_1405B8520(ds, &num);
+                e.num = num;
+            }
+        }
+    }
 }
 }
 
