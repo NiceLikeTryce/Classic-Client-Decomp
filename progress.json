@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 228372,
-  "matched_functions": 90705,
-  "equivalent_functions": 506,
-  "wip_functions": 109893,
-  "total_bytes": 40119170,
-  "matched_bytes": 11812203,
-  "equivalent_bytes": 515259,
-  "wip_bytes": 21527336,
-  "matched_percent_bytes": 29.4428,
-  "matched_percent_functions": 39.7181,
-  "rebuilt_percent_bytes": 30.7271,
+  "total_functions": 228342,
+  "matched_functions": 90706,
+  "equivalent_functions": 508,
+  "wip_functions": 109865,
+  "total_bytes": 40119900,
+  "matched_bytes": 11812277,
+  "equivalent_bytes": 526459,
+  "wip_bytes": 21519015,
+  "matched_percent_bytes": 29.4424,
+  "matched_percent_functions": 39.7237,
+  "rebuilt_percent_bytes": 30.7547,
   "units": {
     "": {
       "total_f": 1419,
@@ -1166,13 +1166,13 @@
       "wip_f": 1001
     },
     "src/game/block_049.cpp": {
-      "total_f": 1228,
-      "total_b": 229133,
+      "total_f": 1201,
+      "total_b": 224655,
       "matched_f": 29,
       "matched_b": 1479,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 967
+      "wip_f": 944
     },
     "src/game/block_050.cpp": {
       "total_f": 488,
@@ -1481,13 +1481,13 @@
       "wip_f": 933
     },
     "src/game/block_084.cpp": {
-      "total_f": 1191,
-      "total_b": 228145,
+      "total_f": 1185,
+      "total_b": 222079,
       "matched_f": 20,
       "matched_b": 448,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 940
+      "wip_f": 935
     },
     "src/game/block_085.cpp": {
       "total_f": 753,
@@ -7690,6 +7690,15 @@
       "equiv_b": 250,
       "wip_f": 0
     },
+    "src/net/jam_bit_reader.cpp": {
+      "total_f": 2,
+      "total_b": 5502,
+      "matched_f": 1,
+      "matched_b": 74,
+      "equiv_f": 1,
+      "equiv_b": 5428,
+      "wip_f": 0
+    },
     "src/net/jam_client_dispatch.cpp": {
       "total_f": 1,
       "total_b": 45968,
@@ -8003,6 +8012,15 @@
       "matched_b": 6068,
       "equiv_f": 0,
       "equiv_b": 0,
+      "wip_f": 0
+    },
+    "src/sound/sound_voice_spawner.cpp": {
+      "total_f": 1,
+      "total_b": 5772,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 5772,
       "wip_f": 0
     },
     "src/third_party/SDL2-2.0.16/SDL_atomic.c": {
