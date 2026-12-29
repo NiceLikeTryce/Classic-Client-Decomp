@@ -174776,7 +174776,7 @@ address,rva,size,name,status,unit,unwind_rva
 0x0000000141BE2580,0x1BE2580,840,sub_141BE2580,todo,,
 0x0000000141BE28D0,0x1BE28D0,583,club_send_pair_141BE28D0,matched,src/bnet/club_client_rpc.cpp,
 0x0000000141BE2B20,0x1BE2B20,584,sub_141BE2B20,todo,,
-0x0000000141BE2D70,0x1BE2D70,546,sub_141BE2D70,todo,,
+0x0000000141BE2D70,0x1BE2D70,546,club_send_cfgrt_141BE2D70,matched,src/bnet/club_client_rpc.cpp,
 0x0000000141BE2FA0,0x1BE2FA0,893,sub_141BE2FA0,todo,,
 0x0000000141BE3320,0x1BE3320,650,sub_141BE3320,todo,,
 0x0000000141BE35B0,0x1BE35B0,359,club_send_u64_sub56_nocb_141BE35B0,matched,src/bnet/club_client_rpc.cpp,

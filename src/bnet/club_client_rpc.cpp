@@ -1150,7 +1150,8 @@ struct ClubCapCfgrt {
             if (st[0] & 1u) {
                 club_smem_free(reinterpret_cast<void*>(st[0] & ~uintptr_t(1u)), nullptr, -6, 0);
             }
-            st[0] = 1;
+            _ReadWriteBarrier();
+            *reinterpret_cast<volatile uintptr_t*>(&st[0]) = 1;
         }
     }
 };
@@ -1252,7 +1253,7 @@ struct ClubHeapCb40 {
     __forceinline ClubHeapCb40(const ClubCapAttr& cap, void* fn_vtbl) noexcept {
         storage[0] = 1;
         void* p = club_smem_alloc6(48, 0xB, nullptr, 0, -6, 0);
-        if (p != &storage[0]) {
+        if (&storage[0] != p) {
             storage[0] = reinterpret_cast<uintptr_t>(p) | 1u;
         }
         if (p) {
@@ -1401,8 +1402,11 @@ bool club_send_str_cb_141BE1400(ClubClient* self, const void* agent_id, u64 f2, 
     u64 slen = src->len;
     const char* sdata = src->data;
     void* tbl = self->handler_table;
-    ClubCapU64Str cap(flag, self, f2, sdata, slen);
-    ClubHeapCb<ClubCapU64Str> cb(cap, g_club_base_vtable, g_club_cb_vtable1);
+    ClubHeapCbManual cb;
+    {
+        ClubCapU64Str cap(flag, self, f2, sdata, slen);
+        cb.init_from(cap, g_club_base_vtable, g_club_cb_vtable1);
+    }
     return club_rpc_send(tbl, 0xE273DE0E40000047ULL, &req, &cb) != 0;
 }
 
@@ -1435,8 +1439,11 @@ bool club_send_2str_cb_141BE3320(ClubClient* self, const void* agent_id, u64 f2,
     }
     club_sub_assign2(sub, sub_src);
     void* tbl = self->handler_table;
-    ClubCap2Str cap(s1, s2, flag);
-    ClubHeapCb<ClubCap2Str> cb(cap, g_club_base_vtable, g_club_cb_vtable1);
+    ClubHeapCbManual cb;
+    {
+        ClubCap2Str cap(s1, s2, flag);
+        cb.init_from(cap, g_club_base_vtable, g_club_cb_vtable1);
+    }
     return club_rpc_send(tbl, 0xE273DE0E40000032ULL, &req, &cb) != 0;
 }
 
@@ -1489,6 +1496,85 @@ bool club_send_pair_141BE28D0(ClubClient* self, const void* agent_id, const void
         }
     }
     return club_rpc_send(tbl, 0xE273DE0E40000006ULL, &req, &cb) != 0;
+}
+
+struct ClubCapAgentSelf {
+    void*       fn;
+    u8          agent[0x48];
+    ClubClient* self;
+    __forceinline ClubCapAgentSelf(void* f, const void* ag, ClubClient* s) noexcept : self(s) {
+        fn = f;
+        club_agent_copy(agent, ag);
+    }
+    __forceinline ~ClubCapAgentSelf() noexcept {
+        club_agent_dtor(agent);
+    }
+    __forceinline void copy_to(void* dst) const noexcept {
+        u8* d = static_cast<u8*>(dst);
+        *reinterpret_cast<void**>(d) = fn;
+        club_agent_copy(d + 8, agent);
+        *reinterpret_cast<ClubClient**>(d + 0x50) = self;
+    }
+};
+
+struct ClubCapStrFlag {
+    ClubSmallStr s;
+    u8           flag;
+    u8           pad[7];
+    __forceinline ClubCapStrFlag(const char* p, u64 l, u8 fl) noexcept : s(p, l), flag(fl) {}
+    __forceinline void copy_to(void* dst) const noexcept {
+        u8* d = static_cast<u8*>(dst);
+        club_str_ctor_ptr_len(reinterpret_cast<ClubPbStr*>(d), s.data, s.len);
+        d[40] = flag;
+    }
+};
+
+// 12. 0x141BE2FA0 (893B): ClubClient::SendTicketRequest (agent + str, branching heap cb)
+bool club_send_ticket_141BE2FA0(ClubClient* self, const void* agent_id, const ClubPbStr* src, u8 use_agent, u8 flag) noexcept {
+    ClubReqAgentStr req;
+    club_sub_assign1(req.mut_agent(12043), agent_id);
+    ClubPbStr* s = req.str;
+    req.has_bits |= 2u;
+    if (s == g_club_empty_str) {
+        u32 h = 0x811c9dc5u;
+        const char* fp = kClubReqPbH;
+        u32 c;
+        for (;;) {
+            c = static_cast<u8>(*fp++);
+            if (!c) break;
+            h = (c ^ h) * 0x01000193u;
+        }
+        void* p = club_smem_alloc(40, 0xB, kClubReqPbH, h, 12087);
+        s = static_cast<ClubPbStr*>(p);
+        if (s) {
+            s->len = 0;
+            char* b = s->buf;
+            s->cap = 0x800000000000000FuLL;
+            s->data = b;
+            *b = static_cast<char>(c);
+        } else {
+            s = nullptr;
+        }
+        req.str = s;
+    }
+    if (s != src) {
+        club_str_assign(s, src->data, src->len);
+    }
+    void* tbl = self->handler_table;
+    if (use_agent) {
+        ClubHeapCbManual cb;
+        {
+            ClubCapAgentSelf cap(g_club_lambda_fn1, agent_id, self);
+            cb.init_from(cap, g_club_base_vtable, g_club_cb_vtable1);
+        }
+        return club_rpc_send(tbl, 0xE273DE0E40000049ULL, &req, &cb) != 0;
+    }
+    ClubHeapCbManual cb;
+    {
+        ClubCapStrFlag cap(src->data, src->len, flag);
+        cb.init_from(cap, g_club_base_vtable, g_club_cb_vtable2);
+    }
+    return club_rpc_send(tbl, 0xE273DE0E40000049ULL, &req, &cb) != 0;
 }
 
 // -----------------------------------------------------------------------------
