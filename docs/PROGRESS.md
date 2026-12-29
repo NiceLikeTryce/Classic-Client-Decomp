@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90451 / 229220 (39.46%)
-- **Matched bytes (100% byte-exact)**: 11526823 / 40109024 (28.74%)
-- **Logic-verified equivalent**: 43 functions (7224 bytes -> **28.76%** total rebuilt)
-- **Work in progress**: 111098 functions (22107189 bytes)
+- **Matched functions (100% byte-exact)**: 90451 / 229071 (39.49%)
+- **Matched bytes (100% byte-exact)**: 11526823 / 40092521 (28.75%)
+- **Logic-verified equivalent**: 74 functions (36364 bytes -> **28.84%** total rebuilt)
+- **Work in progress**: 110968 functions (22069658 bytes)
 
 ## Top Modules / Blocks
 
@@ -20,6 +20,7 @@
 | `src/bnet/bnet_parse_batch.cpp` | 5 | 3214 | 5 | 0 |
 | `src/bnet/channel_id.cpp` | 1 | 506 | 1 | 0 |
 | `src/bnet/club_client_rpc.cpp` | 21 | 8907 | 21 | 0 |
+| `src/bnet/club_event_dispatcher.cpp` | 31 | 29140 | 0 | 0 |
 | `src/bnet/club_role.cpp` | 1 | 1036 | 1 | 0 |
 | `src/bnet/club_role_priv.cpp` | 43 | 7224 | 0 | 0 |
 | `src/bnet/club_types_merge.cpp` | 5 | 2545 | 5 | 0 |
@@ -49,5 +50,4 @@
 | `src/core/blz_fnv_pack2` | 1 | 271 | 1 | 0 |
 | `src/core/blz_make_shared` | 5 | 800 | 5 | 0 |
 | `src/core/blz_objpool` | 10 | 1760 | 10 | 0 |
-| `src/core/dynamic_string.cpp` | 15 | 1739 | 15 | 0 |
-| ... (1383 more blocks in `progress.json`) | | | | |
+| ... (1384 more blocks in `progress.json`) | | | | |
