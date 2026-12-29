@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90706 / 228337 (39.72%)
-- **Matched bytes (100% byte-exact)**: 11812277 / 40119946 (29.44%)
-- **Logic-verified equivalent**: 509 functions (531647 bytes -> **30.77%** total rebuilt)
-- **Work in progress**: 109859 functions (21513873 bytes)
+- **Matched functions (100% byte-exact)**: 90706 / 228303 (39.73%)
+- **Matched bytes (100% byte-exact)**: 11812277 / 40120107 (29.44%)
+- **Logic-verified equivalent**: 511 functions (542332 bytes -> **30.79%** total rebuilt)
+- **Work in progress**: 109829 functions (21503756 bytes)
 
 ## Top Modules / Blocks
 
@@ -50,4 +50,4 @@
 | `src/bnet/repeated_field.cpp` | 35 | 12770 | 35 | 0 |
 | `src/bnet/report_service.cpp` | 1 | 1236 | 1 | 0 |
 | `src/bnet/report_types.cpp` | 2 | 2692 | 2 | 0 |
-| ... (1445 more blocks in `progress.json`) | | | | |
+| ... (1447 more blocks in `progress.json`) | | | | |
