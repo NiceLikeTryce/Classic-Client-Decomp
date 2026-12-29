@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90396 / 244149 (37.02%)
-- **Matched bytes (100% byte-exact)**: 11518134 / 41768079 (27.58%)
-- **Logic-verified equivalent**: 0 functions (0 bytes -> **27.58%** total rebuilt)
-- **Work in progress**: 123300 functions (23457036 bytes)
+- **Matched functions (100% byte-exact)**: 90396 / 229201 (39.44%)
+- **Matched bytes (100% byte-exact)**: 11518134 / 40109967 (28.72%)
+- **Logic-verified equivalent**: 0 functions (0 bytes -> **28.72%** total rebuilt)
+- **Work in progress**: 111136 functions (22120114 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1496 | 287588 | 43 | 0 |
+| `` | 1418 | 283131 | 43 | 0 |
 | `src/bnet/account_types.cpp` | 2 | 1292 | 2 | 0 |
 | `src/bnet/aes_gcm.cpp` | 41 | 11688 | 41 | 0 |
 | `src/bnet/authentication_service.cpp` | 1 | 2464 | 1 | 0 |
