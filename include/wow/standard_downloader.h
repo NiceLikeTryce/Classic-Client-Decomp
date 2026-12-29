@@ -47,6 +47,67 @@ struct DlShutdownTask {
 };
 static_assert(sizeof(DlShutdownTask) == 32, "DlShutdownTask must be 32 bytes");
 
+struct DlShutdownCbTask {
+    void*         vtable;
+    u8            pad08;
+    u8            pad09[3];
+    volatile long refs;
+    void*         self;
+    DlRefCount*   self_ref;
+    DlRefCount*   cb;
+};
+static_assert(sizeof(DlShutdownCbTask) == 40, "DlShutdownCbTask must be 40 bytes");
+
+struct DlBlzString {
+    char*   data;
+    u64     size;
+    int64_t cap_bits;
+};
+static_assert(sizeof(DlBlzString) == 24, "DlBlzString must be 24 bytes");
+
+struct DlHostInfo {
+    u8  pad00[0x10];
+    u8  addr_data[16];
+    u8  pad20[0x78];
+    u64 active_fetches;
+};
+static_assert(offsetof(DlHostInfo, active_fetches) == 152, "active_fetches at +152");
+
+struct DlFetchInitDesc {
+    u64         pad00;
+    u64         range_a;
+    u64         range_b;
+    u64         range_c;
+    u32         range_flags;
+    u8          pad24[0xFC];
+    DlHostInfo* host;
+};
+static_assert(offsetof(DlFetchInitDesc, host) == 288, "host at +288");
+
+struct DlFetchFlushArg {
+    u64         fetch_id;
+    DlHostInfo* host;
+    u64         meta_a;
+    u64         meta_b;
+    u64         meta_c;
+    u32         meta_flags;
+};
+static_assert(offsetof(DlFetchFlushArg, meta_flags) == 40, "meta_flags at +40");
+
+struct DlChunkHeader {
+    void* target_ctx;
+    u64   offset;
+    u64   size;
+    u64   meta_a;
+    u64   meta_b;
+    u64   meta_c;
+    u32   meta_flags;
+    u32   pad34;
+    u8    host_url[216];
+};
+static_assert(offsetof(DlChunkHeader, meta_flags) == 48, "meta_flags at +48");
+static_assert(offsetof(DlChunkHeader, host_url) == 56, "host_url at +56");
+
 struct DlListNode {
     DlListNode* prev;
     DlListNode* next;
@@ -57,8 +118,12 @@ struct DlFetchNode {
     DlFetchNode* prev;
     DlFetchNode* next;
     u64          fetch_id;
-    u8*          host_ptr;
-    u8           pad20[0x20];
+    DlHostInfo*  host;
+    u64          range_a;
+    u64          range_b;
+    u64          range_c;
+    u32          range_flags;
+    u32          pad3C;
     int64_t      start_time;
     int64_t      last_data_time;
     int64_t      last_penalty_time;
@@ -69,8 +134,10 @@ struct DlFetchNode {
     u32          pad5C;
     u64          speed_metric;
 };
+static_assert(sizeof(DlFetchNode) == 104, "DlFetchNode must be 104 bytes");
 static_assert(offsetof(DlFetchNode, fetch_id) == 0x10, "fetch_id at +0x10");
-static_assert(offsetof(DlFetchNode, host_ptr) == 0x18, "host_ptr at +0x18");
+static_assert(offsetof(DlFetchNode, host) == 0x18, "host at +0x18");
+static_assert(offsetof(DlFetchNode, range_a) == 0x20, "range_a at +0x20");
 static_assert(offsetof(DlFetchNode, start_time) == 0x40, "start_time at +0x40");
 static_assert(offsetof(DlFetchNode, last_data_time) == 0x48, "last_data_time at +0x48");
 static_assert(offsetof(DlFetchNode, last_penalty_time) == 0x50, "last_penalty_time at +0x50");
@@ -80,49 +147,166 @@ static_assert(offsetof(DlFetchNode, start_soft_timeout) == 0x5A, "start_soft_tim
 static_assert(offsetof(DlFetchNode, data_soft_timeout) == 0x5B, "data_soft_timeout at +0x5B");
 static_assert(offsetof(DlFetchNode, speed_metric) == 0x60, "speed_metric at +0x60");
 
+struct DlFetchNode;
+
+struct DlFetchHead {
+    DlFetchNode* prev;
+    DlFetchNode* next;
+};
+static_assert(sizeof(DlFetchHead) == 16, "DlFetchHead must be 16 bytes");
+
 struct DlDownloadState {
     void*         vtable;
     volatile long refs;
-    int          pad0C;
-    u64          pad10;
-    u64          download_id;
-    u8           pad20[0xFC];
-    u32          flags;
-    u8           pad120[0x18];
-    u8           m_started;
-    u8           m_complete;
-    u8           pad13A[0x1003E];
-    DlFetchNode  m_fetch_head;
+    int           pad0C;
+    u64           pad10;
+    u64           download_id;
+    u8            pad20[0xFC];
+    u32           flags;
+    void*         target;
+    u8            pad128[0x10];
+    u8            m_started;
+    u8            m_complete;
+    u8            m_rejected;
+    u8            m_has_hasher;
+    u8            pad13C;
+    u8            m_retired_tracked;
+    u8            pad13E[0x0A];
+    u64           m_offset;
+    u8            pad150[0x10];
+    u8            m_target_ctx[0xFFFC];
+    u32           pad1015C;
+    u64           m_buffer_offset;
+    u64           m_buffer_fetch_id;
+    void*         m_fetch_alloc;
+    DlFetchHead   m_fetch_head;
+    u64           m_fetch_count;
+    u8            pad10190[0x10];
+    void*         m_owner;
+    DlRefCount*   m_owner_ref;
+    u8            pad101B8[0x10];
+    u8            m_hasher[16];
 };
 static_assert(offsetof(DlDownloadState, refs) == 8, "refs at +8");
 static_assert(offsetof(DlDownloadState, download_id) == 24, "download_id at +24");
 static_assert(offsetof(DlDownloadState, flags) == 284, "flags at +284");
+static_assert(offsetof(DlDownloadState, target) == 288, "target at +288");
 static_assert(offsetof(DlDownloadState, m_started) == 312, "m_started at +312");
 static_assert(offsetof(DlDownloadState, m_complete) == 313, "m_complete at +313");
+static_assert(offsetof(DlDownloadState, m_rejected) == 314, "m_rejected at +314");
+static_assert(offsetof(DlDownloadState, m_has_hasher) == 315, "m_has_hasher at +315");
+static_assert(offsetof(DlDownloadState, m_retired_tracked) == 317, "m_retired_tracked at +317");
+static_assert(offsetof(DlDownloadState, m_offset) == 328, "m_offset at +328");
+static_assert(offsetof(DlDownloadState, m_target_ctx) == 352, "m_target_ctx at +352");
+static_assert(offsetof(DlDownloadState, m_buffer_offset) == 65888, "m_buffer_offset at +65888");
+static_assert(offsetof(DlDownloadState, m_buffer_fetch_id) == 65896, "m_buffer_fetch_id at +65896");
+static_assert(offsetof(DlDownloadState, m_fetch_alloc) == 65904, "m_fetch_alloc at +65904");
 static_assert(offsetof(DlDownloadState, m_fetch_head) == 65912, "m_fetch_head at +65912");
+static_assert(offsetof(DlDownloadState, m_fetch_count) == 65928, "m_fetch_count at +65928");
+static_assert(offsetof(DlDownloadState, m_owner) == 65952, "m_owner at +65952");
+static_assert(offsetof(DlDownloadState, m_owner_ref) == 65960, "m_owner_ref at +65960");
+static_assert(offsetof(DlDownloadState, m_hasher) == 65984, "m_hasher at +65984");
+
+struct DlListHead {
+    DlListNode* prev;
+    DlListNode* next;
+};
+static_assert(sizeof(DlListHead) == 16, "DlListHead must be 16 bytes");
 
 struct DlDownloadList {
-    u64        pad00;
-    DlListNode head;
+    void*      alloc;
+    DlListHead head;
+    u64        count;
+};
+static_assert(sizeof(DlDownloadList) == 32, "DlDownloadList must be 32 bytes");
+
+struct DlRbNode {
+    DlRbNode* parent;
+    DlRbNode* left;
+    DlRbNode* right;
+    u8        color;
+    u8        pad19[7];
+    u8        key[40];
+    u32       mask;
+    u32       pad4C;
+};
+static_assert(sizeof(DlRbNode) == 80, "DlRbNode must be 80 bytes");
+static_assert(offsetof(DlRbNode, key) == 32, "key at +32");
+static_assert(offsetof(DlRbNode, mask) == 72, "mask at +72");
+
+struct DlRbTree {
+    DlRbNode* root;
+    DlRbNode* left;
+    DlRbNode* right;
+    u64       pad18;
+    u64       count;
 };
 
+struct DlSmallStr {
+    char*   data;
+    u64     size;
+    int64_t cap_bits;
+    u8      inline_buf[16];
+};
+static_assert(sizeof(DlSmallStr) == 40, "DlSmallStr must be 40 bytes");
+
+struct DlUrlBuf {
+    u64   pad00;
+    void* buf;
+    u8    pad10[0xC8];
+};
+static_assert(sizeof(DlUrlBuf) == 216, "DlUrlBuf must be 216 bytes");
+
 struct StandardDownloader {
-    u8             pad00[0x1B0];
+    u8             pad00[0x10];
+    u8             host_lock[0x1A0];
     u64            low_speed_threshold;
     int64_t        start_soft_timeout;
     int64_t        start_hard_timeout;
     int64_t        deliver_soft_timeout;
     int64_t        deliver_hard_timeout;
-    u8             pad1D8[0x228];
+    u8             pad1D8[0x60];
+    int64_t        stall_report_delay;
+    u8             proxy_bypass;
+    u8             pad241[7];
+    int64_t        host_update_interval;
+    u8             pad250[0x18];
+    void**         listeners_begin;
+    u64            listeners_count;
+    u8             pad278[0x08];
+    u8             listener_lock[0x28];
+    DlListHead     host_list_head;
+    u8             pad2B8[0x148];
     DlDownloadList active_downloads;
     DlDownloadList pending_downloads;
+    DlDownloadList retired_downloads;
+    u8             pad460[0x40];
+    int64_t        last_stall_time;
+    u8             stall_reported;
+    u8             pad4A9[0x0F];
+    int64_t        last_host_update_time;
+    u8             pad4C0[0xA0];
+    DlRbTree       no_cache_methods;
 };
 static_assert(offsetof(StandardDownloader, low_speed_threshold) == 54 * 8, "low_speed at 54*8");
 static_assert(offsetof(StandardDownloader, start_soft_timeout) == 55 * 8, "start_soft at 55*8");
 static_assert(offsetof(StandardDownloader, start_hard_timeout) == 56 * 8, "start_hard at 56*8");
 static_assert(offsetof(StandardDownloader, deliver_soft_timeout) == 57 * 8, "deliver_soft at 57*8");
 static_assert(offsetof(StandardDownloader, deliver_hard_timeout) == 58 * 8, "deliver_hard at 58*8");
+static_assert(offsetof(StandardDownloader, stall_report_delay) == 568, "stall_report_delay at +568");
+static_assert(offsetof(StandardDownloader, proxy_bypass) == 576, "proxy_bypass at +576");
+static_assert(offsetof(StandardDownloader, host_update_interval) == 584, "host_update_interval at +584");
+static_assert(offsetof(StandardDownloader, listeners_begin) == 616, "listeners_begin at +616");
+static_assert(offsetof(StandardDownloader, listeners_count) == 624, "listeners_count at +624");
+static_assert(offsetof(StandardDownloader, listener_lock) == 640, "listener_lock at +640");
+static_assert(offsetof(StandardDownloader, host_list_head) == 680, "host_list_head at +680");
 static_assert(offsetof(StandardDownloader, active_downloads.head) == 1032, "active head at +1032");
 static_assert(offsetof(StandardDownloader, pending_downloads.head) == 1064, "pending head at +1064");
+static_assert(offsetof(StandardDownloader, retired_downloads.alloc) == 1088, "retired alloc at +1088");
+static_assert(offsetof(StandardDownloader, retired_downloads.head) == 1096, "retired head at +1096");
+static_assert(offsetof(StandardDownloader, last_stall_time) == 1184, "last_stall_time at +1184");
+static_assert(offsetof(StandardDownloader, stall_reported) == 1192, "stall_reported at +1192");
+static_assert(offsetof(StandardDownloader, last_host_update_time) == 1208, "last_host_update_time at +1208");
+static_assert(offsetof(StandardDownloader, no_cache_methods) == 1376, "no_cache_methods at +1376");
 
 } // namespace wow
