@@ -62,9 +62,11 @@ def main() -> int:
         ("cargo", "Rust / Cargo (for decomp-turbo)", False),
         ("zword", "Zword (fast primary code reader)", False),
         ("objdiff", "objdiff (side-by-side diff GUI)", False),
-        ("objdiff-cli", "objdiff-cli", False),
-        ("ninja", "Ninja (optional fast builds)", False),
-        ("sccache", "sccache (optional build cache)", False),
+        ("objdiff-cli", "objdiff-cli (CLI diff checker)", False),
+        ("ninja", "Ninja (fast parallel builds)", False),
+        ("sccache", "sccache (99x faster cached MSVC compiles)", False),
+        ("rg", "ripgrep (20x faster code search)", False),
+        ("fd", "fd (instant file finder)", False),
     ]:
         found = shutil.which(tool)
         if found:

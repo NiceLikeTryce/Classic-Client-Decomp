@@ -67,6 +67,18 @@ def main() -> None:
         )
         return (wres.stdout or "").strip()
 
+    def _run_clusters() -> str:
+        if not turbo_exe.is_file():
+            return ""
+        cres = subprocess.run(
+            [str(turbo_exe), "clusters", "--root", str(ROOT)],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            creationflags=NO_WIN,
+        )
+        return (cres.stdout or "").strip()
+
     jobs: dict[str, tuple] = {
         "progress": (run_tool, "progress.py"),
         "keystones": (run_tool, "keystone_unlockers.py", "--top", "15"),
@@ -75,6 +87,7 @@ def main() -> None:
         "unified": (run_tool, "unified_sweep.py", "--top", "10", "--min-size", "64"),
         "targets": (run_tool, "next_targets.py", "--limit", "10"),
         "whales": (_run_whales,),
+        "clusters": (_run_clusters,),
     }
     if has_mmap:
         jobs["src_queue"] = (run_tool, "source_file_queue.py", "--top", "15")
@@ -90,6 +103,7 @@ def main() -> None:
     keystones = results.get("keystones", "")
     smemfree = results.get("smemfree", "")
     whales = results.get("whales", "")
+    clusters = results.get("clusters", "")
     fuzzy = results.get("fuzzy", "")
     unified = results.get("unified", "")
     src_queue = results.get("src_queue", "")
@@ -98,6 +112,7 @@ def main() -> None:
     brief = (
         f"Updated: {stamp}\n"
         f"=== PROGRESS ===\n{progress}\n\n"
+        f"=== BULK-SWEEP CALLEE JACKPOT CLUSTERS (decomp-turbo clusters, ALL 110k+ zero-overlap funcs!) ===\n{clusters}\n\n"
         f"=== ZERO-OVERLAP MEGA-BOSS RADAR (Tier 1 -> 4, REAL_VA & IDA_VA Pre-Verified!) ===\n{bosses}\n\n"
         f"=== ORIGINAL BLIZZARD SOURCE-FILE QUEUE (Tier 1 -> 5, File-by-File!) ===\n{src_queue}\n\n"
         f"=== KEYSTONE DOMINO UNLOCKERS (Match 1 -> Unlock Megabytes!) ===\n{keystones}\n\n"

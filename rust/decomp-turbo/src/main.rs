@@ -105,6 +105,28 @@ struct SiblingReport {
 }
 
 #[derive(Serialize)]
+struct ClusterEntry {
+    callee_va: String,
+    callee_name: String,
+    func_count: usize,
+    total_bytes: usize,
+    avg_size: usize,
+    avg_branches: f64,
+    ease_score: f64,
+    sample_real_va: String,
+    sample_ida_va: String,
+    sample_size: usize,
+}
+
+#[derive(Serialize)]
+struct ClusterReport {
+    elapsed_ms: u128,
+    scanned_funcs: usize,
+    total_clusters: usize,
+    top_clusters: Vec<ClusterEntry>,
+}
+
+#[derive(Serialize)]
 struct ObjMatchReport {
     elapsed_ms: u128,
     obj_files: usize,
@@ -768,16 +790,160 @@ fn run_siblings_mode(
     }
 }
 
+fn run_clusters_mode(
+    root: &Path,
+    exe_override: Option<PathBuf>,
+    min_size: usize,
+    min_count: usize,
+    out_path: Option<PathBuf>,
+) {
+    let t0 = Instant::now();
+    let exe_path = exe_override
+        .or_else(|| find_default_exe(root))
+        .expect("Unpacked WoW binary not found");
+    let raw = fs::read(&exe_path).expect("Failed to read binary");
+    let text = find_text_section(&raw).expect("Failed to parse PE .text");
+    let t_bytes = &raw[text.raw_off..text.raw_off + text.raw_len];
+
+    let csv_path = root.join("config").join("functions.csv");
+    let (unmatched, by_va) = parse_csv_all(&csv_path).expect("Failed to parse CSV");
+
+    // Protected matched/equivalent intervals so we ONLY count real zero-overlap unmatched work
+    let mut prot: Vec<(u64, u64)> = Vec::new();
+    if let Ok(csv_text) = fs::read_to_string(&csv_path) {
+        let mut lines = csv_text.lines();
+        if let Some(hdr) = lines.next() {
+            let cols: Vec<&str> = hdr.split(',').collect();
+            let ia = cols.iter().position(|c| c.trim() == "address");
+            let isz = cols.iter().position(|c| c.trim() == "size");
+            let ist = cols.iter().position(|c| c.trim() == "status");
+            if let (Some(ia), Some(isz), Some(ist)) = (ia, isz, ist) {
+                for ln in lines {
+                    let p: Vec<&str> = ln.split(',').collect();
+                    if p.len() <= ist || p.len() <= isz {
+                        continue;
+                    }
+                    let st = p[ist].trim();
+                    if st.eq_ignore_ascii_case("matched") || st.eq_ignore_ascii_case("equivalent") {
+                        if let (Some(va), Ok(sz)) = (parse_hex_u64(p[ia]), p[isz].trim().parse::<u64>()) {
+                            prot.push((va, va + sz));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    prot.sort_unstable();
+
+    let per_func: Vec<(u64, usize, usize, Vec<u64>)> = unmatched
+        .par_iter()
+        .filter_map(|r| {
+            if r.size < min_size || r.addr < text.va {
+                return None;
+            }
+            let off = (r.addr - text.va) as usize;
+            if off + r.size > t_bytes.len() {
+                return None;
+            }
+            let end = r.addr + r.size as u64;
+            let idx = prot.partition_point(|&(ps, _)| ps < end);
+            let lo = idx.saturating_sub(8);
+            let hi = (idx + 2).min(prot.len());
+            for &(ps, pe) in &prot[lo..hi] {
+                if ps < end && pe > r.addr {
+                    return None;
+                }
+            }
+            let (_insns, branches, _calls, callees) = extract_direct_callees(&t_bytes[off..off + r.size], r.addr);
+            if callees.is_empty() {
+                return None;
+            }
+            Some((r.addr, r.size, branches, callees))
+        })
+        .collect();
+
+    // Aggregate per callee: (count, total_bytes, total_branches, best_sample_va, best_sample_sz)
+    let mut agg: HashMap<u64, (usize, usize, usize, u64, usize)> = HashMap::new();
+    for (va, sz, br, callees) in &per_func {
+        for &c in callees {
+            let e = agg.entry(c).or_insert((0, 0, 0, *va, *sz));
+            e.0 += 1;
+            e.1 += *sz;
+            e.2 += *br;
+            if *sz > e.4 && *sz <= 4096 {
+                e.3 = *va;
+                e.4 = *sz;
+            }
+        }
+    }
+
+    let mut clusters: Vec<ClusterEntry> = agg
+        .into_iter()
+        .filter(|(_, (cnt, tot_b, _, _, _))| *cnt >= min_count && *tot_b >= 4096)
+        .map(|(cva, (cnt, tot_b, tot_br, sva, ssz))| {
+            let avg_br = tot_br as f64 / cnt as f64;
+            // Favor big byte pools with low branch density (instant bulk template/generator jackpots!)
+            let ease = (tot_b as f64) / (1.0 + avg_br * 0.35);
+            ClusterEntry {
+                callee_va: format!("0x{cva:016X}"),
+                callee_name: format_callee(cva, &by_va),
+                func_count: cnt,
+                total_bytes: tot_b,
+                avg_size: tot_b / cnt,
+                avg_branches: (avg_br * 10.0).round() / 10.0,
+                ease_score: (ease * 10.0).round() / 10.0,
+                sample_real_va: format!("0x{sva:016X}"),
+                sample_ida_va: format!("0x{:X}", sva.saturating_sub(0xC00)),
+                sample_size: ssz,
+            }
+        })
+        .collect();
+
+    clusters.sort_by(|a, b| b.ease_score.total_cmp(&a.ease_score));
+    let total_clusters = clusters.len();
+    clusters.truncate(50);
+
+    let elapsed_ms = t0.elapsed().as_millis();
+    let report = ClusterReport {
+        elapsed_ms,
+        scanned_funcs: per_func.len(),
+        total_clusters,
+        top_clusters: clusters,
+    };
+
+    let out_file = out_path.unwrap_or_else(|| root.join("extracted").join("callee_clusters.json"));
+    if let Some(parent) = out_file.parent() {
+        let _ = fs::create_dir_all(parent);
+    }
+    fs::write(&out_file, serde_json::to_string_pretty(&report).unwrap()).expect("Failed writing clusters JSON");
+
+    println!(
+        "decomp-turbo clusters: decoded {} zero-overlap funcs in {}ms -> {} bulk-sweep clusters -> {}",
+        report.scanned_funcs,
+        report.elapsed_ms,
+        report.total_clusters,
+        out_file.display()
+    );
+    for c in report.top_clusters.iter().take(12) {
+        println!(
+            "  {:8}B ({:4} funcs, avg {:4}B, br={:<4.1}) | callee={} | sample={}",
+            c.total_bytes, c.func_count, c.avg_size, c.avg_branches, c.callee_name, c.sample_real_va
+        );
+    }
+}
+
 fn main() {
     let t0 = Instant::now();
     let args: Vec<String> = env::args().collect();
     let mut root = env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
     let mut min_size: usize = 512;
+    let mut min_count: usize = 8;
     let mut max_branches: usize = 999999;
     let mut out_path: Option<PathBuf> = None;
     let mut exe_override: Option<PathBuf> = None;
     let mut match_mode = false;
     let mut siblings_mode = false;
+    let mut clusters_mode = false;
     let mut seed_va: Option<u64> = None;
     let mut req_callees: Vec<u64> = Vec::new();
     let mut obj_paths: Vec<PathBuf> = Vec::new();
@@ -794,6 +960,11 @@ fn main() {
                 min_size = 32;
                 i += 1;
             }
+            "clusters" => {
+                clusters_mode = true;
+                min_size = 48;
+                i += 1;
+            }
             "whales" => {
                 i += 1;
             }
@@ -803,6 +974,10 @@ fn main() {
             }
             "--min-size" if i + 1 < args.len() => {
                 min_size = args[i + 1].parse().unwrap_or(min_size);
+                i += 2;
+            }
+            "--min-count" if i + 1 < args.len() => {
+                min_count = args[i + 1].parse().unwrap_or(min_count);
                 i += 2;
             }
             "--max-branches" if i + 1 < args.len() => {
@@ -845,6 +1020,10 @@ fn main() {
     }
     if siblings_mode {
         run_siblings_mode(&root, exe_override, seed_va, &req_callees, min_size, max_branches, out_path);
+        return;
+    }
+    if clusters_mode {
+        run_clusters_mode(&root, exe_override, min_size, min_count, out_path);
         return;
     }
 
