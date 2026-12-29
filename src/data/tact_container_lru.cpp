@@ -30,6 +30,11 @@ void     TactLruFreeRaw(void* ptr);
 void     TactLruCrtFree(void* ptr);
 void     TactLruLogAppendStr(TactLogRecord* rec, const char* str);
 void     TactLruLogAppendUint64(TactLogRecord* rec, uint64_t val);
+const char* TactLruBuildShardPath(TactContainerLruShard* shard, char outPath[272]);
+void*    TactLruAllocTagged(uint64_t bytes, int32_t pool, const char* file, uint32_t fileHash, int32_t line);
+void     TactLruResetShard(TactContainerLruShard* shard);
+void     TactLruOpenShardStream(void* stream, const char* path, uint64_t mode);
+void     TactLruGetCurrentTime(uint64_t* outEpochSecs);
 
 extern void* g_tactLruStreamVbase;
 extern void* g_tactLruStreamVtbl;
@@ -291,6 +296,281 @@ uint32_t TactContainerLruLoadStatus(TactContainerLruState* lru) {
                         TactLruCloseStream(&stream);
                         lru->initialized = true;
                         return 0;
+                    }
+                }
+            }
+            tact_lru_detail::DestroyStr(timeStr);
+        }
+
+        tact_lru_detail::DestroyConfigTable(cfg);
+        tact_lru_detail::DestroyStr(lineBuf);
+    }
+
+    stream.bufSlots[0] = reinterpret_cast<uint64_t>(g_tactLruStreamBufVtbl);
+    TactLruDestroyStreamBuf(stream.bufSlots);
+    if (stream.ownsBuf) {
+        TactLruFreeRaw(stream.allocBuf);
+    }
+    stream.bufSlots[0] = reinterpret_cast<uint64_t>(g_tactLruStreamBufBaseVtbl);
+    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(&stream) + stream.vbase[1]) = g_tactLruIosBaseVtbl;
+    return result;
+}
+
+namespace tact_lru_shard_detail {
+
+static uint32_t HashPath(const char* path) {
+    const char* p = path + 1;
+    uint32_t ch = static_cast<uint8_t>(path[0]);
+    uint32_t h = 2166136261U;
+    do {
+        h = 16777619U * (ch ^ h);
+        ch = static_cast<uint8_t>(*p++);
+    } while (ch != 0);
+    return h;
+}
+
+static TactContainerLruEntry* AllocEntries(uint64_t count, int32_t line) {
+    uint64_t bytes = (count <= (UINT64_MAX / 12ULL)) ? (count * 12ULL) : UINT64_MAX;
+    auto* mem = static_cast<TactContainerLruEntry*>(
+        TactLruAllocTagged(bytes, 11, tact_lru_detail::kContainerLruSrc,
+                           HashPath(tact_lru_detail::kContainerLruSrc), line));
+    if (mem != nullptr) {
+        for (uint64_t i = 0; i < count; ++i) {
+            mem[i].keyHashLo = 0;
+            mem[i].keyHashHi = 0;
+            mem[i].lastUseMinutes = 0;
+        }
+    }
+    return mem;
+}
+
+static bool ReadRequiredUint(tact_lru_detail::ConfigTable& tbl, const char* key, uint64_t& outVal) {
+    auto* ent = static_cast<tact_lru_detail::ConfigEntry*>(TactLruFindConfigEntry(&tbl, key));
+    if (ent == nullptr || ent->valueCount == 0) {
+        return false;
+    }
+    uint64_t parsed = 0;
+    const char* s = ent->values[0];
+    if (s[TactLruParseUint64(&parsed, s)] != '\0') {
+        return false;
+    }
+    outVal = parsed;
+    return true;
+}
+
+struct StreamBufView {
+    void**   vtbl;
+    uint64_t pad08;
+    uint8_t* gptr;
+    uint8_t* egptr;
+};
+
+static int32_t StreamPeekByte(StreamBufView* sb) {
+    if (sb->gptr == sb->egptr) {
+        using UnderflowFn = int32_t(__fastcall*)(StreamBufView*);
+        return reinterpret_cast<UnderflowFn>(sb->vtbl[7])(sb);
+    }
+    return *sb->gptr;
+}
+
+static int32_t StreamBumpAndPeek(StreamBufView* sb) {
+    int32_t cur = 0;
+    if (sb->gptr == sb->egptr) {
+        using UflowFn = int32_t(__fastcall*)(StreamBufView*);
+        cur = reinterpret_cast<UflowFn>(sb->vtbl[8])(sb);
+    } else {
+        cur = *sb->gptr++;
+    }
+    if (cur == -1) {
+        return -1;
+    }
+    return StreamPeekByte(sb);
+}
+
+} // namespace tact_lru_shard_detail
+
+uint32_t TactContainerLruLoadShard(TactContainerLruShard* shard) {
+    char shardPathBuf[272]{};
+    const char* shardPath = TactLruBuildShardPath(shard, shardPathBuf);
+    if (shardPath == nullptr) {
+        return 2;
+    }
+
+    if (TactLruCheckFileAccess(shardPath, 4) != 0) {
+        TactLogRecord rec{};
+        rec.format = "initializing LRU table shard %d";
+        rec.buffer = rec.inlineText;
+        rec.capacity = 512;
+        rec.severity = 2;
+        rec.category = "ContainerLRU";
+        TactLogBegin(&rec, tact_lru_detail::kContainerLruSrc, 78);
+        TactLruLogAppendUint64(&rec, shard->shardId);
+        TactLogCommit(&rec);
+        TactLogFlush(&rec);
+
+        TactContainerLruEntry* fresh = tact_lru_shard_detail::AllocEntries(shard->capacity, 79);
+        TactContainerLruEntry* old = shard->entries;
+        shard->entries = fresh;
+        if (old != nullptr) {
+            TactLruFreeRaw(old);
+        }
+        TactLruResetShard(shard);
+        return 0;
+    }
+
+    tact_lru_detail::LocalFileStream stream{};
+    TactLruOpenShardStream(&stream, shardPath, 12);
+
+    uint32_t result = 0;
+    int32_t voff = stream.vbase[1];
+    auto* iosFlags = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(stream.bufSlots) + voff);
+
+    if (*iosFlags != 0) {
+        tact_lru_detail::LogPathError("error opening shard file '%s'", 88, shardPath);
+        result = 15;
+    } else {
+        TactInlineString lineBuf{};
+        tact_lru_detail::InitEmptyStr(lineBuf);
+        tact_lru_detail::ConfigTable cfg{};
+
+        bool linesOk = true;
+        while ((*iosFlags & 2U) == 0) {
+            TactLruReadLine(&stream, &lineBuf, '\n');
+            if (lineBuf.length == 0) {
+                break;
+            }
+            if (lineBuf.data[0] != '#' && !TactLruParseConfigLine(&cfg, &lineBuf)) {
+                tact_lru_detail::LogPathError("error in shard file '%s'", 103, shardPath);
+                result = 17;
+                linesOk = false;
+                break;
+            }
+        }
+
+        if (linesOk) {
+            TactInlineString timeStr{};
+            tact_lru_detail::InitEmptyStr(timeStr);
+
+            int32_t version = 0;
+            bool versionOk = false;
+            auto* verEnt = static_cast<tact_lru_detail::ConfigEntry*>(TactLruFindConfigEntry(&cfg, "version"));
+            if (verEnt != nullptr && verEnt->valueCount != 0) {
+                const char* raw = verEnt->values[0];
+                bool isNeg = (raw[0] == '-');
+                const char* digits = isNeg ? (raw + 1) : raw;
+                uint64_t parsed = 0;
+                if (digits[TactLruParseUint64(&parsed, digits)] == '\0') {
+                    if (isNeg) {
+                        if (parsed <= 0x80000000ULL) {
+                            version = -static_cast<int32_t>(parsed);
+                            versionOk = true;
+                        }
+                    } else if (parsed <= 0x7FFFFFFFULL) {
+                        version = static_cast<int32_t>(parsed);
+                        versionOk = true;
+                    }
+                }
+            }
+
+            if (!versionOk || version != 1) {
+                tact_lru_detail::LogPathError("version mismatch in shard file '%s'", 118, shardPath);
+                result = 17;
+            } else {
+                uint64_t entryCount = 0;
+                uint64_t numHits = 0;
+                uint64_t numUpdates = 0;
+                if (!tact_lru_shard_detail::ReadRequiredUint(cfg, "count", entryCount) ||
+                    !tact_lru_shard_detail::ReadRequiredUint(cfg, "num-hits", numHits) ||
+                    !tact_lru_shard_detail::ReadRequiredUint(cfg, "num-updates", numUpdates)) {
+                    tact_lru_detail::LogPathError("invalid header in shard file '%s'", 125, shardPath);
+                    result = 17;
+                } else {
+                    shard->entryCount = entryCount;
+                    shard->numHits = numHits;
+                    shard->numUpdates = numUpdates;
+
+                    uint64_t epochSecs = 0;
+                    bool timeOk = true;
+                    auto* timeEnt = static_cast<tact_lru_detail::ConfigEntry*>(TactLruFindConfigEntry(&cfg, "time"));
+                    if (timeEnt != nullptr && timeEnt->valueCount != 0) {
+                        tact_lru_detail::AssignCstr(timeStr, timeEnt->values[0]);
+                        const char* p = timeStr.data;
+                        if (!TactLruParseIsoTimestamp(&p, &epochSecs)) {
+                            tact_lru_detail::LogPathError("invalid in time header of shard file '%s'", 137, shardPath);
+                            result = 17;
+                            timeOk = false;
+                        }
+                    }
+
+                    if (timeOk) {
+                        if (epochSecs == 0) {
+                            TactLruGetCurrentTime(&epochSecs);
+                        }
+                        shard->timestampMins = static_cast<uint32_t>(epochSecs / 60ULL);
+
+                        uint64_t parsedSeed = 0;
+                        if (tact_lru_shard_detail::ReadRequiredUint(cfg, "seed", parsedSeed)) {
+                            uint32_t s32 = static_cast<uint32_t>(parsedSeed);
+                            shard->seed = (s32 != 0) ? s32 : 1U;
+                        }
+
+                        if (entryCount > shard->capacity) {
+                            TactLogRecord rec{};
+                            rec.format = "invalid entry count (%d) in header of shard file '%s'";
+                            rec.buffer = rec.inlineText;
+                            rec.capacity = 512;
+                            rec.severity = 4;
+                            rec.category = "ContainerLRU";
+                            TactLogBegin(&rec, tact_lru_detail::kContainerLruSrc, 145);
+                            TactLruLogAppendUint64(&rec, entryCount);
+                            TactLruLogAppendStr(&rec, shardPath);
+                            TactLogCommit(&rec);
+                            TactLogFlush(&rec);
+                            result = 17;
+                        } else {
+                            TactContainerLruEntry* fresh = tact_lru_shard_detail::AllocEntries(shard->capacity, 149);
+                            TactContainerLruEntry* old = shard->entries;
+                            shard->entries = fresh;
+                            if (old != nullptr) {
+                                TactLruFreeRaw(old);
+                            }
+
+                            if (entryCount != 0) {
+                                uint64_t bytesToRead = entryCount * 12ULL;
+                                uint64_t bytesRead = 0;
+                                auto* dst = reinterpret_cast<uint8_t*>(shard->entries);
+
+                                auto** sbSlot = reinterpret_cast<tact_lru_shard_detail::StreamBufView**>(
+                                    reinterpret_cast<uint8_t*>(stream.bufSlots) - 8 + voff);
+                                if (*iosFlags != 0) {
+                                    *iosFlags |= 4U;
+                                    if (*sbSlot == nullptr) {
+                                        *iosFlags |= 1U;
+                                    }
+                                }
+                                if (*iosFlags == 0) {
+                                    tact_lru_shard_detail::StreamBufView* sb = *sbSlot;
+                                    int32_t ch = tact_lru_shard_detail::StreamPeekByte(sb);
+                                    while (bytesRead < bytesToRead) {
+                                        if (ch == -1) {
+                                            *iosFlags |= 6U;
+                                            if (*sbSlot == nullptr) {
+                                                *iosFlags |= 1U;
+                                            }
+                                            break;
+                                        }
+                                        *dst++ = static_cast<uint8_t>(ch);
+                                        ++bytesRead;
+                                        ch = tact_lru_shard_detail::StreamBumpAndPeek(*sbSlot);
+                                    }
+                                }
+
+                                if (bytesRead != bytesToRead) {
+                                    tact_lru_detail::LogPathError("truncated shard file '%s'", 155, shardPath);
+                                    result = 17;
+                                }
+                            }
+                        }
                     }
                 }
             }
