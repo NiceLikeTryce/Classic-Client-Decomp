@@ -2023,6 +2023,152 @@ u8 BnlHttpFetcherOnRecvData(BnlHttpFetchOp* fetchOp, u64 recvErr, u64 bytesTrans
 BnlStdNetworkObj* BnlStandardNetworkCtor(BnlStdNetworkObj* self, const u64* configWords);
 u32 BnlSocketNetworkAccept(void* self, u64 listenSock, u64* outClientSock, void* outPeerAddr);
 
+// --- High-Yield Tier 1 Data Wave 5 Shared Blueprints ---
+
+struct Db2IdSmallVec {
+    u32* data;                  // +0x00
+    u64 count;                  // +0x08
+    u64 capFlags;               // +0x10 (bit 63 = inline)
+};
+static_assert(sizeof(Db2IdSmallVec) == 24, "Db2IdSmallVec size");
+
+struct Db2TableIndexHost {
+    u8 pad00[152];              // +0x00..+0x97
+    void* rangeIndex;           // +0x98 (152)
+};
+static_assert(offsetof(Db2TableIndexHost, rangeIndex) == 152, "Db2TableIndexHost::rangeIndex");
+
+struct Db2SharedPtrPair {
+    void* obj;                  // +0x00
+    void* ctrl;                 // +0x08
+};
+static_assert(sizeof(Db2SharedPtrPair) == 16, "Db2SharedPtrPair size");
+
+struct TelemetryTransportPairOut {
+    void* weakPrimaryObj;       // +0x00
+    void* weakPrimaryCtrl;      // +0x08
+    void* sharedTransportObj;   // +0x10
+    void* sharedTransportCtrl;  // +0x18
+};
+static_assert(sizeof(TelemetryTransportPairOut) == 32, "TelemetryTransportPairOut size");
+
+struct TelemetryEnqueueResult {
+    u32 statusCode;             // +0x00
+    u8 guidBytes[16];           // +0x04..+0x13
+};
+static_assert(offsetof(TelemetryEnqueueResult, guidBytes) == 4, "TelemetryEnqueueResult::guidBytes");
+
+struct BnlProcessExpectedOut {
+    u8 hasValue;                // +0x00
+    u8 pad01[7];                // +0x01..+0x07
+    void* payloadPtr;           // +0x08
+    void* ctrlPtr;              // +0x10
+};
+static_assert(sizeof(BnlProcessExpectedOut) == 24, "BnlProcessExpectedOut size");
+
+struct TactDecodeFrameCtx {
+    u64 pad00[9];               // +0x00..+0x47
+    u8* ioBuffer;               // +0x48 (qword[9])
+    u64 maxChunkLen;            // +0x50 (qword[10])
+    u64 bufferedBytes;          // +0x58 (qword[11])
+    u64 pad60[3];               // +0x60..+0x77
+    u64 totalEncodedLen;        // +0x78 (qword[15])
+    u64 pad80;                  // +0x80 (qword[16])
+    u64 bufferStartOff;         // +0x88 (qword[17])
+    void* decoderObj;           // +0x90 (qword[18])
+    u8* outBuffer;              // +0x98 (qword[19])
+    u64 decodedStartOff;        // +0xA0 (qword[20])
+    u64 outBufferCap;           // +0xA8 (qword[21])
+    u64 outBufferTargetLen;     // +0xB0 (qword[22])
+};
+static_assert(offsetof(TactDecodeFrameCtx, ioBuffer) == 72, "TactDecodeFrameCtx::ioBuffer");
+static_assert(offsetof(TactDecodeFrameCtx, decoderObj) == 144, "TactDecodeFrameCtx::decoderObj");
+static_assert(offsetof(TactDecodeFrameCtx, outBufferCap) == 168, "TactDecodeFrameCtx::outBufferCap");
+
+struct TactDecoderBoundsObj {
+    u8 pad00[24];               // +0x00..+0x17
+    u64 headerSize;             // +0x18 (24)
+    u32 stickyError;            // +0x20 (32)
+    u8 pad24[28];               // +0x24..+0x3F
+    u32 decoderMode;            // +0x40 (64)
+    u32 pad44;                  // +0x44
+    void* frameObj;             // +0x48 (72)
+    u8 pad50[32];               // +0x50..+0x6F
+    u64 rawTotalSize;           // +0x70 (112)
+    u64 logicalTotalSize;       // +0x78 (120)
+    u8 pad80;                   // +0x80 (128)
+    u8 hasEKeySize;             // +0x81 (129)
+};
+static_assert(offsetof(TactDecoderBoundsObj, headerSize) == 24, "TactDecoderBoundsObj::headerSize");
+static_assert(offsetof(TactDecoderBoundsObj, decoderMode) == 64, "TactDecoderBoundsObj::decoderMode");
+static_assert(offsetof(TactDecoderBoundsObj, frameObj) == 72, "TactDecoderBoundsObj::frameObj");
+static_assert(offsetof(TactDecoderBoundsObj, hasEKeySize) == 129, "TactDecoderBoundsObj::hasEKeySize");
+
+struct BnlAcceptQueueEntry {
+    u64 listenSock;             // +0x00
+    Db2SharedPtrPair* outSock;  // +0x08
+    u32* outErr;                // +0x10
+    void* completionCb;         // +0x18
+};
+static_assert(sizeof(BnlAcceptQueueEntry) == 32, "BnlAcceptQueueEntry size");
+
+struct BnlAcceptDrainCtx {
+    u64 targetSock;             // +0x00
+    BnlStdNetworkObj* netObj;   // +0x08
+    u8* didAcceptAny;           // +0x10
+    u8* hasMorePending;         // +0x18
+};
+static_assert(sizeof(BnlAcceptDrainCtx) == 32, "BnlAcceptDrainCtx size");
+
+struct BnlServerSetVec {
+    void** items;               // +0x00
+    u64 count;                  // +0x08
+};
+static_assert(sizeof(BnlServerSetVec) == 16, "BnlServerSetVec size");
+
+// Wave 5 Tier 1 [data] Function Declarations (31 clean zero-overlap heavyweights)
+u8 Db2ResolveAnimStateFallback(i32 animSetId, std::int8_t requestedState);
+u64 Db2CollectModelTextureIds(u32* modelSink, u8 flags, i32 overrideMode, u32 recordKey);
+u32 Db2LookupCharSectionRemap(u32 baseSectionId, u32 raceId, i32 skipRemap, u32 genderId);
+u32 Db2LookupActiveZoneTrigger(i32 mapId);
+void* Db2LookupMountAbilityBySlot(i32 mountId, i32 slotIndex);
+void* Db2LookupAreaGroupMember(i32 areaGroupId, i32 areaId);
+void Db2CollectTransmogItemIds(const Db2TableIndexHost* tableHost, i32 setKey, Db2IdSmallVec* outIds);
+void Db2CollectTransmogSourceIds(const Db2TableIndexHost* tableHost, i32 setKey, Db2IdSmallVec* outIds);
+u8 Db2SpellHasEffectType11(i32 spellId);
+u32 Db2FindFactionSkillRankIdx(void* playerObj, i32 factionGroupId, i32 targetSkillId, u32 filterMask);
+u32 Db2CountVisibleQuestEntries(void* questLogObj);
+u32 Db2ComputeCurrencyCapRatio(u32 currencyId);
+
+u8 BnlCheckoutWindowInitialize(void* windowObj, const u32* initParams);
+TelemetryTransportPairOut* TelemetryCreateTransportPair(void* serviceHost, TelemetryTransportPairOut* outPair, void* cfgObj);
+BnlProcessExpectedOut* BnlOsCreateSharedProcess(BnlProcessExpectedOut* outRes, const char* exePath, const char* cmdArgs);
+Db2SharedPtrPair* TelemetryCreateEnvelopeShared(Db2SharedPtrPair* outPair, const void* pkgNameStr,
+                                                const void* msgNameStr, void* ctxObj, void* optMetaObj);
+u8 BnlCheckoutClientCreateBrowser(void* clientObj, const void* browserCfg);
+TelemetryEnqueueResult* TelemetryEnqueueMessage(void* enqueuerObj, TelemetryEnqueueResult* outRes, void* msgObj);
+Db2SharedPtrPair* TelemetryCreateFlowRuleShared(Db2SharedPtrPair* outPair, i32 ruleType, float sampleRate, u32 burstLimit);
+u8 CasManifestReloadAtomic(volatile std::int64_t* activeSlot, i32 argA, i32 argB, i32 argC,
+                           const void* rootKey16, u64 buildFlags);
+
+TactQueryResult32* TactEncodingHandlerDecodeFrame(void* handlerObj, TactQueryResult32* outRes,
+                                                  TactDecodeFrameCtx* ctx, i32 queryFlags,
+                                                  u64 reqCookie, u8 bypassPredecode);
+u8 WowClientAudioThreadStartup(const u8* audioFlags);
+void* TactFreeListGrowSlab320(void** freeListHead);
+void* TactFreeListGrowSlab272(void** freeListHead);
+u32 TactDecoderGetBoundaries(const TactDecoderBoundsObj* decoder, u64 logicalOff,
+                             u64* outRawOff, u64* outDecOff, u64* outRawLen, u64* outDecLen);
+
+BnlAcceptQueueEntry* BnlNetworkDrainAcceptList(BnlAcceptQueueEntry* first, BnlAcceptQueueEntry* last,
+                                               const BnlAcceptDrainCtx* ctx);
+u32 BnlNetworkCreateClientSocket(BnlStdNetworkObj* netObj, Db2SharedPtrPair* outSock,
+                                 const void* peerAddr, const char* hostName, u64 osHandle, u8 acceptedFlag);
+u64 BnlDownloadServerSetShuffle(void* serverSetObj, BnlServerSetVec* endpointVec, void** preferredHost);
+u32 BnlCreateStandardNetwork(Db2SharedPtrPair* outNet, const u64* configWords);
+u32 BnlCreateWindowsProxyService(Db2SharedPtrPair* outService);
+u64 BnlHttpFetcherRequestShutdown(void** fetcherWeakSelf);
+
 struct TactEncodingWrapper {
     u8 pad0[0x10];                    // +0x00..+0x0F
     TactEncodingTable* impl;          // +0x10 (verified at 0x14217ACD0..0x14217AD60)
