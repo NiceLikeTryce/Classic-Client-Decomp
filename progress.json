@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 228450,
-  "matched_functions": 90704,
-  "equivalent_functions": 500,
-  "wip_functions": 109962,
-  "total_bytes": 40118698,
-  "matched_bytes": 11806239,
-  "equivalent_bytes": 477718,
-  "wip_bytes": 21563690,
-  "matched_percent_bytes": 29.4283,
-  "matched_percent_functions": 39.7041,
-  "rebuilt_percent_bytes": 30.619,
+  "total_functions": 228426,
+  "matched_functions": 90705,
+  "equivalent_functions": 502,
+  "wip_functions": 109935,
+  "total_bytes": 40117922,
+  "matched_bytes": 11812203,
+  "equivalent_bytes": 484059,
+  "wip_bytes": 21550625,
+  "matched_percent_bytes": 29.4437,
+  "matched_percent_functions": 39.7087,
+  "rebuilt_percent_bytes": 30.6503,
   "units": {
     "": {
       "total_f": 1419,
@@ -869,13 +869,13 @@
       "wip_f": 1198
     },
     "src/game/block_017.cpp": {
-      "total_f": 1704,
-      "total_b": 236419,
+      "total_f": 1690,
+      "total_b": 230788,
       "matched_f": 52,
       "matched_b": 1286,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1395
+      "wip_f": 1381
     },
     "src/game/block_018.cpp": {
       "total_f": 1103,
@@ -1193,13 +1193,13 @@
       "wip_f": 199
     },
     "src/game/block_053.cpp": {
-      "total_f": 404,
-      "total_b": 236497,
+      "total_f": 391,
+      "total_b": 229047,
       "matched_f": 4,
       "matched_b": 171,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 318
+      "wip_f": 305
     },
     "src/game/block_054.cpp": {
       "total_f": 428,
@@ -7807,6 +7807,15 @@
       "equiv_b": 34080,
       "wip_f": 0
     },
+    "src/render/gx_caps.cpp": {
+      "total_f": 2,
+      "total_b": 6341,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 6341,
+      "wip_f": 0
+    },
     "src/render/gx_device_d3d12.cpp": {
       "total_f": 1,
       "total_b": 6856,
@@ -11507,10 +11516,10 @@
       "wip_f": 0
     },
     "src/ui/lua_table_readers.cpp": {
-      "total_f": 37,
-      "total_b": 23888,
-      "matched_f": 37,
-      "matched_b": 23888,
+      "total_f": 38,
+      "total_b": 29852,
+      "matched_f": 38,
+      "matched_b": 29852,
       "equiv_f": 0,
       "equiv_b": 0,
       "wip_f": 0

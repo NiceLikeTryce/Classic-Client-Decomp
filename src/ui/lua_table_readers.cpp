@@ -40,6 +40,8 @@ extern "C" {
     void    lua_rh4_140D0D340(void* L, i32 idx, const char* err, void* out);
     void    lua_rh4_140D5D600(void* L, i32 idx, const char* err, void* out);
     void    lua_rh4_140F708D0(void* L, i32 idx, const char* err, void* out);
+    void    lua_read_bool_opt_140D04BC0(void* ctx, i32 tbl_idx, const char* key, const char* err, i32 opt, u8* out);
+    void    lua_rh5_140D41750(void* ctx, i32* idx, const char* err, u8 opt, void* out);
 }
 
 namespace {
@@ -622,6 +624,64 @@ void lua_read_table_14100FAA0(void* L, i32 tbl_idx, const char* err, LuaTableSpe
     LuaTableReadCtx ctx{L};
     lr_helper5<lua_rh5_140CA3340>(L, &ctx, tbl_idx, err, "voiceID", 0u, &out->voiceID);
     lr_helper5<lua_rh5_140CD32F0>(L, &ctx, tbl_idx, err, "name", 0u, &out->name);
+}
+
+void lua_read_club_privilege_info_140D5DCC0(void* L, i32 tbl_idx, const char* err, ClubPrivilegeInfo* out) {
+    LuaTableReadCtx ctx{L};
+    lr_req_bool(L, tbl_idx, err, "canDestroy", &out->canDestroy);
+    lr_req_bool(L, tbl_idx, err, "canSetAttribute", &out->canSetAttribute);
+    lr_req_bool(L, tbl_idx, err, "canSetName", &out->canSetName);
+    lr_req_bool(L, tbl_idx, err, "canSetDescription", &out->canSetDescription);
+    lr_req_bool(L, tbl_idx, err, "canSetAvatar", &out->canSetAvatar);
+    lr_req_bool(L, tbl_idx, err, "canSetBroadcast", &out->canSetBroadcast);
+    lr_req_bool(L, tbl_idx, err, "canSetPrivacyLevel", &out->canSetPrivacyLevel);
+    lr_req_bool(L, tbl_idx, err, "canSetOwnMemberAttribute", &out->canSetOwnMemberAttribute);
+    lr_req_bool(L, tbl_idx, err, "canSetOtherMemberAttribute", &out->canSetOtherMemberAttribute);
+    lr_req_bool(L, tbl_idx, err, "canSetOwnMemberNote", &out->canSetOwnMemberNote);
+    lr_req_bool(L, tbl_idx, err, "canSetOtherMemberNote", &out->canSetOtherMemberNote);
+    lr_req_bool(L, tbl_idx, err, "canSetOwnVoiceState", &out->canSetOwnVoiceState);
+    lr_req_bool(L, tbl_idx, err, "canSetOwnPresenceLevel", &out->canSetOwnPresenceLevel);
+    lr_req_bool(L, tbl_idx, err, "canUseVoice", &out->canUseVoice);
+    lr_req_bool(L, tbl_idx, err, "canVoiceMuteMemberForAll", &out->canVoiceMuteMemberForAll);
+    lr_req_bool(L, tbl_idx, err, "canGetInvitation", &out->canGetInvitation);
+    lr_req_bool(L, tbl_idx, err, "canSendInvitation", &out->canSendInvitation);
+    lr_req_bool(L, tbl_idx, err, "canSendGuestInvitation", &out->canSendGuestInvitation);
+    lr_req_bool(L, tbl_idx, err, "canRevokeOwnInvitation", &out->canRevokeOwnInvitation);
+    lr_req_bool(L, tbl_idx, err, "canRevokeOtherInvitation", &out->canRevokeOtherInvitation);
+    lr_req_bool(L, tbl_idx, err, "canGetBan", &out->canGetBan);
+    lr_req_bool(L, tbl_idx, err, "canGetSuggestion", &out->canGetSuggestion);
+    lr_req_bool(L, tbl_idx, err, "canSuggestMember", &out->canSuggestMember);
+    lr_req_bool(L, tbl_idx, err, "canGetTicket", &out->canGetTicket);
+    lr_req_bool(L, tbl_idx, err, "canCreateTicket", &out->canCreateTicket);
+    lr_req_bool(L, tbl_idx, err, "canDestroyTicket", &out->canDestroyTicket);
+    lr_req_bool(L, tbl_idx, err, "canAddBan", &out->canAddBan);
+    lr_req_bool(L, tbl_idx, err, "canRemoveBan", &out->canRemoveBan);
+    lr_req_bool(L, tbl_idx, err, "canCreateStream", &out->canCreateStream);
+    lr_req_bool(L, tbl_idx, err, "canDestroyStream", &out->canDestroyStream);
+    lr_req_bool(L, tbl_idx, err, "canSetStreamPosition", &out->canSetStreamPosition);
+    lr_req_bool(L, tbl_idx, err, "canSetStreamAttribute", &out->canSetStreamAttribute);
+    lr_req_bool(L, tbl_idx, err, "canSetStreamName", &out->canSetStreamName);
+    lr_req_bool(L, tbl_idx, err, "canSetStreamSubject", &out->canSetStreamSubject);
+    lr_req_bool(L, tbl_idx, err, "canSetStreamAccess", &out->canSetStreamAccess);
+    lr_req_bool(L, tbl_idx, err, "canSetStreamVoiceLevel", &out->canSetStreamVoiceLevel);
+    lr_req_bool(L, tbl_idx, err, "canCreateMessage", &out->canCreateMessage);
+    lr_req_bool(L, tbl_idx, err, "canDestroyOwnMessage", &out->canDestroyOwnMessage);
+    lr_req_bool(L, tbl_idx, err, "canDestroyOtherMessage", &out->canDestroyOtherMessage);
+    lua_read_bool_opt_140D04BC0(&ctx, tbl_idx, "canEditOwnMessage", err, 0, &out->canEditOwnMessage);
+    lua_read_bool_opt_140D04BC0(&ctx, tbl_idx, "canPinMessage", err, 0, &out->canPinMessage);
+    if (!lua_checkstack_14058F490(L, 1)) {
+        luaL_error_140592120(L, "stack overflow");
+    } else {
+        lua_getfield_14058FCE0(L, tbl_idx, "kickableRoleIds");
+        i32 top = lua_gettop_14058FE00(L);
+        i32 top_val = top;
+        if (lua_type_1405916D0(L, top_val) > 0 && lua_type_1405916D0(L, top_val) == 5) {
+            lua_rh5_140D41750(&ctx, &top, err, 0u, &out->kickableRoleIds);
+        } else {
+            luaL_error_140592120(L, err);
+        }
+        lua_settop_140591250(L, -2);
+    }
 }
 
 } // namespace wow

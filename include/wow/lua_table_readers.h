@@ -1056,4 +1056,57 @@ static_assert(offsetof(LuaTableSpec_14100FAA0, voiceID) == 0, "LuaTableSpec_1410
 static_assert(offsetof(LuaTableSpec_14100FAA0, name) == 8, "LuaTableSpec_14100FAA0::name");
 void lua_read_table_14100FAA0(void* L, i32 tbl_idx, const char* err, LuaTableSpec_14100FAA0* out);
 
+struct ClubPrivilegeInfo {
+    u8 canDestroy;
+    u8 canSetAttribute;
+    u8 canSetName;
+    u8 canSetDescription;
+    u8 canSetAvatar;
+    u8 canSetBroadcast;
+    u8 canSetPrivacyLevel;
+    u8 canSetOwnMemberAttribute;
+    u8 canSetOtherMemberAttribute;
+    u8 canSetOwnMemberNote;
+    u8 canSetOtherMemberNote;
+    u8 canSetOwnVoiceState;
+    u8 canSetOwnPresenceLevel;
+    u8 canUseVoice;
+    u8 canVoiceMuteMemberForAll;
+    u8 canGetInvitation;
+    u8 canSendInvitation;
+    u8 canSendGuestInvitation;
+    u8 canRevokeOwnInvitation;
+    u8 canRevokeOtherInvitation;
+    u8 canGetBan;
+    u8 canGetSuggestion;
+    u8 canSuggestMember;
+    u8 canGetTicket;
+    u8 canCreateTicket;
+    u8 canDestroyTicket;
+    u8 canAddBan;
+    u8 canRemoveBan;
+    u8 canCreateStream;
+    u8 canDestroyStream;
+    u8 canSetStreamPosition;
+    u8 canSetStreamAttribute;
+    u8 canSetStreamName;
+    u8 canSetStreamSubject;
+    u8 canSetStreamAccess;
+    u8 canSetStreamVoiceLevel;
+    u8 canCreateMessage;
+    u8 canDestroyOwnMessage;
+    u8 canDestroyOtherMessage;
+    u8 canEditOwnMessage;
+    u8 canPinMessage;
+    u8 pad_29[7];
+    u8 kickableRoleIds[24];
+};
+static_assert(offsetof(ClubPrivilegeInfo, canDestroy) == 0, "ClubPrivilegeInfo::canDestroy");
+static_assert(offsetof(ClubPrivilegeInfo, canVoiceMuteMemberForAll) == 14, "ClubPrivilegeInfo::canVoiceMuteMemberForAll");
+static_assert(offsetof(ClubPrivilegeInfo, canDestroyOtherMessage) == 38, "ClubPrivilegeInfo::canDestroyOtherMessage");
+static_assert(offsetof(ClubPrivilegeInfo, canEditOwnMessage) == 39, "ClubPrivilegeInfo::canEditOwnMessage");
+static_assert(offsetof(ClubPrivilegeInfo, canPinMessage) == 40, "ClubPrivilegeInfo::canPinMessage");
+static_assert(offsetof(ClubPrivilegeInfo, kickableRoleIds) == 48, "ClubPrivilegeInfo::kickableRoleIds");
+void lua_read_club_privilege_info_140D5DCC0(void* L, i32 tbl_idx, const char* err, ClubPrivilegeInfo* out);
+
 } // namespace wow
