@@ -75,8 +75,17 @@ BnlRapidJsonValue* SerializeX509PrincipalToJson(BnlRapidJsonValue* outObj,
                                                 const BnlX509Principal* principal,
                                                 void* allocator);
 
+struct BnlBrowserMessageHandler {
+    u8 pad00[88];
+    u64 onRegisterFileTaggedVtbl;
+};
+static_assert(offsetof(BnlBrowserMessageHandler, onRegisterFileTaggedVtbl) == 88, "onRegisterFile offset");
+
 BnlRapidJsonValue* SerializeX509CertificateListToJson(BnlRapidJsonValue* outArray,
                                                       const BnlX509CertList* certList,
                                                       void* allocator);
+
+int64_t HandleBrowserRegisterFileMessage(BnlBrowserMessageHandler* handler,
+                                         const BnlRapidJsonValue* jsonObj);
 
 } // namespace wow
