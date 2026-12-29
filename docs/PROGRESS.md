@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90451 / 229071 (39.49%)
-- **Matched bytes (100% byte-exact)**: 11526823 / 40092521 (28.75%)
-- **Logic-verified equivalent**: 74 functions (36364 bytes -> **28.84%** total rebuilt)
-- **Work in progress**: 110968 functions (22069658 bytes)
+- **Matched functions (100% byte-exact)**: 90451 / 229054 (39.49%)
+- **Matched bytes (100% byte-exact)**: 11526823 / 40087884 (28.75%)
+- **Logic-verified equivalent**: 100 functions (48090 bytes -> **28.87%** total rebuilt)
+- **Work in progress**: 110928 functions (22054230 bytes)
 
 ## Top Modules / Blocks
 
@@ -14,6 +14,7 @@
 | `src/bnet/account_types.cpp` | 2 | 1292 | 2 | 0 |
 | `src/bnet/aes_gcm.cpp` | 41 | 11688 | 41 | 0 |
 | `src/bnet/authentication_service.cpp` | 1 | 2464 | 1 | 0 |
+| `src/bnet/bgs_filter_dispatch.cpp` | 26 | 11726 | 0 | 0 |
 | `src/bnet/bgs_flatbuf_senders.cpp` | 18 | 4313 | 18 | 0 |
 | `src/bnet/bgs_notify_senders.cpp` | 24 | 3313 | 24 | 0 |
 | `src/bnet/bgs_rpc_stubs.cpp` | 70 | 18122 | 70 | 0 |
@@ -49,5 +50,4 @@
 | `src/core/blz_containers.cpp` | 7555 | 1589527 | 7555 | 0 |
 | `src/core/blz_fnv_pack2` | 1 | 271 | 1 | 0 |
 | `src/core/blz_make_shared` | 5 | 800 | 5 | 0 |
-| `src/core/blz_objpool` | 10 | 1760 | 10 | 0 |
-| ... (1384 more blocks in `progress.json`) | | | | |
+| ... (1385 more blocks in `progress.json`) | | | | |

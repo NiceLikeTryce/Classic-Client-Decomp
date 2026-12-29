@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 229071,
+  "total_functions": 229054,
   "matched_functions": 90451,
-  "equivalent_functions": 74,
-  "wip_functions": 110968,
-  "total_bytes": 40092521,
+  "equivalent_functions": 100,
+  "wip_functions": 110928,
+  "total_bytes": 40087884,
   "matched_bytes": 11526823,
-  "equivalent_bytes": 36364,
-  "wip_bytes": 22069658,
-  "matched_percent_bytes": 28.7506,
-  "matched_percent_functions": 39.486,
-  "rebuilt_percent_bytes": 28.8413,
+  "equivalent_bytes": 48090,
+  "wip_bytes": 22054230,
+  "matched_percent_bytes": 28.7539,
+  "matched_percent_functions": 39.4889,
+  "rebuilt_percent_bytes": 28.8738,
   "units": {
     "": {
       "total_f": 1418,
@@ -47,6 +47,15 @@
       "matched_b": 2464,
       "equiv_f": 0,
       "equiv_b": 0,
+      "wip_f": 0
+    },
+    "src/bnet/bgs_filter_dispatch.cpp": {
+      "total_f": 26,
+      "total_b": 11726,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 26,
+      "equiv_b": 11726,
       "wip_f": 0
     },
     "src/bnet/bgs_flatbuf_senders.cpp": {
@@ -1616,22 +1625,22 @@
       "wip_f": 966
     },
     "src/game/block_111.cpp": {
-      "total_f": 1229,
-      "total_b": 200037,
+      "total_f": 1193,
+      "total_b": 186443,
       "matched_f": 14,
       "matched_b": 397,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 976
+      "wip_f": 943
     },
     "src/game/block_112.cpp": {
-      "total_f": 1130,
-      "total_b": 183935,
+      "total_f": 1123,
+      "total_b": 181166,
       "matched_f": 67,
       "matched_b": 4538,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 856
+      "wip_f": 849
     },
     "src/game/block_113.cpp": {
       "total_f": 1026,
