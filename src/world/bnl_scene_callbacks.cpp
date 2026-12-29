@@ -68,4 +68,140 @@ BnlSceneMessageCallbacks* MoveBnlSceneMessageCallbacks(BnlSceneMessageCallbacks*
     return dst;
 }
 
+struct BnlSceneRangeI32 {
+    int32_t from;
+    int32_t to;
+};
+
+struct BnlSceneColorRgba32 {
+    u32 r;
+    u32 g;
+    u32 b;
+    u32 a;
+};
+
+extern BnlRapidJsonMember* RapidJsonFindMember(const BnlRapidJsonValue* obj, const BnlRapidJsonValue* key);
+extern void BnlDecodeUtf8ToInlineStr(TactInlineString* outStr, const char* src, bool* outFlag);
+extern void TactFreeTagged(void* ptr, const char* tag, uint64_t line);
+extern void TactLogBegin(TactLogRecord* rec, const char* file, uint64_t line);
+extern void TactLogCommit(TactLogRecord* rec);
+extern int64_t TactLogFlush(TactLogRecord* rec);
+extern BnlRapidJsonValue g_bnlRapidJsonNullFallback;
+extern const char g_tactAllocTagString[];
+
+namespace bnl_scene_ime_detail {
+
+constexpr u64 kPtrMask = 0x0000FFFFFFFFFFFFULL;
+constexpr u64 kDefaultFreeLine = 4294967290ULL;
+constexpr const char* kSceneMsgSrc =
+    "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Build-Packages\\bnl_scene\\3.2.1\\source\\shared\\MessageSerializer.cpp";
+
+static BnlRapidJsonValue MakeKey(const char* lit, u32 len) {
+    BnlRapidJsonValue v{};
+    v.container.length = len;
+    v.container.ptrAndFlags = (reinterpret_cast<u64>(lit) & kPtrMask) | (static_cast<u64>(1029U) << 48);
+    return v;
+}
+
+static bool HasMember(const BnlRapidJsonValue* obj, const char* lit, u32 len) {
+    BnlRapidJsonValue k = MakeKey(lit, len);
+    BnlRapidJsonMember* end = reinterpret_cast<BnlRapidJsonMember*>(obj->container.ptrAndFlags & kPtrMask) +
+                              obj->container.length;
+    return RapidJsonFindMember(obj, &k) != end;
+}
+
+static const BnlRapidJsonValue* FindValueOrNull(const BnlRapidJsonValue* obj, const char* lit, u32 len) {
+    BnlRapidJsonValue k = MakeKey(lit, len);
+    BnlRapidJsonMember* end = reinterpret_cast<BnlRapidJsonMember*>(obj->container.ptrAndFlags & kPtrMask) +
+                              obj->container.length;
+    BnlRapidJsonMember* m = RapidJsonFindMember(obj, &k);
+    if (m == end) {
+        g_bnlRapidJsonNullFallback = BnlRapidJsonValue{};
+        return &g_bnlRapidJsonNullFallback;
+    }
+    return &m->value;
+}
+
+static BnlSceneColorRgba32 UnpackArgb(u32 argb) {
+    return BnlSceneColorRgba32{
+        (argb >> 16) & 0xFFU,
+        (argb >> 8) & 0xFFU,
+        argb & 0xFFU,
+        (argb >> 24) & 0xFFU
+    };
+}
+
+} // namespace bnl_scene_ime_detail
+
+int64_t BnlSceneHandleImeSetEvent(BnlSceneMessageDispatcher* dispatcher,
+                                  const BnlRapidJsonValue* jsonObj) {
+    if (!bnl_scene_ime_detail::HasMember(jsonObj, "text", 4) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "replacement_from", 16) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "replacement_to", 14) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "select_from", 11) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "select_to", 9) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "under_from", 10) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "under_to", 8) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "under_color", 11) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "under_back_color", 16) ||
+        !bnl_scene_ime_detail::HasMember(jsonObj, "under_thick", 11)) {
+        TactLogRecord rec{};
+        rec.state = 0;
+        rec.format = "Received scene ime set event with missing fields.";
+        rec.buffer = rec.inlineText;
+        rec.capacity = 512;
+        rec.length = 0;
+        rec.severity = 4;
+        rec.category = "BNL_Scene";
+        TactLogBegin(&rec, bnl_scene_ime_detail::kSceneMsgSrc, 618);
+        TactLogCommit(&rec);
+        return TactLogFlush(&rec);
+    }
+
+    bool underThick = (bnl_scene_ime_detail::FindValueOrNull(jsonObj, "under_thick", 11)->shortStr.flags == 10U);
+    BnlSceneColorRgba32 backColor = bnl_scene_ime_detail::UnpackArgb(
+        bnl_scene_ime_detail::FindValueOrNull(jsonObj, "under_back_color", 16)->container.length);
+    BnlSceneColorRgba32 underColor = bnl_scene_ime_detail::UnpackArgb(
+        bnl_scene_ime_detail::FindValueOrNull(jsonObj, "under_color", 11)->container.length);
+
+    BnlSceneRangeI32 underRange{
+        static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "under_from", 10)->container.length),
+        static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "under_to", 8)->container.length)
+    };
+    BnlSceneRangeI32 selectRange{
+        static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "select_from", 11)->container.length),
+        static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "select_to", 9)->container.length)
+    };
+    BnlSceneRangeI32 replaceRange{
+        static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "replacement_from", 16)->container.length),
+        static_cast<int32_t>(bnl_scene_ime_detail::FindValueOrNull(jsonObj, "replacement_to", 14)->container.length)
+    };
+
+    const BnlRapidJsonValue* textVal = bnl_scene_ime_detail::FindValueOrNull(jsonObj, "text", 4);
+    const char* textPtr = ((textVal->shortStr.flags & 0x1000U) != 0)
+                              ? textVal->shortStr.inlineChars
+                              : reinterpret_cast<const char*>(textVal->container.ptrAndFlags & bnl_scene_ime_detail::kPtrMask);
+
+    TactInlineString decodedText{};
+    bool tmpFlag = false;
+    BnlDecodeUtf8ToInlineStr(&decodedText, textPtr, &tmpFlag);
+
+    void* cbObj = &dispatcher->onImeSetCallback;
+    if ((dispatcher->onImeSetCallback.taggedVtbl & 1ULL) != 0) {
+        cbObj = reinterpret_cast<void*>(dispatcher->onImeSetCallback.taggedVtbl & ~1ULL);
+    }
+    using OnImeSetFn = void(__fastcall*)(void*, TactInlineString*, BnlSceneRangeI32*,
+                                         BnlSceneRangeI32*, BnlSceneRangeI32*,
+                                         BnlSceneColorRgba32*, BnlSceneColorRgba32*, bool*);
+    void** vtbl = *reinterpret_cast<void***>(cbObj);
+    reinterpret_cast<OnImeSetFn>(vtbl[1])(
+        cbObj, &decodedText, &replaceRange, &selectRange, &underRange,
+        &underColor, &backColor, &underThick);
+
+    if (static_cast<int64_t>(decodedText.capacityAndFlags) >= 0) {
+        TactFreeTagged(decodedText.data, g_tactAllocTagString, bnl_scene_ime_detail::kDefaultFreeLine);
+    }
+    return 0;
+}
+
 } // namespace wow
