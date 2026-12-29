@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90711 / 227446 (39.88%)
-- **Matched bytes (100% byte-exact)**: 11822484 / 40062985 (29.51%)
-- **Logic-verified equivalent**: 722 functions (1002156 bytes -> **32.01%** total rebuilt)
-- **Work in progress**: 108938 functions (21074732 bytes)
+- **Matched functions (100% byte-exact)**: 90711 / 227341 (39.90%)
+- **Matched bytes (100% byte-exact)**: 11822484 / 40068907 (29.51%)
+- **Logic-verified equivalent**: 728 functions (1050813 bytes -> **32.13%** total rebuilt)
+- **Work in progress**: 108856 functions (21038596 bytes)
 
 ## Top Modules / Blocks
 
@@ -26,6 +26,7 @@
 | `src/bnet/bgs_rpc_stubs.cpp` | 70 | 18122 | 70 | 0 |
 | `src/bnet/blz_map_erase.cpp` | 4 | 1400 | 0 | 0 |
 | `src/bnet/bnet_account_types_pb.cpp` | 1 | 5001 | 0 | 0 |
+| `src/bnet/bnet_club_request_pb.cpp` | 1 | 11398 | 0 | 0 |
 | `src/bnet/bnet_parse_batch.cpp` | 5 | 3214 | 5 | 0 |
 | `src/bnet/bnet_web_auth.cpp` | 2 | 7373 | 0 | 0 |
 | `src/bnet/channel_id.cpp` | 1 | 506 | 1 | 0 |
@@ -49,5 +50,4 @@
 | `src/bnet/proto_merge_ext.cpp` | 17 | 10617 | 17 | 0 |
 | `src/bnet/proto_merge_from.cpp` | 24 | 15396 | 24 | 0 |
 | `src/bnet/proto_merge_oneof.cpp` | 9 | 9689 | 9 | 0 |
-| `src/bnet/proto_merge_types.cpp` | 15 | 15440 | 15 | 0 |
-| ... (1569 more blocks in `progress.json`) | | | | |
+| ... (1575 more blocks in `progress.json`) | | | | |
