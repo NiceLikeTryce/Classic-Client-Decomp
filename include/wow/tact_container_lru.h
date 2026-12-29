@@ -1,50 +1,32 @@
 #pragma once
+// Build-Packages/tact_container/1.18.1.18/source/ContainerLRU.cpp
+// TactContainerLruLoadStatus (0x142152CE0, 2,880B)
 
 #include <wow/types.h>
-#include <wow/tact_cdn_parser.h>
 #include <cstddef>
 #include <cstdint>
 
 namespace wow {
 
-struct TactContainerLruSlot {
-    TactInlineString basePath;
-    TactInlineString subPath;
-    u64 slotCount;
-    u64 maxBytes;
-    u64 param2;
-    u64 slotIndex;
-    u32 state;
-    u32 pad74;
-    void* dataBuffer;
-    u64 field80;
-    u32 field88;
-    u32 pad8C;
-    u64 field90;
-    u64 activeHandle;
-    wchar_t* envHandle;
+struct TactContainerLruState {
+    uint64_t    numShards;      // +0x000 (0)
+    uint64_t    tableSize;      // +0x008 (8)
+    uint64_t    largeFileSize;  // +0x010 (16)
+    const char* basePath;       // +0x018 (24)
+    uint8_t     pad20[96];      // +0x020 (32..127)
+    uint64_t    shardIndex;     // +0x080 (128)
+    uint64_t    numHits;        // +0x088 (136)
+    uint64_t    lastTime;       // +0x090 (144)
+    uint64_t    resetTime;      // +0x098 (152)
+    bool        initialized;    // +0x0A0 (160)
+    uint8_t     padA1[7];       // +0x0A1
 };
-static_assert(sizeof(TactContainerLruSlot) == 168, "TactContainerLruSlot size");
-static_assert(offsetof(TactContainerLruSlot, dataBuffer) == 120, "dataBuffer offset");
-static_assert(offsetof(TactContainerLruSlot, activeHandle) == 152, "activeHandle offset");
-static_assert(offsetof(TactContainerLruSlot, envHandle) == 160, "envHandle offset");
+static_assert(offsetof(TactContainerLruState, basePath) == 24, "basePath");
+static_assert(offsetof(TactContainerLruState, shardIndex) == 128, "shardIndex");
+static_assert(offsetof(TactContainerLruState, lastTime) == 144, "lastTime");
+static_assert(offsetof(TactContainerLruState, resetTime) == 152, "resetTime");
+static_assert(offsetof(TactContainerLruState, initialized) == 160, "initialized");
 
-struct TactContainerLru {
-    u64 slotCount;
-    u64 maxBytes;
-    u64 param2;
-    TactInlineString basePath;
-    TactInlineString subPath;
-    TactContainerLruSlot* slotsData;
-    u64 slotsSize;
-    u64 slotsCapFlags;
-    u64 activeSlotIndex;
-};
-static_assert(offsetof(TactContainerLru, basePath) == 24, "basePath offset");
-static_assert(offsetof(TactContainerLru, subPath) == 64, "subPath offset");
-static_assert(offsetof(TactContainerLru, slotsData) == 104, "slotsData offset");
-static_assert(offsetof(TactContainerLru, activeSlotIndex) == 128, "activeSlotIndex offset");
-
-int64_t ContainerLruInitAndOpen(TactContainerLru* lru, u8 openAllSlots);
+uint32_t TactContainerLruLoadStatus(TactContainerLruState* lru);
 
 } // namespace wow

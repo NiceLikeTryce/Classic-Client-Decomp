@@ -23,6 +23,12 @@ void    BnlChkLogAppendStr(TactLogRecord* rec, const char* str);
 void    BnlChkCrtFree(void* ptr);
 int64_t BnlChkFreeSized(void* ptr, uint64_t size);
 int64_t BnlChkGrowPoolBuffer(void** poolSlot, uint64_t neededSize);
+void    BnlChkStrAssignCStr(TactInlineString* dst, const char* src);
+const BnlRapidJsonValue* BnlChkJsonIndexByName(const BnlRapidJsonValue* obj, const char* key);
+void    BnlChkStrInitFromPtrLen(TactInlineString* dst, const char* ptr, uint64_t len);
+int32_t BnlChkStrToInt32(const TactInlineString* str, void* endIdx, int32_t base);
+void    BnlChkErrVecReserve(void* vec);
+void    BnlChkDecodeErrorCode(TactInlineString* dst, const char* src, void* outFlag);
 }
 
 namespace bnl_chk_json_detail {
@@ -244,6 +250,209 @@ int64_t BnlCheckoutDispatchClientJson(BnlCheckoutJsonDispatcher* dispatcher, con
     bnl_chk_json_detail::DestroyOwnedPool(doc.ownStackAllocator);
     bnl_chk_json_detail::ClearPoolAllocator(&localPool);
     return BnlChkFreeSized(localPool.ownBaseAllocator, 1);
+}
+
+namespace bnl_chk_order_detail {
+
+static void InitEmptyStr(TactInlineString& s) {
+    s.data = s.inlineBuf;
+    s.length = 0;
+    s.capacityAndFlags = 0x800000000000000FULL;
+    s.inlineBuf[0] = '\0';
+}
+
+static const char* GetCStr(const BnlRapidJsonValue* val) {
+    return ((val->shortStr.flags & 0x1000U) != 0)
+               ? val->shortStr.inlineChars
+               : reinterpret_cast<const char*>(val->container.ptrAndFlags & bnl_chk_json_detail::kPtrMask);
+}
+
+static void CopyOptionalStringField(
+    const BnlRapidJsonValue* obj, const char* key, uint32_t keyLen, TactInlineString& dst) {
+    BnlRapidJsonMember* m = bnl_chk_json_detail::FindMember(obj, key, keyLen);
+    if (m != bnl_chk_json_detail::EndMember(obj) && (m->value.shortStr.flags & 0x400U) != 0) {
+        BnlChkStrAssignCStr(&dst, GetCStr(&m->value));
+    }
+}
+
+static void CopyStringToInline(TactInlineString& dst, const BnlRapidJsonValue* val) {
+    const char* src = GetCStr(val);
+    InitEmptyStr(dst);
+    uint64_t len = (src[0] != '\0') ? std::strlen(src) : 0;
+    BnlChkStrReserve(&dst, len);
+    if (len != 0) {
+        BnlChkMemCopy(dst.data, src, len);
+    }
+    dst.data[len] = '\0';
+    dst.length = len;
+}
+
+} // namespace bnl_chk_order_detail
+
+BnlCheckoutOrderPayload* BnlCheckoutParseOrderPayload(
+    BnlCheckoutJsonDispatcher* /*dispatcher*/,
+    BnlCheckoutOrderPayload* outPayload,
+    const BnlRapidJsonValue* jsonObj) {
+    bnl_chk_order_detail::InitEmptyStr(outPayload->globalOrderId);
+    bnl_chk_order_detail::InitEmptyStr(outPayload->giftingData);
+    bnl_chk_order_detail::InitEmptyStr(outPayload->productId);
+    bnl_chk_order_detail::InitEmptyStr(outPayload->gameAccountId);
+    bnl_chk_order_detail::InitEmptyStr(outPayload->gameServiceRegionId);
+    bnl_chk_order_detail::InitEmptyStr(outPayload->locale);
+    bnl_chk_order_detail::InitEmptyStr(outPayload->currencyCode);
+    bnl_chk_order_detail::InitEmptyStr(outPayload->routingKey);
+    bnl_chk_order_detail::InitEmptyStr(outPayload->externalTransactionId);
+    bnl_chk_order_detail::InitEmptyStr(outPayload->serverValidationSignature);
+    outPayload->errorCodesData = nullptr;
+    outPayload->errorCodesCount = 0;
+    outPayload->errorCodesCapAndFlags = 0;
+    outPayload->hasErrorOrEmptyOrder = true;
+
+    BnlRapidJsonMember* end = bnl_chk_json_detail::EndMember(jsonObj);
+
+    BnlRapidJsonMember* giftMem = bnl_chk_json_detail::FindMember(jsonObj, "giftType", 8);
+    if (giftMem != end) {
+        if ((giftMem->value.shortStr.flags & 0x20U) != 0) {
+            outPayload->giftType = static_cast<int32_t>(giftMem->value.container.length);
+        } else if ((giftMem->value.shortStr.flags & 0x400U) != 0) {
+            TactInlineString tmp{};
+            bnl_chk_order_detail::CopyStringToInline(tmp, &giftMem->value);
+            if (bnl_chk_json_detail::EqualsLit(tmp, "PROMPT", 6)) {
+                outPayload->giftType = 1;
+            } else if (bnl_chk_json_detail::EqualsLit(tmp, "DIRECT", 6)) {
+                outPayload->giftType = 2;
+            } else {
+                outPayload->giftType = 0;
+            }
+            if (static_cast<int64_t>(tmp.capacityAndFlags) >= 0) {
+                TactFreeTagged(tmp.data, g_tactAllocTagString, bnl_chk_json_detail::kDefaultFreeLine);
+            }
+        }
+    }
+
+    BnlRapidJsonMember* purchMem = bnl_chk_json_detail::FindMember(jsonObj, "purchaseType", 12);
+    if (purchMem != end) {
+        if ((purchMem->value.shortStr.flags & 0x20U) != 0) {
+            outPayload->purchaseType = static_cast<int32_t>(purchMem->value.container.length);
+        } else if ((purchMem->value.shortStr.flags & 0x400U) != 0) {
+            TactInlineString tmp{};
+            bnl_chk_order_detail::CopyStringToInline(tmp, &purchMem->value);
+            if (bnl_chk_json_detail::EqualsLit(tmp, "ITEM", 4)) {
+                outPayload->purchaseType = 1;
+            } else if (bnl_chk_json_detail::EqualsLit(tmp, "SUBSCRIPTION", 12)) {
+                outPayload->purchaseType = 2;
+            } else if (bnl_chk_json_detail::EqualsLit(tmp, "BALANCE", 7)) {
+                outPayload->purchaseType = 3;
+            } else {
+                outPayload->purchaseType = 0;
+            }
+            if (static_cast<int64_t>(tmp.capacityAndFlags) >= 0) {
+                TactFreeTagged(tmp.data, g_tactAllocTagString, bnl_chk_json_detail::kDefaultFreeLine);
+            }
+        }
+    }
+
+    bnl_chk_order_detail::CopyOptionalStringField(jsonObj, "productId", 9, outPayload->productId);
+    bnl_chk_order_detail::CopyOptionalStringField(jsonObj, "gameServiceRegionId", 19, outPayload->gameServiceRegionId);
+    bnl_chk_order_detail::CopyOptionalStringField(jsonObj, "gameAccountId", 13, outPayload->gameAccountId);
+    bnl_chk_order_detail::CopyOptionalStringField(jsonObj, "locale", 6, outPayload->locale);
+    bnl_chk_order_detail::CopyOptionalStringField(jsonObj, "giftingData", 11, outPayload->giftingData);
+    bnl_chk_order_detail::CopyOptionalStringField(jsonObj, "currencyCode", 12, outPayload->currencyCode);
+    bnl_chk_order_detail::CopyOptionalStringField(jsonObj, "routingKey", 10, outPayload->routingKey);
+    bnl_chk_order_detail::CopyOptionalStringField(
+        jsonObj, "externalTransactionId", 21, outPayload->externalTransactionId);
+    bnl_chk_order_detail::CopyOptionalStringField(
+        jsonObj, "serverValidationSignature", 25, outPayload->serverValidationSignature);
+
+    BnlRapidJsonMember* upsellMem = bnl_chk_json_detail::FindMember(jsonObj, "skipUpsell", 10);
+    if (upsellMem != end) {
+        const BnlRapidJsonValue* v = BnlChkJsonIndexByName(jsonObj, "skipUpsell");
+        if ((v->shortStr.flags & 8U) != 0) {
+            outPayload->skipUpsell = (BnlChkJsonIndexByName(jsonObj, "skipUpsell")->shortStr.flags == 10U);
+        }
+    }
+
+    bnl_chk_order_detail::CopyOptionalStringField(jsonObj, "globalOrderId", 13, outPayload->globalOrderId);
+
+    BnlRapidJsonMember* statusMem = bnl_chk_json_detail::FindMember(jsonObj, "status", 6);
+    if (statusMem != end) {
+        const BnlRapidJsonValue* sv = BnlChkJsonIndexByName(jsonObj, "status");
+        if ((sv->shortStr.flags & 0x20U) != 0) {
+            outPayload->status = static_cast<int32_t>(sv->container.length);
+        } else if ((sv->shortStr.flags & 0x400U) != 0) {
+            const char* s = bnl_chk_order_detail::GetCStr(sv);
+            uint64_t slen = (s[0] != '\0') ? std::strlen(s) : 0;
+            TactInlineString tmp{};
+            BnlChkStrInitFromPtrLen(&tmp, s, slen);
+            int32_t parsedStatus = BnlChkStrToInt32(&tmp, nullptr, 10);
+            if (static_cast<int64_t>(tmp.capacityAndFlags) >= 0) {
+                TactFreeTagged(tmp.data, g_tactAllocTagString, bnl_chk_json_detail::kDefaultFreeLine);
+            }
+            outPayload->status = parsedStatus;
+        }
+    }
+
+    BnlRapidJsonMember* errMem = bnl_chk_json_detail::FindMember(jsonObj, "errorCodes", 10);
+    if (errMem != end) {
+        const BnlRapidJsonValue* arr = BnlChkJsonIndexByName(jsonObj, "errorCodes");
+        if (arr->shortStr.flags == 4U) {
+            uint32_t count = arr->container.length;
+            BnlChkErrVecReserve(&outPayload->errorCodesData);
+            const auto* elems = reinterpret_cast<const BnlRapidJsonValue*>(
+                arr->container.ptrAndFlags & bnl_chk_json_detail::kPtrMask);
+            uint64_t decodeFlag = 0;
+            for (uint32_t i = 0; i < count; ++i) {
+                if ((elems[i].shortStr.flags & 0x400U) != 0) {
+                    const char* codeCStr = bnl_chk_order_detail::GetCStr(&elems[i]);
+                    uint64_t cap = outPayload->errorCodesCapAndFlags & 0x7FFFFFFFFFFFFFFFULL;
+                    if (outPayload->errorCodesCount == cap) {
+                        BnlChkErrVecReserve(&outPayload->errorCodesData);
+                    }
+                    TactInlineString* slot = &outPayload->errorCodesData[outPayload->errorCodesCount];
+                    if (slot != nullptr) {
+                        BnlChkDecodeErrorCode(slot, codeCStr, &decodeFlag);
+                    }
+                    ++outPayload->errorCodesCount;
+                }
+            }
+        }
+    }
+
+    outPayload->hasErrorOrEmptyOrder = (outPayload->globalOrderId.length == 0 || outPayload->errorCodesCount != 0);
+    return outPayload;
+}
+
+int64_t BnlCheckoutHandleWindowResize(BnlCheckoutJsonDispatcher* dispatcher, const BnlRapidJsonValue* jsonObj) {
+    BnlRapidJsonMember* end = bnl_chk_json_detail::EndMember(jsonObj);
+    if (bnl_chk_json_detail::FindMember(jsonObj, "width", 5) == end) {
+        TactLogRecord rec{};
+        rec.format = "Received checkout window size message with missing fields.";
+        rec.buffer = rec.inlineText;
+        rec.capacity = 512;
+        rec.severity = 4;
+        rec.category = "BNL_Checkout";
+        TactLogBegin(&rec, bnl_chk_json_detail::kCheckoutJsonSrc, 349);
+        TactLogCommit(&rec);
+        return TactLogFlush(&rec);
+    }
+    if (bnl_chk_json_detail::FindMember(jsonObj, "height", 6) == end) {
+        TactLogRecord rec{};
+        rec.format = "Received checkout window size message with missing fields.";
+        rec.buffer = rec.inlineText;
+        rec.capacity = 512;
+        rec.severity = 4;
+        rec.category = "BNL_Checkout";
+        TactLogBegin(&rec, bnl_chk_json_detail::kCheckoutJsonSrc, 355);
+        TactLogCommit(&rec);
+        return TactLogFlush(&rec);
+    }
+
+    BnlRapidJsonMember* wMem = bnl_chk_json_detail::FindMember(jsonObj, "width", 5);
+    BnlRapidJsonMember* hMem = bnl_chk_json_detail::FindMember(jsonObj, "height", 6);
+    int32_t dims[2];
+    dims[0] = (wMem != end) ? static_cast<int32_t>(wMem->value.container.length) : 0;
+    dims[1] = (hMem != end) ? static_cast<int32_t>(hMem->value.container.length) : 0;
+    return dispatcher->callbacks->vtbl->onWindowResizeRequested(dispatcher->callbacks, dims);
 }
 
 } // namespace wow

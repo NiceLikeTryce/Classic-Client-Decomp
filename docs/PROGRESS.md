@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90711 / 227815 (39.82%)
-- **Matched bytes (100% byte-exact)**: 11822484 / 40080836 (29.50%)
-- **Logic-verified equivalent**: 682 functions (847438 bytes -> **31.61%** total rebuilt)
-- **Work in progress**: 109284 functions (21210105 bytes)
+- **Matched functions (100% byte-exact)**: 90711 / 227790 (39.82%)
+- **Matched bytes (100% byte-exact)**: 11822484 / 40078805 (29.50%)
+- **Logic-verified equivalent**: 687 functions (863430 bytes -> **31.65%** total rebuilt)
+- **Work in progress**: 109258 functions (21193328 bytes)
 
 ## Top Modules / Blocks
 
@@ -50,4 +50,4 @@
 | `src/bnet/protobuf_option_interpreter.cpp` | 1 | 5495 | 0 | 0 |
 | `src/bnet/rapidjson_doc.cpp` | 23 | 4781 | 23 | 0 |
 | `src/bnet/reflection_ops.cpp` | 5 | 3105 | 5 | 0 |
-| ... (1538 more blocks in `progress.json`) | | | | |
+| ... (1540 more blocks in `progress.json`) | | | | |
