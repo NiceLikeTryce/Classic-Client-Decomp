@@ -12,6 +12,8 @@ Outputs:
 Usage:
   python tools/boss_radar.py
   python tools/boss_radar.py --min-size 3000 --top 25
+  python tools/boss_radar.py --all-csv --min-size 3000 --top 25
+  python tools/boss_radar.py --check 0x141A224E0 0x1421F2FA0
 """
 from __future__ import annotations
 
@@ -46,6 +48,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Pre-compute zero-overlap Tier 1->5 Mega-Bosses with REAL_VA & IDA_VA.")
     ap.add_argument("--min-size", type=int, default=2048, help="Minimum byte size (default: 2048)")
     ap.add_argument("--top", type=int, default=20, help="Rows to print to stdout (default: 20)")
+    ap.add_argument("--module", default="", help="Optional module filter (e.g. --module data)")
+    ap.add_argument("--all-csv", action="store_true", help="Also print top unmapped CSV mega-bosses across the whole binary")
+    ap.add_argument("--check", nargs="+", help="Fast zero-overlap + REAL_VA/IDA_VA check for specific hex VAs")
     args = ap.parse_args()
 
     # Load all CSV rows & build sorted protected (matched/equivalent) interval list
@@ -71,6 +76,23 @@ def main() -> int:
             if p_s < end and p_e > va:
                 return True
         return False
+
+    if args.check:
+        for raw_va in args.check:
+            v = int(raw_va, 16)
+            # Support passing either REAL_VA or IDA_VA
+            if v in csv_by_va:
+                real_va, ida_va = v, v - 0xC00
+            elif (v + 0xC00) in csv_by_va:
+                real_va, ida_va = v + 0xC00, v
+            else:
+                print(f"  [MISS] {raw_va}: not found in functions.csv (checked exact and +0xC00)")
+                continue
+            sz, st, nm, unit = csv_by_va[real_va]
+            ov = has_protected_overlap(real_va, sz)
+            tag = "OK prot=0" if (not ov and st not in ("matched", "equivalent")) else f"BLOCKED(status={st}, ov={ov})"
+            print(f"  [{tag}] REAL=0x{real_va:016X} (IDA=0x{ida_va:X}) | {sz:6d}B | {nm} | {unit}")
+        return 0
 
     bosses: list[dict] = []
     seen_real_va: set[int] = set()
@@ -116,9 +138,30 @@ def main() -> int:
                     })
 
     # Sort: Tier 1..4 first (never camp in Tier 5 FMOD), then largest byte size first!
+    if args.module:
+        bosses = [b for b in bosses if b["module"].lower() == args.module.lower()]
     bosses.sort(key=lambda b: (b["tier"] if b["tier"] <= 4 else 9, -b["size"]))
     # Also compute a pure size-ranked top list across Tiers 1..4
     by_size = sorted([b for b in bosses if b["tier"] <= 4], key=lambda b: -b["size"])
+
+    # Also collect top unmapped zero-overlap CSV giants (>= 3000B) across the full 40MB binary!
+    all_csv_bosses: list[dict] = []
+    min_all = max(3000, args.min_size)
+    for rva_va, (sz, st, nm, unit) in csv_by_va.items():
+        if sz < min_all or st in ("matched", "equivalent") or rva_va in seen_real_va:
+            continue
+        if f"0x{rva_va:X}".upper() in SKIP_PREFIXES:
+            continue
+        if has_protected_overlap(rva_va, sz):
+            continue
+        all_csv_bosses.append({
+            "size": sz,
+            "real_va": f"0x{rva_va:016X}",
+            "ida_va": f"0x{rva_va - 0xC00:X}",
+            "name": nm,
+            "unit": unit,
+        })
+    all_csv_bosses.sort(key=lambda b: -b["size"])
 
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(
@@ -127,8 +170,11 @@ def main() -> int:
                 "min_size": args.min_size,
                 "total_zero_overlap_bosses": len(bosses),
                 "total_bytes": sum(b["size"] for b in bosses),
+                "total_unmapped_csv_bosses_3kb": len(all_csv_bosses),
+                "total_unmapped_csv_bytes_3kb": sum(b["size"] for b in all_csv_bosses),
                 "top_by_size_t1_t4": by_size[:60],
                 "top_by_tier": bosses[:80],
+                "top_unmapped_csv_giants": all_csv_bosses[:80],
             },
             indent=2,
         ),
@@ -136,14 +182,18 @@ def main() -> int:
     )
 
     print(
-        f"MEGA-BOSS RADAR (zero-overlap prot=0, >= {args.min_size}B): "
-        f"{len(bosses)} verified bosses ({sum(b['size'] for b in bosses):,}B total) -> extracted/mega_boss_queue.json"
+        f"MEGA-BOSS RADAR (zero-overlap prot=0): {len(bosses)} mapped bosses ({sum(b['size'] for b in bosses):,}B) "
+        f"+ {len(all_csv_bosses)} unmapped >=3KB giants ({sum(b['size'] for b in all_csv_bosses):,}B) -> extracted/mega_boss_queue.json"
     )
     for b in by_size[: args.top]:
         print(
             f"  [T{b['tier']} {b['module']:<9s}] {b['size']:6d}B | REAL={b['real_va']} (IDA={b['ida_va']}) | "
             f"{b['source_file']} ({b['name']})"
         )
+    if args.all_csv:
+        print(f"\n=== TOP {args.top} UNMAPPED ZERO-OVERLAP >= {min_all}B GIANTS ===")
+        for b in all_csv_bosses[: args.top]:
+            print(f"  [GIANT     ] {b['size']:6d}B | REAL={b['real_va']} (IDA={b['ida_va']}) | {b['unit']} ({b['name']})")
     return 0
 
 

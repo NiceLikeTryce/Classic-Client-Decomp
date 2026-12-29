@@ -39,13 +39,15 @@ CACHE_PATH = ROOT / "scratch" / "build_modules_cache.json"
 LEGACY_DIRS = {"game"}
 
 
-def collect_module_sources() -> list[Path]:
+def collect_module_sources(only_mods: set[str] | None = None) -> list[Path]:
     src_root = ROOT / "src"
     if not src_root.is_dir():
         return []
     files: list[Path] = []
     for d in sorted(src_root.iterdir()):
         if not d.is_dir() or d.name in LEGACY_DIRS:
+            continue
+        if only_mods and d.name.lower() not in only_mods:
             continue
         for p in sorted(d.glob("*.cpp")):
             if re.search(r"wave\d+", p.name, re.IGNORECASE):
@@ -114,13 +116,19 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Whole-module build & cross-header integrity check.")
     ap.add_argument("--msvc", default="14.28", help="MSVC version (default: 14.28)")
     ap.add_argument("--workers", type=int, default=min(8, max(2, (os.cpu_count() or 8) // 2)))
+    ap.add_argument("--only", default="", help="Optional comma-separated module dir filter (e.g. --only net,bnet)")
     ap.add_argument("--full", action="store_true", help="Ignore incremental cache and recompile every file")
     args = ap.parse_args()
 
+    only_mods = {x.strip().lower() for x in args.only.split(",") if x.strip()} or None
     t0 = time.perf_counter()
-    sources = collect_module_sources()
+    sources = collect_module_sources(only_mods)
     headers = collect_wow_headers()
     hdr_hash = _headers_digest(headers)
+
+    if only_mods and not sources:
+        print(f"[RED] No module .cpp files matched --only {args.only}")
+        return 1
 
     cache: dict = {}
     if not args.full and CACHE_PATH.is_file():
@@ -180,14 +188,28 @@ def main() -> int:
             print(f"  FAIL {rel}: {msg}")
         return 1
 
-    try:
-        CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-        CACHE_PATH.write_text(
-            json.dumps({"msvc": args.msvc, "headers_hash": hdr_hash, "files": src_hashes}, indent=2),
-            encoding="utf-8",
-        )
-    except OSError:
-        pass
+    if not only_mods:
+        try:
+            CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+            CACHE_PATH.write_text(
+                json.dumps({"msvc": args.msvc, "headers_hash": hdr_hash, "files": src_hashes}, indent=2),
+                encoding="utf-8",
+            )
+        except OSError:
+            pass
+    else:
+        # Merge verified subset hashes into cache if headers match
+        if headers_unchanged:
+            merged = dict(cached_files)
+            merged.update(src_hashes)
+            try:
+                CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+                CACHE_PATH.write_text(
+                    json.dumps({"msvc": args.msvc, "headers_hash": hdr_hash, "files": merged}, indent=2),
+                    encoding="utf-8",
+                )
+            except OSError:
+                pass
 
     rebuilt_cnt = len(dirty_sources) + (0 if headers_unchanged else 1)
     skipped_cnt = len(sources) - len(dirty_sources)
