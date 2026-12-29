@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90711 / 227341 (39.90%)
-- **Matched bytes (100% byte-exact)**: 11822484 / 40068907 (29.51%)
-- **Logic-verified equivalent**: 728 functions (1050813 bytes -> **32.13%** total rebuilt)
-- **Work in progress**: 108856 functions (21038596 bytes)
+- **Matched functions (100% byte-exact)**: 90712 / 227228 (39.92%)
+- **Matched bytes (100% byte-exact)**: 11822515 / 40069404 (29.51%)
+- **Logic-verified equivalent**: 734 functions (1092914 bytes -> **32.23%** total rebuilt)
+- **Work in progress**: 108760 functions (21004620 bytes)
 
 ## Top Modules / Blocks
 
@@ -18,6 +18,7 @@
 | `src/animation/spell_visual_transform.cpp` | 1 | 4016 | 0 | 0 |
 | `src/bnet/account_types.cpp` | 2 | 1292 | 2 | 0 |
 | `src/bnet/aes_gcm.cpp` | 41 | 11688 | 41 | 0 |
+| `src/bnet/aurora_clubs_service.cpp` | 1 | 6365 | 0 | 0 |
 | `src/bnet/aurora_register_handler.cpp` | 7 | 2226 | 0 | 0 |
 | `src/bnet/authentication_service.cpp` | 1 | 2464 | 1 | 0 |
 | `src/bnet/bgs_filter_dispatch.cpp` | 26 | 11726 | 0 | 0 |
@@ -49,5 +50,4 @@
 | `src/bnet/proto_merge_batch2.cpp` | 4 | 1535 | 4 | 0 |
 | `src/bnet/proto_merge_ext.cpp` | 17 | 10617 | 17 | 0 |
 | `src/bnet/proto_merge_from.cpp` | 24 | 15396 | 24 | 0 |
-| `src/bnet/proto_merge_oneof.cpp` | 9 | 9689 | 9 | 0 |
-| ... (1575 more blocks in `progress.json`) | | | | |
+| ... (1581 more blocks in `progress.json`) | | | | |
