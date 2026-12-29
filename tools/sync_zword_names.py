@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import shutil
 import subprocess
@@ -30,6 +31,7 @@ CSV_PATH = ROOT / "config" / "functions.csv"
 STORE_DIR = ROOT / ".zword-store"
 OUT_TXT = ROOT / "extracted" / "known_symbols.txt"
 OUT_JSON = ROOT / "extracted" / "known_symbols.json"
+HASH_PATH = ROOT / "scratch" / "zword_names_hash.txt"
 
 
 def main() -> None:
@@ -43,10 +45,16 @@ def main() -> None:
     nm_lines: list[str] = []
 
     with CSV_PATH.open("r", encoding="utf-8", newline="") as f:
-        for row in csv.DictReader(f):
-            name = (row.get("name") or "").strip()
-            addr = (row.get("address") or "").strip()
-            if not name or not addr or name.startswith("sub_"):
+        reader = csv.reader(f)
+        header = next(reader, None) or []
+        col = {name.strip(): idx for idx, name in enumerate(header)}
+        i_addr, i_name = col["address"], col["name"]
+        for row in reader:
+            name = row[i_name].strip()
+            if not name or name.startswith("sub_"):
+                continue
+            addr = row[i_addr].strip()
+            if not addr:
                 continue
             try:
                 va = int(addr, 16)
@@ -56,10 +64,16 @@ def main() -> None:
             sym_map[f"0x{va:016X}"] = name
             nm_lines.append(f"{hex_va} T {name}")
 
-    OUT_TXT.parent.mkdir(parents=True, exist_ok=True)
-    OUT_TXT.write_text("\n".join(nm_lines) + ("\n" if nm_lines else ""), encoding="utf-8")
-    OUT_JSON.write_text(json.dumps(sym_map, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Exported {len(sym_map):,} verified named symbols -> {OUT_TXT} & {OUT_JSON}")
+    txt_payload = "\n".join(nm_lines) + ("\n" if nm_lines else "")
+    digest = hashlib.sha256(txt_payload.encode("utf-8")).hexdigest()
+    prev_digest = HASH_PATH.read_text(encoding="utf-8").strip() if HASH_PATH.is_file() else ""
+    unchanged = (digest == prev_digest) and OUT_TXT.is_file() and OUT_JSON.is_file()
+
+    if not unchanged:
+        OUT_TXT.parent.mkdir(parents=True, exist_ok=True)
+        OUT_TXT.write_text(txt_payload, encoding="utf-8")
+        OUT_JSON.write_text(json.dumps(sym_map, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"Exported {len(sym_map):,} verified named symbols -> {OUT_TXT} & {OUT_JSON}" + (" (cached)" if unchanged else ""))
 
     if args.export_only or not nm_lines:
         return
@@ -73,33 +87,39 @@ def main() -> None:
         print("Skipping Zword import (zword CLI, .zword-store, or target binary not present).")
         return
 
-    cmd = [
-        zword,
-        "interop-import",
-        "--store",
-        str(STORE_DIR),
-        "--format",
-        "symbols",
-        "--image-base",
-        "0x140000000",
-        "--on-conflict",
-        "keep",
-        "--by",
-        "agent",
-    ]
-    if args.dry_run:
-        cmd.append("--dry-run")
-    cmd.extend([str(exe), str(OUT_TXT)])
+    if unchanged and not args.dry_run:
+        print("Zword symbols already up-to-date (cached hash match); skipping redundant import.")
+    else:
+        cmd = [
+            zword,
+            "interop-import",
+            "--store",
+            str(STORE_DIR),
+            "--format",
+            "symbols",
+            "--image-base",
+            "0x140000000",
+            "--on-conflict",
+            "keep",
+            "--by",
+            "agent",
+        ]
+        if args.dry_run:
+            cmd.append("--dry-run")
+        cmd.extend([str(exe), str(OUT_TXT)])
 
-    proc = subprocess.run(
-        cmd,
-        cwd=str(ROOT),
-        capture_output=True,
-        text=True,
-        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-    )
-    out = (proc.stdout or proc.stderr or "").strip()
-    print(f"Zword interop-import (rc={proc.returncode}): {out[:400]}")
+        proc = subprocess.run(
+            cmd,
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        out = (proc.stdout or proc.stderr or "").strip()
+        print(f"Zword interop-import (rc={proc.returncode}): {out[:400]}")
+        if proc.returncode == 0 and not args.dry_run:
+            HASH_PATH.parent.mkdir(parents=True, exist_ok=True)
+            HASH_PATH.write_text(digest + "\n", encoding="utf-8")
 
     # Also sync verified struct/class field layouts from include/wow/*.h into Zword
     types_script = ROOT / "tools" / "sync_zword_types.py"

@@ -7,6 +7,7 @@ tokens scanning the repo before sweeping.
 """
 from __future__ import annotations
 
+import concurrent.futures
 import subprocess
 import sys
 from datetime import datetime
@@ -47,15 +48,16 @@ def run_tool(script: str, *args: str) -> str:
 
 def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    # Keep scratch/ automatically clean so stale temp junk never bloats back up
+    # Keep scratch/ clean and warm the atomic SQLite cache ONCE before fanning out readers in parallel
     run_tool("clean_scratch.py", "--min-age-mins", "120", "--apply")
+    run_tool("func_cache.py")
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    progress = run_tool("progress.py")
-    keystones = run_tool("keystone_unlockers.py", "--top", "15")
-    smemfree = run_tool("smemfree_goldmine.py")
+    has_mmap = (ROOT / "extracted" / "module_map.json").is_file()
     turbo_exe = ROOT / "rust" / "decomp-turbo" / "target" / "release" / "decomp-turbo.exe"
-    whales = ""
-    if turbo_exe.is_file():
+
+    def _run_whales() -> str:
+        if not turbo_exe.is_file():
+            return ""
         wres = subprocess.run(
             [str(turbo_exe), "--root", str(ROOT)],
             cwd=str(ROOT),
@@ -63,12 +65,36 @@ def main() -> None:
             text=True,
             creationflags=NO_WIN,
         )
-        whales = (wres.stdout or "").strip()
-    fuzzy = run_tool("fuzzy_families.py", "--top", "10", "--min-size", "64")
-    unified = run_tool("unified_sweep.py", "--top", "10", "--min-size", "64")
-    src_queue = run_tool("source_file_queue.py", "--top", "15") if (ROOT / "extracted" / "module_map.json").is_file() else ""
-    bosses = run_tool("boss_radar.py", "--top", "15") if (ROOT / "extracted" / "module_map.json").is_file() else ""
-    targets = run_tool("next_targets.py", "--limit", "10")
+        return (wres.stdout or "").strip()
+
+    jobs: dict[str, tuple] = {
+        "progress": (run_tool, "progress.py"),
+        "keystones": (run_tool, "keystone_unlockers.py", "--top", "15"),
+        "smemfree": (run_tool, "smemfree_goldmine.py"),
+        "fuzzy": (run_tool, "fuzzy_families.py", "--top", "10", "--min-size", "64"),
+        "unified": (run_tool, "unified_sweep.py", "--top", "10", "--min-size", "64"),
+        "targets": (run_tool, "next_targets.py", "--limit", "10"),
+        "whales": (_run_whales,),
+    }
+    if has_mmap:
+        jobs["src_queue"] = (run_tool, "source_file_queue.py", "--top", "15")
+        jobs["bosses"] = (run_tool, "boss_radar.py", "--top", "15")
+
+    results: dict[str, str] = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        futs = {pool.submit(spec[0], *spec[1:]): name for name, spec in jobs.items()}
+        for fut in concurrent.futures.as_completed(futs):
+            results[futs[fut]] = fut.result()
+
+    progress = results.get("progress", "")
+    keystones = results.get("keystones", "")
+    smemfree = results.get("smemfree", "")
+    whales = results.get("whales", "")
+    fuzzy = results.get("fuzzy", "")
+    unified = results.get("unified", "")
+    src_queue = results.get("src_queue", "")
+    bosses = results.get("bosses", "")
+    targets = results.get("targets", "")
     brief = (
         f"Updated: {stamp}\n"
         f"=== PROGRESS ===\n{progress}\n\n"

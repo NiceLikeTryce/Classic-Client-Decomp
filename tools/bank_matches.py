@@ -696,7 +696,7 @@ def run_post_hooks(args: argparse.Namespace) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="One-button compile, 16-thread exact scan, diff, and bank tool.")
-    ap.add_argument("cpp", nargs="?", help="C++ source file to compile and scan against 41.8MB .text")
+    ap.add_argument("cpp", nargs="*", help="One or more C++ source files to compile and scan against 41.8MB .text")
     ap.add_argument("--msvc", default="14.28", help="MSVC toolset version (default: 14.28)")
     ap.add_argument(
         "--profile",
@@ -737,80 +737,101 @@ def main() -> int:
         ap.print_help()
         return 1
 
-    cpp_path = Path(args.cpp)
-    if not cpp_path.is_absolute():
-        cpp_path = ROOT / cpp_path
-    if not cpp_path.is_file():
-        print(f"[RED] File not found: {cpp_path}")
-        return 1
+    cpp_paths: list[Path] = []
+    for raw_cpp in args.cpp:
+        p = Path(raw_cpp)
+        if not p.is_absolute():
+            p = ROOT / p
+        if not p.is_file():
+            print(f"[RED] File not found: {p}")
+            return 1
+        cpp_paths.append(p)
 
     if args.diff:
         prof = "O2_cpp17" if args.profile == "all" else args.profile
-        return do_diff_mode(cpp_path, args.diff, args.func, args.msvc, prof)
-
-    unit_rel = args.unit.replace("\\", "/") if args.unit else ""
-    if not unit_rel:
-        try:
-            unit_rel = str(cpp_path.resolve().relative_to(ROOT.resolve())).replace("\\", "/")
-        except ValueError:
-            unit_rel = cpp_path.name
+        return do_diff_mode(cpp_paths[0], args.diff, args.func, args.msvc, prof)
 
     t0 = time.perf_counter()
     prof_names = list(PROFILES.keys()) if args.profile == "all" else [args.profile]
-    cands: list[tuple[int, int, str, str]] = []
+    per_file_cands: dict[str, list[tuple[int, int, str, str]]] = {}
 
     with make_temp_dir("bank_scan_") as td:
         td_path = Path(td)
-        compiled_objs: list[tuple[str, Path]] = []
-        with concurrent.futures.ThreadPoolExecutor(max_workers=min(len(prof_names), os.cpu_count() or 4)) as ex:
-            futs = {}
+        compile_jobs: list[tuple[int, Path, str, Path]] = []
+        for fi, cp in enumerate(cpp_paths):
             for pname in prof_names:
-                obj = td_path / f"unit_{pname}.obj"
-                futs[ex.submit(compile_cpp, cpp_path, obj, args.msvc, PROFILES[pname])] = (pname, obj)
+                compile_jobs.append((fi, cp, pname, td_path / f"f{fi}_{pname}.obj"))
+
+        objs_by_file: dict[int, list[tuple[str, Path]]] = {fi: [] for fi in range(len(cpp_paths))}
+        with concurrent.futures.ThreadPoolExecutor(max_workers=min(len(compile_jobs), os.cpu_count() or 8)) as ex:
+            futs = {
+                ex.submit(compile_cpp, cp, obj, args.msvc, PROFILES[pname]): (fi, cp, pname, obj)
+                for fi, cp, pname, obj in compile_jobs
+            }
             for fut in concurrent.futures.as_completed(futs):
-                pname, obj = futs[fut]
+                fi, cp, pname, obj = futs[fut]
                 ok, err = fut.result()
                 if ok:
-                    compiled_objs.append((pname, obj))
+                    objs_by_file[fi].append((pname, obj))
                 else:
-                    print(f"[WARN] Compile failed on profile {pname}: {err.splitlines()[0] if err else 'unknown'}")
+                    print(f"[WARN] Compile failed on {cp.name} ({pname}): {err.splitlines()[0] if err else 'unknown'}")
 
-        if not compiled_objs:
-            print("[RED] Compilation failed on all requested profiles.")
+        if not any(objs_by_file.values()):
+            print("[RED] Compilation failed on all requested files/profiles.")
             return 1
 
-        # Scan every compiled .obj in ONE 16-thread Rust pass per profile so we know which profile hit
-        for pname, obj in compiled_objs:
-            rep_path = td_path / f"report_{pname}.json"
-            rep = run_turbo_match([obj], rep_path)
-            for m in rep.get("matches", []):
-                va = int(m["address"], 16)
-                sz = int(m["size"])
-                cands.append((va, sz, m["symbol"], pname))
+        for fi, cp in enumerate(cpp_paths):
+            compiled_objs = objs_by_file[fi]
+            if not compiled_objs:
+                continue
+            unit_rel = args.unit.replace("\\", "/") if (args.unit and len(cpp_paths) == 1) else ""
+            if not unit_rel:
+                try:
+                    unit_rel = str(cp.resolve().relative_to(ROOT.resolve())).replace("\\", "/")
+                except ValueError:
+                    unit_rel = cp.name
+            # Single-pass Rust scan across all compiled profiles for this .cpp!
+            rep_path = td_path / f"report_f{fi}.json"
+            rep = run_turbo_match([obj for _, obj in compiled_objs], rep_path)
+            tag = "multi" if len(compiled_objs) > 1 else compiled_objs[0][0]
+            per_file_cands[unit_rel] = [
+                (int(m["address"], 16), int(m["size"]), m["symbol"], tag)
+                for m in rep.get("matches", [])
+            ]
 
     fields, rows = load_csv_rows()
-    updated_rows, stats = plan_csv_updates(rows, cands, "matched", unit_rel)
-    dt = time.perf_counter() - t0
-    acc = stats["accepted"]
+    total_acc: list[dict] = []
+    total_skipped = 0
+    total_collapsed = 0
+    total_net = 0
+    cur_rows = rows
+    for unit_rel, cands in per_file_cands.items():
+        cur_rows, stats = plan_csv_updates(cur_rows, cands, "matched", unit_rel)
+        total_acc.extend(stats["accepted"])
+        total_skipped += len(stats["skipped"])
+        total_collapsed += stats["collapsed_splits"]
+        total_net += stats["net_bytes"]
 
+    dt = time.perf_counter() - t0
+    label = cpp_paths[0].name if len(cpp_paths) == 1 else f"{len(cpp_paths)} files"
     print(
-        f"bank_matches ({cpp_path.name}, {len(prof_names)} profile(s), {dt:.2f}s): "
-        f"{len(acc)} NEW exact matches (+{stats['net_bytes']:,}B net, "
-        f"{stats['collapsed_splits']} split fragments collapsed, {len(stats['skipped'])} skipped)"
+        f"bank_matches ({label}, {len(prof_names)} profile(s), {dt:.2f}s): "
+        f"{len(total_acc)} NEW exact matches (+{total_net:,}B net, "
+        f"{total_collapsed} split fragments collapsed, {total_skipped} skipped)"
     )
-    for item in acc[:30]:
+    for item in total_acc[:30]:
         print(
             f"  [EXACT] {item['va']}  {item['size']:5d}B (net +{item['net_gain']:5d}B, -{item['collapsed']} splits) "
             f"[{item['profile']}] {item['name']}"
         )
-    if len(acc) > 30:
-        print(f"  ... and {len(acc) - 30} more exact matches.")
+    if len(total_acc) > 30:
+        print(f"  ... and {len(total_acc) - 30} more exact matches.")
 
-    if args.apply and acc:
-        atomic_write_csv(fields, updated_rows)
-        print(f"[BANKED] Updated config/functions.csv cleanly (+{stats['net_bytes']:,}B net)!")
+    if args.apply and total_acc:
+        atomic_write_csv(fields, cur_rows)
+        print(f"[BANKED] Updated config/functions.csv cleanly (+{total_net:,}B net)!")
         return run_post_hooks(args)
-    if not args.apply and acc:
+    if not args.apply and total_acc:
         print("(Dry-run only. Re-run with --apply --dk --sync to bank these exact matches!)")
     return 0
 

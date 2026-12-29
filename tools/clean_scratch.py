@@ -24,6 +24,7 @@ PROTECTED = {
     "active_mission.txt",
     "ida_config.json",
     "ida_push_hash.txt",
+    "zword_names_hash.txt",
     "zword_types_hash.txt",
     "build_modules_cache.json",
     "diff_tweak_counts.json",
