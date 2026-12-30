@@ -6917,4 +6917,93 @@ void* BnlSplinePayloadCopyUnique(void* splineObj, const void* srcPayload);
 void* BnlThreadPoolCreateEntryUnique(void* poolObj, u8 flagVal);
 u8 TelemetryManualControllerSetRules(void* ifacePtr, const void* rulesSpan);
 
+// ============================================================================
+// Wave 15 Tier 1 [data] Shared Blueprints (65 clean zero-overlap funcs = 16.9KB)
+// ============================================================================
+
+struct Db2Vec16Elem15 {
+    u64 lo;                        // +0x00
+    u64 hi;                        // +0x08
+};
+static_assert(sizeof(Db2Vec16Elem15) == 16, "Db2Vec16Elem15 size");
+
+struct Db2HashBucketHeader40_15 {
+    u64 bucketCount;               // +0x00
+    Db2Vec16Elem15* buckets;       // +0x08
+    u64 field10;                   // +0x10
+    u64 field18;                   // +0x18
+    u32 loadFactorBits;            // +0x20
+    u32 pad24;                     // +0x24
+};
+static_assert(sizeof(Db2HashBucketHeader40_15) == 40, "Db2HashBucketHeader40_15 size");
+
+// Wave 15 Tier 1 [data] Function Declarations (65 clean zero-overlap funcs = 16.9KB)
+u8 CasManifestReloadAndRebuildIndex(void* manifestMgr, i32 a2, i32 a3, i32 a4, const void* rootKey16, void* a6);
+u64 NameCacheEntryDeserialize(void* entryObj, void* dataStore);
+u64 Db2VecReserveU16(Db2SmallVecBase12* vec, u64 newCap);
+void Db2InitHashBucketRange40(Db2HashBucketHeader40_15* begin, Db2HashBucketHeader40_15* end);
+Db2SmallVecBase12* Db2VecCopyCtor16B(Db2SmallVecBase12* dst, const Db2SmallVecBase12* src);
+void* Db2LookupMake192VariantA();
+void* Db2LookupMake192VariantB();
+void* Db2LookupMake192VariantC();
+void* Db2LookupMake192VariantD();
+void* Db2RangeQueryBufInitEmpty(void* unusedObj, void* outBuf);
+void* Db2LookupSortedCloneA(const void* srcLookup);
+void* Db2LookupSortedCloneB(const void* srcLookup);
+void* Db2LookupMake168VariantA();
+void* Db2LookupMake168VariantB();
+void* Db2LookupMake168VariantC();
+void* Db2LookupMake168VariantD();
+void* Db2LookupMake168VariantE();
+u64 GxD3d12CreateBuildTaskLocked(void* builderObj, i32 taskKind, void** outTask);
+
+char* PsvHeaderIterFormatColumns(TactPsvHeaderIter12* iter);
+u64 TactStaticArchiveIndexReadBlockEntries(const void* indexObj, u64 blockIdx, u64* outPairs, void* outKeys);
+u8 TactAsyncEncodedFileIsResidentLocked(void* fileObj, const void* spanPair);
+u32 BnlShmemReadWithRetry(void* shmemObj, void* dstBuf, u64* inOutSize);
+u32 TactMultiProcIndexAcquireWriterLock(void* indexObj);
+u32 BnlShmemGetCachedVersion(void* shmemObj, u64* outVersion);
+u32 TactAsyncEncodedFileInitializeLocked(void* fileObj);
+u64 TactVfsManifestReadPathNodeU32BE(const void* readerObj, u64 nodeOff);
+u64 TactAsyncEncodedFileTellLocked(void* fileObj);
+u8 TactDownloadSinkOnStart(void* sinkObj, u64 downloadId, const void* startInfo32);
+u8 TactDownloadSinkOnProgress(void* sinkObj, u64 downloadId, const void* progressInfo);
+void TactResidencyClipperGrowSpanBuf(void* clipperObj);
+char* PsvHeaderIterFormatMetaRow(TactPsvHeaderIter12* iter);
+void TactDownloadSinkOnComplete(void* sinkObj, u64 downloadId, i32 statusCode);
+void* PsvMetadataFieldCopyAssign(void* dstField, const void* srcField);
+u32 BnlShmemFileFlushView(void* shmemFile, u64 offset, u64 length);
+u64 PsvReaderLogMissingColumn(const void* readerObj, const char* colName, u32 colIdx);
+u64 PsvReaderLogBadColumn(const void* readerObj, const char* colName, u32 colIdx);
+u32 TactMemoryHandlerCheckInjectedError(void* handlerObj, u32 opMask);
+u32 TactStaticArchiveIndexVerifyMemory(const void* dataBuf, u64 dataLen, const u8* expectedKey);
+u64 TactDownloadSinkCopyPayload(const void* sinkObj, void** inOutBuf);
+void* TactContainerIndexReconstructorCtor(void* selfObj, void* ownerPtr);
+u8 BnlSocketsResourcesInitWsa(u8* outReady);
+
+u64 BnlHttpFetcherOnRequestSent(void* reqObj);
+void* TelemetryPlatformGetLocale(void* unusedObj, void* outSsoStr);
+void BnlStdNetConnOnConnectComplete(void* connectOp);
+void* BnlTlsNetConnSendAsync(void* connObj, const void* buf, u64* lenPtr, u32* errPtr, void** inOutCb);
+void* BnlTlsNetConnRecvAsync(void* connObj, void* buf, u64* lenPtr, u32* errPtr, void** inOutCb);
+void* TelemetryFlowRetryManagerCtor(void* selfObj, const void* cfgObj);
+void* BnlUrlFormatToLogBuf(void* logBuf, const void* urlObj);
+Db2SharedPtrPair* WowWebSocketAllocSharedBuf(Db2SharedPtrPair* outPair, i32 byteSize);
+void** BnlSplineAllocPayload260Unique(void** outPtr, const void* srcPayload);
+u64 TelemetryUdpQualitySampleMergeFrom(void* dstMsg, const void* srcMsg);
+u32 BnlStdNetConnShutdownBoth(void* connObj);
+Db2SharedPtrPair* BnlOpenProcessHandleShared(Db2SharedPtrPair* outPair, u32 pid);
+void** BnlWebServiceCreateUnique(void** outPtr);
+u32 BnlStdNetConnShutdownWrite(void* connObj);
+u32 BnlStdNetConnShutdownRead(void* connObj);
+void* BnlCheckoutClientCreate(void* initCfg);
+void** BnlAllocHistoryRingUnique(void** outPtr);
+void* TelemetryMetricSetSetName(void* msgObj, const char* nameStr);
+void* BnlHttpResponseHeaderInitFromBuf(void* hdrObj, const void* rawData, u64 rawLen, u8 flagVal);
+void** BnlAllocFourHashMapsUnique(void** outPtr);
+double TelemetryManualControllerActivate(void* ctrlObj);
+void* TelemetryContextInitSdkName(void* ctxObj);
+Db2SharedPtrPair* TelemetryCreateProcessIdEventShared(Db2SharedPtrPair* outPair, i32 pid);
+void* TelemetryContextMutableHostInfo(void* ctxObj);
+
 } // namespace wow
