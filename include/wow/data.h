@@ -6542,4 +6542,105 @@ void PbProcessFinishInitDefaultInstance();
 u8 BnlCheckoutWindowValidateConfig(void* windowObj, const void* cfgObj);
 BnlUrlObject10* BnlUrlCopyAssign(BnlUrlObject10* dst, const BnlUrlObject10* src);
 
+// ============================================================================
+// Wave 11 Tier 1 [data] Shared Blueprints (51 clean zero-overlap funcs = 32.7KB)
+// ============================================================================
+
+struct Db2IndexEntry40 {
+    u64 keyVal;                    // +0x00
+    void* heapBuf;                 // +0x08
+    u64 count;                     // +0x10
+    u64 capacity;                  // +0x18
+    u32 flags;                     // +0x20
+    u32 pad24;                     // +0x24
+};
+static_assert(sizeof(Db2IndexEntry40) == 40, "Db2IndexEntry40 size");
+
+struct Db2IndexVec40 {
+    Db2IndexEntry40* data;         // +0x00
+    u64 count;                     // +0x08
+    u64 capAndInlineBit;           // +0x10
+};
+static_assert(sizeof(Db2IndexVec40) == 24, "Db2IndexVec40 size");
+
+struct TactCompletionNode112 {
+    u32 field00;                   // +0x00
+    u32 field04;                   // +0x04
+    u64 payload08[8];              // +0x08..+0x47
+    volatile std::int64_t* slotPtr;// +0x48 (72)
+    u64 field50;                   // +0x50 (80)
+    u64 field58;                   // +0x58 (88)
+    volatile std::int64_t slotVal; // +0x60 (96)
+    u64 field68;                   // +0x68 (104)
+};
+static_assert(sizeof(TactCompletionNode112) == 112, "TactCompletionNode112 size");
+static_assert(offsetof(TactCompletionNode112, slotPtr) == 72, "TactCompletionNode112::slotPtr");
+static_assert(offsetof(TactCompletionNode112, slotVal) == 96, "TactCompletionNode112::slotVal");
+
+struct TactAsyncStreamSpan24 {
+    u64 spanId;                    // +0x00
+    u64 field08;                   // +0x08
+    u64 field10;                   // +0x10
+};
+static_assert(sizeof(TactAsyncStreamSpan24) == 24, "TactAsyncStreamSpan24 size");
+
+// Wave 11 Tier 1 [data] Function Declarations (51 clean zero-overlap funcs = 32.7KB)
+float Db2EvalSpellEffectTooltipValue(u32* spellCtx, void* evalState, char* outText, u64 outTextCap);
+u64 Db2UpdateUnitModelAuraVisual(void* visualCtrl);
+u64 Db2SelectCharCustomizeChoiceId(void* customizeObj, std::int8_t slotType);
+u32 PsvReaderApplyRowFields(void* readerObj, void* unusedArg, void* outRow);
+u8 Db2ValidateCharCustomizationSet(void* setObj, u32 filterFlags, u32** outFailedPair);
+u64 Db2DispatchSpellActorKind4(void* actorMgr, u32 spellId);
+u8 Db2ReplaceTableEntryU16(void* tableObj, void* oldRec, void* newRec, u32 sortKey, u16 oldIdxKey, u8 removeIdx);
+u8 Db2ReplaceTableEntryU32(void* tableObj, void* oldRec, void* newRec, u32 sortKey, u32 oldIdxKey, u8 removeIdx);
+u64 Db2DispatchSpellActorKind2(void* actorMgr, u32 spellId);
+void Db2SelectHighestSpellRankDisplay(i32 spellId);
+u64 Db2DispatchSpellActorKind0(void* actorMgr, u32 spellId);
+void WowClientDb2ReleaseSectionCache(void* db2Obj, u32 sectionIdx, void* pendingBuf);
+u64 Db2InitSceneSoundEffectEntry(void* sceneObj, void* unusedArg, void* ownerPtr, u8 useAltSound, u32 entryId);
+void Db2DispatchSpellActorKind5(void* actorMgr, u32 spellId);
+void Db2ApplyUnitSpellVisualKitList(const void* eventData);
+u64 Db2ReserveIndexVec40Default(Db2IndexVec40* vec, u64 newCap);
+u64 Db2ReserveIndexVec40UniqueString(Db2IndexVec40* vec, u64 newCap);
+u64 Db2ReserveIndexVec40UniqueInt(Db2IndexVec40* vec, u64 newCap);
+u64 Db2ReserveIndexVec40IndexDataMap(Db2IndexVec40* vec, u64 newCap);
+
+u8 TactAsyncStreamQueueNextChunk(void* streamOp);
+u32 TactReadOnlyClientOpenStorage(void* clientObj, const void* openCfg);
+void TactCompletionQueueGrowCapacity(void* queueObj);
+u32 TactClientHandlerLoadKeyring(void* clientObj, const void* initCfg);
+void* TactStreamingHandlerProcessRequest(void* handlerObj, void* outResult, const void* reqObj);
+void** TactEncodingHandlerAcquireSlot(void* handlerObj, void** outSlot, void* queryCtx, void* keyObj,
+                                      void* extraArg, u8 tryLockOnly, void* outLockGuard);
+u32 TactDownloadUtilFetchSync(void* utilObj, void* sinkObj, void** reqPtr);
+u32 TactContainerHandlerQueryKeys(void* containerObj, const TactHashKey24* keys, void* outResults, u64 count);
+Db2SharedPtrPair* TactCompletionHandlerMakeShared(Db2SharedPtrPair* outPtr, void** callbackSrc);
+TactAsyncStreamSpan24* TactAsyncStreamerFindOrInsertSpan(void* spanTable, u64 spanId, u8 createIfMissing);
+u32 TactQueryFilePopulateSpanMap(void* queryFile, void* outSpanInfo, void* unusedA, void* unusedB);
+void* TactDispatcherRingPushSlot(void* ringObj, i32 priorityVal);
+Db2SharedPtrPair* TactAsyncControlCreateShared(Db2SharedPtrPair* outPtr);
+u8 TactAsyncTokenTableBindToken(void* tokenTable, u64 tokenId, u32 addRefs, u8 allowClosed);
+u32 TactMemoryHandlerFlushAllToStore(void* memHandler, void* targetStore);
+u32 TactFileTreeStatPath(void* fileTree, void* outStatInfo, const void* pathArg);
+
+void BnlTlsFilterInitCsslOnce();
+BnlUrlObject10* BnlUrlMergeRelativeComponents(BnlUrlObject10* dstUrl, const BnlUrlObject10* baseUrl);
+u8 TelemetryManualFlowAddRule(void* controllerObj, const void* namePair, const void* ruleSpec);
+Db2SharedPtrPair* TelemetryFlowControllerCreateShared(Db2SharedPtrPair* outCtrl, i32 optA, i32 optB,
+                                                      void* optC, void* directRuleSrc, const void* fallbackCfg,
+                                                      void* clockArg, void* extraArg);
+void TelemetryFlowControllerLoadCachedRules(void* controllerObj);
+void BnlStdNetworkConnectSocket(void* netObj, u64 sockHandle, const void* addrObj, u64 addrLen,
+                                u32* outErr, void** inOutCallback);
+void BnlHttpFetcherPostNotification(void* fetcherObj);
+u64 BnlHttpFetcherHandleResponseHeaders(void* reqObj);
+u8 TelemetryFlowRuleCacheLoad(void* cacheObj, void* outEtag, u64* outTimestampNs, void* outRulesJson);
+void BnlHttpFetcherOnNameResolved(void* reqObj, u32 errCode, void* addrListObj);
+u64 TelemetryContextProgramMergeFrom(void* dstMsg, const void* srcMsg);
+u8 BnlThroughputNetworkExpireStaleAllocs(void* netObj, const u64* nowUsPtr);
+void* BgsLowGetOrCreateDefaultOptions();
+void BnlStdNetworkCreateTimerService(void* netObj);
+void BnlStdNetworkCreateDispatcher(void* netObj);
+void BnlStdNetworkCreateResolver(void* netObj);
+
 } // namespace wow
