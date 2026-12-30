@@ -7709,4 +7709,38 @@ char* BnlParseSingleRpcPacketElement(const u8* elemPtr, u64* outParsed);
 void* BnlThroughputPollInfoMapGetOrInsert(std::int64_t* treeObj, const std::int64_t* keyPtr);
 void* BnlHttpFetcherFindEligibleConn(void* fetcherObj, u64 maxQueuedCount, u64 maxPendingBytes);
 
+void* Db2LookupRecordByTwoKeysA(i32 foreignKey, i32 matchCol0, i32 matchCol2);
+void* Db2LookupRecordByTwoKeysB(i32 foreignKey, i32 matchCol0, i32 matchCol2);
+void* Db2LookupRecordByThreeKeysA(i32 foreignKey, i32 matchCol0, i32 matchCol1, i32 matchCol2);
+void* Db2LookupRecordByThreeKeysB(i32 foreignKey, i32 matchCol0, i32 matchCol1, i32 matchCol2);
+char Db2ValidateSpellReagentsAndTotems(void* casterUnit, u32 spellId, char reportError, void* errorCtx);
+char Db2BuildFlightPathSplineQuads(const void* flightRec);
+bool Db2CollectPvpScalingEntriesForSpec(u32 specId, std::int64_t* outVec);
+std::int64_t Db2BuildItemSpellTooltipFromLink(void* tooltipObj, const void* linkInfo);
+i32 NameCacheStoreEntryAndNotify(u64* cacheObj, const void* guidBytes, const void* entryData);
+std::int64_t Db2BuildEquipmentSetTooltipLines(void* tooltipObj, u32 setId);
+u64 Db2RecordVecResize24(std::int64_t* vecObj, u64 newCount);
+std::int64_t Db2DispatchUnitAuraSpellVisuals(void* unitDisplay);
+std::int64_t Db2InitiateTradeLuaHandler(void* luaState);
+void Db2EmitCombatTextForSpellEvent(void* unitDisplay, void* targetUnit, u32 amount, u32 spellId, std::int64_t extraFlags, char isCrit, char checkFilter, char forceShow);
+
+void* TactEncodingHandlerDecodeFrame(void* handlerObj, void* outResult32, u64* streamState, i32 readFlags, std::int64_t callbackCtx, char bypassWholeCache);
+void* TactEncoderCodecScalarDtor(void* codecHolder, char deleteFlags);
+std::int64_t TactPatchStorageReadOrForward(void* storageObj, const void* keyBuf24, std::int64_t readRange, u8 readFullFlag, void* outSpan16, std::int64_t outSpanValid, u64* outChunkCount);
+std::int64_t TactArchiveFetchCdnIndexFiles(i32 argA, i32 argB, std::int64_t progressCtx, const void* keyListPtr, u64 keyCount, const u8* groupKey, u8 isPatch, char retryFlag);
+u32 TactQueryFileExecuteRead(void* queryFileObj, std::int64_t dstBuf, std::int64_t* ioByteCount);
+void TactEncoderZInitStream(void* encoderObj, u64 inputBytes, char dynamicWindow);
+void** TactPatchStorageHandlerCreate(void** outHandlePtr, std::int64_t* backingStorePtr, u32* outErrCode);
+std::int64_t TactDecoderFrameGetBlockBoundaries(const std::int64_t* frameObj, u64 blockIdx, u64* outCompOffset, u64* outCompSize, u64* outDecompOffset, u64* outDecompSize);
+std::int64_t TactVfsManifestOpenReader(void* manifestObj, std::int64_t* outReaderPtr, std::int64_t entryKey, i32 openMode);
+
+u32 BnlEnvSyncResolveHttpProxy(void* serviceObj, const void* targetUrl, u64* outProxyInfo);
+void* TelemetryPlatformWin32Ctor(void* platformObj);
+std::int64_t* TelemetryMakeSharedMessageBatch(void* processorObj, std::int64_t* outSharedPtr, const void* batchList);
+void* BnlSimpleNetworkResolverCtor(void* resolverObj);
+std::int64_t TelemetryInstallProtoFreeStrings(u64* protoMsgObj);
+std::int64_t TelemetryCallbackHashMapGetOrInsert(std::int64_t* mapObj, const u64* keyPtr);
+char TelemetryValidateContextString(const u64* strObj);
+const void**** TelemetryUniqueSortedStringPtrs(const void**** outEndPtr, const void*** firstPtr, const void*** lastPtr);
+
 } // namespace wow
