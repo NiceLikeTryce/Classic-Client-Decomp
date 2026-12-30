@@ -462,4 +462,28 @@ void GxDeviceD3d11UploadSubresource(
     u32 faceIdx, i32 mipLevel, i32 a6, u32 rowCount, u32 depth, u64 srcBase, u32 srcPitch) noexcept;
 void AsyncFileInitialize(void* unused, u32 maxRequests) noexcept;
 
+// Wave 61: TGA RLE decode, OsTcp pending send flush, CAS fetch with retry, GameTimeSync.
+struct CoreTga61o;
+struct CoreTcpConn61o;
+struct CoreTcpSendNode61o;
+struct CoreGameTime61o;
+bool TgaDecodeRleImage(CoreTga61o* tga, u8 flags) noexcept;
+void OsTcpFlushPendingSends(CoreTcpConn61o* self, CoreTcpSendNode61o* cur, i32 newState) noexcept;
+bool CasFetchBlockWithRetry(void* const* casHandle, const void* key, u64 keyLen, void** outBuf, u32* outSize) noexcept;
+void GameTimeSync(CoreGameTime61o* self, const CoreGameTime61o* incoming, bool force) noexcept;
+
+struct CoreSearchNode61p;
+struct CoreSearchAst61p;
+struct CoreEntitleObj61p;
+struct CoreEntitleEntry61p;
+struct CorePosObj61p;
+void SearcherBuildAstGroupRecursive(const CoreSearchNode61p* tpl, const CoreSearchAst61p* ast, void* outGroup) noexcept;
+bool WowClientDumpPlayerContext(void* errCtx) noexcept;
+void WowEntitlementsLogInitCopied(const CoreEntitleObj61p* dst, const CoreEntitleObj61p* src) noexcept;
+void GameTablesLoadAll() noexcept;
+bool PositionerAttachFromGuids(
+    CorePosObj61p* self, u32 mode, const void* guidA, const void* guidB,
+    void* a5, const i32* pA, const i32* pB, u8 a8) noexcept;
+void WowEntitlementsLogEntry(const CoreEntitleObj61p* obj, const char* action, const CoreEntitleEntry61p* entry) noexcept;
+
 } // namespace wow

@@ -245,6 +245,77 @@ void BnetAccountServiceAddDesc() noexcept;
 void BnetClubNotificationAddDesc() noexcept;
 
 void BnetBgsLowOnDisconnect(u32 connId, u32 status) noexcept;
+
+// Wave 61: transport/db/net connect, service AddDesc, rpc manager/frame/validate, bgs_low init, club stream edit.
+struct BnetWsTransport61a;
+struct BnetDbTree61a;
+struct BnetFileProto61a;
+struct BnetNetConn61a;
+struct BnetConnMgr61c;
+struct BnetFrameTx61c;
+struct BnetRpcConn61c;
+struct BnetReqHdr61c;
+struct BnetBgsInitCfg61c;
+struct BnetOptStr61d;
+
+u32 BnetWebsocketRpcSendMessage(BnetWsTransport61a* self, const char* wireHdr, const char* msg) noexcept;
+bool BnetSimpleDescriptorDatabaseAddFile(BnetDbTree61a* self, const BnetFileProto61a* file, const void* value) noexcept;
+u32 BnetNetworkConnectionConnect(BnetNetConn61a* self, const char* host, u16 port, u32 sslFilterId) noexcept;
+
+void BnetConnectionServiceAddDesc() noexcept;
+void BnetClubMembershipServiceAddDesc() noexcept;
+void BnetPresenceServiceAddDesc() noexcept;
+
+void BnetRpcConnectionManagerShutdown(BnetConnMgr61c* self) noexcept;
+u32 BnetRpcFrameTransportSendMessage(BnetFrameTx61c* self, const char* wireHdr, const char* msg) noexcept;
+u32 BnetRpcConnectionValidateRequest(BnetRpcConn61c* self, u32 svcId, const BnetReqHdr61c* hdr) noexcept;
+u8 BnetBgsLowInitialize(const BnetBgsInitCfg61c* cfg) noexcept;
+
+u8 BnetClubStreamUpdateOptions(
+    void* mgr, u8 mode, u64 clubId, u64 streamId,
+    const BnetOptStr61d* name, const BnetOptStr61d* subject, const u8* accessOpt) noexcept;
+
+struct BnetOptInterp61i;
+struct BnetOptDesc61i;
+bool ProtobufOptionInterpreterInterpretOptions(BnetOptInterp61i* self, const BnetOptDesc61i* desc) noexcept;
+
+struct BnetClubKickSvc61k;
+struct BnetStr61k;
+struct BnetAcctSvc61k;
+struct BnetFnSlot61k;
+void BnetTelemetryFlushPendingError() noexcept;
+bool BnetClubSendActionWithReason(BnetClubKickSvc61k* self, const void* entity, const BnetStr61k* reason, bool withEntityCb, u8 flag) noexcept;
+void BnetAccountQueryIgrState(BnetAcctSvc61k* self, const void* entity, const BnetFnSlot61k* userCb) noexcept;
+bool BnetBgsLowProcess(u32 connId, const BnetFnSlot61k* userCb) noexcept;
+
+struct BnetNetCnConn61l;
+struct BnetCertInfo61l;
+struct BnetStr61l;
+struct BnetSslModule61l;
+u32 BnetNetworkVerifyCommonName(BnetNetCnConn61l* self, const BnetCertInfo61l* cert) noexcept;
+bool BnetSslSaveCertBundleToCache(const BnetStr61l* data) noexcept;
+void BnetCrossSslModuleShutdown(BnetSslModule61l* self) noexcept;
+
+struct BnetFlowRuleMsg61m;
+struct BnetClubSvc61m;
+struct BnetDisp61m;
+struct BnetClubMsgSrc61m;
+struct BnetClubMsgProto61m;
+u64 BnetClubCreateStream(i32 a1, u64 clubId, i32 nameId, i32 subjId, u8 accessVal) noexcept;
+char* BnetFlowControlRuleMergeFrom(BnetFlowRuleMsg61m* self, const BnetFlowRuleMsg61m* from) noexcept;
+bool BnetClubAssignMemberRole(BnetClubSvc61m* self, const void* entity, u64 clubId, const void* memberId, i32 role, u8 flag) noexcept;
+void BnetAuroraDispatcherRegisterHandler(BnetDisp61m* self, u64 key, u64* fnSlot) noexcept;
+BnetClubMsgProto61m* BnetClubMessageToProto(const BnetClubMsgSrc61m* src, BnetClubMsgProto61m* dst) noexcept;
+
+struct BnetClubFilterState61n;
+struct BnetCertBundle61n;
+struct BnetAttrProto61n;
+struct BnetStr61n;
+struct BnetRpObj61n;
+void BnetClubSetMemberFilterFlag(BnetClubFilterState61n* self, const i32* subIdVal, u64 clubId, u8 bucketIdx, bool add) noexcept;
+bool BnetSslFilterApplyTrustedCerts(void* self, const BnetCertBundle61n* bundle, const void* ctx) noexcept;
+BnetStr61n* BnetAttributeEnsureName(BnetAttrProto61n* self) noexcept;
+bool BnetAuroraRichPresenceSyncAccount(BnetRpObj61n* self, const void* handle, const void* attrTag, const void* target, i32 retries) noexcept;
 } // extern "C"
 
 } // namespace wow
