@@ -7341,4 +7341,25 @@ void* TactContainerLruMapEmplace(void* mapObj, void* outResult, const void* key1
 i32 TactLz4DecompressSafe(const u8* src, u8* dst, i32 srcSize, i32 dstCap);
 void* Db2CatalogWriteAndIndexEntry(void* dbObj, i32 recordId, bool writePayload, const void* recordPtr);
 
+i32 TactLz4DecompressSafeUsingDict(const u8* src, u8* dst, i32 srcSize, i32 dstCap, const u8* dictStart, i32 dictSize);
+void* TactPathConcat(const void* lhsPath, void* outPath, const void* rhsPath);
+i32 TactLz4DecompressSafeExtDict(const u8* src, u8* dst, i32 srcSize, i32 dstCap, const u8* dictStart, i32 dictSize);
+void* TactEncodingCacheAcquireSlot(void* cacheObj, void* outSlotPtr, const void* cKey, const void* eKey, bool tryLockOnly, void* lockGuard);
+std::int64_t TactIntroSortPtrs(void** beginPtr, void** endPtr, std::int64_t depthLimit, u8 cmpFlag);
+
+i32 CharComponentClearDb2ItemSlot(void* compObj, std::int8_t invSlot);
+u32 BnlStandardNetworkCancelSocketOps(void* netObj, std::int64_t socketHandle);
+void TelemetryCollectExpiredMultiMessages(void* srcSetObj, void* dstSetObj, const std::int64_t* nowTicks);
+void TelemetryEnsureDirRecursive(const void* pathStr, u8 useUserDir);
+bool TagRpcDispatchDeferredInbound(void* mgrObj, void* packetPtr, void* sinkPtr);
+void* DbIntListHashMapEmplace(void* mapObj, void* outResult, const i32* keyPtr, void* srcListObj);
+void* TelemetrySelectPendingMessageBatch(void* uploaderObj, void* outTree, void* srcTree);
+void* BnlHttpRequestCtor(void* reqObj, void* ownerRef, void* callbackCtx, void* weakClient, void* weakConn, const void* reqParams, void* metricRef, void* userToken, void** sinkPtr);
+bool CharComponentVerifyShoulderTextures(void* compObj);
+void* BnlDownloadServerSetCtor(void* setObj, const void* initParams);
+bool CharComponentInitFromDb2Display(void* compObj, const void* appearanceInfo);
+void* AuroraDispatcherRegisterHandler(void* dispObj, u64 tokenId, void* handlerCtx);
+void BnlHttpRequestResetAndRestart(void* reqObj);
+void* BnlDownloadStreamCtor(void* streamObj, void* ownerRef, void* callbackCtx, const void* streamParams, void* metricRef, void* userToken, void** sinkPtr, void* weakFetcher, void* weakClient);
+
 } // namespace wow
