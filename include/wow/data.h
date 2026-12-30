@@ -8136,4 +8136,23 @@ void* PartyMemberAuraAssign(void* dst, const void* src);
 void* NameOverrideVecAssign(void* dst, void* src);
 u64 CalendarRebuildSessionState();
 
+// Wave 47 Tier 1 [data] Function Declarations (14 zero-overlap functions, 14,515B)
+u32 Dx11BuildPipelineState(void* rawState, const void* rawKeyA, const void* rawKeyB);
+void PbValidateEnumAllowAlias(void* builder, const void* enumDesc, void* enumProto);
+
+u64 BlpCompOverAlphaBlend(const u8* opDesc, void* texA, void* texB, void* texOut);
+u64 BlpCompPremulOverThenScreen(const u8* opDesc, void* texA, void* texB, void* texOut);
+void BlpCompScalarDesaturate(const u8* opDesc, void* texA, void* texB, void* texOut);
+u64 MapObjCollectPointLights(void* visCtx, void* const* objPack);
+u64 MapObjCollectSpotLights(void* visCtx, void* const* objPack);
+
+u8 BgsSendGameDataNotification(void* conn, const void* srcId, const void* dstId, const void* payload);
+u64 TgaImageSetPixels(void* tgaObj, const void* pixels, std::int16_t width, std::int16_t height,
+                      char bpp, char alphaBits, i32 topDown, i32 rightToLeft);
+void* ClubTicketMapInsert(void* mapObj, const void* keyPair);
+void* SpellDamageLogRangeMoveCopy(void* first, void* last, void* dst);
+char ClubCacheAddMemberEntry(void* cache, const void* keyPair, const void* entry);
+void VehiclePassengerDetachSeat(void* passenger, void* vehicle);
+void* EncounterClearByBucketKey(i32 bucketKey);
+
 } // namespace wow
