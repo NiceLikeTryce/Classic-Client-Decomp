@@ -8237,4 +8237,19 @@ u32 HeapSiftDownByTimestamp(i32* heap, std::int64_t hole, std::int64_t count, co
 u8 TerrainDecodeChunkAlphaRle(const u8* rawChunk);
 char ClubHasMatchingRoleFilter(void* mgr, const void* id, const u8* rawFilter);
 
+// Wave 52 Tier 1 [data] Function Declarations (12 zero-overlap functions, 11,105B)
+u8 PbTokenizerNextWithComments(void* rawTok, void* rawLeading, void* rawLeadingDetached, void* rawTrailing);
+u64 PbDescriptorBuilderBuildEnum(void* rawBuilder, const void* rawProto, const void* rawParent, void* rawOutDesc);
+char DbParseU32OrHexField(void* rawSpec, const u8* rawText, u64 len, const void* rawType, u8* rawDst);
+void XmlCloseElement(void* rawParser, void* rawNode);
+
+u64 UnitUpdateFlags(void* rawUnit, i32 newFlags);
+u64 WmoBuildPortalVerts(void* rawMgr, const i32* baseVertOffsets);
+void SortEntriesByTitle(void* rawBegin, void* rawEnd);
+void* CommerceSerializeEventJson(void* rawWriter, void* rawOutVal, std::int64_t guid, i32 resultCode, const void* rawInput);
+u64 M2ModelUpdateLodAndBuckets(void* rawModel, i32 lodLevel, i32 unused, u32 flags);
+u64 JamVASTransferVecResize(void* rawVec, u64 newCount);
+u64 NetTaskUnlinkAndComplete(void* rawQueue, void* rawNodeLink, i32 statusCode);
+u64 BnetOnWebCredentials(i32 errorCode, const void* rawSlice);
+
 } // namespace wow
