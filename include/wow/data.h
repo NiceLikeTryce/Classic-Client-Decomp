@@ -8182,4 +8182,19 @@ void BgsSessionSendResultOrError(void* rawSession, const void* rawReq);
 void TerrainU16VecAssignFill(void* rawVec, u64 newCount, const u16* fillVal);
 void SpellQueueInsertSortedEntry(void* rawMgr, void* rawNode);
 
+// Wave 49 Tier 1 [data] Function Declarations (11 zero-overlap functions, 10,470B)
+void BlpCompOverThenOverlaySimd(const u8* rawDesc, void* texA, void* texB, void* texOut);
+void BlpCompGrayscaleThenMod2xSimd(const u8* rawDesc, void* texA, void* texB, void* texOut);
+
+void* CommerceSerializeOrderJson(void* rawWriter, void* rawOutVal, const u32* rawOrder);
+void* TextEffectRenderGlyphBitmap(
+    void* rawOut, u32* ioWidth, i32 height, i32 maxWidth, i32 scaleShift, i32 pad, const char* text, void* font);
+u64 WorldEffectsUpsertActiveEntry(u32 effectId, u32 arg2, u32 arg3, i32 arg4);
+void* BnlReadSubjectNameAlternatives(void* rawLogger, void** outResult, const void* rawCert);
+void* DnOverrideSkyAddEntry(u64* rawMgr, i32 skyId, i32 param3, u32 val);
+u64 ScriptCreateAnimationGroup(void* luaState);
+u64 SceneWindowTextureVecReserve(void* rawVec, u64 newCap);
+void* UnitTargetDebugVecMoveAssign(void* rawDst, void* rawSrc);
+void* AccountServiceCbMoveCtor(void* rawDst, void* rawSrc);
+
 } // namespace wow
