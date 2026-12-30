@@ -7906,4 +7906,35 @@ double NetSerializeQuestSlotPayload(void* payloadObj, void* dataStore);
 void* StdTreeCopyConstructNode(void* dstTree, void** srcTree);
 void* WowClientDb2GetOrCreateTableBucket(void* tableObj, i32 bucketKey);
 
+// Wave 38: DB2 tooltip, spellbook, aura visual, pet/unit lookup, camera shake, and display ops
+u32 SpellBookPruneDuplicateKnownSpells(u32 spellId, u32 outValue);
+u64 TooltipAppendItemPurchaseRequirements(i32 tooltipCtx, const void* ownerObj, const void* itemQuery);
+u64 Db2UpdateUnitAuraVisualEvents(void* unitObj, void* auraStateArg);
+u64 ScriptTooltipSetCraftSpell(void* luaState);
+u64 ScriptTooltipSetSpell(void* luaState);
+
+char QuestBuildItemNeededSummary(i32 questId, void* summaryObj);
+void* Db2FindRecordByU16AndU8(i32 keyU16, i32 keyU8);
+u64 UnitUpdateWeaponSheathVisualState(void* unitObj);
+u64 ScriptGetPetHappiness(void* luaState);
+double Db2EvaluateCameraShakeAmplitude(void* ctxObj, void* targetObj, const float* refPos, float elapsedSec, void* recPtr);
+u32* RenderBuildUnitQuadVertices(const void* quadObj, void* outPos, u64* outUv, void* outColor, u64* outMeta, u32* outCountA, u32* outCountB);
+char QuestWatchListSetWatched(u32 questId, char watchFlag, char silentFlag);
+void UnitAdvancePendingSoundQueue(void* unitObj);
+u32 Db2LookupSpellPowerCostOrMask(std::int16_t flags, u64 recordId, i32 columnIdx);
+u64 ModelBoundsApplyTransformExtents(void* boundsObj, const void* minVec, const void* maxVec, float padScale, i32 modeFlag);
+u64 SpecializationCacheLoadById(u32 specId);
+
+u64 UnitDisplayResolveDb2SoundParams(void* displayObj, i32 displayId, float* outParams);
+u64 CameraShakeAccumulateDb2Effects(void* mgrObj, float* outState);
+void* Db2InitSkillClassLookupTables();
+float MissileComputeProgressRatio(void* missileObj);
+u64 UnitRescaleCastBarDuration(void* unitObj);
+void TooltipFormatDurationString(void* tooltipObj, i32 colorId, float durationMs, const char* keyPrefix, const char* extraArg);
+char Db2MatchQuestCriteriaFilter(void* recPtr, const u32* filterObj);
+void** TooltipRegisterNumericCallback(void* hostObj, i32 keyId, char flagA, char flagB);
+bool QuestLogIsEntryFlagged1000(i32 entryIdx);
+void* WorldObjGetEffectivePosition(void* objPtr, void* outPos);
+u64 Db2GetCachedGlobalScalar1();
+
 } // namespace wow
