@@ -7958,4 +7958,32 @@ u64 LoadingScreenCreateTextureHandle(void* screenObj, i32 rowIdx, i32 colIdx);
 u8 ChatCheckGroupMessagePrefix(void* arg1, void* arg2, void* arg3, void* arg4, void* arg5, u8* outFlag);
 u64 Db2GetCachedGlobalScalar2();
 
+// Wave 40: Global scalar family, chat, pet tooltip, scene visual elements, minimap, encounter, quest, and unit ops
+u64 Db2GetCachedGlobalScalar3();
+u64 Db2GetCachedGlobalScalar4();
+u64 Db2GetCachedGlobalScalar5();
+void* ChatBuildChannelEntryInfo(void* rawOut, const void* rawSrc);
+u64 TooltipAppendPetStatsAndSpells(i32 tooltipCtx, const void* rawUnit, char* outBuf, u32 outCap);
+void SceneApplyDb2VisualElement(
+    i32 elemType, u32 elemId, void* arg2, const void* rawObjPos, void* target,
+    i32 arg5, i32 arg6, void* arg7, void* arg8, const void* rawCtx,
+    void* arg10, char arg11, char arg12, char arg13, void* arg14);
+char SceneEmitDb2LightEffect(const void* rawEmitter, u32 lightId, const void* rawCtx);
+u64 MinimapUpdateTileTextures(const i32* baseTile, i32 forceReload, void* rawState);
+u64 AreaUpdateZoneMusicByPosition();
+char SpellValidatePlayerCastRequirements(void* rawReq, i32* outErr, i32* outTag, const char** outText);
+
+u32 ItemFindBestEquippedUpgrade();
+u64 UnitApplyAuraSoundEffects(i32 ctx, void* rawEntry);
+u64 SpellGetDb2DisplayVariant(void* rawObj);
+u32 SpellGetDb2DisplayScale(void* rawObj);
+u64 ScriptIsQuestComplete(void* luaState);
+u64 SkillLineRegisterRecipeRootItem(u32 recipeId);
+void UnitAdvanceStatBonusTicks(void* unused, const void* rawArg);
+void* EncounterBuildSectionSummary(void* rawOut, u32 encId, u8 kind);
+u64 TargetingSelectRandomNearbyEnemy(char filterFlag);
+void* EncounterBuildItemDetail(void* rawOut, u32 encId, u8 kind, i32 mode);
+void* EncounterBuildHeaderDetail(void* rawOut, u32 encId, u8 kind, i32 mode);
+u64 BattlefieldQueueByCategorySlot(i32 catIdx, u32 slotIdx);
+
 } // namespace wow
