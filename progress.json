@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 219807,
+  "total_functions": 219727,
   "matched_functions": 90762,
-  "equivalent_functions": 3587,
-  "wip_functions": 100688,
-  "total_bytes": 39593604,
+  "equivalent_functions": 3618,
+  "wip_functions": 100595,
+  "total_bytes": 39577851,
   "matched_bytes": 11831803,
-  "equivalent_bytes": 4094256,
-  "wip_bytes": 18362100,
-  "matched_percent_bytes": 29.8831,
-  "matched_percent_functions": 41.2917,
-  "rebuilt_percent_bytes": 40.2238,
+  "equivalent_bytes": 4132886,
+  "wip_bytes": 18323755,
+  "matched_percent_bytes": 29.895,
+  "matched_percent_functions": 41.3067,
+  "rebuilt_percent_bytes": 40.3374,
   "units": {
     "": {
       "total_f": 1402,
@@ -3874,6 +3874,15 @@
       "equiv_b": 2470,
       "wip_f": 0
     },
+    "src/data/tact_readonly_build_config.cpp": {
+      "total_f": 1,
+      "total_b": 1709,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1709,
+      "wip_f": 0
+    },
     "src/data/tact_runtime.cpp": {
       "total_f": 7,
       "total_b": 11128,
@@ -3881,6 +3890,15 @@
       "matched_b": 0,
       "equiv_f": 7,
       "equiv_b": 11128,
+      "wip_f": 0
+    },
+    "src/data/tact_slot_swap_and_vec_eq.cpp": {
+      "total_f": 2,
+      "total_b": 1913,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 1913,
       "wip_f": 0
     },
     "src/data/tact_streaming_client.cpp": {
@@ -5387,22 +5405,22 @@
       "wip_f": 500
     },
     "src/game/block_127.cpp": {
-      "total_f": 1131,
-      "total_b": 218566,
+      "total_f": 1069,
+      "total_b": 192113,
       "matched_f": 61,
       "matched_b": 11702,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 898
+      "wip_f": 846
     },
     "src/game/block_128.cpp": {
-      "total_f": 953,
-      "total_b": 192609,
+      "total_f": 928,
+      "total_b": 172932,
       "matched_f": 169,
       "matched_b": 55808,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 620
+      "wip_f": 602
     },
     "src/game/block_129.cpp": {
       "total_f": 346,
@@ -5432,13 +5450,13 @@
       "wip_f": 147
     },
     "src/game/block_132.cpp": {
-      "total_f": 808,
-      "total_b": 129016,
+      "total_f": 793,
+      "total_b": 122642,
       "matched_f": 49,
       "matched_b": 1013,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 561
+      "wip_f": 547
     },
     "src/game/block_133.cpp": {
       "total_f": 665,
@@ -5450,13 +5468,13 @@
       "wip_f": 530
     },
     "src/game/block_134.cpp": {
-      "total_f": 698,
-      "total_b": 104420,
+      "total_f": 689,
+      "total_b": 102541,
       "matched_f": 41,
       "matched_b": 9469,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 558
+      "wip_f": 549
     },
     "src/game/block_135.cpp": {
       "total_f": 922,
@@ -16310,6 +16328,60 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 3591,
+      "wip_f": 0
+    },
+    "src/ui/imgui_docking_and_settings.cpp": {
+      "total_f": 7,
+      "total_b": 11710,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 7,
+      "equiv_b": 11710,
+      "wip_f": 0
+    },
+    "src/ui/imgui_drag_and_debug_overlay.cpp": {
+      "total_f": 5,
+      "total_b": 3933,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 3933,
+      "wip_f": 0
+    },
+    "src/ui/imgui_groups_newframe_and_nav_page.cpp": {
+      "total_f": 3,
+      "total_b": 2596,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 2596,
+      "wip_f": 0
+    },
+    "src/ui/imgui_nav_wheel_and_font_render.cpp": {
+      "total_f": 4,
+      "total_b": 4227,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 4227,
+      "wip_f": 0
+    },
+    "src/ui/imgui_slider_int_double_and_layout.cpp": {
+      "total_f": 4,
+      "total_b": 4695,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 4695,
+      "wip_f": 0
+    },
+    "src/ui/imgui_widgets_and_sliders.cpp": {
+      "total_f": 5,
+      "total_b": 7847,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 7847,
       "wip_f": 0
     },
     "src/ui/item_tooltip.cpp": {
