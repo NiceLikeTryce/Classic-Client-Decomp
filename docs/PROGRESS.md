@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90762 / 220371 (41.19%)
-- **Matched bytes (100% byte-exact)**: 11831803 / 39758089 (29.76%)
-- **Logic-verified equivalent**: 2796 functions (3284211 bytes -> **38.02%** total rebuilt)
-- **Work in progress**: 101607 functions (18989438 bytes)
+- **Matched functions (100% byte-exact)**: 90762 / 220300 (41.20%)
+- **Matched bytes (100% byte-exact)**: 11831803 / 39753809 (29.76%)
+- **Logic-verified equivalent**: 2849 functions (3325602 bytes -> **38.13%** total rebuilt)
+- **Work in progress**: 101507 functions (18950297 bytes)
 
 ## Top Modules / Blocks
 
@@ -38,16 +38,16 @@
 | `src/bnet/bnet_club_ssl_presence_ops.cpp` | 4 | 1713 | 0 | 0 |
 | `src/bnet/bnet_club_stream_edit_ops.cpp` | 1 | 1370 | 0 | 0 |
 | `src/bnet/bnet_club_stream_filter_ops.cpp` | 1 | 2008 | 0 | 0 |
+| `src/bnet/bnet_club_stream_proto_ops.cpp` | 4 | 3426 | 0 | 0 |
+| `src/bnet/bnet_cpuid_rpc_misc_ops.cpp` | 3 | 262 | 0 | 0 |
 | `src/bnet/bnet_dispatcher_club_ops.cpp` | 4 | 8333 | 0 | 0 |
 | `src/bnet/bnet_friends_club_ops.cpp` | 5 | 4946 | 0 | 0 |
 | `src/bnet/bnet_net_ssl_check_ops.cpp` | 3 | 2662 | 0 | 0 |
+| `src/bnet/bnet_net_ssl_fs_ops.cpp` | 8 | 3977 | 0 | 0 |
 | `src/bnet/bnet_net_transport_desc_ops.cpp` | 3 | 4419 | 0 | 0 |
 | `src/bnet/bnet_outbound_callbacks.cpp` | 3 | 3537 | 0 | 0 |
 | `src/bnet/bnet_parse_batch.cpp` | 5 | 3214 | 5 | 0 |
 | `src/bnet/bnet_parse_cert_subject.cpp` | 1 | 3226 | 0 | 0 |
 | `src/bnet/bnet_parse_signing_certs.cpp` | 1 | 3235 | 0 | 0 |
 | `src/bnet/bnet_proto_account_club_desc_ops.cpp` | 2 | 7034 | 0 | 0 |
-| `src/bnet/bnet_proto_add_desc_ops.cpp` | 5 | 11745 | 0 | 0 |
-| `src/bnet/bnet_proto_auth_friends_ops.cpp` | 2 | 2661 | 0 | 0 |
-| `src/bnet/bnet_proto_conn_club_pres_desc_ops.cpp` | 3 | 4952 | 0 | 0 |
-| ... (1953 more blocks in `progress.json`) | | | | |
+| ... (1961 more blocks in `progress.json`) | | | | |

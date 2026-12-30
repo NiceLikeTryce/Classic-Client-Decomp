@@ -486,4 +486,57 @@ bool PositionerAttachFromGuids(
     void* a5, const i32* pA, const i32* pB, u8 a8) noexcept;
 void WowEntitlementsLogEntry(const CoreEntitleObj61p* obj, const char* action, const CoreEntitleEntry61p* entry) noexcept;
 
+struct CoreVisEntry62d;
+struct CoreVisPos62d;
+struct CoreEntitleSlots62d;
+void PlayerTargetVisEvaluate(CoreVisEntry62d* entry, const CoreVisPos62d* src, const CoreVisPos62d* tgt, u8 checkHit) noexcept;
+bool PlayerTargetVisCheck(const u64* guid, void* tgtObj, u8 checkHit, u8* outInserted) noexcept;
+i32  EntitleCanShiftSlot(const CoreEntitleSlots62d* s, i32 idx, u32 dir, i32 depth) noexcept;
+void EntitleRebalanceSlots(CoreEntitleSlots62d* s, char a, char b, char c) noexcept;
+
+struct CoreXmlWriter62e;
+struct CoreXmlDate62e;
+struct CorePosNode62e;
+void TransXmlWriteIsoTimestamp(CoreXmlWriter62e* w, const CoreXmlDate62e* dt) noexcept;
+void ImgPackRgba32To16(
+    const u32* dims, const u8* src, u32 srcStride, u8* dst, u32 dstStride,
+    u8 srR, u8 srG, u8 srB, u8 srA, u8 slR, u8 slG, u8 slB, u8 slA) noexcept;
+void FfxInitColorCorrectionShaders() noexcept;
+
+struct CoreItemMod62f;
+struct CoreSearchLists62f;
+struct CoreVecObj62f;
+void JamItemModHeapSort(CoreItemMod62f* first, CoreItemMod62f* last, void* pred) noexcept;
+bool Utf8ToUpperInPlace(char* dst, const char* src, i32 cap) noexcept;
+void SearcherRemoveSlot(CoreSearchLists62f* self, u32 slotIdx) noexcept;
+void WowBgsConnectionAllocSlot(u8* self) noexcept;
+void* ObjectAllocGetSlot(u32 poolIdx, u32 elemIdx) noexcept;
+u64  SearcherFindAndEraseChild(CoreVecObj62f* self, void* target) noexcept;
+
+void Aes128CtrLeEncrypt(u32* data, u64 blocks, const u32* rk, u32* ctr) noexcept;
+void Aes128CbcEncrypt(u32* data, u64 blocks, const u32* rk, u32* iv) noexcept;
+void Aes128CtrBeEncrypt(u32* data, u64 blocks, const u32* rk, u32* ctr) noexcept;
+void Aes128EcbEncrypt(u32* data, u64 blocks, const u32* rk) noexcept;
+void Aes192CbcEncrypt(u32* data, u64 blocks, const u32* rk, u32* iv) noexcept;
+void Aes192PcbcEncrypt(u32* data, u64 blocks, const u32* rk, u32* iv) noexcept;
+void Aes192CtrLeEncrypt(u32* data, u64 blocks, const u32* rk, u32* ctr) noexcept;
+void Aes192CfbEncrypt(u32* data, u64 blocks, const u32* rk, u32* iv) noexcept;
+void Aes192CtrBeEncrypt(u32* data, u64 blocks, const u32* rk, u32* ctr) noexcept;
+void Aes192EcbEncrypt(u32* data, u64 blocks, const u32* rk) noexcept;
+void Aes256CbcEncrypt(u32* data, u64 blocks, const u32* rk, u32* iv) noexcept;
+void Aes256PcbcEncrypt(u32* data, u64 blocks, const u32* rk, u32* iv) noexcept;
+void Aes256CtrLeEncrypt(u32* data, u64 blocks, const u32* rk, u32* ctr) noexcept;
+void Aes256CtrBeEncrypt(u32* data, u64 blocks, const u32* rk, u32* ctr) noexcept;
+void Aes256EcbEncrypt(u32* data, u64 blocks, const u32* rk) noexcept;
+
+void Aes128InvCbcMac(const u32* data, u64 blocks, const u32* rk, u32* iv) noexcept;
+void Aes128InvCbc(u32* data, u64 blocks, const u32* rk, u32* iv) noexcept;
+void Aes128InvCtrLe(u32* data, u64 blocks, const u32* rk, u32* ctr) noexcept;
+void Aes128InvOfb(u32* data, u64 blocks, const u32* rk, u32* iv) noexcept;
+void Aes128InvCtrBe(u32* data, u64 blocks, const u32* rk, u32* ctr) noexcept;
+void Aes128InvEcb(u32* data, u64 blocks, const u32* rk) noexcept;
+void Aes192InvCbc(u32* data, u64 blocks, const u32* rk, u32* iv) noexcept;
+void Aes192InvCtrLe(u32* data, u64 blocks, const u32* rk, u32* ctr) noexcept;
+void Aes192InvEcb(u32* data, u64 blocks, const u32* rk) noexcept;
+
 } // namespace wow

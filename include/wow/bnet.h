@@ -316,6 +316,41 @@ void BnetClubSetMemberFilterFlag(BnetClubFilterState61n* self, const i32* subIdV
 bool BnetSslFilterApplyTrustedCerts(void* self, const BnetCertBundle61n* bundle, const void* ctx) noexcept;
 BnetStr61n* BnetAttributeEnsureName(BnetAttrProto61n* self) noexcept;
 bool BnetAuroraRichPresenceSyncAccount(BnetRpObj61n* self, const void* handle, const void* attrTag, const void* target, i32 retries) noexcept;
+
+struct BnetClubCtx62a;
+struct BnetClubStreamMsg62a;
+struct BnetClubStreamDst62a;
+struct BnetClubInviteMsg62a;
+struct BnetClubInviteProto62a;
+struct BnetCpuidInfo62a;
+BnetClubStreamDst62a* BnetClubStreamBuildMessage(const BnetClubCtx62a* ctx, BnetClubStreamDst62a* out, const void* keyPtr, const BnetClubStreamMsg62a* msg) noexcept;
+BnetClubInviteProto62a* BnetClubInviteMessageToProto(const BnetClubInviteMsg62a* src, BnetClubInviteProto62a* dst) noexcept;
+u32 BnetCollectCpuidInfo(BnetCpuidInfo62a* out) noexcept;
+BnetClubStreamMsg62a* BnetClubInvitationCopyAssign(BnetClubStreamMsg62a* dst, const BnetClubStreamMsg62a* src) noexcept;
+
+struct BnetStr62b;
+struct BnetFnSlot62b;
+struct BnetRpcConn62b;
+struct BnetCertDl62b;
+struct BnetNetConnCert62b;
+struct BnetCertDlReq62b;
+struct BnetCertDlReqSrc62b;
+struct BnetCrossSslFilter62b;
+struct BnetNetStream62b;
+bool BnetRpcConnectionPoll(BnetRpcConn62b* self, const void* cbSrc) noexcept;
+bool BnetFilesystemDeleteFile(const BnetStr62b* path) noexcept;
+void BnetSslCertBundleOnDownload(BnetCertDl62b* self, BnetFnSlot62b* cb, i32 errCode, const u8* req) noexcept;
+bool BnetNetworkDownloadEmergencyCertBundle(BnetNetConnCert62b* self, i32 mode) noexcept;
+BnetCertDl62b* BnetSslCertBundleDownloaderCtor(BnetCertDl62b* self, u32 a2, u32 a3, void* curlInst, BnetFnSlot62b* cbSrc) noexcept;
+BnetCrossSslFilter62b* BnetCrossSslFilterCtor(BnetCrossSslFilter62b* self, const BnetStr62b* name) noexcept;
+BnetCertDlReq62b* BnetSslCertBundleReqMoveCtor(BnetCertDlReq62b* self, BnetCertDlReqSrc62b* src) noexcept;
+u32 BnetNetworkStreamReset(BnetNetStream62b* self, u32 flags) noexcept;
+
+struct BnetVarPacket62c;
+struct BnetRpPollObj62c;
+void BnetVarDataHandleUpdate(const BnetVarPacket62c* pkt, const void* data) noexcept;
+void BnetAuroraRichPresencePoll(BnetRpPollObj62c* self) noexcept;
+u64 BnetAuroraDispatcherInvoke6(u64 (*fn)(u64, u64, u64, u32, u64, u64), const u64* a2, const u64* a3, u64 a4, const u32* a5, u64 a6, u64 a7) noexcept;
 } // extern "C"
 
 } // namespace wow
