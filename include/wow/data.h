@@ -8155,4 +8155,31 @@ char ClubCacheAddMemberEntry(void* cache, const void* keyPair, const void* entry
 void VehiclePassengerDetachSeat(void* passenger, void* vehicle);
 void* EncounterClearByBucketKey(i32 bucketKey);
 
+// Wave 48 Tier 1 [data] Function Declarations (22 zero-overlap functions, 24,253B)
+void BlpCompGrayscaleDispatch(const u8* rawDesc, void* texSrc, void* texDst);
+void BlpCompScalarOverlayThenOverlay(const u8* rawDesc, void* texA, void* texB, void* texOut);
+void BlpCompScalarScreenThenOverlay(const u8* rawDesc, void* texA, void* texB, void* texOut);
+void BlpCompOverAlphaSimdBlend(const u8* rawDesc, void* texA, void* texB, void* texOut);
+void BlpCompAlphaPickMultiplyBlend(const u8* rawDesc, void* texA, void* texB, void* texOut);
+void BlpCompScalarAlphaLerp(const u8* rawDesc, void* texA, void* texB, void* texOut);
+void BlpCompScalarDesaturateDstInPlace(const u8* rawDesc, void* texA, void* texB, void* texOut);
+
+u64 M2SharedChooseSkinProfile(void* rawObj);
+u64 TerrainBuildConvexHullPlanes(const void* rawSrc, const float* interiorPt, void* rawOutPlanes, void* rawScratchHull);
+void* Dx12DeviceCreateShader(void* rawDev, void* rawOutRes, const void* rawDesc, void** outShader, void* rawFn);
+u64 TerrainUpdateWmoGroupVisibility(
+    void* unused, void* rawInst, const u16* rawVisRec, const void* rawScene, const u32* cascadeState);
+void* M2ShadowRtAllocInstance(void* rawDeque);
+
+void* ClubContentChainVeiledFromProto(void* rawOut, const void* rawProto);
+void* SChannelFormatLastError(void* rawOutStr, const char* context);
+void* AreaPoiLoadGraveyardMapInfos(void* rawOutVec, u32 mapId);
+char PbDbAddExtensionConflictCheck(void* rawDb, const void* rawExtProto, const void* fileProto);
+u64 JsonBnetChallengeFormVecReserve(void* rawVec, u64 newCap);
+void* JamChrCustomizationAssign(void* rawDst, const void* rawSrc);
+u64 AutoCompleteNameUpsert(u32 guidLo, i32 flags, i32 setTime, const char* name);
+void BgsSessionSendResultOrError(void* rawSession, const void* rawReq);
+void TerrainU16VecAssignFill(void* rawVec, u64 newCount, const u16* fillVal);
+void SpellQueueInsertSortedEntry(void* rawMgr, void* rawNode);
+
 } // namespace wow
