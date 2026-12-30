@@ -6827,4 +6827,94 @@ u32 BnlStdSocketListen(void* sockNet, u64 sockHandle);
 void BnlDownloadServerSetOnResolveA(void* resolveOp);
 void BnlDownloadServerSetOnResolveB(void* resolveOp);
 
+// ============================================================================
+// Wave 14 Tier 1 [data] Shared Blueprints (50 clean zero-overlap funcs = 26.1KB)
+// ============================================================================
+
+struct Db2OptU32Filter14 {
+    u32 value;                     // +0x00
+    u8 hasValue;                   // +0x04
+    u8 pad05[3];                   // +0x05..+0x07
+};
+static_assert(offsetof(Db2OptU32Filter14, hasValue) == 4, "Db2OptU32Filter14::hasValue");
+
+struct Db2OptBoolFlag14 {
+    u8 value;                      // +0x00
+    u8 hasValue;                   // +0x01
+};
+
+struct Db2UiMapDetails24_14 {
+    u32 mapId;                     // +0x00
+    u32 pad04;                     // +0x04
+    const char* name;              // +0x08
+    u32 mapType;                   // +0x10
+    u32 parentMapId;               // +0x14
+};
+static_assert(sizeof(Db2UiMapDetails24_14) == 24, "Db2UiMapDetails24_14 size");
+
+struct Db2UiMapGroupMember16_14 {
+    u32 mapId;                     // +0x00
+    i32 floorIndex;                // +0x04
+    const char* name;              // +0x08
+};
+static_assert(sizeof(Db2UiMapGroupMember16_14) == 16, "Db2UiMapGroupMember16_14 size");
+
+// Wave 14 Tier 1 [data] Function Declarations (50 clean zero-overlap funcs = 26.1KB)
+Db2SmallVecBase12* Db2CollectLinkedRewardIds(Db2SmallVecBase12* outVec, i32 groupId);
+double Db2PopulateCharAppearanceFromRec(void* appearanceState, const void* rec);
+u64 Db2RebuildActiveScenarioHashSet();
+u8 Db2CollectUiMapHierarchyDetails(u32 uiMapId, Db2OptU32Filter14* mapTypeFilter,
+                                   Db2OptBoolFlag14* recurseFlag, Db2SmallVecBase12* outDetails);
+double Db2ComputeQuestAuraMaskFlags(i32 questField, u8* outMask);
+double Db2EnumerateMapPoiRecords();
+double Db2CollectValidCharCustomChoices(Db2SmallVecBase12* outChoices, const void* customState, u32 filterFlags);
+bool Db2CollectUiMapGroupMembers(i32 groupId, Db2SmallVecBase12* outMembers);
+Db2SmallVecBase12* Db2CollectUiWidgetStringSources(Db2SmallVecBase12* outVec, i32 widgetId, const void* tableObj);
+Db2SmallVecBase12* Db2CollectUiWidgetDataSources(Db2SmallVecBase12* outVec, i32 widgetId, const void* tableObj);
+Db2SmallVecBase12* Db2CollectUiWidgetConstantSources(Db2SmallVecBase12* outVec, i32 widgetId, const void* tableObj);
+u64 Db2PopulateCharCustomOptionSlots(void* outBundle, const void* customState, u32 filterFlags,
+                                     u32 optionId, u8 excludeHidden);
+double Db2PreloadSpellVisualKitAssets(u32 kitId);
+double Db2RandomizeMissingCharCustomOptions(void* customState, u32 filterFlags);
+u64 Db2PlayLinkedSceneSoundEffects(void* soundCtx, const void* sceneRec);
+u32 Db2CountActivePlayerSkillEntries(const void* playerObj);
+u64 Db2ReserveNestedSmallVec24(Db2SmallVecBase12* vec, u64 newCap);
+void* Db2CopyConstructSmallVecHdr8(void* dstBuf, const void* srcBuf);
+u32 Db2LookupCharCustomSlotIndex(u32 optionId);
+const void* Db2LookupFirstLinkedObjectRec(const void* ownerObj);
+
+u32 TactDecoderFrameGetSpanDetailed(const void* frameObj, u64 outOff, u64 outLen, u64* outAlignedOff,
+                                    u64* outInOff, u64* outInLen, u64* outFrameInBase, u64* outFirstChunkIdx);
+void TactContainerBaseIndexEnsureBuckets(void* indexObj);
+u64 TactDynamicStorageCalcSegmentEnd(void* storageObj, u64 offset);
+void* TactMemoryHandlerAllocEntryBuf(void* entryObj, u64 byteSize);
+void* TactCreateStorageJoinPath(char** inOutPath, const char* dirPath, const char* suffix);
+const u8* TactVfsManifestGetInlineFileData(const void* readerObj, u64 entryOff, u64* outLen);
+u8 TactDownloadSinkWriteFileChunk(void* sinkObj, u64 unusedId, const void* chunkDesc);
+u32 TactClientHandlerStartStreamingOp(void* clientHandler, i32 opMode, void* argA, void* argB, void* argC);
+u32 TactContainerHandlerLocateKeySpan(void* containerObj, void* outSpan, const void* keyObj);
+u8 TactAsyncStreamerAcceptContentLength(void* streamerObj, u64 unusedId, const void* respInfo);
+u32 TactAsyncEncodedFileWriteLocked(void* fileObj, const void* srcBuf, u64 byteCount);
+void** TactMemoryHandlerCreateShared(void** outHandler, const void* initCfg);
+void** TactAsyncControlResetImpl(void** inOutPtr);
+u32 BnlShmemCompareAndBumpVersion(void* shmemObj, std::int64_t expectedVer);
+u32 TactAsyncEncodedFileMakeResidentLocked(void* fileObj, u64 flags);
+u32 BnlShmemIncrementVersion(void* shmemObj, std::int64_t* outNewVer);
+void* TactFreeSpaceTableCreate(i32 bucketMode, void* blockArray, u64 blockCount);
+u32 TactAsyncEncodedFileGetInfoLocked(void* fileObj, void* outInfo);
+void* TactContainerRegisterGlobalFactory();
+
+void** BnlHttpStreamInitAndReplaceUnique(void** streamPair);
+u64 BnlHttpFetcherFailRequest(void* reqObj, u32 errCode);
+u32 BnlStdSocketShutdown(void* sockNet, u64 sockHandle, i32 howMode);
+void** BnlHttpStreamAllocUnique(void** outPtr);
+u64 BnlSplineFilterResetAndLoad(void* splineObj, u32 paramA, void* paramB);
+Db2SharedPtrPair* TelemetryCreateTimedEventShared(Db2SharedPtrPair* outPair, const std::int64_t* msNs,
+                                                  const std::int64_t* secNs);
+void* BnlHttpResponseHeaderCopyAssign(void* dstHdr, const void* srcHdr);
+void** BnlCreateWebConfigUnique(void** outPtr);
+void* BnlSplinePayloadCopyUnique(void* splineObj, const void* srcPayload);
+void* BnlThreadPoolCreateEntryUnique(void* poolObj, u8 flagVal);
+u8 TelemetryManualControllerSetRules(void* ifacePtr, const void* rulesSpan);
+
 } // namespace wow
