@@ -8267,4 +8267,15 @@ i32 ScriptGetZonePointInfo(void* luaState);
 u64 BnetHttpDispatchCallback(void* rawReq, u32 errorCode);
 u64 BnetParseLastPlayedRealm(void* rawSelf, const i32* rawStatus, const u8* rawResp, void* rawCtx, void* rawCb);
 
+// Wave 54 Tier 1 [data] Heavy-Hitter Function Declarations (8 zero-overlap functions, 9,483B)
+void* BlzCallbackBundleMoveCtor(void* rawDst, void* rawSrc);
+void MapWeatherUpdate(void* rawWeather, const void* rawScene, const float* camPos, u8 flagA, u8 flagB);
+u64 DayNightBoltNodePushBack(void* rawVec, const void* rawSrc);
+
+void DBCacheCancelPendingCallbacks(void* rawOwner);
+u64 D3D11RasterizerStateMapRehash(void* rawMap, u64 minBuckets);
+void* ClubFilterStreamsByRole(void* rawMgr, void* rawOutVec, const void* rawClubId);
+i32 TooltipSetAuctionItem(void* luaState);
+u64 MapWeatherRecycleVolumes(void* rawWeather, void* rawScene, u64 unusedA, u64 unusedB);
+
 } // namespace wow
