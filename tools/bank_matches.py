@@ -635,7 +635,7 @@ def do_equivalent_from_cpp(args: argparse.Namespace) -> int:
         nm = m.group(3)
         found[va] = (sz, nm)
     for m in re.finditer(
-        r"\b([A-Za-z_][A-Za-z0-9_]*_(14[0-9A-Fa-f]{7}))\s*\([^;{}]*\)\s*(?:const\s*)?(?:noexcept\s*)?\{",
+        r"(?m)^(?![ \t]*(?:if|while|for|switch|else|return|case)\b)[ \t]*(?:[A-Za-z_][\w:<>*&\s]*\s+)([A-Za-z_][A-Za-z0-9_]*_(14[0-9A-Fa-f]{7}))\s*\([^;{}()]*\)\s*(?:const\s*)?(?:noexcept\s*)?\{",
         txt,
     ):
         va = int(m.group(2), 16)
