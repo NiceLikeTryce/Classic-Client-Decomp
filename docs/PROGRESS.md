@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90762 / 219883 (41.28%)
-- **Matched bytes (100% byte-exact)**: 11831803 / 39606264 (29.87%)
-- **Logic-verified equivalent**: 3539 functions (4012030 bytes -> **40.00%** total rebuilt)
-- **Work in progress**: 100790 functions (18421596 bytes)
+- **Matched functions (100% byte-exact)**: 90762 / 219868 (41.28%)
+- **Matched bytes (100% byte-exact)**: 11831803 / 39603770 (29.88%)
+- **Logic-verified equivalent**: 3552 functions (4057860 bytes -> **40.12%** total rebuilt)
+- **Work in progress**: 100768 functions (18405417 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1403 | 265105 | 43 | 0 |
+| `` | 1402 | 263697 | 43 | 0 |
 | `src/animation/actor_map_grid.cpp` | 1 | 6345 | 0 | 0 |
 | `src/animation/effect_client_update.cpp` | 1 | 3276 | 0 | 0 |
 | `src/animation/m2_scene_update.cpp` | 1 | 3840 | 0 | 0 |
@@ -50,4 +50,4 @@
 | `src/bnet/bnet_parse_cert_subject.cpp` | 1 | 3226 | 0 | 0 |
 | `src/bnet/bnet_parse_signing_certs.cpp` | 1 | 3235 | 0 | 0 |
 | `src/bnet/bnet_presence_cache_ws_ops.cpp` | 9 | 1557 | 0 | 0 |
-| ... (2077 more blocks in `progress.json`) | | | | |
+| ... (2080 more blocks in `progress.json`) | | | | |
