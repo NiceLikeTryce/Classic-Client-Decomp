@@ -8074,4 +8074,21 @@ u64 TimerQueueFlushRemovals();
 void ShareVertArrayResize(u32* rawArr, u32 newCount);
 u64 UnitTransitionStartDissolve(void* rawObj);
 
+u64 EffectUpdateAttachAndVisuals(void* rawEff);
+const void* Db2FindChainEntryByRank(i32 chainId, u32 targetRank, u32 depth);
+u64 TalentScorePlayerActivePoints();
+bool ItemValidatePlayerEquipReqs(void* rawUnit, const u32* itemIdPtr, u32* outErr, char ignoreRep);
+void* EncounterLoadEntryDetails(void* rawOut, u32 encId, u8 kind, void* ctx);
+u64 ScriptGetTrainerServiceCost(void* luaState);
+
+void* CharBuildRaceClassSummary(void* rawOut, const void* rawInfo);
+u64 ScriptGetSearchResultMemberInfo(void* luaState);
+void* Dx11DeviceCreateHeapInternal(void* rawDev, void* outRes, const u8* desc, void** outHeap);
+u64 UnitSoundDispatchByGuid(void* rawUnit, u8 soundKind, const void* rawGuids, void* ctx, u8 flag);
+u64 AchievementCriteriaShutdown();
+void QuestCheckItemObjectivesUpdate(u32 itemId);
+void SoundUpdateEmitterMuteState(const void* rawSrc, void* rawDst, const u32* args);
+bool UnitCheckGroupOrLevelDiff(const void* rawA, const void* rawB);
+void* CharCollectPresetNameStrings(void* rawHdr, void* rawOutVec);
+
 } // namespace wow
