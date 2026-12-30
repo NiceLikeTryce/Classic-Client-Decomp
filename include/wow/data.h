@@ -8024,4 +8024,36 @@ void* EncounterBuildInstanceDetail(void* rawOut, u32 encId, u8 kind, i32 mode);
 char Db2HasSpellDisplaySlot36(const void* itemObj);
 u64 ScenarioRefreshCriteriaProgress(const void* rawTrigger);
 
+u64 UnitBuildChrCustomizationOption(void* rawOutState, void* rawUnit, char forceFlag, u32* rawOpt);
+u64 Db2CollectZoneHierarchyEntries(void* rawOut, i32 zoneId, u32* outCount, u32* outDefaultId);
+u64 UnitEquipOrClearItemDisplaySlot(
+    void* rawDisplay, void* rawSlot, void** ioPrevSlot, char* ioFlags, u16* ioTrack,
+    const void* rawInv, void* rawCtx, u32 itemId, i32 slotIdx, char silentFlag);
+bool SpellCheckCastPositionInRange(const void* rawCast);
+u64 AreaTransitionStartWeatherOrLight(
+    void* rawMgr, u32 areaId, u32 weatherType, float intensity,
+    const void* rawRec, u32 soundKitId, u8 smoothFlag, float defaultScale);
+void UnitSyncDefaultMountAnimTrack(void* rawDisplay, char immediateFlag);
+u64 UnitSyncDisplayScaleToVisual(void* rawDisplay);
+
+std::int64_t Db2SortRecordIdArray(u32* first, char* lastBytes, std::int64_t depthLimit, u8 mode);
+u64 SpellActivationOverlayRefresh();
+u64 UnitAttachWeaponModelsToSlots(void* rawComp, i32 animFlags);
+u64 UnitRefreshDisplayAndRaceData(void* rawUnit, u8 flag);
+char SpellEmitVisualEffectFromRec(void* rawEmitter, const void* rawRec, u32* rawReq);
+u64 UnitApplyDisplayFlagsAndTint(const void* rawObj);
+u64 EffectQueueDb2VisualInstance(
+    void** rawObj, i32 arg2, i32 arg3, i32 arg4,
+    const u32* rawSrcGuid, i32 arg6, u64 arg7, const void* rawPos,
+    const void* rawQuat, u32 visualId);
+
+u64 SkillLineUpdateSlotHierarchy(void* rawTable);
+u64 SkillLineBroadcastRecipeUpdate(const void* rawEvt);
+u64 ScriptGetCraftSpellFocus(void* luaState);
+char Db2HasSpellLinkedCategoryFlag(i32 spellId);
+u64 WorldCollectNearbyAreaLights(const void* rawMgr, const float* pos, void* outVec);
+u64 ScriptGetTrainerServiceIcon(void* luaState);
+u64 TooltipAppendItemReqReputation(i32 tipId, const void* const* rawItemPtr);
+u64 SkillLineSetActiveRecipeSelection(void* unused, u32 slotIdx, const u16* recipeIdPtr, const u32* skillIdPtr);
+
 } // namespace wow
