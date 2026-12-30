@@ -8091,4 +8091,28 @@ void SoundUpdateEmitterMuteState(const void* rawSrc, void* rawDst, const u32* ar
 bool UnitCheckGroupOrLevelDiff(const void* rawA, const void* rawB);
 void* CharCollectPresetNameStrings(void* rawHdr, void* rawOutVec);
 
+// Wave 45 Tier 1 [data] Function Declarations (18 zero-overlap functions, 16,082B)
+u32 TactEncodingTableLoadPages(void* rawTable);
+u64 ScriptDressUpTryOn(void* luaState);
+
+u64 PoiUpdateDirectionMarkers(void* arg1, void* arg2);
+u32 TooltipCheckTalentRequirements(i32 tipId, const void* rawTalent, u8 classFilter);
+u64 Db2UpdateUnitModelAuraVisual(void* rawObj);
+char SpellConfirmPendingCastTarget(const void* rawPos, const void* rawTarget, char skipChecks);
+void* TaxiBuildMapNodeEntry(void* rawOut, u32 uiMapId, const float* rawRec);
+u8 TooltipInitFromItemLink(u32* rawOut, const char* linkStr);
+
+void CreatureVisualAttachDisplayPart(
+    u32 itemId, u32 displayId, const void* arg3, void* parentModel,
+    void* posCtx, const void* extraCtx, u8 flagA, u8 flagB, void* container);
+u64 UnitEvaluateConeTargetCandidate(void* rawUnit, void* rawCaster);
+u64 Db2PreloadDisplayTextures(const void* rawList, u8 forceFlag);
+u64 ScriptSplitContainerItem(void* luaState);
+u64 TooltipAppendPetKnownCount(u32 petItemId, void* tipObj, i32 tipId, i32* outOwned, i32* outMax);
+u64 LuaDispatchObjectUintMethod(void* luaState, const void* methodDesc, void (*callback)(void*, u32));
+u64 SceneFindFirstLabeledNode(const void* rawTree, const char** outLabel);
+u64 ScriptSetLootPortrait(void* luaState);
+u64 QuestListSetEntryFlags(i32 questId, i32 flagMask, i32 enableFlag);
+void* EncounterNotifyCompleted(u32 encounterId);
+
 } // namespace wow
