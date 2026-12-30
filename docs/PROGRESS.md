@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90739 / 220839 (41.09%)
-- **Matched bytes (100% byte-exact)**: 11826956 / 39751087 (29.75%)
-- **Logic-verified equivalent**: 2692 functions (3137314 bytes -> **37.64%** total rebuilt)
-- **Work in progress**: 102108 functions (19113445 bytes)
+- **Matched functions (100% byte-exact)**: 90739 / 220701 (41.11%)
+- **Matched bytes (100% byte-exact)**: 11826956 / 39759359 (29.75%)
+- **Logic-verified equivalent**: 2713 functions (3180833 bytes -> **37.75%** total rebuilt)
+- **Work in progress**: 101971 functions (19082106 bytes)
 
 ## Top Modules / Blocks
 
@@ -30,9 +30,14 @@
 | `src/bnet/bnet_account_types_pb.cpp` | 1 | 5001 | 0 | 0 |
 | `src/bnet/bnet_auth_submit.cpp` | 1 | 4376 | 0 | 0 |
 | `src/bnet/bnet_club_request_pb.cpp` | 1 | 11398 | 0 | 0 |
+| `src/bnet/bnet_dispatcher_club_ops.cpp` | 4 | 8333 | 0 | 0 |
 | `src/bnet/bnet_parse_batch.cpp` | 5 | 3214 | 5 | 0 |
 | `src/bnet/bnet_parse_cert_subject.cpp` | 1 | 3226 | 0 | 0 |
 | `src/bnet/bnet_parse_signing_certs.cpp` | 1 | 3235 | 0 | 0 |
+| `src/bnet/bnet_proto_add_desc_ops.cpp` | 5 | 11745 | 0 | 0 |
+| `src/bnet/bnet_proto_merge_ops.cpp` | 4 | 8417 | 0 | 0 |
+| `src/bnet/bnet_proto_social_desc_ops.cpp` | 5 | 8861 | 0 | 0 |
+| `src/bnet/bnet_rpc_club_ops.cpp` | 3 | 6163 | 0 | 0 |
 | `src/bnet/bnet_web_auth.cpp` | 2 | 7373 | 0 | 0 |
 | `src/bnet/channel_id.cpp` | 1 | 506 | 1 | 0 |
 | `src/bnet/club_client_rpc.cpp` | 22 | 9267 | 21 | 0 |
@@ -45,9 +50,4 @@
 | `src/bnet/club_types_merge.cpp` | 5 | 2545 | 5 | 0 |
 | `src/bnet/descriptor_hash_map.cpp` | 9 | 4614 | 9 | 0 |
 | `src/bnet/descriptor_options.cpp` | 3 | 5820 | 3 | 0 |
-| `src/bnet/device_flag_toggle.cpp` | 1 | 284 | 0 | 0 |
-| `src/bnet/game_utilities_types.cpp` | 1 | 490 | 1 | 0 |
-| `src/bnet/generated/bgs/low/pb/client/account_types.pb.cc` | 1 | 1527 | 1 | 0 |
-| `src/bnet/generated/bgs/low/pb/client/club_request.pb.cc` | 1 | 3666 | 1 | 0 |
-| `src/bnet/generated/bgs/low/pb/client/connection_service.pb.cc` | 1 | 498 | 1 | 0 |
-| ... (1920 more blocks in `progress.json`) | | | | |
+| ... (1925 more blocks in `progress.json`) | | | | |

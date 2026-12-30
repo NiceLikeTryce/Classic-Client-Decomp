@@ -103,4 +103,53 @@ static_assert(offsetof(network_connectionLayout, off_0xB9_u8) == 0xB9, "network_
 
 // === END AUTO-VERIFIED IDA OUTLINE ===
 
+// Wave 58: protobuf AddDesc, Merge/MergeFrom, RPCMetering, AuroraDispatcher & Clubs
+struct BnetLogonResultMsg;
+struct BnetClubMemberMsg;
+struct BnetRpcHeaderMsg;
+struct BnetPbInput;
+struct BnetMeterCfgList;
+struct BnetFriendsObj;
+struct BnetBackServices;
+struct BnetClubOptStr;
+struct BnetInviteVec;
+struct BnetOptU32;
+struct BnetOptBool;
+
+extern "C" {
+void BnetAuthServiceAddDesc() noexcept;
+void BnetClubStreamAddDesc() noexcept;
+void BnetClubMemberAddDesc() noexcept;
+void BnetGameUtilitiesAddDesc() noexcept;
+void BnetUserManagerAddDesc() noexcept;
+
+bool BnetAuthLogonResultMergePartial(BnetLogonResultMsg* self, BnetPbInput* in) noexcept;
+bool BnetClubMemberMergePartial(BnetClubMemberMsg* self, BnetPbInput* in) noexcept;
+void BnetRpcHeaderMergeFrom(BnetRpcHeaderMsg* self, const BnetRpcHeaderMsg* from) noexcept;
+void BnetRpcMeteringConfigure(u8* self, void* conn, const BnetMeterCfgList* cfgList) noexcept;
+
+BnetFriendsObj* BnetAuroraFriendsConstruct(BnetFriendsObj* self, u8* client) noexcept;
+void BnetAuroraBackInterfaceReset(BnetBackServices* svc) noexcept;
+u8 BnetClubCreateCommunity(int a1, int a2, const BnetClubOptStr* shortName, int a4, u8 skipCheck, int avatarId) noexcept;
+BnetInviteVec* BnetClubListInviteCandidates(
+    u64 a1, BnetInviteVec* outVec, BnetClubOptStr* filter,
+    BnetOptU32* maxCount, BnetOptU32* flags, BnetOptBool* exactMatch, u64 clubId) noexcept;
+
+struct BnetRpcConnObj;
+struct BnetOptStr2;
+struct BnetOptI32;
+void BnetRpcDecodeRequestMessage(BnetRpcConnObj* conn, void* handlerSlot, void* msgRef) noexcept;
+u8 BnetClubUpdateState(
+    int a1, const u8* club, u64 clubId,
+    const BnetOptStr2* name, const BnetOptStr2* shortName,
+    const BnetOptStr2* desc, const BnetOptI32* avatarId, const BnetOptStr2* broadcast) noexcept;
+void BnetOnSubRegionList(i32 code, const void* listData, i32 token) noexcept;
+
+void BnetClubCoreAddDesc() noexcept;
+void BnetChannelTypesAddDesc() noexcept;
+void BnetClubMembershipTypesAddDesc() noexcept;
+void BnetClubRangeSetAddDesc() noexcept;
+void BnetRpcTypesAddDesc() noexcept;
+} // extern "C"
+
 } // namespace wow
