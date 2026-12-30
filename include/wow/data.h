@@ -7869,4 +7869,41 @@ u64 TactEncoderPushFilterStage(void* encoderHandlePtr, void* filterStageObj);
 void* BnlResponseProcessorCtor(void* procObj, void* arg2, void* arg3, void* arg4, void* arg5, void* arg6, const void* sharedRef);
 u64 BnlDiagDispatchLogCallbacks(u32 severityLevel, void* msgPayload);
 
+char UnitValidateCanCastSpell(void* unitObj, void* spellCastReq, u32 spellId, u32 castFlags, void* itemObj, i32 extraSkip, i32* outErrorCode, u8* outSuppressed);
+char UnitDisplaySyncEquipAndEnchantVisuals(void* displayObj, void* dstModel, void* overrideOwner, char useAltPriority);
+u64 LfgRefreshEligibleDungeonsList(i32 playerLevel, i32 playerClassOrIlvl);
+void EffectPlayAttachedSoundFromDb2(void* effectObj);
+u64 UnitDisplayUpdateWeaponAttachment(void* displayObj, u32 slotIndex, i32 isSheathed);
+void* SpellVisualResolveUnitOverride(u32 visualId, void* unitObj, u32* outResolvedId);
+u64 UnitCollectMountSpellFromDb2(void* unitObj, u32 filterFlag, u32* outVec);
+u64 UnitCountMatchingSpellAuras(u32 spellId);
+u64 CameraUpdateSmoothPitchFromDb2(void* cameraObj, float deltaSec);
+void UnitSpellCastRelayDispatch(void* relayObj, const u32* castData);
+
+u64 ClientAchievementInsertSortedEntry(u32 achievementId, const void* timestampStr, const void* criteriaGuid, i32 stateA, i32 stateB);
+void* VasServiceCollectDistinctRaceNames(void* outVec);
+bool ModelSceneFrameActorApplyCustomization(void* actorObj, const void* appearanceDesc);
+void FriendListResolveWhoPlayerRecords(void* requestObj);
+u64 GameUiHandleItemChangedNotification(void* eventObj);
+char WorldMapUpdateFogExplorationGrid(void* fogStateObj);
+u64 ScriptGetTradeTargetItemLink(void* luaState);
+u64 GameObjectAttachDisplayModel(void* gameObj, std::int64_t* outHolder);
+float SplineCurveEvaluateCubicSegment(void** nodeListHead, double sampleTime);
+char QuestLogRequestMissingQuestCache(i32 questId);
+u64 TooltipCallbackHashMapInsert(void* hostObj, i32 keyId, void* cbObj, std::int64_t userData);
+void* SpellBookRegisterKnownSpellEntry(u32 spellId, char isPetSpell);
+
+u64 UiVectorReserveAndFill1056(u32* vecObj, u64 addCount, const void* fillElem);
+u32 TactQueryFileSeekOffset(void* fileObj, std::int64_t* inOutOffset, u32 whence);
+char TactQueryFileCheckSpanResidency(void* fileObj, const std::int64_t* spanPair);
+u64 TelemetryConnectFailProtoSwap(void* lhsMsg, void* rhsMsg);
+char TactKeyMappingLookupEntryByKey9(void* tableObj, void* outSpan, const void* key9);
+float UiFormatCurrentLatencyText(void* unusedA1, void* statusOut, char* outBuf, u32 outCap);
+u64 UiFrameComputeClientRect(void* frameObj, float* outRect);
+u64 TactVfsManifestOpenNodePath(void* readerObj, void* outHandle);
+u64 TactQueryFileCommitHandle(void* fileObj, const void* handleDesc);
+double NetSerializeQuestSlotPayload(void* payloadObj, void* dataStore);
+void* StdTreeCopyConstructNode(void* dstTree, void** srcTree);
+void* WowClientDb2GetOrCreateTableBucket(void* tableObj, i32 bucketKey);
+
 } // namespace wow
