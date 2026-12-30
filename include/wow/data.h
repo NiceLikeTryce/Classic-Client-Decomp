@@ -7986,4 +7986,42 @@ void* EncounterBuildItemDetail(void* rawOut, u32 encId, u8 kind, i32 mode);
 void* EncounterBuildHeaderDetail(void* rawOut, u32 encId, u8 kind, i32 mode);
 u64 BattlefieldQueueByCategorySlot(i32 catIdx, u32 slotIdx);
 
+// Wave 41: DB2 visual missiles, ribbons, model attach, tooltips, weather, char customize, and scenario ops
+void* SpellSpawnDb2VisualMissiles(void* rawReq);
+void ParticleRibbonUpdateState(void* rawObj, float dt, const void* ctx);
+u64 ModelAttachUpdateWorldTransform(void* rawNode);
+u64 AreaTriggerUpdateActiveEffects();
+u64 EffectInitVisualFromDb2(
+    void* rawObj, i32 arg2, u32 visualId, u32 kitId,
+    const void* rawSrcGuid, const void* rawDstGuid, u32 flagsA, u32 flagsB,
+    const i32* extraPtr, void* arg10, void* arg11, i32 arg12);
+void* EffectSpawnAttachedObject(const void* rawObj, void* arg2, void* arg3);
+u64 UnitAuraSoundSyncSlots(void* rawObj);
+char Db2ReadLightColorPair(const void* rec, float* rawOut);
+
+char TooltipSetItemHeaderAndDesc(void* rawTip, const void* rawDesc, const void* rawCtx, const void* srcName);
+u64 TooltipAppendItemTypeAndToy(void* rawTip, const void* rawDesc, const void* rawCtx);
+u64 ScriptSetMerchantCostItem(void* luaState);
+void TooltipAppendSummonOwnerLine(void* rawUnit, char* outTip, i32 outCap, char flag);
+void TooltipAppendItemUpgradeLevel(void* rawTip, const void* rawCtx);
+u64 ScriptGetSearchResultLeaderInfo(void* luaState);
+u64 WorldMapUpdatePoiPositions(void* rawCtrl);
+u64 ScriptGetCorpseMapPosition(void* luaState);
+void ItemOnRemovedFromInventory(void* rawItem);
+void VehicleCameraUpdateTransition(void* rawCam, u32 nowMs);
+char PvpIsAnyGroupMemberActive();
+u32 UnitResolveDb2ModelDisplayInfo(const void* rawObj, u32* outDisplayId, const void** outRec, u32* outVariant);
+
+u32 BattlefieldRefreshCategoryFlags();
+void CharCustomizeCommitAppearance(void* rawName, void* rawOut);
+void* WeatherUpdateZoneTransition(void* rawMgr, void* dstSkyA, void* dstSkyB);
+void* EncounterBuildCreatureSummary(
+    void* unused, void* rawOut, void* unused2, const void* rawRecA, const void* rawRecB, void* intTree, void* strTree);
+u32 UnitCollectAvailableAbilities(const void* rawOwner, u8* outBuf, u32 maxCount);
+void BindingsRegisterCommandKey(i32 tableIdx, const char* keyName, const void* info);
+const void* Db2FindMountDisplaySlot(void* unused, const void* mountObj, u8 flag);
+void* EncounterBuildInstanceDetail(void* rawOut, u32 encId, u8 kind, i32 mode);
+char Db2HasSpellDisplaySlot36(const void* itemObj);
+u64 ScenarioRefreshCriteriaProgress(const void* rawTrigger);
+
 } // namespace wow
