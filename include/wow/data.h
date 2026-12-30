@@ -8278,4 +8278,42 @@ void* ClubFilterStreamsByRole(void* rawMgr, void* rawOutVec, const void* rawClub
 i32 TooltipSetAuctionItem(void* luaState);
 u64 MapWeatherRecycleVolumes(void* rawWeather, void* rawScene, u64 unusedA, u64 unusedB);
 
+// Wave 55 Tier 1 [data] Marathon Batch 1 (11 zero-overlap functions, 13,979B)
+void* BnetParseCertBundleJson(void* rawOutVec, const void* rawJsonVal);
+void SortKeyValStr48(void* rawBegin, void* rawEnd, std::int64_t depthLimit, u8 mode);
+void BlpCompOverThenOverlayMipChain(const u8* rawDesc, void* texA, void* texB, void* texOut);
+
+u64 MailBuildInboxSnapshot(const void* rawList);
+char QuestDescAssign(void* rawDst, const void* rawSrc);
+void BnetAttemptCompleteLogin();
+u64 LfgProcessPlayerQueueUpdate(const void* rawPacket);
+
+u64 MinimapClampAndPlaceBlip(i32 mapId, void* rawFrame, i32 iconId, const float* pos, i32 flag);
+u64 RemoveMemberAndNotify(void* rawMgr, const u32* rawMemberId);
+char M2ModelSetGeosetRangeVisible(void* rawModel, u32 minId, u32 maxId, i32 visible);
+char SimpleHtmlLoadXml(void* rawFrame, const void* rawNode, void* rawErrCtx);
+
+// Wave 55 Tier 1 [data] Marathon Batch 2 & 3 (14 zero-overlap functions, 26,053B)
+void BattleNetOnLogonComplete(i32 errorCode, void* rawAccount, void* rawRealm);
+u64 FmodDynamicsProcess(void* rawState, const float* inBuf, float* outBuf, i32 length, i32 channels, i32 stride);
+u64 BnetAuthServiceOutboundSend(u32 connectionId, void* rawResp, u64 cbSlot, void* rawReq);
+
+void* AreaPoiCollectIds(void* rawOutVec, u32 areaId);
+void* DynStrVecEraseRange88(void* rawVec, void* rawFirst, void* rawLast);
+void MapCollectRenderChunks(void* rawCtx, void* rawMap, i32 tileX, i32 tileY, const void* rawBounds);
+char JamGuildRosterDecode(void* rawRoster, void* rawStream, u8 version);
+
+void* PhysBodyCreateFromModel(void* rawOutBody, i32 shapeType, const float* rawHalfExtents, std::int16_t groupFlags, const float* rawMatrix, u64 rawModel, void* rawOwner);
+void AuctionOnBidResult(const void* rawAuction);
+
+// Wave 55 Tier 1 [data] Marathon Batch 4 (7 zero-overlap functions, 11,050B)
+void BnetCaptchaBuildRequest(void* rawClient, void* rawReq, u8 bypassCaptcha, u64 rawCbSlot);
+u64 M2SceneHitTestGeometry(void* rawScene, i32 a2, u64 a3, float a4, u64 a5, void* rawHitCtx, u64 a7, u64 a8);
+void* D3dInitShaderSlots(void* rawObj, void* rawOutErr, u32 count, const void* rawDescs);
+
+void PhysClosestPointOnTriangle(const float* rawTriVerts, const float* rawPoint, float* outClosest);
+u8 NormalizeNormalMapRgba(u8* pixels, u32 width, u32 height);
+u64 PhysSolveJointConstraint(void* rawJoint, const void* rawStepCtx, const void* rawBodies);
+void M2TrackSampleVec3(const u32* rawAnimTimes, const void* rawBone, const u16* rawPosTrack, const void* rawScaleTrack, void* rawOutCache, const float* rawDefPos, u8 flags);
+
 } // namespace wow
