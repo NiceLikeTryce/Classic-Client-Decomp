@@ -6451,4 +6451,95 @@ u32 BnlCreateTlsNetwork(Db2SharedPtrPair* outNet, const void* tlsCfg);
 u8 BnlHttpFetcherRequestShutdown(void* fetcherObj, void** callbackPtr);
 u64 BnlHttpConnectionOnConnect(void* connObj, u32 errorCode);
 
+// ============================================================================
+// Wave 10 Tier 1 [data] Shared Blueprints (39 clean zero-overlap funcs = 27.3KB)
+// ============================================================================
+
+struct Db2TableViewObj10 {
+    void* vtable;                  // +0x00
+    u8 headerCopy[104];            // +0x08..+0x6F (bytes 8..111)
+    u8 flag70;                     // +0x70 (112)
+    u8 isCopy;                     // +0x71 (113)
+    u16 pad72;                     // +0x72
+    u32 field74;                   // +0x74 (116)
+    void* elemData;                // +0x78 (120)
+    u64 elemCount;                 // +0x80 (128)
+    u64 elemCap;                   // +0x88 (136)
+    u8 subVec[24];                 // +0x90 (144)
+};
+static_assert(offsetof(Db2TableViewObj10, elemData) == 120, "Db2TableViewObj10::elemData");
+static_assert(offsetof(Db2TableViewObj10, subVec) == 144, "Db2TableViewObj10::subVec");
+
+struct BnlUrlObject10 {
+    char* activeBuf;               // +0x00
+    char inlineBuf[128];           // +0x08..+0x87
+    char* heapBuf;                 // +0x88 (136)
+    u64 heapSize;                  // +0x90 (144)
+    char* scheme;                  // +0x98 (152)
+    char* userInfo;                // +0xA0 (160)
+    char* host;                    // +0xA8 (168)
+    u32 port;                      // +0xB0 (176)
+    u32 padB4;                     // +0xB4
+    char* path;                    // +0xB8 (184)
+    char* query;                   // +0xC0 (192)
+    char* fragment;                // +0xC8 (200)
+};
+static_assert(offsetof(BnlUrlObject10, heapBuf) == 136, "BnlUrlObject10::heapBuf");
+static_assert(offsetof(BnlUrlObject10, scheme) == 152, "BnlUrlObject10::scheme");
+static_assert(offsetof(BnlUrlObject10, fragment) == 200, "BnlUrlObject10::fragment");
+
+struct TactPatchConfigObj10 {
+    u64 fields00[10];              // +0x00..+0x4F (80 bytes)
+    char* patchName;               // +0x50 (80)
+    void* entryArray;              // +0x58 (88)
+    u64 entryCount;                // +0x60 (96)
+};
+static_assert(offsetof(TactPatchConfigObj10, patchName) == 80, "TactPatchConfigObj10::patchName");
+static_assert(offsetof(TactPatchConfigObj10, entryCount) == 96, "TactPatchConfigObj10::entryCount");
+
+// Wave 10 Tier 1 [data] Function Declarations (39 clean zero-overlap funcs = 27.3KB)
+void Db2UpdateUnitSpellVisualOverride(void* unitObj, u32 newVisualId);
+void* Db2ResolveMapGroupArea(void* outResult, const u32* queryArgs, const void* ctxObj);
+u32 Db2EvaluateCharCustomGroupMode(i32 groupId, const void* raceRec);
+u8 Db2CheckSpellSpecMembership(i32 spellId, i32 mode, i32 specId);
+u8 Db2PopulateTierThresholdInfo(i32 groupId, i32 score, void* outInfo);
+void* Db2CollectUiMapPoiEntries(void* outList, u32 uiMapId);
+void Db2InitClassSlotLookupTables();
+void DbCacheBattlePetNameStore(const void* packetObj);
+void DbCachePetNameStore(const void* packetObj);
+Db2TableViewObj10* Db2TableCopyCtorU64(Db2TableViewObj10* dst, const Db2TableViewObj10* src);
+Db2TableViewObj10* Db2TableCopyCtorU16(Db2TableViewObj10* dst, const Db2TableViewObj10* src);
+Db2TableViewObj10* Db2TableCopyCtorU32(Db2TableViewObj10* dst, const Db2TableViewObj10* src);
+Db2TableViewObj10* Db2TableCopyCtorI32(Db2TableViewObj10* dst, const Db2TableViewObj10* src);
+Db2TableViewObj10* Db2TableCopyCtorF32(Db2TableViewObj10* dst, const Db2TableViewObj10* src);
+
+u32 TactAsyncEncodedFileStepInit(void* initOpObj);
+u32 TactKeyMappingTableCreateEmptyFile(void* tableObj, u64 maxSize, u8 bucketShift, u32 version);
+u32 TactVfsFileTreeReadLink(TactVfsFileTree8* treeObj, const void* pathObj, void* outTargetPath);
+const char* TactDownloadUtilResolveServerSet(void* utilObj, const BnlUrlObject10* reqUrl);
+u8 TactVfsFileTreeIsLink(TactVfsFileTree8* treeObj, const void* pathObj);
+TactPatchConfigObj10* TactPatchConfigCopyAssign(TactPatchConfigObj10* dst, const TactPatchConfigObj10* src);
+u32 TactClientHandlerInitStreaming(void* clientHandler, const void* initCfg);
+u8 TactDownloadSinkOnData(void* sinkObj, u64 downloadId, const void* chunkDesc);
+u32 TactEncoderFrameWriteChunk(TactEncoderFrameObj8* frameObj, const u8* inBuf, u64* inOutInLen,
+                               u8* outBuf, u64* inOutOutLen, u8 flushFinal);
+u32 TactDecoderGetInputBlockSpan(void* decoderObj, u64 outOff, u64 outLen, u64* outInOff, u64* outInLen);
+u32 TactStaticArchiveIndexLoadFromMemory(void* indexObj, const void* rawData, u64 dataLen, const u8* expectedKey);
+u8 TactDecoderFinalizeHashCheck(void* decoderObj);
+void* TactFreeListAllocNode456();
+void* TactFreeListAllocNode56();
+void* TactEncodingTableAcquireDecoderSlot(void* tableObj, void** fallbackSlot, void* lockGuard);
+u32 TactKeyringLoadFromFile(void* keyringObj, const char* filePath, void* extraArg);
+
+bool TelemetryFlowRuleFetcherSendRequest(void* fetcherObj, const void* etagStr, const std::int64_t* ageNsPtr,
+                                         void* callbackArg);
+void BnlDownloadServerSetResolveStep(void* resolveOp);
+void BnlUrlCompactStorage(BnlUrlObject10* urlObj);
+void BnlDownloadServerSetAddAddresses(void* serverObj, const void* addrVec, u8 isProxy);
+void* BnlThreadSpawnHttpWorker(void* outThread, void* argPack);
+u32 BnlShmemEnumProcessIds(const void* shmemObj, u32* outPids, u64* inOutCount);
+void PbProcessFinishInitDefaultInstance();
+u8 BnlCheckoutWindowValidateConfig(void* windowObj, const void* cfgObj);
+BnlUrlObject10* BnlUrlCopyAssign(BnlUrlObject10* dst, const BnlUrlObject10* src);
+
 } // namespace wow
