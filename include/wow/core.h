@@ -447,4 +447,19 @@ void CalendarResetActiveEvent();
 void SearcherBuildQueryTreeA(const void* rawProto, const void* rawAst, void* outGroup);
 void SearcherBuildQueryTreeB(const void* rawProto, const void* rawAst, void* outGroup);
 
+// Wave 60 Tier 1 [core] giants (4 zero-overlap functions, 5,429B)
+struct CoreGlyphDst;
+struct CoreGlyphBitmap;
+struct CoreGlyphFont;
+struct CoreM2SceneLayout;
+struct CoreGxDevice;
+struct CoreGxTexDesc;
+
+void GxuFontRasterizeGlyphOutline(CoreGlyphDst* dst, const CoreGlyphBitmap* bmp, const CoreGlyphFont* font) noexcept;
+void M2SceneDestroy(CoreM2SceneLayout* self) noexcept;
+void GxDeviceD3d11UploadSubresource(
+    CoreGxDevice* dev, const CoreGxTexDesc* tex, const void* rectPtr,
+    u32 faceIdx, i32 mipLevel, i32 a6, u32 rowCount, u32 depth, u64 srcBase, u32 srcPitch) noexcept;
+void AsyncFileInitialize(void* unused, u32 maxRequests) noexcept;
+
 } // namespace wow

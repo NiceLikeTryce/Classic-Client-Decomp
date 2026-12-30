@@ -216,6 +216,35 @@ void* BnetExtensionSetMutableRawRepeatedField(void* set, i32 number, u8 fieldTyp
 
 void BnetAuroraProfanityStartFetch(u8* self, void* unused, const i32* errCode, void* ctx) noexcept;
 BnetDispInitObj* BnetAuroraDispatcherBindServiceA(BnetDispInitObj* self, u8* dispatcher) noexcept;
+
+// Wave 60: bgs_low/rpc_connection, reflection/wire_format/front auth, club stream filter,
+// dynamic_message, and field_options/account_service/club_notification descriptor registration.
+struct BnetRpcConn60;
+struct BnetApiHdr60;
+struct BnetGenMsgRefl;
+struct BnetRfField;
+struct BnetWfInput;
+struct BnetClubReqList;
+struct BnetDynFactory;
+struct BnetDynDesc;
+
+u32 BnetRpcConnectionConnect(BnetRpcConn60* self, u32 token, const char* host, u16 port, u32 timeoutMs) noexcept;
+void BnetBgsLowConnect(u32 connId, u32 token, const char* host, u16 port, u32 timeoutMs) noexcept;
+void BnetBgsLowDisconnect(u32 connId, u32 token) noexcept;
+void BnetRpcConnectionSendRequest(BnetRpcConn60* self, void* cb, u32 svcId, u32 methodId, BnetApiHdr60* apiHdr, void* msg) noexcept;
+
+void BnetReflectionSwapOneofField(BnetGenMsgRefl* self, u8* msgA, u8* msgB, const BnetRfField* oneof) noexcept;
+bool BnetWireFormatParseMessageSetItem(BnetWfInput* in, void* msg) noexcept;
+void BnetFrontOnConnectedSendLogon() noexcept;
+
+void BnetClubUpdateStreamNotificationFilters(void* mgr, u64 clubId, const BnetClubReqList* entries) noexcept;
+void* BnetDynamicMessageFactoryGetPrototype(BnetDynFactory* self, const BnetDynDesc* desc) noexcept;
+
+void BnetFieldOptionsAddDesc() noexcept;
+void BnetAccountServiceAddDesc() noexcept;
+void BnetClubNotificationAddDesc() noexcept;
+
+void BnetBgsLowOnDisconnect(u32 connId, u32 status) noexcept;
 } // extern "C"
 
 } // namespace wow
