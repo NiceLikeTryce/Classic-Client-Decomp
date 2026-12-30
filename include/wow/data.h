@@ -7282,4 +7282,39 @@ void BlpCompScalarMod2xThenMod1xSrcAlpha(const BlpTexOpRegionHeader* region, voi
 void BlpCompScalarDesaturateThenPaletteLut(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
 void BlpCompScalarCopy1ThenAddAb(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
 
+void BlpCompDesaturateThenPorterDuffZeroRgb(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompCopy0ThenPorterDuffZeroRgb(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarDesaturate(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarDesaturateDstInPlace(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarCopy0ThenPremulOver(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarCopy0ThenPaletteLut(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarDesaturateThenAlphaBlend(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void* CompositeTextureComposeLayers(void* compTex);
+bool CompositeTextureQueueLayerOps(void* ctxObj, void* descObj, u64 layerMask);
+bool CompositeTextureBlitFullSurface(void* ctxObj, void* srcTex, void* dstTex);
+void CompositeLayerHeapSort(void* beginPtr, void* endPtr, u8 ascFlag);
+bool CompositeTextureDispatchSingleStageOp(void* compTex);
+
+void DataCacheSaveToDiskQuest12120(void* cacheObj);
+void DataCacheSaveToDiskPageText64(void* cacheObj);
+void DataCacheSaveToDiskNpcText256(void* cacheObj);
+void DataCacheSaveToDiskCreature376(void* cacheObj);
+void DataCacheCommunityInvalidateAll(void* cacheObj);
+void DataCacheGuildInvalidateAll(void* cacheObj);
+void DataCacheCreatureInvalidateAll(void* cacheObj);
+void DataCacheNpcTextInvalidateAll(void* cacheObj);
+void DataCacheTreasurePickerInvalidateAll(void* cacheObj);
+void* DataCacheNameGetOrRequest(void* cacheObj, const void* keyPtr, const void* reqGuid, void (*cb)(const void*, const void*, u64, u64), u64 cbCtx, u64 invCb);
+void DataCacheTreasurePickerOnReceive(void* cacheObj, const void* keyPtr, const void* recordPtr);
+void DataCacheCommunityRehash(void* tableObj, u64 minBuckets);
+void CommunityNameCacheInsertAndIndex(void* cacheObj, const void* keyPtr, const void* packetPtr);
+void JamTreasurePickItemVecAssign(void* dstVec, const void* srcBegin, const void* srcEnd);
+void DataCacheCommunityOnReceive(void* cacheObj, const void* keyPtr, const void* recordPtr);
+void PlayerNameCacheInsertAndIndex(void* cacheObj, const void* keyPtr, const void* packetPtr);
+void PathDbSortAndBuildOrder(void* pathObj);
+void PathDbInsertionSortByScratchOrder(void* beginPtr, void* endPtr, void* scratchMap);
+void PathDbInsertionSortByPredicate(void* beginPtr, void* endPtr, bool (*lessFn)(const void*, const void*));
+void* PathDbAddNodeFromDb2(i32 nodeId, const void* db2Row, i32 filterPathId);
+void PathDbHeapSortStep(void* beginPtr, void* endPtr, void* cmpArg);
+
 } // namespace wow
