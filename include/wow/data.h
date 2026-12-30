@@ -7317,4 +7317,28 @@ void PathDbInsertionSortByPredicate(void* beginPtr, void* endPtr, bool (*lessFn)
 void* PathDbAddNodeFromDb2(i32 nodeId, const void* db2Row, i32 filterPathId);
 void PathDbHeapSortStep(void* beginPtr, void* endPtr, void* cmpArg);
 
+void* TelemetryFormatWmiVariantValue(void* outWstr, const void* variantPtr);
+void* TelemetryBuildWindowsVersionString(void* regObj, void* outStr);
+void TelemetryMigrateLegacyDirs(const void* basePathStr);
+void* TelemetryExtractWmiSafeArrayStrings(void* outVec, const void* variantPtr);
+void* TelemetryEmitSessionMessageStats(void* emitterObj, void* statsSource);
+void* TelemetryBuildDefaultHttpHeaders(void* outHeaderMap, const void* cfgObj);
+void* TelemetryGetOsVersionString(void* sysInfoObj, void* outStr);
+void* TelemetryResolveFilePath(void* outStr, const void* dirStr, const void* fileStr, u8 useUserDir);
+void* TelemetryFormatSortedIdList(void* idSetObj, void* outStr);
+
+void HotfixManagerOnClientAvailableHotfixes(const void* pktObj);
+bool CharComponentApplyDb2ItemSlot(void* compObj, i32 slotKind, u32 itemDisplayId, const void* db2Row, i32 subSlot);
+i32 TactLz4DecompressSafeContinue(void* streamCtx, const u8* src, u8* dst, i32 srcSize, i32 dstCap, i32* outSrcRead);
+void* TagBinaryReaderLoadFieldLayouts(void* readerObj);
+bool DbCacheFlushAndVerifyHmac(void* verifierClosure);
+void TagBinaryReaderReadFieldValue(void* readerObj, std::int64_t dstOff, const void* fieldDesc, i32 sizeShift);
+bool BuildManifestCountMatchingEntries(const void* manifestCtx, i32 regionMode, u32 bitIdx, u8 requireHighFlag);
+bool BuildManifestPopulateFileMap(const u32* data, std::int64_t byteLen, i32 contentMask, u8 altFlag, u8 requireHighFlag, u8 interleavedEntries, u8 allowNoHash, i32 unusedArg, void* errCtx, void* mapBundle, u32* outCount);
+void TagBinaryWriterWriteFieldLayouts(void* writerObj);
+std::int64_t TactContainerQuerySpans(void* containerObj, const void* keysPtr, void* outSpans, std::int64_t count);
+void* TactContainerLruMapEmplace(void* mapObj, void* outResult, const void* key16, const void* valuePtr);
+i32 TactLz4DecompressSafe(const u8* src, u8* dst, i32 srcSize, i32 dstCap);
+void* Db2CatalogWriteAndIndexEntry(void* dbObj, i32 recordId, bool writePayload, const void* recordPtr);
+
 } // namespace wow
