@@ -7522,4 +7522,59 @@ void* BnlAsyncSocketResolverCtor(void* resolverObj, std::int64_t arg2, const cha
 char TelemetryHmacMd5Init(std::int64_t* hmacCtx, const void* keyData, u64 keyLen);
 void TelemetrySmallStrPtrSortHeap(char* firstPtr, char* lastPtr, std::int8_t cmpFlag);
 
+std::int64_t DataCacheGuildStatsCancelCallback(void* cacheObj, std::int64_t keyId, const u64* guidPair);
+std::int64_t DataCacheCommunityNameCancelCallback(void* cacheObj, std::int64_t keyId, const u64* guidPair);
+std::int64_t DataCachePetNameCancelCallback(void* cacheObj, std::int64_t keyId, const u64* guidPair);
+std::int64_t DataCachePageTextCancelCallback(void* cacheObj, std::int64_t keyId, const u64* guidPair);
+std::int64_t DataCacheNameCancelCallback(void* cacheObj, std::int64_t keyId, const u64* guidPair);
+void CharComponentApplyModelGeosets(void* compObj);
+std::int64_t CvarDecodeBase93Bitset(void* bitsetObj);
+u32 CharComponentLookupValidDisplayId(u64* tableObj, i32 optionKey, void* filterCtx, u32 extraFlags);
+std::int64_t DataCacheItemCopyConstruct(void* dstItem, const void* srcItem);
+void CvarEncodeBase93Bitset(void* bitsetObj);
+u8 Db2LoadTableData(void* db2Obj, i32 loadFlags, u32 sectionIndex, u8 logErrors);
+void TexCompAllocHashKeySlot(void* poolObj, void* keyObj);
+void CharCompGrowableArray56Resize(u32* arrObj, u32 newCap, const char* freeTag, i32 allocTag);
+void* DataCacheTreasurePickerGetOrInsert(std::int64_t* mapObj, const u32* keyPair);
+void Db2HeapsortPairI32HiLo(char* firstPtr, char* lastPtr);
+std::int64_t CharCompHeapPush56ByCacheOrder(void* baseArray, std::int64_t topIdx, std::int64_t holeIdx, const void* insertElem, void* cacheMap);
+std::int64_t CharCompMedianOfThreeByCacheOrder(const void* aPtr, const void* bPtr, const void* cPtr, void* cacheMap);
+u32 CharComponentTextureSetPushBack(std::int64_t* vecObj, const void* elemPtr);
+float Db2CurveEvaluateDerivative(i32 curveId, float evalX);
+void* CvarFindAndSplitCommand(const char* inputCmd, const char** outCmdName, char* outArgsBuf, u32 outArgsCap);
+bool CasOpenFileByPathOrLocalOverride(const void* fileIdOrPath, std::int64_t* outFileHandle, char openFlags);
+void CharComponentApplyTabardEmblem(void* compObj, u32 emblemId, u32 borderColorId, std::int64_t unusedArg, u32 bgColorId, u32 iconColorId);
+std::int64_t CvarSystemInitialize(i32 createWtfDir);
+
+std::int64_t TactArchiveLookupSingle(const void* archiveObj, std::int64_t* outOffsetLen, void* outArchiveKey, const u8* queryKey);
+void* TagParseJsonToDocumentValue(void* outValue, void* inputStream, i32 modeFlag, std::int64_t unusedArg, void* schemaArg, void* allocArg);
+std::int64_t TactShardQueryClippedSpans(void* shardMgr, const void* keyPtr, const std::int64_t* queryRange, std::int8_t wantResident, void* outSpans, u32 outCap, u32* outCount, u8 keyFlags);
+void TactHeapsortPtrsByEntry40(void** firstPtr, void** lastPtr);
+void* TactMemoryFileRbTreeErase(u64* treeObj, u64* nodeObj);
+std::int64_t TactCompositeFileQuerySpans(u64* fileObj, void* queryDesc);
+void* TactPathAppendOrInvalidate(void* dstPath, const void* rhsPath);
+char TactContainerFormatIdxPath(char* outPath, u64 outCap, const char* baseDir, u8 bucketIdx, u32 indexVersion, char isTemp);
+void TactMergeSortPtrs9B(const void** firstPtr, const void** lastPtr, const void** scratchPtr);
+std::int64_t TactCompositeFileInitSegmentReader(void* fileObj, std::int64_t segIndex);
+void* TactDownloadSourceCopyCtor(void* dstSrc, const void* srcSrc);
+u64 TactPathFormatEscaped(const void* pathObj, char* outBuf, u64 outCap);
+std::int64_t TactArchiveLookupBatch(const void* archiveObj, const void* queryKeys, u64* outOffsetLens, void* outArchiveKeys, u64 count);
+void* TactChunkPoolVectorDeletingDtor(void* objPtr, char deleteFlags);
+void* TactStreamPoolScalarDeletingDtor(void* objPtr, char deleteFlags);
+void TactBlteWriteHeaderAndHash(void* blteWriter);
+std::int64_t TactShardWriteWithIndexRefresh(void* shardMgr, u32 shardIdx, i32 opArg1, i32 opArg2, std::int64_t payload, std::int64_t extraArg);
+u64 TactMakeHeap24WithComparator(void* firstPtr, void* lastPtr, void* cmpFn);
+std::int64_t TactPackageVerifyNodeContents(u64* pkgObj, std::int64_t callbackCtx, u64 nodeIndex);
+char TactShardFlushAllLocked(void* shardMgr, i32 arg2, i32 arg3, i32 flushCount, std::int64_t arg5, i32 arg6, i32 arg7);
+u32 TactSpanBudgetClamp1090(void* budgetObj);
+
+void* TelemetryTimeoutRegistryErase(u64* treeObj, u64* nodeObj);
+std::int64_t BnlDownloaderNotifyProgress(void* downloaderObj, const u64* serverInfoPtr, u32 bytesDelta);
+void* BnlDequeRotateIntrusivePtrRange(void* outIter, void* firstIter, void* middleIter, void* lastIter);
+void* TelemetryCallbackMapGetOrInsert(std::int64_t* mapObj, const u64* keyPtr);
+u64 TelemetryRequestHandlerSwapOrInvoke(u64* tableObj, u32 reqId, u64 handlerSlotAddr);
+char TelemetryStatsTreeEquals(const u64* lhsCur, const u64* lhsEnd, const u64* rhsCur, const u64* rhsEnd);
+std::int64_t BnlRpcDispatchByMethodOrService(u64* routerObj, u64 serviceId, const u32* reqHeader, u32 payloadLen, std::int64_t payloadPtr);
+void TelemetryStatsReset(u64* statsObj, const u64* timestampPtr);
+
 } // namespace wow
