@@ -7362,4 +7362,22 @@ void* AuroraDispatcherRegisterHandler(void* dispObj, u64 tokenId, void* handlerC
 void BnlHttpRequestResetAndRestart(void* reqObj);
 void* BnlDownloadStreamCtor(void* streamObj, void* ownerRef, void* callbackCtx, const void* streamParams, void* metricRef, void* userToken, void** sinkPtr, void* weakFetcher, void* weakClient);
 
+bool WowClientDB2LoadSection(void* dbObj, i32 dataStoreRef, i32 sectionIdx, u8 logErrors);
+double CharCustomizationBuildComponentSet(const i32* choiceInfo, i32 filterMask, u64* outCompSet, std::int8_t resetFlagged, std::int8_t resetAll, std::int8_t extraFlag);
+void* TelemetryPopPendingMessageBatch(void* queueObj, void* outBatchPair, u64 maxCount);
+bool TactFileSystemBatchQueryResidency(void** fsHolder, const void* const* entries, u32* outStates, u64* outSizes, u64 count);
+bool CharCustomizationValidateChoices(u32 raceId, i32 classOrMode, std::int8_t sexId, u32** choiceSlice, u32 validateMask, u32** outBadChoice);
+double CharDataRegisterLowercaseCallback(std::int64_t callbackPtr, const char* rawName);
+u32 FilePathCacheRegisterOrLookup(void* cacheObj, i32 explicitFileId, const char* rawPath, std::int64_t basePathOpt, std::int8_t updateMapping);
+void* DbIntBoundedListPush(std::int64_t* mapObj, i32 keyVal, i32 elemVal);
+
+std::int64_t TagJsonDeserializeTypedValue(void** ctxObj, u32* jsonVal, std::int64_t dstOffset, const void* typeMeta, std::int64_t fieldCtx);
+void* TactTukeyMedianOfNine24(void* outIter, void* beginIter, std::int64_t* endIter);
+void TagRegisterTypeMetadataArray(u32 count, const void* metaArray);
+void** TactEncodingCacheAcquireSlotByKey(void* cacheObj, void** outSlot, const u8* cKey, const u8* eKey, std::int64_t expectedTag, void* lockGuard);
+bool TactJsonWriteEscapedString(void*** writerPtr, const u8* strData, u32 strLen);
+u32 BnlDownloadSelectServerHost(void* selectorObj, void** serverSetPtr, void* downloadObj, i32 reqMode, void** outHost, u64* outCount, u64* outLimit);
+bool TagJsonDeserializeArrayOrBlob(void** ctxObj, const void* jsonVal, std::int64_t dstOffset, const void* arrayMeta);
+std::int64_t TagJsonDeserializeStructFields(void** ctxObj, u32* jsonVal, std::int64_t dstOffset, const void* structMeta);
+
 } // namespace wow
