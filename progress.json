@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 220268,
+  "total_functions": 220239,
   "matched_functions": 90762,
-  "equivalent_functions": 2891,
-  "wip_functions": 101477,
-  "total_bytes": 39751483,
+  "equivalent_functions": 2952,
+  "wip_functions": 101407,
+  "total_bytes": 39746760,
   "matched_bytes": 11831803,
-  "equivalent_bytes": 3347778,
-  "wip_bytes": 18939096,
-  "matched_percent_bytes": 29.7644,
-  "matched_percent_functions": 41.2053,
-  "rebuilt_percent_bytes": 38.1862,
+  "equivalent_bytes": 3382891,
+  "wip_bytes": 18906688,
+  "matched_percent_bytes": 29.768,
+  "matched_percent_functions": 41.2107,
+  "rebuilt_percent_bytes": 38.2791,
   "units": {
     "": {
       "total_f": 1415,
@@ -4838,13 +4838,13 @@
       "wip_f": 147
     },
     "src/game/block_132.cpp": {
-      "total_f": 882,
-      "total_b": 149954,
+      "total_f": 815,
+      "total_b": 134044,
       "matched_f": 49,
       "matched_b": 1013,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 618
+      "wip_f": 566
     },
     "src/game/block_133.cpp": {
       "total_f": 705,
@@ -4892,13 +4892,13 @@
       "wip_f": 711
     },
     "src/game/block_138.cpp": {
-      "total_f": 658,
-      "total_b": 228623,
+      "total_f": 635,
+      "total_b": 204697,
       "matched_f": 24,
       "matched_b": 874,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 508
+      "wip_f": 490
     },
     "src/game/block_139.cpp": {
       "total_f": 527,
@@ -5690,6 +5690,15 @@
       "matched_b": 1447,
       "equiv_f": 0,
       "equiv_b": 0,
+      "wip_f": 0
+    },
+    "src/game/bnl_scene_msg_serializer.cpp": {
+      "total_f": 23,
+      "total_b": 20727,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 23,
+      "equiv_b": 20727,
       "wip_f": 0
     },
     "src/game/bp_batch1.cpp": {
@@ -9083,6 +9092,15 @@
       "matched_b": 1299,
       "equiv_f": 0,
       "equiv_b": 0,
+      "wip_f": 0
+    },
+    "src/game/tommath_ops.cpp": {
+      "total_f": 38,
+      "total_b": 14386,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 38,
+      "equiv_b": 14386,
       "wip_f": 0
     },
     "src/game/tsba_hssp_mega.cpp": {
