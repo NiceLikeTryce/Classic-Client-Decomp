@@ -7577,4 +7577,63 @@ char TelemetryStatsTreeEquals(const u64* lhsCur, const u64* lhsEnd, const u64* r
 std::int64_t BnlRpcDispatchByMethodOrService(u64* routerObj, u64 serviceId, const u32* reqHeader, u32 payloadLen, std::int64_t payloadPtr);
 void TelemetryStatsReset(u64* statsObj, const u64* timestampPtr);
 
+void CharComponentSpliceIntrusiveList(i32* dstListObj, void* srcListObj, i32 spliceMode, std::int64_t* targetLink);
+void CharComponentAttachBackItemSlot26(void* compObj);
+bool CasReadFileDataOrLocalOverride(std::int64_t fileNameOrId, std::int64_t* outHandle, i32* outSize, u32 openFlags, i32 priorityArg);
+u32 FilePathCacheLookupIdByPath(void* cacheObj, const char* rawPath);
+void* CasStreamGetlineDelim(void* istreamObj, void* outSmallStr, char delim);
+char CharComponentCopySetup(void* dstComp, void* modelObj, const void* srcComp);
+u32 Db2CopyRecordStringFields(void* db2Obj, void* dstRecord, const void* srcRecord, char* outStrBuf, u32 strCursor);
+char CasAsyncReadFileById(i32 fileDataId, u64* callbackSlot, i32 arg3, i32 arg4);
+void* TexCompLayerVecUninitializedMoveA(void* srcFirst, void* srcLast, void* dstFirst);
+void* TexCompLayerVecUninitializedMoveB(void* srcFirst, void* srcLast, void* dstFirst);
+void* TexOpAreaVecMoveAssign(u64* dstVec, u64* srcVec);
+char CasInitializeContainerAndOverrideDir(i32 arg1, i32 arg2, i32 arg3, i32 arg4, i32 arg5, char flag6, const char* cfgStr, const char* overrideDir, std::int64_t logCtx, char flag10, char flag11);
+void* Db2ReadRecordFieldArrayU32(void* db2Obj, u32 fieldIndex, const void* recordPtr, void* outBuf);
+std::int64_t Db2BindSpellVisualBucketEntry(i32 visualId, const void* recordPtr, i32 filterId);
+char Db2LoadSectionTableData(u64* db2Obj, std::int64_t streamObj, u8 sectionFlag, u32 sectionIndex, u64* outIdArray, std::int64_t arg6, std::int64_t arg7);
+u32 TexCompU32VecPushBack(i32** vecObj, const char* valuePtr);
+char CasWriteErrorLogLines(std::int64_t fileHandle, u32 errorCode);
+
+std::int64_t TactShardReadVersionsOrScan(void* shardMgr, u32* outVersions, u32* outFlags, i32 arg4, std::int64_t arg5, char* outAllZero, std::int64_t arg7, std::int64_t arg8, std::int64_t arg9);
+void* TactPathConcatOrInvalidate(void* dstPath, const void* rhsPath);
+void* TactPathMoveAppendOrInvalidate(void* dstPath, void* rhsPath);
+u32 TactZipHeapSift24AndU32(std::int64_t* zipIter, std::int64_t holeIdx, std::int64_t heapLen, const void* valueElem);
+void* TactStdioFileOpenMode(void* fileObj, const wchar_t* filePath, i32 modeFlags);
+void* TactStaticArchiveIndexGroupCtor(void* groupObj, const char* groupName, const void* rootKey24, const void* archiveKeys, u64 archiveCount, std::int64_t extraCtx);
+std::int64_t TagVectorInsertElement(void* allocatorObj, const void* streamObj, std::int64_t fieldOffset, const void* fieldMeta, u32 insertIdx, std::int64_t srcValuePtr);
+u32 TactMultiProcIndexUpdateSpan(void* indexObj, const void* keyPtr, const std::int64_t* spanArgs, u8 flagA, u8 flagB);
+const char* TactErrorToString(i32 errCode);
+void* TactNamedObjectCtor(void* objPtr, const char* nameStr);
+void* TagStreamBufAdvanceOrRefill(void* readerObj);
+std::int64_t TactErrorEventUnregisterHandler(i32 eventId, std::int64_t handlerCtx);
+void* TactSharedHandleEntrySwapRange(void* firstPtr, void* lastPtr, void* dstPtr);
+std::int64_t TactHeapsort40WithFlag(void* firstPtr, void* lastPtr, char cmpFlag);
+void* TactErrorStatMapGetOrInsert(std::int64_t* treeObj, const i32* keyPtr);
+char TagParseJsonStreamWithCallback(void* inputStream, i32 modeFlag, std::int64_t unusedArg, std::int64_t userCtx, void* callbackFn);
+std::int64_t TactPathBuildSingleSegmentAndCompare(const void* segDesc, const void* rhsPath);
+void* TactPathSplitAfterDelimiter(void* srcPath, void* outTailPath, char delim);
+std::int64_t TactPsvFieldPtrVecPushBack(std::int64_t** vecObj, const std::int64_t* elemPtr);
+
+void BnlBitBufferWriteBits(u8* bitBuf, u64 bitOffset, u64 bitCount, u64 value);
+void TelemetryEmitTimingMetricGroup(i32* emitterObj, const char* metricName, const std::int64_t* timingStats, const void* tagPair);
+std::int64_t TelemetrySmallStrPtrHeapsort(void* firstPtr, void* lastPtr, u8 cmpFlag);
+void* BnlFreeListBlockVecEmplace(std::int64_t* vecObj);
+void* TelemetryPairStringMapFind(u64* treeObj, u64* outIter, const void* keyPair);
+void* BnlEndpointEntryCtor(void* entryObj, const void* addr28, const char* hostName);
+void TelemetryContextSerialize(const void* msgObj, void* codedOut);
+void* TelemetrySmallStrPtrMakeHeap(void* firstPtr, void* lastPtr, char cmpFlag);
+u32 TelemetryHeaderProtoByteSize(void* msgObj);
+void* TelemetrySmallStrPtrUnique(void** outIter, void* firstPtr, void* lastPtr);
+void* BnlThroughputSocketInfoMapGetOrInsert(std::int64_t* treeObj, const std::int64_t* keyPtr);
+void* BnlDownloadServerPtrNintherPivot(void* firstPtr, void* lastPtr);
+void* TelemetryStringMapFindInsertPos(u64* treeObj, u64* outPair, const void* keyStr);
+char BnlParseRpcPacketElements(const void* packetBuf, u64 packetLen, u64* outParsed);
+void TelemetryWmiQueryEnumerate(void* wmiObj, const wchar_t** queryPtr, u64* callbackSlot);
+char TelemetryNestedStringMapEquals(const u64* lhsCur, const u64* lhsEnd, const u64* rhsCur, const u64* rhsEnd);
+u64 BnlConnectRequestVecReserve(std::int64_t* vecObj, u64 newCap);
+std::int64_t BnlHttpFetcherScheduleTimeoutTask(std::int64_t* fetcherObj, std::int64_t reqHandle);
+std::int64_t BnlDownloadControllerDtor(u64* ctrlObj);
+std::int64_t WowBgsConnectionStartSession(void* connObj, std::int64_t arg2, wchar_t arg3);
+
 } // namespace wow
