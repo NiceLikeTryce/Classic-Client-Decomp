@@ -7478,4 +7478,48 @@ u8* TelemetryContextProtoClear(void* msgObj);
 std::int64_t BnlAsyncSocketPostCallbackTask(u64* sockObj, std::int64_t arg2, const std::int64_t* arg3Ptr, std::int64_t arg4, std::int64_t* taskSlotPtr);
 char BnlFormatDurationNanoseconds(const u64* nsPtr, wchar_t* outBuf, std::size_t outCap);
 
+std::int64_t Db2SerializeRecordWithStrings(i32 recordId, const void* recordData, const void* db2Obj, void* writerCtx);
+char CasLoadPatchManifestByKey(std::int64_t* containerObj, u8* outKey16, std::int64_t arg3, std::int64_t arg4, i32 patchIdx, std::int64_t arg6, i32 buildNum, u8* arg8, std::int64_t logCtx, char flagA, char flagB);
+std::int64_t CharComponentChoicesVecReserve(std::int64_t* vecObj, u64 newCap);
+std::int64_t Db2DeserializeRecordFromPacket(u64* db2Obj, void* packetCtx);
+void CharComponentApplyHairOrFacialGeoset(void* modelObj, void* compObj, u32 slotKind, u32 styleId);
+void CvarApplyDefaultOrPendingValue(void* cvarObj);
+std::int64_t DataCacheRemoveListenersByToken(void* cacheObj, i32 keyId, std::int64_t tokenId);
+void BlzFunctionSwapSlots(u64* lhsSlot, u64* rhsSlot);
+std::int64_t CharComponentUpdateHelmAttachment(void* compObj, i32 itemParam, const void* itemRec, i32 flags);
+void Db2GlobalRegistryClearAndNotify();
+void DataCacheRegisterNameAliasEntry(void* cacheObj, std::int64_t keyId, const char* entryPayload);
+void DataCacheRegisterRealmAliasEntry(void* cacheObj, std::int64_t keyId, const char* entryName);
+void* QuestCacheHashMapGetOrInsert(std::int64_t* mapObj, const i32* keyPtr);
+void TexCompKeyU16MapRehash(void* mapObj, u64 minBuckets);
+void TexCompKeyTextureMapRehash(void* mapObj, u64 minBuckets);
+std::int64_t CharReplaceableMaterialVecReserve(std::int64_t* vecObj, u64 newCap);
+std::int64_t CvarRegisterWithCallbackThunk(i32 nameHash, i32 descHash, i32 flags, i32 defaultVal, std::int64_t callbackPtr, i32 category, char flag7, std::int64_t userData, char flag9);
+
+void TagBinaryReadCStringToBuffer(void* readerObj, std::int64_t fieldOffset);
+void* TactContainerExecuteRequest(void* containerObj, void* outResult, const void* reqDesc);
+std::int64_t TactMakeHeap40(void* firstPtr, void* lastPtr);
+std::int64_t TactSharedMemAllocRegion(i32* headerObj, void* outSpan, u32 reqLen, u32 alignVal, u32 minSplit);
+std::int64_t TactContainerQuerySpans(void* containerObj, const u8* keyBuf, const u64* reqRange, u8 wantResident, void* outSpans, u64 outCap, u64* outCount);
+std::int64_t TactSortHeap40(void* firstPtr, void* lastPtr);
+std::int64_t TactIndexBinarySearchEntry(const void* indexObj, void* outEntry, const u8* keyBytes, void* outFullKey);
+std::int64_t TactStreamCompressStep(void* stateObj, const u8* inBuf, std::int64_t* inOutRead, u8* outBuf, std::int64_t* inOutWritten, u8 flushFlag);
+void* TactDownloadEntryCopyCtor(void* dstEntry, const void* srcEntry);
+void* TactPathCopyAssign(void* dstPath, const void* srcPath);
+void* TactDispatcherActionVecEmplace(std::int64_t* vecObj, const u64* weakDispPair, u64* actionSlot, const u32* errPtr, const u32* tagPtr);
+void TactHeapsortPtrsByMemcmp(void** firstPtr, void** lastPtr, u32 keyLen);
+void TactContainerLruShardVecMoveFree(u64* vecObj, void* dstArray);
+
+u64 TelemetryPendingMsgVecPushBack(u64* vecObj, const u64* spPair);
+bool TelemetryClientConfigEquals(const u64* lhsCfg, const u64* rhsCfg);
+u64* TelemetryHttpSessionCtor(u64* sessionObj, std::int64_t arg2, std::int64_t arg3, std::int64_t arg4, std::int64_t arg5, const u64* ownerSp, const u64* auxSp);
+std::int64_t* BnlAsyncDispatchTaskCreate(std::int64_t* outTask, std::int64_t arg2, i32** flagPtrPtr, const std::int64_t* execWeakPair, std::int64_t* innerTaskSlot);
+void BnlHttpFetcherDispatchPending(u64* fetcherObj);
+void TelemetryHttpHeadersSetKeepAlive(void* headerMapObj);
+void TelemetryPendingMsgTreeInsertRange(std::int64_t* treeObj, const u64* firstPair, const u64* lastPair);
+void BnlHttpFetcherRequeueRequest(void* fetcherObj, const std::int64_t* reqObj, i32 errCode);
+void* BnlAsyncSocketResolverCtor(void* resolverObj, std::int64_t arg2, const char* hostName, const std::int64_t* ownerPtr, const u64* weakPair);
+char TelemetryHmacMd5Init(std::int64_t* hmacCtx, const void* keyData, u64 keyLen);
+void TelemetrySmallStrPtrSortHeap(char* firstPtr, char* lastPtr, std::int8_t cmpFlag);
+
 } // namespace wow
