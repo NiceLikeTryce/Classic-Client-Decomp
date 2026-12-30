@@ -8197,4 +8197,28 @@ u64 SceneWindowTextureVecReserve(void* rawVec, u64 newCap);
 void* UnitTargetDebugVecMoveAssign(void* rawDst, void* rawSrc);
 void* AccountServiceCbMoveCtor(void* rawDst, void* rawSrc);
 
+// Wave 50 Tier 1 [data] Function Declarations (14 zero-overlap functions, 20,337B)
+void Dct16ButterflySplitPair(float* outHi, float* outLo, const float* in);
+void PbTokenizerConsumeComment(void* rawTok, void* rawOutComment);
+bool PhysicsBvhBuildMesh(void* rawBvh, void* rawOutMesh, const void* rawInput);
+u64 PhysicsTransformShapeBatchA(
+    void* src, void* world, void* outBatch, const void* desc, std::int64_t a5,
+    std::int16_t a6, std::int64_t a7, void* xform, std::int64_t a9, char clearFlag);
+u64 PhysicsTransformShapeBatchB(
+    void* src, void* world, void* outBatch, const void* desc, std::int64_t a5,
+    std::int16_t a6, void* xform, std::int64_t a8);
+u32 PbTokenizerConsumeNumber(void* rawTok, char startsWithZero, char startsWithDot);
+
+void TerrainClipPolygonAgainstPlane(
+    const void* rawVerts, const void* rawUvs, const float* rawAttrs, u32 count,
+    void* rawOutVerts, void* rawOutUvs, float* outAttrs, u32* outCount,
+    const float* plane, float eps, i32 keepOnPlane);
+void GlueLoginDisconnect();
+void TerrainBuildChunkIndices(const u8* chunkHdr, const u16* holeMask, void* unused, u16* outIdx);
+void ConfigSaveKeyListAtomic(const char* path, const void* rawList);
+void PbFormatProtoFieldLine(const void* rawField, u32 fieldIdx, void* rawOut);
+void* CmdLineQuoteIfSpaces(void* unused, void* rawOut, const void* rawSlice);
+void DspLowPassProcessRamp(void* rawDsp, float* inBuf, float* outBuf, u32 frames, i32 channels);
+void* M2ShadowRtAllocModelUpdate(void* rawDeque);
+
 } // namespace wow
