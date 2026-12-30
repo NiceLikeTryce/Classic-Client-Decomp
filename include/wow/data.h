@@ -7435,4 +7435,47 @@ u32 TagBinaryMeasureTypedValue(void** ctxObj, const u32* srcData, const void* ty
 char** TelemetrySplitStringViewByDelims(char** outVec, const std::int64_t* inputView, const char* delims);
 std::int64_t TelemetryRegisterUuidCallback(void* registryObj, void* fnSlot);
 
+std::int64_t Db2Introsort16ByPairI32(char* first, char* last, std::int64_t depthLimit, u8 extraArg);
+std::int64_t CharComponentHeapSift56(void* baseArray, std::int64_t holeIndex, std::int64_t heapLen, const void* insertElem, void* cmpFn);
+char* Db2LowerBoundCompressedU8Field(char* first, char* last, std::int64_t recordPtr);
+std::int64_t Db2RebuildSortedRecordIndex(void* db2Obj);
+void* DbCacheFinalizeAndFlushFile();
+char** Db2DuplicateVecInsertGap(std::int64_t* vecObj, char** outSpan, char* insertPos, std::int64_t count);
+float Db2CurveEvaluateBezierDeCasteljau(const float* controlPoints, u64 pointCount, double evalX);
+std::int64_t CasDownloadModifiedDataFiles(void* containerObj);
+std::int64_t* CasUnregisterAllCallbacksForHandle(std::int64_t handleId);
+std::int64_t CharComponentApplyModelTextures(void* compObj);
+void* CharCustomizationOptionCopyAssign(void* dstOpt, const void* srcOpt);
+
+std::int64_t TactHotCacheTryRecordSample(void* cacheObj, const u8* keyBytes, u64 itemSize);
+std::int64_t TactSpanTreeQueryKeyResidency(const void* treeObj, const u8* keyBytes, void* outResidency);
+char TagDispatchJsonDecodeByTypeId(void* inputStream, i32 modeFlag, std::int64_t unusedArg, u32 typeId, void* outObj);
+std::int64_t TagTextWriteIntegerField(void* writerObj, const u16* valuePtr, const void* typeMeta);
+std::int64_t TactLz4DecompressFast(const u8* srcBuf, u8* dstBuf, i32 outputSize);
+std::int64_t TactIntrosort16ByU64(char* first, char* last, std::int64_t depthLimit, u8 extraArg);
+std::int64_t TactVerifyCompressedStreamMd5(const void* keyBuf, std::int64_t encodedSize, void* outMd5Key, u64* outDecodedSize, void* containerObj, std::int64_t readFlags);
+void TagJsonWriteArrayOrBlob(void* writerObj, const u32* dataPtr, const void* typeMeta);
+std::int64_t TagBinaryWriteUnionVariant(void* writerObj, std::int64_t baseAddr, const void* unionMeta, u32 variantIndex);
+std::int64_t TactSpanPartitionQueryRanges(void* unusedObj, const u64* queryRange, const void* spanListObj, void* outRanges, std::int8_t wantResident, u32 outCap, u32* outCount);
+std::int64_t TagRelocateOffsetsInPlace(const void* ctxObj, std::int64_t baseAddr, const i32* typeMeta);
+std::int64_t TactFileSystemRemoveRecursive(void* fsObj, std::int64_t flags, const void* pathObj);
+std::int64_t TactZipHeapsort24AndU32(void* firstIter, void* lastIter, std::int8_t cmpFlag);
+u64 TactKeyVectorResize(std::int64_t* vecObj, u64 newCount);
+
+void BnlAsyncEventDispatchWeakHolder(u64* holderObj, const i32* eventData, std::int64_t arg3, std::int64_t arg4, std::int64_t arg5);
+std::int64_t BnlProtobufHandlerMapRegister(void* mapObj, u64 handlerFnAddr);
+void BnlServerSetApplyAddressList(void* serverSetObj, const void* addrListHead);
+void BnlBitBufferMoveBits(u8* bitBuf, u64 srcBegin, u64 srcEnd, u64 dstBegin);
+std::int64_t BnlDownloadServerPtrIntrosort(char* first, char* last, std::int64_t depthLimit, u8 extraArg);
+u64 BnlThroughputSocketRequestQuota(void* netObj, u64* sockEntry, i32 waitType, u64 reqBytes, const u64* nowTimePtr);
+void BnlHttpConnectionStartConnect(void* connObj);
+char BnlHttpConnectionCancelRequest(void* connObj, std::int64_t reqHandle);
+void* BnlThroughputSocketPollSetCtor(void* pollSetObj, const u64* netWeakPair, const std::int64_t* ownerPtr);
+std::int64_t BnlHttpConnectionOnErrorCleanup(void* connObj, u32 errCode);
+void* TelemetryHttpResponseGetEtagHeader(void* outSmallStr, void* responseObj);
+void* TelemetryFilterPendingMessagesToTree(void* filterObj, void* outTree, const u64* srcTree);
+u8* TelemetryContextProtoClear(void* msgObj);
+std::int64_t BnlAsyncSocketPostCallbackTask(u64* sockObj, std::int64_t arg2, const std::int64_t* arg3Ptr, std::int64_t arg4, std::int64_t* taskSlotPtr);
+char BnlFormatDurationNanoseconds(const u64* nsPtr, wchar_t* outBuf, std::size_t outCap);
+
 } // namespace wow
