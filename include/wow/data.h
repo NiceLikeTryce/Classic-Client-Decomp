@@ -7006,4 +7006,83 @@ void* TelemetryContextInitSdkName(void* ctxObj);
 Db2SharedPtrPair* TelemetryCreateProcessIdEventShared(Db2SharedPtrPair* outPair, i32 pid);
 void* TelemetryContextMutableHostInfo(void* ctxObj);
 
+// =========================================================================
+// Wave 16: DB2 Queries, TACT/PSV/Shmem, BNL WebSocket/Telemetry & blz::unique_ptr Factories
+// =========================================================================
+struct BlzChainedHashMapHeader32 {
+    u64 bucketCount;               // +0x00
+    void** buckets;                // +0x08
+    u64 itemCount;                 // +0x10
+    u32 loadFactorBits;            // +0x18
+    u32 pad1C;                     // +0x1C
+};
+static_assert(sizeof(BlzChainedHashMapHeader32) == 32, "BlzChainedHashMapHeader32 size");
+
+double Se3BusInitFromDb2Record(void* db2Record, std::int8_t parentBusIdx, u8 isChild);
+u64 Db2ComparePairedCharSpecRanks(u32 tableKey, i32 targetSpecId, u8 matchTag);
+u64 LuaGetDb2SkillMatchCounts(void* luaState);
+u32 Db2LookupSingleU16ByKey(u32 keyId);
+void* Db2LookupMake144Variant(void);
+void* Db2RangeQuerySnapshotCopy(void* srcRange, void* dstRange);
+void* Db2LookupCloneAndInit144(const void* srcLookup);
+u32 Db2LookupCountByForeignKey(const void* db2Table, u32 foreignKey);
+void** TactCompletionHandlerCreate(void** outHandle, void** inArgs, u32* outError);
+void TactEncodingHandlerSetAsyncPool(void* handlerObj, u8 enablePool);
+u64 PsvMetadataFieldSetValues(void* fieldObj, u64 count, const u64* values);
+u8 TactDynamicStorageValidateSpanSegment(const void* storageObj, u64 offset, u32 length, u32* outSegment);
+u32 TactStaticArchiveIndexLoadAllBlocks(void* indexObj);
+u32 BnlShmemFileFlushMappedRange(void* shmemFile, void* viewAddr, u64 byteLen);
+u64 PsvReaderLogIncorrectColumnType(const void* readerObj, const char* colName);
+void* TactStaticArchiveIndexReadSingleBlock(void* indexObj, u32 blockIdx, i32* outStatus);
+u64 TactDecoderCryptSeek(void* decoderObj, u64 a2, u64 a3, u64 a4);
+u64 PsvMetadataFieldSetSingleValue(void* fieldObj, u64 value);
+
+u64 WowWebSocketStepHandshake(void* wsObj, u8* outBusyFlag);
+u8 BnlTlsCssFilterCleanup(void);
+u64 TelemetryServiceBeginShutdown(void* svcObj, u32 reasonCode);
+u64 BnlCheckoutWindowOnPageLoaded(void* winObj, const char** pageUrlPtr, void* pageResult);
+u64 BnlStdSocketSetBlockingFlag(void* netObj, u64 sockHandle, u8 blocking);
+Db2SharedPtrPair* BnlAllocNamedTagShared(Db2SharedPtrPair* outPair, const void* srcTag);
+u64 BnlThroughputPollSetNotifyWait(void* pollSetObj, const u64* timeoutNsPtr);
+void TelemetryMetricSetCopyStringField(void* msgObj, const void* srcSmallStr);
+void** TelemetryAllocListStateShared(void** outTriple, void* extraCtx);
+Db2SharedPtrPair* BnlAllocContext152Shared(Db2SharedPtrPair* outPair);
+void* TelemetryMetricSetAllocEmpty(void);
+void* TelemetryResponseProcessorTakePending(void* procObj, void* outVec24);
+u8 TelemetryServiceGetProfilingData(void* svcObj, i32 keyId, void* outPair16);
+u64 TelemetryServiceStateStartFailed(void* mgrObj, std::int64_t durationMs);
+u64 BnlThroughputPollSetNotify(void* pollSetObj);
+u64 TelemetryServiceStateEndFailed(void* mgrObj, std::int64_t durationNs);
+void* TelemetryEnvelopeMutableContext(void* envObj);
+void* BnlActionFreeListAllocAligned(void* listObj, std::int64_t byteSize);
+
+void** BnlMakeServiceStartupConfigUniquePtrRef(void** outPtr, const BlzChainedHashMapHeader32* srcMap, void** ctxPtr);
+void** BnlMakeServiceStartupConfigUniquePtrVal(void** outPtr, const BlzChainedHashMapHeader32* srcMap, void* ctxVal);
+u64 BnlSplineToggleAuxPayload20Unique(void* ownerObj, u8 enableFlag);
+void** BnlSplineCloneFilterVecUnique(void** outPtr, const void* srcVec);
+void** BnlMakeUnique192MoveTwo(void** outPtr, void** srcA, void** srcB);
+void** BnlMakeUnique184MoveOne(void** outPtr, void** srcA, void** argB);
+void** BnlMakeUniqueZeroU32Array(void** outPtr, u64 count);
+void** BnlSplineAssignHeader32Unique(void* ownerObj, const void* src32);
+u64 BnlSplineAssignVec12Unique(void* ownerObj, const void* src12);
+void BnlSplineEnsureContainer48Unique(void* ownerObj);
+u64 BnlSplineAssignQuat16Unique(void* ownerObj, const void* src16);
+void** BnlMakeUniqueZero64(void** outPtr);
+void** BnlMakeUniqueFlagged32(void** outPtr, const u8* flagPtr);
+void** BnlMakeUniqueCopy32(void** outPtr, const void* src32);
+void** BnlMakeUniqueCopy12(void** outPtr, const void* src12);
+void** BnlMakeUnique192FromArg(void** outPtr, void* arg);
+void** BnlMakeUnique200FromArg(void** outPtr, void* arg);
+void** BnlMakeUnique128FromArg(void** outPtr, void* arg);
+void** BnlMakeUnique24FromU32(void** outPtr, const u32* valPtr);
+void** BnlMakeUniqueZero48A(void** outPtr);
+void** BnlMakeUniqueZero48B(void** outPtr);
+void** BnlMakeUniqueCopy16(void** outPtr, const void* src16);
+void** BnlMakeUniqueVtbl24(void** outPtr);
+void** BnlMakeUniqueZero32A(void** outPtr);
+void** BnlMakeUniqueZero20(void** outPtr);
+void** BnlMakeUniqueZero32B(void** outPtr);
+void** BnlMakeUniqueZero12(void** outPtr);
+void** BnlMakeUniqueZero16(void** outPtr);
+
 } // namespace wow
