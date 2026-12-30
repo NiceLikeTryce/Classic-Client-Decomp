@@ -6733,4 +6733,98 @@ u64 Db2VecReserveU64(Db2SmallVecBase12* vec, u64 newCap);
 u64 Db2VecReserveU32(Db2SmallVecBase12* vec, u64 newCap);
 void** TactArmadilloHandlerCreate(void** outHandler, const void* initCfg, u32* outErr);
 
+// ============================================================================
+// Wave 13 Tier 1 [data] Shared Blueprints (45 clean zero-overlap funcs = 23.2KB)
+// ============================================================================
+
+struct Db2ProcsPerMinuteStats13 {
+    float hasteFactorA;            // +0x00
+    float hasteFactorB;            // +0x04
+    float hasteFactorC;            // +0x08
+    float hasteFactorD;            // +0x0C
+    float critPctA;                // +0x10 (16)
+    float critPctB;                // +0x14 (20)
+    float critPctC;                // +0x18 (24)
+    u32 classMaskIdx;              // +0x1C (28)
+    i32 specId;                    // +0x20 (32)
+    u32 raceMaskIdx;               // +0x24 (36)
+    i32 itemLevel;                 // +0x28 (40)
+    u32 scaleArgA;                 // +0x2C (44)
+    u32 scaleArgB;                 // +0x30 (48)
+    u32 scaleArgC;                 // +0x34 (52)
+    u8 flag38;                     // +0x38 (56)
+    u8 pad39[7];                   // +0x39..+0x3F
+    const u32* auraIdList;         // +0x40 (64)
+    u64 auraIdCount;               // +0x48 (72)
+};
+static_assert(offsetof(Db2ProcsPerMinuteStats13, auraIdList) == 64, "Db2ProcsPerMinuteStats13::auraIdList");
+static_assert(offsetof(Db2ProcsPerMinuteStats13, auraIdCount) == 72, "Db2ProcsPerMinuteStats13::auraIdCount");
+
+struct Db2MapLoadingQuery13 {
+    i32 mapId;                     // +0x00
+    float posX;                    // +0x04
+    float posY;                    // +0x08
+    float posZ;                    // +0x0C
+    u8 hasPosition;                // +0x10 (16)
+    u8 pad11[3];                   // +0x11..+0x13
+};
+static_assert(offsetof(Db2MapLoadingQuery13, hasPosition) == 16, "Db2MapLoadingQuery13::hasPosition");
+
+struct Db2IndexedPoint20_13 {
+    u32 data[4];                   // +0x00..+0x0F
+    u32 flag10;                    // +0x10
+};
+static_assert(sizeof(Db2IndexedPoint20_13) == 20, "Db2IndexedPoint20_13 size");
+
+// Wave 13 Tier 1 [data] Function Declarations (45 clean zero-overlap funcs = 23.2KB)
+u32 Db2CalculateSpellProcsPerMinute(u32 ppmId, const Db2ProcsPerMinuteStats13* stats, void* calcLog, float* outRate);
+u32 Db2SelectSpellConditionalVisual(u32 spellVisualId, u32 spellId, const u64* casterGuid, u8 allowPlayerCheck);
+double Db2UpdateAreaTriggerSpellVisuals(void* areaTrigger, u64 arg2, u64 arg3, u64 arg4);
+bool Db2CheckUnitSpellConditionList(void* unitObj, i32 listId, i32* outError, u32* outMatchedId);
+u32 Db2GetLoadingScreenForMap(const Db2MapLoadingQuery13* query);
+void Db2ApplyGeosetSectionsForModel(void* modelObj, void* displayRec, const u32* raceKeyPtr);
+double Db2LoadUnitAuraVisualGroups(void* auraVisualMgr);
+u32 Db2CollectIndexedPoints20(i32 groupId, Db2IndexedPoint20_13* outPoints, u32 maxPoints);
+void Db2DestroySoundTreeNodeRecursive(std::int8_t nodeIdx);
+u32 Db2LookupLinkedRecordStatSum(u32 recId);
+u32 Db2SelectHighestPriorityLinkedId(const void* parentRec);
+double Db2UpdateAppearanceOverrideFlag(void* ownerObj, u32 itemAppearanceId, i32 expectedVal);
+void WowClientDb2BaseDtor(void* db2Obj);
+u64 Db2MoveAssignU32SmallVec(Db2SmallVecBase12* dst, Db2SmallVecBase12* src);
+void* Db2CopyConstructRangeQueryBuf(void* dstBuf, const void* srcBuf);
+void* Db2LookupHashMapCreateA();
+void* Db2LookupHashMapCreateB();
+void* Db2LookupHashMapCreateC();
+
+u32 TactClientHandlerCreateStorage(void* clientHandler, const void* initCfg);
+u8 BnlShmemMutexLockWait(void* mutexHandle, u32* outWinErr, u8* outAbandoned);
+void* TactClientPatchManifestCopyCtor(void* dstObj, const void* srcObj);
+u32 TactDecoderFrameGetInputSpan(const void* frameObj, u64 outOff, u64 outLen, u64* outInOff, u64* outInLen);
+u32 BlzFileBufUnderflowRead(void* fileBufObj);
+void* TactFreeListAllocNode40();
+void* BnlFreeListAllocatorAlloc(void* allocObj, u64 elemSize);
+u32 TactStaticArchiveIndexVerifyFile(const void* pathObj);
+u8 TactClientHandlerCancelInitialize(void* clientHandler);
+void* TactMultiProcIndexCreateHeader(i32 version, u64 arg2);
+char* TactContainerBaseIndexResolveRoot(void* indexObj, const char* rootPath);
+void TactDecoderZEnsureInitialized(void* decoderObj);
+
+void** BnlReadSubjectNameAlternatives(void*** loggerOwner, void** outPtr, const void* certCtx);
+u64 TelemetrySharedCallbackReset(void* targetObj, u64 functorPtr);
+void* TelemetryEnvelopeFinalizeProgram(void* msgBuilder, void* outProto);
+void** BnlCreateTlsSessionUnique(void** outPtr, void* cfgObj);
+bool TelemetryRetryPolicyUpdateMaxMsgSize(void* policyObj, const void* cfgObj);
+u32 BnlStdSocketBindAddress(void* sockNet, u64 sockHandle, const void* addrObj);
+void* TelemetryMessageProcessorTakeTimedOut(void* procObj, void* outBatch);
+void* TelemetryMessageEnqueuerEnqueueWithMeta(void* enqueuerObj, void* outStatus, const void* nsName,
+                                              const void* msgName, const void* payloadObj, const void* metaObj);
+void* TelemetryMessageEnqueuerEnqueueSimple(void* enqueuerObj, void* outStatus, const void* nsName,
+                                            const void* msgName, const void* payloadObj);
+void* BnlHttpStreamResetUniqueBuf(void* streamPair);
+void* BnlWebSessionContextCtor(void* selfObj, void* ownerPtr, const void* strA, const void* strB, const void* strC);
+u64 BnlStdNetworkAcceptorDestroy(void* acceptorObj);
+u32 BnlStdSocketListen(void* sockNet, u64 sockHandle);
+void BnlDownloadServerSetOnResolveA(void* resolveOp);
+void BnlDownloadServerSetOnResolveB(void* resolveOp);
+
 } // namespace wow
