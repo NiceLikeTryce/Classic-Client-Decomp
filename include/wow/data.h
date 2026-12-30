@@ -7743,4 +7743,49 @@ std::int64_t TelemetryCallbackHashMapGetOrInsert(std::int64_t* mapObj, const u64
 char TelemetryValidateContextString(const u64* strObj);
 const void**** TelemetryUniqueSortedStringPtrs(const void**** outEndPtr, const void*** firstPtr, const void*** lastPtr);
 
+u64 M2InitAllDataSections(void* modelObj, u32* errOut);
+void* Db2ProjectWorldToUiMapPos(void* outPos, i32 mapId, const float* worldXY);
+u64 Db2QuerySpellVisualAnimDuration(void* visualOwner, i32 kitId);
+u64 ScriptUnitDisplayPlaySoundKit(void* displayObj, u32 soundKitId, char useVoice, u8 soundType, char checkFilter);
+u64 UnitDisplayUpdateAnimKitChannel(void* displayObj, std::int8_t slotType, i32 setFlag, u32 notifyArg, u32 animFlags, u32 animIdA, u32 animIdB, i32 variation);
+u64 Db2PreloadChainedSoundRecords(u32 startRecordId);
+u64 Db2RebuildRecordIndexU16(void* tableObj);
+u64 Db2CollectSpellScalingEntries(void* outVec, std::int64_t arg2, u32 recordId, std::int64_t arg4);
+u64 Db2RebuildRecordIndexU8(void* tableObj);
+void* Db2LowerBoundCurveKeyU8(void* firstEntry, void* lastEntry, const void* recordFieldPtr);
+u64 AudioStreamQueuedCallbackEmplace(void* vecObj, void* itemPtr);
+bool FrameValidateRestrictedAction(i32 actionId, void* frameObj, const char* callerName, void* luaState);
+u64 Db2IntHashMapUpsert(void* hostObj, i32 key, i32 value);
+void* Db2SelectActionSlotSpell(i32 slotIdx);
+float ComputeBallisticFlightTime(float launchAngle, float speed, const float* deltaPos, float gravity);
+void* UnitComputeOverheadAnchorPos(const void* unitObj, void* outPos);
+
+u32 TactVfsCFileReadWithPatchFallback(void* readState, void* queryCtrl, void* vfsCtx);
+u32 TactKeyMappingOpenIndexFile(const char* utf8Path, void** outFilePtr, i32* outFd);
+u32 TactActionWaitForSlotCompletion(void* actionMgr, u64 actionId);
+void* TactPatchStorageArenaOp(void* arenaObj, void* outResult, void* opReq);
+u32 TactDecoderGetFrameBoundaries(const void* decoderObj, u64 logicalOffset, u64* outCompOff, u64* outDecompOff, u64* outCompLen, u64* outDecompLen);
+u32 TactAsyncStreamerOpenFileWrapper(void* streamerObj, void* outFileHandle, const char* pathStr, void** innerHandlePtr);
+char TactKeyMappingFormatIdxFilename(char* outBuf, u64 outCap, const char* dirPath, u8 bucketIdx, u32 version, char isTemp);
+char TactEncodedFileQueryResidencySpan(void* fileObj, void* spanPair);
+u64 TactPsvMetadataFieldPackStrings(void* fieldObj);
+u32 TactKeyringLoadFromFilePath(void* keyringObj, const char* pathStr);
+u64 TactStorageSubComponentDtor(void* compObj);
+void* TactStorageBuildSubPath(void** outStrPtr, const char* baseDir, const char* suffix);
+void TactSlabPoolReleaseNode104(void* unusedCtx, void* nodePtr);
+void TactKeyMappingLogRetrySummary();
+
+u64 TelemetryPurchaseProtoMergeFrom(void* dstMsg, const void* srcMsg);
+void* BnlServiceSessionManagerDtor(void* mgrObj);
+void TelemetryMetricSetAppendStandardTags(void* metricList, const void* contextObj);
+u64 BnlHttpFetcherProcessResponseHeaders(void* fetchObj);
+u64 TelemetryWorkerEnsureThreadStarted(void* workerObj);
+void* BnlThroughputTagInfoMapGetOrInsert(void* treeObj, const u64* keyPtr);
+u64 BnlTlsNetworkConnectionDtor(void* connObj);
+u32 BnlTlsNetworkFilterCreate(void** outFilterPtr, std::int64_t cfgArg);
+u32 TactFileQueryStatMetadata(void* fileTreeObj, void* outStat, std::int64_t pathArg);
+void* BnlServiceStartupConfigMoveCtor(void* dstObj, void* srcMap, std::int64_t cfgArg);
+void* BnlWebsocketImplScalarDtor(void* wsObj, char deleteFlags);
+u64 TactStreamCipherProcessOffsetBlock(const void* keyPtr, void* dataBuf, const u8* ivSpec, u64 streamOffset, u64 dataLen);
+
 } // namespace wow
