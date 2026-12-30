@@ -7198,4 +7198,35 @@ void BlpCompPorterDuffPreserveThenPorterDuffPreserve(const BlpTexOpRegionHeader*
 void BlpCompPremulOverThenPorterDuffPreserveAlpha(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
 void BlpCompPaletteLutThenPorterDuffZeroRgbAlpha(const BlpTexOpRegionHeader* region, void* texA, void* texPal, void* texDst);
 
+void BlpCompOverlayDualPath(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarOverlayThenOverlay(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarOverlayThenHardLight(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarHardLightThenHardLight(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarHardLightThenOverlay(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarPorterDuffZeroRgbThenOverlay(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarPorterDuffZeroRgbThenHardLight(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarHardLightThenScreen(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarScreenThenOverlay(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarOverlayThenScreen(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarPorterDuffPreserveThenHardLight(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarScreenThenScreen(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarPorterDuffZeroRgbThenScreen(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarPorterDuffZeroRgbThenPorterDuffZeroRgb(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarPorterDuffPreserveThenScreen(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarOverlayThenMod1x(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarOverlayThenMod2x(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarHardLightThenMod1x(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarHardLightThenMod2x(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarMod1xThenOverlay(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarMod2xThenOverlay(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarPorterDuffZeroRgbThenPorterDuffPreserve(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarDesaturateThenHardLight(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarOverlayThenAddAb(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarHardLightThenAddAb(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarAddAbThenOverlay(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarPorterDuffZeroRgbThenMod1x(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarPorterDuffZeroRgbThenMod2x(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarOverlayThenPorterDuffZeroRgb(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScalarDesaturateThenOverlay(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+
 } // namespace wow

@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 223464,
+  "total_functions": 223395,
   "matched_functions": 90731,
-  "equivalent_functions": 1671,
-  "wip_functions": 105066,
-  "total_bytes": 39949257,
+  "equivalent_functions": 1701,
+  "wip_functions": 104985,
+  "total_bytes": 39945812,
   "matched_bytes": 11825755,
-  "equivalent_bytes": 2242826,
-  "wip_bytes": 20006216,
-  "matched_percent_bytes": 29.6019,
-  "matched_percent_functions": 40.6021,
-  "rebuilt_percent_bytes": 35.2161,
+  "equivalent_bytes": 2287768,
+  "wip_bytes": 19967569,
+  "matched_percent_bytes": 29.6045,
+  "matched_percent_functions": 40.6146,
+  "rebuilt_percent_bytes": 35.3317,
   "units": {
     "": {
       "total_f": 1418,
@@ -1190,6 +1190,15 @@
       "matched_b": 0,
       "equiv_f": 28,
       "equiv_b": 45395,
+      "wip_f": 0
+    },
+    "src/data/blp_tex_compositors_w20.cpp": {
+      "total_f": 30,
+      "total_b": 44942,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 30,
+      "equiv_b": 44942,
       "wip_f": 0
     },
     "src/data/blz_unique_ptr_factories_w16.cpp": {
@@ -2453,22 +2462,22 @@
       "wip_f": 505
     },
     "src/game/block_025.cpp": {
-      "total_f": 359,
-      "total_b": 168741,
+      "total_f": 350,
+      "total_b": 163986,
       "matched_f": 0,
       "matched_b": 0,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 215
+      "wip_f": 208
     },
     "src/game/block_026.cpp": {
-      "total_f": 530,
-      "total_b": 206636,
+      "total_f": 440,
+      "total_b": 163004,
       "matched_f": 1,
       "matched_b": 5,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 415
+      "wip_f": 341
     },
     "src/game/block_027.cpp": {
       "total_f": 1549,
