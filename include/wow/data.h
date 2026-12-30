@@ -8221,4 +8221,20 @@ void* CmdLineQuoteIfSpaces(void* unused, void* rawOut, const void* rawSlice);
 void DspLowPassProcessRamp(void* rawDsp, float* inBuf, float* outBuf, u32 frames, i32 channels);
 void* M2ShadowRtAllocModelUpdate(void* rawDeque);
 
+// Wave 51 Tier 1 [data] Function Declarations (13 zero-overlap functions, 12,448B)
+void PhysicsSolveIslandsDispatch(void* rawWorld, const void* rawCfg);
+u32 MidiTrackAdvanceEvents(void* rawTrack, u8 emitFlag);
+void FmodBuildHuffmanCodes(u8* state, i32 treeIdx, i32 symCount, i32 maxBits, i32 useExisting);
+void PhysicsBvhQueryBoxMask(const u8* rawTree, void** rawCtx, const void* rawBox, u8 mask);
+u32 PhysicsAllocBodySlot(void* rawWorld, const void* desc);
+
+void* JamDebugEventReportAssign(void* rawDst, const void* rawSrc);
+void* SockAddrParseHostPort(void* rawOut, const char* input);
+u64 TooltipSetItemParamsVecReserve(void* rawVec, u64 newCap);
+void HttpParseCacheControlHeader(u8* conn, const char* hdr, u64 len);
+void NetStreamFeedPacket(void* rawConn, const u8* pkt);
+u32 HeapSiftDownByTimestamp(i32* heap, std::int64_t hole, std::int64_t count, const u32* valPtr, const u8* base);
+u8 TerrainDecodeChunkAlphaRle(const u8* rawChunk);
+char ClubHasMatchingRoleFilter(void* mgr, const void* id, const u8* rawFilter);
+
 } // namespace wow
