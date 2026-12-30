@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 219993,
+  "total_functions": 219986,
   "matched_functions": 90762,
-  "equivalent_functions": 3424,
-  "wip_functions": 100945,
-  "total_bytes": 39624213,
+  "equivalent_functions": 3463,
+  "wip_functions": 100927,
+  "total_bytes": 39621889,
   "matched_bytes": 11831803,
-  "equivalent_bytes": 3863840,
-  "wip_bytes": 18531467,
-  "matched_percent_bytes": 29.86,
-  "matched_percent_functions": 41.2568,
-  "rebuilt_percent_bytes": 39.6112,
+  "equivalent_bytes": 3908614,
+  "wip_bytes": 18515258,
+  "matched_percent_bytes": 29.8618,
+  "matched_percent_functions": 41.2581,
+  "rebuilt_percent_bytes": 39.7266,
   "units": {
     "": {
       "total_f": 1403,
@@ -1885,6 +1885,15 @@
       "equiv_b": 18532,
       "wip_f": 0
     },
+    "src/data/blp_compositors_blend_simd.cpp": {
+      "total_f": 2,
+      "total_b": 2789,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 2789,
+      "wip_f": 0
+    },
     "src/data/blp_compositors_dual_and_simd.cpp": {
       "total_f": 16,
       "total_b": 13526,
@@ -1901,6 +1910,24 @@
       "matched_b": 0,
       "equiv_f": 11,
       "equiv_b": 15844,
+      "wip_f": 0
+    },
+    "src/data/blp_compositors_pd_zero_simd.cpp": {
+      "total_f": 4,
+      "total_b": 5695,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 5695,
+      "wip_f": 0
+    },
+    "src/data/blp_compositors_scalar_chain.cpp": {
+      "total_f": 5,
+      "total_b": 5424,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 5424,
       "wip_f": 0
     },
     "src/data/blp_compositors_scalar_light_pd.cpp": {
@@ -1928,6 +1955,33 @@
       "matched_b": 0,
       "equiv_f": 12,
       "equiv_b": 14399,
+      "wip_f": 0
+    },
+    "src/data/blp_compositors_zero_overlap_scalar.cpp": {
+      "total_f": 5,
+      "total_b": 5735,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 5735,
+      "wip_f": 0
+    },
+    "src/data/blp_compositors_zero_overlap_simd.cpp": {
+      "total_f": 8,
+      "total_b": 8933,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 8,
+      "equiv_b": 8933,
+      "wip_f": 0
+    },
+    "src/data/blp_mip_and_palette_unpack.cpp": {
+      "total_f": 2,
+      "total_b": 2082,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 2082,
       "wip_f": 0
     },
     "src/data/blp_tex_compositors_w17.cpp": {
@@ -4316,35 +4370,35 @@
       "wip_f": 503
     },
     "src/game/block_024.cpp": {
-      "total_f": 582,
-      "total_b": 116292,
+      "total_f": 571,
+      "total_b": 102565,
       "matched_f": 4,
       "matched_b": 37,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 447
+      "wip_f": 442
     },
     "src/game/block_025.cpp": {
-      "total_f": 277,
-      "total_b": 110044,
+      "total_f": 267,
+      "total_b": 101354,
       "matched_f": 0,
       "matched_b": 0,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 163
+      "wip_f": 157
     },
     "src/game/block_026.cpp": {
-      "total_f": 233,
-      "total_b": 52469,
+      "total_f": 222,
+      "total_b": 42635,
       "matched_f": 1,
       "matched_b": 5,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 179
+      "wip_f": 172
     },
     "src/game/block_027.cpp": {
-      "total_f": 1308,
-      "total_b": 152374,
+      "total_f": 1307,
+      "total_b": 151643,
       "matched_f": 39,
       "matched_b": 1235,
       "equiv_f": 0,
@@ -5360,8 +5414,8 @@
       "wip_f": 378
     },
     "src/game/block_140.cpp": {
-      "total_f": 748,
-      "total_b": 241129,
+      "total_f": 737,
+      "total_b": 229346,
       "matched_f": 37,
       "matched_b": 3528,
       "equiv_f": 0,
@@ -5369,8 +5423,8 @@
       "wip_f": 524
     },
     "src/game/block_141.cpp": {
-      "total_f": 690,
-      "total_b": 154247,
+      "total_f": 688,
+      "total_b": 151914,
       "matched_f": 24,
       "matched_b": 614,
       "equiv_f": 0,
@@ -12017,6 +12071,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 3138,
+      "wip_f": 0
+    },
+    "src/render/vp9_simd_transforms.cpp": {
+      "total_f": 13,
+      "total_b": 14116,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 13,
+      "equiv_b": 14116,
       "wip_f": 0
     },
     "src/render/weather_particle_render.cpp": {
