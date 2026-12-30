@@ -7636,4 +7636,77 @@ std::int64_t BnlHttpFetcherScheduleTimeoutTask(std::int64_t* fetcherObj, std::in
 std::int64_t BnlDownloadControllerDtor(u64* ctrlObj);
 std::int64_t WowBgsConnectionStartSession(void* connObj, std::int64_t arg2, wchar_t arg3);
 
+void* DbCacheApplyInitialHotfixes(void* serverBatchObj);
+std::int64_t Db2IntrosortU64PairHiLo(std::int64_t* firstPtr, std::int64_t* lastPtr, std::int64_t depthLimit, u8 extraFlag);
+std::int64_t Db2SpellVisualHeapMake56(void* firstPtr, void* lastPtr, std::int64_t cmpCtx);
+u64 Db2CurveVec2VecReserve(std::int64_t* vecObj, u64 newCap);
+void Db2HashBucketArrayResize24(u32* arrObj, u32 newCap, const char* freeTag, i32 allocTag);
+void* DataCacheRemoveCallbacksByKey(void* cacheObj, i32 keyId);
+void* Db2AssetEntryVecUninitializedCopy128(void* srcFirst, void* srcLast, void* dstFirst);
+u64 DbQueryVecEmplaceU32(std::int64_t unusedArg, u64* queryObj, i32 value);
+std::int64_t RcStringArenaAllocateBlock(u32* arenaObj, u64 minBytes);
+void* DataStorePutU64ArrayChunked(void* storeObj, const void* srcData, i32 elemCount);
+u32 FilePathCacheLookupIdByPathUnchecked(void* cacheObj, const char* rawPath);
+std::int64_t FilePathCacheResetAndScanOverrideDir(void* cacheObj, char* dirPath);
+
+char CvarGxApiValidateCallback(std::int64_t unusedA, std::int64_t unusedB, const char* apiName);
+void TexCompPushAreaForSlot(void* compObj, u32 slotIdx, const void* area32);
+void* CharComponentMergeOrInsertOverlay(void* listObj, const void* srcOverlay);
+void* CvarU32VecAssignFill(std::int64_t* vecObj, u64 count, const u32* fillValPtr);
+void* TexCompLayerVecCopyCtor(u64* dstVec, const std::int64_t* srcVec);
+u64 TexCompResetAndPushArea(void* targetObj, u32 widthVal, u32 heightVal);
+void CvarApplyRawValueAndFlags(void* cvarObj, const char* rawVal, char updateVal, char updateDef, char updateLatch, char markDirty);
+void* CharComponentAttachItemModelToSlot(void* parentModel, void* compObj, char slotIdx, u32 modelFileId, const u32* texInfo, i32 enchId, u8 enchArg, u32 itemId, void* itemRec, void* stateFlagObj);
+char CasReadFileByIdOrOverride(u32 fileDataId, std::int64_t* outHandle, i32* outSize, u32 openFlags, i32 priorityArg);
+void* CharComponentPreloadM2SharedAsset(std::int64_t unusedA, std::int64_t unusedB, u8 loadFlag);
+char CharComponentSubmitTextureRegionOp(void* compObj, const void* raceInfo, u32 texSlot, i32 regionIdx, i32 layerIdx, i32 opArg);
+char CvarSetValueWithCallback(void* cvarObj, const char* newVal, char updateVal, char updateDef, char updateLatch, char markDirty);
+char CasInitializeBaseFolderAndMaps(const char** dataDirPtr, std::int64_t logCtx);
+void* CvarSelectDefaultResolutionForGpu(u32* outGxSize, const void* adapterInfo, std::int64_t unusedArg);
+void* CvarListAllocAndLinkNode(std::int64_t unusedA, i32* listObj, i32 extraBytes, i32 allocFlags);
+std::int64_t CharComponentLookupBakedSlotHash(void* queryObj, i32* outStatus);
+void CharComponentApplyAttachmentTransform(void* attachModel, void* itemRec, i32 modeFlag, i32 applyTransform);
+std::int64_t CharComponentResetAndDetachModel(void* compObj);
+char* CasFormatLastErrorString(char* outBuf, u64 outCap);
+std::int64_t CvarConsoleRecordScriptLine(const char* inputLine);
+
+void* TagBufferResizeField(std::int64_t** streamCtx, std::int64_t fieldOff, u32 newCount, const u32* fieldMeta);
+void* TactShardStateVecUninitializedMove168(void* srcFirst, void* srcLast, void* dstFirst);
+void* TactBlockFreeList32Init(void* poolObj);
+void* TactMemoryHandlerInsertFile(std::int64_t* treeObj, std::int64_t* outIter, std::int64_t hintNode, const void* key24, std::int64_t* fileMoveSrc);
+std::int64_t TactFreeSpaceTableReserveExactSpan(i32* tableObj, const void* spanArg);
+void* TactKeyRbTreeFindInsertPos(u64* treeObj, std::int64_t* outPair, const u8* keyBytes);
+std::int64_t TactErrorStatMapRecordSample(std::int64_t* treeObj, i32 errCode, const u8* keyBytes);
+std::int64_t TactCodecReleaseByType(void* codecHolder);
+char TactMemoryHandlerRemoveKey(void* handlerObj, const u8* keyBytes);
+void* TagJsonParseStreamToDoc(void* docObj, u64* streamReader);
+std::int64_t TagDecodeArrayField(void* decodeCtx, std::int64_t dstOff, const void* srcArr, const void* fieldMeta);
+std::int64_t TactStreamingTaskDtor(u64* taskObj);
+std::int64_t TactMemoryHandlerGetFileSize(void* handlerObj, const u8* keyBytes);
+u64 TactDecoderFrameFindBlockForOffset(void* frameObj, u64* outCompOff, u64* outDecompOff);
+
+u8 TelemetryRemoveDirectoryRecursive(const u64* dirPathStr, char removeSelf);
+void* BnlPooledStreamScalarDtor(void* streamObj, char deleteFlags);
+void* BnlNetworkSessionBaseDtor(u64* sessionObj);
+std::int64_t BnlDownloadServerPtrHeapsort(char* firstPtr, char* lastPtr);
+u32 TelemetryInstallProtoByteSize(void* msgObj);
+u64 TelemetryWideStringVecMoveAssign(u64* dstVec, std::int64_t* srcVec);
+void* TelemetryHttpRequestCopyCtor(void* reqObj, const u64* urlStr, i32 methodId, const void* headersMap, const u64* bodyStr);
+std::int64_t TelemetryServiceStateDtor(u64* stateObj);
+void BnlAsyncSocketContinueRead(void* readCtx);
+u32 BnlThroughputNetworkSendLocked(void* netObj, std::int64_t sockHandle, std::int64_t bufPtr, std::int64_t lenArg);
+u64 BnlRecvRequestVecReserve(std::int64_t* vecObj, u64 newCap);
+void* TelemetryMessageStatsMapGetOrInsert(std::int64_t* treeObj, const void* keyStr);
+std::int64_t BnlHttpFetcherSubmitWriteTask(void* connObj, std::int64_t bufArg, std::int64_t lenArg, std::int64_t* ownerTuple, u64* freeListPtr);
+std::int64_t BnlHttpFetcherSubmitReadTask(void* connObj, std::int64_t bufArg, std::int64_t lenArg, std::int64_t* ownerTuple, u64* freeListPtr);
+void* TelemetrySmallStrFromCstr(u64* outSmallStr, const char* cstr);
+void* BnlHttpFetcherAllocFreeListTask(std::int64_t* outTaskSlot, u64* argsTriple, std::int64_t* freeListPtr);
+void* TelemetryNestedStatsTreeClone(std::int64_t unusedCtx, const void* srcNode, void* parentNode);
+u64 BnlDownloadServerInfoVecReserve(std::int64_t* vecObj, u64 newCap);
+std::int64_t TelemetrySharedPtrHeapSiftDown(void* baseArray, std::int64_t holeIdx, std::int64_t heapLen, i32 valArg, char cmpFlag);
+void* BnlPooledBufferScalarDtor(void* bufObj, char deleteFlags);
+char* BnlParseSingleRpcPacketElement(const u8* elemPtr, u64* outParsed);
+void* BnlThroughputPollInfoMapGetOrInsert(std::int64_t* treeObj, const std::int64_t* keyPtr);
+void* BnlHttpFetcherFindEligibleConn(void* fetcherObj, u64 maxQueuedCount, u64 maxPendingBytes);
+
 } // namespace wow
