@@ -7832,4 +7832,41 @@ void* BnlDiagAppendBoolText(void* logBuf, char value);
 u64 TelemetryMetricDtor(void* msgObj);
 u64 TactEncoderCryptResetState(void* encoderObj);
 
+u64 UnitDisplayApplySpellVisualEvent(void* displayObj, void* eventDesc);
+void UnitCombatLogDispatchSpellDamage(const void* logEntry, char sendLog, char showFloatingText);
+u64 ClientSpellCastDispatchVisualEvents(void* castObj, const void* targetGuid);
+char SpellVisualPositionerUpdateTransforms(void* positionerObj);
+char TerrainCollisionBuildTilePlanes(const void* terrainChunk, const void* queryBounds, void* traceCtx, i32 traceFlags, void* outPlaneList);
+u64 SpellVisualModelUpdateAttachments(void* visualModel, i32 activeFlag);
+bool SpellVisualBeamUpdateSegments(void* beamObj, const i32* curTimeMs);
+u64 UnitPlayDeathOrFidgetSoundFromDb2(void* unitObj, u8 isFidget);
+char LiquidSurfaceResolveMaterialFromDb2(void* surfaceObj, u32 liquidTypeId);
+void* SpellVisualKitLookupOrCollectCache(void* cacheObj, u32 kitId);
+u64 UnitDisplayQueryAttachMountSlot(void* displayObj, u8 attachIndex);
+u32 Db2ResolveInheritedSpellVisualId(u32 baseKey, u32 startId);
+
+u64 GameTooltipSetCurrencyById(void* tooltipObj, u32 currencyId, u32 quantity, void* extraFlags, const void* itemGuid);
+void* VasServiceCollectEligibleRaces(void* outVec, const void* charGuid, u8 serviceType);
+u64 GameTooltipAddItemEnchantUseEffect(i32 tooltipCtx, const void* itemInstance, void* tooltipState, const void* enchantRec);
+char Db2CheckRaceClassCombinationValid(i32 raceId, i32 classId);
+u64 TradeWindowApplyPartnerOfferUpdate(const void* packetObj);
+u32 Db2LookupCharSectionVariationId(const void* queryKey, i32 baseSection, i32 variationIndex);
+void* Db2FindUiMapOverlayAtCoords(void* outResult, u32 uiMapId, const float* normXY);
+i32 Db2CompareAchievementOrCategoryRows(const i32* lhsRow, const i32* rhsRow);
+char Db2CheckQuestObjectiveMapFilter(const void* objectiveObj);
+u64 GossipInfoClearCachedOptions();
+u64 ScriptGetNumTalents(void* luaState);
+
+char TaxiGraphBuildFlightNodeTable(void* graphObj);
+void TelemetryUdpQualitySampleSerialize(const void* sampleMsg, void* codedOut);
+void WowDb2LookupResizeSlotVector(void* lookupObj, const void* metadataSrc);
+void Db2SoundKitHashLookupAndStop(u32 soundId);
+u16 Db2ResolveCreatureDisplayFallback(u32* outDisplayId, u32 rawDisplayId);
+void* Db2FindChrRaceByClientFileString(const char* clientFileName, u32* outRaceId);
+void* IntrusiveListSpliceAllNodes(void* dstList, void* srcList);
+u64 PositionerPoolReleaseAndPoison(void* positionerObj);
+u64 TactEncoderPushFilterStage(void* encoderHandlePtr, void* filterStageObj);
+void* BnlResponseProcessorCtor(void* procObj, void* arg2, void* arg3, void* arg4, void* arg5, void* arg6, const void* sharedRef);
+u64 BnlDiagDispatchLogCallbacks(u32 severityLevel, void* msgPayload);
+
 } // namespace wow
