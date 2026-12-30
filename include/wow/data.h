@@ -7140,4 +7140,33 @@ void TactDecoderZResetStream(void* decoderObj);
 void* TelemetryContextMutableSubMsg80A(void* ctxObj);
 void* TelemetryContextMutableSubMsg80B(void* ctxObj);
 
+void BlpCompMod1xSrcAlphaThenOverlay(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompOverlayThenAlphaTest(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompHardLight(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+u64 ComponentSpellVisualsUpdate(void* compObj, u32 nowMs, u64 unusedA3, u64* scratchArg);
+void BlpCompScreenThenAlphaBlend(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompOverlay(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompAddAbThenMod1x(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompAlphaBlendThenScreen(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScreenThenPaletteLut(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScreenThenMod1xSrcAlpha(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompAlphaBlendThenMod2x(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScreenThenMod1xKeepAlpha(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompMod2xThenMod1xKeepAlpha(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompPaletteLutThenMod2x(const BlpTexOpRegionHeader* region, void* texA, void* texPal, void* texDst);
+void BlpCompScreenThenAlphaTest(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompDesaturateThenScreen(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompAlphaBlendThenMod1x(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompScreen(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompPremulOverThenMod1xKeepAlpha(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompPaletteLutThenMod1x(const BlpTexOpRegionHeader* region, void* texA, void* texPal, void* texDst);
+void BlpCompMod1xThenMod1xKeepAlpha(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompMod1xSrcAlphaThenMod1x(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompMod1xKeepAlphaThenMod1x(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompAlphaBlendThenMod1xSrcAlpha(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompMod1xSrcAlphaThenAlphaBlend(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompMod1xKeepAlphaThenAlphaBlend(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompPaletteLutThenLocalPaletteLut(const BlpTexOpRegionHeader* region, void* texA, void* texPal, void* texDst);
+void BlpCompDesaturateThenAlphaBlend(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+
 } // namespace wow
