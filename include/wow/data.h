@@ -7937,4 +7937,25 @@ bool QuestLogIsEntryFlagged1000(i32 entryIdx);
 void* WorldObjGetEffectivePosition(void* objPtr, void* outPos);
 u64 Db2GetCachedGlobalScalar1();
 
+// Wave 39: DB2 zone overrides, unit aura effects, talent tooltips, item bonus, battlefield, and misc ops
+u64 Db2ApplyZoneAuraOverrides(void* targetObj, i32 zoneIdA, i32 zoneIdB);
+u64 UnitProcessSpellAuraEffects(void* unitObj, u32 slotIdx, u32 spellId, u32 auraFlag, const void* casterObj);
+char TooltipSetTalentByRecord(void* tooltipObj, const void* talentRec, u8 isPet, char isInspect, i32 selectedRank);
+char ItemBonusResolveMatchingInstance(u32 bonusRecId, void* outItem);
+
+u64 BattlefieldBuildRewardLists(void* outReward, const u32* srcReward);
+u64 ScriptGetBattlefieldScore(void* luaState);
+void PlayerUpdateTargetingPriorities(void* targetMgrObj);
+u64 UnitOnModelAttached(void* unitObj, void* modelPtr);
+char UiMapGetObjectWorldLocation(const void* guidPtr, void* outLoc);
+u64 KeyboundScanPlayerSpellOverrides();
+u64 UnitDisplayApplyAuraVisualGroup(void* displayObj, i32 groupFlag, u32 lookupId);
+void* QuestRewardBuildEntry(void* outEntry, u32 itemId, u8 classType, i32 ctxArg);
+u32 ScriptGetPetFoodTypes(void* luaState);
+u32 MapProjectDirectionToUv(const void* ctxObj, const float* fromPos, const float* toPos, float* outUv);
+u64 AchievementCheckCriteriaFilter(const void* entryObj, const void* filterObj);
+u64 LoadingScreenCreateTextureHandle(void* screenObj, i32 rowIdx, i32 colIdx);
+u8 ChatCheckGroupMessagePrefix(void* arg1, void* arg2, void* arg3, void* arg4, void* arg5, u8* outFlag);
+u64 Db2GetCachedGlobalScalar2();
+
 } // namespace wow
