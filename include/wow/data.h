@@ -6234,4 +6234,221 @@ u32 BnlStandardSocketSend(void* netObj, u64 socketFd, const void* dataBuf, u64* 
 void BnlServiceThreadMain(void* threadObj);
 void PbConnectSuccessInitDefaultInstance();
 
+// ============================================================================
+// Wave 9 Tier 1 [data] Shared Blueprints (30 clean zero-overlap heavyweights = 26.6KB)
+// ============================================================================
+
+struct Db2ColumnFormatMeta24 {
+    u32 storageType;           // +0x00
+    u32 bitOffsetOrDefault;    // +0x04
+    u32 bitWidth;              // +0x08
+    u32 pad0C[3];              // +0x0C..+0x17
+};
+static_assert(sizeof(Db2ColumnFormatMeta24) == 24, "Db2ColumnFormatMeta24 size");
+
+struct Db2CommonBucket8 {
+    i32 recordId;              // +0x00
+    u32 value;                 // +0x04
+};
+static_assert(sizeof(Db2CommonBucket8) == 8, "Db2CommonBucket8 size");
+
+struct Db2CommonMap40 {
+    u64 capacity;              // +0x00
+    Db2CommonBucket8* buckets; // +0x08
+    u64 occupied;              // +0x10
+    u64 tombstones;            // +0x18
+    u64 pad20;                 // +0x20
+};
+static_assert(sizeof(Db2CommonMap40) == 40, "Db2CommonMap40 size");
+
+struct Db2SectionData72 {
+    u64 pad00;                 // +0x00
+    u64 baseAddr;              // +0x08
+    u64 pad10[4];              // +0x10..+0x2F
+    u32 recordSize;            // +0x30 (48)
+    u32 pad34[3];              // +0x34..+0x3F
+    u32 recordCount;           // +0x40 (64)
+    u32 pad44;                 // +0x44
+};
+static_assert(offsetof(Db2SectionData72, recordCount) == 64, "Db2SectionData72::recordCount");
+
+struct Db2LayoutOffsetsMeta {
+    u64 pad00[4];              // +0x00..+0x1F
+    const u32* fieldOffsets;   // +0x20 (32)
+};
+
+struct Db2StorageDesc9 {
+    u64 pad00;                 // +0x00
+    Db2LayoutOffsetsMeta* layoutMeta; // +0x08 (8)
+    Db2ColumnFormatMeta24* colMeta;   // +0x10 (16)
+    u64 pad18[2];              // +0x18..+0x27
+    const u32* const* palletTables;   // +0x28 (40)
+    u64 pad30[5];              // +0x30..+0x57
+    Db2CommonMap40* commonMaps;// +0x58 (88)
+    u64 pad60[28];             // +0x60..+0x13F
+    Db2SectionData72* section; // +0x140 (320)
+};
+static_assert(offsetof(Db2StorageDesc9, commonMaps) == 88, "Db2StorageDesc9::commonMaps");
+static_assert(offsetof(Db2StorageDesc9, section) == 320, "Db2StorageDesc9::section");
+
+struct Db2AnimKitConfig9 {
+    u32 pad00[21];             // +0x00..+0x53
+    u32 baseFlags;             // +0x54 (dword[21])
+    u32 pad58[10];             // +0x58..+0x7F
+    u32 kitId;                 // +0x80 (dword[32])
+    u32 pad84[37];             // +0x84..+0x117
+    u32 priority;              // +0x118 (dword[70])
+};
+static_assert(offsetof(Db2AnimKitConfig9, priority) == 280, "Db2AnimKitConfig9::priority");
+
+struct Db2AnimKitSegmentInst9 {
+    Db2AnimKitSegmentInst9* next; // +0x00
+    u64 prevTagged;               // +0x08
+    Db2AnimKitConfig9* config;    // +0x10 (16)
+    void* segmentRec;             // +0x18 (24)
+    u8 segmentIdx;                // +0x20 (32)
+    u8 pad21;                     // +0x21
+    std::int8_t unk22;            // +0x22 (34)
+    u8 unk23;                     // +0x23 (35)
+    u32 speedBits;                // +0x24 (36)
+    u16 unk28;                    // +0x28 (40)
+    u8 unk2A;                     // +0x2A (42)
+    u8 arg7Flag;                  // +0x2B (43)
+    u8 unk2C;                     // +0x2C (44)
+    u8 arg9Flag;                  // +0x2D (45)
+    std::int16_t arg10Val;        // +0x2E (46)
+    u32 boneSetCount;             // +0x30 (48)
+    u32 boneSetPad;               // +0x34 (52)
+    std::int16_t variation;       // +0x38 (56)
+    u16 animId;                   // +0x3A (58)
+    u16 rawAnimId;                // +0x3C (60)
+    u16 pad3E;                    // +0x3E
+    u32 unk40;                    // +0x40 (64)
+    u32 mergedFlags;              // +0x44 (68)
+    u32 elapsedMs;                // +0x48 (72)
+    u32 timerLo;                  // +0x4C (76)
+    u32 timerHi;                  // +0x50 (80)
+    u32 pad54[3];                 // +0x54..+0x5F
+    void* boneSetArray;           // +0x60 (96)
+    u64 pad68[2];                 // +0x68..+0x77
+    i32 boneSetAllocMode;         // +0x78 (120)
+    u32 pad7C;                    // +0x7C
+};
+static_assert(offsetof(Db2AnimKitSegmentInst9, boneSetAllocMode) == 120, "Db2AnimKitSegmentInst9::boneSetAllocMode");
+
+struct TactReadOnlyClient264 {
+    void* vtable;              // +0x00
+    u64 refCount;              // +0x08
+    void* activeStorage;       // +0x10 (16)
+    void* errorCallback;       // +0x18 (24)
+    char* rootStrPtr;          // +0x20 (32)
+    u64 rootStrLen;            // +0x28 (40)
+    u64 rootStrCap;            // +0x30 (48)
+    char rootStrInline[16];    // +0x38 (56)..+0x47
+    u64 fallbackStorage;       // +0x48 (72)
+    u8 pad50[24];              // +0x50..+0x67
+    u8 buildConfigKey[24];     // +0x68 (104)..+0x7F
+    u8 pad80[96];              // +0x80..+0xDF
+    void* configStore;         // +0xE0 (224)
+    void* archiveStore;        // +0xE8 (232)
+    void* primaryStorage;      // +0xF0 (240)
+    u8 flagsF8;                // +0xF8 (248)
+    u8 padF9[7];               // +0xF9..+0xFF
+    void* userCtx;             // +0x100 (256)
+};
+static_assert(sizeof(TactReadOnlyClient264) == 264, "TactReadOnlyClient264 size");
+
+struct TactVfsManifestReader9 {
+    const u8* data;            // +0x00
+    u64 pad08[6];              // +0x08..+0x37
+    u64 entryTableOffset;      // +0x38 (qword[7])
+    u64 entryTableSize;        // +0x40 (qword[8])
+    u64 pad48;                 // +0x48 (qword[9])
+    u64 maxArchiveCount;       // +0x50 (qword[10])
+};
+static_assert(offsetof(TactVfsManifestReader9, maxArchiveCount) == 80, "TactVfsManifestReader9::maxArchiveCount");
+
+struct TactDecoderState9 {
+    u8 pad00[48];              // +0x00..+0x2F
+    u64 headerBufferSize;      // +0x30 (48)
+    u64 pad38[2];              // +0x38..+0x47
+    u64 decodedOffset;         // +0x48 (72)
+    u8 allowShortKey;          // +0x50 (80)
+    u8 ekeyBytes[16];          // +0x51 (81)..+0x60
+    u8 pad61[7];               // +0x61..+0x67
+    u64 ekeyLen;               // +0x68 (104)
+    u64 encodedSize;           // +0x70 (112)
+    u64 decodedSize;           // +0x78 (120)
+    u8 hasKey;                 // +0x80 (128)
+    u8 hasSizes;               // +0x81 (129)
+    u8 pad82[6];               // +0x82..+0x87
+};
+static_assert(offsetof(TactDecoderState9, hasSizes) == 129, "TactDecoderState9::hasSizes");
+
+struct BlpFileObject9 {
+    u8 pad00[16];              // +0x00..+0x0F
+    u8 compressionType;        // +0x10 (16)
+    u8 alphaDepth;             // +0x11 (17)
+    u8 pixelFormat;            // +0x12 (18)
+    u8 mipFlags;               // +0x13 (19)
+    u32 width;                 // +0x14 (20)
+    u32 height;                // +0x18 (24)
+    u32 mipOffsets[16];        // +0x1C (28)..+0x5B
+    u32 mipSizes[16];          // +0x5C (92)..+0x9B
+    u8 pad9C[1028];            // +0x9C..+0x49F
+    u8* rawFileData;           // +0x4A0 (1184)
+    u32 mipCount;              // +0x4A8 (1192)
+    u32 pad4AC;                // +0x4AC
+    u64 pad4B0[2];             // +0x4B0..+0x4BF
+    void* lastDecodedBuf;      // +0x4C0 (1216)
+};
+static_assert(offsetof(BlpFileObject9, rawFileData) == 1184, "BlpFileObject9::rawFileData");
+static_assert(offsetof(BlpFileObject9, lastDecodedBuf) == 1216, "BlpFileObject9::lastDecodedBuf");
+
+// Wave 9 Tier 1 [data] Function Declarations (30 clean zero-overlap heavyweights = 26.6KB)
+u32 Db2FindMatchingRaceVisualId(i32 groupId, u32 raceId);
+Db2AnimKitSegmentInst9* Db2CreateAnimKitSegmentInst(void* animMgr, Db2AnimKitConfig9* cfg, u32 segIdx,
+                                                    u16 fallbackAnimId, u64 rawAnimId, u64 flagA6,
+                                                    u8 flagA7, std::int16_t variation, u8 flagA9,
+                                                    std::int16_t extraVal);
+void* Db2FindSpellBookItemMatch(i32 targetSpellId, u32 bookType, i32 preferredSlot);
+bool Db2UnitHasClassSpecFeature(const void* unitWrapper, i32 featureId);
+void* Db2FindCharSectionByGroupAndFlag(i32 groupId, std::int8_t flagVal);
+u8 Db2QueryTradeSkillRecipeInfo(u32 recipeId, u32* outSkill, u32* outItemId, u32* outCraftId,
+                                bool* outKnown, u8* outLevelLocked);
+u32 Db2MatchEncounterSearchText(const void* entryObj, i32 mode, const void* queryStr, u64 queryArg);
+u32 Db2LookupTierThresholdValue(i32 groupId, i32 score);
+u8 Db2QueryRecipeType15Value(u32 recipeId, u32* outVal);
+u8 Db2HasTierThresholdMatch(i32 groupId, i32 score);
+u8 Db2SpellVisualKitHasEffectType6(i32 kitId);
+
+TactReadOnlyClient264** TactReadOnlyClientCreate(TactReadOnlyClient264** outClient, const void* initCfg,
+                                                 u32* outError);
+u8 PsvReaderParseStream(void* readerObj, void* streamObj, void* rowSink, void* commentSink);
+void** TactEncodingHandlerGetWriteState(void* handlerObj, void** outState, void* queryCtx,
+                                        void* argA4, void* argA5, u64 offset, void* lockOut);
+u8 TactVfsManifestMatchNodePath(const TactVfsManifestReader9* reader, const void* pathObj,
+                                u64* inOutNodeOff, u64 tableEnd, u64* inOutCompIdx,
+                                u64* inOutCharOff, u8 skipPrefixCheck);
+u32 TactKeyMappingTableFlushToDisk(void* tableObj, u32* outVersion);
+void* TactVfsDirIteratorCtor(void* iterObj, void** ownerPtr, void* manifest, const void* basePath,
+                             u64 rootOff, const void* filterPath, i32 flags);
+u32 TactStaticArchiveIndexLoad(void* indexObj, const u8* expectedMd5);
+i32 TactDecoderSetEKey(TactDecoderState9* decoder, const u8* ekeyBlob, u64 encodedSize, u64 decodedSize);
+void* TactVfsManifestReadSpan(const TactVfsManifestReader9* reader, void* outSpan, u64 entryOff, u64 spanIdx);
+u32 BlpFileDecodeMipLevel(BlpFileObject9* blp, i32 targetFmt, u32 mipLevel, void** outBuf, i32* outStride);
+
+u8 BnlCurlRequestExecute(void* curlReq, const u64* reqIdPtr, const Db2SharedPtrPair* httpReq,
+                         const Db2SharedPtrPair* callbackWeak);
+u64 TelemetryServiceDtor(void* serviceObj);
+Db2SharedPtrPair* BnlCallbackRegistryAdd(void* registryObj, Db2SharedPtrPair* outWeak, void* functorBox);
+void* TelemetryMessageEnqueuerEnqueue(void* enqueuerObj, void* outResult, const void* nsName,
+                                      const void* msgName, const void* payload, u64 payloadSize,
+                                      const void* options);
+u32 BnlShmemInitialize(void* shmemObj);
+void* BnlFindProcessSharedHandle(void* outOptShared, const char* processName);
+u32 BnlCreateTlsNetwork(Db2SharedPtrPair* outNet, const void* tlsCfg);
+u8 BnlHttpFetcherRequestShutdown(void* fetcherObj, void** callbackPtr);
+u64 BnlHttpConnectionOnConnect(void* connObj, u32 errorCode);
+
 } // namespace wow
