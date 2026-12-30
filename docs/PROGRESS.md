@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90762 / 219697 (41.31%)
-- **Matched bytes (100% byte-exact)**: 11831803 / 39568184 (29.90%)
-- **Logic-verified equivalent**: 3648 functions (4157341 bytes -> **40.41%** total rebuilt)
-- **Work in progress**: 100547 functions (18295352 bytes)
+- **Matched functions (100% byte-exact)**: 90762 / 219669 (41.32%)
+- **Matched bytes (100% byte-exact)**: 11831803 / 39560257 (29.91%)
+- **Logic-verified equivalent**: 3680 functions (4193849 bytes -> **40.51%** total rebuilt)
+- **Work in progress**: 100498 functions (18257586 bytes)
 
 ## Top Modules / Blocks
 
@@ -50,4 +50,4 @@
 | `src/bnet/bnet_parse_cert_subject.cpp` | 1 | 3226 | 0 | 0 |
 | `src/bnet/bnet_parse_signing_certs.cpp` | 1 | 3235 | 0 | 0 |
 | `src/bnet/bnet_presence_cache_ws_ops.cpp` | 9 | 1557 | 0 | 0 |
-| ... (2102 more blocks in `progress.json`) | | | | |
+| ... (2110 more blocks in `progress.json`) | | | | |

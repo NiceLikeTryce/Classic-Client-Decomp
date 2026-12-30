@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 219697,
+  "total_functions": 219669,
   "matched_functions": 90762,
-  "equivalent_functions": 3648,
-  "wip_functions": 100547,
-  "total_bytes": 39568184,
+  "equivalent_functions": 3680,
+  "wip_functions": 100498,
+  "total_bytes": 39560257,
   "matched_bytes": 11831803,
-  "equivalent_bytes": 4157341,
-  "wip_bytes": 18295352,
-  "matched_percent_bytes": 29.9023,
-  "matched_percent_functions": 41.3124,
-  "rebuilt_percent_bytes": 40.4091,
+  "equivalent_bytes": 4193849,
+  "wip_bytes": 18257586,
+  "matched_percent_bytes": 29.9083,
+  "matched_percent_functions": 41.3176,
+  "rebuilt_percent_bytes": 40.5095,
   "units": {
     "": {
       "total_f": 1402,
@@ -4460,31 +4460,31 @@
       "wip_f": 1173
     },
     "src/game/block_017.cpp": {
-      "total_f": 1628,
-      "total_b": 205162,
+      "total_f": 1612,
+      "total_b": 193856,
       "matched_f": 52,
       "matched_b": 1286,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1327
+      "wip_f": 1314
     },
     "src/game/block_018.cpp": {
-      "total_f": 1043,
-      "total_b": 175868,
+      "total_f": 1022,
+      "total_b": 153883,
       "matched_f": 26,
       "matched_b": 832,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 827
+      "wip_f": 809
     },
     "src/game/block_019.cpp": {
-      "total_f": 1382,
-      "total_b": 210453,
+      "total_f": 1361,
+      "total_b": 200778,
       "matched_f": 68,
       "matched_b": 2323,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1106
+      "wip_f": 1090
     },
     "src/game/block_020.cpp": {
       "total_f": 224,
@@ -5459,13 +5459,13 @@
       "wip_f": 840
     },
     "src/game/block_128.cpp": {
-      "total_f": 922,
-      "total_b": 169210,
+      "total_f": 920,
+      "total_b": 167741,
       "matched_f": 169,
       "matched_b": 55808,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 598
+      "wip_f": 596
     },
     "src/game/block_129.cpp": {
       "total_f": 346,
@@ -11893,6 +11893,24 @@
       "equiv_b": 5411,
       "wip_f": 0
     },
+    "src/render/dx12_compute_upload_and_sort.cpp": {
+      "total_f": 4,
+      "total_b": 6606,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 6606,
+      "wip_f": 0
+    },
+    "src/render/dx12_descriptor_swapchain_and_barriers.cpp": {
+      "total_f": 5,
+      "total_b": 5596,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 5596,
+      "wip_f": 0
+    },
     "src/render/dx12_raytracing_pipeline.cpp": {
       "total_f": 1,
       "total_b": 6943,
@@ -11902,6 +11920,15 @@
       "equiv_b": 6943,
       "wip_f": 0
     },
+    "src/render/dx12_render_targets_and_pipelines.cpp": {
+      "total_f": 5,
+      "total_b": 5458,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 5458,
+      "wip_f": 0
+    },
     "src/render/dx12_scene_and_av1_deblock.cpp": {
       "total_f": 9,
       "total_b": 14963,
@@ -11909,6 +11936,42 @@
       "matched_b": 0,
       "equiv_f": 9,
       "equiv_b": 14963,
+      "wip_f": 0
+    },
+    "src/render/dx_query_and_texture_init.cpp": {
+      "total_f": 3,
+      "total_b": 5495,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 5495,
+      "wip_f": 0
+    },
+    "src/render/dx_rt_pipeline_and_texture_helpers.cpp": {
+      "total_f": 5,
+      "total_b": 5169,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 5169,
+      "wip_f": 0
+    },
+    "src/render/dxgi_and_dx11_resource_helpers.cpp": {
+      "total_f": 6,
+      "total_b": 5300,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 6,
+      "equiv_b": 5300,
+      "wip_f": 0
+    },
+    "src/render/dxgi_caps_and_mode_sort.cpp": {
+      "total_f": 2,
+      "total_b": 1838,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 1838,
       "wip_f": 0
     },
     "src/render/dxt1_color_endpoints.cpp": {
@@ -16409,6 +16472,15 @@
       "matched_b": 0,
       "equiv_f": 7,
       "equiv_b": 11710,
+      "wip_f": 0
+    },
+    "src/ui/imgui_drag_and_color_button.cpp": {
+      "total_f": 2,
+      "total_b": 1046,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 1046,
       "wip_f": 0
     },
     "src/ui/imgui_drag_and_debug_overlay.cpp": {
