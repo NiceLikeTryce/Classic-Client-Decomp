@@ -351,6 +351,24 @@ struct BnetRpPollObj62c;
 void BnetVarDataHandleUpdate(const BnetVarPacket62c* pkt, const void* data) noexcept;
 void BnetAuroraRichPresencePoll(BnetRpPollObj62c* self) noexcept;
 u64 BnetAuroraDispatcherInvoke6(u64 (*fn)(u64, u64, u64, u32, u64, u64), const u64* a2, const u64* a3, u64 a4, const u32* a5, u64 a6, u64 a7) noexcept;
+
+struct BnetStr63c;
+struct BnetPresenceBucket63c;
+struct BnetPresenceCtx63c;
+struct BnetFriendRec63c;
+struct BnetBgsConn63c;
+struct BnetPresCacheIter63c;
+struct BnetWsObj63c;
+struct BnetFrontConn63c;
+u32 BnetPresenceDispatchChannelInfo(BnetPresenceCtx63c* ctx, const void* a2, const void* src, const BnetPresenceBucket63c* map) noexcept;
+BnetFriendRec63c* BnetFriendsCacheMoveRange(BnetFriendRec63c* first, BnetFriendRec63c* last, BnetFriendRec63c* out) noexcept;
+void BnetWowBgsConnectionDtor(BnetBgsConn63c* self) noexcept;
+u8 BnetPresenceCacheEraseRange(BnetPresCacheIter63c* it, void* const* endPtr, u8 retVal) noexcept;
+void* BnetRpcMeteringWriteFloat(u8* stream, float val) noexcept;
+u32 BnetWebsocketFrameSend(BnetWsObj63c* self, const void* a2, const void* a3) noexcept;
+BnetStr63c* BnetTextFormatQuoteString(void* unused, BnetStr63c* out, const void* src) noexcept;
+void* BnetInvitationTypesLookup(u32 id, const void* a2) noexcept;
+void BnetAuroraFrontConnInit(BnetFrontConn63c* self) noexcept;
 } // extern "C"
 
 } // namespace wow

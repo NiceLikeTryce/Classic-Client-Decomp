@@ -539,4 +539,43 @@ void Aes192InvCbc(u32* data, u64 blocks, const u32* rk, u32* iv) noexcept;
 void Aes192InvCtrLe(u32* data, u64 blocks, const u32* rk, u32* ctr) noexcept;
 void Aes192InvEcb(u32* data, u64 blocks, const u32* rk) noexcept;
 
+void Vpaes192PcbcDecrypt(void* data, std::int64_t blocks, const void* rk, void* iv) noexcept;
+void Vpaes128CtrLe(void* data, std::int64_t blocks, const void* rk, void* ctr) noexcept;
+void Vpaes128CtrLeCarry(void* data, std::int64_t blocks, const void* rk, void* ctr) noexcept;
+void Vpaes128Ofb(void* data, std::int64_t blocks, const void* rk, void* iv) noexcept;
+void Vpaes128CtrBe(void* data, std::int64_t blocks, const void* rk, void* ctr) noexcept;
+void Vpaes128CtrBeCarry(void* data, std::int64_t blocks, const void* rk, void* ctr) noexcept;
+void Vpaes128CbcMac(const void* data, std::int64_t blocks, const void* rk, void* iv) noexcept;
+void Vpaes128Cbc(void* data, std::int64_t blocks, const void* rk, void* iv) noexcept;
+void Vpaes192CtrLe(void* data, std::int64_t blocks, const void* rk, void* ctr) noexcept;
+void Vpaes192CtrLeCarry(void* data, std::int64_t blocks, const void* rk, void* ctr) noexcept;
+void Vpaes192Ofb(void* data, std::int64_t blocks, const void* rk, void* iv) noexcept;
+void Vpaes192CtrBe(void* data, std::int64_t blocks, const void* rk, void* ctr) noexcept;
+void Vpaes192CtrBeCarry(void* data, std::int64_t blocks, const void* rk, void* ctr) noexcept;
+void Vpaes192CbcMac(const void* data, std::int64_t blocks, const void* rk, void* iv) noexcept;
+void Vpaes192Cbc(void* data, std::int64_t blocks, const void* rk, void* iv) noexcept;
+void Vpaes256CtrLeCarry(void* data, std::int64_t blocks, const void* rk, void* ctr) noexcept;
+void Vpaes256Ofb(void* data, std::int64_t blocks, const void* rk, void* iv) noexcept;
+
+void Vpaes256KeyExpand(u32 srStart, const void* keyPtr, void* rkPtr) noexcept;
+void AesNi128CtrBe32(void* data, std::int64_t blocks, const void* rk, void* ctr) noexcept;
+void AesNi192CtrBe32(void* data, std::int64_t blocks, const void* rk, void* ctr) noexcept;
+void AesNi192CtrBe64(void* data, std::int64_t blocks, const void* rk, void* ctr) noexcept;
+void AesNi192CbcEncrypt(void* data, std::int64_t blocks, const void* rk, void* ivp) noexcept;
+void AesNi256CtrLe(void* data, std::int64_t blocks, const void* rk, void* ctr) noexcept;
+void AesNi256CtrBe(void* data, std::int64_t blocks, const void* rk, void* ctr) noexcept;
+void AesNi192CbcEncryptAlt(const void* rk, void* data, std::int64_t blocks, void* ivp) noexcept;
+void AesNi256Ofb(const void* rk, void* data, std::int64_t blocks, void* ivp) noexcept;
+void AesNi192CtrLe(const void* rk, void* data, std::int64_t blocks, void* ctr) noexcept;
+void AesNi192CtrBe32Alt(const void* rk, void* data, std::int64_t blocks, void* ctr) noexcept;
+void GhashSetKey(u8* ctx, const u64* key) noexcept;
+void GhashUpdateBlocks(u8* ctx, u64* state, const u64* data, u64 blocks) noexcept;
+
+struct CoreXmlParser63d;
+struct CoreXmlParserCtxPush63d;
+struct CoreObjAllocPool63d;
+void TransXmlHandleTag(CoreXmlParser63d* p) noexcept;
+void TransXmlPushContext(CoreXmlParserCtxPush63d* p, const void* name, void* handler, const u32* counts, void* user, void* extra) noexcept;
+void* ObjectAllocPoolAlloc(CoreObjAllocPool63d* pool, u32 elemSz, u32 cap, u32* outIdx, i32 a5, u8 zeroInit, u8 align16) noexcept;
+
 } // namespace wow
