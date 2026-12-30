@@ -430,4 +430,21 @@ static_assert(offsetof(tgaLayout, off_0x58_u32) == 0x58, "tgaLayout::off_0x58_u3
 
 // === END AUTO-VERIFIED IDA OUTLINE ===
 
+// Wave 57 Tier 1 [core] Marathon Batch (5 zero-overlap T1 core functions, 8,525B)
+u8 PositionerComputeDistance(void* rawObj, const void* rawPrevSpec, const void* rawBlendSpec, const void* rawCurSpec, const float* rawDefaultVec, const float* rawTargetVec, float blendT);
+u8 PositionerComputeAttachmentPose(void* rawObj, void* rawOutMat, const float* targetPos, const void* rawAnchor, void* model, u8 slot, u64 seed, float jitterScale);
+void SearchQueryAstAddTerms(void* rawIncludes, void* rawExcludes, void* rawOutGroup);
+void AuroraClubsDispatchMessage(u64 uiCtx, const void* rawSender, const void* rawEvent, const void* rawMsg);
+u8 DynamicStringDeserializeRecord(void* rawObj, void* store, u8 flag);
+
+u8 PositionerApplyStyle(void* rawObj, u32 styleId);
+u8 SCmdApplyArgument(void* rawNode, const char* rawVal, u32* outConsumed);
+void FfxInitializeSubsystems();
+u8 OsTcpConnectOrLoopback(u64 mgr, u32 ip, u16 port, u64 callback, u64 userData, const void* payload, u32 payloadLen);
+
+u8 CalendarEventLoadInvites(void* rawEv, const void* rawSrc);
+void CalendarResetActiveEvent();
+void SearcherBuildQueryTreeA(const void* rawProto, const void* rawAst, void* outGroup);
+void SearcherBuildQueryTreeB(const void* rawProto, const void* rawAst, void* outGroup);
+
 } // namespace wow

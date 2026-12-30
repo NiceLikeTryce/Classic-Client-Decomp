@@ -8339,4 +8339,32 @@ i32 FmodWindowFftSpectrum(void* rawWorkBuf, const float* pcm, u32 sampleIdx, u32
 u8 M2SweepBoxAgainstHull(void* rawCtx, void* rawHull, const float* rawDir, float maxDist, u32* outPlaneIdx, void* rawOutNormals, u32* outNormalCount, float* outDist, const float* rawStartOverride, u8 allowFallback);
 void RenderSceneLightsAndDecals(void* rawDev, i32 viewX, i32 viewY, i32 viewZ, void* rawPass, void** rawLights, u32 lightCount, void** rawDecals, u32 decalCount);
 
+// Wave 57 Tier 1 [data] Marathon Batch 1 (9 zero-overlap T1 data functions, 12,064B)
+u32 BnlCreateStandardDownloader(void* rawOut, const void* rawCfg);
+void* BlzMakeUniquePacketHandler(void* rawOut, void* rawInit);
+void* BlzSpawnWorkerThread(void* rawOutHandle, u64 arg2, const void* rawOwnerPair, const u64* arg4, void* rawFnA, void* rawFnB);
+void BnlDownloadServerSetResolveStep(void* rawReq);
+
+u32 TactCreateAccessComponent(void* rawOut, const void* rawParams);
+const void* TactPatchHandlerDestroyAndLog(void* rawObj);
+u32 TactVfsCFileOpenWithPatch(void* rawFile, void* rawEntry, void** rawDeps);
+u8 TactDecoderProcess(void* rawState, const u8* src, u64* ioBytes, u32* outErr, u8 flags);
+u32 TactFreeListCreateEncryptedCodec(void** rawOutCodec, const u8* hdr, u64 hdrLen, u64* outConsumed, u64* outNeeded, void* rawKeyProv, u64 keyCtx);
+
+// Wave 57 Tier 1 [data] Marathon Batch 2 (10 zero-overlap T1 data functions, 11,166B -> 23,230B total)
+u8 TactReconstructContainerIndex(void* rawState, u8 (*progressCb)(u64, u32, u32), u64 cbCtx);
+u32 TactMultiProcIndexAllocSegments(void* rawState, u8* keys16x9, const u8* baseKey9, u32 segIdx, i32 unusedArg, u8 segCount);
+u8 DistPsvMetadataParseLine(void* rawList, const char* line);
+u32 TactCreateStorageComponent(void* rawOut, const void* rawParams);
+void** TactClientHandlerCreate_0(void** outPtr, const void* rawCfg, i32* outErr, u64 arg4);
+
+void DbCacheLoadPageTextRecords(void* rawCache);
+const void* HttpFetcherDestroyAndLog(void* rawObj);
+u32 WebSocketPumpState(void* rawWs, u8* outIdle);
+u8 TelemetryRetryPolicyCheck413(void* rawPolicy, void* rawResp);
+void* BnlResetGlobalCaches();
+
+void TelemetryAlertPbMergeFrom(void* rawDst, const void* rawSrc);
+void TelemetryConnectFailPbMergeFrom(void* rawDst, const void* rawSrc);
+
 } // namespace wow
