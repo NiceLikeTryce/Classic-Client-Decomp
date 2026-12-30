@@ -8115,4 +8115,25 @@ u64 ScriptSetLootPortrait(void* luaState);
 u64 QuestListSetEntryFlags(i32 questId, i32 flagMask, i32 enableFlag);
 void* EncounterNotifyCompleted(u32 encounterId);
 
+// Wave 46 Tier 1 [data] Function Declarations (17 zero-overlap functions, 20,893B)
+char TerrainBuildChunkCollisionPlanes(void* a1, void* a2, void* a3, const float* bounds, void* outMesh, u64 flags);
+u64 TerrainBuildGridCellFacets(const void* chunk, const i32* range, const float* box, void* outMesh);
+u16* TsGrowableU16PushSlot(void* rawArr);
+
+char SocialQueueSyncGroupState(void* queueState, u64 seqId, const void* snapshot, u32* outCount);
+void* ClubFilterStreamsByEntity(void* mgr, void* outVec, u32 clubId, const void* filterOpt);
+u64 BgsSetCallbackPair(void* ctx);
+void* BgsContentHandleMapInsert(void* mapObj, const u32* req);
+u64 MythicMemberVecResize(void* vecObj, u64 newCount);
+
+u64 StemMatchWordSuffix(u32* outResult, const char* word, char genderMode);
+u64 MoveCollideAreaTriggers(void* mover, i32 a2, i32 a3, const float* radiusPtr, void* outHits);
+u64 BatchResolveItemAppearances(const void* batchReq);
+u64 TexCompositePaletteBlend(const u8* opDesc, void* texA, void* texB, void* texOut);
+u64 ScriptGetBindingKey(void* luaState);
+u64 ClientGossipVecReserve(void* vecObj, u64 newCap);
+void* PartyMemberAuraAssign(void* dst, const void* src);
+void* NameOverrideVecAssign(void* dst, void* src);
+u64 CalendarRebuildSessionState();
+
 } // namespace wow
