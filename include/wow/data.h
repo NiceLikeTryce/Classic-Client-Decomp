@@ -7788,4 +7788,48 @@ void* BnlServiceStartupConfigMoveCtor(void* dstObj, void* srcMap, std::int64_t c
 void* BnlWebsocketImplScalarDtor(void* wsObj, char deleteFlags);
 u64 TactStreamCipherProcessOffsetBlock(const void* keyPtr, void* dataBuf, const u8* ivSpec, u64 streamOffset, u64 dataLen);
 
+void* Db2CollectIndexedRangeU8(const void* indexObj, void* outResult, u32 keyId);
+u64 Db2RebuildRecordIndexU16KeyU16(void* tableObj);
+u64 Db2RebuildRecordIndexU16KeyU8(void* tableObj);
+u64 Db2RebuildRecordIndexDirectU16(void* tableObj);
+u64 Db2RebuildRecordIndexDirectU32(void* tableObj);
+u64 Db2RebuildRecordIndexDirectPtr(void* tableObj);
+void* Db2OpenHashMapInsert16(void* mapObj, void* outIter, const void* keyValPair);
+char Db2LookupEraseByPtrU8U8(void* tableObj, u32 recordId, const void* expectedPtr);
+u64 Db2LookupClearByIdU16U16(void* tableObj, u32 recordId);
+u64 Db2LookupClearByIdU16U8(void* tableObj, u32 recordId);
+u64 Db2LookupClearByIdU32U8(void* tableObj, u32 recordId);
+void* Db2UnorderedPtrVecRemoveAll(void* targetPtr);
+u64 Db2LookupClearDirectU32(void* tableObj, u32 recordId);
+u64 Db2LookupClearDirectU8(void* tableObj, u32 recordId);
+
+void* SpellModelCreateFromVisualRecord(u32 visualId, const void* casterGuid, i32 overrideDisplayId, char useUnitScale, void** outCharComp, float* outScale, float* outAlpha);
+u64 UiBuildBrawlTooltipLines(void* tooltipObj);
+u64 Db2FilterCharCustomizationChoices(void* unusedHost, void* choiceVec, void* sectionQuery);
+u64 SoundQueueFlushAttenuatedKits();
+void* CameraManagerInitializeModes(void* camMgr);
+u32 UnitDisplayQueryDefaultAnimId(void* displayObj);
+void* Db2RemoveTrackedSpellPairAndNotify(void* unusedHost, u32 keyA, u32 keyB);
+void* Db2ResolveCreatureDisplayOverride(void* outDisplayInfo, u32 displayId, i32 arg3, u8 genderFlag, i32 arg5, i32 raceId);
+u64 UnitComputeNormalizedDirAndStep(void* stateObj, const float* fromPos, const float* toPos);
+void SoundIdHashSetErase(i32 soundId);
+
+u64 TelemetryInstallProtoMergeFrom(void* dstMsg, const void* srcMsg);
+u64 TelemetryDisconnectProtoMergeFrom(void* dstMsg, const void* srcMsg);
+u8 JamJsonZlibSerializePacket(const void* jamObj, u8 flags, void* outWriter, void* customStream);
+void* TelemetryMetricSetProtoInitDefaults();
+u64 TelemetryFinishProtoSwap(void* lhsMsg, void* rhsMsg);
+void TelemetryDisconnectProtoInitDefaults();
+u32 TelemetryConnectSuccessProtoByteSize(void* msgObj);
+u64 TactSlabPoolReleaseNode120(void* unusedCtx, void* nodePtr);
+void* TelemetryMetricSetScalarDtor(void* msgObj, char deleteFlags);
+u64 BnlStdNetInsertPollEntry(void* vecObj, u64 insertAddr, const u64* tagValPtr, void** handleInOut);
+u32 TactDynamicStorageWriteSegment(void* storageObj, i32 payloadArg, u64 offset, u32 byteLen);
+void* TelemetryMetricScalarDtor(void* msgObj, char deleteFlags);
+u64 TactArchiveComponentLogInitStep(void* cbObj, u8 isPatch, u64 stepCur, u64 stepTotal);
+void* BnlHttpConnectionCtor(void* connObj, const void* endpointInfo, const void* fetcherHost, void* ownerCtx, char useTls);
+void* BnlDiagAppendBoolText(void* logBuf, char value);
+u64 TelemetryMetricDtor(void* msgObj);
+u64 TactEncoderCryptResetState(void* encoderObj);
+
 } // namespace wow
