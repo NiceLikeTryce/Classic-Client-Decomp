@@ -7085,4 +7085,59 @@ void** BnlMakeUniqueZero32B(void** outPtr);
 void** BnlMakeUniqueZero12(void** outPtr);
 void** BnlMakeUniqueZero16(void** outPtr);
 
+// =========================================================================
+// Wave 17: BLP Texture Composition SIMD/Scalar Kernels & TACT/PSV/DB2 Helpers
+// =========================================================================
+struct BlpTexOpArea32 {
+    i32 width;                     // +0x00
+    i32 height;                    // +0x04
+    i32 src0X;                     // +0x08
+    i32 src0Y;                     // +0x0C
+    i32 src1X;                     // +0x10
+    i32 src1Y;                     // +0x14
+    i32 dstX;                      // +0x18
+    i32 dstY;                      // +0x1C
+};
+static_assert(sizeof(BlpTexOpArea32) == 32, "BlpTexOpArea32 size");
+
+struct BlpTexOpRegionHeader {
+    u8 minMip;                     // +0x00
+    u8 maxMip;                     // +0x01
+    u8 activeAreaIdx;              // +0x02
+    u8 pad03[5];                   // +0x03..+0x07
+    const BlpTexOpArea32* areas;   // +0x08
+    u64 areaCount;                 // +0x10
+};
+static_assert(sizeof(BlpTexOpRegionHeader) == 24, "BlpTexOpRegionHeader size");
+
+void BlpCompPorterDuffOverZeroRgbAlpha(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompPorterDuffOverPreserveAlpha(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompPaletteLutPreserveAlpha(const BlpTexOpRegionHeader* region, void* texSrc, void* texPal, void* texDst);
+void BlpCompHardLightThenMod2x(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompHardLightThenMod1x(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompAddAbThenHardLight(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompHardLightThenAlphaBlend(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompMod2xThenMod1x(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompHardLightThenAlphaTest(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompAlphaBlendThenPremulOver(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompPaletteLutThenAddAb(const BlpTexOpRegionHeader* region, void* texA, void* texPal, void* texDst);
+void BlpCompAddAbThenMod1xKeepAlpha(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompPaletteLutThenPremulOver(const BlpTexOpRegionHeader* region, void* texA, void* texPal, void* texDst);
+void BlpCompPaletteLutThenAlphaBlend(const BlpTexOpRegionHeader* region, void* texA, void* texPal, void* texDst);
+void BlpCompAlphaBlendThenMod1xKeepAlpha(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompDesaturateThenMod1x(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompMod1xSrcAlphaThenMod1xKeepAlpha(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompDesaturateThenPaletteLut(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+void BlpCompDesaturateThenAlphaTest(const BlpTexOpRegionHeader* region, void* texA, void* texB, void* texDst);
+
+u64 TactMemoryFileWriteGrow(void* memFile, const void* srcData, u64 byteCount);
+bool PsvHeaderParseLine(void* headerObj, const char* lineStr);
+void Db2InitFlatHashRange40(void* beginPtr, void* endPtr);
+u64 TactStreamingOnDownloadComplete(void* streamReq, u64 downloadId, u32 statusCode);
+void BnlStdNetAcceptorCloseSocket(void* acceptorObj);
+u64 GxD3d12CreateBuildTask80Locked(void* builderObj, i32 taskKind, void** outTask);
+void TactDecoderZResetStream(void* decoderObj);
+void* TelemetryContextMutableSubMsg80A(void* ctxObj);
+void* TelemetryContextMutableSubMsg80B(void* ctxObj);
+
 } // namespace wow
