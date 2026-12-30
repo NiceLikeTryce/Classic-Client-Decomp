@@ -150,6 +150,72 @@ void BnetChannelTypesAddDesc() noexcept;
 void BnetClubMembershipTypesAddDesc() noexcept;
 void BnetClubRangeSetAddDesc() noexcept;
 void BnetRpcTypesAddDesc() noexcept;
+
+// Wave 59: outbound callbacks, SSL/cert verification, RPC conn manager, bgs_low, social/realm
+struct BnetOutFuncSlot;
+struct BnetNetConnLayout;
+struct BnetRpcConnMgr;
+struct BnetSmallStr4;
+struct BnetRealmEntry;
+
+void BnetGameUtilitiesOutboundA(u32 connId, const void* req, BnetOutFuncSlot* userCb, const void* respCtx) noexcept;
+void BnetGameUtilitiesOutboundB(u32 connId, const void* req, BnetOutFuncSlot* userCb, const void* respCtx) noexcept;
+void BnetAccountServiceOutboundB(u32 connId, const void* req, BnetOutFuncSlot* userCb, const void* respCtx) noexcept;
+
+u32 BnetSslInitialize() noexcept;
+void BnetOnCertBundleDownloadComplete(BnetNetConnLayout* conn, u32 certErr, u32 urlErr) noexcept;
+u32 BnetVerifySslCertChain(BnetNetConnLayout* conn) noexcept;
+void BnetRpcConnMgrDestroyConnection(BnetRpcConnMgr* mgr, u32 connId) noexcept;
+void BnetBgsLowDestroyConnection(u32 connId) noexcept;
+
+void BnetSendWhisperNotification(void* svc, const void* senderEnt, const void* targetId, const void* acctId, const BnetSmallStr4* text) noexcept;
+bool BnetReportInappropriateBattleTag(const void* unused, const u8* reportInfo) noexcept;
+void BnetRealmListUpdateEntry(void* mgr, BnetRealmEntry* existing, const BnetSmallStr4* subRegion, const BnetRealmEntry* incoming) noexcept;
+
+struct BnetDispObj5;
+struct BnetFriendsSvc5;
+struct BnetFuncSlot5;
+struct BnetClubInvSrc;
+struct BnetClubInvDst;
+struct BnetClubMemSrc;
+struct BnetClubMemDst;
+struct BnetStrView5;
+
+BnetDispObj5* BnetAuroraDispatcherInit(BnetDispObj5* self, void* client) noexcept;
+bool BnetFriendsRequestList(BnetFriendsSvc5* self, i32 targetAcctId, const BnetFuncSlot5* userCb) noexcept;
+BnetClubInvDst* BnetClubInvitationToProto(const BnetClubInvSrc* src, BnetClubInvDst* dst) noexcept;
+BnetClubMemDst* BnetClubMemberToProto(const BnetClubMemSrc* src, BnetClubMemDst* dst) noexcept;
+bool BnetFriendsSendInvitation(void* svc, i32 mode, const BnetStrView5* target, const BnetStrView5* meta) noexcept;
+
+void BnetClubInvitationAddDesc() noexcept;
+void BnetProtobufDescriptorAddDesc() noexcept;
+
+struct BnetLogonResult6;
+struct BnetFriendsReq6;
+struct BnetPbInput6;
+void BnetAuthLogonResultMergeFrom(BnetLogonResult6* self, const BnetLogonResult6* from) noexcept;
+bool BnetFriendsRequestMergePartial(BnetFriendsReq6* self, BnetPbInput6* in) noexcept;
+
+struct BnetFileDescProto;
+struct BnetDescPbIn;
+struct BnetOptCtx;
+struct BnetDescFieldSrc;
+struct BnetDescFieldProto;
+struct BnetDescMsgSrc;
+struct BnetDescMsgProto;
+struct BnetExtEntry;
+struct BnetDispInitObj;
+
+bool BnetFileDescriptorProtoMergePartial(BnetFileDescProto* self, BnetDescPbIn* in) noexcept;
+bool BnetDescriptorBuilderBuildMessageOption(BnetOptCtx* ctx, const BnetDescFieldSrc* field, void* unknownFields) noexcept;
+void* BnetFieldDescriptorCopyTo(const BnetDescFieldSrc* self, BnetDescFieldProto* proto) noexcept;
+void* BnetDescriptorCopyTo(const BnetDescMsgSrc* self, BnetDescMsgProto* proto) noexcept;
+
+u32 BnetExtensionByteSize(BnetExtEntry* ext, i32 number) noexcept;
+void* BnetExtensionSetMutableRawRepeatedField(void* set, i32 number, u8 fieldType, u8 isPacked, void* desc) noexcept;
+
+void BnetAuroraProfanityStartFetch(u8* self, void* unused, const i32* errCode, void* ctx) noexcept;
+BnetDispInitObj* BnetAuroraDispatcherBindServiceA(BnetDispInitObj* self, u8* dispatcher) noexcept;
 } // extern "C"
 
 } // namespace wow

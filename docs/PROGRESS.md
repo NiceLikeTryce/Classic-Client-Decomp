@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90739 / 220701 (41.11%)
-- **Matched bytes (100% byte-exact)**: 11826956 / 39759359 (29.75%)
-- **Logic-verified equivalent**: 2713 functions (3180833 bytes -> **37.75%** total rebuilt)
-- **Work in progress**: 101971 functions (19082106 bytes)
+- **Matched functions (100% byte-exact)**: 90739 / 220557 (41.14%)
+- **Matched bytes (100% byte-exact)**: 11826956 / 39762608 (29.74%)
+- **Logic-verified equivalent**: 2741 functions (3217216 bytes -> **37.84%** total rebuilt)
+- **Work in progress**: 101819 functions (19052774 bytes)
 
 ## Top Modules / Blocks
 
@@ -28,26 +28,26 @@
 | `src/bnet/bgs_rpc_stubs.cpp` | 70 | 18122 | 70 | 0 |
 | `src/bnet/blz_map_erase.cpp` | 4 | 1400 | 0 | 0 |
 | `src/bnet/bnet_account_types_pb.cpp` | 1 | 5001 | 0 | 0 |
+| `src/bnet/bnet_aurora_profanity_disp_ops.cpp` | 2 | 2000 | 0 | 0 |
+| `src/bnet/bnet_aurora_social_ops.cpp` | 3 | 2561 | 0 | 0 |
 | `src/bnet/bnet_auth_submit.cpp` | 1 | 4376 | 0 | 0 |
 | `src/bnet/bnet_club_request_pb.cpp` | 1 | 11398 | 0 | 0 |
 | `src/bnet/bnet_dispatcher_club_ops.cpp` | 4 | 8333 | 0 | 0 |
+| `src/bnet/bnet_friends_club_ops.cpp` | 5 | 4946 | 0 | 0 |
+| `src/bnet/bnet_outbound_callbacks.cpp` | 3 | 3537 | 0 | 0 |
 | `src/bnet/bnet_parse_batch.cpp` | 5 | 3214 | 5 | 0 |
 | `src/bnet/bnet_parse_cert_subject.cpp` | 1 | 3226 | 0 | 0 |
 | `src/bnet/bnet_parse_signing_certs.cpp` | 1 | 3235 | 0 | 0 |
 | `src/bnet/bnet_proto_add_desc_ops.cpp` | 5 | 11745 | 0 | 0 |
+| `src/bnet/bnet_proto_auth_friends_ops.cpp` | 2 | 2661 | 0 | 0 |
+| `src/bnet/bnet_proto_desc_init_ops.cpp` | 2 | 4559 | 0 | 0 |
+| `src/bnet/bnet_proto_descriptor_build_ops.cpp` | 4 | 7482 | 0 | 0 |
+| `src/bnet/bnet_proto_extension_set_ops.cpp` | 2 | 3220 | 0 | 0 |
 | `src/bnet/bnet_proto_merge_ops.cpp` | 4 | 8417 | 0 | 0 |
 | `src/bnet/bnet_proto_social_desc_ops.cpp` | 5 | 8861 | 0 | 0 |
 | `src/bnet/bnet_rpc_club_ops.cpp` | 3 | 6163 | 0 | 0 |
+| `src/bnet/bnet_ssl_rpc_conn_ops.cpp` | 5 | 5417 | 0 | 0 |
 | `src/bnet/bnet_web_auth.cpp` | 2 | 7373 | 0 | 0 |
 | `src/bnet/channel_id.cpp` | 1 | 506 | 1 | 0 |
 | `src/bnet/club_client_rpc.cpp` | 22 | 9267 | 21 | 0 |
-| `src/bnet/club_event_broadcast.cpp` | 2 | 1018 | 0 | 0 |
-| `src/bnet/club_event_dispatcher.cpp` | 31 | 29140 | 0 | 0 |
-| `src/bnet/club_message_introsort.cpp` | 1 | 3057 | 0 | 0 |
-| `src/bnet/club_presence_sync.cpp` | 1 | 3817 | 0 | 0 |
-| `src/bnet/club_role.cpp` | 1 | 1036 | 1 | 0 |
-| `src/bnet/club_role_priv.cpp` | 43 | 7224 | 0 | 0 |
-| `src/bnet/club_types_merge.cpp` | 5 | 2545 | 5 | 0 |
-| `src/bnet/descriptor_hash_map.cpp` | 9 | 4614 | 9 | 0 |
-| `src/bnet/descriptor_options.cpp` | 3 | 5820 | 3 | 0 |
-| ... (1925 more blocks in `progress.json`) | | | | |
+| ... (1934 more blocks in `progress.json`) | | | | |
