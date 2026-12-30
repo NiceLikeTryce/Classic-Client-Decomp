@@ -8056,4 +8056,22 @@ u64 ScriptGetTrainerServiceIcon(void* luaState);
 u64 TooltipAppendItemReqReputation(i32 tipId, const void* const* rawItemPtr);
 u64 SkillLineSetActiveRecipeSelection(void* unused, u32 slotIdx, const u16* recipeIdPtr, const u32* skillIdPtr);
 
+void UiMapInitAssignmentTables();
+char Db2HasParentHierarchyMatch(i32 mapId, i32 targetParentId);
+void GuildRefreshNewsOrEventEntries(const void* rawList);
+u64 QuestBuildItemObjectiveLine(void* rawUnit, u32 questId, u32 objIdx, void* rawOut);
+
+float* AreaTriggerProjectGroundPosition(
+    const void* rawObj, float* outPos, const float* basePos, const float* offset, const float* xformRows);
+u64 EffectInitFromDb2Descriptor(void* rawEff, const void* rawDesc);
+void SoundUpdateEmitterDirection(float* emitter, const float* origin);
+bool UnitCheckZonePvpFactionRule(const void* rawUnit, u32 factionId);
+void GuildBuildProfessionHeaders();
+
+char TooltipFormatSpellPointsToken(void* unused, char* outBuf, u32 outCap, char** ioCursor);
+std::int64_t WtfOpenAccountFile(char accountWide, const char* fileName, u8 createFlag);
+u64 TimerQueueFlushRemovals();
+void ShareVertArrayResize(u32* rawArr, u32 newCount);
+u64 UnitTransitionStartDissolve(void* rawObj);
+
 } // namespace wow
