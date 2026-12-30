@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 220239,
+  "total_functions": 220225,
   "matched_functions": 90762,
-  "equivalent_functions": 2952,
-  "wip_functions": 101407,
-  "total_bytes": 39746760,
+  "equivalent_functions": 3006,
+  "wip_functions": 101371,
+  "total_bytes": 39732325,
   "matched_bytes": 11831803,
-  "equivalent_bytes": 3382891,
-  "wip_bytes": 18906688,
-  "matched_percent_bytes": 29.768,
-  "matched_percent_functions": 41.2107,
-  "rebuilt_percent_bytes": 38.2791,
+  "equivalent_bytes": 3425775,
+  "wip_bytes": 18874206,
+  "matched_percent_bytes": 29.7788,
+  "matched_percent_functions": 41.2133,
+  "rebuilt_percent_bytes": 38.4009,
   "units": {
     "": {
       "total_f": 1415,
@@ -4424,13 +4424,13 @@
       "wip_f": 540
     },
     "src/game/block_086.cpp": {
-      "total_f": 784,
-      "total_b": 222916,
+      "total_f": 759,
+      "total_b": 201302,
       "matched_f": 25,
       "matched_b": 1972,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 601
+      "wip_f": 584
     },
     "src/game/block_087.cpp": {
       "total_f": 1188,
@@ -4784,22 +4784,22 @@
       "wip_f": 987
     },
     "src/game/block_126.cpp": {
-      "total_f": 652,
-      "total_b": 156580,
+      "total_f": 642,
+      "total_b": 143822,
       "matched_f": 31,
       "matched_b": 623,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 508
+      "wip_f": 500
     },
     "src/game/block_127.cpp": {
-      "total_f": 1152,
-      "total_b": 235316,
+      "total_f": 1138,
+      "total_b": 230748,
       "matched_f": 61,
       "matched_b": 11702,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 916
+      "wip_f": 904
     },
     "src/game/block_128.cpp": {
       "total_f": 953,
@@ -4928,8 +4928,8 @@
       "wip_f": 515
     },
     "src/game/block_142.cpp": {
-      "total_f": 928,
-      "total_b": 167893,
+      "total_f": 927,
+      "total_b": 167124,
       "matched_f": 13,
       "matched_b": 393,
       "equiv_f": 0,
@@ -4937,17 +4937,17 @@
       "wip_f": 740
     },
     "src/game/block_143.cpp": {
-      "total_f": 970,
-      "total_b": 209826,
+      "total_f": 957,
+      "total_b": 198957,
       "matched_f": 9,
       "matched_b": 151,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 717
+      "wip_f": 718
     },
     "src/game/block_144.cpp": {
-      "total_f": 756,
-      "total_b": 203483,
+      "total_f": 752,
+      "total_b": 197725,
       "matched_f": 11,
       "matched_b": 189,
       "equiv_f": 0,
@@ -4955,8 +4955,8 @@
       "wip_f": 567
     },
     "src/game/block_145.cpp": {
-      "total_f": 1007,
-      "total_b": 236413,
+      "total_f": 1006,
+      "total_b": 235430,
       "matched_f": 22,
       "matched_b": 710,
       "equiv_f": 0,
@@ -5690,6 +5690,24 @@
       "matched_b": 1447,
       "equiv_f": 0,
       "equiv_b": 0,
+      "wip_f": 0
+    },
+    "src/game/bnl_browser_msg_serializer.cpp": {
+      "total_f": 16,
+      "total_b": 11137,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 16,
+      "equiv_b": 11137,
+      "wip_f": 0
+    },
+    "src/game/bnl_browser_schannel_ops.cpp": {
+      "total_f": 7,
+      "total_b": 3225,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 7,
+      "equiv_b": 3225,
       "wip_f": 0
     },
     "src/game/bnl_scene_msg_serializer.cpp": {
@@ -9470,6 +9488,33 @@
       "matched_b": 305370,
       "equiv_f": 0,
       "equiv_b": 0,
+      "wip_f": 0
+    },
+    "src/game/wow_geom_intersect.cpp": {
+      "total_f": 10,
+      "total_b": 12430,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 10,
+      "equiv_b": 12430,
+      "wip_f": 0
+    },
+    "src/game/wow_physics_collision_batch.cpp": {
+      "total_f": 10,
+      "total_b": 8682,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 10,
+      "equiv_b": 8682,
+      "wip_f": 0
+    },
+    "src/game/wow_physics_gjk_hull.cpp": {
+      "total_f": 11,
+      "total_b": 7410,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 11,
+      "equiv_b": 7410,
       "wip_f": 0
     },
     "src/game/wowguid_all_tags_mega.cpp": {
