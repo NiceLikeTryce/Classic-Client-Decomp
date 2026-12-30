@@ -8316,4 +8316,27 @@ u8 NormalizeNormalMapRgba(u8* pixels, u32 width, u32 height);
 u64 PhysSolveJointConstraint(void* rawJoint, const void* rawStepCtx, const void* rawBodies);
 void M2TrackSampleVec3(const u32* rawAnimTimes, const void* rawBone, const u16* rawPosTrack, const void* rawScaleTrack, void* rawOutCache, const float* rawDefPos, u8 flags);
 
+// Wave 56 Tier 1 [data] Marathon Batch 1 (8 zero-overlap functions, 18,196B)
+void AesCbcDecryptSsse3(u8* blocks, u64 numBlocks, const u8* roundKeys, u8* ivPair);
+u8 RenderLightQuadsBatch(void* rawGxCtx, void** rawLights, u32 lightCount, const void* rawPassCtx);
+void RenderShadowPass(void* rawTarget, i32 a2, i32 a3, i32 a4, const void* a5, const void* a6, i32 a7, void** rawItems, u32 itemCount);
+
+void PrintfFormatArg(void* rawSpec, u64 val, void* rawSink);
+void PrintfParseAndFormat(const u8* fmt, const i32* rawArgs, u8 positional, void* rawSink);
+
+void PhysDrawJointDebug(const void* rawJoint, const void* rawBodies, const void* rawDef, const void* rawDrawCtx);
+char PhysClipTriAgainstHull(const void* rawTri, void* rawOutManifold, const void* rawFace);
+char PhysContactTriTetraSolver(void* rawCtx, void* rawSimplex);
+
+// Wave 56 Tier 1 [data] Marathon Batch 2 (4 zero-overlap functions, 11,114B)
+void TerrainBuildChunkVerts(void* rawChunk, void* rawOutVerts);
+void VehicleUpdateAimAnims(void* rawActor);
+u8 PhysSolvePositionContacts(void* rawSolver, void* rawPoseState, const float* rawStepScale);
+u8 JsonDomParseIterative(void* rawParser);
+
+// Wave 56 Tier 1 [data] Marathon Batch 3 (3 zero-overlap functions, 7,003B -> 36,313B total!)
+i32 FmodWindowFftSpectrum(void* rawWorkBuf, const float* pcm, u32 sampleIdx, u32 numSamples, float* outSpectrum, i32 fftSize, i32 channelOffset, u32 numChannels, i32 windowType);
+u8 M2SweepBoxAgainstHull(void* rawCtx, void* rawHull, const float* rawDir, float maxDist, u32* outPlaneIdx, void* rawOutNormals, u32* outNormalCount, float* outDist, const float* rawStartOverride, u8 allowFallback);
+void RenderSceneLightsAndDecals(void* rawDev, i32 viewX, i32 viewY, i32 viewZ, void* rawPass, void** rawLights, u32 lightCount, void** rawDecals, u32 decalCount);
+
 } // namespace wow
