@@ -8252,4 +8252,19 @@ u64 JamVASTransferVecResize(void* rawVec, u64 newCount);
 u64 NetTaskUnlinkAndComplete(void* rawQueue, void* rawNodeLink, i32 statusCode);
 u64 BnetOnWebCredentials(i32 errorCode, const void* rawSlice);
 
+// Wave 53 Tier 1 [data] Function Declarations (12 zero-overlap functions, 11,505B)
+void TerrainBlendMeshTriangulate(void* rawMesh);
+u64 SplineResamplePoints(void* rawSpline, float maxStep, i32 keepStart);
+u64 ClientInitCoreCvars();
+void* GxSamplerStateGetOrCreate(void* rawCache, const u64* keyPtr, void* rawDev);
+u8 GxCreateComputePipeline(void* rawDev, u32 shaderId, u16 shaderFlags, void* rawOutPipe);
+
+u64 RpcConnectionResetState(void* rawConn);
+void* CommerceSerializeLinkJson(void* rawWriter, void* rawOutVal, i32 linkType, const void* rawUrl);
+void SpellTargetCollectGuid(void* rawCtx, u32 slot);
+u32 FriendListRegisterComplainCb(void* rawMgr, void* rawCallback);
+i32 ScriptGetZonePointInfo(void* luaState);
+u64 BnetHttpDispatchCallback(void* rawReq, u32 errorCode);
+u64 BnetParseLastPlayedRealm(void* rawSelf, const i32* rawStatus, const u8* rawResp, void* rawCtx, void* rawCb);
+
 } // namespace wow
