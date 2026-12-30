@@ -6643,4 +6643,94 @@ void BnlStdNetworkCreateTimerService(void* netObj);
 void BnlStdNetworkCreateDispatcher(void* netObj);
 void BnlStdNetworkCreateResolver(void* netObj);
 
+// ============================================================================
+// Wave 12 Tier 1 [data] Shared Blueprints (60 clean zero-overlap funcs = 25.2KB)
+// ============================================================================
+
+struct Db2SmallVecBase12 {
+    void* data;                    // +0x00
+    u64 count;                     // +0x08
+    std::int64_t capAndInline;     // +0x10
+};
+static_assert(sizeof(Db2SmallVecBase12) == 24, "Db2SmallVecBase12 size");
+
+struct TactFreeListNodeBase12 {
+    void* nextFree;                // +0x00
+};
+
+struct TactPsvHeaderIter12 {
+    void* headerObj;               // +0x00
+    u8 headerEmitted;              // +0x08
+    u8 pad09[3];
+    u32 metaRowIdx;                // +0x0C
+    char* lineBuf;                 // +0x10
+    u64 lineBufCap;                // +0x18
+};
+static_assert(sizeof(TactPsvHeaderIter12) == 32, "TactPsvHeaderIter12 size");
+
+// Wave 12 Tier 1 [data] Function Declarations (60 clean zero-overlap funcs = 25.2KB)
+u32 TactLz4EncoderEncodeChunk(void* encoderObj, const u8* inBuf, u64* inOutInLen, u8* outBuf, u64* inOutOutLen);
+const char* PsvHeaderIterNextLine(TactPsvHeaderIter12* iter);
+i32 BnlFileIoRenameRetry(const char* oldPath, const char* newPath);
+u32 TactMultiProcIndexGetInfo(void* indexObj, void* outInfo);
+u32 TactQueryFileClearSpanData(void* queryFile, u64 spanLen);
+void* PsvMetadataAppendEntry(void* metaList, const char* entryName);
+u32 TactStaticArchiveIndexAttachBuffer(void* indexObj, void** inOutBuf, u64 bufSize, const TactHashKey24* expectedKey);
+u32 TactQueryFileMakeResident(void* queryFile, u64 extraArg);
+void PsvMetadataFieldCompactStrings(void* fieldObj);
+u32 TactKeyringLoadStreamFromFile(void* keyringObj, const char* filePath);
+i32 BnlFileIoRemoveWithReadOnlyClear(const char* filePath);
+void** TactConfigHandlerCreate(void** outHandler, void** cfgPair, u32* outErr);
+u32 TactIFileTreeReadAll(void* fileTree, const void* pathObj, void* outBuf, u64 maxSize);
+u32 TactConfigHandlerVerifyHash(void* cfgHandler, const TactHashKey24* key, const void* existingBuf, u64 dataLen);
+u8 TactQueryFileIsSpanResident(void* queryFile, const u64* spanPair);
+u8 TactKeyringInsertValidatedPair(void* keyringObj, const TactHashKey24* keyId, const TactHashKey24* keyVal);
+void* TactContainerBaseIndexInitPath(void* indexObj, const char* basePath);
+void* TactFreeListAlloc4x160();
+void* TactFreeListAlloc4x4048();
+void* TactFreeListAlloc4x136();
+void* TactFreeListAlloc4x304();
+void* TactFreeListAlloc4x152();
+
+u64 BnlStdDownloaderTickPeriodic(void* downloaderObj);
+void BnlStdNetworkAcceptSocket(void* netObj, u64 listenSock, void** outPeerConn, u32* outErr, void** inOutCb);
+void BnlStdNetworkSendSocket(void* netObj, u64 sockHandle, const void* buf, u64* inOutLen, u32* outErr, void** inOutCb);
+void BnlStdNetworkRecvSocket(void* netObj, u64 sockHandle, void* buf, u64* inOutLen, u32* outErr, void** inOutCb);
+u64 BnlHttpFetcherOnHeaderBytesSent(void* reqObj, u32 errCode, u64 bytesSent);
+BnlUrlObject10* BnlUrlAppendPathSegment(BnlUrlObject10* urlObj, const char* segment);
+u64 TelemetryContextSdkMergeFrom(void* dstMsg, const void* srcMsg);
+void* TelemetryMessageEnqueuerSubmit(void* enqueuerObj, void* outStatus, const void* nsName,
+                                     const void* msgName, const void* payloadObj);
+u64 TelemetryPurchasePbMergeFrom(void* dstMsg, const void* srcMsg);
+u32 BnlStdSocketRecvRaw(void* sockNet, u64 sockHandle, void* dstBuf, u64* inOutLen);
+void BnlCheckoutWindowOnPageLoaded(void* listenerObj, const char** urlStr, const void* respObj);
+void TelemetryMessageProcessorOnSendFail(void* procObj, void* failedTreePtr);
+void BnlTlsFilterOnCsslHandshake(void* connWrap, const void* statusObj);
+bool TelemetryRetryPolicyUpdateMaxTxSize(void* policyObj, const void* configObj);
+void* BnlThroughputSocketNetworkCtor(void* selfObj, void* innerNet);
+void BnlCheckoutWindowResizeView(void* winObj, const i32* dimsPair);
+void* BnlStdNetworkAcceptorDtor(void* acceptorObj, u8 freeSelf);
+u32 TactDownloadUtilFetchFileSize(void* utilObj, const void* reqObj, u64* outSize, u32 flags);
+void TelemetryFlowControllerRetryFetch(void* ctrlObj);
+
+u64 Db2SmallVecSwapU64(Db2SmallVecBase12* lhs, Db2SmallVecBase12* rhs);
+u64 Db2SmallVecSwapU32(Db2SmallVecBase12* lhs, Db2SmallVecBase12* rhs);
+u64 BnlSceneSessionApplyAuth(void* sessionObj, void* authRespObj);
+void** BnlGdiImageSessionCreate(void** outPtr, void* initCfg, void* ctxObj);
+u64 Db2InitTwelveIndexBuffers(void* tableSetObj);
+u32 Db2ResolveUnitFactionGroup(void* unitObj, void* targetUnit);
+void WowClientDb2FlushPendingGroup(u64 sectionKey);
+void* Db2LookupFirstLinkedRecord(u32 recId);
+void* BlinkTransportContextCtor(void* ctxObj, i32 modeVal, void* ownerPtr);
+void BnlSceneQueueRectOverlay(void* listenerObj, const u32* idPtr, const void* rect16, void** payloadPtr);
+void** TactActionChainCompose(void** inOutFirst, void** secondAction);
+i32 BlzFileBufOverflowFlush(void* fileBufObj, i32 ch);
+void BnlSceneAppendRectOverlayDirect(void* hostObj, u32 entryId, const void* rect16, void* payloadPtr);
+void* TactResidencyClipperPushSpan(void* clipperObj, u64 startOff, u64 endOff, i32 weight);
+u64 Db2VecReserve16B(Db2SmallVecBase12* vec, u64 newCap);
+u64 Db2PetNameCacheDeserialize(void* entryObj, void* dataStore);
+u64 Db2VecReserveU64(Db2SmallVecBase12* vec, u64 newCap);
+u64 Db2VecReserveU32(Db2SmallVecBase12* vec, u64 newCap);
+void** TactArmadilloHandlerCreate(void** outHandler, const void* initCfg, u32* outErr);
+
 } // namespace wow
