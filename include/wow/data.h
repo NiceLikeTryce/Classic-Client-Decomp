@@ -8367,4 +8367,43 @@ void* BnlResetGlobalCaches();
 void TelemetryAlertPbMergeFrom(void* rawDst, const void* rawSrc);
 void TelemetryConnectFailPbMergeFrom(void* rawDst, const void* rawSrc);
 
+struct DataStr67;
+struct DataDescPool67;
+struct DataSmallStrTable67;
+struct DataProtoFile67;
+void* DataDescriptorFindSymbol(DataDescPool67* pool, void* outRes, const DataStr67* name, const DataStr67* scope, i32 allowPartial) noexcept;
+u64   DataRbTreeStringFind(const char* key) noexcept;
+i32   DataTactLz4DecompressFast(const u8* src, u8* dst, i32 outLen) noexcept;
+u8    DataSmallStrTableAllLower(const DataSmallStrTable67* tbl) noexcept;
+void* DataProtobufDescriptorAdd(DataProtoFile67* file) noexcept;
+
+struct DataSceneHost67;
+struct DataSceneRect67;
+struct DataSceneCbTable67;
+struct DataNamedTag67;
+struct DataStartupCfgMap67;
+void  DataBnlSceneQueueRectOverlay(DataSceneHost67* host, const u32* idPtr, const DataSceneRect67* rect, const u64* userPtr) noexcept;
+u64   DataBnlSceneHandleKeyboardEvent(u8* scene, u32* jsonObj) noexcept;
+DataSceneCbTable67* DataBnlSceneCallbacksCopyCtor(DataSceneCbTable67* dst, const DataSceneCbTable67* src) noexcept;
+DataNamedTag67* DataBnlNamedTagAcquireOrClone(const DataNamedTag67* src, DataNamedTag67* out) noexcept;
+void** DataBnlMakeStartupConfigUnique(void** out, DataStartupCfgMap67* srcMap, const u64* extra) noexcept;
+u64   DataBnlSceneHandleResizeBufferTex(u8* scene, u32* jsonObj) noexcept;
+u64   DataBnlSceneHandleMouseButtonEvent(u8* scene, u32* jsonObj) noexcept;
+void* DataBnlSceneSerializeResizeEvent(u8* self, void* outBuf, i32 reqId, const i32* dims) noexcept;
+u8    DataBnlVerifyExecutableSignature(const DataStr67* path) noexcept;
+u8*   DataBnlFindSlotOrError(u8* mgr, u8* out, u32 slotId, const void* query) noexcept;
+u64   DataBnlBrowserHandleSelectionBounds(u8* scene, u32* jsonObj) noexcept;
+u8*   DataBnlNamedTagInvokeOrClone(const u8* src, u8* out, void* fn) noexcept;
+void* DataMat4InverseSse(void* outMat, const void* inMat) noexcept;
+void  DataBnlSceneCreateFrameReader(u8* self, i32 id, const void* rect) noexcept;
+u32   DataBnlTextLayoutBreakNullTerm(const u32** pCur, u64** outCount, u32* flags, u8 mode) noexcept;
+u32   DataBnlTextLayoutBreakRange(const u32** pBegin, u64** outCount, u32* flags, u8 mode) noexcept;
+void  DataBnlSceneHandleAssetResponse(u8* scene, u32* jsonObj) noexcept;
+void  DataBnlProtoIndentPrint(const i32* printer, void* msg, i32 a3, i32 a4, void* outStr) noexcept;
+void* DataBnlSceneAddDirtyRect(u8* self, i32 id, const i32* rect) noexcept;
+i32   DataBnlReleaseSpinlock(u8* lockObj) noexcept;
+void  DataBnlFrameReaderDtor(void** obj) noexcept;
+void* DataBnlGetExecutablePathUtf8(void* outStr) noexcept;
+u64   DataBnlSceneHandleChangeTexOrder(u8* scene, u32* jsonObj) noexcept;
+
 } // namespace wow

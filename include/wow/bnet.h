@@ -443,6 +443,20 @@ u32  BnetNetConnReadChunk(BnetNetConn66c* self, u64 targetBytes) noexcept;
 bool BnetClubUpdateMemberRole(BnetClubSvc66c* svc, const void* clubId, u64 reqId, const void* memberId, i32 roleId) noexcept;
 void* BnetClubParseMapInsert(u64 innerKey, const u64* outerKey, void* parseObj, BnetOuterParseMap66c* map) noexcept;
 u8   BnetSslDeleteCertBundleFromCache() noexcept;
+
+struct BnetClubSvc67;
+struct BnetClubMsg67;
+bool  BnetClubSetAttribute(BnetClubSvc67* svc, const void* clubId, u64 reqId, u64 streamId, const void* attr) noexcept;
+void  BnetClubOnInvitationsResponse(BnetClubSvc67* svc, u64 a2, u64 a3, i32 errCode, const void* resp, const void* clubId, u64 reqId) noexcept;
+void  BnetClubMessageListInsertionSort(BnetClubMsg67* begin, BnetClubMsg67* end) noexcept;
+void  BnetAuroraJoinRealmRequest(void* self, u64 realmId, const void* sessionKey, const void* accountId, i32 realmAddr, const void* cb) noexcept;
+
+void* BnetProtobufExtensionSetAddMessage(void* extSet, const void* fieldDesc, void* factory) noexcept;
+void* BnetAuthListenerInboundCb(u32 connId, u64 cbRef, void* msg) noexcept;
+u8    BnetRpcHeaderMapInsert(void* owner, i32 key, void* hdr) noexcept;
+double BnetProtobufTokenizerParseFloat(const void* strView) noexcept;
+u64   BnetClubPushFrameScope(void* owner) noexcept;
+bool  BnetClubSendTicketVerify(void* svc, const void* clubId, const void* ticket, u8 flag) noexcept;
 } // extern "C"
 
 } // namespace wow

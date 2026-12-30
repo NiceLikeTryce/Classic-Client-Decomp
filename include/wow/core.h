@@ -578,4 +578,32 @@ void TransXmlHandleTag(CoreXmlParser63d* p) noexcept;
 void TransXmlPushContext(CoreXmlParserCtxPush63d* p, const void* name, void* handler, const u32* counts, void* user, void* extra) noexcept;
 void* ObjectAllocPoolAlloc(CoreObjAllocPool63d* pool, u32 elemSz, u32 cap, u32* outIdx, i32 a5, u8 zeroInit, u8 align16) noexcept;
 
+struct CoreStr67;
+struct CoreFrameStats67;
+struct CoreU32Array67;
+struct CoreDav1dDec67;
+struct CoreModList67;
+struct CoreShipLoc67;
+struct CoreGxDev67;
+double CoreDynamicRenderScaleUpdate(const CoreFrameStats67* sample) noexcept;
+u32    CoreOsRegDeleteKeyTree(void* hRoot, char* subKey, const void* unused, std::int16_t flags) noexcept;
+u64    CoreCrashFormatAndReport() noexcept;
+void   CoreUint32ArrayResizeZero(CoreU32Array67* arr, u32 newCount) noexcept;
+void*  CoreLoadingScreenEnableShip(i32 mapId, i32 loadId, const CoreShipLoc67* loc) noexcept;
+void   CoreBlzStrReplaceExtension(CoreStr67* dst, const CoreStr67* src, const CoreStr67* ext) noexcept;
+u8     CoreLoadingScreenRenderQuads(CoreGxDev67* dev) noexcept;
+void   CoreOsEnumLoadedModules(CoreModList67* out) noexcept;
+u8     CoreApplyLocaleAndPortalCvars(void* a1, void* a2, const char* code) noexcept;
+void   CoreCrashAppendAttachmentArg(char* outCmd, u64 cap, char* baseDir, char* relPath) noexcept;
+i32    CoreCrashWriteAddrTable(void* writer) noexcept;
+u8     CoreDav1dDecoderInitPlanes(CoreDav1dDec67* self) noexcept;
+void   CoreAudioShutdownDevice() noexcept;
+
+struct CoreOsTcpMgr67;
+struct CoreStackList67;
+u8     CoreOsParseIpv6Addr(const char* str, u8* out16) noexcept;
+u32    CoreOsTcpResolveHost(CoreOsTcpMgr67* mgr, const char* host, std::int16_t port, void* cb, void* ctx) noexcept;
+u64    CoreOsTcpOpenFileJob(CoreOsTcpMgr67* mgr, const char* path, void* cb, void* ctx, i32 readOnly) noexcept;
+void   CoreCrashCaptureStackFrames(const void* ctx, i32 skip, u32 maxFrames, CoreStackList67* out) noexcept;
+
 } // namespace wow
