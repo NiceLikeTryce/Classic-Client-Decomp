@@ -7409,4 +7409,30 @@ void* TelemetrySharedControlBlockCtor(void* cbObj, i32 argA, i32 argB, std::int6
 bool TactJsonWriteDouble(void*** writerPtr, double value);
 std::int64_t BnlAsyncSocketEnqueueOp(void* sockObj, std::int64_t* opParams);
 
+void* CharCustomizationResolveDependentChoice(u64* tableObj, void* outResult, i32 optionKey, u32 targetChoiceId, const void* baseChoices, u32 validateMask);
+std::int64_t CharModelPreloadPlayerModels();
+void CharComponentDispatchDb2Slot(void* compObj, u32 slotIdx, u32 itemDisplayId, i32 subSlot);
+bool CasParseKeyValueArgList(char* inputStr, char** outKey, char*** outArgs, u64* outArgCount);
+bool FilePathCacheScanDirectoryEntry(const void* dirEntry, const void* scanCtx);
+u64* Db2ForeignKeyLookupRange(const void* fkIndexObj, u64* outResult, i32 foreignKey);
+std::int16_t CharComponentEquipInventoryItem(void* compObj, std::int8_t invType, u32 itemDisplayId);
+bool TactEncodingFilterBlocksInRange(std::int64_t* blockVec, u64 rangeStart, u32 rangeLen);
+bool CasVerifyFileDataIdResident(i32 fileDataId, i32 spanFlags, std::int64_t spanOffset);
+const char* FilePathCacheWriteOverrideReport(const void* cacheObj, void* outStream);
+void CharComponentSetSectionTextureSlot(void* compObj, i32 slotKind, i32 sectionIdx, i32 texId, const void* itemRec, std::int8_t applyFlag);
+bool TelemetryDispatchPendingCallback(void* tableObj, u32 callbackId, std::int64_t payloadPtr, std::int64_t extraArg);
+
+char* TagRapidJsonParseValue(void* readerObj, u64* streamObj, void* handlerObj);
+bool TactLocalPathNormalizeUncShare(const void* normObj, const wchar_t* inputPath, wchar_t* outPath, u64 outCap);
+void* TactPathHeadSlice(const void* srcPath, void* outPath, u64 headCount);
+u64 TelemetrySwapPendingHttpPairVec(std::int64_t* lhsVec, std::int64_t* rhsVec);
+bool TactPathParseFromEncodedString(void* outPath, const char* encodedStr, u16 charCap);
+std::int64_t TagBinaryWriteTypedValue(void** writerObj, const void* srcData, const void* typeMeta);
+std::int64_t TagBinaryWriteArraySection(void* writerObj, const u32* arrayHeader, const void* arrayMeta);
+void* TelemetrySplitMessageNamespaceAndName(void* outPair, void* msgObj, const u64* overrideNs, const u64* overrideName);
+u32 TactEncodedFileReadDecodedSpan(u64* fileObj, void* dstBuf, u64* inOutSize);
+u32 TagBinaryMeasureTypedValue(void** ctxObj, const u32* srcData, const void* typeMeta);
+char** TelemetrySplitStringViewByDelims(char** outVec, const std::int64_t* inputView, const char* delims);
+std::int64_t TelemetryRegisterUuidCallback(void* registryObj, void* fnSlot);
+
 } // namespace wow
