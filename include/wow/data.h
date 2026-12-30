@@ -7380,4 +7380,33 @@ u32 BnlDownloadSelectServerHost(void* selectorObj, void** serverSetPtr, void* do
 bool TagJsonDeserializeArrayOrBlob(void** ctxObj, const void* jsonVal, std::int64_t dstOffset, const void* arrayMeta);
 std::int64_t TagJsonDeserializeStructFields(void** ctxObj, u32* jsonVal, std::int64_t dstOffset, const void* structMeta);
 
+double DataCacheNameInvalidateAll(void* cacheObj);
+double DataCachePetNameInvalidateAll(void* cacheObj);
+double DataCacheQuestInvalidateAll(void* cacheObj);
+double DataCacheRealmInvalidateAll(void* cacheObj);
+std::int64_t Db2IntroSortRecord16Pred(void* beginPtr, void* endPtr, std::int64_t depthLimit, void* lessPredFn);
+std::int64_t Db2IntroSortRecord8ByU32(void* beginPtr, void* endPtr, std::int64_t depthLimit, u8 cmpFlag);
+std::int64_t Db2IntroSortRecord16ByU32(void* beginPtr, void* endPtr, std::int64_t depthLimit, u8 cmpFlag);
+std::int64_t Db2IntroSortRecord2ByU8(u16* beginPtr, u16* endPtr, std::int64_t depthLimit, u8 cmpFlag);
+std::int64_t Db2IntroSortRecord4ByU16(u32* beginPtr, u32* endPtr, std::int64_t depthLimit, u8 cmpFlag);
+std::int64_t Db2CacheTouchAndEvictLru(std::int64_t* dbObj, i32 recordId);
+std::int64_t Db2IntroSortRecord16ByU32Field(void* beginPtr, void* endPtr, std::int64_t depthLimit, u8 cmpFlag);
+u32* Db2TukeyNintherRecord16ByU32(u32* beginPtr, std::int64_t endAddr);
+
+void* TactPathTailSlice(const void* srcPath, void* outPath, u64 tailCount);
+std::int64_t CasContainerProcessPendingState();
+i32 TactLz4HcCompressContinue(void* hcState, const u8* src, u8* dst, i32 srcSize, i32 maxDstSize, i32 limitMode);
+void TelemetryCaseInsensitiveStringMapRehash(void* mapObj, u64 minBuckets);
+std::int64_t CasStreamingWriteDiagnosticsReport(void* outStream);
+void* TelemetryCaseInsensitiveStringMapGetOrInsert(void* mapObj, std::int64_t* keyStr);
+void AuroraClientClearAllHandlers(u64* clientObj);
+void* CasStreamingUnregisterListenerToken(std::int64_t tokenId);
+std::int64_t BnlBitStreamCopyBits(const u8* srcBuf, u8* dstBuf, u64 srcBitStart, u64 srcBitEnd, u64 dstBitStart);
+void* BnlThroughputSocketGetOrCreateTagInfo(std::int64_t* treeObj, const u64* tagIdPtr);
+double TactEmitDiagnosticEvent(const char* messageStr, i32 eventCode);
+void TactAccessContextDtor(u64* ctxObj);
+void* TelemetrySharedControlBlockCtor(void* cbObj, i32 argA, i32 argB, std::int64_t* spA, std::int64_t* spB, std::int64_t* spC);
+bool TactJsonWriteDouble(void*** writerPtr, double value);
+std::int64_t BnlAsyncSocketEnqueueOp(void* sockObj, std::int64_t* opParams);
+
 } // namespace wow
