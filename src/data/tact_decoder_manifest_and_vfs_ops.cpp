@@ -222,7 +222,7 @@ extern void tact_str_assign_140200320(void* dst, const char* s, std::size_t len)
 extern void tact_str_move_140213090(void* dst, void* src); // 0x140213C90
 extern void tact_vec_clear_140213010(void* vec); // 0x140213C10
 extern void tact_vec_copy_140f89bb0(void* dst, const void* src); // 0x140F8A7B0
-extern bool tact_flavor_skip_142137f40(void* filter, const char* flavor); // 0x142138B40
+extern const void* tact_install_find_142137f40(void* table, const char* flavor); // 0x142138B40
 extern void* tact_enc_frame_pool_alloc_14218be20(); // 0x14218CA20
 extern void* tact_enc_frame_ctor_14218bce0(void* raw); // 0x14218C8E0
 extern void tact_enc_frame_reset_14218d980(TactEncFrameState** slot, void* next); // 0x14218E580
@@ -365,7 +365,7 @@ TactManifestEntryNode** tact_manifest_filter_and_compact(TactManifestEntryNode**
     while (cur != last) {
         const char* target = *pred->target_product;
         if (!target || tact_cstr_eq(cur->product, target)) {
-            if (!tact_flavor_skip_142137f40(pred->flavor_filter, cur->flavor.data)) {
+            if (!tact_install_find_142137f40(pred->flavor_filter, cur->flavor.data)) {
                 *pred->matched_flag = 1;
                 TactManifestEntryNode* dst = cur;
                 for (TactManifestEntryNode* src = cur->prev; src != last; src = src->prev) {
@@ -373,7 +373,7 @@ TactManifestEntryNode** tact_manifest_filter_and_compact(TactManifestEntryNode**
                     bool keep = false;
                     if (t && !tact_cstr_eq(src->product, t)) {
                         keep = true;
-                    } else if (tact_flavor_skip_142137f40(pred->flavor_filter, src->flavor.data)) {
+                    } else if (tact_install_find_142137f40(pred->flavor_filter, src->flavor.data)) {
                         keep = true;
                     }
                     if (keep) {
