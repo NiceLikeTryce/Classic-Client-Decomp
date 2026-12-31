@@ -252,7 +252,7 @@ extern PbSmallStr* pb_str_append_140200290(PbSmallStr* s, const char* p, std::si
 extern void tact_str_assign_140200320(void* s, const char* p, std::size_t n); // 0x140200F20
 using i32 = std::int32_t;
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
-extern void pb_int_vec_reserve_1407094b0(PbIntVec* vec, std::uint64_t min_cap, std::size_t hint); // 0x14070A0B0
+extern void pb_int_vec_reserve_1407094b0(PbIntVec* vec, std::uint64_t cap); // 0x14070A0B0
 extern PbPtrSetNode* pb_ptr_set_upper_1408a6db0(PbPtrSetNode* node, void* tag); // 0x1408A79B0
 extern void pb_interpret_method_opts_1421eb2c0(PbDescBuilder* b, PbSmallStr* a, PbSmallStr* c, void* opts, PbMethodDesc* dst); // 0x1421EBEC0
 extern void pb_interpret_svc_opts_1421eb4b0(PbDescBuilder* b, PbSmallStr* a, PbSmallStr* c, void* opts, PbServiceDesc* dst); // 0x1421EC0B0
@@ -282,7 +282,7 @@ extern void pb_desc_sort_heap_1422274b0(PbDescBase** first, PbDescBase** last); 
 void push_int_vec(PbIntVec* vec, std::int32_t value) {
     const std::uint64_t cap = vec->cap_flags & 0x7FFFFFFFFFFFFFFFULL;
     if (vec->count == cap) {
-        pb_int_vec_reserve_1407094b0(vec, cap + 1, 0);
+        pb_int_vec_reserve_1407094b0(vec, cap + 1);
     }
     vec->data[vec->count++] = value;
 }

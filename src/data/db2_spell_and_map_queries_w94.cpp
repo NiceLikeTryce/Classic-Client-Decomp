@@ -340,7 +340,8 @@ extern u32 w93d_uimap_flags_14165dad0(const void* rec); // 0x14165DAD0
 extern u32 w94d_uimap_link_a_14165e0a0(const void* rec); // 0x14165E0A0
 extern u32 w94d_uimap_link_b_14165e2b0(const void* rec); // 0x14165E2B0
 extern u16 w94d_uimap_upg_1409adf90(const void* rec); // 0x1409ADF90
-extern void w91c_vec_reserve_14070a0b0(W91cU32Vec* vec, u64 cap); // 0x14070A0B0
+struct PbIntVec;
+extern void pb_int_vec_reserve_1407094b0(PbIntVec* vec, std::uint64_t cap); // 0x14070A0B0
 extern void w94d_uimap_ins_141664350(W94dIntVec* vec, void* out_it, const i32* val); // 0x141664350
 extern void w94d_uimap_ins_at_14086cde0(W94dIntVec* vec, i32** out_it, i32* pos, u64 count); // 0x14086CDE0
 extern void w94d_uimap_move_1409a6350(W94dIntVec* dst, W94dIntVec* src); // 0x1409A6350
@@ -535,7 +536,7 @@ static void W94dInsertUniqueSorted(W94dIntVec* dst, const W94dIntVec* src) {
         }
         if (lo == dst->data + dst->count) {
             if (dst->count == (dst->cap_flags & 0x7FFFFFFFFFFFFFFFULL)) {
-                w91c_vec_reserve_14070a0b0(reinterpret_cast<W91cU32Vec*>(dst), (dst->cap_flags & 0x7FFFFFFFFFFFFFFFULL) + 1);
+                pb_int_vec_reserve_1407094b0(reinterpret_cast<PbIntVec*>(dst), (dst->cap_flags & 0x7FFFFFFFFFFFFFFFULL) + 1);
             }
             dst->data[dst->count++] = val;
         } else if (val < *lo) {
@@ -570,9 +571,9 @@ W94dUiMapInfo* Db2GetOrBuildUiMapInfo(const void* ui_map_rec) {
     W94dIntVec va{};
     W94dIntVec vb{};
     W94dIntVec vc{};
-    w91c_vec_reserve_14070a0b0(reinterpret_cast<W91cU32Vec*>(&va), g_w94d_uimap_reserve);
-    w91c_vec_reserve_14070a0b0(reinterpret_cast<W91cU32Vec*>(&vb), g_w94d_uimap_reserve);
-    w91c_vec_reserve_14070a0b0(reinterpret_cast<W91cU32Vec*>(&vc), g_w94d_uimap_reserve);
+    pb_int_vec_reserve_1407094b0(reinterpret_cast<PbIntVec*>(&va), g_w94d_uimap_reserve);
+    pb_int_vec_reserve_1407094b0(reinterpret_cast<PbIntVec*>(&vb), g_w94d_uimap_reserve);
+    pb_int_vec_reserve_1407094b0(reinterpret_cast<PbIntVec*>(&vc), g_w94d_uimap_reserve);
 
     u8 dummy = 0;
     if ((w93d_uimap_flags_14165dad0(key_rec) & 0x80u) == 0) {

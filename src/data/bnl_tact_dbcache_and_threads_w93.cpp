@@ -525,7 +525,7 @@ extern void w93e_msg_dtor_1403823b0(void* vec, u64 head); // 0x1403823B0
 // DBCache externs
 extern void* g_w93e_ds_vtbl; // 0x1425F4668
 extern void w93e_cache_dir_1406f0a90(char* out, u64 sz); // 0x1406F0A90
-extern void w93e_sprintf_14020d130(char* out, i32 sz, const char* fmt, const char* a, const char* b); // 0x14020D130
+extern std::int32_t aurora_snprintf_14020c530(char* dst, std::size_t cap, const char* fmt, ...); // 0x14020D130
 extern i64 w93e_file_open_1411ca960(const char* path, u32 acc, u32 sh, u32 cr, u32 fl); // 0x1411CA960
 extern u8 w93e_file_read_1411cbe30(i64 h, void* buf, u64 len, i32* out_n); // 0x1411CBE30
 extern void w93e_file_close_1411ca740(i64 h); // 0x1411CA740
@@ -764,7 +764,7 @@ static void W93eDbCacheLoadImpl(W93eDbCache* cache, u32 expected_rec_sz, u32 exp
     cache->loaded = 1;
     char dir[272]{}, full[272]{};
     w93e_cache_dir_1406f0a90(dir, 260);
-    w93e_sprintf_14020d130(full, 260, "%s/%s", dir, cache->filename);
+    aurora_snprintf_14020c530(full, 260, "%s/%s", dir, cache->filename);
     const i64 fh = w93e_file_open_1411ca960(full, 0x80000000u, 1, 3, 128);
     if (fh == -1) return;
 

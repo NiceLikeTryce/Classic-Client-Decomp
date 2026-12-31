@@ -176,13 +176,13 @@ extern void w94c_metric_sdk_ver_140386580(W94cMetricEntry* e); // 0x140386580
 extern void w94c_metric_cfg_140386b90(W94cMetricEntry* e, const void* cfg); // 0x140386B90
 
 extern void* g_w94c_bgs_low_opts; // 0x14329BE00
-extern void* w94c_bgs_log_ctx_141e50670(i32 z); // 0x141E50670
-extern i32 w94c_bgs_log_lvl_1403aaa90(void* ctx); // 0x1403AAA90
-extern u32 w94c_bgs_log_cat_141f2ad10(); // 0x141F2AD10
-extern i32 w94c_bgs_cat_lvl_141f78de0(u32 cat); // 0x141F78DE0
-extern void w94c_bgs_log_open_141f78380(void* buf, u32 cat, void* ctx, i32 lvl, const char* file, i32 line); // 0x141F78380
-extern void* w94c_bgs_log_put_1402b0d60(void* s, const char* text, u64 len); // 0x1402B0D60
-extern void w94c_bgs_log_close_141f78560(void* buf); // 0x141F78560
+extern void* aurora_log_sink_141e4fa70(void* zero); // 0x141E50670
+extern std::int32_t aurora_log_level_1403a9e90(void* sink); // 0x1403AAA90
+extern std::uint32_t aurora_get_log_mgr_141f2a110(); // 0x141F2AD10
+extern std::int32_t aurora_log_mgr_level_141f781e0(std::uint32_t mgr); // 0x141F78DE0
+extern void aurora_fs_log_begin_141f77780(void* buf, std::uint32_t mgr, void* sink, std::int32_t lvl, const char* file, std::int32_t line); // 0x141F78380
+extern void* rpc_ostream_write_1402b0160(void* stream, const char* data, std::size_t len); // 0x1402B0D60
+extern void aurora_fs_log_end_141f77960(void* buf); // 0x141F78560
 extern void w94c_bgs_opts_dtor_141bb14a0(void* opts); // 0x141BB14A0
 
 extern void* g_w94c_stats_evt_vtbl; // 0x1426A5B08
@@ -293,18 +293,18 @@ void* TelemetryMetricSetInitBuildAndService(void* msg, const void* ctx, const vo
 // 0x141E506A9 (481B)
 void* BgsLowGetOrCreateDefaultOptions() {
     if (g_w94c_bgs_low_opts) return g_w94c_bgs_low_opts;
-    void* lctx = w94c_bgs_log_ctx_141e50670(0);
-    if (w94c_bgs_log_lvl_1403aaa90(lctx) <= 1) {
-        const u32 cat = w94c_bgs_log_cat_141f2ad10();
-        if (w94c_bgs_cat_lvl_141f78de0(cat) <= 1 && cat) {
+    void* lctx = aurora_log_sink_141e4fa70(nullptr);
+    if (aurora_log_level_1403a9e90(lctx) <= 1) {
+        const u32 cat = aurora_get_log_mgr_141f2a110();
+        if (aurora_log_mgr_level_141f781e0(cat) <= 1 && cat) {
             u8 lbuf[160]{};
             u8 sbuf[144]{};
-            w94c_bgs_log_open_141f78380(lbuf, cat, lctx, 1, kW94cBgsLowPath, 65);
-            void* s = w94c_bgs_log_put_1402b0d60(sbuf, "|", 1);
-            s = w94c_bgs_log_put_1402b0d60(s, "event", 5);
-            s = w94c_bgs_log_put_1402b0d60(s, "=", 1);
-            w94c_bgs_log_put_1402b0d60(s, "low_option_not_initialized", 26);
-            w94c_bgs_log_close_141f78560(lbuf);
+            aurora_fs_log_begin_141f77780(lbuf, cat, lctx, 1, kW94cBgsLowPath, 65);
+            void* s = rpc_ostream_write_1402b0160(sbuf, "|", 1);
+            s = rpc_ostream_write_1402b0160(s, "event", 5);
+            s = rpc_ostream_write_1402b0160(s, "=", 1);
+            rpc_ostream_write_1402b0160(s, "low_option_not_initialized", 26);
+            aurora_fs_log_end_141f77960(lbuf);
         }
     }
     auto* opts = static_cast<W94cBgsLowOptions*>(

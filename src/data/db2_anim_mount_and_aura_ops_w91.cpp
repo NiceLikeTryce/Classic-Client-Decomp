@@ -270,7 +270,8 @@ extern int __cdecl w91c_arena_cmp_1416dc890(const void* a, const void* b); // 0x
 extern void w91c_arena_notify_14109b4b0(); // 0x14109C0B0
 extern void w91c_arena_relay_14109b4c0(u32 session_id); // 0x14109C0C0
 extern i64 w91c_arena_finish_14109b4a0(); // 0x14109C0A0
-extern void w91c_vec_reserve_14070a0b0(W91cU32Vec* vec, u64 cap); // 0x14070A0B0
+struct PbIntVec;
+extern void pb_int_vec_reserve_1407094b0(PbIntVec* vec, std::uint64_t cap); // 0x14070A0B0
 extern W91cDb2TableRuntime* w91c_tbl_140800da0(); // 0x1408019A0
 extern u8 w91c_spell_valid_1408864c0(void* tbl, u32 id); // 0x1408870C0
 extern i32 w91c_criteria_key_14132a700(); // 0x14132B300
@@ -687,14 +688,14 @@ W91cU32Vec* Db2CollectValidSpellSet(W91cU32Vec* out, u32 fk) {
     OpenRangeCopy(q, it, g_w91c_idx_142d03178, static_cast<i32>(fk));
     const auto* rec = static_cast<const u8*>(it.iter_obj->vtable->get_record(it.iter_obj, &it.cursor));
     CleanupRange(it, q);
-    w91c_vec_reserve_14070a0b0(out, 6);
+    pb_int_vec_reserve_1407094b0(reinterpret_cast<PbIntVec*>(out), 6);
     for (u64 i = 0; i < 6; ++i) {
         const u32 spell_id = ReadArrayPaletteElemCol1(w91c_tbl_140800da0(), rec, i);
         if (w91c_spell_valid_1408864c0(g_w91c_tbl_142ccc420, spell_id) != 0) {
             const u32 val = ReadArrayPaletteElemCol1(w91c_tbl_140800da0(), rec, i);
             const u64 cap = out->cap & 0x7FFFFFFFFFFFFFFFULL;
             if (out->len == cap) {
-                w91c_vec_reserve_14070a0b0(out, cap + 1);
+                pb_int_vec_reserve_1407094b0(reinterpret_cast<PbIntVec*>(out), cap + 1);
             }
             out->data[out->len++] = val;
         }

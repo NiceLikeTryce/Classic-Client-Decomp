@@ -334,7 +334,7 @@ extern void pb_write_varint32_1403d0ac0(void* stream, std::uint32_t v); // 0x140
 extern void pb_write_msg_1403d1aa0(std::int32_t num, const void* msg, void* stream); // 0x1403D26A0
 extern void pb_write_u32_1403d1d30(std::int32_t num, std::uint32_t v, void* stream); // 0x1403D2930
 extern void aurora_hash_str_1404e9710(std::uint64_t* out, const void* data, std::uint64_t len, std::uint64_t seed); // 0x1404EA310
-extern void pb_int_vec_reserve_1407094b0(PbIntVec* vec, std::uint64_t cap, std::size_t extra); // 0x14070A0B0
+extern void pb_int_vec_reserve_1407094b0(PbIntVec* vec, std::uint64_t cap); // 0x14070A0B0
 extern void* club_id_extract_141bc4e00(const ClubMemberSrc* src, void* tmp); // 0x141BC5A00
 extern void http_buf_flush_141c42d80(HttpWriteBuf* buf); // 0x141C43980
 extern void* club_id_ctor_141d8fdc0(void* mem); // 0x141D909C0
@@ -771,7 +771,7 @@ void PbDescriptorAppendFieldIds(const PbDescField* field, PbIntVec* out, std::ui
     pb_desc_add_parent_1421ff630(field->owner, out, ctx);
     const std::uint64_t cap0 = out->cap & 0x7FFFFFFFFFFFFFFFULL;
     if (out->len == cap0) {
-        pb_int_vec_reserve_1407094b0(out, cap0 + 1, 0);
+        pb_int_vec_reserve_1407094b0(out, cap0 + 1);
     }
     const auto sentinel_idx = static_cast<std::uint64_t>(
         (reinterpret_cast<const std::int32_t*>(g_desc_sentinel_14291bb20) - out->data));
@@ -781,7 +781,7 @@ void PbDescriptorAppendFieldIds(const PbDescField* field, PbIntVec* out, std::ui
         (reinterpret_cast<const std::uint8_t*>(field) - field->owner->base) / 40);
     const std::uint64_t cap1 = out->cap & 0x7FFFFFFFFFFFFFFFULL;
     if (out->len == cap1) {
-        pb_int_vec_reserve_1407094b0(out, cap1 + 1, out->len);
+        pb_int_vec_reserve_1407094b0(out, cap1 + 1);
     }
     out->data[out->len++] = rel_idx;
 }

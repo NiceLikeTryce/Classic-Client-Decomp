@@ -444,7 +444,7 @@ extern void tact_enc_setup_14217a170(TactEncodingTable* tbl, const TactKey24* ek
 extern void* tact_enc_acquire_slot_14217ad70(TactEncodingTable* tbl, void** out_slot, void** out_lock); // 0x14217B970
 extern void tact_vfs_free_spans_14217e3d0(TactVfsSpan** slot, TactVfsSpan* ptr); // 0x14217EFD0
 extern void tact_log_span_142187aa0(TactLogBuf* log, const void* span); // 0x1421886A0
-extern void tact_action_make_142188160(TactRefObj** out, std::int32_t a, std::int32_t b, void* holder, void* fn); // 0x142188D60
+extern void tact_action_make_142188160(TactRefObj** out, std::int32_t a, void* ctx, void* holder, void* fn); // 0x142188D60
 extern bool tact_token_bind_14218a970(void* tbl, std::uint64_t tok, std::int32_t a, std::uint64_t b); // 0x14218B570
 extern void* tact_token_table_get_14218b0e0(); // 0x14218BCE0
 extern void* tact_dec_ctor_14218f6f0(void* mem, std::uint64_t cb, std::uint64_t ctx); // 0x1421902F0

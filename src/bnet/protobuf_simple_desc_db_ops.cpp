@@ -247,7 +247,7 @@ extern void pb_log_finish_1403ccb30(std::int32_t* sentinel, void* stream); // 0x
 extern void* pb_log_append_str_1403ccbf0(void* stream, const void* str); // 0x1403CD7F0
 extern void* pb_log_append_1403cd170(void* stream, const char* msg); // 0x1403CDD70
 extern void rpc_int_vec_reserve_1403d1020(RpcIntVec* vec, std::int32_t min_cap); // 0x1403D1C20
-extern void pb_int_vec_reserve_1407094b0(PbIntVec* vec, std::uint64_t min_cap, std::size_t hint); // 0x14070A0B0
+extern void pb_int_vec_reserve_1407094b0(PbIntVec* vec, std::uint64_t cap); // 0x14070A0B0
 extern void pb_unknown_merge_from_142210620(PbUnknownFieldSet* dst, const PbUnknownFieldSet* src); // 0x142211220
 extern void pb_unknown_vec_reserve_142210c60(PbUnknownFieldVec* vec, std::uint64_t min_cap); // 0x142211860
 extern void pb_ext_find_or_insert_14221deb0(void* set, PbExtLookupResult* out, PbExtKey* key); // 0x14221EAB0
@@ -461,7 +461,7 @@ std::uint8_t PbDbFindFileIndexesBySymbol(
         const std::uint64_t cap = out_indexes->cap_flags & 0x7FFFFFFFFFFFFFFFULL;
         const std::uint64_t self_idx = static_cast<std::uint64_t>(&node->file_index - out_indexes->data);
         if (out_indexes->count == cap) {
-            pb_int_vec_reserve_1407094b0(out_indexes, cap + 1, min_len);
+            pb_int_vec_reserve_1407094b0(out_indexes, cap + 1);
         }
         const std::int32_t val = (self_idx < out_indexes->count)
             ? out_indexes->data[self_idx]
