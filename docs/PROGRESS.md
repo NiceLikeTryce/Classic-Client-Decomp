@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90762 / 219386 (41.37%)
-- **Matched bytes (100% byte-exact)**: 11831803 / 39518518 (29.94%)
-- **Logic-verified equivalent**: 3987 functions (4337129 bytes -> **40.91%** total rebuilt)
-- **Work in progress**: 99994 functions (18094481 bytes)
+- **Matched functions (100% byte-exact)**: 90762 / 219340 (41.38%)
+- **Matched bytes (100% byte-exact)**: 11831803 / 39511410 (29.95%)
+- **Logic-verified equivalent**: 4107 functions (4372679 bytes -> **41.01%** total rebuilt)
+- **Work in progress**: 99866 functions (18061346 bytes)
 
 ## Top Modules / Blocks
 
@@ -19,8 +19,11 @@
 | `src/animation/spell_visual_transform.cpp` | 1 | 4016 | 0 | 0 |
 | `src/bnet/account_types.cpp` | 2 | 1292 | 2 | 0 |
 | `src/bnet/aes_gcm.cpp` | 41 | 11688 | 41 | 0 |
+| `src/bnet/aurora_club_and_ssl_ops.cpp` | 8 | 2006 | 0 | 0 |
 | `src/bnet/aurora_clubs_service.cpp` | 1 | 6365 | 0 | 0 |
+| `src/bnet/aurora_field_and_rpc_ops.cpp` | 17 | 3539 | 0 | 0 |
 | `src/bnet/aurora_register_handler.cpp` | 7 | 2226 | 0 | 0 |
+| `src/bnet/aurora_service_and_storage_ops.cpp` | 9 | 2762 | 0 | 0 |
 | `src/bnet/authentication_service.cpp` | 1 | 2464 | 1 | 0 |
 | `src/bnet/bgs_filter_dispatch.cpp` | 26 | 11726 | 0 | 0 |
 | `src/bnet/bgs_flatbuf_senders.cpp` | 18 | 4313 | 18 | 0 |
@@ -47,7 +50,4 @@
 | `src/bnet/bnet_net_transport_desc_ops.cpp` | 3 | 4419 | 0 | 0 |
 | `src/bnet/bnet_outbound_callbacks.cpp` | 3 | 3537 | 0 | 0 |
 | `src/bnet/bnet_parse_batch.cpp` | 5 | 3214 | 5 | 0 |
-| `src/bnet/bnet_parse_cert_subject.cpp` | 1 | 3226 | 0 | 0 |
-| `src/bnet/bnet_parse_signing_certs.cpp` | 1 | 3235 | 0 | 0 |
-| `src/bnet/bnet_presence_cache_ws_ops.cpp` | 9 | 1557 | 0 | 0 |
-| ... (2160 more blocks in `progress.json`) | | | | |
+| ... (2174 more blocks in `progress.json`) | | | | |

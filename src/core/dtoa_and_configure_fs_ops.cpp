@@ -56,7 +56,7 @@ extern void fs_cb_secondary_1402b04b0(void*); // 0x1402B10B0
 extern void fs_cb_primary_1402b0ac0(void*); // 0x1402B16C0
 extern void sys_sleep_ms_1411cddf0(std::uint32_t ms); // 0x1411CE9F0
 extern void slot_clear_1402a0f20(std::uint8_t slot, std::uint64_t zero); // 0x1402A1B20
-extern void conn_log_140366590(const char* msg); // 0x140367190
+extern void conn_log_140366590(const char* fmt, ...); // 0x140367190
 extern void conn_enqueue_1403696a0(void* conn, std::uint32_t tag, void* cb); // 0x14036A2A0
 extern void* conn_make_cb_14036df40(std::int32_t a, void* out, std::uint32_t tag, void* pair, void* cb); // 0x14036EB40
 
