@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90762 / 218503 (41.54%)
-- **Matched bytes (100% byte-exact)**: 11831803 / 39511242 (29.95%)
-- **Logic-verified equivalent**: 4616 functions (4647289 bytes -> **41.71%** total rebuilt)
-- **Work in progress**: 98780 functions (17839907 bytes)
+- **Matched functions (100% byte-exact)**: 90762 / 218274 (41.58%)
+- **Matched bytes (100% byte-exact)**: 11831803 / 39516238 (29.94%)
+- **Logic-verified equivalent**: 4695 functions (4700241 bytes -> **41.84%** total rebuilt)
+- **Work in progress**: 98525 functions (17798224 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1402 | 261468 | 43 | 0 |
+| `` | 1402 | 261457 | 43 | 0 |
 | `src/animation/actor_map_grid.cpp` | 1 | 6345 | 0 | 0 |
 | `src/animation/effect_client_update.cpp` | 1 | 3276 | 0 | 0 |
 | `src/animation/m2_scene_update.cpp` | 1 | 3840 | 0 | 0 |
@@ -36,6 +36,7 @@
 | `src/bnet/bnet_auth_submit.cpp` | 1 | 4376 | 0 | 0 |
 | `src/bnet/bnet_bgs_low_callbacks.cpp` | 1 | 708 | 0 | 0 |
 | `src/bnet/bnet_club_acct_bgs_telemetry_ops.cpp` | 4 | 3672 | 0 | 0 |
+| `src/bnet/bnet_club_aurora_and_net_w96.cpp` | 14 | 8223 | 0 | 0 |
 | `src/bnet/bnet_club_disp_flow_ops.cpp` | 5 | 3704 | 0 | 0 |
 | `src/bnet/bnet_club_request_pb.cpp` | 1 | 11398 | 0 | 0 |
 | `src/bnet/bnet_club_ssl_presence_ops.cpp` | 4 | 1713 | 0 | 0 |
@@ -43,11 +44,10 @@
 | `src/bnet/bnet_club_stream_filter_ops.cpp` | 1 | 2008 | 0 | 0 |
 | `src/bnet/bnet_club_stream_proto_ops.cpp` | 4 | 3426 | 0 | 0 |
 | `src/bnet/bnet_cpuid_rpc_misc_ops.cpp` | 3 | 262 | 0 | 0 |
+| `src/bnet/bnet_disp_rpc_and_notif_w96.cpp` | 8 | 5660 | 0 | 0 |
 | `src/bnet/bnet_dispatcher_club_ops.cpp` | 4 | 8333 | 0 | 0 |
 | `src/bnet/bnet_friends_club_ops.cpp` | 5 | 4946 | 0 | 0 |
 | `src/bnet/bnet_net_ssl_check_ops.cpp` | 3 | 2662 | 0 | 0 |
 | `src/bnet/bnet_net_ssl_fs_ops.cpp` | 8 | 3977 | 0 | 0 |
 | `src/bnet/bnet_net_transport_desc_ops.cpp` | 3 | 4419 | 0 | 0 |
-| `src/bnet/bnet_outbound_callbacks.cpp` | 3 | 3537 | 0 | 0 |
-| `src/bnet/bnet_parse_batch.cpp` | 5 | 3214 | 5 | 0 |
-| ... (2211 more blocks in `progress.json`) | | | | |
+| ... (2219 more blocks in `progress.json`) | | | | |
