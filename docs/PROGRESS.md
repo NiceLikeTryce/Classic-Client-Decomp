@@ -1,17 +1,27 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90762 / 218274 (41.58%)
-- **Matched bytes (100% byte-exact)**: 11831803 / 39516238 (29.94%)
-- **Logic-verified equivalent**: 4695 functions (4700241 bytes -> **41.84%** total rebuilt)
-- **Work in progress**: 98525 functions (17798224 bytes)
+- **Matched functions (100% byte-exact)**: 90762 / 217924 (41.65%)
+- **Matched bytes (100% byte-exact)**: 11831803 / 39515045 (29.94%)
+- **Logic-verified equivalent**: 4828 functions (4805039 bytes -> **42.10%** total rebuilt)
+- **Work in progress**: 98138 functions (17710152 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1402 | 261457 | 43 | 0 |
+| `` | 1400 | 260034 | 43 | 0 |
 | `src/animation/actor_map_grid.cpp` | 1 | 6345 | 0 | 0 |
+| `src/animation/anim_actor_attach_w97.cpp` | 1 | 1912 | 0 | 0 |
+| `src/animation/anim_actor_scene_cache_w97.cpp` | 4 | 3339 | 0 | 0 |
+| `src/animation/anim_disp_skel_w97.cpp` | 2 | 2484 | 0 | 0 |
+| `src/animation/anim_eff_disp_obj_w97.cpp` | 5 | 3205 | 0 | 0 |
+| `src/animation/anim_effect_impact_w97.cpp` | 1 | 970 | 0 | 0 |
+| `src/animation/anim_m2_model_skel_w97.cpp` | 5 | 6626 | 0 | 0 |
+| `src/animation/anim_m2_pools_shared_proc_w97.cpp` | 3 | 2881 | 0 | 0 |
+| `src/animation/anim_object_effect_w97.cpp` | 1 | 1294 | 0 | 0 |
+| `src/animation/anim_particle_pools_w97.cpp` | 1 | 704 | 0 | 0 |
+| `src/animation/anim_ranged_actor_text_script_w97.cpp` | 5 | 3842 | 0 | 0 |
 | `src/animation/effect_client_update.cpp` | 1 | 3276 | 0 | 0 |
 | `src/animation/m2_scene_update.cpp` | 1 | 3840 | 0 | 0 |
 | `src/animation/m2_shared_load_sequence.cpp` | 1 | 1891 | 0 | 0 |
@@ -31,23 +41,13 @@
 | `src/bnet/bgs_rpc_stubs.cpp` | 70 | 18122 | 70 | 0 |
 | `src/bnet/blz_map_erase.cpp` | 4 | 1400 | 0 | 0 |
 | `src/bnet/bnet_account_types_pb.cpp` | 1 | 5001 | 0 | 0 |
+| `src/bnet/bnet_account_types_pb_w97.cpp` | 1 | 2624 | 0 | 0 |
 | `src/bnet/bnet_aurora_profanity_disp_ops.cpp` | 2 | 2000 | 0 | 0 |
 | `src/bnet/bnet_aurora_social_ops.cpp` | 3 | 2561 | 0 | 0 |
 | `src/bnet/bnet_auth_submit.cpp` | 1 | 4376 | 0 | 0 |
 | `src/bnet/bnet_bgs_low_callbacks.cpp` | 1 | 708 | 0 | 0 |
 | `src/bnet/bnet_club_acct_bgs_telemetry_ops.cpp` | 4 | 3672 | 0 | 0 |
 | `src/bnet/bnet_club_aurora_and_net_w96.cpp` | 14 | 8223 | 0 | 0 |
+| `src/bnet/bnet_club_core_and_req_w97.cpp` | 4 | 1533 | 0 | 0 |
 | `src/bnet/bnet_club_disp_flow_ops.cpp` | 5 | 3704 | 0 | 0 |
-| `src/bnet/bnet_club_request_pb.cpp` | 1 | 11398 | 0 | 0 |
-| `src/bnet/bnet_club_ssl_presence_ops.cpp` | 4 | 1713 | 0 | 0 |
-| `src/bnet/bnet_club_stream_edit_ops.cpp` | 1 | 1370 | 0 | 0 |
-| `src/bnet/bnet_club_stream_filter_ops.cpp` | 1 | 2008 | 0 | 0 |
-| `src/bnet/bnet_club_stream_proto_ops.cpp` | 4 | 3426 | 0 | 0 |
-| `src/bnet/bnet_cpuid_rpc_misc_ops.cpp` | 3 | 262 | 0 | 0 |
-| `src/bnet/bnet_disp_rpc_and_notif_w96.cpp` | 8 | 5660 | 0 | 0 |
-| `src/bnet/bnet_dispatcher_club_ops.cpp` | 4 | 8333 | 0 | 0 |
-| `src/bnet/bnet_friends_club_ops.cpp` | 5 | 4946 | 0 | 0 |
-| `src/bnet/bnet_net_ssl_check_ops.cpp` | 3 | 2662 | 0 | 0 |
-| `src/bnet/bnet_net_ssl_fs_ops.cpp` | 8 | 3977 | 0 | 0 |
-| `src/bnet/bnet_net_transport_desc_ops.cpp` | 3 | 4419 | 0 | 0 |
-| ... (2219 more blocks in `progress.json`) | | | | |
+| ... (2262 more blocks in `progress.json`) | | | | |
