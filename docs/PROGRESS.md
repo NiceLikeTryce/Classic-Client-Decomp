@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90762 / 217072 (41.81%)
-- **Matched bytes (100% byte-exact)**: 11831803 / 39396053 (30.03%)
-- **Logic-verified equivalent**: 5135 functions (5205891 bytes -> **43.25%** total rebuilt)
-- **Work in progress**: 97178 functions (17263897 bytes)
+- **Matched functions (100% byte-exact)**: 90762 / 216597 (41.90%)
+- **Matched bytes (100% byte-exact)**: 11831803 / 39320184 (30.09%)
+- **Logic-verified equivalent**: 5371 functions (5406945 bytes -> **43.84%** total rebuilt)
+- **Work in progress**: 96596 functions (17026766 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1399 | 258242 | 43 | 0 |
+| `` | 1399 | 257559 | 43 | 0 |
 | `src/animation/actor_map_grid.cpp` | 1 | 6345 | 0 | 0 |
 | `src/animation/anim_actor_attach_w97.cpp` | 1 | 1912 | 0 | 0 |
 | `src/animation/anim_actor_scene_cache_w97.cpp` | 4 | 3339 | 0 | 0 |
@@ -50,4 +50,4 @@
 | `src/bnet/bnet_club_aurora_and_net_w96.cpp` | 14 | 8223 | 0 | 0 |
 | `src/bnet/bnet_club_core_and_req_w97.cpp` | 4 | 1533 | 0 | 0 |
 | `src/bnet/bnet_club_disp_flow_ops.cpp` | 5 | 3704 | 0 | 0 |
-| ... (2327 more blocks in `progress.json`) | | | | |
+| ... (2360 more blocks in `progress.json`) | | | | |
