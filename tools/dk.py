@@ -136,7 +136,7 @@ def check_new_module_hygiene() -> list[str]:
             issues.append(f"{rel}: must #include its real module header from include/wow/ (and wow/stub.h for unbuilt methods)")
         # Guard against raw byte-offset math dumps instead of real named classes/structs
         raw_off_casts = len(re.findall(r"reinterpret_cast<[^>]+>\([^)\n]*\+\s*(?:0x[0-9a-fA-F]+|\d+)\)", txt))
-        if raw_off_casts >= 12 and not rel.startswith("src/bnet/proto_"):
+        if raw_off_casts >= 6 and not rel.startswith("src/bnet/proto_"):
             issues.append(
                 f"{rel}: {raw_off_casts} raw byte-offset casts detected; define real named class/struct fields in include/wow/<module>.h first"
             )

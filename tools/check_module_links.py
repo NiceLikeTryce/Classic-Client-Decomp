@@ -261,6 +261,19 @@ def check_cpp_file(
             f"{rel}: oversized file ({len(lines)} lines > 4,000 limit); split clean readable code by real Blizzard source file (~1,500 lines)"
         )
 
+    # STRICT CLEAN-LABEL GUARD: block lazy placeholder names & _w### wave tags inside new .cpp files
+    if require_dept_header:
+        lazy_cpp = sorted({m.group(1) for m in LAZY_FIELD_RE.finditer(txt)})
+        if lazy_cpp:
+            issues.append(
+                f"{rel}: lazy placeholder field names ({', '.join(lazy_cpp[:5])}); use descriptive names from IDA or `padXX` for padding"
+            )
+        wave_tags = sorted(set(re.findall(r"\b(?:struct|void|bool|int\d*_t|uint\d*_t|float|double)\s+([A-Za-z_][A-Za-z0-9_]*_w\d{2,})\b", txt)))
+        if wave_tags:
+            issues.append(
+                f"{rel}: banned wave-tagged name(s) ({', '.join(wave_tags[:5])}); use real permanent game names without `_w###`"
+            )
+
     # Extract extern declarations for cross-file consistency & VA anchoring
     for idx, line in enumerate(lines):
         m = EXTERN_FN_RE.match(line)
