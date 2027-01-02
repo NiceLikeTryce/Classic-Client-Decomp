@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90778 / 214672 (42.29%)
-- **Matched bytes (100% byte-exact)**: 11833619 / 39235938 (30.16%)
-- **Logic-verified equivalent**: 6032 functions (6116951 bytes -> **45.75%** total rebuilt)
-- **Work in progress**: 94517 functions (16422178 bytes)
+- **Matched functions (100% byte-exact)**: 90778 / 214697 (42.28%)
+- **Matched bytes (100% byte-exact)**: 11833619 / 39227752 (30.17%)
+- **Logic-verified equivalent**: 6350 functions (6217426 bytes -> **46.02%** total rebuilt)
+- **Work in progress**: 94319 functions (16346529 bytes)
 
 ## Top Modules / Blocks
 
@@ -28,6 +28,7 @@
 | `src/animation/anim_effect_event_w102.cpp` | 1 | 464 | 0 | 0 |
 | `src/animation/anim_effect_impact_w97.cpp` | 1 | 970 | 0 | 0 |
 | `src/animation/anim_effect_start_spell_w103.cpp` | 1 | 654 | 0 | 0 |
+| `src/animation/anim_event_dispatch_twins.cpp` | 20 | 4460 | 0 | 0 |
 | `src/animation/anim_m2_event_eval_w102.cpp` | 1 | 1857 | 0 | 0 |
 | `src/animation/anim_m2_model_skel_w97.cpp` | 5 | 6626 | 0 | 0 |
 | `src/animation/anim_m2_pools_shared_proc_w97.cpp` | 3 | 2881 | 0 | 0 |
@@ -36,6 +37,7 @@
 | `src/animation/anim_m2_skel_cache_get_w102.cpp` | 1 | 478 | 0 | 0 |
 | `src/animation/anim_m2_update_all_w102.cpp` | 1 | 1773 | 0 | 0 |
 | `src/animation/anim_m2shared_init_w103.cpp` | 1 | 516 | 0 | 0 |
+| `src/animation/anim_map_lua_read.cpp` | 1 | 503 | 0 | 0 |
 | `src/animation/anim_obj_register_w102.cpp` | 1 | 510 | 0 | 0 |
 | `src/animation/anim_object_appear_ring_w103.cpp` | 1 | 770 | 0 | 0 |
 | `src/animation/anim_object_effect_w97.cpp` | 1 | 1294 | 0 | 0 |
@@ -46,8 +48,6 @@
 | `src/animation/anim_script_actor_anim_w102.cpp` | 1 | 490 | 0 | 0 |
 | `src/animation/anim_track_interp_w102.cpp` | 1 | 1868 | 0 | 0 |
 | `src/animation/effect_client_update.cpp` | 1 | 3276 | 0 | 0 |
+| `src/animation/gamepad_config_and_lua.cpp` | 2 | 944 | 0 | 0 |
 | `src/animation/m2_scene_update.cpp` | 1 | 3840 | 0 | 0 |
-| `src/animation/m2_shared_load_sequence.cpp` | 1 | 1891 | 0 | 0 |
-| `src/animation/object_display_visual_kit.cpp` | 1 | 4256 | 0 | 0 |
-| `src/animation/spell_visual_transform.cpp` | 1 | 4016 | 0 | 0 |
-| ... (2750 more blocks in `progress.json`) | | | | |
+| ... (2847 more blocks in `progress.json`) | | | | |
