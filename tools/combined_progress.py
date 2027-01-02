@@ -107,12 +107,12 @@ def compute_combined(root: Path = ROOT) -> dict:
     worktrees = _discover_worktrees(root)
     all_matched: list[tuple[int, int]] = []
     all_rebuilt: list[tuple[int, int]] = []
+    all_total: list[tuple[int, int]] = []
     per_worker: list[dict] = []
-    denom_bytes = 0
 
     for br, wt_path in worktrees:
         csv_path = wt_path / "config" / "functions.csv"
-        wt_total_b = 0
+        wt_total_ivs: list[tuple[int, int]] = []
         wt_matched: list[tuple[int, int]] = []
         wt_rebuilt: list[tuple[int, int]] = []
         with csv_path.open("r", encoding="utf-8", newline="") as f:
@@ -123,23 +123,22 @@ def compute_combined(root: Path = ROOT) -> dict:
             for row in rdr:
                 if len(row) <= max(i_addr, i_sz, i_st):
                     continue
+                va = int(row[i_addr], 16)
                 sz = int(row[i_sz])
-                wt_total_b += sz
+                if sz <= 0:
+                    continue
+                iv = (va, va + sz)
+                wt_total_ivs.append(iv)
+                all_total.append(iv)
                 st = row[i_st].strip().lower()
                 if st == "matched" or st == "equivalent":
-                    va = int(row[i_addr], 16)
-                    iv = (va, va + sz)
                     wt_rebuilt.append(iv)
                     all_rebuilt.append(iv)
                     if st == "matched":
                         wt_matched.append(iv)
                         all_matched.append(iv)
 
-        if br == "main":
-            denom_bytes = wt_total_b
-        elif denom_bytes == 0:
-            denom_bytes = wt_total_b
-
+        wt_total_b = _union_len(wt_total_ivs)
         m_b = _union_len(wt_matched)
         r_b = _union_len(wt_rebuilt)
         per_worker.append({
@@ -152,6 +151,7 @@ def compute_combined(root: Path = ROOT) -> dict:
             "rebuilt_pct": round(100.0 * r_b / wt_total_b, 2) if wt_total_b else 0.0,
         })
 
+    denom_bytes = _union_len(all_total)
     comb_exact_b = _union_len(all_matched)
     comb_rebuilt_b = _union_len(all_rebuilt)
     comb_exact_pct = round(100.0 * comb_exact_b / denom_bytes, 2) if denom_bytes else 0.0
