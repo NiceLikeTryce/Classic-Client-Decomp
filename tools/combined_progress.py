@@ -170,14 +170,15 @@ def compute_combined(root: Path = ROOT) -> dict:
 
 def update_combined(root: Path = ROOT) -> dict:
     data = compute_combined(root)
+    footer = f"Progress: {data['combined_rebuilt_pct']:.2f}% total | {data['combined_exact_pct']:.2f}% exact"
     lines = [
-        f"Combined Total Progress: {data['combined_rebuilt_pct']:.2f}% rebuilt ({data['combined_exact_pct']:.2f}% exact)",
+        footer,
         f"Combined Bytes: {data['combined_rebuilt_bytes']:,} / {data['total_bytes']:,} rebuilt ({data['combined_exact_bytes']:,} exact)",
         f"Updated: {data['updated_at']}",
     ]
     for w in data["workers"]:
         lines.append(
-            f"- [{w['branch']}] {w['rebuilt_pct']:.2f}% rebuilt ({w['exact_pct']:.2f}% exact) | {w['rebuilt_bytes']:,}B"
+            f"- [{w['branch']}] {w['rebuilt_pct']:.2f}% total | {w['exact_pct']:.2f}% exact | {w['rebuilt_bytes']:,}B"
         )
     out_txt = root / "extracted" / "combined_progress.txt"
     out_json = root / "extracted" / "combined_progress.json"
@@ -188,12 +189,9 @@ def update_combined(root: Path = ROOT) -> dict:
 
 def main() -> int:
     data = update_combined(ROOT)
-    print(
-        f"Combined Total Progress: {data['combined_rebuilt_pct']:.2f}% rebuilt "
-        f"({data['combined_exact_pct']:.2f}% exact) | {len(data['workers'])} active worker(s)"
-    )
+    print(f"Progress: {data['combined_rebuilt_pct']:.2f}% total | {data['combined_exact_pct']:.2f}% exact")
     for w in data["workers"]:
-        print(f"  [{w['branch']}] {w['rebuilt_pct']:.2f}% rebuilt ({w['exact_pct']:.2f}% exact)")
+        print(f"  [{w['branch']}] {w['rebuilt_pct']:.2f}% total | {w['exact_pct']:.2f}% exact")
     return 0
 
 
