@@ -31,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_modules as build_modules_mod  # noqa: E402
 import check as check_mod  # noqa: E402
 import check_module_links as link_check_mod  # noqa: E402
+import combined_progress as combined_progress_mod  # noqa: E402
 import match as match_mod  # noqa: E402
 import progress as progress_mod  # noqa: E402
 from scratch_dir import make_temp_dir  # noqa: E402
@@ -206,9 +207,16 @@ def main() -> int:
 
     dt = time.perf_counter() - t0
     reb = data.get("rebuilt_percent_bytes", data["matched_percent_bytes"])
+    comb_suffix = ""
+    if args.batch:
+        try:
+            comb = combined_progress_mod.update_combined(ROOT)
+            comb_suffix = f" | Combined Total: {comb['combined_rebuilt_pct']:.2f}% rebuilt ({comb['combined_exact_pct']:.2f}% exact)"
+        except Exception:
+            pass
     print(
         f"[GREEN] Repo OK | {data['matched_functions']:,}/{data['total_functions']:,} exact "
-        f"({data['matched_percent_bytes']:.2f}%) | {reb:.2f}% rebuilt | {dt:.2f}s"
+        f"({data['matched_percent_bytes']:.2f}%) | {reb:.2f}% rebuilt{comb_suffix} | {dt:.2f}s"
     )
     return 0
 
