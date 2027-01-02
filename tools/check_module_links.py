@@ -67,10 +67,10 @@ FAKE_ENV_STRUCT_RE = re.compile(
     re.DOTALL,
 )
 
-# Lazy hex-offset or single-letter placeholder field names (allows pad00/pad_XX for real padding)
+# Lazy hex-offset or single-letter placeholder field names (allows pad00/pad_XX and real English words like `feed`)
 LAZY_FIELD_RE = re.compile(
     r"(?:^|[{;])\s*(?:const\s+)?(?:struct\s+)?[A-Za-z_][A-Za-z0-9_:*<>\s]+\s+"
-    r"(field[0-9A-Fa-f]{2,}|unk_?[0-9A-Fa-f]{2,}|f[0-9A-Fa-f]{2,}|vec[A-F])\s*(?:\[[^\]]*\])?\s*;",
+    r"(field[0-9A-Fa-f]{2,}|unk_?[0-9A-Fa-f]{2,}|f(?=[0-9A-Fa-f]*[0-9])[0-9A-Fa-f]{2,}|vec[A-F])\s*(?:\[[^\]]*\])?\s*;",
     re.MULTILINE,
 )
 
