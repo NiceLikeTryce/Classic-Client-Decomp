@@ -18,11 +18,11 @@ template <typename T>
 inline T* w98_at(std::uint64_t b, std::size_t o) noexcept { return reinterpret_cast<T*>(b + o); }
 #endif
 
-extern std::uint64_t g_w98a_pend_cast_142f354f0[2];
-extern std::uint8_t g_w98a_db_spell_142ccc420;
-extern std::uint32_t g_w98a_tgt_mask_142f34e4c;
-extern std::uint32_t g_w98a_obj_flags_1427bd3c0[];
-extern std::uint8_t g_w98a_tgt_mgr_142d24720;
+extern uint64_t g_w98a_pend_cast_142f354f0[2];
+extern uint8_t g_w98a_db_spell_142ccc420;
+extern uint32_t g_w98a_tgt_mask_142f34e4c;
+extern uint32_t g_w98a_obj_flags_1427bd3c0[];
+extern uint8_t g_w98a_tgt_mgr_142d24720;
 
 namespace {
 
@@ -37,42 +37,42 @@ using u64 = std::uint64_t;
 static constexpr const char* kSpellCFile =
     "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Classic\\Source\\Magic\\MagicClient\\Spell_C.cpp";
 
-extern std::uint8_t* w98a_cast_find_141102100(void* g); // 0x141102D00
-extern std::uint8_t w98a_disp_lock_141296dd0(); // 0x1412979D0
-extern std::uint8_t* w98a_obj_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
-extern std::uint8_t w98a_db_has_1408864c0(void* db, std::uint32_t id); // 0x1408870C0
-extern void* w98a_spell_eff0_141106a30(std::uint32_t id, std::int32_t idx); // 0x141107630
-extern void* w98a_spell_info_1423759e0(std::uint32_t id); // 0x1423765E0
-extern std::uint32_t w98a_eff_type_1410b9060(void* eff); // 0x1410B9C60
-extern std::uint8_t w98a_spell_attr_142376580(void* info, std::uint32_t idx, std::uint64_t mask); // 0x142377180
-extern std::uint8_t w98a_cursor_mode_14168d600(std::int32_t mode); // 0x14168E200
-extern std::uint8_t w98a_item_chk_14132fed0(void* o); // 0x141330AD0
-extern std::uint8_t w98a_spell_has_eff_14110fee0(std::uint32_t id, std::uint32_t eff); // 0x141110AE0
-extern std::uint8_t w98a_spell_item_use_1410d0e30(std::uint32_t item_id); // 0x1410D1A30
-extern std::uint8_t* w98a_spell_corpse_1410d09b0(void* caster, std::uint32_t id, std::uint32_t mask, void* g); // 0x1410D15B0
-extern void* w98a_guild_mgr_1416b4720(); // 0x1416B5320
-extern std::uint8_t w98a_guild_ally_1416b5420(void* gm, void* g); // 0x1416B6020
-extern void* w98a_guild_enemy_1416b4470(void* gm, void* g, std::int32_t z); // 0x1416B5070
-extern std::uint8_t* w98a_spell_redir_1410de310(void* caster, void* tgt, std::uint32_t id, std::uint32_t mask); // 0x1410DEF10
-extern std::uint8_t w98a_unit_valid_1412b7940(void* u); // 0x1412B8540
-extern void* w98a_spell_tgt_rec_142374ef0(std::uint32_t id, std::uint32_t rank); // 0x142375AF0
-extern std::uint32_t w98a_unit_ctype_1412c9320(void* u); // 0x1412C9F20
-extern std::uint16_t w98a_rec_ctmask_1410b2470(void* rec); // 0x1410B3070
-extern std::uint8_t w98a_unit_in_party_1412d7b20(void* a, void* b); // 0x1412D8720
-extern std::uint8_t w98a_unit_in_raid_1412d7bb0(void* a, void* b); // 0x1412D87B0
-extern std::uint8_t w98a_unit_friendly_1412b6ec0(void* a, void* b, std::int32_t f, std::int32_t z); // 0x1412B7AC0
-extern std::uint8_t w98a_unit_assist_1412bbb90(void* a, void* b, std::uint32_t id); // 0x1412BC790
-extern std::uint8_t w98a_unit_hostile_1412b7220(void* a, void* b, std::int32_t f); // 0x1412B7E20
-extern std::uint8_t w98a_spell_range_ok_1410c0660(void* caster, void* tgt, std::uint32_t id, std::uint8_t* out_too_far); // 0x1410C1260
-extern void w98a_spell_cast_1410c08a0(void* cast, void* extra, std::int32_t flag); // 0x1410C14A0
-extern void w98a_spell_fail_1410dd350(void* cast, std::int32_t err, std::int32_t a, std::int32_t b, std::int32_t c); // 0x1410DDF50
+extern uint8_t* w98a_cast_find_141102100(void* g); // 0x141102D00
+extern uint8_t w98a_disp_lock_141296dd0(); // 0x1412979D0
+extern uint8_t* w98a_obj_lookup_141484770(const void* g, uint32_t mask, const char* file, int32_t line); // 0x141485370
+extern uint8_t w98a_db_has_1408864c0(void* db, uint32_t id); // 0x1408870C0
+extern void* w98a_spell_eff0_141106a30(uint32_t id, int32_t idx); // 0x141107630
+extern void* w98a_spell_info_1423759e0(uint32_t id); // 0x1423765E0
+extern uint32_t w98a_eff_type_1410b9060(void* eff); // 0x1410B9C60
+extern uint8_t w98a_spell_attr_142376580(void* info, uint32_t idx, uint64_t mask); // 0x142377180
+extern uint8_t w98a_cursor_mode_14168d600(int32_t mode); // 0x14168E200
+extern uint8_t w98a_item_chk_14132fed0(void* o); // 0x141330AD0
+extern uint8_t w98a_spell_has_eff_14110fee0(uint32_t id, uint32_t eff); // 0x141110AE0
+extern uint8_t w98a_spell_item_use_1410d0e30(uint32_t item_id); // 0x1410D1A30
+extern uint8_t* w98a_spell_corpse_1410d09b0(void* caster, uint32_t id, uint32_t mask, void* g); // 0x1410D15B0
+extern uint8_t* w98a_guild_mgr_1416b4720(); // 0x1416B5320
+extern uint8_t w98a_guild_ally_1416b5420(void* gm, void* g); // 0x1416B6020
+extern void* w98a_guild_enemy_1416b4470(void* gm, void* g, int32_t z); // 0x1416B5070
+extern uint8_t* w98a_spell_redir_1410de310(void* caster, void* tgt, uint32_t id, uint32_t mask); // 0x1410DEF10
+extern uint8_t w98a_unit_valid_1412b7940(void* u); // 0x1412B8540
+extern void* w98a_spell_tgt_rec_142374ef0(uint32_t id, uint32_t rank); // 0x142375AF0
+extern uint32_t w98a_unit_ctype_1412c9320(void* u); // 0x1412C9F20
+extern uint16_t w98a_rec_ctmask_1410b2470(void* rec); // 0x1410B3070
+extern uint8_t w98a_unit_in_party_1412d7b20(void* a, void* b); // 0x1412D8720
+extern uint8_t w98a_unit_in_raid_1412d7bb0(void* a, void* b); // 0x1412D87B0
+extern uint8_t w98a_unit_friendly_1412b6ec0(void* a, void* b, int32_t f, int32_t z); // 0x1412B7AC0
+extern uint8_t w98a_unit_assist_1412bbb90(void* a, void* b, uint32_t id); // 0x1412BC790
+extern uint8_t w98a_unit_hostile_1412b7220(void* a, void* b, int32_t f); // 0x1412B7E20
+extern uint8_t w98a_spell_range_ok_1410c0660(void* caster, void* tgt, uint32_t id, uint8_t* out_too_far); // 0x1410C1260
+extern void w98a_spell_cast_1410c08a0(void* cast, void* extra, int32_t flag); // 0x1410C14A0
+extern void w98a_spell_fail_1410dd350(void* cast, int32_t err, int32_t a, int32_t b, int32_t c); // 0x1410DDF50
 extern void* w98a_cur_target_guid_1409c5650(void* mgr); // 0x1409C6250
-extern std::uint32_t w98a_spell_ctx_rank_14110c2e0(); // 0x14110CEE0
-extern std::uint32_t w98a_rec_tgt_flags_1410b6760(void* rec); // 0x1410B7360
-extern std::uint8_t* w98a_spell_effs_1411077e0(std::uint32_t id, std::uint32_t* cnt); // 0x1411083E0
-extern std::uint16_t w98a_eff_impl_1410adc80(void* eff, std::int32_t idx); // 0x1410AE880
-extern void* w98a_pet_guid_1416f3610(void* out, std::int32_t idx); // 0x1416F4210
-extern void w98a_spell_minmax_1410ccda0(void* caster, std::uint32_t id, float* mn, float* mx, void* tgt, std::uint32_t rank); // 0x1410CD9A0
+extern uint32_t w98a_spell_ctx_rank_14110c2e0(); // 0x14110CEE0
+extern uint32_t w98a_rec_tgt_flags_1410b6760(void* rec); // 0x1410B7360
+extern uint8_t* w98a_spell_effs_1411077e0(uint32_t id, uint32_t* cnt); // 0x1411083E0
+extern uint16_t w98a_eff_impl_1410adc80(void* eff, int32_t idx); // 0x1410AE880
+extern void* w98a_pet_guid_1416f3610(void* out, int32_t idx); // 0x1416F4210
+extern void w98a_spell_minmax_1410ccda0(void* caster, uint32_t id, float* mn, float* mx, void* tgt, uint32_t rank); // 0x1410CD9A0
 
 } // namespace
 

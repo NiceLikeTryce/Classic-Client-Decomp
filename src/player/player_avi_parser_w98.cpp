@@ -33,12 +33,12 @@ inline u32 fnv1a_tail_w98d(const char* s) noexcept {
     return h;
 }
 
-extern std::uint64_t w98d_sf_size_1405ac060(void* f); // 0x1405ACC60
-extern std::uint8_t w98d_sf_read_1405aefc0(void* f, void* buf, std::uint32_t n, std::int32_t* rd, std::int32_t a, std::int32_t b); // 0x1405AFBC0
-extern std::uint64_t w98d_sf_seek_1405af3c0(void* f, std::uint64_t off, std::int32_t mode); // 0x1405AFFC0
-extern void w98d_idx_res_1411bfe20(void* v, std::uint64_t cnt); // 0x1411C0A20
-extern void* w98d_alloc_z_14020b0a0(std::int32_t sz, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t f); // 0x14020BCA0
-extern void w98d_free_14020b190(void* p, const char* file, std::int32_t line); // 0x14020BD90
+extern uint64_t w98d_sf_size_1405ac060(void* f); // 0x1405ACC60
+extern uint8_t w98d_sf_read_1405aefc0(void* f, void* buf, uint32_t n, int32_t* rd, int32_t a, int32_t b); // 0x1405AFBC0
+extern uint64_t w98d_sf_seek_1405af3c0(void* f, uint64_t off, int32_t mode); // 0x1405AFFC0
+extern void w98d_idx_res_1411bfe20(void* v, uint64_t cnt); // 0x1411C0A20
+extern void* w98d_alloc_z_14020b0a0(int32_t sz, int32_t tag, const char* file, uint32_t hash, int32_t line, int32_t f); // 0x14020BCA0
+extern void w98d_free_14020b190(void* p, const char* file, int32_t line); // 0x14020BD90
 extern "C" int _strnicmp(const char* a, const char* b, std::size_t n);
 
 } // namespace

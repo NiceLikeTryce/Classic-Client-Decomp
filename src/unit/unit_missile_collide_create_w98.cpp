@@ -19,33 +19,33 @@ template <typename T>
 inline T* w98_at(std::uint64_t b, std::size_t o) noexcept { return reinterpret_cast<T*>(b + o); }
 #endif
 
-extern std::uint64_t g_w98b_traj_guid_142f90530[2];
+extern uint64_t g_w98b_traj_guid_142f90530[2];
 extern float g_w98b_traj_alpha_142f90548;
-extern std::int32_t g_w98b_traj_t0_142f9054c;
+extern int32_t g_w98b_traj_t0_142f9054c;
 extern float g_w98b_traj_y0_142f9055c;
 extern float g_w98b_traj_z0_142f90560;
-extern std::int32_t g_w98b_traj_cnt_142f90564;
+extern int32_t g_w98b_traj_cnt_142f90564;
 extern float* g_w98b_traj_pts_142f90568;
 extern void* g_w98b_traj_tex1_142f90570;
 extern void* g_w98b_traj_tex2_142f90578;
 extern void* g_w98b_traj_handles_142f90590[2];
-extern std::uint64_t g_w98b_traj_mat_142f905a0;
-extern std::uint32_t g_w98b_traj_m1_142f905a8;
-extern std::uint32_t g_w98b_traj_m2_142f905ac;
-extern std::uint8_t g_w98b_db_traj_142d0a900;
-extern std::uint8_t g_w98b_db_disp_142d191d0;
-extern std::uint8_t g_w98b_db_err_142ce8b20;
+extern uint64_t g_w98b_traj_mat_142f905a0;
+extern uint32_t g_w98b_traj_m1_142f905a8;
+extern uint32_t g_w98b_traj_m2_142f905ac;
+extern uint8_t g_w98b_db_traj_142d0a900;
+extern uint8_t g_w98b_db_disp_142d191d0;
+extern uint8_t g_w98b_db_err_142ce8b20;
 extern void* g_w98b_gx_dev_142cb24c0;
-extern std::uint8_t g_w98b_ident_mat_1425e76e0[64];
-extern std::uint64_t g_w98b_decal_a_142ba7960;
-extern std::uint32_t g_w98b_decal_b_142ba7968;
-extern std::uint32_t g_w98b_decal_c_142ba796c;
-extern std::uint32_t g_w98b_race_cur_142cbe4d0;
-extern std::uint32_t g_w98b_obj_flags_1427bd3c0[];
-extern std::uint8_t g_w98b_tgt_mgr_142d24720;
-extern std::uint64_t g_w98b_pend_g_142f90058[2];
-extern std::uint8_t g_w98b_pend_f_142f8ff7c;
-extern std::uint64_t g_w98b_spec_g_1431c09e8[2];
+extern uint8_t g_w98b_ident_mat_1425e76e0[64];
+extern uint64_t g_w98b_decal_a_142ba7960;
+extern uint32_t g_w98b_decal_b_142ba7968;
+extern uint32_t g_w98b_decal_c_142ba796c;
+extern uint32_t g_w98b_race_cur_142cbe4d0;
+extern uint32_t g_w98b_obj_flags_1427bd3c0[];
+extern uint8_t g_w98b_tgt_mgr_142d24720;
+extern uint64_t g_w98b_pend_g_142f90058[2];
+extern uint8_t g_w98b_pend_f_142f8ff7c;
+extern uint64_t g_w98b_spec_g_1431c09e8[2];
 extern float g_w98b_col_box_142f42078[6];
 extern const char g_w98b_empty_1425e1a15[];
 
@@ -65,146 +65,146 @@ static constexpr const char* kUnitFile =
     "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Classic\\Source\\Object\\ObjectClient\\Unit_C.cpp";
 static constexpr const char* kCustTag = ".?AUChrCustomizationOptionChoice@@";
 
-extern std::uint8_t* w98b_obj_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
-extern std::uint8_t* w98b_db2_get_1408638b0(void* db, std::uint32_t id, std::int32_t a, void* found); // 0x1408644B0
-extern void w98b_smem_free_14020b190(void* ptr, const char* file, std::int32_t line); // 0x14020BD90
+extern uint8_t* w98a_obj_lookup_141484770(const void* g, uint32_t mask, const char* file, int32_t line); // 0x141485370
+extern uint8_t* w98b_db2_get_1408638b0(void* db, uint32_t id, int32_t a, void* found); // 0x1408644B0
+extern void w98d_free_14020b190(void* ptr, const char* file, int32_t line); // 0x14020BD90
 extern void* w98b_veh_rec_1413bde80(void* u); // 0x1413BEA80
-extern std::uint32_t w98b_veh_tid_1412fb9e0(void* r); // 0x1412FC5E0
+extern uint32_t w98b_veh_tid_1412fb9e0(void* r); // 0x1412FC5E0
 extern void* w98b_tex_res_1414c3d20(void* t); // 0x1414C4920
 extern float w98b_traj_w_1412fc110(void* r); // 0x1412FCD10
 extern float w98b_cos_141597bf0(); // 0x1415987F0
 extern float w98b_sin_141598b80(); // 0x141599780
 extern float w98b_traj_a1_1412fc170(void* r); // 0x1412FCD70
-extern std::int32_t w98b_now_ms_14097aa80(); // 0x14097B680
+extern int32_t w98b_now_ms_14097aa80(); // 0x14097B680
 extern float w98b_traj_spd_1412fc530(void* r); // 0x1412FD130
 extern float w98b_traj_step_1412fbd10(void* r); // 0x1412FC910
-extern std::uint32_t w98b_vf_stride_1403e6110(std::uint8_t vf); // 0x1403E6D10
-extern void* w98b_gx_buf_1403eb060(void* dev, std::uint8_t kind, std::uint32_t stride); // 0x1403EBC60
-extern std::uint32_t w98b_vf_off_1403e60a0(std::uint8_t vf, std::uint32_t attr); // 0x1403E6CA0
-extern void w98b_gx_bind_vb_1403e95a0(void* dev, void* vb, std::uint8_t vf); // 0x1403EA1A0
+extern uint32_t w98b_vf_stride_1403e6110(uint8_t vf); // 0x1403E6D10
+extern void* w98b_gx_buf_1403eb060(void* dev, uint8_t kind, uint32_t stride); // 0x1403EBC60
+extern uint32_t w98b_vf_off_1403e60a0(uint8_t vf, uint32_t attr); // 0x1403E6CA0
+extern void w98b_gx_bind_vb_1403e95a0(void* dev, void* vb, uint8_t vf); // 0x1403EA1A0
 extern void w98b_sc_view_141a69010(void* sc, void* mat); // 0x141A69C10
 extern void w98b_sc_proj_141a4e330(void* sc, void* mat); // 0x141A4EF30
-extern void w98b_gx_draw_1414eed00(void* dev, void* st, std::int32_t a, std::int32_t b, std::uint64_t m, std::uint32_t m1, std::uint32_t m2, std::int32_t c, std::int32_t d, std::int32_t e, std::int32_t f); // 0x1414EF900
+extern void w98b_gx_draw_1414eed00(void* dev, void* st, int32_t a, int32_t b, uint64_t m, uint32_t m1, uint32_t m2, int32_t c, int32_t d, int32_t e, int32_t f); // 0x1414EF900
 extern float w98b_traj_rad_1412fd110(void* r); // 0x1412FDD10
 extern void w98b_mat_init_141596170(void* mat); // 0x141596D70
-extern void w98b_decal_draw_141a51240(void* sc, void* box, void* col, void* mat, std::uint32_t a, std::uint64_t b, std::int32_t c, std::uint64_t d, std::uint32_t e, std::uint32_t f); // 0x141A51E40
+extern void w98b_decal_draw_141a51240(void* sc, void* box, void* col, void* mat, uint32_t a, uint64_t b, int32_t c, uint64_t d, uint32_t e, uint32_t f); // 0x141A51E40
 extern void w98b_so_rel_141a4fb80(); // 0x141A50780
-extern std::uint8_t w98b_unit_is_mount_1412d60e0(void* u); // 0x1412D6CE0
-extern std::uint32_t w98b_unit_disp_id_1412cafd0(void* u); // 0x1412CBBDA
-extern void w98b_unit_phase_14138ec90(void* u, std::uint32_t id, void* p, void* g1, void* g2, std::uint8_t f); // 0x14138F890
-extern void* w98b_disp_rec_140709680(std::uint32_t id); // 0x14070A280
-extern std::uint32_t w98b_disp_a_141263b50(void* r); // 0x141264750
-extern std::uint32_t w98b_disp_b_141264940(void* r); // 0x141265540
-extern void w98b_unit_scale_1412a2f50(void* u, std::uint32_t a, std::uint32_t b); // 0x1412A3B50
+extern uint8_t w98b_unit_is_mount_1412d60e0(void* u); // 0x1412D6CE0
+extern uint32_t w98b_unit_disp_id_1412cafd0(void* u); // 0x1412CBBDA
+extern void w98b_unit_phase_14138ec90(void* u, uint32_t id, void* p, void* g1, void* g2, uint8_t f); // 0x14138F890
+extern void* w98b_disp_rec_140709680(uint32_t id); // 0x14070A280
+extern uint32_t w98b_disp_a_141263b50(void* r); // 0x141264750
+extern uint32_t w98b_disp_b_141264940(void* r); // 0x141265540
+extern void w98b_unit_scale_1412a2f50(void* u, uint32_t a, uint32_t b); // 0x1412A3B50
 extern void w98b_unit_dead_14142b9d0(void* u); // 0x14142C5D0
 extern void* w98b_obj_model_141295540(void* d); // 0x141296140
-extern void w98b_disp_bind_1413f1040(void* d, void* m, std::int32_t z); // 0x1413F1C40
+extern void w98b_disp_bind_1413f1040(void* d, void* m, int32_t z); // 0x1413F1C40
 extern void w98b_mv_init_1411be110(void* mv, void* src); // 0x1411BED10
 extern void w98b_unit_a1_1412f7a00(void* u); // 0x1412F8600
 extern void w98b_disp_a2_1412a0080(void* d); // 0x1412A0C80
-extern void w98b_unit_a3_1412a51b0(void* u, void* a2, void* a3, std::uint8_t a4); // 0x1412A5DB0
-extern void w98b_unit_a4_1412e24c0(void* u, std::uint32_t t, std::uint8_t f); // 0x1412E30C0
+extern void w98b_unit_a3_1412a51b0(void* u, void* a2, void* a3, uint8_t a4); // 0x1412A5DB0
+extern void w98b_unit_a4_1412e24c0(void* u, uint32_t t, uint8_t f); // 0x1412E30C0
 extern void w98b_unit_a5_1413bf920(void* u); // 0x1413C0520
 extern void w98b_unit_a6_1412870a0(void* g, void* p); // 0x141287CA0
 extern void w98b_unit_a7_1412f2b30(void* u, void* m); // 0x1412F3730
 extern void w98b_cust_init_1405f58f0(void* c); // 0x1405F64F0
-extern void w98b_mdl_cust_1405d0fd0(void* m, std::uint32_t id, void* r, void* c); // 0x1405D1BD0
-extern std::uint32_t w98b_rec_flags_140248df0(void* r); // 0x1402499F0
-extern void w98b_so_vis_141a57020(void* m, std::uint8_t f); // 0x141A57C20
+extern void w98b_mdl_cust_1405d0fd0(void* m, uint32_t id, void* r, void* c); // 0x1405D1BD0
+extern uint32_t w98b_rec_flags_140248df0(void* r); // 0x1402499F0
+extern void w98b_so_vis_141a57020(void* m, uint8_t f); // 0x141A57C20
 extern void w98b_unit_b1_1412f5bc0(void* u); // 0x1412F67C0
 extern void w98b_unit_b2_14140c530(void* u); // 0x14140D130
 extern void w98b_geo_sync_1412542d0(void* u); // 0x141254ED0
-extern void w98b_disp_b3_1413e7010(void* d, std::int32_t z); // 0x1413E7C10
+extern void w98b_disp_b3_1413e7010(void* d, int32_t z); // 0x1413E7C10
 extern void w98b_unit_b4_141404140(void* u); // 0x141404D40
-extern void w98b_unit_b5_1412c4eb0(void* u, std::uint8_t f); // 0x1412C5AB0
-extern void w98b_cust_key_1405dc2b0(void* out, std::uint32_t id, void* r, void* c); // 0x1405DCEB0
-extern void* w98b_disp_ex_140709910(std::uint32_t id); // 0x14070A510
+extern void w98b_unit_b5_1412c4eb0(void* u, uint8_t f); // 0x1412C5AB0
+extern void w98b_cust_key_1405dc2b0(uint32_t* out, uint32_t id, void* r, uint32_t c); // 0x1405DCEB0
+extern void* w98b_disp_ex_140709910(uint32_t id); // 0x14070A510
 extern float w98b_disp_ht_1412b46d0(void* r); // 0x1412B52D0
-extern void w98b_ht_upd_14125b5ac(void* u, float h, std::int32_t f); // 0x14125C1AC
-extern void w98b_disp_dead_141292f90(void* d, std::int32_t z); // 0x141293B90
-extern void w98b_unit_c1_14140ac40(void* u, std::int32_t z); // 0x14140B840
-extern std::int32_t w98b_so_id_141a513c0(void* so, std::int32_t* out); // 0x141A51FC0
+extern void w98b_ht_upd_14125b5ac(void* u, float h, int32_t f); // 0x14125C1AC
+extern void w98b_disp_dead_141292f90(void* d, int32_t z); // 0x141293B90
+extern void w98b_unit_c1_14140ac40(void* u, int32_t z); // 0x14140B840
+extern int32_t w98b_so_id_141a513c0(void* so, int32_t* out); // 0x141A51FC0
 extern void w98b_unit_c2_1412f7810(void* u); // 0x1412F8410
 extern void w98b_unit_c3_1412d50c0(void* u); // 0x1412D5CC0
 extern void* w98b_pname_1409b2530(void* g); // 0x1409B3130
 extern void w98b_disp_name_14129d810(void* d, void* n); // 0x14129E410
-extern std::uint32_t w98b_mv_id_1411eb310(void* mv); // 0x1411EBF10
-extern void w98b_disp_mv_1413f0b30(void* d, std::uint32_t id, std::uint64_t a); // 0x1413F1730
-extern void w98b_disp_s1_1413f11a0(void* d, std::uint32_t id); // 0x1413F1DA0
+extern uint32_t w98b_mv_id_1411eb310(void* mv); // 0x1411EBF10
+extern void w98b_disp_mv_1413f0b30(void* d, uint32_t id, uint64_t a); // 0x1413F1730
+extern void w98b_disp_s1_1413f11a0(void* d, uint32_t id); // 0x1413F1DA0
 extern void w98b_sv_ref_1412f4a70(void* u); // 0x1412F5670
 extern void w98b_disp_s2_141293890(void* d); // 0x141294490
 extern void w98b_unit_s3_1413ffca0(void* u); // 0x1414008A0
 extern void w98b_unit_s4_141401320(void* u); // 0x141401F20
-extern std::uint32_t w98b_disp_s5_1413e7730(void* d, std::uint32_t a); // 0x1413E8330
-extern std::uint32_t w98b_rec_s6_1412a9480(void* r); // 0x1412AA080
+extern uint32_t w98b_disp_s5_1413e7730(void* d, uint32_t a); // 0x1413E8330
+extern uint32_t w98b_rec_s6_1412a9480(void* r); // 0x1412AA080
 extern void w98b_unit_link_141041c40(void* g); // 0x141042840
 extern void w98b_unit_s7_1412f7320(void* u); // 0x1412F7F20
-extern std::uint64_t* w98b_pguid_141268770(); // 0x141269370
+extern uint8_t* w98b_pguid_141268770(); // 0x141269370
 extern void* w98b_unit_cr_1412ce510(void* u); // 0x1412CF110
-extern std::uint32_t w98b_unit_cr_f_1412aa620(void* r, std::int32_t z); // 0x1412AB220
-extern void w98b_tgt_set_1409c6360(void* mgr, void* g, std::int32_t z); // 0x1409C6F60
-extern std::uint32_t* w98b_np_find_1415ddcd0(void* g); // 0x1415DE8D0
-extern std::uint64_t w98b_unit_title_1412cfb60(void* u, void* out, std::int32_t a, std::int32_t b); // 0x1412D0760
-extern void w98b_np_upd_14109b8f0(std::uint32_t id); // 0x14109C4F0
+extern uint32_t w98b_unit_cr_f_1412aa620(void* r, int32_t z); // 0x1412AB220
+extern void w98b_tgt_set_1409c6360(void* mgr, void* g, int32_t z); // 0x1409C6F60
+extern uint32_t* w98b_np_find_1415ddcd0(void* g); // 0x1415DE8D0
+extern uint64_t w98b_unit_title_1412cfb60(void* u, void* out, int32_t a, int32_t b); // 0x1412D0760
+extern void w98b_np_upd_14109b8f0(uint32_t id); // 0x14109C4F0
 extern void w98b_mv_sync_1411b6e40(void* mv); // 0x1411B7A40
-extern std::uint32_t w98b_veh_f_14026b660(void* r); // 0x14026C260
+extern uint32_t w98b_veh_f_14026b660(void* r); // 0x14026C260
 extern void w98b_veh_reg_1416d3980(void* g); // 0x1416D4580
-extern std::uint16_t w98b_disp_snd_14128bd80(void* r); // 0x14128C980
-extern void w98b_disp_snd_set_141296ac0(void* d, std::int32_t z, std::uint16_t s); // 0x1412976C0
+extern uint16_t w98b_disp_snd_14128bd80(void* r); // 0x14128C980
+extern void w98b_disp_snd_set_141296ac0(void* d, int32_t z, uint16_t s); // 0x1412976C0
 extern void w98b_unit_d1_1412f6580(void* u); // 0x1412F7180
-extern void w98b_disp_dead2_1413f6070(void* d, std::uint8_t f); // 0x1413F6C70
-extern void w98b_unit_pend_1412c7630(void* u, std::uint8_t f); // 0x1412C8230
+extern void w98b_disp_dead2_1413f6070(void* d, uint8_t f); // 0x1413F6C70
+extern void w98b_unit_pend_1412c7630(void* u, uint8_t f); // 0x1412C8230
 extern void w98b_unit_d2_1412ff650(void* u); // 0x141300250
-extern std::uint8_t* w98b_active_player_141268af0(); // 0x1412696F0
-extern std::int32_t w98b_pet_en_1416da2a0(); // 0x1416DAEA0
-extern std::int32_t w98b_unit_react_1412f2550(void* p, void* u); // 0x1412F3150
+extern uint8_t* w98b_active_player_141268af0(); // 0x1412696F0
+extern int32_t w98b_pet_en_1416da2a0(); // 0x1416DAEA0
+extern int32_t w98b_unit_react_1412f2550(void* p, void* u); // 0x1412F3150
 extern void w98b_pet_reg_1416d3570(void* g, void* og); // 0x1416D4170
 extern void w98b_veh_sync_1413c38f0(void* v); // 0x1413C44F0
-extern void w98b_disp_d3_1413f6a30(void* d, std::int32_t z, std::uint32_t v); // 0x1413F7630
-extern void w98b_unit_d4_141404d70(void* u, std::uint16_t v); // 0x141405970
+extern void w98b_disp_d3_1413f6a30(void* d, int32_t z, uint32_t v); // 0x1413F7630
+extern void w98b_unit_d4_141404d70(void* u, uint16_t v); // 0x141405970
 extern void w98b_unit_d5_141399c50(void* u); // 0x14139A850
-extern std::uint8_t w98b_mv_flag_141192f00(void* mv, std::uint32_t f); // 0x141193B00
-extern void w98b_unit_d6_141399ff0(void* u, std::uint8_t f); // 0x14139ABF0
+extern uint8_t w98b_mv_flag_141192f00(void* mv, uint32_t f); // 0x141193B00
+extern void w98b_unit_d6_141399ff0(void* u, uint8_t f); // 0x14139ABF0
 extern void w98b_disp_d7_1413e7ca0(void* d); // 0x1413E88A0
 extern void* w98b_disp_d8_1413e1920(void* d); // 0x1413E2520
-extern void w98b_disp_d9_14142e3c0(void* sub, std::uint32_t v); // 0x14142EFC0
+extern void w98b_disp_d9_14142e3c0(void* sub, uint32_t v); // 0x14142EFC0
 extern void w98b_unit_e1_141319da0(); // 0x14131A9A0
-extern std::uint32_t* w98b_slot_key_1405dffa0(void* out, std::uint32_t idx); // 0x1405E0BA0
-extern void w98b_disp_slot_1413f7d80(void* d, std::uint32_t v, std::uint32_t k); // 0x1413F8980
+extern uint32_t* w98b_slot_key_1405dffa0(void* out, uint32_t idx); // 0x1405E0BA0
+extern void w98b_disp_slot_1413f7d80(void* d, uint32_t v, uint32_t k); // 0x1413F8980
 extern void w98b_spec_upd_1425246d0(); // 0x1425252D0
-extern std::uint8_t w98b_disp_mat_141285fb0(void* g, void* mat); // 0x141286BB0
-extern void w98b_vec_store_14159a530(float* out, const __m128* v); // 0x14159B130
+extern uint8_t w98b_disp_mat_141285fb0(void* g, void* mat); // 0x141286BB0
+extern void* w98b_vec_store_14159a530(void* out, const void* v); // 0x14159B130
 extern void w98b_sc_clip_141a4ed00(void* p); // 0x141A4F900
-extern float w98b_mv_fall_141193c00(void* mv, std::uint32_t dt); // 0x141194800
+extern float w98b_mv_fall_141193c00(void* mv, uint32_t dt); // 0x141194800
 extern float w98b_mv_step_14119d960(void* mv); // 0x14119E560
-extern std::int64_t w98b_col_sweep_1411b6350(void* mv, float* box, void* mat); // 0x1411B6F50
-extern void w98b_ui_err_1415d8e00(std::uint32_t code, const char* arg); // 0x1415D9A00
-extern std::int32_t w98b_unit_can_att_14126afd0(void* u); // 0x14126BBD0
-extern void* w98b_cur_tgt_1409c5650(void* mgr); // 0x1409C6250
-extern std::uint8_t w98b_unit_ally_1412d67d0(void* a, void* b); // 0x1412D73D0
-extern void* w98b_auto_tgt_1409c7060(void* mgr, void* out, std::int32_t a, std::int32_t b); // 0x1409C7C60
-extern std::uint8_t w98b_unit_no_att_1412db150(void* u); // 0x1412DBD50
-extern std::uint32_t w98b_weapon_sp_141243d14(); // 0x141244914
-extern void w98b_sp_range_1410ccd40(void* u, std::uint32_t sp, std::uint64_t* mn, float* mx); // 0x1410CD940
+extern int64_t w98b_col_sweep_1411b6350(void* mv, float* box, void* mat); // 0x1411B6F50
+extern void w98b_ui_err_1415d8e00(uint32_t code, ...); // 0x1415D9A00
+extern int32_t w98b_unit_can_att_14126afd0(void* u); // 0x14126BBD0
+extern void* w98a_cur_target_guid_1409c5650(void* mgr); // 0x1409C6250
+extern uint8_t w98b_unit_ally_1412d67d0(void* a, void* b); // 0x1412D73D0
+extern void* w98b_auto_tgt_1409c7060(void* mgr, void* out, int32_t a, int32_t b); // 0x1409C7C60
+extern uint8_t w98b_unit_no_att_1412db150(void* u); // 0x1412DBD50
+extern uint32_t w98b_weapon_sp_141243d14(); // 0x141244914
+extern void w98b_sp_range_1410ccd40(void* u, uint32_t sp, uint64_t* mn, float* mx); // 0x1410CD940
 extern float w98b_melee_rng_1411eb320(void* a, void* b); // 0x1411EBF20
-extern float w98b_unit_dist2_1410bfef0(void* u, void* pos); // 0x1410C0AF0
-extern std::uint8_t w98b_unit_engage_1412b7590(void* a, void* b, void* out); // 0x1412B8190
-extern std::uint8_t w98b_taxi_chk_141655240(std::int32_t z); // 0x141655E40
-extern void w98b_cc_stun_1410c6440(void* u, std::int32_t z, std::uint32_t* out); // 0x1410C7040
-extern void w98b_cc_pac_1410c6340(void* u, std::int32_t z, std::uint32_t* out); // 0x1410C6F40
-extern void w98b_cc_sil_1410c6320(void* u, std::int32_t z, std::uint32_t* out); // 0x1410C6F20
-extern void w98b_cc_flee_1410c62b0(void* u, std::int32_t z, std::uint32_t* out); // 0x1410C6EB0
-extern void w98b_cc_conf_1410c6290(void* u, std::int32_t z, std::uint32_t* out); // 0x1410C6E90
-extern void w98b_cc_chrm_1410c6200(void* u, std::int32_t z, std::uint32_t* out); // 0x1410C6E00
-extern std::uint8_t w98b_unit_form_1412b8290(void* u); // 0x1412B8E90
-extern std::uint8_t* w98b_spell_effs_1411077e0(std::uint32_t id, std::uint32_t* cnt); // 0x1411083E0
-extern std::uint16_t w98b_eff_type_14027c420(void* eff); // 0x14027D020
-extern void w98b_unit_base_name_1412ceb20(void* u, char* out, std::uint32_t sz, std::uint8_t f, std::uint32_t* lines); // 0x1412CF720
+extern float w98b_unit_dist2_1410bfef0(const void* u, const void* pos); // 0x1410C0AF0
+extern uint8_t w98b_unit_engage_1412b7590(void* a, void* b, void* out); // 0x1412B8190
+extern uint8_t w98b_taxi_chk_141655240(int32_t z); // 0x141655E40
+extern void w98b_cc_stun_1410c6440(void* u, int32_t z, uint32_t* out); // 0x1410C7040
+extern void w98b_cc_pac_1410c6340(void* u, int32_t z, uint32_t* out); // 0x1410C6F40
+extern void w98b_cc_sil_1410c6320(void* u, int32_t z, uint32_t* out); // 0x1410C6F20
+extern void w98b_cc_flee_1410c62b0(void* u, int32_t z, uint32_t* out); // 0x1410C6EB0
+extern void w98b_cc_conf_1410c6290(void* u, int32_t z, uint32_t* out); // 0x1410C6E90
+extern void w98b_cc_chrm_1410c6200(void* u, int32_t z, uint32_t* out); // 0x1410C6E00
+extern uint8_t w98b_unit_form_1412b8290(void* u); // 0x1412B8E90
+extern uint8_t* w98a_spell_effs_1411077e0(uint32_t id, uint32_t* cnt); // 0x1411083E0
+extern uint16_t w98b_eff_type_14027c420(void* eff); // 0x14027D020
+extern void w98b_unit_base_name_1412ceb20(void* u, char* out, uint32_t sz, uint8_t f, uint32_t* lines); // 0x1412CF720
 extern const char* w98b_guild_name_141246478(void* u); // 0x141247078
-extern std::uint32_t w98b_realm_rel_141246b18(void* p, void* g); // 0x141247718
-extern const char* w98b_loc_str_140962a00(const char* key, std::int32_t a, std::int32_t b); // 0x140963600
-extern void w98b_snprintf_14020c530(char* dst, std::int32_t sz, const char* fmt, ...); // 0x14020D130
-extern void w98b_npc_sub_141a17180(void* u, char* out, std::int32_t sz, std::int32_t f); // 0x141A17D80
+extern uint32_t w98b_realm_rel_141246b18(void* p, void* g); // 0x141247718
+extern const char* w98b_loc_str_140962a00(const char* key, int32_t a, int32_t b); // 0x140963600
+extern void w98b_snprintf_14020c530(char* dst, int32_t sz, const char* fmt, ...); // 0x14020D130
+extern void w98b_npc_sub_141a17180(void* u, char* out, int32_t sz, int32_t f); // 0x141A17D80
 
 } // namespace
 
@@ -220,7 +220,7 @@ void UnitMissileTrajectoryRender(void* scene) {
         return;
     }
     if ((g_w98b_traj_guid_142f90530[1] >> 58) == 0) return;
-    u8* unit = w98b_obj_lookup_141484770(g_w98b_traj_guid_142f90530, 8, kTrajFile, 912);
+    u8* unit = w98a_obj_lookup_141484770(g_w98b_traj_guid_142f90530, 8, kTrajFile, 912);
     if (!unit) {
         g_w98b_traj_guid_142f90530[0] = 0; g_w98b_traj_guid_142f90530[1] = 0;
         return;
@@ -371,7 +371,7 @@ void UnitPostInit(u8* unit, u32* ptime, u8* desc, u8 flag) {
             if (mid != 73200u && (g_w98b_obj_flags_1427bd3c0[unit[32]] & 0x10u)) {
                 if (void* mr = w98b_disp_rec_140709680(mid)) {
                     u32 k[6]{};
-                    w98b_cust_key_1405dc2b0(k, mid, mr, pcust);
+                    w98b_cust_key_1405dc2b0(k, mid, mr, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pcust)));
                     if (u8* ex = static_cast<u8*>(w98b_disp_ex_140709910(k[0]))) {
                         w98b_ht_upd_14125b5ac(unit, w98b_disp_ht_1412b46d0(ex + 24), 1);
                     }
@@ -447,7 +447,7 @@ void UnitPostInit(u8* unit, u32* ptime, u8* desc, u8 flag) {
         if (cur & 1ull) cur = 0;
         while (cur && !(cur & 1ull)) {
             u64 next = *w98_at<u64>(cur, static_cast<std::size_t>(*w98_at<i32>(veh, 768) + 8));
-            if (u8* pass = w98b_obj_lookup_141484770(*w98_at<void*>(cur, 56), 8, kUnitFile, 4064)) {
+            if (u8* pass = w98a_obj_lookup_141484770(*w98_at<void*>(cur, 56), 8, kUnitFile, 4064)) {
                 if (*w98_at<u32>(pass, 332) & 0x40000u) reinterpret_cast<void (*)(void*)>((*reinterpret_cast<void***>(pass))[83])(pass);
             }
             cur = next;
@@ -473,7 +473,7 @@ void UnitPostInit(u8* unit, u32* ptime, u8* desc, u8 flag) {
         w98b_disp_slot_1413f7d80(disp, val, key);
     }
     if (*w98_at<u32>(udata, 432) && (g_w98b_spec_g_1431c09e8[1] >> 58)) w98b_spec_upd_1425246d0();
-    if (*w98_at<i64>(cust, 56) >= 0) w98b_smem_free_14020b190(*w98_at<void*>(cust, 40), kCustTag, -6);
+    if (*w98_at<i64>(cust, 56) >= 0) w98d_free_14020b190(*w98_at<void*>(cust, 40), kCustTag, -6);
 }
 
 // 0x1411B45F0 (1756B) [IDA 0x1411B39F0]
@@ -594,9 +594,9 @@ i32 UnitStartAttack(u8* unit, u8* tgt_guid, i32 keep_tgt, i32 check_rng, u8 auto
     }
 
     if (!keep_tgt) {
-        if (!(*w98_at<u64>(tgt_guid, 8) >> 58)) std::memcpy(tgt_guid, w98b_cur_tgt_1409c5650(&g_w98b_tgt_mgr_142d24720), 16);
+        if (!(*w98_at<u64>(tgt_guid, 8) >> 58)) std::memcpy(tgt_guid, w98a_cur_target_guid_1409c5650(&g_w98b_tgt_mgr_142d24720), 16);
         if (*w98_at<u64>(tgt_guid, 8) >> 58) {
-            if (u8* t = w98b_obj_lookup_141484770(tgt_guid, 8, kUnitFile, 22021)) {
+            if (u8* t = w98a_obj_lookup_141484770(tgt_guid, 8, kUnitFile, 22021)) {
                 if (w98b_unit_ally_1412d67d0(unit, t) ||
                     (auto_pick && reinterpret_cast<u8 (*)(void*)>((*reinterpret_cast<void***>(t))[111])(t))) {
                     std::memset(tgt_guid, 0, 16);
@@ -612,7 +612,7 @@ i32 UnitStartAttack(u8* unit, u8* tgt_guid, i32 keep_tgt, i32 check_rng, u8 auto
         if (req_tgt) { if (show_err) w98b_ui_err_1415d8e00(192, nullptr); return 0; }
         return 1;
     }
-    u8* t = w98b_obj_lookup_141484770(tgt_guid, 8, kUnitFile, 22041);
+    u8* t = w98a_obj_lookup_141484770(tgt_guid, 8, kUnitFile, 22041);
     if (!t) {
         if (!req_tgt) { std::memset(tgt_guid, 0, 16); return 1; }
         return 0;
@@ -643,11 +643,11 @@ u32 UnitBuildDisplayName(u8* unit, u32 flags, char* out, i32 out_sz, i32 follow_
         for (u32 i = 0; i < na; ++i) {
             u8* a = unit + 7144 + i * 176;
             u32 ne = 0;
-            u8* el = w98b_spell_effs_1411077e0(*w98_at<u32>(a, 32), &ne);
+            u8* el = w98a_spell_effs_1411077e0(*w98_at<u32>(a, 32), &ne);
             for (u32 j = 0; j < ne; ++j) {
                 void* e = (*w98_at<void**>(el, 8))[j];
                 if (e && w98b_eff_type_14027c420(e) == 279u && ((*w98_at<u32>(a, 56) >> j) & 1u)) {
-                    if (u8* o = w98b_obj_lookup_141484770(a, 8, kUnitFile, 13958)) {
+                    if (u8* o = w98a_obj_lookup_141484770(a, 8, kUnitFile, 13958)) {
                         return UnitBuildDisplayName(o, flags, out, out_sz, 0);
                     }
                     return 0;
