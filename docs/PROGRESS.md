@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90764 / 215117 (42.19%)
-- **Matched bytes (100% byte-exact)**: 11831982 / 39189202 (30.19%)
-- **Logic-verified equivalent**: 10096 functions (6420050 bytes -> **46.57%** total rebuilt)
-- **Work in progress**: 91788 functions (16150752 bytes)
+- **Matched functions (100% byte-exact)**: 90764 / 215401 (42.14%)
+- **Matched bytes (100% byte-exact)**: 11831982 / 39139949 (30.23%)
+- **Logic-verified equivalent**: 12506 functions (6733248 bytes -> **47.43%** total rebuilt)
+- **Work in progress**: 90190 functions (15866682 bytes)
 
 ## Top Modules / Blocks
 
@@ -48,6 +48,6 @@
 | `src/animation/anim_track_interp_w102.cpp` | 1 | 1868 | 0 | 0 |
 | `src/animation/direct_t12_w105.cpp` | 27 | 1990 | 0 | 0 |
 | `src/animation/effect_client_update.cpp` | 1 | 3276 | 0 | 0 |
+| `src/animation/ext_simd_w106.cpp` | 3 | 1034 | 0 | 0 |
 | `src/animation/known_calls_w105.cpp` | 1 | 120 | 0 | 0 |
-| `src/animation/leaf_ext_w105.cpp` | 7 | 183 | 0 | 0 |
-| ... (2769 more blocks in `progress.json`) | | | | |
+| ... (2783 more blocks in `progress.json`) | | | | |
