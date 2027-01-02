@@ -941,4 +941,88 @@ static_assert(offsetof(SE3Engine, emitter_pool) == 0x30, "SE3Engine::emitter_poo
 static_assert(offsetof(SE3Engine, master_volume) == 0x318, "SE3Engine::master_volume must be at +0x318");
 static_assert(offsetof(SE3Engine, reverb_enabled) == 0x330, "SE3Engine::reverb_enabled must be at +0x330");
 
+struct SoundSourceObj {
+    u8 pad0[0x14];
+    u8 has_pos;                     // +0x14
+    u8 pad15[0xEB];
+    f32 pos[3];                     // +0x100..+0x10B
+};
+
+struct SoundInfoRef {
+    u8 pad0[0x2C];
+    u32 kit_id;                     // +0x2C
+    u32 adv_id;                     // +0x30
+};
+
+struct SoundEmitterEntryCfg {
+    u8 pad0[0x14];
+    u32 mode;                       // +0x14
+    u8 pad18[0x08];
+    u8 flag_20;                     // +0x20
+    u8 pad21[0x27];
+    u8 guid[0x28];                  // +0x48..+0x6F
+    u32 guid_slot;                  // +0x70
+    u32 pad74;
+    SoundSourceObj* source_obj;     // +0x78
+    u32 pad80;
+    f32 offset_vec[3];              // +0x84..+0x8F
+    u8 pad90[0xA8];
+    u32 play_mode;                  // +0x138
+    u32 param_13c;                  // +0x13C
+    u32 pad140;
+    u32 param_144;                  // +0x144
+    u32 param_148;                  // +0x148
+    u8 pad14C[0x0A];
+    u8 flag_156;                    // +0x156
+    u8 pad157[0x03];
+    u8 has_guid;                    // +0x15A
+    u8 pad15B[0x06];
+    u8 flag_161;                    // +0x161
+    u8 pad162;
+    u8 flag_163;                    // +0x163
+};
+static_assert(offsetof(SoundEmitterEntryCfg, source_obj) == 0x78, "SoundEmitterEntryCfg::source_obj offset");
+static_assert(offsetof(SoundEmitterEntryCfg, play_mode) == 0x138, "SoundEmitterEntryCfg::play_mode offset");
+static_assert(offsetof(SoundEmitterEntryCfg, flag_163) == 0x163, "SoundEmitterEntryCfg::flag_163 offset");
+
+struct SoundEmitterCfg {
+    u8 pad0[0x12];
+    u8 flag_12;                     // +0x12
+    u8 pad13;
+    u8 has_pos;                     // +0x14
+    u8 pad15;
+    u8 filter_checked;              // +0x16
+    u8 pad17[0xC9];
+    SoundInfoRef* sound_info;       // +0xE0
+    u8 padE8[0x10];
+    u32 param_f8;                   // +0xF8
+    u32 padFC;
+    f32 pos[3];                     // +0x100..+0x10B
+    u8 pad10C[0x14];
+    u32 emitter_id;                 // +0x120
+    u8 pad124[0x48];
+    u8 spatial_mode;                // +0x16C
+    u8 pad16D[0x03];
+    i32 delay_ms;                   // +0x170
+    u32 fade_ms;                    // +0x174
+    u8 pad178[0xB4];
+    f32 offset_vec[3];              // +0x22C..+0x237
+    u8 pad238[0x70];
+    uintptr_t mod_raw;              // +0x2A8
+    u8 pad2B0[0x20];
+    u64 bind_guid_lo;               // +0x2D0
+    u64 bind_guid_hi;               // +0x2D8
+    u32 play_mode;                  // +0x2E0
+    u32 param_2e4;                  // +0x2E4
+    u32 pad2E8;
+    u32 param_2ec;                  // +0x2EC
+    u32 param_2f0;                  // +0x2F0
+    u8 pad2F4[0x48];
+    u8 flag_33c;                    // +0x33C
+};
+static_assert(offsetof(SoundEmitterCfg, sound_info) == 0xE0, "SoundEmitterCfg::sound_info offset");
+static_assert(offsetof(SoundEmitterCfg, spatial_mode) == 0x16C, "SoundEmitterCfg::spatial_mode offset");
+static_assert(offsetof(SoundEmitterCfg, play_mode) == 0x2E0, "SoundEmitterCfg::play_mode offset");
+static_assert(offsetof(SoundEmitterCfg, flag_33c) == 0x33C, "SoundEmitterCfg::flag_33c offset");
+
 } // namespace wow

@@ -174,4 +174,378 @@ struct CSpellClutter {
     void prune() noexcept;
 };
 
+// Shared M2 model animation & attachment layouts (Combat M2 helpers).
+struct CombatM2PackedArray {
+    u16 count;
+    u16 hi;
+    u32 lo;
+
+    inline u8* unpack() const noexcept {
+        return reinterpret_cast<u8*>((static_cast<u64>(hi) << 32) | static_cast<u64>(lo));
+    }
+};
+static_assert(sizeof(CombatM2PackedArray) == 0x08, "CombatM2PackedArray size mismatch");
+
+struct M2AnimSequence {
+    u16 id;                 // +0x00
+    u16 variation;          // +0x02
+    u32 blend_time_ms;      // +0x04
+    f32 move_speed;         // +0x08
+    u32 flags_or_duration;  // +0x0C
+    u8 pad10[0x10];         // +0x10..+0x1F
+    f32 bounds[6];          // +0x20..+0x37
+    f32 sphere_radius;      // +0x38
+    u16 next_variation;     // +0x3C
+    u16 pad3E;              // +0x3E
+};
+static_assert(sizeof(M2AnimSequence) == 0x40, "M2AnimSequence size mismatch");
+
+struct M2AnimBoundsOverride {
+    f32 bounds[6];          // +0x00..+0x17
+    f32 sphere_radius;      // +0x18
+};
+static_assert(sizeof(M2AnimBoundsOverride) == 0x1C, "M2AnimBoundsOverride size mismatch");
+
+struct M2Attachment {
+    u32 id;                 // +0x00
+    u32 pad04;              // +0x04
+    u16 bone;               // +0x08
+    u16 pad0A;              // +0x0A
+    f32 pos[3];             // +0x0C..+0x17
+    u32 track_hdr;          // +0x18
+    CombatM2PackedArray keys;     // +0x1C..+0x23
+};
+static_assert(sizeof(M2Attachment) == 0x24, "M2Attachment size mismatch");
+
+struct M2SubTrack {
+    u32 track_hdr;          // +0x00
+    CombatM2PackedArray keys;     // +0x04..+0x0B
+};
+static_assert(sizeof(M2SubTrack) == 0x0C, "M2SubTrack size mismatch");
+
+struct CombatM2HeaderData {
+    u8 pad0[0x100];                 // +0x000..+0x0FF
+    CombatM2PackedArray attachments;      // +0x100
+};
+static_assert(offsetof(CombatM2HeaderData, attachments) == 0x100, "CombatM2HeaderData::attachments offset");
+
+struct M2SharedData {
+    u8 pad0[0x190];                 // +0x000..+0x18F
+    uintptr_t node_head;            // +0x190
+    u8 pad198[0x40];                // +0x198..+0x1D7
+    union {
+        CombatM2HeaderData* header;
+        u16 default_bone_idx;
+    };                              // +0x1D8
+    u8 pad1E0[0x230];               // +0x1E0..+0x40F
+    CombatM2PackedArray* sub_tracks;      // +0x410
+    u8 pad418[0x08];                // +0x418..+0x41F
+    CombatM2PackedArray* bounds_override; // +0x420
+    void* anim_flags;               // +0x428
+};
+static_assert(offsetof(M2SharedData, node_head) == 0x190, "M2SharedData::node_head offset");
+static_assert(offsetof(M2SharedData, header) == 0x1D8, "M2SharedData::header offset");
+static_assert(offsetof(M2SharedData, sub_tracks) == 0x410, "M2SharedData::sub_tracks offset");
+static_assert(offsetof(M2SharedData, bounds_override) == 0x420, "M2SharedData::bounds_override offset");
+static_assert(offsetof(M2SharedData, anim_flags) == 0x428, "M2SharedData::anim_flags offset");
+
+struct M2AnimState {
+    u8 pad0[0x08];                  // +0x00..+0x07
+    u16 seq_id;                     // +0x08
+    u8 notified;                    // +0x0A
+    u8 ready;                       // +0x0B
+    u32 generation;                 // +0x0C
+    u32 pad10;                      // +0x10
+    f32 blend;                      // +0x14
+    f32 speed_scale;                // +0x18
+    u32 pad1C;                      // +0x1C
+    u32 play_flags;                 // +0x20
+    u8 pad24[0x14];                 // +0x24..+0x37
+    CombatM2PackedArray* seq_list;        // +0x38
+};
+static_assert(offsetof(M2AnimState, seq_list) == 0x38, "M2AnimState::seq_list offset");
+
+struct M2AnimSlot {
+    u8 pad0[0x40];                  // +0x00..+0x3F
+    M2AnimState* state;             // +0x40
+    u8 pad48[0x14];                 // +0x48..+0x5B
+    u32 active_anim_id;             // +0x5C
+    u16 active_seq_idx;             // +0x60
+    u8 pad62[0x2E];                 // +0x62..+0x8F
+};
+static_assert(sizeof(M2AnimSlot) == 0x90, "M2AnimSlot size mismatch");
+static_assert(offsetof(M2AnimSlot, active_seq_idx) == 0x60, "M2AnimSlot::active_seq_idx offset");
+
+struct M2AnimMgr {
+    u8 pad0[0x08];                  // +0x00..+0x07
+    CombatM2PackedArray* bone_lookup;     // +0x08
+    const u8* seq_lookup;           // +0x10
+    const u8* seq_meta;             // +0x18
+    u8 pad20[0x10];                 // +0x20..+0x2F
+    M2AnimSlot* slots;              // +0x30
+    u8 pad38[0x30];                 // +0x38..+0x67
+    CombatM2PackedArray* alt_seq_list;    // +0x68
+    const u8* alt_seq_meta;         // +0x70
+    u8 pad78[0x18];                 // +0x78..+0x8F
+    u8 flags;                       // +0x90
+};
+static_assert(offsetof(M2AnimMgr, alt_seq_list) == 0x68, "M2AnimMgr::alt_seq_list offset");
+static_assert(offsetof(M2AnimMgr, flags) == 0x90, "M2AnimMgr::flags offset");
+
+struct M2AnimModel {
+    void** vtable;                  // +0x000
+    u32 state_flags;                // +0x008
+    u32 pad0C;                      // +0x00C
+    void* parent_ptr;               // +0x010
+    u8 pad18[0xA8];                 // +0x018..+0x0BF
+    f32 world_scale[3];             // +0x0C0..+0x0CB
+    u8 padCC[0x34];                 // +0x0CC..+0x0FF
+    f32 local_scale[3];             // +0x100..+0x10B
+    u8 pad10C[0x2C4];               // +0x10C..+0x3CF
+    M2SharedData* shared;           // +0x3D0
+    u8 pad3D8[0x220];               // +0x3D8..+0x5F7
+    void* blend_mgr;                // +0x5F8
+    M2AnimMgr* anim_mgr;            // +0x600
+};
+static_assert(offsetof(M2AnimModel, shared) == 0x3D0, "M2AnimModel::shared offset");
+static_assert(offsetof(M2AnimModel, blend_mgr) == 0x5F8, "M2AnimModel::blend_mgr offset");
+static_assert(offsetof(M2AnimModel, anim_mgr) == 0x600, "M2AnimModel::anim_mgr offset");
+
+struct M2AnimSubNode {
+    u8 pad0[0x08];
+    M2AnimSubNode* next;            // +0x08
+    M2AnimModel* model;             // +0x10
+    u16 seq_id;                     // +0x18
+    u8 flags;                       // +0x1A
+};
+
+struct M2AnimNode {
+    u8 pad0[0x08];
+    M2AnimNode* next;               // +0x08
+    u8 pad10[0x20];                 // +0x10..+0x2F
+    uintptr_t sub_head;             // +0x30
+};
+
+struct M2AnimRequest {
+    u8 pad0[0x08];
+    void* callback_ctx;             // +0x08
+    u32 bone_req;                   // +0x10
+    u32 pad14;                      // +0x14
+    void* callback_fn;              // +0x18
+    u32 anim_id;                    // +0x20
+    u32 variation;                  // +0x24
+    u8 pad28[0x10];                 // +0x28..+0x37
+    u32 speed;                      // +0x38
+    u32 pad3C;                      // +0x3C
+    u8 extra[0x10];                 // +0x40..+0x4F
+};
+static_assert(offsetof(M2AnimRequest, extra) == 0x40, "M2AnimRequest::extra offset");
+
+struct M2BoxBounds {
+    f32 min_x, min_y, min_z;
+    f32 max_x, max_y, max_z;
+};
+
+struct M2EmitterBoundsEntry {
+    u8 pad0[0xB4];
+    M2BoxBounds bounds;             // +0xB4
+};
+
+struct M2SphereHeader {
+    u8 pad0[0x10];
+    u32 flags;                      // +0x10
+    u8 pad14[0x0A];
+    u16 seq_count;                  // +0x1E
+    u32 seq_off;                    // +0x20
+    u8 pad24[0x0C];
+    u32 anim_id;                    // +0x30
+    u8 pad34[0x6C];
+    f32 min_bounds[3];              // +0xA0..+0xAB
+    f32 max_bounds[3];              // +0xAC..+0xB7
+    f32 sphere_radius;              // +0xB8
+    u8 padBC[0x64];
+    u16 emitter_count;              // +0x120
+    u8 pad122[0x06];
+    u16 collision_flag;             // +0x128
+};
+static_assert(offsetof(M2SphereHeader, sphere_radius) == 0xB8, "M2SphereHeader::sphere_radius offset");
+static_assert(offsetof(M2SphereHeader, emitter_count) == 0x120, "M2SphereHeader::emitter_count offset");
+static_assert(offsetof(M2SphereHeader, collision_flag) == 0x128, "M2SphereHeader::collision_flag offset");
+
+struct M2SphereShared {
+    u8 pad0[0x08];
+    void* mgr;                      // +0x08
+    u32 load_flags;                 // +0x10
+    u8 pad14[0x16C];
+    u8 pending_sub[0x20];           // +0x180..+0x19F
+    void* seq_list_head;            // +0x1A0
+    u8 pad1A8[0x30];
+    M2SphereHeader* header;         // +0x1D8
+    u8 pad1E0[0x228];
+    void* alt_data;                 // +0x408
+};
+static_assert(offsetof(M2SphereShared, header) == 0x1D8, "M2SphereShared::header offset");
+static_assert(offsetof(M2SphereShared, alt_data) == 0x408, "M2SphereShared::alt_data offset");
+
+struct M2SphereModel {
+    u8 pad0[0x10];
+    void* parent_ptr;               // +0x10
+    u8 pad18[0xA8];
+    f32 world_mat[16];              // +0xC0..+0xFF
+    f32 local_mat[16];              // +0x100..+0x13F
+    u8 pad140[0x290];
+    M2SphereShared* shared;         // +0x3D0
+    u8 pad3D8[0x1C8];
+    M2EmitterBoundsEntry* const* emitters; // +0x5A0
+};
+static_assert(offsetof(M2SphereModel, shared) == 0x3D0, "M2SphereModel::shared offset");
+static_assert(offsetof(M2SphereModel, emitters) == 0x5A0, "M2SphereModel::emitters offset");
+
+struct M2SeqCacheEntry {
+    void* next;                     // +0x00
+    uintptr_t prev_raw;             // +0x08
+    u64 pad10;                      // +0x10
+    u8* raw_data;                   // +0x18
+    u32 raw_size;                   // +0x20
+    u16 seq_idx;                    // +0x24
+    u16 pad26;
+};
+static_assert(sizeof(M2SeqCacheEntry) == 0x28, "M2SeqCacheEntry size mismatch");
+
+struct M2SeqLoadReq {
+    u8 pad0[0x30];
+    uintptr_t node_head;            // +0x30
+    u16 seq_idx;                    // +0x38
+};
+
+struct M2SeqWaitNode {
+    void* next;                     // +0x00
+    M2SeqWaitNode* list_next;       // +0x08
+    u8* model;                      // +0x10
+    u16 bone_idx;                   // +0x18
+    u8 flags;                       // +0x1A
+    u8 play_flag;                   // +0x1B
+    u32 duration;                   // +0x1C
+    f32 blend;                      // +0x20
+    u8 anim_info[6];                // +0x24..+0x29
+    u16 extra;                      // +0x2A
+    u8 mode;                        // +0x2C
+    u8 pad2D[3];
+    f32 weight;                     // +0x30
+};
+
+struct M2SeqAltSub {
+    u8 pad0[0x08];
+    u8* seq_tbl;                    // +0x08
+    CombatM2PackedArray* bone_tbl;        // +0x10
+};
+
+struct M2SeqAltData {
+    u8 pad0[0x1A8];
+    M2SeqAltSub* sub;               // +0x1A8
+};
+
+struct M2SeqMgr {
+    u8 pad0[0x68];
+    i32 link_off;                   // +0x68
+    u32 pad6C;
+    void* tail;                     // +0x70
+};
+
+struct M2BoneSlot {
+    u8 pad0[0x40];
+    u8* state_a;                    // +0x40
+    u8* state_b;                    // +0x48
+    u8 pad50[0x0C];
+    u32 active_anim_id;             // +0x5C
+    u16 active_seq_idx;             // +0x60
+    u8 pad62[0x2E];
+};
+static_assert(sizeof(M2BoneSlot) == 0x90, "M2BoneSlot size mismatch");
+
+struct SpellDbSparseTable {
+    u64 pad0;
+    int64_t base_addr;              // +0x08
+    u8 pad10[0x20];
+    u32 stride;                     // +0x30
+    u8 pad34[0x0C];
+    u32 count;                      // +0x40
+};
+
+struct SpellDbFieldMeta {
+    u32 kind;                       // +0x00
+    u32 bit_off;                    // +0x04
+    u32 bit_size;                   // +0x08
+};
+
+struct SpellDbMgr {
+    u8 pad0[0x10];
+    u8* meta;                       // +0x10
+    u8 pad18[0x28];
+    u8* palettes;                   // +0x40
+    u8 pad48[0xF8];
+    SpellDbSparseTable* sparse;     // +0x140
+};
+
+struct SpellCvar400 {
+    u8 pad0[0x5C];
+    i32 value;                      // +0x5C
+};
+
+struct SpellGuid16 {
+    u64 lo;
+    u64 hi;
+};
+
+struct SpellListLink {
+    SpellListLink* next;
+    SpellListLink* prev;
+};
+
+struct SpellPendingEntry {
+    SpellPendingEntry* next;
+    SpellPendingEntry* prev;
+    SpellGuid16 guid;               // +0x10
+    u32 field20;                    // +0x20
+    u32 field24;                    // +0x24
+    u32 field28;                    // +0x28
+};
+
+struct SpellCastNode {
+    u8 pad0[0x18];
+    struct CombatClientSpellCastObj* cast; // +0x18
+};
+
+struct CombatClientSpellCastObj {
+    u8 pad0[0x08];
+    SpellListLink link;             // +0x08
+    u8 pad18[0x10];
+    u8 info_b[0x20];                // +0x28
+    u32 spell_id;                   // +0x48
+    u8 pad4C[0x08];
+    u32 cast_flags;                 // +0x54
+    SpellGuid16 target_guid;        // +0x58
+    SpellGuid16 caster_guid;        // +0x68
+    u8 pad78[0x278];
+    u8 state;                       // +0x2F0
+    u8 pad2F1[0x07];
+    u8 info_a[0x68];                // +0x2F8
+    u8 flags_360;                   // +0x360
+    u8 pad361[0x0F];
+    i32 state_time_ms;              // +0x370
+    u8 pad374[0x0C];
+    SpellListLink pending_head;     // +0x380..+0x38F
+    SpellGuid16 aura_target_guid;   // +0x390..+0x39F
+    u32 ref_a;                      // +0x3A0
+    u32 pad3A4;                     // +0x3A4
+    u32 ref_b;                      // +0x3A8
+    u8 pad3AC[0x24];                // +0x3AC..+0x3CF
+    u8* extra;                      // +0x3D0
+};
+static_assert(offsetof(CombatClientSpellCastObj, state) == 0x2F0, "CombatClientSpellCastObj::state offset");
+static_assert(offsetof(CombatClientSpellCastObj, pending_head) == 0x380, "CombatClientSpellCastObj::pending_head offset");
+static_assert(offsetof(CombatClientSpellCastObj, aura_target_guid) == 0x390, "CombatClientSpellCastObj::aura_target_guid offset");
+static_assert(offsetof(CombatClientSpellCastObj, ref_a) == 0x3A0, "CombatClientSpellCastObj::ref_a offset");
+static_assert(offsetof(CombatClientSpellCastObj, extra) == 0x3D0, "CombatClientSpellCastObj::extra offset");
+
 } // namespace wow

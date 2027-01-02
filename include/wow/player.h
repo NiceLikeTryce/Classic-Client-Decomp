@@ -90,4 +90,43 @@ static_assert(offsetof(AviParserLayout, off_0x78_voidptr) == 0x78, "AviParserLay
 
 // === END AUTO-VERIFIED IDA OUTLINE ===
 
+struct PlayerIntrusiveLink {
+    PlayerIntrusiveLink* next;
+    uintptr_t prev_raw;
+};
+
+struct PlayerListSlot {
+    u32 count;
+    u32 pad;
+    PlayerIntrusiveLink head;
+};
+static_assert(sizeof(PlayerListSlot) == 0x18, "PlayerListSlot size mismatch");
+
+struct PlayerObjLayout {
+    void* vtable0;                  // +0x00000
+    u8 pad08[0x08];
+    u8* guid_ptr;                   // +0x00010
+    u8 pad18[0x168];
+    void* vtable180;                // +0x00180
+    u8 pad188[0x18];
+    void* vtable1A0;                // +0x001A0
+    u8 pad1A8[0x11D08];
+    void* vtable11EB0;              // +0x11EB0
+    u64 field11EB8;                 // +0x11EB8
+    u64 pad11EC0;
+    PlayerListSlot slots_a[0xF52];  // +0x11EC8
+    PlayerListSlot slots_b[0x0F];   // +0x28E78
+    u32 field28FE0;                 // +0x28FE0
+    u32 pad28FE4;
+    u64 field28FE8;                 // +0x28FE8
+    u64 guid_lo;                    // +0x28FF0
+    u64 guid_hi;                    // +0x28FF8
+    u8 flag29000;                   // +0x29000
+    u8 pad29001[7];
+    u64 field29008;                 // +0x29008
+};
+static_assert(offsetof(PlayerObjLayout, slots_a) == 0x11EC8, "PlayerObjLayout::slots_a offset");
+static_assert(offsetof(PlayerObjLayout, slots_b) == 0x28E78, "PlayerObjLayout::slots_b offset");
+static_assert(offsetof(PlayerObjLayout, field28FE0) == 0x28FE0, "PlayerObjLayout::field28FE0 offset");
+
 } // namespace wow
