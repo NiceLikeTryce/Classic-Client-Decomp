@@ -248,8 +248,8 @@ extern W91cDb2TableRuntime* w91c_tbl_14084a3c0(); // 0x14084AFC0
 extern std::int32_t w91c_spell_flags_140605bf0(void* rec, std::int32_t zero); // 0x1406067F0
 extern u32 db2_get_u32_1413dbaf0(const void* rec); // 0x1413DBAF0
 extern u32 db2_get_u32_140605fa0(const void* rec); // 0x140605FA0
-extern void* w91c_vis_rec_141424fe0(u32 id); // 0x141425BE0
-extern u32 w91c_vis_flags_141185260(void* rec, u64 zero); // 0x141185E60
+extern void* w91c_vis_rec_141424fe0(std::uint32_t id); // 0x141425BE0
+extern std::uint32_t w91c_vis_flags_141185260(void* rec, std::int32_t idx); // 0x141185E60
 extern u8 w91c_slot_valid_14028f520(void* slot); // 0x140290120
 extern void w91c_slot_remove_141292ce0(void* owner, void* slot); // 0x1412938E0
 extern u8 w91c_unit_kind_1413e9d90(); // 0x1413EA990

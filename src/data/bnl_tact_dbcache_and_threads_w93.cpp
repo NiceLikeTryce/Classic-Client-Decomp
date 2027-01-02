@@ -585,7 +585,7 @@ extern u16 g_w93e_hf_lock; // 0x142CBDBE8
 extern u16 g_w93e_hf_cv; // 0x142CBDBF0
 extern u8* g_w93e_hf_head; // 0x142CBDBE0
 extern void w93e_hf_proc_1405b1750(); // 0x1405B1750
-extern void w93e_cv_signal_1404f2370(void* cv); // 0x1404F2370
+extern void tp_event_set_1404f1770(void* cv); // 0x1404F2370
 extern void gx_cond_wait_1404f17d0(void* cond, void* lock); // 0x1404F23D0
 
 // BNL / HTTP / Proxy / Checkout / Net externs
@@ -1594,5 +1594,5 @@ void CasFileHotfixEnqueue(u8* req_raw) {
     }
     req->state = 2;
     tact_mutex_unlock_1404e0d40(&g_w93e_hf_lock);
-    w93e_cv_signal_1404f2370(&g_w93e_hf_cv);
+    tp_event_set_1404f1770(&g_w93e_hf_cv);
 }

@@ -78,7 +78,7 @@ extern std::uint8_t w97j_get_env_141bbf170(const char* key, char* out, std::size
 extern std::uint32_t w97j_parse_locale_1408a5450(const char* s); // 0x1408A6050
 extern void w97j_set_text_loc_1408a5650(std::uint32_t loc); // 0x1408A6250
 extern void w97j_set_audio_loc_1408a5620(std::uint32_t loc); // 0x1408A6220
-extern std::uint8_t* w96e_cvar_find_1406cdb60(const char* name); // 0x1406CDB60
+extern void* w96e_cvar_find_1406cdb60(const char* name); // 0x1406CDB60
 extern std::uint32_t w97j_default_loc_1408a51d0(std::int64_t a); // 0x1408A5DD0
 extern std::uint32_t w97j_parse_region_1408a55b0(const char* s); // 0x1408A61B0
 extern std::int32_t w97j_resolve_region_1402bbe70(std::uint32_t reg, std::uint32_t* out); // 0x1402BCA70
@@ -178,8 +178,8 @@ bool WowClientInitStartupService() {
         }
         w97j_set_audio_loc_1408a5620(loc);
     } else {
-        u8* text_cv = w96e_cvar_find_1406cdb60("textLocale");
-        u8* audio_cv = w96e_cvar_find_1406cdb60("audioLocale");
+        u8* text_cv = static_cast<u8*>(w96e_cvar_find_1406cdb60("textLocale"));
+        u8* audio_cv = static_cast<u8*>(w96e_cvar_find_1406cdb60("audioLocale"));
         const char* tstr = *reinterpret_cast<const char**>(text_cv + 80);
         const char* astr = *reinterpret_cast<const char**>(audio_cv + 80);
         bool has_text = false;
@@ -202,7 +202,7 @@ bool WowClientInitStartupService() {
         }
     }
 
-    u8* portal_cv = w96e_cvar_find_1406cdb60("portal");
+    u8* portal_cv = static_cast<u8*>(w96e_cvar_find_1406cdb60("portal"));
     env_buf[0] = 0;
     u32 region = 256;
     if (w97j_get_env_141bbf170("REGION", env_buf, sizeof(env_buf))) {
@@ -238,8 +238,8 @@ bool WowClientInitStartupService() {
     if (w97j_get_audio_loc_1408a4ec0() != w93c_loc_ctx_1408a5ae0() && w97j_get_audio_loc_1408a4ec0() != 0) {
         w97j_set_audio_loc_1408a5620(w93c_loc_ctx_1408a5ae0());
     }
-    u8* text_cv = w96e_cvar_find_1406cdb60("textLocale");
-    u8* audio_cv = w96e_cvar_find_1406cdb60("audioLocale");
+    u8* text_cv = static_cast<u8*>(w96e_cvar_find_1406cdb60("textLocale"));
+    u8* audio_cv = static_cast<u8*>(w96e_cvar_find_1406cdb60("audioLocale"));
     w97j_set_tact_text_1402b85d0(w97j_loc_to_tag_1408a5380(w93c_loc_ctx_1408a5ae0()));
     w97j_set_tact_audio_1402b85a0(w97j_loc_to_tag_1408a5380(w97j_get_audio_loc_1408a4ec0()));
     w97j_set_xml_loc_140962df0(w97j_loc_to_id_140991ab0(w93c_loc_ctx_1408a5ae0()));
@@ -258,7 +258,7 @@ bool WowClientInitStartupService() {
     }
 
     if (w97j_get_region_1408a4ed0() == 5) {
-        u8* prof = w96e_cvar_find_1406cdb60("profanityFilter");
+        u8* prof = static_cast<u8*>(w96e_cvar_find_1406cdb60("profanityFilter"));
         if (prof) w96e_cvar_set_1406cee60(prof, "1", 1, 0, 0, 1);
     }
     w97j_set_build_id_1402b85c0(5730135);

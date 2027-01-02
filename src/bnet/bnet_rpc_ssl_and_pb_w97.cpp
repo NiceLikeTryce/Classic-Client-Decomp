@@ -177,7 +177,8 @@ extern void w97b_refl_type_err_142215d10(const void* desc, const void* field, co
 extern void* pb_refl_mut_raw_1422112c0(const void* refl, void* msg, const void* field); // 0x142211EC0
 extern void* w97e_ext_add_i64_14221e8b0(void* ext, std::int32_t num, std::uint8_t type, std::uint8_t packed, std::int64_t val, const void* field); // 0x14221F4B0
 
-extern void* aurora_club_state_find_141bec400(void* mgr, std::uint64_t club_id); // 0x141BED000
+struct AuroraClubRecord;
+extern AuroraClubRecord* aurora_club_state_find_141bec400(void* state, std::uint64_t club_id); // 0x141BED000
 extern std::uint8_t w97e_club_can_141e9a6a0(void* sub, std::uint64_t member_id); // 0x141E9B2A0
 extern void w97e_club_req2_ctor_141e03680(void* req); // 0x141E04280
 extern void w97e_club_req2_dtor_141e05580(void* req); // 0x141E06180
@@ -391,7 +392,7 @@ void* PbReflectionAddInt64(const u8* refl, u8* msg, const W97eFieldDesc* field, 
 
 // 0x141BE4C70 (407B) [IDA 0x141BE4070]
 bool ClubSendMemberActionRequest(u8* self, const void* club_id, u64 target_id, u64 member_id) {
-    u8* found = static_cast<u8*>(aurora_club_state_find_141bec400(*w97_at<void*>(self, 8), target_id));
+    u8* found = reinterpret_cast<u8*>(aurora_club_state_find_141bec400(*w97_at<void*>(self, 8), target_id));
     if (!found || !w97e_club_can_141e9a6a0(found + 800, member_id)) return false;
 
     u8 req_buf[sizeof(W97eClubReq2)]{};

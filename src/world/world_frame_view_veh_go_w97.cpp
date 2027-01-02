@@ -177,7 +177,8 @@ extern void w97k_reg_shutdown_1425115e0(void* fn); // 0x1425121E0
 extern void w97k_wf_shutdown_141bab4f0(); // 0x141BAC0F0
 extern std::uint8_t w97v_has_d3d_1403e2db0(); // 0x1403E39B0
 extern void* w94e_get_rand_1411cefc0(); // 0x1411CEFC0
-extern void w94d_ma_ctx_dtor_1405b84a0(void* err); // 0x1405B84A0
+struct W94dMapArtLoadCtx;
+extern void w94d_ma_ctx_dtor_1405b84a0(W94dMapArtLoadCtx* ctx); // 0x1405B84A0
 
 extern void* w97k_wv_inner_ctor_141b61420(void* mem, void* view); // 0x141B62020
 
@@ -490,7 +491,7 @@ u8* WorldFrameCtor(u8* wf) {
     w97k_reg_shutdown_1425115e0(reinterpret_cast<void*>(w97k_wf_shutdown_141bab4f0));
     w97v_has_d3d_1403e2db0();
     *w97_at<void*>(wf, 1152) = w94e_get_rand_1411cefc0();
-    w94d_ma_ctx_dtor_1405b84a0(&err);
+    w94d_ma_ctx_dtor_1405b84a0(reinterpret_cast<W94dMapArtLoadCtx*>(&err));
     return wf;
 }
 

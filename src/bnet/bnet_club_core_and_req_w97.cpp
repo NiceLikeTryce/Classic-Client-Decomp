@@ -101,7 +101,8 @@ extern void w97h_club_req3_dtor_141e05480(void* req); // 0x141E06080
 extern void* club_id_ctor_141d8fdc0(void* mem); // 0x141D909C0
 extern void club_id_copy_141d8ffa0(void* dst, const void* src); // 0x141D90BA0
 extern void w97e_club_cb_init_141bd6130(void* out, const std::uint64_t* id_ptr); // 0x141BD6D30
-extern void* aurora_club_state_find_141bec400(void* mgr, std::uint64_t club_id); // 0x141BED000
+struct AuroraClubRecord;
+extern AuroraClubRecord* aurora_club_state_find_141bec400(void* state, std::uint64_t club_id); // 0x141BED000
 extern void w97h_club_touch_141bed680(void* club, std::uint64_t member_id); // 0x141BEE280
 extern std::uint32_t w97e_club_send2_142541990(void* tbl, std::uint64_t method, void* req, void* cb); // 0x142542590
 
@@ -207,7 +208,7 @@ bool ClubSendLeaveOrDeleteRequest(u8* self, const void* club_id, u64 target_id, 
     u8 cb_tmp[40]{};
     u64 id_local = member_id;
     w97e_club_cb_init_141bd6130(cb_tmp, &id_local);
-    void* club = aurora_club_state_find_141bec400(*w97_at<void*>(self, 8), target_id);
+    void* club = static_cast<void*>(aurora_club_state_find_141bec400(*w97_at<void*>(self, 8), target_id));
     bool ok = false;
     if (club) {
         w97h_club_touch_141bed680(club, member_id);

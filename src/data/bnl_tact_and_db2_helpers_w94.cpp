@@ -401,7 +401,7 @@ extern u64 g_w94f_ici_tbl; // 0x142D071C8
 extern void w94f_ici_init_140e8cc40(void* s); // 0x140E8CC40
 extern void w94f_ici_dtor_140e8cdd0(void* s); // 0x140E8CDD0
 extern u32 w93b_lua_check_140590100(void* L, i32 idx); // 0x140590100
-extern u32 w94f_lua_type_1405916d0(void* L, i32 idx); // 0x1405916D0
+extern std::int32_t lua_type_140590ad0(void* L, std::int32_t idx); // 0x1405916D0
 extern i32 w94f_lua_toint_1405914a0(void* L, i32 idx); // 0x1405914A0
 extern u32 w94f_lua_isstr_140590130(void* L, i32 idx); // 0x140590130
 extern void w93b_lua_err_140592120(void* L, const char* msg); // 0x140592120
@@ -877,7 +877,7 @@ u32 Script_GetItemChildInfo(void* L) {
     w94f_ici_init_140e8cc40(&spec);
     u32 ret_count = 0;
 
-    if (!w93b_lua_check_140590100(L, 2) && w94f_lua_type_1405916d0(L, 2)) {
+    if (!w93b_lua_check_140590100(L, 2) && lua_type_140590ad0(L, 2)) {
         w93b_lua_err_140592120(L, "Usage: GetItemChildInfo(itemID|\"name\"|\"itemlink\" [, slotID])");
         w94f_ici_dtor_140e8cdd0(&spec);
         return 0;
