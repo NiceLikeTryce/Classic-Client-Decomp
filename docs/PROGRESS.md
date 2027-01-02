@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90764 / 215244 (42.17%)
-- **Matched bytes (100% byte-exact)**: 11831982 / 39000429 (30.34%)
-- **Logic-verified equivalent**: 18994 functions (7632033 bytes -> **49.91%** total rebuilt)
-- **Work in progress**: 84724 functions (14986867 bytes)
+- **Matched functions (100% byte-exact)**: 90764 / 215325 (42.15%)
+- **Matched bytes (100% byte-exact)**: 11831982 / 38943773 (30.38%)
+- **Logic-verified equivalent**: 22021 functions (7967248 bytes -> **50.84%** total rebuilt)
+- **Work in progress**: 82289 functions (14656603 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1387 | 251414 | 43 | 0 |
+| `` | 1379 | 250848 | 43 | 0 |
 | `src/animation/actor_map_grid.cpp` | 1 | 6345 | 0 | 0 |
 | `src/animation/anim_actor_attach_w97.cpp` | 1 | 1912 | 0 | 0 |
 | `src/animation/anim_actor_scene_cache_w97.cpp` | 4 | 3339 | 0 | 0 |
@@ -50,4 +50,4 @@
 | `src/animation/effect_client_update.cpp` | 1 | 3276 | 0 | 0 |
 | `src/animation/ext_simd_w106.cpp` | 3 | 1034 | 0 | 0 |
 | `src/animation/gap_simd_w109.cpp` | 2 | 271 | 0 | 0 |
-| ... (2808 more blocks in `progress.json`) | | | | |
+| ... (2810 more blocks in `progress.json`) | | | | |
