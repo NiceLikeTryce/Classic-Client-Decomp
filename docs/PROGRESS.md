@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90764 / 214842 (42.25%)
-- **Matched bytes (100% byte-exact)**: 11831982 / 38626823 (30.63%)
-- **Logic-verified equivalent**: 46986 functions (11254807 bytes -> **59.77%** total rebuilt)
-- **Work in progress**: 61831 functions (11741593 bytes)
+- **Matched functions (100% byte-exact)**: 90764 / 214895 (42.24%)
+- **Matched bytes (100% byte-exact)**: 11831982 / 38566448 (30.68%)
+- **Logic-verified equivalent**: 50462 functions (11797434 bytes -> **61.27%** total rebuilt)
+- **Work in progress**: 59128 functions (11272260 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1212 | 228996 | 43 | 0 |
+| `` | 1196 | 227278 | 43 | 0 |
 | `src/animation/actor_map_grid.cpp` | 1 | 6345 | 0 | 0 |
 | `src/animation/anim_actor_attach_w97.cpp` | 1 | 1912 | 0 | 0 |
 | `src/animation/anim_actor_scene_cache_w97.cpp` | 4 | 3339 | 0 | 0 |
@@ -50,4 +50,4 @@
 | `src/animation/cfg_t12_w113.cpp` | 56 | 9292 | 0 | 0 |
 | `src/animation/cfg_t12_w114.cpp` | 2 | 452 | 0 | 0 |
 | `src/animation/direct_t12_w105.cpp` | 27 | 1990 | 0 | 0 |
-| ... (2834 more blocks in `progress.json`) | | | | |
+| ... (2842 more blocks in `progress.json`) | | | | |
