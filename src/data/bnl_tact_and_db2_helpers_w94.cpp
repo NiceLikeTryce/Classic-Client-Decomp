@@ -311,7 +311,7 @@ extern void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
 extern void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
 extern void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
 extern void tact_log_i64_1403ddeb0(TactLogBuf* buf, std::uint64_t v); // 0x1403DEAB0
-extern void tact_log_u32_1403ddbc0(TactLogBuf* buf, std::uint32_t v); // 0x1403DE7C0
+extern void tact_log_u32_1403ddbc0(void* buf, std::int32_t v); // 0x1403DE7C0
 extern void w93e_sock_log_i64_1403dea50(TactLogBuf* buf, i64 v); // 0x1403DEA50
 extern void db2_range_copy_140238650(const Db2RangeQuery* src, Db2RangeResult* dst); // 0x140239250
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
@@ -354,7 +354,8 @@ extern u8 w94f_svk_has_nz6_142377950(u32 id); // 0x142377950
 extern u32 g_w94f_skill_max; // 0x142CF9644
 extern u64 g_w94f_skill_tbl; // 0x142CF7828
 extern const char* g_w94f_empty_str; // 0x1425E2615
-extern void* w91b_active_player_141268af0(); // 0x1412696F0
+extern "C" std::uint8_t* w91b_active_player_141268af0(); // 0x1412696F0
+static inline void* Adapt_w91b_active_player_141268af0() { return reinterpret_cast<void*>(w91b_active_player_141268af0()); }
 extern i32* w94f_skill_rec_1407d6370(u32 id); // 0x1407D6370
 extern u32 w94f_skill_upg_1410b3f90(const void* p); // 0x1410B3F90
 extern u16 w94f_skill_u16_1410b2e40(const void* p); // 0x1410B2E40
@@ -588,7 +589,7 @@ u32 Db2LookupSkillLineDisplayInfo(u32 skill_id, u8* out_err, const char** out_na
         return 0;
     }
     *out_err = 0;
-    auto* owner = static_cast<const u8*>(w91b_active_player_141268af0());
+    auto* owner = static_cast<const u8*>(Adapt_w91b_active_player_141268af0());
     if (!owner) return 0;
     const u8* sub = *reinterpret_cast<const u8* const*>(owner + 59808);
     const i32 target = *reinterpret_cast<const i32*>(sub + 1848);

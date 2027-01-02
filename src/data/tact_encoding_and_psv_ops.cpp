@@ -298,7 +298,7 @@ extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* 
 extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void tact_unlink_dir_140365320(const char* path, std::int32_t flag); // 0x140365F20
 extern void tel_get_base_dir_140398290(TactSmallStr* out, std::uint8_t kind); // 0x140398E90
-extern void tact_log_u32_1403ddbc0(TactLogBuf* buf, std::uint32_t v); // 0x1403DE7C0
+extern void tact_log_u32_1403ddbc0(void* buf, std::int32_t v); // 0x1403DE7C0
 extern void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
 extern void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
 using i32 = std::int32_t;

@@ -129,9 +129,9 @@ extern std::int32_t aurora_log_mgr_level_141f781e0(std::uint32_t mgr); // 0x141F
 extern void aurora_fs_log_begin_141f77780(void* buf, std::uint32_t mgr, void* sink, std::int32_t lvl, const char* file, std::int32_t line); // 0x141F78380
 extern void* rpc_ostream_write_1402b0160(void* stream, const char* data, std::size_t len); // 0x1402B0D60
 extern void aurora_fs_log_end_141f77960(void* buf); // 0x141F78560
-extern void* aurora_fs_log_kv_141e4d630(void* buf, const void* kv); // 0x141E4E230
+extern void* aurora_fs_log_kv_141e4d630(void* os, const void* kv); // 0x141E4E230
 struct AuroraKvPair;
-extern void* aurora_log_kv_i32_141e4d7a0(void* log, const AuroraKvPair* kv); // 0x141E4E3A0
+extern void* aurora_log_kv_i32_141e4d7a0(void* os, const void* kv); // 0x141E4E3A0
 extern void w96c_log_init_140b85d70(void* obj, const void* name, i32 flag); // 0x140B85D70
 extern void w60a_bgs_dtor(); // 0x1425CE330
 extern void* w96h_bgs_log_sink_141e4f9e0(u32 id); // 0x141E505E0

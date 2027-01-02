@@ -496,7 +496,7 @@ extern void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
 extern void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
 extern void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
 extern void tact_log_i64_1403ddeb0(TactLogBuf* buf, std::uint64_t v); // 0x1403DEAB0
-extern void tact_log_u32_1403ddbc0(TactLogBuf* buf, std::uint32_t v); // 0x1403DE7C0
+extern void tact_log_u32_1403ddbc0(void* buf, std::int32_t v); // 0x1403DE7C0
 extern void w92b_log_u32_alt_1403de810(TactLogBuf* buf, u32 v); // 0x1403DE810
 extern void tact_mutex_lock_1404e0d10(void* lock); // 0x1404E1910
 extern void tact_mutex_unlock_1404e0d40(void* lock); // 0x1404E1940
@@ -526,9 +526,9 @@ extern void w93e_msg_dtor_1403823b0(void* vec, u64 head); // 0x1403823B0
 extern void* g_w93e_ds_vtbl; // 0x1425F4668
 extern void w93e_cache_dir_1406f0a90(char* out, u64 sz); // 0x1406F0A90
 extern std::int32_t aurora_snprintf_14020c530(char* dst, std::size_t cap, const char* fmt, ...); // 0x14020D130
-extern i64 w93e_file_open_1411ca960(const char* path, u32 acc, u32 sh, u32 cr, u32 fl); // 0x1411CA960
-extern u8 w93e_file_read_1411cbe30(i64 h, void* buf, u64 len, i32* out_n); // 0x1411CBE30
-extern void w93e_file_close_1411ca740(i64 h); // 0x1411CA740
+extern std::int64_t w93e_file_open_1411ca960(const char* path, std::uint32_t acc, std::int32_t sh, std::int32_t cr, std::int32_t fl); // 0x1411CA960
+extern u8 w93e_file_read_1411cbe30(std::int64_t h, void* buf, u64 len, std::int32_t* out_n); // 0x1411CBE30
+extern void w93e_file_close_1411ca740(std::int64_t h); // 0x1411CA740
 extern u32 w93e_cache_ver_1406f0a80(); // 0x1406F0A80
 extern i32 w93e_cache_build_1402b9190(); // 0x1402B9190
 extern "C" void cdatastore_read_u32_1405b8520(void* ds, std::uint32_t* out); // 0x1405B9120
@@ -556,7 +556,8 @@ extern void* g_w93e_thr_vtbl_b; // 0x1425EC4F0
 extern void w93e_tp_entry_1414bd410(); // 0x1414BD410
 extern W93aAudioCaps* w93a_audio_caps_1404e35e0(); // 0x1404E35E0
 extern std::uint64_t tact_thread_id_1404e0ec0(); // 0x1404E1AC0
-extern void w93e_thr_start_1404e1a10(void* ctx); // 0x1404E1A10
+extern "C" void w93e_thr_start_1404e1a10(void* thr, void* fn, void* arg, u32 stack_sz); // 0x1404E1A10
+static inline void Adapt_w93e_thr_start_1404e1a10(void* ctx) { w93e_thr_start_1404e1a10(ctx, nullptr, nullptr, 0); }
 extern bool tel_ctx_has_cap_140376e60(const void* ctx); // 0x140377A60
 
 extern u8 g_w93e_aud_flag_a; // 0x142CA80DF
@@ -884,7 +885,7 @@ void BlzWorkerThreadPoolInit(i32 reserve_cores) {
             task->entry = reinterpret_cast<void*>(&w93e_tp_entry_1414bd410);
             task->param = t;
         }
-        w93e_thr_start_1404e1a10(&args);
+        Adapt_w93e_thr_start_1404e1a10(&args);
         if (tel_ctx_has_cap_140376e60(t)) std::abort();
         t->handle = args.handle;
         args.handle = 0;
@@ -1045,7 +1046,7 @@ bool WowClientAudioThreadStartup(const u8* cfg) {
         task->prio = 4;
         task->entry = reinterpret_cast<void*>(&w93e_aud_entry_140277000);
     }
-    w93e_thr_start_1404e1a10(&args);
+    Adapt_w93e_thr_start_1404e1a10(&args);
     if (tel_ctx_has_cap_140376e60(&g_w93e_aud_thr)) std::abort();
     g_w93e_aud_thr = args.handle;
     args.handle = 0;
@@ -1575,7 +1576,7 @@ void CasFileHotfixEnqueue(u8* req_raw) {
             task->prio = 4;
             task->entry = reinterpret_cast<void*>(&w93e_hf_proc_1405b1750);
         }
-        w93e_thr_start_1404e1a10(&args);
+        Adapt_w93e_thr_start_1404e1a10(&args);
         if (tel_ctx_has_cap_140376e60(&g_w93e_hf_thr)) std::abort();
         g_w93e_hf_thr = args.handle;
         args.handle = 0;

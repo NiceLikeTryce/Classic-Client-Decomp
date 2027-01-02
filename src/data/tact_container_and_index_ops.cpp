@@ -241,7 +241,7 @@ extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern void tact_str_move_140213090(void* dst, void* src); // 0x140213C90
 extern void tact_unlink_dir_140365320(const char* path, std::int32_t flag); // 0x140365F20
 extern std::int32_t tact_file_rename_1403dd4d0(const char* old_p, const char* new_p); // 0x1403DE0D0
-extern void tact_log_u32_1403ddbc0(TactLogBuf* buf, std::uint32_t v); // 0x1403DE7C0
+extern void tact_log_u32_1403ddbc0(void* buf, std::int32_t v); // 0x1403DE7C0
 extern void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
 extern void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
 extern void w57b_LogBegin(TactLogBuf* buf, const char* file, i32 line); // 0x1403E0430

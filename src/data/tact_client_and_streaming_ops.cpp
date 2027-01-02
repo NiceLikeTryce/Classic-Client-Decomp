@@ -229,7 +229,7 @@ extern void* w57a_AllocTagged(u64 size, u32 tag, const char* file, u32 hash, i32
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern void tact_vec_clear_140213010(void* vec); // 0x140213C10
 extern void tact_str_vec_parse_1403a0f70(TactStrVec* out, const TactSmallStr* src); // 0x1403A1B70
-extern void tact_log_u32_1403ddbc0(TactLogBuf* buf, std::uint32_t v); // 0x1403DE7C0
+extern void tact_log_u32_1403ddbc0(void* buf, std::int32_t v); // 0x1403DE7C0
 extern void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
 extern void tact_log_i64_1403ddeb0(TactLogBuf* buf, std::uint64_t v); // 0x1403DEAB0
 extern void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0

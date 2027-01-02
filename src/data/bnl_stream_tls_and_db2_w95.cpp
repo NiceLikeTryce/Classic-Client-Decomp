@@ -283,7 +283,8 @@ extern void w95d_vec_copy_14022e880(void* dst, const void* src); // 0x14022E880
 extern void w95d_iter_empty_1417a4a50(const void* ctx, void* dst); // 0x1417A4A50
 extern u8 w95a_iter_match_1417a40c0(void* rec, u8 arg); // 0x1417A40C0
 extern void* w95d_iter_adv_1417a2af0(void* it); // 0x1417A2AF0
-extern void* w91b_active_player_141268af0(); // 0x1412696F0
+extern "C" std::uint8_t* w91b_active_player_141268af0(); // 0x1412696F0
+static inline void* Adapt_w91b_active_player_141268af0() { return reinterpret_cast<void*>(w91b_active_player_141268af0()); }
 extern void w95d_fc_ctor_14038eb60(void* mem, void* a, i32 b, i32 c, void* d, i32 e, W95dSharedPtr* sp, void* f); // 0x14038EB60
 extern void w94c_ctx_copy_1403ab1e0(void* mem, void* src); // 0x1403AB1E0
 extern void tact_kv_hdr_1403df750(TactLogBuf* buf, const char* tag, const char* file, std::int32_t line); // 0x1403E0350
@@ -553,7 +554,7 @@ W95dSharedPtr* TelemetryCreatePoolItemShared(W95dTelPool* self, W95dSharedPtr* o
 
 // 0x1417A492F (250B)
 W95dDb2FilterIter* Db2CreateFilteredAreaTriggerIter(const u32* id_ptr, W95dDb2FilterIter* out) {
-    if (!w91b_active_player_141268af0()) {
+    if (!Adapt_w91b_active_player_141268af0()) {
         w95d_iter_empty_1417a4a50(id_ptr, out);
         return out;
     }

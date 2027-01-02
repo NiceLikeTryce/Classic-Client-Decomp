@@ -234,7 +234,7 @@ extern void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const
 extern void blz_free_sized_14020a260(void* ptr, std::size_t size); // 0x14020AE60
 extern void blz_free_14020a400(void* ptr); // 0x14020B000
 extern void tact_md5_init_140364a70(void* ctx); // 0x140365670
-extern void tact_log_u32_1403ddbc0(TactLogBuf* buf, std::uint32_t v); // 0x1403DE7C0
+extern void tact_log_u32_1403ddbc0(void* buf, std::int32_t v); // 0x1403DE7C0
 extern void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
 extern void tact_log_i64_1403ddeb0(TactLogBuf* buf, std::uint64_t v); // 0x1403DEAB0
 extern void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0

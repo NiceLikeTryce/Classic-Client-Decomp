@@ -53,7 +53,7 @@ extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i
 static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern void blz_free_sized_14020a260(void* ptr, std::size_t size); // 0x14020AE60
-extern void dx12_heap_free_range_140427fc0(void* mgr, std::uint64_t offset, std::uint64_t size); // 0x140428BC0
+extern void dx12_heap_free_range_140427fc0(void* alloc, std::uint32_t off, std::uint32_t len); // 0x140428BC0
 extern void dx12_heap_register_140428c70(void* mgr, void* entry); // 0x140429870
 extern void w97u_vec_grow_140447e70(std::uint64_t* vec, std::uint64_t min_cap); // 0x140448A70
 extern void gx_hr_error_1403ef760(void* dev, std::uint32_t hr, const char* msg); // 0x1403F0360

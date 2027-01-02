@@ -193,7 +193,7 @@ extern std::int32_t aurora_log_mgr_level_141f781e0(std::uint32_t mgr); // 0x141F
 extern void aurora_fs_log_begin_141f77780(void* buf, std::uint32_t mgr, void* sink, std::int32_t lvl, const char* file, std::int32_t line); // 0x141F78380
 extern void* rpc_ostream_write_1402b0160(void* stream, const char* data, std::size_t len); // 0x1402B0D60
 extern void aurora_fs_log_end_141f77960(void* buf); // 0x141F78560
-extern void* aurora_fs_log_kv_141e4d630(void* buf, const void* kv); // 0x141E4E230
+extern void* aurora_fs_log_kv_141e4d630(void* os, const void* kv); // 0x141E4E230
 extern bool aurora_log_enabled_141c5ab10(void* sink, std::int32_t a, std::int32_t b); // 0x141C5B710
 extern void aurora_log_kv_start_141c48630(void* buf, void* sink, std::int32_t a, std::int32_t b, const char* file, std::int32_t line, std::int32_t c); // 0x141C49230
 extern void aurora_log_kv_flush_141c5a6f0(void* buf); // 0x141C5B2F0

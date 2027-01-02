@@ -95,7 +95,7 @@ static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, c
 extern std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
 extern std::uint8_t* w90c_taxi_pick_141484700(const void* g, std::uint32_t flag, const char* file, std::int32_t line); // 0x141485300
 extern bool aurora_fs_available_14020a9a0(); // 0x14020B5A0
-extern const W97vMat4* w97l_mat_inv_1415946c0(const W97vMat4* in, W97vMat4* out); // 0x1415952C0
+extern const void* w97l_mat_inv_1415946c0(const void* in, void* out); // 0x1415952C0
 extern double w97v_calc_yaw_1411926b0(const float* a, const float* b); // 0x1411932B0
 
 extern std::uint8_t* w97v_vis_flag_1413a8ab0(void* map, std::uint32_t* key); // 0x1413A96B0
@@ -302,7 +302,7 @@ i32 ActorComputeTargetYaw(const u8* actor, const u8* target, float* out_yaw) {
                 W97vMat4 pm{}, inv{};
                 using GetXformFn = const W97vMat4*(__fastcall*)(u8*, W97vMat4*);
                 const W97vMat4* px = (*reinterpret_cast<GetXformFn**>(parent))[90](parent, &pm);
-                const W97vMat4* ip = w97l_mat_inv_1415946c0(px, &inv);
+                const W97vMat4* ip = static_cast<const W97vMat4*>(w97l_mat_inv_1415946c0(px, &inv));
                 __m128 v = _mm_add_ps(
                     _mm_add_ps(_mm_mul_ps(_mm_set1_ps(wp[0]), ip->row[0]), _mm_mul_ps(_mm_set1_ps(wp[1]), ip->row[1])),
                     _mm_add_ps(_mm_mul_ps(_mm_set1_ps(wp[2]), ip->row[2]), ip->row[3]));

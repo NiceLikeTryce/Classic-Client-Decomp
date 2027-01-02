@@ -39,8 +39,8 @@ static void mul_mat4(W97lMat4* out, const W97lMat4& a, const W97lMat4& b) noexce
 }
 
 extern void w97l_actor_dirty_141595ae0(); // 0x1415966E0
-extern void w96e_pool_free_142363720(void* pool, void* ptr, std::int32_t a, std::int32_t b); // 0x142363720
-extern std::uint8_t* w96e_pool_alloc_142363620(void* pool, std::int32_t a, const char* tag, std::int32_t line, std::int32_t count); // 0x142363620
+extern void w96e_pool_free_142363720(void* pool, void* ptr, u64 a, u64 b); // 0x142363720
+extern void* w96e_pool_alloc_142363620(void* pool, std::int32_t a, const char* tag, std::int32_t line, std::int32_t count); // 0x142363620
 extern u8 w91c_unit_kind_1413e9d90(); // 0x1413EA990
 extern std::uint8_t* w90c_taxi_pick_141484700(const void* guid, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485300
 extern void* w90c_ref_make_141295540(void* obj); // 0x141296140
@@ -48,7 +48,7 @@ extern u8 w96e_pos_obj_ok_141a574e0(void* obj); // 0x141A574E0
 extern std::uint8_t w97l_mdl_ready2_141a569b0(void* mdl); // 0x141A575B0
 extern void w97l_actor_get_rel_141410090(void* actor, W97lMat4* out, void* rel, std::uint32_t b17, std::uint8_t b18, std::uint8_t b16, void* extra); // 0x141410C90
 extern void w97l_actor_bone_xform_14140f980(void* actor, std::int32_t bone, std::int32_t a, W97lMat4* mat, void* out_a, void* out_b, void* out_c); // 0x141410580
-extern const W97lMat4* w97l_mat_inv_1415946c0(const W97lMat4* in, W97lMat4* out); // 0x1415952C0
+extern const void* w97l_mat_inv_1415946c0(const void* in, void* out); // 0x1415952C0
 extern void w97l_actor_norm_rel_14140dfd0(void* mat); // 0x14140EBD0
 extern void w97l_actor_refresh_14141a110(void* actor); // 0x14141AD10
 
@@ -77,7 +77,7 @@ i32 ActorSetRelativeTransform(u8* actor, const void* rel_desc) {
     u8* target = w90c_taxi_pick_141484700(rel_desc, w91c_unit_kind_1413e9d90(), kActorFile, 3272);
     if (!target) return 0;
 
-    u8* rel = w96e_pool_alloc_142363620(g_w97l_rel_pool_142fa5f70, 0, g_w97l_rel_tag_142c2abb8, -2, 1);
+    u8* rel = static_cast<u8*>(w96e_pool_alloc_142363620(g_w97l_rel_pool_142fa5f70, 0, g_w97l_rel_tag_142c2abb8, -2, 1));
     std::memset(rel, 0, 228);
     *reinterpret_cast<u32*>(rel + 16) = 0xFFFFu;
     const float id[16] = {1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1};
@@ -110,10 +110,10 @@ i32 ActorSetRelativeTransform(u8* actor, const void* rel_desc) {
             }
         }
         W97lMat4 inv_tmp{};
-        const W97lMat4* inv_actor = w97l_mat_inv_1415946c0(&actor_mat, &inv_tmp);
+        const W97lMat4* inv_actor = static_cast<const W97lMat4*>(w97l_mat_inv_1415946c0(&actor_mat, &inv_tmp));
         W97lMat4 prod{};
         mul_mat4(&prod, rel_mat, *inv_actor);
-        const W97lMat4* inv_prod = w97l_mat_inv_1415946c0(&prod, &inv_tmp);
+        const W97lMat4* inv_prod = static_cast<const W97lMat4*>(w97l_mat_inv_1415946c0(&prod, &inv_tmp));
         W97lMat4 final_mat{};
         mul_mat4(&final_mat, *inv_prod, rel_mat);
         rel_mat = final_mat;

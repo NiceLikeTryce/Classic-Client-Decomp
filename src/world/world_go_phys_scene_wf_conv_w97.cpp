@@ -131,7 +131,8 @@ extern i64 w92_perf_to_ms_1404e52f0(i64 ticks); // 0x1404E52F0
 struct TactLogBuf;
 extern "C" void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
 static inline void Adapt_tact_log_str_1403ddda0(void* _a0, const void* _a1) { tact_log_str_1403ddda0(reinterpret_cast<TactLogBuf*>(_a0), reinterpret_cast<const char*>(_a1)); }
-extern void w92b_log_u32_alt_1403de810(void* log, std::uint32_t v); // 0x1403DE810
+extern "C" void w92b_log_u32_alt_1403de810(TactLogBuf* buf, u32 v); // 0x1403DE810
+static inline void Adapt_w92b_log_u32_alt_1403de810(void* _a0, std::uint32_t _a1) { w92b_log_u32_alt_1403de810(reinterpret_cast<TactLogBuf*>(_a0), static_cast<u32>(_a1)); }
 
 extern std::uint8_t w97y_is_ghost_14124a728(void* unit); // 0x14124B328
 extern void w97y_cam_set_target_141961a10(void* cam, void* target, std::int32_t z); // 0x141962610
@@ -353,7 +354,7 @@ u8 SceneWindowOutLaunchService(u8* self) {
         char buf[512]{};
         W97yLogMsg log{ 0, "Failed to initialize shared memory for uid '%d'.", buf, 512, 0, 4, 0, "BNL_Scene" };
         Adapt_w57b_LogBegin(&log, kSceneOutFile, 659);
-        w92b_log_u32_alt_1403de810(&log, *w97_at<u32>(self, 2068));
+        Adapt_w92b_log_u32_alt_1403de810(&log, *w97_at<u32>(self, 2068));
         Adapt_w57b_LogEnd(&log);
         Adapt_w57b_LogFlush(&log);
         return 0;

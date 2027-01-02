@@ -84,8 +84,9 @@ extern std::uint8_t w97al_shm_read_14228a650(void* shm, std::uint32_t pid); // 0
 extern std::uint8_t w97al_shm_write_14228a870(void* shm, std::uint32_t pid, void* data, std::uint64_t len); // 0x14228B470
 extern std::uint8_t w97al_shm_unlock_142293420(void* guard); // 0x142294020
 extern void w97al_shm_close_142293320(void* guard); // 0x142293F20
-extern void tact_log_u32_1403ddbc0(void* log, std::int32_t v); // 0x1403DE7C0
-extern void w92b_log_u32_alt_1403de810(void* log, std::uint32_t v); // 0x1403DE810
+extern void tact_log_u32_1403ddbc0(void* buf, std::int32_t v); // 0x1403DE7C0
+extern "C" void w92b_log_u32_alt_1403de810(TactLogBuf* buf, u32 v); // 0x1403DE810
+static inline void Adapt_w92b_log_u32_alt_1403de810(void* _a0, std::uint32_t _a1) { w92b_log_u32_alt_1403de810(reinterpret_cast<TactLogBuf*>(_a0), static_cast<u32>(_a1)); }
 extern void w95k_ime_res_140214550(void* vec); // 0x140214550
 struct PbSmallStr;
 extern "C" void pb_str_ctor_len_140200210(PbSmallStr* dst, const char* s, std::size_t n); // 0x140200E10
@@ -119,7 +120,7 @@ static void shmem_log_err(const char* fmt, i32 line, i32 val, bool is_pid) {
     log.lvl = 4;
     log.tag = "BNL_Scene";
     Adapt_w57b_LogBegin(&log, kShmemFile, line);
-    if (is_pid) w92b_log_u32_alt_1403de810(&log, static_cast<u32>(val));
+    if (is_pid) Adapt_w92b_log_u32_alt_1403de810(&log, static_cast<u32>(val));
     else tact_log_u32_1403ddbc0(&log, val);
     Adapt_w57b_LogEnd(&log);
     Adapt_w57b_LogFlush(&log);

@@ -684,7 +684,8 @@ extern i32 w92_unit_occlusion_check_141429bc0(void* ctx, const void* pos, u32 ma
 extern i32 w92_fade_in_duration_14142a420(); // 0x14142A420
 extern i32 w92_fade_out_duration_141244690(); // 0x141244690
 extern u32 w90_player_spell_id_141483eb0(); // 0x141484AB0
-extern void* w91b_active_player_141268af0(); // 0x1412696F0
+extern "C" std::uint8_t* w91b_active_player_141268af0(); // 0x1412696F0
+static inline void* Adapt_w91b_active_player_141268af0() { return reinterpret_cast<void*>(w91b_active_player_141268af0()); }
 extern void w92_camera_get_pos_14118ef40(void* cam, W92Vec3* out_pos, void* extra); // 0x14118EF40
 extern u32 w92_db2_get_u32_14128bf70(const void* field); // 0x14128BF70
 extern void w92_unit_display_changed_1412a1b70(W92UnitDisplayState* state); // 0x1412A1B70
@@ -706,7 +707,7 @@ extern void tact_kv_hdr_1403df750(TactLogBuf* buf, const char* tag, const char* 
 extern void tact_kv_begin_1403de060(TactLogBuf* buf); // 0x1403DEC60
 extern void* w92_log_fmt_url_1425879d0(void* log, void* url); // 0x1425879D0
 extern void tact_log_i64_1403ddeb0(TactLogBuf* buf, std::uint64_t v); // 0x1403DEAB0
-extern void tact_log_u32_1403ddbc0(TactLogBuf* buf, std::uint32_t v); // 0x1403DE7C0
+extern void tact_log_u32_1403ddbc0(void* buf, std::int32_t v); // 0x1403DE7C0
 extern void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
 extern void* w92_log_fmt_dbl_1403de900(void* log); // 0x1403DE900
 extern void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
@@ -909,7 +910,7 @@ u64 Db2SyncUnitRaceDisplay(W92UnitDisplayState* state, const i32* now_ms) {
         do {
             auto* box = static_cast<const W92AabbRow*>(iter.container->vtbl->get_row(iter.container, &iter.cur_idx));
             if ((w92_db2_get_u32_14128bf70(&box->flags_field) & 2u) == 0) {
-                auto* holder = static_cast<W92CameraHolder*>(w91b_active_player_141268af0());
+                auto* holder = static_cast<W92CameraHolder*>(Adapt_w91b_active_player_141268af0());
                 W92Vec3 cam_pos{};
                 w92_camera_get_pos_14118ef40(holder->camera_obj, &cam_pos, holder->camera_obj + 32);
                 if (cam_pos.x > box->min_x && cam_pos.y > box->min_y && cam_pos.z > box->min_z &&

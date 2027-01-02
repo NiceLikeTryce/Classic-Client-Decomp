@@ -158,7 +158,7 @@ extern void aurora_fs_log_end_141f77960(void* buf); // 0x141F78560
 extern bool aurora_log_enabled_141c5ab10(void* sink, std::int32_t a, std::int32_t b); // 0x141C5B710
 extern void aurora_log_kv_start_141c48630(void* buf, void* sink, std::int32_t a, std::int32_t b, const char* file, std::int32_t line, std::int32_t c); // 0x141C49230
 extern void aurora_log_kv_flush_141c5a6f0(void* buf); // 0x141C5B2F0
-extern void* aurora_fs_log_kv_141e4d630(void* buf, const void* kv); // 0x141E4E230
+extern void* aurora_fs_log_kv_141e4d630(void* os, const void* kv); // 0x141E4E230
 struct AuroraKvPair;
 extern void aurora_log_hdr_141f2a660(void* log_tail, const AuroraKvPair* kv); // 0x141F2B260
 extern void* w96c_log_kv_hdr2_141e4ddd0(void* os, const W96cLogKv* kv); // 0x141E4DDD0

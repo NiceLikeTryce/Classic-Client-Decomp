@@ -350,7 +350,7 @@ extern void w96e_dbg_disp_1408a6750(); // 0x1408A6750
 extern void w96e_pos_pre_1414bcf40(); // 0x1414BCF40
 extern void w96e_pos_rel_1409ccab0(void* p); // 0x1409CCAB0
 extern void w96e_pool_free_142363720(void* pool, void* p, u64 a, u64 b); // 0x142363720
-extern void* w96e_pool_alloc_142363620(void* pool, i32 a, const char* tag, i32 line, i32 flag); // 0x142363620
+extern void* w96e_pool_alloc_142363620(void* pool, std::int32_t a, const char* file, std::int32_t line, std::int32_t flags); // 0x142363620
 extern float w96e_pos_flt_1409c9620(void* rec); // 0x1409C9620
 extern u32 w96e_pos_a_1409c90a0(void* rec); // 0x1409C90A0
 extern u32 w96e_pos_b_1409c8b50(void* rec); // 0x1409C8B50
@@ -363,7 +363,7 @@ extern void w96e_pos_apply_a_1409cf9c0(W96ePositioner* self, void* rec); // 0x14
 extern void w96e_pos_apply_b_1409d1f90(W96ePositioner* self, void* rec, u8 idx); // 0x1409D1F90
 extern void w96e_pos_rt_dtor_14136c340(void* p); // 0x14136C340
 extern void* w93d_world_ctx_140213fe0(); // 0x140213FE0
-extern void w96e_pos_calc_141a4e5b0(i64* out, u64 t); // 0x141A4E5B0
+extern void w96e_pos_calc_141a4e5b0(std::int32_t* out, void* t); // 0x141A4E5B0
 extern u8 w96e_pos_obj_ok_141a574e0(void* obj); // 0x141A574E0
 extern u8 w96e_pos_guid_res_141295f30(const u8* guid, i32 a, void** out, i32 b, u8 c); // 0x141295F30
 extern u8 w96e_pos_slot_ok_141a571d0(void* obj, u32 slot); // 0x141A571D0
@@ -389,14 +389,16 @@ extern u64 w96e_os_mem_1411cd290(); // 0x1411CD290
 extern void w96e_os_ver_1411cd4f0(char* out, u64 cap); // 0x1411CD4F0
 extern const char** w96e_bnet_acct_141bb4a40(const char** out); // 0x141BB4A40
 extern u8 w96e_in_world_1402b96e0(); // 0x1402B96E0
-extern void* w91b_active_player_141268af0(); // 0x1412696F0
-extern const char* w96e_obj_name_1412d0760(void* obj, u64 a, u64 b, u64 c); // 0x1412D0760
+extern "C" std::uint8_t* w91b_active_player_141268af0(); // 0x1412696F0
+static inline void* Adapt_w91b_active_player_141268af0() { return reinterpret_cast<void*>(w91b_active_player_141268af0()); }
+extern const char* w96e_obj_name_1412d0760(void* unit, std::int32_t a, std::int32_t b, std::int32_t c); // 0x1412D0760
 extern u32 w96e_cur_map_141245df8(); // 0x141245DF8
 struct W92Vec3;
 extern void w92_camera_get_pos_14118ef40(void* cam, W92Vec3* out_pos, void* extra); // 0x14118EF40
 extern double w96e_obj_facing_14118ee50(void* mov); // 0x14118EE50
 extern const void* w96e_target_guid_1409c6250(void* mgr); // 0x1409C6250
-extern void* w90_taxi_lookup_141484770(void* sub, i32 kind, const char* file, i32 line); // 0x141485370
+extern "C" std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
+static inline void* Adapt_w90_taxi_lookup_141484770(void* _a0, i32 _a1, const char* _a2, i32 _a3) { return reinterpret_cast<void*>(w90_taxi_lookup_141484770(reinterpret_cast<const void*>(_a0), static_cast<std::uint32_t>(_a1), _a2, static_cast<std::int32_t>(_a3))); }
 extern void w96e_bug_send_1411c6e20(void* cs, void* pkt, u64 kind); // 0x1411C6E20
 extern void w96e_xml_grow_141c56580(u32* cnt_ptr, u64 add); // 0x141C56580
 extern void w96e_dn_base_1423a70b0(); // 0x1423A70B0
@@ -779,7 +781,7 @@ bool PositionerApplySpellTargetData(W96ePositioner* self, u32 style_id) {
             w93_memset_140500610(rd, 0, 72);
             rd[0] = 12;
             i64 dt = 0;
-            w96e_pos_calc_141a4e5b0(&dt, reinterpret_cast<u64>(w93d_world_ctx_140213fe0()));
+            w96e_pos_calc_141a4e5b0(reinterpret_cast<std::int32_t*>(&dt), w93d_world_ctx_140213fe0());
             u32 ts = static_cast<u32>(reinterpret_cast<u64>(rd) + static_cast<u64>(dt));
             std::memcpy(rd + 52, &ts, 4);
             self->ranged_data = rd;
@@ -914,7 +916,7 @@ u8 ClientServicesSubmitBugReport(u32 kind, const char* text) {
     cur += aurora_snprintf_14020c530(cur, static_cast<std::size_t>(end - cur), "Realm:\t%s\n", reinterpret_cast<const char*>(g_w96e_cs_inst + 1056));
     cur += aurora_snprintf_14020c530(cur, static_cast<std::size_t>(end - cur), "Account:\t%s\n", acct ? acct : "");
     if (w96e_in_world_1402b96e0()) {
-        auto* pl = static_cast<u8*>(w91b_active_player_141268af0());
+        auto* pl = static_cast<u8*>(Adapt_w91b_active_player_141268af0());
         if (pl) {
             u8* fields = nullptr; std::memcpy(&fields, pl + 392, 8);
             char f0 = 0, f1 = 0;
@@ -940,7 +942,7 @@ u8 ClientServicesSubmitBugReport(u32 kind, const char* text) {
             float face = static_cast<float>(w96e_obj_facing_14118ee50(mov));
             cur += aurora_snprintf_14020c530(cur, static_cast<std::size_t>(end - cur), "Position:\t%f %f %f, %f\n", pos[0], pos[1], pos[2], face);
             const void* tguid = w96e_target_guid_1409c6250(g_w96e_tgt_mgr);
-            void* tobj = w90_taxi_lookup_141484770(const_cast<void*>(tguid), 8, "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\WoW\\Source\\WowSvcs\\WowSvcsClient\\ClientServices.cpp", 1594);
+            void* tobj = Adapt_w90_taxi_lookup_141484770(const_cast<void*>(tguid), 8, "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\WoW\\Source\\WowSvcs\\WowSvcsClient\\ClientServices.cpp", 1594);
             if (tobj) cur += aurora_snprintf_14020c530(cur, static_cast<std::size_t>(end - cur), "Target:\t%s\n", w96e_obj_name_1412d0760(tobj, 0, 0, 0));
             cur += aurora_snprintf_14020c530(cur, static_cast<std::size_t>(end - cur), "Auras:\n");
             u32 acnt = 0; std::memcpy(&acnt, pl + 7032, 4);

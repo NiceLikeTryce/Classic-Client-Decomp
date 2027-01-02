@@ -50,7 +50,7 @@ extern void w93a_lambda_ctor_14050f070(void* dst, const std::uint32_t* val); // 
 extern std::uint8_t w93a_sv_match_1410f1410(void* g, void* z, void* rec); // 0x1410F1410
 extern void db2_range_copy_140238650(void* q, void* it); // 0x140239250
 extern std::uint8_t* w93b_tbl_140844fe0(); // 0x140844FE0
-extern std::uint64_t db2_get_bitfield_64(void* meta, std::uint8_t* row); // 0x140864340
+extern u64 db2_get_bitfield_64(void* meta, const void* row); // 0x140864340
 extern void w97aq_db2_find_14022d8a0(void* map, void* out, std::int32_t* key); // 0x14022E4A0
 extern std::uint8_t w93a_sv_has_a_142376d90(std::uint8_t* row); // 0x142376D90
 extern std::uint32_t w93a_sv_kit_1410b7ef0(std::uint8_t* row); // 0x1410B7EF0

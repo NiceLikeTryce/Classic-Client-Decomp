@@ -527,8 +527,10 @@ extern void w91_db2_range_open_140700cf0(void* query, void* out_iter); // 0x1407
 extern u64 db2_get_bitfield_64(void* meta, const void* row); // 0x140864340
 extern u32 w91b_db2_fk_count_140863810(void* tbl, u32 fk); // 0x140864410
 extern void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
-extern void* w91b_active_player_141268af0(); // 0x1412696F0
-extern void* w90_taxi_lookup_141484770(void* sub, i32 kind, const char* file, i32 line); // 0x141485370
+extern "C" std::uint8_t* w91b_active_player_141268af0(); // 0x1412696F0
+static inline void* Adapt_w91b_active_player_141268af0() { return reinterpret_cast<void*>(w91b_active_player_141268af0()); }
+extern "C" std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
+static inline void* Adapt_w90_taxi_lookup_141484770(void* _a0, i32 _a1, const char* _a2, i32 _a3) { return reinterpret_cast<void*>(w90_taxi_lookup_141484770(reinterpret_cast<const void*>(_a0), static_cast<std::uint32_t>(_a1), _a2, static_cast<std::int32_t>(_a3))); }
 extern void w91b_lua_pushstr_14058fc10(void* L, const char* s); // 0x140590810
 extern void w57b_LogBegin(TactLogBuf* buf, const char* file, i32 line); // 0x1403E0430
 extern void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
@@ -581,7 +583,7 @@ extern W92cDisplayCtx* w92c_char_disp_alloc_1405d1b50(); // 0x1405D1B50
 extern void w92c_char_disp_destroy_1405d9520(void* disp); // 0x1405D9520
 extern void w92c_char_disp_init_from_db2_1405e2a20(W92cDisplayCtx* disp, W92cCharChoiceInit* init); // 0x1405E2A20
 extern void* w92c_char_model_acquire_141a562d0(void* mgr, u32 model_id, u64 a, u8 b, i32 c); // 0x141A562D0
-extern i64 w90c_ref_hold_141a55750(void* ref); // 0x141A56350
+extern std::int64_t w90c_ref_hold_141a55750(void* ref); // 0x141A56350
 extern void w90c_ref_drop_141a56a30(void* ref); // 0x141A57630
 extern void* g_w92c_tbl_char_display; // 0x142CCFE50
 extern void* g_w92c_idx_char_disp_equip; // 0x142CD3AF8
@@ -610,7 +612,7 @@ extern u8 w92c_get_u8_140606d40(const void* rec); // 0x140606D40
 extern void w92c_char_disp_set_slot_1405cf480(W92cDisplayCtx* disp, u32 slot, u32 item_id, u64 zero); // 0x1405CF480
 extern u32 w93c_unit_flags_141245f68(const void* unit); // 0x141245F68
 extern void w92c_char_disp_attach_extra_1412a64d0(void* sub, const void* guid, u32 arg); // 0x1412A64D0
-extern void w92c_char_disp_commit_1405e7170(W92cDisplayCtx* disp, u64 a, u64 b); // 0x1405E7170
+extern std::uint8_t w92c_char_disp_commit_1405e7170(void* disp, std::int32_t a, std::int32_t b); // 0x1405E7170
 extern void w92c_char_disp_init_plain_1405d1cc0(void* model, const void* rec, const void* info); // 0x1405D1CC0
 extern void w93c_model_attach_141a56370(void* parent, void* child, i32 a, i32 b, i32 c); // 0x141A56370
 extern void w93c_model_anim_141a579a0(void* model, i32 a, i32 b, i32 c, i32 d, u32 f, i32 e, i32 g, i32 h, i32 i); // 0x141A579A0
@@ -632,7 +634,8 @@ extern void* w93c_dress_item_1412479f0(void* unit, u32 slot); // 0x1412479F0
 extern void w93c_dress_equip_1418b9470(void* frame, void* item, i32 slot); // 0x1418B9470
 extern void w93c_disp_dtor2_1405d94c0(void* disp); // 0x1405D94C0
 extern void* w90c_ref_make_141295540(void* obj); // 0x141296140
-extern const void* w92c_player_guid_141269370(); // 0x141269370
+extern "C" std::uint64_t* w92c_player_guid_141269370(); // 0x141269370
+static inline const void* Adapt_w92c_player_guid_141269370() { return reinterpret_cast<const void*>(w92c_player_guid_141269370()); }
 extern void w93c_it_init_1406d88f0(void* it); // 0x1406D88F0
 extern void w93c_it_end_1406da290(void* it); // 0x1406DA290
 extern u8 w93c_it_ne_1406d9530(const void* a, const void* b); // 0x1406D9530
@@ -658,7 +661,7 @@ extern W93cDb2TableRuntime* w93c_tbl_14084df40(); // 0x14084DF40
 extern void w93c_player_lvl_14024e7b0(i32* out); // 0x14024E7B0
 extern u32 w93c_q_item_a_1408ce9b0(const void* row); // 0x1408CE9B0
 extern u32 w93c_q_item_b_1408ce470(const void* row); // 0x1408CE470
-extern u32 w93c_q_chk_1405abe00(u32 id, u64 a, u64 b); // 0x1405ABE00
+extern std::int32_t w93c_q_chk_1405abe00(std::uint32_t id, std::int32_t a, std::int32_t b); // 0x1405ABE00
 extern u16 w93c_q_lvl_1408f4240(const void* rec); // 0x1408F4240
 
 // StandardDownloadServerSet externs
@@ -1461,7 +1464,7 @@ void DressUpModelFrameSetUnit(W93cDressUpFrame* frame, void* model) {
         frame->char_disp = nullptr;
     }
     if (!model) return;
-    u8* unit = static_cast<u8*>(w90_taxi_lookup_141484770(&frame->unit_guid, 16, kDressUpPath, 117));
+    u8* unit = static_cast<u8*>(Adapt_w90_taxi_lookup_141484770(&frame->unit_guid, 16, kDressUpPath, 117));
     w93_memset_140500610(frame->slots, 0, sizeof(frame->slots));
     if (unit) {
         frame->char_disp = w92c_char_disp_alloc_1405d1b50();
@@ -1569,7 +1572,7 @@ void UnitRebuildCharCustomizationDisplay(W93cUnitCustomObj* obj, u32 disp_id, W9
         obj->char_disp = w92c_char_disp_alloc_1405d1b50();
         void* sub = w90c_ref_make_141295540(obj);
         reinterpret_cast<W93cModelInitBuf*>(init_buf)->model = sub;
-        const auto* pg = static_cast<const W93cWowGuid*>(w92c_player_guid_141269370());
+        const auto* pg = static_cast<const W93cWowGuid*>(Adapt_w92c_player_guid_141269370());
         const u8 fl = (pg->lo == obj->guid.lo && pg->hi == obj->guid.hi) ? 6 : 0;
         init_buf[72] = static_cast<u8>((init_buf[72] & 0xF9u) | fl);
         w90c_ref_hold_141a55750(sub);
@@ -1799,7 +1802,7 @@ void GamepadInitControllerSlot(W93cGamepadMgr* mgr, W93cGamepadInfo* info) {
 
 // 0x14165A88D (755B)
 void SpellBookRefreshProfessionSpells() {
-    u8* player = static_cast<u8*>(w91b_active_player_141268af0());
+    u8* player = static_cast<u8*>(Adapt_w91b_active_player_141268af0());
     if (!player) return;
 
     for (i32 i = static_cast<i32>(g_w92d_ab_count) - 1; i >= 0; --i) {

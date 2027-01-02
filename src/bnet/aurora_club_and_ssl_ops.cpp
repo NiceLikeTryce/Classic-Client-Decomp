@@ -200,7 +200,7 @@ extern void aurora_club_stream_grow_141be5540(AuroraClubStreamMap* map); // 0x14
 extern void aurora_club_stream_rehash_141be7320(AuroraClubStreamMap* map, std::uint64_t buckets); // 0x141BE7F20
 extern void aurora_club_stream_ctor_141dc6760(void* stream); // 0x141DC7360
 extern void aurora_club_stream_merge_141dca220(void* dst, const void* src); // 0x141DCAE20
-extern void* aurora_fs_log_kv_141e4d630(void* buf, const void* kv); // 0x141E4E230
+extern void* aurora_fs_log_kv_141e4d630(void* os, const void* kv); // 0x141E4E230
 extern void* aurora_log_sink_141e4fa70(void* zero); // 0x141E50670
 extern std::uint32_t aurora_get_log_mgr_141f2a110(); // 0x141F2AD10
 extern bool aurora_ssl_check_bundle_141f45ea0(void* sys, const void* a, const void* b); // 0x141F46AA0

@@ -583,8 +583,10 @@ extern void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* o
 extern void w93_memset_140500610(void* dst, i32 val, std::size_t n); // 0x140500610
 extern void w92_memmove_1404ffe30(void* dst, const void* src, std::size_t len); // 0x1404FFE30
 extern u32 w92d_get_u32_1410b5870(const void* rec); // 0x1410B5870
-extern void* w90_taxi_lookup_141484770(void* sub, i32 kind, const char* file, i32 line); // 0x141485370
-extern void* w90c_taxi_pick_141484700(void* sub, i32 kind, const char* file, i32 line); // 0x141485300
+extern "C" std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
+static inline void* Adapt_w90_taxi_lookup_141484770(void* _a0, i32 _a1, const char* _a2, i32 _a3) { return reinterpret_cast<void*>(w90_taxi_lookup_141484770(reinterpret_cast<const void*>(_a0), static_cast<std::uint32_t>(_a1), _a2, static_cast<std::int32_t>(_a3))); }
+extern "C" std::uint8_t* w90c_taxi_pick_141484700(const void* g, std::uint32_t flag, const char* file, std::int32_t line); // 0x141485300
+static inline void* Adapt_w90c_taxi_pick_141484700(void* _a0, i32 _a1, const char* _a2, i32 _a3) { return reinterpret_cast<void*>(w90c_taxi_pick_141484700(reinterpret_cast<const void*>(_a0), static_cast<std::uint32_t>(_a1), _a2, static_cast<std::int32_t>(_a3))); }
 extern u8 w91c_unit_kind_1413e9d90(); // 0x1413EA990
 
 // SoundKit externs
@@ -675,7 +677,7 @@ extern u8 w93a_row_u8_140606f00(const void* row); // 0x140606F00
 extern double w93a_row_flt_1406068b0(const void* row, i32 idx); // 0x1406068B0
 extern void w93a_dyn_scale_1413398a0(void* obj, i32 idx, u32 val); // 0x1413398A0
 extern void w93a_dyn_apply2_14129be80(void* host, void* rec, void* args); // 0x14129BE80
-extern void w93a_dyn_stop_1415332a0(u32 handle, u64 z); // 0x1415332A0
+extern void w93a_dyn_stop_1415332a0(std::uint32_t handle, std::int32_t z); // 0x1415332A0
 extern u8 w92d_taxi_is_hidden_1412979c0(void* taxi); // 0x1412979C0
 extern void w93a_dyn_params_1415302a0(void* p); // 0x1415302A0
 extern void w93a_dyn_pick_14157b1e0(void* g, i32* out); // 0x14157B1E0
@@ -1162,7 +1164,7 @@ void Db2InitDynamicObjectVisuals(W93aDynObj* obj) {
     }
     const u8 kind = w91c_unit_kind_1413e9d90();
     W93aWowGuid g = obj->data->guid;
-    void* target = w90c_taxi_pick_141484700(&g, kind, kDynObjPath, 342);
+    void* target = Adapt_w90c_taxi_pick_141484700(&g, kind, kDynObjPath, 342);
     const i32 field18 = obj->data->field_18;
     w93a_dyn_reset_141339ad0(obj);
 
@@ -1470,7 +1472,7 @@ void Db2SpellVisualSpawnMissileEffect(W93aMissileDesc* desc, const void* a2, con
     u64 off_xy = 0;
     u32 off_z = 0x3F800000u;
     if ((desc->target_guid.hi >> 58) != 0) {
-        auto* tgt = static_cast<W93aDynObj*>(w90_taxi_lookup_141484770(&desc->target_guid, 8, kSpellVisPath, 1510));
+        auto* tgt = static_cast<W93aDynObj*>(Adapt_w90_taxi_lookup_141484770(&desc->target_guid, 8, kSpellVisPath, 1510));
         if (!tgt) {
             return;
         }
@@ -1531,7 +1533,7 @@ void Db2SpellVisualSpawnMissileEffect(W93aMissileDesc* desc, const void* a2, con
 
 // 0x1410FE59D (943B)
 void Db2ClientSpellCastSpawnVisuals(W93aSpellCastObj* cast) {
-    auto* caster = static_cast<W93aDynObj*>(w90_taxi_lookup_141484770(&cast->caster_guid, 8, kSpellCastPath, 1450));
+    auto* caster = static_cast<W93aDynObj*>(Adapt_w90_taxi_lookup_141484770(&cast->caster_guid, 8, kSpellCastPath, 1450));
     if (!caster) {
         return;
     }

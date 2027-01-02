@@ -236,7 +236,8 @@ extern void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* o
 extern std::uint8_t w90_spell_kind_1406ffaf0(void* rec); // 0x1407006F0
 extern u8 w91b_db2_has_fk_140869b00(void* tbl, u32 id); // 0x14086A700
 extern u32 w91b_db2_fk_count_140863810(void* tbl, u32 fk); // 0x140864410
-extern void* w90c_taxi_pick_141484700(void* sub, i32 kind, const char* file, i32 line); // 0x141485300
+extern "C" std::uint8_t* w90c_taxi_pick_141484700(const void* g, std::uint32_t flag, const char* file, std::int32_t line); // 0x141485300
+static inline void* Adapt_w90c_taxi_pick_141484700(void* _a0, i32 _a1, const char* _a2, i32 _a3) { return reinterpret_cast<void*>(w90c_taxi_pick_141484700(reinterpret_cast<const void*>(_a0), static_cast<std::uint32_t>(_a1), _a2, static_cast<std::int32_t>(_a3))); }
 extern u16 db2_get_u16_1410ef060(const void* rec); // 0x1410EF060
 
 // ---- function-specific externs ----
@@ -244,7 +245,7 @@ extern u32 db2_w5_cu32_1405ccf10(const void* rec); // 0x1405CCF10
 extern W91cDb2TableRuntime* w91c_tbl_140732c00(); // 0x140733800
 extern u32 w91c_mount_custom_1409aafc0(void* tbl, i32 mount_id, void* cb, void* out, i32 zero); // 0x1409ABBC0
 extern W91cDb2TableRuntime* w91c_tbl_14084a3c0(); // 0x14084AFC0
-extern u32 w91c_spell_flags_140605bf0(const void* rec, u64 zero); // 0x1406067F0
+extern std::int32_t w91c_spell_flags_140605bf0(void* rec, std::int32_t zero); // 0x1406067F0
 extern u32 db2_get_u32_1413dbaf0(const void* rec); // 0x1413DBAF0
 extern u32 db2_get_u32_140605fa0(const void* rec); // 0x140605FA0
 extern void* w91c_vis_rec_141424fe0(u32 id); // 0x141425BE0
@@ -538,7 +539,7 @@ i64 Db2AuraHasVisualFlag(void* /*unused*/, i32 allow_passive, const W91cAuraStat
         return 0;
     }
     if ((aura->flags & 0x1000u) == 0 || (aura->flags & 0x100u) != 0 ||
-        (allow_passive == 0 && (w91c_spell_flags_140605bf0(spell_rec, 0) & 4u) != 0)) {
+        (allow_passive == 0 && (w91c_spell_flags_140605bf0(const_cast<void*>(spell_rec), 0) & 4) != 0)) {
         return 0;
     }
     W91cDb2RangeQuery q{};
@@ -573,7 +574,7 @@ i64 UnitAnimClearPendingVisuals(W91cUnitAnimState* state, u8 dispatch_events) {
         w91c_slot_remove_141292ce0(state->owner, state->pending_slot);
         if (dispatch_events != 0) {
             const i32 kind = static_cast<i8>(w91c_unit_kind_1413e9d90());
-            void* target = w90c_taxi_pick_141484700(state->target_guid, kind, kUnitAnimFile, 3274);
+            void* target = Adapt_w90c_taxi_pick_141484700(state->target_guid, kind, kUnitAnimFile, 3274);
             if (target != nullptr) {
                 W91cDb2RangeQuery q{};
                 W91cDb2RangeIter it{};

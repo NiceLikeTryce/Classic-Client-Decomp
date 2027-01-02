@@ -138,7 +138,7 @@ extern bool tel_flag_search_141582870(const void** key_ptr, void* state, FlagTre
 extern void acct_add_desc_141dbcc00(); // 0x141DBD800
 extern void acct_sub_merge_141daad50(void* dst, const void* src); // 0x141DAB950
 extern void* acct_ensure_sub_141dbc030(AcctVariant* v); // 0x141DBCC30
-extern void* aurora_fs_log_kv_141e4d630(void* buf, const void* kv); // 0x141E4E230
+extern void* aurora_fs_log_kv_141e4d630(void* os, const void* kv); // 0x141E4E230
 extern std::uint32_t aurora_get_log_mgr_141f2a110(); // 0x141F2AD10
 extern bool rpc_conn_get_msg_impl_141f2feb0(void* ctx, void* out_msg); // 0x141F30AB0
 extern void* rpc_conn_log_sink_141f335c0(void* zero); // 0x141F341C0

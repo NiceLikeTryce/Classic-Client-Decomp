@@ -75,7 +75,7 @@ extern std::uint64_t* w92c_player_guid_141269370(); // 0x141269370
 extern void w97w_mdl_set_xform_141a57510(void* mdl, const void* mat); // 0x141A58110
 extern void w96e_pos_calc_141a4e5b0(std::int32_t* guard, void* scene); // 0x141A4E5B0
 extern void* w93d_world_ctx_140213fe0(); // 0x140213FE0
-extern void w97l_mat_inv_1415946c0(const void* in, __m128* out); // 0x1415952C0
+extern const void* w97l_mat_inv_1415946c0(const void* in, void* out); // 0x1415952C0
 extern void w97ak_vec_store_14159a530(float* out, const __m128* v); // 0x14159B130
 extern void* w92c_spell_cat_rec_1423765e0(u32 id); // 0x1423765E0
 extern std::uint8_t w97ak_spell_has_attr_142376580(void* info, std::uint32_t idx, std::uint64_t mask); // 0x142377180
@@ -89,7 +89,7 @@ extern std::uint8_t w97an_disp_hidden_141a4fdb0(void* d); // 0x141A509B0
 extern std::uint8_t* w97an_eff_parent_141344120(void* e); // 0x141344D20
 extern void* w97an_eff_so_1413477a0(void* e, void* o); // 0x1413483A0
 extern void* w97an_so_clone_141a56080(void* so, std::int32_t a); // 0x141A56C80
-extern i64 w90c_ref_hold_141a55750(void* ref); // 0x141A56350
+extern std::int64_t w90c_ref_hold_141a55750(void* ref); // 0x141A56350
 extern void w97an_so_bind_141a56e90(void* so, void* ptr); // 0x141A57A90
 extern std::uint8_t w97an_eff_prep_141345bc0(void* e); // 0x1413467C0
 extern void w97an_eff_sync_1413455b0(void* e); // 0x1413461B0

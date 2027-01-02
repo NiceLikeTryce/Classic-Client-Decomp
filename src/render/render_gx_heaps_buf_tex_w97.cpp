@@ -63,7 +63,7 @@ extern void tact_mutex_lock_1404e0d10(void* cs); // 0x1404E1910
 extern void tact_mutex_unlock_1404e0d40(void* cs); // 0x1404E1940
 
 extern void* w97ao_prism_buf_ctor_1403ea970(void* mem, std::uint32_t sz, std::uint8_t type, std::uint64_t ptr, std::uint8_t fmt, std::uint32_t stride); // 0x1403EB570
-extern void gx_fatal_1403ecb90(const char* msg); // 0x1403ED790
+extern void gx_fatal_1403ecb90(const char* fmt, ...); // 0x1403ED790
 extern std::uint8_t* w97ao_prism_cbuf_1404a6540(void* dev, void* out, void* desc, std::uint8_t tag, void* handle); // 0x1404A7140
 extern std::uint32_t w97ao_prism_fmtsz_140415630(); // 0x140416230
 extern std::uint8_t* w97ao_prism_cbview_1404a6950(void* dev, void* buf, void* desc, void* handle); // 0x1404A7550

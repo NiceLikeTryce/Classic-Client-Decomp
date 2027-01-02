@@ -208,7 +208,7 @@ extern std::int32_t aurora_log_mgr_level_141f781e0(std::uint32_t mgr); // 0x141F
 extern void aurora_fs_log_begin_141f77780(void* buf, std::uint32_t mgr, void* sink, std::int32_t lvl, const char* file, std::int32_t line); // 0x141F78380
 extern void* rpc_ostream_write_1402b0160(void* stream, const char* data, std::size_t len); // 0x1402B0D60
 extern void aurora_fs_log_end_141f77960(void* buf); // 0x141F78560
-extern void* aurora_fs_log_kv_141e4d630(void* buf, const void* kv); // 0x141E4E230
+extern void* aurora_fs_log_kv_141e4d630(void* os, const void* kv); // 0x141E4E230
 extern void w95n_bgs_kv_str_141f63ed0(void* buf, const W95nKvPair* kv); // 0x141F63ED0
 extern u8 w95n_cert_load_141f393a0(W95nSmallStr* out); // 0x141F393A0
 extern u8 w95n_cert_apply_141f39a40(W95nSmallStr* s); // 0x141F39A40

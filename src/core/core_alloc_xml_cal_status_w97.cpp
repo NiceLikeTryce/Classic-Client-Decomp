@@ -118,12 +118,13 @@ extern void dx12_desc_lock_1404e1320(void* lock); // 0x1404E1F20
 extern void dx12_desc_unlock_1404e1360(void* lock); // 0x1404E1F60
 
 // TransXML extern
-extern void aurora_snprintf_14020c530(char* dst, std::int32_t cap, const char* fmt, ...); // 0x14020D130
+extern std::int32_t aurora_snprintf_14020c530(char* dst, std::size_t cap, const char* fmt, ...); // 0x14020D130
 
 // Calendar externs
 extern void w95k_guid_self_14194a700(std::uint64_t out[2]); // 0x14194A700
 extern void w95k_cal_push_141948970(void* vec, void** item); // 0x141948970
-extern std::uint8_t w92c_name_lookup_1409bd090(void* map, const std::uint64_t guid[2], void* cb, void* ctx); // 0x1409BD090
+struct W92cWowGuid;
+extern const char* w92c_name_lookup_1409bd090(void* tbl, const W92cWowGuid* guid, u64 a, u64 b); // 0x1409BD090
 extern void w95k_cal_cb_1419486a0(); // 0x1419486A0
 extern i32 w95k_cal_cmp_141949430(const void* a, const void* b); // 0x141949430
 
@@ -372,7 +373,7 @@ void CalendarEventAddAndSort(u8* self, u64 a2, const u64 guid[2], u8 b4, u8 b5, 
         void* p = item;
         w95k_cal_push_141948970(self + 8, &p);
     }
-    if (!w92c_name_lookup_1409bd090(&g_w97f_cal_map_142b8de90, guid, reinterpret_cast<void*>(w95k_cal_cb_1419486a0), self)) {
+    if (!w92c_name_lookup_1409bd090(&g_w97f_cal_map_142b8de90, reinterpret_cast<const W92cWowGuid*>(guid), reinterpret_cast<u64>(w95k_cal_cb_1419486a0), reinterpret_cast<u64>(self))) {
         ++*w97_at<i32>(self, 1324);
     }
     u8 status = 0;

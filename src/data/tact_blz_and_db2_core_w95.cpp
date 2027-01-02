@@ -458,7 +458,7 @@ extern void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
 extern void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
 extern void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
 extern void tact_log_i64_1403ddeb0(TactLogBuf* buf, std::uint64_t v); // 0x1403DEAB0
-extern void tact_log_u32_1403ddbc0(TactLogBuf* buf, std::uint32_t v); // 0x1403DE7C0
+extern void tact_log_u32_1403ddbc0(void* buf, std::int32_t v); // 0x1403DE7C0
 extern void w92b_log_u32_alt_1403de810(TactLogBuf* buf, u32 v); // 0x1403DE810
 extern void w93e_sock_log_i64_1403dea50(TactLogBuf* buf, i64 v); // 0x1403DEA50
 extern void tact_log_key_1421cd220(TactLogBuf* log, const void* key); // 0x1421CDE20
@@ -493,7 +493,8 @@ extern i32 w95f_lz4_compress_14219fd60(void* ctx, const void* in, void* out, u32
 extern void w93d_sz_prm_init_140a0aff0(void* ctx); // 0x140A0AFF0
 extern void w93d_sz_init_141525fe0(void* p); // 0x141525FE0
 extern u8 w95f_sfx_get_slot_14157b4d0(u64 z); // 0x14157B4D0
-extern void* w91b_active_player_141268af0(); // 0x1412696F0
+extern "C" std::uint8_t* w91b_active_player_141268af0(); // 0x1412696F0
+static inline void* Adapt_w91b_active_player_141268af0() { return reinterpret_cast<void*>(w91b_active_player_141268af0()); }
 extern u8 w95f_sfx_flag_14155e890(const void* rec); // 0x14155E890
 extern u32 w95f_sfx_u32_a_1415629c0(const void* rec); // 0x1415629C0
 extern u32 w95f_sfx_u32_b_141562460(const void* rec); // 0x141562460
@@ -858,7 +859,7 @@ void Db2PlayLinkedSceneSoundEffects(W95fSceneSfxReq* req, const void* rec) {
     ctx.active = 1;
     if (slot == 0xFF) slot = 22;
     ctx.bytes[0] = slot;
-    void* geo_obj = w91b_active_player_141268af0();
+    void* geo_obj = Adapt_w91b_active_player_141268af0();
     if (geo_obj) {
         auto** ptr = static_cast<void**>(geo_obj);
         std::memcpy(ctx.geo, ptr[2], 16);

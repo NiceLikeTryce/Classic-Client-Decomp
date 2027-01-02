@@ -129,12 +129,14 @@ extern void blz_free_sized_14020a260(void* ptr, std::size_t size); // 0x14020AE6
 extern i64 w90c_stream_write_1411cbe00(i64 stream, const char* buf, i32 len, char* scratch); // 0x1411CCA00
 extern void w90c_dump_node_1415ee3d0(u64 node, i64 stream); // 0x1415EEFD0
 extern u8 w90c_slot_check_1415652a0(u32 index); // 0x141565EA0
-extern void* w90_taxi_lookup_141484770(void* sub, i32 kind, const char* file, i32 line); // 0x141485370
+extern "C" std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
+static inline void* Adapt_w90_taxi_lookup_141484770(void* _a0, i32 _a1, const char* _a2, i32 _a3) { return reinterpret_cast<void*>(w90_taxi_lookup_141484770(reinterpret_cast<const void*>(_a0), static_cast<std::uint32_t>(_a1), _a2, static_cast<std::int32_t>(_a3))); }
 extern bool aurora_fs_available_14020a9a0(); // 0x14020B5A0
-extern void* w90c_taxi_pick_141484700(void* sub, i32 kind, const char* file, i32 line); // 0x141485300
+extern "C" std::uint8_t* w90c_taxi_pick_141484700(const void* g, std::uint32_t flag, const char* file, std::int32_t line); // 0x141485300
+static inline void* Adapt_w90c_taxi_pick_141484700(void* _a0, i32 _a1, const char* _a2, i32 _a3) { return reinterpret_cast<void*>(w90c_taxi_pick_141484700(reinterpret_cast<const void*>(_a0), static_cast<std::uint32_t>(_a1), _a2, static_cast<std::int32_t>(_a3))); }
 extern void* w90c_ref_make_141295540(void* obj); // 0x141296140
 extern void w90c_ref_drop_141a56a30(void* ref); // 0x141A57630
-extern i64 w90c_ref_hold_141a55750(void* ref); // 0x141A56350
+extern std::int64_t w90c_ref_hold_141a55750(void* ref); // 0x141A56350
 extern u8 w90c_validate_141c49a70(const void* p, i64 flags); // 0x141C49A70
 extern void* w90c_vec144_grow_140b69870(void* vec, u64 count); // 0x140B6A470
 extern void w90c_vec144_elem_copy_140aeaa00(void* dst, const void* src); // 0x140AEB600
@@ -659,9 +661,9 @@ std::int64_t PositionerSetTarget(W90cPositioner* self, const std::uint64_t* targ
     self->target[1] = target[1];
     self->dirty_flags |= 0x710u;
     auto* node = static_cast<W90cPairNode*>(
-        w90_taxi_lookup_141484770(const_cast<std::uint64_t*>(target), 1, kFile, 2677));
+        Adapt_w90_taxi_lookup_141484770(const_cast<std::uint64_t*>(target), 1, kFile, 2677));
     const char kind = aurora_fs_available_14020a9a0() ? 1 : 0;
-    void* picked = w90c_taxi_pick_141484700(const_cast<std::uint64_t*>(target), static_cast<std::int32_t>(kind), kFile, 2678);
+    void* picked = Adapt_w90c_taxi_pick_141484700(const_cast<std::uint64_t*>(target), static_cast<std::int32_t>(kind), kFile, 2678);
     std::int64_t result = reinterpret_cast<std::int64_t>(picked);
     void* fresh = nullptr;
     if (node == nullptr) {

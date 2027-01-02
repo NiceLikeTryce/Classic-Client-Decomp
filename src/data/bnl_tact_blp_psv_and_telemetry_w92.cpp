@@ -501,7 +501,7 @@ extern void pb_str_reserve_1401feb10(PbSmallStr* s, std::uint64_t cap); // 0x140
 extern void w57b_LogBegin(TactLogBuf* buf, const char* file, i32 line); // 0x1403E0430
 extern void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
 extern void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
-extern void tact_log_u32_1403ddbc0(TactLogBuf* buf, std::uint32_t v); // 0x1403DE7C0
+extern void tact_log_u32_1403ddbc0(void* buf, std::int32_t v); // 0x1403DE7C0
 extern void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
 extern void tact_log_i64_1403ddeb0(TactLogBuf* buf, std::uint64_t v); // 0x1403DEAB0
 extern void tact_log_key_1421cd220(TactLogBuf* log, const void* key); // 0x1421CDE20
@@ -571,7 +571,7 @@ extern void w92_tact_scope_exit_1421a8710(void* scope); // 0x1421A8710
 extern void w92b_simple_manifest_base_ctor_142145a00(void* self); // 0x142145A00
 extern void* g_w92b_simple_manifest_vtbl; // 0x14290C178
 extern void w92b_psv_add_str_col_142145770(void* reader, const char* name, i32 a, i32 b); // 0x142145770
-extern void w92b_utf8_to_wide_1403e0a50(const char* src, wchar_t* dst, u64 max_chars); // 0x1403E0A50
+extern i32 w92b_utf8_to_wide_1403e0a50(const char* src, wchar_t* dst, u64 max_chars); // 0x1403E0A50
 extern void w92b_stdio_buf_ctor_14213c890(void* buf); // 0x14213C890
 extern void w92b_stdio_buf_dtor_14213ce90(void* buf); // 0x14213CE90
 extern u8 w92b_stdio_open_mode_142141240(void* buf, const wchar_t* path, i32 mode); // 0x142141240

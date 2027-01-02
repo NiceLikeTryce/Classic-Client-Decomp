@@ -164,7 +164,7 @@ extern void w97g_fmt_i64_14225ab30(PbSmallStr* out, std::uint64_t v); // 0x14225
 extern void w97g_fmt_u64_14225ab80(PbSmallStr* out, std::uint64_t v); // 0x14225B780
 extern void pb_id_to_str_14225aa50(PbSmallStr* out, std::uint32_t v); // 0x14225B650
 extern void w97g_fmt_u32_14225aaa0(PbSmallStr* out, std::uint32_t v); // 0x14225B6A0
-extern void telemetry_str_from_cstr_140382be0(PbSmallStr* out, const char* s); // 0x1403837E0
+extern void telemetry_str_from_cstr_140382be0(void* out, const void* s); // 0x1403837E0
 extern PbSmallStr* w95p_pb_escape_14225a4e0(PbSmallStr* out, const PbStr* s); // 0x14225A4E0
 extern void bnl_cert_c_copy_14027d160(PbSmallStr* dst, PbSmallStr* src); // 0x14027DD60
 

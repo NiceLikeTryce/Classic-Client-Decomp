@@ -43,7 +43,8 @@ struct W97akMat4 {
 extern "C" void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
 static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std::uint32_t _a1, std::int32_t _a2, void* _a3) { return reinterpret_cast<std::uint8_t*>(w90_spell_get_record_1408644b0(_a0, static_cast<u32>(_a1), static_cast<u64>(_a2), reinterpret_cast<char*>(_a3))); }
 extern std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
-extern void w92_camera_get_pos_14118ef40(void* mover, float* out, void* extra); // 0x14118EF40
+struct W92Vec3;
+extern void w92_camera_get_pos_14118ef40(void* mover, W92Vec3* out, void* extra); // 0x14118EF40
 extern std::uint8_t w97l_mdl_ready2_141a569b0(void* mdl); // 0x141A575B0
 extern void w97ak_veh_flags_1412b05a0(const void* rec); // 0x1412B11A0
 extern std::uint8_t* w97ak_cur_seat_1413ca510(); // 0x1413CB110
@@ -125,7 +126,7 @@ float* VehicleCameraGetTargetPos(u8* cam, float* out, u8* target) {
                 out[0] = m.row[3].m128_f32[0]; out[1] = m.row[3].m128_f32[1]; out[2] = m.row[3].m128_f32[2];
                 w97ak_mat_fin_14159a5a0(&m);
             } else {
-                w92_camera_get_pos_14118ef40(mover, out, local);
+                w92_camera_get_pos_14118ef40(mover, reinterpret_cast<W92Vec3*>(out), local);
                 w96e_obj_facing_14118ee50(mover);
             }
         }

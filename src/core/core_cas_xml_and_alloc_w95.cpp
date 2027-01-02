@@ -303,7 +303,7 @@ extern void w93_memset_140500610(void* dst, i32 val, std::size_t n); // 0x140500
 extern void w92_assert_fail_1402050d0(i32 code, i32 a, i32 b, const char* msg); // 0x1402050D0
 extern void tact_mutex_lock_1404e0d10(void* lk); // 0x1404E1910
 extern void tact_mutex_unlock_1404e0d40(void* lk); // 0x1404E1940
-extern void w95k_guid_self_14194a700(u64* out_guid); // 0x14194A700
+extern void w95k_guid_self_14194a700(std::uint64_t out[2]); // 0x14194A700
 extern const char* w92c_name_lookup_1409bd090(void* tbl, const W92cWowGuid* guid, u64 a, u64 b); // 0x1409BD090
 extern void w95k_cal_cb_1419486a0(); // 0x1419486A0
 extern void w95k_cal_push_141948970(void* arr, void** elem); // 0x141948970

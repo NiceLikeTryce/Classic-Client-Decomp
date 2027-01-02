@@ -106,7 +106,7 @@ extern u8 w91b_db2_has_fk_140869b00(void* tbl, u32 id); // 0x14086A700
 extern void w97ak_missile_ground_vis_14137d280(void* m, std::uint32_t spell, std::uint32_t vis_id); // 0x14137DE80
 extern std::int32_t w97ak_missile_next_1413801e0(void* m); // 0x141380DE0
 extern void w97ak_unit_pos_1412b6980(void* u, float* out); // 0x1412B7580
-extern void w97l_mat_inv_1415946c0(const void* in, __m128* out); // 0x1415952C0
+extern const void* w97l_mat_inv_1415946c0(const void* in, void* out); // 0x1415952C0
 extern void w97ak_vec_store_14159a530(float* out, const __m128* v); // 0x14159B130
 extern float w97ak_vp_flt_1413c7490(void* r); // 0x1413C8090
 extern void w97k_veh_sample_1413c9b20(void* p, void* tgt, void* so, void* rec, void* out, std::int32_t z); // 0x1413CA720

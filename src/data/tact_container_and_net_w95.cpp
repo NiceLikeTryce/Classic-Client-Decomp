@@ -186,7 +186,7 @@ extern void w57b_LogBegin(TactLogBuf* buf, const char* file, i32 line); // 0x140
 extern void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
 extern void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
 extern void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
-extern void tact_log_u32_1403ddbc0(TactLogBuf* buf, std::uint32_t v); // 0x1403DE7C0
+extern void tact_log_u32_1403ddbc0(void* buf, std::int32_t v); // 0x1403DE7C0
 extern i32 w92b_file_write_1403de7b0(i32 fd, const void* buf, i64 len); // 0x1403DE7B0
 extern void tact_mutex_lock_1404e0d10(void* lock); // 0x1404E1910
 extern void tact_mutex_unlock_1404e0d40(void* lock); // 0x1404E1940

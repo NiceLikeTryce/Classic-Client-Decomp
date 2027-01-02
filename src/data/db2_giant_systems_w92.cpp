@@ -473,14 +473,16 @@ extern u32 w91b_db2_fk_count_140863810(void* tbl, u32 fk); // 0x140864410
 extern u8 w91b_db2_has_fk_140869b00(void* tbl, u32 id); // 0x14086A700
 extern void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
 extern u64 db2_get_bitfield_64(void* meta, const void* row); // 0x140864340
-extern void* w91b_active_player_141268af0(); // 0x1412696F0
+extern "C" std::uint8_t* w91b_active_player_141268af0(); // 0x1412696F0
+static inline void* Adapt_w91b_active_player_141268af0() { return reinterpret_cast<void*>(w91b_active_player_141268af0()); }
 extern void tact_rb_rebalance_14036e720(void* tree, void* node); // 0x14036F320
 extern PbRbNodeLookup* pb_rb_prev_1403818c0(PbRbNodeLookup* node); // 0x1403824C0
 extern u32 db2_get_u32_140605fa0(const void* rec); // 0x140605FA0
 extern u8 w91c_spell_valid_1408864c0(void* tbl, u32 id); // 0x1408870C0
 extern i32 w91c_now_ms_14097aa80(); // 0x14097B680
 extern u32 w91b_visual_race_14110c2e0(); // 0x14110CEE0
-extern void* w90c_taxi_pick_141484700(void* sub, i32 kind, const char* file, i32 line); // 0x141485300
+extern "C" std::uint8_t* w90c_taxi_pick_141484700(const void* g, std::uint32_t flag, const char* file, std::int32_t line); // 0x141485300
+static inline void* Adapt_w90c_taxi_pick_141484700(void* _a0, i32 _a1, const char* _a2, i32 _a3) { return reinterpret_cast<void*>(w90c_taxi_pick_141484700(reinterpret_cast<const void*>(_a0), static_cast<std::uint32_t>(_a1), _a2, static_cast<std::int32_t>(_a3))); }
 extern std::uint32_t db2_sb_count_1416e13e0(std::uint32_t id); // 0x1416E1FE0
 extern u8 w91b_player_has_spell_1413d8ba0(void* player, u32 spell_id, u64 zero); // 0x1413D97A0
 struct Db2TableMeta;
@@ -532,7 +534,8 @@ extern float w92d_cam_eff_dur_141a34ad0(const void* rec); // 0x141A34AD0
 extern u8 w92d_get_raw8_141a33cd0(const void* rec); // 0x141A33CD0
 extern float w92d_get_flt_141a35880(const void* rec); // 0x141A35880
 extern u8 w92d_get_u8_141a34360(const void* rec); // 0x141A34360
-extern const void* w92c_player_guid_141269370(); // 0x141269370
+extern "C" std::uint64_t* w92c_player_guid_141269370(); // 0x141269370
+static inline const void* Adapt_w92c_player_guid_141269370() { return reinterpret_cast<const void*>(w92c_player_guid_141269370()); }
 extern bool aurora_fs_available_14020a9a0(); // 0x14020B5A0
 extern u8 w92d_taxi_is_hidden_1412979c0(void* taxi); // 0x1412979C0
 extern W92dSlabAlloc* g_w92d_cam_eff_slab; // 0x143245E88
@@ -559,7 +562,8 @@ extern u32 w92d_compute_trajectory_1412feb40(void* unit, u32 sid, u32 mid, const
                                               W92dVec3* out_src, W92dVec3* out_dst, float* out_time,
                                               u64 a, u64 b, i32 c); // 0x1412FEB40
 extern void w92d_log_traj_fail_1406d3440(const char* msg); // 0x1406D3440
-extern AuroraEntityCtx* presence_get_ctx_1402babb0(char visible, std::uint64_t id); // 0x1402BB7B0
+extern "C" void* presence_get_ctx_1402babb0(); // 0x1402BB7B0
+static inline AuroraEntityCtx* Adapt_presence_get_ctx_1402babb0(char visible, std::uint64_t id) { return reinterpret_cast<AuroraEntityCtx*>(presence_get_ctx_1402babb0()); }
 extern void w92d_get_latency_1411c5ed0(void* ctx, u32 mode, u64* a, u64* b); // 0x1411C5ED0
 extern void w92d_unit_post_launch_1413f0a50(void* unit); // 0x1413F0A50
 extern void w92d_unit_fire_visual_1413e5150(void* unit, W92dWowGuid* target, W92dVec3* dst, i32 a, u32 b, float dur); // 0x1413E5150
@@ -787,7 +791,7 @@ u8 Db2ApplyItemEquipSlot(const W92dFloatArrayCtx* ctx, u32 slot, u8 use_override
 
     if (!use_override) {
         if (w92d_item_slot_kind_14027eb70(item, 1) == 3) {
-            auto* player = static_cast<const W92dUnitLaunchCtx*>(w91b_active_player_141268af0());
+            auto* player = static_cast<const W92dUnitLaunchCtx*>(Adapt_w91b_active_player_141268af0());
             if (!player) return 0;
             i32 key = player->stats->equip_key;
             W92dDb2RangeQuery q{};
@@ -835,7 +839,7 @@ u8 Db2ApplyItemEquipSlot(const W92dFloatArrayCtx* ctx, u32 slot, u8 use_override
         u32 target_id = match_main ? ab->id : pair_id;
 
         if (w92d_item_slot_kind_14027eb70(item, 1) == 3) {
-            auto* player = static_cast<const W92dUnitLaunchCtx*>(w91b_active_player_141268af0());
+            auto* player = static_cast<const W92dUnitLaunchCtx*>(Adapt_w91b_active_player_141268af0());
             if (!player) return 0;
             i32 key = player->stats->equip_key;
             W92dDb2RangeQuery q{};
@@ -1241,18 +1245,18 @@ u32 Db2SpawnCameraEffect(W92dCamEffectMgr* mgr, u32 effect_id, const W92dVec3* p
 
     if ((rec_flags & 8u) != 0) {
         if ((guid_a->hi >> 58) == 0) return 0;
-        const auto* pg = static_cast<const W92dWowGuid*>(w92c_player_guid_141269370());
+        const auto* pg = static_cast<const W92dWowGuid*>(Adapt_w92c_player_guid_141269370());
         if (pg->lo != guid_a->lo || pg->hi != guid_a->hi) return 0;
     }
 
     const W92dWowGuid* chosen = ((guid_a->hi >> 58) != 0) ? guid_a : guid_b;
     if ((rec_flags & 4u) != 0) {
         if ((guid_b->hi >> 58) == 0) return 0;
-        const auto* pg = static_cast<const W92dWowGuid*>(w92c_player_guid_141269370());
+        const auto* pg = static_cast<const W92dWowGuid*>(Adapt_w92c_player_guid_141269370());
         if (pg->lo != guid_b->lo || pg->hi != guid_b->hi) return 0;
     }
 
-    void* taxi = w90c_taxi_pick_141484700(const_cast<W92dWowGuid*>(chosen), aurora_fs_available_14020a9a0() ? 1 : 0, kCamEffPath, 375);
+    void* taxi = Adapt_w90c_taxi_pick_141484700(const_cast<W92dWowGuid*>(chosen), aurora_fs_available_14020a9a0() ? 1 : 0, kCamEffPath, 375);
     if (taxi) {
         if (w92d_taxi_is_hidden_1412979c0(taxi)) return 0;
     } else if (pos) {
@@ -1437,7 +1441,7 @@ u8 Db2SpellLaunchComputeTrajectory(W92dUnitLaunchCtx* unit_ctx, W92dSpellCastRec
 
     u64 lat_a = 0;
     u64 lat_b = 0;
-    w92d_get_latency_1411c5ed0(presence_get_ctx_1402babb0(0, 0), 1, &lat_a, &lat_b);
+    w92d_get_latency_1411c5ed0(Adapt_presence_get_ctx_1402babb0(0, 0), 1, &lat_a, &lat_b);
     float max_t = flight_time * 1.3f;
     float adj_t = (static_cast<float>(static_cast<i32>(lat_a >> 32)) * 0.00050000002f + flight_time) + 0.2f;
     if (adj_t > max_t) adj_t = max_t;
@@ -1549,7 +1553,7 @@ void Db2BuildTaxiRouteWaypoints(W92dTaxiNodeEntry* entry) {
 // 0x141658EDE (1972B)
 void Db2SyncSpellActionBarOverrides(u64 a, u64 b, u64 c) {
     i32 active = w92d_ab_active_spec_1416e74d0(a, b, c);
-    auto* player = static_cast<const W92dUnitLaunchCtx*>(w91b_active_player_141268af0());
+    auto* player = static_cast<const W92dUnitLaunchCtx*>(Adapt_w91b_active_player_141268af0());
     if (!player) return;
     i32 level = player->stats->level;
     if (active < 0 && level < 10) return;
@@ -1668,7 +1672,7 @@ void Db2UpdateKnownSpellFlags(const W92dActionBarSet* set) {
     ids.cap_flags = static_cast<i64>(0x8000000000000020ULL);
     w92d_spell_set_collect_141a538b0(set->spell_set_map, &ids);
     if (ids.size != 0) {
-        void* player = w91b_active_player_141268af0();
+        void* player = Adapt_w91b_active_player_141268af0();
         if (player) {
             for (u64 i = 0; i < ids.size; ++i) {
                 u32 id = ids.data[i];

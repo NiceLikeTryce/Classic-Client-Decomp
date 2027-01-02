@@ -222,7 +222,8 @@ extern void w97b_pl_shutdown_141ee0640(); // 0x141EE1240
 extern void* w95p_pb_str_def_141dbb3a0(); // 0x141DBB3A0
 
 // Presence update externs
-extern void* presence_get_ctx_1402babb0(void* a, void* b); // 0x1402BB7B0
+extern "C" void* presence_get_ctx_1402babb0(); // 0x1402BB7B0
+static inline void* Adapt_presence_get_ctx_1402babb0(void* a, void* b) { return presence_get_ctx_1402babb0(); }
 extern bool presence_is_connected_141c193a0(); // 0x141C19FA0
 extern void presence_req_ctor_141e5bb70(void* req); // 0x141E5C770
 extern void presence_req_dtor_141e5c050(void* req); // 0x141E5CC50
@@ -528,11 +529,11 @@ void ProtobufAddDescPresenceListener() {
 
 // 0x141BBB69E (421B) [IDA 0x141BBAA9E]
 void PresenceSendFieldUpdate(void* value_src, void* ctx_arg) {
-    u8* ctx = static_cast<u8*>(presence_get_ctx_1402babb0(value_src, ctx_arg));
+    u8* ctx = static_cast<u8*>(Adapt_presence_get_ctx_1402babb0(value_src, ctx_arg));
     if (!ctx || !ctx[1905] || !g_w97b_pres_mgr_143254460 || !presence_is_connected_141c193a0()) {
         return;
     }
-    u8* ctx2 = static_cast<u8*>(presence_get_ctx_1402babb0(value_src, ctx_arg));
+    u8* ctx2 = static_cast<u8*>(Adapt_presence_get_ctx_1402babb0(value_src, ctx_arg));
     if (ctx2 && *w97_at<i32>(ctx2, 884) == 5) {
         return;
     }

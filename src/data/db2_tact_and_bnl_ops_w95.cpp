@@ -248,7 +248,7 @@ extern void w57b_LogBegin(TactLogBuf* buf, const char* file, i32 line); // 0x140
 extern void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
 extern void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
 extern void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
-extern void tact_log_u32_1403ddbc0(TactLogBuf* buf, std::uint32_t v); // 0x1403DE7C0
+extern void tact_log_u32_1403ddbc0(void* buf, std::int32_t v); // 0x1403DE7C0
 extern void w92b_log_u32_alt_1403de810(TactLogBuf* buf, u32 v); // 0x1403DE810
 extern void w95a_log_bool_1403deb00(TactLogBuf* buf, u8 v); // 0x1403DEB00
 extern i32 w92b_file_open_1403ddbb0(const char* path, i64 flags, i64 mode); // 0x1403DDBB0
@@ -259,14 +259,15 @@ extern void tact_mutex_lock_1404e0d10(void* lock); // 0x1404E1910
 extern void tact_mutex_unlock_1404e0d40(void* lock); // 0x1404E1940
 extern void w92_assert_fail_1402050d0(i32 code, i32 a, i32 b, const char* msg); // 0x1402050D0
 extern void w95a_sleep_1404e1dc0(u64 ns); // 0x1404E1DC0
-extern void w92b_utf8_to_wide_1403e0a50(const char* src, wchar_t* dst, u64 max_chars); // 0x1403E0A50
+extern i32 w92b_utf8_to_wide_1403e0a50(const char* src, wchar_t* dst, u64 max_chars); // 0x1403E0A50
 extern i64 w95a_find_first_w_14054c958(const void* pat, void* data); // 0x14054C958
 extern void db2_range_copy_140238650(const Db2RangeQuery* src, Db2RangeResult* dst); // 0x140239250
 extern void w91_db2_range_open_140700cf0(void* q, void* iter); // 0x1407018F0
 extern void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
 extern u8 w94f_svk_isinit_142375f10(void* rec); // 0x142375F10
 extern u32 db2_w5_cu32_1410b72f0(const void* rec); // 0x1410B72F0
-extern void* w90_taxi_lookup_141484770(void* sub, i32 kind, const char* file, i32 line); // 0x141485370
+extern "C" std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
+static inline void* Adapt_w90_taxi_lookup_141484770(void* _a0, i32 _a1, const char* _a2, i32 _a3) { return reinterpret_cast<void*>(w90_taxi_lookup_141484770(reinterpret_cast<const void*>(_a0), static_cast<std::uint32_t>(_a1), _a2, static_cast<std::int32_t>(_a3))); }
 extern void w95a_unit_svk_add_141293ea0(void* model, i32 a, i32 b, i32 c, i32 d); // 0x141293EA0
 extern void bnl_shmem_file_dtor_142291370(void* lock); // 0x142291F70
 extern void w95a_km_init_meta_142162450(void* meta, u32 cap); // 0x142162450
@@ -323,7 +324,7 @@ static volatile i64 g_w95a_dir_retry_cnt = 0;
 
 // 0x1412BED92 (313B)
 void Db2ApplyUnitSpellVisualKitList(const W95aUnitRef* ref) {
-    W95aUnitWrap* unit = static_cast<W95aUnitWrap*>(w90_taxi_lookup_141484770(const_cast<u8*>(ref->guid), 8, kW95aUnitPath, 2596));
+    W95aUnitWrap* unit = static_cast<W95aUnitWrap*>(Adapt_w90_taxi_lookup_141484770(const_cast<u8*>(ref->guid), 8, kW95aUnitPath, 2596));
     if (!unit) return;
     W95aDb2Query q{};
     q.end_id = -1; q.key_id = ref->visual_id; q.ptr = q.inline_buf;

@@ -88,11 +88,12 @@ extern void w57b_LogBegin(TactLogBuf* buf, const char* file, i32 line); // 0x140
 extern void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
 extern void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
 extern void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
-extern void tact_log_u32_1403ddbc0(TactLogBuf* buf, std::uint32_t v); // 0x1403DE7C0
+extern void tact_log_u32_1403ddbc0(void* buf, std::int32_t v); // 0x1403DE7C0
 extern void w91_db2_range_open_140700cf0(void* q, void* iter); // 0x1407018F0
 extern void db2_range_copy_140238650(const Db2RangeQuery* src, Db2RangeResult* dst); // 0x140239250
 extern void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
-extern void* w91b_active_player_141268af0(); // 0x1412696F0
+extern "C" std::uint8_t* w91b_active_player_141268af0(); // 0x1412696F0
+static inline void* Adapt_w91b_active_player_141268af0() { return reinterpret_cast<void*>(w91b_active_player_141268af0()); }
 
 // Twelve index buffers externs
 extern u32 w94k_i0_1411eb100(); // 0x1411EBD00
@@ -200,7 +201,7 @@ void Db2CollectCharacterTabSpellIds(W94kFixedU32Arr* out, i32 mode) {
     if (out->data) w57a_SMemFree(out->data, g_w94k_ct_tag, -2);
     out->count = 0; out->data = nullptr; out->gran = 0;
     if (!g_w94k_ct_ready) return;
-    const auto* plr = static_cast<const u8*>(w91b_active_player_141268af0());
+    const auto* plr = static_cast<const u8*>(Adapt_w91b_active_player_141268af0());
     if (!plr) return;
     const bool want_flag = (!mode && (plr[59332] & 8u) != 0);
 

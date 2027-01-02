@@ -59,13 +59,14 @@ extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern bool aurora_fs_available_14020a9a0(); // 0x14020B5A0
 extern std::uint8_t* w90c_taxi_pick_141484700(const void* g, std::uint32_t flag, const char* file, std::int32_t line); // 0x141485300
 extern std::uint32_t w97x_frame_tick_14097aab0(); // 0x14097B6B0
-extern void w92_camera_get_pos_14118ef40(void* mover, float* out, void* extra); // 0x14118EF40
+struct W92Vec3;
+extern void w92_camera_get_pos_14118ef40(void* mover, W92Vec3* out, void* extra); // 0x14118EF40
 
 extern std::uint32_t w97ai_str_hash_14020bea0(const char* s, std::int32_t a, std::int32_t b); // 0x14020CAA0
 extern void w97ai_tz_rehash_141c48290(void* map, std::uint64_t new_cap); // 0x141C48E90
 extern void w97ai_chunk_free_141b07780(void* buf); // 0x141B08380
 extern void* w97ai_at_spawn_1410e6890(void* g, void* pos, std::int32_t a, std::int32_t b, std::int32_t c, std::int32_t d, std::int32_t e, std::int32_t f, std::int8_t g8, std::int32_t h, std::int32_t i, std::int8_t j); // 0x1410E7490
-extern void w97ai_at_attach_141295300(void* obj_sub); // 0x141295F00
+extern float w97ai_at_attach_141295300(void* obj_sub); // 0x141295F00
 extern void w97ai_at_bind_1410e6bb0(void* vis); // 0x1410E77B0
 extern void* w97ai_vis_so_140535ce0(void* vis); // 0x1405368E0
 extern void w97ai_so_flag_141a4ff00(void* so, std::int32_t flag); // 0x141A50B00
@@ -176,7 +177,7 @@ void AreaTriggerSpawnVisual(u8* at, void*, i32 a3, i32 a4, std::int8_t a5, i32 a
     u8* data = *w97_at<u8*>(at, 384);
     i32 spell_id = *w97_at<i32>(data, 88);
     float pos[4]{};
-    w92_camera_get_pos_14118ef40(at + 400, pos, at + 432);
+    w92_camera_get_pos_14118ef40(at + 400, reinterpret_cast<W92Vec3*>(pos), at + 432);
     u8 guid[16];
     std::memcpy(guid, data + 56, 16);
     void* vis = w97ai_at_spawn_1410e6890(guid, pos, 0, 0, 0, spell_id, a3, a4, a5, a6, a7, a8);

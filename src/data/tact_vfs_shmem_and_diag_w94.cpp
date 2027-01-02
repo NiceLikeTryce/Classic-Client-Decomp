@@ -395,7 +395,7 @@ extern void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
 extern void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
 extern void tact_log_i64_1403ddeb0(TactLogBuf* buf, std::uint64_t v); // 0x1403DEAB0
 extern void w92b_log_u32_alt_1403de810(TactLogBuf* buf, u32 v); // 0x1403DE810
-extern void tact_log_u32_1403ddbc0(TactLogBuf* buf, std::uint32_t v); // 0x1403DE7C0
+extern void tact_log_u32_1403ddbc0(void* buf, std::int32_t v); // 0x1403DE7C0
 extern void pb_str_reserve_1401feb10(PbSmallStr* s, std::uint64_t cap); // 0x1401FF710
 extern void tact_str_assign_140200320(void* dst, const char* src, std::size_t len); // 0x140200F20
 extern void w91_db2_range_open_140700cf0(void* q, void* iter); // 0x1407018F0
@@ -453,7 +453,7 @@ extern i32* w93a_map_iter_begin_1408830f0(W93aMapAreaIter* tbl, void* tmp); // 0
 extern i8 w94h_cc_u8a_1409e5600(const void* r); // 0x1409E5600
 extern i8 w94h_cc_u8b_1409e5420(const void* r); // 0x1409E5420
 extern W94hDb2Meta* w94h_cc_meta_140849a30(); // 0x140849A30
-extern i8 w94h_cc_ru8_14070adb0(const void* r); // 0x14070ADB0
+extern std::int8_t w94h_cc_ru8_14070adb0(const void* r); // 0x14070ADB0
 extern i32 w94h_cc_item_disp_14070dd80(u32 id, i32 z); // 0x14070DD80
 extern void w94h_cc_apply_1409ffe60(W94hChrCustState* st, void* plr, i32 a3, void* cb, i32 a5); // 0x1409FFE60
 extern void w94h_cc_cb_1409e5490(); // 0x1409E5490

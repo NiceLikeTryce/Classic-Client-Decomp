@@ -148,7 +148,7 @@ extern void aurora_fs_log_begin_141f77780(void* buf, std::uint32_t mgr, void* si
 extern void* rpc_ostream_write_1402b0160(void* stream, const char* data, std::size_t len); // 0x1402B0D60
 extern void aurora_fs_log_end_141f77960(void* buf); // 0x141F78560
 extern void w97e_os_write_u32_141baba40(void* os, std::uint32_t val); // 0x141BAC640
-extern void* aurora_log_kv_i32_141e4d7a0(void* buf, const void* kv); // 0x141E4E3A0
+extern void* aurora_log_kv_i32_141e4d7a0(void* os, const void* kv); // 0x141E4E3A0
 extern void* w97e_log_get_sink_141f614d0(void* a); // 0x141F620D0
 extern "C" void _Init_thread_header(i32* flag); // 0x1404FEC3C
 extern "C" void _Init_thread_footer(i32* flag); // 0x1404FEBDC

@@ -77,7 +77,7 @@ extern std::uint64_t* w92c_player_guid_141269370(); // 0x141269370
 extern void w97w_mdl_set_xform_141a57510(void* mdl, const void* mat); // 0x141A58110
 extern const std::uint64_t* w96e_target_guid_1409c6250(const void* g); // 0x1409C6250
 extern u8 w91c_unit_kind_1413e9d90(); // 0x1413EA990
-extern std::uint8_t* w96e_pool_alloc_142363620(void* pool, std::int32_t a, const char* tag, std::int32_t line, std::int32_t count); // 0x142363620
+extern void* w96e_pool_alloc_142363620(void* pool, std::int32_t a, const char* tag, std::int32_t line, std::int32_t count); // 0x142363620
 extern void w97l_actor_refresh_14141a110(void* actor); // 0x14141AD10
 
 extern void w97x_ranged_clear_14147c1f0(void* self); // 0x14147CDF0
@@ -127,7 +127,8 @@ extern void w97x_unit_wf_1413eb410(void* unit, void* wf); // 0x1413EC010
 extern std::int32_t w97x_so_get_tag_141a513c0(void* so, std::int32_t* out); // 0x141A51FC0
 
 extern std::int32_t w97x_mip_levels_140a3bc10(std::uint32_t w, std::uint32_t h, std::int32_t z); // 0x140A3C810
-extern void w92_camera_get_pos_14118ef40(void* mover, float* out, void* extra); // 0x14118EF40
+struct W92Vec3;
+extern void w92_camera_get_pos_14118ef40(void* mover, W92Vec3* out, void* extra); // 0x14118EF40
 
 extern void w97x_script_cancel_141479e10(void* sa, std::uint32_t id); // 0x14147AA10
 extern void w97x_script_evict_141479f00(std::uint64_t node, std::int32_t count); // 0x14147AB00
@@ -518,7 +519,7 @@ u8 ActorIsTargetInRange(const u8* actor, void*) {
         u8* u = w91b_active_player_141268af0();
         if (!u) return 0;
         u8* mover = *w97_at<u8*>(u, 408);
-        w92_camera_get_pos_14118ef40(mover, tgt, mover + 32);
+        w92_camera_get_pos_14118ef40(mover, reinterpret_cast<W92Vec3*>(tgt), mover + 32);
     } else if (mode == 3) {
         u8* cam = w97p_cam_cur_14194ac40();
         std::memcpy(tgt, cam + 48, 12);

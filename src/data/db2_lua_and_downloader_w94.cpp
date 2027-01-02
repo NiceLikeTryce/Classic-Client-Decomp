@@ -206,7 +206,7 @@ extern void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
 extern void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
 extern void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
 extern void tact_log_i64_1403ddeb0(TactLogBuf* buf, std::uint64_t v); // 0x1403DEAB0
-extern void tact_log_u32_1403ddbc0(TactLogBuf* buf, std::uint32_t v); // 0x1403DE7C0
+extern void tact_log_u32_1403ddbc0(void* buf, std::int32_t v); // 0x1403DE7C0
 extern void tact_str_assign_140200320(void* dst, const char* src, std::size_t len); // 0x140200F20
 
 // Quest/faction u8 lookup externs
@@ -219,7 +219,8 @@ extern u64 g_w94g_ct_tbl; // 0x142CF3268
 extern void* g_w94g_ach_db; // 0x142CF8520
 extern u8 w94g_ct_op_14174b800(const void* rec); // 0x14174B800
 extern u32 db2_w5_cu32_14174e450(const void* rec); // 0x14174E450
-extern const void* w92c_player_guid_141269370(); // 0x141269370
+extern "C" std::uint64_t* w92c_player_guid_141269370(); // 0x141269370
+static inline const void* Adapt_w92c_player_guid_141269370() { return reinterpret_cast<const void*>(w92c_player_guid_141269370()); }
 extern W91bQuestProgress* w91b_quest_prog_14162df10(u32 id); // 0x14162EB10
 extern W94gCriteriaProgress* w94g_crit_prog_b_141757130(u32 crit_id, u32 flag); // 0x141757130
 extern u16 db2_get_u16_14174cc00(const void* rec); // 0x14174CC00
@@ -273,7 +274,7 @@ extern void lua_pushnum_14058fbf0(void* L, double v); // 0x1405907F0
 extern void w91b_lua_pushnil_14058fbd0(void* L); // 0x1405907D0
 
 // SimpleManifest externs
-extern void w92b_utf8_to_wide_1403e0a50(const char* src, wchar_t* dst, u64 cap); // 0x1403E0A50
+extern i32 w92b_utf8_to_wide_1403e0a50(const char* src, wchar_t* dst, u64 cap); // 0x1403E0A50
 extern void* g_w94g_ios_vtbl_a; // 0x14290C170
 extern void* g_w94g_ios_vtbl_b; // 0x14290C168
 extern void* g_w94g_ios_vtbl_end; // 0x1425F2A58
@@ -332,7 +333,7 @@ void Db2EvaluateCriteriaTreeRecursive(W94gCriteriaNode* node, u8 flag_mode, u32 
     switch (w94g_ct_op_14174b800(rec + 12)) {
         case 0:
         case 1: {
-            const u64 pguid = *reinterpret_cast<const u64*>(static_cast<const u8*>(w92c_player_guid_141269370()) + 8);
+            const u64 pguid = *reinterpret_cast<const u64*>(static_cast<const u8*>(Adapt_w92c_player_guid_141269370()) + 8);
             if (!(pguid >> 58)) break;
             const u32 crit_id = db2_w5_cu32_14174e450(rec + 12);
             W94gCriteriaProgress* prog = flag_mode ? reinterpret_cast<W94gCriteriaProgress*>(w91b_quest_prog_14162df10(crit_id)) : w94g_crit_prog_b_141757130(crit_id, 1);

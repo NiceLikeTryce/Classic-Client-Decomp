@@ -235,7 +235,7 @@ extern void* w57a_AllocTagged(u64 size, u32 tag, const char* file, u32 hash, i32
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern std::int32_t aurora_snprintf_14020c530(char* dst, std::size_t cap, const char* fmt, ...); // 0x14020D130
 extern void* rpc_ostream_write_1402b0160(void* stream, const char* data, std::size_t len); // 0x1402B0D60
-extern AuroraSmallStr* telemetry_str_from_cstr_140382be0(AuroraSmallStr* out, const char* s); // 0x1403837E0
+extern void telemetry_str_from_cstr_140382be0(void* out, const void* s); // 0x1403837E0
 extern std::int32_t aurora_log_level_1403a9e90(void* sink); // 0x1403AAA90
 extern void* aurora_log_append_u32_140a035b0(void* dst, const AuroraLogKv* kv); // 0x140A041B0
 extern void* aurora_log_append_u64_141bb0d40(void* dst, const AuroraLogKv* kv); // 0x141BB1940
@@ -253,7 +253,7 @@ extern void aurora_stream_ctx_init_141e02270(void* ctx); // 0x141E02E70
 extern void aurora_stream_ctx_dtor_141e04810(void* ctx); // 0x141E05410
 extern void aurora_auth_ctx_init_141e3dba0(void* ctx); // 0x141E3E7A0
 extern void aurora_auth_ctx_dtor_141e3e510(void* ctx); // 0x141E3F110
-extern void* aurora_fs_log_kv_141e4d630(void* buf, const void* kv); // 0x141E4E230
+extern void* aurora_fs_log_kv_141e4d630(void* os, const void* kv); // 0x141E4E230
 extern void* aurora_log_sink_141e4fa70(void* zero); // 0x141E50670
 extern AuroraStatusMsg* aurora_make_status_141ee0c70(AuroraStatusMsg* out, std::uint32_t code); // 0x141EE1870
 extern void aurora_gu_ctx_init_141f06e70(void* ctx); // 0x141F07A70

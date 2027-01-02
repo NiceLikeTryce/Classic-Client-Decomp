@@ -474,7 +474,7 @@ extern void gx_log_err_1403e3f30(const char* fmt, ...); // 0x1403E4B30
 extern void gx_mutex_lock_1403e9510(void* guard); // 0x1403EA110
 extern void gx_dev_base_ctor_1403ea9b0(void* dev, std::uint8_t flag); // 0x1403EB5B0
 extern void gx_swap_init_1403eac60(void* dst, const void* cfg, std::uint32_t id); // 0x1403EB860
-extern void gx_fatal_1403ecb90(const char* msg); // 0x1403ED790
+extern void gx_fatal_1403ecb90(const char* fmt, ...); // 0x1403ED790
 extern void gx_on_nc_paint_1403ecd30(void* dev); // 0x1403ED930
 extern "C" void gx_hr_error_1403ef760(void* dev, std::uint32_t hr, const char* msg); // 0x1403F0360
 static inline void Adapt_gx_hr_error_1403ef760(void* _a0, std::int32_t _a1, const char* _a2) { gx_hr_error_1403ef760(_a0, static_cast<std::uint32_t>(_a1), _a2); }
@@ -518,7 +518,7 @@ extern void dx12_gc_flush_14042eca0(void* dev); // 0x14042F8A0
 extern std::int32_t dx12_build_residency_14042fd00(void* dev, void* items, std::uint32_t count, Dx12ResidencySet** out); // 0x140430900
 extern bool dx12_alloc_srv_140430a70(void* pool, std::uint64_t* out); // 0x140431670
 extern void dx12_rbtree_remove_140444100(void* alloc, void* node); // 0x140444D00
-extern void dx12_rbtree_rebalance_1404442c0(); // 0x140444EC0
+extern void* dx12_rbtree_rebalance_1404442c0(); // 0x140444EC0
 extern std::uint32_t* dx12_stage_frame_slot_140445a40(void* ring); // 0x140446640
 extern void dx12_stage_rehash_140446750(void* map, std::uint64_t cap); // 0x140447350
 extern void dx11_vec_reserve_140446b60(void* vec, std::uint64_t need); // 0x140447760

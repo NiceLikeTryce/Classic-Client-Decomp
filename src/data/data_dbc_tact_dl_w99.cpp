@@ -108,7 +108,7 @@ inline bool w99a_try_addref(volatile long* ctrl) noexcept {
     }
 }
 
-inline u32 w99a_db2_read_u32_field(void* (*get_meta)(), void* rec, u32 (*get_bf64)(void*, void*)) noexcept {
+inline u32 w99a_db2_read_u32_field(void* (*get_meta)(), void* rec, u64 (*get_bf64)(void*, const void*)) noexcept {
     void* meta = get_meta();
     void* sec = w99a_at<void*>(meta, 320);
     if (sec &&
@@ -200,7 +200,7 @@ extern void lua_pushstring(void* L, const char* s);
 extern void cfg2_1405907d0(void* L);
 extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void* sub_1407592B0();
-extern u32 db2_get_bitfield_64(void* meta, void* rec);
+extern u64 db2_get_bitfield_64(void* meta, const void* row);
 extern void* sub_14020A0E0(std::size_t sz, int align, const char* file, u32 hash, int line);
 extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
 extern void sub_14020A400(void* ptr);
@@ -212,7 +212,7 @@ extern void sub_1404EA0C0(const char* cat, int lvl, const char* file, int line, 
 extern void TelemetryPlatformWin32Ctor(void* p);
 extern u64* sub_14036F700(void* out_pair, int flag);
 extern void sub_140381D20(void* p, const void* opts);
-extern void telemetry_create_default_context_1403755B0(void* out_ctx, u8* opts);
+extern void telemetry_create_default_context_1403755B0(void* out, const void* opts); // 0x1403755B0
 extern void sub_1403AD7D0(void* dst, void* ctx);
 extern void sub_1404E0D10(void* lock);
 extern void sub_1404E0D40(void* lock);

@@ -184,7 +184,8 @@ extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, st
 extern std::int32_t aurora_snprintf_14020c530(char* dst, std::size_t cap, const char* fmt, ...); // 0x14020D130
 extern const RpcHeaderInfo* rpc_hdr_info_140228380(const void* hdr); // 0x140228F80
 extern void* rpc_ostream_write_1402b0160(void* os, const char* s, std::size_t n); // 0x1402B0D60
-extern AuroraEntityCtx* presence_get_ctx_1402babb0(char visible, std::uint64_t id); // 0x1402BB7B0
+extern "C" void* presence_get_ctx_1402babb0(); // 0x1402BB7B0
+static inline AuroraEntityCtx* Adapt_presence_get_ctx_1402babb0(char visible, std::uint64_t id) { return reinterpret_cast<AuroraEntityCtx*>(presence_get_ctx_1402babb0()); }
 extern void curl_easy_cleanup_1402cde40(void* easy); // 0x1402CEA40
 extern void curl_slist_free_1402cec40(void* slist); // 0x1402CF840
 extern std::uint32_t curl_multi_cleanup_1402d1dc0(void* multi); // 0x1402D29C0
@@ -197,8 +198,8 @@ extern void presence_rpc_update_141c0d5b0(void* client, const PresenceUpdateReq*
 extern bool presence_is_connected_141c193a0(); // 0x141C19FA0
 extern void* presence_entity_ctor_141e3bbc0(void* mem); // 0x141E3C7C0
 extern void presence_entity_copy_141e3bf70(void* dst, const void* src); // 0x141E3CB70
-extern void* aurora_fs_log_kv_141e4d630(void* buf, const void* kv); // 0x141E4E230
-extern void* aurora_log_kv_i32_141e4d7a0(void* log, const AuroraKvPair* kv); // 0x141E4E3A0
+extern void* aurora_fs_log_kv_141e4d630(void* os, const void* kv); // 0x141E4E230
+extern void* aurora_log_kv_i32_141e4d7a0(void* os, const void* kv); // 0x141E4E3A0
 extern void* aurora_log_sink_141e4fa70(void* zero); // 0x141E50670
 extern PresenceBoolVal* presence_val_ctor_141e52d40(void* mem); // 0x141E53940
 extern PresenceField* presence_field_ctor_141e56620(void* mem); // 0x141E57220
@@ -246,7 +247,7 @@ void write_presence_status_common(char visible, std::uint64_t id, const void* en
         "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Battle.net.aurora\\include\\bgs\\low\\pb\\client\\presence_service.pb.h";
     static constexpr const char kTypesFile[] =
         "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Battle.net.aurora\\include\\bgs\\low\\pb\\client\\presence_types.pb.h";
-    AuroraEntityCtx* ctx = presence_get_ctx_1402babb0(visible, id);
+    AuroraEntityCtx* ctx = Adapt_presence_get_ctx_1402babb0(visible, id);
     if (ctx == nullptr || ctx->active == 0 || g_presence_svc_143254460 == nullptr || !presence_is_connected_141c193a0()) {
         return;
     }

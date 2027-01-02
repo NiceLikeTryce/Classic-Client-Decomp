@@ -314,7 +314,8 @@ extern u64 db2_get_bitfield_64(void* meta, const void* row); // 0x140864340
 extern void w91_db2_range_open_140700cf0(void* query, void* out_iter); // 0x1407018F0
 extern void db2_range_copy_140238650(const Db2RangeQuery* src, Db2RangeResult* dst); // 0x140239250
 extern void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
-extern void* w90_taxi_lookup_141484770(void* sub, i32 kind, const char* file, i32 line); // 0x141485370
+extern "C" std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
+static inline void* Adapt_w90_taxi_lookup_141484770(void* _a0, i32 _a1, const char* _a2, i32 _a3) { return reinterpret_cast<void*>(w90_taxi_lookup_141484770(reinterpret_cast<const void*>(_a0), static_cast<std::uint32_t>(_a1), _a2, static_cast<std::int32_t>(_a3))); }
 
 // ---- function-specific externs ----
 struct Db2TableMeta;
@@ -349,7 +350,8 @@ extern u8 w91b_model_has_141a56610(void* model_ctx, u32 val); // 0x141A57210
 extern W91bDb2TableRuntime* w91b_tbl_1407f40e0(); // 0x1407F4CE0
 extern u16 db2_w5_cu16b_141606410(const void* rec); // 0x141606410
 extern u32 w91b_recipe_kind_1417cdb50(u32 id); // 0x1417CE750
-extern void* w91b_active_player_141268af0(); // 0x1412696F0
+extern "C" std::uint8_t* w91b_active_player_141268af0(); // 0x1412696F0
+static inline void* Adapt_w91b_active_player_141268af0() { return reinterpret_cast<void*>(w91b_active_player_141268af0()); }
 extern i32 w91b_recipe_stat_sum_1417cdd20(u32 id); // 0x1417CE920
 extern u32 db2_get_u32_1417cc190(const void* rec); // 0x1417CC190
 extern u32 db2_get_m2u32_1417cc350(const void* rec); // 0x1417CC350
@@ -385,7 +387,7 @@ extern float db2_get_flt_14237fd40(const void* rec); // 0x14237FD40
 extern float db2_get_flt_14237fb60(const void* rec); // 0x14237FB60
 extern u8 db2_get_u8_141606040(const void* rec); // 0x141606040
 extern u8 db2_get_u8_1413500f0(const void* rec); // 0x1413500F0
-extern void w91b_map_obj_release_141a4fb80(); // 0x141A50780
+extern void w91b_map_obj_release_141a4fb80(void* obj); // 0x141A50780
 extern u32 db2_get_u32_141351420(const void* rec); // 0x141351420
 extern void w91b_map_obj_cancel_141274db0(void* mgr, u32* id, void* cb, void* ctx); // 0x1412759B0
 
@@ -678,7 +680,7 @@ W91bSharedPair* CallbackRegistryAddImpl(W91bCallbackRegistry* reg, W91bSharedPai
 template <typename U32Getter, typename U16Getter>
 bool CheckSpellConditionalVisual(u32 spell_id, void* unit_guid, i32 src_line,
                                  U32Getter get_u32, U16Getter get_u16) {
-    void* unit = w90_taxi_lookup_141484770(unit_guid, 8, kCondVisFile, src_line);
+    void* unit = Adapt_w90_taxi_lookup_141484770(unit_guid, 8, kCondVisFile, src_line);
     const u32 race_id = w91b_visual_race_14110c2e0();
     const u32 kit_id = w91b_visual_kit_1410f1500(spell_id, unit);
     const i32 target_vis = w91b_match_race_vis_142377530(kit_id, race_id);
@@ -901,7 +903,7 @@ bool Db2QueryTradeSkillRecipeInfo(u32 recipe_id, i32* out_sum, u32* out_a, u32* 
     if (last == nullptr) {
         return false;
     }
-    const auto* player = static_cast<const W91bPlayerState*>(w91b_active_player_141268af0());
+    const auto* player = static_cast<const W91bPlayerState*>(Adapt_w91b_active_player_141268af0());
     if (player == nullptr) {
         return false;
     }
@@ -1100,7 +1102,7 @@ bool Db2QuestHasMatchingObjective(const W91bQuestObjCtx* ctx, i8 wanted_type, u3
     if (qrec == nullptr) {
         return false;
     }
-    void* player = w91b_active_player_141268af0();
+    void* player = Adapt_w91b_active_player_141268af0();
     if (player == nullptr) {
         return false;
     }
@@ -1218,7 +1220,7 @@ void* MapBaseObjRangeCleanupDtor(W91bMapObjDtorCtx* ctx) {
             const u64 slot = db2_get_u8_1413500f0(rec);
             if (slot < ctx->objs_len) {
                 if (ctx->objs_ptr[slot] != nullptr) {
-                    w91b_map_obj_release_141a4fb80();
+                    w91b_map_obj_release_141a4fb80(ctx->objs_ptr[slot]);
                     ctx->objs_ptr[slot] = nullptr;
                 } else {
                     u32 obj_id = db2_get_u32_141351420(rec);
@@ -1233,7 +1235,7 @@ void* MapBaseObjRangeCleanupDtor(W91bMapObjDtorCtx* ctx) {
         W91bMapAux* aux = ctx->aux[i];
         if (aux != nullptr) {
             if (aux->handle != nullptr) {
-                w91b_map_obj_release_141a4fb80();
+                w91b_map_obj_release_141a4fb80(aux->handle);
                 aux->handle = nullptr;
             }
             blz_free_sized_14020a260(aux, 72);

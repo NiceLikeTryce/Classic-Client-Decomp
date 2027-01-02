@@ -32,7 +32,7 @@ extern std::uint32_t aurora_get_log_mgr_141f2a110(); // 0x141F2AD10
 extern std::int32_t aurora_log_mgr_level_141f781e0(std::uint32_t logger); // 0x141F78DE0
 extern void aurora_fs_log_begin_141f77780(void* log, std::uint32_t logger, void* tag, std::int32_t sev, const char* file, std::int32_t line); // 0x141F78380
 extern void* rpc_ostream_write_1402b0160(void* stream, const char* data, std::size_t len); // 0x1402B0D60
-extern void* aurora_fs_log_kv_141e4d630(void* log, const char** kv); // 0x141E4E230
+extern void* aurora_fs_log_kv_141e4d630(void* os, const void* kv); // 0x141E4E230
 extern void w96c_log_kv_hdr2_141e4ddd0(void* stream, const void** kv); // 0x141E4DDD0
 extern void aurora_fs_log_end_141f77960(void* log); // 0x141F78560
 extern void* w97a_rpc_find_ctx_141f34130(void* map, std::uint32_t token); // 0x141F34130
@@ -41,7 +41,8 @@ extern void w97n_hdr_ctor_141f59e00(void* hdr); // 0x141F59200
 extern void w97n_hdr_dtor_141e6e6b0(void* hdr); // 0x141F59220
 extern void w96c_rpc_disc_141f2e050(void* conn, std::int32_t err); // 0x141F2E050
 extern std::int64_t rpc_now_ns_1404e4730(); // 0x1404E5330
-extern void* rpc_hdr_info_140228380(void* p); // 0x140228F80
+struct RpcHeaderInfo;
+extern const RpcHeaderInfo* rpc_hdr_info_140228380(const void* hdr); // 0x140228F80
 extern void* rpc_find_service_141f2f130(void* map, std::uint32_t svc_hash); // 0x141F2FD30
 extern void* w97n_svc_desc_14053acd0(void* mgr); // 0x14053B8D0
 extern std::uint64_t rpc_find_method_141f590e0(void* svc, std::uint32_t method_id); // 0x141F59CE0
@@ -149,12 +150,12 @@ u32 RpcConnectionSendResponse(u8* conn, const u8* header, void* msg) {
         }
     } else {
         *reinterpret_cast<u64*>(conn + 120) = rpc_now_ns_1404e4730();
-        u8* d0 = static_cast<u8*>(rpc_hdr_info_140228380(rpc_hdr_info_140228380(ctx)));
-        void* svc = rpc_find_service_141f2f130(conn + 72, *reinterpret_cast<u32*>(d0 + 168));
+        const u8* d0 = reinterpret_cast<const u8*>(rpc_hdr_info_140228380(rpc_hdr_info_140228380(ctx)));
+        void* svc = rpc_find_service_141f2f130(conn + 72, *reinterpret_cast<const u32*>(d0 + 168));
         if (svc) {
             u8* mgr = static_cast<u8*>(w97n_svc_desc_14053acd0(*reinterpret_cast<void**>(conn + 408)));
-            u8* d1 = static_cast<u8*>(rpc_hdr_info_140228380(rpc_hdr_info_140228380(ctx)));
-            u64 mhash = rpc_find_method_141f590e0(svc, *reinterpret_cast<u32*>(d1 + 28));
+            const u8* d1 = reinterpret_cast<const u8*>(rpc_hdr_info_140228380(rpc_hdr_info_140228380(ctx)));
+            u64 mhash = rpc_find_method_141f590e0(svc, *reinterpret_cast<const u32*>(d1 + 28));
             W97nObsSnap snap{};
             u8 dummy = 0;
             w97n_obs_snap_141f2b1f0(&snap, mgr + 8, &dummy);

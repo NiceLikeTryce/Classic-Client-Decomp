@@ -72,7 +72,8 @@ static_assert(offsetof(W97cSmoother, out) == 184, "out");
 static_assert(offsetof(W97cSmoother, cfg) == 192, "cfg");
 
 extern std::uint8_t w97c_realm_ready_1402bc050(); // 0x1402BCC50
-extern void* presence_get_ctx_1402babb0(void* a, void* b); // 0x1402BB7B0
+extern "C" void* presence_get_ctx_1402babb0(); // 0x1402BB7B0
+static inline void* Adapt_presence_get_ctx_1402babb0(void* a, void* b) { return presence_get_ctx_1402babb0(); }
 extern std::uint8_t* w97c_get_realm_info_1409ff020(); // 0x1409FFC20
 extern void w97c_get_realm_addr_1402bae30(void* ctx, W97cSockAddr* out); // 0x1402BBA30
 extern void w90c_stream_write_1411cbe00(void* stream, const char* data, std::size_t len, void* tag); // 0x1411CCA00
@@ -87,10 +88,10 @@ static inline void Adapt_w57a_SMemFree(void* _a0, std::uint64_t _a1, std::uint32
 void RealmWriteCrashDiagnostic(void* stream) {
     u8 tag = 0;
     if (!w97c_realm_ready_1402bc050()) return;
-    u8* ctx = static_cast<u8*>(presence_get_ctx_1402babb0(nullptr, nullptr));
+    u8* ctx = static_cast<u8*>(Adapt_presence_get_ctx_1402babb0(nullptr, nullptr));
     if (!ctx || !ctx[1905]) return;
     u8* realm = w97c_get_realm_info_1409ff020();
-    u8* ctx2 = static_cast<u8*>(presence_get_ctx_1402babb0(nullptr, nullptr));
+    u8* ctx2 = static_cast<u8*>(Adapt_presence_get_ctx_1402babb0(nullptr, nullptr));
     W97cSockAddr addr{};
     w97c_get_realm_addr_1402bae30(ctx2, &addr);
 

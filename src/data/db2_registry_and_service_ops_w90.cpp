@@ -90,7 +90,8 @@ static_assert(offsetof(W90TaxiCtx, value) == 0x30, "W90TaxiCtx::value");
 
 extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
 extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
-extern void* w90_taxi_lookup_141484770(void* sub, i32 kind, const char* file, i32 line); // 0x141485370
+extern "C" std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
+static inline void* Adapt_w90_taxi_lookup_141484770(void* _a0, i32 _a1, const char* _a2, i32 _a3) { return reinterpret_cast<void*>(w90_taxi_lookup_141484770(reinterpret_cast<const void*>(_a0), static_cast<std::uint32_t>(_a1), _a2, static_cast<std::int32_t>(_a3))); }
 extern void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
 extern void* w90_player_get_1416b4720(); // 0x1416B5320
 extern u32 w90_player_spell_id_141483eb0(); // 0x141484AB0
@@ -290,7 +291,7 @@ void Db2GlobalRegistryClearAndNotify() {
 std::int64_t TaxiMapFrameApplyNode(W90TaxiCtx* ctx) {
     static constexpr const char kFile[] =
         "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Classic\\Source\\Ui\\TaxiMapFrame.cpp";
-    auto* node = static_cast<std::uint8_t*>(w90_taxi_lookup_141484770(ctx->sub, 8, kFile, 76));
+    auto* node = static_cast<std::uint8_t*>(Adapt_w90_taxi_lookup_141484770(ctx->sub, 8, kFile, 76));
     if (node != nullptr) {
         const std::uint8_t* info = *reinterpret_cast<std::uint8_t* const*>(node + 392);
         if ((*reinterpret_cast<const u32*>(info + 476) & 0x2000u) != 0) {

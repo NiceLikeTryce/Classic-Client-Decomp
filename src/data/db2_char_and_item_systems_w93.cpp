@@ -289,7 +289,8 @@ extern void w91_db2_range_open_140700cf0(void* query, void* out_iter); // 0x1407
 extern u64 db2_get_bitfield_64(void* meta, const void* row); // 0x140864340
 extern u32 w91b_db2_fk_count_140863810(void* tbl, u32 fk); // 0x140864410
 extern void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
-extern void* w91b_active_player_141268af0(); // 0x1412696F0
+extern "C" std::uint8_t* w91b_active_player_141268af0(); // 0x1412696F0
+static inline void* Adapt_w91b_active_player_141268af0() { return reinterpret_cast<void*>(w91b_active_player_141268af0()); }
 extern u32 w92d_get_u32_1410b5870(const void* rec); // 0x1410B5870
 extern void w91b_lua_pushstr_14058fc10(void* L, const char* s); // 0x140590810
 extern void w91b_lua_pushbool_14058f940(void* L, i32 val); // 0x140590540
@@ -802,7 +803,7 @@ u32 Db2GetTradeSkillTools(void* L) {
     }
     u32 count = 0;
     const u32 idx = static_cast<u32>(static_cast<i32>(w93b_lua_num_1405915c0(L, 1)) - 1);
-    u8* player = static_cast<u8*>(w91b_active_player_141268af0());
+    u8* player = static_cast<u8*>(Adapt_w91b_active_player_141268af0());
     if (idx >= g_w93b_ts_count || !player) {
         return 0;
     }

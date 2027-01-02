@@ -53,11 +53,13 @@ static inline void* Adapt_blz_alloc_tagged_14020a0e0(std::int32_t _a0, std::int3
 struct PbCodedInput;
 extern "C" std::uint32_t pb_read_tag_fallback_1403cfb00(PbCodedInput* in); // 0x1403D0700
 static inline std::uint32_t Adapt_pb_read_tag_fallback_1403cfb00(W97qCodedIn* _a0) { return pb_read_tag_fallback_1403cfb00(reinterpret_cast<PbCodedInput*>(_a0)); }
-extern std::uint8_t w95n_pb_skip_14221deb0(W97qCodedIn* in, std::uint32_t tag, void* unknown); // 0x14221DEB0
+struct W95nCodedIn;
+extern u8 w95n_pb_skip_14221deb0(W95nCodedIn* in, u32 tag, void* unknown); // 0x14221DEB0
 extern void* w97q_add_sub_141d9e740(void* rep); // 0x141D9F340
 extern std::uint8_t w97q_parse_sub_141d9fc20(W97qCodedIn* in, void* msg); // 0x141DA0820
 extern std::uint8_t w96a_pb_le32_1403d01e0(W97qCodedIn* in, std::uint32_t* out); // 0x1403D01E0
-extern std::uint8_t pb_read_varint32_fallback_1403cfd40(W97qCodedIn* in, std::uint32_t* out); // 0x1403D0940
+struct PbCodedInput;
+extern bool pb_read_varint32_fallback_1403cfd40(PbCodedInput* in, std::uint32_t* out); // 0x1403D0940
 extern std::uint8_t w95n_pb_v64_fb_1403d0a70(W97qCodedIn* in, std::uint64_t* out); // 0x1403D0A70
 extern void w97q_add_unknown_enum_14220fee0(void* unknown, std::int32_t field_num, std::int32_t val); // 0x142210AE0
 struct W95nCodedIn;
@@ -120,7 +122,7 @@ u8 AccountInfoMergePartialFromCodedStream(u8* msg, W97qCodedIn* in) {
                 in->last_tag = tag;
                 if (tag - 1u >= 0x3FFFu) {
                     if (!tag || (tag & 7u) == 4u) return 1;
-                    if (!w95n_pb_skip_14221deb0(in, tag, msg + 8)) return 0;
+                    if (!w95n_pb_skip_14221deb0(reinterpret_cast<W95nCodedIn*>(in), tag, msg + 8)) return 0;
                     continue;
                 }
             }
@@ -129,7 +131,7 @@ u8 AccountInfoMergePartialFromCodedStream(u8* msg, W97qCodedIn* in) {
             in->last_tag = tag;
             if (tag - 1u >= 0x3FFFu) {
                 if (!tag || (tag & 7u) == 4u) return 1;
-                if (!w95n_pb_skip_14221deb0(in, tag, msg + 8)) return 0;
+                if (!w95n_pb_skip_14221deb0(reinterpret_cast<W95nCodedIn*>(in), tag, msg + 8)) return 0;
                 continue;
             }
         }
@@ -151,7 +153,7 @@ u8 AccountInfoMergePartialFromCodedStream(u8* msg, W97qCodedIn* in) {
             case 48u: {
                 u32* dst = reinterpret_cast<u32*>(msg + 60);
                 if (in->buf < in->buf_end && *in->buf < 0x80u) *dst = *in->buf++;
-                else if (!pb_read_varint32_fallback_1403cfd40(in, dst)) return 0;
+                else if (!pb_read_varint32_fallback_1403cfd40(reinterpret_cast<PbCodedInput*>(in), dst)) return 0;
                 *has_bits |= 8u;
                 break;
             }
@@ -178,7 +180,7 @@ u8 AccountInfoMergePartialFromCodedStream(u8* msg, W97qCodedIn* in) {
             case 96u: {
                 u32 ev = 0;
                 if (in->buf < in->buf_end && *in->buf < 0x80u) ev = *in->buf++;
-                else if (!pb_read_varint32_fallback_1403cfd40(in, &ev)) return 0;
+                else if (!pb_read_varint32_fallback_1403cfd40(reinterpret_cast<PbCodedInput*>(in), &ev)) return 0;
                 if (ev <= 7u) {
                     *has_bits |= 0x200u;
                     *reinterpret_cast<u32*>(msg + 84) = ev;
@@ -206,7 +208,7 @@ u8 AccountInfoMergePartialFromCodedStream(u8* msg, W97qCodedIn* in) {
             case 144u: {
                 u32* dst = reinterpret_cast<u32*>(msg + 100);
                 if (in->buf < in->buf_end && *in->buf < 0x80u) *dst = *in->buf++;
-                else if (!pb_read_varint32_fallback_1403cfd40(in, dst)) return 0;
+                else if (!pb_read_varint32_fallback_1403cfd40(reinterpret_cast<PbCodedInput*>(in), dst)) return 0;
                 *has_bits |= 0x4000u;
                 break;
             }
@@ -221,7 +223,7 @@ u8 AccountInfoMergePartialFromCodedStream(u8* msg, W97qCodedIn* in) {
                 break;
             default:
                 if (!tag || (tag & 7u) == 4u) return 1;
-                if (!w95n_pb_skip_14221deb0(in, tag, msg + 8)) return 0;
+                if (!w95n_pb_skip_14221deb0(reinterpret_cast<W95nCodedIn*>(in), tag, msg + 8)) return 0;
                 break;
         }
     }

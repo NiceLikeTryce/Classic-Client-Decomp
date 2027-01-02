@@ -77,7 +77,7 @@ static inline void Adapt_w57b_LogEnd(void* _a0) { w57b_LogEnd(reinterpret_cast<T
 struct TactLogBuf;
 extern "C" void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
 static inline void Adapt_w57b_LogFlush(void* _a0) { w57b_LogFlush(reinterpret_cast<TactLogBuf*>(_a0)); }
-extern void telemetry_str_from_cstr_140382be0(void* dst, const void* src); // 0x1403837E0
+extern void telemetry_str_from_cstr_140382be0(void* out, const void* s); // 0x1403837E0
 
 extern u32 w94k_stamp_1411cefd0(); // 0x1411CEFD0
 extern void w94d_ma_log_140214090(const char* fmt, std::int32_t a, std::int32_t b); // 0x140214090

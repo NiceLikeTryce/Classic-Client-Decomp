@@ -140,8 +140,8 @@ extern std::int32_t aurora_log_mgr_level_141f781e0(std::uint32_t mgr); // 0x141F
 extern void aurora_fs_log_begin_141f77780(void* buf, std::uint32_t mgr, void* sink, std::int32_t sev, const char* file, std::int32_t line); // 0x141F78380
 extern void* rpc_ostream_write_1402b0160(void* stream, const char* data, std::size_t len); // 0x1402B0D60
 extern void aurora_fs_log_end_141f77960(void* buf); // 0x141F78560
-extern void* aurora_fs_log_kv_141e4d630(void* buf, const void* kv); // 0x141E4E230
-extern void* aurora_log_kv_i32_141e4d7a0(void* log, const void* kv); // 0x141E4E3A0
+extern void* aurora_fs_log_kv_141e4d630(void* os, const void* kv); // 0x141E4E230
+extern void* aurora_log_kv_i32_141e4d7a0(void* os, const void* kv); // 0x141E4E3A0
 extern bool aurora_log_enabled_141c5ab10(void* sink, std::int32_t a, std::int32_t b); // 0x141C5B710
 extern void aurora_log_kv_start_141c48630(void* buf, void* sink, std::int32_t a, std::int32_t b, const char* file, std::int32_t line, std::int32_t c); // 0x141C49230
 extern void aurora_log_kv_flush_141c5a6f0(void* buf); // 0x141C5B2F0
@@ -166,7 +166,7 @@ extern void w97a_rpc_free_subs_141f2caa0(W97aSubMap* m); // 0x141F2CAA0
 extern void* w97a_rpc_log_sink_141f2fdd0(std::uint32_t id); // 0x141F2FDD0
 extern void w96c_log_kv_hdr2_141e4ddd0(void* os, const W97aLogKv* kv); // 0x141E4DDD0
 extern void aurora_log_append_u32_140a035b0(void* os, const W97aLogKv* kv); // 0x140A041B0
-extern void w95n_rl_kv_str_141bac5d0(void* os, const W97aLogKv* kv); // 0x141BAC5D0
+extern void w95n_rl_kv_str_141bac5d0(void* os, const void* kv); // 0x141BAC5D0
 extern W97aSmallStr* w97a_rp_prog_str_141f71270(W97aSmallStr* out, std::uint32_t prog); // 0x141F71270
 extern W97aSmallStr* w97a_rp_loc_str_14222fbf0(const void* h, W97aSmallStr* out); // 0x14222FBF0
 extern void w97a_rp_ctx_init_141ef5970(void* ctx, const void* src); // 0x141EF5970

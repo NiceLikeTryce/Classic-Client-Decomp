@@ -198,7 +198,7 @@ extern void tact_mutex_unlock_1404e0d40(void* lock); // 0x1404E1940
 extern void lua_pushbool_14058f940(void* L, std::int32_t val); // 0x140590540
 extern void lua_pushnil_14058fbd0(void* L); // 0x1405907D0
 extern void lua_pushnum_14058fbf0(void* L, double val); // 0x1405907F0
-extern void lua_pushstr_14058fc10(void* L, const char* s); // 0x140590810
+extern void w91b_lua_pushstr_14058fc10(void* L, const char* s); // 0x140590810
 extern void lua_pushval_14058fcf0(void* L, std::int32_t idx); // 0x1405908F0
 extern void lua_gettable_14058fe40(void* L, std::int32_t idx); // 0x140590A40
 extern void lua_rawgeti_14058fef0(void* L, std::int32_t idx, std::uint32_t key); // 0x140590AF0
@@ -548,12 +548,12 @@ std::int64_t XmlPushLuaValue(void* L, const char* type_name, const char* val) {
         char part[208]{};
         do {
             str_split_tok_14020cc10(&cur, part, 200, ".", 0);
-            lua_pushstr_14058fc10(L, part);
+            w91b_lua_pushstr_14058fc10(L, part);
             lua_gettable_14058fe40(L, -2);
             lua_remove_140590190(L, -2);
         } while (lua_type_140590ad0(L, -1) != 0 && *cur != '\0');
     } else {
-        lua_pushstr_14058fc10(L, val);
+        w91b_lua_pushstr_14058fc10(L, val);
     }
     return lua_store_140590630(L, -1, g_lua_ctx_142cbcf40);
 }

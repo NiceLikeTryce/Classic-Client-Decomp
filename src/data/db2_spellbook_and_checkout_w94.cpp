@@ -194,7 +194,7 @@ extern void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
 extern void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
 extern void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
 extern void tact_log_i64_1403ddeb0(TactLogBuf* buf, std::uint64_t v); // 0x1403DEAB0
-extern void tact_log_u32_1403ddbc0(TactLogBuf* buf, std::uint32_t v); // 0x1403DE7C0
+extern void tact_log_u32_1403ddbc0(void* buf, std::int32_t v); // 0x1403DE7C0
 extern void w93e_sock_log_i64_1403dea50(TactLogBuf* buf, i64 v); // 0x1403DEA50
 extern void w91_db2_range_open_140700cf0(void* q, void* iter); // 0x1407018F0
 extern void db2_range_copy_140238650(const Db2RangeQuery* src, Db2RangeResult* dst); // 0x140239250
@@ -257,7 +257,8 @@ extern u32 g_w94j_sb_av_cap; extern u32 g_w94j_sb_av_gran; // 0x1431A65D0 / 0x14
 extern u32 g_w94j_sb_tab_cnt; extern W94jSbTab** g_w94j_sb_tabs; // 0x1431A6180 / 0x1431A62F8
 extern u64 g_w94j_sb_tbl; // 0x142D02A18
 extern u64 g_w94j_sb_known_cap; extern u64** g_w94j_sb_known_bk; // 0x142BB6AC0 / 0x142BB6AC8
-extern void* w91b_active_player_141268af0(); // 0x1412696F0
+extern "C" std::uint8_t* w91b_active_player_141268af0(); // 0x1412696F0
+static inline void* Adapt_w91b_active_player_141268af0() { return reinterpret_cast<void*>(w91b_active_player_141268af0()); }
 extern i32 w94j_sb_cls_1416e68d0(); // 0x1416E68D0
 extern i32 w92d_ab_spec_key_1416e6e80(u32 slot, u64 a, u64 b, u64 c); // 0x1416E6E80
 extern u8 w93c_sb_player_race_14126ce50(void* plr); // 0x14126CE50
@@ -299,7 +300,8 @@ extern u64 g_w94j_sr_tbl; // 0x142CF7DF8
 extern const char* g_w94j_sr_tag; // 0x142C25E50
 extern u32 w94j_sr_parse_141651b10(void* L, u32* out_id, i32 a, i32 b, i32 c); // 0x141651B10
 extern u8 w91c_spell_valid_1408864c0(void* db, u32 id); // 0x1408870C0
-extern const void* w92c_player_guid_141269370(); // 0x141269370
+extern "C" std::uint64_t* w92c_player_guid_141269370(); // 0x141269370
+static inline const void* Adapt_w92c_player_guid_141269370() { return reinterpret_cast<const void*>(w92c_player_guid_141269370()); }
 extern const char* w92c_name_lookup_1409bd090(void* tbl, const W92cWowGuid* guid, u64 a, u64 b); // 0x1409BD090
 extern void w94j_sr_query_141111fc0(u32 a, u32 b, u32 id, W94jFixedArr* out); // 0x141111FC0
 extern void w94j_sr_free_1410c2700(W94jFixedArr* arr, i32 z); // 0x1410C2700
@@ -549,7 +551,7 @@ W94jUrlObj* BnlUrlCopyAssign(W94jUrlObj* dst, const W94jUrlObj* src) {
 
 // 0x14165AB80 (378B)
 void Db2RebuildSpellBookAvailableItems() {
-    auto* plr = static_cast<const u8*>(w91b_active_player_141268af0());
+    auto* plr = static_cast<const u8*>(Adapt_w91b_active_player_141268af0());
     if (!plr) return;
     for (i32 i = static_cast<i32>(g_w94j_sb_cnt) - 1; i >= 0; --i) {
         if (g_w94j_sb_arr[i]->type == 2) {
@@ -705,7 +707,7 @@ void Db2DispatchSpellAuraVisuals(const u64* ctx, const u64* p2, i32 spell_id) {
 u32 Script_GetSpellRankBySkillLine(void* L) {
     u32 sid = 0;
     if (!w94j_sr_parse_141651b10(L, &sid, 0, 0, 1) || !w91c_spell_valid_1408864c0(g_w94j_sr_db, sid)) return 0;
-    const auto* mgr_e = reinterpret_cast<const u8*>(w92c_name_lookup_1409bd090(&g_w94j_sr_mgr, reinterpret_cast<const W92cWowGuid*>(w92c_player_guid_141269370()), 0, 0));
+    const auto* mgr_e = reinterpret_cast<const u8*>(w92c_name_lookup_1409bd090(&g_w94j_sr_mgr, reinterpret_cast<const W92cWowGuid*>(Adapt_w92c_player_guid_141269370()), 0, 0));
     if (!mgr_e) return 0;
     const auto* me = reinterpret_cast<const W94jMgrEntryView*>(mgr_e);
     const u32 a = me->a;

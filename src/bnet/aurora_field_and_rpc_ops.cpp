@@ -335,7 +335,7 @@ extern void pb_write_msg_1403d1aa0(std::int32_t num, const void* msg, void* stre
 extern void pb_write_u32_1403d1d30(std::int32_t num, std::uint32_t v, void* stream); // 0x1403D2930
 extern void aurora_hash_str_1404e9710(std::uint64_t* out, const void* data, std::uint64_t len, std::uint64_t seed); // 0x1404EA310
 extern void pb_int_vec_reserve_1407094b0(PbIntVec* vec, std::uint64_t cap); // 0x14070A0B0
-extern void* club_id_extract_141bc4e00(const ClubMemberSrc* src, void* tmp); // 0x141BC5A00
+extern void* club_id_extract_141bc4e00(void* src, void* tmp); // 0x141BC5A00
 extern void http_buf_flush_141c42d80(HttpWriteBuf* buf); // 0x141C43980
 extern void* club_id_ctor_141d8fdc0(void* mem); // 0x141D909C0
 extern void club_id_dtor_141d8fe00(void* tmp); // 0x141D90A00
@@ -343,7 +343,7 @@ extern void club_id_copy_141d8ffa0(void* dst, const void* src); // 0x141D90BA0
 extern void club_member_clear_141d91370(ClubMemberDst* dst); // 0x141D91F70
 extern void club_msg_ctor_141e02710(void* msg); // 0x141E03310
 extern void club_msg_dtor_141e04b10(void* msg); // 0x141E05710
-extern void* aurora_fs_log_kv_141e4d630(void* buf, const void* kv); // 0x141E4E230
+extern void* aurora_fs_log_kv_141e4d630(void* os, const void* kv); // 0x141E4E230
 extern void* aurora_log_sink_141e4fa70(void* zero); // 0x141E50670
 extern void meter_copy_req_141e6f290(void* dst, const void* src); // 0x141E6FE90
 extern void parse_reg_rehash_141ee1b40(std::uint64_t* buckets, std::uint64_t new_cap); // 0x141EE2740
@@ -792,7 +792,7 @@ ClubMemberDst* ClubMemberProtoBuild(const ClubMemberSrc* src, ClubMemberDst* dst
         "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Battle.net.aurora\\include\\bgs\\low\\pb\\client\\club_member.pb.h";
     club_member_clear_141d91370(dst);
     std::uint8_t tmp_id[64]{};
-    void* id_src = club_id_extract_141bc4e00(src, tmp_id);
+    void* id_src = club_id_extract_141bc4e00(const_cast<ClubMemberSrc*>(src), tmp_id);
     dst->has_bits |= 1u;
     if (dst->id_msg == nullptr) {
         void* mem = blz_alloc_tagged_14020a0e0(40, 11, kFile, fnv1a_tail_f(kFile + 1), 2704);

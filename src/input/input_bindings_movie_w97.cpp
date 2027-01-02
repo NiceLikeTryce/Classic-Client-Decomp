@@ -74,7 +74,7 @@ extern void w97ad_append_fmt_14020b810(char* dst, std::uint64_t cap, const char*
 extern std::int32_t guid_fmt_int_1408d6b20(char* buf, std::int32_t cap, std::int32_t mods, char sep, std::int32_t flag); // 0x1408D7720
 extern std::uint32_t w97ad_btn_id_1408d77d0(std::uint64_t btn); // 0x1408D83D0
 extern std::int32_t w97ad_btn_num_1408d6c00(std::uint32_t id); // 0x1408D7800
-extern void aurora_snprintf_14020c530(char* dst, std::int32_t cap, const char* fmt, std::int32_t num); // 0x14020D130
+extern std::int32_t aurora_snprintf_14020c530(char* dst, std::size_t cap, const char* fmt, ...); // 0x14020D130
 
 extern std::uint8_t w97ad_key_idx_1408cd6b0(const void* rec); // 0x1408CE2B0
 extern std::uint8_t w95k_cas_read_1405aea90(std::uint32_t fdid, void** out_buf, std::int32_t* out_sz, std::uint32_t a, std::int32_t b); // 0x1405AEA90

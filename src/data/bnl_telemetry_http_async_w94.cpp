@@ -284,7 +284,8 @@ extern void w94e_ev_close_b_1404f2340(u64* ev); // 0x1404F2340
 extern void* g_w94e_async_ctrl_vtbl; // 0x1429103C8
 extern void* g_w94e_async_thr_vtbl; // 0x1429103E8
 extern void w94e_async_set_disp_142169050(void** slot, void* obj); // 0x142169050
-extern void w93e_thr_start_1404e1a10(void* ctx); // 0x1404E1A10
+extern "C" void w93e_thr_start_1404e1a10(void* thr, void* fn, void* arg, u32 stack_sz); // 0x1404E1A10
+static inline void Adapt_w93e_thr_start_1404e1a10(void* ctx) { w93e_thr_start_1404e1a10(ctx, nullptr, nullptr, 0); }
 extern bool tel_ctx_has_cap_140376e60(const void* ctx); // 0x140377A60
 
 static inline void W94eDestroyAnyFn(W94eAnyFn* fn) {
@@ -556,7 +557,7 @@ W94eSharedPtr* TactAsyncControlEnsureStarted(W94eAsyncCtrl* self, W94eSharedPtr*
             thr->arg = self->state;
         }
         W94eThreadHandle th{};
-        w93e_thr_start_1404e1a10(&th);
+        Adapt_w93e_thr_start_1404e1a10(&th);
         void* old_impl = *self->dispatcher;
         *self->dispatcher = th.impl;
         th.impl = old_impl;

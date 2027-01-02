@@ -54,7 +54,7 @@ struct W99cDb2Iter {
     i32 pad;
 };
 
-inline u16 w99c_db2_read_u16_col(void* (*get_meta)(), void* rec, u32 (*get_bf64)(void*, void*),
+inline u16 w99c_db2_read_u16_col(void* (*get_meta)(), void* rec, u64 (*get_bf64)(void*, const void*),
                                  std::ptrdiff_t col_off, int tbl_base_idx, std::ptrdiff_t pal_off,
                                  std::ptrdiff_t raw_off) noexcept {
     void* meta = get_meta();
@@ -168,7 +168,7 @@ extern void sub_141B6EE10(void* ctx, void* obj, void* box);
 extern void sub_140700CF0(void* src, void* dst);
 extern void* sub_1407A4B30();
 extern void* sub_1407A7F40();
-extern u32 db2_get_bitfield_64(void* meta, void* rec);
+extern u64 db2_get_bitfield_64(void* meta, const void* row);
 extern void* WowClientDB2_get_record_1408644B0(void* db, u64 id, void* a3, void* err);
 extern void* sub_140884F80(void* db, u64 id, void* a3, void* err);
 extern void sub_1407AB9B0(void* obj);

@@ -167,9 +167,10 @@ extern void db2_range_copy_140238650(const Db2RangeQuery* src, Db2RangeResult* d
 extern void w91_db2_range_open_140700cf0(void* query, void* out_iter); // 0x1407018F0
 extern u32 w91b_db2_fk_count_140863810(void* tbl, u32 fk); // 0x140864410
 extern void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
-extern void* w91b_active_player_141268af0(); // 0x1412696F0
+extern "C" std::uint8_t* w91b_active_player_141268af0(); // 0x1412696F0
+static inline void* Adapt_w91b_active_player_141268af0() { return reinterpret_cast<void*>(w91b_active_player_141268af0()); }
 extern void pb_str_reserve_1401feb10(PbSmallStr* s, std::uint64_t cap); // 0x1401FF710
-extern u32 w91c_spell_flags_140605bf0(const void* rec, u64 zero); // 0x1406067F0
+extern std::int32_t w91c_spell_flags_140605bf0(void* rec, std::int32_t zero); // 0x1406067F0
 extern u32 w91c_req_rank_14132c9c0(void* unit, u32 spell_id, u32 level, u8 flag); // 0x14132D5C0
 extern std::int32_t db2_sb_key_1416e1db0(std::uint32_t idx, std::uint32_t id, std::uint64_t zero); // 0x1416E29B0
 extern u8 db2_get_u8_1417809b0(const void* rec); // 0x1417809B0
@@ -252,7 +253,8 @@ extern const u8* w92c_loc_str_140963600(const char* key, u32 len, u64 zero); // 
 extern void w92c_lock_ui_add_line_141a0abd0(void* ui, const char* left, const char* right, const void* lc, const void* rc, i32 a, i32 b); // 0x141A0ABD0
 extern u8 w92c_map_is_raid_142376340(const void* map_rec); // 0x142376340
 extern i32 w92c_raid_inelig_mask_1417cadf0(u32 map_id, u32 completed_mask, u32 diff_id); // 0x1417CADF0
-extern const void* w92c_player_guid_141269370(); // 0x141269370
+extern "C" std::uint64_t* w92c_player_guid_141269370(); // 0x141269370
+static inline const void* Adapt_w92c_player_guid_141269370() { return reinterpret_cast<const void*>(w92c_player_guid_141269370()); }
 extern i32 g_w92c_color_default; // 0x142BC1734
 extern i32 g_w92c_color_boss; // 0x142BC1740
 extern i32 g_w92c_color_dead; // 0x142BC1744
@@ -270,15 +272,15 @@ extern u32 w92c_char_disp_skin_id_1405ccd20(const void* rec); // 0x1405CCD20
 extern void* g_w92c_tbl_char_display; // 0x142CCFE50
 extern W92cDisplayCtx* w92c_char_disp_alloc_1405d1b50(); // 0x1405D1B50
 extern void w92c_char_choice_init_1405c4860(W92cCharChoiceInit* out, const void* rec); // 0x1405C4860
-extern i64 w90c_ref_hold_141a55750(void* ref); // 0x141A56350
-extern void w92c_char_choice_prep_1405f2ab0(W92cCharChoiceInit* init, i64 arg); // 0x1405F2AB0
+extern std::int64_t w90c_ref_hold_141a55750(void* ref); // 0x141A56350
+extern void w92c_char_choice_prep_1405f2ab0(W92cCharChoiceInit* init, std::int64_t arg); // 0x1405F2AB0
 extern void w92c_char_disp_init_from_db2_1405e2a20(W92cDisplayCtx* disp, W92cCharChoiceInit* init); // 0x1405E2A20
 extern void* g_w92c_idx_char_disp_equip; // 0x142CD3AF8
 extern u32 w92c_get_u32_14060a690(const void* rec); // 0x14060A690
 extern u8 w92c_get_u8_140606d40(const void* rec); // 0x140606D40
 extern void w92c_char_disp_set_slot_1405cf480(W92cDisplayCtx* disp, u32 slot, u32 item_id, u64 zero); // 0x1405CF480
 extern void w92c_char_disp_attach_extra_1412a64d0(void* sub, const void* guid, u32 arg); // 0x1412A64D0
-extern void w92c_char_disp_commit_1405e7170(W92cDisplayCtx* disp, u64 a, u64 b); // 0x1405E7170
+extern std::uint8_t w92c_char_disp_commit_1405e7170(void* disp, std::int32_t a, std::int32_t b); // 0x1405E7170
 extern void w92c_char_disp_init_plain_1405d1cc0(void* model, const void* rec, const void* info); // 0x1405D1CC0
 extern u32 w92c_char_disp_extra_id_14060adc0(const void* rec); // 0x14060ADC0
 extern void w92c_char_disp_apply_extra_140611410(void* a, void* b, u32 id, i32 c, i32 d, u64 e, u64* out, u64 f); // 0x140611410
@@ -600,7 +602,7 @@ u8 Db2QueryRecipeType15Value(u32 recipe_id, float* out_val) {
     while (it.cur_idx != -1) {
         auto* row = static_cast<const u8*>(it.container->vtbl->get_row(it.container, &it.cur_idx)) + 4;
         if (w92c_get_u8_1417c99e0(row) == 15) {
-            *out_val = w92c_calc_recipe_val_1417bf7b0(w91b_active_player_141268af0(), recipe_id);
+            *out_val = w92c_calc_recipe_val_1417bf7b0(Adapt_w91b_active_player_141268af0(), recipe_id);
             found = 1;
             break;
         }
@@ -776,7 +778,7 @@ i64 Db2CollectModelTextureIds(W92cModelTexTarget* target, u8 flags, i32 use_fast
 // ---- 22. 0x1413EB530 (623B) ----
 // 0x1413EB530 (623B)
 u32 Db2ComputeSpellItemMask(u32 spell_id, const void* spell_rec, const void* item_rec) {
-    u32 raw = w91c_spell_flags_140605bf0(spell_rec, 0);
+    u32 raw = static_cast<u32>(w91c_spell_flags_140605bf0(const_cast<void*>(spell_rec), 0));
     u32 mask = ((raw >> 1) & 2u);
     if (raw & 0x8u) mask |= 4u;
     if (raw & 0x10u) mask |= 8u;
@@ -836,7 +838,7 @@ i64 Db2PopulateInstanceLockInfo(void* ui, const W92cWowGuid* leader_guid, u32 ma
     i32 inelig_mask = 0;
     if (w92c_map_is_raid_142376340(map_rec)) {
         inelig_mask = w92c_raid_inelig_mask_1417cadf0(map_id, completed_mask, diff_id);
-        const auto* player_guid = static_cast<const W92cWowGuid*>(w92c_player_guid_141269370());
+        const auto* player_guid = static_cast<const W92cWowGuid*>(Adapt_w92c_player_guid_141269370());
         if (player_guid->lo != leader_guid->lo || player_guid->hi != leader_guid->hi) {
             const char* key = inelig_mask ? "JOIN_RAID_INSTANCE_INELIGIBLE" : "JOIN_RAID_INSTANCE_ELIGIBLE";
             const char* msg = reinterpret_cast<const char*>(w92c_loc_str_140963600(key, ~u32{0}, 0));

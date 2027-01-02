@@ -68,7 +68,7 @@ extern u32 sub_14097AA80(void* ctx);
 extern void sub_1411F7040(u32 pool_id, u32 idx);
 extern u8* sub_1408638B0(void* db, u32 id, u64 a3, i32* out_found);
 extern u8* sub_14080CB80();
-extern i32 db2_get_bitfield_64(void* db, void* rec);
+extern u64 db2_get_bitfield_64(void* meta, const void* row);
 extern void sub_14022D8A0(void* map, void* out_it, const i32* key);
 extern u8 sub_14020A9A0(u64 val);
 extern void* sub_141484700(const void* guid, u32 mask, const char* file, u64 line);

@@ -386,7 +386,8 @@ extern u64 db2_get_bitfield_64(void* meta, const void* row); // 0x140864340
 extern u32 w91b_db2_fk_count_140863810(void* tbl, u32 fk); // 0x140864410
 extern u8 w91b_db2_has_fk_140869b00(void* tbl, u32 id); // 0x14086A700
 extern void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
-extern void* w90c_taxi_pick_141484700(void* sub, i32 kind, const char* file, i32 line); // 0x141485300
+extern "C" std::uint8_t* w90c_taxi_pick_141484700(const void* g, std::uint32_t flag, const char* file, std::int32_t line); // 0x141485300
+static inline void* Adapt_w90c_taxi_pick_141484700(void* _a0, i32 _a1, const char* _a2, i32 _a3) { return reinterpret_cast<void*>(w90c_taxi_pick_141484700(reinterpret_cast<const void*>(_a0), static_cast<std::uint32_t>(_a1), _a2, static_cast<std::int32_t>(_a3))); }
 extern void w91b_lua_pushstr_14058fc10(void* L, const char* s); // 0x140590810
 extern void lua_pushnum_14058fbf0(void* L, double val); // 0x1405907F0
 extern void w91b_lua_pushnil_14058fbd0(void* L); // 0x1405907D0
@@ -670,7 +671,7 @@ void UnitDisplayApplySpellVisualEffect(W93dUnitVisRec* unit, const W93dSpellVisP
         (unit->guid.lo != p->g3.lo || unit->guid.hi != p->g3.hi)) {
         const i32 kind = aurora_fs_available_14020a9a0() ? 1 : 0;
         W93dWowGuid g = p->g3;
-        target = static_cast<W93dUnitVisRec*>(w90c_taxi_pick_141484700(&g, kind, kUnitDispPath, 9123));
+        target = static_cast<W93dUnitVisRec*>(Adapt_w90c_taxi_pick_141484700(&g, kind, kUnitDispPath, 9123));
     }
     if (!target) return;
     char dummy = 0;

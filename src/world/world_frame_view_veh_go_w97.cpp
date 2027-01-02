@@ -124,7 +124,8 @@ extern i32 w91c_now_ms_14097aa80(); // 0x14097B680
 extern std::uint8_t w97k_include_all_1410c5660(); // 0x1410C6260
 extern bool aurora_fs_available_14020a9a0(); // 0x14020B5A0
 extern std::uint8_t* w90c_taxi_pick_141484700(const void* g, std::uint32_t flag, const char* file, std::int32_t line); // 0x141485300
-extern std::uint8_t* w90_taxi_lookup_141484770(const W97kGuid* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
+extern "C" std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
+static inline std::uint8_t* Adapt_w90_taxi_lookup_141484770(const W97kGuid* _a0, std::uint32_t _a1, const char* _a2, std::int32_t _a3) { return w90_taxi_lookup_141484770(reinterpret_cast<const void*>(_a0), _a1, _a2, _a3); }
 extern std::uint8_t w97k_obj_hidden_141295be0(void* obj); // 0x1412967E0
 extern std::uint8_t w97k_obj_b30_141295c10(void* obj); // 0x141296810
 extern std::uint8_t w97k_obj_b31_141295900(void* obj); // 0x141296500
@@ -555,7 +556,7 @@ bool VehiclePassengerUpdate(u8* vp) {
     u8 key_tmp = 0;
     u8* rec = rec_id ? Adapt_w90_spell_get_record_1408644b0(g_w97k_db_veh_142ccbe50, rec_id, 0, &key_tmp) : nullptr;
     bool has_g64 = (*w97_at<u64>(vp, 64) >> 58) != 0;
-    u8* host = w90_taxi_lookup_141484770(reinterpret_cast<const W97kGuid*>(vp + (has_g64 ? 56 : 40)), 8, kVehPassFile, has_g64 ? 1457 : 1459);
+    u8* host = Adapt_w90_taxi_lookup_141484770(reinterpret_cast<const W97kGuid*>(vp + (has_g64 ? 56 : 40)), 8, kVehPassFile, has_g64 ? 1457 : 1459);
     *w97_at<u32>(vp, 24) &= ~0x10u;
 
     u8* unit = *w97_at<u8*>(vp, 16);
@@ -664,7 +665,7 @@ bool VehiclePassengerUpdate(u8* vp) {
         if ((vp[24] & 0x20u) == 0) w97k_veh_setup_1413cdf60(vp, rec, so);
         bool attached = false;
         if (*w97_at<u64>(vp, 48) >> 58) {
-            u8* seat_host = w90_taxi_lookup_141484770(w97_at<const W97kGuid>(vp, 40), 8, kVehPassFile, 1610);
+            u8* seat_host = Adapt_w90_taxi_lookup_141484770(w97_at<const W97kGuid>(vp, 40), 8, kVehPassFile, 1610);
             if (seat_host) {
                 u8* seat = static_cast<u8*>(w97k_veh_seat_1413bdf00(seat_host, vp[72]));
                 attach_so = (*reinterpret_cast<GetSoFn>((*reinterpret_cast<void***>(seat_host))[95]))(seat_host);
@@ -794,7 +795,7 @@ void GameObjectTransportUpdate(u64* go, i32 cur_time, u32 dt) {
         if (sync_flag != 0 && prev_state != -1) {
             W97kGuid g{};
             std::memcpy(&g, w97k_wf_cur_141ba0ad0() + 152, sizeof(g));
-            u8* obj = w90_taxi_lookup_141484770(&g, 1, kGameObjFile, 2462);
+            u8* obj = Adapt_w90_taxi_lookup_141484770(&g, 1, kGameObjFile, 2462);
             w97k_go_dbg_begin_141a52800(reinterpret_cast<void*>(w97k_go_dbg_cb_1402347d0), 0);
             w97k_go_dbg_tag_140233480(*reinterpret_cast<u32*>(*w97_at<u8*>(go[1], 16) + 16), old_b);
             void* dbg_scene = w93d_world_ctx_140213fe0();
