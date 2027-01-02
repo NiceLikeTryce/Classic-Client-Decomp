@@ -85,7 +85,7 @@ static_assert(offsetof(HeightCollector, grow_step) == 0x2C8);
 static_assert(offsetof(HeightCollector, min_z) == 0x350);
 static_assert(offsetof(HeightCollector, enabled) == 0x3F8);
 
-inline void ensure_capacity(HeightCollector* col, std::uint32_t needed, void* (*alloc_fn)(int32_t, int32_t, const char*, uint32_t, int32_t, int32_t), void (*free_fn)(void*, const char*, int32_t, uint32_t), const char* tag) {
+inline void ensure_capacity(HeightCollector* col, std::uint32_t needed, void* (*alloc_fn)(size_t, uint32_t, const char*, uint32_t, uint32_t, uint32_t), void (*free_fn)(void*, const char*, int32_t, uint32_t), const char* tag) {
     if (needed <= col->capacity) {
         return;
     }
@@ -112,7 +112,7 @@ inline void ensure_capacity(HeightCollector* col, std::uint32_t needed, void* (*
     col->items = nullptr;
     col->capacity = needed;
     if (needed != 0) {
-        col->items = static_cast<HeightTileObj**>(alloc_fn(static_cast<int32_t>(needed * sizeof(HeightTileObj*)), 8, nullptr, 0u, -7, 0));
+        col->items = static_cast<HeightTileObj**>(alloc_fn(static_cast<size_t>(needed * sizeof(HeightTileObj*)), 8, nullptr, 0u, -7, 0));
     }
     if (old_items != nullptr) {
         const std::uint32_t copy_n = std::min(needed, col->count);
@@ -131,7 +131,7 @@ extern void sub_141AECD60(void* frustum, void* out_box, std::uint32_t zero_flag)
 extern void sub_141AECEC0(void* frustum, const void* box, HeightBoundsRect* out_rect); // 0x141aecec0
 extern HeightTileGrid* sub_141A4DC60(void* mgr, std::int32_t gx, std::int32_t gy); // 0x141a4dc60
 extern void sub_141B0EB80(HeightTileObj* obj); // 0x141b0eb80
-extern void* sub_14020B0A0(int32_t sz, int32_t align, const char* file, uint32_t hash, int32_t line, int32_t flags); // 0x14020b0a0
+extern void* sub_14020B0A0(size_t size, uint32_t align, const char* file, uint32_t hash, uint32_t line, uint32_t flags); // 0x14020b0a0
 extern void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags); // 0x14020b190
 extern const char g_tag_height_tiles_142c3ef70[]; // 0x142c3ef70
 

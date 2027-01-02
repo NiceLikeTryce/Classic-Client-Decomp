@@ -42,7 +42,7 @@ static_assert(offsetof(UnitUpdateMgr, secondaryHead) == 0x1C8, "secondaryHead of
 
 } // namespace
 
-extern "C" void sub_1401FE520(void* guid);
+extern "C" void sub_1401FE520(const void* guid);
 extern "C" void* sub_14148A8A0(void* mgr, const void* guid);
 
 extern "C" UnitUpdateMgr* g_unit_update_mgr;

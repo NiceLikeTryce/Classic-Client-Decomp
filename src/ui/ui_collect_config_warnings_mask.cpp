@@ -35,7 +35,7 @@ extern "C" uint8_t sub_1406D5380();
 extern "C" int32_t sub_1406D54A0();
 extern "C" int32_t sub_1406D49D0();
 extern "C" void sub_141719E30(UiWarningBuilder* builder, uint8_t warningCode);
-extern "C" void sub_14020B190(void* ptr, uint64_t typeTag, int32_t tag, uint64_t arg3);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
 
 extern "C" UiConfigState* g_ui_config_state;
 
@@ -76,7 +76,7 @@ extern "C" uint64_t ui_collect_config_warnings_mask() {
     }
 
     if ((vec.capacityAndFlag & 0x8000000000000000ULL) == 0) {
-        sub_14020B190(vec.data, reinterpret_cast<uintptr_t>(".?AW4ConfigurationWarning@@"), -6, 0);
+        sub_14020B190(vec.data, reinterpret_cast<const char*>(".?AW4ConfigurationWarning@@"), -6, 0);
     }
     return mask;
 }

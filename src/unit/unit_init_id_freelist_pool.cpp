@@ -17,7 +17,7 @@ static_assert(sizeof(UnitIdListNode) == 0x18, "UnitIdListNode size");
 
 } // namespace
 
-extern "C" void* sub_14020B0A0(size_t size, uint32_t flags, const char* file, int32_t line, uint32_t hash);
+extern "C" void* sub_14020B0A0(size_t size, uint32_t align, const char* file, uint32_t hash, uint32_t line, uint32_t flags);
 extern "C" void sub_142528520(uint8_t* outBuf, uint32_t len);
 extern "C" void sub_1420F8DA0(void* dst, const uint8_t* src, uint32_t len);
 extern "C" void sub_141516840();
@@ -52,7 +52,7 @@ extern "C" void unit_init_id_freelist_pool() {
     static constexpr const char* kTypeTag = ".?AU?$list_node@G@blz@@";
     for (uint16_t id = 1u; id <= 0x400u; ++id) {
         uint32_t hash = fnv1a_node_tag(kTypeTag);
-        auto* node = static_cast<UnitIdListNode*>(sub_14020B0A0(0x18u, 0xBu, kTypeTag, -6, hash));
+        auto* node = static_cast<UnitIdListNode*>(sub_14020B0A0(0x18u, 0xBu, kTypeTag, hash, static_cast<uint32_t>(-6), 0u));
         if (node != nullptr) {
             node->id = id;
             UnitIdListNode* oldHead = g_unit_id_freelist.next;

@@ -68,6 +68,10 @@ static inline uint64_t HashUnsigned32(uint32_t key) {
     return v;
 }
 
+extern "C" void* sub_14020B0A0(size_t size, uint32_t align, const char* tag, uint32_t tagHash, uint32_t line, uint32_t flags);
+extern "C" void sub_1404FFA10(void* dst, int32_t val, size_t size);
+extern "C" void sub_14020B190(void* ptr, const char* tag, int32_t line, uint32_t flags);
+
 template <bool SignedKey>
 static inline void RehashMap32(GenericHashMap* map, uint64_t minBuckets, const char* bucketTag) {
     const float load = map->maxLoadFactor;
@@ -88,13 +92,9 @@ static inline void RehashMap32(GenericHashMap* map, uint64_t minBuckets, const c
         return;
     }
 
-    extern void* sub_14020B0A0(uint64_t size, uint32_t align, const char* tag, uint32_t tagHash, int32_t line, uint32_t flags);
-    extern void sub_1404FFA10(void* dst, int32_t val, uint64_t size);
-    extern void sub_14020B190(void* ptr, const char* tag, int32_t line, uint32_t flags);
-
     const uint64_t allocBytes = newCount * sizeof(GenericHashNode*);
     GenericHashNode** newBuckets = static_cast<GenericHashNode**>(
-        sub_14020B0A0(allocBytes, 0x0B, bucketTag, Fnv1a(bucketTag), -6, 0));
+        sub_14020B0A0(allocBytes, 0x0B, bucketTag, Fnv1a(bucketTag), static_cast<uint32_t>(-6), 0));
     if (newCount != 0) {
         sub_1404FFA10(newBuckets, 0, allocBytes & ~7ULL);
     }

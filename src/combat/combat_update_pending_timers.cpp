@@ -47,8 +47,8 @@ static_assert(offsetof(CombatTimerOwner, nextWakeMs) == 0x458, "nextWakeMs offse
 extern "C" {
 extern uint32_t sub_14097AA80();                                                          // 0x14097AA80
 extern uint32_t sub_1410FA230(CombatTimerOwner* owner, int32_t slot);                     // 0x1410FA230
-extern uint8_t sub_14020A9A0();                                                           // 0x14020A9A0
-extern void* sub_141484700(const void* guid, int32_t mask, const char* file, int32_t ln); // 0x141484700
+extern bool sub_14020A9A0();                                                              // 0x14020A9A0
+extern void* sub_141484700(const void* guid, int32_t mask, const char* file, uint32_t ln); // 0x141484700
 extern void sub_14129AB00(void* target, const void* payload);                             // 0x14129AB00
 extern void sub_1410FAA10(CombatTimerNode* node, uint32_t arg);                           // 0x1410FAA10
 }

@@ -7,8 +7,8 @@
 
 extern "C" int32_t sub_1402E5FF0(int32_t parsed);
 extern "C" uint8_t sub_141637F10(int32_t bagIdx);
-extern "C" void* sub_1423759E0(int32_t bagIdx);
-extern "C" uint8_t sub_142375980(void* obj, uint32_t arg1, uint32_t mask);
+extern "C" void* sub_1423759E0(uint32_t id);
+extern "C" bool sub_142375980(void* a, uint32_t b, uint32_t c);
 extern "C" void sub_141635460(int32_t* outSlot);
 extern "C" uint32_t sub_14110C2E0();
 extern "C" void* sub_141635E20(int32_t bagIdx, uint32_t contextId);

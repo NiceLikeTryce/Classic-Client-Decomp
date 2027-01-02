@@ -50,7 +50,7 @@ struct UiFlagTreeHead {
 } // namespace
 
 extern "C" void* sub_141268AF0();
-extern "C" void* sub_1408638B0(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" uint8_t* sub_1408638B0(void* table, int32_t id, uint32_t flags, void* outHandle);
 extern "C" uint8_t sub_1409E4BF0(void* rec);
 extern "C" int32_t sub_141245368(UiPlayerObj* player);
 extern "C" int32_t sub_1416C58D0(uint32_t flagId);
@@ -68,7 +68,7 @@ extern "C" void ui_query_class_unlock_flags(uint8_t* outFlagA, uint8_t* outFlagB
     }
 
     uint32_t outIdx = 0;
-    auto* classRec = static_cast<UiClassDbRec*>(sub_1408638B0(g_ui_class_db, static_cast<uint32_t>(player->sub->classId), 0u, &outIdx));
+    auto* classRec = reinterpret_cast<UiClassDbRec*>(sub_1408638B0(g_ui_class_db, static_cast<uint32_t>(player->sub->classId), 0u, &outIdx));
     if (classRec == nullptr) {
         *outFlagA = 0u;
         *outFlagB = 0u;

@@ -5,7 +5,7 @@
 extern "C" void sub_1415324E0(void* chan);
 extern "C" void sub_141524930(void* chan);
 extern "C" void sub_141532A30(void* chan);
-extern "C" void sub_141524110(void* chan, void* outA, const uint32_t* outB);
+extern "C" void sub_141524110(void* a, void* b, const void* c);
 
 namespace {
 

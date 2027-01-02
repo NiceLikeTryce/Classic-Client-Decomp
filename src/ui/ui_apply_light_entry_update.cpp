@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-extern "C" void sub_1414C5880(void** subObj, uint8_t flag);
+extern "C" void sub_1414C5880(void** slot, bool release);
 extern "C" void sub_141B83CF0(void* target, const void* arg);
 extern "C" void sub_141B83CC0(void* target, const void* arg);
 

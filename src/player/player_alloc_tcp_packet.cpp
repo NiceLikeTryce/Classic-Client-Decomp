@@ -32,7 +32,7 @@ struct PlayerTcpPool {
 static_assert(offsetof(PlayerTcpPool, linkOffset) == 0x60, "linkOffset offset");
 static_assert(offsetof(PlayerTcpPool, freeHead) == 0x70, "freeHead offset");
 
-extern "C" void* sub_14020B0A0(size_t bytes, uint32_t tag, const char* file, int32_t line, uint32_t flags);
+extern "C" void* sub_14020B0A0(size_t size, uint32_t align, const char* file, uint32_t hash, uint32_t line, uint32_t flags);
 
 static uint32_t HashFnv1a(const char* text) {
     uint32_t h = 0x811C9DC5u;
@@ -81,7 +81,8 @@ PlayerTcpPacket* Player_AllocTcpPacket(PlayerTcpPool* pool, uint32_t requestedSi
         static_cast<size_t>(allocCap) + 0x34u,
         0x13u,
         file,
-        0xE4B,
+        hash,
+        0xE4Bu,
         0u));
     pkt->slot00 = 0;
     pkt->slot08 = 0;

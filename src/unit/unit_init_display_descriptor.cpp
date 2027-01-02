@@ -65,7 +65,7 @@ struct UnitDisplayMgr {
 
 } // namespace
 
-extern "C" const uint32_t* sub_1414FD4C0(uint8_t* outBuf, uint32_t kind);
+extern "C" const uint8_t* sub_1414FD4C0(const void* desc, uint32_t flag);
 extern "C" uint64_t* sub_1403E77D0(void* src, void* key);
 extern "C" void sub_1403E74B0(UnitDisplayNameBuf* nameBuf, uint32_t flags);
 extern "C" void sub_1414EC6D0(void* obj);

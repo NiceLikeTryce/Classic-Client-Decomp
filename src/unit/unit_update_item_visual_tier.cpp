@@ -34,12 +34,12 @@ static_assert(offsetof(UnitModLookupBuf, resolvedTier) == 0x70, "resolvedTier of
 
 } // namespace
 
-extern "C" void* sub_1408638B0(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
-extern "C" void* sub_140884F80(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" uint8_t* sub_1408638B0(void* table, int32_t id, uint32_t flags, void* outHandle);
+extern "C" void* sub_140884F80(void* table, uint32_t id, uint32_t flags, void* outHandle);
 extern "C" void sub_1407E4C60(void* rec);
 extern "C" void sub_1407E4E60(void* rec);
 extern "C" void sub_1409A5650(void* outBuf, const UnitItemAppearanceKey* key);
-extern "C" void* sub_1409AA4E0(void* buf);
+extern "C" void* sub_1409AA4E0(void* rec);
 extern "C" void sub_14248C6F0(UnitModLookupBuf* buf);
 extern "C" uint32_t sub_1409A8050(UnitModLookupBuf* buf, uint32_t modId);
 extern "C" uint32_t sub_14070D180(uint32_t itemId, uint32_t tierValue);

@@ -5,15 +5,15 @@
 
 #include <cstdint>
 
-extern "C" void* sub_14020B0A0(uint32_t size, uint32_t flags, const char* file, uint32_t line, uint32_t hash);
+extern "C" void* sub_14020B0A0(size_t size, uint32_t align, const char* file, uint32_t hash, uint32_t line, uint32_t flags);
 extern "C" void* sub_14110F7F0(void* mem);
-extern "C" void sub_1404FFA10(void* dst, int32_t val, uint64_t size);
+extern "C" void sub_1404FFA10(void* dst, int32_t val, size_t size);
 extern "C" void* sub_1406CCF60(const char* name);
 extern "C" void sub_141103430();
 extern "C" void sub_141101D50();
 extern "C" void sub_140860A60(void* slot, void (*cb)(), uint64_t arg2);
 extern "C" void sub_141106D40(uint32_t arg0);
-extern "C" void sub_1401FE520(void*);
+extern "C" void sub_1401FE520(const void*);
 
 extern "C" void sub_1410BC880();
 extern "C" void sub_1410BD6C0();
@@ -111,7 +111,7 @@ extern "C" void combat_init_spell_subsystem() {
     }
 
     uint32_t hash = combat_fnv1a_spell_file(__FILE__);
-    void* mem = sub_14020B0A0(0x28u, 3u, __FILE__, 0x2DEA, hash);
+    void* mem = sub_14020B0A0(0x28u, 3u, __FILE__, hash, 0x2DEAu, 0u);
     g_spell_mgr_instance = sub_14110F7F0(mem);
 
     g_spell_hdr_a[0] = 0;

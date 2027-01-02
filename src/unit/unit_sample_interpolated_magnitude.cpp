@@ -28,18 +28,18 @@ static_assert(offsetof(UnitInterpolatorState, mode) == 0x898, "mode offset");
 
 } // namespace
 
-extern "C" float sub_14085A9C0(uint32_t easingType, float progress);
+extern "C" float sub_14085A9C0(const void* a, float b);
 
 extern "C" uint8_t unit_sample_interpolated_magnitude(const UnitInterpolatorState* state, float* outValue) {
     *outValue = 0.0f;
     uint32_t mode = state->mode;
     if (mode == 0u || mode == 4u) {
-        float t = (state->easingType == 0u) ? 0.0f : sub_14085A9C0(state->easingType, 0.0f);
+        float t = (state->easingType == 0u) ? 0.0f : sub_14085A9C0(reinterpret_cast<const void*>(static_cast<uintptr_t>(state->easingType)), 0.0f);
         *outValue = (state->startY - state->startX) * t + state->startX;
         return 1u;
     }
     if (mode == 1u) {
-        float t = (state->easingType == 0u) ? 0.0f : sub_14085A9C0(state->easingType, 0.0f);
+        float t = (state->easingType == 0u) ? 0.0f : sub_14085A9C0(reinterpret_cast<const void*>(static_cast<uintptr_t>(state->easingType)), 0.0f);
         float vx = (state->endX - state->startX) * t + state->startX;
         float vy = (state->endY - state->startY) * t + state->startY;
         float vz = (state->endZ - state->startZ) * t + state->startZ;

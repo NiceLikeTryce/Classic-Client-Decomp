@@ -36,7 +36,7 @@ static_assert(offsetof(CombatAuraFlagMap, isLocalFlag) == 0xB0, "isLocalFlag off
 
 } // namespace
 
-extern "C" CombatGuid128* sub_141268770();
+extern "C" const void* sub_141268770();
 extern "C" uint8_t sub_1410CACE0(int32_t key, uint32_t mode, uint8_t isLocal);
 
 extern "C" uint8_t combat_query_unit_aura_flag(CombatAuraFlagMap* map, int32_t key, uint32_t mode) {
@@ -45,7 +45,7 @@ extern "C" uint8_t combat_query_unit_aura_flag(CombatAuraFlagMap* map, int32_t k
         queryGuid = map->ownerGuid;
     }
 
-    CombatGuid128* localGuid = sub_141268770();
+    const CombatGuid128* localGuid = static_cast<const CombatGuid128*>(sub_141268770());
     if (localGuid->lo == queryGuid.lo && localGuid->hi == queryGuid.hi) {
         return sub_1410CACE0(key, mode, map->isLocalFlag);
     }

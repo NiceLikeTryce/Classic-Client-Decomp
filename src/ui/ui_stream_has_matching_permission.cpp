@@ -42,22 +42,22 @@ static_assert(offsetof(UiClubManager, buckets) == 0x228, "buckets offset");
 
 } // namespace
 
-extern "C" void* sub_141926120(void* mgr, void* clubId);
+extern "C" void* sub_141926120(void* ctx, uint64_t a);
 extern "C" void* sub_141BB2730();
-extern "C" void sub_141BD8BC0(void* svc, void* outMemberId, void* clubId);
-extern "C" uint64_t sub_1401FEC30(const uint32_t* keyPtr);
+extern "C" void sub_141BD8BC0(void* a, void* b, uint64_t c);
+extern "C" uint32_t sub_1401FEC30(const void* keyPtr);
 
 extern "C" uint8_t ui_stream_has_matching_permission(
     void* mgr,
     void* clubId,
     const UiPermList* required) {
-    UiClubManager* club = static_cast<UiClubManager*>(sub_141926120(mgr, clubId));
+    UiClubManager* club = static_cast<UiClubManager*>(sub_141926120(mgr, reinterpret_cast<uint64_t>(clubId)));
     if (club == nullptr) {
         return 0u;
     }
 
     uint32_t memberBuf[4]{};
-    sub_141BD8BC0(sub_141BB2730(), memberBuf, clubId);
+    sub_141BD8BC0(sub_141BB2730(), memberBuf, reinterpret_cast<uint64_t>(clubId));
     uint32_t memberKey = memberBuf[0];
 
     UiClubMemberNode** buckets = club->buckets;

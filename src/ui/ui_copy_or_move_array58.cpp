@@ -24,7 +24,7 @@ struct UIArray58 {
 static_assert(offsetof(UIArray58, inlineBuf) == 0x18, "inlineBuf offset");
 
 extern "C" {
-extern void* sub_14020B0A0(size_t bytes, uint32_t tag, const char* file, int32_t line, uint32_t flags); // 0x14020B0A0
+extern void* sub_14020B0A0(size_t bytes, uint32_t tag, const char* file, uint32_t hash, uint32_t line, uint32_t flags); // 0x14020B0A0
 extern void sub_140294FA0(void* dstSub, const void* srcSub);                                            // 0x140294FA0
 }
 
@@ -50,7 +50,7 @@ extern "C" UIArray58* UI_CopyOrMoveArray58(UIArray58* dst, UIArray58* src) {
     uint64_t count = src->count;
     if (count > 30ull) {
         dst->data = static_cast<UIElem58*>(
-            sub_14020B0A0(static_cast<size_t>(count) * sizeof(UIElem58), 0x0B, "ui_array58", -6, 0));
+            sub_14020B0A0(static_cast<size_t>(count) * sizeof(UIElem58), 0x0B, "ui_array58", 0u, static_cast<uint32_t>(-6), 0u));
         dst->capAndFlags = count & kCapMask;
     }
 

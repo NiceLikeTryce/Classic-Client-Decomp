@@ -10,7 +10,7 @@ extern void* w98e_memcpy_1404ff230(void* dst, const void* src, uint64_t n); // 0
 extern int32_t sub_14050F884(const char* a, const char* b); // 0x14050F884
 extern int32_t sub_140590100(void*, int32_t); // 0x140590100
 extern int sub_140590130(void*, int); // 0x140590130
-extern const char* sub_140591520(void*, int32_t, size_t*); // 0x140591520
+extern void sub_140591520(void* L, const char* fmt, ...); // 0x140591520
 extern double sub_1405915C0(void*, int32_t); // 0x1405915C0
 extern void sub_140592120(void* L, const char* fmt, ...); // 0x140592120
 extern uint8_t g_data_1427F7B70[]; // 0x1427F7B70

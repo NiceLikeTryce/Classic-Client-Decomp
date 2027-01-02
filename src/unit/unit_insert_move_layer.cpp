@@ -12,7 +12,7 @@ extern void sub_14130FA50(void* arr); // 0x14130FA50
 extern float sub_141310300(void* owner, void* layer); // 0x141310300
 extern void sub_141318C80(void* arr, uint32_t add); // 0x141318C80
 extern int32_t sub_14131E030(void* owner, void* layer, float weight, uint32_t zero); // 0x14131E030
-extern uint32_t sub_141A56650(void* model); // 0x141A56650
+extern bool sub_141A56650(const void* obj, uint32_t tag); // 0x141A56650
 }
 
 namespace {
@@ -68,7 +68,7 @@ extern "C" void UnitInsertMoveLayer(MoveOwner* owner, MoveLayer* layer, MoveLaye
         if ((owner->flags & 0x80u) != 0) {
             dur = owner->duration;
         } else if (owner->model && sub_14036C7E0(owner->model)) {
-            dur = sub_141A56650(owner->model);
+            dur = static_cast<uint32_t>(sub_141A56650(owner->model, 0u));
         }
         layer->duration = dur;
     } else {

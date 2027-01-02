@@ -1,100 +1,77 @@
-// 0x1412a7290 (271B) - unit_create_display_transition  [real=0x1412a7290]
-// Matches 0x1412a7290: allocates a CUnitDisplayTransition_Base instance from the pool, assigns a nonzero id, registers it, and initializes it.
-
 #include "wow/unit.h"
 
-#include <cstdint>
-#include <cstring>
-
-namespace {
-
-struct UnitDisplayTransition {
-    void* vtbl;
-    uint32_t id;
-    uint8_t payload[0x14];
-    uint8_t flags;
-    uint8_t pad21[7];
-    void* owner;
-    uint64_t nextLink;
-    uint64_t prevLink;
-    uint64_t listTag;
-    uint8_t handle48[4];
-    uint32_t state4C;
-    uint8_t handleFlags;
-    uint8_t pad51[7];
-    uint64_t targetContext;
+struct DisplayTransitionObj {
+    void* vtable;      // 0x00
+    uint32_t handleId; // 0x08
+    uint64_t slot0C;   // 0x0C
+    uint64_t slot14;   // 0x14
+    uint32_t slot1C;   // 0x1C
+    uint8_t flags20;   // 0x20
+    uint8_t pad21[0x0F];
+    uint64_t slot30;   // 0x30
+    uint64_t slot38;   // 0x38
+    uint64_t slot40;   // 0x40
+    uint8_t subObj[4]; // 0x48
+    uint32_t slot4C;   // 0x4C
+    uint8_t flags50;   // 0x50
+    uint8_t pad51[0x07];
+    uint64_t slot58;   // 0x58
 };
-static_assert(offsetof(UnitDisplayTransition, id) == 0x08, "id offset");
-static_assert(offsetof(UnitDisplayTransition, payload) == 0x0C, "payload offset");
-static_assert(offsetof(UnitDisplayTransition, flags) == 0x20, "flags offset");
-static_assert(offsetof(UnitDisplayTransition, owner) == 0x28, "owner offset");
-static_assert(offsetof(UnitDisplayTransition, handle48) == 0x48, "handle48 offset");
-static_assert(offsetof(UnitDisplayTransition, state4C) == 0x4C, "state4C offset");
-static_assert(offsetof(UnitDisplayTransition, handleFlags) == 0x50, "handleFlags offset");
-static_assert(offsetof(UnitDisplayTransition, targetContext) == 0x58, "targetContext offset");
 
-struct UnitTransRegItem {
-    uint32_t id;
+struct TransitionMapEntry {
+    uint32_t handleId;
     uint32_t pad04;
-    UnitDisplayTransition* ptr;
+    DisplayTransitionObj* object;
 };
 
-} // namespace
+extern uint8_t g_displayTransitionPool_142F8FEE8[]; // 0x142F8FEE8
+extern uint32_t g_nextTransitionId_142F8FF50;       // 0x142F8FF50
+extern void* g_transitionBaseVtable_1427C3E50;      // 0x1427C3E50
+extern void* g_transitionVtable_1427C3E78;          // 0x1427C3E78
+extern uint8_t g_transitionRegistry_142BA7790[];    // 0x142BA7790
 
-extern "C" UnitDisplayTransition* sub_142362A20(void* pool, uint32_t zero, const char* rttiTag, int32_t tag, uint32_t flag);
-extern "C" void sub_1412A6680(void* map, void* outIter, const UnitTransRegItem* item);
-extern "C" void sub_14022DC70(void* handle);
-extern "C" uint8_t sub_1412A73A0(UnitDisplayTransition* obj, void* owner, const uint8_t* payload);
+// 0x142362A20
+extern "C" void* sub_142362A20(void* a, uint32_t b, const char* c, int32_t d, uint32_t e);
+// 0x1412A6680
+extern "C" void sub_1412A6680(void* registry, uint64_t* outToken, const TransitionMapEntry* entry);
+// 0x14022DC70
+extern "C" void sub_14022DC70(void* subObj);
+// 0x1412A73A0
+extern "C" bool sub_1412A73A0(DisplayTransitionObj* obj, void* argA, void* argB);
 
-extern "C" uint8_t g_unit_trans_pool[];
-extern "C" uint32_t g_unit_trans_next_id;
-extern "C" uint8_t g_unit_trans_map[];
-extern "C" void* g_unit_trans_base_vtbl;
-extern "C" void* g_unit_trans_vtbl;
+// 0x1412a7190 (250B) - unit_create_display_transition
+extern "C" DisplayTransitionObj* sub_1412A7190(void* argA, void* argB) {
+    const char* tag = ".?AVCUnitDisplayTransition_Base@@";
+    auto* obj = static_cast<DisplayTransitionObj*>(sub_142362A20(g_displayTransitionPool_142F8FEE8, 0, tag, -2, 1));
+    obj->vtable = &g_transitionBaseVtable_1427C3E50;
 
-extern "C" UnitDisplayTransition* unit_create_display_transition(void* owner, const uint8_t* payload) {
-    UnitDisplayTransition* obj = sub_142362A20(
-        g_unit_trans_pool,
-        0u,
-        ".?AVCUnitDisplayTransition_Base@@",
-        -2,
-        1u);
-
-    obj->vtbl = &g_unit_trans_base_vtbl;
-    uint32_t id = g_unit_trans_next_id;
-    do {
-        if (id == 0u) {
-            ++id;
-        }
-    } while (id == 0u);
-    obj->id = id;
-    g_unit_trans_next_id = id + 1u;
-
-    obj->flags = static_cast<uint8_t>((obj->flags & 0xFDu) | 1u);
-    for (uint32_t i = 0; i < 0x14u; ++i) {
-        obj->payload[i] = 0u;
+    uint32_t nextId = g_nextTransitionId_142F8FF50;
+    if (nextId == 0) {
+        nextId = 1;
+        g_nextTransitionId_142F8FF50 = 2;
+        obj->handleId = 1;
+    } else {
+        obj->handleId = nextId;
+        g_nextTransitionId_142F8FF50 = nextId + 1;
     }
 
-    UnitTransRegItem reg{};
-    reg.id = obj->id;
-    reg.ptr = obj;
-    uint8_t iterBuf[0x10]{};
-    sub_1412A6680(g_unit_trans_map, iterBuf, &reg);
+    obj->flags20 = static_cast<uint8_t>((obj->flags20 & 0xFDu) | 1u);
+    obj->slot0C = 0;
+    obj->slot14 = 0;
+    obj->slot1C = 0;
 
-    obj->vtbl = &g_unit_trans_vtbl;
-    obj->nextLink = 0;
-    obj->prevLink = 0;
-    obj->listTag = 0;
-    sub_14022DC70(obj->handle48);
-    obj->handleFlags &= 0xFEu;
-    obj->state4C = 0u;
-    obj->targetContext = 0;
+    TransitionMapEntry entry = {obj->handleId, 0, obj};
+    uint64_t token = 0;
+    sub_1412A6680(g_transitionRegistry_142BA7790, &token, &entry);
 
-    if (sub_1412A73A0(obj, owner, payload) == 0u) {
-        obj = nullptr;
-    }
+    obj->vtable = &g_transitionVtable_1427C3E78;
+    obj->slot30 = 0;
+    obj->slot38 = 0;
+    obj->slot40 = 0;
+    sub_14022DC70(obj->subObj);
+    obj->flags50 &= 0xFEu;
+    obj->slot4C = 0;
+    obj->slot58 = 0;
 
-    obj->owner = owner;
-    std::memcpy(obj->payload, payload, 0x18u);
-    return obj;
+    return sub_1412A73A0(obj, argA, argB) ? obj : nullptr;
 }

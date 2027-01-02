@@ -43,13 +43,13 @@ static_assert(offsetof(UiChannelIdCache, buckets) == 0x118, "buckets offset");
 
 } // namespace
 
-extern "C" void sub_1404E9710(uint64_t* outHash, const char* data, uint64_t length, uint32_t seed);
-extern "C" UiChannelIdNode** sub_140382960(void* map, UiChannelIdNode** bucket, const UiStringView* key);
+extern "C" void sub_1404E9710(uint64_t* outHash, const void* data, uint64_t len, uint64_t seed);
+extern "C" void** sub_140382960(void* map, void* slot, const void* key);
 extern "C" void* sub_141BB34E0();
 extern "C" void* sub_141BEC630(void* svc, const UiStringView* key);
 extern "C" void* sub_141BC5F00(void* handle);
 extern "C" void* sub_14191E920(void* reverseMap, const uint32_t* idPtr);
-extern "C" void sub_140200320(void* dstStr, const char* data, uint64_t length);
+extern "C" void sub_140200320(void* dst, const char* src, uint64_t len);
 extern "C" uint32_t* sub_14191EAF0(void* map, const UiStringView* key);
 
 extern "C" UiServiceInfo* g_ui_default_channel_service;
@@ -59,7 +59,7 @@ extern "C" uint32_t ui_get_or_create_channel_id(UiChannelIdCache* cache, const U
         uint64_t hash = 0u;
         sub_1404E9710(&hash, key->data, key->length, 0u);
         uint64_t idx = hash & (cache->bucketCount - 1u);
-        UiChannelIdNode** slot = sub_140382960(&cache->bucketCount, &cache->buckets[idx], key);
+        auto** slot = reinterpret_cast<UiChannelIdNode**>(sub_140382960(&cache->bucketCount, &cache->buckets[idx], key));
         if (*slot != nullptr) {
             return (*slot)->channelId;
         }

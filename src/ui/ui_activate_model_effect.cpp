@@ -33,7 +33,7 @@ struct UiVec3 {
 } // namespace
 
 extern "C" uint32_t sub_14097AA80();
-extern "C" uint8_t sub_14152A080();
+extern "C" bool sub_14152A080();
 extern "C" uint32_t sub_1415256F0(uint32_t soundId);
 extern "C" void sub_141A56DA0(
     void* handle,

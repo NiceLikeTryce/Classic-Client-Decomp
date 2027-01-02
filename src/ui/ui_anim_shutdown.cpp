@@ -6,7 +6,7 @@ extern "C" {
 extern void w98d_free_14020b190(void* p, const char* file, int32_t line); // 0x14020BD90
 extern void sub_140270D80(void*); // 0x140270D80
 extern void sub_1406CFA20(int, const char*, uint32_t, uint32_t, uint32_t, int32_t); // 0x1406CFA20
-extern int8_t sub_14174BC00(void*); // 0x14174BC00
+extern uint16_t sub_14174BC00(uint8_t*); // 0x14174BC00
 extern uint32_t sub_14174D960(void*); // 0x14174D960
 extern uint32_t sub_14174DCE0(void*); // 0x14174DCE0
 extern uint32_t sub_14174E0B0(void*); // 0x14174E0B0

@@ -23,7 +23,7 @@ static_assert(sizeof(UiChannelEntry) == 0x160, "UiChannelEntry size");
 
 } // namespace
 
-extern "C" int32_t sub_14020B8F0(const char* lhs, const char* rhs, uint32_t maxLen);
+extern "C" int32_t sub_14020B8F0(const char* a, const char* b, int64_t n);
 
 extern "C" uint32_t g_ui_channel_slot_count;
 extern "C" UiChannelSlot g_ui_channel_slots[];

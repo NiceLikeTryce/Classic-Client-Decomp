@@ -28,7 +28,7 @@ static_assert(offsetof(UnitOffsetOwner, typeId) == 0x20, "typeId offset");
 
 extern "C" void* sub_141484770(const void* guid, uint32_t typeMask, const char* file, uint32_t line);
 extern "C" const UnitVec3* sub_1412B6980(UnitOffsetOwner* owner, UnitVec3* outPos);
-extern "C" void sub_14159A530(void* outVec, const void* inVec);
+extern "C" void sub_14159A530(void* dst, const void* src);
 
 extern "C" const uint32_t g_unit_type_flags[];
 

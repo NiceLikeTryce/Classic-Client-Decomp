@@ -7,7 +7,7 @@ extern int32_t sub_140590100(void*, int32_t); // 0x140590100
 extern int sub_140590130(void*, int); // 0x140590130
 extern void sub_140590540(void*, int32_t); // 0x140590540
 extern int32_t sub_1405914A0(void*, int32_t); // 0x1405914A0
-extern const char* sub_140591520(void*, int32_t, size_t*); // 0x140591520
+extern void sub_140591520(void* L, const char* fmt, ...); // 0x140591520
 extern void sub_140592120(void* L, const char* fmt, ...); // 0x140592120
 extern bool sub_140966510(void*, int); // 0x140966510
 extern void sub_140966730(void*, void*, int); // 0x140966730

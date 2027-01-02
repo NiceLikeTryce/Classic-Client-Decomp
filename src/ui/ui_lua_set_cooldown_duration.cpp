@@ -17,7 +17,7 @@ extern "C" uint32_t sub_1418B2570();
 extern "C" UiCooldownWidget* sub_140963720(const char** outErr, void* L, uint32_t typeId, uint32_t argIdx, uint8_t flag0, uint8_t flag1);
 extern "C" int32_t sub_14058F500(void* L, int32_t argIdx);
 extern "C" double sub_1405909C0(void* L, int32_t argIdx);
-extern "C" void sub_140591520(void* L, const char* fmt, ...);
+extern "C" void sub_140591520(void* luaState, const char* fmt, ...);
 extern "C" uint32_t sub_14097AA80();
 extern "C" void sub_1418B36A0(UiCooldownWidget* widget, uint32_t startMs, int32_t durationMs, float modRate, uint8_t flag);
 

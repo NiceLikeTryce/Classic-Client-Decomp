@@ -28,7 +28,7 @@ struct UiGuidListHead {
 
 } // namespace
 
-extern "C" void sub_14020B190(void* ptr, uint64_t typeTag, int32_t tag, uint64_t arg3);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
 extern "C" void* sub_141484770(const void* guid, uint32_t typeMask, const char* file, uint32_t line);
 extern "C" void sub_1412F3AC0(void* unit, uint32_t flag);
 extern "C" void sub_14180EF10(void* list, uint8_t flag);
@@ -43,7 +43,7 @@ static uint8_t ui_erase_guid_node(UiGuidListHead* list, const UiGuid128* guid, c
         if (cur->guid.lo == guid->lo && cur->guid.hi == guid->hi) {
             cur->prev->next = cur->next;
             cur->next->prev = cur->prev;
-            sub_14020B190(cur, reinterpret_cast<uintptr_t>(rttiTag), -6, 0);
+            sub_14020B190(cur, reinterpret_cast<const char*>(rttiTag), -6, 0);
             --list->count;
             return 1u;
         }

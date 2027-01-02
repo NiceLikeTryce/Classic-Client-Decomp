@@ -5,7 +5,7 @@
 extern "C" {
 extern int sub_140590130(void* L, int idx); // 0x140590130
 extern void sub_140592120(void* L, const char* fmt, ...); // 0x140592120
-extern const char* sub_140591520(void* L, int32_t idx, size_t* len); // 0x140591520
+extern const char* sub_140590920(void* L, int32_t idx, uint64_t* len); // 0x140590920
 extern int32_t sub_14050F884(const char* a, const char* b); // 0x14050F884
 extern void sub_1405907F0(void* L, double val); // 0x1405907F0
 
@@ -49,7 +49,7 @@ extern "C" int32_t Script_FindEncounterSlotIndex(void* L) {
         return 0;
     }
 
-    const char* kind = sub_140591520(L, 1, nullptr);
+    const char* kind = sub_140590920(L, 1, nullptr);
     int32_t idx = -1;
     if (sub_14050F884(kind, g_uiSlotTypeA_142811D20) == 0) {
         idx = FindEntryIndex(g_uiSlotIdA_142BBE418, g_uiSlotCountA_1431F0708, g_uiSlotArrA_1431F0710);

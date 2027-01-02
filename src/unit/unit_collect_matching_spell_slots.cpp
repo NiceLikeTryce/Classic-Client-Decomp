@@ -33,7 +33,7 @@ static_assert(offsetof(UnitSpellSource, primarySpellId) == 0x4E8, "primarySpellI
 } // namespace
 
 extern "C" uint32_t sub_1412A4D50(UnitSpellSource* src, UnitSlotRecord44* outSlots, uint32_t maxCount);
-extern "C" void* sub_1408638B0(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" uint8_t* sub_1408638B0(void* table, int32_t id, uint32_t flags, void* outHandle);
 extern "C" uint8_t sub_14134F330(void* rec);
 extern "C" uint8_t sub_1412ACA10(void* rec);
 extern "C" uint32_t sub_141352C30(void* rec);

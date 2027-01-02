@@ -51,7 +51,7 @@ struct PlayerPrevHolder {
 
 extern "C" void sub_1411C49B0(PlayerConnectionPool* self);
 extern "C" void sub_1420F95B0(void* sub);
-extern "C" void sub_14020B190(void* ptr, uint64_t typeTag, int32_t tag, uint64_t arg3);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
 extern "C" void sub_1404E1350(void* lock);
 extern "C" void* sub_140210D80(void* bucket);
 
@@ -90,7 +90,7 @@ extern "C" void player_destroy_connection_pool(PlayerConnectionPool* self) {
     if (self->connArray != nullptr) {
         sub_14020B190(
             self->connArray,
-            reinterpret_cast<uintptr_t>(".?AV?$TSFixedArray@PEAVWowConnection@@$07@@"),
+            reinterpret_cast<const char*>(".?AV?$TSFixedArray@PEAVWowConnection@@$07@@"),
             -2,
             0);
     }

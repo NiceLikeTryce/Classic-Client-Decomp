@@ -5,7 +5,7 @@
 extern "C" {
 extern void sub_1405907D0(void* L); // 0x1405907D0
 extern void sub_1405907F0(void* L, double v); // 0x1405907F0
-extern const char* sub_140591520(void* L, int32_t idx, size_t* len); // 0x140591520
+extern const char* sub_140590920(void* L, int32_t idx, uint64_t* len); // 0x140590920
 extern uint8_t w98a_db_has_1408864c0(void* db, uint32_t id); // 0x1408870C0
 extern uint8_t sub_1410DCB30(void* unit, uint32_t spellId, const void* guid, uint8_t* outInRange, uint8_t b0, uint64_t z0); // 0x1410DCB30
 extern uint8_t* w98b_active_player_141268af0(); // 0x1412696F0
@@ -76,7 +76,7 @@ extern "C" int32_t ScriptIsSpellInRangeBook(void* L) {
         sub_1405907D0(L);
         return 1;
     }
-    const char* tok = sub_140591520(L, targetArg, nullptr);
+    const char* tok = sub_140590920(L, targetArg, nullptr);
     uint8_t targetGuid[16]{};
     if (!sub_141A2D230(tok, 0, targetGuid, 1, 0)) {
         sub_1405907D0(L);

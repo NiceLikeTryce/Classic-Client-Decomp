@@ -6,7 +6,7 @@ extern "C" {
 extern int32_t sub_1405916D0(void*, int32_t); // 0x1405916D0
 extern const char* sub_14095E710(void*, char*, uint32_t); // 0x14095E710
 extern void sub_140592120(void* L, const char* fmt, ...); // 0x140592120
-extern const char* sub_140591520(void*, int32_t, size_t*); // 0x140591520
+extern const char* sub_140590920(void*, int32_t, uint64_t*); // 0x140590920
 extern int32_t sub_1417AD430(void* L, int32_t* outSlot, int32_t argIdx); // 0x1417AD430
 extern uint8_t* w98b_active_player_141268af0(); // 0x1412696F0
 extern void* sub_141A2D1F0(void* a, const char* b, uint32_t c); // 0x141A2D1F0
@@ -35,7 +35,7 @@ int32_t Script_IsInventoryItemLocked(void* L) {
         return 0;
     }
 
-    const char* unitId = sub_140591520(L, 1, nullptr);
+    const char* unitId = sub_140590920(L, 1, nullptr);
     if (!sub_1417AD430(L, &slot, 2)) {
         return 0;
     }

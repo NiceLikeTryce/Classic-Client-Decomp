@@ -79,7 +79,7 @@ extern "C" {
 
 extern void sub_14113E8E0(void* obj, Aabb3f* out_lo, Aabb3f* out_hi); // 0x14113e8e0
 extern Aabb3f* sub_1415A6950(Aabb3f* out_box, const Aabb3f* local_box, const void* xform); // 0x1415a6950
-extern int sub_14159CBF0(void* frustum, const Aabb3f* box); // 0x14159cbf0
+extern int32_t sub_14159CBF0(const void* frustum, const void* box); // 0x14159cbf0
 extern Vec3f* sub_14116B4F0(void* obj, Vec3f* out_pos); // 0x14116b4f0
 extern void sub_1414F86C0(void* list, void* node_entry); // 0x1414f86c0
 extern void sub_1414F7CD0(LightVisManager* mgr); // 0x1414f7cd0

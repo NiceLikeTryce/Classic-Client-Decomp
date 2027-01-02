@@ -36,9 +36,9 @@ static_assert(offsetof(PlayerTransportOwner, transportObj) == 0xE0, "transportOb
 } // namespace
 
 extern "C" void* sub_141286680();
-extern "C" PlayerGuid128* sub_14118ED50(PlayerGuid128* outGuid, const PlayerGuid128* srcGuid);
+extern "C" void sub_14118ED50(void* dst, const void* src);
 extern "C" void sub_141195B50(void* transportObj, const PlayerTransportEvent* ev, uint8_t flag);
-extern "C" void sub_141195740(void* self, uint8_t arg1, uint8_t arg2);
+extern "C" void sub_141195740(void* state, uint32_t a, uint8_t b);
 
 extern "C" void player_update_mount_or_transport_link(
     PlayerTransportOwner* self,

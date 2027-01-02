@@ -75,8 +75,8 @@ extern "C" {
 extern int32_t sub_140590AD0(void* L, int32_t idx); // 0x140590ad0
 extern void sub_141A32A60(); // 0x141a32a60
 extern const char* sub_140590920(void* L, int32_t idx, uint64_t* out_len); // 0x140590920
-extern const char* sub_140591520(void* L, const char* msg); // 0x140591520
-extern int sub_14050EC84(const char* a, const char* b); // 0x14050ec84
+extern void sub_140591520(void* L, const char* msg, ...); // 0x140591520
+extern int32_t sub_14050EC84(const char* a, const char* b); // 0x14050ec84
 extern std::uint8_t sub_141A32A70(const char* name); // 0x141a32a70
 extern void sub_141A32DD0(std::int32_t cursor_id); // 0x141a32dd0
 extern void w91b_lua_pushbool_14058f940(void* L, std::int32_t val); // 0x14058f940

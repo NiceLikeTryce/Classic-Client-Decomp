@@ -133,7 +133,7 @@ inline void copy_param_block(LightRecord* rec, const LightParamBlock* blk) {
 extern "C" {
 
 extern LightRecord* sub_141AACC10(void* owner, uint32_t key_id, const uint64_t* key); // 0x141aacc10
-extern void sub_1414C5880(void** ptr, uint8_t flag); // 0x1414c5880
+extern void sub_1414C5880(void** ptr, bool flag); // 0x1414c5880
 extern void sub_141B83CF0(void* rec, const void* extra); // 0x141b83cf0
 extern void sub_141B83CC0(void* rec, const void* extra); // 0x141b83cc0
 
@@ -182,7 +182,7 @@ void ui_upsert_light_entry(LightMapOwner* owner, const LightDesc* desc) {
     } else if (desc->mode == 4) {
         if (desc->raw_a == nullptr) return;
         if (rec->fields.version_tag != desc->raw_a->version_tag) {
-            sub_1414C5880(&rec->extra, 1);
+            sub_1414C5880(&rec->extra, true);
         }
         rec->payload = *desc->raw_a;
         std::uint32_t f = (desc->raw_a->mode == 0) ? 0x24U : 0x20U;

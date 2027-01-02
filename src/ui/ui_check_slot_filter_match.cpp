@@ -53,7 +53,7 @@ static_assert(offsetof(UiFilterPlayer, collectionState) == 0x11EB0, "collectionS
 
 extern "C" void* sub_141268AF0();
 extern "C" uint8_t sub_1411EF3D0(void* collectionState, uint32_t recordId);
-extern "C" void* sub_1408638B0(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" uint8_t* sub_1408638B0(void* table, int32_t id, uint32_t flags, void* outHandle);
 extern "C" int8_t sub_141823840(void* fieldPtr);
 extern "C" UiCollectionMeta* sub_1409C3700(uint32_t recordId, uint32_t ownerTag, uint32_t arg2, uint32_t arg3, uint64_t arg4);
 extern "C" uint8_t sub_1409C3610(UiCollectionMeta* meta, uint32_t flag, uint8_t strict);

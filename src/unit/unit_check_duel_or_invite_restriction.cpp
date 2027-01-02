@@ -17,7 +17,7 @@ static_assert(offsetof(UnitEntityBase, typeId) == 0x20, "typeId offset");
 
 extern "C" int32_t sub_141295910();
 extern "C" uint32_t sub_141483EB0();
-extern "C" void* sub_1408638B0(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" uint8_t* sub_1408638B0(void* table, int32_t id, uint32_t flags, void* outHandle);
 extern "C" uint32_t sub_141429E40(void* field, uint32_t index);
 extern "C" uint8_t sub_141110A20();
 extern "C" void* sub_141484770(const void* guid, uint32_t typeMask, const char* file, uint32_t line);

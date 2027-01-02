@@ -7,7 +7,7 @@ extern uint32_t sub_141A17730(); // 0x141A17730
 extern void* sub_140964320(const void* outErr, void* L, uint32_t typeTag, uint32_t argIdx, uint8_t flagA, uint8_t flagB); // 0x140964320
 extern void sub_140592120(void* L, const char* fmt, ...); // 0x140592120
 extern int sub_140590130(void* L, int idx); // 0x140590130
-extern const char* sub_140591520(void* L, int32_t idx, size_t* len); // 0x140591520
+extern const char* sub_140590920(void* L, int32_t idx, uint64_t* len); // 0x140590920
 extern void* sub_141A2D1F0(void* a, const char* b, uint32_t c); // 0x141A2D1F0
 extern int32_t sub_140591440(void* L, int32_t idx); // 0x140591440
 extern void sub_141A286B0(void* obj, const void* guid, uint32_t a, void* outPair, uint8_t b); // 0x141A286B0
@@ -44,7 +44,7 @@ extern "C" int32_t Ui_ScriptApplyGuidFlag(void* L) {
     }
 
     uint64_t guid[2]{};
-    const char* str = sub_140591520(L, 2, nullptr);
+    const char* str = sub_140590920(L, 2, nullptr);
     sub_141A2D1F0(guid, str, 0u);
     uint8_t flag = (sub_140591440(L, 3) != 0) ? 1 : 0;
 

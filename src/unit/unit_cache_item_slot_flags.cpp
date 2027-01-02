@@ -46,7 +46,7 @@ static_assert(offsetof(UnitEquipOwner, slotFlags) == 0x18D0, "slotFlags offset")
 
 } // namespace
 
-extern "C" void* sub_1408638B0(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" uint8_t* sub_1408638B0(void* table, int32_t id, uint32_t flags, void* outHandle);
 extern "C" uint8_t sub_14070B3D0(void* rec);
 extern "C" uint8_t sub_14070CED0(void* rec, uint32_t itemId, uint32_t suffixId);
 extern "C" uint8_t sub_1412ABEC0(void* rec);

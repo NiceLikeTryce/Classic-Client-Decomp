@@ -23,7 +23,7 @@ static_assert(offsetof(SoundBankTable, data) == 0x08, "data offset");
 static_assert(offsetof(SoundBankTable, capacity) == 0x10, "capacity offset");
 
 extern "C" {
-extern void* sub_14020B0A0(size_t bytes, uint32_t tag, const char* file, int32_t line, uint32_t flags); // 0x14020B0A0
+extern void* sub_14020B0A0(size_t bytes, uint32_t tag, const char* file, uint32_t hash, uint32_t line, uint32_t flags); // 0x14020B0A0
 extern void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);                    // 0x14020B190
 extern void sub_1402131F0(void* base, uint32_t stride, uint32_t count, void* dtor);                      // 0x1402131F0
 extern void sub_14026B210(void* dst, const void* src, uint32_t stride, uint32_t count, void* copyCtor);  // 0x14026B210
@@ -56,7 +56,7 @@ extern "C" void Sound_ResizeBankTable(
     table->data = nullptr;
     if (newCap != 0) {
         table->data = static_cast<SoundBankEntry*>(
-            sub_14020B0A0(static_cast<size_t>(newCap) * sizeof(SoundBankEntry), 8, tagName, -7, 0));
+            sub_14020B0A0(static_cast<size_t>(newCap) * sizeof(SoundBankEntry), 8, tagName, 0u, static_cast<uint32_t>(-7), 0u));
     }
 
     if (oldData != nullptr) {

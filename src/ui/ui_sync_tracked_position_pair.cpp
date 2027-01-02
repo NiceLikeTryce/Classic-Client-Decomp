@@ -63,7 +63,7 @@ static_assert(offsetof(UiObjectWithStats, stats) == 0x188, "stats offset");
 
 } // namespace
 
-extern "C" uint8_t sub_14020A9A0();
+extern "C" bool sub_14020A9A0();
 extern "C" void* sub_141484700(const void* guid, int32_t kind, const char* file, uint32_t line);
 extern "C" void* sub_141484770(const void* guid, uint32_t kind, const char* file, uint32_t line);
 

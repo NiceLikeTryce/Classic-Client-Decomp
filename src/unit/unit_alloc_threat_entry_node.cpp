@@ -29,7 +29,7 @@ struct UnitThreatNode50 {
 };
 static_assert(sizeof(UnitThreatNode50) == 0x50, "UnitThreatNode50 size");
 
-extern "C" void* sub_14020B0A0(size_t bytes, uint32_t tag, const char* file, int32_t line, uint32_t flags);
+extern "C" void* sub_14020B0A0(size_t size, uint32_t align, const char* file, uint32_t hash, uint32_t line, uint32_t flags);
 
 static void UnlinkAndPushTail(UnitThreatList* list, uint8_t* node) {
     auto* link = reinterpret_cast<UnitThreatLink*>(node + list->linkOffset);
@@ -78,7 +78,8 @@ UnitThreatNode50* Unit_AllocThreatEntryNode(
         extraBytes + sizeof(UnitThreatNode50),
         8u,
         ".?AV?$TSList@UUnitThreatEntry@@V?$TSGetExplicitLink@UUnitThreatEntry@@@@$07@@",
-        -2,
+        0u,
+        static_cast<uint32_t>(-2),
         allocFlags | 8u));
     node->slot00 = 0;
     node->slot08 = 0;

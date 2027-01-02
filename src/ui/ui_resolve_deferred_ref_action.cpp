@@ -26,7 +26,7 @@ extern "C" void sub_141A2FB30(uint32_t key, void* value, UiDeferredNode** outNod
 extern "C" void sub_141A2FCF0(UiDeferredNode* node, void** targetSlot);
 extern "C" void sub_14109B890(uint32_t key, uint8_t flag);
 extern "C" void sub_141A2F6C0(UiDeferredNode* node);
-extern "C" void sub_14020A260(void* ptr, uint32_t size);
+extern "C" void sub_14020A260(void* ptr, size_t size);
 
 extern "C" void ui_resolve_deferred_ref_action(
     void* unused,

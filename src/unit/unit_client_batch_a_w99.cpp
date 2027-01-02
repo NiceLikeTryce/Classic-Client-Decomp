@@ -28,12 +28,12 @@ static constexpr const char* kUnitCFile =
 
 extern "C" {
 
-extern void* sub_141484770(const void* guid, u64 mask, const char* file, i64 line);
-extern void* sub_141484700(const void* guid, u32 flag, const char* file, i64 line);
+extern void* sub_141484770(const void* guid, uint32_t mask, const char* file, uint32_t line);
+extern void* sub_141484700(const void* guid, int32_t flag, const char* file, uint32_t line);
 extern void sub_14133B030(void* eff, u64 id, void* anchor);
 extern void sub_1413417F0(void* eff);
 extern void sub_14133B6F0(void* eff);
-extern u64* sub_141268770();
+extern const void* sub_141268770();
 extern void cfgsd_141284510(void* obj, u8 flag);
 extern u8 sub_1412CCEA0(void* unit, u32 power_type);
 extern i32 sub_1412CCE20(void* unit, u8 power_idx);
@@ -44,7 +44,7 @@ extern void* cfg2_1411077e0(u32 spell_id, u32* out_count);
 extern i16 sub_14027C420(void* eff);
 extern u8 cfg20_1415e5100(u8 mode);
 extern void sub_1412F3AE0(void* unit, u32 val);
-extern u64* sub_1416F3610(void* out_guid, u64 flag);
+extern const void* sub_1416F3610(void* out_guid, uint32_t flag);
 extern void sub_141659750(u8 is_pet);
 extern void sub_14109B940();
 extern void cfg2_14165a490();
@@ -60,9 +60,9 @@ extern void sub_14184F2B0(u32 spell_id);
 extern u32 sub_141655B90(u32 spell_id);
 extern void j_cb_dispatch_1410620b0();
 extern void sub_1408A9D80(void* obj, u64 flag);
-extern void sub_1408A9E40();
+extern void sub_1408A9E40(void* obj);
 extern u8 sub_1413E9D90();
-extern u32 sub_14097AA80();
+extern uint32_t sub_14097AA80();
 extern void sub_14129E050(void* dst, u32 val);
 
 extern u32 dword_1427BD3C0[];
@@ -72,7 +72,7 @@ extern void* qword_14316B160;
 
 // 0x1412E5740 (1680B) - UnitOnComboOrChargeChanged
 u64 UnitOnComboOrChargeChanged(const void* guid, u64 /*a2*/, u64 /*a3*/, const u8* new_val_ptr) {
-    void* unit = sub_141484770(guid, 8uLL, kUnitCFile, 1062);
+    void* unit = sub_141484770(guid, 8u, kUnitCFile, 1062u);
     if (!unit) return 1;
 
     void* desc = w99b_at<void*>(unit, 392);
@@ -86,7 +86,7 @@ u64 UnitOnComboOrChargeChanged(const void* guid, u64 /*a2*/, u64 /*a3*/, const u
         void* d = w99b_at<void*>(unit, 392);
         std::ptrdiff_t off = ((w99b_at<u64>(d, 56) >> 58) == 0) ? 80 : 48;
         u64* owner = reinterpret_cast<u64*>(static_cast<u8*>(d) + off);
-        u64* player = sub_141268770();
+        const u64* player = static_cast<const u64*>(sub_141268770());
         if (player[0] == owner[0] && player[1] == owner[1]) {
             cfgsd_141284510(w99b_at<void*>(unit, 16), flag);
         }
@@ -114,7 +114,7 @@ u64 UnitOnComboOrChargeChanged(const void* guid, u64 /*a2*/, u64 /*a3*/, const u
 
 // 0x1412F2CA0 (1550B) - UnitOnPowerDisplayUpdate
 u64 UnitOnPowerDisplayUpdate(const u64* guid, u64 /*a2*/, u64 /*a3*/, u64 /*a4*/, int /*a5*/, u32 power_type) {
-    void* unit = sub_141484770(guid, 8uLL, kUnitCFile, 1334);
+    void* unit = sub_141484770(guid, 8u, kUnitCFile, 1334u);
     u8 pidx = sub_1412CCEA0(unit, power_type);
     i32 signed_idx = static_cast<std::int8_t>(pidx);
     if (pidx != 19u) {
@@ -175,7 +175,7 @@ u64 UnitOnAuraEffectAppliedOrRemoved(void* unit, u32 spell_id, void* eff_vals, i
         } else if (etype == 173 || etype == 411 || etype == 453 || etype == 454) {
             u64* unit_guid = w99b_at<u64*>(unit, 16);
             u64 pet_guid[3] = {0, 0, 0};
-            u64* pg = sub_1416F3610(pet_guid, 0);
+            const u64* pg = static_cast<const u64*>(sub_1416F3610(pet_guid, 0u));
             bool is_pet = (pg[0] == unit_guid[0] && pg[1] == unit_guid[1]);
             if ((dword_1427BD3C0[w99b_at<u8>(unit, 32)] & 0x20u) != 0 || is_pet) {
                 sub_141659750(is_pet ? 1 : 0);
@@ -236,12 +236,12 @@ void* WorldCameraResolveActiveTarget(void* cam) {
         res = resolve_fallback(cam);
         if (res) return res;
         if ((w99b_at<u8>(cam, 12) & 4u) != 0) {
-            if (w99b_at<void*>(cam, 64)) sub_1408A9E40();
+            if (void* lobj = w99b_at<void*>(cam, 64)) sub_1408A9E40(lobj);
             void* parent = w99b_at<void*>(cam, 192);
             if (parent) res = w99b_at<void*>(parent, 48);
         }
         if (!res) {
-            if (w99b_at<void*>(cam, 64)) sub_1408A9E40();
+            if (void* lobj = w99b_at<void*>(cam, 64)) sub_1408A9E40(lobj);
             res = w99b_at<void*>(cam, 80);
         }
         if (res) return res;
@@ -253,7 +253,7 @@ void* WorldCameraResolveActiveTarget(void* cam) {
 // 0x1412F0820 (1389B) - UnitOnMovementFlagRefresh
 u64 UnitOnMovementFlagRefresh(const void* guid) {
     u8 flag = sub_1413E9D90();
-    void* unit = sub_141484700(guid, flag, kUnitCFile, 1888);
+    void* unit = sub_141484700(guid, static_cast<int32_t>(flag), kUnitCFile, 1888u);
     if (unit) {
         u32 v = sub_14097AA80();
         sub_14129E050(static_cast<u8*>(unit) + 112, v);

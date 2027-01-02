@@ -17,7 +17,7 @@ static_assert(offsetof(UnitMapCheckObj, typeId) == 0x20, "typeId offset");
 
 extern "C" uint32_t sub_1412CBB00(UnitMapCheckObj* obj);
 extern "C" uint32_t sub_1412451F8();
-extern "C" void* sub_1408638B0(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" uint8_t* sub_1408638B0(void* table, int32_t id, uint32_t flags, void* outHandle);
 extern "C" int16_t sub_14022B0B0(void* fieldPtr);
 extern "C" uint8_t sub_141655C70(uint32_t flagId);
 

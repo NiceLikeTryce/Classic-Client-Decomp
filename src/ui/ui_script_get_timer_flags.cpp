@@ -4,7 +4,7 @@
 
 extern "C" {
 extern int sub_140590130(void* L, int idx); // 0x140590130
-extern const char* sub_140591520(void* L, int32_t idx, size_t* len); // 0x140591520
+extern const char* sub_140590920(void* L, int32_t idx, uint64_t* len); // 0x140590920
 extern int32_t sub_14050F884(const char* a, const char* b); // 0x14050F884
 extern int32_t w98b_now_ms_14097aa80(); // 0x14097B680
 extern void sub_140590540(void* L, int32_t val); // 0x140590540
@@ -23,7 +23,7 @@ extern int32_t g_uiTimerDuration_142BBE410; // 0x142BBE410
 extern "C" int32_t Ui_ScriptGetTimerFlags(void* L) {
     uint32_t slot = 0;
     if (sub_140590130(L, 1)) {
-        const char* name = sub_140591520(L, 1, nullptr);
+        const char* name = sub_140590920(L, 1, nullptr);
         if (sub_14050F884(name, g_uiTimerNameA_142811CF8) != 0) {
             if (sub_14050F884(name, g_uiTimerNameB_142811D10) == 0) {
                 slot = 2;

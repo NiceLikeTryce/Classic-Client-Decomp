@@ -46,7 +46,7 @@ struct UnitTargetMover {
 static_assert(offsetof(UnitTargetMover, flags360) == 0x360, "flags360 offset");
 
 extern "C" {
-extern UnitTargetGuid128* sub_1410ACF20(UnitTargetGuid128* out, UnitTargetGuid128* zero); // 0x1410ACF20
+extern void* sub_1410ACF20(void* out, const void* zero); // 0x1410ACF20
 extern UnitTargetMover* sub_141102100(const UnitTargetGuid128* guid);                       // 0x141102100
 extern void sub_1410F9D70(UnitTargetMover* mover, UnitTargetPos3* outPos);                  // 0x1410F9D70
 extern void sub_140A3D1E0(uint8_t* vecPtr, const UnitTargetGuid128* itemPtr);               // 0x140A3D1E0
@@ -78,7 +78,7 @@ extern "C" bool Unit_ResolveTargetOrGuidList(
     uint32_t moverTag = static_cast<uint32_t>(mover.hi >> 58);
     if (moverTag != 0x2Fu && moverTag != 0u) {
         UnitTargetGuid128 zero{ 0, 0 };
-        mover = *sub_1410ACF20(&mover, &zero);
+        mover = *static_cast<UnitTargetGuid128*>(sub_1410ACF20(&mover, &zero));
     }
 
     UnitTargetMover* moverObj = sub_141102100(&mover);

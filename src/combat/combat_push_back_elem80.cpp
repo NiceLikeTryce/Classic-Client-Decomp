@@ -17,7 +17,7 @@ struct CombatVec80 {
 static_assert(sizeof(CombatVec80) == 0x18, "CombatVec80 size");
 
 extern "C" {
-extern void* sub_14020B0A0(size_t bytes, uint32_t tag, const char* file, int32_t line, uint32_t flags); // 0x14020B0A0
+extern void* sub_14020B0A0(size_t bytes, uint32_t tag, const char* file, uint32_t hash, uint32_t line, uint32_t flags); // 0x14020B0A0
 extern void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);                    // 0x14020B190
 }
 
@@ -38,10 +38,10 @@ extern "C" void Combat_PushBackElem80(CombatVec80* vec, const CombatVecElem80* i
             vec->capAndFlags = (rawCap & ~kCapMask) | (nextCap & kCapMask);
 
             auto* nextBuf = static_cast<CombatVecElem80*>(
-                sub_14020B0A0(static_cast<size_t>(nextCap) * sizeof(CombatVecElem80), 0x0B, "combat_vec80", -6, 0));
+                sub_14020B0A0(static_cast<size_t>(nextCap) * sizeof(CombatVecElem80), 0x0B, "combat_vec80", 0u, static_cast<uint32_t>(-6), 0u));
             std::memcpy(nextBuf, vec->data, static_cast<size_t>(vec->count) * sizeof(CombatVecElem80));
             if ((vec->capAndFlags & kInlineBit) == 0) {
-                sub_14020B190(vec->data, "combat_vec80", -6, 0);
+                sub_14020B190(vec->data, "combat_vec80", -6, 0u);
             }
             vec->data = nextBuf;
             vec->capAndFlags &= kCapMask;

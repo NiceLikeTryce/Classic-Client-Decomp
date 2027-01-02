@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <xmmintrin.h>
 
-extern "C" void sub_14159A530(void* out, const void* in);
+extern "C" void sub_14159A530(void* dst, const void* src);
 
 namespace {
 

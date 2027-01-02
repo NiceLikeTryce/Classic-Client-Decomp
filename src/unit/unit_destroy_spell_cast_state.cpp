@@ -87,7 +87,7 @@ extern "C" void sub_141A4FB80(void* obj);
 extern "C" void sub_142362B20(void* pool, void* obj, uint32_t arg2, uint32_t arg3);
 extern "C" void sub_14137A0E0(UnitSpellCastState* self);
 extern "C" void sub_1415326A0(uint32_t handle, uint32_t arg1);
-extern "C" void sub_14020B190(void* ptr, uint64_t typeTag, int32_t tag, uint64_t arg3);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
 
 extern "C" uint8_t g_unit_cast_pool_d8[];
 extern "C" uint8_t g_unit_cast_pool_248[];
@@ -165,15 +165,15 @@ extern "C" void unit_destroy_spell_cast_state(UnitSpellCastState* self) {
     self->count128 = 0u;
 
     if (self->arrMissB != nullptr) {
-        sub_14020B190(self->arrMissB, reinterpret_cast<uintptr_t>(".?AV?$TSFixedArray@W4MISS_REASON@@$07@@"), -2, 0);
+        sub_14020B190(self->arrMissB, reinterpret_cast<const char*>(".?AV?$TSFixedArray@W4MISS_REASON@@$07@@"), -2, 0);
     }
     if (self->arrMissA != nullptr) {
-        sub_14020B190(self->arrMissA, reinterpret_cast<uintptr_t>(".?AV?$TSFixedArray@W4MISS_REASON@@$07@@"), -2, 0);
+        sub_14020B190(self->arrMissA, reinterpret_cast<const char*>(".?AV?$TSFixedArray@W4MISS_REASON@@$07@@"), -2, 0);
     }
     if (self->arrTargetPoints != nullptr) {
-        sub_14020B190(self->arrTargetPoints, reinterpret_cast<uintptr_t>(".?AV?$TSFixedArray@USpellCastTargetPoint@@$07@@"), -2, 0);
+        sub_14020B190(self->arrTargetPoints, reinterpret_cast<const char*>(".?AV?$TSFixedArray@USpellCastTargetPoint@@$07@@"), -2, 0);
     }
     if (self->arrGuids != nullptr) {
-        sub_14020B190(self->arrGuids, reinterpret_cast<uintptr_t>(".?AV?$TSFixedArray@VWOWGUID@@$07@@"), -2, 0);
+        sub_14020B190(self->arrGuids, reinterpret_cast<const char*>(".?AV?$TSFixedArray@VWOWGUID@@$07@@"), -2, 0);
     }
 }

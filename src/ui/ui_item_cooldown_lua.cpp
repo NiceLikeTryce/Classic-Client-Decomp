@@ -6,7 +6,7 @@
 extern "C" {
 extern void sub_1405907D0(void*); // 0x1405907D0
 extern void sub_1405907F0(void*, double); // 0x1405907F0
-extern const char* sub_140591520(void*, int32_t, size_t*); // 0x140591520
+extern void sub_140591520(void* L, const char* fmt, ...); // 0x140591520
 extern int32_t sub_1405916D0(void*, int32_t); // 0x1405916D0
 extern void sub_140592120(void* L, const char* fmt, ...); // 0x140592120
 extern uint32_t sub_14070DA10(const void*, uint32_t); // 0x14070DA10

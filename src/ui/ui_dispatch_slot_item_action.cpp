@@ -28,7 +28,7 @@ static_assert(offsetof(UiActionList, items) == 0x08, "items offset");
 } // namespace
 
 extern "C" int32_t sub_141650AB0(void* ctx, int32_t* outIndex, uint8_t* outSecondary, uint32_t arg3, uint32_t arg4, uint8_t* outMeta);
-extern "C" void* sub_1408638B0(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" uint8_t* sub_1408638B0(void* table, int32_t id, uint32_t flags, void* outHandle);
 extern "C" void sub_1415D1610(void* dataPtr);
 extern "C" void sub_1416F3640(const uint32_t* idPtr);
 extern "C" uint32_t sub_141651850(uint32_t id, uint8_t flag);

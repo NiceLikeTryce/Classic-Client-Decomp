@@ -21,7 +21,7 @@ struct UIArray88 {
 static_assert(sizeof(UIArray88) == 0x18, "UIArray88 size");
 
 extern "C" {
-extern void* sub_14020B0A0(size_t bytes, uint32_t tag, const char* file, int32_t line, uint32_t flags); // 0x14020B0A0
+extern void* sub_14020B0A0(size_t bytes, uint32_t tag, const char* file, uint32_t hash, uint32_t line, uint32_t flags); // 0x14020B0A0
 extern void sub_14027D160(void* dstStr, const void* srcStr);                                            // 0x14027D160
 }
 
@@ -46,7 +46,7 @@ extern "C" UIArray88* UI_CopyOrMoveArray88(UIArray88* dst, UIArray88* src) {
 
     uint64_t count = src->count;
     dst->data = static_cast<UIElem88*>(
-        sub_14020B0A0(static_cast<size_t>(count) * sizeof(UIElem88), 0x0B, "ui_array88", -6, 0));
+        sub_14020B0A0(static_cast<size_t>(count) * sizeof(UIElem88), 0x0B, "ui_array88", 0u, static_cast<uint32_t>(-6), 0u));
     dst->capAndFlags = count & kCapMask;
 
     for (uint64_t i = 0; i < count; ++i) {

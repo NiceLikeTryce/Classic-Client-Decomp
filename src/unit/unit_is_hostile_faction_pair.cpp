@@ -43,7 +43,7 @@ static_assert(offsetof(UnitFactionObj, primary) == 0x188, "primary offset");
 extern "C" void* sub_1416B4720();
 extern "C" void* sub_1416B4470(void* mgr, const void* guid, uint32_t arg2);
 extern "C" uint8_t sub_1416B52E0(void* mgr, const UnitGuid128* guid);
-extern "C" void* sub_1408638B0(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" uint8_t* sub_1408638B0(void* table, int32_t id, uint32_t flags, void* outHandle);
 extern "C" int32_t sub_1412F2CA0(void* factionA, void* factionB);
 
 extern "C" uint8_t g_unit_faction_mode_flag;

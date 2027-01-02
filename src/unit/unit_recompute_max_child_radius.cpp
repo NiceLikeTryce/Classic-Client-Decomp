@@ -50,10 +50,10 @@ struct UnitRadiusBounds {
 };
 
 extern "C" {
-extern void* sub_141484770(const void* guid, uint64_t mask, const char* file, int64_t line); // 0x141484770
-extern uint8_t sub_141A568E0(void* itemData);                                                                // 0x141A568E0
+extern void* sub_141484770(const void* guid, uint32_t mask, const char* file, uint32_t line); // 0x141484770
+extern bool sub_141A568E0(void* itemData);                                                                // 0x141A568E0
 extern UnitRadiusBounds* sub_141A56190(UnitRadiusBounds* out, void* itemData);                            // 0x141A56190
-extern bool sub_1413BE0C0(UnitRadiusOwner* owner);                                                        // 0x1413BE0C0
+extern bool sub_1413BE0C0(void* owner);                                                        // 0x1413BE0C0
 }
 
 // 0x1413C3980 (393B) - Unit_RecomputeMaxChildRadius
@@ -68,7 +68,7 @@ extern "C" void Unit_RecomputeMaxChildRadius(UnitRadiusNode* node) {
             while (link != nullptr && (reinterpret_cast<uintptr_t>(link) & 1u) == 0) {
                 auto nextRaw = *reinterpret_cast<uintptr_t*>(
                     reinterpret_cast<uint8_t*>(link) + node->linkOffset + 8);
-                auto* childOwner = static_cast<UnitRadiusOwner*>(sub_141484770(link->guid, 8, "unit_radius", 0xF1));
+                auto* childOwner = static_cast<UnitRadiusOwner*>(sub_141484770(link->guid, 8u, "unit_radius", 0xF1u));
                 void* itemData = childOwner->vtbl->getItemData(childOwner);
                 if (itemData != nullptr && sub_141A568E0(itemData)) {
                     UnitRadiusBounds b{};
@@ -89,7 +89,7 @@ extern "C" void Unit_RecomputeMaxChildRadius(UnitRadiusNode* node) {
             return;
         }
         const uint8_t* parentGuid = node->owner->vtbl->getOwnerGuid(node->owner);
-        auto* parentOwner = static_cast<UnitRadiusOwner*>(sub_141484770(parentGuid, 8, "unit_radius", 0x102));
+        auto* parentOwner = static_cast<UnitRadiusOwner*>(sub_141484770(parentGuid, 8u, "unit_radius", 0x102u));
         if (parentOwner == nullptr) {
             return;
         }

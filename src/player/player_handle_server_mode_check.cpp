@@ -36,10 +36,10 @@ static_assert(offsetof(PlayerModePacket, payload) == 0x21, "payload offset");
 } // namespace
 
 extern "C" uint8_t sub_141C4E920(const uint8_t* payload, const uint8_t* expected, uint32_t flag);
-extern "C" void sub_1406CEE20(uint32_t level, const char* msg);
+extern "C" void sub_1406CEE20(uint32_t a, const char* fmt, ...);
 extern "C" void sub_140A3CC00(void* pkt);
 extern "C" void sub_140A3CC50(void* pkt, uint32_t code);
-extern "C" void sub_1411C6310(PlayerModeSession* session, void* pkt, void* channel);
+extern "C" void sub_1411C6310(void* a, void* b, void* c);
 extern "C" void sub_1402513A0(void* channel, void (*cb)(), uint32_t zero);
 extern "C" void sub_1402502E0(void* channel);
 extern "C" void sub_1411C25D0();

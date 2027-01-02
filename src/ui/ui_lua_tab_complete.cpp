@@ -13,7 +13,7 @@ extern void sub_1405907D0(void*); // 0x1405907D0
 extern void sub_1405908F0(void*, int32_t); // 0x1405908F0
 extern void sub_140590D90(void*, int32_t); // 0x140590D90
 extern void sub_140591250(void*, int32_t); // 0x140591250
-extern const char* sub_140591520(void*, int32_t, size_t*); // 0x140591520
+extern void sub_140591520(void* L, const char* fmt, ...); // 0x140591520
 extern int32_t sub_1405916D0(void*, int32_t); // 0x1405916D0
 extern void* sub_14095E700(); // 0x14095E700
 extern uint32_t sub_1419EDB80(void*, uint64_t, const void*); // 0x1419EDB80

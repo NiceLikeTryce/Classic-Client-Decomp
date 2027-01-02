@@ -43,7 +43,7 @@ struct PlayerPrevHolder {
 
 extern "C" void* sub_140210D80(void* list);
 extern "C" void sub_1404E1350(void* lock);
-extern "C" void sub_14020B190(void* ptr, uint64_t typeTag, int32_t tag, uint64_t arg3);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
 extern "C" void sub_140255FC0(void* list);
 
 extern "C" void* g_player_socket_listener_vtbl;
@@ -79,7 +79,7 @@ extern "C" void player_destroy_socket_list(PlayerSocketListener* self) {
         }
         sub_1404E1350(node->lock);
         player_unlink_socket_link(&node->listLink);
-        sub_14020B190(node, reinterpret_cast<uintptr_t>(g_player_socket_node_rtti), -2, 0);
+        sub_14020B190(node, reinterpret_cast<const char*>(g_player_socket_node_rtti), -2, 0);
     }
 
     if (self->handle != ~uintptr_t(0)) {

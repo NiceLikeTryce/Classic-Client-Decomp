@@ -31,9 +31,9 @@ static_assert(offsetof(PlayerMoveState, moveSpeed) == 0xA4, "moveSpeed offset");
 
 } // namespace
 
-extern "C" void sub_141195740(void* self, uint8_t isMoving, uint8_t flag);
-extern "C" void sub_141190C60(PlayerMoveState* self, uint8_t isMoving, uint32_t zero);
-extern "C" void sub_141193B20(PlayerMoveState* self, const PlayerVec3* vel, uint8_t flag);
+extern "C" void sub_141195740(void* state, uint32_t a, uint8_t b);
+extern "C" void sub_141190C60(void* state, uint32_t a, uint32_t b);
+extern "C" void sub_141193B20(void* state, const void* vec, uint8_t flag);
 
 extern "C" uint8_t player_update_strafe_direction(PlayerMoveState* self, uint8_t isForward) {
     uint32_t flags = self->moveFlags & 0xFFFE5FFFu;

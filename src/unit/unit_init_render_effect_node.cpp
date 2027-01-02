@@ -43,7 +43,7 @@ using UnitAllocResourceFn = UnitResourceObj* (*)(void* factoryCtx, uint32_t size
 
 } // namespace
 
-extern "C" void* sub_1408638B0(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" uint8_t* sub_1408638B0(void* table, int32_t id, uint32_t flags, void* outHandle);
 extern "C" uint8_t sub_1414D4A30(void* rec);
 extern "C" uint8_t sub_1414D4840(void* rec);
 extern "C" uint8_t sub_1414D4650(void* rec);

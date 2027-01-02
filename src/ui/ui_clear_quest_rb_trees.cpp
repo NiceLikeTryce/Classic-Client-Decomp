@@ -29,7 +29,7 @@ static_assert(offsetof(UiRbTree, count) == 0x20, "count offset");
 } // namespace
 
 extern "C" void sub_1405F2100(UiRbTree* tree, UiRbNode* child);
-extern "C" void sub_14020B190(void* ptr, uint64_t typeTag, int32_t tag, uint64_t arg3);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
 extern "C" void sub_140248C30(void* container);
 
 extern "C" UiRbTree g_ui_quest_rb_a;
@@ -43,7 +43,7 @@ static void ui_clear_int_rb_tree(UiRbTree* tree) {
     while (cur != nullptr) {
         sub_1405F2100(tree, cur->left);
         UiRbNode* next = cur->right;
-        sub_14020B190(cur, reinterpret_cast<uintptr_t>(".?AU?$rb_node@H@blz@@"), -6, 0);
+        sub_14020B190(cur, reinterpret_cast<const char*>(".?AU?$rb_node@H@blz@@"), -6, 0);
         cur = next;
     }
     auto* sentinel = reinterpret_cast<UiRbNode*>(tree);

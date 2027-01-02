@@ -12,7 +12,7 @@ extern void sub_1405907D0(void* L); // 0x1405907D0
 extern int32_t sub_1405903B0(void* L, int32_t idx); // 0x1405903B0
 extern int sub_140590130(void* L, int idx); // 0x140590130
 extern int32_t sub_1405916D0(void* L, int32_t idx); // 0x1405916D0
-extern const char* sub_140591520(void* L, int32_t idx, size_t* len); // 0x140591520
+extern const char* sub_140590920(void* L, int32_t idx, uint64_t* len); // 0x140590920
 extern void sub_140591250(void* L, int32_t idx); // 0x140591250
 extern void sub_140590D90(void* L, int32_t idx); // 0x140590D90
 extern uint32_t sub_1419EDB80(void*, uint64_t, const void*); // 0x1419EDB80
@@ -61,7 +61,7 @@ extern "C" void UiCollectLuaTableMatches(const char* expr, void* outVec, int32_t
         bool descended = false;
         while (sub_1405903B0(L, -2)) {
             if (sub_140590130(L, -2) && sub_1405916D0(L, -1) == 5) {
-                const char* key = sub_140591520(L, -2, nullptr);
+                const char* key = sub_140590920(L, -2, nullptr);
                 if (key && StrCmpExact(key, seg) == 0) {
                     sub_140590D90(L, -2);
                     sub_140590D90(L, -2);
@@ -81,7 +81,7 @@ extern "C" void UiCollectLuaTableMatches(const char* expr, void* outVec, int32_t
     sub_1405907D0(L);
     while (sub_1405903B0(L, -2)) {
         if (sub_1405916D0(L, -2) == 4) {
-            const char* key = sub_140591520(L, -2, nullptr);
+            const char* key = sub_140590920(L, -2, nullptr);
             if (key && cursor) {
                 uint64_t len = 0;
                 while (cursor[len] != '\0') {

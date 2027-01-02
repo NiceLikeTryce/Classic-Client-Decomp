@@ -63,8 +63,8 @@ struct CombatRibbonDrawArgs {
 extern "C" void sub_14020EE60(void* scope, void (*cb)());
 extern "C" void sub_14020EE30(void* scope, void (*cb)());
 extern "C" void sub_1414E9130(void* target, const CombatRibbonDrawArgs* args, void* stateA, void* stateB);
-extern "C" void sub_1414FCFE0(void* context, void* stateB);
-extern "C" void sub_14020EE90(void* scope);
+extern "C" void sub_1414FCFE0(void* ctx, const void* src);
+extern "C" void sub_14020EE90(void* frame);
 extern "C" void sub_14020EEC0(void* scope);
 extern "C" void sub_1411518C0();
 extern "C" void sub_14112B3E0();

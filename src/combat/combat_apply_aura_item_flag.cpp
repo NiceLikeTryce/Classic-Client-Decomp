@@ -38,14 +38,14 @@ struct CombatItemCtx {
 extern "C" uint32_t sub_14110C2E0();
 extern "C" void* sub_141484770(const void* guid, uint32_t typeMask, const char* file, uint32_t line);
 extern "C" int32_t sub_14132CE80(CombatTargetUnit* unit);
-extern "C" void sub_1409A51D0(CombatItemCtx* ctx, uint32_t entryId, uint32_t zero);
-extern "C" uint32_t sub_1409AA460(CombatItemCtx* ctx, int32_t slot);
-extern "C" void* sub_1408638B0(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" void sub_1409A51D0(void* iter, uint32_t a, uint32_t b);
+extern "C" uint32_t sub_1409AA460(void* iter, uint32_t idx);
+extern "C" uint8_t* sub_1408638B0(void* table, int32_t id, uint32_t flags, void* outHandle);
 extern "C" uint8_t sub_1410ADD50(void* recField);
-extern "C" void sub_1409A5740(CombatItemCtx* ctx);
+extern "C" void sub_1409A5740(void* iter);
 extern "C" uint8_t* sub_142373C60(uint32_t auraId, uint32_t arg1);
-extern "C" void* sub_1423759E0(int32_t auraId);
-extern "C" uint8_t sub_142375980(void* obj, uint32_t zero, uint32_t flag);
+extern "C" void* sub_1423759E0(uint32_t id);
+extern "C" bool sub_142375980(void* a, uint32_t b, uint32_t c);
 
 extern "C" const uint32_t g_combat_type_flags[];
 extern "C" uint8_t g_combat_item_db[];

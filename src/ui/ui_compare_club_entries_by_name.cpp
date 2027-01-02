@@ -24,7 +24,7 @@ static_assert(offsetof(UiClubEntry, flags) == 0x2A4, "flags offset");
 } // namespace
 
 extern "C" uint32_t sub_141914610(const UiGuid128* guid);
-extern "C" int32_t sub_14020B8F0(const char* a, const char* b, uint32_t maxLen);
+extern "C" int32_t sub_14020B8F0(const char* a, const char* b, int64_t n);
 
 extern "C" uint32_t g_ui_club_entry_capacity;
 extern "C" uint32_t g_ui_club_entry_active_count;

@@ -23,7 +23,7 @@ static_assert(offsetof(CombatM2InitState, skipFlag) == 0x40, "skipFlag offset");
 
 } // namespace
 
-extern "C" void sub_14020EAA0(void* logger, const char* fmt, uint32_t arg0, uint32_t arg1, ...);
+extern "C" void sub_14020EAA0(void* ctx, const char* fmt, ...);
 extern "C" int32_t sub_1411173A0(uint8_t* base, uint32_t size, void* ctx, uint8_t* elem, CombatM2InitState* state);
 
 extern "C" void* g_combat_m2_logger;

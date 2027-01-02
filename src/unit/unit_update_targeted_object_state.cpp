@@ -33,7 +33,7 @@ struct UnitActionPos {
 
 } // namespace
 
-extern "C" void sub_1401FE520(void* guid);
+extern "C" void sub_1401FE520(const void* guid);
 extern "C" void* sub_14148A8A0(void* mgr, const void* guid);
 extern "C" void sub_1412A5E40(UnitTargetObj* obj, uint32_t arg1);
 extern "C" int32_t sub_1412A45F0(UnitTargetObj* obj);

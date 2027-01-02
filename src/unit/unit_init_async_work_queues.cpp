@@ -49,7 +49,7 @@ extern "C" void sub_141514800();
 extern "C" void sub_141515060();
 extern "C" void sub_141514A50();
 extern "C" void sub_1415156E0();
-extern "C" void sub_1401FE520(void* arg);
+extern "C" void sub_1401FE520(const void* arg);
 
 extern "C" UnitWorkQueueBucket g_unit_work_queues_a[25];
 extern "C" UnitWorkQueueBucket g_unit_work_queues_b[25];

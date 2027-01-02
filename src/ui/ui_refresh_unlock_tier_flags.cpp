@@ -26,7 +26,7 @@ extern "C" void* sub_141268AF0();
 extern "C" int32_t sub_1412CB510(void* player, uint8_t kind);
 extern "C" void sub_141816640(UiUnlockBitState* state, uint8_t* scratch, int32_t level, uint32_t zero);
 extern "C" void sub_14165B2D0();
-extern "C" void sub_14020B190(void* ptr, uint64_t typeTag, int32_t tag, uint64_t arg3);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
 
 extern "C" uint8_t g_ui_unlock_mask_default;
 extern "C" int32_t g_ui_unlock_thresholds[];
@@ -62,6 +62,6 @@ extern "C" void ui_refresh_unlock_tier_flags() {
     }
 
     if (state.bufCapAndFlag >= 0) {
-        sub_14020B190(state.bufData, reinterpret_cast<uintptr_t>(".E"), -6, 0);
+        sub_14020B190(state.bufData, reinterpret_cast<const char*>(".E"), -6, 0);
     }
 }

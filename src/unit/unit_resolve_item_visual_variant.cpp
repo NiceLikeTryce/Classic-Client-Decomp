@@ -41,7 +41,7 @@ static_assert(offsetof(UnitVisualModelHolder, model) == 0x08, "model offset");
 
 extern "C" uint8_t sub_14130D540(void* itemRec);
 extern "C" uint8_t sub_14130C830(void* itemRec);
-extern "C" uint8_t sub_141A568E0(void* model);
+extern "C" bool sub_141A568E0(void* obj);
 extern "C" uint8_t sub_141A56A20(void* model, uint32_t slotIndex);
 extern "C" uint8_t sub_14130C2C0(void* itemRec);
 extern "C" int32_t sub_14130DB10(void* itemRec);

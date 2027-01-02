@@ -42,7 +42,7 @@ static_assert(offsetof(UiInspectPlayer, flagsBlock) == 0x11EB8, "flagsBlock offs
 extern "C" void* sub_141484770(const void* guid, uint32_t kind, const char* file, uint32_t line);
 extern "C" void* sub_141268AF0();
 extern "C" uint8_t sub_1412D6EE0(UiTargetObj* target);
-extern "C" uint8_t sub_1412B7D40(UiTargetObj* target);
+extern "C" bool sub_1412B7D40(const void* obj);
 
 extern "C" uint32_t g_ui_inspect_target_active;
 extern "C" const UiGuid128* g_ui_inspect_target_guid;

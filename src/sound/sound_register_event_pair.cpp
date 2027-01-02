@@ -24,7 +24,7 @@ static_assert(offsetof(SoundEntryPair, second) == 0x28, "SoundEntryPair second o
 
 } // namespace
 
-extern "C" void sub_14020B190(void* ptr, uint64_t arg1, int32_t tag, uint64_t arg3);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
 extern "C" void sub_1408CD3A0(SoundTaggedEntry* dst, const SoundTaggedEntry* src);
 extern "C" SoundEntryPair* sub_1415431A0(void* map, uint32_t* key);
 

@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-extern "C" bool sub_142382ED0(std::uint64_t a, std::uint64_t b, std::uint8_t flag); // 0x142382ED0
+extern "C" bool sub_142382ED0(const void* a, const void* b, uint8_t flag); // 0x142382ED0
 
 // ui 0x1418F2340 (642B): in-place heapsort (make_heap + sort_heap) on 16-byte items using comparator 0x142382ED0.
 namespace {
@@ -17,7 +17,7 @@ static_assert(sizeof(SortItem16) == 16, "SortItem16 size mismatch");
 
 inline void push_heap_hole(SortItem16* first, std::int64_t hole, std::int64_t top, const SortItem16& val) {
     std::int64_t parent = (hole - 1) >> 1;
-    while (hole > top && sub_142382ED0(first[parent].key, val.key, first[parent].flag)) {
+    while (hole > top && sub_142382ED0(reinterpret_cast<const void*>(static_cast<uintptr_t>(first[parent].key)), reinterpret_cast<const void*>(static_cast<uintptr_t>(val.key)), first[parent].flag)) {
         first[hole] = first[parent];
         hole = parent;
         parent = (hole - 1) >> 1;
@@ -29,7 +29,7 @@ inline void adjust_heap(SortItem16* first, std::int64_t hole, std::int64_t botto
     const std::int64_t top = hole;
     std::int64_t child = hole * 2 + 2;
     while (child < bottom) {
-        if (sub_142382ED0(first[child].key, first[child - 1].key, first[child].flag)) {
+        if (sub_142382ED0(reinterpret_cast<const void*>(static_cast<uintptr_t>(first[child].key)), reinterpret_cast<const void*>(static_cast<uintptr_t>(first[child - 1].key)), first[child].flag)) {
             --child;
         }
         first[hole] = first[child];

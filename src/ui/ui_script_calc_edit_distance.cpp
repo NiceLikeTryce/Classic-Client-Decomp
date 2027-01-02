@@ -5,7 +5,7 @@
 
 extern "C" {
 extern int sub_140590130(void* L, int idx); // 0x140590130
-extern const char* sub_140591520(void* L, int32_t idx, size_t* len); // 0x140591520
+extern const char* sub_140590920(void* L, int32_t idx, uint64_t* len); // 0x140590920
 extern void sub_140590700(void*, uint64_t); // 0x140590700
 extern void sub_140592120(void* L, const char* fmt, ...); // 0x140592120
 
@@ -21,11 +21,11 @@ extern "C" int32_t Script_CalculateStringEditDistance(void* L) {
 
     size_t lenA = 0;
     size_t lenB = 0;
-    const char* strA = sub_140591520(L, 1, &lenA);
+    const char* strA = sub_140590920(L, 1, &lenA);
     if (lenA > 0x400u) {
         lenA = 0x400u;
     }
-    const char* strB = sub_140591520(L, 2, &lenB);
+    const char* strB = sub_140590920(L, 2, &lenB);
     if (lenB > 0x400u) {
         lenB = 0x400u;
     }

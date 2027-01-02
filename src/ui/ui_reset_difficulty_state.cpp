@@ -26,7 +26,7 @@ static_assert(offsetof(UiDiffTable, auxBlock) == 0x1E8, "auxBlock offset");
 
 } // namespace
 
-extern "C" void sub_14020A260(void* ptr, uint32_t size);
+extern "C" void sub_14020A260(void* ptr, size_t size);
 extern "C" void sub_1406D0100(const char* eventName);
 
 extern "C" UiDiffSlot24 g_ui_diff_slots[];

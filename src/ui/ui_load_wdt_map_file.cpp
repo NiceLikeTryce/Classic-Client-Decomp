@@ -39,11 +39,11 @@ struct WdtMapObj {
 
 extern void* g_wdtIoQueue;       // 0x143246890
 extern uint32_t g_wdtLoadedFlag; // 0x143246BCC
-extern void wdt_cb_141A779E0();  // 0x141A779E0
-extern void wdt_cb_141A779F0();  // 0x141A779F0
+extern void sub_141A779E0();  // 0x141A779E0
+extern void sub_141A779F0();  // 0x141A779F0
 extern void wdt_cb_141B49D60();  // 0x141B49D60
 extern void wdt_cb_141B49DC0();  // 0x141B49DC0
-extern void wdt_cb_141B48AE0();  // 0x141B48AE0
+extern void sub_141B48AE0();  // 0x141B48AE0
 
 // 0x141b49170 (393B) - ui_load_wdt_map_file
 bool ui_load_wdt_map_file(WdtMapObj* mapObj) {
@@ -55,16 +55,16 @@ bool ui_load_wdt_map_file(WdtMapObj* mapObj) {
         1,
         mapObj,
         0,
-        reinterpret_cast<void*>(&wdt_cb_141A779E0),
+        reinterpret_cast<void*>(&sub_141A779E0),
         nullptr,
         reinterpret_cast<void*>(&wdt_cb_141B49DC0),
         reinterpret_cast<void*>(&wdt_cb_141B49D60),
-        reinterpret_cast<void*>(&wdt_cb_141A779F0),
+        reinterpret_cast<void*>(&sub_141A779F0),
         0);
     mapObj->wdtHandle = handle;
 
     if (g_wdtIoQueue != nullptr) {
-        sub_1408A8750(0, 0, reinterpret_cast<void*>(&wdt_cb_141B48AE0));
+        sub_1408A8750(0, 0, reinterpret_cast<void*>(&sub_141B48AE0));
     }
     sub_1408A9E40(handle);
     if (g_wdtIoQueue != nullptr) {

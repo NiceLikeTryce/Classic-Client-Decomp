@@ -68,7 +68,7 @@ struct UnitPrevHolder {
 extern "C" void sub_14147FD40(UnitManagedObj* obj);
 extern "C" void sub_14147FB60(UnitManagedObj* obj);
 extern "C" void sub_14148B1E0(UnitObjMgr* mgr, UnitManagedObj* obj);
-extern "C" void sub_1401FE520(void* guid);
+extern "C" void sub_1401FE520(const void* guid);
 extern "C" void sub_141489CF0(void* hashTable, UnitManagedObj* obj, uint32_t hash);
 
 extern "C" UnitObjMgr* g_unit_obj_mgr;

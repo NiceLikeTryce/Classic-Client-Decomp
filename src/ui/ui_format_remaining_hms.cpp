@@ -6,7 +6,7 @@
 #include <cstdint>
 
 extern "C" int64_t sub_1416C5690();
-extern "C" void sub_14020C530(char* dst, uint32_t dstSize, const char* fmt, ...);
+extern "C" void sub_14020C530(char* dst, size_t size, const char* fmt, ...);
 
 extern "C" void ui_format_remaining_hms(int64_t deadlineSec, char* outBuf, uint32_t outCap) {
     int64_t remaining = deadlineSec - sub_1416C5690();

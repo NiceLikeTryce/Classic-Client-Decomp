@@ -6,7 +6,7 @@
 #include <cstdint>
 
 extern "C" const uint64_t* sub_14166B360(void* ctx, void* outKey, const void* const* itemPtr);
-extern "C" void sub_1404FF230(void* dst, const void* src, uint64_t byteCount);
+extern "C" void sub_1404FF230(void* dst, const void* src, size_t size);
 
 extern "C" const void** ui_merge_sorted_ptr_ranges(
     const void** first1,

@@ -38,7 +38,7 @@ extern "C" void sub_1418C73A0(UiNotificationWidget* widget, uint32_t kind);
 extern "C" void sub_1402BED30(void* dst, const void* src);
 extern "C" void sub_1418C81E0(void* queue, UiNotificationRecord* record);
 extern "C" void sub_1418C48A0(UiNotificationWidget* widget);
-extern "C" void sub_14020B190(void* ptr, uint64_t arg1, int32_t tag, uint64_t arg3);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
 
 static void ui_release_tagged_handle(UiTaggedHandle* obj) {
     uintptr_t raw = obj->handle;

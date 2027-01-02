@@ -25,7 +25,7 @@ static_assert(offsetof(UnitWeaponVisual, handles) == 0x2A8, "handles offset");
 
 } // namespace
 
-extern "C" void* sub_141295540(void* unit);
+extern "C" void* sub_141295540(void* obj);
 extern "C" void sub_1413E5D20(UnitWeaponVisual* unit, uint8_t style, uint32_t handIdx, uint8_t isMain, void* outSlot);
 extern "C" void sub_1409B8A80(uint32_t handle, const void* desc);
 extern "C" const uint32_t* sub_1409B6870(uint32_t* outHandle, const void* desc);

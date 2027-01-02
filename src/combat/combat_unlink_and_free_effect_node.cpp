@@ -31,8 +31,8 @@ static_assert(offsetof(CombatEffectOwner, listC) == 0x448, "listC offset");
 
 } // namespace
 
-extern "C" uint8_t sub_14020A9A0();
-extern "C" void* sub_141484700(const void* guid, int32_t typeMask, const char* file, uint32_t line);
+extern "C" bool sub_14020A9A0();
+extern "C" void* sub_141484700(const void* guid, int32_t kind, const char* file, uint32_t line);
 extern "C" void sub_1410F9870(void* list, void* obj, uint32_t* handlePtr);
 extern "C" uint8_t sub_14028F520(const uint32_t* handlePtr);
 extern "C" void sub_14110EAB0(uint32_t handle);

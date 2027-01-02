@@ -4,7 +4,7 @@
 #include <cstring>
 
 extern "C" {
-extern void sub_1414C5880(void** texSlot, uint8_t flag); // 0x1414C5880
+extern void sub_1414C5880(void** texSlot, bool flag); // 0x1414C5880
 extern void sub_1414C0C70(void* tex, uint8_t flag);      // 0x1414C0C70
 extern void sub_1414CEE60(void* layer, const void* ctx); // 0x1414CEE60
 }
@@ -36,7 +36,7 @@ extern "C" void Unit_ReplaceRenderLayer(
     UnitRenderLayer* layer = &set->layers[layerIdx];
     for (uint32_t i = 0; i < 4; ++i) {
         if (layer->textures[i] != nullptr) {
-            sub_1414C5880(&layer->textures[i], 1);
+            sub_1414C5880(&layer->textures[i], true);
         }
     }
 

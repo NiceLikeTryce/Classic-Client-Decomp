@@ -32,9 +32,9 @@ static_assert(offsetof(UiItemSlotSummary, extraFlag) == 0x28, "extraFlag offset"
 
 } // namespace
 
-extern "C" void* sub_1408638B0(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" uint8_t* sub_1408638B0(void* table, int32_t id, uint32_t flags, void* outHandle);
 extern "C" uint32_t sub_14174DA40(void* recA);
-extern "C" uint8_t sub_1413D86E0(uint32_t reqId, uint32_t zero);
+extern "C" bool sub_1413D86E0(uint32_t a, uint32_t b);
 extern "C" uint32_t sub_141352C30(void* recA);
 extern "C" uint32_t sub_1412A2C10(void* recB);
 extern "C" uint8_t sub_141863080(void* recB);

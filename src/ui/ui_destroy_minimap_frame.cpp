@@ -37,9 +37,9 @@ static_assert(offsetof(UiMinimapFrame, blipData) == 0x498, "blipData offset");
 
 } // namespace
 
-extern "C" void sub_14020B190(void* ptr, uint64_t typeTag, int32_t tag, uint64_t arg3);
-extern "C" void sub_1414C5880(void** handleSlot, uint8_t flag);
-extern "C" void sub_1408E81A0(UiMinimapFrame* frame);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
+extern "C" void sub_1414C5880(void** slot, bool release);
+extern "C" void sub_1408E81A0(void* obj);
 
 extern "C" void* g_ui_minimap_vtbl0;
 extern "C" void* g_ui_minimap_vtbl28;
@@ -64,17 +64,17 @@ extern "C" void ui_destroy_minimap_frame(UiMinimapFrame* frame) {
     }
 
     if (frame->vecData != nullptr) {
-        sub_14020B190(frame->vecData, reinterpret_cast<uintptr_t>(".?AV?$TSFixedArray@VC2Vector@@$07@@"), -2, 0);
+        sub_14020B190(frame->vecData, reinterpret_cast<const char*>(".?AV?$TSFixedArray@VC2Vector@@$07@@"), -2, 0);
     }
     frame->vecCount = 0u;
     frame->vecCap = 0u;
     frame->vecData = nullptr;
 
     if (frame->blipData != nullptr) {
-        sub_14020B190(frame->blipData, reinterpret_cast<uintptr_t>(".?AV?$TSFixedArray@UMinimapBlipData@@$07@@"), -2, 0);
+        sub_14020B190(frame->blipData, reinterpret_cast<const char*>(".?AV?$TSFixedArray@UMinimapBlipData@@$07@@"), -2, 0);
     }
     if (frame->vecData != nullptr) {
-        sub_14020B190(frame->vecData, reinterpret_cast<uintptr_t>(".?AV?$TSFixedArray@VC2Vector@@$07@@"), -2, 0);
+        sub_14020B190(frame->vecData, reinterpret_cast<const char*>(".?AV?$TSFixedArray@VC2Vector@@$07@@"), -2, 0);
     }
 
     ui_release_handle_group(frame->handlesC);

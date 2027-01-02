@@ -26,7 +26,7 @@ struct UIHashInsertResult {
 static_assert(offsetof(UIHashInsertResult, inserted) == 0x18, "inserted offset");
 
 extern "C" {
-extern void* sub_14020B0A0(size_t bytes, uint32_t tag, const char* file, int32_t line, uint32_t flags); // 0x14020B0A0
+extern void* sub_14020B0A0(size_t bytes, uint32_t tag, const char* file, uint32_t hash, uint32_t line, uint32_t flags); // 0x14020B0A0
 extern void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);                    // 0x14020B190
 extern void sub_141761690(UIHashMapU32U64* map, uint64_t bucketCount);                                   // 0x141761690
 extern bool sub_141760B00(UIHashMapU32U64* map);                                                         // 0x141760B00
@@ -58,7 +58,7 @@ extern "C" UIHashInsertResult* UI_HashMapInsertU32U64(
     }
 
     auto* node = static_cast<UIHashEntryU32U64*>(
-        sub_14020B0A0(sizeof(UIHashEntryU32U64), 0x0B, "ui_hashmap_u32_u64", -6, 0));
+        sub_14020B0A0(sizeof(UIHashEntryU32U64), 0x0B, "ui_hashmap_u32_u64", 0u, static_cast<uint32_t>(-6), 0u));
     if (node != nullptr) {
         node->next = nullptr;
         node->key = *keyPtr;

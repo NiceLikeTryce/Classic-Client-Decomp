@@ -85,7 +85,7 @@ static_assert(offsetof(UnitLegacyFieldDesc, arrayOffset) == 0x40, "arrayOffset o
 
 } // namespace
 
-extern "C" void* sub_1408638B0(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" uint8_t* sub_1408638B0(void* table, int32_t id, uint32_t flags, void* outHandle);
 extern "C" void* sub_141484770(const void* guid, uint32_t typeMask, const char* file, uint32_t line);
 extern "C" UnitDbMeta* sub_14071B9F0();
 

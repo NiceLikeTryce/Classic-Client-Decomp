@@ -101,7 +101,7 @@ static inline void ReserveElem24(Elem24Vec* vec, uint64_t minCap, const char* ta
     }
     vec->capAndFlag = (vec->capAndFlag & ~kCapMask) | (newCap & kCapMask);
 
-    extern void* sub_14020B0A0(uint64_t size, uint32_t align, const char* t, uint32_t th, int32_t line, uint32_t flags);
+    extern void* sub_14020B0A0(size_t size, uint32_t align, const char* file, uint32_t hash, uint32_t line, uint32_t flags);
     extern void sub_14020B190(void* ptr, const char* t, int32_t line, uint32_t flags);
 
     Elem24* newBuf = static_cast<Elem24*>(

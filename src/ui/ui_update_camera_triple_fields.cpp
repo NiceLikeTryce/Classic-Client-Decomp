@@ -35,8 +35,8 @@ static_assert(sizeof(UiFieldWidgetSlot) == 0x10, "UiFieldWidgetSlot size");
 
 } // namespace
 
-extern "C" void sub_14020C530(char* dst, uint32_t dstSize, const char* fmt, ...);
-extern "C" void sub_1406CE260(void* widget, const char* text, uint8_t arg2, uint32_t arg3, uint8_t arg4, uint8_t arg5);
+extern "C" void sub_14020C530(char* dst, size_t size, const char* fmt, ...);
+extern "C" void sub_1406CE260(void* a, const char* b, uint8_t c, uint32_t d, uint8_t e, uint8_t f);
 
 extern "C" const int32_t g_ui_camera_field_is_degrees[];
 extern "C" UiFieldWidgetSlot g_ui_camera_field_widgets[];

@@ -91,7 +91,7 @@ inline void mul_mat4x3(float* dst, const Mat4f& a, const Mat4f& b, float z_bias)
 extern "C" {
 
 extern void* sub_141A8A2E0(void* mgr, uint32_t zero_a, uint32_t id, uint32_t zero_b); // 0x141a8a2e0
-extern void sub_141B86E00(void* list, const void* filter, void* out_buf); // 0x141b86e00
+extern void sub_141B86E00(const void* list, const void* filter, void* out_buf); // 0x141b86e00
 extern void sub_141ACA620(void** dev, void* mesh, const void* info, std::uint32_t mode, void* range); // 0x141aca620
 extern std::uint8_t sub_141B24070(void* mesh); // 0x141b24070
 extern void* sub_141ACB310(std::uint32_t a, std::uint32_t b, std::uint32_t c, std::uint32_t d, void* e, std::uint32_t f, std::uint32_t g); // 0x141acb310

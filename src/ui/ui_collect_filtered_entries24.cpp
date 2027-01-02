@@ -40,7 +40,7 @@ struct UIFilteredOutVec {
 static_assert(sizeof(UIFilteredOutVec) == 0x18, "UIFilteredOutVec size");
 
 extern "C" {
-extern void* sub_14020B0A0(size_t bytes, uint32_t tag, const char* file, int32_t line, uint32_t flags); // 0x14020B0A0
+extern void* sub_14020B0A0(size_t bytes, uint32_t tag, const char* file, uint32_t hash, uint32_t line, uint32_t flags); // 0x14020B0A0
 extern void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);                    // 0x14020B190
 }
 
@@ -79,7 +79,7 @@ extern "C" void UI_CollectFilteredEntries24(
                 out->capAndFlags = (rawCap & ~kCapMask) | (nextCap & kCapMask);
 
                 auto* nextBuf = static_cast<UIFilteredOutElem*>(
-                    sub_14020B0A0(static_cast<size_t>(nextCap) * sizeof(UIFilteredOutElem), 0x0B, "ui_filtered_vec24", -6, 0));
+                    sub_14020B0A0(static_cast<size_t>(nextCap) * sizeof(UIFilteredOutElem), 0x0B, "ui_filtered_vec24", 0u, static_cast<uint32_t>(-6), 0u));
                 std::memcpy(nextBuf, out->data, static_cast<size_t>(out->count) * sizeof(UIFilteredOutElem));
                 if ((out->capAndFlags & kInlineBit) == 0) {
                     sub_14020B190(out->data, "ui_filtered_vec24", -6, 0);

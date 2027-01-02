@@ -11,7 +11,7 @@ extern int32_t sub_140528928(const char*, void*, uint32_t); // 0x140528928
 extern int32_t sub_140590100(void* L, int32_t idx); // 0x140590100
 extern int sub_140590130(void* L, int idx); // 0x140590130
 extern int32_t sub_1405914A0(void* L, int32_t idx); // 0x1405914A0
-extern const char* sub_140591520(void* L, int32_t idx, size_t* len); // 0x140591520
+extern const char* sub_140590920(void* L, int32_t idx, uint64_t* len); // 0x140590920
 extern void sub_140592120(void* L, const char* fmt, ...); // 0x140592120
 extern uint8_t* sub_140846CB0(uint32_t spellId); // 0x140846CB0
 extern uint8_t* w98b_db2_get_1408638b0(void* db, uint32_t id, int32_t a, void* found); // 0x1408644B0
@@ -146,7 +146,7 @@ extern "C" int32_t Script_GameTooltip_SetHyperlink(void* L) {
         sub_140592120(L, g_usageSetHyperlink_142825CF0, name ? name : g_unnamedStr_1425ECDF8);
         return 0;
     }
-    const char* link = sub_140591520(L, 2, nullptr);
+    const char* link = sub_140590920(L, 2, nullptr);
     const char* p = sub_140500A60(link, g_linkItem_1427B4258);
     if (p) {
         int32_t itemId = ParseAutoBaseInt(p + 5);

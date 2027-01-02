@@ -33,7 +33,7 @@ static_assert(offsetof(UiCvarWriter, mode) == 0x22, "mode offset");
 extern "C" void* sub_1406CCF60(const char* cvarName);
 extern "C" void sub_1406CA670(UiCvarWriter* writer, uint32_t questId);
 extern "C" void sub_1406CE010(UiCvarWriter* writer);
-extern "C" void sub_14020B190(void* ptr, uint64_t typeTag, int32_t tag, uint64_t arg3);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
 
 extern "C" uint32_t g_ui_tracked_quests_count;
 extern "C" UiQuestTrackEntry g_ui_tracked_quests[];
@@ -59,7 +59,7 @@ static void ui_write_quest_cvar_list(const char* name, const UiQuestTrackEntry* 
 
     sub_1406CE010(&writer);
     if (writer.bufCapAndFlag >= 0) {
-        sub_14020B190(writer.bufData, reinterpret_cast<uintptr_t>(".I"), -6, 0);
+        sub_14020B190(writer.bufData, reinterpret_cast<const char*>(".I"), -6, 0);
     }
 }
 

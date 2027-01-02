@@ -46,7 +46,7 @@ struct UnitPrevHolder {
 
 } // namespace
 
-extern "C" void* sub_14020B0A0(size_t size, uint32_t flags, const char* file, int32_t line, uint32_t hash);
+extern "C" void* sub_14020B0A0(size_t size, uint32_t align, const char* file, uint32_t hash, uint32_t line, uint32_t flags);
 extern "C" void sub_140C497E0(void* handle);
 
 extern "C" uint8_t g_unit_entry_rtti[];
@@ -81,7 +81,8 @@ extern "C" uint8_t* unit_alloc_and_link_entry(
         extraSize + 0xD0u,
         8u,
         reinterpret_cast<const char*>(g_unit_entry_rtti),
-        -2,
+        0u,
+        static_cast<uint32_t>(-2),
         allocFlags | 8u));
 
     entry->slot00 = 0;

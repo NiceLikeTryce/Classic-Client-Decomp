@@ -30,12 +30,12 @@ struct UiChatChanRec {
 
 } // namespace
 
-extern "C" void* sub_1408638B0(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" uint8_t* sub_1408638B0(void* table, int32_t id, uint32_t flags, void* outHandle);
 extern "C" int32_t* sub_1408824F0(void* iter, int32_t* outVal);
-extern "C" int32_t sub_14020B8F0(const char* a, const char* b, uint32_t maxLen);
+extern "C" int32_t sub_14020B8F0(const char* a, const char* b, int64_t n);
 extern "C" uint8_t sub_141605A20(void* flagsPtr);
 extern "C" uint32_t sub_14099C950(void* fieldPtr, uint32_t arg1);
-extern "C" void sub_14020C530(char* dst, uint32_t dstSize, const char* fmt, ...);
+extern "C" void sub_14020C530(char* dst, size_t size, const char* fmt, ...);
 extern "C" int32_t sub_141606520(
     const char* formattedName,
     uint32_t channelId,

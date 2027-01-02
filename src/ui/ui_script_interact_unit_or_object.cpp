@@ -3,7 +3,7 @@
 #include <cstdint>
 
 extern "C" {
-extern const char* sub_140591520(void* L, int32_t idx, size_t* len); // 0x140591520
+extern const char* sub_140590920(void* L, int32_t idx, uint64_t* len); // 0x140590920
 extern int32_t sub_140591440(void* L, int32_t idx); // 0x140591440
 extern void sub_1415D8E30(
     uint64_t* outGuid, const char* token, uint32_t flagA, uint32_t mask,
@@ -26,7 +26,7 @@ extern const char g_uiInteractTargetStr_142778998[]; // 0x142778998
 
 // 0x1415CB1F0 (396B) - Script_InteractUnitOrObject
 extern "C" int32_t Script_InteractUnitOrObject(void* L) {
-    const char* token = sub_140591520(L, 1, nullptr);
+    const char* token = sub_140590920(L, 1, nullptr);
     int32_t mode = sub_140591440(L, 2);
 
     uint64_t unitGuid[2]{ 0, 0 };

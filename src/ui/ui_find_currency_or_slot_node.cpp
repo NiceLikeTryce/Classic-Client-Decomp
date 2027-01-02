@@ -28,7 +28,7 @@ static_assert(offsetof(UiHashNode, key) == 0x2C, "key offset");
 extern "C" int32_t sub_14058F500(void* L, int32_t idx);
 extern "C" double sub_1405909C0(void* L, int32_t idx);
 extern "C" int32_t sub_14058F530(void* L, int32_t idx);
-extern "C" const char* sub_140590920(void* L, int32_t idx, uint64_t* outLen);
+extern "C" const char* sub_140590920(void* luaState, int32_t idx, uint64_t* outLen);
 extern "C" void* sub_1416951F0(const char* name);
 
 extern "C" uint32_t g_ui_slot_hash_capacity;

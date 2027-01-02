@@ -35,7 +35,7 @@ static_assert(offsetof(UnitAttachmentNode, child) == 0x18, "child offset");
 } // namespace
 
 extern "C" int32_t sub_141313C50(void* handle);
-extern "C" void sub_14131A4E0(void* handle, uint32_t arg1, const void* zeroVec);
+extern "C" void sub_14131A4E0(void* a, uint32_t b, const void* c);
 extern "C" void sub_14131A730(void* handle, uint32_t arg1, uint32_t arg2);
 extern "C" void sub_141317C30(void* handle);
 extern "C" void sub_142362B20(void* pool, void* ptr, uint32_t arg2, uint32_t arg3);

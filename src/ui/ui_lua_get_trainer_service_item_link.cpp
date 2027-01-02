@@ -20,18 +20,18 @@ static_assert(sizeof(UiTrainerItemLinkBuf) == 0x80, "UiTrainerItemLinkBuf size")
 } // namespace
 
 extern "C" int32_t sub_14058F500(void* L, int32_t idx);
-extern "C" void sub_140591520(void* L, const char* fmt, ...);
-extern "C" uint32_t sub_1405908A0(void* L, int32_t idx);
+extern "C" void sub_140591520(void* luaState, const char* fmt, ...);
+extern "C" int32_t sub_1405908A0(void* luaState, int32_t idx);
 extern "C" void* sub_141106A30(uint32_t spellId, uint32_t arg1);
-extern "C" uint32_t sub_1410B8460(void* spellRec);
+extern "C" int32_t sub_1410B8460(void* rec);
 extern "C" uint8_t sub_1410C9FF0(uint32_t category);
 extern "C" uint32_t sub_1415D2410(void* spellRec);
-extern "C" void* sub_140884F80(void* db, uint32_t itemId, uint32_t arg2, uint32_t* outIdx);
+extern "C" void* sub_140884F80(void* table, uint32_t id, uint32_t flags, void* outHandle);
 extern "C" void sub_1407E4C60(void* itemRec);
 extern "C" void sub_140C497E0(void* buf);
 extern "C" uint32_t sub_1410CA030(void* spellRec);
 extern "C" void sub_1409A9190(UiTrainerItemLinkBuf* buf, uint32_t quality);
-extern "C" const char* sub_141A161C0(uint32_t arg0, uint32_t arg1, UiTrainerItemLinkBuf* buf);
+extern "C" const char* sub_141A161C0(uint32_t a, uint32_t b, const void* c);
 extern "C" void sub_14058FC10(void* L, const char* str);
 extern "C" void sub_1406DAA40(void* buf);
 extern "C" void sub_1407E4E60(void* itemRec);

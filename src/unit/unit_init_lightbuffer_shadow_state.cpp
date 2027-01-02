@@ -92,7 +92,7 @@ static_assert(offsetof(UnitLightBufferState, useHalfRes) == 0x259, "useHalfRes o
 
 extern "C" uint32_t sub_1414EDC30(uint32_t mode);
 extern "C" UnitRenderCaps* sub_1403E3590();
-extern "C" const uint32_t* sub_1414FD4C0(uint8_t* outBuf, uint32_t kind);
+extern "C" const uint8_t* sub_1414FD4C0(const void* desc, uint32_t flag);
 extern "C" uint64_t* sub_1403E77D0(void* src, void* outDims);
 extern "C" void sub_14150B6B0(UnitTexTarget* target, void* meta);
 extern "C" void sub_1414EC6D0(void* target);

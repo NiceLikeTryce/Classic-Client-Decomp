@@ -30,13 +30,13 @@ static_assert(offsetof(UnitDisplayItem, enchantSub) == 0x940, "enchantSub offset
 
 } // namespace
 
-extern "C" void* sub_140884F80(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" void* sub_140884F80(void* table, uint32_t id, uint32_t flags, void* outHandle);
 extern "C" void sub_1407E4C60(void* rec);
 extern "C" void sub_1407E4E60(void* rec);
-extern "C" void* sub_1409AA4E0(void* enchantSub);
+extern "C" void* sub_1409AA4E0(void* rec);
 extern "C" uint32_t sub_14132E350(UnitDisplayItem* item);
 extern "C" uint32_t sub_14070DFB0(void* target, uint32_t entryId, uint32_t displayIdx);
-extern "C" void sub_14020B190(void* ptr, uint64_t typeTag, int32_t tag, uint64_t arg3);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
 
 extern "C" uint8_t g_unit_item_display_db[];
 

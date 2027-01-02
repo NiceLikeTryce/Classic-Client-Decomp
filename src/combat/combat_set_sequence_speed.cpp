@@ -15,7 +15,7 @@ struct CombatAnimCmd {
 static_assert(offsetof(CombatAnimCmd, speed) == 0x1C, "speed offset");
 
 extern "C" {
-extern CombatAnimCmd* sub_14116B860(void* model); // 0x14116B860
+extern void* sub_14116B860(void* model); // 0x14116B860
 }
 
 struct CombatSeqM2Ref {
@@ -103,7 +103,7 @@ extern "C" void Combat_SetSequenceSpeed(CombatSeqModel* model, uint32_t seqId, f
     }
 
     if ((model->flags & 1u) == 0) {
-        CombatAnimCmd* cmd = sub_14116B860(model);
+        CombatAnimCmd* cmd = static_cast<CombatAnimCmd*>(sub_14116B860(model));
         if (cmd != nullptr) {
             cmd->kind = 9;
             cmd->next = nullptr;

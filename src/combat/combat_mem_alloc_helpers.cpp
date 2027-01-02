@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-extern void* sub_14020B0A0(int32_t size, int32_t tag, const char* file, uint32_t hash, int32_t line, int32_t flags);
+extern "C" void* sub_14020B0A0(size_t size, uint32_t tag, const char* file, uint32_t hash, uint32_t line, uint32_t flags);
 
 namespace {
 

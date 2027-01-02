@@ -79,8 +79,8 @@ static inline void RehashPtrIntMap(PtrIntHashMap* map, uint64_t minBuckets, cons
         return;
     }
 
-    extern void* sub_14020B0A0(uint64_t size, uint32_t align, const char* tag, uint32_t tagHash, int32_t line, uint32_t flags);
-    extern void sub_1404FFA10(void* dst, int32_t val, uint64_t size);
+    extern void* sub_14020B0A0(size_t size, uint32_t align, const char* file, uint32_t hash, uint32_t line, uint32_t flags);
+    extern void sub_1404FFA10(void* dst, int32_t val, size_t size);
     extern void sub_14020B190(void* ptr, const char* tag, int32_t line, uint32_t flags);
 
     const uint64_t allocBytes = newCount * sizeof(PtrIntHashNode*);

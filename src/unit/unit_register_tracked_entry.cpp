@@ -51,7 +51,7 @@ static_assert(offsetof(UnitTrackedRecord, textB) == 0x58, "textB offset");
 
 extern "C" void sub_1402BED30(void* dst, const void* src);
 extern "C" void sub_141428D10(void* map, void* outIter, const UnitTrackedRecord* rec);
-extern "C" void sub_14020B190(void* ptr, uint64_t typeTag, int32_t tag, uint64_t arg3);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
 
 extern "C" uint32_t g_unit_tracked_seq;
 extern "C" uint8_t g_unit_tracked_map[];

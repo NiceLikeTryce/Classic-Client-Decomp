@@ -31,7 +31,7 @@ static_assert(offsetof(UnitBasis3x4, row2) == 0x20, "row2 offset");
 
 } // namespace
 
-extern "C" void sub_14159A530(void* outVec, const void* inVec);
+extern "C" void sub_14159A530(void* dst, const void* src);
 
 extern "C" uint8_t g_unit_light_dir_override;
 extern "C" UnitVec3 g_unit_light_dir_default;

@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-extern "C" void sub_14159A530(void* out, const void* in); // 0x14159A530
+extern "C" void sub_14159A530(void* dst, const void* src); // 0x14159A530
 
 // ui 0x141B970A0 (584B): transform a 3D point into an 8x8 heightfield cell and pick the matching triangle index.
 namespace {

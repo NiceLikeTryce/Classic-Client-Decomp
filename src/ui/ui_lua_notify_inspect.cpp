@@ -28,13 +28,13 @@ static_assert(offsetof(UiInspectUnit, sub) == 0xE9A0, "sub offset");
 } // namespace
 
 extern "C" int32_t sub_14058F530(void* L, int32_t idx);
-extern "C" void sub_140591520(void* L, const char* fmt, ...);
-extern "C" const char* sub_140590920(void* L, int32_t idx, uint64_t* outLen);
+extern "C" void sub_140591520(void* luaState, const char* fmt, ...);
+extern "C" const char* sub_140590920(void* luaState, int32_t idx, uint64_t* outLen);
 extern "C" void sub_141A2C5F0(UiGuid128* outGuid, const char* token, uint32_t arg2);
 extern "C" void* sub_141268AF0();
 extern "C" uint8_t sub_1415D5AB0(const UiGuid128* guid);
 extern "C" void* sub_141484770(const void* guid, uint32_t typeMask, const char* file, uint32_t line);
-extern "C" UiGuid128* sub_1402244A0(UiGuid128* outGuid, const UiGuid128* srcGuid);
+extern "C" void sub_1402244A0(void* dst, const void* src);
 extern "C" void* sub_1416B4720();
 extern "C" void* sub_1416B4470(void* group, const void* outGuid, uint32_t arg2);
 extern "C" void sub_1417ADDE0(const UiGuid128* guid, uint32_t inspectId);

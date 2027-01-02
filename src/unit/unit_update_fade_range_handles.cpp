@@ -38,8 +38,8 @@ static_assert(offsetof(UnitFadeState, handleB) == 0x30, "handleB offset");
 
 } // namespace
 
-extern "C" uint64_t sub_1423D96A0(uint64_t handle);
-extern "C" uint64_t sub_1423C9340(uint64_t handle);
+extern "C" void* sub_1423D96A0(uint64_t a);
+extern "C" void* sub_1423C9340(uint64_t a);
 extern "C" void sub_1423CF6C0(uint64_t targetHandle, const UnitFadeBounds* bounds);
 
 static bool is_valid_fade_handle(uint64_t h) {
@@ -59,14 +59,14 @@ extern "C" void unit_update_fade_range_handles(UnitFadeState* state, float endTi
     bounds.sentinel = 0xFFFFFFFFu;
 
     if (is_valid_fade_handle(state->handleA)) {
-        uint64_t resolvedA = sub_1423D96A0(state->handleA);
+        uint64_t resolvedA = reinterpret_cast<uint64_t>(sub_1423D96A0(state->handleA));
         if (is_valid_fade_handle(resolvedA)) {
             sub_1423CF6C0(resolvedA, &bounds);
         }
     }
 
     if (is_valid_fade_handle(state->handleB)) {
-        uint64_t resolvedB = sub_1423C9340(state->handleB);
+        uint64_t resolvedB = reinterpret_cast<uint64_t>(sub_1423C9340(state->handleB));
         if (is_valid_fade_handle(resolvedB)) {
             sub_1423CF6C0(resolvedB, &bounds);
         }

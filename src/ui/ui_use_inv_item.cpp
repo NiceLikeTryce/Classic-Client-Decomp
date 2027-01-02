@@ -4,7 +4,7 @@
 
 extern "C" {
 extern int32_t sub_14050F884(const char* a, const char* b); // 0x14050F884
-extern const char* sub_140591520(void*, int32_t, size_t*); // 0x140591520
+extern void sub_140591520(void* L, const char* fmt, ...); // 0x140591520
 extern void sub_1409C5B40(void*); // 0x1409C5B40
 extern void sub_140A0AFF0(void*); // 0x140A0AFF0
 extern void sub_140A9B6D0(void*); // 0x140A9B6D0

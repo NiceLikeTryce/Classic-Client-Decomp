@@ -4,7 +4,7 @@
 
 extern "C" {
 extern int sub_140590130(void* L, int idx); // 0x140590130
-extern const char* sub_140591520(void* L, int32_t idx, size_t* len); // 0x140591520
+extern const char* sub_140590920(void* L, int32_t idx, uint64_t* len); // 0x140590920
 extern int32_t sub_14050F884(const char* a, const char* b); // 0x14050F884
 extern void sub_140592120(void* L, const char* fmt, ...); // 0x140592120
 
@@ -22,7 +22,7 @@ extern "C" void Ui_SetWidgetAlignMode(uint8_t* widget, void* L, int32_t argIdx) 
         return;
     }
 
-    const char* mode = sub_140591520(L, argIdx, nullptr);
+    const char* mode = sub_140590920(L, argIdx, nullptr);
     auto* flags = reinterpret_cast<uint16_t*>(widget + 0x88);
     if (sub_14050F884(mode, g_uiAlignMode0_1425EB930) == 0) {
         *flags &= 0xFF0Fu;

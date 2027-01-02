@@ -10,7 +10,7 @@ extern int sub_140590130(void* L, int idx); // 0x140590130
 extern void sub_1405907F0(void* L, double v); // 0x1405907F0
 extern void sub_140590810(void* L, const char* s); // 0x140590810
 extern int32_t sub_140591440(void* L, int32_t idx); // 0x140591440
-extern const char* sub_140591520(void* L, int32_t idx, size_t* len); // 0x140591520
+extern const char* sub_140590920(void* L, int32_t idx, uint64_t* len); // 0x140590920
 extern double sub_1405915C0(void* L, int32_t idx); // 0x1405915C0
 extern void sub_140592120(void* L, const char* fmt, ...); // 0x140592120
 extern int32_t sub_141A4ED00(const char* cvar, int32_t masterIdx, uint8_t isRaid); // 0x141A4ED00
@@ -36,7 +36,7 @@ extern "C" int32_t ScriptGetVideoOption(void* L) {
         sub_140592120(L, g_usageGetVideoOption_142803DA0);
         return 0;
     }
-    const char* cvar = sub_140591520(L, 1, nullptr);
+    const char* cvar = sub_140590920(L, 1, nullptr);
     int32_t idx = static_cast<int32_t>(sub_1405915C0(L, 2)) - 1;
     if (static_cast<uint32_t>(idx) >= 10u) {
         return 0;

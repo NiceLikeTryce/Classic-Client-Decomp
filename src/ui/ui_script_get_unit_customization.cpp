@@ -4,7 +4,7 @@
 
 extern "C" {
 extern int sub_140590130(void* L, int idx); // 0x140590130
-extern const char* sub_140591520(void* L, int32_t idx, size_t* len); // 0x140591520
+extern const char* sub_140590920(void* L, int32_t idx, uint64_t* len); // 0x140590920
 extern void* sub_141A2DCA0(const char*, int); // 0x141A2DCA0
 extern uint8_t* w98b_active_player_141268af0(); // 0x1412696F0
 extern int sub_1412A4870(const void*, uint32_t*, uint32_t*, uint32_t*, char*, uint32_t, uint32_t); // 0x1412A4870
@@ -16,7 +16,7 @@ extern void sub_140590810(void* L, const char* str); // 0x140590810
 extern "C" int32_t Script_GetUnitCustomization(void* L) {
     uint8_t* unit = nullptr;
     if (sub_140590130(L, 1)) {
-        const char* token = sub_140591520(L, 1, nullptr);
+        const char* token = sub_140590920(L, 1, nullptr);
         unit = static_cast<uint8_t*>(sub_141A2DCA0(token, 0));
     } else {
         unit = w98b_active_player_141268af0();

@@ -62,7 +62,7 @@ extern "C" void sub_1403E78B0(uint8_t* tailBuf);
 extern "C" uint64_t* sub_1403E77D0(void* src, void* outDims);
 extern "C" void sub_1414ECC70(void* pass, const char* name, const uint64_t* dims, const void* desc);
 extern "C" void sub_1414EC810(void* pass);
-extern "C" const uint32_t* sub_1414FD4C0(uint8_t* outBuf, uint32_t kind);
+extern "C" const uint8_t* sub_1414FD4C0(const void* desc, uint32_t flag);
 extern "C" void sub_1414EC6D0(void* target);
 
 extern "C" uint8_t g_unit_rt_shadows_enabled;

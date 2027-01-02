@@ -53,7 +53,7 @@ static_assert(offsetof(UnitActor, containerPtr) == 0xE810, "containerPtr offset"
 } // namespace
 
 extern "C" uint8_t sub_1412D72E0(UnitActor* actor);
-extern "C" void* sub_1408638B0(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" uint8_t* sub_1408638B0(void* table, int32_t id, uint32_t flags, void* outHandle);
 extern "C" uint8_t sub_1410B4370(void* field);
 extern "C" uint8_t sub_1412B7770(UnitActor* actor);
 extern "C" uint8_t sub_1412D6940(UnitActor* target);

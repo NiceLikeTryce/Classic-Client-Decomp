@@ -48,7 +48,7 @@ struct UiPrevHolder {
 } // namespace
 
 extern "C" void* sub_141268AF0();
-extern "C" void sub_14020A260(void* ptr, uint32_t size);
+extern "C" void sub_14020A260(void* ptr, size_t size);
 extern "C" void sub_141864310(UiAuraRemovedEvent* ev);
 
 extern "C" uintptr_t g_ui_aura_list_head;

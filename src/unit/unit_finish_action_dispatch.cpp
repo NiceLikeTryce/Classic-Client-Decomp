@@ -34,12 +34,12 @@ static_assert(offsetof(UnitActivePlayer, guid) == 0x98, "guid offset");
 
 extern "C" void sub_14026F210(void* pool, uint32_t cap, uint32_t count, uint32_t param, uint8_t flag0, uint8_t flag1);
 extern "C" int32_t sub_14026BE40(void* pool, UnitActionTarget* target);
-extern "C" uint8_t sub_1412D5DF0(UnitActionTarget* target);
-extern "C" void sub_1412BDCF0(UnitActionTarget* target, uint32_t arg1, uint8_t arg2);
-extern "C" UnitActivePlayer* sub_141BA0AD0();
+extern "C" bool sub_1412D5DF0(void* obj);
+extern "C" void sub_1412BDCF0(void* obj, uint32_t a, uint8_t b);
+extern "C" void* sub_141BA0AD0();
 extern "C" void* sub_141268AF0();
-extern "C" uint8_t sub_141249EE0(void* subState);
-extern "C" void sub_1415D8160(uint8_t arg0, uint8_t arg1, uint32_t arg2);
+extern "C" bool sub_141249EE0(void* obj);
+extern "C" bool sub_1415D8160(uint8_t a, uint8_t b, uint8_t c);
 extern "C" void sub_1411A4EF0(void* queue, uint32_t param, uint8_t flag);
 
 extern "C" uint8_t g_unit_action_pool[];
@@ -60,7 +60,7 @@ extern "C" void unit_finish_action_dispatch(UnitActionTarget* target, uint32_t p
     const UnitGuid128* active = target->activeGuid;
     if (g_unit_action_expected_guid.lo != active->lo ||
         g_unit_action_expected_guid.hi != active->hi) {
-        UnitActivePlayer* player = sub_141BA0AD0();
+        auto* player = static_cast<UnitActivePlayer*>(sub_141BA0AD0());
         if (player != nullptr &&
             player->guid.lo == target->ownerGuid->lo &&
             player->guid.hi == target->ownerGuid->hi) {

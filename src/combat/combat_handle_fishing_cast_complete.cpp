@@ -21,7 +21,7 @@ static_assert(offsetof(CombatPlayerObj, fishingFlags) == 0x11C9C, "fishingFlags 
 
 } // namespace
 
-extern "C" CombatGuid128* sub_141268770();
+extern "C" const void* sub_141268770();
 extern "C" void* sub_141268AF0();
 extern "C" void* sub_141246DF0(void* player, uint32_t equipSlot);
 extern "C" int32_t sub_14140C780(void* item);
@@ -48,7 +48,7 @@ extern "C" uint8_t combat_handle_fishing_cast_complete(
         return 0u;
     }
 
-    CombatGuid128* localGuid = sub_141268770();
+    const CombatGuid128* localGuid = static_cast<const CombatGuid128*>(sub_141268770());
     if (localGuid->lo != casterGuid->lo || localGuid->hi != casterGuid->hi) {
         return 0u;
     }

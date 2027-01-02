@@ -64,8 +64,8 @@ struct UnitPrevHolder {
 } // namespace
 
 extern "C" void sub_1406EE840(void* cache, void* outRec, const void* keyBuf);
-extern "C" void sub_1406CEE20(uint32_t level, const char* msg);
-extern "C" void sub_14020B190(void* ptr, uint64_t typeTag, int32_t tag, uint64_t arg3);
+extern "C" void sub_1406CEE20(uint32_t a, const char* fmt, ...);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
 extern "C" void sub_1406DAA40(void* payload);
 extern "C" void sub_140862740(void* mgr, void (*cb)());
 extern "C" void sub_14021D240(void* handle);
@@ -126,7 +126,7 @@ extern "C" void unit_shutdown_dbcache_and_pools() {
                         cur->prev->next = cur->next;
                         cur->next->prev = cur->prev;
                         unit_unlink_db_link(&cur->listLink);
-                        sub_14020B190(cur, reinterpret_cast<uintptr_t>(g_unit_cb_node_rtti), -6, 0);
+                        sub_14020B190(cur, reinterpret_cast<const char*>(g_unit_cb_node_rtti), -6, 0);
                         --rec->callbackCount;
                     }
                     cur = nextNode;
@@ -141,7 +141,7 @@ extern "C" void unit_shutdown_dbcache_and_pools() {
         sub_1406DAA40(node->payload);
         unit_unlink_db_link(&node->linkA);
         unit_unlink_db_link(&node->linkA);
-        sub_14020B190(node, reinterpret_cast<uintptr_t>(g_unit_pending_node_rtti), -2, 0);
+        sub_14020B190(node, reinterpret_cast<const char*>(g_unit_pending_node_rtti), -2, 0);
     }
 
     sub_140862740(g_unit_db_callback_mgr, sub_141376360);
@@ -152,11 +152,11 @@ extern "C" void unit_shutdown_dbcache_and_pools() {
     while ((g_unit_guid_pool_head & 1u) == 0 && g_unit_guid_pool_head != 0) {
         auto* node = reinterpret_cast<UnitGuidArrayNode*>(g_unit_guid_pool_head);
         if (node->arrayData != nullptr) {
-            sub_14020B190(node->arrayData, reinterpret_cast<uintptr_t>(".?AV?$TSFixedArray@VWOWGUID@@$07@@"), -2, 0);
+            sub_14020B190(node->arrayData, reinterpret_cast<const char*>(".?AV?$TSFixedArray@VWOWGUID@@$07@@"), -2, 0);
         }
         unit_unlink_db_link(&node->linkA);
         unit_unlink_db_link(&node->linkA);
-        sub_14020B190(node, reinterpret_cast<uintptr_t>(g_unit_guid_pool_rtti), -2, 0);
+        sub_14020B190(node, reinterpret_cast<const char*>(g_unit_guid_pool_rtti), -2, 0);
     }
 
     g_unit_db_pool_count = 0u;

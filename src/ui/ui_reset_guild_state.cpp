@@ -39,9 +39,9 @@ static_assert(offsetof(UiGuildCvar, mask) == 0x5C, "mask offset");
 
 } // namespace
 
-extern "C" void sub_1404FFA10(void* dst, int32_t val, uint64_t size);
+extern "C" void sub_1404FFA10(void* dst, int32_t val, size_t size);
 extern "C" void sub_140270180(void* table);
-extern "C" void sub_14020B190(void* ptr, uint64_t typeTag, int32_t tag, uint64_t arg3);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
 extern "C" void* sub_141268AF0();
 extern "C" void sub_1424C8B60(void* outBuf);
 extern "C" void sub_1409BC2D0(void* buf);
@@ -96,7 +96,7 @@ extern "C" void ui_reset_guild_state() {
 
     g_ui_guild_entry_total = 0u;
     if (g_ui_guild_guid_arr != nullptr) {
-        sub_14020B190(g_ui_guild_guid_arr, reinterpret_cast<uintptr_t>(".?AV?$TSFixedArray@VWOWGUID@@$07@@"), -2, 0);
+        sub_14020B190(g_ui_guild_guid_arr, reinterpret_cast<const char*>(".?AV?$TSFixedArray@VWOWGUID@@$07@@"), -2, 0);
     }
     g_ui_guild_guid_arr = nullptr;
     g_ui_guild_guid_cap = 0u;

@@ -25,8 +25,8 @@ static_assert(sizeof(UiPair32) == 0x10, "UiPair32 size");
 
 } // namespace
 
-extern "C" void sub_1404FFA10(void* dst, int32_t val, uint64_t size);
-extern "C" void sub_14020B190(void* ptr, uint64_t typeTag, int32_t tag, uint64_t arg3);
+extern "C" void sub_1404FFA10(void* dst, int32_t val, size_t size);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
 
 extern "C" uint8_t g_ui_lfguild_buffer[0x408];
 extern "C" UiPair32 g_ui_lfguild_defaults;
@@ -44,7 +44,7 @@ extern "C" void ui_reset_lfguild_state() {
     if (g_ui_lfguild_browse_array.data != nullptr) {
         sub_14020B190(
             g_ui_lfguild_browse_array.data,
-            reinterpret_cast<uint64_t>(".?AV?$TSFixedArray@ULFGuildBrowseData@@$07@@"),
+            reinterpret_cast<const char*>(".?AV?$TSFixedArray@ULFGuildBrowseData@@$07@@"),
             -2,
             0u);
     }
@@ -53,7 +53,7 @@ extern "C" void ui_reset_lfguild_state() {
     if (g_ui_lfguild_recruit_array.data != nullptr) {
         sub_14020B190(
             g_ui_lfguild_recruit_array.data,
-            reinterpret_cast<uint64_t>(".?AV?$TSFixedArray@ULFGuildRecruitData@@$07@@"),
+            reinterpret_cast<const char*>(".?AV?$TSFixedArray@ULFGuildRecruitData@@$07@@"),
             -2,
             0u);
     }
@@ -62,7 +62,7 @@ extern "C" void ui_reset_lfguild_state() {
     if (g_ui_lfguild_app_array.data != nullptr) {
         sub_14020B190(
             g_ui_lfguild_app_array.data,
-            reinterpret_cast<uint64_t>(".?AV?$TSFixedArray@ULFGuildApplicationData@@$07@@"),
+            reinterpret_cast<const char*>(".?AV?$TSFixedArray@ULFGuildApplicationData@@$07@@"),
             -2,
             0u);
     }

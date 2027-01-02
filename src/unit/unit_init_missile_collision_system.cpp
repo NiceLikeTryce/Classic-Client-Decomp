@@ -28,11 +28,11 @@ struct UnitRefCounted {
 
 extern "C" void sub_1403E7BE0(void (*cb)(), uint32_t arg1);
 extern "C" void sub_1403E7C70(void (*cb)(), uint32_t arg1);
-extern "C" void* sub_14020B0A0(uint32_t size, uint32_t flags, const char* file, uint32_t line, uint32_t hash);
+extern "C" void* sub_14020B0A0(size_t size, uint32_t align, const char* file, uint32_t hash, uint32_t line, uint32_t flags);
 extern "C" void sub_1411F7D80(UnitMissilePoolObj* pool);
 extern "C" int32_t sub_1411F6E50(uint32_t itemSize, uint32_t align, const char* name, uint32_t flags, uint8_t zero);
 extern "C" void sub_1412FFA70();
-extern "C" void sub_1401FE520(void* arg);
+extern "C" void sub_1401FE520(const void* arg);
 
 extern "C" void* g_unit_missile_buf;
 extern "C" uint64_t g_unit_missile_state[4];
@@ -58,7 +58,7 @@ extern "C" void unit_init_missile_collision_system() {
     sub_1403E7C70(reinterpret_cast<void (*)()>(sub_1401FE520), 0u);
 
     uint32_t pathHash = fnv1a_32(kSrcPath);
-    g_unit_missile_buf = sub_14020B0A0(0x960u, 3u, kSrcPath, 0x60u, pathHash);
+    g_unit_missile_buf = sub_14020B0A0(0x960u, 3u, kSrcPath, pathHash, 0x60u, 0u);
     g_unit_missile_state[0] = 0;
     g_unit_missile_state[1] = 0;
     g_unit_missile_state[2] = 0;
@@ -70,7 +70,7 @@ extern "C" void unit_init_missile_collision_system() {
     }
 
     auto* pool = static_cast<UnitMissilePoolObj*>(
-        sub_14020B0A0(0x38u, 3u, kSrcPath, 0x462u, pathHash));
+        sub_14020B0A0(0x38u, 3u, kSrcPath, pathHash, 0x462u, 0u));
     pool->vtbl = &g_unit_missile_pool_base_vtbl;
     pool->itemSize = 0u;
     pool->word10 = 0;

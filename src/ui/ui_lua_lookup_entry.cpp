@@ -9,7 +9,7 @@ extern int sub_140590130(void* L, int idx); // 0x140590130
 extern void sub_140590540(void* L, int32_t b); // 0x140590540
 extern void sub_1405907F0(void* L, double n); // 0x1405907F0
 extern void sub_140590810(void* L, const char* s); // 0x140590810
-extern const char* sub_140591520(void* L, int32_t idx, size_t* len); // 0x140591520
+extern const char* sub_140590920(void* L, int32_t idx, uint64_t* len); // 0x140590920
 extern double sub_1405915C0(void* L, int32_t idx); // 0x1405915C0
 extern void sub_140592120(void* L, const char* fmt, ...); // 0x140592120
 extern int32_t sub_14020C4F0(const char* a, const char* b, int32_t maxLen); // 0x14020C4F0
@@ -91,7 +91,7 @@ extern "C" int32_t Script_UiLookupCatalogEntry(void* L) {
         return 0;
     }
 
-    const char* input = sub_140591520(L, 1, nullptr);
+    const char* input = sub_140590920(L, 1, nullptr);
     char keyBuf[0x100]{};
     for (int i = 0; i < 0xFF; ++i) {
         keyBuf[i] = input[i];

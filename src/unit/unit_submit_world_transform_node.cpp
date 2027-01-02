@@ -52,7 +52,7 @@ static_assert(offsetof(UnitTransformOwner, bounds) == 0x18, "bounds offset");
 
 } // namespace
 
-extern "C" void sub_141596A10(UnitMat4* mat, const UnitVec3* translation);
+extern "C" void sub_141596A10(void* dst, const void* src);
 extern "C" void sub_1415A2500(UnitMat4* outMat, const void* orientation);
 extern "C" void sub_141595C60(UnitMat4* dst, const UnitMat4* rhs);
 extern "C" void sub_141596910(UnitMat4* mat, float scale);

@@ -32,7 +32,7 @@ struct UnitPrevHolder {
 } // namespace
 
 extern "C" void* sub_141248918(void* bucket);
-extern "C" void sub_14020B190(void* ptr, uint64_t typeTag, int32_t tag, uint64_t arg3);
+extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
 extern "C" void sub_1406D0100(const char* label);
 
 extern "C" UnitUsageBucket g_unit_usage_primary_buckets[];
@@ -66,7 +66,7 @@ static void unit_drain_usage_buckets(UnitUsageBucket* buckets, uint32_t count, c
         while (auto* node = static_cast<UnitUsageNode*>(sub_141248918(bucket))) {
             unit_unlink_usage_link(&node->linkB);
             unit_unlink_usage_link(&node->linkA);
-            sub_14020B190(node, reinterpret_cast<uintptr_t>(rttiTag), -2, 0);
+            sub_14020B190(node, reinterpret_cast<const char*>(rttiTag), -2, 0);
         }
     }
 }

@@ -32,22 +32,22 @@ extern u32 dword_142BA5CD0;
 
 extern void* cfg2_1411077e0(u32 spell_id, u32* out_count);
 extern u16 sub_14027C420(void* eff);
-extern void* sub_1423759E0(u32 spell_id);
+extern void* sub_1423759E0(uint32_t spell_id);
 extern u8 cfgmm_142376580(void* spell_rec, u64 group, u64 flag);
-extern i32 sub_14027DF70(void* eff, u64 idx);
+extern int32_t sub_14027DF70(void* eff, uint32_t idx);
 extern void* sub_1406F0840(void* cache, const i32* key, void* guid, void* cb, u64 a5, u64 a6);
 extern void cfg4stk_1412dce00();
-extern void* sub_141484770(const void* guid, u64 mask, const char* file, u64 line);
+extern void* sub_141484770(const void* guid, uint32_t mask, const char* file, uint32_t line);
 extern const char* sub_1412CFB60(void* unit, u64 arg, u64 a3, u64 a4);
-extern const char* sub_141277680(const void* guid, u64 a2, u64 a3);
+extern const char* sub_141277680(const void* guid);
 
-extern void sub_1401FFF90(char* out, u64 cap, const char* path, const char* ext);
+extern void sub_1401FFF90(char* out, size_t cap, const char* path, const char* ext);
 extern i32 sub_1405ABFE0(const char* path, u64 a2);
 extern void* sub_141112AC0(void* mgr, i32 file_id, const char* path, i32 flags, i32 a5);
-extern void* sub_141113B00(u64 a1);
+extern void* sub_141113B00(uint32_t a1);
 extern u32 M2ModelAttachAndCloneState(void* model, void* scene, void* shared, u64 a4, i32 a5, i32 a6);
 extern void cfg8_1411150f0(void* model);
-extern void sub_14112A580(void* shared);
+extern int32_t sub_14112A580(void* shared);
 
 } // extern "C"
 
@@ -74,16 +74,16 @@ const char* UnitFindTransformAuraDisplayName(void* unit, u64 arg) {
             const u32 bit = 1u << e;
             const u16 aura_type = sub_14027C420(eff);
             if (aura_type == 279u && (eff_mask & bit) != 0) {
-                void* caster = sub_141484770(caster_guid, 8ULL, kW99uhUnitPath, 14099ULL);
+                void* caster = sub_141484770(caster_guid, 8u, kW99uhUnitPath, 14099u);
                 if (caster != nullptr) {
                     return sub_1412CFB60(caster, arg, 0, 0);
                 }
-                return sub_141277680(caster_guid, 0, 0);
+                return sub_141277680(caster_guid);
             }
             if (fallback_name == nullptr && aura_type == 56u && (eff_mask & bit) != 0) {
                 void* spell_rec = sub_1423759E0(spell_id);
                 if (cfgmm_142376580(spell_rec, 8ULL, 1024ULL) != 0) {
-                    const i32 creature_id = sub_14027DF70(eff, 0ULL);
+                    const i32 creature_id = sub_14027DF70(eff, 0u);
                     void* entry = sub_1406F0840(&off_142B8DF20, &creature_id, w99uh_at<void*>(unit, 16),
                                                 reinterpret_cast<void*>(&cfg4stk_1412dce00), 0, 0);
                     if (entry != nullptr && w99uh_at<u32>(entry, 256) != 0) {
@@ -108,7 +108,7 @@ void* M2SceneCreateModelFromPath(const char* path, void* scene) {
 
     void* model = nullptr;
     if (void* shared = sub_141112AC0(&dword_142BA5CD0, file_id, normalized, flags, 1)) {
-        model = sub_141113B00(0ULL);
+        model = sub_141113B00(0u);
         if (model != nullptr) {
             if (M2ModelAttachAndCloneState(model, scene, shared, 0ULL, 0, 0) == 0) {
                 cfg8_1411150f0(model);

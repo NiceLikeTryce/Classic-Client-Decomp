@@ -34,7 +34,7 @@ static_assert(offsetof(UiPlayerContainer, inventory) == 0x28FE0, "inventory offs
 
 } // namespace
 
-extern "C" void* sub_141869690(uint64_t* outBuf, uint32_t questId);
+extern "C" void* sub_141869690(void* outBuf, int32_t itemId);
 extern "C" UiQuestRecord* sub_1406F42C0(void* cache, const UiQuestSlotEntry* entry, void* key, void (*cb)(), uint64_t arg4, uint64_t arg5);
 extern "C" void* sub_141268AF0();
 extern "C" void* sub_1413CF460(void* inventory, uint32_t itemId, uint32_t flag);

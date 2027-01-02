@@ -6,7 +6,7 @@
 extern "C" void* sub_1414BB640();
 extern "C" const void* sub_140216FC0(void* outBuf, const void* arg0);
 extern "C" const void* sub_140500820(void* outBuf, const void* arg0);
-extern "C" const void* sub_140503F90(void* outBuf, const void* arg0, const void* arg1);
+extern "C" const void* sub_140503F90(void* a, const void* b, const void* c);
 extern "C" const void* sub_140990AF0(void* outBuf, uint32_t arg0);
 extern "C" const void* sub_140A530D0(void* outBuf, const void* arg0);
 extern "C" const void* sub_140A7EFF0(void* outBuf, const void* arg0);

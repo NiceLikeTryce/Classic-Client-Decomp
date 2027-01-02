@@ -49,11 +49,11 @@ extern void* off_142BA5C98;
 extern u32 dword_142FA5E60;
 
 extern void sub_141A55900(void* model, u64 a2);
-extern u8* sub_1408638B0(void* db, u32 id, u64 a3, u8* out_found);
+extern uint8_t* sub_1408638B0(void* db, int32_t id, uint32_t a3, void* out_found);
 extern u8* sub_140761050();
 extern void* sub_1414C1C10(i32 tex_id, i32 flags, void* ctx, i32 a4, i32 a5, u8 a6);
 extern void sub_141A56A50(void* model, u32 slot, void* tex);
-extern void sub_1414C5880(void** tex_handle);
+extern void sub_1414C5880(void** tex_handle, bool flag);
 extern u32 db2_get_u32_1413525c0(void* rec);
 extern void* sub_141A556F0(void* model, u32 id, u64 a3, u8 a4, i32 a5);
 extern void sub_141A55770(void* sub_model, void* parent, i32 a3, i32 a4, i32 a5);
@@ -73,17 +73,17 @@ extern u32 sub_1413BDF80(void* unit);
 extern void j_cfgf_141140e10(void* model, float* out_mat);
 
 extern u8 sub_14110DCF0(u32 id, const void* guid);
-extern const u64* sub_141268770();
+extern const void* sub_141268770();
 extern u8 sub_14110D880(u32 id, const void* guid);
 extern void sub_141406CF0(u32* out_handle);
-extern u8* sub_142362A20(void* pool, i32 a2, const char* tag, i32 line, i32 a5);
+extern void* sub_142362A20(void* pool, uint32_t a2, const char* tag, int32_t line, uint32_t a5);
 extern void sub_14022DC70(void* obj);
 extern void sub_14050E470(void* obj, const u32* handle);
 extern void sub_14024E4A0(void* obj, u8 flag);
 
 extern u32 sub_14058F200(void* L);
 extern u32 sub_1413A1600(void* L, u64 idx, void* out_val);
-extern void sub_14058E890(void* L, u64 n);
+extern int32_t sub_14058E890(void* L, int32_t n);
 extern void* sub_1413B4C60();
 extern const char* sub_1402DA9C0(void* info);
 extern void lua_pushfstring_1405906b0(void* L, const char* fmt, ...);
@@ -97,7 +97,7 @@ namespace wow::unit {
 u64 ModelApplyItemDisplayTextures(void* model, u32 display_id) {
     sub_141A55900(model, 0ULL);
     u8 found = 0;
-    u8* rec = sub_1408638B0(&qword_142CDC580, display_id, 0ULL, &found);
+    u8* rec = sub_1408638B0(&qword_142CDC580, static_cast<int32_t>(display_id), 0u, &found);
     if (!rec) {
         return 0;
     }
@@ -136,7 +136,7 @@ u64 ModelApplyItemDisplayTextures(void* model, u32 display_id) {
             void* tex = sub_1414C1C10(tex_id, 532627, &list, 0, 1, 0u);
             if (tex != nullptr) {
                 sub_141A56A50(model, i + 11u, tex);
-                sub_1414C5880(&tex);
+                sub_1414C5880(&tex, false);
             }
         }
     }
@@ -280,7 +280,7 @@ u32* AutoUpdateVisualRegisterAndAlloc(u32* out_handle, const u8* desc) {
     const u32 visual_id = *reinterpret_cast<const u32*>(desc + 60);
     const u64* target_guid = reinterpret_cast<const u64*>(desc + 40);
     const u8 ok_a = sub_14110DCF0(visual_id, target_guid);
-    const u64* active_guid = sub_141268770();
+    const u64* active_guid = static_cast<const u64*>(sub_141268770());
     const bool ok_b = active_guid[0] == target_guid[0] &&
                       active_guid[1] == target_guid[1] &&
                       sub_14110D880(visual_id, target_guid) != 0;
@@ -288,7 +288,7 @@ u32* AutoUpdateVisualRegisterAndAlloc(u32* out_handle, const u8* desc) {
     if (ok_a != 0 || ok_b) {
         u32 handle = 0;
         sub_141406CF0(&handle);
-        u8* entry = sub_142362A20(unk_142F41640, 0, kW100uaAutoVisTag, -2, 1);
+        u8* entry = static_cast<u8*>(sub_142362A20(unk_142F41640, 0u, kW100uaAutoVisTag, -2, 1u));
         sub_14022DC70(entry + 32);
         sub_14022DC70(entry + 56);
         *reinterpret_cast<u64*>(entry + 64) = 0;
@@ -321,13 +321,13 @@ u64 LuaMethodCheckSingleTypedParam(void* L, const void* method_desc, u64, void* 
         if (sub_1413A1600(L, 1ULL, out_val) != 0) {
             return 1;
         }
-        sub_14058E890(L, 1ULL);
+        sub_14058E890(L, 1);
         const char* type_name = sub_1402DA9C0(sub_1413B4C60());
         lua_pushfstring_1405906b0(L, kW100uaErrTypeFmt, cls_name, fn_name, type_name);
         sub_14058EBF0();
         return 0;
     }
-    sub_14058E890(L, 1ULL);
+    sub_14058E890(L, 1);
     lua_pushfstring_1405906b0(L, kW100uaErrCountFmt, cls_name, fn_name);
     sub_14058EBF0();
     return 0;

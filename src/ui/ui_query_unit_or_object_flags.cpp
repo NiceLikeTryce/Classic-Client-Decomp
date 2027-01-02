@@ -44,10 +44,10 @@ static_assert(offsetof(UiClassOrObjRec, lookupId) == 0x7C, "lookupId offset");
 
 extern "C" UiGuid128* sub_1402BADC0(UiGuid128* outGuid);
 extern "C" uint8_t sub_1402BAE10();
-extern "C" void* sub_1408638B0(void* db, uint32_t id, uint32_t arg2, uint32_t* outIdx);
+extern "C" uint8_t* sub_1408638B0(void* table, int32_t id, uint32_t flags, void* outHandle);
 extern "C" void* sub_141484770(const void* guid, uint32_t typeMask, const char* file, uint32_t line);
 extern "C" void* sub_1409BC490(void* cache, const void* guid, void* callback, uint64_t arg3);
-extern "C" void* sub_141756100(uint32_t lookupId);
+extern "C" void* sub_141756100(uint32_t id);
 
 extern "C" uint8_t g_ui_entity_db[];
 extern "C" uint8_t g_ui_entity_cache[];
@@ -65,13 +65,13 @@ extern "C" void ui_query_unit_or_object_flags(const UiGuid128* guid, uint8_t* ou
 
     if (cur->lo == guid->lo && cur->hi == guid->hi) {
         uint32_t selfId = sub_1402BAE10();
-        rec = static_cast<UiClassOrObjRec*>(sub_1408638B0(g_ui_entity_db, selfId, 0u, &outIdx));
+        rec = reinterpret_cast<UiClassOrObjRec*>(sub_1408638B0(g_ui_entity_db, selfId, 0u, &outIdx));
         isSelf = 1u;
     } else {
         auto* unit = static_cast<UiUnitObj*>(
             sub_141484770(guid, 8u, "D:\\BuildServer\\WoW\\1\\Source\\UI\\EntityFlags.cpp", 0x76u));
         if (unit != nullptr) {
-            rec = static_cast<UiClassOrObjRec*>(
+            rec = reinterpret_cast<UiClassOrObjRec*>(
                 sub_1408638B0(g_ui_entity_db, unit->sub->classId, 0u, &outIdx));
         } else {
             if (static_cast<uint8_t>(guid->hi >> 58) != 2u) {
@@ -81,7 +81,7 @@ extern "C" void ui_query_unit_or_object_flags(const UiGuid128* guid, uint8_t* ou
             if (cached == nullptr) {
                 return;
             }
-            rec = static_cast<UiClassOrObjRec*>(
+            rec = reinterpret_cast<UiClassOrObjRec*>(
                 sub_1408638B0(g_ui_entity_db, cached->dbId, 0u, &outIdx));
         }
     }

@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <xmmintrin.h>
 
-extern "C" void sub_14159A530(void* out, const void* in);
+extern "C" void sub_14159A530(void* dst, const void* src);
 extern "C" void* sub_141A8A2E0(void* owner, uint32_t mode, uint32_t key, uint32_t flags);
 extern "C" bool sub_141B24BC0(void* target, const float pos[3], uint32_t flags, uint32_t* outId, float* outZ);
 extern "C" bool sub_142511AB0(uint32_t id);

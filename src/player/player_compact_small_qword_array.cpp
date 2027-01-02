@@ -24,7 +24,7 @@ static_assert(offsetof(PlayerSmallQwordArr, inlineCount) == 0x50, "inlineCount o
 
 } // namespace
 
-extern "C" void sub_1404FF230(void* dst, const void* src, uint64_t byteCount);
+extern "C" void sub_1404FF230(void* dst, const void* src, size_t size);
 extern "C" void sub_1411E24B0(PlayerSmallQwordArr* arr, uint32_t needed);
 
 extern "C" void player_compact_small_qword_array(PlayerSmallQwordArr* arr) {
