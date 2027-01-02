@@ -127,9 +127,9 @@ def check_new_module_hygiene() -> list[str]:
         is_fresh_new = code == "??" and (now - os.path.getmtime(p)) < 1800
         if not (is_staged_new or is_fresh_new):
             continue
-        if re.search(r"(?:wave\d+|_w\d+|_b\d+|_batch\d+|_part\d+|^cfg_)", p.name, re.IGNORECASE):
+        if re.search(r"(?:wave\d+|_w\d+|_r\d+|_b\d+|_batch\d+|_part\d+|^cfg_)", p.name, re.IGNORECASE):
             issues.append(
-                f"{rel}: banned numbered wave/batch/cfg file (put code in a real named module/Blizzard source file instead)"
+                f"{rel}: banned numbered wave/run/batch/cfg file (put code in a real named module/Blizzard source file instead)"
             )
         txt = p.read_text(encoding="utf-8", errors="replace")
         if '#include "wow/' not in txt:
