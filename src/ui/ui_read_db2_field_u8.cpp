@@ -68,8 +68,8 @@ struct UIDb2LookupOut {
 
 extern "C" {
 extern UIDb2Store* sub_140820C90();                                                          // 0x140820C90
-extern uint32_t sub_140863740(UIDb2Store* store, const uint8_t* recordPtr);                  // 0x140863740
-extern void sub_14022D8A0(const void* map, UIDb2LookupOut* out, const uint32_t* idPtr);      // 0x14022D8A0
+extern uint32_t sub_140863740(void* store, const void* recordPtr);                      // 0x140863740
+extern void sub_14022D8A0(const void* map, void* out, const uint32_t* idPtr);                // 0x14022D8A0
 }
 
 namespace {
