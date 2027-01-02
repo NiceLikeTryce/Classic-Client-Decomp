@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90778 / 214976 (42.23%)
-- **Matched bytes (100% byte-exact)**: 11833619 / 39164493 (30.22%)
-- **Logic-verified equivalent**: 9884 functions (6623332 bytes -> **47.13%** total rebuilt)
-- **Work in progress**: 91798 functions (15965450 bytes)
+- **Matched functions (100% byte-exact)**: 90778 / 214995 (42.22%)
+- **Matched bytes (100% byte-exact)**: 11833619 / 39146863 (30.23%)
+- **Logic-verified equivalent**: 10471 functions (6726056 bytes -> **47.41%** total rebuilt)
+- **Work in progress**: 91369 functions (15870789 bytes)
 
 ## Top Modules / Blocks
 
@@ -37,6 +37,7 @@
 | `src/animation/anim_m2_proc_skin_w102.cpp` | 1 | 476 | 0 | 0 |
 | `src/animation/anim_m2_shadow_alloc_w102.cpp` | 1 | 516 | 0 | 0 |
 | `src/animation/anim_m2_skel_cache_get_w102.cpp` | 1 | 478 | 0 | 0 |
+| `src/animation/anim_m2_track_sampler.cpp` | 1 | 1330 | 0 | 0 |
 | `src/animation/anim_m2_update_all_w102.cpp` | 1 | 1773 | 0 | 0 |
 | `src/animation/anim_m2shared_init_w103.cpp` | 1 | 516 | 0 | 0 |
 | `src/animation/anim_map_lua_read.cpp` | 1 | 503 | 0 | 0 |
@@ -49,5 +50,4 @@
 | `src/animation/anim_ranged_actor_text_script_w97.cpp` | 5 | 3842 | 0 | 0 |
 | `src/animation/anim_script_actor_anim_w102.cpp` | 1 | 490 | 0 | 0 |
 | `src/animation/anim_track_interp_w102.cpp` | 1 | 1868 | 0 | 0 |
-| `src/animation/anim_vec_move_assign.cpp` | 1 | 308 | 0 | 0 |
-| ... (3187 more blocks in `progress.json`) | | | | |
+| ... (3224 more blocks in `progress.json`) | | | | |
