@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90764 / 214679 (42.28%)
-- **Matched bytes (100% byte-exact)**: 11831982 / 39251691 (30.14%)
-- **Logic-verified equivalent**: 5910 functions (6018427 bytes -> **45.48%** total rebuilt)
-- **Work in progress**: 94620 functions (16506566 bytes)
+- **Matched functions (100% byte-exact)**: 90764 / 214806 (42.25%)
+- **Matched bytes (100% byte-exact)**: 11831982 / 39223249 (30.17%)
+- **Logic-verified equivalent**: 7253 functions (6218520 bytes -> **46.02%** total rebuilt)
+- **Work in progress**: 93724 functions (16342793 bytes)
 
 ## Top Modules / Blocks
 
@@ -28,6 +28,7 @@
 | `src/animation/anim_effect_event_w102.cpp` | 1 | 464 | 0 | 0 |
 | `src/animation/anim_effect_impact_w97.cpp` | 1 | 970 | 0 | 0 |
 | `src/animation/anim_effect_start_spell_w103.cpp` | 1 | 654 | 0 | 0 |
+| `src/animation/anim_lua_ev_w104.cpp` | 9 | 4636 | 0 | 0 |
 | `src/animation/anim_m2_event_eval_w102.cpp` | 1 | 1857 | 0 | 0 |
 | `src/animation/anim_m2_model_skel_w97.cpp` | 5 | 6626 | 0 | 0 |
 | `src/animation/anim_m2_pools_shared_proc_w97.cpp` | 3 | 2881 | 0 | 0 |
@@ -48,6 +49,5 @@
 | `src/animation/effect_client_update.cpp` | 1 | 3276 | 0 | 0 |
 | `src/animation/m2_scene_update.cpp` | 1 | 3840 | 0 | 0 |
 | `src/animation/m2_shared_load_sequence.cpp` | 1 | 1891 | 0 | 0 |
-| `src/animation/object_display_visual_kit.cpp` | 1 | 4256 | 0 | 0 |
-| `src/animation/spell_visual_transform.cpp` | 1 | 4016 | 0 | 0 |
-| ... (2687 more blocks in `progress.json`) | | | | |
+| `src/animation/mem_crt_bulk_w104.cpp` | 4 | 850 | 0 | 0 |
+| ... (2748 more blocks in `progress.json`) | | | | |
