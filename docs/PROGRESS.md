@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90764 / 214806 (42.25%)
-- **Matched bytes (100% byte-exact)**: 11831982 / 39223249 (30.17%)
-- **Logic-verified equivalent**: 7253 functions (6218520 bytes -> **46.02%** total rebuilt)
-- **Work in progress**: 93724 functions (16342793 bytes)
+- **Matched functions (100% byte-exact)**: 90764 / 215117 (42.19%)
+- **Matched bytes (100% byte-exact)**: 11831982 / 39189202 (30.19%)
+- **Logic-verified equivalent**: 10096 functions (6420050 bytes -> **46.57%** total rebuilt)
+- **Work in progress**: 91788 functions (16150752 bytes)
 
 ## Top Modules / Blocks
 
@@ -46,8 +46,8 @@
 | `src/animation/anim_ranged_actor_text_script_w97.cpp` | 5 | 3842 | 0 | 0 |
 | `src/animation/anim_script_actor_anim_w102.cpp` | 1 | 490 | 0 | 0 |
 | `src/animation/anim_track_interp_w102.cpp` | 1 | 1868 | 0 | 0 |
+| `src/animation/direct_t12_w105.cpp` | 27 | 1990 | 0 | 0 |
 | `src/animation/effect_client_update.cpp` | 1 | 3276 | 0 | 0 |
-| `src/animation/m2_scene_update.cpp` | 1 | 3840 | 0 | 0 |
-| `src/animation/m2_shared_load_sequence.cpp` | 1 | 1891 | 0 | 0 |
-| `src/animation/mem_crt_bulk_w104.cpp` | 4 | 850 | 0 | 0 |
-| ... (2748 more blocks in `progress.json`) | | | | |
+| `src/animation/known_calls_w105.cpp` | 1 | 120 | 0 | 0 |
+| `src/animation/leaf_ext_w105.cpp` | 7 | 183 | 0 | 0 |
+| ... (2769 more blocks in `progress.json`) | | | | |
