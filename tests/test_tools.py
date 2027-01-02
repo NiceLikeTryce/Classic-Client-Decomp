@@ -144,6 +144,24 @@ class DecompToolsTest(unittest.TestCase):
             ok2, issues2, _ = cml.run_check("files", [str(good_c)], root=root)
             self.assertTrue(ok2, f"Expected clean file to pass, got: {issues2}")
 
+            # Fake CPU/register-simulator transpiler slop & hardcoded raw 0x14... casts are BLOCKED
+            slop_c = root / "src" / "data" / "fake_sim.cpp"
+            slop_c.write_text(
+                '#include "wow/data.h"\n'
+                "uint64_t Cfg3Fn_1421755DF(uint64_t a) {\n"
+                "  uint8_t stk[2048] = {};\n"
+                "  uint64_t rax=0; bool zf=false;\n"
+                "  auto fn = reinterpret_cast<void(*)()>(0x1411863B0ULL);\n"
+                "  return Call4(0x142173070ULL, rax, 0, 0, 0);\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            ok3, issues3, _ = cml.run_check("files", [str(slop_c)], root=root)
+            self.assertFalse(ok3)
+            j3 = "\n".join(issues3)
+            self.assertIn("BANNED fake machine-code simulator slop", j3)
+            self.assertIn("BANNED hardcoded raw 0x14... address cast", j3)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -236,6 +236,31 @@ def check_cpp_file(
             f"{rel}: ABI violation: passes fake `*Env`/`*Callbacks`/`*Hooks` wrapper struct; match the original binary parameter list 1-to-1"
         )
 
+    # STRICT ANTI-SLOP GUARD: block fake CPU/register-simulator transpiler dumps!
+    sim_hits = []
+    if re.search(r"\buint64_t\s+rax\s*=|\bbool\s+zf\s*=\s*false", txt):
+        sim_hits.append("fake CPU register/flag simulator (rax/zf)")
+    if re.search(r"\buint8_t\s+stk\s*\[\d+\]|\bPtrAt<|\bCPtrAt<", txt):
+        sim_hits.append("fake stack-array/PtrAt memory simulator")
+    if re.search(r"\bCfg\d*Fn_|\bCall\d+\s*\(\s*0x(?:0000000)?14[0-9A-Fa-f]{7}", txt):
+        sim_hits.append("auto-lifted CfgFn/CallN(0x14...) stub")
+    if sim_hits:
+        issues.append(
+            f"{rel}: BANNED fake machine-code simulator slop ({', '.join(sim_hits)}); write real readable 1-to-1 C++ with named types and real logic only"
+        )
+
+    # STRICT 1-TO-1 LINKABILITY GUARD: block hardcoded raw 0x14... function-pointer casts!
+    if re.search(r"reinterpret_cast<[^>]+>\s*\(\s*0x(?:0000000)?14[0-9A-Fa-f]{7}", txt):
+        issues.append(
+            f"{rel}: BANNED hardcoded raw 0x14... address cast; declare real linkable `extern` symbols with a `// 0x14...` comment instead"
+        )
+
+    # Block giant auto-generated monolith dumps (> 4,000 lines in one new .cpp)
+    if require_dept_header and len(lines) > 4000 and not cpp_path.name.startswith("proto_"):
+        issues.append(
+            f"{rel}: oversized file ({len(lines)} lines > 4,000 limit); split clean readable code by real Blizzard source file (~1,500 lines)"
+        )
+
     # Extract extern declarations for cross-file consistency & VA anchoring
     for idx, line in enumerate(lines):
         m = EXTERN_FN_RE.match(line)
