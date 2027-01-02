@@ -33,8 +33,11 @@ static_assert(offsetof(CombatOwnerObj, typeId) == 0x20, "typeId offset");
 
 } // namespace
 
+struct UnitTargetMover;
+struct UnitTargetGuid128;
+
 extern "C" uint8_t sub_1412D5B70();
-extern "C" void* sub_141102100(void* guid);
+extern "C" UnitTargetMover* sub_141102100(const UnitTargetGuid128* guid);
 extern "C" void* sub_141484770(const void* guid, uint32_t kind, const char* file, uint32_t line);
 extern "C" uint8_t sub_1410C7140(
     void* ctx,
@@ -55,8 +58,8 @@ extern "C" uint8_t combat_dispatch_pending_target_action(void* ctx) {
         return 0u;
     }
 
-    CombatTargetObj* target = static_cast<CombatTargetObj*>(
-        sub_141102100(&g_combat_pending_target_guid));
+    CombatTargetObj* target = reinterpret_cast<CombatTargetObj*>(
+        sub_141102100(reinterpret_cast<const UnitTargetGuid128*>(&g_combat_pending_target_guid)));
     if (target == nullptr) {
         g_combat_pending_target_guid = {};
         return 0u;

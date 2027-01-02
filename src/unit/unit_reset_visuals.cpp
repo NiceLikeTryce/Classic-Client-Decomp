@@ -19,7 +19,7 @@ extern void* sub_1413E94C0(void*); // 0x1413E94C0
 extern void sub_1413F0E00(void*); // 0x1413F0E00
 extern void sub_141A56430(void*, const char*); // 0x141A56430
 extern void sub_141A56540(void*); // 0x141A56540
-extern void sub_141A56550(void*); // 0x141A56550
+extern const float* sub_141A56550(void*, void*); // 0x141A56550
 extern bool sub_141A574E0(void*); // 0x141A574E0
 extern void sub_141A57E60(void*, uint32_t, uint32_t); // 0x141A57E60
 extern void sub_141A58070(void*, void*, void*); // 0x141A58070
@@ -54,7 +54,7 @@ static void resetModelPart_w386(void* model) {
         reinterpret_cast<SetVecFn>(&sub_141A58070)(model, 0, z);
         reinterpret_cast<SetVecFn>(&sub_141A58080)(model, 0, z);
         reinterpret_cast<FinFn>(&sub_141A56540)(model);
-        reinterpret_cast<FinFn>(&sub_141A56550)(model);
+        sub_141A56550(z, model);
     }
 }
 

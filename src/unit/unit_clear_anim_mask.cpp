@@ -6,7 +6,7 @@
 extern "C" {
 extern void sub_14129E670(void* self, uint8_t topBit, uint8_t flagA, uint8_t flagB); // 0x14129E670
 extern void sub_141A56540(void* model); // 0x141A56540
-extern void sub_141A56550(void* model); // 0x141A56550
+extern const float* sub_141A56550(void* outPos, void* model); // 0x141A56550
 extern float g_unitAnimScaleSrc_142F90A20; // 0x142F90A20
 extern float g_unitAnimScaleDst_142F90A38; // 0x142F90A38
 }
@@ -23,29 +23,50 @@ struct UnitSubVtbl {
     void (*Reset)(void* self, uint32_t zero);
 };
 
+struct UnitSubObj {
+    UnitSubVtbl* vtbl;
+};
+
+struct UnitAnimObj {
+    UnitAnimVtbl* vtbl;   // +0x00
+    uint8_t pad08[0x20];
+    uint32_t flags;       // +0x28
+    uint32_t pad2c;       // +0x2c
+    UnitSubObj* sub;      // +0x30
+    uint8_t pad38[0x40];
+    uint32_t animMask;    // +0x78
+    uint8_t pad7c[0xe4];
+    uint64_t slotGuid0;   // +0x160
+    uint64_t slotGuid3;   // +0x168
+    uint64_t slotGuid5;   // +0x170
+    uint64_t slotGuid6;   // +0x178
+    uint64_t slotGuidDef; // +0x180
+};
+
 } // namespace
 
 // 0x141294050 (224B) - UnitClearAnimMaskBit
-extern "C" void UnitClearAnimMaskBit(uint8_t* self, uint8_t bit, uint8_t flagA, uint8_t flagB) {
+extern "C" void UnitClearAnimMaskBit(uint8_t* selfRaw, uint8_t bit, uint8_t flagA, uint8_t flagB) {
+    auto* self = reinterpret_cast<UnitAnimObj*>(selfRaw);
     if (flagB && !flagA) {
-        uint8_t* sub = *reinterpret_cast<uint8_t**>(self + 0x30);
-        (*reinterpret_cast<UnitSubVtbl**>(sub))->Reset(sub, 0);
+        self->sub->vtbl->Reset(self->sub, 0);
     }
-    void* model = (*reinterpret_cast<UnitAnimVtbl**>(self))->GetModel(self);
+    void* model = self->vtbl->GetModel(self);
     if (!model) {
         return;
     }
-    uint32_t mask = *reinterpret_cast<const uint32_t*>(self + 0x78);
+    uint32_t mask = self->animMask;
     uint32_t bitMask = 1u << bit;
     if ((mask & bitMask) == 0) {
         return;
     }
     mask &= ~bitMask;
-    *reinterpret_cast<uint32_t*>(self + 0x78) = mask;
+    self->animMask = mask;
     if (mask == 0) {
-        sub_141A56550(model);
+        float tmpPos[3];
+        sub_141A56550(tmpPos, model);
         sub_141A56540(model);
-        *reinterpret_cast<uint32_t*>(self + 0x28) &= 0xFFFF9FFFu;
+        self->flags &= 0xFFFF9FFFu;
         return;
     }
     uint32_t idx = 0;
@@ -60,23 +81,24 @@ extern "C" void UnitClearAnimMaskBit(uint8_t* self, uint8_t bit, uint8_t flagA, 
 }
 
 // 0x141294130 (109B) - UnitClearSlotGuid
-extern "C" void UnitClearSlotGuid(uint8_t* self, int8_t slotKind) {
+extern "C" void UnitClearSlotGuid(uint8_t* selfRaw, int8_t slotKind) {
+    auto* self = reinterpret_cast<UnitAnimObj*>(selfRaw);
     uint64_t zero = 0;
     switch (slotKind) {
         case 0:
-            *reinterpret_cast<uint64_t*>(self + 0x160) = zero;
+            self->slotGuid0 = zero;
             break;
         case 3:
-            *reinterpret_cast<uint64_t*>(self + 0x168) = zero;
+            self->slotGuid3 = zero;
             break;
         case 5:
-            *reinterpret_cast<uint64_t*>(self + 0x170) = zero;
+            self->slotGuid5 = zero;
             break;
         case 6:
-            *reinterpret_cast<uint64_t*>(self + 0x178) = zero;
+            self->slotGuid6 = zero;
             break;
         default:
-            *reinterpret_cast<uint64_t*>(self + 0x180) = zero;
+            self->slotGuidDef = zero;
             break;
     }
 }

@@ -28,7 +28,7 @@ struct SlotMatchResult {
 } // namespace
 
 // 0x1411857B0
-extern "C" void sub_1411857B0(uint32_t key, void* outResult, uint64_t zero, void* argA, void* argB);
+extern "C" void sub_1411857B0(uint32_t key, void* outResult, void* holder, void* argA, void* argB, void* extra);
 // 0x141185400
 extern "C" uint16_t sub_141185400(uint16_t slotIndex, void* lookupArg, void* bucketTable);
 // 0x14117B610
@@ -42,7 +42,7 @@ extern "C" void sub_14118A790(void* rawOwner, uint32_t key, void* rawOutCtx) {
     uint8_t* table = holder->entryTable;
 
     SlotMatchResult match{};
-    sub_1411857B0(key, &match, 0ULL, table + 0x08, table + 0x10);
+    sub_1411857B0(key, &match, holder, table + 0x08, table + 0x10, nullptr);
     if (match.mode == 0) {
         return;
     }

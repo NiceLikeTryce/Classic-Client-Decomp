@@ -1,5 +1,8 @@
 #include "wow/ui.h"
 
+using i32 = int32_t;
+using u64 = uint64_t;
+
 struct IconCacheEntry {
     uint8_t pad00[0x08];
     IconCacheEntry* next;
@@ -20,7 +23,7 @@ extern "C" void sub_1401FFA10(char* outPath, size_t capacity, const char* prefix
 // 0x1401FFF90
 extern "C" void sub_1401FFF90(char* outPath, size_t capacity, const char* src, const char* ext);
 // 0x1405ABFE0
-extern "C" uint32_t sub_1405ABFE0(const char* path, uint32_t flags);
+extern "C" i32 sub_1405ABFE0(const char* path, u64 flags);
 
 // 0x1417779e0 (256B) - ui_load_icon_blp_texture
 extern "C" uint32_t sub_1417779E0(int32_t ownerId, int32_t iconIndex) {

@@ -32,7 +32,7 @@ static inline void SetExplicitListArrayCount(
     uint32_t newCount,
     const char* typeTag) {
     extern void sub_14026E2C0(GrowableExplicitListArray* a, uint32_t allocCap, const char* tag);
-    extern void sub_140270180(ExplicitListEntry* entry);
+    extern void sub_140270180(void* entry);
 
     if (newCount > arr->count) {
         if (newCount > arr->capacity) {

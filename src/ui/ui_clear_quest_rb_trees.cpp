@@ -30,7 +30,8 @@ static_assert(offsetof(UiRbTree, count) == 0x20, "count offset");
 
 extern "C" void sub_1405F2100(UiRbTree* tree, UiRbNode* child);
 extern "C" void sub_14020B190(void* ptr, const char* file, int32_t line, uint32_t flags);
-extern "C" void sub_140248C30(void* container);
+struct UIMapContainer;
+extern "C" void sub_140248C30(UIMapContainer* container);
 
 extern "C" UiRbTree g_ui_quest_rb_a;
 extern "C" UiRbTree g_ui_quest_rb_b;
@@ -56,7 +57,7 @@ static void ui_clear_int_rb_tree(UiRbTree* tree) {
 extern "C" void ui_clear_quest_rb_trees() {
     ui_clear_int_rb_tree(&g_ui_quest_rb_a);
     ui_clear_int_rb_tree(&g_ui_quest_rb_b);
-    sub_140248C30(g_ui_quest_aux_a);
-    sub_140248C30(g_ui_quest_aux_b);
-    sub_140248C30(g_ui_quest_aux_c);
+    sub_140248C30(reinterpret_cast<UIMapContainer*>(g_ui_quest_aux_a));
+    sub_140248C30(reinterpret_cast<UIMapContainer*>(g_ui_quest_aux_b));
+    sub_140248C30(reinterpret_cast<UIMapContainer*>(g_ui_quest_aux_c));
 }

@@ -72,6 +72,9 @@ struct UnitEmptyGuid {
 
 } // namespace
 
+struct UnitTargetMover;
+struct UnitTargetGuid128;
+
 extern "C" void sub_14137A220(UnitSpellCastState* self);
 extern "C" void sub_14131A730(void* obj, uint32_t arg1, uint32_t arg2);
 extern "C" void sub_141317C30(void* obj);
@@ -80,7 +83,7 @@ extern "C" void sub_141A57470(void* handle, uint32_t arg1, const UnitEmptyGuid* 
 extern "C" void sub_141A56F20(void* handle, uint32_t arg1, const UnitEmptyGuid* guid);
 extern "C" void sub_141392E40(void* obj, uint32_t arg1, uint32_t arg2);
 extern "C" void sub_141392B20(void* obj);
-extern "C" void* sub_141102100(void* queue);
+extern "C" UnitTargetMover* sub_141102100(const UnitTargetGuid128* guid);
 extern "C" void sub_141100D40(void* item);
 extern "C" void sub_1405D8920(void* obj);
 extern "C" void sub_141A4FB80(void* obj);
@@ -116,7 +119,7 @@ extern "C" void unit_destroy_spell_cast_state(UnitSpellCastState* self) {
     }
 
     if (self->queueCount != 0u) {
-        void* item = sub_141102100(self->queue58);
+        void* item = sub_141102100(reinterpret_cast<const UnitTargetGuid128*>(self->queue58));
         if (item != nullptr) {
             sub_141100D40(item);
             --self->queueCount;

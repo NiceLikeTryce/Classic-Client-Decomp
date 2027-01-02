@@ -548,4 +548,99 @@ static_assert(offsetof(CombatClientSpellCastObj, aura_target_guid) == 0x390, "Co
 static_assert(offsetof(CombatClientSpellCastObj, ref_a) == 0x3A0, "CombatClientSpellCastObj::ref_a offset");
 static_assert(offsetof(CombatClientSpellCastObj, extra) == 0x3D0, "CombatClientSpellCastObj::extra offset");
 
+struct CombatPendingRequestCtx {
+    u8 pad0[0x104];
+    u32 error_id;                   // +0x104
+    u8 pad108[0x40];
+    i32 arg_a;                      // +0x148
+    i32 arg_b;                      // +0x14C
+};
+
+struct CombatPendingRequest {
+    u8 pad0[0x10];
+    u32 flags;                      // +0x10
+    u8 pad14[0x38];
+    char path[260];                 // +0x4C..+0x14F
+    u32 file_id;                    // +0x150
+    u32 pad154;                     // +0x154
+    CombatPendingRequestCtx* ctx;   // +0x158
+};
+static_assert(offsetof(CombatPendingRequest, file_id) == 0x150, "CombatPendingRequest::file_id offset");
+static_assert(offsetof(CombatPendingRequest, ctx) == 0x158, "CombatPendingRequest::ctx offset");
+
+struct CombatSpellEffectHdr {
+    u16 pad0;
+    u16 hi;                         // +0x02
+    u32 lo;                         // +0x04
+
+    inline const u8* base() const noexcept {
+        return reinterpret_cast<const u8*>((static_cast<u64>(hi) << 32) | static_cast<u64>(lo));
+    }
+};
+
+struct CombatSpellEffectTables {
+    u8 pad0[0x10];
+    void* table_a;                  // +0x10
+    void* table_b;                  // +0x18
+    u8 pad20[0x48];
+    CombatSpellEffectHdr* effect_hdr; // +0x68
+    void* effect_meta;              // +0x70
+};
+
+struct CombatSpellEffectSub {
+    u8 pad0[0x428];
+    void* aux;                      // +0x428
+};
+
+struct CombatSpellEffectOwner {
+    void** vtable;                  // +0x000
+    u8 flags;                       // +0x008
+    u8 pad9[0x3C7];
+    CombatSpellEffectSub* sub;      // +0x3D0
+    u8 pad3D8[0x228];
+    CombatSpellEffectTables* tables;// +0x600
+};
+static_assert(offsetof(CombatSpellEffectOwner, sub) == 0x3D0, "CombatSpellEffectOwner::sub offset");
+static_assert(offsetof(CombatSpellEffectOwner, tables) == 0x600, "CombatSpellEffectOwner::tables offset");
+
+struct CombatSpellEffectEntry {
+    u8 pad0[0x0C];
+    u32 flags;                      // +0x0C
+    u8 pad10[0x30];
+};
+static_assert(sizeof(CombatSpellEffectEntry) == 0x40, "CombatSpellEffectEntry size");
+
+struct CombatSpellEffectInfo {
+    u16 id;                         // +0x00
+    u8 pad2[3];
+    u8 status;                      // +0x05
+    u8 pad6[2];
+};
+
+struct CombatItemInfo {
+    u8 pad0[0x10];
+    u32 entry_id;                   // +0x10
+};
+
+struct CombatItemFlagState {
+    u8 pad0[0x0C];
+    u32 flags;                      // +0x0C
+};
+
+struct CombatContainerObj {
+    void** vtable;                  // +0x000
+    u8 pad8[0x08];
+    CombatItemInfo* info;           // +0x010
+    u8 pad18[0x168];
+    void** flag_iface;              // +0x180
+};
+
+struct CombatContainerQuery {
+    u32 type_filter;                // +0x00
+    u32 want_entry;                 // +0x04
+    u8 want_bit;                    // +0x08
+    u8 pad9[7];
+    void* result;                   // +0x10
+};
+
 } // namespace wow

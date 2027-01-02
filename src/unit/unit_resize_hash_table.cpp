@@ -64,6 +64,8 @@ inline void splice_into_temp(HashBucket& bucket, HashBucket& temp) {
 
 } // namespace
 
+struct ExplicitListEntry;
+
 extern "C" {
 
 extern void sub_14148A990(void* arr, std::uint32_t new_count); // 0x14148a990
