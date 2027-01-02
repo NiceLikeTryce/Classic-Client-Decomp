@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90778 / 214697 (42.28%)
-- **Matched bytes (100% byte-exact)**: 11833619 / 39227752 (30.17%)
-- **Logic-verified equivalent**: 6350 functions (6217426 bytes -> **46.02%** total rebuilt)
-- **Work in progress**: 94319 functions (16346529 bytes)
+- **Matched functions (100% byte-exact)**: 90778 / 214790 (42.26%)
+- **Matched bytes (100% byte-exact)**: 11833619 / 39213437 (30.18%)
+- **Logic-verified equivalent**: 7220 functions (6318262 bytes -> **46.29%** total rebuilt)
+- **Work in progress**: 93736 functions (16253424 bytes)
 
 ## Top Modules / Blocks
 
@@ -47,7 +47,7 @@
 | `src/animation/anim_ranged_actor_text_script_w97.cpp` | 5 | 3842 | 0 | 0 |
 | `src/animation/anim_script_actor_anim_w102.cpp` | 1 | 490 | 0 | 0 |
 | `src/animation/anim_track_interp_w102.cpp` | 1 | 1868 | 0 | 0 |
-| `src/animation/effect_client_update.cpp` | 1 | 3276 | 0 | 0 |
-| `src/animation/gamepad_config_and_lua.cpp` | 2 | 944 | 0 | 0 |
-| `src/animation/m2_scene_update.cpp` | 1 | 3840 | 0 | 0 |
-| ... (2847 more blocks in `progress.json`) | | | | |
+| `src/animation/anim_vec_move_assign.cpp` | 1 | 308 | 0 | 0 |
+| `src/animation/animation_typed_array_allocs.cpp` | 1 | 100 | 0 | 0 |
+| `src/animation/animation_typed_vec_dtors.cpp` | 2 | 218 | 0 | 0 |
+| ... (3038 more blocks in `progress.json`) | | | | |

@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 214697,
+  "total_functions": 214790,
   "matched_functions": 90778,
-  "equivalent_functions": 6350,
-  "wip_functions": 94319,
-  "total_bytes": 39227752,
+  "equivalent_functions": 7220,
+  "wip_functions": 93736,
+  "total_bytes": 39213437,
   "matched_bytes": 11833619,
-  "equivalent_bytes": 6217426,
-  "wip_bytes": 16346529,
-  "matched_percent_bytes": 30.1664,
-  "matched_percent_functions": 42.2819,
-  "rebuilt_percent_bytes": 46.016,
+  "equivalent_bytes": 6318262,
+  "wip_bytes": 16253424,
+  "matched_percent_bytes": 30.1775,
+  "matched_percent_functions": 42.2636,
+  "rebuilt_percent_bytes": 46.29,
   "units": {
     "": {
       "total_f": 1397,
@@ -344,6 +344,33 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 1868,
+      "wip_f": 0
+    },
+    "src/animation/anim_vec_move_assign.cpp": {
+      "total_f": 1,
+      "total_b": 308,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 308,
+      "wip_f": 0
+    },
+    "src/animation/animation_typed_array_allocs.cpp": {
+      "total_f": 1,
+      "total_b": 100,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 100,
+      "wip_f": 0
+    },
+    "src/animation/animation_typed_vec_dtors.cpp": {
+      "total_f": 2,
+      "total_b": 218,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 218,
       "wip_f": 0
     },
     "src/animation/effect_client_update.cpp": {
@@ -760,6 +787,24 @@
       "equiv_b": 8333,
       "wip_f": 0
     },
+    "src/bnet/bnet_field_group_validators.cpp": {
+      "total_f": 6,
+      "total_b": 1116,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 6,
+      "equiv_b": 1116,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_field_op_validators.cpp": {
+      "total_f": 4,
+      "total_b": 660,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 660,
+      "wip_f": 0
+    },
     "src/bnet/bnet_filter_and_clamp.cpp": {
       "total_f": 2,
       "total_b": 829,
@@ -785,6 +830,15 @@
       "matched_b": 0,
       "equiv_f": 2,
       "equiv_b": 657,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_format_small_u64.cpp": {
+      "total_f": 1,
+      "total_b": 358,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 358,
       "wip_f": 0
     },
     "src/bnet/bnet_friends_club_ops.cpp": {
@@ -814,6 +868,24 @@
       "equiv_b": 64,
       "wip_f": 0
     },
+    "src/bnet/bnet_grid_reset_relink.cpp": {
+      "total_f": 1,
+      "total_b": 559,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 559,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_hashmap_erase_nodes.cpp": {
+      "total_f": 3,
+      "total_b": 1050,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 1050,
+      "wip_f": 0
+    },
     "src/bnet/bnet_heap_flags_and_clear.cpp": {
       "total_f": 4,
       "total_b": 960,
@@ -832,6 +904,15 @@
       "equiv_b": 757,
       "wip_f": 0
     },
+    "src/bnet/bnet_holder_reset_dtors.cpp": {
+      "total_f": 9,
+      "total_b": 477,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 9,
+      "equiv_b": 477,
+      "wip_f": 0
+    },
     "src/bnet/bnet_http_and_delta.cpp": {
       "total_f": 4,
       "total_b": 1932,
@@ -848,6 +929,15 @@
       "matched_b": 0,
       "equiv_f": 2,
       "equiv_b": 1677,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_intrusive_pool_dtors.cpp": {
+      "total_f": 2,
+      "total_b": 696,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 696,
       "wip_f": 0
     },
     "src/bnet/bnet_jsvar_to_rapidjson_w102.cpp": {
@@ -875,6 +965,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 262,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_member_scalar_dtors.cpp": {
+      "total_f": 18,
+      "total_b": 936,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 18,
+      "equiv_b": 936,
       "wip_f": 0
     },
     "src/bnet/bnet_mesh_and_proxy.cpp": {
@@ -920,6 +1019,60 @@
       "matched_b": 0,
       "equiv_f": 4,
       "equiv_b": 1449,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_ninther_pivots.cpp": {
+      "total_f": 4,
+      "total_b": 832,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 832,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_node_unlink_dtors.cpp": {
+      "total_f": 5,
+      "total_b": 615,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 615,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_obj_dtor_frees.cpp": {
+      "total_f": 5,
+      "total_b": 220,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 220,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_offset_scalar_dtors.cpp": {
+      "total_f": 3,
+      "total_b": 168,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 168,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_once_ptr_getters.cpp": {
+      "total_f": 4,
+      "total_b": 340,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 340,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_once_singleton_getters.cpp": {
+      "total_f": 3,
+      "total_b": 324,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 324,
       "wip_f": 0
     },
     "src/bnet/bnet_outbound_callbacks.cpp": {
@@ -1003,6 +1156,33 @@
       "equiv_b": 8264,
       "wip_f": 0
     },
+    "src/bnet/bnet_poly_holder_dtors.cpp": {
+      "total_f": 4,
+      "total_b": 504,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 504,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_pool_alloc_register.cpp": {
+      "total_f": 8,
+      "total_b": 768,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 8,
+      "equiv_b": 768,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_pooled_obj_dtors.cpp": {
+      "total_f": 5,
+      "total_b": 315,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 315,
+      "wip_f": 0
+    },
     "src/bnet/bnet_pop_bits_and_unlink.cpp": {
       "total_f": 3,
       "total_b": 610,
@@ -1084,6 +1264,24 @@
       "equiv_b": 1845,
       "wip_f": 0
     },
+    "src/bnet/bnet_proto_copy_ctors.cpp": {
+      "total_f": 2,
+      "total_b": 136,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 136,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_proto_default_ctors.cpp": {
+      "total_f": 4,
+      "total_b": 180,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 180,
+      "wip_f": 0
+    },
     "src/bnet/bnet_proto_desc_init_ops.cpp": {
       "total_f": 2,
       "total_b": 4559,
@@ -1138,6 +1336,15 @@
       "equiv_b": 8417,
       "wip_f": 0
     },
+    "src/bnet/bnet_proto_mutable_fields.cpp": {
+      "total_f": 7,
+      "total_b": 903,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 7,
+      "equiv_b": 903,
+      "wip_f": 0
+    },
     "src/bnet/bnet_proto_option_interp_ops.cpp": {
       "total_f": 1,
       "total_b": 1017,
@@ -1156,6 +1363,15 @@
       "equiv_b": 1899,
       "wip_f": 0
     },
+    "src/bnet/bnet_proto_read_messages.cpp": {
+      "total_f": 4,
+      "total_b": 700,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 700,
+      "wip_f": 0
+    },
     "src/bnet/bnet_proto_reflect_wire_ops.cpp": {
       "total_f": 3,
       "total_b": 5125,
@@ -1163,6 +1379,15 @@
       "matched_b": 0,
       "equiv_f": 3,
       "equiv_b": 5125,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_proto_single_dtors.cpp": {
+      "total_f": 1,
+      "total_b": 110,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 110,
       "wip_f": 0
     },
     "src/bnet/bnet_proto_social_desc_ops.cpp": {
@@ -1181,6 +1406,24 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 1721,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_ptr_array_releases.cpp": {
+      "total_f": 7,
+      "total_b": 371,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 7,
+      "equiv_b": 371,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_ptrvec_push_back_141AA3440.cpp": {
+      "total_f": 1,
+      "total_b": 390,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 390,
       "wip_f": 0
     },
     "src/bnet/bnet_quad_append.cpp": {
@@ -1237,6 +1480,24 @@
       "equiv_b": 6623,
       "wip_f": 0
     },
+    "src/bnet/bnet_rpc_decode_dispatch.cpp": {
+      "total_f": 13,
+      "total_b": 546,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 13,
+      "equiv_b": 546,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_rpc_decode_zero.cpp": {
+      "total_f": 11,
+      "total_b": 654,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 11,
+      "equiv_b": 654,
+      "wip_f": 0
+    },
     "src/bnet/bnet_rpc_mgr_frame_ops.cpp": {
       "total_f": 4,
       "total_b": 5835,
@@ -1291,6 +1552,51 @@
       "equiv_b": 4068,
       "wip_f": 0
     },
+    "src/bnet/bnet_sbo_functor_move.cpp": {
+      "total_f": 2,
+      "total_b": 580,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 580,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_scalar_dtor_twins.cpp": {
+      "total_f": 10,
+      "total_b": 430,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 10,
+      "equiv_b": 430,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_scalar_reset_dtors.cpp": {
+      "total_f": 4,
+      "total_b": 360,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 360,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_schema_field_lookups.cpp": {
+      "total_f": 4,
+      "total_b": 748,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 748,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_scoped_hashmap_find.cpp": {
+      "total_f": 1,
+      "total_b": 360,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 360,
+      "wip_f": 0
+    },
     "src/bnet/bnet_session_init.cpp": {
       "total_f": 1,
       "total_b": 641,
@@ -1298,6 +1604,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 641,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_slot24_dispatch.cpp": {
+      "total_f": 4,
+      "total_b": 396,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 396,
       "wip_f": 0
     },
     "src/bnet/bnet_spatial_and_heap.cpp": {
@@ -1316,6 +1631,42 @@
       "matched_b": 0,
       "equiv_f": 5,
       "equiv_b": 5417,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_str_scalar_deletes.cpp": {
+      "total_f": 4,
+      "total_b": 312,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 312,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_stride_vec_dtors.cpp": {
+      "total_f": 3,
+      "total_b": 330,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 330,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_sync_shadow_scene.cpp": {
+      "total_f": 1,
+      "total_b": 793,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 793,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_tagged_array_allocs.cpp": {
+      "total_f": 1,
+      "total_b": 99,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 99,
       "wip_f": 0
     },
     "src/bnet/bnet_terrain_patch_emit.cpp": {
@@ -1354,6 +1705,51 @@
       "equiv_b": 1699,
       "wip_f": 0
     },
+    "src/bnet/bnet_typed_array_allocs.cpp": {
+      "total_f": 3,
+      "total_b": 300,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 300,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_typed_vec_dtors.cpp": {
+      "total_f": 1,
+      "total_b": 109,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 109,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_vararg_format_wrappers.cpp": {
+      "total_f": 1,
+      "total_b": 42,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 42,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_vertex_bounds_box.cpp": {
+      "total_f": 1,
+      "total_b": 303,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 303,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_virtual_assign_twins.cpp": {
+      "total_f": 2,
+      "total_b": 98,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 98,
+      "wip_f": 0
+    },
     "src/bnet/bnet_vorbis_mapping.cpp": {
       "total_f": 1,
       "total_b": 493,
@@ -1361,6 +1757,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 493,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_vtbl_member_dtors.cpp": {
+      "total_f": 1,
+      "total_b": 62,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 62,
       "wip_f": 0
     },
     "src/bnet/bnet_w66_aurora_ops.cpp": {
@@ -1525,6 +1930,15 @@
       "equiv_b": 7373,
       "wip_f": 0
     },
+    "src/bnet/bnet_wrapped_uv.cpp": {
+      "total_f": 1,
+      "total_b": 653,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 653,
+      "wip_f": 0
+    },
     "src/bnet/bnet_ws_pb_and_subst_w95.cpp": {
       "total_f": 7,
       "total_b": 3973,
@@ -1532,6 +1946,15 @@
       "matched_b": 0,
       "equiv_f": 7,
       "equiv_b": 3973,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_xml_escape_text.cpp": {
+      "total_f": 1,
+      "total_b": 361,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 361,
       "wip_f": 0
     },
     "src/bnet/channel_id.cpp": {
@@ -2641,6 +3064,15 @@
       "equiv_b": 6258,
       "wip_f": 0
     },
+    "src/core/core_com_query_wrappers.cpp": {
+      "total_f": 5,
+      "total_b": 375,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 375,
+      "wip_f": 0
+    },
     "src/core/core_containers_and_db2_twins.cpp": {
       "total_f": 11,
       "total_b": 2066,
@@ -2657,6 +3089,15 @@
       "matched_b": 0,
       "equiv_f": 2,
       "equiv_b": 866,
+      "wip_f": 0
+    },
+    "src/core/core_cpuid_detect_features.cpp": {
+      "total_f": 1,
+      "total_b": 338,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 338,
       "wip_f": 0
     },
     "src/core/core_crash_dump_w102.cpp": {
@@ -2677,6 +3118,33 @@
       "equiv_b": 7282,
       "wip_f": 0
     },
+    "src/core/core_d3d12_res_ctors.cpp": {
+      "total_f": 3,
+      "total_b": 459,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 459,
+      "wip_f": 0
+    },
+    "src/core/core_dbc_float_pair.cpp": {
+      "total_f": 1,
+      "total_b": 227,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 227,
+      "wip_f": 0
+    },
+    "src/core/core_dirty_ring_flush.cpp": {
+      "total_f": 3,
+      "total_b": 1317,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 1317,
+      "wip_f": 0
+    },
     "src/core/core_dynstr_vformat_w103.cpp": {
       "total_f": 1,
       "total_b": 363,
@@ -2684,6 +3152,24 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 363,
+      "wip_f": 0
+    },
+    "src/core/core_edge_signed_distance.cpp": {
+      "total_f": 1,
+      "total_b": 305,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 305,
+      "wip_f": 0
+    },
+    "src/core/core_event_queue_dispatch.cpp": {
+      "total_f": 5,
+      "total_b": 1640,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 1640,
       "wip_f": 0
     },
     "src/core/core_fmt_zero_pad.cpp": {
@@ -2702,6 +3188,60 @@
       "matched_b": 0,
       "equiv_f": 4,
       "equiv_b": 5429,
+      "wip_f": 0
+    },
+    "src/core/core_format_os_version.cpp": {
+      "total_f": 1,
+      "total_b": 524,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 524,
+      "wip_f": 0
+    },
+    "src/core/core_gfx_upload_texture_slices.cpp": {
+      "total_f": 1,
+      "total_b": 816,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 816,
+      "wip_f": 0
+    },
+    "src/core/core_gpu_const_ring_allocs.cpp": {
+      "total_f": 3,
+      "total_b": 627,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 627,
+      "wip_f": 0
+    },
+    "src/core/core_gpu_create_resources.cpp": {
+      "total_f": 4,
+      "total_b": 1454,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 1454,
+      "wip_f": 0
+    },
+    "src/core/core_gpu_staging_and_heaps.cpp": {
+      "total_f": 4,
+      "total_b": 1104,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 1104,
+      "wip_f": 0
+    },
+    "src/core/core_gpu_submit_ops.cpp": {
+      "total_f": 5,
+      "total_b": 425,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 425,
       "wip_f": 0
     },
     "src/core/core_graph_edge.cpp": {
@@ -2767,6 +3307,15 @@
       "equiv_b": 258,
       "wip_f": 0
     },
+    "src/core/core_holder_reset_dtors.cpp": {
+      "total_f": 6,
+      "total_b": 318,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 6,
+      "equiv_b": 318,
+      "wip_f": 0
+    },
     "src/core/core_int_set_and_date.cpp": {
       "total_f": 2,
       "total_b": 1093,
@@ -2785,6 +3334,96 @@
       "equiv_b": 3495,
       "wip_f": 0
     },
+    "src/core/core_lazy_singleton_getters.cpp": {
+      "total_f": 10,
+      "total_b": 330,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 10,
+      "equiv_b": 330,
+      "wip_f": 0
+    },
+    "src/core/core_locked_forwarders.cpp": {
+      "total_f": 6,
+      "total_b": 414,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 6,
+      "equiv_b": 414,
+      "wip_f": 0
+    },
+    "src/core/core_lua_class_metatable_inits.cpp": {
+      "total_f": 7,
+      "total_b": 280,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 7,
+      "equiv_b": 280,
+      "wip_f": 0
+    },
+    "src/core/core_lua_component_getters.cpp": {
+      "total_f": 8,
+      "total_b": 288,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 8,
+      "equiv_b": 288,
+      "wip_f": 0
+    },
+    "src/core/core_lua_float_getters.cpp": {
+      "total_f": 9,
+      "total_b": 414,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 9,
+      "equiv_b": 414,
+      "wip_f": 0
+    },
+    "src/core/core_lua_ref_releases.cpp": {
+      "total_f": 11,
+      "total_b": 484,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 11,
+      "equiv_b": 484,
+      "wip_f": 0
+    },
+    "src/core/core_lua_set_binding_prefixed.cpp": {
+      "total_f": 2,
+      "total_b": 802,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 802,
+      "wip_f": 0
+    },
+    "src/core/core_lua_sym_cache.cpp": {
+      "total_f": 9,
+      "total_b": 315,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 9,
+      "equiv_b": 315,
+      "wip_f": 0
+    },
+    "src/core/core_masked_dirty_flush.cpp": {
+      "total_f": 2,
+      "total_b": 620,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 620,
+      "wip_f": 0
+    },
+    "src/core/core_member_scalar_dtors.cpp": {
+      "total_f": 20,
+      "total_b": 1040,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 20,
+      "equiv_b": 1040,
+      "wip_f": 0
+    },
     "src/core/core_misc_and_pool_ops.cpp": {
       "total_f": 8,
       "total_b": 2240,
@@ -2792,6 +3431,24 @@
       "matched_b": 0,
       "equiv_f": 8,
       "equiv_b": 2240,
+      "wip_f": 0
+    },
+    "src/core/core_narrow_parse_wrappers.cpp": {
+      "total_f": 6,
+      "total_b": 354,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 6,
+      "equiv_b": 354,
+      "wip_f": 0
+    },
+    "src/core/core_node_unlink_dtors.cpp": {
+      "total_f": 3,
+      "total_b": 369,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 369,
       "wip_f": 0
     },
     "src/core/core_obb_merge_bounds.cpp": {
@@ -2803,6 +3460,15 @@
       "equiv_b": 368,
       "wip_f": 0
     },
+    "src/core/core_obj_dtor_frees.cpp": {
+      "total_f": 3,
+      "total_b": 132,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 132,
+      "wip_f": 0
+    },
     "src/core/core_object_alloc_init_w103.cpp": {
       "total_f": 1,
       "total_b": 409,
@@ -2810,6 +3476,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 409,
+      "wip_f": 0
+    },
+    "src/core/core_offset_scalar_dtors.cpp": {
+      "total_f": 1,
+      "total_b": 56,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 56,
       "wip_f": 0
     },
     "src/core/core_os_minimap_batch_a_w100.cpp": {
@@ -2830,6 +3505,24 @@
       "equiv_b": 2119,
       "wip_f": 0
     },
+    "src/core/core_paged_slab_slots.cpp": {
+      "total_f": 2,
+      "total_b": 350,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 350,
+      "wip_f": 0
+    },
+    "src/core/core_parse_wide_double.cpp": {
+      "total_f": 1,
+      "total_b": 643,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 643,
+      "wip_f": 0
+    },
     "src/core/core_png_downsample_w103.cpp": {
       "total_f": 1,
       "total_b": 326,
@@ -2839,6 +3532,15 @@
       "equiv_b": 326,
       "wip_f": 0
     },
+    "src/core/core_poly_holder_dtors.cpp": {
+      "total_f": 2,
+      "total_b": 252,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 252,
+      "wip_f": 0
+    },
     "src/core/core_positioner_ops.cpp": {
       "total_f": 2,
       "total_b": 5061,
@@ -2846,6 +3548,33 @@
       "matched_b": 0,
       "equiv_f": 2,
       "equiv_b": 5061,
+      "wip_f": 0
+    },
+    "src/core/core_ptrvec_destroy_all.cpp": {
+      "total_f": 9,
+      "total_b": 891,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 9,
+      "equiv_b": 891,
+      "wip_f": 0
+    },
+    "src/core/core_ptrvec_push_back_14041D750.cpp": {
+      "total_f": 1,
+      "total_b": 390,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 390,
+      "wip_f": 0
+    },
+    "src/core/core_pure_scalar_deletes.cpp": {
+      "total_f": 11,
+      "total_b": 363,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 11,
+      "equiv_b": 363,
       "wip_f": 0
     },
     "src/core/core_quat_axis_and_queues.cpp": {
@@ -2866,6 +3595,15 @@
       "equiv_b": 1328,
       "wip_f": 0
     },
+    "src/core/core_raw_buf_frees.cpp": {
+      "total_f": 6,
+      "total_b": 306,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 6,
+      "equiv_b": 306,
+      "wip_f": 0
+    },
     "src/core/core_realm_info_and_math_w97.cpp": {
       "total_f": 2,
       "total_b": 2435,
@@ -2875,6 +3613,42 @@
       "equiv_b": 2435,
       "wip_f": 0
     },
+    "src/core/core_record_copy_inits.cpp": {
+      "total_f": 7,
+      "total_b": 644,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 7,
+      "equiv_b": 644,
+      "wip_f": 0
+    },
+    "src/core/core_refpair_vec_dtors.cpp": {
+      "total_f": 4,
+      "total_b": 512,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 512,
+      "wip_f": 0
+    },
+    "src/core/core_refptr_vec_dtors.cpp": {
+      "total_f": 3,
+      "total_b": 378,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 378,
+      "wip_f": 0
+    },
+    "src/core/core_reset_slots24.cpp": {
+      "total_f": 1,
+      "total_b": 299,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 299,
+      "wip_f": 0
+    },
     "src/core/core_rtti_rbtree_and_dx12.cpp": {
       "total_f": 5,
       "total_b": 2236,
@@ -2882,6 +3656,15 @@
       "matched_b": 0,
       "equiv_f": 5,
       "equiv_b": 2236,
+      "wip_f": 0
+    },
+    "src/core/core_scalar_dtor_twins.cpp": {
+      "total_f": 41,
+      "total_b": 1763,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 41,
+      "equiv_b": 1763,
       "wip_f": 0
     },
     "src/core/core_scmd_ffx_tcp_ops.cpp": {
@@ -2911,6 +3694,15 @@
       "equiv_b": 3129,
       "wip_f": 0
     },
+    "src/core/core_smallvec32_move_assign.cpp": {
+      "total_f": 1,
+      "total_b": 316,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 316,
+      "wip_f": 0
+    },
     "src/core/core_smem_gx_batch_a_w101.cpp": {
       "total_f": 1,
       "total_b": 416,
@@ -2936,6 +3728,24 @@
       "matched_b": 0,
       "equiv_f": 6,
       "equiv_b": 1773,
+      "wip_f": 0
+    },
+    "src/core/core_sso_object_ctors.cpp": {
+      "total_f": 8,
+      "total_b": 552,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 8,
+      "equiv_b": 552,
+      "wip_f": 0
+    },
+    "src/core/core_stack_arena_alloc.cpp": {
+      "total_f": 1,
+      "total_b": 860,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 860,
       "wip_f": 0
     },
     "src/core/core_startup_and_dynstr_w97.cpp": {
@@ -2965,6 +3775,15 @@
       "equiv_b": 3944,
       "wip_f": 0
     },
+    "src/core/core_stride_vec_dtors.cpp": {
+      "total_f": 3,
+      "total_b": 360,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 360,
+      "wip_f": 0
+    },
     "src/core/core_strto_hk_and_hash.cpp": {
       "total_f": 6,
       "total_b": 2350,
@@ -2981,6 +3800,15 @@
       "matched_b": 0,
       "equiv_f": 4,
       "equiv_b": 2861,
+      "wip_f": 0
+    },
+    "src/core/core_tagged_array_allocs.cpp": {
+      "total_f": 2,
+      "total_b": 198,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 198,
       "wip_f": 0
     },
     "src/core/core_telemetry_migrate_batch_a_w101.cpp": {
@@ -3019,6 +3847,15 @@
       "equiv_b": 2541,
       "wip_f": 0
     },
+    "src/core/core_tls_type_registry.cpp": {
+      "total_f": 6,
+      "total_b": 1522,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 6,
+      "equiv_b": 1522,
+      "wip_f": 0
+    },
     "src/core/core_transxml_alloc_ops.cpp": {
       "total_f": 3,
       "total_b": 2004,
@@ -3044,6 +3881,60 @@
       "matched_b": 0,
       "equiv_f": 3,
       "equiv_b": 797,
+      "wip_f": 0
+    },
+    "src/core/core_typed_array_allocs.cpp": {
+      "total_f": 15,
+      "total_b": 1500,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 15,
+      "equiv_b": 1500,
+      "wip_f": 0
+    },
+    "src/core/core_typed_vec_dtors.cpp": {
+      "total_f": 1,
+      "total_b": 109,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 109,
+      "wip_f": 0
+    },
+    "src/core/core_vararg_format_wrappers.cpp": {
+      "total_f": 16,
+      "total_b": 672,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 16,
+      "equiv_b": 672,
+      "wip_f": 0
+    },
+    "src/core/core_vec_grow_allocs.cpp": {
+      "total_f": 5,
+      "total_b": 820,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 820,
+      "wip_f": 0
+    },
+    "src/core/core_vec_scalar_dtors.cpp": {
+      "total_f": 1,
+      "total_b": 86,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 86,
+      "wip_f": 0
+    },
+    "src/core/core_virtual_assign_twins.cpp": {
+      "total_f": 17,
+      "total_b": 833,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 17,
+      "equiv_b": 833,
       "wip_f": 0
     },
     "src/core/core_w66_ostcp_send.cpp": {
@@ -3152,6 +4043,15 @@
       "matched_b": 0,
       "equiv_f": 3,
       "equiv_b": 1210,
+      "wip_f": 0
+    },
+    "src/core/core_wide_parse_wrappers.cpp": {
+      "total_f": 6,
+      "total_b": 372,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 6,
+      "equiv_b": 372,
       "wip_f": 0
     },
     "src/core/core_wow_guid_parse.cpp": {
@@ -4594,6 +5494,15 @@
       "equiv_b": 8145,
       "wip_f": 0
     },
+    "src/data/data_async_req_execs.cpp": {
+      "total_f": 4,
+      "total_b": 372,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 372,
+      "wip_f": 0
+    },
     "src/data/data_bc1_pca_encode_w102.cpp": {
       "total_f": 1,
       "total_b": 1746,
@@ -4621,6 +5530,51 @@
       "equiv_b": 4230,
       "wip_f": 0
     },
+    "src/data/data_callback_adapters.cpp": {
+      "total_f": 13,
+      "total_b": 546,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 13,
+      "equiv_b": 546,
+      "wip_f": 0
+    },
+    "src/data/data_cipher_block_wrappers.cpp": {
+      "total_f": 8,
+      "total_b": 488,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 8,
+      "equiv_b": 488,
+      "wip_f": 0
+    },
+    "src/data/data_cipher_bswap_wrappers.cpp": {
+      "total_f": 6,
+      "total_b": 474,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 6,
+      "equiv_b": 474,
+      "wip_f": 0
+    },
+    "src/data/data_cipher_mode_init.cpp": {
+      "total_f": 6,
+      "total_b": 1380,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 6,
+      "equiv_b": 1380,
+      "wip_f": 0
+    },
+    "src/data/data_cipher_support_checks.cpp": {
+      "total_f": 6,
+      "total_b": 810,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 6,
+      "equiv_b": 810,
+      "wip_f": 0
+    },
     "src/data/data_clmul4_simd.cpp": {
       "total_f": 1,
       "total_b": 298,
@@ -4628,6 +5582,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 298,
+      "wip_f": 0
+    },
+    "src/data/data_config_str_getters.cpp": {
+      "total_f": 6,
+      "total_b": 474,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 6,
+      "equiv_b": 474,
       "wip_f": 0
     },
     "src/data/data_core_dx12_batch_a_w100.cpp": {
@@ -4646,6 +5609,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 1839,
+      "wip_f": 0
+    },
+    "src/data/data_dbc_float_columns.cpp": {
+      "total_f": 2,
+      "total_b": 454,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 454,
       "wip_f": 0
     },
     "src/data/data_dbc_record_copy_w102.cpp": {
@@ -4684,6 +5656,177 @@
       "equiv_b": 465,
       "wip_f": 0
     },
+    "src/data/data_imgui_begin_child_ex.cpp": {
+      "total_f": 1,
+      "total_b": 541,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 541,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_begin_columns.cpp": {
+      "total_f": 1,
+      "total_b": 2053,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 2053,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_color_tooltip.cpp": {
+      "total_f": 1,
+      "total_b": 771,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 771,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_dock_node_update.cpp": {
+      "total_f": 1,
+      "total_b": 573,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 573,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_dock_settings_read.cpp": {
+      "total_f": 1,
+      "total_b": 1053,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1053,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_drag_behavior.cpp": {
+      "total_f": 1,
+      "total_b": 1008,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1008,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_freetype_init.cpp": {
+      "total_f": 1,
+      "total_b": 482,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 482,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_list_clipper.cpp": {
+      "total_f": 1,
+      "total_b": 846,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 846,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_log_buttons.cpp": {
+      "total_f": 1,
+      "total_b": 702,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 702,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_merge_viewport.cpp": {
+      "total_f": 1,
+      "total_b": 457,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 457,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_popup_context_win.cpp": {
+      "total_f": 1,
+      "total_b": 465,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 465,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_render_title_bar.cpp": {
+      "total_f": 1,
+      "total_b": 1344,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1344,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_save_window_settings.cpp": {
+      "total_f": 1,
+      "total_b": 900,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 900,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_scroll_rect_view.cpp": {
+      "total_f": 1,
+      "total_b": 485,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 485,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_sync_viewport.cpp": {
+      "total_f": 1,
+      "total_b": 578,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 578,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_tab_scroll_buttons.cpp": {
+      "total_f": 1,
+      "total_b": 748,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 748,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_temp_input_scalar.cpp": {
+      "total_f": 1,
+      "total_b": 1124,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1124,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_text_filter.cpp": {
+      "total_f": 1,
+      "total_b": 536,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 536,
+      "wip_f": 0
+    },
+    "src/data/data_imgui_win_settings_read.cpp": {
+      "total_f": 1,
+      "total_b": 477,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 477,
+      "wip_f": 0
+    },
     "src/data/data_item_context_batch_a_w101.cpp": {
       "total_f": 1,
       "total_b": 1991,
@@ -4700,6 +5843,33 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 1796,
+      "wip_f": 0
+    },
+    "src/data/data_json_typed_fields.cpp": {
+      "total_f": 2,
+      "total_b": 698,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 698,
+      "wip_f": 0
+    },
+    "src/data/data_locked_task_submit.cpp": {
+      "total_f": 6,
+      "total_b": 840,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 6,
+      "equiv_b": 840,
+      "wip_f": 0
+    },
+    "src/data/data_member_scalar_dtors.cpp": {
+      "total_f": 7,
+      "total_b": 364,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 7,
+      "equiv_b": 364,
       "wip_f": 0
     },
     "src/data/data_minimap_wmo_load_w102.cpp": {
@@ -4738,6 +5908,33 @@
       "equiv_b": 0,
       "wip_f": 0
     },
+    "src/data/data_offset_scalar_dtors.cpp": {
+      "total_f": 3,
+      "total_b": 168,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 168,
+      "wip_f": 0
+    },
+    "src/data/data_once_singleton_getters.cpp": {
+      "total_f": 2,
+      "total_b": 216,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 216,
+      "wip_f": 0
+    },
+    "src/data/data_paged_slab_slots.cpp": {
+      "total_f": 1,
+      "total_b": 175,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 175,
+      "wip_f": 0
+    },
     "src/data/data_pathdb_sort_order_w102.cpp": {
       "total_f": 1,
       "total_b": 1778,
@@ -4747,6 +5944,15 @@
       "equiv_b": 1778,
       "wip_f": 0
     },
+    "src/data/data_poly_holder_dtors.cpp": {
+      "total_f": 1,
+      "total_b": 126,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 126,
+      "wip_f": 0
+    },
     "src/data/data_proto_and_containers_twins.cpp": {
       "total_f": 16,
       "total_b": 2365,
@@ -4754,6 +5960,69 @@
       "matched_b": 0,
       "equiv_f": 16,
       "equiv_b": 2365,
+      "wip_f": 0
+    },
+    "src/data/data_proto_copy_ctors.cpp": {
+      "total_f": 8,
+      "total_b": 544,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 8,
+      "equiv_b": 544,
+      "wip_f": 0
+    },
+    "src/data/data_proto_default_ctors.cpp": {
+      "total_f": 8,
+      "total_b": 360,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 8,
+      "equiv_b": 360,
+      "wip_f": 0
+    },
+    "src/data/data_proto_mutable_fields.cpp": {
+      "total_f": 1,
+      "total_b": 129,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 129,
+      "wip_f": 0
+    },
+    "src/data/data_proto_pair_dtors.cpp": {
+      "total_f": 4,
+      "total_b": 704,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 704,
+      "wip_f": 0
+    },
+    "src/data/data_proto_single_dtors.cpp": {
+      "total_f": 3,
+      "total_b": 330,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 330,
+      "wip_f": 0
+    },
+    "src/data/data_ptr_array_releases.cpp": {
+      "total_f": 1,
+      "total_b": 53,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 53,
+      "wip_f": 0
+    },
+    "src/data/data_ptrvec_destroy_all.cpp": {
+      "total_f": 2,
+      "total_b": 198,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 198,
       "wip_f": 0
     },
     "src/data/data_race_class_batch_b_w101.cpp": {
@@ -4792,6 +6061,33 @@
       "equiv_b": 264,
       "wip_f": 0
     },
+    "src/data/data_scalar_dtor_twins.cpp": {
+      "total_f": 12,
+      "total_b": 516,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 12,
+      "equiv_b": 516,
+      "wip_f": 0
+    },
+    "src/data/data_service_event_emits.cpp": {
+      "total_f": 6,
+      "total_b": 468,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 6,
+      "equiv_b": 468,
+      "wip_f": 0
+    },
+    "src/data/data_service_id_getters.cpp": {
+      "total_f": 12,
+      "total_b": 816,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 12,
+      "equiv_b": 816,
+      "wip_f": 0
+    },
     "src/data/data_singletons_and_wcsftime.cpp": {
       "total_f": 2,
       "total_b": 851,
@@ -4799,6 +6095,15 @@
       "matched_b": 0,
       "equiv_f": 2,
       "equiv_b": 851,
+      "wip_f": 0
+    },
+    "src/data/data_smallvec32_move_assign.cpp": {
+      "total_f": 1,
+      "total_b": 316,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 316,
       "wip_f": 0
     },
     "src/data/data_spell_sound_batch_c_w101.cpp": {
@@ -4819,6 +6124,24 @@
       "equiv_b": 1818,
       "wip_f": 0
     },
+    "src/data/data_tagged_array_allocs.cpp": {
+      "total_f": 1,
+      "total_b": 99,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 99,
+      "wip_f": 0
+    },
+    "src/data/data_telemetry_record_emit.cpp": {
+      "total_f": 2,
+      "total_b": 1120,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 1120,
+      "wip_f": 0
+    },
     "src/data/data_tukey_ninther.cpp": {
       "total_f": 1,
       "total_b": 361,
@@ -4828,6 +6151,24 @@
       "equiv_b": 361,
       "wip_f": 0
     },
+    "src/data/data_typed_array_allocs.cpp": {
+      "total_f": 3,
+      "total_b": 300,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 300,
+      "wip_f": 0
+    },
+    "src/data/data_typed_vec_dtors.cpp": {
+      "total_f": 1,
+      "total_b": 109,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 109,
+      "wip_f": 0
+    },
     "src/data/data_url_decode_and_xor.cpp": {
       "total_f": 2,
       "total_b": 407,
@@ -4835,6 +6176,42 @@
       "matched_b": 0,
       "equiv_f": 2,
       "equiv_b": 407,
+      "wip_f": 0
+    },
+    "src/data/data_vec_grow_allocs.cpp": {
+      "total_f": 1,
+      "total_b": 164,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 164,
+      "wip_f": 0
+    },
+    "src/data/data_virtual_assign_twins.cpp": {
+      "total_f": 4,
+      "total_b": 196,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 196,
+      "wip_f": 0
+    },
+    "src/data/data_vpaes_key_schedule.cpp": {
+      "total_f": 1,
+      "total_b": 796,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 796,
+      "wip_f": 0
+    },
+    "src/data/data_vtbl_member_dtors.cpp": {
+      "total_f": 11,
+      "total_b": 682,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 11,
+      "equiv_b": 682,
       "wip_f": 0
     },
     "src/data/data_w67_bnl_extra.cpp": {
@@ -7088,112 +8465,112 @@
       "wip_f": 305
     },
     "src/game/block_008.cpp": {
-      "total_f": 1051,
-      "total_b": 163004,
+      "total_f": 1033,
+      "total_b": 161654,
       "matched_f": 40,
       "matched_b": 729,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 844
+      "wip_f": 829
     },
     "src/game/block_009.cpp": {
-      "total_f": 905,
-      "total_b": 190898,
+      "total_f": 889,
+      "total_b": 188734,
       "matched_f": 27,
       "matched_b": 780,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 694
+      "wip_f": 686
     },
     "src/game/block_010.cpp": {
-      "total_f": 1053,
-      "total_b": 151746,
+      "total_f": 1031,
+      "total_b": 148829,
       "matched_f": 48,
       "matched_b": 1002,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 830
+      "wip_f": 814
     },
     "src/game/block_011.cpp": {
-      "total_f": 342,
-      "total_b": 105631,
+      "total_f": 340,
+      "total_b": 105555,
       "matched_f": 93,
       "matched_b": 59967,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 211
+      "wip_f": 209
     },
     "src/game/block_012.cpp": {
-      "total_f": 509,
-      "total_b": 115286,
+      "total_f": 507,
+      "total_b": 115202,
       "matched_f": 110,
       "matched_b": 21536,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 340
+      "wip_f": 338
     },
     "src/game/block_013.cpp": {
-      "total_f": 853,
-      "total_b": 144175,
+      "total_f": 841,
+      "total_b": 142377,
       "matched_f": 54,
       "matched_b": 7013,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 653
+      "wip_f": 643
     },
     "src/game/block_014.cpp": {
-      "total_f": 859,
-      "total_b": 101377,
+      "total_f": 827,
+      "total_b": 98183,
       "matched_f": 29,
       "matched_b": 873,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 696
+      "wip_f": 669
     },
     "src/game/block_015.cpp": {
-      "total_f": 1138,
-      "total_b": 131249,
+      "total_f": 1123,
+      "total_b": 129797,
       "matched_f": 145,
       "matched_b": 8704,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 812
+      "wip_f": 803
     },
     "src/game/block_016.cpp": {
-      "total_f": 1463,
-      "total_b": 181788,
+      "total_f": 1448,
+      "total_b": 177767,
       "matched_f": 164,
       "matched_b": 3128,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1080
+      "wip_f": 1066
     },
     "src/game/block_017.cpp": {
-      "total_f": 1478,
-      "total_b": 154209,
+      "total_f": 1444,
+      "total_b": 148444,
       "matched_f": 52,
       "matched_b": 1286,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1205
+      "wip_f": 1176
     },
     "src/game/block_018.cpp": {
-      "total_f": 885,
-      "total_b": 108934,
+      "total_f": 863,
+      "total_b": 105890,
       "matched_f": 26,
       "matched_b": 832,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 691
+      "wip_f": 674
     },
     "src/game/block_019.cpp": {
-      "total_f": 1286,
-      "total_b": 167368,
+      "total_f": 1267,
+      "total_b": 164444,
       "matched_f": 68,
       "matched_b": 2323,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1033
+      "wip_f": 1018
     },
     "src/game/block_020.cpp": {
       "total_f": 224,
@@ -7223,22 +8600,22 @@
       "wip_f": 648
     },
     "src/game/block_023.cpp": {
-      "total_f": 556,
-      "total_b": 123801,
+      "total_f": 554,
+      "total_b": 123649,
       "matched_f": 23,
       "matched_b": 411,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 462
+      "wip_f": 460
     },
     "src/game/block_024.cpp": {
-      "total_f": 551,
-      "total_b": 94185,
+      "total_f": 542,
+      "total_b": 92725,
       "matched_f": 4,
       "matched_b": 37,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 426
+      "wip_f": 420
     },
     "src/game/block_025.cpp": {
       "total_f": 259,
@@ -7529,13 +8906,13 @@
       "wip_f": 225
     },
     "src/game/block_057.cpp": {
-      "total_f": 417,
-      "total_b": 187648,
+      "total_f": 412,
+      "total_b": 186902,
       "matched_f": 11,
       "matched_b": 983,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 310
+      "wip_f": 307
     },
     "src/game/block_058.cpp": {
       "total_f": 362,
@@ -7610,40 +8987,40 @@
       "wip_f": 711
     },
     "src/game/block_066.cpp": {
-      "total_f": 712,
-      "total_b": 115509,
+      "total_f": 711,
+      "total_b": 115386,
       "matched_f": 165,
       "matched_b": 1316,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 434
+      "wip_f": 433
     },
     "src/game/block_067.cpp": {
-      "total_f": 715,
-      "total_b": 161956,
+      "total_f": 714,
+      "total_b": 160932,
       "matched_f": 17,
       "matched_b": 367,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 579
+      "wip_f": 578
     },
     "src/game/block_068.cpp": {
-      "total_f": 1016,
-      "total_b": 148185,
+      "total_f": 1006,
+      "total_b": 145804,
       "matched_f": 18,
       "matched_b": 361,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 828
+      "wip_f": 822
     },
     "src/game/block_069.cpp": {
-      "total_f": 958,
-      "total_b": 170275,
+      "total_f": 953,
+      "total_b": 169200,
       "matched_f": 14,
       "matched_b": 390,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 782
+      "wip_f": 779
     },
     "src/game/block_070.cpp": {
       "total_f": 1093,
@@ -7961,53 +9338,53 @@
       "wip_f": 695
     },
     "src/game/block_105.cpp": {
-      "total_f": 1106,
-      "total_b": 136248,
+      "total_f": 1093,
+      "total_b": 135045,
       "matched_f": 68,
       "matched_b": 844,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 835
+      "wip_f": 823
     },
     "src/game/block_106.cpp": {
-      "total_f": 1139,
-      "total_b": 178554,
+      "total_f": 1119,
+      "total_b": 175099,
       "matched_f": 15,
       "matched_b": 421,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 962
+      "wip_f": 950
     },
     "src/game/block_107.cpp": {
-      "total_f": 1047,
-      "total_b": 175488,
+      "total_f": 1035,
+      "total_b": 173841,
       "matched_f": 46,
       "matched_b": 902,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 795
+      "wip_f": 784
     },
     "src/game/block_108.cpp": {
-      "total_f": 1074,
-      "total_b": 188886,
+      "total_f": 1055,
+      "total_b": 186216,
       "matched_f": 14,
       "matched_b": 532,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 871
+      "wip_f": 855
     },
     "src/game/block_109.cpp": {
-      "total_f": 1185,
-      "total_b": 189238,
+      "total_f": 1178,
+      "total_b": 187443,
       "matched_f": 29,
       "matched_b": 621,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 954
+      "wip_f": 948
     },
     "src/game/block_110.cpp": {
-      "total_f": 902,
-      "total_b": 153916,
+      "total_f": 900,
+      "total_b": 153110,
       "matched_f": 23,
       "matched_b": 797,
       "equiv_f": 0,
@@ -8015,31 +9392,31 @@
       "wip_f": 718
     },
     "src/game/block_111.cpp": {
-      "total_f": 964,
-      "total_b": 113382,
+      "total_f": 953,
+      "total_b": 110907,
       "matched_f": 14,
       "matched_b": 397,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 765
+      "wip_f": 757
     },
     "src/game/block_112.cpp": {
-      "total_f": 883,
-      "total_b": 122793,
+      "total_f": 876,
+      "total_b": 120622,
       "matched_f": 67,
       "matched_b": 4538,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 665
+      "wip_f": 659
     },
     "src/game/block_113.cpp": {
-      "total_f": 906,
-      "total_b": 99566,
+      "total_f": 864,
+      "total_b": 94997,
       "matched_f": 93,
       "matched_b": 2269,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 687
+      "wip_f": 656
     },
     "src/game/block_114.cpp": {
       "total_f": 1064,
@@ -8069,31 +9446,31 @@
       "wip_f": 597
     },
     "src/game/block_117.cpp": {
-      "total_f": 819,
-      "total_b": 166873,
+      "total_f": 818,
+      "total_b": 166830,
       "matched_f": 25,
       "matched_b": 710,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 653
+      "wip_f": 652
     },
     "src/game/block_118.cpp": {
-      "total_f": 595,
-      "total_b": 97867,
+      "total_f": 589,
+      "total_b": 96652,
       "matched_f": 106,
       "matched_b": 19864,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 398
+      "wip_f": 393
     },
     "src/game/block_119.cpp": {
-      "total_f": 468,
-      "total_b": 53613,
+      "total_f": 465,
+      "total_b": 53285,
       "matched_f": 106,
       "matched_b": 25860,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 300
+      "wip_f": 297
     },
     "src/game/block_120.cpp": {
       "total_f": 646,
@@ -8105,13 +9482,13 @@
       "wip_f": 419
     },
     "src/game/block_121.cpp": {
-      "total_f": 475,
-      "total_b": 54515,
+      "total_f": 467,
+      "total_b": 52641,
       "matched_f": 105,
       "matched_b": 16937,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 335
+      "wip_f": 327
     },
     "src/game/block_122.cpp": {
       "total_f": 678,
@@ -8124,57 +9501,57 @@
     },
     "src/game/block_123.cpp": {
       "total_f": 653,
-      "total_b": 52000,
+      "total_b": 51502,
       "matched_f": 84,
       "matched_b": 13136,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 501
+      "wip_f": 503
     },
     "src/game/block_124.cpp": {
-      "total_f": 684,
-      "total_b": 74452,
+      "total_f": 679,
+      "total_b": 73122,
       "matched_f": 99,
       "matched_b": 17254,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 485
+      "wip_f": 480
     },
     "src/game/block_125.cpp": {
-      "total_f": 1104,
-      "total_b": 127022,
+      "total_f": 1055,
+      "total_b": 123049,
       "matched_f": 66,
       "matched_b": 5786,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 885
+      "wip_f": 840
     },
     "src/game/block_126.cpp": {
-      "total_f": 597,
-      "total_b": 120179,
+      "total_f": 577,
+      "total_b": 115922,
       "matched_f": 31,
       "matched_b": 623,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 464
+      "wip_f": 447
     },
     "src/game/block_127.cpp": {
-      "total_f": 1044,
-      "total_b": 180621,
+      "total_f": 1024,
+      "total_b": 173497,
       "matched_f": 61,
       "matched_b": 11702,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 827
+      "wip_f": 807
     },
     "src/game/block_128.cpp": {
-      "total_f": 916,
-      "total_b": 166003,
+      "total_f": 896,
+      "total_b": 157454,
       "matched_f": 169,
       "matched_b": 55808,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 593
+      "wip_f": 577
     },
     "src/game/block_129.cpp": {
       "total_f": 346,
@@ -8195,31 +9572,31 @@
       "wip_f": 325
     },
     "src/game/block_131.cpp": {
-      "total_f": 196,
-      "total_b": 30369,
+      "total_f": 190,
+      "total_b": 29949,
       "matched_f": 33,
       "matched_b": 10743,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 129
+      "wip_f": 126
     },
     "src/game/block_132.cpp": {
-      "total_f": 710,
-      "total_b": 91126,
+      "total_f": 677,
+      "total_b": 86727,
       "matched_f": 49,
       "matched_b": 1013,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 498
+      "wip_f": 482
     },
     "src/game/block_133.cpp": {
-      "total_f": 581,
-      "total_b": 71643,
+      "total_f": 578,
+      "total_b": 71505,
       "matched_f": 32,
       "matched_b": 696,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 458
+      "wip_f": 455
     },
     "src/game/block_134.cpp": {
       "total_f": 638,
@@ -8231,22 +9608,22 @@
       "wip_f": 505
     },
     "src/game/block_135.cpp": {
-      "total_f": 803,
-      "total_b": 101688,
+      "total_f": 795,
+      "total_b": 100818,
       "matched_f": 39,
       "matched_b": 2338,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 647
+      "wip_f": 641
     },
     "src/game/block_136.cpp": {
-      "total_f": 546,
-      "total_b": 94603,
+      "total_f": 543,
+      "total_b": 94390,
       "matched_f": 119,
       "matched_b": 30490,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 354
+      "wip_f": 352
     },
     "src/game/block_137.cpp": {
       "total_f": 795,
@@ -8258,44 +9635,44 @@
       "wip_f": 597
     },
     "src/game/block_138.cpp": {
-      "total_f": 541,
-      "total_b": 129631,
+      "total_f": 538,
+      "total_b": 129343,
       "matched_f": 24,
       "matched_b": 874,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 422
+      "wip_f": 420
     },
     "src/game/block_139.cpp": {
-      "total_f": 467,
-      "total_b": 129877,
+      "total_f": 402,
+      "total_b": 122948,
       "matched_f": 26,
       "matched_b": 2313,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 335
+      "wip_f": 302
     },
     "src/game/block_140.cpp": {
-      "total_f": 653,
-      "total_b": 173291,
+      "total_f": 640,
+      "total_b": 172226,
       "matched_f": 37,
       "matched_b": 3528,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 470
+      "wip_f": 460
     },
     "src/game/block_141.cpp": {
-      "total_f": 560,
-      "total_b": 130487,
+      "total_f": 559,
+      "total_b": 129697,
       "matched_f": 24,
       "matched_b": 614,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 425
+      "wip_f": 424
     },
     "src/game/block_142.cpp": {
-      "total_f": 850,
-      "total_b": 127433,
+      "total_f": 848,
+      "total_b": 127155,
       "matched_f": 13,
       "matched_b": 393,
       "equiv_f": 0,
@@ -8303,67 +9680,67 @@
       "wip_f": 684
     },
     "src/game/block_143.cpp": {
-      "total_f": 863,
-      "total_b": 146463,
+      "total_f": 855,
+      "total_b": 144886,
       "matched_f": 9,
       "matched_b": 151,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 653
+      "wip_f": 646
     },
     "src/game/block_144.cpp": {
-      "total_f": 643,
-      "total_b": 142150,
+      "total_f": 631,
+      "total_b": 140727,
       "matched_f": 11,
       "matched_b": 189,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 490
+      "wip_f": 479
     },
     "src/game/block_145.cpp": {
-      "total_f": 998,
-      "total_b": 233319,
+      "total_f": 961,
+      "total_b": 230449,
       "matched_f": 22,
       "matched_b": 710,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 763
+      "wip_f": 734
     },
     "src/game/block_146.cpp": {
-      "total_f": 1066,
-      "total_b": 189591,
+      "total_f": 1049,
+      "total_b": 187520,
       "matched_f": 9,
       "matched_b": 89,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 839
+      "wip_f": 830
     },
     "src/game/block_147.cpp": {
-      "total_f": 1442,
-      "total_b": 162768,
+      "total_f": 1402,
+      "total_b": 158436,
       "matched_f": 67,
       "matched_b": 3401,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 1148
+      "wip_f": 1118
     },
     "src/game/block_148.cpp": {
-      "total_f": 1160,
-      "total_b": 189015,
+      "total_f": 1145,
+      "total_b": 187582,
       "matched_f": 68,
       "matched_b": 1103,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 880
+      "wip_f": 868
     },
     "src/game/block_149.cpp": {
-      "total_f": 926,
-      "total_b": 114855,
+      "total_f": 922,
+      "total_b": 114532,
       "matched_f": 33,
       "matched_b": 682,
       "equiv_f": 0,
       "equiv_b": 0,
-      "wip_f": 718
+      "wip_f": 715
     },
     "src/game/block_150.cpp": {
       "total_f": 1294,
@@ -14962,6 +16339,15 @@
       "equiv_b": 3241,
       "wip_f": 0
     },
+    "src/net/net_codec_tag_emitters.cpp": {
+      "total_f": 14,
+      "total_b": 798,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 14,
+      "equiv_b": 798,
+      "wip_f": 0
+    },
     "src/net/net_containers_twins.cpp": {
       "total_f": 3,
       "total_b": 610,
@@ -15050,6 +16436,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 1718,
+      "wip_f": 0
+    },
+    "src/net/net_holder_reset_dtors.cpp": {
+      "total_f": 3,
+      "total_b": 159,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 159,
       "wip_f": 0
     },
     "src/net/net_http_sso_login_w102.cpp": {
@@ -15142,6 +16537,24 @@
       "equiv_b": 4220,
       "wip_f": 0
     },
+    "src/net/net_jam_msg_ctors.cpp": {
+      "total_f": 11,
+      "total_b": 484,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 11,
+      "equiv_b": 484,
+      "wip_f": 0
+    },
+    "src/net/net_jam_named_packet_writers.cpp": {
+      "total_f": 4,
+      "total_b": 640,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 640,
+      "wip_f": 0
+    },
     "src/net/net_jam_pb_batch_c_w101.cpp": {
       "total_f": 2,
       "total_b": 3944,
@@ -15232,6 +16645,42 @@
       "equiv_b": 425,
       "wip_f": 0
     },
+    "src/net/net_member_scalar_dtors.cpp": {
+      "total_f": 4,
+      "total_b": 208,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 208,
+      "wip_f": 0
+    },
+    "src/net/net_node_unlink_dtors.cpp": {
+      "total_f": 2,
+      "total_b": 246,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 246,
+      "wip_f": 0
+    },
+    "src/net/net_obj_dtor_frees.cpp": {
+      "total_f": 1,
+      "total_b": 44,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 44,
+      "wip_f": 0
+    },
+    "src/net/net_offset_scalar_dtors.cpp": {
+      "total_f": 7,
+      "total_b": 392,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 7,
+      "equiv_b": 392,
+      "wip_f": 0
+    },
     "src/net/net_pal_alpha_unpack.cpp": {
       "total_f": 1,
       "total_b": 553,
@@ -15239,6 +16688,24 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 553,
+      "wip_f": 0
+    },
+    "src/net/net_ptrvec_destroy_all.cpp": {
+      "total_f": 2,
+      "total_b": 198,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 198,
+      "wip_f": 0
+    },
+    "src/net/net_pure_scalar_deletes.cpp": {
+      "total_f": 4,
+      "total_b": 132,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 132,
       "wip_f": 0
     },
     "src/net/net_rapidjson_parseobj_batch_e_w101.cpp": {
@@ -15259,6 +16726,33 @@
       "equiv_b": 258,
       "wip_f": 0
     },
+    "src/net/net_scalar_dtor_twins.cpp": {
+      "total_f": 5,
+      "total_b": 215,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 215,
+      "wip_f": 0
+    },
+    "src/net/net_smallvec32_move_assign.cpp": {
+      "total_f": 1,
+      "total_b": 316,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 316,
+      "wip_f": 0
+    },
+    "src/net/net_snapshot_copy.cpp": {
+      "total_f": 1,
+      "total_b": 590,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 590,
+      "wip_f": 0
+    },
     "src/net/net_state_overlap_copy.cpp": {
       "total_f": 2,
       "total_b": 666,
@@ -15268,6 +16762,15 @@
       "equiv_b": 666,
       "wip_f": 0
     },
+    "src/net/net_tag_enum_emitters.cpp": {
+      "total_f": 6,
+      "total_b": 294,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 6,
+      "equiv_b": 294,
+      "wip_f": 0
+    },
     "src/net/net_trapezoid_motion.cpp": {
       "total_f": 1,
       "total_b": 275,
@@ -15275,6 +16778,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 275,
+      "wip_f": 0
+    },
+    "src/net/net_typed_array_allocs.cpp": {
+      "total_f": 14,
+      "total_b": 1400,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 14,
+      "equiv_b": 1400,
       "wip_f": 0
     },
     "src/net/net_uv_wrap_matrix.cpp": {
@@ -15293,6 +16805,24 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 267,
+      "wip_f": 0
+    },
+    "src/net/net_vec_move_assign.cpp": {
+      "total_f": 1,
+      "total_b": 308,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 308,
+      "wip_f": 0
+    },
+    "src/net/net_vec_scalar_dtors.cpp": {
+      "total_f": 5,
+      "total_b": 430,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 430,
       "wip_f": 0
     },
     "src/net/net_websocket_handshake_w102.cpp": {
@@ -15608,6 +17138,15 @@
       "matched_b": 0,
       "equiv_f": 2,
       "equiv_b": 1871,
+      "wip_f": 0
+    },
+    "src/render/av1_mc_scaled_wrappers.cpp": {
+      "total_f": 49,
+      "total_b": 3773,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 49,
+      "equiv_b": 3773,
       "wip_f": 0
     },
     "src/render/av1_mv_sse_and_d45.cpp": {
@@ -16456,6 +17995,51 @@
       "equiv_b": 4112,
       "wip_f": 0
     },
+    "src/render/render_dsp_align16_wrappers.cpp": {
+      "total_f": 12,
+      "total_b": 336,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 12,
+      "equiv_b": 336,
+      "wip_f": 0
+    },
+    "src/render/render_dsp_extra_wrappers.cpp": {
+      "total_f": 7,
+      "total_b": 612,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 7,
+      "equiv_b": 612,
+      "wip_f": 0
+    },
+    "src/render/render_dsp_filter_wrappers.cpp": {
+      "total_f": 8,
+      "total_b": 560,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 8,
+      "equiv_b": 560,
+      "wip_f": 0
+    },
+    "src/render/render_dsp_mode49_wrappers.cpp": {
+      "total_f": 9,
+      "total_b": 441,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 9,
+      "equiv_b": 441,
+      "wip_f": 0
+    },
+    "src/render/render_dsp_mode_wrappers.cpp": {
+      "total_f": 5,
+      "total_b": 495,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 495,
+      "wip_f": 0
+    },
     "src/render/render_dx11_create_rt_w102.cpp": {
       "total_f": 1,
       "total_b": 447,
@@ -16771,6 +18355,15 @@
       "equiv_b": 1730,
       "wip_f": 0
     },
+    "src/render/render_tex_mip_layout.cpp": {
+      "total_f": 1,
+      "total_b": 611,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 611,
+      "wip_f": 0
+    },
     "src/render/render_texture_atlas_reload_w102.cpp": {
       "total_f": 1,
       "total_b": 1845,
@@ -16787,6 +18380,24 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 1729,
+      "wip_f": 0
+    },
+    "src/render/render_video_dsp_dispatch.cpp": {
+      "total_f": 1,
+      "total_b": 507,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 507,
+      "wip_f": 0
+    },
+    "src/render/render_video_masked_variance.cpp": {
+      "total_f": 5,
+      "total_b": 585,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 585,
       "wip_f": 0
     },
     "src/render/render_volumetric_uniforms.cpp": {
@@ -23485,6 +25096,15 @@
       "equiv_b": 1150,
       "wip_f": 0
     },
+    "src/world/world_combined_bounds.cpp": {
+      "total_f": 1,
+      "total_b": 557,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 557,
+      "wip_f": 0
+    },
     "src/world/world_convex_hull_simplify_w102.cpp": {
       "total_f": 1,
       "total_b": 1881,
@@ -23611,6 +25231,15 @@
       "equiv_b": 256,
       "wip_f": 0
     },
+    "src/world/world_holder_reset_dtors.cpp": {
+      "total_f": 1,
+      "total_b": 53,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 53,
+      "wip_f": 0
+    },
     "src/world/world_light_env_update.cpp": {
       "total_f": 1,
       "total_b": 3557,
@@ -23620,6 +25249,15 @@
       "equiv_b": 3557,
       "wip_f": 0
     },
+    "src/world/world_link_node_remove.cpp": {
+      "total_f": 2,
+      "total_b": 572,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 572,
+      "wip_f": 0
+    },
     "src/world/world_m2_and_int_map.cpp": {
       "total_f": 2,
       "total_b": 1059,
@@ -23627,6 +25265,15 @@
       "matched_b": 0,
       "equiv_f": 2,
       "equiv_b": 1059,
+      "wip_f": 0
+    },
+    "src/world/world_m2_array_init.cpp": {
+      "total_f": 2,
+      "total_b": 554,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 554,
       "wip_f": 0
     },
     "src/world/world_m2_batch_a_w100.cpp": {
@@ -23701,6 +25348,15 @@
       "equiv_b": 3498,
       "wip_f": 0
     },
+    "src/world/world_member_scalar_dtors.cpp": {
+      "total_f": 2,
+      "total_b": 104,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 104,
+      "wip_f": 0
+    },
     "src/world/world_missile_detach_w103.cpp": {
       "total_f": 1,
       "total_b": 957,
@@ -23762,6 +25418,24 @@
       "matched_b": 0,
       "equiv_f": 3,
       "equiv_b": 1084,
+      "wip_f": 0
+    },
+    "src/world/world_node_unlink_dtors.cpp": {
+      "total_f": 1,
+      "total_b": 123,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 123,
+      "wip_f": 0
+    },
+    "src/world/world_obj_dtor_frees.cpp": {
+      "total_f": 1,
+      "total_b": 44,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 44,
       "wip_f": 0
     },
     "src/world/world_objmgr_mapobj_w97.cpp": {
@@ -23879,6 +25553,24 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 1734,
+      "wip_f": 0
+    },
+    "src/world/world_pooled_handle_releases.cpp": {
+      "total_f": 5,
+      "total_b": 305,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 305,
+      "wip_f": 0
+    },
+    "src/world/world_pooled_obj_dtors.cpp": {
+      "total_f": 2,
+      "total_b": 126,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 126,
       "wip_f": 0
     },
     "src/world/world_ragdoll_spline_batch_i_w101.cpp": {
@@ -24088,6 +25780,15 @@
       "equiv_b": 2020,
       "wip_f": 0
     },
+    "src/world/world_spell_init_client.cpp": {
+      "total_f": 1,
+      "total_b": 1024,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1024,
+      "wip_f": 0
+    },
     "src/world/world_swept_sphere_tri_w102.cpp": {
       "total_f": 1,
       "total_b": 1735,
@@ -24131,6 +25832,24 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 1790,
+      "wip_f": 0
+    },
+    "src/world/world_typed_array_allocs.cpp": {
+      "total_f": 1,
+      "total_b": 100,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 100,
+      "wip_f": 0
+    },
+    "src/world/world_vec_grow_allocs.cpp": {
+      "total_f": 1,
+      "total_b": 164,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 164,
       "wip_f": 0
     },
     "src/world/world_weather_cull_batch_l_w100.cpp": {
