@@ -52,14 +52,14 @@ static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std:
 extern void w93d_sz_prm_init_140a0aff0(void* p); // 0x140A0AFF0
 extern void w93d_sz_prm_dtor_1409c5b40(void* p); // 0x1409C5B40
 extern std::uint8_t w97o_sound_live_14152a080(std::uint32_t handle); // 0x14152AC80
-extern std::uint8_t w93a_dyn_mode_14157b5a0(std::int32_t a, std::int32_t b); // 0x14157B5A0
+extern i32 w93a_dyn_mode_14157b5a0(u64 a, u64 b); // 0x14157B5A0
 extern void w97ab_cb_fn_1412d6d98(); // 0x1412D7998
 extern std::uint32_t w97ab_disp_snd_id_14128bc50(const void* rec); // 0x14128C850
 extern void w95k_cas_name_1423891d0(std::uint32_t id, char* out, std::uint32_t cap); // 0x1423891D0
 extern void w97ab_play_go_141294ef0(std::int32_t slot, std::uint64_t a, std::int32_t b, std::uint32_t id, void* h, const void* g); // 0x141295AF0
 extern std::uint8_t w97ab_snd_blocked_14152a410(std::uint32_t a, std::uint64_t b); // 0x14152B010
-extern void w93a_dyn_pick_14157b1e0(const void* g, std::uint32_t* prio); // 0x14157B1E0
-extern void w93a_dyn_spawn_14152be90(std::uint32_t a, std::uint64_t b, void* params, std::int32_t h, std::int32_t c, std::int32_t d, void* e); // 0x14152BE90
+extern void w93a_dyn_pick_14157b1e0(void* g, i32* out); // 0x14157B1E0
+extern void w93a_dyn_spawn_14152be90(u32 id, void* g, void* p, u32* out, i32 a, u8 b, u64 c); // 0x14152BE90
 
 extern void w97m_skel_dec_14117cbb0(void* skel); // 0x14117D7B0
 extern std::uint32_t w97m_shared_file_id_1405abfe0(void* key, std::uint32_t flags); // 0x1405ACBE0
@@ -149,20 +149,20 @@ void ObjectDisplayHandleEvent(u32 event_tag, u32 a2, u64 a3, i32 a4, u32 display
             snd[344] = 1;
             *w97_at<i32>(snd, 312) = 6;
             *w97_at<i32>(snd, 324) = 6;
-            u32 prio = 7;
-            w93a_dyn_pick_14157b1e0(target_guid, &prio);
-            if (prio > 7u) prio = 7u;
-            u8 ch = w93a_dyn_mode_14157b5a0(4, static_cast<i32>(prio));
+            i32 prio = 7;
+            w93a_dyn_pick_14157b1e0(const_cast<u64*>(target_guid), &prio);
+            if (prio > 7) prio = 7;
+            u8 ch = static_cast<u8>(w93a_dyn_mode_14157b5a0(4, static_cast<u64>(prio)));
             snd[0] = (ch == 0xFFu) ? 22u : ch;
-            w93a_dyn_spawn_14152be90(a2, a3, snd, static_cast<i32>(reinterpret_cast<std::uintptr_t>(out_handle)), 0, 0, nullptr);
+            w93a_dyn_spawn_14152be90(a2, reinterpret_cast<void*>(a3), snd, reinterpret_cast<u32*>(out_handle), 0, 0, 0);
         }
     } else if (event_tag == 0x444E5324u || event_tag == 0x4F534E24u) {
-        u32 prio = 7;
-        w93a_dyn_pick_14157b1e0(guid, &prio);
-        if (prio > 7u) prio = 7u;
-        u8 ch = w93a_dyn_mode_14157b5a0(4, static_cast<i32>(prio));
+        i32 prio = 7;
+        w93a_dyn_pick_14157b1e0(const_cast<u64*>(guid), &prio);
+        if (prio > 7) prio = 7;
+        u8 ch = static_cast<u8>(w93a_dyn_mode_14157b5a0(4, static_cast<u64>(prio)));
         snd[0] = (ch == 0xFFu) ? 22u : ch;
-        w93a_dyn_spawn_14152be90(a2, a3, snd, 0, 0, 0, nullptr);
+        w93a_dyn_spawn_14152be90(a2, reinterpret_cast<void*>(a3), snd, nullptr, 0, 0, 0);
     }
     w93d_sz_prm_dtor_1409c5b40(snd);
 }

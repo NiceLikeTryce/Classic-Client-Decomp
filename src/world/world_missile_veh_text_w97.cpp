@@ -90,7 +90,7 @@ extern void w97ak_vis_play_141392c30(void* vis, std::int32_t a, std::int32_t b, 
 extern void w97ak_missile_chain_1413186d0(); // 0x1413192D0
 extern void w97ak_so_anim_stop_141a56dd0(void* so, std::int32_t id, std::int32_t z); // 0x141A579D0
 extern std::uint8_t w97ak_so_has_anim_141a56740(void* so, std::uint32_t anim); // 0x141A57340
-extern void w97x_mdl_anim_cfg_141a56430(void* so, std::uint32_t anim, std::int32_t z, void* ctx); // 0x141A57030
+extern void w97x_mdl_anim_cfg_141a56430(void* so, std::int32_t anim, std::int32_t z, void* ctx); // 0x141A57030
 extern void w97ak_so_anim_set_141a56dc0(void* so, std::int32_t id); // 0x141A579C0
 extern void w97ak_missile_reset_141380cf0(void* p); // 0x1413818F0
 extern void w97ak_missile_step_141382940(void* m); // 0x141383540

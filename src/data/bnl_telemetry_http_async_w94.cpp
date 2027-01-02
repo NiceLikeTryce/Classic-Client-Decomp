@@ -280,7 +280,7 @@ extern void w94e_http_on_recv_142566660(W94eHttpFetch* f, void* a, void* b, void
 extern void tact_mutex_lock_1404e0d10(void* m); // 0x1404E1910
 extern void tact_mutex_unlock_1404e0d40(void* m); // 0x1404E1940
 extern void tact_lock_init_1404e0d20(void* lock); // 0x1404E1920
-extern void w94e_ev_close_b_1404f2340(u64* ev); // 0x1404F2340
+extern void gx_cond_init_1404f1740(void* cond); // 0x1404F2340
 extern void* g_w94e_async_ctrl_vtbl; // 0x1429103C8
 extern void* g_w94e_async_thr_vtbl; // 0x1429103E8
 extern void w94e_async_set_disp_142169050(void** slot, void* obj); // 0x142169050
@@ -514,7 +514,7 @@ W94eSharedPtr* TactAsyncControlEnsureStarted(W94eAsyncCtrl* self, W94eSharedPtr*
             if (st) {
                 std::memset(st, 0, sizeof(W94eAsyncState));
                 tact_lock_init_1404e0d20(&st->ev_a);
-                w94e_ev_close_b_1404f2340(&st->ev_b);
+                gx_cond_init_1404f1740(&st->ev_b);
                 st->flag = 0;
             }
             auto* ctrl = static_cast<W94eRefCtrl*>(

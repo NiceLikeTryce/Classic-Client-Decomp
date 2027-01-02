@@ -375,7 +375,7 @@ struct RpcHeaderInfo;
 extern const RpcHeaderInfo* rpc_hdr_info_140228380(const void* hdr); // 0x140228F80
 extern i32 w91c_now_ms_14097aa80(); // 0x14097B680
 extern void w96e_cs_mkdir_1411ca7f0(const char* dir, u64 a, u64 b); // 0x1411CA7F0
-extern void w96e_cs_log_open_14020e4d0(const char* path, u64 a, void** out); // 0x14020E4D0
+extern void w96e_cs_log_open_14020e4d0(const char* path, std::uint32_t flags, void** out); // 0x14020E4D0
 extern "C" void w96e_cs_log_write_14020f6a0(void* log, const char* fmt, ...); // 0x14020F6A0
 extern void* w96e_cs_sub_ctor_141c57b50(void* mem); // 0x141C57B50
 extern void w96e_cs_cb_1402bb3b0(); // 0x1402BB3B0

@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90823 / 215549 (42.14%)
-- **Matched bytes (100% byte-exact)**: 11838004 / 39390619 (30.05%)
-- **Logic-verified equivalent**: 11665 functions (7125681 bytes -> **48.14%** total rebuilt)
-- **Work in progress**: 90840 functions (15738958 bytes)
+- **Matched functions (100% byte-exact)**: 90823 / 215666 (42.11%)
+- **Matched bytes (100% byte-exact)**: 11838004 / 39447164 (30.01%)
+- **Logic-verified equivalent**: 11841 functions (7226175 bytes -> **48.33%** total rebuilt)
+- **Work in progress**: 90787 functions (15700160 bytes)
 
 ## Top Modules / Blocks
 
@@ -19,6 +19,7 @@
 | `src/animation/anim_actor_ready_and_text_dtor.cpp` | 2 | 408 | 0 | 0 |
 | `src/animation/anim_actor_scene_and_effect_ops.cpp` | 5 | 1638 | 0 | 0 |
 | `src/animation/anim_actor_scene_cache_w97.cpp` | 4 | 3339 | 0 | 0 |
+| `src/animation/anim_actor_shadow_and_lua_args.cpp` | 3 | 718 | 0 | 0 |
 | `src/animation/anim_actor_sync_attach_w103.cpp` | 1 | 89 | 0 | 0 |
 | `src/animation/anim_actor_update_xform_w102.cpp` | 1 | 489 | 0 | 0 |
 | `src/animation/anim_base_model_db_caches.cpp` | 1 | 447 | 0 | 0 |
@@ -32,6 +33,7 @@
 | `src/animation/anim_bone_bounds_query.cpp` | 2 | 821 | 0 | 0 |
 | `src/animation/anim_color_ramp_and_mask.cpp` | 1 | 668 | 0 | 0 |
 | `src/animation/anim_disp_skel_w97.cpp` | 2 | 2484 | 0 | 0 |
+| `src/animation/anim_display_effect_and_text_mip.cpp` | 6 | 2189 | 0 | 0 |
 | `src/animation/anim_eff_disp_obj_w97.cpp` | 5 | 3205 | 0 | 0 |
 | `src/animation/anim_effect_event_w102.cpp` | 1 | 464 | 0 | 0 |
 | `src/animation/anim_effect_impact_w97.cpp` | 1 | 970 | 0 | 0 |
@@ -48,6 +50,4 @@
 | `src/animation/anim_m2_model_reset_submit.cpp` | 1 | 438 | 0 | 0 |
 | `src/animation/anim_m2_model_skel_w97.cpp` | 5 | 6626 | 0 | 0 |
 | `src/animation/anim_m2_pools_shared_proc_w97.cpp` | 3 | 2881 | 0 | 0 |
-| `src/animation/anim_m2_proc_skin_w102.cpp` | 1 | 476 | 0 | 0 |
-| `src/animation/anim_m2_scene_and_gxu_ops.cpp` | 3 | 581 | 0 | 0 |
-| ... (3582 more blocks in `progress.json`) | | | | |
+| ... (3621 more blocks in `progress.json`) | | | | |

@@ -102,7 +102,7 @@ extern void w97o_sound_inc_1415248f0(std::uint32_t handle); // 0x1415254F0
 extern std::uint32_t w97o_db2_sound_id_141384d80(const void* rec); // 0x141385980
 extern std::uint8_t w97o_sound_is_3d_141526060(std::uint32_t sound_id); // 0x141526C60
 extern void w93d_sz_prm_init_140a0aff0(void* p); // 0x140A0AFF0
-extern std::uint8_t w93a_dyn_mode_14157b5a0(std::int32_t a, std::int32_t b); // 0x14157B5A0
+extern i32 w93a_dyn_mode_14157b5a0(u64 a, u64 b); // 0x14157B5A0
 extern void w97an_snd_play_141298400(void* obj_snd, std::uint32_t sound_id, void* req); // 0x141299000
 extern void w93d_sz_prm_dtor_1409c5b40(void* p); // 0x1409C5B40
 extern void w97an_oe_post_141387610(void* grp_rec, void* self, W97oEntry* entry); // 0x141388210
@@ -232,7 +232,7 @@ void ObjectEffectTriggerLooping(u64* self, u32 effect_id, i32 group_id) {
                     *reinterpret_cast<i32*>(snd_params + 56) = 1;
                     *reinterpret_cast<i32*>(snd_params + 36) = 128;
                     *reinterpret_cast<i32*>(snd_params + 20) = (is3d != 1) ? 1 : 0;
-                    u8 chan = w93a_dyn_mode_14157b5a0(15, 7);
+                    u8 chan = static_cast<u8>(w93a_dyn_mode_14157b5a0(15, 7));
                     snd_params[0] = (chan == 0xFFu) ? 22u : chan;
 
                     struct SndReq {

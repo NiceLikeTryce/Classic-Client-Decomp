@@ -82,7 +82,7 @@ extern void w97s_dep2_141eb0d00(); // 0x141EB1900
 extern void w97s_dep3_141ecf750(); // 0x141ED0350
 extern void w95p_pb_d3_141e75910(); // 0x141E75910
 extern void pb_add_generated_file_142200b70(const void* data, std::int32_t size); // 0x142201770
-extern void pb_register_desc_cb_14220e950(const char* name, void (*fn)()); // 0x14220F550
+extern void pb_register_desc_cb_14220e950(const char* name, void (*cb)()); // 0x14220F550
 extern void w97s_assign_cb_141ede2c0(); // 0x141EDEEC0
 extern void atl_buf_mgr_ctor_140210770(void* unk); // 0x140211370
 extern std::uint64_t w95p_pb_ent_def_141e3d7b0(); // 0x141E3D7B0

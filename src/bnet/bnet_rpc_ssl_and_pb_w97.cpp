@@ -132,8 +132,8 @@ extern void pb_log_finish_1403ccb30(std::int32_t* sentinel, void* stream); // 0x
 extern void pb_log_dtor_1403cca70(void* buf); // 0x1403CD670
 extern bool pb_startup_started_1403cd550(); // 0x1403CE150
 extern bool pb_startup_complete_1403cd540(); // 0x1403CE140
-extern void pb_verify_version_1403cd950(std::int64_t a, std::int64_t b, const char* file); // 0x1403CE550
-extern void pb_add_generated_file_142200b70(const void* data, std::int64_t len); // 0x142201770
+extern void pb_verify_version_1403cd950(std::int32_t a, std::int32_t b, const char* file); // 0x1403CE550
+extern void pb_add_generated_file_142200b70(const void* data, std::int32_t len); // 0x142201770
 extern void pb_register_desc_cb_14220e950(const char* name, void (*cb)()); // 0x14220F550
 extern void* pb_atexit_reg_1403cd570(void (*cb)()); // 0x1403CE170
 extern void pb_rep_reserve_1403cdfb0(void* rep); // 0x1403CEBB0
@@ -153,7 +153,7 @@ extern void* w97e_log_get_sink_141f614d0(void* a); // 0x141F620D0
 extern "C" void _Init_thread_header(i32* flag); // 0x1404FEC3C
 extern "C" void _Init_thread_footer(i32* flag); // 0x1404FEBDC
 extern "C" int atexit(void (*fn)()); // 0x1404FE934
-extern void w96c_log_init_140b85d70(void* obj, const void* cfg, std::int64_t flag); // 0x140B85D70
+extern void w96c_log_init_140b85d70(void* obj, const void* name, i32 flag); // 0x140B85D70
 extern void w97e_log_dtor_1425cde80(); // 0x1425CEA80
 
 // Specific externs

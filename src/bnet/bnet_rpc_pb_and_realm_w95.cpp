@@ -272,12 +272,12 @@ extern void w95n_fr_out_dtor_1402bda90(void* p); // 0x1402BDA90
 extern void w90c_cal_scratch_commit_1409bc2d0(void* p); // 0x1409BCED0
 extern const W95pClubView* w95n_cl_cur_141926d20(void* ctx, void* club_id); // 0x141926D20
 extern u8 w95n_cl_ret_141099780(u8 a, u8 b, u8 c); // 0x141099780
-extern u8 w95n_cl_ok_1409946f0(void* g); // 0x1409946F0
+extern std::uint8_t w95n_cl_ok_1409946f0(const void* tag); // 0x1409946F0
 extern void* w95n_cl_find_141925030(void* a, void* b, u32 c); // 0x141925030
 extern void w95n_cl_opt_init_141d921c0(void* p); // 0x141D921C0
 extern u8 w95n_cl_opt_dtor_141d92a20(void* p); // 0x141D92A20
 extern void* w95n_cl_svc_141bb3330(); // 0x141BB3330
-extern void w95n_cl_wrap_141bd97c0(void* svc, void* out, void* b); // 0x141BD97C0
+extern void w95n_cl_wrap_141bd97c0(void* svc, void* out, std::uint64_t id); // 0x141BD97C0
 extern void* aurora_get_club_member_info_141bc5f00(const void* id_ptr); // 0x141BC6B00
 extern void w95n_cl_send_141be53d0(void* svc, void* a, void* b, void* c, u8 d, void* opt); // 0x141BE53D0
 
@@ -630,7 +630,7 @@ u8 sub_14192F930(void* a1, void* a2, u32 a3, const u64* str_sv) {
     if (reinterpret_cast<const void*>(dst) != str_sv) tact_str_assign_140200320(dst, reinterpret_cast<const char*>(str_sv[0]), str_sv[1]);
     void* svc = w95n_cl_svc_141bb3330();
     u8 wrap[16]{};
-    w95n_cl_wrap_141bd97c0(svc, wrap, a2);
+    w95n_cl_wrap_141bd97c0(svc, wrap, reinterpret_cast<std::uint64_t>(a2));
     w95n_cl_send_141be53d0(svc, aurora_get_club_member_info_141bc5f00(wrap), a2, aurora_get_club_member_info_141bc5f00(m), mode, opt);
     return w95n_cl_opt_dtor_141d92a20(opt);
 }

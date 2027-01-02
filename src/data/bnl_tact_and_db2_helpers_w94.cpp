@@ -317,7 +317,7 @@ extern void db2_range_copy_140238650(const Db2RangeQuery* src, Db2RangeResult* d
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
 extern void tact_lock_init_1404e0d20(void* lock); // 0x1404E1920
-extern void w94e_ev_close_b_1404f2340(u64* ev); // 0x1404F2340
+extern void gx_cond_init_1404f1740(void* cond); // 0x1404F2340
 extern void tact_mutex_lock_1404e0d10(void* m); // 0x1404E1910
 extern void tact_mutex_unlock_1404e0d40(void* m); // 0x1404E1940
 extern void* w94f_task_alloc_142547210(u64 sz); // 0x142547210
@@ -440,7 +440,7 @@ u32 TactMultiProcIndexCreate(W94fMpIndex** out, void* path, i32 a3, i32 a4, i32 
             idx->f1E0 = 0;
             idx->f1E8 = 0;
             tact_lock_init_1404e0d20(&idx->f1F0);
-            w94e_ev_close_b_1404f2340(&idx->f1F8);
+            gx_cond_init_1404f1740(&idx->f1F8);
             idx->f200 = -1;
             idx->f208 = 0;
             idx->f20C = 0;

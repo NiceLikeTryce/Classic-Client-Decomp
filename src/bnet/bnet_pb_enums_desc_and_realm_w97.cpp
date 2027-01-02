@@ -111,7 +111,7 @@ extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern void w92_memmove_1404ffe30(void* dst, const void* src, std::size_t n); // 0x1404FFE30
 extern void pb_str_reserve_1401feb10(PbSmallStr* s, std::uint64_t cap); // 0x1401FF710
 extern void pb_str_ctor_len_140200210(PbSmallStr* dst, const char* s, std::size_t n); // 0x140200E10
-extern void* pb_str_append_140200290(PbSmallStr* s, const char* p, std::size_t n); // 0x140200E90
+extern PbSmallStr* pb_str_append_140200290(PbSmallStr* s, const char* p, std::size_t n); // 0x140200E90
 extern void pb_unknown_merge_from_142210620(UnknownFieldSet* dst, const UnknownFieldSet* src); // 0x142211220
 extern void pb_rep_reserve_1403cdfb0(void* rep); // 0x1403CEBB0
 extern void rpc_int_vec_reserve_1403d1020(RpcIntVec* v, std::int32_t cap); // 0x1403D1C20
@@ -121,8 +121,8 @@ extern void pb_log_finish_1403ccb30(std::int32_t* sentinel, void* stream); // 0x
 extern void pb_log_dtor_1403cca70(void* buf); // 0x1403CD670
 extern bool pb_startup_started_1403cd550(); // 0x1403CE150
 extern bool pb_startup_complete_1403cd540(); // 0x1403CE140
-extern void pb_verify_version_1403cd950(std::int64_t a, std::int64_t b, const char* file); // 0x1403CE550
-extern void pb_add_generated_file_142200b70(const void* data, std::int64_t len); // 0x142201770
+extern void pb_verify_version_1403cd950(std::int32_t a, std::int32_t b, const char* file); // 0x1403CE550
+extern void pb_add_generated_file_142200b70(const void* data, std::int32_t len); // 0x142201770
 extern void pb_register_desc_cb_14220e950(const char* name, void (*cb)()); // 0x14220F550
 extern void* pb_atexit_reg_1403cd570(void (*cb)()); // 0x1403CE170
 extern void atl_buf_mgr_ctor_140210770(void* p); // 0x140211370

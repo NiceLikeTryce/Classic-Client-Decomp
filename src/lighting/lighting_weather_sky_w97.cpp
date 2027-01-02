@@ -57,7 +57,7 @@ extern std::uint32_t w97m_shared_file_id_1405abfe0(void* key, std::uint32_t flag
 
 extern void w97ae_weather_sub_141a92240(void* sub); // 0x141A92E40
 extern void w97ae_path_ext_1401fff90(char* dst, std::uint32_t cap, const char* src, const char* ext); // 0x140200B90
-extern void aurora_hash_str_1404e9710(std::uint64_t* out, const void* s, std::uint64_t len, std::int32_t z); // 0x1404EA310
+extern void aurora_hash_str_1404e9710(std::uint64_t* out, const void* s, std::uint64_t len, std::uint64_t z); // 0x1404EA310
 extern void w97ae_map_insert_1423b2340(void* map, void* hash, const char* key, void* val_ptr); // 0x1423B2F40
 extern void* w97ae_m2_load_14115a990(std::uint64_t mgr, std::int32_t fdid, std::int32_t flags, std::uint8_t async, std::int32_t z); // 0x14115B590
 extern void pb_int_vec_reserve_1407094b0(std::uint64_t* vec, std::uint64_t min_cap); // 0x14070A0B0

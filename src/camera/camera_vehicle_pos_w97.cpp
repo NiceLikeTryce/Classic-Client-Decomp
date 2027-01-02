@@ -51,10 +51,10 @@ extern std::uint8_t* w97ak_cur_seat_1413ca510(); // 0x1413CB110
 extern float* w97ak_seat_off_1413c8be0(void* seat, float* out); // 0x1413C97E0
 extern float* w97ak_unit_off_1412a4180(void* unit, float* out); // 0x1412A4D80
 extern void w97ak_mover_local_14118e550(void* mover, float* out, const float* in); // 0x14118F150
-extern void w97ak_mat_rot_141596170(W97akMat4* m); // 0x141596D70
+extern void w97ak_mat_rot_141596170(void* m); // 0x141596D70
 extern void w97ak_mdl_xform_141a56520(void* mdl, W97akMat4* out); // 0x141A57120
 extern void w97ak_mat_fin_14159a5a0(W97akMat4* m); // 0x14159B1A0
-extern void w96e_obj_facing_14118ee50(void* mover); // 0x14118EE50
+extern double w96e_obj_facing_14118ee50(void* mover); // 0x14118EE50
 
 } // namespace
 

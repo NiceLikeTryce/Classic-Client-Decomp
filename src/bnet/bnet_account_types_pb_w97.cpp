@@ -60,7 +60,7 @@ extern std::uint8_t w97q_parse_sub_141d9fc20(W97qCodedIn* in, void* msg); // 0x1
 extern std::uint8_t w96a_pb_le32_1403d01e0(W97qCodedIn* in, std::uint32_t* out); // 0x1403D01E0
 struct PbCodedInput;
 extern bool pb_read_varint32_fallback_1403cfd40(PbCodedInput* in, std::uint32_t* out); // 0x1403D0940
-extern std::uint8_t w95n_pb_v64_fb_1403d0a70(W97qCodedIn* in, std::uint64_t* out); // 0x1403D0A70
+extern "C" u8 w95n_pb_v64_fb_1403d0a70(W95nCodedIn* in, u64* out); // 0x1403D0A70
 extern void w97q_add_unknown_enum_14220fee0(void* unknown, std::int32_t field_num, std::int32_t val); // 0x142210AE0
 struct W95nCodedIn;
 struct W95nSmallStr;
@@ -87,7 +87,7 @@ static bool read_varint_bool(W97qCodedIn* in, u8* out) noexcept {
     u64 v = 0;
     if (in->buf < in->buf_end && *in->buf < 0x80u) {
         v = *in->buf++;
-    } else if (!w95n_pb_v64_fb_1403d0a70(in, &v)) {
+    } else if (!w95n_pb_v64_fb_1403d0a70(reinterpret_cast<W95nCodedIn*>(in), &v)) {
         return false;
     }
     *out = (v != 0) ? 1 : 0;

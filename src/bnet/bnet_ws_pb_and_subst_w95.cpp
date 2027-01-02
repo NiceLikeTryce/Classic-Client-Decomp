@@ -224,10 +224,10 @@ extern void* rpc_ostream_write_1402b0160(void* stream, const char* data, std::si
 extern void aurora_fs_log_end_141f77960(void* buf); // 0x141F78560
 extern void aurora_var_copy_141f7f7b0(void* dst, const void* src); // 0x141F803B0
 extern const W95pClubView* w95n_cl_cur_141926d20(void* ctx, void* club_id); // 0x141926D20
-extern u8 w95n_cl_ok_1409946f0(void* flag); // 0x1409946F0
+extern std::uint8_t w95n_cl_ok_1409946f0(const void* tag); // 0x1409946F0
 extern u8 w95n_cl_ret_141099780(u8 a, u8 b, u8 c); // 0x141099780
 extern void* w95n_cl_svc_141bb3330(); // 0x141BB3330
-extern void w95n_cl_wrap_141bd97c0(void* svc, void* out, void* id); // 0x141BD97C0
+extern void w95n_cl_wrap_141bd97c0(void* svc, void* out, std::uint64_t id); // 0x141BD97C0
 extern void w95p_ci_req_init_141de9240(W95pInviteReq* req); // 0x141DE9240
 extern void w95p_ci_req_dtor_141de9690(W95pInviteReq* req); // 0x141DE9690
 extern W95pInviteExt* w95p_ci_ext_init_141de9030(void* mem); // 0x141DE9030
@@ -454,7 +454,7 @@ u8 ClubInvitationSend(void* ctx, void* club_id, W95pOptU32* max_uses, W95pOptU32
         } else {
             void* svc = w95n_cl_svc_141bb3330();
             u8 wrap[16]{};
-            w95n_cl_wrap_141bd97c0(svc, wrap, club_id);
+            w95n_cl_wrap_141bd97c0(svc, wrap, reinterpret_cast<std::uint64_t>(club_id));
             W95pInviteReq req{};
             w95p_ci_req_init_141de9240(&req);
             if (max_uses->has_value) {

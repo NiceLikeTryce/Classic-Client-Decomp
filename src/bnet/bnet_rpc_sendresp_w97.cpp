@@ -24,7 +24,7 @@ static constexpr const char* kRpcConnFile =
 
 extern void _Init_thread_header(i32* flag); // 0x1404FEC3C
 extern void _Init_thread_footer(i32* flag); // 0x1404FEBDC
-extern void w96c_log_init_140b85d70(void* tag, void* src, std::int32_t mode); // 0x140B85D70
+extern void w96c_log_init_140b85d70(void* obj, const void* name, i32 flag); // 0x140B85D70
 extern void w60a_rpc_dtor(); // 0x1425CE630
 extern int atexit(void (*fn)()); // 0x1404FE934
 extern std::int32_t w97n_get_level_1403a9e90(void* obj); // 0x1403AA690
@@ -33,7 +33,8 @@ extern std::int32_t aurora_log_mgr_level_141f781e0(std::uint32_t logger); // 0x1
 extern void aurora_fs_log_begin_141f77780(void* log, std::uint32_t logger, void* tag, std::int32_t sev, const char* file, std::int32_t line); // 0x141F78380
 extern void* rpc_ostream_write_1402b0160(void* stream, const char* data, std::size_t len); // 0x1402B0D60
 extern void* aurora_fs_log_kv_141e4d630(void* os, const void* kv); // 0x141E4E230
-extern void w96c_log_kv_hdr2_141e4ddd0(void* stream, const void** kv); // 0x141E4DDD0
+struct W96cLogKv;
+extern void* w96c_log_kv_hdr2_141e4ddd0(void* os, const W96cLogKv* kv); // 0x141E4DDD0
 extern void aurora_fs_log_end_141f77960(void* log); // 0x141F78560
 extern void* w97a_rpc_find_ctx_141f34130(void* map, std::uint32_t token); // 0x141F34130
 extern void* w97a_rpc_log_sink_141f2fdd0(std::int32_t mode); // 0x141F2FDD0
@@ -102,7 +103,7 @@ u32 RpcConnectionSendResponse(u8* conn, const u8* header, void* msg) {
         s = rpc_ostream_write_1402b0160(s, "=", 1);
         rpc_ostream_write_1402b0160(s, "SendResponse", 12);
         const void* kv[2] = { "header", header };
-        w96c_log_kv_hdr2_141e4ddd0(log_buf + 160, kv);
+        w96c_log_kv_hdr2_141e4ddd0(log_buf + 160, reinterpret_cast<const W96cLogKv*>(kv));
         aurora_fs_log_end_141f77960(log_buf);
         return 7u;
     }
@@ -126,7 +127,7 @@ u32 RpcConnectionSendResponse(u8* conn, const u8* header, void* msg) {
         const char* kv2[2] = { "method", "SendResponse" };
         u8* l2 = static_cast<u8*>(aurora_fs_log_kv_141e4d630(l1, kv2));
         const void* kv3[2] = { "header", header };
-        w96c_log_kv_hdr2_141e4ddd0(l2 + 160, kv3);
+        w96c_log_kv_hdr2_141e4ddd0(l2 + 160, reinterpret_cast<const W96cLogKv*>(kv3));
         aurora_fs_log_end_141f77960(log_buf);
         return 7u;
     }

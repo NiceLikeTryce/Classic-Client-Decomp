@@ -586,7 +586,7 @@ extern u16 g_w93e_hf_cv; // 0x142CBDBF0
 extern u8* g_w93e_hf_head; // 0x142CBDBE0
 extern void w93e_hf_proc_1405b1750(); // 0x1405B1750
 extern void w93e_cv_signal_1404f2370(void* cv); // 0x1404F2370
-extern void w93e_cv_wait_1404f23d0(void* cv, void* lock); // 0x1404F23D0
+extern void gx_cond_wait_1404f17d0(void* cond, void* lock); // 0x1404F23D0
 
 // BNL / HTTP / Proxy / Checkout / Net externs
 extern void w93e_fmt_dur_142564df0(const i64* ns, char* out, u64 cap); // 0x142564DF0
@@ -1127,7 +1127,7 @@ u32 BnlThroughputSocketDestroy(u8* net_raw, i64 sock) {
             while (poll->waiting) {
                 void* pctx = poll->ctx;
                 reinterpret_cast<void (*)(void*)>(static_cast<void**>(*static_cast<void**>(pctx))[4])(pctx);
-                w93e_cv_wait_1404f23d0(poll->cv, net->lock);
+                gx_cond_wait_1404f17d0(poll->cv, net->lock);
             }
         }
     }

@@ -163,9 +163,11 @@ extern void w97a_rpc_fill_hdr_141f59f40(const void* ctx, std::uint32_t svc, std:
 extern void* w97a_rpc_get_cb_map_14112c1b0(void* mgr); // 0x14112C1B0
 extern void w97a_rpc_copy_subs_141f2c030(W97aSubMap* dst, void* src, void* scratch); // 0x141F2C030
 extern void w97a_rpc_free_subs_141f2caa0(W97aSubMap* m); // 0x141F2CAA0
-extern void* w97a_rpc_log_sink_141f2fdd0(std::uint32_t id); // 0x141F2FDD0
-extern void w96c_log_kv_hdr2_141e4ddd0(void* os, const W97aLogKv* kv); // 0x141E4DDD0
-extern void aurora_log_append_u32_140a035b0(void* os, const W97aLogKv* kv); // 0x140A041B0
+struct W96cLogKv;
+struct AuroraLogKv;
+extern void* w97a_rpc_log_sink_141f2fdd0(std::int32_t id); // 0x141F2FDD0
+extern void* w96c_log_kv_hdr2_141e4ddd0(void* os, const W96cLogKv* kv); // 0x141E4DDD0
+extern void* aurora_log_append_u32_140a035b0(void* os, const AuroraLogKv* kv); // 0x140A041B0
 extern void w95n_rl_kv_str_141bac5d0(void* os, const void* kv); // 0x141BAC5D0
 extern W97aSmallStr* w97a_rp_prog_str_141f71270(W97aSmallStr* out, std::uint32_t prog); // 0x141F71270
 extern W97aSmallStr* w97a_rp_loc_str_14222fbf0(const void* h, W97aSmallStr* out); // 0x14222FBF0
@@ -260,7 +262,7 @@ void RpcConnectionDecodeResponseMessage(u8* self, u64 cb_slot, const void* hdr_i
                 W97aLogKv k1{"method", "DecodeResponseMessage"};
                 p = aurora_fs_log_kv_141e4d630(p, &k1);
                 W97aLogKv k2{"header", info};
-                w96c_log_kv_hdr2_141e4ddd0(static_cast<u8*>(p) + 160, &k2);
+                w96c_log_kv_hdr2_141e4ddd0(static_cast<u8*>(p) + 160, reinterpret_cast<const W96cLogKv*>(&k2));
                 aurora_fs_log_end_141f77960(buf);
             }
         }
@@ -336,7 +338,7 @@ void AuroraRichPresenceOnContentHandle(void* self, const void* eid_src, const u8
             rpc_ostream_write_1402b0160(lbuf + 168, "Error retrieving content handle.", 32);
             auto os = [&]() { i32 m = 0; std::memcpy(&m, lbuf + 316, 4); return m ? (lbuf + 24) : (lbuf + 168); };
             W97aLogKv k0{"code", err_code};
-            aurora_log_append_u32_140a035b0(os(), &k0);
+            aurora_log_append_u32_140a035b0(os(), reinterpret_cast<const AuroraLogKv*>(&k0));
             u32 prog = 0; std::memcpy(&prog, handle + 24, 4);
             W97aSmallStr s_prog{}, s_loc{};
             w97a_rp_prog_str_141f71270(&s_prog, prog);

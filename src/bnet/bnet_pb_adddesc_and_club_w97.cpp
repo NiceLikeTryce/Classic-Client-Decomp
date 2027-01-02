@@ -175,8 +175,8 @@ extern void* w96d_new_str_1403ceb30(); // 0x1403CEB30
 extern void pb_unknown_merge_from_142210620(UnknownFieldSet* dst, const UnknownFieldSet* src); // 0x142211220
 extern bool pb_startup_started_1403cd550(); // 0x1403CE150
 extern bool pb_startup_complete_1403cd540(); // 0x1403CE140
-extern void pb_verify_version_1403cd950(std::int64_t a, std::int64_t b, const char* file); // 0x1403CE550
-extern void pb_add_generated_file_142200b70(const void* data, std::int64_t len); // 0x142201770
+extern void pb_verify_version_1403cd950(std::int32_t a, std::int32_t b, const char* file); // 0x1403CE550
+extern void pb_add_generated_file_142200b70(const void* data, std::int32_t len); // 0x142201770
 extern void pb_register_desc_cb_14220e950(const char* name, void (*cb)()); // 0x14220F550
 extern void* pb_atexit_reg_1403cd570(void (*cb)()); // 0x1403CE170
 extern void atl_buf_mgr_ctor_140210770(void* p); // 0x140211370
