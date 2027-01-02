@@ -67,11 +67,14 @@ inline void m2_set_ptr(u8* base, std::size_t off, void* ptr) noexcept {
     *reinterpret_cast<u16*>(base + off - 2) = static_cast<u16>(v >> 32);
 }
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern void* w97m_obj_alloc_14150be60(std::uint32_t size, const char* file, std::int32_t line, std::int32_t tag, std::int32_t flags); // 0x14150CA60
 extern void w97m_obj_free_14150c090(void* ptr); // 0x14150CC90
-extern void w92b_pool_base_init_1411f8980(void* pool); // 0x1411F8980
+struct W92bDb2PoolEntry;
+extern "C" void w92b_pool_base_init_1411f8980(W92bDb2PoolEntry* entry); // 0x1411F8980
+static inline void Adapt_w92b_pool_base_init_1411f8980(void* _a0) { w92b_pool_base_init_1411f8980(reinterpret_cast<W92bDb2PoolEntry*>(_a0)); }
 extern i32 w92b_pool_create_1411f7a50(i32 elem_sz, i32 count, const char* name, i32 tag, i32 flags); // 0x1411F7A50
 extern void w97j_printf_140211450(const char* fmt, ...); // 0x140212050
 
@@ -183,7 +186,7 @@ void M2ModelRebuildBatches(u8* mdl, void* a2, void* a3, void* a4) {
     if (vis_cnt <= out_b) return;
 
     i32 total = static_cast<i32>(32 * out_b + 56 * out_s + 12 * (draw_cnt + 6));
-    u8* res = static_cast<u8*>(w57a_AllocTagged(total, 18, kM2ModelFile, fnv1a_tail_am(kM2ModelFile), 5137, 0));
+    u8* res = static_cast<u8*>(Adapt_w57a_AllocTagged(total, 18, kM2ModelFile, fnv1a_tail_am(kM2ModelFile), 5137, 0));
     if (!res) return;
 
     u8* ob = res + 72;
@@ -203,7 +206,7 @@ void M2ModelRebuildBatches(u8* mdl, void* a2, void* a3, void* a4) {
     *w97_at<u8*>(mdl, 1488) = res;
 
     u16 nsec_all = *w97_at<u16>(skin, 28);
-    i32* remap = static_cast<i32*>(w57a_AllocTagged(static_cast<i32>(nsec_all) * 4, 18, kM2ModelFile, fnv1a_tail_am(kM2ModelFile), 5140, 0));
+    i32* remap = static_cast<i32*>(Adapt_w57a_AllocTagged(static_cast<i32>(nsec_all) * 4, 18, kM2ModelFile, fnv1a_tail_am(kM2ModelFile), 5140, 0));
     if (remap) std::memset(remap, 0xFF, static_cast<std::size_t>(nsec_all) * 4);
 
     u32 wb = 0, ws = 0, idx_acc = 0;
@@ -431,7 +434,7 @@ u32 M2ScenePreloadTextures(void*, void* sf) {
     rd = 1;
     while (rd && w97am_sf_read_1405aefc0(sf, hdr, 8, &rd, 0, -1)) {
         if (hdr[0] == 1145657428u) {
-            txid = static_cast<u32*>(w57a_AllocTagged(static_cast<i32>(hdr[1]), 18, kM2SceneFile, fnv1a_tail_am(kM2SceneFile), 1469, 0));
+            txid = static_cast<u32*>(Adapt_w57a_AllocTagged(static_cast<i32>(hdr[1]), 18, kM2SceneFile, fnv1a_tail_am(kM2SceneFile), 1469, 0));
             if (!w97am_sf_read_1405aefc0(sf, txid, hdr[1], &rd, 0, -1)) txid = nullptr;
             break;
         }
@@ -508,10 +511,10 @@ void M2SkeletonCacheInit(i16 flags, i32 cap) {
     char name[256]{};
     for (u32 i = 0; i < 2; ++i) {
         w97am_fmt_1402006b0(name, "CM2Skeleton%d", i);
-        u8* p = static_cast<u8*>(w57a_AllocTagged(56, 18, kM2CacheFile, h, 687, 0));
+        u8* p = static_cast<u8*>(Adapt_w57a_AllocTagged(56, 18, kM2CacheFile, h, 687, 0));
         *reinterpret_cast<void**>(p) = &g_w97m_pool_vft0_1425e9c90;
         std::memset(p + 8, 0, 32);
-        w92b_pool_base_init_1411f8980(p);
+        Adapt_w92b_pool_base_init_1411f8980(p);
         *reinterpret_cast<void**>(p) = &g_w97m_pool_vft1_1425e9c98;
         *w97_at<u64>(p, 48) = 0;
         *w97_at<char*>(p, 32) = name;
@@ -519,10 +522,10 @@ void M2SkeletonCacheInit(i16 flags, i32 cap) {
         *w97_at<i32>(p, 40) = w92b_pool_create_1411f7a50(176, n, name, 18, 0);
         g_w97am_skel_pools_142f41f78[i] = p;
     }
-    u8* sp = static_cast<u8*>(w57a_AllocTagged(56, 18, kM2CacheFile, h, 691, 0));
+    u8* sp = static_cast<u8*>(Adapt_w57a_AllocTagged(56, 18, kM2CacheFile, h, 691, 0));
     *reinterpret_cast<void**>(sp) = &g_w97m_pool_vft0_1425e9c90;
     std::memset(sp + 8, 0, 32);
-    w92b_pool_base_init_1411f8980(sp);
+    Adapt_w92b_pool_base_init_1411f8980(sp);
     *reinterpret_cast<void**>(sp) = &g_w97m_pool_vft1_1425e9c98;
     *w97_at<const char*>(sp, 32) = "CM2SkeletonShared";
     *w97_at<u64>(sp, 48) = 0;

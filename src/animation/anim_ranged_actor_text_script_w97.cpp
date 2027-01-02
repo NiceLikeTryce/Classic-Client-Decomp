@@ -60,7 +60,8 @@ inline u32 fnv1a_tail_x(const char* s) noexcept {
     return h;
 }
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
 extern std::uint8_t* w90c_taxi_pick_141484700(const void* g, std::uint32_t flag, const char* file, std::int32_t line); // 0x141485300
 extern bool aurora_fs_available_14020a9a0(); // 0x14020B5A0
@@ -68,7 +69,8 @@ extern std::uint8_t* w97p_cam_cur_14194ac40(); // 0x14194B840
 extern std::uint8_t* w91b_active_player_141268af0(); // 0x1412696F0
 extern void* w90c_ref_make_141295540(void* obj); // 0x141296140
 extern u8 w96e_pos_obj_ok_141a574e0(void* obj); // 0x141A574E0
-extern std::uint8_t* w90_spell_get_record_1408644b0(void* db, std::uint32_t id, std::int32_t a, void* found); // 0x1408644B0
+extern "C" void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
+static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std::uint32_t _a1, std::int32_t _a2, void* _a3) { return reinterpret_cast<std::uint8_t*>(w90_spell_get_record_1408644b0(_a0, static_cast<u32>(_a1), static_cast<u64>(_a2), reinterpret_cast<char*>(_a3))); }
 extern void* w97p_area_mgr_141304630(); // 0x141305230
 extern double w97p_time_dt_14097ab10(); // 0x14097B710
 extern std::uint64_t* w92c_player_guid_141269370(); // 0x141269370
@@ -193,7 +195,7 @@ u8 RangedWeaponDisplayRebuild(u64* self, u8 mode, u8* out_is_2h) {
 
     u32 item_id = (*reinterpret_cast<GetIdFn**>(eq))[2](eq, 2);
     u8 found = 0;
-    u8* rec = w90_spell_get_record_1408644b0(g_w97x_item_db2_142cd0d70, item_id, 0, &found);
+    u8* rec = Adapt_w90_spell_get_record_1408644b0(g_w97x_item_db2_142cd0d70, item_id, 0, &found);
     u32 style = w97x_ranged_style_1413e86f0(reinterpret_cast<void*>(unit), item);
     if (is_quiver) {
         w97x_ranged_apply_1413f02a0(reinterpret_cast<void*>(unit), is_2h != 0, style);
@@ -402,7 +404,7 @@ void TextEffectGenerateMipmaps(void*, u32 width, u32 height, u32** levels) {
         i32 nh = (cur_h / 2 > 1) ? (cur_h / 2) : 1;
         if (!levels[lv]) {
             levels[lv] = static_cast<u32*>(
-                w57a_AllocTagged(4 * nw * nh, 1, kTextFxFile, fnv1a_tail_x(kTextFxFile), 388, 0));
+                Adapt_w57a_AllocTagged(4 * nw * nh, 1, kTextFxFile, fnv1a_tail_x(kTextFxFile), 388, 0));
         }
         const u32* src = levels[lv - 1];
         u32* dst = levels[lv];

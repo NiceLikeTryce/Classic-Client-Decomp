@@ -68,12 +68,14 @@ inline float dist3_ak(const float* a, const float* b) noexcept {
     return (d2 > 2.3841858e-7f) ? std::sqrt(d2) : 0.0f;
 }
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
 extern std::uint8_t* w90c_taxi_pick_141484700(const void* g, std::uint32_t flag, const char* file, std::int32_t line); // 0x141485300
 extern u8 w91c_unit_kind_1413e9d90(); // 0x1413EA990
-extern std::uint8_t* w90_spell_get_record_1408644b0(void* db, std::uint32_t id, std::int32_t a, void* found); // 0x1408644B0
+extern "C" void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
+static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std::uint32_t _a1, std::int32_t _a2, void* _a3) { return reinterpret_cast<std::uint8_t*>(w90_spell_get_record_1408644b0(_a0, static_cast<u32>(_a1), static_cast<u64>(_a2), reinterpret_cast<char*>(_a3))); }
 extern u8 w96e_pos_obj_ok_141a574e0(void* obj); // 0x141A574E0
 extern std::uint8_t* w97k_wf_cur_141ba0ad0(); // 0x141BA16D0
 
@@ -157,7 +159,7 @@ void MissileLaunchComputeTiming(u8* m) {
     } else {
         vis_id = *w97_at<u32>(m, 108);
         u8 found = 0;
-        rec = w90_spell_get_record_1408644b0(&g_w97ak_db_missile_142cd3fd0, vis_id, 0, &found);
+        rec = Adapt_w90_spell_get_record_1408644b0(&g_w97ak_db_missile_142cd3fd0, vis_id, 0, &found);
     }
 
     float spd = *w97_at<float>(m, 116);
@@ -538,7 +540,7 @@ u8 WorldTextUpdate(u8* wt, i32 now_ms) {
 
 // 0x141AA5070 (656B) [IDA 0x141AA4470]
 void* ParticulateVolumeCreate(u64* mgr, void* a2, void*, i32 a4) {
-    void* mem = w57a_AllocTagged(5176, 39, kPartVolFile, fnv1a_tail_ak(kPartVolFile), 317, 0);
+    void* mem = Adapt_w57a_AllocTagged(5176, 39, kPartVolFile, fnv1a_tail_ak(kPartVolFile), 317, 0);
     u8* pv = static_cast<u8*>(w97ak_pv_ctor_141b2d400(mem));
     w97ak_pv_init_141b30720(pv, a2, mgr, a4 != 0, 0);
     w97ak_pv_setup_141b32e80(pv, 0);
@@ -553,7 +555,7 @@ void* ParticulateVolumeCreate(u64* mgr, void* a2, void*, i32 a4) {
         u64 grow = (mgr[2] >> 1) & 0x3FFFFFFFFFFFFFFFull;
         if (grow < 1) grow = 1;
         u64 ncap = cap + grow;
-        u8** nbuf = static_cast<u8**>(w57a_AllocTagged(static_cast<i32>(ncap * 8), 11, kPartVolTag, fnv1a_tail_ak(kPartVolTag), -6, 0));
+        u8** nbuf = static_cast<u8**>(Adapt_w57a_AllocTagged(static_cast<i32>(ncap * 8), 11, kPartVolTag, fnv1a_tail_ak(kPartVolTag), -6, 0));
         if (mgr[1]) std::memcpy(nbuf, reinterpret_cast<void*>(mgr[0]), static_cast<std::size_t>(mgr[1] * 8));
         if (static_cast<i64>(mgr[2]) >= 0) w57a_SMemFree(reinterpret_cast<void*>(mgr[0]), kPartVolTag, -6);
         mgr[0] = reinterpret_cast<u64>(nbuf);

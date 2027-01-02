@@ -58,10 +58,17 @@ extern u8 w96e_pos_obj_ok_141a574e0(void* obj); // 0x141A574E0
 extern void tact_mutex_lock_1404e0d10(void* cs); // 0x1404E1910
 extern void tact_mutex_unlock_1404e0d40(void* cs); // 0x1404E1940
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
-extern void w57b_LogBegin(void* log, const char* file, std::int32_t line); // 0x1403E0430
-extern void w57b_LogEnd(void* log); // 0x1403E0700
-extern void w57b_LogFlush(void* log); // 0x1403DEBD0
-extern void* blz_alloc_tagged_14020a0e0(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
+struct TactLogBuf;
+extern "C" void w57b_LogBegin(TactLogBuf* buf, const char* file, i32 line); // 0x1403E0430
+static inline void Adapt_w57b_LogBegin(void* _a0, const char* _a1, std::int32_t _a2) { w57b_LogBegin(reinterpret_cast<TactLogBuf*>(_a0), _a1, static_cast<i32>(_a2)); }
+struct TactLogBuf;
+extern "C" void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
+static inline void Adapt_w57b_LogEnd(void* _a0) { w57b_LogEnd(reinterpret_cast<TactLogBuf*>(_a0)); }
+struct TactLogBuf;
+extern "C" void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
+static inline void Adapt_w57b_LogFlush(void* _a0) { w57b_LogFlush(reinterpret_cast<TactLogBuf*>(_a0)); }
+extern "C" void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
+static inline void* Adapt_blz_alloc_tagged_14020a0e0(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4) { return blz_alloc_tagged_14020a0e0(static_cast<std::size_t>(_a0), static_cast<std::size_t>(_a1), _a2, _a3, _a4); }
 extern void blz_free_14020a400(void* ptr); // 0x14020B000
 extern void blz_free_sized_14020a260(void* ptr, std::size_t size); // 0x14020AE60
 extern void w92_memmove_1404ffe30(void* dst, const void* src, std::size_t n); // 0x1404FFE30
@@ -80,7 +87,9 @@ extern void w97al_shm_close_142293320(void* guard); // 0x142293F20
 extern void tact_log_u32_1403ddbc0(void* log, std::int32_t v); // 0x1403DE7C0
 extern void w92b_log_u32_alt_1403de810(void* log, std::uint32_t v); // 0x1403DE810
 extern void w95k_ime_res_140214550(void* vec); // 0x140214550
-extern void pb_str_ctor_len_140200210(void* dst, const char* s, std::uint64_t len); // 0x140200E10
+struct PbSmallStr;
+extern "C" void pb_str_ctor_len_140200210(PbSmallStr* dst, const char* s, std::size_t n); // 0x140200E10
+static inline void Adapt_pb_str_ctor_len_140200210(void* _a0, const char* _a1, std::uint64_t _a2) { pb_str_ctor_len_140200210(reinterpret_cast<PbSmallStr*>(_a0), _a1, static_cast<std::size_t>(_a2)); }
 extern void w97al_path_err_1421d0680(void* out); // 0x1421D1280
 extern void tact_vfs_path_copy_1421cd840(void* dst, const void* src); // 0x1421CE440
 extern void w97al_swo_sub_142270d70(void* dst, const void* src); // 0x142271970
@@ -109,11 +118,11 @@ static void shmem_log_err(const char* fmt, i32 line, i32 val, bool is_pid) {
     log.cap = 512;
     log.lvl = 4;
     log.tag = "BNL_Scene";
-    w57b_LogBegin(&log, kShmemFile, line);
+    Adapt_w57b_LogBegin(&log, kShmemFile, line);
     if (is_pid) w92b_log_u32_alt_1403de810(&log, static_cast<u32>(val));
     else tact_log_u32_1403ddbc0(&log, val);
-    w57b_LogEnd(&log);
-    w57b_LogFlush(&log);
+    Adapt_w57b_LogEnd(&log);
+    Adapt_w57b_LogFlush(&log);
 }
 
 } // namespace
@@ -201,7 +210,7 @@ u32 MessageShmemReadMessages(u64* shm, u64* out_vec) {
                         if (out_vec[1] == (out_vec[2] & 0x7FFFFFFFFFFFFFFFull)) w95k_ime_res_140214550(out_vec);
                         void* dst = reinterpret_cast<u8*>(out_vec[0]) + out_vec[1] * 40;
                         const char* s = data + start;
-                        pb_str_ctor_len_140200210(dst, s, std::strlen(s));
+                        Adapt_pb_str_ctor_len_140200210(dst, s, std::strlen(s));
                         ++out_vec[1];
                     }
                     i += 2;
@@ -249,9 +258,9 @@ u8* TactPathTailSlice(const u8* self, u8* out, i32 count) {
 
     const u32 h = fnv1a_tail_al(kPathFile);
     u8* nchars = (total_ch <= 64) ? (out + 40)
-        : static_cast<u8*>(blz_alloc_tagged_14020a0e0(static_cast<i32>(total_ch), 11, kPathFile, h, 941));
+        : static_cast<u8*>(Adapt_blz_alloc_tagged_14020a0e0(static_cast<i32>(total_ch), 11, kPathFile, h, 941));
     u8* nsegs = (n <= 8) ? out
-        : static_cast<u8*>(blz_alloc_tagged_14020a0e0(n * 4, 11, kPathFile, h, 945));
+        : static_cast<u8*>(Adapt_blz_alloc_tagged_14020a0e0(n * 4, 11, kPathFile, h, 945));
     std::memset(out, 0, 116);
     if (n > 8) {
         std::memset(nsegs, 0, static_cast<std::size_t>(n) * 4);
@@ -278,9 +287,9 @@ u8* SceneWindowOutImplCtor(u8* self, const u8* cfg) {
     *reinterpret_cast<void**>(self) = g_w97al_swo_vft0_142924308;
     *w97_at<void*>(self, 8) = &g_w97al_swo_vft1_142924348;
     std::memcpy(self + 16, cfg, 8);
-    pb_str_ctor_len_140200210(self + 24, *w97_at<const char* const>(cfg, 8), *w97_at<const u64>(cfg, 16));
-    pb_str_ctor_len_140200210(self + 64, *w97_at<const char* const>(cfg, 48), *w97_at<const u64>(cfg, 56));
-    pb_str_ctor_len_140200210(self + 104, *w97_at<const char* const>(cfg, 88), *w97_at<const u64>(cfg, 96));
+    Adapt_pb_str_ctor_len_140200210(self + 24, *w97_at<const char* const>(cfg, 8), *w97_at<const u64>(cfg, 16));
+    Adapt_pb_str_ctor_len_140200210(self + 64, *w97_at<const char* const>(cfg, 48), *w97_at<const u64>(cfg, 56));
+    Adapt_pb_str_ctor_len_140200210(self + 104, *w97_at<const char* const>(cfg, 88), *w97_at<const u64>(cfg, 96));
     std::memcpy(self + 144, cfg + 128, 16);
     w97al_swo_sub_142270d70(self + 160, cfg + 144);
     u8 tmp[696]{};
@@ -292,7 +301,7 @@ u8* SceneWindowOutImplCtor(u8* self, const u8* cfg) {
     *w97_at<u64>(self, 2096) = 0x800000000000000Full;
     *w97_at<u8*>(self, 2080) = self + 2104;
     *w97_at<u64>(self, 2224) = 1;
-    u8* node = static_cast<u8*>(blz_alloc_tagged_14020a0e0(40, 11, kSwoFile, fnv1a_tail_al(kSwoFile), 565));
+    u8* node = static_cast<u8*>(Adapt_blz_alloc_tagged_14020a0e0(40, 11, kSwoFile, fnv1a_tail_al(kSwoFile), 565));
     if (node) {
         *reinterpret_cast<u64*>(node) = 0;
         *w97_at<u8*>(node, 8) = node;

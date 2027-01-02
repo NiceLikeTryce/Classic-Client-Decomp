@@ -53,9 +53,11 @@ inline u32 fnv1a_tail_ao(const char* s) noexcept {
     return h;
 }
 
-extern void* blz_alloc_tagged_14020a0e0(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
+extern "C" void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
+static inline void* Adapt_blz_alloc_tagged_14020a0e0(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4) { return blz_alloc_tagged_14020a0e0(static_cast<std::size_t>(_a0), static_cast<std::size_t>(_a1), _a2, _a3, _a4); }
 extern void blz_free_14020a400(void* ptr); // 0x14020B000
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void gx_hr_error_1403ef760(void* dev, std::uint32_t hr, const char* msg); // 0x1403F0360
 extern void tact_mutex_lock_1404e0d10(void* cs); // 0x1404E1910
 extern void tact_mutex_unlock_1404e0d40(void* cs); // 0x1404E1940
@@ -101,7 +103,7 @@ u32 GxD3d12DescriptorStagingInit(u8* self, void* device) {
     }
 
     if (u32 n = g_w97ao_d12_cnt_142cb7e20[0]) {
-        void* arr = blz_alloc_tagged_14020a0e0(static_cast<i32>(n * 8), 13, kD12File, fnv1a_tail_ao(kD12File), 8351);
+        void* arr = Adapt_blz_alloc_tagged_14020a0e0(static_cast<i32>(n * 8), 13, kD12File, fnv1a_tail_ao(kD12File), 8351);
         void** slot = w97_at<void*>(self, 344);
         void* old = *slot;
         *slot = arr;
@@ -114,7 +116,7 @@ u32 GxD3d12DescriptorStagingInit(u8* self, void* device) {
 
 // 0x14040F3E0 (538B) [IDA 0x14040E7E0]
 void* GxPrismCreateBuffer(u8* dev, const u8* spec) {
-    void* mem = w57a_AllocTagged(72, 13, kPrismFile, fnv1a_tail_ao(kPrismFile), 2171, 0);
+    void* mem = Adapt_w57a_AllocTagged(72, 13, kPrismFile, fnv1a_tail_ao(kPrismFile), 2171, 0);
     u8* buf = static_cast<u8*>(w97ao_prism_buf_ctor_1403ea970(
         mem, *reinterpret_cast<const u32*>(spec), spec[1],
         *w97_at<const u64>(spec, 8), spec[16], *w97_at<const u32>(spec, 20)));
@@ -172,7 +174,7 @@ u8 GxD3d11CreateTexture(u8* dev, const u8* in_desc, void** out_tex) {
     u8 desc[48];
     std::memcpy(desc, in_desc, 48);
     desc[16] = g_w97ao_d11_fmt_1426b3240[desc[16]];
-    u8* tex = static_cast<u8*>(w57a_AllocTagged(144, 13, kD11File, fnv1a_tail_ao(kD11File), 5589, 0));
+    u8* tex = static_cast<u8*>(Adapt_w57a_AllocTagged(144, 13, kD11File, fnv1a_tail_ao(kD11File), 5589, 0));
     volatile long* ctr = w97_at<volatile long>(dev, 1088);
     gx_swap_init_1403eac60(tex, desc, static_cast<u32>(_InterlockedExchangeAdd(ctr, 1)));
     std::memset(tex + 32, 0, 112);

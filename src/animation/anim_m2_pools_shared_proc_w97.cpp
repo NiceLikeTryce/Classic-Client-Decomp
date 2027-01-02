@@ -99,12 +99,15 @@ struct W97mPool {
 };
 static_assert(sizeof(W97mPool) == 56, "W97mPool size");
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern void blz_free_14020a400(void* ptr); // 0x14020B000
 extern void w97m_obj_free_14150c090(void* ptr); // 0x14150CC90
 extern void* w97m_obj_alloc_14150be60(std::uint32_t size, const char* file, std::int32_t line, std::int32_t tag, std::int32_t flags); // 0x14150CA60
-extern void w92b_pool_base_init_1411f8980(void* pool); // 0x1411F8980
+struct W92bDb2PoolEntry;
+extern "C" void w92b_pool_base_init_1411f8980(W92bDb2PoolEntry* entry); // 0x1411F8980
+static inline void Adapt_w92b_pool_base_init_1411f8980(void* _a0) { w92b_pool_base_init_1411f8980(reinterpret_cast<W92bDb2PoolEntry*>(_a0)); }
 extern i32 w92b_pool_create_1411f7a50(i32 elem_sz, i32 count, const char* name, i32 tag, i32 flags); // 0x1411F7A50
 
 extern void w97m_shared_pre_dtor1_141122ee0(); // 0x141123AE0
@@ -130,13 +133,13 @@ extern void w97am_err_msg_141137070(const char* fmt, const char* name); // 0x141
 
 static W97mPool* create_m2_pool(i32 item_size, i32 block_count, const char* name, i32 line) noexcept {
     auto* p = static_cast<W97mPool*>(
-        w57a_AllocTagged(static_cast<i32>(sizeof(W97mPool)), 18, kM2ModelFile, fnv1a_tail_m(kM2ModelFile), line, 0));
+        Adapt_w57a_AllocTagged(static_cast<i32>(sizeof(W97mPool)), 18, kM2ModelFile, fnv1a_tail_m(kM2ModelFile), line, 0));
     p->vft = &g_w97m_pool_vft0_1425e9c90;
     p->item_size = 0;
     p->f10 = 0;
     p->f18 = 0;
     p->name = nullptr;
-    w92b_pool_base_init_1411f8980(p);
+    Adapt_w92b_pool_base_init_1411f8980(p);
     p->vft = &g_w97m_pool_vft1_1425e9c98;
     p->pool_id = -1;
     p->f30 = 0;

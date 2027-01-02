@@ -45,7 +45,8 @@ inline u32 fnv1a_tail_z(const char* s) noexcept {
     return h;
 }
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern void dx12_desc_lock_1404e1320(void* lock); // 0x1404E1F20
 extern void dx12_desc_unlock_1404e1360(void* lock); // 0x1404E1F60
@@ -59,7 +60,7 @@ extern std::int32_t w97z_fmt_stride_1403f82a0(std::uint8_t fmt); // 0x1403F8EA0
 // 0x1404109A0 (586B) [IDA 0x14040FDA0]
 u64* PrismCreateDx11ComputeCommandList(u64* dev, u64* out_ptr, u64 arg) {
     u64 init_args[2]{ arg, dev[139] };
-    void* mem = w57a_AllocTagged(9440, 13, kPrismFile, fnv1a_tail_z(kPrismFile), 999, 0);
+    void* mem = Adapt_w57a_AllocTagged(9440, 13, kPrismFile, fnv1a_tail_z(kPrismFile), 999, 0);
     u64 cl = reinterpret_cast<u64>(w97z_prism11_ctor_1404086e0(mem));
     w97z_prism11_init_140456180(reinterpret_cast<void*>(cl), init_args);
 
@@ -73,7 +74,7 @@ u64* PrismCreateDx11ComputeCommandList(u64* dev, u64* out_ptr, u64 arg) {
         u64 new_cap = cap + (half >= 1 ? half : 1);
         dev[236] ^= (cap_tagged ^ new_cap) & 0x7FFFFFFFFFFFFFFFull;
         auto* na = static_cast<u64*>(
-            w57a_AllocTagged(static_cast<i32>(8 * new_cap), 11, kDx11ListTag, fnv1a_tail_z(kDx11ListTag), -6, 0));
+            Adapt_w57a_AllocTagged(static_cast<i32>(8 * new_cap), 11, kDx11ListTag, fnv1a_tail_z(kDx11ListTag), -6, 0));
         if (arr && len) std::memcpy(na, arr, sizeof(u64) * static_cast<std::size_t>(len));
         if (static_cast<i64>(dev[236]) >= 0) w57a_SMemFree(arr, kDx11ListTag, -6);
         arr = na;
@@ -90,7 +91,7 @@ u64* PrismCreateDx11ComputeCommandList(u64* dev, u64* out_ptr, u64 arg) {
 // 0x1403FDCD0 (566B) [IDA 0x1403FD0D0]
 u8* D3D11CreateRWBuffer(u8* dev, const u8* desc) {
     u8* obj = static_cast<u8*>(
-        w57a_AllocTagged(48, 13, kD3d11File, fnv1a_tail_z(kD3d11File), 2240, 0));
+        Adapt_w57a_AllocTagged(48, 13, kD3d11File, fnv1a_tail_z(kD3d11File), 2240, 0));
     i32 id_b = _InterlockedExchangeAdd(w97_at<volatile long>(dev, 1088), 1);
     i32 id_a = _InterlockedExchangeAdd(w97_at<volatile long>(dev, 1088), 1);
     std::memset(obj, 0, 48);

@@ -67,7 +67,8 @@ inline u32 fnv1a_tail_s(const char* s) noexcept {
     return h;
 }
 
-extern void* blz_alloc_tagged_14020a0e0(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
+extern "C" void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
+static inline void* Adapt_blz_alloc_tagged_14020a0e0(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4) { return blz_alloc_tagged_14020a0e0(static_cast<std::size_t>(_a0), static_cast<std::size_t>(_a1), _a2, _a3, _a4); }
 extern bool pb_startup_started_1403cd550(); // 0x1403CE150
 extern bool pb_startup_complete_1403cd540(); // 0x1403CE140
 extern void* pb_log_begin_1403cc940(void* buf, std::int32_t sev, const char* file, std::int32_t line); // 0x1403CD540
@@ -96,7 +97,7 @@ extern void w97s_shutdown_cb_141ede5b0(); // 0x141EDF1B0
 
 static u64 alloc_msg_default(i32 size, void* vft, i32 line) noexcept {
     auto* p = static_cast<u64*>(
-        blz_alloc_tagged_14020a0e0(size, 11, kFriendsSvcPb, fnv1a_tail_s(kFriendsSvcPb), line));
+        Adapt_blz_alloc_tagged_14020a0e0(size, 11, kFriendsSvcPb, fnv1a_tail_s(kFriendsSvcPb), line));
     if (!p) return 0;
     p[0] = reinterpret_cast<u64>(vft);
     atl_buf_mgr_ctor_140210770(p + 1);

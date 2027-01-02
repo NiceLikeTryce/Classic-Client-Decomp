@@ -92,8 +92,10 @@ struct W97fCalEntry {
 };
 
 // Shared canonical externs
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
-extern void w57a_SMemFree(void* ptr, std::uint64_t tag, std::uint32_t line); // 0x14020BD90
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
+extern "C" void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
+static inline void Adapt_w57a_SMemFree(void* _a0, std::uint64_t _a1, std::uint32_t _a2) { w57a_SMemFree(_a0, reinterpret_cast<const char*>(_a1), static_cast<i32>(_a2)); }
 extern void blz_free_sized_14020a260(void* ptr, std::size_t size); // 0x14020AE60
 
 // D3D12 pool teardown externs
@@ -148,7 +150,7 @@ static void drain_link_list(W97fLink* head, W97fLink* trash, i32 line) noexcept 
             trash->prev = node;
             node->prev->next = node;
         } else if (node->flags & 1u) {
-            w57a_SMemFree(node, reinterpret_cast<u64>(kSmallMemFile), static_cast<u32>(line));
+            Adapt_w57a_SMemFree(node, reinterpret_cast<u64>(kSmallMemFile), static_cast<u32>(line));
         }
     }
 }
@@ -232,20 +234,20 @@ void D3D12CmdPoolDestroy(u64* self) {
     }
 
     if (self[366]) {
-        w57a_SMemFree(reinterpret_cast<void*>(self[366]), reinterpret_cast<u64>(kSMemNewFile), 168);
+        Adapt_w57a_SMemFree(reinterpret_cast<void*>(self[366]), reinterpret_cast<u64>(kSMemNewFile), 168);
     }
     w97f_d3d_free_a_1404267a0(self + 362);
     w97f_d3d_free_b_1404269d0(self + 355);
     w97f_d3d_free_c_140426950(self + 350);
     w97f_d3d_free_d_140426a70(self + 342);
     if (static_cast<i64>(self[341]) >= 0) {
-        w57a_SMemFree(reinterpret_cast<void*>(self[339]), reinterpret_cast<u64>(g_w97f_tag_gxbuf_142bea2d0), 0xFFFFFFFAu);
+        Adapt_w57a_SMemFree(reinterpret_cast<void*>(self[339]), reinterpret_cast<u64>(g_w97f_tag_gxbuf_142bea2d0), 0xFFFFFFFAu);
         self[339] = 0;
     }
     w97f_d3d_free_e_140426a10(self + 23);
     w97f_d3d_free_f_140426a80(self + 15);
     if (static_cast<i64>(self[14]) >= 0) {
-        w57a_SMemFree(reinterpret_cast<void*>(self[12]), reinterpret_cast<u64>(g_w97f_tag_barrier_142bea8a0), 0xFFFFFFFAu);
+        Adapt_w57a_SMemFree(reinterpret_cast<void*>(self[12]), reinterpret_cast<u64>(g_w97f_tag_barrier_142bea8a0), 0xFFFFFFFAu);
         self[12] = 0;
     }
     w97f_d3d_free_g_140426990(self + 8);
@@ -272,7 +274,7 @@ void SmallMemAllocatorPurgeAll(u8* self) {
             }
             node->next = nullptr;
             node->prev = nullptr;
-            w57a_SMemFree(node, reinterpret_cast<u64>(kSmallMemFile), 690);
+            Adapt_w57a_SMemFree(node, reinterpret_cast<u64>(kSmallMemFile), 690);
         }
         tact_mutex_unlock_1404e0d40(cs);
         cur += 80;
@@ -303,12 +305,12 @@ void TransXmlSetParseError(u8* self, const char* err_msg, const u8* node) {
     }
     len += static_cast<i32>(std::strlen(tag));
 
-    char* buf = static_cast<char*>(w57a_AllocTagged(len + 1, 3, kTransXmlFile, fnv1a_tail(kTransXmlFile), 1440, 0));
+    char* buf = static_cast<char*>(Adapt_w57a_AllocTagged(len + 1, 3, kTransXmlFile, fnv1a_tail(kTransXmlFile), 1440, 0));
     const char* reason = err_msg ? err_msg : "unknown";
     const char* prefix = prev_err ? prev_err : g_w97f_empty_buf_1425e1a15;
     i32 line = *w97_at<i32>(self, 100);
     aurora_snprintf_14020c530(buf, len, kFmt, prefix, reason, line, tag);
-    w57a_SMemFree(*w97_at<void*>(self, 120), reinterpret_cast<u64>(kTransXmlFile), 1446);
+    Adapt_w57a_SMemFree(*w97_at<void*>(self, 120), reinterpret_cast<u64>(kTransXmlFile), 1446);
     *w97_at<char*>(self, 120) = buf;
     *w97_at<u16>(self, 112) = 256;
 }
@@ -329,7 +331,7 @@ void DeferredReleaseQueueDrain(W97fQueue* q) {
             u64 add = (cap + grow >= cap + 1) ? grow : 1u;
             u64 new_cap = cap + add;
             q->ptr_cap = (q->ptr_cap & 0x8000000000000000ull) | (new_cap & 0x7FFFFFFFFFFFFFFFull);
-            void** new_ptrs = static_cast<void**>(w57a_AllocTagged(
+            void** new_ptrs = static_cast<void**>(Adapt_w57a_AllocTagged(
                 static_cast<i32>(new_cap * 8u), 11, g_w97f_tag_uptr_142be8df8, fnv1a_tail(g_w97f_tag_uptr_142be8df8), -6, 0));
             for (u64 k = 0; k < q->ptr_count; ++k) {
                 new_ptrs[k] = q->ptrs[k];
@@ -337,11 +339,11 @@ void DeferredReleaseQueueDrain(W97fQueue* q) {
             }
             for (u64 k = 0; k < q->ptr_count; ++k) {
                 if (q->ptrs[k]) {
-                    w57a_SMemFree(q->ptrs[k], reinterpret_cast<u64>(kSMemNewFile), 168);
+                    Adapt_w57a_SMemFree(q->ptrs[k], reinterpret_cast<u64>(kSMemNewFile), 168);
                 }
             }
             if (static_cast<i64>(q->ptr_cap) >= 0) {
-                w57a_SMemFree(q->ptrs, reinterpret_cast<u64>(g_w97f_tag_uptr_142be8df8), 0xFFFFFFFAu);
+                Adapt_w57a_SMemFree(q->ptrs, reinterpret_cast<u64>(g_w97f_tag_uptr_142be8df8), 0xFFFFFFFAu);
             }
             q->ptrs = new_ptrs;
             q->ptr_cap &= 0x7FFFFFFFFFFFFFFFull;
@@ -351,7 +353,7 @@ void DeferredReleaseQueueDrain(W97fQueue* q) {
     }
     for (u64 i = 0; i < q->span_count; ++i) {
         if (q->spans[i].cur) {
-            w57a_SMemFree(reinterpret_cast<void*>(q->spans[i].cur), reinterpret_cast<u64>(kSMemNewFile), 168);
+            Adapt_w57a_SMemFree(reinterpret_cast<void*>(q->spans[i].cur), reinterpret_cast<u64>(kSMemNewFile), 168);
         }
     }
     q->span_count = 0;
@@ -365,7 +367,7 @@ void CalendarEventAddAndSort(u8* self, u64 a2, const u64 guid[2], u8 b4, u8 b5, 
     u32 idx = *w97_at<u32>(self, 40);
     *w97_at<u32>(self, 40) = idx + 1;
     if (idx + 1 > *w97_at<u32>(self, 8)) {
-        u8* item = static_cast<u8*>(w57a_AllocTagged(168, 29, kCalEventFile, fnv1a_tail(kCalEventFile), 671, 0));
+        u8* item = static_cast<u8*>(Adapt_w57a_AllocTagged(168, 29, kCalEventFile, fnv1a_tail(kCalEventFile), 671, 0));
         std::memset(item, 0, 33);
         void* p = item;
         w95k_cal_push_141948970(self + 8, &p);
@@ -413,7 +415,7 @@ char* StatusFormatMessages(u8* self, i32 min_level, const char* sep) {
         }
     }
     std::size_t cap = static_cast<std::size_t>(total) + 1;
-    char* out = static_cast<char*>(w57a_AllocTagged(static_cast<i32>(cap), 1, kStatusFile, fnv1a_tail(kStatusFile), 146, 0));
+    char* out = static_cast<char*>(Adapt_w57a_AllocTagged(static_cast<i32>(cap), 1, kStatusFile, fnv1a_tail(kStatusFile), 146, 0));
     if (!out) return nullptr;
     out[0] = 0;
     char* cur = out;

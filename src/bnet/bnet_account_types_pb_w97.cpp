@@ -48,8 +48,11 @@ struct W97qCodedIn {
     i32 recursion_flag;
 };
 
-extern void* blz_alloc_tagged_14020a0e0(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
-extern std::uint32_t pb_read_tag_fallback_1403cfb00(W97qCodedIn* in); // 0x1403D0700
+extern "C" void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
+static inline void* Adapt_blz_alloc_tagged_14020a0e0(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4) { return blz_alloc_tagged_14020a0e0(static_cast<std::size_t>(_a0), static_cast<std::size_t>(_a1), _a2, _a3, _a4); }
+struct PbCodedInput;
+extern "C" std::uint32_t pb_read_tag_fallback_1403cfb00(PbCodedInput* in); // 0x1403D0700
+static inline std::uint32_t Adapt_pb_read_tag_fallback_1403cfb00(W97qCodedIn* _a0) { return pb_read_tag_fallback_1403cfb00(reinterpret_cast<PbCodedInput*>(_a0)); }
 extern std::uint8_t w95n_pb_skip_14221deb0(W97qCodedIn* in, std::uint32_t tag, void* unknown); // 0x14221DEB0
 extern void* w97q_add_sub_141d9e740(void* rep); // 0x141D9F340
 extern std::uint8_t w97q_parse_sub_141d9fc20(W97qCodedIn* in, void* msg); // 0x141DA0820
@@ -57,13 +60,16 @@ extern std::uint8_t w96a_pb_le32_1403d01e0(W97qCodedIn* in, std::uint32_t* out);
 extern std::uint8_t pb_read_varint32_fallback_1403cfd40(W97qCodedIn* in, std::uint32_t* out); // 0x1403D0940
 extern std::uint8_t w95n_pb_v64_fb_1403d0a70(W97qCodedIn* in, std::uint64_t* out); // 0x1403D0A70
 extern void w97q_add_unknown_enum_14220fee0(void* unknown, std::int32_t field_num, std::int32_t val); // 0x142210AE0
-extern std::uint8_t w95n_pb_read_str_1403d1ba0(W97qCodedIn* in, W97qPbStr* dst); // 0x1403D1BA0
+struct W95nCodedIn;
+struct W95nSmallStr;
+extern "C" u8 w95n_pb_read_str_1403d1ba0(W95nCodedIn* in, W95nSmallStr* out); // 0x1403D1BA0
+static inline std::uint8_t Adapt_w95n_pb_read_str_1403d1ba0(W97qCodedIn* _a0, W97qPbStr* _a1) { return static_cast<std::uint8_t>(w95n_pb_read_str_1403d1ba0(reinterpret_cast<W95nCodedIn*>(_a0), reinterpret_cast<W95nSmallStr*>(_a1))); }
 extern u8 w95n_pb_valid_utf8_14221e430(const char* s, i32 len); // 0x14221E430
 
 static W97qPbStr* alloc_pb_str(u64* slot, i32 line) noexcept {
     if (*slot == g_w97q_default_str_142cb0408) {
         auto* s = static_cast<W97qPbStr*>(
-            blz_alloc_tagged_14020a0e0(40, 11, kAccountTypesHdr, fnv1a_tail_q(kAccountTypesHdr), line));
+            Adapt_blz_alloc_tagged_14020a0e0(40, 11, kAccountTypesHdr, fnv1a_tail_q(kAccountTypesHdr), line));
         if (s) {
             s->len = 0;
             s->ptr = s->inline_buf;
@@ -88,7 +94,7 @@ static bool read_varint_bool(W97qCodedIn* in, u8* out) noexcept {
 
 static bool read_utf8_field(W97qCodedIn* in, u64* slot, i32 line) noexcept {
     W97qPbStr* s = alloc_pb_str(slot, line);
-    if (!w95n_pb_read_str_1403d1ba0(in, s)) return false;
+    if (!Adapt_w95n_pb_read_str_1403d1ba0(in, s)) return false;
     return w95n_pb_valid_utf8_14221e430(s->ptr, static_cast<i32>(s->len));
 }
 
@@ -110,7 +116,7 @@ u8 AccountInfoMergePartialFromCodedStream(u8* msg, W97qCodedIn* in) {
                 in->buf += 2;
                 in->last_tag = tag;
             } else {
-                tag = pb_read_tag_fallback_1403cfb00(in);
+                tag = Adapt_pb_read_tag_fallback_1403cfb00(in);
                 in->last_tag = tag;
                 if (tag - 1u >= 0x3FFFu) {
                     if (!tag || (tag & 7u) == 4u) return 1;
@@ -119,7 +125,7 @@ u8 AccountInfoMergePartialFromCodedStream(u8* msg, W97qCodedIn* in) {
                 }
             }
         } else {
-            tag = pb_read_tag_fallback_1403cfb00(in);
+            tag = Adapt_pb_read_tag_fallback_1403cfb00(in);
             in->last_tag = tag;
             if (tag - 1u >= 0x3FFFu) {
                 if (!tag || (tag & 7u) == 4u) return 1;

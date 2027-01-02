@@ -60,7 +60,8 @@ inline u32 fnv1a_tail_an(const char* s) noexcept {
     return h;
 }
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern bool aurora_fs_available_14020a9a0(); // 0x14020B5A0
 extern u8 w91c_unit_kind_1413e9d90(); // 0x1413EA990
@@ -68,7 +69,8 @@ extern std::uint8_t* w90c_taxi_pick_141484700(const void* g, std::uint32_t flag,
 extern std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
 extern void* w90c_ref_make_141295540(void* obj); // 0x141296140
 extern u8 w96e_pos_obj_ok_141a574e0(void* obj); // 0x141A574E0
-extern std::uint8_t* w90_spell_get_record_1408644b0(void* db, std::uint32_t id, std::int32_t a, void* found); // 0x1408644B0
+extern "C" void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
+static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std::uint32_t _a1, std::int32_t _a2, void* _a3) { return reinterpret_cast<std::uint8_t*>(w90_spell_get_record_1408644b0(_a0, static_cast<u32>(_a1), static_cast<u64>(_a2), reinterpret_cast<char*>(_a3))); }
 extern std::uint64_t* w92c_player_guid_141269370(); // 0x141269370
 extern void w97w_mdl_set_xform_141a57510(void* mdl, const void* mat); // 0x141A58110
 extern void w96e_pos_calc_141a4e5b0(std::int32_t* guard, void* scene); // 0x141A4E5B0
@@ -237,7 +239,7 @@ u8 EffectUpdateReady(u64* e) {
         e[17] = reinterpret_cast<u64>(cl);
         if (!cl) return 0;
         w90c_ref_hold_141a55750(cl);
-        u8* wrap = static_cast<u8*>(w57a_AllocTagged(48, 18, kWorldH, fnv1a_tail_an(kWorldH), 2996, 0));
+        u8* wrap = static_cast<u8*>(Adapt_w57a_AllocTagged(48, 18, kWorldH, fnv1a_tail_an(kWorldH), 2996, 0));
         *reinterpret_cast<void**>(wrap) = &g_w97an_eff_vft1_1427c69d8;
         *w97_at<void*>(wrap, 8) = &g_w97an_eff_vft0_1427c69a8;
         *w97_at<u64>(wrap, 16) = 0;
@@ -283,7 +285,7 @@ u8 EffectUpdateReady(u64* e) {
             for (i32 i = 0; i < 3; ++i) { bb[i] -= 0.001f; bb[i + 3] += 0.001f; }
             w97an_so_pos_141a56190(pos, *w97_at<void*>(vr, 24));
             u8 found = 0;
-            u8* rec = w90_spell_get_record_1408644b0(&g_w97an_db_sv_142cd3a00, reinterpret_cast<u32*>(e)[15], 0, &found);
+            u8* rec = Adapt_w90_spell_get_record_1408644b0(&g_w97an_db_sv_142cd3a00, reinterpret_cast<u32*>(e)[15], 0, &found);
             u8* to = w90c_taxi_pick_141484700(e + 3, aurora_fs_available_14020a9a0(), kEffFile, 4706);
             if (to && rec && w91c_spell_flags_140605bf0(rec, 0) < 0) {
                 __m128 m[4];
@@ -381,9 +383,9 @@ u8 ObjectDisplayInit(u32* d, const float* fallback_pos) {
 
     if (d[0] && w97an_item_chk_14079ff70(d[0])) d[41] |= 0x200000u;
     u8 found = 0;
-    u8* sv = w90_spell_get_record_1408644b0(&g_w97an_db_sv_142cd3a00, d[2], 0, &found);
+    u8* sv = Adapt_w90_spell_get_record_1408644b0(&g_w97an_db_sv_142cd3a00, d[2], 0, &found);
     if (sv && (w91c_spell_flags_140605bf0(sv, 0) & 0x20000) != 0) d[42] |= 0x400u;
-    u8* ms = w90_spell_get_record_1408644b0(&g_w97ak_db_missile_142cd3fd0, d[1], 0, &found);
+    u8* ms = Adapt_w90_spell_get_record_1408644b0(&g_w97ak_db_missile_142cd3fd0, d[1], 0, &found);
     if (ms && (w97ak_rec_flags_1410b5870(ms + 24) & 0x10u) != 0) d[41] |= 0x100000u;
     if (sv && (w91c_spell_flags_140605bf0(sv, 0) & 0xC) != 0) d[41] |= 0x800000u;
 
@@ -455,7 +457,7 @@ u8 ObjectDisplayInit(u32* d, const float* fallback_pos) {
 
 // 0x141389DC0 (594B) [IDA 0x1413891C0]
 void ObjectEffectCreateAndTrigger(u8* oe, u32 eff_id) {
-    u8* node = static_cast<u8*>(w57a_AllocTagged(40, 3, kObjEffFile, fnv1a_tail_an(kObjEffFile), 855, 0));
+    u8* node = static_cast<u8*>(Adapt_w57a_AllocTagged(40, 3, kObjEffFile, fnv1a_tail_an(kObjEffFile), 855, 0));
     std::memset(node, 0, 40);
     *w97_at<u8*>(node, 24) = oe;
     *w97_at<u32>(node, 20) = eff_id;
@@ -466,7 +468,7 @@ void ObjectEffectCreateAndTrigger(u8* oe, u32 eff_id) {
     *reinterpret_cast<u8***>(tail) = reinterpret_cast<u8**>(node);
 
     u8 found = 0;
-    u8* r1 = w90_spell_get_record_1408644b0(&g_w97an_db_oe1_142cdf5f0, eff_id, 0, &found);
+    u8* r1 = Adapt_w90_spell_get_record_1408644b0(&g_w97an_db_oe1_142cdf5f0, eff_id, 0, &found);
     i32 group = (r1 && r1[16] && r1[17] && r1[18]) ? r1[16] : 0;
     if (!group) r1 = nullptr;
 
@@ -475,7 +477,7 @@ void ObjectEffectCreateAndTrigger(u8* oe, u32 eff_id) {
     w97an_oe_ins_141383750(oe + 80, tmp, &pair);
 
     if (*w97_at<u8*>(node, 24)) {
-        if (u8* r2 = w90_spell_get_record_1408644b0(&g_w97an_db_oe2_142cde0a0, *w97_at<u32>(node, 20), 0, &found)) {
+        if (u8* r2 = Adapt_w90_spell_get_record_1408644b0(&g_w97an_db_oe2_142cde0a0, *w97_at<u32>(node, 20), 0, &found)) {
             u8 data[12];
             std::memcpy(data, r2, 12);
             w97an_oe_spawn_141385d50(*w97_at<u8*>(node, 24), &pair, w97an_oe_u8a_141384fc0(r2 + 12), data);

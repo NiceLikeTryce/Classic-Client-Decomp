@@ -278,7 +278,7 @@ extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* 
 extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void tp_fn_copy_140216170(std::uint64_t* dst, const std::uint64_t* src); // 0x140216D70
 extern void d3d_bind_vb_1403e95a0(D3dCmdList* cmd, std::uint64_t vb, std::uint8_t fmt); // 0x1403EA1A0
-extern void gx_log_hr_1403ef760(void* ren, std::uint32_t hr, const char* msg); // 0x1403F0360
+extern void gx_hr_error_1403ef760(void* ren, std::uint32_t hr, const char* msg); // 0x1403F0360
 extern void tact_mutex_lock_1404e0d10(void* lock); // 0x1404E1910
 extern void tact_mutex_unlock_1404e0d40(void* lock); // 0x1404E1940
 extern void tp_event_pulse_1404f1730(void* ev); // 0x1404F2330
@@ -490,7 +490,7 @@ bool D3d12CreateDescriptorHeap(D3dRenderer* ren, D3dDescHeap* out, const std::ui
     const std::int32_t hr = ren->device->vtbl->create_desc_heap(
         ren->device, desc, g_d3d_heap_tag_1426ba000, reinterpret_cast<void**>(&out->heap));
     if (hr < 0) {
-        gx_log_hr_1403ef760(ren, static_cast<std::uint32_t>(hr), "CreateDescriptorHeap failed");
+        gx_hr_error_1403ef760(ren, static_cast<std::uint32_t>(hr), "CreateDescriptorHeap failed");
         return false;
     }
     std::uint64_t tmp = 0;

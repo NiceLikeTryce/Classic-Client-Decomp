@@ -47,7 +47,8 @@ struct W97abLink {
 
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
-extern std::uint8_t* w90_spell_get_record_1408644b0(void* db, std::uint32_t id, std::int32_t a, void* found); // 0x1408644B0
+extern "C" void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
+static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std::uint32_t _a1, std::int32_t _a2, void* _a3) { return reinterpret_cast<std::uint8_t*>(w90_spell_get_record_1408644b0(_a0, static_cast<u32>(_a1), static_cast<u64>(_a2), reinterpret_cast<char*>(_a3))); }
 extern void w93d_sz_prm_init_140a0aff0(void* p); // 0x140A0AFF0
 extern void w93d_sz_prm_dtor_1409c5b40(void* p); // 0x1409C5B40
 extern std::uint8_t w97o_sound_live_14152a080(std::uint32_t handle); // 0x14152AC80
@@ -112,7 +113,7 @@ void ObjectDisplayHandleEvent(u32 event_tag, u32 a2, u64 a3, i32 a4, u32 display
     }
 
     i32 found = 0;
-    u8* rec = w90_spell_get_record_1408644b0(g_w97ab_disp_db2_142cde480, display_id, 0, &found);
+    u8* rec = Adapt_w90_spell_get_record_1408644b0(g_w97ab_disp_db2_142cde480, display_id, 0, &found);
     char name[272]{};
     w95k_cas_name_1423891d0(w97ab_disp_snd_id_14128bc50(rec + 28), name, 260);
 

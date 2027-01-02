@@ -39,9 +39,11 @@ inline u32 fnv1a_tail_aj(const char* s) noexcept {
     return h;
 }
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
-extern std::uint8_t* w90_spell_get_record_1408644b0(void* db, std::uint32_t id, std::int32_t a, void* found); // 0x1408644B0
+extern "C" void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
+static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std::uint32_t _a1, std::int32_t _a2, void* _a3) { return reinterpret_cast<std::uint8_t*>(w90_spell_get_record_1408644b0(_a0, static_cast<u32>(_a1), static_cast<u64>(_a2), reinterpret_cast<char*>(_a3))); }
 extern void w94k_ct_grow_1406e5bc0(void* arr, std::int32_t idx); // 0x1406E5BC0
 extern std::uint8_t w97aj_db_u8a_1414d4a30(const void* rec); // 0x1414D5630
 extern std::uint8_t w97aj_db_u8b_1414d4840(const void* rec); // 0x1414D5440
@@ -63,7 +65,7 @@ extern void w97aj_post_1414e0ef0(void* bolt); // 0x1414E1AF0
 void LightningInit(u8* bolt, u64 tex_ctx, u64 loader_ctx, void* (*load_fn)(u64, u32), u32 id) {
     *w97_at<u32>(bolt, 4) = id;
     u32 tmp = id;
-    u8* rec = w90_spell_get_record_1408644b0(g_w97aj_lightning_db2_142d16920, id, 0, &tmp);
+    u8* rec = Adapt_w90_spell_get_record_1408644b0(g_w97aj_lightning_db2_142d16920, id, 0, &tmp);
     bolt[0] = w97aj_db_u8a_1414d4a30(rec);
     bolt[1] = w97aj_db_u8b_1414d4840(rec);
     bolt[2] = w97aj_db_u8c_1414d4650(rec);
@@ -110,7 +112,7 @@ u32 LightningCreate(u32* mgr, u32 id) {
     } else {
         idx = mgr[0];
         u8* bolt = static_cast<u8*>(
-            w57a_AllocTagged(336, 1, kLightFile, fnv1a_tail_aj(kLightFile), 2171, 0));
+            Adapt_w57a_AllocTagged(336, 1, kLightFile, fnv1a_tail_aj(kLightFile), 2171, 0));
         std::memset(bolt, 0, 336);
         *w97_at<u64>(bolt, 156) = 1;
         *w97_at<u32>(bolt, 224) = 1065353216u;
@@ -133,7 +135,7 @@ u32 LightningCreate(u32* mgr, u32 id) {
             if (needed % chunk) needed += chunk - (needed % chunk);
             u64* old = *w97_at<u64*>(mgr, 2);
             mgr[4] = needed;
-            auto* nb = needed ? static_cast<u64*>(w57a_AllocTagged(static_cast<i32>(8 * needed), 8, nullptr, 0, -7, 0)) : nullptr;
+            auto* nb = needed ? static_cast<u64*>(Adapt_w57a_AllocTagged(static_cast<i32>(8 * needed), 8, nullptr, 0, -7, 0)) : nullptr;
             if (old) {
                 u32 copy_n = (needed < mgr[0]) ? needed : mgr[0];
                 if (copy_n) std::memcpy(nb, old, 8ull * copy_n);

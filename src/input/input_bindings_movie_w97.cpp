@@ -62,9 +62,11 @@ struct W97adCaption {
 };
 static_assert(sizeof(W97adCaption) == 24, "W97adCaption size");
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
-extern std::uint8_t* w90_spell_get_record_1408644b0(void* db, std::uint32_t id, std::int32_t a, void* found); // 0x1408644B0
+extern "C" void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
+static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std::uint32_t _a1, std::int32_t _a2, void* _a3) { return reinterpret_cast<std::uint8_t*>(w90_spell_get_record_1408644b0(_a0, static_cast<u32>(_a1), static_cast<u64>(_a2), reinterpret_cast<char*>(_a3))); }
 extern void w95k_cas_free_1405b06b0(void* ptr); // 0x1405B06B0
 
 extern void w97ad_write_cfg_1402bd460(std::uint32_t slot, const char* text); // 0x1402BE060
@@ -142,7 +144,7 @@ void InputBindingsSave(i32 category, u32 out_slot) {
     u32 bytes = count << 7;
     void* heap_buf = nullptr;
     char* buf = (bytes >= 0x1000u)
-        ? static_cast<char*>(heap_buf = w57a_AllocTagged(static_cast<i32>(bytes), 3, kBindFile, fnv1a_tail_ad(kBindFile), 669, 0))
+        ? static_cast<char*>(heap_buf = Adapt_w57a_AllocTagged(static_cast<i32>(bytes), 3, kBindFile, fnv1a_tail_ad(kBindFile), 669, 0))
         : static_cast<char*>(_alloca((bytes + 15u) & ~15u));
     buf[0] = 0;
 
@@ -181,9 +183,9 @@ void OldMovieLoadCaptions(u64* vec, u32 fdid, float fps, u32 movie_id, u64 owner
     std::memcpy(key + 16, g_w97ad_key_b_14276ee20, 16);
 
     i32 found = 0;
-    if (u8* mrec = w90_spell_get_record_1408644b0(g_w97ad_movie_db2_142d13620, movie_id, 0, &found)) {
+    if (u8* mrec = Adapt_w90_spell_get_record_1408644b0(g_w97ad_movie_db2_142d13620, movie_id, 0, &found)) {
         if (u8 kid = w97ad_key_idx_1408cd6b0(mrec)) {
-            if (u8* krec = w90_spell_get_record_1408644b0(g_w97ad_key_db2_142cf8e70, kid, 0, &found)) {
+            if (u8* krec = Adapt_w90_spell_get_record_1408644b0(g_w97ad_key_db2_142cf8e70, kid, 0, &found)) {
                 std::memcpy(key, krec, 32);
             }
         }
@@ -202,7 +204,7 @@ void OldMovieLoadCaptions(u64* vec, u32 fdid, float fps, u32 movie_id, u64 owner
         std::memcpy(iv, raw + 4, 32);
         u32 out_sz = *w97_at<u32>(raw, 36);
         dec_buf = static_cast<u8*>(
-            w57a_AllocTagged(static_cast<i32>(out_sz + 1u), 1, kMovieFile, fnv1a_tail_ad(kMovieFile), 751, 0));
+            Adapt_w57a_AllocTagged(static_cast<i32>(out_sz + 1u), 1, kMovieFile, fnv1a_tail_ad(kMovieFile), 751, 0));
         u32 pay_sz = static_cast<u32>(raw_sz) - 40u;
         u8 aes[1232]{};
         w97ad_aes_ctor_1420f8970(aes);
@@ -242,7 +244,7 @@ void OldMovieLoadCaptions(u64* vec, u32 fdid, float fps, u32 movie_id, u64 owner
                 u64 ncap = vcap + (half >= 1 ? half : 1);
                 vec[2] ^= (vec[2] ^ ncap) & 0x7FFFFFFFFFFFFFFFull;
                 auto* nb = static_cast<W97adCaption*>(
-                    w57a_AllocTagged(static_cast<i32>(24 * ncap), 11, kCaptionTag, fnv1a_tail_ad(kCaptionTag), -6, 0));
+                    Adapt_w57a_AllocTagged(static_cast<i32>(24 * ncap), 11, kCaptionTag, fnv1a_tail_ad(kCaptionTag), -6, 0));
                 if (vec[0] && vec[1]) {
                     std::memcpy(nb, reinterpret_cast<const void*>(vec[0]), 24ull * static_cast<std::size_t>(vec[1]));
                 }

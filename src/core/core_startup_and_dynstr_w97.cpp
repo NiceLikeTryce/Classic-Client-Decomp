@@ -53,8 +53,10 @@ struct W97jCallbackPair {
     void* fn;
 };
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
-extern void w57a_SMemFree(void* ptr, std::uint64_t tag, std::uint32_t line); // 0x14020BD90
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
+extern "C" void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
+static inline void Adapt_w57a_SMemFree(void* _a0, std::uint64_t _a1, std::uint32_t _a2) { w57a_SMemFree(_a0, reinterpret_cast<const char*>(_a1), static_cast<i32>(_a2)); }
 extern void blz_free_sized_14020a260(void* ptr, std::size_t size); // 0x14020AE60
 
 extern void w97j_reg_cb_1402b5920(W97jCallbackPair* a, W97jCallbackPair* b); // 0x1402B6520
@@ -112,7 +114,7 @@ extern void w97j_dyn_assign_142363a60(W97jDynStr* dst, const char* src, std::uin
 
 static void dyn_free_elem(W97jDynStr* s) noexcept {
     if (s->data && s->owned) {
-        w57a_SMemFree(s->data, reinterpret_cast<u64>(kDynStrFile), 130);
+        Adapt_w57a_SMemFree(s->data, reinterpret_cast<u64>(kDynStrFile), 130);
     }
 }
 
@@ -145,7 +147,7 @@ bool WowClientInitStartupService() {
     w97j_agent_pre_1402bbfb0();
     g_w97j_init_flags_142c90978 |= 4u;
 
-    void* svc_mem = w57a_AllocTagged(8, 3, kStartupSvcFile, fnv1a_tail(kStartupSvcFile), 252, 0);
+    void* svc_mem = Adapt_w57a_AllocTagged(8, 3, kStartupSvcFile, fnv1a_tail(kStartupSvcFile), 252, 0);
     g_w97j_svc_142ca8910 = w97j_svc_ctor_1402a3a60(svc_mem);
     w97j_svc_start_1402a5b70(g_w97j_svc_142ca8910);
     g_w97j_init_flags_142c90978 |= 8u;
@@ -252,7 +254,7 @@ bool WowClientInitStartupService() {
     w97j_norm_portal_1402b6d20(&pstr, *reinterpret_cast<const char**>(portal_cv + 80));
     w97j_set_portal_1408a5630(w97j_portal_id_1402bb280(&pstr));
     if (static_cast<i64>(pstr.cap) >= 0) {
-        w57a_SMemFree(pstr.data, reinterpret_cast<u64>(g_w97j_str_tag_142be49a0), 0xFFFFFFFAu);
+        Adapt_w57a_SMemFree(pstr.data, reinterpret_cast<u64>(g_w97j_str_tag_142be49a0), 0xFFFFFFFAu);
     }
 
     if (w97j_get_region_1408a4ed0() == 5) {
@@ -294,10 +296,10 @@ u8* JamDynamicRecordAssign(u8* dst, const u8* src) {
     } else {
         for (u64 i = 0; i < darr->size; ++i) dyn_free_elem(&darr->data[i]);
         if (static_cast<i64>(darr->cap) >= 0) {
-            w57a_SMemFree(darr->data, reinterpret_cast<u64>(g_w97j_dyn_tag_142c1fdf8), 0xFFFFFFFAu);
+            Adapt_w57a_SMemFree(darr->data, reinterpret_cast<u64>(g_w97j_dyn_tag_142c1fdf8), 0xFFFFFFFAu);
             darr->data = nullptr;
         }
-        auto* nd = static_cast<W97jDynStr*>(w57a_AllocTagged(
+        auto* nd = static_cast<W97jDynStr*>(Adapt_w57a_AllocTagged(
             static_cast<i32>(sarr->size * 16u), 11, g_w97j_dyn_tag_142c1fdf8, fnv1a_tail(g_w97j_dyn_tag_142c1fdf8), -6, 0));
         for (u64 i = 0; i < sarr->size; ++i) {
             nd[i] = {};

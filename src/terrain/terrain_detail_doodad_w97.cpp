@@ -45,9 +45,12 @@ struct W97afPool {
     u64 f30;
 };
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
-extern void w92b_pool_base_init_1411f8980(void* pool); // 0x1411F8980
+struct W92bDb2PoolEntry;
+extern "C" void w92b_pool_base_init_1411f8980(W92bDb2PoolEntry* entry); // 0x1411F8980
+static inline void Adapt_w92b_pool_base_init_1411f8980(void* _a0) { w92b_pool_base_init_1411f8980(reinterpret_cast<W92bDb2PoolEntry*>(_a0)); }
 extern i32 w92b_pool_create_1411f7a50(i32 elem_sz, i32 count, const char* name, i32 tag, i32 flags); // 0x1411F7A50
 extern void w97af_sub_init_141b0aa60(); // 0x141B0B660
 extern void w97af_shutdown_cb_141a7bb60(); // 0x141A7C760
@@ -55,13 +58,13 @@ extern void w97af_reg_exit_1411158b0(void* cb, void (*init_fn)()); // 0x1411164B
 
 static W97afPool* make_dd_pool(i32 item_size, i32 count, const char* name, i32 line) noexcept {
     auto* p = static_cast<W97afPool*>(
-        w57a_AllocTagged(56, 39, kDetailFile, fnv1a_tail_af(kDetailFile), line, 0));
+        Adapt_w57a_AllocTagged(56, 39, kDetailFile, fnv1a_tail_af(kDetailFile), line, 0));
     p->vft = &g_w97m_pool_vft0_1425e9c90;
     p->item_size = 0;
     p->f10 = 0;
     p->f18 = 0;
     p->name = nullptr;
-    w92b_pool_base_init_1411f8980(p);
+    Adapt_w92b_pool_base_init_1411f8980(p);
     p->vft = &g_w97m_pool_vft1_1425e9c98;
     p->pool_id = -1;
     p->f30 = 0;

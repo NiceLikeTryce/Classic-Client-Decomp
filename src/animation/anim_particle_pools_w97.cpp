@@ -54,8 +54,11 @@ struct W97ahPair {
     W97ahPool* pool;
 };
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
-extern void w92b_pool_base_init_1411f8980(void* pool); // 0x1411F8980
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
+struct W92bDb2PoolEntry;
+extern "C" void w92b_pool_base_init_1411f8980(W92bDb2PoolEntry* entry); // 0x1411F8980
+static inline void Adapt_w92b_pool_base_init_1411f8980(void* _a0) { w92b_pool_base_init_1411f8980(reinterpret_cast<W92bDb2PoolEntry*>(_a0)); }
 extern i32 w92b_pool_create_1411f7a50(i32 elem_sz, i32 count, const char* name, i32 tag, i32 flags); // 0x1411F7A50
 extern void w97ah_vec_grow_14149c2c0(std::uint64_t* vec, std::uint64_t min_cap); // 0x14149CEC0
 extern void w97ah_sort_pools_1414943c0(void* begin, void* end, std::int64_t count, std::int32_t z); // 0x141494FC0
@@ -70,10 +73,10 @@ void* ParticleSystemInitPools() {
         const char* name = g_w97ah_pool_names_142baba18[i];
         i32 tag = g_w97ah_pool_tag_142baba68;
         auto* p = static_cast<W97ahPool*>(
-            w57a_AllocTagged(56, tag, kVarPoolFile, fnv1a_tail_ah(kVarPoolFile), 29, 0));
+            Adapt_w57a_AllocTagged(56, tag, kVarPoolFile, fnv1a_tail_ah(kVarPoolFile), 29, 0));
         p->vft = &g_w97m_pool_vft0_1425e9c90;
         p->item_size = 0; p->f10 = 0; p->f18 = 0; p->name = nullptr;
-        w92b_pool_base_init_1411f8980(p);
+        Adapt_w92b_pool_base_init_1411f8980(p);
         p->vft = &g_w97m_pool_vft1_1425e9c98;
         p->pool_id = -1;
         p->item_size = aligned;
@@ -92,10 +95,10 @@ void* ParticleSystemInitPools() {
     }
 
     auto* kp = static_cast<W97ahPool*>(
-        w57a_AllocTagged(56, 3, kPartFile, fnv1a_tail_ah(kPartFile), 231, 0));
+        Adapt_w57a_AllocTagged(56, 3, kPartFile, fnv1a_tail_ah(kPartFile), 231, 0));
     kp->vft = &g_w97m_pool_vft0_1425e9c90;
     kp->item_size = 0; kp->f10 = 0; kp->f18 = 0; kp->name = nullptr;
-    w92b_pool_base_init_1411f8980(kp);
+    Adapt_w92b_pool_base_init_1411f8980(kp);
     kp->vft = &g_w97m_pool_vft1_1425e9c98;
     kp->pool_id = -1; kp->f30 = 0;
     kp->item_size = 68;

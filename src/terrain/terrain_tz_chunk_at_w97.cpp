@@ -53,7 +53,8 @@ inline u32 fnv1a_tail_ai(const char* s) noexcept {
     return h;
 }
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern bool aurora_fs_available_14020a9a0(); // 0x14020B5A0
 extern std::uint8_t* w90c_taxi_pick_141484700(const void* g, std::uint32_t flag, const char* file, std::int32_t line); // 0x141485300
@@ -93,7 +94,7 @@ void TimeZoneCalculatorInit() {
     for (i32 i = 0; i < 11; ++i) {
         char** entry = &g_w97ai_tz_table_142852990[i * 3];
         auto** zone = static_cast<char***>(
-            w57a_AllocTagged(8, 3, kTzFile, fnv1a_tail_ai(kTzFile), 55, 0));
+            Adapt_w57a_AllocTagged(8, 3, kTzFile, fnv1a_tail_ai(kTzFile), 55, 0));
         *zone = entry;
         if (!g_w97ai_tz_buckets_142bccc48) {
             w97ai_tz_rehash_141c48290(&g_w97ai_tz_cap_142bccc40, g_w97ai_tz_cap_142bccc40);
@@ -107,7 +108,7 @@ void TimeZoneCalculatorInit() {
         }
         if (!node) {
             node = static_cast<u64*>(
-                w57a_AllocTagged(24, 11, kTzNodeTag, fnv1a_tail_ai(kTzNodeTag), -6, 0));
+                Adapt_w57a_AllocTagged(24, 11, kTzNodeTag, fnv1a_tail_ai(kTzNodeTag), -6, 0));
             node[0] = reinterpret_cast<u64>(*head);
             node[1] = reinterpret_cast<u64>(entry[0]);
             node[2] = 0;
@@ -142,7 +143,7 @@ void MapChunkBufRelease(u8* buf) {
 
     if (!cur) {
         u8* pool = static_cast<u8*>(
-            w57a_AllocTagged(48, 39, kChunkFile, fnv1a_tail_ai(kChunkFile), 156, 0));
+            Adapt_w57a_AllocTagged(48, 39, kChunkFile, fnv1a_tail_ai(kChunkFile), 156, 0));
         *reinterpret_cast<i32*>(pool) = k0;
         *w97_at<i32>(pool, 4) = k1;
         *w97_at<i32>(pool, 8) = 32;
@@ -202,7 +203,7 @@ void AreaTriggerSpawnVisual(u8* at, void*, i32 a3, i32 a4, std::int8_t a5, i32 a
         u64 ncap = cap + (half >= 1 ? half : 1);
         vec[2] ^= (vec[2] ^ ncap) & 0x7FFFFFFFFFFFFFFFull;
         auto* nb = static_cast<VisEntry*>(
-            w57a_AllocTagged(static_cast<i32>(16 * ncap), 11, kAreaTag, fnv1a_tail_ai(kAreaTag), -6, 0));
+            Adapt_w57a_AllocTagged(static_cast<i32>(16 * ncap), 11, kAreaTag, fnv1a_tail_ai(kAreaTag), -6, 0));
         if (vec[0] && vec[1]) {
             std::memcpy(nb, reinterpret_cast<const void*>(vec[0]), 16ull * static_cast<std::size_t>(vec[1]));
         }

@@ -40,7 +40,8 @@ struct W97akMat4 {
     __m128 row[4];
 };
 
-extern std::uint8_t* w90_spell_get_record_1408644b0(void* db, std::uint32_t id, std::int32_t a, void* found); // 0x1408644B0
+extern "C" void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
+static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std::uint32_t _a1, std::int32_t _a2, void* _a3) { return reinterpret_cast<std::uint8_t*>(w90_spell_get_record_1408644b0(_a0, static_cast<u32>(_a1), static_cast<u64>(_a2), reinterpret_cast<char*>(_a3))); }
 extern std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
 extern void w92_camera_get_pos_14118ef40(void* mover, float* out, void* extra); // 0x14118EF40
 extern std::uint8_t w97l_mdl_ready2_141a569b0(void* mdl); // 0x141A575B0
@@ -62,7 +63,7 @@ float* VehicleCameraGetTargetPos(u8* cam, float* out, u8* target) {
     u8* owner = *reinterpret_cast<u8**>(cam);
     bool is_veh = (static_cast<u32>(*w97_at<i32>(cam, 168) - 1) <= 3u);
     u8 found = 0;
-    u8* rec = w90_spell_get_record_1408644b0(g_w97ak_veh_db2_142ccbe50, seat_id, 0, &found);
+    u8* rec = Adapt_w90_spell_get_record_1408644b0(g_w97ak_veh_db2_142ccbe50, seat_id, 0, &found);
     if (is_veh && target == owner && rec &&
         (*w97_at<u32>(rec, 24) & 0x200u) != 0 && *w97_at<void*>(owner, 59416)) {
         if (u8* seat = w97ak_cur_seat_1413ca510()) target = seat;

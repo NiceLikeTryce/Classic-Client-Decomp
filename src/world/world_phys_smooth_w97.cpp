@@ -66,8 +66,10 @@ inline void write_f32_bits(void* base, std::size_t off, u32 bits) noexcept {
     std::memcpy(static_cast<u8*>(base) + off, &bits, sizeof(bits));
 }
 
-extern void* blz_alloc_tagged_14020a0e0(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
+static inline void* Adapt_blz_alloc_tagged_14020a0e0(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4) { return blz_alloc_tagged_14020a0e0(static_cast<std::size_t>(_a0), static_cast<std::size_t>(_a1), _a2, _a3, _a4); }
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern void w92_memmove_1404ffe30(void* dst, const void* src, std::size_t n); // 0x1404FFE30
 extern void* w97p_area_mgr_141304630(); // 0x141305230
@@ -108,7 +110,7 @@ void* PhysDataInitDefaults(u8* out) {
     const u32 h = fnv1a_tail_aj(kPhysDataFile);
     *reinterpret_cast<i32*>(out) = 1;
 
-    u8* box = static_cast<u8*>(blz_alloc_tagged_14020a0e0(60, 20, kPhysDataFile, h, 137));
+    u8* box = static_cast<u8*>(Adapt_blz_alloc_tagged_14020a0e0(60, 20, kPhysDataFile, h, 137));
     if (box) std::memset(box + 12, 0, 48);
     *w97_at<u8*>(out, 8) = box;
     write_f32_bits(box, 0, 1065353216u);
@@ -128,7 +130,7 @@ void* PhysDataInitDefaults(u8* out) {
     write_f32_bits(box, 56, 1008981770u);
 
     *w97_at<i32>(out, 16) = 4;
-    u8* verts = static_cast<u8*>(blz_alloc_tagged_14020a0e0(112, 20, kPhysDataFile, h, 146));
+    u8* verts = static_cast<u8*>(Adapt_blz_alloc_tagged_14020a0e0(112, 20, kPhysDataFile, h, 146));
     if (verts) std::memset(verts, 0, 112);
     *w97_at<u8*>(out, 24) = verts;
     const u32 v_init[4][4] = {
@@ -143,7 +145,7 @@ void* PhysDataInitDefaults(u8* out) {
     }
 
     *w97_at<i32>(out, 64) = 5;
-    u8* parts = static_cast<u8*>(blz_alloc_tagged_14020a0e0(160, 20, kPhysDataFile, h, 162));
+    u8* parts = static_cast<u8*>(Adapt_blz_alloc_tagged_14020a0e0(160, 20, kPhysDataFile, h, 162));
     if (parts) {
         for (i32 i = 0; i < 5; ++i) {
             u8* p = parts + i * 32;
@@ -168,7 +170,7 @@ void* PhysDataInitDefaults(u8* out) {
     }
 
     *w97_at<i32>(out, 80) = 5;
-    u8* joints = static_cast<u8*>(blz_alloc_tagged_14020a0e0(240, 20, kPhysDataFile, h, 196));
+    u8* joints = static_cast<u8*>(Adapt_blz_alloc_tagged_14020a0e0(240, 20, kPhysDataFile, h, 196));
     if (joints) {
         for (i32 i = 0; i < 5; ++i) {
             u8* j = joints + i * 48;
@@ -192,7 +194,7 @@ void* PhysDataInitDefaults(u8* out) {
     }
 
     *w97_at<i32>(out, 152) = 4;
-    u8* springs = static_cast<u8*>(blz_alloc_tagged_14020a0e0(464, 20, kPhysDataFile, h, 230));
+    u8* springs = static_cast<u8*>(Adapt_blz_alloc_tagged_14020a0e0(464, 20, kPhysDataFile, h, 230));
     if (springs) {
         for (i32 i = 0; i < 4; ++i) std::memset(springs + i * 116, 0, 116);
     }
@@ -222,7 +224,7 @@ void* PhysDataInitDefaults(u8* out) {
     }
 
     *w97_at<i32>(out, 216) = 4;
-    u8* links = static_cast<u8*>(blz_alloc_tagged_14020a0e0(64, 20, kPhysDataFile, h, 277));
+    u8* links = static_cast<u8*>(Adapt_blz_alloc_tagged_14020a0e0(64, 20, kPhysDataFile, h, 277));
     *w97_at<u8*>(out, 224) = links;
     const u32 l_init[4][4] = {
         { 0u, 1u, 0u, 0x00000002u },
@@ -262,7 +264,7 @@ void SmoothPhasingUpdate(i32 now_ms) {
                     u64 grow = ((g_w97aj_sp_poss_cap_142f9d118 >> 1) & 0x3FFFFFFFFFFFFFFFull);
                     if (grow < 1) grow = 1;
                     u64 new_cap = cap + grow;
-                    u8* nbuf = static_cast<u8*>(w57a_AllocTagged(static_cast<i32>(new_cap * 32), 11, kPossTag, fnv1a_tail_aj(kPossTag), -6, 0));
+                    u8* nbuf = static_cast<u8*>(Adapt_w57a_AllocTagged(static_cast<i32>(new_cap * 32), 11, kPossTag, fnv1a_tail_aj(kPossTag), -6, 0));
                     if (g_w97aj_sp_poss_cnt_142f9d110) {
                         std::memcpy(nbuf, reinterpret_cast<void*>(g_w97aj_sp_poss_vec_142f9d108), static_cast<std::size_t>(g_w97aj_sp_poss_cnt_142f9d110 * 32));
                     }
@@ -348,7 +350,7 @@ void SmoothPhasingUpdate(i32 now_ms) {
                     u64 grow = (exp_cap >> 1) & 0x3FFFFFFFFFFFFFFFull;
                     if (grow < 1) grow = 1;
                     u64 ncap = cap + grow;
-                    u8* nbuf = static_cast<u8*>(w57a_AllocTagged(static_cast<i32>(ncap * 16), 11, kGuidTag, fnv1a_tail_aj(kGuidTag), -6, 0));
+                    u8* nbuf = static_cast<u8*>(Adapt_w57a_AllocTagged(static_cast<i32>(ncap * 16), 11, kGuidTag, fnv1a_tail_aj(kGuidTag), -6, 0));
                     if (exp_cnt) std::memcpy(nbuf, exp_buf, static_cast<std::size_t>(exp_cnt * 16));
                     if (exp_buf) w57a_SMemFree(exp_buf, kGuidTag, -6);
                     exp_buf = nbuf;

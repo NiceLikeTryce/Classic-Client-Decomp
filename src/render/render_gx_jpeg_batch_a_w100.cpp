@@ -132,7 +132,7 @@ extern void sub_1414C3700(void* tex, i32* w, i32* h, u64 a4);
 extern u64 sub_141277F00(void* player, void* guid, i32 slot, void* out_a, void* out_b);
 
 extern const char Buf[];
-extern u8 sub_1404E1910(void* fn, const char* a1, const char* a2, const char* a3, const char* a4, i32 a5, u64 a6);
+extern u8 OsShowErrorTaskDialogEx(void* fn, const char* a1, const char* a2, const char* a3, const char* a4, i32 a5, u64 a6); // 0x1404E2510
 extern u8 sub_1404E15B0(const char* a1, const char* a2, const char* a3, const char* a4, i32 a5);
 
 extern u64 sub_1414B1E10(void* body, void* arg2, u8 arg3);
@@ -654,7 +654,7 @@ u8 OsShowErrorTaskDialog(const char* title, const char* header, const char* body
     const char* s3 = body ? body : Buf;
     const char* s4 = footer ? footer : Buf;
     if (extra != 0) {
-        return sub_1404E1910(nullptr, s1, s2, s3, s4, flags, extra);
+        return OsShowErrorTaskDialogEx(nullptr, s1, s2, s3, s4, flags, extra);
     }
     return sub_1404E15B0(s1, s2, s3, s4, flags);
 }

@@ -42,7 +42,8 @@ inline u32 fnv1a_tail_aa(const char* s) noexcept {
     return h;
 }
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern i32 w91c_now_ms_14097aa80(); // 0x14097B680
 extern void w97aa_pre_141a68c30(void* ws); // 0x141A69830
 extern void w97aa_vp_sz_142510c70(void* dst, const float* sz); // 0x142511870
@@ -154,9 +155,9 @@ void WorldSceneRender(u8* ws, u64* req) {
         std::memcpy(sub_desc + 52, reinterpret_cast<const u8*>(req) + 52, 24);
         if (w97aa_refl_en_1425131b0(ws[944]) && w97aa_refl_ok_141aed1c0(view)) {
             if (!*w97_at<void*>(ws, 104)) {
-                void* vm = w57a_AllocTagged(1160, 39, kWorldSceneFile, fnv1a_tail_aa(kWorldSceneFile), 2777, 0);
+                void* vm = Adapt_w57a_AllocTagged(1160, 39, kWorldSceneFile, fnv1a_tail_aa(kWorldSceneFile), 2777, 0);
                 *w97_at<void*>(ws, 104) = w97aa_view_ctor_141aea1f0(vm, ws, view, 1048706u);
-                void* rm = w57a_AllocTagged(3832, 39, kWorldSceneFile, fnv1a_tail_aa(kWorldSceneFile), 2778, 0);
+                void* rm = Adapt_w57a_AllocTagged(3832, 39, kWorldSceneFile, fnv1a_tail_aa(kWorldSceneFile), 2778, 0);
                 *w97_at<void*>(ws, 128) = w97aa_rend_ctor_141adf2e0(rm);
                 *reinterpret_cast<i32*>(*w97_at<u8*>(ws, 104) + 4) = *w97_at<i32>(view, 4) + 1;
             }
@@ -171,9 +172,9 @@ void WorldSceneRender(u8* ws, u64* req) {
         }
         if (w97aa_refr_en_142513190() && w97aa_refr_ok_141aed1e0(view)) {
             if (!*w97_at<void*>(ws, 112)) {
-                void* vm = w57a_AllocTagged(1160, 39, kWorldSceneFile, fnv1a_tail_aa(kWorldSceneFile), 2803, 0);
+                void* vm = Adapt_w57a_AllocTagged(1160, 39, kWorldSceneFile, fnv1a_tail_aa(kWorldSceneFile), 2803, 0);
                 *w97_at<void*>(ws, 112) = w97aa_view_ctor_141aea1f0(vm, ws, view, 1048706u);
-                void* rm = w57a_AllocTagged(3832, 39, kWorldSceneFile, fnv1a_tail_aa(kWorldSceneFile), 2804, 0);
+                void* rm = Adapt_w57a_AllocTagged(3832, 39, kWorldSceneFile, fnv1a_tail_aa(kWorldSceneFile), 2804, 0);
                 *w97_at<void*>(ws, 136) = w97aa_rend_ctor_141adf2e0(rm);
                 *reinterpret_cast<i32*>(*w97_at<u8*>(ws, 112) + 4) = *w97_at<i32>(view, 4) + 2;
             }

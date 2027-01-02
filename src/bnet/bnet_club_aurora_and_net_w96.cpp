@@ -282,7 +282,9 @@ extern void* w96f_cr_id_ctor_141d8fdc0(void* mem); // 0x141D8FDC0
 extern void w96f_cr_id_copy_141d8ffa0(void* dst, const void* src); // 0x141D8FFA0
 extern void* w96f_cr_m_ctor_141d915c0(void* mem); // 0x141D915C0
 extern void w96f_cr_m_copy_141d94100(void* dst, const void* src); // 0x141D94100
-extern u32 w96f_cr_send_141bc97b0(void* tbl, u64 method, void* req, W96fCbSlot* cb); // 0x141BC97B0
+struct W97bCbSlot;
+extern "C" std::uint32_t w96f_cr_send_141bc97b0(void* tbl, std::uint64_t method, void* req, W97bCbSlot* cb); // 0x141BCA3B0
+static inline u32 Adapt_w96f_cr_send_141bc97b0(void* _a0, u64 _a1, void* _a2, W96fCbSlot* _a3) { return static_cast<u32>(w96f_cr_send_141bc97b0(_a0, static_cast<std::uint64_t>(_a1), _a2, reinterpret_cast<W97bCbSlot*>(_a3))); }
 
 extern u64 g_w96f_cm_flag; // 0x1431C0CD8
 extern u8 g_w96f_cm_ctx[]; // 0x142BBAFB0
@@ -892,7 +894,7 @@ bool ClubServiceRequestA(const u8* self, const void* id0, u64 club_id, const voi
     cb.ctrl = reinterpret_cast<u64>(&g_w96f_cr_vt);
     *reinterpret_cast<char*>(&cb.payload[0]) = flag;
     void* tbl = nullptr; std::memcpy(&tbl, self + 24, 8);
-    bool ok = w96f_cr_send_141bc97b0(tbl, 0xE273DE0E40000023ULL, req, &cb) != 0;
+    bool ok = Adapt_w96f_cr_send_141bc97b0(tbl, 0xE273DE0E40000023ULL, req, &cb) != 0;
     w96f_cb_release(&cb);
     w96f_cr_dtor_141e05690(req);
     return ok;

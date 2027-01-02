@@ -92,10 +92,17 @@ extern std::uint8_t* w91b_active_player_141268af0(); // 0x1412696F0
 extern std::uint8_t* w97p_cam_cur_14194ac40(); // 0x14194B840
 extern void* w97k_active_player_1412c87a0(); // 0x1412C93A0
 extern std::uint64_t* w92c_player_guid_141269370(); // 0x141269370
-extern std::uint8_t* w90_spell_get_record_1408644b0(void* db, std::uint32_t id, std::int32_t a, void* found); // 0x1408644B0
-extern void w57b_LogBegin(void* log, const char* file, std::int32_t line); // 0x1403E0430
-extern void w57b_LogEnd(void* log); // 0x1403E0700
-extern void w57b_LogFlush(void* log); // 0x1403DEBD0
+extern "C" void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
+static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std::uint32_t _a1, std::int32_t _a2, void* _a3) { return reinterpret_cast<std::uint8_t*>(w90_spell_get_record_1408644b0(_a0, static_cast<u32>(_a1), static_cast<u64>(_a2), reinterpret_cast<char*>(_a3))); }
+struct TactLogBuf;
+extern "C" void w57b_LogBegin(TactLogBuf* buf, const char* file, i32 line); // 0x1403E0430
+static inline void Adapt_w57b_LogBegin(void* _a0, const char* _a1, std::int32_t _a2) { w57b_LogBegin(reinterpret_cast<TactLogBuf*>(_a0), _a1, static_cast<i32>(_a2)); }
+struct TactLogBuf;
+extern "C" void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
+static inline void Adapt_w57b_LogEnd(void* _a0) { w57b_LogEnd(reinterpret_cast<TactLogBuf*>(_a0)); }
+struct TactLogBuf;
+extern "C" void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
+static inline void Adapt_w57b_LogFlush(void* _a0) { w57b_LogFlush(reinterpret_cast<TactLogBuf*>(_a0)); }
 
 extern std::uint8_t* w97y_go_trap_info_141359510(void* go); // 0x14135A110
 extern std::uint8_t* w97y_quest_objs_141106be0(std::uint32_t quest_id, std::uint32_t* out_count); // 0x1411077E0
@@ -109,7 +116,9 @@ extern void w97aq_db2_find_14022d8a0(void* map, void* out, std::int32_t* key); /
 extern void tact_op_delete_1404fe310(void* ptr); // 0x1404FEF10
 extern void w95k_cas_free_1405b06b0(void* ptr); // 0x1405B06B0
 
-extern void pb_str_reserve_1401feb10(W97yStr* s, std::uint64_t len); // 0x1401FF710
+struct PbSmallStr;
+extern "C" void pb_str_reserve_1401feb10(PbSmallStr* s, std::uint64_t cap); // 0x1401FF710
+static inline void Adapt_pb_str_reserve_1401feb10(W97yStr* _a0, std::uint64_t _a1) { pb_str_reserve_1401feb10(reinterpret_cast<PbSmallStr*>(_a0), _a1); }
 extern void** w97y_shm_create_142289cb0(void** out, std::uint32_t id, W97yStr* name); // 0x14228A8B0
 extern void w97y_shm_dtor_1422893a0(void* shm); // 0x142289FA0
 extern void w97y_vec_clear_1422770e0(void* vec); // 0x142277CE0
@@ -119,7 +128,9 @@ extern void w94k_co_list_dtor_141f92b30(void* tree, void* node); // 0x141F92B30
 extern void w97y_shm_start_14228a7d0(void* shm); // 0x14228B3D0
 extern i64 w92_query_perf_counter_1404e5380(); // 0x1404E5380
 extern i64 w92_perf_to_ms_1404e52f0(i64 ticks); // 0x1404E52F0
-extern void tact_log_str_1403ddda0(void* log, const void* s); // 0x1403DE9A0
+struct TactLogBuf;
+extern "C" void tact_log_str_1403ddda0(TactLogBuf* buf, const char* s); // 0x1403DE9A0
+static inline void Adapt_tact_log_str_1403ddda0(void* _a0, const void* _a1) { tact_log_str_1403ddda0(reinterpret_cast<TactLogBuf*>(_a0), reinterpret_cast<const char*>(_a1)); }
 extern void w92b_log_u32_alt_1403de810(void* log, std::uint32_t v); // 0x1403DE810
 
 extern std::uint8_t w97y_is_ghost_14124a728(void* unit); // 0x14124B328
@@ -168,7 +179,7 @@ static void assign_ystr(W97yStr* dst, const char* src, u64 len) noexcept {
     dst->len = 0;
     dst->cap_tagged = 0x800000000000000Full;
     dst->buf[0] = 0;
-    pb_str_reserve_1401feb10(dst, len);
+    Adapt_pb_str_reserve_1401feb10(dst, len);
     if (len) std::memcpy(dst->ptr, src, static_cast<std::size_t>(len));
     dst->ptr[len] = 0;
     dst->len = len;
@@ -341,10 +352,10 @@ u8 SceneWindowOutLaunchService(u8* self) {
     if (!*w97_at<void*>(self, 2184)) {
         char buf[512]{};
         W97yLogMsg log{ 0, "Failed to initialize shared memory for uid '%d'.", buf, 512, 0, 4, 0, "BNL_Scene" };
-        w57b_LogBegin(&log, kSceneOutFile, 659);
+        Adapt_w57b_LogBegin(&log, kSceneOutFile, 659);
         w92b_log_u32_alt_1403de810(&log, *w97_at<u32>(self, 2068));
-        w57b_LogEnd(&log);
-        w57b_LogFlush(&log);
+        Adapt_w57b_LogEnd(&log);
+        Adapt_w57b_LogFlush(&log);
         return 0;
     }
 
@@ -389,10 +400,10 @@ u8 SceneWindowOutLaunchService(u8* self) {
     } else {
         char buf[512]{};
         W97yLogMsg log{ 0, "failed to launch service | Path: '%s'", buf, 512, 0, 4, 0, "BNL_Scene" };
-        w57b_LogBegin(&log, kSceneOutFile, 709);
-        tact_log_str_1403ddda0(&log, *w97_at<const void*>(self, 2080));
-        w57b_LogEnd(&log);
-        w57b_LogFlush(&log);
+        Adapt_w57b_LogBegin(&log, kSceneOutFile, 709);
+        Adapt_tact_log_str_1403ddda0(&log, *w97_at<const void*>(self, 2080));
+        Adapt_w57b_LogEnd(&log);
+        Adapt_w57b_LogFlush(&log);
     }
     free_ystr(&args.s2);
     free_ystr(&args.s1);
@@ -533,7 +544,7 @@ void ConversationAdvanceLine(u8* conv, void* ctx, u32** line_ptr, i32* timing) {
         const char* name = w96e_obj_name_1412d0760(unit, 0, 0, 0);
         w97y_conv_log_1402134d0(conv, "Running line %d from unit %s", *w97_at<i32>(conv, 488) + 1, name);
         i32 dummy = 0;
-        if (u8* rec = w90_spell_get_record_1408644b0(g_w97y_line_db2_142d03a90, line[0], 0, &dummy)) {
+        if (u8* rec = Adapt_w90_spell_get_record_1408644b0(g_w97y_line_db2_142d03a90, line[0], 0, &dummy)) {
             w97y_conv_play_141261730(conv, rec, reinterpret_cast<u8*>(line)[16], unit, ctx);
         }
         if (w91b_db2_has_fk_140869b00(g_w97y_vo_db2_142cd3a00, line[1])) {

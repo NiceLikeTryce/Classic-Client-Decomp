@@ -103,8 +103,10 @@ struct W97gHashNode {
 };
 
 // Shared canonical externs
-extern void* blz_alloc_tagged_14020a0e0(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
+static inline void* Adapt_blz_alloc_tagged_14020a0e0(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4) { return blz_alloc_tagged_14020a0e0(static_cast<std::size_t>(_a0), static_cast<std::size_t>(_a1), _a2, _a3, _a4); }
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern void w92_memmove_1404ffe30(void* dst, const void* src, std::size_t n); // 0x1404FFE30
 extern void pb_str_reserve_1401feb10(PbSmallStr* s, std::uint64_t cap); // 0x1401FF710
@@ -194,7 +196,7 @@ static void pb_startup_checks_g(const char* file, i32 l1, i32 l2) noexcept {
 }
 
 static u8* alloc_pb_hdr_g(i32 sz, const char* file, i32 line, void* vft) noexcept {
-    u8* p = static_cast<u8*>(blz_alloc_tagged_14020a0e0(sz, 11, file, fnv1a_tail(file), line));
+    u8* p = static_cast<u8*>(Adapt_blz_alloc_tagged_14020a0e0(sz, 11, file, fnv1a_tail(file), line));
     if (!p) return nullptr;
     *reinterpret_cast<void**>(p) = vft;
     atl_buf_mgr_ctor_140210770(p + 8);
@@ -202,7 +204,7 @@ static u8* alloc_pb_hdr_g(i32 sz, const char* file, i32 line, void* vft) noexcep
 }
 
 static u8* init_realm_list_node(i32 line) noexcept {
-    u8* n = static_cast<u8*>(w57a_AllocTagged(136, 3, kRealmListFile, fnv1a_tail(kRealmListFile), line, 0));
+    u8* n = static_cast<u8*>(Adapt_w57a_AllocTagged(136, 3, kRealmListFile, fnv1a_tail(kRealmListFile), line, 0));
     *w97_at<u64>(n, 40) = 0;
     n[64] = 0;
     *w97_at<u64>(n, 72) = 0;
@@ -380,7 +382,7 @@ W97gClubFilter* ClubFilterSerialize(const u8* src, W97gClubFilter* dst) {
             elem = dst->ids.data[dst->ids.size++];
         } else {
             if (dst->ids.alloc == dst->ids.total) pb_rep_reserve_1403cdfb0(&dst->ids);
-            void* m = blz_alloc_tagged_14020a0e0(40, 11, kRepFieldFile, fnv1a_tail(kRepFieldFile), 364);
+            void* m = Adapt_blz_alloc_tagged_14020a0e0(40, 11, kRepFieldFile, fnv1a_tail(kRepFieldFile), 364);
             elem = m ? club_id_ctor_141d8fdc0(m) : nullptr;
             dst->ids.data[dst->ids.size++] = elem;
             ++dst->ids.alloc;

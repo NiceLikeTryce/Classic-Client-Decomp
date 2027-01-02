@@ -64,12 +64,19 @@ struct W97acLogMsg {
     const char* cat;
 };
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern std::uint8_t* w97p_map_find_1402874f0(const void* map, const void* key); // 0x1402880F0
-extern void w57b_LogBegin(void* log, const char* file, std::int32_t line); // 0x1403E0430
-extern void w57b_LogEnd(void* log); // 0x1403E0700
-extern void w57b_LogFlush(void* log); // 0x1403DEBD0
+struct TactLogBuf;
+extern "C" void w57b_LogBegin(TactLogBuf* buf, const char* file, i32 line); // 0x1403E0430
+static inline void Adapt_w57b_LogBegin(void* _a0, const char* _a1, std::int32_t _a2) { w57b_LogBegin(reinterpret_cast<TactLogBuf*>(_a0), _a1, static_cast<i32>(_a2)); }
+struct TactLogBuf;
+extern "C" void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
+static inline void Adapt_w57b_LogEnd(void* _a0) { w57b_LogEnd(reinterpret_cast<TactLogBuf*>(_a0)); }
+struct TactLogBuf;
+extern "C" void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
+static inline void Adapt_w57b_LogFlush(void* _a0) { w57b_LogFlush(reinterpret_cast<TactLogBuf*>(_a0)); }
 extern void telemetry_str_from_cstr_140382be0(void* dst, const void* src); // 0x1403837E0
 
 extern u32 w94k_stamp_1411cefd0(); // 0x1411CEFD0
@@ -135,9 +142,9 @@ void MessageSerializerOnImeCommit(u8* self, const u32* msg) {
         !has_acf(msg, "replace_to", 10, end) || !has_acf(msg, "relative_cursor_pos", 19, end)) {
         char buf[560]{};
         W97acLogMsg log{ 0, "Received scene ime commit event with missing fields.", buf, 512, 0, 4, 0, "BNL_Scene" };
-        w57b_LogBegin(&log, kMsgSerFile, 637);
-        w57b_LogEnd(&log);
-        w57b_LogFlush(&log);
+        Adapt_w57b_LogBegin(&log, kMsgSerFile, 637);
+        Adapt_w57b_LogEnd(&log);
+        Adapt_w57b_LogFlush(&log);
         return;
     }
 
@@ -177,11 +184,11 @@ u8 ObjectMgrProcessUpdateMessage(u8* msg) {
     u64 id_bytes = 4ull * count;
     u32* ids = (id_bytes <= 0x8000u)
         ? static_cast<u32*>(_alloca(static_cast<std::size_t>((id_bytes + 15) & ~15ull)))
-        : static_cast<u32*>(heap_ids = w57a_AllocTagged(static_cast<i32>(id_bytes), 43, kObjMgrFile, fnv1a_tail_ac(kObjMgrFile), 2381, 0));
+        : static_cast<u32*>(heap_ids = Adapt_w57a_AllocTagged(static_cast<i32>(id_bytes), 43, kObjMgrFile, fnv1a_tail_ac(kObjMgrFile), 2381, 0));
     u64 rec_bytes = 456ull * count;
     u8* recs = (rec_bytes <= 0x8000u)
         ? static_cast<u8*>(_alloca(static_cast<std::size_t>((rec_bytes + 15) & ~15ull)))
-        : static_cast<u8*>(heap_recs = w57a_AllocTagged(static_cast<i32>(rec_bytes), 43, kObjMgrFile, fnv1a_tail_ac(kObjMgrFile), 2382, 0));
+        : static_cast<u8*>(heap_recs = Adapt_w57a_AllocTagged(static_cast<i32>(rec_bytes), 43, kObjMgrFile, fnv1a_tail_ac(kObjMgrFile), 2382, 0));
 
     std::memset(recs, 0, static_cast<std::size_t>(rec_bytes));
     if (msg[584]) w97ac_destroy_hdr_14148b2a0(msg + 40);
@@ -301,7 +308,7 @@ void MapObjBuildBatchesPassA(u8* grp) {
         if (total > *w97_at<u32>(grp, 420)) {
             grp[1032] |= 2u;
             *w97_at<void*>(grp, 152) =
-                w57a_AllocTagged(static_cast<i32>(24 * total), 39, kMapObjFile, fnv1a_tail_ac(kMapObjFile), 2346, 0);
+                Adapt_w57a_AllocTagged(static_cast<i32>(24 * total), 39, kMapObjFile, fnv1a_tail_ac(kMapObjFile), 2346, 0);
         }
         std::memcpy(*w97_at<void*>(grp, 152), tmp, 24ull * total);
     } else {
@@ -356,7 +363,7 @@ void MapObjBuildBatchesPassB(u8* grp) {
     u32 total = (*w97_at<u16>(dst, 16) != 0) ? (out_count + 1u) : out_count;
     if (total) {
         grp[1032] |= 4u;
-        void* buf = w57a_AllocTagged(static_cast<i32>(24 * total), 39, kMapObjFile, fnv1a_tail_ac(kMapObjFile), 2458, 0);
+        void* buf = Adapt_w57a_AllocTagged(static_cast<i32>(24 * total), 39, kMapObjFile, fnv1a_tail_ac(kMapObjFile), 2458, 0);
         *w97_at<void*>(grp, 160) = buf;
         std::memcpy(buf, tmp, 24ull * total);
     } else {

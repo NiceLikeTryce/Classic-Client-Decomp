@@ -31,7 +31,8 @@ using u64 = std::uint64_t;
 static constexpr const char* kVehCamFile =
     "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Classic\\Source\\Object\\ObjectClient\\VehicleCamera_C.cpp";
 
-extern std::uint8_t* w90_spell_get_record_1408644b0(void* db, std::uint32_t id, std::int32_t a, void* found); // 0x1408644B0
+extern "C" void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
+static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std::uint32_t _a1, std::int32_t _a2, void* _a3) { return reinterpret_cast<std::uint8_t*>(w90_spell_get_record_1408644b0(_a0, static_cast<u32>(_a1), static_cast<u64>(_a2), reinterpret_cast<char*>(_a3))); }
 extern std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
 extern std::uint8_t* w97k_wf_cur_141ba0ad0(); // 0x141BA16D0
 extern float w97ak_vp_flt_1413c6a40(void* r); // 0x1413C7640
@@ -79,7 +80,7 @@ void VehicleCameraInit(u64* cam, u64* target, const u8* alt_guid, u32 now_ms) {
     reinterpret_cast<u32*>(cam)[4] = cid;
     reinterpret_cast<u8*>(cam)[20] = vp[120];
     u8 found = 0;
-    u8* rec = w90_spell_get_record_1408644b0(&g_w97ap_db_vehcam_142ccbe50, cid, 0, &found);
+    u8* rec = Adapt_w90_spell_get_record_1408644b0(&g_w97ap_db_vehcam_142ccbe50, cid, 0, &found);
     i32 vmode = *w97_at<i32>(vp, 32);
     if (vmode < 0 || vmode > 5) return;
 
@@ -179,7 +180,7 @@ void VehicleCameraInit(u64* cam, u64* target, const u8* alt_guid, u32 now_ms) {
 
     u32 st = reinterpret_cast<u32*>(cam)[42];
     bool in_trans = (st - 1u) <= 3u;
-    u8* rec2 = w90_spell_get_record_1408644b0(&g_w97ap_db_vehcam_142ccbe50, reinterpret_cast<u32*>(cam)[4], 0, &found);
+    u8* rec2 = Adapt_w90_spell_get_record_1408644b0(&g_w97ap_db_vehcam_142ccbe50, reinterpret_cast<u32*>(cam)[4], 0, &found);
     if (in_trans && rec2 && (w97ap_vc_u32_1412b11a0(rec2 + 24) & 1u)) *f |= 2u;
     else *f &= ~2u;
     if (in_trans && rec2 && (w97ap_vc_u32_1412b11a0(rec2 + 24) & 0x80001u)) *f |= 16u;
@@ -214,7 +215,7 @@ void VehicleCameraUpdateYaw(u64* cam, u8* target, void*, float frac, void* extra
     *pyaw = wrap_angle_ap(*pyaw, old_yaw);
 
     u8 found = 0;
-    u8* rec = w90_spell_get_record_1408644b0(&g_w97ap_db_vehcam_142ccbe50, reinterpret_cast<u32*>(cam)[4], 0, &found);
+    u8* rec = Adapt_w90_spell_get_record_1408644b0(&g_w97ap_db_vehcam_142ccbe50, reinterpret_cast<u32*>(cam)[4], 0, &found);
     u32 st = reinterpret_cast<u32*>(cam)[42];
     if (rec && w97ap_vc_flt_141430b20(rec + 24) > 0.0001f && (st - 1u) <= 3u) {
         if (cam[1] & 0x20u) cam[19] = *reinterpret_cast<u32*>(pyaw);

@@ -63,9 +63,15 @@ struct W97wMat4 {
 };
 
 extern std::uint8_t* w97p_map_find_1402874f0(const void* map, const void* key); // 0x1402880F0
-extern void w57b_LogBegin(void* log, const char* file, std::int32_t line); // 0x1403E0430
-extern void w57b_LogEnd(void* log); // 0x1403E0700
-extern void w57b_LogFlush(void* log); // 0x1403DEBD0
+struct TactLogBuf;
+extern "C" void w57b_LogBegin(TactLogBuf* buf, const char* file, i32 line); // 0x1403E0430
+static inline void Adapt_w57b_LogBegin(void* _a0, const char* _a1, std::int32_t _a2) { w57b_LogBegin(reinterpret_cast<TactLogBuf*>(_a0), _a1, static_cast<i32>(_a2)); }
+struct TactLogBuf;
+extern "C" void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
+static inline void Adapt_w57b_LogEnd(void* _a0) { w57b_LogEnd(reinterpret_cast<TactLogBuf*>(_a0)); }
+struct TactLogBuf;
+extern "C" void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
+static inline void Adapt_w57b_LogFlush(void* _a0) { w57b_LogFlush(reinterpret_cast<TactLogBuf*>(_a0)); }
 
 extern void* w93d_world_ctx_140213fe0(); // 0x140213FE0
 extern void w96e_pos_calc_141a4e5b0(std::int32_t* guard, void* scene); // 0x141A4E5B0
@@ -114,9 +120,9 @@ void MessageSerializerOnResizeBufferTextureCompleted(u8* self, const u32* msg) {
     if (!has_wfield(msg, "id", 2, end) || !has_wfield(msg, "reqId", 5, end) || !has_wfield(msg, "success", 7, end)) {
         char buf[560]{};
         W97wLogMsg log{ 0, "Received resize BufferTexture completed request with missing fields.", buf, 512, 0, 4, 0, "BNL_Scene" };
-        w57b_LogBegin(&log, kMsgSerFile, 485);
-        w57b_LogEnd(&log);
-        w57b_LogFlush(&log);
+        Adapt_w57b_LogBegin(&log, kMsgSerFile, 485);
+        Adapt_w57b_LogEnd(&log);
+        Adapt_w57b_LogFlush(&log);
         return;
     }
 
@@ -214,9 +220,9 @@ void MessageSerializerOnRepositionTexture(u8* self, const u32* msg) {
     if (!has_wfield(msg, "id", 2, end) || !has_wfield(msg, "x_pos", 5, end) || !has_wfield(msg, "y_pos", 5, end)) {
         char buf[560]{};
         W97wLogMsg log{ 0, "Received reposition texture request with missing fields.", buf, 512, 0, 4, 0, "BNL_Scene" };
-        w57b_LogBegin(&log, kMsgSerFile, 712);
-        w57b_LogEnd(&log);
-        w57b_LogFlush(&log);
+        Adapt_w57b_LogBegin(&log, kMsgSerFile, 712);
+        Adapt_w57b_LogEnd(&log);
+        Adapt_w57b_LogFlush(&log);
         return;
     }
 

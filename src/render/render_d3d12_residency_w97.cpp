@@ -93,9 +93,11 @@ struct W97rBarrierList {
     u64 cap_tagged;
 };
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
-extern void* blz_alloc_tagged_14020a0e0(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
+extern "C" void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
+static inline void* Adapt_blz_alloc_tagged_14020a0e0(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4) { return blz_alloc_tagged_14020a0e0(static_cast<std::size_t>(_a0), static_cast<std::size_t>(_a1), _a2, _a3, _a4); }
 extern void blz_free_14020a400(void* ptr); // 0x14020B000
 
 static void push_barrier(W97rBarrierList* list, u64 res_ptr, u32 subres, i32 before_s, i32 after_s) noexcept {
@@ -106,7 +108,7 @@ static void push_barrier(W97rBarrierList* list, u64 res_ptr, u32 subres, i32 bef
         u64 new_cap = cap + grow;
         list->cap_tagged ^= (list->cap_tagged ^ new_cap) & 0x7FFFFFFFFFFFFFFFull;
         auto* nb = static_cast<W97rBarrier*>(
-            w57a_AllocTagged(static_cast<i32>(32 * new_cap), 11, kBarrierTag, fnv1a_tail_r(kBarrierTag), -6, 0));
+            Adapt_w57a_AllocTagged(static_cast<i32>(32 * new_cap), 11, kBarrierTag, fnv1a_tail_r(kBarrierTag), -6, 0));
         if (list->data && list->count) {
             std::memcpy(nb, list->data, sizeof(W97rBarrier) * static_cast<std::size_t>(list->count));
         }
@@ -136,7 +138,7 @@ static void track_residency(W97rTrackingSet* set, u8* track_obj) noexcept {
         set->cap = new_cap;
         i32 bytes = (static_cast<u64>(new_cap) > 0x1FFFFFFFull) ? -1 : (new_cap * 8);
         auto** next = static_cast<u8**>(
-            blz_alloc_tagged_14020a0e0(bytes, 13, kResidencyFile, fnv1a_tail_r(kResidencyFile), 133));
+            Adapt_blz_alloc_tagged_14020a0e0(bytes, 13, kResidencyFile, fnv1a_tail_r(kResidencyFile), 133));
         if (set->items && next) {
             std::memcpy(next, set->items, static_cast<std::size_t>(set->count) * sizeof(u8*));
         }

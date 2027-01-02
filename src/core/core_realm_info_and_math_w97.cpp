@@ -78,7 +78,8 @@ extern void w97c_get_realm_addr_1402bae30(void* ctx, W97cSockAddr* out); // 0x14
 extern void w90c_stream_write_1411cbe00(void* stream, const char* data, std::size_t len, void* tag); // 0x1411CCA00
 extern void w97c_fmt_sockaddr_1411cf5f0(char* out, const W97cSockAddr* addr, std::uint16_t port); // 0x1411D01F0
 extern std::uint32_t w97c_snprintf_140221700(char* out, const char* fmt, ...); // 0x140222300
-extern void w57a_SMemFree(void* ptr, std::uint64_t tag, std::uint32_t line); // 0x14020BD90
+extern "C" void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
+static inline void Adapt_w57a_SMemFree(void* _a0, std::uint64_t _a1, std::uint32_t _a2) { w57a_SMemFree(_a0, reinterpret_cast<const char*>(_a1), static_cast<i32>(_a2)); }
 
 } // namespace
 
@@ -122,7 +123,7 @@ void RealmWriteCrashDiagnostic(void* stream) {
     }
 
     if (addr.family == 3 && addr.heap_buf != nullptr) {
-        w57a_SMemFree(addr.heap_buf, reinterpret_cast<std::uint64_t>(kSockAddrFile), 37);
+        Adapt_w57a_SMemFree(addr.heap_buf, reinterpret_cast<std::uint64_t>(kSockAddrFile), 37);
     }
 }
 

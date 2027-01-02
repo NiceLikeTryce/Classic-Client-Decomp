@@ -71,8 +71,10 @@ struct W97hClubInfo {
     PbSmallStr desc;
 };
 
-extern void* blz_alloc_tagged_14020a0e0(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
-extern void w57a_SMemFree(void* ptr, std::uint64_t tag, std::uint32_t line); // 0x14020BD90
+extern "C" void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
+static inline void* Adapt_blz_alloc_tagged_14020a0e0(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4) { return blz_alloc_tagged_14020a0e0(static_cast<std::size_t>(_a0), static_cast<std::size_t>(_a1), _a2, _a3, _a4); }
+extern "C" void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
+static inline void Adapt_w57a_SMemFree(void* _a0, std::uint64_t _a1, std::uint32_t _a2) { w57a_SMemFree(_a0, reinterpret_cast<const char*>(_a1), static_cast<i32>(_a2)); }
 extern void w92_memmove_1404ffe30(void* dst, const void* src, std::size_t n); // 0x1404FFE30
 extern void pb_str_ctor_len_140200210(PbSmallStr* dst, const char* s, std::size_t n); // 0x140200E10
 extern void rpc_int_vec_reserve_1403d1020(RpcIntVec* v, std::int32_t cap); // 0x1403D1C20
@@ -126,7 +128,7 @@ static void club_set_attr_common(u64 member_id, u8 req_flag, const char* attr_na
     *w97_at<u32>(opt_buf, 16) |= 2u;
     u8* sub = *w97_at<u8*>(opt_buf, 48);
     if (!sub) {
-        void* m = blz_alloc_tagged_14020a0e0(80, 11, kClubCoreFile, fnv1a_tail(kClubCoreFile), 4850);
+        void* m = Adapt_blz_alloc_tagged_14020a0e0(80, 11, kClubCoreFile, fnv1a_tail(kClubCoreFile), 4850);
         sub = static_cast<u8*>(m ? w97h_sub_ctor_141dd7b80(m) : nullptr);
         *w97_at<u8*>(opt_buf, 48) = sub;
     }
@@ -195,7 +197,7 @@ bool ClubSendLeaveOrDeleteRequest(u8* self, const void* club_id, u64 target_id, 
     auto* req = reinterpret_cast<W97hClubReq3*>(req_buf);
     req->has_bits |= 1u;
     if (!req->club_id) {
-        void* m = blz_alloc_tagged_14020a0e0(40, 11, kClubReqFile, fnv1a_tail(kClubReqFile), 12886);
+        void* m = Adapt_blz_alloc_tagged_14020a0e0(40, 11, kClubReqFile, fnv1a_tail(kClubReqFile), 12886);
         req->club_id = m ? club_id_ctor_141d8fdc0(m) : nullptr;
     }
     club_id_copy_141d8ffa0(req->club_id, club_id);
@@ -220,7 +222,7 @@ bool ClubSendLeaveOrDeleteRequest(u8* self, const void* club_id, u64 target_id, 
         if (t) {
             using DtorFn = void (*)(void*, u32);
             reinterpret_cast<DtorFn>((*reinterpret_cast<void***>(t))[0])(t, 0u);
-            if (raw & 1u) w57a_SMemFree(reinterpret_cast<void*>(raw & ~1ull), 0u, 0xFFFFFFFAu);
+            if (raw & 1u) Adapt_w57a_SMemFree(reinterpret_cast<void*>(raw & ~1ull), 0u, 0xFFFFFFFAu);
         }
     }
     w97h_club_req3_dtor_141e05480(req);
@@ -250,7 +252,7 @@ W97hClubInfo* AuroraClubInfoCopyCtor(W97hClubInfo* dst, const W97hClubInfo* src)
     if (src->has_opt) {
         dst->has_opt = 1;
         if (!dst->opt_msg) {
-            void* m = blz_alloc_tagged_14020a0e0(48, 11, kAuroraClubTypesFile, fnv1a_tail(kAuroraClubTypesFile), 140);
+            void* m = Adapt_blz_alloc_tagged_14020a0e0(48, 11, kAuroraClubTypesFile, fnv1a_tail(kAuroraClubTypesFile), 140);
             dst->opt_msg = m ? w97h_info_opt_ctor_141d916e0(m) : nullptr;
         }
         const void* s = src->opt_msg ? src->opt_msg : &g_w97h_info_default_143254588;

@@ -531,7 +531,8 @@ extern u8 w93e_file_read_1411cbe30(i64 h, void* buf, u64 len, i32* out_n); // 0x
 extern void w93e_file_close_1411ca740(i64 h); // 0x1411CA740
 extern u32 w93e_cache_ver_1406f0a80(); // 0x1406F0A80
 extern i32 w93e_cache_build_1402b9190(); // 0x1402B9190
-extern void w93e_ds_read_u32_1405b9120(W93eDataStore* ds, u32* out); // 0x1405B9120
+extern "C" void cdatastore_read_u32_1405b8520(void* ds, std::uint32_t* out); // 0x1405B9120
+static inline void Adapt_cdatastore_read_u32_1405b8520(W93eDataStore* _a0, u32* _a1) { cdatastore_read_u32_1405b8520(reinterpret_cast<void*>(_a0), reinterpret_cast<std::uint32_t*>(_a1)); }
 extern void w93e_ds_close_1405b9b60(W93eDataStore* ds, u8** p, i32* pos, i32* fl); // 0x1405B9B60
 extern i32* w91b_quest_cache_get_1406dbef0(void* map, i32* key); // 0x1406DCAF0
 extern void w93e_quest_prep_140c226c0(u8* entry); // 0x140C226C0
@@ -780,21 +781,21 @@ static void W93eDbCacheLoadImpl(W93eDbCache* cache, u32 expected_rec_sz, u32 exp
 
     W93eDataStore hdr{g_w93e_ds_vtbl, stack_buf, 0, -1, 24, 0};
     u32 magic = 0, ver = 0, build = 0, rsz = 0, fmt = 0, stamp = 0;
-    w93e_ds_read_u32_1405b9120(&hdr, &magic);
+    Adapt_cdatastore_read_u32_1405b8520(&hdr, &magic);
     if (magic == cache->magic &&
-        (w93e_ds_read_u32_1405b9120(&hdr, &ver), ver == w93e_cache_ver_1406f0a80()) &&
-        (w93e_ds_read_u32_1405b9120(&hdr, &build), build == static_cast<u32>(w93e_cache_build_1402b9190())) &&
-        (w93e_ds_read_u32_1405b9120(&hdr, &rsz), rsz == expected_rec_sz) &&
-        (w93e_ds_read_u32_1405b9120(&hdr, &fmt), fmt == expected_ver)) {
-        w93e_ds_read_u32_1405b9120(&hdr, &stamp);
+        (Adapt_cdatastore_read_u32_1405b8520(&hdr, &ver), ver == w93e_cache_ver_1406f0a80()) &&
+        (Adapt_cdatastore_read_u32_1405b8520(&hdr, &build), build == static_cast<u32>(w93e_cache_build_1402b9190())) &&
+        (Adapt_cdatastore_read_u32_1405b8520(&hdr, &rsz), rsz == expected_rec_sz) &&
+        (Adapt_cdatastore_read_u32_1405b8520(&hdr, &fmt), fmt == expected_ver)) {
+        Adapt_cdatastore_read_u32_1405b8520(&hdr, &stamp);
         cache->stamp = stamp;
         bool need_reset = true;
         if (w93e_file_read_1411cbe30(fh, stack_buf, 8, &nread)) {
             for (;;) {
                 W93eDataStore rhd{g_w93e_ds_vtbl, buf, 0, -1, nread, 0};
                 u32 rec_id = 0, rec_len = 0;
-                w93e_ds_read_u32_1405b9120(&rhd, &rec_id);
-                w93e_ds_read_u32_1405b9120(&rhd, &rec_len);
+                Adapt_cdatastore_read_u32_1405b8520(&rhd, &rec_id);
+                Adapt_cdatastore_read_u32_1405b8520(&rhd, &rec_len);
                 if (!rec_id) {
                     need_reset = false;
                     if (rhd.flags != -1) w93e_ds_close_1405b9b60(&rhd, &rhd.data, &rhd.read_pos, &rhd.flags);

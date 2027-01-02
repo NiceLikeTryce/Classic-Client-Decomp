@@ -122,8 +122,10 @@ struct W97aPair {
 };
 
 // ---- Canonical Repo Externs (REAL_VA = IDA_VA + 0xC00) ----
-extern void* blz_alloc_tagged_14020a0e0(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
+static inline void* Adapt_blz_alloc_tagged_14020a0e0(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4) { return blz_alloc_tagged_14020a0e0(static_cast<std::size_t>(_a0), static_cast<std::size_t>(_a1), _a2, _a3, _a4); }
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern void w92_memmove_1404ffe30(void* dst, const void* src, std::size_t n); // 0x1404FFE30
 extern void pb_str_reserve_1401feb10(PbSmallStr* s, std::uint64_t cap); // 0x1401FF710
@@ -174,7 +176,8 @@ extern void presence_entity_copy_141e3bf70(void* dst, const void* src); // 0x141
 extern void w97a_rp_cb_141c31830(); // 0x141C31830
 extern void w97a_rp_send_141e4d720(void* ctx, void* opts, void* buf, W97aCbSlot* cb); // 0x141E4D720
 extern void pb_rb_find_slot_140394840(W97aRbTree* t, void* out, const W97aSmallStr* key); // 0x140395440
-extern void tact_rb_rebalance_14036e720(W97aRbTree* t, W97aRbNode* n); // 0x14036F320
+extern "C" void tact_rb_rebalance_14036e720(void* tree, void* node); // 0x14036F320
+static inline void Adapt_tact_rb_rebalance_14036e720(W97aRbTree* _a0, W97aRbNode* _a1) { tact_rb_rebalance_14036e720(reinterpret_cast<void*>(_a0), reinterpret_cast<void*>(_a1)); }
 extern void* pb_log_append_str_1403ccbf0(void* s, const void* str); // 0x1403CD7F0
 extern W97aSmallStr* pb_str_concat_140397870(W97aSmallStr* out, const W97aSmallStr* prefix, const W97aSmallStr* name); // 0x140398470
 extern std::uint8_t w97a_db_add_sym_142250960(W97aRbTree* t, const W97aSmallStr* full, const W97aPair* val); // 0x142250960
@@ -354,7 +357,7 @@ void AuroraRichPresenceOnContentHandle(void* self, const void* eid_src, const u8
     opts[128] = 1;
     i32 mode = 2; std::memcpy(opts + 40, &mode, 4);
     const char* file = "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\WoW\\Source\\WowBattleNet\\AuroraRichPresence.cpp";
-    auto* buf = static_cast<u8*>(blz_alloc_tagged_14020a0e0(216, 11, file, w97a_fnv1a_tail(file + 1), 270));
+    auto* buf = static_cast<u8*>(Adapt_blz_alloc_tagged_14020a0e0(216, 11, file, w97a_fnv1a_tail(file + 1), 270));
     if (buf) {
         std::memset(buf, 0, 216);
         std::memcpy(buf, &g_w97a_rp_vt0, 8);
@@ -393,7 +396,7 @@ bool SimpleDescDbAddFile(W97aRbTree* self, const u8* file_proto, const W97aPair*
     bool inserted = false;
     if (ins.slot) {
         const char* tag = ".?AU?$rb_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@U?$pair@PEBXH@2@@blz@@@blz@@";
-        auto* n = static_cast<W97aRbNode*>(w57a_AllocTagged(sizeof(W97aRbNode), 11, tag, w97a_fnv1a_full(tag), -6, 0));
+        auto* n = static_cast<W97aRbNode*>(Adapt_w57a_AllocTagged(sizeof(W97aRbNode), 11, tag, w97a_fnv1a_full(tag), -6, 0));
         if (n) {
             pb_str_ctor_len_140200210(reinterpret_cast<PbSmallStr*>(&n->key), key.data, key.len);
             n->pair_a = val->a; n->pair_b = val->b;
@@ -407,7 +410,7 @@ bool SimpleDescDbAddFile(W97aRbTree* self, const u8* file_proto, const W97aPair*
             if (ins.parent == self->leftmost && ins.slot == &ins.parent->left) self->leftmost = n;
             if (ins.parent == self->rightmost && ins.slot == &ins.parent->right) self->rightmost = n;
         }
-        tact_rb_rebalance_14036e720(self, n);
+        Adapt_tact_rb_rebalance_14036e720(self, n);
         inserted = true;
     }
     if (static_cast<i64>(key.cap_flags) >= 0) w57a_SMemFree(key.data, ".D", -6);
@@ -472,7 +475,7 @@ void ClubInitDefaultSubscriptions(u8* self) {
             std::memcpy(attr + 32, &type, 4);
             W97aSmallStr* s = nullptr; std::memcpy(&s, attr + 24, 8);
             if (s == g_w96f_pb_empty) {
-                s = static_cast<W97aSmallStr*>(blz_alloc_tagged_14020a0e0(sizeof(W97aSmallStr), 11, file, w97a_fnv1a_tail(file + 1), 2213));
+                s = static_cast<W97aSmallStr*>(Adapt_blz_alloc_tagged_14020a0e0(sizeof(W97aSmallStr), 11, file, w97a_fnv1a_tail(file + 1), 2213));
                 if (s) { s->data = s->inline_buf; s->len = 0; s->cap_flags = 0x800000000000000FULL; s->inline_buf[0] = '\0'; }
                 std::memcpy(attr + 24, &s, 8);
             }
@@ -514,7 +517,7 @@ void ClubInitDefaultSubscriptions(u8* self) {
         void* inner = nullptr; std::memcpy(&inner, mid_buf + 24, 8);
         if (!inner) {
             const char* mfile = "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Battle.net.aurora\\include\\bgs\\low\\pb\\client\\club_member_id.pb.h";
-            void* m = blz_alloc_tagged_14020a0e0(32, 11, mfile, w97a_fnv1a_tail(mfile + 1), 167);
+            void* m = Adapt_blz_alloc_tagged_14020a0e0(32, 11, mfile, w97a_fnv1a_tail(mfile + 1), 167);
             inner = m ? w95n_fr_ent_init_141da1a60(m) : nullptr;
             std::memcpy(mid_buf + 24, &inner, 8);
         }

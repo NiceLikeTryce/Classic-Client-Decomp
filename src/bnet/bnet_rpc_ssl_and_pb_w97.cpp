@@ -117,9 +117,12 @@ struct W97eAttr {
 };
 
 // Shared canonical externs
-extern void* blz_alloc_tagged_14020a0e0(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
-extern void w57a_SMemFree(void* ptr, std::uint64_t tag, std::uint32_t line); // 0x14020BD90
+extern "C" void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
+static inline void* Adapt_blz_alloc_tagged_14020a0e0(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4) { return blz_alloc_tagged_14020a0e0(static_cast<std::size_t>(_a0), static_cast<std::size_t>(_a1), _a2, _a3, _a4); }
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
+extern "C" void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
+static inline void Adapt_w57a_SMemFree(void* _a0, std::uint64_t _a1, std::uint32_t _a2) { w57a_SMemFree(_a0, reinterpret_cast<const char*>(_a1), static_cast<i32>(_a2)); }
 extern void blz_free_14020a400(void* ptr); // 0x14020B000
 extern void blz_free_sized_14020a260(void* ptr, std::size_t size); // 0x14020AE60
 extern void w92_memmove_1404ffe30(void* dst, const void* src, std::size_t n); // 0x1404FFE30
@@ -225,7 +228,7 @@ static void destroy_cb_e(W97eCbSlot* cb) noexcept {
     using DtorFn = void (*)(void*, u32);
     reinterpret_cast<DtorFn>((*reinterpret_cast<void***>(target))[0])(target, 0u);
     if (raw & 1u) {
-        w57a_SMemFree(reinterpret_cast<void*>(raw & ~1ull), 0u, 0xFFFFFFFAu);
+        Adapt_w57a_SMemFree(reinterpret_cast<void*>(raw & ~1ull), 0u, 0xFFFFFFFAu);
     }
     cb->vtbl = 1u;
 }
@@ -260,9 +263,9 @@ void ProtobufAddDescRoleTypes() {
     pb_startup_checks_e(kRoleTypesFile, 122, 123);
     pb_add_generated_file_142200b70(&g_w97e_role_file_14289efe0, 448);
     pb_register_desc_cb_14220e950("bgs/low/pb/client/role_types.proto", w97e_role_cb_141ea7d70);
-    void* m1 = blz_alloc_tagged_14020a0e0(136, 11, kRoleTypesFile, fnv1a_tail(kRoleTypesFile), 141);
+    void* m1 = Adapt_blz_alloc_tagged_14020a0e0(136, 11, kRoleTypesFile, fnv1a_tail(kRoleTypesFile), 141);
     g_w97e_role_def1_14329bbc8 = m1 ? w97e_role_init1_141ea4f00(m1) : nullptr;
-    void* m2 = blz_alloc_tagged_14020a0e0(136, 11, kRoleTypesFile, fnv1a_tail(kRoleTypesFile), 142);
+    void* m2 = Adapt_blz_alloc_tagged_14020a0e0(136, 11, kRoleTypesFile, fnv1a_tail(kRoleTypesFile), 142);
     g_w97e_role_def2_14329bbd0 = m2 ? w97e_role_init2_141ea4fd0(m2) : nullptr;
     pb_atexit_reg_1403cd570(w97e_role_shutdown_141ea7de0);
 }
@@ -271,7 +274,7 @@ void ProtobufAddDescRoleTypes() {
 void* JamJSONBnetChallengeFactory(i32 opcode) {
     u32 h = fnv1a_tail(kJamChallFile);
     if (opcode == 15020) {
-        auto* p = static_cast<u8*>(w57a_AllocTagged(216, 3, kJamChallFile, h, 33, 0));
+        auto* p = static_cast<u8*>(Adapt_w57a_AllocTagged(216, 3, kJamChallFile, h, 33, 0));
         *w97_at<u64>(p, 152) = 0;
         *w97_at<u32>(p, 160) = 0;
         p[164] = 0;
@@ -283,13 +286,13 @@ void* JamJSONBnetChallengeFactory(i32 opcode) {
         return p;
     }
     if (opcode == 15021) {
-        auto* p = static_cast<u8*>(w57a_AllocTagged(32, 3, kJamChallFile, h, 34, 0));
+        auto* p = static_cast<u8*>(Adapt_w57a_AllocTagged(32, 3, kJamChallFile, h, 34, 0));
         std::memset(p + 8, 0, 24);
         *reinterpret_cast<void**>(p) = &g_w97e_jam_vft2_142975a40;
         return p;
     }
     if (opcode == 15022) {
-        auto* p = static_cast<u8*>(w57a_AllocTagged(336, 3, kJamChallFile, h, 35, 0));
+        auto* p = static_cast<u8*>(Adapt_w57a_AllocTagged(336, 3, kJamChallFile, h, 35, 0));
         p[73] = 0;
         p[8] = 0;
         *reinterpret_cast<void**>(p) = &g_w97e_jam_vft3_142975a70;
@@ -318,14 +321,14 @@ void PresenceSetBoolAttribute(i32* id_ptr, u8 flag) {
 
     W97ePtrVec vec{};
     pb_rep_reserve_1403cdfb0(&vec);
-    void* m = blz_alloc_tagged_14020a0e0(40, 11, kRepFieldFile, fnv1a_tail(kRepFieldFile), 364);
+    void* m = Adapt_blz_alloc_tagged_14020a0e0(40, 11, kRepFieldFile, fnv1a_tail(kRepFieldFile), 364);
     auto* attr = static_cast<W97eAttr*>(m ? w96b_rep_a_ctor_141e53830(m) : nullptr);
     vec.data[vec.size++] = attr;
     ++vec.cap;
     w97e_attr_set_name_141bbe650(attr, g_w97e_attr_name_142bcbf78);
     attr->has_bits |= 2u;
     if (!attr->value) {
-        void* vm = blz_alloc_tagged_14020a0e0(96, 11, kAttrTypesFile, fnv1a_tail(kAttrTypesFile), 1012);
+        void* vm = Adapt_blz_alloc_tagged_14020a0e0(96, 11, kAttrTypesFile, fnv1a_tail(kAttrTypesFile), 1012);
         attr->value = static_cast<u8*>(vm ? presence_val_ctor_141e52d40(vm) : nullptr);
     }
     *w97_at<u32>(attr->value, 16) |= 0x80u;
@@ -374,7 +377,7 @@ void* PbReflectionAddInt64(const u8* refl, u8* msg, const W97eFieldDesc* field, 
             rep->total_size = new_cap;
             i32 bytes = (static_cast<u64>(new_cap) > (0xFFFFFFFFull / 8ull)) ? -1 : (new_cap * 8);
             void* old_ptr = rep->data;
-            void* new_ptr = blz_alloc_tagged_14020a0e0(bytes, 11, kRepFieldFile, fnv1a_tail(kRepFieldFile), 816);
+            void* new_ptr = Adapt_blz_alloc_tagged_14020a0e0(bytes, 11, kRepFieldFile, fnv1a_tail(kRepFieldFile), 816);
             rep->data = static_cast<i64*>(new_ptr);
             if (old_ptr) {
                 w92_memmove_1404ffe30(new_ptr, old_ptr, static_cast<std::size_t>(rep->current_size) * 8u);
@@ -396,7 +399,7 @@ bool ClubSendMemberActionRequest(u8* self, const void* club_id, u64 target_id, u
     auto* req = reinterpret_cast<W97eClubReq2*>(req_buf);
     req->has_bits |= 1u;
     if (!req->club_id) {
-        void* m = blz_alloc_tagged_14020a0e0(40, 11, kClubReqFile, fnv1a_tail(kClubReqFile), 12985);
+        void* m = Adapt_blz_alloc_tagged_14020a0e0(40, 11, kClubReqFile, fnv1a_tail(kClubReqFile), 12985);
         req->club_id = m ? club_id_ctor_141d8fdc0(m) : nullptr;
     }
     club_id_copy_141d8ffa0(req->club_id, club_id);
@@ -480,7 +483,7 @@ void* PbDescGetMessageOptionField(void* a1, void* opt_out, void* desc_msg) {
     w97e_find_nested_sym_1421fe890(tables, &res, file_desc, &name, 2);
     u8* field = (res.ok && !res.field[52]) ? res.field : nullptr;
     if (static_cast<i64>(name.cap) >= 0) {
-        w57a_SMemFree(name.data, reinterpret_cast<u64>(g_w97e_str_tag_142be49a0), 0xFFFFFFFAu);
+        Adapt_w57a_SMemFree(name.data, reinterpret_cast<u64>(g_w97e_str_tag_142be49a0), 0xFFFFFFFAu);
     }
     if (!field) {
         u8 lb[72]{};
@@ -519,7 +522,7 @@ bool SslFilterIsPublicTrustAnchor(void** self) {
             }
         }
         if (static_cast<i64>(pk.cap) >= 0) {
-            w57a_SMemFree(pk.data, reinterpret_cast<u64>(g_w97e_str_tag_142be49a0), 0xFFFFFFFAu);
+            Adapt_w57a_SMemFree(pk.data, reinterpret_cast<u64>(g_w97e_str_tag_142be49a0), 0xFFFFFFFAu);
         }
     } else {
         void* sink = aurora_log_sink_141e4fa70(nullptr);
@@ -540,7 +543,7 @@ bool SslFilterIsPublicTrustAnchor(void** self) {
         }
     }
     if (static_cast<i64>(raw.cap) >= 0) {
-        w57a_SMemFree(raw.data, reinterpret_cast<u64>(g_w97e_ssl_tag_142be8428), 0xFFFFFFFAu);
+        Adapt_w57a_SMemFree(raw.data, reinterpret_cast<u64>(g_w97e_ssl_tag_142be8428), 0xFFFFFFFAu);
     }
     return found;
 }
@@ -553,7 +556,7 @@ void RpcConnectionSetFilterConfig(u8* self, const void* cfg, i32 mode, u32 flags
         u8 merged[104]{};
         w97e_rpc_cfg_copy_141f5c8b0(merged, w97e_rpc_def_cfg_141f614c0());
         w97e_rpc_cfg_merge_141f5d9c0(merged, cfg);
-        void* m = blz_alloc_tagged_14020a0e0(312, 11, kRpcConnFile, h, 1165);
+        void* m = Adapt_blz_alloc_tagged_14020a0e0(312, 11, kRpcConnFile, h, 1165);
         void* next = m ? w97e_rpc_filter_ctor_141f608e0(m, self, merged, flags) : nullptr;
         void* old = *slot;
         *slot = next;
@@ -563,7 +566,7 @@ void RpcConnectionSetFilterConfig(u8* self, const void* cfg, i32 mode, u32 flags
         }
         w97e_rpc_cfg_dtor_141f5cb20(merged);
     } else {
-        void* m = blz_alloc_tagged_14020a0e0(312, 11, kRpcConnFile, h, 1169);
+        void* m = Adapt_blz_alloc_tagged_14020a0e0(312, 11, kRpcConnFile, h, 1169);
         void* next = m ? w97e_rpc_filter_ctor_141f608e0(m, self, cfg, flags) : nullptr;
         void* old = *slot;
         *slot = next;
@@ -581,7 +584,7 @@ void RpcConnectionSetFilterConfig(u8* self, const void* cfg, i32 mode, u32 flags
         w97e_rpc_ext_dtor_141f61f10(old);
         blz_free_sized_14020a260(old, 32);
     } else if (mode == 1 && !*ext_slot) {
-        void* m = blz_alloc_tagged_14020a0e0(32, 11, kRpcConnFile, h, 1177);
+        void* m = Adapt_blz_alloc_tagged_14020a0e0(32, 11, kRpcConnFile, h, 1177);
         void* next = m ? w97e_rpc_ext_ctor_14027d1e0(m) : nullptr;
         void* old = *ext_slot;
         *ext_slot = next;
@@ -597,7 +600,7 @@ void ProtobufAddDescFlowControlRules() {
     if (g_w97e_flow_once_142caf7d0) return;
     g_w97e_flow_once_142caf7d0 = 1;
     pb_startup_checks_e(kFlowCtrlFile, 35, 36);
-    auto* m = static_cast<u8*>(blz_alloc_tagged_14020a0e0(88, 11, kFlowCtrlFile, fnv1a_tail(kFlowCtrlFile), 39));
+    auto* m = static_cast<u8*>(Adapt_blz_alloc_tagged_14020a0e0(88, 11, kFlowCtrlFile, fnv1a_tail(kFlowCtrlFile), 39));
     if (m) {
         *w97_at<u64>(m, 16) = 0;
         *w97_at<u8*>(m, 8) = m + 32;

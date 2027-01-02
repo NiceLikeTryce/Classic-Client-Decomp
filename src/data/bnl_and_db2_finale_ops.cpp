@@ -258,7 +258,9 @@ extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, st
 extern void db2_range_copy_140238650(const Db2RangeQuery* src, Db2RangeResult* dst); // 0x140239250
 extern void db2_node_cleanup_14026d360(Db2ListNode* node, std::int32_t flag); // 0x14026DF60
 extern void db2_node_base_dtor_140270180(void* base); // 0x140270D80
-extern void bnl_cert_c_copy_14027d160(void* dst, const void* src); // 0x14027DD60
+struct PbSmallStr;
+extern "C" void bnl_cert_c_copy_14027d160(PbSmallStr* dst, PbSmallStr* src); // 0x14027DD60
+static inline void Adapt_bnl_cert_c_copy_14027d160(void* _a0, const void* _a1) { bnl_cert_c_copy_14027d160(reinterpret_cast<PbSmallStr*>(_a0), reinterpret_cast<PbSmallStr*>(const_cast<void*>(static_cast<const void*>(_a1)))); }
 extern void tel_metric_base_merge_1403b52a0(void* dst, const void* src); // 0x1403B5EA0
 extern void tact_lock_init_1404e0d20(void* lock); // 0x1404E1920
 extern void bnl_istream_detach_1404f1760(void** slot); // 0x1404F2360
@@ -370,7 +372,7 @@ void BnlCertInfoVecAssign(BnlCertVec* dst, BnlCertVec* src) {
         const BnlCertInfo& s = src->data[i];
         bnl_cert_part_copy_141fa6010(d.part_a, s.part_a);
         bnl_cert_part_copy_141fa6010(d.part_b, s.part_b);
-        bnl_cert_c_copy_14027d160(d.part_c, s.part_c);
+        Adapt_bnl_cert_c_copy_14027d160(d.part_c, s.part_c);
         d.extra_a = s.extra_a;
         d.extra_b = s.extra_b;
         d.vec_data = 0;

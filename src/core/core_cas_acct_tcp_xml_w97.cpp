@@ -63,8 +63,10 @@ struct W97iXmlMem {
     void* free_fn;
 };
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
-extern void w57a_SMemFree(void* ptr, std::uint64_t tag, std::uint32_t line); // 0x14020BD90
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
+extern "C" void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
+static inline void Adapt_w57a_SMemFree(void* _a0, std::uint64_t _a1, std::uint32_t _a2) { w57a_SMemFree(_a0, reinterpret_cast<const char*>(_a1), static_cast<i32>(_a2)); }
 extern void blz_free_sized_14020a260(void* ptr, std::size_t size); // 0x14020AE60
 extern void dx12_desc_lock_1404e1320(void* lock); // 0x1404E1F20
 extern void dx12_desc_unlock_1404e1360(void* lock); // 0x1404E1F60
@@ -139,7 +141,7 @@ bool CasOpenFileHandle(const void* file_id, void** out_handle, u8 flags) {
             *reinterpret_cast<i32*>(tls + 568) = 2;
             i64 h = w93e_file_open_1411ca960(path, 0x80000000u, 1, 3, 0);
             if (h == -1) return false;
-            auto* rec = static_cast<u8*>(w57a_AllocTagged(40, 10, kCasFile, fnv1a_tail(kCasFile), 2943, 0));
+            auto* rec = static_cast<u8*>(Adapt_w57a_AllocTagged(40, 10, kCasFile, fnv1a_tail(kCasFile), 2943, 0));
             *reinterpret_cast<i32*>(rec) = 1;
             *reinterpret_cast<i64*>(rec + 8) = h;
             *out_handle = rec;
@@ -188,7 +190,7 @@ void AccountDataOnDownloadComplete(u8* msg) {
         void* heap = nullptr;
         void* dst = nullptr;
         if (out_len >= 0x1000u) {
-            heap = w57a_AllocTagged(static_cast<i32>(out_len + 1u), 3, kAcctDataFile, fnv1a_tail(kAcctDataFile), 388, 0);
+            heap = Adapt_w57a_AllocTagged(static_cast<i32>(out_len + 1u), 3, kAcctDataFile, fnv1a_tail(kAcctDataFile), 388, 0);
             dst = heap;
         } else {
             dst = _alloca(static_cast<std::size_t>(out_len) + 1u);
@@ -200,7 +202,7 @@ void AccountDataOnDownloadComplete(u8* msg) {
             static_cast<u8*>(dst)[out_len] = 0;
             w97i_acct_apply_1402bda20(slot, dst, dec_len);
         }
-        w57a_SMemFree(heap, reinterpret_cast<u64>(kAcctDataFile), 400);
+        Adapt_w57a_SMemFree(heap, reinterpret_cast<u64>(kAcctDataFile), 400);
     }
     entry[73] = 1;
 }
@@ -208,7 +210,7 @@ void AccountDataOnDownloadComplete(u8* msg) {
 // 0x1411DD7E0 (446B) [IDA 0x1411DCBE0]
 bool OsTcpEnqueueWrite(u64* self, void* buf, void* cb, u32 len, void* ctx) {
     auto* node = static_cast<W97iTcpNode*>(
-        w57a_AllocTagged(80, 19, kOsTcpFile, fnv1a_tail(kOsTcpFile), 5000, 0));
+        Adapt_w57a_AllocTagged(80, 19, kOsTcpFile, fnv1a_tail(kOsTcpFile), 5000, 0));
     std::memset(node, 0, 52);
     node->buf = buf;
     node->ctx = ctx;
@@ -239,7 +241,7 @@ bool OsTcpEnqueueWrite(u64* self, void* buf, void* cb, u32 len, void* ctx) {
 // 0x140982FE0 (445B) [IDA 0x1409823E0]
 W97iXmlDoc* XmlTreeParseBuffer(const char* buf, u32 len, void* err_log, const char* filename) {
     auto* doc = static_cast<W97iXmlDoc*>(
-        w57a_AllocTagged(32, 1, kXmlTreeFile, fnv1a_tail(kXmlTreeFile), 139, 0));
+        Adapt_w57a_AllocTagged(32, 1, kXmlTreeFile, fnv1a_tail(kXmlTreeFile), 139, 0));
     doc->root = nullptr;
     doc->cur = nullptr;
     doc->err_log = err_log;

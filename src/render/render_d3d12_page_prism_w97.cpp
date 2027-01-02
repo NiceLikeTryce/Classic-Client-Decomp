@@ -49,7 +49,8 @@ inline u32 fnv1a_tail_u(const char* s) noexcept {
     return h;
 }
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern void blz_free_sized_14020a260(void* ptr, std::size_t size); // 0x14020AE60
 extern void dx12_heap_free_range_140427fc0(void* mgr, std::uint64_t offset, std::uint64_t size); // 0x140428BC0
@@ -82,7 +83,7 @@ u8* D3D12CreateBufferPage(u8* dev, i8 kind) {
     auto* vec = reinterpret_cast<u64*>(dev + vec_off);
 
     u8* page = static_cast<u8*>(
-        w57a_AllocTagged(168, 13, kD3d12File, fnv1a_tail_u(kD3d12File), 4442, 0));
+        Adapt_w57a_AllocTagged(168, 13, kD3d12File, fnv1a_tail_u(kD3d12File), 4442, 0));
     std::memset(page, 0, 168);
     *w97_at<u64>(page, 16) = reinterpret_cast<u64>(page + 8);
     *w97_at<u64>(page, 24) = reinterpret_cast<u64>(page + 8);
@@ -165,7 +166,7 @@ u8* D3D12CreateBufferPage(u8* dev, i8 kind) {
 // 0x140410BF0 (586B) [IDA 0x14040FFF0]
 u64* PrismCreateComputeCommandList(u64* dev, u64* out_ptr, u64 arg) {
     u64 init_args[2]{ arg, dev[162] };
-    void* mem = w57a_AllocTagged(9488, 13, kPrismFile, fnv1a_tail_u(kPrismFile), 999, 0);
+    void* mem = Adapt_w57a_AllocTagged(9488, 13, kPrismFile, fnv1a_tail_u(kPrismFile), 999, 0);
     u64 cl = reinterpret_cast<u64>(w97u_prism_cl_ctor_140408830(mem));
     w97u_prism_cl_init_1404561c0(reinterpret_cast<void*>(cl), init_args);
 
@@ -179,7 +180,7 @@ u64* PrismCreateComputeCommandList(u64* dev, u64* out_ptr, u64 arg) {
         u64 new_cap = cap + (half >= 1 ? half : 1);
         dev[274] ^= (cap_tagged ^ new_cap) & 0x7FFFFFFFFFFFFFFFull;
         auto* na = static_cast<u64*>(
-            w57a_AllocTagged(static_cast<i32>(8 * new_cap), 11, kComputeListTag, fnv1a_tail_u(kComputeListTag), -6, 0));
+            Adapt_w57a_AllocTagged(static_cast<i32>(8 * new_cap), 11, kComputeListTag, fnv1a_tail_u(kComputeListTag), -6, 0));
         if (arr && len) {
             std::memcpy(na, arr, sizeof(u64) * static_cast<std::size_t>(len));
         }

@@ -35,7 +35,8 @@ static constexpr const char* kDbcH =
 
 extern u8 w91c_unit_kind_1413e9d90(); // 0x1413EA990
 extern std::uint8_t* w90c_taxi_pick_141484700(const void* g, std::uint32_t flag, const char* file, std::int32_t line); // 0x141485300
-extern std::uint8_t* w90_spell_get_record_1408644b0(void* db, std::uint32_t id, std::int32_t a, void* found); // 0x1408644B0
+extern "C" void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
+static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std::uint32_t _a1, std::int32_t _a2, void* _a3) { return reinterpret_cast<std::uint8_t*>(w90_spell_get_record_1408644b0(_a0, static_cast<u32>(_a1), static_cast<u64>(_a2), reinterpret_cast<char*>(_a3))); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern void w97ai_so_flag_141a4ff00(void* so, std::int32_t flag); // 0x141A50B00
 extern std::uint32_t w92d_missile_resolve_14110ef70(std::uint32_t spell, std::uint32_t alt, void* g, void* out); // 0x14110EF70
@@ -142,7 +143,7 @@ void Db2UpdateAreaTriggerSpellVisuals(u8* at) {
             bool match = ok && c0 == 9u && db2_read_col(row, 24, 1, 24, ok) == 13u && ok;
             if (match || w93a_sv_has_a_142376d90(row)) {
                 u8 found = 0;
-                u8* sv = w90_spell_get_record_1408644b0(&g_w97an_db_sv_142cd3a00, w93a_sv_kit_1410b7ef0(row), 0, &found);
+                u8* sv = Adapt_w90_spell_get_record_1408644b0(&g_w97an_db_sv_142cd3a00, w93a_sv_kit_1410b7ef0(row), 0, &found);
                 u64 z[2]{};
                 if (w93a_sv_match2_1410f1530(guid, z, sv)) w97aq_at_apply_1413241b0(at, row);
             }

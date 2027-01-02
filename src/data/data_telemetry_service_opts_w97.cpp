@@ -87,8 +87,10 @@ static_assert(offsetof(W97dSvcOpts, retry) == 528, "retry");
 static_assert(offsetof(W97dSvcOpts, time_src) == 544, "time_src");
 
 // Canonical externs
-extern void* blz_alloc_tagged_14020a0e0(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
-extern void w57a_SMemFree(void* ptr, std::uint64_t tag, std::uint32_t line); // 0x14020BD90
+extern "C" void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
+static inline void* Adapt_blz_alloc_tagged_14020a0e0(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4) { return blz_alloc_tagged_14020a0e0(static_cast<std::size_t>(_a0), static_cast<std::size_t>(_a1), _a2, _a3, _a4); }
+extern "C" void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
+static inline void Adapt_w57a_SMemFree(void* _a0, std::uint64_t _a1, std::uint32_t _a2) { w57a_SMemFree(_a0, reinterpret_cast<const char*>(_a1), static_cast<i32>(_a2)); }
 extern void tact_str_assign_140200320(void* dst, const char* src, std::size_t len); // 0x140200F20
 extern std::int32_t telemetry_log_level_140372970(); // 0x140373570
 extern void telemetry_log_msg_1404ea0c0(const char* tag, std::int32_t level, const char* file, std::int32_t line, const char* fmt, ...); // 0x1404EACC0
@@ -142,7 +144,7 @@ static void assign_shared_ctrl(W97dShared* slot, void* ptr, W97dRefCtrl* ctrl) n
 }
 
 static W97dRefCtrl* alloc_ctrl(i32 bytes, void* vft) noexcept {
-    auto* p = static_cast<W97dRefCtrl*>(blz_alloc_tagged_14020a0e0(bytes, 11, kSharedPtrFile, fnv1a_tail(kSharedPtrFile), 920));
+    auto* p = static_cast<W97dRefCtrl*>(Adapt_blz_alloc_tagged_14020a0e0(bytes, 11, kSharedPtrFile, fnv1a_tail(kSharedPtrFile), 920));
     if (!p) return nullptr;
     p->strong = 1;
     p->weak = 1;
@@ -152,10 +154,10 @@ static W97dRefCtrl* alloc_ctrl(i32 bytes, void* vft) noexcept {
 
 static void free_url_parts(W97dUrlParts* parts) noexcept {
     if (static_cast<i64>(parts->b.cap) >= 0) {
-        w57a_SMemFree(const_cast<char*>(parts->b.data), reinterpret_cast<u64>(g_w97d_tag_142be49a0), 0xFFFFFFFAu);
+        Adapt_w57a_SMemFree(const_cast<char*>(parts->b.data), reinterpret_cast<u64>(g_w97d_tag_142be49a0), 0xFFFFFFFAu);
     }
     if (static_cast<i64>(parts->a.cap) >= 0) {
-        w57a_SMemFree(const_cast<char*>(parts->a.data), reinterpret_cast<u64>(g_w97d_tag_142be49a0), 0xFFFFFFFAu);
+        Adapt_w57a_SMemFree(const_cast<char*>(parts->a.data), reinterpret_cast<u64>(g_w97d_tag_142be49a0), 0xFFFFFFFAu);
     }
 }
 

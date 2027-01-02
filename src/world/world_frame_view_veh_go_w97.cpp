@@ -113,11 +113,13 @@ static __m128 xform_pt(const W97kMat4& m, const float pt[3], const float origin[
         _mm_add_ps(_mm_mul_ps(z, m.row[2]), m.row[3]));
 }
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w97k_mat_load_141a4e5a0(void* scene, W97kMat4* out); // 0x141A4F1A0
 extern std::uint8_t* w97p_cam_cur_14194ac40(); // 0x14194B840
 extern std::uint8_t w97k_is_special_mode_1416d9a80(); // 0x1416DA680
-extern void w97ak_vec_store_14159a530(W97kVec3* dst, const __m128* src); // 0x14159B130
+extern "C" void w97ak_vec_store_14159a530(float* out, const __m128* v); // 0x14159B130
+static inline void Adapt_w97ak_vec_store_14159a530(W97kVec3* _a0, const __m128* _a1) { w97ak_vec_store_14159a530(reinterpret_cast<float*>(_a0), _a1); }
 extern i32 w91c_now_ms_14097aa80(); // 0x14097B680
 extern std::uint8_t w97k_include_all_1410c5660(); // 0x1410C6260
 extern bool aurora_fs_available_14020a9a0(); // 0x14020B5A0
@@ -163,7 +165,8 @@ extern void w97k_reg_ev_141480850(void* fn, void* ctx); // 0x141481450
 extern void w97k_ev_cb_141ba7240(); // 0x141BA7E40
 extern void w97k_wf_init_x_141ba6d70(void* wf, void* a); // 0x141BA7970
 extern void w97k_wf_init_y_141ba6c80(void* wf, void* a); // 0x141BA7880
-extern std::uint8_t* w90_spell_get_record_1408644b0(void* db, std::uint32_t id, std::uint32_t a, void* ctx); // 0x1408644B0
+extern "C" void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
+static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std::uint32_t _a1, std::uint32_t _a2, void* _a3) { return reinterpret_cast<std::uint8_t*>(w90_spell_get_record_1408644b0(_a0, static_cast<u32>(_a1), static_cast<u64>(_a2), reinterpret_cast<char*>(_a3))); }
 extern std::uint32_t w97k_db2_u32a_141b9c0c0(void* rec); // 0x141B9CCC0
 extern std::uint32_t w97k_db2_u32b_141b9beb0(void* rec); // 0x141B9CAB0
 extern void w97k_apply_far_141567430(std::uint32_t a, std::uint32_t b); // 0x141568030
@@ -272,8 +275,8 @@ W97kGuid* WorldFrameRaycastEntities(u8* wf, W97kGuid* out_guid, const float p0[3
     W97kVec3 a{}, b{};
     __m128 ta = xform_pt(mat, p0, orig);
     __m128 tb = xform_pt(mat, p1, orig);
-    w97ak_vec_store_14159a530(&a, &ta);
-    w97ak_vec_store_14159a530(&b, &tb);
+    Adapt_w97ak_vec_store_14159a530(&a, &ta);
+    Adapt_w97ak_vec_store_14159a530(&b, &tb);
 
     u32 now = w91c_now_ms_14097aa80();
     u8 inc_all = w97k_include_all_1410c5660();
@@ -448,7 +451,7 @@ u8* WorldFrameCtor(u8* wf) {
     w97k_wf_sub_g_1408cab60(wf + 40, 1);
     std::memset(wf + 1164, 0, 13392);
 
-    void* cam = w57a_AllocTagged(968, 1, kWorldFrameFile, fnv1a_tail(kWorldFrameFile), 2055, 0);
+    void* cam = Adapt_w57a_AllocTagged(968, 1, kWorldFrameFile, fnv1a_tail(kWorldFrameFile), 2055, 0);
     *w97_at<void*>(wf, 14560) = w97k_wf_cam_ctor_141956210(cam);
     *w97_at<u32>(wf, 848) = 5;
     w97k_scene_set_cb1_141a52900(reinterpret_cast<void*>(w97k_wf_tick_cb_141ba3240));
@@ -473,7 +476,7 @@ u8* WorldFrameCtor(u8* wf) {
     w97k_wf_init_y_141ba6c80(wf, nullptr);
 
     u64 key = 532916;
-    u8* rec = w90_spell_get_record_1408644b0(g_w97k_db_far_142cef940, 0, 0, &key);
+    u8* rec = Adapt_w90_spell_get_record_1408644b0(g_w97k_db_far_142cef940, 0, 0, &key);
     u32 fa = 0, fb = 0;
     if (rec) {
         fb = w97k_db2_u32a_141b9c0c0(rec + 20);
@@ -528,7 +531,7 @@ u8* WorldViewCtor(u8* wv, void* a2, void* a3, i32 flags) {
     *w97_at<void*>(wv, 16) = a3;
     std::memset(wv + 48, 0, 136);
     *w97_at<u64>(wv, 192) = 0;
-    void* inner = w57a_AllocTagged(66840, 39, kWorldViewFile, fnv1a_tail(kWorldViewFile), 138, 0);
+    void* inner = Adapt_w57a_AllocTagged(66840, 39, kWorldViewFile, fnv1a_tail(kWorldViewFile), 138, 0);
     *w97_at<void*>(wv, 200) = w97k_wv_inner_ctor_141b61420(inner, wv);
     *w97_at<void*>(wv, 24) = a2;
     *w97_at<u32>(wv, 40) = (flags & 4) ? 2u : ((static_cast<u32>(flags) >> 1) & 1u);
@@ -550,7 +553,7 @@ bool VehiclePassengerUpdate(u8* vp) {
     if ((mode == 2 || mode == 5) && (vp[24] & 1u) == 0) return true;
     u32 rec_id = *w97_at<u32>(vp, 116);
     u8 key_tmp = 0;
-    u8* rec = rec_id ? w90_spell_get_record_1408644b0(g_w97k_db_veh_142ccbe50, rec_id, 0, &key_tmp) : nullptr;
+    u8* rec = rec_id ? Adapt_w90_spell_get_record_1408644b0(g_w97k_db_veh_142ccbe50, rec_id, 0, &key_tmp) : nullptr;
     bool has_g64 = (*w97_at<u64>(vp, 64) >> 58) != 0;
     u8* host = w90_taxi_lookup_141484770(reinterpret_cast<const W97kGuid*>(vp + (has_g64 ? 56 : 40)), 8, kVehPassFile, has_g64 ? 1457 : 1459);
     *w97_at<u32>(vp, 24) &= ~0x10u;

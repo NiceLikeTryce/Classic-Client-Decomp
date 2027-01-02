@@ -90,7 +90,8 @@ static __m128 mul_row(const __m128& v, const W97vMat4& m) noexcept {
         _mm_add_ps(_mm_mul_ps(z, m.row[2]), _mm_mul_ps(w, m.row[3])));
 }
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
 extern std::uint8_t* w90c_taxi_pick_141484700(const void* g, std::uint32_t flag, const char* file, std::int32_t line); // 0x141485300
 extern bool aurora_fs_available_14020a9a0(); // 0x14020B5A0
@@ -103,7 +104,7 @@ extern std::uint8_t* w97v_item_owner_1413bdf20(void* obj); // 0x1413BEB20
 
 extern void w96e_cs_mkdir_1411ca7f0(const char* dir, std::int32_t a, std::int32_t b); // 0x1411CA7F0
 extern void w96e_cs_log_open_14020e4d0(const char* path, std::uint32_t flags, void** out); // 0x14020E4D0
-extern void w96e_cs_log_write_14020f6a0(void* log, const char* msg); // 0x14020F6A0
+extern "C" void w96e_cs_log_write_14020f6a0(void* log, const char* fmt, ...); // 0x14020F6A0
 extern void* w94c_cvar_reg_1406cde40(const char* name, const char* desc, std::int32_t flags, const char* def, void (*cb)(), std::int32_t a, std::int32_t b, void* c, std::int32_t d); // 0x1406CDE40
 extern void w97v_mt_particles_cb_141115950(); // 0x141116550
 extern void w97v_m2_sub_init_141114900(std::uint32_t a, std::uint32_t b); // 0x141115500
@@ -237,7 +238,7 @@ void M2CacheInitialize(u32 flags, u32 pool_arg, u32 log_flags) {
     }
 
     if (!g_w97v_cache_inst_142f41bf8) {
-        void* mem = w57a_AllocTagged(56072, 18, kM2CacheFile, fnv1a_tail_v(kM2CacheFile), 1438, 0);
+        void* mem = Adapt_w57a_AllocTagged(56072, 18, kM2CacheFile, fnv1a_tail_v(kM2CacheFile), 1438, 0);
         u8* inst = w97v_cache_ctor_141151bd0(mem, &g_w97v_link_off_142ba5cd0, 9);
         u8 flag = (w97v_has_d3d_1403e2db0() && (g_w97v_cache_flags_142ba5ce8 & 0x80000000000ull) == 0) ? 1 : 0;
         w97v_cache_cfg_1411614c0(inst, 9, 0, 0, flag);

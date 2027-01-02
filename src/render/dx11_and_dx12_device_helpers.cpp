@@ -476,7 +476,8 @@ extern void gx_dev_base_ctor_1403ea9b0(void* dev, std::uint8_t flag); // 0x1403E
 extern void gx_swap_init_1403eac60(void* dst, const void* cfg, std::uint32_t id); // 0x1403EB860
 extern void gx_fatal_1403ecb90(const char* msg); // 0x1403ED790
 extern void gx_on_nc_paint_1403ecd30(void* dev); // 0x1403ED930
-extern void gx_hr_error_1403ef760(void* dev, std::int32_t hr, const char* msg); // 0x1403F0360
+extern "C" void gx_hr_error_1403ef760(void* dev, std::uint32_t hr, const char* msg); // 0x1403F0360
+static inline void Adapt_gx_hr_error_1403ef760(void* _a0, std::int32_t _a1, const char* _a2) { gx_hr_error_1403ef760(_a0, static_cast<std::uint32_t>(_a1), _a2); }
 extern void* gx_factory4_get_1403ef790(void* dev); // 0x1403F0390
 extern void* gx_factory6_get_1403ef7b0(void* dev); // 0x1403F03B0
 extern std::uint32_t* gx_window_size_1403ef7c0(std::uint32_t* out, std::uint64_t hwnd); // 0x1403F03C0
@@ -640,7 +641,7 @@ void** Dx12CreateQueryHeap(Dx12Device* dev, void** out, std::uint8_t type, std::
     auto** qv = reinterpret_cast<D3D12DeviceQueryVtbl**>(dev->d3d12_dev);
     const std::int32_t hr = (*qv)->create_query_heap(qv, &desc, g_dx12_iid_query_heap_1426BA3F0, &heap);
     if (hr < 0) {
-        gx_hr_error_1403ef760(dev, hr, "CreateQueryHeap Failed");
+        Adapt_gx_hr_error_1403ef760(dev, hr, "CreateQueryHeap Failed");
         *out = nullptr;
     } else {
         *out = heap;
@@ -1199,7 +1200,7 @@ bool Dx12AllocatePlacedTexture(
         void* native_heap = nullptr;
         const std::int32_t hr = dev->d3d12_dev->vtbl->create_heap(dev->d3d12_dev, &hdesc, g_dx12_iid_heap_1426BA728, &native_heap);
         if (hr < 0) {
-            gx_hr_error_1403ef760(dev, hr, "CreateHeap failed");
+            Adapt_gx_hr_error_1403ef760(dev, hr, "CreateHeap failed");
             if (native_heap != nullptr) {
                 static_cast<ComObj*>(native_heap)->vtbl->release(native_heap);
             }
@@ -1246,7 +1247,7 @@ bool Dx12AllocatePlacedTexture(
             }
             ok = true;
         } else {
-            gx_hr_error_1403ef760(dev, hr, "CreatePlacedResource failed");
+            Adapt_gx_hr_error_1403ef760(dev, hr, "CreatePlacedResource failed");
             tex->heap = nullptr;
         }
         if (res != nullptr) {

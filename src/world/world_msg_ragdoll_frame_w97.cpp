@@ -101,12 +101,19 @@ struct W97pMat4 {
 };
 static_assert(sizeof(W97pMat4) == 64, "W97pMat4 size");
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern std::uint8_t* w97p_map_find_1402874f0(const void* map, const void* key); // 0x1402880F0
-extern void w57b_LogBegin(void* log, const char* file, std::int32_t line); // 0x1403E0430
-extern void w57b_LogEnd(void* log); // 0x1403E0700
-extern void w57b_LogFlush(void* log); // 0x1403DEBD0
+struct TactLogBuf;
+extern "C" void w57b_LogBegin(TactLogBuf* buf, const char* file, i32 line); // 0x1403E0430
+static inline void Adapt_w57b_LogBegin(void* _a0, const char* _a1, std::int32_t _a2) { w57b_LogBegin(reinterpret_cast<TactLogBuf*>(_a0), _a1, static_cast<i32>(_a2)); }
+struct TactLogBuf;
+extern "C" void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
+static inline void Adapt_w57b_LogEnd(void* _a0) { w57b_LogEnd(reinterpret_cast<TactLogBuf*>(_a0)); }
+struct TactLogBuf;
+extern "C" void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
+static inline void Adapt_w57b_LogFlush(void* _a0) { w57b_LogFlush(reinterpret_cast<TactLogBuf*>(_a0)); }
 
 extern std::uint16_t* w97p_ragdoll_skel_1401fe590(void* ctx); // 0x1401FF190
 extern void w97p_phys_rel_joint_1423dee10(void* ptr); // 0x1423DFA10
@@ -153,7 +160,8 @@ extern std::uint64_t w97p_scene_ctx_140491a80(void* scene); // 0x140492680
 extern void w97p_scene_set_zone_14238c3e0(std::uint64_t ctx, std::uint32_t zone); // 0x14238CFE0
 extern std::uint8_t* w91b_active_player_141268af0(); // 0x1412696F0
 extern std::uint32_t w97p_unit_zone_14099cf80(std::uint64_t data); // 0x14099DB80
-extern std::uint8_t* w90_spell_get_record_1408644b0(void* db, std::uint32_t id, std::int32_t a, void* found); // 0x1408644B0
+extern "C" void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
+static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std::uint32_t _a1, std::int32_t _a2, void* _a3) { return reinterpret_cast<std::uint8_t*>(w90_spell_get_record_1408644b0(_a0, static_cast<u32>(_a1), static_cast<u64>(_a2), reinterpret_cast<char*>(_a3))); }
 extern std::uint32_t w97p_zone_flags_14099c950(const void* rec, std::int32_t idx); // 0x14099D550
 extern u16 w93b_ts_sub_14099d640(const void* rec); // 0x14099D640
 extern double w97p_zone_scale_141b9c2d0(const void* rec); // 0x141B9CED0
@@ -230,9 +238,9 @@ void MessageSerializerOnImeCompositionRangeChanged(u8* self, const u32* msg) {
         reinterpret_cast<u64>(w97p_map_find_1402874f0(msg, &k_to)) == end) {
         char buf[560]{};
         W97pLogMsg log{ 0, "Received ImeCompositionRangeChanged with missing fields.", buf, 512, 0, 4, 0, "BNL_Browser" };
-        w57b_LogBegin(&log, kMsgSerFile, 791);
-        w57b_LogEnd(&log);
-        w57b_LogFlush(&log);
+        Adapt_w57b_LogBegin(&log, kMsgSerFile, 791);
+        Adapt_w57b_LogEnd(&log);
+        Adapt_w57b_LogFlush(&log);
         return;
     }
 
@@ -263,7 +271,7 @@ void MessageSerializerOnImeCompositionRangeChanged(u8* self, const u32* msg) {
             u64 new_cap = cap + (half >= 1 ? half : 1);
             vec_cap_tagged ^= (vec_cap_tagged ^ new_cap) & 0x7FFFFFFFFFFFFFFFull;
             auto* nb = static_cast<W97pRect*>(
-                w57a_AllocTagged(static_cast<i32>(16 * new_cap), 11, kRectTag, fnv1a_tail_p(kRectTag), -6, 0));
+                Adapt_w57a_AllocTagged(static_cast<i32>(16 * new_cap), 11, kRectTag, fnv1a_tail_p(kRectTag), -6, 0));
             if (vec && vec_len) {
                 std::memcpy(nb, vec, sizeof(W97pRect) * static_cast<std::size_t>(vec_len));
             }
@@ -289,9 +297,9 @@ void MessageSerializerOnImeCompositionRangeChanged(u8* self, const u32* msg) {
     } else {
         char buf[560]{};
         W97pLogMsg log{ 0, "Received ImeCompositionRangeChanged with invalid character_bounds fields.", buf, 512, 0, 4, 0, "BNL_Browser" };
-        w57b_LogBegin(&log, kMsgSerFile, 804);
-        w57b_LogEnd(&log);
-        w57b_LogFlush(&log);
+        Adapt_w57b_LogBegin(&log, kMsgSerFile, 804);
+        Adapt_w57b_LogEnd(&log);
+        Adapt_w57b_LogFlush(&log);
     }
 
     if ((vec_cap_tagged & 0x8000000000000000ull) == 0 && vec) {
@@ -576,11 +584,11 @@ void WorldFrameUpdateSystems(u8* wf) {
 
     if (u8* u = w91b_active_player_141268af0(); u != nullptr) {
         u8 found = 0;
-        u8* rec = w90_spell_get_record_1408644b0(g_w97p_zone_db2_142d16540, get_unit_zone(), 0, &found);
+        u8* rec = Adapt_w90_spell_get_record_1408644b0(g_w97p_zone_db2_142d16540, get_unit_zone(), 0, &found);
         if (rec) {
             u16 parent = w93b_ts_sub_14099d640(rec + 8);
             if ((w97p_zone_flags_14099c950(rec + 8, 0) & 0x2000u) == 0 && parent) {
-                rec = w90_spell_get_record_1408644b0(g_w97p_zone_db2_142d16540, parent, 0, &found);
+                rec = Adapt_w90_spell_get_record_1408644b0(g_w97p_zone_db2_142d16540, parent, 0, &found);
             }
             if (rec) {
                 float target = static_cast<float>(w97p_zone_scale_141b9c2d0(rec + 8)) * 2.0f + 1.0f;
@@ -596,15 +604,15 @@ void WorldFrameUpdateSystems(u8* wf) {
     if (u8* u = w91b_active_player_141268af0(); u != nullptr) {
         u32 z = get_unit_zone();
         u8 found = 0;
-        u8* rec = w90_spell_get_record_1408644b0(g_w97p_zone_db2_142d16540, z, 0, &found);
+        u8* rec = Adapt_w90_spell_get_record_1408644b0(g_w97p_zone_db2_142d16540, z, 0, &found);
         if (rec) {
             u16 parent = w93b_ts_sub_14099d640(rec + 8);
             if ((w97p_zone_flags_14099c950(rec + 8, 0) & 0x40000000u) == 0 && parent && !w97p_zone_amb_141b9a780(rec + 8)) {
                 z = parent;
-                rec = w90_spell_get_record_1408644b0(g_w97p_zone_db2_142d16540, z, 0, &found);
+                rec = Adapt_w90_spell_get_record_1408644b0(g_w97p_zone_db2_142d16540, z, 0, &found);
             }
             if (rec && g_w97p_last_zone_1432539f0 != z) {
-                if (u8* old_rec = w90_spell_get_record_1408644b0(g_w97p_zone_db2_142d16540, g_w97p_last_zone_1432539f0, 0, &found)) {
+                if (u8* old_rec = Adapt_w90_spell_get_record_1408644b0(g_w97p_zone_db2_142d16540, g_w97p_last_zone_1432539f0, 0, &found)) {
                     w97p_amb_exit_141ac9460(w97p_zone_amb_141b9a780(old_rec + 8));
                 }
                 w97p_amb_enter_141ac8c60(w97p_zone_amb_141b9a780(rec + 8));

@@ -332,7 +332,7 @@ extern void w95k_fatal_1402054f0(u32 code); // 0x1402054F0
 extern float w95k_atof_14052a4a0(const char* s); // 0x14052A4A0
 extern void* w95k_gx_grow_1403f9950(); // 0x1403F9950
 extern void* w95k_gx_alloc_1403fca90(void* dev, u32 sz); // 0x1403FCA90
-extern void gx_log_hr_1403ef760(void* ren, std::uint32_t hr, const char* msg); // 0x1403F0360
+extern void gx_hr_error_1403ef760(void* ren, std::uint32_t hr, const char* msg); // 0x1403F0360
 extern void w95k_con_log_1406cfa20(u32 lvl, const char* fmt, ...); // 0x1406CFA20
 extern u8 w95k_cas_read_1405aea90(u32 id, void** out, i32* sz, i32 a, i32 b); // 0x1405AEA90
 extern void w95k_cas_err_1405ace10(char* out, u64 cap); // 0x1405ACE10
@@ -751,7 +751,7 @@ void* GxD3d11AllocConstantBuffer(W95kGxDevice* dev, u8 stage, u32 slot, u32 size
         std::memcpy(&p, mapped, 8);
         return p + off;
     }
-    gx_log_hr_1403ef760(&g_w95k_gx_log, hr, "ShaderConstantBufferLock Map failed");
+    gx_hr_error_1403ef760(&g_w95k_gx_log, hr, "ShaderConstantBufferLock Map failed");
     return ensure_scratch(size, 3781);
 }
 

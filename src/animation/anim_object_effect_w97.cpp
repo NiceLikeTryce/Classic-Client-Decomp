@@ -85,8 +85,10 @@ struct W97oStartArg {
     W97oEntry* entry;
 };
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
-extern std::uint8_t* w90_spell_get_record_1408644b0(void* db, std::uint32_t id, std::int32_t a, void* out_found); // 0x1408644B0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
+extern "C" void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
+static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std::uint32_t _a1, std::int32_t _a2, void* _a3) { return reinterpret_cast<std::uint8_t*>(w90_spell_get_record_1408644b0(_a0, static_cast<u32>(_a1), static_cast<u64>(_a2), reinterpret_cast<char*>(_a3))); }
 extern void w97o_grp_init_14138a820(void* map, std::uint64_t cap); // 0x14138B420
 extern void w97o_grp_rehash_14138a0c0(void* map); // 0x14138ACC0
 extern W97oEntry** w97o_inner_get_141384020(void* map, std::uint32_t* key); // 0x141384C20
@@ -110,7 +112,7 @@ extern void w97an_oe_post_141387610(void* grp_rec, void* self, W97oEntry* entry)
 // 0x14138989C (1294B) [IDA 0x141388C9C]
 void ObjectEffectTriggerLooping(u64* self, u32 effect_id, i32 group_id) {
     u8 found = 0;
-    u8* rec = w90_spell_get_record_1408644b0(g_w97o_effect_db2_142cde0a0, effect_id, 0, &found);
+    u8* rec = Adapt_w90_spell_get_record_1408644b0(g_w97o_effect_db2_142cde0a0, effect_id, 0, &found);
     if (!rec) return;
 
     auto** buckets = reinterpret_cast<W97oGroupNode**>(self[7]);
@@ -129,7 +131,7 @@ void ObjectEffectTriggerLooping(u64* self, u32 effect_id, i32 group_id) {
     W97oGroupNode* grp = *slot;
     if (!grp) {
         grp = static_cast<W97oGroupNode*>(
-            w57a_AllocTagged(static_cast<i32>(sizeof(W97oGroupNode)), 11, kGroupNodeTag, fnv1a_tail_o(kGroupNodeTag), -6, 0));
+            Adapt_w57a_AllocTagged(static_cast<i32>(sizeof(W97oGroupNode)), 11, kGroupNodeTag, fnv1a_tail_o(kGroupNodeTag), -6, 0));
         if (grp) {
             grp->next = buckets[bidx];
             grp->group_id = group_id;
@@ -178,7 +180,7 @@ void ObjectEffectTriggerLooping(u64* self, u32 effect_id, i32 group_id) {
     }
 
     auto* e = static_cast<W97oEntry*>(
-        w57a_AllocTagged(static_cast<i32>(sizeof(W97oEntry)), 3, kObjEffFile, fnv1a_tail_o(kObjEffFile), 919, 0));
+        Adapt_w57a_AllocTagged(static_cast<i32>(sizeof(W97oEntry)), 3, kObjEffFile, fnv1a_tail_o(kObjEffFile), 919, 0));
     e->next = nullptr;
     e->prev = nullptr;
     e->handle = 0;
@@ -199,7 +201,7 @@ void ObjectEffectTriggerLooping(u64* self, u32 effect_id, i32 group_id) {
     u32 gid = w97o_db2_group_id_141384f80(rec + 12);
     if (gid) {
         u32 tmp_id = 0;
-        u8* gr = w90_spell_get_record_1408644b0(g_w97o_group_db2_142cdf5f0, gid, 0, &tmp_id);
+        u8* gr = Adapt_w90_spell_get_record_1408644b0(g_w97o_group_db2_142cdf5f0, gid, 0, &tmp_id);
         if (gr && gr[16] && gr[17] && gr[18]) {
             grp_rec = gr;
             grp_val = static_cast<i32>(gr[16]);
@@ -211,7 +213,7 @@ void ObjectEffectTriggerLooping(u64* self, u32 effect_id, i32 group_id) {
     w97an_oe_ins_141383750(self + 10, attach_out, &arg);
 
     if (e->owner && e->started <= 0) {
-        u8* r2 = w90_spell_get_record_1408644b0(g_w97o_effect_db2_142cde0a0, e->effect_id, 0, &found);
+        u8* r2 = Adapt_w90_spell_get_record_1408644b0(g_w97o_effect_db2_142cde0a0, e->effect_id, 0, &found);
         if (r2) {
             W97oRecKey rk{ *reinterpret_cast<u64*>(r2), *reinterpret_cast<i32*>(r2 + 8), 0 };
             u32 sslot = w97o_db2_slot_1413843c0(r2 + 12);

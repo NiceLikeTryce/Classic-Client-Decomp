@@ -159,8 +159,10 @@ struct W97bPresGroupTmp {
 };
 
 // Shared externs (canonical repo names)
-extern void* blz_alloc_tagged_14020a0e0(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
-extern void w57a_SMemFree(void* ptr, std::uint64_t tag, std::uint32_t line); // 0x14020BD90
+extern "C" void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
+static inline void* Adapt_blz_alloc_tagged_14020a0e0(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4) { return blz_alloc_tagged_14020a0e0(static_cast<std::size_t>(_a0), static_cast<std::size_t>(_a1), _a2, _a3, _a4); }
+extern "C" void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
+static inline void Adapt_w57a_SMemFree(void* _a0, std::uint64_t _a1, std::uint32_t _a2) { w57a_SMemFree(_a0, reinterpret_cast<const char*>(_a1), static_cast<i32>(_a2)); }
 extern void blz_free_14020a400(void* ptr); // 0x14020B000
 extern void w92_memmove_1404ffe30(void* dst, const void* src, std::size_t n); // 0x1404FFE30
 extern void tact_str_assign_140200320(void* dst, const char* src, std::size_t len); // 0x140200F20
@@ -249,7 +251,7 @@ static void destroy_cb_slot(W97bCbSlot* cb) noexcept {
     auto vtbl = *reinterpret_cast<void***>(target);
     reinterpret_cast<DtorFn>(vtbl[0])(target, 0u);
     if ((raw & 1u) != 0u) {
-        w57a_SMemFree(reinterpret_cast<void*>(raw & ~1ull), 0u, 0xFFFFFFFAu);
+        Adapt_w57a_SMemFree(reinterpret_cast<void*>(raw & ~1ull), 0u, 0xFFFFFFFAu);
     }
     *reinterpret_cast<u64*>(cb) = 1u;
 }
@@ -273,7 +275,7 @@ static void pb_startup_checks(const char* file, i32 line_started, i32 line_compl
 }
 
 static void* alloc_pb_proto_hdr(i32 size, const char* file, i32 line, void* vft) noexcept {
-    u8* p = static_cast<u8*>(blz_alloc_tagged_14020a0e0(size, 11, file, fnv1a_tail(file), line));
+    u8* p = static_cast<u8*>(Adapt_blz_alloc_tagged_14020a0e0(size, 11, file, fnv1a_tail(file), line));
     if (!p) return nullptr;
     *reinterpret_cast<void**>(p) = vft;
     atl_buf_mgr_ctor_140210770(p + 8);
@@ -283,7 +285,7 @@ static void* alloc_pb_proto_hdr(i32 size, const char* file, i32 line, void* vft)
 static void* ensure_pres_field(W97bPresOp* op) noexcept {
     op->has_bits |= 1u;
     if (!op->field) {
-        void* mem = blz_alloc_tagged_14020a0e0(40, 11, kPresTypesFile, fnv1a_tail(kPresTypesFile), 981);
+        void* mem = Adapt_blz_alloc_tagged_14020a0e0(40, 11, kPresTypesFile, fnv1a_tail(kPresTypesFile), 981);
         op->field = mem ? static_cast<W97bPresField*>(presence_field_ctor_141e56620(mem)) : nullptr;
     }
     return op->field;
@@ -316,14 +318,14 @@ bool ClubSendRequestWithOptA(void* self, const void* club_id, u64 member_id, u8 
     auto* req = reinterpret_cast<W97bClubReq*>(req_buf);
     req->has_bits |= 1u;
     if (!req->club_id) {
-        void* m = blz_alloc_tagged_14020a0e0(40, 11, kClubReqFile, fnv1a_tail(kClubReqFile), 8953);
+        void* m = Adapt_blz_alloc_tagged_14020a0e0(40, 11, kClubReqFile, fnv1a_tail(kClubReqFile), 8953);
         req->club_id = m ? club_id_ctor_141d8fdc0(m) : nullptr;
     }
     club_id_copy_141d8ffa0(req->club_id, club_id);
     req->has_bits |= 6u;
     req->member_id = member_id;
     if (!req->opt_msg) {
-        void* m = blz_alloc_tagged_14020a0e0(104, 11, kClubReqFile, fnv1a_tail(kClubReqFile), 9018);
+        void* m = Adapt_blz_alloc_tagged_14020a0e0(104, 11, kClubReqFile, fnv1a_tail(kClubReqFile), 9018);
         req->opt_msg = m ? w97b_club_opt_a_ctor_141dd7e10(m) : nullptr;
     }
     w97b_club_opt_a_copy_141ddb690(req->opt_msg, opt_a);
@@ -344,14 +346,14 @@ bool ClubSendRequestWithOptB(void* self, const void* club_id, u64 member_id, u8 
     auto* req = reinterpret_cast<W97bClubReq*>(req_buf);
     req->has_bits |= 1u;
     if (!req->club_id) {
-        void* m = blz_alloc_tagged_14020a0e0(40, 11, kClubReqFile, fnv1a_tail(kClubReqFile), 9063);
+        void* m = Adapt_blz_alloc_tagged_14020a0e0(40, 11, kClubReqFile, fnv1a_tail(kClubReqFile), 9063);
         req->club_id = m ? club_id_ctor_141d8fdc0(m) : nullptr;
     }
     club_id_copy_141d8ffa0(req->club_id, club_id);
     req->has_bits |= 6u;
     req->member_id = member_id;
     if (!req->opt_msg) {
-        void* m = blz_alloc_tagged_14020a0e0(64, 11, kClubReqFile, fnv1a_tail(kClubReqFile), 9128);
+        void* m = Adapt_blz_alloc_tagged_14020a0e0(64, 11, kClubReqFile, fnv1a_tail(kClubReqFile), 9128);
         req->opt_msg = m ? w97b_club_opt_b_ctor_141dd7cd0(m) : nullptr;
     }
     w97b_club_opt_b_copy_141ddb610(req->opt_msg, opt_b);
@@ -449,7 +451,7 @@ void* PbReflectionAddFloat(const u8* refl, u8* msg, const W97bFieldDesc* field, 
             rep->total_size = new_cap;
             i32 bytes = (static_cast<u64>(new_cap) > (0xFFFFFFFFull / 4ull)) ? -1 : (new_cap * 4);
             void* old_ptr = rep->data;
-            void* new_ptr = blz_alloc_tagged_14020a0e0(bytes, 11, kRepFieldFile, fnv1a_tail(kRepFieldFile), 816);
+            void* new_ptr = Adapt_blz_alloc_tagged_14020a0e0(bytes, 11, kRepFieldFile, fnv1a_tail(kRepFieldFile), 816);
             rep->data = static_cast<float*>(new_ptr);
             if (old_ptr) {
                 w92_memmove_1404ffe30(new_ptr, old_ptr, static_cast<std::size_t>(rep->current_size) * 4u);
@@ -539,7 +541,7 @@ void PresenceSendFieldUpdate(void* value_src, void* ctx_arg) {
     auto* req = reinterpret_cast<W97bPresReq*>(req_buf);
     req->has_bits |= 1u;
     if (!req->entity) {
-        void* m = blz_alloc_tagged_14020a0e0(40, 11, kPresSvcFile, fnv1a_tail(kPresSvcFile), 1307);
+        void* m = Adapt_blz_alloc_tagged_14020a0e0(40, 11, kPresSvcFile, fnv1a_tail(kPresSvcFile), 1307);
         req->entity = m ? presence_entity_ctor_141e3bbc0(m) : nullptr;
     }
     presence_entity_copy_141e3bf70(req->entity, &g_w97b_pres_entity_143254390);
@@ -547,7 +549,7 @@ void PresenceSendFieldUpdate(void* value_src, void* ctx_arg) {
     auto* field = static_cast<W97bPresField*>(ensure_pres_field(op));
     field->has_bits |= 1u;
     if (!field->key) {
-        void* m = blz_alloc_tagged_14020a0e0(48, 11, kPresTypesFile, fnv1a_tail(kPresTypesFile), 895);
+        void* m = Adapt_blz_alloc_tagged_14020a0e0(48, 11, kPresTypesFile, fnv1a_tail(kPresTypesFile), 895);
         field->key = m ? presence_key_ctor_141e566b0(m) : nullptr;
     }
     W97bPresGroupTmp tmp{};
@@ -558,7 +560,7 @@ void PresenceSendFieldUpdate(void* value_src, void* ctx_arg) {
     auto* field2 = static_cast<W97bPresField*>(ensure_pres_field(op));
     field2->has_bits |= 2u;
     if (!field2->value) {
-        void* m = blz_alloc_tagged_14020a0e0(96, 11, kPresTypesFile, fnv1a_tail(kPresTypesFile), 936);
+        void* m = Adapt_blz_alloc_tagged_14020a0e0(96, 11, kPresTypesFile, fnv1a_tail(kPresTypesFile), 936);
         field2->value = m ? presence_val_ctor_141e52d40(m) : nullptr;
     }
     w97b_pres_val_set_141bbe730(field2->value, value_src);

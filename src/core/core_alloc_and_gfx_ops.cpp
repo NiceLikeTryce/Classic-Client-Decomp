@@ -187,7 +187,7 @@ extern double str_to_num_14020cb30(const char* s); // 0x14020CB30
 extern void str_split_tok_14020cc10(const char** cur, char* out, std::size_t cap, const char* delim, std::uint64_t zero); // 0x14020CC10
 extern const char* gx_tex_name_14031b8b0(const GxTexDesc* tex); // 0x14031C4B0
 extern void gx_log_err_1403e3f30(const char* fmt, ...); // 0x1403E4B30
-extern void gx_log_hr_1403ef760(void* ren, std::uint32_t hr, const char* msg); // 0x1403F0360
+extern void gx_hr_error_1403ef760(void* ren, std::uint32_t hr, const char* msg); // 0x1403F0360
 extern bool d3d11_create_srv_1403fb730(D3d11Renderer* ren, GxTexDesc* tex, std::uint64_t* desc, void* api, void* out); // 0x1403FC330
 extern bool d3d11_create_srv_alt_1403fb8b0(D3d11Renderer* ren, GxTexDesc* tex, std::uint64_t* desc, void* api, void* out); // 0x1403FC4B0
 extern bool d3d11_create_rtv_1403fba40(D3d11Renderer* ren, GxTexDesc* tex, std::uint64_t* desc, void* api, void* out); // 0x1403FC640
@@ -420,7 +420,7 @@ bool D3d11CreateTexture(D3d11Renderer* ren, GxTexDesc* tex) {
         desc[6] = bind;
         hr = ren->device->vtbl->create_tex3d(ren->device, desc, nullptr, &api);
         if (hr < 0 || api == nullptr) {
-            gx_log_hr_1403ef760(ren, static_cast<std::uint32_t>(hr), "CreateTexture3D failed");
+            gx_hr_error_1403ef760(ren, static_cast<std::uint32_t>(hr), "CreateTexture3D failed");
             if (hr != static_cast<std::int32_t>(0x887A0005u)) {
                 const char* name = gx_tex_name_14031b8b0(tex);
                 gx_log_err_1403e3f30(
@@ -447,7 +447,7 @@ bool D3d11CreateTexture(D3d11Renderer* ren, GxTexDesc* tex) {
         hr = ren->device->vtbl->create_tex1d(ren->device, desc, nullptr, &api);
         err_msg = "CreateTexture1D failed";
         if (hr < 0 || api == nullptr) {
-            gx_log_hr_1403ef760(ren, static_cast<std::uint32_t>(hr), err_msg);
+            gx_hr_error_1403ef760(ren, static_cast<std::uint32_t>(hr), err_msg);
             return false;
         }
     } else {
@@ -477,7 +477,7 @@ bool D3d11CreateTexture(D3d11Renderer* ren, GxTexDesc* tex) {
         hr = ren->device->vtbl->create_tex2d(ren->device, desc, nullptr, &api);
         err_msg = "TexCreate CreateTexture2D failed";
         if (hr < 0 || api == nullptr) {
-            gx_log_hr_1403ef760(ren, static_cast<std::uint32_t>(hr), err_msg);
+            gx_hr_error_1403ef760(ren, static_cast<std::uint32_t>(hr), err_msg);
             return false;
         }
     }

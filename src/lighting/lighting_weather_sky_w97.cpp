@@ -47,9 +47,12 @@ struct W97aeStr {
     char buf[16];
 };
 
-extern void* w57a_AllocTagged(std::int32_t bytes, std::int32_t tag, const char* file, std::uint32_t hash, std::int32_t line, std::int32_t flags); // 0x14020BCA0
+extern "C" void* w57a_AllocTagged(u64 sz, u32 tag, const char* file, u32 hash, i32 line, u64 flags); // 0x14020BCA0
+static inline void* Adapt_w57a_AllocTagged(std::int32_t _a0, std::int32_t _a1, const char* _a2, std::uint32_t _a3, std::int32_t _a4, std::int32_t _a5) { return w57a_AllocTagged(static_cast<u64>(_a0), static_cast<u32>(_a1), _a2, static_cast<u32>(_a3), static_cast<i32>(_a4), static_cast<u64>(_a5)); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
-extern void pb_str_reserve_1401feb10(void* s, std::uint64_t len); // 0x1401FF710
+struct PbSmallStr;
+extern "C" void pb_str_reserve_1401feb10(PbSmallStr* s, std::uint64_t cap); // 0x1401FF710
+static inline void Adapt_pb_str_reserve_1401feb10(void* _a0, std::uint64_t _a1) { pb_str_reserve_1401feb10(reinterpret_cast<PbSmallStr*>(_a0), _a1); }
 extern std::uint32_t w97m_shared_file_id_1405abfe0(void* key, std::uint32_t flags); // 0x1405ACBE0
 
 extern void w97ae_weather_sub_141a92240(void* sub); // 0x141A92E40
@@ -83,12 +86,12 @@ u8* MapWeatherCtor(u8* self, u64 owner) {
     *w97_at<u32>(self, 4900) = 0x7F7FFFFFu;
 
     auto* grid = static_cast<u64*>(
-        w57a_AllocTagged(224, 39, kWeatherFile, fnv1a_tail_ae(kWeatherFile), 2060, 0));
+        Adapt_w57a_AllocTagged(224, 39, kWeatherFile, fnv1a_tail_ae(kWeatherFile), 2060, 0));
     grid[0] = 0; grid[1] = 0; grid[2] = 0;
     u64* slot = grid + 3;
     for (i32 i = 0; i < 25; ++i) {
         auto* tile = static_cast<u64*>(
-            w57a_AllocTagged(4104, 39, kWeatherFile, fnv1a_tail_ae(kWeatherFile), 2941, 0));
+            Adapt_w57a_AllocTagged(4104, 39, kWeatherFile, fnv1a_tail_ae(kWeatherFile), 2941, 0));
         tile[512] = 0xFFFFD8F1FFFFD8F1ull;
         for (i32 j = 0; j < 512; ++j) tile[j] = 0x7F7FFFFF7F7FFFFFull;
         *slot++ = reinterpret_cast<u64>(tile);
@@ -110,7 +113,7 @@ u8* DNOverrideSkyRegister(u64* mgr, char* path, i32 prio, i32 zone_id) {
     key.ptr = key.buf;
     key.cap_tagged = 0x800000000000000Full;
     u64 klen = std::strlen(key_buf);
-    pb_str_reserve_1401feb10(&key, klen);
+    Adapt_pb_str_reserve_1401feb10(&key, klen);
     if (klen) std::memcpy(key.ptr, key_buf, static_cast<std::size_t>(klen));
     key.ptr[klen] = 0;
     key.len = klen;
@@ -135,7 +138,7 @@ u8* DNOverrideSkyRegister(u64* mgr, char* path, i32 prio, i32 zone_id) {
     if (found_node) {
         sky = *w97_at<u8*>(found_node, 48);
     } else {
-        sky = static_cast<u8*>(w57a_AllocTagged(128, 39, kSkyFile, fnv1a_tail_ae(kSkyFile), 171, 0));
+        sky = static_cast<u8*>(Adapt_w57a_AllocTagged(128, 39, kSkyFile, fnv1a_tail_ae(kSkyFile), 171, 0));
         std::memset(sky, 0, 128);
         *w97_at<u8*>(sky, 88) = sky + 112;
         *w97_at<u64>(sky, 104) = 0x8000000000000004ull;
