@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90764 / 214094 (42.39%)
-- **Matched bytes (100% byte-exact)**: 11831982 / 39277114 (30.12%)
-- **Logic-verified equivalent**: 5919 functions (6026030 bytes -> **45.47%** total rebuilt)
-- **Work in progress**: 94125 functions (16495228 bytes)
+- **Matched functions (100% byte-exact)**: 90764 / 213759 (42.46%)
+- **Matched bytes (100% byte-exact)**: 11831982 / 39269511 (30.13%)
+- **Logic-verified equivalent**: 6461 functions (6227683 bytes -> **45.99%** total rebuilt)
+- **Work in progress**: 93409 functions (16327576 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1400 | 250624 | 43 | 0 |
+| `` | 1403 | 248326 | 43 | 0 |
 | `src/animation/actor_map_grid.cpp` | 1 | 6345 | 0 | 0 |
 | `src/animation/anim_actor_attach_w97.cpp` | 1 | 1912 | 0 | 0 |
 | `src/animation/anim_actor_scene_cache_w97.cpp` | 4 | 3339 | 0 | 0 |
@@ -50,4 +50,4 @@
 | `src/bnet/bgs_filter_dispatch.cpp` | 26 | 11726 | 0 | 0 |
 | `src/bnet/bgs_flatbuf_senders.cpp` | 18 | 4313 | 18 | 0 |
 | `src/bnet/bgs_notify_senders.cpp` | 24 | 3313 | 24 | 0 |
-| ... (2744 more blocks in `progress.json`) | | | | |
+| ... (3176 more blocks in `progress.json`) | | | | |
