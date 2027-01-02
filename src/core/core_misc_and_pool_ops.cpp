@@ -274,8 +274,8 @@ extern void pb_str_reserve_1401feb10(PbSmallStr* s, std::uint64_t cap); // 0x140
 using i32 = std::int32_t;
 using u32 = std::uint32_t;
 using u64 = std::uint64_t;
-extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void tp_fn_copy_140216170(std::uint64_t* dst, const std::uint64_t* src); // 0x140216D70
 extern void d3d_bind_vb_1403e95a0(D3dCmdList* cmd, std::uint64_t vb, std::uint8_t fmt); // 0x1403EA1A0
 extern void gx_log_hr_1403ef760(void* ren, std::uint32_t hr, const char* msg); // 0x1403F0360
@@ -364,7 +364,7 @@ bool JamTwitterDataAssign(JamTwitterData* dst, const JamTwitterData* src) {
         auto* begin = static_cast<std::uint8_t*>(dst->vec_a.data);
         jam_tw_dtor_141515d30(begin, begin + 32 * dst->vec_a.count, 0);
         if (dst->vec_a.cap >= 0) {
-            sub_14020B190(dst->vec_a.data, kTag, 4294967290ULL);
+            sub_14020B190(dst->vec_a.data, kTag, -6, 0);
             dst->vec_a.data = nullptr;
         }
         jam_tw_copy_1424dbc30(&dst->vec_a, &src->vec_a);
@@ -373,7 +373,7 @@ bool JamTwitterDataAssign(JamTwitterData* dst, const JamTwitterData* src) {
         auto* begin = static_cast<std::uint8_t*>(dst->vec_b.data);
         jam_tw_dtor_141515d30(begin, begin + 32 * dst->vec_b.count, 0);
         if (dst->vec_b.cap >= 0) {
-            sub_14020B190(dst->vec_b.data, kTag, 4294967290ULL);
+            sub_14020B190(dst->vec_b.data, kTag, -6, 0);
             dst->vec_b.data = nullptr;
         }
         jam_tw_copy_1424dbc30(&dst->vec_b, &src->vec_b);
@@ -655,7 +655,7 @@ acquired:
         if (old_obj != nullptr) {
             (*static_cast<TpCallableVtbl**>(old_obj))->destroy(old_obj, 0, 0);
             if ((slot->fn_tag & 1ULL) != 0) {
-                sub_14020B190(old_obj, nullptr, 4294967290ULL);
+                sub_14020B190(old_obj, nullptr, -6, 0);
             }
             slot->fn_tag = 1;
         }
@@ -666,7 +666,7 @@ acquired:
         if (tmp_obj != nullptr) {
             (*static_cast<TpCallableVtbl**>(tmp_obj))->destroy(tmp_obj, 0, 0);
             if ((tmp_fn[0] & 1ULL) != 0) {
-                sub_14020B190(tmp_obj, nullptr, 4294967290ULL);
+                sub_14020B190(tmp_obj, nullptr, -6, 0);
             }
         }
         node = slot->next;
@@ -699,14 +699,14 @@ void XmlAttributeArrayDtor(XmlAttrArray* arr) {
     for (std::uint32_t i = 0; i < arr->count; ++i) {
         XmlAttr& attr = arr->items[i];
         if (static_cast<std::int64_t>(attr.val.cap) >= 0) {
-            sub_14020B190(attr.val.data, ".D", 4294967290ULL);
+            sub_14020B190(attr.val.data, ".D", -6, 0);
         }
         if (static_cast<std::int64_t>(attr.key.cap) >= 0) {
-            sub_14020B190(attr.key.data, ".D", 4294967290ULL);
+            sub_14020B190(attr.key.data, ".D", -6, 0);
         }
     }
     if (arr->items != nullptr) {
-        sub_14020B190(arr->items, ".?AV?$TSFixedArray@VCXMLAttribute@@$07@@", 4294967294ULL);
+        sub_14020B190(arr->items, ".?AV?$TSFixedArray@VCXMLAttribute@@$07@@", -2, 0);
     }
 }
 

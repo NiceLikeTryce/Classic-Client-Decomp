@@ -117,7 +117,7 @@ extern void w97p_phys_rel_bone_1423c44d0(void* bone); // 0x1423C50D0
 extern std::uint32_t w97p_ragdoll_bone_count_14046ba90(void* def); // 0x14046C690
 extern void w97p_bone_vec_resize_1414aefe0(W97pBoneVec* vec, std::uint32_t count); // 0x1414AFBE0
 extern void w97p_phys_set_map_1423dec60(void* dst, void* map, std::uint32_t count); // 0x1423DF860
-extern void* w97p_phys_create_inst_1423d3ce0(const void* desc); // 0x1423D48E0
+extern void* w97p_phys_create_inst_1423d3ce0(const void* desc); // 0x1423D3CE0
 extern void w97p_phys_set_cfg_140468350(void* inst, const void* cfg); // 0x140468F50
 extern void w97p_model_get_xform_141140210(void* model, W97pMat4* out); // 0x141140E10
 extern double w97p_mat_to_quat_1423b6850(const W97pMat4* m); // 0x1423B7450

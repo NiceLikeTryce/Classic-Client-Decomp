@@ -328,8 +328,8 @@ static u32 ReadDb2ColInlineHashU32_14(Db2TableMeta14* (*getMeta)(), const u8* re
 static Db2SmallVecBase12* CollectUiWidgetSourcesImpl14(Db2SmallVecBase12* outVec, i32 widgetId,
                                                        const void* tableObj, const char* typeTag) noexcept {
     extern i32* sub_140238650(Db2RangeQueryBuf14* query, Db2RangeIter14* outIter);                  // 0x140238650
-    extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
-    extern double sub_14020B190(void* ptr, const char* file, u64 line);                             // 0x14020B190
+    extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+    extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 
     auto* vec = reinterpret_cast<Db2WidgetSmallVec14*>(outVec);
     vec->data = vec->inlineBuf;
@@ -368,7 +368,7 @@ static Db2SmallVecBase12* CollectUiWidgetSourcesImpl14(Db2SmallVecBase12* outVec
                 newBuf[i] = vec->data[i];
             }
             if (vec->capFlags >= 0) {
-                sub_14020B190(vec->data, typeTag, 4294967290ULL);
+                sub_14020B190(vec->data, typeTag, -6, 0);
             }
             vec->data = newBuf;
             vec->capFlags = static_cast<std::int64_t>(static_cast<u64>(vec->capFlags) & 0x7FFFFFFFFFFFFFFFULL);
@@ -380,11 +380,11 @@ static Db2SmallVecBase12* CollectUiWidgetSourcesImpl14(Db2SmallVecBase12* outVec
     }
 
     if (iter.capFlags >= 0) {
-        sub_14020B190(iter.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(iter.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         iter.heapPtr = nullptr;
     }
     if (qbuf.capFlags >= 0) {
-        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     return outVec;
 }
@@ -442,7 +442,7 @@ u64 db2_get_bitfield_64(void* metaPtr, const void* recPtr);                     
 i32* sub_140238650(Db2RangeQueryBuf14* query, Db2RangeIter14* outIter);                         // 0x140238650
 void sub_140700CF0(Db2RangeQueryBuf14* query, Db2RangeIter14* outIter);                         // 0x140700CF0
 void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags);        // 0x14020B0A0
-double sub_14020B190(void* ptr, const char* file, u64 line);                                    // 0x14020B190
+void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags);     // 0x14020B190
 
 u32 db2_w5_cu32_1418302d0(const void* rec);                                                     // 0x14182F6D0
 u32 sub_141830290(const void* rec);                                                             // 0x141830290
@@ -584,7 +584,7 @@ Db2SmallVecBase12* Db2CollectLinkedRewardIds(Db2SmallVecBase12* outVec, i32 grou
                                 newBuf[i] = oldBuf[i];
                             }
                             if (outVec->capAndInline >= 0) {
-                                sub_14020B190(oldBuf, aI_3, 4294967290ULL);
+                                sub_14020B190(oldBuf, aI_3, -6, 0);
                             }
                             outVec->data = newBuf;
                             outVec->capAndInline = static_cast<std::int64_t>(
@@ -609,17 +609,17 @@ Db2SmallVecBase12* Db2CollectLinkedRewardIds(Db2SmallVecBase12* outVec, i32 grou
         } while (iter.curIdx != endSentinel.curIdx);
 
         if (endSentinel.capFlags >= 0) {
-            sub_14020B190(endSentinel.heapPtr, kDbcTypesPath, 255);
+            sub_14020B190(endSentinel.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
             endSentinel.heapPtr = nullptr;
         }
     }
 
     if (iter.capFlags >= 0) {
-        sub_14020B190(iter.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(iter.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         iter.heapPtr = nullptr;
     }
     if (qbuf.capFlags >= 0) {
-        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     return outVec;
 }
@@ -662,11 +662,11 @@ double Db2PopulateCharAppearanceFromRec(void* appearanceState, const void* rec) 
 
     double result = 0.0;
     if (iter.capFlags >= 0) {
-        result = sub_14020B190(iter.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(iter.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         iter.heapPtr = nullptr;
     }
     if (qbuf.capFlags >= 0) {
-        result = sub_14020B190(qbuf.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     return result;
 }
@@ -678,7 +678,7 @@ u64 Db2RebuildActiveScenarioHashSet() {
             Db2ChainedHashNode16_14* node = qword_142BB9AB8[i];
             while (node) {
                 Db2ChainedHashNode16_14* next = node->next;
-                sub_14020B190(node, aAuChainedHashN_73, 4294967290ULL);
+                sub_14020B190(node, aAuChainedHashN_73, -6, 0);
                 node = next;
             }
             qword_142BB9AB8[i] = nullptr;
@@ -736,7 +736,7 @@ u64 Db2RebuildActiveScenarioHashSet() {
                 slot = &(*slot)->next;
             }
             if (*slot) {
-                sub_14020B190(newNode, aAuChainedHashN_73, 4294967290ULL);
+                sub_14020B190(newNode, aAuChainedHashN_73, -6, 0);
             } else {
                 newNode->next = nullptr;
                 *slot = newNode;
@@ -752,11 +752,11 @@ u64 Db2RebuildActiveScenarioHashSet() {
     }
 
     if (iter.capFlags >= 0) {
-        sub_14020B190(iter.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(iter.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         iter.heapPtr = nullptr;
     }
     if (qbuf.capFlags >= 0) {
-        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     return sub_1410486D0();
 }
@@ -826,7 +826,7 @@ u8 Db2CollectUiMapHierarchyDetails(u32 uiMapId, Db2OptU32Filter14* mapTypeFilter
                                 newBuf[i] = oldBuf[i];
                             }
                             if (outDetails->capAndInline >= 0) {
-                                sub_14020B190(oldBuf, aAuuimapdetails, 4294967290ULL);
+                                sub_14020B190(oldBuf, aAuuimapdetails, -6, 0);
                             }
                             outDetails->data = newBuf;
                             outDetails->capAndInline = static_cast<std::int64_t>(
@@ -850,17 +850,17 @@ u8 Db2CollectUiMapHierarchyDetails(u32 uiMapId, Db2OptU32Filter14* mapTypeFilter
             } while (iter.curIdx != endSentinel.curIdx);
 
             if (endSentinel.capFlags >= 0) {
-                sub_14020B190(endSentinel.heapPtr, kDbcTypesPath, 255);
+                sub_14020B190(endSentinel.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
                 endSentinel.heapPtr = nullptr;
             }
         }
 
         if (iter.capFlags >= 0) {
-            sub_14020B190(iter.heapPtr, kDbcTypesPath, 255);
+            sub_14020B190(iter.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
             iter.heapPtr = nullptr;
         }
         if (qbuf.capFlags >= 0) {
-            sub_14020B190(qbuf.heapPtr, kDbcTypesPath, 255);
+            sub_14020B190(qbuf.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         }
         found = 1;
     }
@@ -903,11 +903,11 @@ double Db2ComputeQuestAuraMaskFlags(i32 questField, u8* outMask) {
         }
 
         if (iter.capFlags >= 0) {
-            result = sub_14020B190(iter.heapPtr, kDbcTypesPath, 255);
+            sub_14020B190(iter.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
             iter.heapPtr = nullptr;
         }
         if (qbuf.capFlags >= 0) {
-            result = sub_14020B190(qbuf.heapPtr, kDbcTypesPath, 255);
+            sub_14020B190(qbuf.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         }
     }
     return result;
@@ -941,11 +941,11 @@ double Db2EnumerateMapPoiRecords() {
 
     double result = 0.0;
     if (iter.capFlags >= 0) {
-        result = sub_14020B190(iter.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(iter.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         iter.heapPtr = nullptr;
     }
     if (qbuf.capFlags >= 0) {
-        result = sub_14020B190(qbuf.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     return result;
 }
@@ -990,7 +990,7 @@ double Db2CollectValidCharCustomChoices(Db2SmallVecBase12* outChoices, const voi
                     newBuf[i] = oldBuf[i];
                 }
                 if (outChoices->capAndInline >= 0) {
-                    result = sub_14020B190(oldBuf, asc_142BE7068, 4294967290ULL);
+                    sub_14020B190(oldBuf, asc_142BE7068, -6, 0);
                 }
                 outChoices->data = newBuf;
                 outChoices->capAndInline = static_cast<std::int64_t>(
@@ -1003,11 +1003,11 @@ double Db2CollectValidCharCustomChoices(Db2SmallVecBase12* outChoices, const voi
     }
 
     if (iter.capFlags >= 0) {
-        result = sub_14020B190(iter.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(iter.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         iter.heapPtr = nullptr;
     }
     if (qbuf.capFlags >= 0) {
-        result = sub_14020B190(qbuf.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     return result;
 }
@@ -1049,7 +1049,7 @@ bool Db2CollectUiMapGroupMembers(i32 groupId, Db2SmallVecBase12* outMembers) {
                     newBuf[i] = oldBuf[i];
                 }
                 if (outMembers->capAndInline >= 0) {
-                    sub_14020B190(oldBuf, aAuuimapgroupme, 4294967290ULL);
+                    sub_14020B190(oldBuf, aAuuimapgroupme, -6, 0);
                 }
                 outMembers->data = newBuf;
                 outMembers->capAndInline = static_cast<std::int64_t>(
@@ -1066,11 +1066,11 @@ bool Db2CollectUiMapGroupMembers(i32 groupId, Db2SmallVecBase12* outMembers) {
     }
 
     if (iter.capFlags >= 0) {
-        sub_14020B190(iter.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(iter.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         iter.heapPtr = nullptr;
     }
     if (qbuf.capFlags >= 0) {
-        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     return outMembers->count != 0;
 }
@@ -1142,11 +1142,11 @@ u64 Db2PopulateCharCustomOptionSlots(void* outBundle, const void* customState, u
     }
 
     if (iter.capFlags >= 0) {
-        sub_14020B190(iter.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(iter.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         iter.heapPtr = nullptr;
     }
     if (qbuf.capFlags >= 0) {
-        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     bundle->slotCount = count;
     return 0xFFFFFFFFULL;
@@ -1221,11 +1221,11 @@ double Db2PreloadSpellVisualKitAssets(u32 kitId) {
     }
 
     if (iter.capFlags >= 0) {
-        result = sub_14020B190(iter.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(iter.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         iter.heapPtr = nullptr;
     }
     if (qbuf.capFlags >= 0) {
-        result = sub_14020B190(qbuf.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     return result;
 }
@@ -1263,7 +1263,7 @@ double Db2RandomizeMissingCharCustomOptions(void* customState, u32 filterFlags) 
                 sub_1406016D0(customState, optId, choices.data[pickIdx]);
             }
             if (choices.capFlags >= 0) {
-                result = sub_14020B190(choices.data, asc_142BE7068, 4294967290ULL);
+                sub_14020B190(choices.data, asc_142BE7068, -6, 0);
             }
         }
         auto nextFn = reinterpret_cast<NextFn>(iter.iterObj->vtable[7]);
@@ -1271,11 +1271,11 @@ double Db2RandomizeMissingCharCustomOptions(void* customState, u32 filterFlags) 
     }
 
     if (iter.capFlags >= 0) {
-        result = sub_14020B190(iter.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(iter.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         iter.heapPtr = nullptr;
     }
     if (qbuf.capFlags >= 0) {
-        result = sub_14020B190(qbuf.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     return result;
 }
@@ -1336,11 +1336,11 @@ u64 Db2PlayLinkedSceneSoundEffects(void* soundCtx, const void* sceneRec) {
     }
 
     if (iter.capFlags >= 0) {
-        sub_14020B190(iter.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(iter.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         iter.heapPtr = nullptr;
     }
     if (qbuf.capFlags >= 0) {
-        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     return sub_1409C4F40(&params);
 }
@@ -1392,11 +1392,11 @@ u32 Db2CountActivePlayerSkillEntries(const void* playerObj) {
     }
 
     if (iter.capFlags >= 0) {
-        sub_14020B190(iter.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(iter.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         iter.heapPtr = nullptr;
     }
     if (qbuf.capFlags >= 0) {
-        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     return total;
 }
@@ -1428,12 +1428,12 @@ u64 Db2ReserveNestedSmallVec24(Db2SmallVecBase12* vec, u64 newCap) {
     }
     for (u64 i = 0; i < vec->count; ++i) {
         if (oldArr[i].capAndInline >= 0) {
-            sub_14020B190(oldArr[i].data, kDbcTypesPath, 255);
+            sub_14020B190(oldArr[i].data, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
             oldArr[i].data = nullptr;
         }
     }
     if (vec->capAndInline >= 0) {
-        sub_14020B190(oldArr, kDbcTypesPath, 255);
+        sub_14020B190(oldArr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     vec->data = newArr;
     u64 result = static_cast<u64>(vec->capAndInline) & 0x7FFFFFFFFFFFFFFFULL;
@@ -1484,7 +1484,7 @@ u32 Db2LookupCharCustomSlotIndex(u32 optionId) {
     Db2RangeIter14 iter{};
     sub_140238650(&qbuf, &iter);
     if (qbuf.capFlags >= 0) {
-        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
 
     using GetFn = const void* (*)(Db2IterVtblObj14*, i32*);
@@ -1493,7 +1493,7 @@ u32 Db2LookupCharCustomSlotIndex(u32 optionId) {
     u32 result = (idx <= 7u) ? idx : 10u;
 
     if (iter.capFlags >= 0) {
-        sub_14020B190(iter.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(iter.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     return result;
 }
@@ -1519,11 +1519,11 @@ const void* Db2LookupFirstLinkedObjectRec(const void* ownerObj) {
         rec = reinterpret_cast<GetFn>(iter.iterObj->vtable[5])(iter.iterObj, &iter.curIdx);
     }
     if (iter.capFlags >= 0) {
-        sub_14020B190(iter.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(iter.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         iter.heapPtr = nullptr;
     }
     if (qbuf.capFlags >= 0) {
-        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, 255);
+        sub_14020B190(qbuf.heapPtr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     return rec;
 }

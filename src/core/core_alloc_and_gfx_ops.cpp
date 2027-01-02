@@ -180,8 +180,8 @@ static_assert(offsetof(ObjAllocVec24, items) == 0x18, "ObjAllocVec24::items");
 using i32 = std::int32_t;
 using u32 = std::uint32_t;
 using u64 = std::uint64_t;
-extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern std::uint32_t sstr_hash_14020bea0(const char* s, std::uint64_t a, std::uint64_t b); // 0x14020BEA0
 extern double str_to_num_14020cb30(const char* s); // 0x14020CB30
 extern void str_split_tok_14020cc10(const char** cur, char* out, std::size_t cap, const char* delim, std::uint64_t zero); // 0x14020CC10
@@ -312,7 +312,7 @@ void GxCallbackListSwap(GxCallbackList* a, GxCallbackList* b) {
                 longer->data[i].tag = shorter->data[i].tag;
             }
             if (static_cast<std::int64_t>(shorter->cap) >= 0) {
-                sub_14020B190(shorter->data, kPageTag, 4294967290ULL);
+                sub_14020B190(shorter->data, kPageTag, -6, 0);
             }
             shorter->data = buf;
             shorter->cap = longer->len & 0x7FFFFFFFFFFFFFFFULL;

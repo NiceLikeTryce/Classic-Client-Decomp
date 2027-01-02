@@ -80,7 +80,7 @@ extern uintptr_t qword_142F41C88;
 void sub_141596170(W100Mat44* mat);
 void sub_1404FF230(void* dst, const void* src, uint64_t len);
 void* sub_14020B0A0(uint64_t size, int align, uint32_t tag, uint32_t hash, int flags, int extra);
-void sub_14020B190(void* ptr, const char* tag, int64_t flags);
+void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 void sub_14020A260(void* ptr, uint64_t size);
 void* sub_14020A0E0(uint64_t size, int align, uint32_t tag, uint32_t hash, int line);
 void sub_14020A400(void* ptr);
@@ -193,10 +193,10 @@ uintptr_t SpellEffectLookupCacheInitForMap(int32_t mapId) {
         uintptr_t* next = reinterpret_cast<uintptr_t*>(node[2]);
         sub_141105790(node + 8);
         if (static_cast<int64_t>(node[7]) >= 0) {
-            sub_14020B190(reinterpret_cast<void*>(node[5]), asc_142BE7068, 4294967290LL);
+            sub_14020B190(reinterpret_cast<void*>(node[5]), asc_142BE7068, static_cast<std::int32_t>(4294967290LL), 0);
             node[5] = 0;
         }
-        sub_14020B190(node, aAuRbNodeUPairC_16, 4294967290LL);
+        sub_14020B190(node, aAuRbNodeUPairC_16, static_cast<std::int32_t>(4294967290LL), 0);
         node = next;
     }
 
@@ -229,11 +229,11 @@ uintptr_t SpellEffectLookupCacheInitForMap(int32_t mapId) {
 
     sub_141105790(cacheCopy + 3);
     if (static_cast<int64_t>(cacheCopy[2]) >= 0) {
-        sub_14020B190(reinterpret_cast<void*>(cacheCopy[0]), asc_142BE7068, 4294967290LL);
+        sub_14020B190(reinterpret_cast<void*>(cacheCopy[0]), asc_142BE7068, static_cast<std::int32_t>(4294967290LL), 0);
     }
     sub_141105790(cacheTmp + 3);
     if (static_cast<int64_t>(cacheTmp[2]) >= 0) {
-        sub_14020B190(reinterpret_cast<void*>(cacheTmp[0]), asc_142BE7068, 4294967290LL);
+        sub_14020B190(reinterpret_cast<void*>(cacheTmp[0]), asc_142BE7068, static_cast<std::int32_t>(4294967290LL), 0);
     }
 
     sub_1408608B0(qword_142CCC230, &sub_141106960);
@@ -351,10 +351,10 @@ void BnlBrowserDeserializeRegisterJson(uintptr_t dispatcher, const uint32_t* jso
     reinterpret_cast<OnRegisterFn>(w100r_at<uintptr_t>(w100r_at<uintptr_t>(cbSlot, 0), 8))(cbSlot, &keyStr, &jsonStr);
 
     if (static_cast<int64_t>(keyStr.cap) >= 0) {
-        sub_14020B190(keyStr.data, aD_9, 4294967290LL);
+        sub_14020B190(keyStr.data, aD_9, static_cast<std::int32_t>(4294967290LL), 0);
     }
     if ((jsonStr.cap & 0x8000000000000000uLL) == 0) {
-        sub_14020B190(jsonStr.data, aD_9, 4294967290LL);
+        sub_14020B190(jsonStr.data, aD_9, static_cast<std::int32_t>(4294967290LL), 0);
     }
 }
 

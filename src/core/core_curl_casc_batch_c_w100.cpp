@@ -50,7 +50,7 @@ extern const char aAvTsgrowablear_276[];
 extern int32_t dword_14329CB2C;
 
 void* sub_14020B0A0(uint64_t size, int align, uint32_t tag, uint32_t hash, int flags, int extra);
-void sub_14020B190(void* ptr, const char* tag, int64_t flags);
+void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 int64_t sub_14020A260(void* ptr, uint64_t size);
 void sv_push_unique_1401ff710(void* str, uint64_t newLen);
 
@@ -308,7 +308,7 @@ uint32_t BnlHttpClientSubmitRequest(uintptr_t client, const uint64_t* urlSlice, 
     alignas(16) uint8_t sessionCtx[256]{};
     BnlWebSessionContextCtor(sessionCtx, callback, reqOptions, userData, &emptyStr);
     if (static_cast<int64_t>(emptyStr.cap) >= 0) {
-        sub_14020B190(emptyStr.data, aD_9, 4294967290LL);
+        sub_14020B190(emptyStr.data, aD_9, static_cast<std::int32_t>(4294967290LL), 0);
     }
 
     auto invokeError = [&](int32_t errCode) {
@@ -472,7 +472,7 @@ void GrowableArrayVisMapObjGroupInstResize(uint32_t* arr, uint32_t newCount) {
             if (copyCount != 0) {
                 std::memcpy(reinterpret_cast<void*>(newBuf), reinterpret_cast<const void*>(oldBuf), 48uLL * copyCount);
             }
-            sub_14020B190(reinterpret_cast<void*>(oldBuf), aAvTsgrowablear_276, 4294967294LL);
+            sub_14020B190(reinterpret_cast<void*>(oldBuf), aAvTsgrowablear_276, static_cast<std::int32_t>(4294967294LL), 0);
         }
     }
 

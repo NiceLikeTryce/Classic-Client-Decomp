@@ -492,10 +492,10 @@ struct W92bSimpleManifestStream {
 
 // ---- Extern declarations (canonical signatures reused where present) ----
 extern void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
-extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
 extern void blz_free_sized_14020a260(void* ptr, std::size_t size); // 0x14020AE60
 extern void blz_free_14020a400(void* ptr); // 0x14020B000
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void tact_str_assign_140200320(void* s, const char* p, std::size_t n); // 0x140200F20
 extern void pb_str_reserve_1401feb10(PbSmallStr* s, std::uint64_t cap); // 0x1401FF710
 extern void w57b_LogBegin(TactLogBuf* buf, const char* file, i32 line); // 0x1403E0430
@@ -680,7 +680,7 @@ u32 TactFetchAndSaveCdnIndex(const char* const* dir_ptr, const W92bArchiveCompon
         if (obj) {
             auto* vtbl = *reinterpret_cast<const W92bCallableBaseVtbl* const*>(obj);
             vtbl->destroy(reinterpret_cast<void*>(obj), 0);
-            sub_14020B190(reinterpret_cast<void*>(obj), nullptr, 4294967290ULL);
+            sub_14020B190(reinterpret_cast<void*>(obj), nullptr, -6, 0);
         }
     } else {
         auto* vtbl = *reinterpret_cast<const W92bCallableBaseVtbl* const*>(&fetch_cb);
@@ -975,7 +975,7 @@ u32 BlpFileDecodeMipLevel(W92bBlpHeader* hdr, i32 target_fmt, u32 mip, void** ou
                 if (w92b_blp_convert_dxt_140a3aa80(dims, 0, src, dst_fmt, src_fmt, dst, *out_stride, src_stride)) {
                     return 1;
                 }
-                sub_14020B190(*out_buf, kBlpPath, 327);
+                sub_14020B190(*out_buf, kBlpPath, static_cast<std::int32_t>(327), 0);
                 return 0;
             }
             default:
@@ -1402,7 +1402,7 @@ W92bSharedPtr* BnetRegisterHandleCallback(W92bHandleOwner* owner, W92bSharedPtr*
         if (target) {
             auto* vtbl = *reinterpret_cast<const W92bCallableBaseVtbl* const*>(target);
             vtbl->destroy(reinterpret_cast<void*>(target), 0);
-            sub_14020B190(reinterpret_cast<void*>(target), nullptr, 4294967290ULL);
+            sub_14020B190(reinterpret_cast<void*>(target), nullptr, -6, 0);
         }
     } else {
         auto* vtbl = *reinterpret_cast<const W92bCallableBaseVtbl* const*>(fn_copy);
@@ -1659,7 +1659,7 @@ u32 BlpFileDecodeMipChain(W92bBlpHeader* hdr, u32 target_fmt, void** out_chain, 
         i32 stride = 0;
         if (!BlpFileDecodeMipLevel(hdr, static_cast<i32>(target_fmt), mip, &mip_data, &stride)) {
             if (*out_chain) {
-                sub_14020B190(*out_chain, kBlpPath, 565);
+                sub_14020B190(*out_chain, kBlpPath, static_cast<std::int32_t>(565), 0);
                 *out_chain = nullptr;
             }
             return 0;
@@ -1668,7 +1668,7 @@ u32 BlpFileDecodeMipChain(W92bBlpHeader* hdr, u32 target_fmt, void** out_chain, 
         auto** mip_ptrs = static_cast<void**>(*out_chain);
         w92_memmove_1404ffe30(mip_ptrs[mip - start_mip], mip_data, bytes);
         if (hdr->last_decoded) {
-            sub_14020B190(hdr->last_decoded, kBlpPath, 374);
+            sub_14020B190(hdr->last_decoded, kBlpPath, static_cast<std::int32_t>(374), 0);
             hdr->last_decoded = nullptr;
         }
     }

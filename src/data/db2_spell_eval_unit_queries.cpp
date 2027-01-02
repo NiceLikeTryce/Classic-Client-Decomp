@@ -405,7 +405,7 @@ static u32 ReadDb2Col1InlineHashU32_13(Db2TableMeta13* (*getMeta)(), const u8* r
 }
 
 static Db2LookupHashMap144_13* CreateDb2LookupHashMapImpl13(void* vtbl) noexcept {
-    extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
+    extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
     u32 lookupHash = Fnv1aCstrDb2_13(kWowDb2LookupPath);
     auto* map = static_cast<Db2LookupHashMap144_13*>(
         sub_14020B0A0(144, 36, kWowDb2LookupPath, lookupHash, 1075, 0));

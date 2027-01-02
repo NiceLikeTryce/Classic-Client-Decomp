@@ -107,8 +107,8 @@ extern void* qword_1433808F0;
 extern const void* off_1429671C8[];
 extern __m128 xmmword_1425E7710;
 
-void* sub_14020B0A0(std::int32_t size, std::int32_t align, const char* tag, std::int32_t hash, std::int32_t flags, std::int32_t extra);
-void sub_14020B190(void* ptr, const char* tag, std::uint32_t flags);
+void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 void sub_1404FF230(void* dst, const void* src, std::uint64_t len);
 void sub_1404FFA10(void* dst, std::int32_t val, std::uint64_t len);
 void sub_14152F0D0();
@@ -312,7 +312,7 @@ void* Dx12RtSceneBuilderPushInstance(RtSceneBuilderDeque* dq) {
             sub_1404FF230(newBlocks, dq->blocks + headIdx, 8u * (cap - headIdx));
             sub_1404FF230(newBlocks + (cap - headIdx), dq->blocks, 8u * headIdx);
             sub_1404FFA10(newBlocks + cap, 0, 8u * (newCap - cap));
-            sub_14020B190(dq->blocks, aPeauinstanceRt, 0xFFFFFFFAu);
+            sub_14020B190(dq->blocks, aPeauinstanceRt, -6, 0);
             dq->startOffset &= 7u;
             startOff = dq->startOffset;
             dq->blocks = newBlocks;

@@ -44,14 +44,14 @@ extern void sub_141E4CA60(void* req);
 extern void sv_push_unique_1401ff710(void* str, u64 len);
 extern void sub_140213950(void* vec);
 extern void sub_14027D160(void* dst, const void* src);
-extern void sub_14020B190(void* ptr, const char* tag, u64 line);
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void* sub_141BF7B10(void* session, void* out_str, void* locale);
 extern void sub_1404FF230(void* dst, const void* src, u64 len);
 extern void* sub_140200290(void* str, const char* data, u64 len);
-extern void sub_140200320(void* dst, const char* data, u64 len);
+extern void sub_140200320(void* dst, const char* data, std::size_t len); // 0x140200320
 extern void sub_141BFB7D0();
 extern void cfgrt_140371970(void* dst, void* src);
-extern void* sub_14020B0A0(u32 size, i32 align, const char* file, u32 hash, i32 line, i32 flags);
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
 extern void sub_141BF4D10(void* dst, void* src);
 extern i32 sub_141E4CB20(void* http_mgr, void* req, void* url, void* cb);
 extern void sv_res_sc_140299540(void* vec, u64 cap, u64 a3, u64 a4);
@@ -130,7 +130,7 @@ u64 CommerceHttpBuildHeadersAndPost(u64* session, void* http_mgr, const u64* bod
         sub_14027D160(headers->data + 40ULL * headers->size, s);
         ++headers->size;
         if (static_cast<i64>(s->cap) >= 0) {
-            sub_14020B190(s->data, kW100wdCharTag, 0xFFFFFFFAULL);
+            sub_14020B190(s->data, kW100wdCharTag, -6, 0);
         }
     };
 
@@ -185,7 +185,7 @@ u64 CommerceHttpBuildHeadersAndPost(u64* session, void* http_mgr, const u64* bod
     }
     const i32 req_id = sub_141E4CB20(http_mgr, req, session + 122, &cb_slot);
     if (cb_heap != nullptr) {
-        sub_14020B190(cb_heap, nullptr, 0xFFFFFFFAULL);
+        sub_14020B190(cb_heap, nullptr, -6, 0);
     }
 
     const u64 cap = session[173] & 0x7FFFFFFFFFFFFFFFULL;

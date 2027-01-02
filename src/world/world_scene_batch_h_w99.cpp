@@ -121,8 +121,8 @@ extern float sub_14097AB10();
 extern void sub_141B5ED00(void* mgr, void* counts, void* lists, void* scene, void* mat_a, void* mat_b);
 extern u64 sub_1402560A0(void* list_node);
 
-extern void* sub_14020B0A0(u32 bytes, i32 align, const char* file, i32 hash, i32 line, i32 flags);
-extern void sub_14020B190(void* ptr, const char* file, u64 line);
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 
 extern void sub_141B89540(void* bounds_vec);
 extern void sub_141B8B330(u32 idx, u32 root_idx, void* tree, i32 flag, void* items, void* bounds_vec);
@@ -718,7 +718,7 @@ void GrowableOpaque128AndByteFill(void* container, u32 start_idx, const u8* fill
             if (copy_cnt != 0) {
                 std::memcpy(w99wh_at<void*>(container, 48), old_buf, 16ULL * copy_cnt);
             }
-            sub_14020B190(old_buf, kW99whOpaque128Tag, 0xFFFFFFFEULL);
+            sub_14020B190(old_buf, kW99whOpaque128Tag, -2, 0);
         }
     }
     w99wh_at<u32>(container, 40) = target_count;
@@ -752,7 +752,7 @@ void GrowableOpaque128AndByteFill(void* container, u32 start_idx, const u8* fill
             if (copy_cnt != 0) {
                 std::memcpy(w99wh_at<void*>(container, 80), old_buf, copy_cnt);
             }
-            sub_14020B190(old_buf, kW99whByteArrTag, 0xFFFFFFFEULL);
+            sub_14020B190(old_buf, kW99whByteArrTag, -2, 0);
         }
     }
     w99wh_at<u32>(container, 72) = target_count;
@@ -792,7 +792,7 @@ u32 ParticulateBoundsInsertAndTraverse(void* tree, i32 flag, u8** item_slice, co
                 std::memcpy(new_buf, old_buf, out_vec[1] << 6);
             }
             if (static_cast<i64>(out_vec[2]) >= 0) {
-                sub_14020B190(old_buf, kW99whParticulateTag, 0xFFFFFFFAULL);
+                sub_14020B190(old_buf, kW99whParticulateTag, -6, 0);
             }
             out_vec[0] = reinterpret_cast<u64>(new_buf);
             out_vec[2] &= 0x7FFFFFFFFFFFFFFFULL;

@@ -517,8 +517,8 @@ struct W93cSpellBookTab {
 static_assert(offsetof(W93cSpellBookTab, count) == 12, "W93cSpellBookTab::count");
 
 // ---- Extern declarations ----
-extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
 extern void blz_free_sized_14020a260(void* ptr, std::size_t size); // 0x14020AE60
 extern void blz_free_14020a400(void* ptr); // 0x14020B000
@@ -760,11 +760,11 @@ static inline void W93cOpenRange(void* table_ref, i32 key, W93cDb2RangeQuery* q,
 
 static inline void W93cCloseRange(W93cDb2RangeQuery* q, W93cDb2RangeResult* r) {
     if (r->capacity_flags >= 0) {
-        sub_14020B190(r->buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(r->buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         r->buf_ptr = nullptr;
     }
     if (q->capacity_flags >= 0) {
-        sub_14020B190(q->buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(q->buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
 }
 
@@ -918,7 +918,7 @@ void WowClientDB2RegisterAsyncSections(W93cWowClientDb2* db, u64 tact_id) {
                 std::memcpy(new_items, n2->items, static_cast<std::size_t>(n2->count) * sizeof(void*));
             }
             if (static_cast<i64>(n2->cap_flags) >= 0) {
-                sub_14020B190(n2->items, kAsyncSecPtrName, 4294967290ULL);
+                sub_14020B190(n2->items, kAsyncSecPtrName, -6, 0);
             }
             n2->items = new_items;
             n2->cap_flags = new_cap;
@@ -1138,7 +1138,7 @@ void Db2BuildCreatureItemDisplay(W93cUnitDispHolder* holder, const u32* item_ids
         W93cCloseRange(&q, &r);
         w92c_char_disp_commit_1405e7170(static_cast<W92cDisplayCtx*>(holder->char_disp), 0, 0);
         if (reinterpret_cast<const W93cModelInitBuf*>(init_buf)->cap_flags >= 0) {
-            sub_14020B190(reinterpret_cast<const W93cModelInitBuf*>(init_buf)->buf_ptr, kCharOptName, 4294967290ULL);
+            sub_14020B190(reinterpret_cast<const W93cModelInitBuf*>(init_buf)->buf_ptr, kCharOptName, -6, 0);
         }
     } else {
         w92c_char_disp_init_plain_1405d1cc0(model, disp_rec, info);
@@ -1314,14 +1314,14 @@ void StandardDownloadServerSetAdvance(W93cDlTask* task) {
             pb_str_ctor_len_140200210(reinterpret_cast<PbSmallStr*>(&args.h), host_s.ptr, host_s.len);
             pb_str_ctor_len_140200210(reinterpret_cast<PbSmallStr*>(&args.p), port_s.ptr, port_s.len);
             w93c_dl_resolve_net_142557310(task->owner->net_resolver, &args, &req);
-            if (args.p.cap_flags >= 0) sub_14020B190(const_cast<char*>(args.p.ptr), kDlStrTag, 4294967290ULL);
-            if (args.h.cap_flags >= 0) sub_14020B190(const_cast<char*>(args.h.ptr), kDlStrTag, 4294967290ULL);
+            if (args.p.cap_flags >= 0) sub_14020B190(const_cast<char*>(args.p.ptr), kDlStrTag, -6, 0);
+            if (args.h.cap_flags >= 0) sub_14020B190(const_cast<char*>(args.h.ptr), kDlStrTag, -6, 0);
             if (reinterpret_cast<W93cUrlSlot*>(req.url)->dyn_buf) blz_free_14020a400(reinterpret_cast<W93cUrlSlot*>(req.url)->dyn_buf);
             if (req.t2 && _InterlockedExchangeAdd(&req.t2->ref_count, -1) == 1) {
                 reinterpret_cast<void (*)(void*, i32)>(reinterpret_cast<void**>(req.t2->vtbl)[0])(req.t2, 1);
             }
-            if (host_s.cap_flags >= 0) sub_14020B190(const_cast<char*>(host_s.ptr), kDlStrTag, 4294967290ULL);
-            if (port_s.cap_flags >= 0) sub_14020B190(const_cast<char*>(port_s.ptr), kDlStrTag, 4294967290ULL);
+            if (host_s.cap_flags >= 0) sub_14020B190(const_cast<char*>(host_s.ptr), kDlStrTag, -6, 0);
+            if (port_s.cap_flags >= 0) sub_14020B190(const_cast<char*>(port_s.ptr), kDlStrTag, -6, 0);
         }
         if (_InterlockedExchangeAdd(&task->ref_count, -1) == 1) {
             reinterpret_cast<void (*)(void*, i32)>(reinterpret_cast<void**>(task->vtbl)[0])(task, 1);
@@ -1432,7 +1432,7 @@ void Db2CreatureDisplayBuildModel(void* dst, u32 disp_id, const u32* opt) {
         W93cCloseRange(&q, &r);
         w92c_char_disp_commit_1405e7170(static_cast<W92cDisplayCtx*>(char_disp), 0, 0);
         if (reinterpret_cast<const W93cModelInitBuf*>(init_buf)->cap_flags >= 0) {
-            sub_14020B190(reinterpret_cast<const W93cModelInitBuf*>(init_buf)->buf_ptr, kCharOptName, 4294967290ULL);
+            sub_14020B190(reinterpret_cast<const W93cModelInitBuf*>(init_buf)->buf_ptr, kCharOptName, -6, 0);
         }
     } else {
         w92c_char_disp_init_plain_1405d1cc0(model, rec, info);
@@ -1509,7 +1509,7 @@ void DressUpModelFrameSetUnit(W93cDressUpFrame* frame, void* model) {
         const u8* sd = *reinterpret_cast<const u8* const*>(unit + 392);
         frame->eq_flag = (*reinterpret_cast<const u32*>(sd + 400) == *reinterpret_cast<const u32*>(sd + 392)) ? 1 : 0;
         if (reinterpret_cast<const W93cModelInitBuf*>(init_buf)->cap_flags >= 0) {
-            sub_14020B190(reinterpret_cast<const W93cModelInitBuf*>(init_buf)->buf_ptr, kCharOptName, 4294967290ULL);
+            sub_14020B190(reinterpret_cast<const W93cModelInitBuf*>(init_buf)->buf_ptr, kCharOptName, -6, 0);
         }
         return;
     }
@@ -1546,7 +1546,7 @@ void DressUpModelFrameSetUnit(W93cDressUpFrame* frame, void* model) {
         W93cCloseRange(&q, &r);
     }
     if (reinterpret_cast<const W93cModelInitBuf*>(init_buf)->cap_flags >= 0) {
-        sub_14020B190(reinterpret_cast<const W93cModelInitBuf*>(init_buf)->buf_ptr, kCharOptName, 4294967290ULL);
+        sub_14020B190(reinterpret_cast<const W93cModelInitBuf*>(init_buf)->buf_ptr, kCharOptName, -6, 0);
     }
 }
 
@@ -1668,7 +1668,7 @@ void UnitRebuildCharCustomizationDisplay(W93cUnitCustomObj* obj, u32 disp_id, W9
     }
     obj->flags_1D0 &= ~0x200u;
     if (reinterpret_cast<const W93cModelInitBuf*>(init_buf)->cap_flags >= 0) {
-        sub_14020B190(reinterpret_cast<const W93cModelInitBuf*>(init_buf)->buf_ptr, kCharOptName, 4294967290ULL);
+        sub_14020B190(reinterpret_cast<const W93cModelInitBuf*>(init_buf)->buf_ptr, kCharOptName, -6, 0);
     }
 }
 
@@ -1871,7 +1871,7 @@ void SpellBookRefreshProfessionSpells() {
                             if (copy_cnt) {
                                 std::memcpy(g_w93c_sb_prof_items, old, static_cast<std::size_t>(copy_cnt) * sizeof(void*));
                             }
-                            sub_14020B190(old, kSbGrowName, 4294967294ULL);
+                            sub_14020B190(old, kSbGrowName, -2, 0);
                         }
                     }
                     g_w93c_sb_prof_items[g_w93c_sb_prof_count++] = it;

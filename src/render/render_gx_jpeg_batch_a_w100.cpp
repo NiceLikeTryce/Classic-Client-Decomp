@@ -70,8 +70,8 @@ extern void sub_1404E0D40(void* lock);
 extern u8* sub_1414FD4C0(void* out, u32 flags);
 extern void* sub_1403E4910(const void* desc, const char* name);
 extern void blz_hmap_reserve_1408ddea0(void* map, u64 cap);
-extern void* sub_14020B0A0(u32 size, i32 align, const char* tag, u32 hash, i32 line, i32 flags);
-extern void sub_14020B190(void* ptr, const char* tag, u64 line);
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void sub_1414F0560(void* args);
 
 extern u8 byte_142CB2509;
@@ -376,7 +376,7 @@ void GxBufQueueDynamicUpload(u64* dev, u32* buf, u32 byte_size) {
                 std::memcpy(new_mem, old_mem, 16ULL * dev[340]);
             }
             if (static_cast<i64>(dev[341]) >= 0) {
-                sub_14020B190(old_mem, kW100raGxBufPairTag, 0xFFFFFFFAULL);
+                sub_14020B190(old_mem, kW100raGxBufPairTag, -6, 0);
             }
             dev[339] = reinterpret_cast<u64>(new_mem);
             dev[341] &= 0x7FFFFFFFFFFFFFFFULL;
@@ -426,7 +426,7 @@ void* UrlParseAuthHeaderPair(u8* out_res, void* ctx, const u8* req) {
                 sub_142260D50(&tmp, &scheme, &token);
                 blz_string_move_assign(&combined, &tmp);
                 if (static_cast<i64>(tmp.cap) >= 0) {
-                    sub_14020B190(tmp.data, kW100raCharTag, 0xFFFFFFFAULL);
+                    sub_14020B190(tmp.data, kW100raCharTag, -6, 0);
                 }
 
                 SmallStr tok_copy{};
@@ -441,22 +441,22 @@ void* UrlParseAuthHeaderPair(u8* out_res, void* ctx, const u8* req) {
                 out_res[0] = 1;
                 sub_14027D160(out_res + 8, &combined);
                 sub_14027D160(out_res + 48, &tok_copy);
-                if (static_cast<i64>(tok_copy.cap) >= 0) sub_14020B190(tok_copy.data, kW100raCharTag, 0xFFFFFFFAULL);
-                if (static_cast<i64>(combined.cap) >= 0) sub_14020B190(combined.data, kW100raCharTag, 0xFFFFFFFAULL);
+                if (static_cast<i64>(tok_copy.cap) >= 0) sub_14020B190(tok_copy.data, kW100raCharTag, -6, 0);
+                if (static_cast<i64>(combined.cap) >= 0) sub_14020B190(combined.data, kW100raCharTag, -6, 0);
             } else {
                 init_fail();
             }
-            if (static_cast<i64>(scheme.cap) >= 0) sub_14020B190(scheme.data, kW100raCharTag, 0xFFFFFFFAULL);
+            if (static_cast<i64>(scheme.cap) >= 0) sub_14020B190(scheme.data, kW100raCharTag, -6, 0);
         } else {
             init_fail();
         }
-        if (static_cast<i64>(token.cap) >= 0) sub_14020B190(token.data, kW100raCharTag, 0xFFFFFFFAULL);
+        if (static_cast<i64>(token.cap) >= 0) sub_14020B190(token.data, kW100raCharTag, -6, 0);
     } else {
         init_fail();
     }
 
     if (*reinterpret_cast<i64*>(hdr_map + 48) >= 0) {
-        sub_14020B190(*reinterpret_cast<void**>(hdr_map + 32), kW100raStrViewTag, 0xFFFFFFFAULL);
+        sub_14020B190(*reinterpret_cast<void**>(hdr_map + 32), kW100raStrViewTag, -6, 0);
     }
     umap_142260320(hdr_map);
     return out_res;
@@ -713,7 +713,7 @@ void GxDeviceInitVertexBufferFormats(u8* dev) {
                     std::memcpy(new_buf, vec.data, 32ULL * vec.size);
                 }
                 if (static_cast<i64>(vec.cap) >= 0) {
-                    sub_14020B190(vec.data, kW100raVtxAttrTag, 0xFFFFFFFAULL);
+                    sub_14020B190(vec.data, kW100raVtxAttrTag, -6, 0);
                 }
                 vec.data = new_buf;
                 vec.cap &= 0x7FFFFFFFFFFFFFFFULL;
@@ -757,7 +757,7 @@ void GxDeviceInitVertexBufferFormats(u8* dev) {
 
         for (i32 s = 1; s >= 0; --s) {
             if (static_cast<i64>(streams[s].cap) >= 0) {
-                sub_14020B190(streams[s].data, kW100raVtxAttrTag, 0xFFFFFFFAULL);
+                sub_14020B190(streams[s].data, kW100raVtxAttrTag, -6, 0);
             }
         }
     }

@@ -283,7 +283,7 @@ struct W93bLinkNode {
 };
 
 // ---- Extern declarations ----
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void db2_range_copy_140238650(const Db2RangeQuery* src, Db2RangeResult* dst); // 0x140239250
 extern void w91_db2_range_open_140700cf0(void* query, void* out_iter); // 0x1407018F0
 extern u64 db2_get_bitfield_64(void* meta, const void* row); // 0x140864340
@@ -427,11 +427,11 @@ static inline void W93bOpenRange(void* table_ref, i32 key, W93bDb2RangeQuery* q,
 
 static inline void W93bCloseRange(W93bDb2RangeQuery* q, W93bDb2RangeResult* r) {
     if (r->capacity_flags >= 0) {
-        sub_14020B190(r->buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(r->buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         r->buf_ptr = nullptr;
     }
     if (q->capacity_flags >= 0) {
-        sub_14020B190(q->buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(q->buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
 }
 
@@ -740,7 +740,7 @@ void Db2RebuildCharReplaceableMaterials(W93bCharModel* model, u8 flag_a, u8 flag
         w93b_char_rb_drop_1405f2d60(&ctx.rb_head, reinterpret_cast<u8*>(rn) + 8);
         W93bHashNode* next = *reinterpret_cast<W93bHashNode**>(reinterpret_cast<u8*>(rn) + 16);
         reinterpret_cast<u8*>(rn)[44] = 0;
-        sub_14020B190(rn, kRbCompName, 4294967290ULL);
+        sub_14020B190(rn, kRbCompName, -6, 0);
         rn = next;
     }
     if (ctx.hash_table) {
@@ -750,15 +750,15 @@ void Db2RebuildCharReplaceableMaterials(W93bCharModel* model, u8 flag_a, u8 flag
             while (cur) {
                 W93bHashNode* next = cur->next;
                 reinterpret_cast<u8*>(cur)[28] = 0;
-                sub_14020B190(cur, kChainedCompName, 4294967290ULL);
+                sub_14020B190(cur, kChainedCompName, -6, 0);
                 cur = next;
             }
         }
-        sub_14020B190(ctx.hash_table, kChainedCompPtrName, 4294967290ULL);
+        sub_14020B190(ctx.hash_table, kChainedCompPtrName, -6, 0);
     }
     const i64 opt_cap = *reinterpret_cast<const i64*>(opt_buf + 24);
     if (opt_cap >= 0) {
-        sub_14020B190(*reinterpret_cast<void* const*>(opt_buf + 16), kCharOptName, 4294967290ULL);
+        sub_14020B190(*reinterpret_cast<void* const*>(opt_buf + 16), kCharOptName, -6, 0);
     }
 }
 

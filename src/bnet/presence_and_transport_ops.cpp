@@ -180,7 +180,7 @@ extern void pb_str_reserve_1401feb10(PbSmallStr* s, std::uint64_t cap); // 0x140
 extern void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
 extern bool aurora_fs_available_14020a9a0(); // 0x14020B5A0
 using u64 = std::uint64_t;
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern std::int32_t aurora_snprintf_14020c530(char* dst, std::size_t cap, const char* fmt, ...); // 0x14020D130
 extern const RpcHeaderInfo* rpc_hdr_info_140228380(const void* hdr); // 0x140228F80
 extern void* rpc_ostream_write_1402b0160(void* os, const char* s, std::size_t n); // 0x1402B0D60
@@ -301,7 +301,7 @@ void write_presence_status_common(char visible, std::uint64_t id, const void* en
     if (cb_obj != nullptr) {
         (*static_cast<AuroraCbVtbl**>(cb_obj))->destroy(cb_obj, 0);
         if ((cb.tag_or_vtbl & 1ULL) != 0) {
-            sub_14020B190(cb_obj, nullptr, 4294967290ULL);
+            sub_14020B190(cb_obj, nullptr, -6, 0);
         }
     }
     presence_req_dtor_141e5c050(&req);
@@ -366,7 +366,7 @@ bool CurlTransferrerCleanup(CurlTransferrer* tr) {
         curl_tree_erase_141f1f370(tree, node->left);
         CurlTransferNode* right = node->right;
         curl_entry_dtor_141f1d890(node->ctx);
-        sub_14020B190(node, kNodeTag, 4294967290ULL);
+        sub_14020B190(node, kNodeTag, -6, 0);
         node = right;
     }
     tree->root = nullptr;
@@ -435,7 +435,7 @@ bool SslDeleteCertBundleFromCache() {
         aurora_fs_log_end_141f77960(log_buf);
     }
     if (static_cast<std::int64_t>(path.cap) >= 0) {
-        sub_14020B190(path.data, ".D", 4294967290ULL);
+        sub_14020B190(path.data, ".D", -6, 0);
     }
     return ok;
 }

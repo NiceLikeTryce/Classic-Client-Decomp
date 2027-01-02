@@ -75,7 +75,7 @@ extern void sub_141F8BA60(void* sub);
 extern u8 sub_141A2C630(i32 a1, i32 a2, void* out_guid, i32 a4, i32 a5);
 extern void* sub_141484770(const void* guid, u64 mask, const char* file, u64 line);
 
-extern void* sub_14020B0A0(u64 size, i32 align, const char* file, u32 hash, i32 line, i32 flags);
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
 extern void sub_141123EC0(void* shared, u32 emitter_idx, u32 seq_idx, void* seq_hdr);
 
 } // extern "C"

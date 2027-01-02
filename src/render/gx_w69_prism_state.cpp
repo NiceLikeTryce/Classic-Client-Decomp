@@ -91,8 +91,8 @@ extern "C" {
     extern const char aAuEnqueuepairU[];
     extern const char aAvUniquePtrUpm[];
 
-    void* sub_14020B0A0(i32 size, u32 tag, const char* file, u32 hash, i32 line, i32 flags);
-    void  sub_14020B190(void* ptr, const char* tag, u32 flags);
+    void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+    void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
     void  sub_14044F0B0(void* obj);
     void  sub_140487930(void* obj);
     void  sub_140459FB0(void* a, void* b);
@@ -165,7 +165,7 @@ void GxPrismDx11BeginFrame(u8* ctx, u8 restoreState) {
         auto* nextBuf = static_cast<GxEnqueuePair69*>(
             sub_14020B0A0(static_cast<i32>(nextCap * 16), 11, aAuEnqueuepairU, GxFnv1a69(aAuEnqueuepairU), -6, 0));
         if (qword_142CB29C8) std::memcpy(nextBuf, qword_142CB29C0, static_cast<size_t>(qword_142CB29C8 * 16));
-        if (qword_142CB29D0 >= 0) sub_14020B190(qword_142CB29C0, aAuEnqueuepairU, 4294967290u);
+        if (qword_142CB29D0 >= 0) sub_14020B190(qword_142CB29C0, aAuEnqueuepairU, -6, 0);
         qword_142CB29C0 = nextBuf;
         qword_142CB29D0 = static_cast<std::int64_t>(nextCap & 0x7FFFFFFFFFFFFFFFULL);
     }
@@ -201,7 +201,7 @@ void GxPrismDx11BeginFrame(u8* ctx, u8 restoreState) {
                 for (u64 j = 0; j < pv.len; ++j) {
                     if (oldArr[j]) sub_14040BD00(&oldArr[j]);
                 }
-                if (pv.capBits >= 0) sub_14020B190(oldArr, aAvUniquePtrUpm, 4294967290u);
+                if (pv.capBits >= 0) sub_14020B190(oldArr, aAvUniquePtrUpm, -6, 0);
                 pv.data = nextArr;
                 pv.capBits = static_cast<std::int64_t>(nextCap & 0x7FFFFFFFFFFFFFFFULL);
             }

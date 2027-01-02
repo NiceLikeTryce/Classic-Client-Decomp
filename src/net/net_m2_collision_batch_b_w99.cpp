@@ -108,8 +108,8 @@ extern u32 sub_1417C16D0(i32 a1, u32 quest_id, u8 flag, i32 a4, i32 a5);
 extern u8 cfgrt_14126cfa0(u32 idx);
 extern void j_cb_relay_3da3fbffabfce6af_8070(u32 quest_id);
 
-extern void* sub_14020B0A0(u32 size, i32 align, const char* file, u32 hash, i32 line, i32 flags);
-extern void sub_14020B190(void* ptr, const char* file, u64 line);
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void sub_14020A260(void* ptr, u64 size);
 extern void sub_1404E1330(void* crit);
 extern void sub_1411D9AF0(void* accept_ctx);
@@ -453,13 +453,13 @@ u8 UnitCheckRestrictedTargetingAuras(void* unit_a, void* unit_b) {
     }
 
     if (static_cast<i64>(vec323.cap_flags) >= 0) {
-        sub_14020B190(vec323.data, kW99nbRestrictedAuraTag, 0xFFFFFFFAULL);
+        sub_14020B190(vec323.data, kW99nbRestrictedAuraTag, -6, 0);
     }
     if ((vec322.cap_flags & 0x8000000000000000ULL) == 0) {
-        sub_14020B190(vec322.data, kW99nbRestrictedAuraTag, 0xFFFFFFFAULL);
+        sub_14020B190(vec322.data, kW99nbRestrictedAuraTag, -6, 0);
     }
     if ((vec486.cap_flags & 0x8000000000000000ULL) == 0) {
-        sub_14020B190(vec486.data, kW99nbRestrictedAuraTag, 0xFFFFFFFAULL);
+        sub_14020B190(vec486.data, kW99nbRestrictedAuraTag, -6, 0);
     }
     return blocked;
 }
@@ -544,7 +544,7 @@ u64 ActivePlayerCursorSwapOrEquipItem(void* player, i32 skip_confirm) {
             pkt.dst_slot = static_cast<u8>(slot);
             cfgrt_1402bd910(&pkt);
             if (static_cast<i64>(pkt.vec[2]) >= 0) {
-                sub_14020B190(reinterpret_cast<void*>(pkt.vec[0]), kW99nbJamInvItemTag, 0xFFFFFFFAULL);
+                sub_14020B190(reinterpret_cast<void*>(pkt.vec[0]), kW99nbJamInvItemTag, -6, 0);
             }
         }
     }
@@ -627,7 +627,7 @@ float OsWindowGetDpiScale(void* hwnd) {
         void** vtbl = reinterpret_cast<void**>(*target);
         reinterpret_cast<DtorFn>(vtbl[0])(target, 0ULL);
         if ((fn_obj[0] & 1ULL) != 0) {
-            sub_14020B190(target, nullptr, 0xFFFFFFFAULL);
+            sub_14020B190(target, nullptr, -6, 0);
         }
     }
 
@@ -777,7 +777,7 @@ u64 NetClientDisconnectAndLogStats(void* client) {
                               static_cast<u8*>(node) + 44);
             }
             w99nb_unlink_node(reinterpret_cast<u64*>(node));
-            sub_14020B190(node, kW99nbHeldMsgTag, 0xFFFFFFFEULL);
+            sub_14020B190(node, kW99nbHeldMsgTag, -2, 0);
         }
     }
 

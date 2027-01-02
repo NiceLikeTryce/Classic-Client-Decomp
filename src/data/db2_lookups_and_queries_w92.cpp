@@ -161,7 +161,7 @@ struct W92cWowGuid {
 static_assert(sizeof(W92cWowGuid) == 16, "W92cWowGuid size");
 
 // ---- Extern declarations (reusing canonical signatures) ----
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void blz_free_sized_14020a260(void* ptr, std::size_t size); // 0x14020AE60
 extern void db2_range_copy_140238650(const Db2RangeQuery* src, Db2RangeResult* dst); // 0x140239250
 extern void w91_db2_range_open_140700cf0(void* query, void* out_iter); // 0x1407018F0
@@ -310,11 +310,11 @@ static inline void W92cOpenRange(void* table_ref, i32 key, W92cDb2RangeQuery* q,
 
 static inline void W92cCloseRange(W92cDb2RangeQuery* q, W92cDb2RangeResult* it) {
     if (it->capacity_flags >= 0) {
-        sub_14020B190(it->buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(it->buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         it->buf_ptr = nullptr;
     }
     if (q->capacity_flags >= 0) {
-        sub_14020B190(q->buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(q->buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         q->buf_ptr = nullptr;
     }
 }
@@ -922,7 +922,7 @@ bool Db2ApplyCharDisplayCustomization(W92cCharCustomizer* cust, u32 display_id, 
         W92cCloseRange(&q, &it);
         w92c_char_disp_commit_1405e7170(cust->display_ctx, 0, 0);
         if (choice.cap_flags >= 0) {
-            sub_14020B190(choice.dyn_ptr, ".?AUChrCustomizationOptionChoice@@", 4294967290ULL);
+            sub_14020B190(choice.dyn_ptr, ".?AUChrCustomizationOptionChoice@@", -6, 0);
         }
     } else {
         w92c_char_disp_init_plain_1405d1cc0(model, disp_rec, disp_info);

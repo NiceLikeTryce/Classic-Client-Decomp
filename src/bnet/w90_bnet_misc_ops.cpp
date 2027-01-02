@@ -9,8 +9,8 @@ using i64 = std::int64_t;
 using u32 = std::uint32_t;
 using u64 = std::uint64_t;
 
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
-extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
 extern void* rpc_ostream_write_1402b0160(void* stream, const char* data, std::size_t len); // 0x1402B0D60
 
 // ---- layouts ----
@@ -143,7 +143,7 @@ std::int64_t WowBgsQueueFreeAll(W90bBgsQueue* q) {
         q->count = remaining - 1;
         if (node != nullptr) {
             if (node->buffer != nullptr) {
-                sub_14020B190(node->buffer, kFile, 211);
+                sub_14020B190(node->buffer, kFile, static_cast<std::int32_t>(211), 0);
             }
             blz_free_sized_14020a260(node, 24);
         }

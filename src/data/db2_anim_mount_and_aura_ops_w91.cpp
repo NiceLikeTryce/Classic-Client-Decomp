@@ -228,7 +228,7 @@ static_assert(offsetof(W91cCriteriaUnit, stats_block) == 2344, "W91cCriteriaUnit
 // ---- canon externs ----
 struct Db2RangeQuery;
 struct Db2RangeResult;
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern u64 db2_get_bitfield_64(void* meta, const void* row); // 0x140864340
 extern void w91_db2_range_open_140700cf0(void* query, void* out_iter); // 0x1407018F0
 extern void db2_range_copy_140238650(const Db2RangeQuery* src, Db2RangeResult* dst); // 0x140239250
@@ -327,11 +327,11 @@ constexpr i64 kInlineCap1024 = static_cast<i64>(0x8000000000000400ULL);
 
 void CleanupRange(W91cDb2RangeIter& it, W91cDb2RangeQuery& q) {
     if (it.cap >= 0) {
-        sub_14020B190(it.heap_buf, kDbcTypesFile, 255ULL);
+        sub_14020B190(it.heap_buf, kDbcTypesFile, static_cast<std::int32_t>(255ULL), 0);
         it.heap_buf = nullptr;
     }
     if (q.buf_cap >= 0) {
-        sub_14020B190(q.buf_ptr, kDbcTypesFile, 255ULL);
+        sub_14020B190(q.buf_ptr, kDbcTypesFile, static_cast<std::int32_t>(255ULL), 0);
     }
 }
 

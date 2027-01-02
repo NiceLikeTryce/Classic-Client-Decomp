@@ -90,8 +90,8 @@ extern void* sub_1409BC490(void* cache, const void* guid, u64 a3, u64 a4);
 extern double sub_1411926B0(const void* origin, const void* target);
 
 extern u64 sub_1411DB5C0(const char* fmt, const char* tag);
-extern void* sub_14020B0A0(u32 size, i32 align, const char* file, u32 hash, i32 line, i32 flags);
-extern void sub_14020B190(void* ptr, const char* file, u64 line);
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void sub_14020A260(void* ptr, u64 size);
 extern void sub_1404E1330(void* crit);
 extern void sub_1404E1320(void* lock);
@@ -497,7 +497,7 @@ u8 SockAddrDispatchVoiceOpcodes(i32 a1, i32 a2, i32 a3, i16 opcode, u64 a5) {
             sub_1424C7B40(msg);
             if (*reinterpret_cast<const i32*>(msg + 48) == 3) {
                 if (void* ptr = *reinterpret_cast<void**>(msg + 32)) {
-                    sub_14020B190(ptr, kW100caSockAddrPath, 37ULL);
+                    sub_14020B190(ptr, kW100caSockAddrPath, static_cast<std::int32_t>(37ULL), 0);
                 }
             }
             return 1;
@@ -531,7 +531,7 @@ u64* SockAddrResolveHostAddress(u64* out_addr, const char* host, u8 prefer_ipv6,
     out_addr[2] = 0;
     sub_14024EBA0(out_addr, resolved);
     if (static_cast<u32>(resolved[2]) == 3u && resolved[0] != 0) {
-        sub_14020B190(reinterpret_cast<void*>(resolved[0]), kW100caSockAddrPath, 37ULL);
+        sub_14020B190(reinterpret_cast<void*>(resolved[0]), kW100caSockAddrPath, static_cast<std::int32_t>(37ULL), 0);
     }
     return out_addr;
 }

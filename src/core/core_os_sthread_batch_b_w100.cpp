@@ -97,8 +97,8 @@ extern void* off_1427BC748;
 extern char* off_142BA68B8[];
 extern char* off_142BA6880[];
 
-extern void* sub_14020B0A0(u32 size, i32 align, const char* file, u32 hash, i32 line, i32 flags);
-extern void sub_14020B190(void* ptr, const char* file, u64 line);
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void sub_1402109A0(void* lock);
 extern void sub_140210A80(void* lock);
 extern void sub_1402114E0(u32 tid, const char* name);
@@ -172,8 +172,8 @@ u64 SThreadCreateTracked(u32 stack_size, void* proc, void* ctx, i32 flags, u32* 
     }
 
     w100cb_unlink(reinterpret_cast<u64*>(track));
-    sub_14020B190(track, kW100cbSThreadTrackTag, 0xFFFFFFFEULL);
-    sub_14020B190(wrapper, kW100cbSThreadPath, 464ULL);
+    sub_14020B190(track, kW100cbSThreadTrackTag, -2, 0);
+    sub_14020B190(wrapper, kW100cbSThreadPath, static_cast<std::int32_t>(464ULL), 0);
     return 0;
 }
 
@@ -268,7 +268,7 @@ void WowConnectionQueueSendData(void* conn, const u64* buf_desc) {
     const char* formatted = sub_1411CF5F0(addr_str, addr_buf, port);
     sub_140250070(kW100cbMaxQueueFmt, w100cb_at<u32>(conn, 64), formatted);
     if (static_cast<u32>(addr_buf[2]) == 3u && addr_buf[0] != 0) {
-        sub_14020B190(reinterpret_cast<void*>(addr_buf[0]), kW100cbSockAddrPath, 37ULL);
+        sub_14020B190(reinterpret_cast<void*>(addr_buf[0]), kW100cbSockAddrPath, static_cast<std::int32_t>(37ULL), 0);
     }
     cfgmm_140253b40(conn, 7ULL);
     i32& st = w100cb_at<i32>(conn, 188);
@@ -293,10 +293,10 @@ u32 SThreadEntryTrampoline(u64* wrapper) {
 
     sub_1402109A0(unk_142C8F518);
     w100cb_unlink(reinterpret_cast<u64*>(track));
-    sub_14020B190(track, kW100cbSThreadTrackTag, 0xFFFFFFFEULL);
+    sub_14020B190(track, kW100cbSThreadTrackTag, -2, 0);
     sub_140210A80(unk_142C8F518);
 
-    sub_14020B190(wrapper, kW100cbSThreadPath, 422ULL);
+    sub_14020B190(wrapper, kW100cbSThreadPath, static_cast<std::int32_t>(422ULL), 0);
     (void)kW100cbSThreadAtExitTag;
     (void)&sub_140210D80;
     (void)&sub_140210CA0;
@@ -309,7 +309,7 @@ void OsSecureRandomFillBytes(u8* dst, u32 len) {
     *reinterpret_cast<u32*>(entropy + 24) = 64;
     const u32 hash = w100cb_fnv1a(kW100cbSecureRandPath);
     void* probe = sub_14020B0A0(1u, 19, kW100cbSecureRandPath, hash, 83, 0);
-    sub_14020B190(probe, kW100cbSecureRandPath, 84ULL);
+    sub_14020B190(probe, kW100cbSecureRandPath, static_cast<std::int32_t>(84ULL), 0);
     *reinterpret_cast<void**>(entropy + 128) = probe;
     *reinterpret_cast<i32**>(entropy + 136) = &dword_14337F704;
     *reinterpret_cast<i32*>(entropy + 120) = ++dword_14337F704;

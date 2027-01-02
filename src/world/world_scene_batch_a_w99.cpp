@@ -176,7 +176,7 @@ extern void sub_1407ABB70(void* obj);
 extern const char* rxml_name_14085ae20(void* node);
 extern u8 sub_14147B0B0(void* ctx, const char* name, const char* body);
 extern void sub_14022D8A0(void* tbl, void* out_it, void* key_ptr);
-extern void sub_14020B190(void* ptr, const char* file, i64 line);
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern double cfg16_1414000c0();
 extern u8 sub_1411A3DA0();
 extern u8 cfgrt_14119eff0(void* mv);
@@ -815,8 +815,8 @@ void WorldLoadSceneScriptPackageRecursive(void* scene, int pkg_id) {
         reinterpret_cast<NextFn>(vt[7])(cur.store, &cur.idx);
     }
 
-    if (static_cast<i64>(cur.cap) >= 0) sub_14020B190(cur.buf_ptr, kDbcTypesFile, 255);
-    if (static_cast<i64>(src.cap) >= 0) sub_14020B190(src.buf_ptr, kDbcTypesFile, 255);
+    if (static_cast<i64>(cur.cap) >= 0) sub_14020B190(cur.buf_ptr, kDbcTypesFile, static_cast<std::int32_t>(255), 0);
+    if (static_cast<i64>(src.cap) >= 0) sub_14020B190(src.buf_ptr, kDbcTypesFile, static_cast<std::int32_t>(255), 0);
     if (!all_ok) w99c_at<u8>(scene, 504) = 1;
 }
 

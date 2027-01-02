@@ -11,8 +11,8 @@ using u32 = std::uint32_t;
 using u64 = std::uint64_t;
 
 // ---- shared runtime hooks (canon names) ----
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
-extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
 extern std::int32_t aurora_snprintf_14020c530(char* dst, std::size_t cap, const char* fmt, ...); // 0x14020D130
 extern void tact_mutex_lock_1404e0d10(void* lock); // 0x1404E1910
 extern void tact_mutex_unlock_1404e0d40(void* lock); // 0x1404E1940
@@ -486,7 +486,7 @@ void UnitAuraDebugInfoReset(W90cAuraDebugInfo* info) {
     W90cAuraRow* const end = row + info->row_count;
     for (; row != end; ++row) {
         if (row->extra_cap >= 0) {
-            sub_14020B190(row->extra, kTag, 4294967290ULL);
+            sub_14020B190(row->extra, kTag, -6, 0);
             row->extra = nullptr;
         }
     }
@@ -745,7 +745,7 @@ W90cWStr* WStrAssign(W90cWStr* dst, W90cWStr* src) {
         return dst;
     }
     if (static_cast<std::int64_t>(dst->cap) >= 0) {
-        sub_14020B190(dst->data, kTag, 4294967290ULL);
+        sub_14020B190(dst->data, kTag, -6, 0);
         dst->data = nullptr;
     }
     if (static_cast<std::int64_t>(src->cap) < 0) {
@@ -873,7 +873,7 @@ std::int64_t OsTcpDrainOutput(W90cOsConn* conn, W90cOsMsg* msg) {
             return conn->vtbl->dispatch(conn, node);
         }
         w90c_osnet_node_close_1411d5800(node, 0);
-        sub_14020B190(node, kTag, 4294967294ULL);
+        sub_14020B190(node, kTag, -2, 0);
     }
     dx12_desc_unlock_1404e1360(conn->lock);
     return 0;

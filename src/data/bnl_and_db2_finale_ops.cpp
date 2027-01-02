@@ -253,8 +253,8 @@ extern void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const
 extern void blz_free_sized_14020a260(void* ptr, std::size_t size); // 0x14020AE60
 using i32 = std::int32_t;
 using u32 = std::uint32_t;
-extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void db2_range_copy_140238650(const Db2RangeQuery* src, Db2RangeResult* dst); // 0x140239250
 extern void db2_node_cleanup_14026d360(Db2ListNode* node, std::int32_t flag); // 0x14026DF60
 extern void db2_node_base_dtor_140270180(void* base); // 0x140270D80
@@ -545,10 +545,10 @@ const std::uint8_t* Db2FindSpellBookItemMatch(std::int32_t want_val, std::uint32
             res.iter->vtbl->advance(res.iter, &res.cursor);
         }
         if (static_cast<std::int64_t>(res.cap) >= 0) {
-            sub_14020B190(res.data, kFile, 255);
+            sub_14020B190(res.data, kFile, static_cast<std::int32_t>(255), 0);
         }
         if (static_cast<std::int64_t>(q.cap) >= 0) {
-            sub_14020B190(q.data, kFile, 255);
+            sub_14020B190(q.data, kFile, static_cast<std::int32_t>(255), 0);
         }
         if (found_exact) {
             return exact_row;

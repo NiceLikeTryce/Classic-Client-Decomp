@@ -324,7 +324,7 @@ static_assert(offsetof(W94aPsvOutList, list) == 256, "W94aPsvOutList::list");
 // ---- Extern declarations (REAL_VA = IDA_VA + 0xC00) ----
 extern void* at_smem_alloc(size_t sz, u32 tag, const char* file, u32 hash, int line) noexcept; // 0x14020ACE0
 extern void w60d_smem_free_ptr(void* p) noexcept; // 0x14020B000
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void w59c_memcpy(void* dst, const void* src, u64 len) noexcept; // 0x1404FFE30
 extern void w57b_LogBegin(TactLogBuf* buf, const char* file, i32 line); // 0x1403E0430
 extern void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
@@ -396,7 +396,7 @@ static void W94aInitSmallStr(W94aSmallStr* s, const char* text) {
 
 static void W94aFreeSmallStr(W94aSmallStr* s) {
     if ((s->cap_flags & 0x8000000000000000ULL) == 0) {
-        sub_14020B190(s->ptr, kW94aStrFreeTag, 4294967290ULL);
+        sub_14020B190(s->ptr, kW94aStrFreeTag, -6, 0);
     }
 }
 

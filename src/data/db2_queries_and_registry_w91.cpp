@@ -306,8 +306,8 @@ static_assert(offsetof(W91bMapObjDtorCtx, aux) == 80, "W91bMapObjDtorCtx::aux");
 // ---- canon externs ----
 struct Db2RangeQuery;
 struct Db2RangeResult;
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
-extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
 extern void blz_free_sized_14020a260(void* ptr, std::size_t size); // 0x14020AE60
 extern void* blz_alloc_tagged_14020a0e0(std::size_t size, std::size_t tag, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
 extern u64 db2_get_bitfield_64(void* meta, const void* row); // 0x140864340
@@ -454,11 +454,11 @@ u32 Fnv1aW91b(const char* s) {
 
 void CleanupRange(W91bDb2RangeIter& it, W91bDb2RangeQuery& q) {
     if (it.cap >= 0) {
-        sub_14020B190(it.heap_buf, kDbcTypesFile, 255ULL);
+        sub_14020B190(it.heap_buf, kDbcTypesFile, static_cast<std::int32_t>(255ULL), 0);
         it.heap_buf = nullptr;
     }
     if (q.buf_cap >= 0) {
-        sub_14020B190(q.buf_ptr, kDbcTypesFile, 255ULL);
+        sub_14020B190(q.buf_ptr, kDbcTypesFile, static_cast<std::int32_t>(255ULL), 0);
     }
 }
 
@@ -571,7 +571,7 @@ void DestroyFnStorage(W91bFnStorage& st) {
         auto** vtbl = static_cast<W91bFnVtbl**>(obj);
         (*vtbl)->destroy(obj, 0);
         if (is_heap) {
-            sub_14020B190(obj, nullptr, 4294967290ULL);
+            sub_14020B190(obj, nullptr, -6, 0);
         }
     }
     st.words[0] = 1ULL;
@@ -1241,11 +1241,11 @@ void* MapBaseObjRangeCleanupDtor(W91bMapObjDtorCtx* ctx) {
         }
     }
     if (ctx->objs_cap >= 0) {
-        sub_14020B190(ctx->objs_ptr, kObjTag, 4294967290ULL);
+        sub_14020B190(ctx->objs_ptr, kObjTag, -6, 0);
         ctx->objs_ptr = nullptr;
     }
     if (ctx->guids_cap >= 0) {
-        sub_14020B190(ctx->guids_ptr, kGuidTag, 4294967290ULL);
+        sub_14020B190(ctx->guids_ptr, kGuidTag, -6, 0);
         ctx->guids_ptr = nullptr;
     }
     ctx->vtbl = g_w91b_vtbl_1427ca230;

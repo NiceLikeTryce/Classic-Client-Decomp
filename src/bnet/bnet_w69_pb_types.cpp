@@ -285,7 +285,7 @@ extern "C" {
 
     void* sub_14020A0E0(u32 size, u32 tag, const char* file, u32 hash, i32 line);
     void  sub_14020A400(void* ptr);
-    void  sub_14020B190(void* ptr, const char* tag, u32 flags);
+    void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
     void  sub_1401FEB10(void* str, u64 len);
     void  sub_140200290(void* dst, const void* src, u64 len);
     void  sub_140200320(void* dst, const void* src, u64 len);
@@ -406,7 +406,7 @@ static inline void BnetStrMoveOrCopy69(BnetSmallStr69* dst, BnetSmallStr69* src)
     if (src->capBits < 0) {
         BnetStrAssignCopy69(dst, src->ptr, src->len);
     } else {
-        if (dst->capBits >= 0) sub_14020B190(dst->ptr, aD_9, 4294967290u);
+        if (dst->capBits >= 0) sub_14020B190(dst->ptr, aD_9, -6, 0);
         dst->ptr = src->ptr;
         dst->len = src->len;
         dst->capBits = src->capBits & 0x7FFFFFFFFFFFFFFFLL;
@@ -415,7 +415,7 @@ static inline void BnetStrMoveOrCopy69(BnetSmallStr69* dst, BnetSmallStr69* src)
         src->capBits = static_cast<std::int64_t>(0x800000000000000FULL);
         src->sso[0] = 0;
     }
-    if (src->capBits >= 0) sub_14020B190(src->ptr, aD_9, 4294967290u);
+    if (src->capBits >= 0) sub_14020B190(src->ptr, aD_9, -6, 0);
 }
 
 // 0x141E5AE80 (870B) presence_types.pb.cc
@@ -551,7 +551,7 @@ void BnetAttributeSetSerializedBlob(u64 /*unused*/, const BnetSmallStr69* name, 
         var->blob = blob;
     }
     sub_140200320(blob, buf.data, buf.len);
-    if (buf.capBits >= 0) sub_14020B190(buf.data, aE_2, 4294967290u);
+    if (buf.capBits >= 0) sub_14020B190(buf.data, aE_2, -6, 0);
 }
 
 // 0x141BDFBA0 (472B) club_request.pb.h collect missing accounts
@@ -581,7 +581,7 @@ void BnetClubCollectMissingAccounts(u64 /*unused*/, const u64* req) {
         }
     }
     if (missing.len) sub_1409BC2D0(out);
-    if (missing.capBits >= 0) sub_14020B190(missing.data, aAujambnetaccou, 4294967290u);
+    if (missing.capBits >= 0) sub_14020B190(missing.data, aAujambnetaccou, -6, 0);
 }
 
 // 0x141BDFD80 (463B) repeated_field.h Reserve
@@ -638,7 +638,7 @@ bool BnetClubMembershipSendRpc(BnetRpcReq69* svc, const void* idA, u64 clubId, u
     if (obj) {
         using DtorFn = void(__fastcall*)(void*, u64);
         reinterpret_cast<DtorFn>(*reinterpret_cast<u64*>(*obj))(obj, 0);
-        if (cb.vtbl & 1u) sub_14020B190(obj, nullptr, 4294967290u);
+        if (cb.vtbl & 1u) sub_14020B190(obj, nullptr, -6, 0);
     }
     sub_141E05030(&req);
     return ok;
@@ -695,7 +695,7 @@ void BnetRichPresenceDownloadCb(BnetRichPresMgr69* self, BnetContentHandle69** h
             sub_141BAB9D0(target, kv1);
             const void* kv2[2] = { "status", &status };
             sub_140A035B0(target, kv2);
-            if (progStr.capBits >= 0) sub_14020B190(progStr.ptr, aD_9, 4294967290u);
+            if (progStr.capBits >= 0) sub_14020B190(progStr.ptr, aD_9, -6, 0);
             sub_141C5A6F0(&rec);
         }
     } else {
@@ -715,7 +715,7 @@ void BnetRichPresenceDownloadCb(BnetRichPresMgr69* self, BnetContentHandle69** h
         if (sub_141C361C0(self->mgr, h->program, h->region, &body)) {
             sub_141C31E00(self->cache, h->keyTail);
         }
-        if (body.capBits >= 0) sub_14020B190(body.ptr, aD_9, 4294967290u);
+        if (body.capBits >= 0) sub_14020B190(body.ptr, aD_9, -6, 0);
     }
     if (h && _InterlockedExchangeAdd(&h->refCount, -1) == 1) {
         using DtorFn = void(__fastcall*)(void*, u64);
@@ -787,7 +787,7 @@ void BnetPresenceSendBoolUpdate(u8 flag, u64 arg2) {
     if (obj) {
         using DtorFn = void(__fastcall*)(void*, u64);
         reinterpret_cast<DtorFn>(*reinterpret_cast<u64*>(*obj))(obj, 0);
-        if (cb[0] & 1u) sub_14020B190(obj, nullptr, 4294967290u);
+        if (cb[0] & 1u) sub_14020B190(obj, nullptr, -6, 0);
     }
     sub_141E5C050(&req);
 }

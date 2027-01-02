@@ -198,15 +198,15 @@ extern u8 db2_get_u8_1409e57f0(void* rec);
 extern void sub_141A2E5D0(void* out_pair, u64 a2, u64 a3, u64 a4);
 extern void lua_pushstring(void* L, const char* s);
 extern void cfg2_1405907d0(void* L);
-extern void sub_14020B190(void* ptr, const char* file, i64 line);
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void* sub_1407592B0();
 extern u32 db2_get_bitfield_64(void* meta, void* rec);
 extern void* sub_14020A0E0(std::size_t sz, int align, const char* file, u32 hash, int line);
-extern void* sub_14020B0A0(std::size_t sz, int align, const char* file, u32 hash, int line, int flags);
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
 extern void sub_14020A400(void* ptr);
 extern void sub_140371A10(void* dst, const void* src);
 extern void sub_140389B20(void* url_out, const void* url_in);
-extern void sub_140200320(void* dst, u64 p, u64 n);
+extern void sub_140200320(void* dst, const char* data, std::size_t len); // 0x140200320
 extern int sub_140372970();
 extern void sub_1404EA0C0(const char* cat, int lvl, const char* file, int line, const char* fmt);
 extern void TelemetryPlatformWin32Ctor(void* p);
@@ -383,10 +383,10 @@ int DataLuaGetUnitFactionOrRaceInfo(void* L) {
                     faction_id = db2_get_u16_1415d16f0(rec);
                 }
                 if (static_cast<i64>(dst.cap) >= 0) {
-                    sub_14020B190(dst.buf_ptr, kDbcTypesFile, 255);
+                    sub_14020B190(dst.buf_ptr, kDbcTypesFile, static_cast<std::int32_t>(255), 0);
                 }
                 if (static_cast<i64>(src.cap) >= 0) {
-                    sub_14020B190(src.buf_ptr, kDbcTypesFile, 255);
+                    sub_14020B190(src.buf_ptr, kDbcTypesFile, static_cast<std::int32_t>(255), 0);
                 }
             } else {
                 cfg2_1405907d0(L);
@@ -441,8 +441,8 @@ void* DataDb2FindRecordByFieldOrFallback(int fk_key, int target_val) {
         void* rec = reinterpret_cast<GetRecFn>(vt[5])(cur.store, &cur.idx);
         i32 v1 = static_cast<i32>(w99a_db2_read_u32_field(sub_1407592B0, rec, db2_get_bitfield_64));
         if (v1 == target_val) {
-            if (static_cast<i64>(cur.cap) >= 0) sub_14020B190(cur.buf_ptr, kDbcTypesFile, 255);
-            if (static_cast<i64>(src.cap) >= 0) sub_14020B190(src.buf_ptr, kDbcTypesFile, 255);
+            if (static_cast<i64>(cur.cap) >= 0) sub_14020B190(cur.buf_ptr, kDbcTypesFile, static_cast<std::int32_t>(255), 0);
+            if (static_cast<i64>(src.cap) >= 0) sub_14020B190(src.buf_ptr, kDbcTypesFile, static_cast<std::int32_t>(255), 0);
             return rec;
         }
         i32 v2 = static_cast<i32>(w99a_db2_read_u32_field(sub_1407592B0, rec, db2_get_bitfield_64));
@@ -452,8 +452,8 @@ void* DataDb2FindRecordByFieldOrFallback(int fk_key, int target_val) {
         reinterpret_cast<NextFn>(vt[7])(cur.store, &cur.idx);
     }
 
-    if (static_cast<i64>(cur.cap) >= 0) sub_14020B190(cur.buf_ptr, kDbcTypesFile, 255);
-    if (static_cast<i64>(src.cap) >= 0) sub_14020B190(src.buf_ptr, kDbcTypesFile, 255);
+    if (static_cast<i64>(cur.cap) >= 0) sub_14020B190(cur.buf_ptr, kDbcTypesFile, static_cast<std::int32_t>(255), 0);
+    if (static_cast<i64>(src.cap) >= 0) sub_14020B190(src.buf_ptr, kDbcTypesFile, static_cast<std::int32_t>(255), 0);
 
     cur.idx = -1;
     cur.key = 0;
@@ -471,15 +471,15 @@ void* DataDb2FindRecordByFieldOrFallback(int fk_key, int target_val) {
         void* rec = reinterpret_cast<GetRecFn>(vt[5])(src.store, &src.idx);
         i32 v3 = static_cast<i32>(w99a_db2_read_u32_field(sub_1407592B0, rec, db2_get_bitfield_64));
         if (v3 == target_val) {
-            if (static_cast<i64>(src.cap) >= 0) sub_14020B190(src.buf_ptr, kDbcTypesFile, 255);
-            if (static_cast<i64>(cur.cap) >= 0) sub_14020B190(cur.buf_ptr, kDbcTypesFile, 255);
+            if (static_cast<i64>(src.cap) >= 0) sub_14020B190(src.buf_ptr, kDbcTypesFile, static_cast<std::int32_t>(255), 0);
+            if (static_cast<i64>(cur.cap) >= 0) sub_14020B190(cur.buf_ptr, kDbcTypesFile, static_cast<std::int32_t>(255), 0);
             return rec;
         }
         reinterpret_cast<NextFn>(vt[7])(src.store, &src.idx);
     }
 
-    if (static_cast<i64>(src.cap) >= 0) sub_14020B190(src.buf_ptr, kDbcTypesFile, 255);
-    if (static_cast<i64>(cur.cap) >= 0) sub_14020B190(cur.buf_ptr, kDbcTypesFile, 255);
+    if (static_cast<i64>(src.cap) >= 0) sub_14020B190(src.buf_ptr, kDbcTypesFile, static_cast<std::int32_t>(255), 0);
+    if (static_cast<i64>(cur.cap) >= 0) sub_14020B190(cur.buf_ptr, kDbcTypesFile, static_cast<std::int32_t>(255), 0);
     return fallback;
 }
 
@@ -519,13 +519,13 @@ void* DataTelemetryValidateServiceOptions(void* out_result, const u64* opts_in) 
         w99a_at<void*>(out_result, 0) = obj;
         w99a_at<void*>(out_result, 8) = ctrl;
         w99a_at<u8>(out_result, 16) = 0;
-        if (url.b_cap >= 0) sub_14020B190(url.b_ptr, aD_9, -6);
-        if (url.a_cap >= 0) sub_14020B190(reinterpret_cast<void*>(url.a_ptr), aD_9, -6);
+        if (url.b_cap >= 0) sub_14020B190(url.b_ptr, aD_9, static_cast<std::int32_t>(-6), 0);
+        if (url.a_cap >= 0) sub_14020B190(reinterpret_cast<void*>(url.a_ptr), aD_9, static_cast<std::int32_t>(-6), 0);
         w99a_release_ref(reinterpret_cast<volatile long*>(ctrl));
         return out_result;
     }
 
-    sub_140200320(static_cast<u8*>(ctrl) + 224, url.a_ptr, url.a_len);
+    sub_140200320(static_cast<u8*>(ctrl) + 224, reinterpret_cast<const char*>(url.a_ptr), static_cast<std::size_t>(url.a_len));
     if (!opts_in[1]) {
         w99a_at<u64>(ctrl, 24) = 1000uLL;
         if (sub_140372970() && sub_140372970() <= 3) {
@@ -652,8 +652,8 @@ void* DataTelemetryValidateServiceOptions(void* out_result, const u64* opts_in) 
 
     w99a_release_ref(ctx_ctrl);
     w99a_release_ref(ctx.ctrl);
-    if (url.b_cap >= 0) sub_14020B190(url.b_ptr, aD_9, -6);
-    if (url.a_cap >= 0) sub_14020B190(reinterpret_cast<void*>(url.a_ptr), aD_9, -6);
+    if (url.b_cap >= 0) sub_14020B190(url.b_ptr, aD_9, static_cast<std::int32_t>(-6), 0);
+    if (url.a_cap >= 0) sub_14020B190(reinterpret_cast<void*>(url.a_ptr), aD_9, static_cast<std::int32_t>(-6), 0);
     w99a_release_ref(reinterpret_cast<volatile long*>(ctrl));
     return out_result;
 }
@@ -692,7 +692,7 @@ void DataDownloaderSelectServerHost(void* self, void* out_sel, void* req, void* 
             u64* nb = static_cast<u64*>(sub_14020B0A0(8 * new_cap, 11, aPeaudlserverho, h, -6, 0));
             for (u64 i = 0; i < cnt; ++i) nb[i] = arr[i];
             if (static_cast<i64>(cap_raw) >= 0) {
-                sub_14020B190(arr, aPeaudlserverho, -6);
+                sub_14020B190(arr, aPeaudlserverho, static_cast<std::int32_t>(-6), 0);
             }
             arr = nb;
             w99a_at<u64*>(out_sel, 16) = arr;
@@ -732,7 +732,7 @@ void DataDownloaderSelectServerHost(void* self, void* out_sel, void* req, void* 
                     *reinterpret_cast<u64*>(fn[0] + 8) = reinterpret_cast<u64>(nxt);
                     *reinterpret_cast<u64*>(fn[1]) = fn[0];
                     if (fn[19]) sub_14020A400(reinterpret_cast<void*>(fn[19]));
-                    sub_14020B190(fn, aAuListNodeUreq_0, -6);
+                    sub_14020B190(fn, aAuListNodeUreq_0, static_cast<std::int32_t>(-6), 0);
                     --node[17];
                 }
                 fn = nxt;
@@ -747,7 +747,7 @@ void DataDownloaderSelectServerHost(void* self, void* out_sel, void* req, void* 
                     *reinterpret_cast<u64*>(bn[0] + 8) = reinterpret_cast<u64>(nxt);
                     *reinterpret_cast<u64*>(bn[1]) = bn[0];
                     if (bn[19]) sub_14020A400(reinterpret_cast<void*>(bn[19]));
-                    sub_14020B190(bn, aAuListNodeUreq_0, -6);
+                    sub_14020B190(bn, aAuListNodeUreq_0, static_cast<std::int32_t>(-6), 0);
                     --node[20];
                 }
                 bn = nxt;
@@ -976,8 +976,8 @@ u8 DataDb2FindMatchingEntryByType(u32 fk_id, int type_idx, u32* out_id) {
             }
             reinterpret_cast<NextFn>(vt[7])(cur.store, &cur.idx);
         }
-        if (static_cast<i64>(cur.cap) >= 0) sub_14020B190(cur.buf_ptr, kDbcTypesFile, 255);
-        if (static_cast<i64>(src.cap) >= 0) sub_14020B190(src.buf_ptr, kDbcTypesFile, 255);
+        if (static_cast<i64>(cur.cap) >= 0) sub_14020B190(cur.buf_ptr, kDbcTypesFile, static_cast<std::int32_t>(255), 0);
+        if (static_cast<i64>(src.cap) >= 0) sub_14020B190(src.buf_ptr, kDbcTypesFile, static_cast<std::int32_t>(255), 0);
         return found;
     };
 

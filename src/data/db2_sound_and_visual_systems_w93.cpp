@@ -572,8 +572,8 @@ static_assert(offsetof(W93aMapAreaCtx, dirty) == 4915, "W93aMapAreaCtx::dirty");
 static_assert(offsetof(W93aMapAreaCtx, items) == 4920, "W93aMapAreaCtx::items");
 
 // ---- Extern declarations ----
-extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern bool aurora_fs_available_14020a9a0(); // 0x14020B5A0
 extern void db2_range_copy_140238650(const Db2RangeQuery* src, Db2RangeResult* dst); // 0x140239250
 extern void w91_db2_range_open_140700cf0(void* query, void* out_iter); // 0x1407018F0
@@ -821,11 +821,11 @@ static inline void W93aOpenRange(void* table_ref, i32 key, W93aDb2RangeQuery* q,
 
 static inline void W93aCloseRange(W93aDb2RangeQuery* q, W93aDb2RangeResult* r) {
     if (r->capacity_flags >= 0) {
-        sub_14020B190(r->buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(r->buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         r->buf_ptr = nullptr;
     }
     if (q->capacity_flags >= 0) {
-        sub_14020B190(q->buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(q->buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
 }
 
@@ -983,7 +983,7 @@ W93aSoundKitObj* Db2CreateSoundKitObject(u32 kit_id, const void* rec) {
 
     while (void* node = w93a_tslist_head_140211980(&obj->list_tag)) {
         w93a_snd_child_dtor_14151b550(node);
-        sub_14020B190(node, kTsListSe3Name, 4294967294ULL);
+        sub_14020B190(node, kTsListSe3Name, -2, 0);
     }
 
     *w93a_snd_map_put_14151be50(g_w93a_sound_map, &kit_id) = obj;
@@ -1049,7 +1049,7 @@ W93aSoundKitObj* Db2CreateSoundKitObject(u32 kit_id, const void* rec) {
                     if (copy_cnt) {
                         std::memcpy(obj->arr_data, old_buf, static_cast<std::size_t>(copy_cnt) * 4u);
                     }
-                    sub_14020B190(old_buf, kTsGrowI32Name, 4294967294ULL);
+                    sub_14020B190(old_buf, kTsGrowI32Name, -2, 0);
                 }
             }
             static_cast<u32*>(obj->arr_data)[obj->arr_count++] = val;
@@ -1618,9 +1618,9 @@ void Db2ClientSpellCastSpawnVisuals(W93aSpellCastObj* cast) {
         w93a_cast_step_14110b290(&it);
     }
 
-    if (end_it.cap >= 0) sub_14020B190(end_it.ptr, kIterDataName, 4294967290ULL);
-    if (it.cap >= 0) sub_14020B190(it.ptr, kIterDataName, 4294967290ULL);
-    if (iter_buf.capacity_flags >= 0) sub_14020B190(iter_buf.buf_ptr, kIterDataName, 4294967290ULL);
+    if (end_it.cap >= 0) sub_14020B190(end_it.ptr, kIterDataName, -6, 0);
+    if (it.cap >= 0) sub_14020B190(it.ptr, kIterDataName, -6, 0);
+    if (iter_buf.capacity_flags >= 0) sub_14020B190(iter_buf.buf_ptr, kIterDataName, -6, 0);
 
     if (w93a_cast_has_extra_1410f9f10(cast) && (info.mask & 0x20000000000ULL) != 0) {
         g_w93a_cast_flag = 1;
@@ -1823,7 +1823,7 @@ void Db2CollectSplinePointsAndDispatch(i32 arg_a, u32 rec_id, i32 arg_c) {
     const u32 arg_b = w93a_spline_arg_14153a2f0(rec + 28);
     w93a_spline_dispatch_14153a900(arg_a, arg_b, rec + 4, arg_c, &vec, rec_id);
     if (vec.cap_flags >= 0) {
-        sub_14020B190(vec.data, kC3VecName, 4294967290ULL);
+        sub_14020B190(vec.data, kC3VecName, -6, 0);
     }
 }
 

@@ -378,7 +378,7 @@ struct W93dI32Vec {
 };
 
 // ---- Extern declarations (reusing canonical repo names!) ----
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern bool aurora_fs_available_14020a9a0(); // 0x14020B5A0
 extern void db2_range_copy_140238650(const Db2RangeQuery* src, Db2RangeResult* dst); // 0x140239250
 extern void w91_db2_range_open_140700cf0(void* query, void* out_iter); // 0x1407018F0
@@ -547,11 +547,11 @@ static inline void W93dOpenRange(void* table_ref, i32 key, W93dDb2RangeQuery* q,
 
 static inline void W93dCloseRange(W93dDb2RangeQuery* q, W93dDb2RangeResult* r) {
     if (r->capacity_flags >= 0) {
-        sub_14020B190(r->buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(r->buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         r->buf_ptr = nullptr;
     }
     if (q->capacity_flags >= 0) {
-        sub_14020B190(q->buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(q->buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
 }
 
@@ -656,8 +656,8 @@ void Db2TransportLoadRotationsAndAnims(W93dTransportObj* tr) {
         W93dCloseRange(&q, &r);
     }
     w93d_trans_swap_b_14136ba50(&tr->rotations, &rots);
-    if (rots.cap_flags >= 0) sub_14020B190(rots.data, kTransRotName, 4294967290ULL);
-    if (anims.cap_flags >= 0) sub_14020B190(anims.data, kTransAnimName, 4294967290ULL);
+    if (rots.cap_flags >= 0) sub_14020B190(rots.data, kTransRotName, -6, 0);
+    if (anims.cap_flags >= 0) sub_14020B190(anims.data, kTransAnimName, -6, 0);
 }
 
 // 0x1413ED744 (674B)
@@ -903,7 +903,7 @@ void* Db2CollectUiMapPoiEntries(void* out, u32 map_id) {
                     if (tmp.has_name) {
                         pb_str_ctor_len_140200210(reinterpret_cast<PbSmallStr*>(&dst->name_ptr), tmp.name_ptr, tmp.name_len);
                         if (tmp.name_cap >= 0) {
-                            sub_14020B190(const_cast<char*>(tmp.name_ptr), kSmallStrTag, 4294967290ULL);
+                            sub_14020B190(const_cast<char*>(tmp.name_ptr), kSmallStrTag, -6, 0);
                         }
                     }
                 }

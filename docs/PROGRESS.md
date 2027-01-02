@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90764 / 214679 (42.28%)
-- **Matched bytes (100% byte-exact)**: 11831982 / 39251691 (30.14%)
-- **Logic-verified equivalent**: 5910 functions (6018427 bytes -> **45.48%** total rebuilt)
-- **Work in progress**: 94620 functions (16506566 bytes)
+- **Matched functions (100% byte-exact)**: 90778 / 214672 (42.29%)
+- **Matched bytes (100% byte-exact)**: 11833619 / 39235938 (30.16%)
+- **Logic-verified equivalent**: 6032 functions (6116951 bytes -> **45.75%** total rebuilt)
+- **Work in progress**: 94517 functions (16422178 bytes)
 
 ## Top Modules / Blocks
 
@@ -50,4 +50,4 @@
 | `src/animation/m2_shared_load_sequence.cpp` | 1 | 1891 | 0 | 0 |
 | `src/animation/object_display_visual_kit.cpp` | 1 | 4256 | 0 | 0 |
 | `src/animation/spell_visual_transform.cpp` | 1 | 4016 | 0 | 0 |
-| ... (2687 more blocks in `progress.json`) | | | | |
+| ... (2750 more blocks in `progress.json`) | | | | |

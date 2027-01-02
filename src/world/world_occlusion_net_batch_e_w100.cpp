@@ -71,7 +71,7 @@ extern const __m128i xmmword_1427D6470;
 extern const uint32_t dword_14311DFC0[];
 
 void* sub_14020B0A0(uint64_t size, int align, uint32_t tag, uint32_t hash, int flags, int extra);
-void sub_14020B190(void* ptr, const char* tag, int64_t flags);
+void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 void sv_push_unique_1401ff710(void* str, uint64_t newLen);
 void sub_1404FF230(void* dst, const void* src, uint64_t len);
 void sub_1404FFA10(void* dst, int value, uint64_t len);
@@ -121,7 +121,7 @@ char WebSocketComputeAcceptKey(const int64_t* clientKeySlice, void* outAcceptStr
     uint64_t decodedLen = 32;
     sub_141F88F90(decoded, &decodedLen, reinterpret_cast<const void*>(clientKeySlice[0]), static_cast<uint64_t>(clientKeySlice[1]));
     const bool validLen = (decodedLen == 16);
-    sub_14020B190(decoded, aE_2, 4294967290LL);
+    sub_14020B190(decoded, aE_2, static_cast<std::int32_t>(4294967290LL), 0);
     if (!validLen) {
         return 0;
     }
@@ -162,7 +162,7 @@ char WebSocketComputeAcceptKey(const int64_t* clientKeySlice, void* outAcceptStr
     shaInput.len = totalLen;
 
     if (static_cast<int64_t>(concatStr.cap) >= 0) {
-        sub_14020B190(concatStr.data, aD_9, 4294967290LL);
+        sub_14020B190(concatStr.data, aD_9, static_cast<std::int32_t>(4294967290LL), 0);
     }
 
     uint8_t sha1Digest[24]{};
@@ -190,14 +190,14 @@ char WebSocketComputeAcceptKey(const int64_t* clientKeySlice, void* outAcceptStr
 
         blz_string_move_assign(outAcceptString, &acceptStr);
         if ((acceptStr.cap & 0x8000000000000000uLL) == 0) {
-            sub_14020B190(acceptStr.data, aD_9, 4294967290LL);
+            sub_14020B190(acceptStr.data, aD_9, static_cast<std::int32_t>(4294967290LL), 0);
         }
         ok = 1;
     }
 
-    sub_14020B190(encoded, aE_2, 4294967290LL);
+    sub_14020B190(encoded, aE_2, static_cast<std::int32_t>(4294967290LL), 0);
     if ((shaInput.cap & 0x8000000000000000uLL) == 0) {
-        sub_14020B190(shaInput.data, aD_9, 4294967290LL);
+        sub_14020B190(shaInput.data, aD_9, static_cast<std::int32_t>(4294967290LL), 0);
     }
     return ok;
 }
@@ -801,7 +801,7 @@ int64_t ObjectDescriptorsDeserializeUpdateFields(uintptr_t obj, uintptr_t flags,
                 reinterpret_cast<ResizeFn>(w100e_at<uintptr_t>(dynVtbl, 24))(dynField, newCount);
             }
             if (dynBits != nullptr) {
-                sub_14020B190(dynBits, aAvTsfixedarray_4, 4294967294LL);
+                sub_14020B190(dynBits, aAvTsfixedarray_4, static_cast<std::int32_t>(4294967294LL), 0);
             }
         }
         logCur += 6;

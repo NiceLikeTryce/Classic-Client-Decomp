@@ -465,8 +465,8 @@ struct W92dCamNodeTagged {
 };
 
 // ---- Extern declarations (reusing canonical signatures) ----
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
-extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
 extern void db2_range_copy_140238650(const Db2RangeQuery* src, Db2RangeResult* dst); // 0x140239250
 extern void w91_db2_range_open_140700cf0(void* query, void* out_iter); // 0x1407018F0
 extern u32 w91b_db2_fk_count_140863810(void* tbl, u32 fk); // 0x140864410
@@ -697,11 +697,11 @@ static inline void W92dOpenRange(void* table_ref, i32 key, W92dDb2RangeQuery* q,
 
 static inline void W92dCloseRange(W92dDb2RangeQuery* q, W92dDb2RangeResult* it) {
     if (it->capacity_flags >= 0) {
-        sub_14020B190(it->buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(it->buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         it->buf_ptr = nullptr;
     }
     if (q->capacity_flags >= 0) {
-        sub_14020B190(q->buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(q->buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         q->buf_ptr = nullptr;
     }
 }
@@ -767,7 +767,7 @@ static void W92dRbDestroyNodes(W92dRbTreeI32* tree, W92dRbNodeI32* node) {
     while (node) {
         W92dRbDestroyNodes(tree, node->left);
         W92dRbNodeI32* next = node->right;
-        sub_14020B190(node, kRbNodeName, 4294967290ULL);
+        sub_14020B190(node, kRbNodeName, -6, 0);
         node = next;
     }
 }
@@ -1187,7 +1187,7 @@ void Db2SampleCyclicTimePhase(void* /*ctx*/, i32 time_val, i32 key, const void* 
         if (!addr) return;
         auto* vtbl = *reinterpret_cast<const W92dUnitSplineFilterVtbl* const*>(addr);
         vtbl->destroy(reinterpret_cast<void*>(addr), 0);
-        sub_14020B190(reinterpret_cast<void*>(addr), nullptr, 4294967290ULL);
+        sub_14020B190(reinterpret_cast<void*>(addr), nullptr, -6, 0);
     } else {
         auto* vtbl = *reinterpret_cast<const W92dUnitSplineFilterVtbl* const*>(filter_obj);
         vtbl->destroy(filter_obj, 0);
@@ -1693,5 +1693,5 @@ void Db2UpdateKnownSpellFlags(const W92dActionBarSet* set) {
             }
         }
     }
-    if (ids.cap_flags >= 0) sub_14020B190(ids.data, ".I", 4294967290ULL);
+    if (ids.cap_flags >= 0) sub_14020B190(ids.data, ".I", -6, 0);
 }

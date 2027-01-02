@@ -68,7 +68,7 @@ extern u32 db2_get_u32_1410f86b0(void* rec);
 extern u32 db2_w5_cu32_1410b72f0(void* rec);
 extern void* sub_1408638B0(void* db, u32 id, u64 a3, u8* out_found);
 extern u8 sub_1410F0930(void* ctx, void* a2, void* rec);
-extern void sub_14020B190(void* ptr, const char* file, u64 line);
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern i32 kbr_1413ea930(u32 a1, void* a2, void* a3);
 extern i32 db2_get_u32_1413dbaf0(void* rec);
 extern i32 db2_get_u32_140605fa0(void* rec);
@@ -169,8 +169,8 @@ u8 Db2UnitApplySpellAnimKit(void* unit, u32 spell_id, void* kit_rec, i32 kit_id,
             u8 found = 0;
             void* seg_rec = sub_1408638B0(&qword_142CD3A00, seg_id, 0ULL, &found);
             if (sub_1410F0930(static_cast<u8*>(unit) + 8, ctx, seg_rec) == 0) {
-                if (static_cast<i64>(it1.cap) >= 0) sub_14020B190(it1.data, kW100daDbcPath, 255ULL);
-                if (static_cast<i64>(q1.cap) >= 0) sub_14020B190(q1.data, kW100daDbcPath, 255ULL);
+                if (static_cast<i64>(it1.cap) >= 0) sub_14020B190(it1.data, kW100daDbcPath, static_cast<std::int32_t>(255ULL), 0);
+                if (static_cast<i64>(q1.cap) >= 0) sub_14020B190(q1.data, kW100daDbcPath, static_cast<std::int32_t>(255ULL), 0);
                 return 0;
             }
             const i32 prio = kbr_1413ea930(spell_id, kit_rec, seg_rec);
@@ -215,8 +215,8 @@ u8 Db2UnitApplySpellAnimKit(void* unit, u32 spell_id, void* kit_rec, i32 kit_id,
                 }
                 reinterpret_cast<NextFn>(vtbl2[56 / 8])(it2.db_ptr, &it2.cur_idx);
             }
-            if (static_cast<i64>(it2.cap) >= 0) sub_14020B190(it2.data, kW100daDbcPath, 255ULL);
-            if (static_cast<i64>(q2.cap) >= 0) sub_14020B190(q2.data, kW100daDbcPath, 255ULL);
+            if (static_cast<i64>(it2.cap) >= 0) sub_14020B190(it2.data, kW100daDbcPath, static_cast<std::int32_t>(255ULL), 0);
+            if (static_cast<i64>(q2.cap) >= 0) sub_14020B190(q2.data, kW100daDbcPath, static_cast<std::int32_t>(255ULL), 0);
             if (applied == 0 && had_fallback == 0) {
                 if (void* fallback = w100da_at<void*>(unit, 712)) {
                     sub_14131A730(fallback, 1ULL);
@@ -226,8 +226,8 @@ u8 Db2UnitApplySpellAnimKit(void* unit, u32 spell_id, void* kit_rec, i32 kit_id,
         reinterpret_cast<NextFn>(vtbl1[56 / 8])(it1.db_ptr, &it1.cur_idx);
     }
 
-    if (static_cast<i64>(it1.cap) >= 0) sub_14020B190(it1.data, kW100daDbcPath, 255ULL);
-    if (static_cast<i64>(q1.cap) >= 0) sub_14020B190(q1.data, kW100daDbcPath, 255ULL);
+    if (static_cast<i64>(it1.cap) >= 0) sub_14020B190(it1.data, kW100daDbcPath, static_cast<std::int32_t>(255ULL), 0);
+    if (static_cast<i64>(q1.cap) >= 0) sub_14020B190(q1.data, kW100daDbcPath, static_cast<std::int32_t>(255ULL), 0);
     return applied;
 }
 
@@ -302,7 +302,7 @@ u64 SmallVecUniquePtrSwap(u64* lhs, u64* rhs) {
                 ssrc[i] = nullptr;
             }
             if ((smaller[2] & kInlineBit) == 0) {
-                sub_14020B190(ssrc, kW100daUniquePtrTag, 0xFFFFFFFAULL);
+                sub_14020B190(ssrc, kW100daUniquePtrTag, -6, 0);
             }
             smaller[0] = reinterpret_cast<u64>(new_buf);
             smaller[2] = larger[1] & kCapMask;
@@ -321,7 +321,7 @@ u64 SmallVecUniquePtrSwap(u64* lhs, u64* rhs) {
         }
         for (u64 i = smaller[1]; i < larger[1]; ++i) {
             if (lbuf[i] != nullptr) {
-                sub_14020B190(lbuf[i], kW100daSMemPath, 168ULL);
+                sub_14020B190(lbuf[i], kW100daSMemPath, static_cast<std::int32_t>(168ULL), 0);
             }
         }
     }

@@ -44,7 +44,7 @@ extern uintptr_t off_142BC53C0[];
 extern uint64_t off_142B8DE90;
 
 void* sub_14020B0A0(uint64_t size, int align, uint32_t tag, uint32_t hash, int flags, int extra);
-void sub_14020B190(void* ptr, const char* tag, int64_t flags);
+void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 void sub_1404FF230(void* dst, const void* src, uint64_t len);
 
 void sub_1413BC9E0(int64_t* table, int64_t newBuckets);
@@ -298,7 +298,7 @@ void WorldSceneDispatchParallelUpdateTasks(uintptr_t scene) {
             using DtorFn = void (*)(uintptr_t, int64_t);
             reinterpret_cast<DtorFn>(w100f_at<uintptr_t>(w100f_at<uintptr_t>(obj, 0), 0))(obj, 0);
             if ((slot.vtblOrPtr & 1u) != 0) {
-                sub_14020B190(reinterpret_cast<void*>(slot.vtblOrPtr & ~uintptr_t(1)), nullptr, 4294967290LL);
+                sub_14020B190(reinterpret_cast<void*>(slot.vtblOrPtr & ~uintptr_t(1)), nullptr, static_cast<std::int32_t>(4294967290LL), 0);
             }
             slot.vtblOrPtr = 1;
         }
@@ -627,7 +627,7 @@ uintptr_t JamAvailableCharacterTemplateCopy(uintptr_t dst, uintptr_t src) {
             const uint64_t dstCap = dstCapRaw & 0x7FFFFFFFFFFFFFFFuLL;
             if (srcLen > dstCap) {
                 if (static_cast<int64_t>(dstCapRaw) >= 0) {
-                    sub_14020B190(dstData, aAujamavailable, 4294967290LL);
+                    sub_14020B190(dstData, aAujamavailable, static_cast<std::int32_t>(4294967290LL), 0);
                     w100f_at<uintptr_t>(dst, 1096) = 0;
                 }
                 const uint32_t hash = w100f_fnv1a_cstr(aAujamavailable);

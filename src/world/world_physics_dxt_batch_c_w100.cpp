@@ -75,8 +75,8 @@ extern i32 db2_w5_cu32_141351600(void* rec);
 extern void sub_1413605E0(void* mgr, u64 a2, u32 anim_id, u64 a4);
 
 extern u8* sub_1404E29E0(u32 world_id, u64 a2);
-extern void* sub_14020B0A0(u32 size, i32 align, const char* file, u32 hash, i32 line, i32 flags);
-extern void sub_14020B190(void* ptr, const char* file, u64 line);
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void* cfg15_1414a2060(void* mem, u32 world_id);
 
 extern void sub_1423D9FB0(u64 handle, float* out_q);
@@ -347,7 +347,7 @@ void* PhysicsWorldCreateAndRegister(u32 world_id, u64 arg2) {
             std::memcpy(new_buf, old_buf, 8ULL * qword_14311E8A8);
         }
         if (static_cast<i64>(qword_14311E8B0) >= 0) {
-            sub_14020B190(old_buf, kW100wcPhysicsWorldTag, 0xFFFFFFFAULL);
+            sub_14020B190(old_buf, kW100wcPhysicsWorldTag, -6, 0);
         }
         qword_14311E8A0 = reinterpret_cast<u64>(new_buf);
         qword_14311E8B0 &= 0x7FFFFFFFFFFFFFFFULL;

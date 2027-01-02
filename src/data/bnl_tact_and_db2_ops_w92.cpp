@@ -670,7 +670,7 @@ struct TactLogBuf;
 struct W91bDb2TableRuntime;
 
 // ---- Extern declarations ----
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
 extern void blz_free_14020a400(void* ptr); // 0x14020B000
 extern void w92_assert_fail_1402050d0(i32 code, i32 a, i32 b, const char* msg); // 0x1402050D0
@@ -924,16 +924,16 @@ u64 Db2SyncUnitRaceDisplay(W92UnitDisplayState* state, const i32* now_ms) {
             iter.container->vtbl->advance(iter.container, &iter.cur_idx);
         } while (iter.cur_idx != end_sentinel.cur_idx);
         if (end_sentinel.capacity_flags >= 0) {
-            sub_14020B190(end_sentinel.buf_ptr, kDbcTypesPath, 255);
+            sub_14020B190(end_sentinel.buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
             end_sentinel.buf_ptr = nullptr;
         }
     }
     if (iter.capacity_flags >= 0) {
-        sub_14020B190(iter.buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(iter.buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
         iter.buf_ptr = nullptr;
     }
     if (query.capacity_flags >= 0) {
-        sub_14020B190(query.buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(query.buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
 
     char force_hide = 0;
@@ -1021,10 +1021,10 @@ bool Db2UnitHasClassSpecFeature(const W92UnitWrapper* wrapper, i32 feature_id) {
     }
 
     if (iter.capacity_flags >= 0) {
-        sub_14020B190(iter.buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(iter.buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     if (query.capacity_flags >= 0) {
-        sub_14020B190(query.buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(query.buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     return found;
 }
@@ -1067,10 +1067,10 @@ u8 Db2FindSpellScalingFirst(W92SpellScalingOut* out, u32 key, u8 require_nonzero
     }
 
     if (iter.capacity_flags >= 0) {
-        sub_14020B190(iter.buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(iter.buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     if (query.capacity_flags >= 0) {
-        sub_14020B190(query.buf_ptr, kDbcTypesPath, 255);
+        sub_14020B190(query.buf_ptr, kDbcTypesPath, static_cast<std::int32_t>(255), 0);
     }
     if (!matched) {
         out->id = 0;
@@ -1539,15 +1539,15 @@ u8 PsvReaderReadStreamRows(W92PsvReader* reader, void* stream, W92PsvDoc* doc, v
                 failed = true;
             }
             if (failed) {
-                if (row.second_cap_flags >= 0) sub_14020B190(row.second_str, ".D", 4294967290ULL);
-                if (row.first_cap_flags >= 0) sub_14020B190(row.first_str, ".D", 4294967290ULL);
+                if (row.second_cap_flags >= 0) sub_14020B190(row.second_str, ".D", -6, 0);
+                if (row.first_cap_flags >= 0) sub_14020B190(row.first_str, ".D", -6, 0);
                 ok = 0;
                 goto cleanup;
             }
         }
 
-        if (row.second_cap_flags >= 0) sub_14020B190(row.second_str, ".D", 4294967290ULL);
-        if (row.first_cap_flags >= 0) sub_14020B190(row.first_str, ".D", 4294967290ULL);
+        if (row.second_cap_flags >= 0) sub_14020B190(row.second_str, ".D", -6, 0);
+        if (row.first_cap_flags >= 0) sub_14020B190(row.first_str, ".D", -6, 0);
     }
 
     if (!reader->hooks_ran) {
@@ -1579,7 +1579,7 @@ u8 PsvReaderReadStreamRows(W92PsvReader* reader, void* stream, W92PsvDoc* doc, v
 
 cleanup:
     if ((line.cap_flags & 0x8000000000000000ULL) == 0) {
-        sub_14020B190(line.data, ".D", 4294967290ULL);
+        sub_14020B190(line.data, ".D", -6, 0);
     }
     return ok;
 }

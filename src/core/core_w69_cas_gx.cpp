@@ -194,8 +194,8 @@ extern "C" {
     extern u8    off_142850D20;
     extern u8    off_1425F3A68;
 
-    void* sub_14020B0A0(i32 size, u32 tag, const char* file, u32 hash, i32 line, i32 flags);
-    void  sub_14020B190(void* ptr, const char* tag, u32 flags);
+    void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+    void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
     void  sub_1404FFA10(void* dst, i32 val, u64 size);
     void  sub_1404E0D20(void* ptr);
     void  sub_1403EF060(void* map, u64 arg);
@@ -332,7 +332,7 @@ void CoreShaderTableSetApi69(i32 api) {
         CoreShaderBucket69* buckets = qword_142B82CA0;
         for (u64 i = 0; i < qword_142B82C98; ++i) {
             if (static_cast<u32>(buckets[i].key + 1) > 1 && buckets[i].val) {
-                sub_14020B190(buckets[i].val, "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Storm\\H\\SMemNew.h", 168);
+                sub_14020B190(buckets[i].val, "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Storm\\H\\SMemNew.h", static_cast<std::int32_t>(168), 0);
             }
             buckets[i].key = 0;
         }
@@ -343,8 +343,8 @@ void CoreShaderTableSetApi69(i32 api) {
                 u64* node = qword_142B82CC8[i];
                 while (node) {
                     auto* next = reinterpret_cast<u64*>(node[0]);
-                    if (node[2]) sub_14020B190(reinterpret_cast<void*>(node[2]), "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Storm\\H\\SMemNew.h", 168);
-                    sub_14020B190(node, aAuChainedHashN_24, 4294967290u);
+                    if (node[2]) sub_14020B190(reinterpret_cast<void*>(node[2]), "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Storm\\H\\SMemNew.h", static_cast<std::int32_t>(168), 0);
+                    sub_14020B190(node, aAuChainedHashN_24, -6, 0);
                     node = next;
                 }
                 qword_142B82CC8[i] = nullptr;

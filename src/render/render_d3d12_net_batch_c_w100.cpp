@@ -51,7 +51,7 @@ extern uintptr_t qword_142CB29C0;
 extern uint64_t unk_1426BA000;
 
 void* sub_14020B0A0(uint64_t size, int align, uint32_t tag, uint32_t hash, int flags, int extra);
-void sub_14020B190(void* ptr, const char* tag, int64_t flags);
+void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 void sub_1404E0D10(void* lockPtr);
 void sub_1404E0D40(void* lockPtr);
 void sub_1404E1320(void* lockPtr);
@@ -270,7 +270,7 @@ char JamWowGuidAndByteVecMoveAssign(uintptr_t dst, uintptr_t src) {
 
     if (dst + 48 != src + 48) {
         if (w100rc_at<int64_t>(dst, 64) >= 0) {
-            sub_14020B190(w100rc_at<void*>(dst, 48), aAvwowguid, 4294967290LL);
+            sub_14020B190(w100rc_at<void*>(dst, 48), aAvwowguid, static_cast<std::int32_t>(4294967290LL), 0);
             w100rc_at<uintptr_t>(dst, 48) = 0;
         }
         if (w100rc_at<int64_t>(src, 64) < 0) {
@@ -298,7 +298,7 @@ char JamWowGuidAndByteVecMoveAssign(uintptr_t dst, uintptr_t src) {
 
     if (dst + 72 != src + 72) {
         if (w100rc_at<int64_t>(dst, 88) >= 0) {
-            sub_14020B190(w100rc_at<void*>(dst, 72), aN_19, 4294967290LL);
+            sub_14020B190(w100rc_at<void*>(dst, 72), aN_19, static_cast<std::int32_t>(4294967290LL), 0);
             w100rc_at<uintptr_t>(dst, 72) = 0;
         }
         if (w100rc_at<int64_t>(src, 88) < 0) {

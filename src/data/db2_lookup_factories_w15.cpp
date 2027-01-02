@@ -136,7 +136,7 @@ struct GxD3d12Builder15 {
 };
 
 static void* MakeDb2Lookup192Impl15(void* vtbl) noexcept {
-    extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
+    extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
     u32 hash = Fnv1aCstrDb2_15(kWowDb2LookupCppPath);
     auto* obj = static_cast<Db2LookupObj192_15*>(
         sub_14020B0A0(sizeof(Db2LookupObj192_15), 36, kWowDb2LookupCppPath, hash, 756, 0));
@@ -147,7 +147,7 @@ static void* MakeDb2Lookup192Impl15(void* vtbl) noexcept {
 }
 
 static void* MakeDb2Lookup168Impl15(void* vtbl) noexcept {
-    extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
+    extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
     u32 hash = Fnv1aCstrDb2_15(kWowDb2LookupCppPath);
     auto* obj = static_cast<Db2LookupObj168_15*>(
         sub_14020B0A0(sizeof(Db2LookupObj168_15), 36, kWowDb2LookupCppPath, hash, 756, 0));

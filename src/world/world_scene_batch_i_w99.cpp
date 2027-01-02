@@ -53,7 +53,7 @@ extern void sub_14161B440(u64* vec, u64 new_cap);
 extern u64 sub_141604520(void* dst, const u64* guid, u8 role);
 
 extern void sub_14150C090(void* bone_ctrl);
-extern void sub_14020B190(void* ptr, const char* file, u64 line);
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 
 } // extern "C"
 
@@ -339,7 +339,7 @@ void M2SharedReleaseBoneAndSequenceData(void* shared) {
     w99wi_at<void*>(shared, 912) = nullptr;
     w99wi_at<void*>(shared, 600) = nullptr;
     if (seq_buf != nullptr) {
-        sub_14020B190(seq_buf, kW99wiM2SharedPath, 385ULL);
+        sub_14020B190(seq_buf, kW99wiM2SharedPath, static_cast<std::int32_t>(385ULL), 0);
         w99wi_at<void*>(shared, 896) = nullptr;
     }
 }

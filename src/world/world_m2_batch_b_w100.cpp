@@ -85,7 +85,7 @@ extern u64 sub_141347670(void* vis, u8 flag);
 extern void sub_141A3E7B0(u32* out, const u32* a, const u32* b);
 extern void sub_141A411E0(u32* out, const u32* base, i64 exp);
 
-extern void* sub_14020B0A0(u32 size, i32 align, const char* file, u32 hash, i32 line, i32 flags);
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
 extern void* sub_1408A96D0(u32 file_id, i32 prio, void* ctx, void* cb1, void* cb2, u64 a6, void* cb3, void* cb4, void* cb5);
 extern void sub_1411229E0();
 extern void sub_141122900();

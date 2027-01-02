@@ -88,8 +88,8 @@ struct W90TaxiCtx {
 };
 static_assert(offsetof(W90TaxiCtx, value) == 0x30, "W90TaxiCtx::value");
 
-extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void* w90_taxi_lookup_141484770(void* sub, i32 kind, const char* file, i32 line); // 0x141485370
 extern void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
 extern void* w90_player_get_1416b4720(); // 0x1416B5320
@@ -147,10 +147,10 @@ std::uint64_t Db2ReserveIndexVec40(W90Vec40* v, std::uint64_t want) {
             }
         }
         for (u64 i = 0; i < v->len; ++i) {
-            sub_14020B190(reinterpret_cast<void*>(old[i].b), kFile, 259);
+            sub_14020B190(reinterpret_cast<void*>(old[i].b), kFile, static_cast<std::int32_t>(259), 0);
         }
         if (static_cast<std::int64_t>(v->cap) >= 0) {
-            sub_14020B190(v->data, kTag, 4294967290ULL);
+            sub_14020B190(v->data, kTag, -6, 0);
         }
         result = v->cap & mask;
         v->data = fresh;
@@ -184,13 +184,13 @@ std::int64_t ContainerHandlerEntryRangeDtor(std::uint8_t* first, std::uint8_t* l
     do {
         auto* e = reinterpret_cast<W90Elem168*>(cur);
         if (e->tail_ptr != nullptr) {
-            sub_14020B190(e->tail_ptr, nullptr, 0);
+            sub_14020B190(e->tail_ptr, nullptr, static_cast<std::int32_t>(0), 0);
         }
         if (static_cast<std::int64_t>(e->s2.cap) >= 0) {
-            sub_14020B190(e->s2.data, ".D", 4294967290ULL);
+            sub_14020B190(e->s2.data, ".D", -6, 0);
         }
         if (static_cast<std::int64_t>(e->s1.cap) >= 0) {
-            sub_14020B190(e->s1.data, ".D", 4294967290ULL);
+            sub_14020B190(e->s1.data, ".D", -6, 0);
         }
         cur += sizeof(W90Elem168);
     } while (cur != last);
@@ -272,7 +272,7 @@ void Db2GlobalRegistryClearAndNotify() {
             W90RegNode* n = table[b];
             while (n != nullptr) {
                 W90RegNode* next = n->next;
-                sub_14020B190(n, kNodeTag, 4294967290ULL);
+                sub_14020B190(n, kNodeTag, -6, 0);
                 n = next;
             }
             table[b] = nullptr;
@@ -282,7 +282,7 @@ void Db2GlobalRegistryClearAndNotify() {
         reinterpret_cast<void (*)(i32)>(g_db2_reg_hooks_142d15ed0[i])(1);
     }
     if (table != nullptr) {
-        sub_14020B190(table, kBucketTag, 4294967290ULL);
+        sub_14020B190(table, kBucketTag, -6, 0);
     }
 }
 

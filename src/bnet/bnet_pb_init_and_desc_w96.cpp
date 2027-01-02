@@ -186,7 +186,7 @@ extern void w96g_attr_reg_141e56120(); // 0x141E56120
 extern void w96g_attr_init_141e555f0(void* p); // 0x141E555F0
 extern void* w96g_attr_sub_141e3cbb0(); // 0x141E3CBB0
 extern void w96g_attr_shut_141e561b0(); // 0x141E561B0
-extern i32 w96g_strtod_fmt_140366770(char* dst, i32 cap, const char* fmt, double val); // 0x140366770
+extern int w96g_strtod_fmt_140366770(char* dst, std::size_t cap, const char* fmt, ...); // 0x140366770
 extern void* w96g_db_a_ctor_142235780(void* mem); // 0x142235780
 extern void* w96g_db_b_ctor_142234ef0(void* mem); // 0x142234EF0
 extern void* w96g_db_c_ctor_142235480(void* mem); // 0x142235480

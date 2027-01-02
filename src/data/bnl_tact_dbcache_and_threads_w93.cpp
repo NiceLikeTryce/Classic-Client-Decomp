@@ -489,8 +489,8 @@ static_assert(offsetof(W93eHotfixReq, next) == 272, "W93eHotfixReq::next");
 extern void* blz_alloc_tagged_14020a0e0(std::size_t sz, std::size_t align, const char* file, std::uint32_t hash, std::int32_t line); // 0x14020ACE0
 extern void blz_free_sized_14020a260(void* ptr, std::size_t size); // 0x14020AE60
 extern void blz_free_14020a400(void* ptr); // 0x14020B000
-extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void w57b_LogBegin(TactLogBuf* buf, const char* file, i32 line); // 0x1403E0430
 extern void w57b_LogEnd(TactLogBuf* buf); // 0x1403E0700
 extern void w57b_LogFlush(TactLogBuf* buf); // 0x1403DEBD0
@@ -801,7 +801,7 @@ static void W93eDbCacheLoadImpl(W93eDbCache* cache, u32 expected_rec_sz, u32 exp
                     break;
                 }
                 if (rec_len > buf_cap) {
-                    if (buf_cap > 0x4000u) sub_14020B190(buf, kDbCachePath, 834);
+                    if (buf_cap > 0x4000u) sub_14020B190(buf, kDbCachePath, static_cast<std::int32_t>(834), 0);
                     buf_cap = rec_len;
                     buf = static_cast<u8*>(
                         sub_14020B0A0(static_cast<i32>(rec_len), 36, kDbCachePath, W93eFnv1a(kDbCachePath + 2), 836, 0));
@@ -830,7 +830,7 @@ static void W93eDbCacheLoadImpl(W93eDbCache* cache, u32 expected_rec_sz, u32 exp
                 need_reset = false;
                 if (!w93e_file_read_1411cbe30(fh, buf, 8, &nread)) break;
             }
-            if (buf_cap > 0x4000u) sub_14020B190(buf, kDbCachePath, 856);
+            if (buf_cap > 0x4000u) sub_14020B190(buf, kDbCachePath, static_cast<std::int32_t>(856), 0);
         }
         w93e_file_close_1411ca740(fh);
         if (need_reset) {
@@ -938,7 +938,7 @@ void BnlHttpPruneIdleConnections(W93eHttpList* list, const W93eHttpPruneStats* s
                 if (_InterlockedExchangeAdd(&conn->refs, -1) == 1) {
                     reinterpret_cast<void (*)(void*, i32)>(conn->vtbl[0])(conn, 1);
                 }
-                sub_14020B190(cur, kHttpNodeName, 4294967290ULL);
+                sub_14020B190(cur, kHttpNodeName, -6, 0);
                 --list->count;
             }
         }

@@ -30,7 +30,7 @@ extern const char aM_0[];
 extern uintptr_t qword_142BACF20;
 
 void* sub_14020B0A0(uint64_t size, int align, uint32_t tag, uint32_t hash, int flags, int extra);
-void sub_14020B190(void* ptr, const char* tag, int64_t flags);
+void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 uintptr_t sub_14020A260(uintptr_t ptr, uint64_t size);
 
 void sub_141B708D0();
@@ -514,7 +514,7 @@ char** FloatVectorInsertUninitGap(int64_t* vec, char** outRange, char* insertPos
         }
 
         if (vec[2] >= 0) {
-            sub_14020B190(base, aM_0, 4294967290LL);
+            sub_14020B190(base, aM_0, static_cast<std::int32_t>(4294967290LL), 0);
         }
         vec[0] = reinterpret_cast<int64_t>(newBuf);
         vec[2] &= 0x7FFFFFFFFFFFFFFFLL;

@@ -294,8 +294,8 @@ extern void blz_free_sized_14020a260(void* ptr, std::size_t size); // 0x14020AE6
 extern void blz_free_14020a400(void* ptr); // 0x14020B000
 using u32 = std::uint32_t;
 using u64 = std::uint64_t;
-extern void* sub_14020B0A0(i32 size, i32 tag, const char* file, u32 hash, i32 line, i32 flags); // 0x14020B0A0
-extern double sub_14020B190(void* ptr, const char* file, u64 line); // 0x14020B190
+extern void* sub_14020B0A0(std::uint64_t size, std::int32_t flags0, const char* typeName, std::uint32_t tag, std::int32_t line, std::int32_t flags); // 0x14020B0A0
+extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern void tact_unlink_dir_140365320(const char* path, std::int32_t flag); // 0x140365F20
 extern void tel_get_base_dir_140398290(TactSmallStr* out, std::uint8_t kind); // 0x140398E90
 extern void tact_log_u32_1403ddbc0(TactLogBuf* buf, std::uint32_t v); // 0x1403DE7C0
@@ -429,7 +429,7 @@ void small_str_assign_ptr(TactSmallStr* s, const char* src, std::uint64_t n) {
 
 void small_str_free(TactSmallStr* s) {
     if (static_cast<std::int64_t>(s->cap) >= 0) {
-        sub_14020B190(s->data, ".D", 4294967290ULL);
+        sub_14020B190(s->data, ".D", -6, 0);
     }
 }
 
@@ -839,7 +839,7 @@ std::uint32_t BnlShmemOpen(BnlShmemObj* obj) {
     if (cb_obj != nullptr) {
         (*static_cast<TactCbVtbl**>(cb_obj))->destroy(cb_obj, 0);
         if ((cb.tag_or_vtbl & 1ULL) != 0) {
-            sub_14020B190(cb_obj, nullptr, 4294967290ULL);
+            sub_14020B190(cb_obj, nullptr, -6, 0);
         }
     }
     if (err != 0) {
@@ -1063,7 +1063,7 @@ void TactKeyVectorResize(TactKeyVec* vec, std::uint64_t new_len) {
             next_buf[i] = vec->data[i];
         }
         if (static_cast<std::int64_t>(vec->cap) >= 0) {
-            sub_14020B190(vec->data, kTag, 4294967290ULL);
+            sub_14020B190(vec->data, kTag, -6, 0);
         }
         vec->data = next_buf;
         vec->cap &= cap_mask;
