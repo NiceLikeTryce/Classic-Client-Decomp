@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90778 / 215020 (42.22%)
-- **Matched bytes (100% byte-exact)**: 11833619 / 39174678 (30.21%)
-- **Logic-verified equivalent**: 9288 functions (6522515 bytes -> **46.86%** total rebuilt)
-- **Work in progress**: 92318 functions (16055498 bytes)
+- **Matched functions (100% byte-exact)**: 90778 / 214976 (42.23%)
+- **Matched bytes (100% byte-exact)**: 11833619 / 39164493 (30.22%)
+- **Logic-verified equivalent**: 9884 functions (6623332 bytes -> **47.13%** total rebuilt)
+- **Work in progress**: 91798 functions (15965450 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1397 | 253420 | 43 | 0 |
+| `` | 1397 | 253396 | 43 | 0 |
 | `src/animation/actor_map_grid.cpp` | 1 | 6345 | 0 | 0 |
 | `src/animation/anim_actor_attach_w97.cpp` | 1 | 1912 | 0 | 0 |
 | `src/animation/anim_actor_scene_cache_w97.cpp` | 4 | 3339 | 0 | 0 |
@@ -50,4 +50,4 @@
 | `src/animation/anim_script_actor_anim_w102.cpp` | 1 | 490 | 0 | 0 |
 | `src/animation/anim_track_interp_w102.cpp` | 1 | 1868 | 0 | 0 |
 | `src/animation/anim_vec_move_assign.cpp` | 1 | 308 | 0 | 0 |
-| ... (3133 more blocks in `progress.json`) | | | | |
+| ... (3187 more blocks in `progress.json`) | | | | |
