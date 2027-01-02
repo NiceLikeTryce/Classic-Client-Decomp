@@ -79,14 +79,14 @@ extern u32 cfg2_1413bed50(void* unit);
 extern void* sub_1413BDE80(void* unit);
 extern u32 db2_get_u32_14026b660(void* rec);
 extern void* sub_1416B5090(void* member);
-extern void* sub_1408638B0(void* db, u32 id, u64 a3, u8* out_found);
+extern u8* sub_1408638B0(void* db, u32 id, u64 a3, u8* out_found);
 extern u16 db2_upg_1409adf90(void* rec);
 extern u32 sub_1412451F8(u64 a1, u64 a2);
 extern i16 db2_w5_cu16b_14022f6f0(void* rec);
 extern i16 db2_w5_cu16b_14022bcb0(void* rec);
 extern const char* sub_1412CFB60(void* unit, u64 a2, u64 a3, u64 a4);
 extern const char* sub_1416B4BF0(void* member, u64 a2, u64 a3, u64 a4);
-extern void* sub_1409BC490(void* cache, const void* guid, u64 a3, u64 a4);
+extern void* sub_1409BC490(void* tbl, void* guid, void* a3, void* a4);
 extern double sub_1411926B0(const void* origin, const void* target);
 
 extern u64 sub_1411DB5C0(const char* fmt, const char* tag);
@@ -239,7 +239,7 @@ void MinimapBuildPartyMemberBlip(void* member, void* out_blip, void* active_play
         if (const char* name = sub_1416B4BF0(member, 0, 0, 0)) {
             w100ca_copy_str(name_dst, name, 48);
             if ((guid[1] >> 58) == 2ULL) {
-                if (void* cached = sub_1409BC490(&off_142B8DE90, guid, 0, 0)) {
+                if (void* cached = sub_1409BC490(&off_142B8DE90, const_cast<void*>(static_cast<const void*>(guid)), nullptr, nullptr)) {
                     w100ca_at<u32>(out_blip, 100) = w100ca_at<u32>(cached, 120);
                 }
             }

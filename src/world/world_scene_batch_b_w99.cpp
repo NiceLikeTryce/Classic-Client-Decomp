@@ -98,7 +98,7 @@ extern void sub_141504300(void* gfx, void* prog, u32 a3, u32 a4, u8 blend, int a
                           int no_tex, int fade, int a10, int a11);
 extern void* sub_1414C3AC0(void* tex);
 extern void* sub_1414C3D80();
-extern void* sub_141484770(const void* guid, u64 mask, const char* file, i64 line);
+extern void* sub_141484770(const void* guid, u64 mask, const char* file, u64 line);
 extern void* sub_141268AF0();
 extern u32 sub_1412B78A0(void* unit, u32 flags);
 extern u8 od_unit_can_interact_1412385F8(void* player, void* unit);

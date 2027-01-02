@@ -119,7 +119,7 @@ extern void sub_1411D5200(void* iter);
 extern void sub_1411DB5C0(const char* fmt, const char* tag);
 extern void sub_1411D8450(void* listener, u64 flag);
 
-extern void* sub_141268AF0(void* a1, void* a2);
+extern void* sub_141268AF0();
 extern u8 sub_1412B6EC0(void* a1, void* a2, u64 a3, u64 a4);
 extern void* cfg2_1411077e0(u32 spell_id, u32* out_count);
 extern u16 sub_14027C420(void* effect);
@@ -312,7 +312,7 @@ u8 UnitCheckRestrictedTargetingAuras(void* unit_a, void* unit_b) {
     if (!unit_b) {
         return 1;
     }
-    void* target = sub_141268AF0(unit_a, unit_b);
+    void* target = sub_141268AF0();
     if (!target) {
         return 1;
     }

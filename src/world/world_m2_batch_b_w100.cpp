@@ -66,7 +66,7 @@ extern u32 unk_142BC1768;
 
 extern u32 sub_14097AA80(void* ctx);
 extern void sub_1411F7040(u32 pool_id, u32 idx);
-extern u8* sub_1408638B0(void* db, u32 id, u64 a3, i32* out_found);
+extern u8* sub_1408638B0(void* db, u32 id, u64 a3, u8* out_found);
 extern u8* sub_14080CB80();
 extern u64 db2_get_bitfield_64(void* meta, const void* row);
 extern void sub_14022D8A0(void* map, void* out_it, const i32* key);
@@ -130,7 +130,7 @@ void CameraEffectManagerUpdate(void* mgr, const float* cam_pos, const float* cam
         }
 
         i32 found = 0;
-        u8* rec = sub_1408638B0(&qword_142D05D70, w100mb_at<u32>(node, 20), 0, &found);
+        u8* rec = sub_1408638B0(&qword_142D05D70, w100mb_at<u32>(node, 20), 0, reinterpret_cast<u8*>(&found));
         if (rec != nullptr) {
             u8* db = sub_14080CB80();
             u8* sec = w100mb_at<u8*>(db, 320);

@@ -185,7 +185,7 @@ extern void* sub_141268AF0();
 extern u8 sub_1402BAE10();
 extern void* WowClientDB2_get_record_1408644B0(void* db, u64 id, void* a3, int* err);
 extern void sub_141A2C5F0(void* guid_out, const char* unit, void* a3);
-extern void* sub_141484770(void* guid, int flag, const char* file, int line);
+extern void* sub_141484770(const void* guid, u64 mask, const char* file, u64 line);
 extern void sub_1404FFA10(void* dst, int val, std::size_t sz);
 extern void sub_141A2CE30(const char* unit, u64 a2, void* buf, std::size_t sz, u8 a5, u8 a6);
 extern void* sub_1409BC490(void* tbl, void* guid, void* a3, void* a4);

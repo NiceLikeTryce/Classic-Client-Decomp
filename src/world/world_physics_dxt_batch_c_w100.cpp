@@ -49,7 +49,7 @@ extern u64 qword_14311E8A0;
 extern u64 qword_14311E8A8;
 extern u64 qword_14311E8B0;
 
-extern u8* sub_1408638B0(void* db, u32 id, u64 a3, void* out_found);
+extern u8* sub_1408638B0(void* db, u32 id, u64 a3, u8* out_found);
 extern u8* sub_140766570();
 extern u8* sub_141111A90(void* iter, const i32* key);
 extern u8* sub_141111C10(void* iter, i32* next_key);
@@ -144,7 +144,7 @@ u8 SpellEffectMatchEquippedWeaponClass(void* unit, i32 spell_id, i32 rank_idx) {
     if (unit != nullptr) {
         if (void* item_ctx = w100wc_at<void*>(unit, 6232)) {
             u64 found = 0;
-            u8* rec = sub_1408638B0(&qword_142CDDAD0, w100wc_at<u32>(item_ctx, 52), 0ULL, &found);
+            u8* rec = sub_1408638B0(&qword_142CDDAD0, w100wc_at<u32>(item_ctx, 52), 0ULL, reinterpret_cast<u8*>(&found));
             if (rec != nullptr) {
                 has_filter = true;
                 for (u32 i = 0; i < 2; ++i) {
@@ -276,7 +276,7 @@ void AreaTriggerUpdateRiseOrSinkAnim(void* trig, const i32* now_ms_ptr) {
             return;
         }
         u8 found = 0;
-        if (u8* rec = sub_1408638B0(&qword_142CD64A0, rec_id, 0ULL, &found)) {
+        if (u8* rec = sub_1408638B0(&qword_142CD64A0, rec_id, 0ULL, reinterpret_cast<u8*>(&found))) {
             const u32 mode = db2_get_u32_141353670(rec);
             w100wc_at<u32>(trig, 28) = mode;
             if (mode == 2u) {

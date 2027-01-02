@@ -66,7 +66,7 @@ extern u32 db2_w5_cu32_1410b5870(void* rec);
 extern void Db2RangeQuerySnapshotCopy(void* query, void* iter);
 extern u32 db2_get_u32_1410f86b0(void* rec);
 extern u32 db2_w5_cu32_1410b72f0(void* rec);
-extern void* sub_1408638B0(void* db, u32 id, u64 a3, u8* out_found);
+extern u8* sub_1408638B0(void* db, u32 id, u64 a3, u8* out_found);
 extern u8 sub_1410F0930(void* ctx, void* a2, void* rec);
 extern void sub_14020B190(void* ptr, const char* typeName, std::int32_t line, std::int32_t flags); // 0x14020B190
 extern i32 kbr_1413ea930(u32 a1, void* a2, void* a3);
