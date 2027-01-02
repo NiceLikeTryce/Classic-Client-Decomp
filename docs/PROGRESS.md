@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90823 / 215446 (42.16%)
-- **Matched bytes (100% byte-exact)**: 11838004 / 39291578 (30.13%)
-- **Logic-verified equivalent**: 11553 functions (7025625 bytes -> **48.01%** total rebuilt)
-- **Work in progress**: 90848 functions (15739961 bytes)
+- **Matched functions (100% byte-exact)**: 90823 / 215549 (42.14%)
+- **Matched bytes (100% byte-exact)**: 11838004 / 39390619 (30.05%)
+- **Logic-verified equivalent**: 11665 functions (7125681 bytes -> **48.14%** total rebuilt)
+- **Work in progress**: 90840 functions (15738958 bytes)
 
 ## Top Modules / Blocks
 
@@ -15,6 +15,7 @@
 | `src/animation/anim_actor_appearance_w102.cpp` | 1 | 4651 | 0 | 0 |
 | `src/animation/anim_actor_attach_transform.cpp` | 1 | 2212 | 0 | 0 |
 | `src/animation/anim_actor_attach_w97.cpp` | 1 | 1912 | 0 | 0 |
+| `src/animation/anim_actor_build_spline_path.cpp` | 1 | 4915 | 0 | 0 |
 | `src/animation/anim_actor_ready_and_text_dtor.cpp` | 2 | 408 | 0 | 0 |
 | `src/animation/anim_actor_scene_and_effect_ops.cpp` | 5 | 1638 | 0 | 0 |
 | `src/animation/anim_actor_scene_cache_w97.cpp` | 4 | 3339 | 0 | 0 |
@@ -49,5 +50,4 @@
 | `src/animation/anim_m2_pools_shared_proc_w97.cpp` | 3 | 2881 | 0 | 0 |
 | `src/animation/anim_m2_proc_skin_w102.cpp` | 1 | 476 | 0 | 0 |
 | `src/animation/anim_m2_scene_and_gxu_ops.cpp` | 3 | 581 | 0 | 0 |
-| `src/animation/anim_m2_shadow_alloc_w102.cpp` | 1 | 516 | 0 | 0 |
-| ... (3479 more blocks in `progress.json`) | | | | |
+| ... (3582 more blocks in `progress.json`) | | | | |
