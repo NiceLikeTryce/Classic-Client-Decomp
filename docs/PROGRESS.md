@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90762 / 217924 (41.65%)
-- **Matched bytes (100% byte-exact)**: 11831803 / 39515045 (29.94%)
-- **Logic-verified equivalent**: 4828 functions (4805039 bytes -> **42.10%** total rebuilt)
-- **Work in progress**: 98138 functions (17710152 bytes)
+- **Matched functions (100% byte-exact)**: 90762 / 217549 (41.72%)
+- **Matched bytes (100% byte-exact)**: 11831803 / 39492342 (29.96%)
+- **Logic-verified equivalent**: 4956 functions (5005737 bytes -> **42.63%** total rebuilt)
+- **Work in progress**: 97725 functions (17525241 bytes)
 
 ## Top Modules / Blocks
 
@@ -50,4 +50,4 @@
 | `src/bnet/bnet_club_aurora_and_net_w96.cpp` | 14 | 8223 | 0 | 0 |
 | `src/bnet/bnet_club_core_and_req_w97.cpp` | 4 | 1533 | 0 | 0 |
 | `src/bnet/bnet_club_disp_flow_ops.cpp` | 5 | 3704 | 0 | 0 |
-| ... (2262 more blocks in `progress.json`) | | | | |
+| ... (2301 more blocks in `progress.json`) | | | | |
