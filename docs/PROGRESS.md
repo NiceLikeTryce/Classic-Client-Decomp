@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90778 / 214790 (42.26%)
-- **Matched bytes (100% byte-exact)**: 11833619 / 39213437 (30.18%)
-- **Logic-verified equivalent**: 7220 functions (6318262 bytes -> **46.29%** total rebuilt)
-- **Work in progress**: 93736 functions (16253424 bytes)
+- **Matched functions (100% byte-exact)**: 90778 / 214917 (42.24%)
+- **Matched bytes (100% byte-exact)**: 11833619 / 39193884 (30.19%)
+- **Logic-verified equivalent**: 8433 functions (6420623 bytes -> **46.57%** total rebuilt)
+- **Work in progress**: 92884 functions (16150388 bytes)
 
 ## Top Modules / Blocks
 
@@ -29,6 +29,7 @@
 | `src/animation/anim_effect_impact_w97.cpp` | 1 | 970 | 0 | 0 |
 | `src/animation/anim_effect_start_spell_w103.cpp` | 1 | 654 | 0 | 0 |
 | `src/animation/anim_event_dispatch_twins.cpp` | 20 | 4460 | 0 | 0 |
+| `src/animation/anim_hash_lookup_dispatch.cpp` | 6 | 1338 | 0 | 0 |
 | `src/animation/anim_m2_event_eval_w102.cpp` | 1 | 1857 | 0 | 0 |
 | `src/animation/anim_m2_model_skel_w97.cpp` | 5 | 6626 | 0 | 0 |
 | `src/animation/anim_m2_pools_shared_proc_w97.cpp` | 3 | 2881 | 0 | 0 |
@@ -49,5 +50,4 @@
 | `src/animation/anim_track_interp_w102.cpp` | 1 | 1868 | 0 | 0 |
 | `src/animation/anim_vec_move_assign.cpp` | 1 | 308 | 0 | 0 |
 | `src/animation/animation_typed_array_allocs.cpp` | 1 | 100 | 0 | 0 |
-| `src/animation/animation_typed_vec_dtors.cpp` | 2 | 218 | 0 | 0 |
-| ... (3038 more blocks in `progress.json`) | | | | |
+| ... (3098 more blocks in `progress.json`) | | | | |

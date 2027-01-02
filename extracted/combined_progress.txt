@@ -1,5 +1,5 @@
-Combined Total Progress: 47.52% rebuilt (30.01% exact)
-Combined Bytes: 18,635,010 / 39,213,437 rebuilt (11,769,286 exact)
-Updated: 2027-01-02 02:17:24
-- [main] 46.11% rebuilt (30.01% exact) | 18,081,186B
-- [agent2-tiers345] 46.28% rebuilt (29.99% exact) | 18,161,722B
+Progress: 47.89% total | 30.03% exact
+Combined Bytes: 18,768,311 / 39,193,884 rebuilt (11,769,286 exact)
+Updated: 2027-01-02 02:32:28
+- [main] 46.39% total | 30.03% exact | 18,183,259B
+- [agent2-tiers345] 46.39% total | 29.99% exact | 18,198,091B
