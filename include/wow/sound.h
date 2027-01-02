@@ -75,26 +75,56 @@ static_assert(sizeof(FmodDspDescription) == 0xE8, "FmodDspDescription must be 0x
 struct FmodOutputDescription {
     const char* name;                 // +0x00
     u32 api_version;                  // +0x08 (0x10100)
-    i32 pad0c;                        // +0x0C
-    i32 polling;                      // +0x10
-    i32 pad14;                        // +0x14
-    void* get_num_drivers;            // +0x18
-    void* get_driver_info;            // +0x20
-    void* init;                       // +0x28
-    void* start;                      // +0x30
-    void* close;                      // +0x38
-    void* update;                     // +0x40
-    void* get_handle;                 // +0x48
-    void* get_position;               // +0x50
-    void* lock;                       // +0x58
-    void* unlock;                     // +0x60
-    void* mixer;                      // +0x68
-    void* object3dgetinfo;            // +0x70
+    i32 polling;                      // +0x0C
+    void* get_num_drivers;            // +0x10
+    void* get_driver_info;            // +0x18
+    void* init;                       // +0x20
+    void* start;                      // +0x28
+    void* close;                      // +0x30
+    void* update;                     // +0x38
+    void* get_handle;                 // +0x40
+    void* get_position;               // +0x48
+    void* lock;                       // +0x50
+    void* unlock;                     // +0x58
+    void* mixer;                      // +0x60
+    void* object3dgetinfo;            // +0x68
+    void* object3dalloc;              // +0x70
     i32 output_type;                  // +0x78
     u32 state_size;                   // +0x7C
     u8 pad_80[0x78];                  // +0x80
 };
 static_assert(sizeof(FmodOutputDescription) == 0xF8, "FmodOutputDescription must be 0xF8 bytes");
+
+struct FmodCodecDescription {
+    const char* name;                 // +0x00
+    u32 version;                      // +0x08 (0x10100)
+    i32 default_as_stream;            // +0x0C
+    u32 time_units;                   // +0x10
+    u32 pad14;                        // +0x14
+    void* open;                       // +0x18
+    void* close;                      // +0x20
+    void* read;                       // +0x28
+    void* get_length;                 // +0x30
+    void* set_position;               // +0x38
+    void* get_position;               // +0x40
+    void* sound_create;               // +0x48
+    u8 pad50[0x28];                   // +0x50
+    i32 codec_type;                   // +0x78
+    u32 state_size;                   // +0x7C
+    u8 pad80[0x18];                   // +0x80
+    void* get_tag;                    // +0x98
+    void* get_format;                 // +0xA0
+    void* get_wave_format;            // +0xA8
+    void* set_wave_format;            // +0xB0
+    void* can_point;                  // +0xB8
+    void* metadata_fn;                // +0xC0
+    void* seek_fn;                    // +0xC8
+    void* sync_point_fn;              // +0xD0
+    void* subsound_open_fn;           // +0xD8
+    void* subsound_close_fn;          // +0xE0
+    u8 pade8[0x10];                   // +0xE8
+};
+static_assert(sizeof(FmodCodecDescription) == 0xF8, "FmodCodecDescription must be 0xF8 bytes");
 
 struct FmodDspParam {
     u8 pad0[8];
