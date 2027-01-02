@@ -74,7 +74,8 @@ struct UiDb2LinkResult {
 extern "C" int32_t sub_140863790(void* db, int32_t arg1, uint32_t id);
 extern "C" void sub_1416E6E90(const UiDb2LinkCursor* cursor, UiDb2LinkResult* outResult);
 extern "C" UiDb2TableMeta* sub_14078A960();
-extern "C" uint32_t sub_140863740(void* meta, const void* record);
+struct Db2TableMeta;
+extern "C" int32_t sub_140863740(Db2TableMeta* meta, const void* record);
 extern "C" const uint8_t* sub_1410DFDF0(void* handle, uint32_t* cursorIdx);
 extern "C" int32_t* sub_1408824F0(void* iter, int32_t* outVal);
 extern "C" uint32_t sub_1410B4550(const uint8_t* fieldPtr);
@@ -114,7 +115,7 @@ static uint32_t ui_db2_extract_u32(const uint8_t* record) {
     case 1:
         return extracted;
     case 2: {
-        int32_t id = sub_140863740(meta, record);
+        int32_t id = sub_140863740(reinterpret_cast<Db2TableMeta*>(meta), record);
         const UiDb2HashTable* tbl = meta->commonTable;
         uint64_t mask = tbl->capacity - 1u;
         uint64_t slotIdx = ui_db2_hash_u64(id) & mask;

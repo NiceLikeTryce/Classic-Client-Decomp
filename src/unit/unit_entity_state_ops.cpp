@@ -31,7 +31,7 @@ extern bool sub_14020A9A0(); // 0x14020a9a0
 extern void* sub_141484700(const void* guid, int32_t kind, const char* file, uint32_t line); // 0x141484700
 extern void sub_141345EA0(void* self, void* target); // 0x141345ea0
 extern void sub_14024E4A0(void* node, u8 flag); // 0x14024e4a0
-extern void sub_14137E570(void* self); // 0x14137e570
+extern void sub_14137E570(void* self, void* target, uint32_t stateA, uint32_t visualId); // 0x14137e570
 extern int32_t sub_141377A10(void* self, void* target, uint32_t ms); // 0x141377a10
 extern int32_t sub_1413801E0(void* self); // 0x1413801e0
 extern void sub_141377E50(void* self); // 0x141377e50
@@ -461,9 +461,9 @@ extern "C" void sub_14133F440(UnitEffectObj* self, const UnitEffectDesc* desc) {
 }
 
 // 0x14137d1f0 (134B) - unit_evaluate_ai_target_state
-extern "C" void sub_14137D1F0(UnitAiObj* self, void* target) {
+extern "C" void sub_14137D1F0(UnitAiObj* self, void* target, uint32_t stateA, uint32_t visualId) {
     if ((self->flags & 0x20000000u) == 0u) {
-        sub_14137E570(self);
+        sub_14137E570(self, target, stateA, visualId);
         if (self->sub != nullptr && (self->sub->flags & 0x700u) != 0u &&
             target != nullptr && (self->flags & 4u) != 0u) {
             using GetFn = void* (*)(void*);

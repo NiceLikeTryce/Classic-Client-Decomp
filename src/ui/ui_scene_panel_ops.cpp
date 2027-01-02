@@ -91,7 +91,7 @@ extern void sub_1406CE010(UiCvarWriter* writer); // 0x1406ce010
 extern void sub_140A99730(void* pkt); // 0x140a99730
 extern void sub_1415D8E00(uint32_t errorCode); // 0x1415d8e00
 extern uint32_t sub_141A16B30(); // 0x141a16b30
-extern void sub_1406D0000(const char* name, void* cb, uint32_t a, uint32_t b, uint64_t c); // 0x1406d0000
+extern void sub_1406D0000(const char* name, void* cb, uint32_t a, const char* b, uint64_t c); // 0x1406d0000
 extern void sub_1405BDDD0(void* outBuf, uint32_t id, uint8_t flag); // 0x1405bddd0
 extern void* sub_1414C1C10(i32 id, i32 flags, void* list, i32 a4, i32 a5, u8 a6); // 0x1414c1c10
 extern void sub_1414C83B0(void* opts, uint32_t mode); // 0x1414c83b0
@@ -1031,7 +1031,7 @@ extern "C" void sub_141A37E50(uint8_t* selfRaw) {
     self->pad37c = 0u;
     memset(self->clear380, 0, sizeof(self->clear380));
     if (g_uiActionCamRef_143245290 == 0u) {
-        sub_1406D0000("ActionCam", reinterpret_cast<void*>(&sub_141A37910), 4u, 0u, 0u);
+        sub_1406D0000("ActionCam", reinterpret_cast<void*>(&sub_141A37910), 4u, nullptr, 0u);
     }
     ++g_uiActionCamRef_143245290;
 }

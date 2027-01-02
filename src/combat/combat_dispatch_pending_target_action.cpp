@@ -36,7 +36,7 @@ static_assert(offsetof(CombatOwnerObj, typeId) == 0x20, "typeId offset");
 struct UnitTargetMover;
 struct UnitTargetGuid128;
 
-extern "C" uint8_t sub_1412D5B70();
+extern "C" uint8_t sub_1412D5B70(void* ctx);
 extern "C" UnitTargetMover* sub_141102100(const UnitTargetGuid128* guid);
 extern "C" void* sub_141484770(const void* guid, uint32_t kind, const char* file, uint32_t line);
 extern "C" uint8_t sub_1410C7140(
@@ -53,7 +53,7 @@ extern "C" const uint32_t g_unit_type_flags_table[];
 
 extern "C" uint8_t combat_dispatch_pending_target_action(void* ctx) {
     if (static_cast<uint8_t>(g_combat_pending_target_guid.hi >> 58) == 0u ||
-        sub_1412D5B70() == 0u) {
+        sub_1412D5B70(ctx) == 0u) {
         g_combat_pending_target_guid = {};
         return 0u;
     }

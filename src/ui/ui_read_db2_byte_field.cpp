@@ -90,7 +90,8 @@ inline std::uint64_t read_bit_field(const std::uint8_t* row, std::uint32_t bit_o
 extern "C" {
 
 extern DbcContext* sub_1407B04E0();
-extern uint32_t sub_140863740(void* ctx, const void* record);
+struct Db2TableMeta;
+extern int32_t sub_140863740(Db2TableMeta* ctx, const void* record);
 extern void sub_14022D8A0(const void* map, void* out, const uint32_t* key);
 
 // 0x141b998f0 (503B) - ui_read_db2_byte_field
@@ -115,7 +116,7 @@ std::uint8_t ui_read_db2_byte_field(const std::uint8_t* field_ptr) {
         return static_cast<std::uint8_t>(read_bit_field(field_ptr, field->bit_offset, field->bit_width));
     case 2: {
         DbcContext* rec_ctx = sub_1407B04E0();
-        const std::uint32_t id = sub_140863740(rec_ctx, field_ptr - 0x14);
+        const std::uint32_t id = static_cast<std::uint32_t>(sub_140863740(reinterpret_cast<Db2TableMeta*>(rec_ctx), field_ptr - 0x14));
         DbcMapContainer* map_box = sub_1407B04E0()->map_container;
         DbcLookupResult res{};
         sub_14022D8A0(&map_box->count, &res, &id);

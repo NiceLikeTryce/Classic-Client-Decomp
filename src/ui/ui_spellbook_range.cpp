@@ -11,7 +11,7 @@ extern uint8_t sub_1410DCB30(void* unit, uint32_t spellId, const void* guid, uin
 extern uint8_t* w98b_active_player_141268af0(); // 0x1412696F0
 extern uint8_t* w98a_obj_lookup_141484770(const void* g, uint32_t mask, const char* file, int32_t line); // 0x141485370
 extern uint32_t sub_1416508D0(uint32_t spellId, uint32_t flag, uint8_t override); // 0x1416508D0
-extern int32_t sub_1416516B0(void* L, int32_t* outSlot, uint8_t* outIsPet, int32_t* outArg, uint32_t one, void* outOut); // 0x1416516B0
+extern int32_t w98a_spell_range_args(void* L, int32_t* outSlot, uint8_t* outIsPet, int32_t* outArg, uint32_t one, void* outOut);
 extern void* w98a_pet_guid_1416f3610(void* outGuid, int32_t zero); // 0x1416F4210
 extern bool sub_141A2D230(const char* token, int zero, void* outGuid, uint8_t flag, uint8_t b0); // 0x141A2D230
 extern uint8_t g_spellBookLists_1431A62B0[]; // 0x1431A62B0
@@ -37,7 +37,7 @@ extern "C" int32_t ScriptIsSpellInRangeBook(void* L) {
     uint8_t isPet = 0;
     int32_t targetArg = 0;
     uint8_t extra[8]{};
-    if (!sub_1416516B0(L, &slot, &isPet, &targetArg, 1, extra)) {
+    if (!w98a_spell_range_args(L, &slot, &isPet, &targetArg, 1, extra)) {
         return 0;
     }
 

@@ -68,7 +68,8 @@ struct UIDb2LookupOut {
 
 extern "C" {
 extern UIDb2Store* sub_140820C90();                                                          // 0x140820C90
-extern uint32_t sub_140863740(void* store, const void* recordPtr);                      // 0x140863740
+struct Db2TableMeta;
+extern int32_t sub_140863740(Db2TableMeta* store, const void* recordPtr);               // 0x140863740
 extern void sub_14022D8A0(const void* map, void* out, const uint32_t* idPtr);                // 0x14022D8A0
 }
 
@@ -98,7 +99,7 @@ extern "C" uint8_t UI_ReadDb2FieldU8(const uint8_t* fieldBase) {
                 return static_cast<uint8_t>(ReadBits(fieldBase, meta->bitOffset, meta->bitWidth));
             }
             if (comp == 2) {
-                uint32_t id = sub_140863740(sub_140820C90(), fieldBase - 4);
+                uint32_t id = static_cast<uint32_t>(sub_140863740(reinterpret_cast<Db2TableMeta*>(sub_140820C90()), fieldBase - 4));
                 const UIDb2CommonTable* common = sub_140820C90()->common;
                 UIDb2LookupOut out{};
                 sub_14022D8A0(&common->bucketCount, &out, &id);

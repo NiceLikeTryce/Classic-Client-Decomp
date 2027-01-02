@@ -31,7 +31,7 @@ struct TimestampPair {
 extern uint32_t g_nodeUpdateCount_143246C20;
 
 // 0x141A6ED00
-extern "C" void sub_141A6ED00(void* node);
+extern "C" void sub_141A6ED00();
 // 0x141ABB5A0
 extern "C" void sub_141ABB5A0(void* node, void* desc);
 // 0x141ABB200
@@ -63,7 +63,7 @@ extern "C" void sub_141ABB770(void* rawNode, void* rawDesc, uint32_t mode) {
     auto* node = static_cast<LayoutNode*>(rawNode);
     auto* desc = static_cast<UpdateDesc*>(rawDesc);
 
-    sub_141A6ED00(node);
+    sub_141A6ED00();
     if ((node->flags & 0x20u) == 0) {
         if (desc->kind == 6u) {
             sub_141ABB5A0(node, desc);

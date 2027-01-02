@@ -87,7 +87,7 @@ extern int32_t sub_14058E890(void* L, int32_t n);
 extern void* sub_1413B4C60();
 extern const char* sub_1402DA9C0(void* info);
 extern void lua_pushfstring_1405906b0(void* L, const char* fmt, ...);
-extern void sub_14058EBF0();
+extern void sub_14058EBF0(void* L);
 
 } // extern "C"
 
@@ -324,12 +324,12 @@ u64 LuaMethodCheckSingleTypedParam(void* L, const void* method_desc, u64, void* 
         sub_14058E890(L, 1);
         const char* type_name = sub_1402DA9C0(sub_1413B4C60());
         lua_pushfstring_1405906b0(L, kW100uaErrTypeFmt, cls_name, fn_name, type_name);
-        sub_14058EBF0();
+        sub_14058EBF0(L);
         return 0;
     }
     sub_14058E890(L, 1);
     lua_pushfstring_1405906b0(L, kW100uaErrCountFmt, cls_name, fn_name);
-    sub_14058EBF0();
+    sub_14058EBF0(L);
     return 0;
 }
 
