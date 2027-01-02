@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90764 / 215379 (42.14%)
-- **Matched bytes (100% byte-exact)**: 11831982 / 38898399 (30.42%)
-- **Logic-verified equivalent**: 24705 functions (8280541 bytes -> **51.71%** total rebuilt)
-- **Work in progress**: 80242 functions (14360647 bytes)
+- **Matched functions (100% byte-exact)**: 90764 / 215167 (42.18%)
+- **Matched bytes (100% byte-exact)**: 11831982 / 38753060 (30.53%)
+- **Logic-verified equivalent**: 30014 functions (9480290 bytes -> **55.00%** total rebuilt)
+- **Work in progress**: 75950 functions (13306144 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1376 | 250710 | 43 | 0 |
+| `` | 1353 | 245891 | 43 | 0 |
 | `src/animation/actor_map_grid.cpp` | 1 | 6345 | 0 | 0 |
 | `src/animation/anim_actor_attach_w97.cpp` | 1 | 1912 | 0 | 0 |
 | `src/animation/anim_actor_scene_cache_w97.cpp` | 4 | 3339 | 0 | 0 |
@@ -46,8 +46,8 @@
 | `src/animation/anim_ranged_actor_text_script_w97.cpp` | 5 | 3842 | 0 | 0 |
 | `src/animation/anim_script_actor_anim_w102.cpp` | 1 | 490 | 0 | 0 |
 | `src/animation/anim_track_interp_w102.cpp` | 1 | 1868 | 0 | 0 |
+| `src/animation/cfg_t12_w112.cpp` | 25 | 6804 | 0 | 0 |
 | `src/animation/direct_t12_w105.cpp` | 27 | 1990 | 0 | 0 |
 | `src/animation/effect_client_update.cpp` | 1 | 3276 | 0 | 0 |
 | `src/animation/ext_simd_w106.cpp` | 3 | 1034 | 0 | 0 |
-| `src/animation/gap_simd_w109.cpp` | 2 | 271 | 0 | 0 |
-| ... (2813 more blocks in `progress.json`) | | | | |
+| ... (2820 more blocks in `progress.json`) | | | | |
