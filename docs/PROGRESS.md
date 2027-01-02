@@ -1,16 +1,16 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90778 / 214995 (42.22%)
-- **Matched bytes (100% byte-exact)**: 11833619 / 39146863 (30.23%)
-- **Logic-verified equivalent**: 10471 functions (6726056 bytes -> **47.41%** total rebuilt)
-- **Work in progress**: 91369 functions (15870789 bytes)
+- **Matched functions (100% byte-exact)**: 90823 / 215079 (42.23%)
+- **Matched bytes (100% byte-exact)**: 11838004 / 39104974 (30.27%)
+- **Logic-verified equivalent**: 11149 functions (6824307 bytes -> **47.72%** total rebuilt)
+- **Work in progress**: 90879 functions (15751902 bytes)
 
 ## Top Modules / Blocks
 
 | Unit | Functions | Bytes | Matched | WIP |
 | --- | ---: | ---: | ---: | ---: |
-| `` | 1397 | 253396 | 43 | 0 |
+| `` | 1398 | 251349 | 43 | 0 |
 | `src/animation/actor_map_grid.cpp` | 1 | 6345 | 0 | 0 |
 | `src/animation/anim_actor_attach_w97.cpp` | 1 | 1912 | 0 | 0 |
 | `src/animation/anim_actor_scene_cache_w97.cpp` | 4 | 3339 | 0 | 0 |
@@ -41,6 +41,7 @@
 | `src/animation/anim_m2_update_all_w102.cpp` | 1 | 1773 | 0 | 0 |
 | `src/animation/anim_m2shared_init_w103.cpp` | 1 | 516 | 0 | 0 |
 | `src/animation/anim_map_lua_read.cpp` | 1 | 503 | 0 | 0 |
+| `src/animation/anim_model_bone_flag_linker.cpp` | 7 | 1969 | 1 | 0 |
 | `src/animation/anim_obj_register_w102.cpp` | 1 | 510 | 0 | 0 |
 | `src/animation/anim_object_appear_ring_w103.cpp` | 1 | 770 | 0 | 0 |
 | `src/animation/anim_object_effect_w97.cpp` | 1 | 1294 | 0 | 0 |
@@ -49,5 +50,4 @@
 | `src/animation/anim_ragdoll_sync_w102.cpp` | 1 | 1893 | 0 | 0 |
 | `src/animation/anim_ranged_actor_text_script_w97.cpp` | 5 | 3842 | 0 | 0 |
 | `src/animation/anim_script_actor_anim_w102.cpp` | 1 | 490 | 0 | 0 |
-| `src/animation/anim_track_interp_w102.cpp` | 1 | 1868 | 0 | 0 |
-| ... (3224 more blocks in `progress.json`) | | | | |
+| ... (3265 more blocks in `progress.json`) | | | | |
