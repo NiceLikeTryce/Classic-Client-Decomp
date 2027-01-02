@@ -124,7 +124,7 @@ extern bool pb_startup_complete_1403cd540(); // 0x1403CE140
 extern void pb_verify_version_1403cd950(std::int32_t a, std::int32_t b, const char* file); // 0x1403CE550
 extern void pb_add_generated_file_142200b70(const void* data, std::int32_t len); // 0x142201770
 extern void pb_register_desc_cb_14220e950(const char* name, void (*cb)()); // 0x14220F550
-extern void* pb_atexit_reg_1403cd570(void (*cb)()); // 0x1403CE170
+extern void pb_atexit_reg_1403cd570(void (*fn)()); // 0x1403CE170
 extern void atl_buf_mgr_ctor_140210770(void* p); // 0x140211370
 
 extern void* aurora_log_sink_141e4fa70(void* a); // 0x141E50670
@@ -165,7 +165,8 @@ extern void w97g_fmt_u64_14225ab80(PbSmallStr* out, std::uint64_t v); // 0x14225
 extern void pb_id_to_str_14225aa50(PbSmallStr* out, std::uint32_t v); // 0x14225B650
 extern void w97g_fmt_u32_14225aaa0(PbSmallStr* out, std::uint32_t v); // 0x14225B6A0
 extern void telemetry_str_from_cstr_140382be0(void* out, const void* s); // 0x1403837E0
-extern PbSmallStr* w95p_pb_escape_14225a4e0(PbSmallStr* out, const PbStr* s); // 0x14225A4E0
+struct W95pSmallStr;
+extern void w95p_pb_escape_14225a4e0(W95pSmallStr* out, const W95pSmallStr* s); // 0x14225A4E0
 extern void bnl_cert_c_copy_14027d160(PbSmallStr* dst, PbSmallStr* src); // 0x14027DD60
 
 extern void acct_add_desc_141dbcc00(); // 0x141DBD800
@@ -424,7 +425,7 @@ PbSmallStr* PbFieldDefaultValueAsString(const W97gFieldDesc* field, PbSmallStr* 
         const auto* str = reinterpret_cast<const PbStr*>(field->def_val);
         if (quote) {
             PbSmallStr tmp{};
-            w95p_pb_escape_14225a4e0(&tmp, str);
+            w95p_pb_escape_14225a4e0(reinterpret_cast<W95pSmallStr*>(&tmp), reinterpret_cast<const W95pSmallStr*>(str));
             std::size_t nl = tmp.len + 1;
             pb_str_reserve_1401feb10(&tmp, nl);
             if (tmp.len) w92_memmove_1404ffe30(tmp.data + 1, tmp.data, tmp.len);
@@ -437,7 +438,7 @@ PbSmallStr* PbFieldDefaultValueAsString(const W97gFieldDesc* field, PbSmallStr* 
                 w57a_SMemFree(tmp.data, g_w97g_str_tag_142be49a0, -6);
             }
         } else if (field->type == 12) {
-            w95p_pb_escape_14225a4e0(out, str);
+            w95p_pb_escape_14225a4e0(reinterpret_cast<W95pSmallStr*>(out), reinterpret_cast<const W95pSmallStr*>(str));
         } else {
             pb_str_ctor_len_140200210(out, str->data, str->len);
         }

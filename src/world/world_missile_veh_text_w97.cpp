@@ -79,8 +79,8 @@ static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std:
 extern u8 w96e_pos_obj_ok_141a574e0(void* obj); // 0x141A574E0
 extern std::uint8_t* w97k_wf_cur_141ba0ad0(); // 0x141BA16D0
 
-extern std::uint32_t w92d_missile_resolve_14110ef70(std::uint32_t spell, std::uint32_t alt, void* g, void* out); // 0x14110EF70
-extern std::uint8_t* w92d_missile_check_1410f2360(std::uint32_t kit, void* caster, std::uint32_t* out_id); // 0x1410F2360
+extern void* w92d_missile_resolve_14110ef70(u32 spell, u32 alt, const void* g, u64 out); // 0x14110EF70
+extern u8 w92d_missile_check_1410f2360(void* kit, void* caster, u32* out_id); // 0x1410F2360
 extern std::uint32_t w97ak_rec_flags_1410b5870(void* rec); // 0x1410B6470
 extern float* w97ak_missile_origin_14137cc80(void* m, float* out); // 0x14137D880
 extern void* w92c_spell_cat_rec_1423765e0(u32 id); // 0x1423765E0
@@ -109,7 +109,9 @@ extern void w97ak_unit_pos_1412b6980(void* u, float* out); // 0x1412B7580
 extern const void* w97l_mat_inv_1415946c0(const void* in, void* out); // 0x1415952C0
 extern void w97ak_vec_store_14159a530(float* out, const __m128* v); // 0x14159B130
 extern float w97ak_vp_flt_1413c7490(void* r); // 0x1413C8090
-extern void w97k_veh_sample_1413c9b20(void* p, void* tgt, void* so, void* rec, void* out, std::int32_t z); // 0x1413CA720
+struct W97kVec3;
+struct W97kQuat;
+extern void w97k_veh_sample_1413c9b20(void* p, void* tgt, void* so, void* rec, W97kVec3* out, W97kQuat* z); // 0x1413CA720
 extern float w97ak_vp_flt_1413c6a40(void* r); // 0x1413C7640
 extern std::int32_t w97ak_vp_check_1413be840(void* u, void* rec); // 0x1413BF440
 extern float w97ak_vp_flt_1413c6e60(void* r); // 0x1413C7A60
@@ -154,8 +156,8 @@ void MissileLaunchComputeTiming(u8* m) {
     if (spell) {
         u8* caster = w90_taxi_lookup_141484770(m, 8, kMissileFile, 2275);
         void* caster_sub = caster ? *w97_at<void*>(caster, 8) : nullptr;
-        u32 kit = w92d_missile_resolve_14110ef70(spell, *w97_at<u32>(m, 84), m, nullptr);
-        rec = w92d_missile_check_1410f2360(kit, caster_sub, &vis_id);
+        void* kit = w92d_missile_resolve_14110ef70(spell, *w97_at<u32>(m, 84), m, 0);
+        rec = w92d_missile_check_1410f2360(kit, caster_sub, &vis_id) ? static_cast<u8*>(kit) : nullptr;
     } else {
         vis_id = *w97_at<u32>(m, 108);
         u8 found = 0;
@@ -322,7 +324,7 @@ void VehiclePassengerUpdateAim(u8* vp, u8* rider, u8* rec, u32 a4, float* out_po
 
     void* rso = rider ? reinterpret_cast<void* (*)(void*)>((*reinterpret_cast<void***>(rider))[95])(rider) : nullptr;
     if (mode == 2 && rso && w96e_pos_obj_ok_141a574e0(rso)) {
-        w97k_veh_sample_1413c9b20(vp, rider, rso, rec, out_pos, 0);
+        w97k_veh_sample_1413c9b20(vp, rider, rso, rec, reinterpret_cast<W97kVec3*>(out_pos), nullptr);
     } else {
         float tmp[3]{};
         float* res = reinterpret_cast<float* (*)(void*, float*)>((*reinterpret_cast<void***>(owner))[56])(owner, tmp);
@@ -583,7 +585,7 @@ void MissileOnImpact(u8* m, void* tgt, void* extra) {
 
     u32 vis_id = *w97_at<u32>(m, 108);
     u8* caster = w90c_taxi_pick_141484700(m, w91c_unit_kind_1413e9d90(), kMissileFile, 2088);
-    u32 kit = w92d_missile_resolve_14110ef70(*w97_at<u32>(m, 80), *w97_at<u32>(m, 84), m, nullptr);
+    void* kit = w92d_missile_resolve_14110ef70(*w97_at<u32>(m, 80), *w97_at<u32>(m, 84), m, 0);
     u32 resolved = vis_id;
     if (w92d_missile_check_1410f2360(kit, caster, &resolved)) vis_id = resolved;
 

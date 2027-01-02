@@ -136,7 +136,7 @@ extern void* w97k_child_first_140388220(void* obj); // 0x140388E20
 extern void* w97k_child_next_140388200(void* obj); // 0x140388E00
 extern void w97k_ray_add_child_141ba2440(void* wf, void* child, std::int32_t mode, void* node, std::uint32_t flags, std::int32_t rec); // 0x141BA3040
 extern std::uint8_t* w97k_ray_cast_141a57770(void* scene, const W97kVec3* a, const W97kVec3* b, float* frac, std::int32_t mode); // 0x141A58370
-extern W97kLink* w93a_tslist_head_140211980(W97kListBucket* b); // 0x140211980
+extern void* w93a_tslist_head_140211980(void* list); // 0x140211980
 
 extern void w97k_wf_base_ctor_1408e7d40(void* wf); // 0x1408E8940
 extern void* w93d_world_ctx_140213fe0(); // 0x140213FE0
@@ -381,7 +381,7 @@ W97kGuid* WorldFrameRaycastEntities(u8* wf, W97kGuid* out_guid, const float p0[3
     }
 
     for (i32 i = 5; i >= 0; --i) {
-        while (W97kLink* n = w93a_tslist_head_140211980(&buckets[i])) {
+        while (W97kLink* n = static_cast<W97kLink*>(w93a_tslist_head_140211980(&buckets[i]))) {
             unlink_tsnode(n);
         }
         unlink_tsnode(&buckets[i].head);

@@ -90,7 +90,7 @@ extern std::uint8_t* w90c_taxi_pick_141484700(const void* g, std::uint32_t flag,
 extern bool aurora_fs_available_14020a9a0(); // 0x14020B5A0
 extern std::uint8_t* w91b_active_player_141268af0(); // 0x1412696F0
 extern std::uint8_t* w97p_cam_cur_14194ac40(); // 0x14194B840
-extern void* w97k_active_player_1412c87a0(); // 0x1412C93A0
+extern std::uint8_t* w97k_active_player_1412c87a0(); // 0x1412C93A0
 extern std::uint64_t* w92c_player_guid_141269370(); // 0x141269370
 extern "C" void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, char* out); // 0x1408644B0
 static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std::uint32_t _a1, std::int32_t _a2, void* _a3) { return reinterpret_cast<std::uint8_t*>(w90_spell_get_record_1408644b0(_a0, static_cast<u32>(_a1), static_cast<u64>(_a2), reinterpret_cast<char*>(_a3))); }

@@ -135,7 +135,7 @@ extern bool pb_startup_complete_1403cd540(); // 0x1403CE140
 extern void pb_verify_version_1403cd950(std::int32_t a, std::int32_t b, const char* file); // 0x1403CE550
 extern void pb_add_generated_file_142200b70(const void* data, std::int32_t len); // 0x142201770
 extern void pb_register_desc_cb_14220e950(const char* name, void (*cb)()); // 0x14220F550
-extern void* pb_atexit_reg_1403cd570(void (*cb)()); // 0x1403CE170
+extern void pb_atexit_reg_1403cd570(void (*fn)()); // 0x1403CE170
 extern void pb_rep_reserve_1403cdfb0(void* rep); // 0x1403CEBB0
 extern void pb_str_reserve_1401feb10(PbSmallStr* s, std::uint64_t cap); // 0x1401FF710
 
@@ -162,7 +162,7 @@ extern void w97e_role_shutdown_141ea7de0(); // 0x141EA89E0
 extern void* w97e_role_init1_141ea4f00(void* p); // 0x141EA5B00
 extern void* w97e_role_init2_141ea4fd0(void* p); // 0x141EA5BD0
 
-extern void w95n_fr_ent_init_141da1a60(void* p); // 0x141DA1A60
+extern void* w95n_fr_ent_init_141da1a60(void* p); // 0x141DA1A60
 extern void w95n_fr_ent_dtor_141da2e40(void* id); // 0x141DA2E40
 extern void* w97e_attr_key_copy_141da0e10(void* dst, const void* src); // 0x141DA1A10
 extern void* w97e_attr_find_141bf26a0(void* mgr, void* key); // 0x141BF32A0

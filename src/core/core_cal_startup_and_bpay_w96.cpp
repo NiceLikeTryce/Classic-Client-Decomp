@@ -396,7 +396,7 @@ extern u32 w96e_cur_map_141245df8(); // 0x141245DF8
 struct W92Vec3;
 extern void w92_camera_get_pos_14118ef40(void* cam, W92Vec3* out_pos, void* extra); // 0x14118EF40
 extern double w96e_obj_facing_14118ee50(void* mov); // 0x14118EE50
-extern const void* w96e_target_guid_1409c6250(void* mgr); // 0x1409C6250
+extern const std::uint64_t* w96e_target_guid_1409c6250(const void* mgr); // 0x1409C6250
 extern "C" std::uint8_t* w90_taxi_lookup_141484770(const void* g, std::uint32_t mask, const char* file, std::int32_t line); // 0x141485370
 static inline void* Adapt_w90_taxi_lookup_141484770(void* _a0, i32 _a1, const char* _a2, i32 _a3) { return reinterpret_cast<void*>(w90_taxi_lookup_141484770(reinterpret_cast<const void*>(_a0), static_cast<std::uint32_t>(_a1), _a2, static_cast<std::int32_t>(_a3))); }
 extern void w96e_bug_send_1411c6e20(void* cs, void* pkt, u64 kind); // 0x1411C6E20

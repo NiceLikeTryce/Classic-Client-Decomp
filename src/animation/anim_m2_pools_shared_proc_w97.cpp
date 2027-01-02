@@ -115,8 +115,8 @@ extern void w97m_shared_pre_dtor2_141122d50(void* self); // 0x141123950
 extern std::uint32_t w97m_shared_file_id_1405abfe0(void* key, std::uint32_t flags); // 0x1405ACBE0
 extern void w97m_shared_rel_a_141124660(void* self, std::uint8_t flag); // 0x141125260
 extern void w97m_shared_rel_b_141125a60(void* self, std::uint8_t flag); // 0x141126660
-extern W97mLink* w93a_tslist_head_140211980(W97mList* list); // 0x140211980
-extern void w97m_tslist_clear_140255fc0(W97mList* list); // 0x140256BC0
+extern void* w93a_tslist_head_140211980(void* list); // 0x140211980
+extern void w97m_tslist_clear_140255fc0(void* list); // 0x140256BC0
 extern void w97m_buf_rel_1403e2200(void* buf); // 0x1403E2E00
 extern void* w97m_gx_dev_14041fd70(); // 0x140420970
 extern void w97m_ibuf_rel_1403e4c00(void* buf); // 0x1403E5800
@@ -224,7 +224,7 @@ void M2SharedDestroy(u8* self) {
     w97m_shared_rel_b_141125a60(self, 1);
 
     auto* kf_list = w97_at<W97mList>(self, 408);
-    while (W97mLink* node = w93a_tslist_head_140211980(kf_list)) {
+    while (W97mLink* node = static_cast<W97mLink*>(w93a_tslist_head_140211980(kf_list))) {
         void* data = reinterpret_cast<void**>(node)[3];
         w97m_obj_free_14150c090(data);
         unlink_m2_link(node);

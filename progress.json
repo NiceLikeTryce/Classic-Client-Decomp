@@ -1,17 +1,17 @@
 {
   "binary": "WowClassic.exe",
   "sha256": "43f407c7915602d195812620d68c3e5ae10f20740549d2d63a0b04658c02a123",
-  "total_functions": 215666,
+  "total_functions": 215901,
   "matched_functions": 90823,
-  "equivalent_functions": 11841,
-  "wip_functions": 90787,
-  "total_bytes": 39447164,
+  "equivalent_functions": 12078,
+  "wip_functions": 90786,
+  "total_bytes": 39547503,
   "matched_bytes": 11838004,
-  "equivalent_bytes": 7226175,
-  "wip_bytes": 15700160,
-  "matched_percent_bytes": 30.0098,
-  "matched_percent_functions": 42.1128,
-  "rebuilt_percent_bytes": 48.3284,
+  "equivalent_bytes": 7327112,
+  "wip_bytes": 15700000,
+  "matched_percent_bytes": 29.9336,
+  "matched_percent_functions": 42.067,
+  "rebuilt_percent_bytes": 48.461,
   "units": {
     "": {
       "total_f": 1402,
@@ -254,6 +254,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 970,
+      "wip_f": 0
+    },
+    "src/animation/anim_effect_m2_and_script_actor.cpp": {
+      "total_f": 10,
+      "total_b": 3326,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 10,
+      "equiv_b": 3326,
       "wip_f": 0
     },
     "src/animation/anim_effect_spawn_attached.cpp": {
@@ -895,6 +904,15 @@
       "equiv_b": 1727,
       "wip_f": 0
     },
+    "src/bnet/bnet_attr_and_unknown_group.cpp": {
+      "total_f": 3,
+      "total_b": 1014,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 1014,
+      "wip_f": 0
+    },
     "src/bnet/bnet_aurora_club_from_proto.cpp": {
       "total_f": 1,
       "total_b": 420,
@@ -902,6 +920,24 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 420,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_aurora_misc_helpers.cpp": {
+      "total_f": 11,
+      "total_b": 2131,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 11,
+      "equiv_b": 2131,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_aurora_presence_and_ext.cpp": {
+      "total_f": 5,
+      "total_b": 1455,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 1455,
       "wip_f": 0
     },
     "src/bnet/bnet_aurora_profanity_disp_ops.cpp": {
@@ -920,6 +956,15 @@
       "matched_b": 0,
       "equiv_f": 3,
       "equiv_b": 2561,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_aurora_state_and_pb_init.cpp": {
+      "total_f": 8,
+      "total_b": 2663,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 8,
+      "equiv_b": 2663,
       "wip_f": 0
     },
     "src/bnet/bnet_auth_club_rpc_and_desc.cpp": {
@@ -956,6 +1001,15 @@
       "matched_b": 0,
       "equiv_f": 4,
       "equiv_b": 1284,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_bgs_log_and_aurora_iface.cpp": {
+      "total_f": 3,
+      "total_b": 2977,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 2977,
       "wip_f": 0
     },
     "src/bnet/bnet_bgs_low_callbacks.cpp": {
@@ -1858,6 +1912,24 @@
       "equiv_b": 328,
       "wip_f": 0
     },
+    "src/bnet/bnet_pb_ext_desc_and_club_send.cpp": {
+      "total_f": 3,
+      "total_b": 1442,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 1442,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_pb_ext_repeated_getters.cpp": {
+      "total_f": 14,
+      "total_b": 2539,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 14,
+      "equiv_b": 2539,
+      "wip_f": 0
+    },
     "src/bnet/bnet_pb_init_and_desc_w96.cpp": {
       "total_f": 17,
       "total_b": 8264,
@@ -1912,6 +1984,15 @@
       "equiv_b": 422,
       "wip_f": 0
     },
+    "src/bnet/bnet_pb_repeated_add_and_desc.cpp": {
+      "total_f": 14,
+      "total_b": 2775,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 14,
+      "equiv_b": 2775,
+      "wip_f": 0
+    },
     "src/bnet/bnet_pb_role_merge_from.cpp": {
       "total_f": 1,
       "total_b": 271,
@@ -1928,6 +2009,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 235,
+      "wip_f": 0
+    },
+    "src/bnet/bnet_pb_string_setters_and_escape.cpp": {
+      "total_f": 14,
+      "total_b": 2587,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 14,
+      "equiv_b": 2587,
       "wip_f": 0
     },
     "src/bnet/bnet_pb_text_and_cert_helpers.cpp": {
@@ -3602,6 +3692,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 658,
+      "wip_f": 0
+    },
+    "src/camera/camera_vehicle_reset_and_check.cpp": {
+      "total_f": 2,
+      "total_b": 780,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 780,
       "wip_f": 0
     },
     "src/camera/camera_vehicle_state_and_reset.cpp": {
@@ -5359,6 +5458,15 @@
       "equiv_b": 2119,
       "wip_f": 0
     },
+    "src/core/core_os_tcp_init_and_dns.cpp": {
+      "total_f": 2,
+      "total_b": 2238,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 2238,
+      "wip_f": 0
+    },
     "src/core/core_os_web_proxy_win.cpp": {
       "total_f": 1,
       "total_b": 2958,
@@ -5501,6 +5609,15 @@
       "matched_b": 0,
       "equiv_f": 13,
       "equiv_b": 2961,
+      "wip_f": 0
+    },
+    "src/core/core_pos_and_threadpool_wait.cpp": {
+      "total_f": 3,
+      "total_b": 897,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 897,
       "wip_f": 0
     },
     "src/core/core_positioner_ops.cpp": {
@@ -5899,6 +6016,15 @@
       "equiv_b": 1376,
       "wip_f": 0
     },
+    "src/core/core_sockaddr_alloc_and_xml.cpp": {
+      "total_f": 13,
+      "total_b": 2710,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 13,
+      "equiv_b": 2710,
+      "wip_f": 0
+    },
     "src/core/core_sockaddr_and_buf_frees.cpp": {
       "total_f": 7,
       "total_b": 476,
@@ -5915,6 +6041,15 @@
       "matched_b": 0,
       "equiv_f": 2,
       "equiv_b": 449,
+      "wip_f": 0
+    },
+    "src/core/core_sockaddr_cal_and_entitle.cpp": {
+      "total_f": 7,
+      "total_b": 2422,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 7,
+      "equiv_b": 2422,
       "wip_f": 0
     },
     "src/core/core_sockaddr_cidr_match.cpp": {
@@ -8158,6 +8293,24 @@
       "equiv_b": 611,
       "wip_f": 0
     },
+    "src/data/data_bnl_named_mutex_open.cpp": {
+      "total_f": 1,
+      "total_b": 1741,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1741,
+      "wip_f": 0
+    },
+    "src/data/data_bnl_shmem_channel_open.cpp": {
+      "total_f": 1,
+      "total_b": 797,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 797,
+      "wip_f": 0
+    },
     "src/data/data_bucket_iter_next.cpp": {
       "total_f": 7,
       "total_b": 735,
@@ -8275,6 +8428,24 @@
       "equiv_b": 85,
       "wip_f": 0
     },
+    "src/data/data_db2_char_and_psv.cpp": {
+      "total_f": 3,
+      "total_b": 1876,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 1876,
+      "wip_f": 0
+    },
+    "src/data/data_db2_clone_and_cfg.cpp": {
+      "total_f": 4,
+      "total_b": 1541,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 1541,
+      "wip_f": 0
+    },
     "src/data/data_db2_clone_and_load_table.cpp": {
       "total_f": 1,
       "total_b": 133,
@@ -8365,6 +8536,24 @@
       "equiv_b": 619,
       "wip_f": 0
     },
+    "src/data/data_db2_indexed_lookup.cpp": {
+      "total_f": 1,
+      "total_b": 1190,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1190,
+      "wip_f": 0
+    },
+    "src/data/data_db2_load_and_sections.cpp": {
+      "total_f": 2,
+      "total_b": 3368,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 3368,
+      "wip_f": 0
+    },
     "src/data/data_db2_match_u16_range.cpp": {
       "total_f": 1,
       "total_b": 1057,
@@ -8392,6 +8581,15 @@
       "equiv_b": 2651,
       "wip_f": 0
     },
+    "src/data/data_db2_row_search.cpp": {
+      "total_f": 1,
+      "total_b": 2478,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 2478,
+      "wip_f": 0
+    },
     "src/data/data_db2_simple_getters.cpp": {
       "total_f": 18,
       "total_b": 583,
@@ -8399,6 +8597,24 @@
       "matched_b": 0,
       "equiv_f": 18,
       "equiv_b": 583,
+      "wip_f": 0
+    },
+    "src/data/data_db2_table_relations.cpp": {
+      "total_f": 1,
+      "total_b": 2933,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 2933,
+      "wip_f": 0
+    },
+    "src/data/data_db2_uimap_project_rect.cpp": {
+      "total_f": 1,
+      "total_b": 1524,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1524,
       "wip_f": 0
     },
     "src/data/data_db2_vec_grow_ptr_array.cpp": {
@@ -8561,6 +8777,24 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 1855,
+      "wip_f": 0
+    },
+    "src/data/data_http_fetcher_schedule.cpp": {
+      "total_f": 1,
+      "total_b": 2618,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 2618,
+      "wip_f": 0
+    },
+    "src/data/data_http_fetcher_submit.cpp": {
+      "total_f": 1,
+      "total_b": 534,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 534,
       "wip_f": 0
     },
     "src/data/data_imgui_begin_child_ex.cpp": {
@@ -9256,6 +9490,15 @@
       "equiv_b": 1984,
       "wip_f": 0
     },
+    "src/data/data_retry_mutex_and_tel.cpp": {
+      "total_f": 6,
+      "total_b": 1879,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 6,
+      "equiv_b": 1879,
+      "wip_f": 0
+    },
     "src/data/data_rgba_blend_and_pair_dtor.cpp": {
       "total_f": 6,
       "total_b": 924,
@@ -9481,6 +9724,42 @@
       "equiv_b": 1476,
       "wip_f": 0
     },
+    "src/data/data_tact_dec_and_archive.cpp": {
+      "total_f": 3,
+      "total_b": 1647,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 1647,
+      "wip_f": 0
+    },
+    "src/data/data_tact_decoder_feed.cpp": {
+      "total_f": 1,
+      "total_b": 1265,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1265,
+      "wip_f": 0
+    },
+    "src/data/data_tact_decoder_frame_parse.cpp": {
+      "total_f": 1,
+      "total_b": 834,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 834,
+      "wip_f": 0
+    },
+    "src/data/data_tact_dir_handler_write.cpp": {
+      "total_f": 1,
+      "total_b": 1340,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1340,
+      "wip_f": 0
+    },
     "src/data/data_tact_encoded_fill_block.cpp": {
       "total_f": 1,
       "total_b": 927,
@@ -9488,6 +9767,24 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 927,
+      "wip_f": 0
+    },
+    "src/data/data_tact_encoder_frame_feed.cpp": {
+      "total_f": 1,
+      "total_b": 1137,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1137,
+      "wip_f": 0
+    },
+    "src/data/data_tact_encoding_create.cpp": {
+      "total_f": 1,
+      "total_b": 2003,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 2003,
       "wip_f": 0
     },
     "src/data/data_tact_encoding_read.cpp": {
@@ -9506,6 +9803,33 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 706,
+      "wip_f": 0
+    },
+    "src/data/data_tact_file_create_and_stat.cpp": {
+      "total_f": 1,
+      "total_b": 1258,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1258,
+      "wip_f": 0
+    },
+    "src/data/data_tact_http_and_archive_read.cpp": {
+      "total_f": 2,
+      "total_b": 1570,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 1570,
+      "wip_f": 0
+    },
+    "src/data/data_tact_http_fetcher_ctor.cpp": {
+      "total_f": 1,
+      "total_b": 1313,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1313,
       "wip_f": 0
     },
     "src/data/data_tact_idx_shard_rotate.cpp": {
@@ -9535,6 +9859,15 @@
       "equiv_b": 231,
       "wip_f": 0
     },
+    "src/data/data_tact_lz4_decode_stream.cpp": {
+      "total_f": 1,
+      "total_b": 1539,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1539,
+      "wip_f": 0
+    },
     "src/data/data_tact_manifest_bucket_save.cpp": {
       "total_f": 1,
       "total_b": 1008,
@@ -9553,6 +9886,15 @@
       "equiv_b": 5023,
       "wip_f": 0
     },
+    "src/data/data_tact_pooled_file_open.cpp": {
+      "total_f": 1,
+      "total_b": 938,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 938,
+      "wip_f": 0
+    },
     "src/data/data_tact_prepatch_fetch.cpp": {
       "total_f": 1,
       "total_b": 1350,
@@ -9560,6 +9902,24 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 1350,
+      "wip_f": 0
+    },
+    "src/data/data_tact_psv_enc_keyring.cpp": {
+      "total_f": 4,
+      "total_b": 1940,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 1940,
+      "wip_f": 0
+    },
+    "src/data/data_tact_psv_read_stream.cpp": {
+      "total_f": 1,
+      "total_b": 1141,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1141,
       "wip_f": 0
     },
     "src/data/data_tact_remove_file.cpp": {
@@ -9580,6 +9940,15 @@
       "equiv_b": 327,
       "wip_f": 0
     },
+    "src/data/data_tact_ro_client_open.cpp": {
+      "total_f": 1,
+      "total_b": 1230,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1230,
+      "wip_f": 0
+    },
     "src/data/data_tact_tls_set_server_creds.cpp": {
       "total_f": 1,
       "total_b": 416,
@@ -9587,6 +9956,33 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 416,
+      "wip_f": 0
+    },
+    "src/data/data_tact_vfs_manifest_read.cpp": {
+      "total_f": 1,
+      "total_b": 1028,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 1028,
+      "wip_f": 0
+    },
+    "src/data/data_tact_vfs_read_node.cpp": {
+      "total_f": 1,
+      "total_b": 869,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 869,
+      "wip_f": 0
+    },
+    "src/data/data_tact_vfs_traversal_create.cpp": {
+      "total_f": 1,
+      "total_b": 985,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 985,
       "wip_f": 0
     },
     "src/data/data_tact_vfsc_open_entry.cpp": {
@@ -9614,6 +10010,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 792,
+      "wip_f": 0
+    },
+    "src/data/data_telemetry_enqueuer_submit.cpp": {
+      "total_f": 1,
+      "total_b": 920,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 1,
+      "equiv_b": 920,
       "wip_f": 0
     },
     "src/data/data_telemetry_envelope_new.cpp": {
@@ -9722,6 +10127,15 @@
       "matched_b": 0,
       "equiv_f": 2,
       "equiv_b": 2622,
+      "wip_f": 0
+    },
+    "src/data/data_tls_and_socket_net.cpp": {
+      "total_f": 2,
+      "total_b": 1276,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 1276,
       "wip_f": 0
     },
     "src/data/data_tukey_ninther.cpp": {
@@ -9965,6 +10379,15 @@
       "matched_b": 0,
       "equiv_f": 20,
       "equiv_b": 1878,
+      "wip_f": 0
+    },
+    "src/data/data_ws_net_and_dec.cpp": {
+      "total_f": 4,
+      "total_b": 2155,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 2155,
       "wip_f": 0
     },
     "src/data/datacache_cvar_char_w30.cpp": {
@@ -12771,17 +13194,17 @@
       "total_b": 154347,
       "matched_f": 16,
       "matched_b": 398,
-      "equiv_f": 3,
-      "equiv_b": 635,
-      "wip_f": 752
+      "equiv_f": 4,
+      "equiv_b": 795,
+      "wip_f": 751
     },
     "src/game/block_078.cpp": {
       "total_f": 1164,
       "total_b": 172314,
       "matched_f": 75,
       "matched_b": 1735,
-      "equiv_f": 2,
-      "equiv_b": 2045,
+      "equiv_f": 3,
+      "equiv_b": 2483,
       "wip_f": 879
     },
     "src/game/block_079.cpp": {
@@ -18472,6 +18895,15 @@
       "equiv_b": 367,
       "wip_f": 0
     },
+    "src/input/input_framescript_movie_and_pool.cpp": {
+      "total_f": 11,
+      "total_b": 2731,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 11,
+      "equiv_b": 2731,
+      "wip_f": 0
+    },
     "src/input/input_gamepad_poll_w102.cpp": {
       "total_f": 1,
       "total_b": 1894,
@@ -19786,6 +20218,15 @@
       "equiv_b": 1014,
       "wip_f": 0
     },
+    "src/lighting/lighting_map_weather_finalize.cpp": {
+      "total_f": 3,
+      "total_b": 1133,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 3,
+      "equiv_b": 1133,
+      "wip_f": 0
+    },
     "src/lighting/lighting_sky_cmd_create.cpp": {
       "total_f": 1,
       "total_b": 339,
@@ -20936,6 +21377,15 @@
       "matched_b": 0,
       "equiv_f": 3,
       "equiv_b": 620,
+      "wip_f": 0
+    },
+    "src/net/net_packet_pipe_dispatch.cpp": {
+      "total_f": 2,
+      "total_b": 427,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 427,
       "wip_f": 0
     },
     "src/net/net_pal_alpha_unpack.cpp": {
@@ -24023,6 +24473,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 1885,
+      "wip_f": 0
+    },
+    "src/terrain/terrain_magma_and_at_transforms.cpp": {
+      "total_f": 8,
+      "total_b": 1055,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 8,
+      "equiv_b": 1055,
       "wip_f": 0
     },
     "src/terrain/terrain_sort_verts_w102.cpp": {
@@ -30019,6 +30478,15 @@
       "equiv_b": 1004,
       "wip_f": 0
     },
+    "src/world/world_frame_target_raycast.cpp": {
+      "total_f": 4,
+      "total_b": 3277,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 3277,
+      "wip_f": 0
+    },
     "src/world/world_frame_view_veh_go_w97.cpp": {
       "total_f": 5,
       "total_b": 7373,
@@ -30071,6 +30539,15 @@
       "matched_b": 0,
       "equiv_f": 4,
       "equiv_b": 1284,
+      "wip_f": 0
+    },
+    "src/world/world_go_and_vehicle_helpers.cpp": {
+      "total_f": 20,
+      "total_b": 3726,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 20,
+      "equiv_b": 3726,
       "wip_f": 0
     },
     "src/world/world_go_can_interact_target.cpp": {
@@ -30269,6 +30746,15 @@
       "matched_b": 0,
       "equiv_f": 2,
       "equiv_b": 2030,
+      "wip_f": 0
+    },
+    "src/world/world_map_and_shmem_writers.cpp": {
+      "total_f": 7,
+      "total_b": 2117,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 7,
+      "equiv_b": 2117,
       "wip_f": 0
     },
     "src/world/world_map_load_by_id.cpp": {
@@ -30487,6 +30973,15 @@
       "equiv_b": 2335,
       "wip_f": 0
     },
+    "src/world/world_object_scene_and_phasing.cpp": {
+      "total_f": 4,
+      "total_b": 1589,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 1589,
+      "wip_f": 0
+    },
     "src/world/world_objmgr_find_by_guid.cpp": {
       "total_f": 2,
       "total_b": 728,
@@ -30566,6 +31061,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 234,
+      "wip_f": 0
+    },
+    "src/world/world_path_and_scene_msg.cpp": {
+      "total_f": 2,
+      "total_b": 813,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 2,
+      "equiv_b": 813,
       "wip_f": 0
     },
     "src/world/world_phys_smooth_w97.cpp": {
@@ -30910,6 +31414,15 @@
       "equiv_b": 621,
       "wip_f": 0
     },
+    "src/world/world_scene_window_and_sync.cpp": {
+      "total_f": 4,
+      "total_b": 1066,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 4,
+      "equiv_b": 1066,
+      "wip_f": 0
+    },
     "src/world/world_scene_wmo_batch_f_w100.cpp": {
       "total_f": 10,
       "total_b": 8227,
@@ -31061,6 +31574,15 @@
       "matched_b": 0,
       "equiv_f": 1,
       "equiv_b": 164,
+      "wip_f": 0
+    },
+    "src/world/world_vehicle_and_particulate.cpp": {
+      "total_f": 5,
+      "total_b": 1582,
+      "matched_f": 0,
+      "matched_b": 0,
+      "equiv_f": 5,
+      "equiv_b": 1582,
       "wip_f": 0
     },
     "src/world/world_vehicle_passenger_detach.cpp": {

@@ -39,16 +39,18 @@ extern "C" void* w90_spell_get_record_1408644b0(void* tbl, u32 id, u64 zero, cha
 static inline std::uint8_t* Adapt_w90_spell_get_record_1408644b0(void* _a0, std::uint32_t _a1, std::int32_t _a2, void* _a3) { return reinterpret_cast<std::uint8_t*>(w90_spell_get_record_1408644b0(_a0, static_cast<u32>(_a1), static_cast<u64>(_a2), reinterpret_cast<char*>(_a3))); }
 extern void w57a_SMemFree(void* ptr, const char* file, i32 line); // 0x14020BD90
 extern void w97ai_so_flag_141a4ff00(void* so, std::int32_t flag); // 0x141A50B00
-extern std::uint32_t w92d_missile_resolve_14110ef70(std::uint32_t spell, std::uint32_t alt, void* g, void* out); // 0x14110EF70
-extern std::uint8_t* w92d_missile_check_1410f2360(std::uint32_t kit, void* caster, std::uint32_t* out_id); // 0x1410F2360
+extern void* w92d_missile_resolve_14110ef70(u32 spell, u32 alt, const void* g, u64 out); // 0x14110EF70
+extern u8 w92d_missile_check_1410f2360(void* kit, void* caster, u32* out_id); // 0x1410F2360
 
 extern void w97aq_at_prep_141321810(void* at); // 0x141322410
-extern void* w93a_sv_build_14110cf20(void* out, void* a, void* b, void* g, std::uint32_t sp, std::uint32_t st, void* cb); // 0x14110CF20
+extern void* w93a_sv_build_14110cf20(void* out, void* a, void* b, const void* g, u32 sp, u32 st, void* cb); // 0x14110CF20
 extern void w97aq_at_cb_141320850(); // 0x141321450
-extern const std::uint32_t* w93a_sv_token_14110f490(void* tmp, void* ctx); // 0x14110F490
-extern void w93a_lambda_ctor_14050f070(void* dst, const std::uint32_t* val); // 0x14050F070
-extern std::uint8_t w93a_sv_match_1410f1410(void* g, void* z, void* rec); // 0x1410F1410
-extern void db2_range_copy_140238650(void* q, void* it); // 0x140239250
+extern const u32* w93a_sv_token_14110f490(void* tmp, void* ctx); // 0x14110F490
+extern void w93a_lambda_ctor_14050f070(void* dst, const u32* val); // 0x14050F070
+extern u8 w93a_sv_match_1410f1410(const void* g, const void* z, void* rec); // 0x1410F1410
+struct Db2RangeQuery;
+struct Db2RangeResult;
+extern void db2_range_copy_140238650(const Db2RangeQuery* src, Db2RangeResult* dst); // 0x140239250
 extern std::uint8_t* w93b_tbl_140844fe0(); // 0x140844FE0
 extern u64 db2_get_bitfield_64(void* meta, const void* row); // 0x140864340
 extern void w97aq_db2_find_14022d8a0(void* map, void* out, std::int32_t* key); // 0x14022E4A0
@@ -107,7 +109,7 @@ void Db2UpdateAreaTriggerSpellVisuals(u8* at) {
 
     u32 state = *w97_at<u32>(at, 2124);
     u32 spell = *w97_at<u32>(data, 92);
-    u32 kit = w92d_missile_resolve_14110ef70(spell, state, guid, &state);
+    void* kit = w92d_missile_resolve_14110ef70(spell, state, guid, reinterpret_cast<u64>(&state));
     u8 ctx[80]{}, tmp[16]{};
     void* vr = w93a_sv_build_14110cf20(ctx, *w97_at<void*>(at, 16), *w97_at<void*>(at, 16),
                                        guid, spell, state, reinterpret_cast<void*>(w97aq_at_cb_141320850));
@@ -121,9 +123,9 @@ void Db2UpdateAreaTriggerSpellVisuals(u8* at) {
     }
 
     u32 vis_id = 0;
-    u8* rec = w92d_missile_check_1410f2360(kit, caster, &vis_id);
+    u8 ok = w92d_missile_check_1410f2360(kit, caster, &vis_id);
     u64 zero[2]{};
-    if (!w93a_sv_match_1410f1410(guid, zero, rec)) return;
+    if (!ok || !w93a_sv_match_1410f1410(guid, zero, kit)) return;
 
     struct Query {
         i32 cur; u32 key; u8* buf; u64 len; u64 cap;
@@ -134,7 +136,7 @@ void Db2UpdateAreaTriggerSpellVisuals(u8* at) {
     q.db_idx = g_w97aq_db2_idx_142d132d8; q.key2 = vis_id;
 
     struct Iter { i32 idx; u32 pad; u8* buf; u64 len; u64 cap; u8 inline_buf[8192]; u64 vt; } it{};
-    db2_range_copy_140238650(&q, &it);
+    db2_range_copy_140238650(reinterpret_cast<const Db2RangeQuery*>(&q), reinterpret_cast<Db2RangeResult*>(&it));
     if (it.idx != -1) {
         do {
             u8* row = reinterpret_cast<u8* (*)(void*, i32*)>((*reinterpret_cast<void***>(it.vt))[5])(&it.vt, &it.idx);

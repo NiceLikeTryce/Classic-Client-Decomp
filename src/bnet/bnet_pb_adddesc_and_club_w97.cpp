@@ -178,7 +178,7 @@ extern bool pb_startup_complete_1403cd540(); // 0x1403CE140
 extern void pb_verify_version_1403cd950(std::int32_t a, std::int32_t b, const char* file); // 0x1403CE550
 extern void pb_add_generated_file_142200b70(const void* data, std::int32_t len); // 0x142201770
 extern void pb_register_desc_cb_14220e950(const char* name, void (*cb)()); // 0x14220F550
-extern void* pb_atexit_reg_1403cd570(void (*cb)()); // 0x1403CE170
+extern void pb_atexit_reg_1403cd570(void (*fn)()); // 0x1403CE170
 extern void atl_buf_mgr_ctor_140210770(void* p); // 0x140211370
 
 // Club request externs

@@ -67,7 +67,7 @@ extern void w97ai_tz_rehash_141c48290(void* map, std::uint64_t new_cap); // 0x14
 extern void w97ai_chunk_free_141b07780(void* buf); // 0x141B08380
 extern void* w97ai_at_spawn_1410e6890(void* g, void* pos, std::int32_t a, std::int32_t b, std::int32_t c, std::int32_t d, std::int32_t e, std::int32_t f, std::int8_t g8, std::int32_t h, std::int32_t i, std::int8_t j); // 0x1410E7490
 extern float w97ai_at_attach_141295300(void* obj_sub); // 0x141295F00
-extern void w97ai_at_bind_1410e6bb0(void* vis); // 0x1410E77B0
+extern void DynSetEffectScale(void* effect, float scale); // 0x1410E77B0
 extern void* w97ai_vis_so_140535ce0(void* vis); // 0x1405368E0
 extern void w97ai_so_flag_141a4ff00(void* so, std::int32_t flag); // 0x141A50B00
 extern void w97ai_at_cb_reg_1410e6b90(void* vis, void (*cb)(), void* ctx); // 0x1410E7790
@@ -189,7 +189,7 @@ void AreaTriggerSpawnVisual(u8* at, void*, i32 a3, i32 a4, std::int8_t a5, i32 a
             "D:\\BuildServer\\WoW\\4\\work\\DedicatedCheckout\\Classic\\Source\\Object\\ObjectClient\\AreaTrigger_C.cpp", 545);
         u8* target = owner ? (owner + 64) : (*w97_at<u8*>(at, 8) + 64);
         w97ai_at_attach_141295300(target);
-        w97ai_at_bind_1410e6bb0(vis);
+        DynSetEffectScale(vis, 1.0f);
     }
 
     struct VisEntry { u64 flag; void* vis; } entry{ static_cast<u64>(static_cast<u8>(a5)), vis };

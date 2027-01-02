@@ -82,7 +82,7 @@ extern void w97ad_aes_ctor_1420f8970(void* ctx); // 0x1420F9570
 extern void w97ad_aes_key_1420f8da0(void* ctx, const void* key, std::uint64_t len); // 0x1420F99A0
 extern void w97ad_aes_iv_1420f8df0(void* ctx, const void* iv, std::uint64_t len); // 0x1420F99F0
 extern void w97ad_aes_dec_1420f8dd0(void* ctx, void* data, std::uint32_t len); // 0x1420F99D0
-extern void w97i_zlib_inflate_141581bf0(void* dst, std::uint32_t* dst_len, const void* src, std::uint32_t src_len); // 0x1415827F0
+extern std::int32_t w97i_zlib_inflate_141581bf0(void* dst, std::uint32_t* dst_len, const void* src, std::uint32_t src_len); // 0x1415827F0
 extern void blz_fatal_log_14020cc10(const std::uint8_t** cur, char* out, std::int32_t cap, const char* delim, std::int32_t z); // 0x14020D810
 extern const char* w97ad_strdup_14020bcf0(const char* s, std::int32_t a, std::int32_t b); // 0x14020C8F0
 

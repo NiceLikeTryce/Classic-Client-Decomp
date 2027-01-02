@@ -260,7 +260,7 @@ extern void* w95n_fr_ext_mut_142222be0(void* es, i32 num, u8 type, const void* d
 extern i32 w95n_fr_tag_141bf38b0(void* ctx, const char* nm); // 0x141BF38B0
 extern void w95n_fr_copy_141c07560(void* dst, const void* src); // 0x141C07560
 extern void w95n_fr_set_141c04d20(void* dst, const i32* tag); // 0x141C04D20
-extern void w95n_fr_ent_init_141da1a60(void* p); // 0x141DA1A60
+extern void* w95n_fr_ent_init_141da1a60(void* p); // 0x141DA1A60
 extern void w95n_fr_ent_dtor_141da2e40(void* p); // 0x141DA2E40
 extern void* w95n_fr_sub_init_141e447c0(void* p); // 0x141E447C0
 extern void w95n_fr_sub_dtor_141e44890(void* p); // 0x141E44890

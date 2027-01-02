@@ -80,7 +80,7 @@ static inline void Adapt_w57b_LogFlush(void* _a0) { w57b_LogFlush(reinterpret_ca
 extern void telemetry_str_from_cstr_140382be0(void* out, const void* s); // 0x1403837E0
 
 extern u32 w94k_stamp_1411cefd0(); // 0x1411CEFD0
-extern void w94d_ma_log_140214090(const char* fmt, std::int32_t a, std::int32_t b); // 0x140214090
+extern void w94d_ma_log_140214090(const char* fmt, ...); // 0x140214090
 extern void w97ac_destroy_hdr_14148b2a0(void* hdr); // 0x14148BEA0
 extern void w97ac_read_u8_1405b8480(void* bs, std::uint8_t* out); // 0x1405B9080
 extern void w97ac_read_guid_1402aa770(void* bs, void* out); // 0x1402AB370

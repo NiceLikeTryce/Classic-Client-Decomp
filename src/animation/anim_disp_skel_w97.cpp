@@ -55,7 +55,7 @@ extern std::uint8_t w97o_sound_live_14152a080(std::uint32_t handle); // 0x14152A
 extern i32 w93a_dyn_mode_14157b5a0(u64 a, u64 b); // 0x14157B5A0
 extern void w97ab_cb_fn_1412d6d98(); // 0x1412D7998
 extern std::uint32_t w97ab_disp_snd_id_14128bc50(const void* rec); // 0x14128C850
-extern void w95k_cas_name_1423891d0(std::uint32_t id, char* out, std::uint32_t cap); // 0x1423891D0
+extern void w95k_cas_name_1423891d0(u32 id, char* out, u64 cap); // 0x1423891D0
 extern void w97ab_play_go_141294ef0(std::int32_t slot, std::uint64_t a, std::int32_t b, std::uint32_t id, void* h, const void* g); // 0x141295AF0
 extern std::uint8_t w97ab_snd_blocked_14152a410(std::uint32_t a, std::uint64_t b); // 0x14152B010
 extern void w93a_dyn_pick_14157b1e0(void* g, i32* out); // 0x14157B1E0

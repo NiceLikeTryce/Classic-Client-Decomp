@@ -173,7 +173,7 @@ extern W97aSmallStr* w97a_rp_prog_str_141f71270(W97aSmallStr* out, std::uint32_t
 extern W97aSmallStr* w97a_rp_loc_str_14222fbf0(const void* h, W97aSmallStr* out); // 0x14222FBF0
 extern void w97a_rp_ctx_init_141ef5970(void* ctx, const void* src); // 0x141EF5970
 extern void w97a_rp_opts_init_141e4d660(void* opts); // 0x141E4D660
-extern void presence_entity_ctor_141e3bbc0(void* p); // 0x141E3C7C0
+extern void* presence_entity_ctor_141e3bbc0(void* mem); // 0x141E3C7C0
 extern void presence_entity_copy_141e3bf70(void* dst, const void* src); // 0x141E3CB70
 extern void w97a_rp_cb_141c31830(); // 0x141C31830
 extern void w97a_rp_send_141e4d720(void* ctx, void* opts, void* buf, W97aCbSlot* cb); // 0x141E4D720

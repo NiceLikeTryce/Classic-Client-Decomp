@@ -1,10 +1,10 @@
 # Decompilation Progress
 
 - **Target**: `WowClassic.exe` (`43f407c7915602d1...`)
-- **Matched functions (100% byte-exact)**: 90823 / 215666 (42.11%)
-- **Matched bytes (100% byte-exact)**: 11838004 / 39447164 (30.01%)
-- **Logic-verified equivalent**: 11841 functions (7226175 bytes -> **48.33%** total rebuilt)
-- **Work in progress**: 90787 functions (15700160 bytes)
+- **Matched functions (100% byte-exact)**: 90823 / 215901 (42.07%)
+- **Matched bytes (100% byte-exact)**: 11838004 / 39547503 (29.93%)
+- **Logic-verified equivalent**: 12078 functions (7327112 bytes -> **48.46%** total rebuilt)
+- **Work in progress**: 90786 functions (15700000 bytes)
 
 ## Top Modules / Blocks
 
@@ -37,6 +37,7 @@
 | `src/animation/anim_eff_disp_obj_w97.cpp` | 5 | 3205 | 0 | 0 |
 | `src/animation/anim_effect_event_w102.cpp` | 1 | 464 | 0 | 0 |
 | `src/animation/anim_effect_impact_w97.cpp` | 1 | 970 | 0 | 0 |
+| `src/animation/anim_effect_m2_and_script_actor.cpp` | 10 | 3326 | 0 | 0 |
 | `src/animation/anim_effect_spawn_attached.cpp` | 1 | 344 | 0 | 0 |
 | `src/animation/anim_effect_spawn_variants.cpp` | 4 | 1021 | 0 | 0 |
 | `src/animation/anim_effect_start_spell_w103.cpp` | 1 | 654 | 0 | 0 |
@@ -49,5 +50,4 @@
 | `src/animation/anim_m2_event_queue.cpp` | 1 | 303 | 0 | 0 |
 | `src/animation/anim_m2_model_reset_submit.cpp` | 1 | 438 | 0 | 0 |
 | `src/animation/anim_m2_model_skel_w97.cpp` | 5 | 6626 | 0 | 0 |
-| `src/animation/anim_m2_pools_shared_proc_w97.cpp` | 3 | 2881 | 0 | 0 |
-| ... (3621 more blocks in `progress.json`) | | | | |
+| ... (3679 more blocks in `progress.json`) | | | | |

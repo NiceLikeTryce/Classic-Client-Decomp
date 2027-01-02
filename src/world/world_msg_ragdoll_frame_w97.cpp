@@ -201,7 +201,7 @@ extern void w97p_wf_post2_1413996f0(); // 0x14139A2F0
 extern void w97p_scene_commit_141a4e3f0(void* scene, void* mat); // 0x141A4EFF0
 extern void w97p_wf_post3_1402449e0(); // 0x1402455E0
 extern void w97p_wf_post4_141549430(); // 0x14154A030
-extern void* w97k_active_player_1412c87a0(); // 0x1412C93A0
+extern std::uint8_t* w97k_active_player_1412c87a0(); // 0x1412C93A0
 extern void w97p_wf_post5_1413010d0(void* p); // 0x141301CD0
 extern void w97p_wf_post6_1413012f0(); // 0x141301EF0
 
